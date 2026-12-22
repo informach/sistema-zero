@@ -6,15 +6,15 @@
   "blocks": [
     {
       "key": "video-8-ideia",
-      "plannedVideo": "Título: Ler o resultado e escolher a próxima etapa\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Nove acertos em vinte\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.roteiro.md, Parte 1."
     },
     {
       "key": "video-8-caso",
-      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Onze erros, três causas\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.roteiro.md, Parte 2."
     },
     {
       "key": "video-8-aplicar",
-      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.roteiro.md, Parte 3."
+      "plannedVideo": "Título: Nesta semana: um foco para quatro semanas\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.roteiro.md, Parte 3."
     },
     {
       "key": "faca-voce-explorar",
@@ -26,26 +26,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>A criança acertou 8 de 10 questões. As duas erradas envolviam interpretação de gráficos. Qual é a próxima ação?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Repetir uma prova inteira sem olhar os itens</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Rever os gráficos e investigar o que foi lido nos eixos</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Concluir que ela precisa estudar toda a matemática novamente</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Separe o resultado geral dos tipos de raciocínio que cada item exigiu.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Sua filha acertou 8 de 10 questões. As duas erradas eram de leitura de gráfico. Qual é a próxima ação?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Repetir uma prova inteira para conferir a nota</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Ver com ela como leu os eixos das duas questões</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Comemorar a nota e seguir logo para outro assunto</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Separe o resultado geral do tipo de raciocínio que cada questão pedia.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "A criança acertou 8 de 10 questões. As duas erradas envolviam interpretação de gráficos. Qual é a próxima ação?",
+          "prompt": "Sua filha acertou 8 de 10 questões. As duas erradas eram de leitura de gráfico. Qual é a próxima ação?",
           "choices": [
             {
               "id": "a",
-              "label": "Repetir uma prova inteira sem olhar os itens"
+              "label": "Repetir uma prova inteira para conferir a nota"
             },
             {
               "id": "b",
-              "label": "Rever os gráficos e investigar o que foi lido nos eixos"
+              "label": "Ver com ela como leu os eixos das duas questões"
             },
             {
               "id": "c",
-              "label": "Concluir que ela precisa estudar toda a matemática novamente"
+              "label": "Comemorar a nota e seguir logo para outro assunto"
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "O padrão por tema indica uma retomada focal. A justificativa mostra se a dificuldade estava nos eixos."
+          "explanation": "As duas erradas têm algo em comum: o gráfico. Ouvir como ela leu os eixos mostra se a dificuldade foi a escala, a legenda ou outra coisa."
         }
       }
     },
@@ -59,26 +59,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um erro em geometria veio de um rótulo trocado, e outro veio de uma hipótese sobre toda figura. O que registrar?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Anotar apenas a nota final</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Tratar os dois como falta de atenção</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Registrar a causa de cada erro e escolher uma variação para testar</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Os resultados errados parecem iguais na pontuação, mas têm origens distintas.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Na prova do seu filho, um erro de geometria veio de um rótulo trocado na figura, e outro de supor que um triângulo era isósceles sem nada garantir isso. O que registrar?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Que ele errou duas de geometria por desatenção</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Só a nota final, para comparar na próxima prova</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>A causa de cada um: uma leitura e uma ideia</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Na pontuação os dois erros valem o mesmo, mas a origem é diferente.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Um erro em geometria veio de um rótulo trocado, e outro veio de uma hipótese sobre toda figura. O que registrar?",
+          "prompt": "Na prova do seu filho, um erro de geometria veio de um rótulo trocado na figura, e outro de supor que um triângulo era isósceles sem nada garantir isso. O que registrar?",
           "choices": [
             {
               "id": "a",
-              "label": "Anotar apenas a nota final"
+              "label": "Que ele errou duas de geometria por desatenção"
             },
             {
               "id": "b",
-              "label": "Tratar os dois como falta de atenção"
+              "label": "Só a nota final, para comparar na próxima prova"
             },
             {
               "id": "c",
-              "label": "Registrar a causa de cada erro e escolher uma variação para testar"
+              "label": "A causa de cada um: uma leitura e uma ideia"
             }
           ],
           "correctChoiceId": "c",
-          "explanation": "Distinguir leitura de uma hipótese geométrica ajuda a escolher revisões diferentes."
+          "explanation": "Um rótulo trocado pede uma conferência da leitura. Supor o que a figura não garante pede trabalhar a ideia. As ajudas são diferentes."
         }
       }
     }
@@ -86,8 +86,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Ler o resultado e escolher a próxima etapa",
-      "objective": "O próximo passo é específico, verificável e não se resume a fazer mais exercícios.",
+      "title": "Nove acertos em vinte",
+      "objective": "Ler o resultado de uma prova pelo tipo de questão e pela causa de cada erro, separar classificação de aprendizagem, escolher um foco só para as próximas semanas e comemorar uma estratégia que apareceu.",
       "intent": "explanation",
       "blockKeys": ["video-8-ideia"],
       "workspaceKey": null,
@@ -100,8 +100,8 @@
     },
     {
       "key": "caso",
-      "title": "Uma situação para analisar",
-      "objective": "O próximo passo é específico, verificável e não se resume a fazer mais exercícios.",
+      "title": "Onze erros, três causas",
+      "objective": "Ler o resultado de uma prova pelo tipo de questão e pela causa de cada erro, separar classificação de aprendizagem, escolher um foco só para as próximas semanas e comemorar uma estratégia que apareceu.",
       "intent": "explanation",
       "blockKeys": ["video-8-caso"],
       "workspaceKey": null,
@@ -114,8 +114,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Leve a ideia para sua prática",
-      "objective": "O próximo passo é específico, verificável e não se resume a fazer mais exercícios.",
+      "title": "Nesta semana: um foco para quatro semanas",
+      "objective": "Ler o resultado de uma prova pelo tipo de questão e pela causa de cada erro, separar classificação de aprendizagem, escolher um foco só para as próximas semanas e comemorar uma estratégia que apareceu.",
       "intent": "explanation",
       "blockKeys": ["video-8-aplicar"],
       "workspaceKey": null,

@@ -6,15 +6,15 @@
   "blocks": [
     {
       "key": "video-4-ideia",
-      "plannedVideo": "Título: Erro como informação para o próximo ensino\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Foi só falta de atenção\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino.roteiro.md, Parte 1."
     },
     {
       "key": "video-4-caso",
-      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino.roteiro.md, Parte 2."
+      "plannedVideo": "Título: O número que faltou\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino.roteiro.md, Parte 2."
     },
     {
       "key": "video-4-aplicar",
-      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino.roteiro.md, Parte 3."
+      "plannedVideo": "Título: Nesta semana: pergunte antes de corrigir\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino.roteiro.md, Parte 3."
     },
     {
       "key": "faca-voce-explorar",
@@ -26,26 +26,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Ao comparar 1/3 e 1/5 do mesmo inteiro, a criança escolhe 1/5 por causa do 5. Qual é o próximo passo?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Desenhar dois inteiros iguais e comparar uma parte de cada</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Passar uma lista de somas com frações</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Confirmar a escolha porque 5 é maior</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>A justificativa mostra que ela está comparando os denominadores como números isolados.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Sua filha diz que 1/6 de uma pizza é mais que 1/3 da mesma pizza, “porque seis é maior que três”. De que tipo é esse erro e qual a próxima ajuda?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Ideia: comparar partes de dois inteiros iguais</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Leitura: ler as duas frações de novo, devagar</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Conta: treinar divisões por três e por seis</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Ela leu as frações certo e sabe que seis é maior que três. Falta ver o tamanho de cada pedaço.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Ao comparar 1/3 e 1/5 do mesmo inteiro, a criança escolhe 1/5 por causa do 5. Qual é o próximo passo?",
+          "prompt": "Sua filha diz que 1/6 de uma pizza é mais que 1/3 da mesma pizza, “porque seis é maior que três”. De que tipo é esse erro e qual a próxima ajuda?",
           "choices": [
             {
               "id": "a",
-              "label": "Desenhar dois inteiros iguais e comparar uma parte de cada"
+              "label": "Ideia: comparar partes de dois inteiros iguais"
             },
             {
               "id": "b",
-              "label": "Passar uma lista de somas com frações"
+              "label": "Leitura: ler as duas frações de novo, devagar"
             },
             {
               "id": "c",
-              "label": "Confirmar a escolha porque 5 é maior"
+              "label": "Conta: treinar divisões por três e por seis"
             }
           ],
           "correctChoiceId": "a",
-          "explanation": "O desenho torna visível que cinco partes iguais produzem partes menores que três."
+          "explanation": "Ela compara os números de baixo como se fossem quantidades. Duas pizzas iguais, divididas em três e em seis pedaços, mostram que mais pedaços deixam cada pedaço menor."
         }
       }
     },
@@ -59,26 +59,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>A criança corrigiu a resposta depois de ver duas barras iguais. Como saber o que ela entendeu?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Guardar só o acerto anterior</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Ouvir a justificativa no novo exemplo</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Mostrar novamente a barra já resolvida</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>O novo exemplo usa as mesmas unidades, mas pede comparar 1/4 e 1/6.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Seu filho resolveu certo um problema de troco, mas escreveu 53 em vez de 35 na resposta final. Qual ajuda combina com esse erro?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Explicar de novo, com calma, como se calcula o troco</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Combinar uma conferência do rascunho com a resposta</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Passar uma lista de problemas de troco parecidos</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>O caminho e as contas estavam certos no rascunho. O número mudou só na hora de passar a limpo.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "A criança corrigiu a resposta depois de ver duas barras iguais. Como saber o que ela entendeu?",
+          "prompt": "Seu filho resolveu certo um problema de troco, mas escreveu 53 em vez de 35 na resposta final. Qual ajuda combina com esse erro?",
           "choices": [
             {
               "id": "a",
-              "label": "Guardar só o acerto anterior"
+              "label": "Explicar de novo, com calma, como se calcula o troco"
             },
             {
               "id": "b",
-              "label": "Ouvir a justificativa no novo exemplo"
+              "label": "Combinar uma conferência do rascunho com a resposta"
             },
             {
               "id": "c",
-              "label": "Mostrar novamente a barra já resolvida"
+              "label": "Passar uma lista de problemas de troco parecidos"
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "A explicação num caso novo ajuda a distinguir compreensão de imitação."
+          "explanation": "O erro aconteceu na cópia, não na ideia. Uma conferência rápida entre rascunho e resposta ataca exatamente esse ponto."
         }
       }
     }
@@ -86,8 +86,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Erro como informação para o próximo ensino",
-      "objective": "Relaciona a intervenção ao erro observado e usa um item novo para conferir.",
+      "title": "Foi só falta de atenção",
+      "objective": "Antes de corrigir, pedir que seu filho conte como pensou, dizer de que tipo é o erro (leitura, ideia, conta ou caso esquecido) e escolher a ajuda que combina com esse tipo.",
       "intent": "explanation",
       "blockKeys": ["video-4-ideia"],
       "workspaceKey": null,
@@ -100,8 +100,8 @@
     },
     {
       "key": "caso",
-      "title": "Uma situação para analisar",
-      "objective": "Relaciona a intervenção ao erro observado e usa um item novo para conferir.",
+      "title": "O número que faltou",
+      "objective": "Antes de corrigir, pedir que seu filho conte como pensou, dizer de que tipo é o erro (leitura, ideia, conta ou caso esquecido) e escolher a ajuda que combina com esse tipo.",
       "intent": "explanation",
       "blockKeys": ["video-4-caso"],
       "workspaceKey": null,
@@ -114,8 +114,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Leve a ideia para sua prática",
-      "objective": "Relaciona a intervenção ao erro observado e usa um item novo para conferir.",
+      "title": "Nesta semana: pergunte antes de corrigir",
+      "objective": "Antes de corrigir, pedir que seu filho conte como pensou, dizer de que tipo é o erro (leitura, ideia, conta ou caso esquecido) e escolher a ajuda que combina com esse tipo.",
       "intent": "explanation",
       "blockKeys": ["video-4-aplicar"],
       "workspaceKey": null,

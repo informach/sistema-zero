@@ -6,15 +6,15 @@
   "blocks": [
     {
       "key": "video-1-ideia",
-      "plannedVideo": "Título: Preparar sem transformar a casa em uma prova\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Uma pilha de problemas no sábado\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md, Parte 1."
     },
     {
       "key": "video-1-caso",
-      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md, Parte 2."
+      "plannedVideo": "Título: A fila da merenda\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md, Parte 2."
     },
     {
       "key": "video-1-aplicar",
-      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md, Parte 3."
+      "plannedVideo": "Título: Nesta semana: um problema, três linhas\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md, Parte 3."
     },
     {
       "key": "faca-voce-explorar",
@@ -26,26 +26,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma criança entende a história do problema, mas demora a calcular 28 + 17. Qual apoio faz sentido agora?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Pedir que mostre como junta as dezenas e unidades</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Reler toda a história até ela responder rápido</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Mostrar a resposta para ela repetir</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Ela já disse que precisa juntar os dois grupos. O cálculo é uma etapa separada da leitura.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>O Pedro, de doze anos, acerta os problemas de porcentagem quando alguém lê em voz alta, mas erra quando lê sozinho as questões longas. O que investigar primeiro?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Se a dificuldade está na leitura do enunciado longo</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Se ele precisa rever a regra da porcentagem</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Se ele precisa treinar com mais questões de prova</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Ouvindo, ele resolve. A diferença só aparece quando o texto é longo e ele lê sozinho.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Uma criança entende a história do problema, mas demora a calcular 28 + 17. Qual apoio faz sentido agora?",
+          "prompt": "O Pedro, de doze anos, acerta os problemas de porcentagem quando alguém lê em voz alta, mas erra quando lê sozinho as questões longas. O que investigar primeiro?",
           "choices": [
             {
               "id": "a",
-              "label": "Pedir que mostre como junta as dezenas e unidades"
+              "label": "Se a dificuldade está na leitura do enunciado longo"
             },
             {
               "id": "b",
-              "label": "Reler toda a história até ela responder rápido"
+              "label": "Se ele precisa rever a regra da porcentagem"
             },
             {
               "id": "c",
-              "label": "Mostrar a resposta para ela repetir"
+              "label": "Se ele precisa treinar com mais questões de prova"
             }
           ],
           "correctChoiceId": "a",
-          "explanation": "Separar compreensão e cálculo permite apoiar a etapa em que apareceu a dificuldade."
+          "explanation": "Como ele resolve quando ouve, a porcentagem está lá. O que muda é a leitura do texto longo, e é ela que pede apoio e treino à parte."
         }
       }
     },
@@ -59,26 +59,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>A criança somou 24 e 9 quando a pergunta era quanto faltava de 9 para chegar a 24. Como começar a conversa?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Dar uma lista de contas de subtração</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Pedir que represente o que significa faltar</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Corrigir apenas o resultado final</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Compare duas ações: juntar quantidades e descobrir a distância entre elas.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Depois de um problema de troca de figurinhas, você anotou só: “Ela é fraca em matemática”. Que registro ajuda mais na próxima vez?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Ela é fraca em contas e precisa de mais exercícios</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Entendeu a troca e desenhou; errou ao somar 28 e 15</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Acertou parte do problema e precisa de mais atenção</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>No problema, ela entendeu a troca, desenhou as figurinhas e errou a soma de 28 com 15.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "A criança somou 24 e 9 quando a pergunta era quanto faltava de 9 para chegar a 24. Como começar a conversa?",
+          "prompt": "Depois de um problema de troca de figurinhas, você anotou só: “Ela é fraca em matemática”. Que registro ajuda mais na próxima vez?",
           "choices": [
             {
               "id": "a",
-              "label": "Dar uma lista de contas de subtração"
+              "label": "Ela é fraca em contas e precisa de mais exercícios"
             },
             {
               "id": "b",
-              "label": "Pedir que represente o que significa faltar"
+              "label": "Entendeu a troca e desenhou; errou ao somar 28 e 15"
             },
             {
               "id": "c",
-              "label": "Corrigir apenas o resultado final"
+              "label": "Acertou parte do problema e precisa de mais atenção"
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "Uma reta ou um desenho ajuda a relacionar a pergunta à diferença antes de calcular."
+          "explanation": "Separar entendimento e conta mostra o que ela já faz e onde está a dificuldade. Um rótulo não diz por onde começar a ajudar."
         }
       }
     }
@@ -86,8 +86,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Preparar sem transformar a casa em uma prova",
-      "objective": "Distingue apoio de leitura de ajuda sobre a solução; descreve uma ação observada, sem um rótulo geral.",
+      "title": "Uma pilha de problemas no sábado",
+      "objective": "Separar, num problema da idade do seu filho, o que é ler o enunciado, o que é entender a situação e o que é fazer a conta, e registrar o que observou em ações, sem rótulo e sem nota.",
       "intent": "explanation",
       "blockKeys": ["video-1-ideia"],
       "workspaceKey": null,
@@ -100,8 +100,8 @@
     },
     {
       "key": "caso",
-      "title": "Uma situação para analisar",
-      "objective": "Distingue apoio de leitura de ajuda sobre a solução; descreve uma ação observada, sem um rótulo geral.",
+      "title": "A fila da merenda",
+      "objective": "Separar, num problema da idade do seu filho, o que é ler o enunciado, o que é entender a situação e o que é fazer a conta, e registrar o que observou em ações, sem rótulo e sem nota.",
       "intent": "explanation",
       "blockKeys": ["video-1-caso"],
       "workspaceKey": null,
@@ -114,8 +114,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Leve a ideia para sua prática",
-      "objective": "Distingue apoio de leitura de ajuda sobre a solução; descreve uma ação observada, sem um rótulo geral.",
+      "title": "Nesta semana: um problema, três linhas",
+      "objective": "Separar, num problema da idade do seu filho, o que é ler o enunciado, o que é entender a situação e o que é fazer a conta, e registrar o que observou em ações, sem rótulo e sem nota.",
       "intent": "explanation",
       "blockKeys": ["video-1-aplicar"],
       "workspaceKey": null,

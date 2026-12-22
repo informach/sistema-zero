@@ -1,49 +1,49 @@
 # Aula 3 · Usar a tecnologia para enxergar e depois dispensar o apoio
 
-**Objetivo observável:** O novo caso mobiliza a relação matemática e não somente o mesmo gesto na interface.
+**Objetivo observável:** Usar um aplicativo ou outro recurso para seu filho prever, mudar uma coisa e explicar o que viu, e depois guardar o recurso e pedir a mesma ideia no papel, num caso novo.
 
-**Pré-requisitos e apoio:** Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada. Casos comentados, perguntas de reflexão e planos de ação.
+**Pré-requisitos e apoio:** Não é preciso saber resolver os problemas: o curso ensina a acompanhar, não a dar a resposta. Casos comentados, perguntas de reflexão e planos de ação.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](producao-flat2d/aula-03.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala, como professora e como mãe. A família é a dos cursos para pais: o Júlio, pai, atua sem fala; a Debinha (8 anos) usa a versão criança do acervo flat 2D (`art/aulas/flat-2d/`); o Dedé (12 anos), a versão Inventor. Nos clipes que o storyboard indica, a Debinha ou o Dedé dizem uma frase curta com a própria voz (o que sentem, querem ou planejam, nunca a resposta); toda criança ilustrada é um dos dois. O Zappy entra só na abertura do curso e onde o storyboard indica, com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
-**Personagens adultos:** usar André e Débora como evoluções adultas do Dedé e da Debinha, mantendo fisionomia reconhecível. No Realizador aluno, representar adultos jovens de 18 a 24 anos; nos casos de mediação, ajustar ao papel da cena. A escolha do avatar docente Helena ou Júlio permanece independente.
+**Pausas:** cada `[short pause]` depois de uma pergunta para quem assiste é a vez de pensar na própria casa. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
-## Parte 1 · Usar a tecnologia para enxergar e depois dispensar o apoio
+## Parte 1 · O aplicativo que resolve
 
 **Clipe:** `video-3-ideia`
 
-**Na tela:** No "Uma ferramenta tem valor quando torna uma relação visível e permite testar uma previsão", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na semana passada, eu encontrei o Dedé fazendo a lista da olimpíada em dez minutos.", quarto do Dedé; ele na escrivaninha, com o celular apontado para a folha; Helena na porta. No "O segredo era um aplicativo: ele fotografava o problema, e a tela mostrava a solução inteira.", na tela do celular, a foto do problema e, embaixo, linhas de solução desfocadas; o lápis do Dedé copiando. No "Então é só proibir o celular?", o Zappy pousa na beira da escrivaninha, longe do celular e da folha. No "Boa pergunta, Zappy!", Helena de frente; ao lado, duas telas desenhadas: uma com um botão “Resolver” e outra com peças que se movem. No "E atrapalha quando entrega a resposta pronta, porque pula justamente o que a olimpíada pede: pensar num problema novo.", a tela com o botão “Resolver” ganha um X discreto; a tela das peças ganha contorno. No "O recurso que seu filho usa hoje mostra a relação ou entrega a resposta?", pausa de 3 s: as duas telas paradas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma ferramenta tem valor quando torna uma relação visível e permite testar uma previsão. Em cubos, vistas diferentes ajudam a reconhecer partes escondidas; em frações, barras ajudam a manter o inteiro de referência; em contagem, uma árvore pode revelar casos esquecidos. Peça a previsão antes de acionar a ferramenta. Depois compare o resultado e pergunte o que explica a diferença. Não transforme a atividade numa sequência de cliques ditada pelo adulto. Termine com outro problema, em desenho estático ou no papel, para observar transferência. O aluno precisa aprender a estratégia, e não depender de ver a resposta surgir na tela. Apoios de toque e teclado podem continuar disponíveis conforme a necessidade.
+[upbeat, welcoming voice] Na semana passada, eu encontrei o Dedé fazendo a lista da olimpíada em dez minutos. [thoughtful] O segredo era um aplicativo: ele fotografava o problema, e a tela mostrava a solução inteira. Ele copiava. [curious] Então é só proibir o celular? [confident, clear, unhurried voice] Boa pergunta, Zappy! Proibir resolve a cópia, mas joga fora uma coisa boa. A tecnologia ajuda quando mostra uma relação que no papel é difícil de ver: mexer, girar, trocar, comparar. E atrapalha quando entrega a resposta pronta, porque pula justamente o que a olimpíada pede: pensar num problema novo. Além disso, na prova não tem aplicativo nem celular. [curious] O recurso que seu filho usa hoje mostra a relação ou entrega a resposta? [short pause] [upbeat, encouraging voice] Clique em Próxima parte.
 ```
 
-## Parte 2 · Uma situação para analisar
+## Parte 2 · A balança no tablet
 
 **Clipe:** `video-3-caso`
 
-**Na tela:** No "Depois de girar uma torre, o estudante acerta a contagem", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Com a Debinha, eu usei um aplicativo de balança, com um problema de prova para o terceiro ano.", sala; a Debinha no sofá com um tablet; Helena sentada ao lado. No "Um gato pesa o mesmo que três coelhos.", na tela do tablet, uma balança de dois pratos: um gato de um lado, três coelhos do outro, em equilíbrio; ao lado, “1 coelho = 2 ratinhos”. No "Antes de mexer, eu pedi uma aposta.", a balança parada; um cartão “Aposta: 3” aparece ao lado. No "Aí, uma mudança por vez.", cada coelho sai do prato e entram dois ratinhos; a balança fica parada no equilíbrio a cada troca; o cartão da aposta continua ao lado. No "Deixa eu trocar tudo de novo!", a Debinha fala, com o dedo sobre o tablet. No "Antes de guardar o tablet, o que você pediria para ela explicar?", pausa de 3 s: o tablet com a balança equilibrada, parado. No "Eu pedi: por que a balança não mexeu quando você trocou?", o tablet entra na gaveta; na mesa, uma folha em branco e um lápis. No "No papel, um caso novo: um cachorro pesa o mesmo que dois gatos.", na folha, o desenho da Debinha: um cachorro, dois gatos, e cada gato vira um grupo de ratinhos desenhados à mão. No "Na sua casa, qual recurso dá para usar assim: prever, mexer uma coisa, explicar e depois guardar?", pausa de 3 s: a folha com o desenho e, ao lado, a gaveta entreaberta com o tablet.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Depois de girar uma torre, o estudante acerta a contagem. Mostre outra torre estática e peça que indique como organizaria a contagem sem girá-la.
+[upbeat, welcoming voice] Com a Debinha, eu usei um aplicativo de balança, com um problema de prova para o terceiro ano. [engaging, energetic, conversational voice] Um gato pesa o mesmo que três coelhos. Um coelho pesa o mesmo que dois ratinhos. Quantos ratinhos pesam o mesmo que um gato? [confident, clear, unhurried voice] Antes de mexer, eu pedi uma aposta. Ela apostou três ratinhos. [engaging, energetic, conversational voice] Aí, uma mudança por vez. Ela trocou um coelho por dois ratinhos, e a balança continuou equilibrada. Trocou o segundo, depois o terceiro: seis ratinhos. [interested, animated voice] Deixa eu trocar tudo de novo! [curious] Antes de guardar o tablet, o que você pediria para ela explicar? [short pause] [confident, clear, unhurried voice] Eu pedi: por que a balança não mexeu quando você trocou? Ela explicou que dois ratinhos pesam o mesmo que um coelho. Aí, sim, o tablet foi para a gaveta. [pleased, lively voice] No papel, um caso novo: um cachorro pesa o mesmo que dois gatos. Quantos ratinhos? Ela desenhou os gatos, trocou cada um pelo que tinha descoberto e contou. [curious] Na sua casa, qual recurso dá para usar assim: prever, mexer uma coisa, explicar e depois guardar? [short pause] [upbeat, encouraging voice] Clique em Próxima parte.
 ```
 
-## Parte 3 · Leve a ideia para sua prática
+## Parte 3 · Nesta semana: prever, mexer, explicar, guardar
 
 **Clipe:** `video-3-aplicar`
 
-**Na tela:** No "Faça previsão, exploração, explicação e novo caso, registrando onde houve ajuda", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Nesta semana, escolha um recurso que seu filho já usa: um aplicativo, a calculadora, um vídeo, ou objetos de casa, como tampinhas.", Helena de frente; ao lado, quatro ícones aparecem quando nomeados: tablet, calculadora, vídeo e tampinhas. No "Combine a ordem antes de começar: prever, mudar uma coisa só, explicar o que mudou.", quatro etiquetas em fila, acesas uma de cada vez: “Prever”, “Mudar uma coisa”, “Explicar”, “Guardar e refazer”. No "A calculadora segue a mesma regra.", a calculadora ao lado das etiquetas, primeiro acesa, depois guardada. No "Qual recurso você vai usar, e com que caso novo vai fechar no papel?", pausa de 3 s: as quatro etiquetas paradas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Faça previsão, exploração, explicação e novo caso, registrando onde houve ajuda. Confira sua proposta por este critério: O novo caso mobiliza a relação matemática e não somente o mesmo gesto na interface. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Nesta semana, escolha um recurso que seu filho já usa: um aplicativo, a calculadora, um vídeo, ou objetos de casa, como tampinhas. [confident, clear, unhurried voice] Combine a ordem antes de começar: prever, mudar uma coisa só, explicar o que mudou. E, no fim, guardar o recurso e pedir a mesma ideia no papel, com números novos. [thoughtful] A calculadora segue a mesma regra. Quando a conta não é o que está sendo treinado, ela libera a cabeça para o raciocínio. Quando é, fica guardada. [curious] Qual recurso você vai usar, e com que caso novo vai fechar no papel? [short pause] [upbeat, encouraging voice] No Faça você, dois casos com tecnologia. Clique em Próxima parte.
 ```
 
 ## Faça você na aula
@@ -54,16 +54,16 @@ Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a le
 
 ### Explore o caso
 
-Num aplicativo de retângulos, a criança arrasta os lados sem observar o que acontece. O que propor?
+Num aplicativo de retângulos, sua filha arrasta os lados sem parar e não comenta o que acontece. O que propor?
 
-**Apoio.** O aplicativo mostra área e perímetro a cada mudança de um lado.
+**Apoio.** O aplicativo mostra a área e o perímetro a cada mudança de um lado.
 
-**Resposta e devolutiva.** Prever o que muda e comparar com uma única alteração. Mudar uma variável depois de prever favorece a comparação entre explicação e evidência.
+**Resposta e devolutiva.** Apostar o que vai mudar e mexer só um lado. Prever e mudar uma coisa por vez transforma o arrasto numa comparação entre a aposta e o que a tela mostra.
 
 ### Aplique em outro caso
 
-Depois do aplicativo, a criança explica a área contando quadradinhos. Como verificar se consegue usar a ideia sem a ferramenta?
+Seu filho usou um aplicativo que gira construções de cubinhos e agora conta os cubos de cada uma com segurança. Como saber se a ideia ficou com ele?
 
-**Apoio.** Ela viu retângulos na tela. Agora há papel quadriculado e um retângulo com outras medidas.
+**Apoio.** Na mesa há papel quadriculado e lápis. O aplicativo já foi fechado.
 
-**Resposta e devolutiva.** Pedir que use o papel e explique o que conservou da estratégia. A nova situação preserva a ideia e exige que a criança reconstrua a estratégia.
+**Resposta e devolutiva.** Contar uma construção nova, desenhada no papel. Um caso novo, sem o aplicativo, mostra se ele reconstrói a ideia. Repetir o mesmo caso na tela mostra só que ele lembra o que viu.

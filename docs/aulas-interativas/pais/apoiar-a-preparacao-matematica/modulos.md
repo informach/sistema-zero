@@ -10,7 +10,7 @@
 
 ## Módulo 1 · Preparar sem transformar a casa em uma prova
 
-**Resumo:** Distingue apoio de leitura de ajuda sobre a solução; descreve uma ação observada, sem um rótulo geral. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.
+**Resumo:** Separar, num problema da idade do seu filho, o que é ler o enunciado, o que é entender a situação e o que é fazer a conta, e registrar o que observou em ações, sem rótulo e sem nota. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.
 
 - [Preparar sem transformar a casa em uma prova](apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md)
 - [Perguntas que ajudam sem entregar a resposta](apoiar-a-preparacao-matematica-02-perguntas-que-ajudam-sem-entregar-a-resposta.roteiro.md)
@@ -19,7 +19,7 @@
 
 ## Módulo 2 · Organizar uma rotina que pode ser retomada
 
-**Resumo:** O plano é viável e identifica pelo menos uma retomada posterior com caso novo. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.
+**Resumo:** Montar com seu filho dois encontros curtos por semana, com um caderno que registra onde parou e a próxima tentativa, e trazer de volta, dias depois, uma ideia antiga com números novos. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.
 
 - [Organizar uma rotina que pode ser retomada](apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.roteiro.md)
 - [Acompanhar frustração, comparação e pedido de ajuda](apoiar-a-preparacao-matematica-06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda.roteiro.md)

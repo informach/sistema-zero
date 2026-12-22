@@ -17,41 +17,144 @@
       "numero": 1,
       "titulo": "Preparar sem transformar a casa em uma prova",
       "assunto": "pais",
-      "teoria": "A meta é ampliar repertório, autonomia e capacidade de lidar com problemas novos. Medalhas dependem também da prova e do contexto. Comece pelo que a pessoa já consegue mostrar, e ensine os pré-requisitos que faltam. Ano escolar define o nível da competição; a faixa do Sistema Zero orienta linguagem e apoios. Separe esses dois mapas. Um diagnóstico serve para escolher o ponto de entrada, não para rotular a capacidade. Convide seu filho a explicar por desenho, objetos ou fala antes de concluir que não sabe matemática. Combine um objetivo concreto, como organizar os casos de um problema, e observe a estratégia, não só a quantidade de acertos.",
+      "teoria": "Preparar para uma olimpíada não é aplicar provas em casa. O objetivo é ver como a criança pensa diante de um problema novo e escolher por onde começar. Antes de concluir que ela não sabe, separe três coisas: ler o enunciado, entender a situação e fazer a conta. Ler junto, sem dar ênfase às pistas, é um apoio de leitura, não uma ajuda na matemática; a leitura se treina à parte, com textos que ela já resolveu. Registre o que ela fez (desenhou, contou, parou numa palavra), não um rótulo. Um problema por vez, sem nota e sem cronômetro.",
       "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Preparar sem transformar a casa em uma prova",
-          "fala": "A meta é ampliar repertório, autonomia e capacidade de lidar com problemas novos. Medalhas dependem também da prova e do contexto. Comece pelo que a pessoa já consegue mostrar, e ensine os pré-requisitos que faltam. Ano escolar define o nível da competição; a faixa do Sistema Zero orienta linguagem e apoios. Separe esses dois mapas. Um diagnóstico serve para escolher o ponto de entrada, não para rotular a capacidade. Convide seu filho a explicar por desenho, objetos ou fala antes de concluir que não sabe matemática. Combine um objetivo concreto, como organizar os casos de um problema, e observe a estratégia, não só a quantidade de acertos.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Uma pilha de problemas no sábado",
+          "fala": "[upbeat, welcoming voice] Oi, eu sou a Helena. Sou professora de matemática e mãe da Debinha, de oito anos, e do Dedé, de doze. [engaging, energetic, conversational voice] Este curso é para quando a escola avisa que vai ter olimpíada de matemática, e você quer ajudar em casa. [curious] E se eu não souber resolver os problemas deles? [pleased, lively voice] Boa pergunta, Zappy! Não precisa. Você vai aprender a perguntar sem dar a resposta, a ler o que um erro conta e a montar uma rotina curta. [engaging, energetic, conversational voice] Em cada aula, primeiro você assiste a uma cena aqui de casa, e depois decide o que faria em dois casos. [curious] Vamos começar? [upbeat, welcoming voice] Sábado de manhã, o Júlio imprimiu cinquenta problemas de provas antigas, pôs tudo na mesa e marcou uma hora no relógio. [thoughtful] No terceiro problema, a Debinha começou a chorar. O Dedé fez dez, conferiu o gabarito, viu seis erros e foi para o quarto. [curious] Se você estivesse ali, o que faria com aquela pilha de problemas? [short pause] [confident, clear, unhurried voice] Eu guardei quarenta e nove. Preparar para uma olimpíada não é fazer prova em casa: é ver como o seu filho pensa diante de um problema novo, para escolher por onde começar. E, antes de concluir que ele não sabe, separe três coisas: ler o enunciado, entender a situação e fazer a conta. [curious] Na sua casa, qual dessas três costuma travar primeiro? [short pause] [upbeat, encouraging voice] Guarde a sua resposta e clique em Próxima parte.",
+          "naTela": [
+            [
+              "Oi, eu sou a Helena.",
+              "fundo claro do curso; Helena de frente. A Debinha e o Dedé entram ao lado dela quando nomeados, cada um com um cartão discreto de nome e idade"
+            ],
+            [
+              "Este curso é para quando a escola avisa que vai ter olimpíada de matemática, e você quer ajudar em casa.",
+              "um bilhete da escola aparece ao lado da Helena, com o título “Olimpíada de matemática” e uma data"
+            ],
+            [
+              "E se eu não souber resolver os problemas deles?",
+              "o Zappy entra voando, aceso, e pousa ao lado do bilhete, longe das crianças"
+            ],
+            [
+              "Boa pergunta, Zappy!",
+              "três desenhos aparecem um de cada vez, quando nomeados: um balão de pergunta; uma folha com um erro circulado e uma lupa; um calendário com dois dias marcados"
+            ],
+            [
+              "Em cada aula, primeiro você assiste a uma cena aqui de casa, e depois decide o que faria em dois casos.",
+              "os três desenhos ficam pequenos, em fila; ao lado, um vídeo e, depois dele, a tela do Faça você com dois cartões"
+            ],
+            ["Vamos começar?", "a abertura sai da tela; entra a sala de casa num sábado de manhã"],
+            [
+              "Sábado de manhã, o Júlio imprimiu cinquenta problemas de provas antigas, pôs tudo na mesa e marcou uma hora no relógio.",
+              "sala; o Júlio põe uma pilha alta de folhas na mesa de jantar e um relógio de cozinha ao lado; a Debinha e o Dedé chegam de pijama"
+            ],
+            [
+              "No terceiro problema, a Debinha começou a chorar.",
+              "a Debinha com a mão no rosto diante da folha; o Dedé larga o lápis e sai pela porta; o relógio continua correndo"
+            ],
+            [
+              "Se você estivesse ali, o que faria com aquela pilha de problemas?",
+              "pausa de 3 s: a pilha de folhas parada no meio da mesa"
+            ],
+            ["Eu guardei quarenta e nove.", "a pilha some; fica uma folha só no centro da mesa"],
+            [
+              "E, antes de concluir que ele não sabe, separe três coisas: ler o enunciado, entender a situação e fazer a conta.",
+              "ao lado da folha, três etiquetas acendem quando nomeadas: “Ler”, “Entender”, “Calcular”"
+            ],
+            [
+              "Na sua casa, qual dessas três costuma travar primeiro?",
+              "pausa de 3 s: as três etiquetas paradas, nenhuma marcada"
+            ]
+          ]
         },
         {
           "key": "caso",
-          "titulo": "Uma situação para analisar",
-          "fala": "Seu filho resolve um problema quando você lê, mas erra quando precisa ler sozinho. Isso sugere investigar o acesso ao enunciado antes de reduzir o desafio matemático.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "A fila da merenda",
+          "fala": "[upbeat, welcoming voice] No domingo, eu sentei com a Debinha e um problema só, de uma prova antiga para o terceiro ano. [engaging, energetic, conversational voice] Na fila da merenda, a Ana ocupa a quarta posição contando da frente, e a sexta posição contando de trás. Quantas crianças estão na fila? [thoughtful] Ela leu sozinha, parou na palavra posição e empurrou a folha. Esse eu não sei fazer, mãe. [curious] O que você faria agora: explicaria a conta, trocaria por um problema mais fácil, ou leria junto com ela? [short pause] [confident, clear, unhurried voice] Eu li junto, devagar, sem apertar a voz em nenhum número. Ler em voz alta é um apoio de leitura: não mexe na matemática. [engaging, energetic, conversational voice] Ela pegou o lápis e desenhou a fila: três bonequinhos na frente, a Ana, e cinco atrás. Contou um por um: nove crianças. [confident, clear, unhurried voice] No caderno, eu anotei três linhas. Leitura: parou em posição. Entendimento: desenhou a fila sozinha. Conta: contou um por um, sem erro. [pleased, lively voice] O problema não era de matemática, era uma palavra. Sem esse registro, eu teria trocado por um problema mais fácil, e ela perderia justamente o que sabe fazer. [curious] E na sua casa: quando a lição trava, você já sabe se foi a leitura, o entendimento ou a conta? [short pause] [upbeat, encouraging voice] Agora clique em Próxima parte.",
+          "naTela": [
+            [
+              "No domingo, eu sentei com a Debinha e um problema só, de uma prova antiga para o terceiro ano.",
+              "mesa da cozinha; Helena e Debinha sentadas lado a lado; uma folha com um problema e um lápis"
+            ],
+            [
+              "Na fila da merenda, a Ana ocupa a quarta posição contando da frente, e a sexta posição contando de trás.",
+              "o enunciado escrito na folha, em letra grande, com uma fila de bonequinhos só de contorno ao lado, sem números"
+            ],
+            [
+              "Ela leu sozinha, parou na palavra posição e empurrou a folha.",
+              "a Debinha afasta a folha com as duas mãos; a palavra “posição” fica sublinhada a lápis"
+            ],
+            [
+              "Esse eu não sei fazer, mãe.",
+              "a Debinha fala, de braços cruzados; a folha fica parada"
+            ],
+            [
+              "O que você faria agora: explicaria a conta, trocaria por um problema mais fácil, ou leria junto com ela?",
+              "pausa de 3 s: três cartões aparecem ao lado da mesa: “Explicar a conta”, “Problema mais fácil”, “Ler junto”"
+            ],
+            [
+              "Eu li junto, devagar, sem apertar a voz em nenhum número.",
+              "o cartão “Ler junto” ganha contorno; o dedo da Helena acompanha a linha, no mesmo ritmo"
+            ],
+            [
+              "Ela pegou o lápis e desenhou a fila: três bonequinhos na frente, a Ana, e cinco atrás.",
+              "o desenho da Debinha aparece traço a traço: três bonequinhos, a Ana de laço, cinco bonequinhos; cada um acende quando é contado, até o 9"
+            ],
+            [
+              "No caderno, eu anotei três linhas.",
+              "um caderninho com três linhas, escritas uma de cada vez: “Ler: parou em posição”, “Entender: desenhou a fila”, “Conta: um por um”"
+            ],
+            [
+              "O problema não era de matemática, era uma palavra.",
+              "o cartão “Problema mais fácil” ganha um X discreto, sem sumir; o desenho da fila fica ao lado"
+            ],
+            [
+              "E na sua casa: quando a lição trava, você já sabe se foi a leitura, o entendimento ou a conta?",
+              "pausa de 3 s: volta às três etiquetas “Ler”, “Entender”, “Calcular”, paradas"
+            ]
+          ]
         },
         {
           "key": "aplicar",
-          "titulo": "Leve a ideia para sua prática",
-          "fala": "Escolha um problema, leia sem enfatizar pistas e registre separadamente compreensão, leitura e cálculo. Confira sua proposta por este critério: Distingue apoio de leitura de ajuda sobre a solução; descreve uma ação observada, sem um rótulo geral. Quando terminar, clique em Concluir aula.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Nesta semana: um problema, três linhas",
+          "fala": "[upbeat, welcoming voice] Nesta semana, faça como eu fiz no domingo, com uma diferença: quem escolhe o problema é você, e ele precisa ser da idade do seu filho. [engaging, energetic, conversational voice] Pode ser um problema da lição de casa, ou das provas antigas da OBMEP, que ficam no site oficial junto com as soluções. [confident, clear, unhurried voice] Leia junto, sem apertar a voz nas pistas, e anote três linhas separadas: o que aconteceu na leitura, no entendimento e na conta. Uma frase em cada, sem nota e sem relógio. [thoughtful] Se faltar tempo, um problema só já basta. O que vale é a frase de cada linha, não a quantidade de acertos. [curious] Pense agora: em que dia desta semana cabe esse problema? [short pause] [upbeat, encouraging voice] Agora, no Faça você, dois casos de outras famílias esperam a sua decisão. Clique em Próxima parte.",
+          "naTela": [
+            [
+              "Nesta semana, faça como eu fiz no domingo, com uma diferença: quem escolhe o problema é você, e ele precisa ser da idade do seu filho.",
+              "Helena de frente; a folha do problema e o caderninho de três linhas, pequenos, no canto"
+            ],
+            [
+              "Pode ser um problema da lição de casa, ou das provas antigas da OBMEP, que ficam no site oficial junto com as soluções.",
+              "uma folha de prova antiga e uma folha de soluções, lado a lado, sem texto legível"
+            ],
+            [
+              "Leia junto, sem apertar a voz nas pistas, e anote três linhas separadas: o que aconteceu na leitura, no entendimento e na conta.",
+              "o caderninho com as três linhas vazias: “Ler”, “Entender”, “Conta”"
+            ],
+            ["Se faltar tempo, um problema só já basta.", "o caderninho fica sozinho no centro"],
+            [
+              "Pense agora: em que dia desta semana cabe esse problema?",
+              "pausa de 3 s: um calendário da semana aparece ao lado do caderninho, com os dias sem marca"
+            ]
+          ]
         }
       ],
       "unidades": [],
-      "experiencia": "Escolha um problema, leia sem enfatizar pistas e registre separadamente compreensão, leitura e cálculo.",
+      "experiencia": "Escolha um problema da idade do seu filho, leia junto sem dar ênfase às pistas e anote, em três linhas separadas, o que observou na leitura, no entendimento e na conta.",
       "verificacao": {
         "kind": "justification",
-        "prompt": "Escolha um problema, leia sem enfatizar pistas e registre separadamente compreensão, leitura e cálculo.",
-        "answer": "Distingue apoio de leitura de ajuda sobre a solução; descreve uma ação observada, sem um rótulo geral.",
-        "solution": "Distingue apoio de leitura de ajuda sobre a solução; descreve uma ação observada, sem um rótulo geral.",
+        "prompt": "Escolha um problema da idade do seu filho, leia junto sem dar ênfase às pistas e anote, em três linhas separadas, o que observou na leitura, no entendimento e na conta.",
+        "answer": "Separa leitura, entendimento e conta; descreve ações observadas, sem rótulo e sem nota.",
+        "solution": "Separa leitura, entendimento e conta; descreve ações observadas, sem rótulo e sem nota.",
         "rubric": [
-          "Distingue apoio de leitura de ajuda sobre a solução; descreve uma ação observada, sem um rótulo geral."
+          "Separa leitura, entendimento e conta; descreve ações observadas, sem rótulo e sem nota."
         ]
       },
-      "objetivo": "Distingue apoio de leitura de ajuda sobre a solução; descreve uma ação observada, sem um rótulo geral.",
-      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "objetivo": "Separar, num problema da idade do seu filho, o que é ler o enunciado, o que é entender a situação e o que é fazer a conta, e registrar o que observou em ações, sem rótulo e sem nota.",
+      "prerequisitos": "Não é preciso saber resolver os problemas: o curso ensina a acompanhar, não a dar a resposta.",
+      "falaDoVideo": true,
       "ilustracao": "materiais/ilustracoes/01-preparar-sem-transformar-a-casa-em-uma-prova.png",
       "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
     },
@@ -60,39 +163,137 @@
       "numero": 2,
       "titulo": "Perguntas que ajudam sem entregar a resposta",
       "assunto": "pais",
-      "teoria": "Uma boa intervenção devolve uma decisão ao estudante. Pergunte o que a questão pede, quais dados importam, se ele pode desenhar ou qual caso menor consegue testar. Dê tempo para pensar; preencher cada silêncio com uma pista retira a tentativa. Ofereça uma ajuda de cada vez, começando por acesso, depois representação e só então uma relação matemática. Quando precisar demonstrar, resolva outro exemplo e devolva um caso novo. Evite perguntar de um jeito que já sinaliza a alternativa certa. Também não use sempre pense melhor: diga o que pode ser conferido. A ajuda foi útil se, depois dela, a pessoa consegue tomar uma decisão e reaplicar a ideia.",
+      "teoria": "Uma ajuda boa devolve a decisão para quem está resolvendo. Quando o adulto diz a conta, a criança acerta aquele problema e trava de novo no próximo. Use uma escada: primeiro perguntas sobre o que o problema pede; depois sobre como representar (desenhar, testar um caso menor, conferir um valor); só no fim uma pista sobre a relação, de preferência com outro exemplo. Entre um degrau e outro, silêncio: pensar leva tempo. Evite perguntas que já apontam o caminho, como \"não é para dividir?\".",
       "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Perguntas que ajudam sem entregar a resposta",
-          "fala": "Uma boa intervenção devolve uma decisão ao estudante. Pergunte o que a questão pede, quais dados importam, se ele pode desenhar ou qual caso menor consegue testar. Dê tempo para pensar; preencher cada silêncio com uma pista retira a tentativa. Ofereça uma ajuda de cada vez, começando por acesso, depois representação e só então uma relação matemática. Quando precisar demonstrar, resolva outro exemplo e devolva um caso novo. Evite perguntar de um jeito que já sinaliza a alternativa certa. Também não use sempre pense melhor: diga o que pode ser conferido. A ajuda foi útil se, depois dela, a pessoa consegue tomar uma decisão e reaplicar a ideia.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Pai, fala logo a conta",
+          "fala": "[upbeat, welcoming voice] Terça à noite, o Dedé estava com um problema da lista da olimpíada, e o Júlio sentou para ajudar. [thoughtful] Pai, fala logo a conta, que eu tenho jogo às oito. [engaging, energetic, conversational voice] O Júlio leu o problema, mostrou qual era a conta, e o Dedé copiou e acertou. [thoughtful] No problema seguinte, que era parecido, ele parou de novo, no mesmo lugar. [curious] Por que a ajuda do Júlio não serviu para o problema seguinte? [short pause] [confident, clear, unhurried voice] Porque quem decidiu o caminho foi o Júlio. A ajuda que funciona devolve a decisão para quem está resolvendo. Pense numa escada de três degraus. Primeiro, perguntas sobre o que o problema pede. Depois, sobre como desenhar ou testar um caso menor. Só no fim, uma pista sobre a relação, de preferência com outro exemplo. [thoughtful] E, entre um degrau e outro, silêncio. Pensar leva tempo, e cada silêncio preenchido com uma pista tira uma tentativa. [curious] Em qual degrau costuma começar a ajuda na sua casa? [short pause] [upbeat, encouraging voice] Clique em Próxima parte.",
+          "naTela": [
+            [
+              "Terça à noite, o Dedé estava com um problema da lista da olimpíada, e o Júlio sentou para ajudar.",
+              "mesa da cozinha à noite; o Dedé com o caderno aberto e o Júlio puxando uma cadeira; Helena à esquerda"
+            ],
+            [
+              "Pai, fala logo a conta, que eu tenho jogo às oito.",
+              "o Dedé fala, empurrando o caderno para o Júlio; nada mais se mexe"
+            ],
+            [
+              "O Júlio leu o problema, mostrou qual era a conta, e o Dedé copiou e acertou.",
+              "o Júlio escreve no caderno do Dedé; o Dedé copia; um visto aparece no problema"
+            ],
+            [
+              "No problema seguinte, que era parecido, ele parou de novo, no mesmo lugar.",
+              "a página seguinte do caderno; o Dedé parado com o lápis no ar"
+            ],
+            [
+              "Por que a ajuda do Júlio não serviu para o problema seguinte?",
+              "pausa de 3 s: o caderno parado entre os dois"
+            ],
+            [
+              "Porque quem decidiu o caminho foi o Júlio.",
+              "Helena de frente; ao lado, um balão de pergunta passa de uma mão adulta para a mão do Dedé"
+            ],
+            [
+              "Pense numa escada de três degraus.",
+              "uma escada de três degraus é desenhada, um degrau por vez, com os rótulos “O que pede?”, “Como desenhar?”, “Uma pista”"
+            ],
+            [
+              "E, entre um degrau e outro, silêncio.",
+              "a escada parada; uma ampulheta pequena ao lado do primeiro degrau"
+            ],
+            [
+              "Em qual degrau costuma começar a ajuda na sua casa?",
+              "pausa de 3 s: a escada parada, nenhum degrau marcado"
+            ]
+          ]
         },
         {
           "key": "caso",
-          "titulo": "Uma situação para analisar",
-          "fala": "Ao confundir área e perímetro, em vez de dizer multiplica, pergunte se a pergunta quer a borda ou a superfície e mostre as duas no desenho.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "O caderno e a caneta",
+          "fala": "[upbeat, welcoming voice] Na quinta, o Dedé travou neste aqui, de uma prova para o sétimo ano. [engaging, energetic, conversational voice] Um caderno e uma caneta custam, juntos, catorze reais. O caderno custa oito reais a mais que a caneta. Quanto custa a caneta? [thoughtful] Ele escreveu seis, porque catorze menos oito dá seis. Eu não falei que estava errado. [curious] Qual pergunta você faria agora, sem dizer a conta? [short pause] [confident, clear, unhurried voice] Eu subi um degrau por vez. Primeiro: se a caneta custar seis, quanto custa o caderno? Ele somou: catorze. E os dois juntos? Vinte. [engaging, energetic, conversational voice] Ele mesmo viu que não batia com os catorze. Aí veio o segundo degrau: como você desenharia o preço dos dois? [pleased, lively voice] Ele desenhou duas barras: a da caneta, e a do caderno, do mesmo tamanho e mais um pedaço de oito. Tirou o pedaço dos catorze, sobraram seis para duas barras iguais: a caneta custa três. [confident, clear, unhurried voice] Ele chegou lá sem eu dizer a conta. E a pergunta que eu vou repetir na próxima é a que funcionou: como você desenharia? [curious] Se ele tivesse ficado em silêncio depois da primeira pergunta, quanto tempo você esperaria? [short pause] [upbeat, encouraging voice] Clique em Próxima parte.",
+          "naTela": [
+            [
+              "Na quinta, o Dedé travou neste aqui, de uma prova para o sétimo ano.",
+              "mesa da cozinha; Helena sentada ao lado do Dedé; a folha do problema no meio"
+            ],
+            [
+              "Um caderno e uma caneta custam, juntos, catorze reais.",
+              "o enunciado na folha, com um caderno e uma caneta desenhados e as etiquetas “R$ 14 juntos” e “caderno: R$ 8 a mais”"
+            ],
+            [
+              "Ele escreveu seis, porque catorze menos oito dá seis.",
+              "no rascunho do Dedé: “14 − 8 = 6”; nada é riscado"
+            ],
+            [
+              "Qual pergunta você faria agora, sem dizer a conta?",
+              "pausa de 3 s: o rascunho parado"
+            ],
+            [
+              "Eu subi um degrau por vez.",
+              "Helena aponta a folha; o Dedé escreve “caneta 6”, “caderno 14”, “juntos 20”, uma coisa de cada vez"
+            ],
+            [
+              "Ele mesmo viu que não batia com os catorze.",
+              "o “juntos 20” ganha um contorno; o Dedé franze a testa"
+            ],
+            [
+              "Ele desenhou duas barras: a da caneta, e a do caderno, do mesmo tamanho e mais um pedaço de oito.",
+              "o desenho do Dedé, traço a traço: duas barras iguais, uma com um pedaço a mais marcado “8”; o pedaço sai; o 6 restante se divide em duas partes de 3"
+            ],
+            [
+              "Ele chegou lá sem eu dizer a conta.",
+              "as barras ficam paradas; ao lado, o balão “Como você desenharia?”"
+            ],
+            [
+              "Se ele tivesse ficado em silêncio depois da primeira pergunta, quanto tempo você esperaria?",
+              "pausa de 3 s: as barras paradas"
+            ]
+          ]
         },
         {
           "key": "aplicar",
-          "titulo": "Leve a ideia para sua prática",
-          "fala": "Escreva três perguntas: uma sobre a tarefa, uma sobre representação e uma sobre conferência. Confira sua proposta por este critério: As perguntas preservam a escolha do método e não contêm o cálculo final. Quando terminar, clique em Concluir aula.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Nesta semana: três perguntas no papel",
+          "fala": "[upbeat, welcoming voice] Nesta semana, antes de sentar para ajudar, escreva três perguntas num papel. [confident, clear, unhurried voice] Uma sobre o que o problema pede: o que a pergunta quer saber? Uma sobre como representar: como você desenharia? E uma sobre como conferir: como você sabe que deu certo? [thoughtful] E combine com você mesmo: depois de cada pergunta, contar até dez em silêncio antes de falar de novo. Evite as perguntas que já apontam o caminho, como: não é para dividir? Elas parecem pergunta, mas são a resposta. [curious] Qual das três vai ser a mais difícil de fazer sem completar com a resposta? [short pause] [upbeat, encouraging voice] No Faça você, dois casos para escolher a pergunta. Clique em Próxima parte.",
+          "naTela": [
+            [
+              "Nesta semana, antes de sentar para ajudar, escreva três perguntas num papel.",
+              "Helena de frente; um bloquinho de papel ao lado"
+            ],
+            [
+              "Uma sobre o que o problema pede: o que a pergunta quer saber?",
+              "no bloquinho, as três perguntas aparecem uma de cada vez: “O que a pergunta quer saber?”, “Como você desenharia?”, “Como você confere?”"
+            ],
+            [
+              "E combine com você mesmo: depois de cada pergunta, contar até dez em silêncio antes de falar de novo.",
+              "os dedos de uma mão adulta batem devagar na mesa, sem números escritos"
+            ],
+            [
+              "Evite as perguntas que já apontam o caminho, como: não é para dividir?",
+              "um balão “Não é para dividir?” aparece e ganha um X discreto, sem sumir"
+            ],
+            [
+              "Qual das três vai ser a mais difícil de fazer sem completar com a resposta?",
+              "pausa de 3 s: o bloquinho com as três perguntas parado"
+            ]
+          ]
         }
       ],
       "unidades": [],
-      "experiencia": "Escreva três perguntas: uma sobre a tarefa, uma sobre representação e uma sobre conferência.",
+      "experiencia": "Antes da próxima lição, escreva três perguntas: uma sobre o que o problema pede, uma sobre como desenhar ou testar um caso menor e uma sobre como conferir.",
       "verificacao": {
         "kind": "justification",
-        "prompt": "Escreva três perguntas: uma sobre a tarefa, uma sobre representação e uma sobre conferência.",
-        "answer": "As perguntas preservam a escolha do método e não contêm o cálculo final.",
-        "solution": "As perguntas preservam a escolha do método e não contêm o cálculo final.",
-        "rubric": ["As perguntas preservam a escolha do método e não contêm o cálculo final."]
+        "prompt": "Antes da próxima lição, escreva três perguntas: uma sobre o que o problema pede, uma sobre como desenhar ou testar um caso menor e uma sobre como conferir.",
+        "answer": "As perguntas seguem a escada, devolvem a decisão e não contêm a conta nem a resposta.",
+        "solution": "As perguntas seguem a escada, devolvem a decisão e não contêm a conta nem a resposta.",
+        "rubric": [
+          "As perguntas seguem a escada, devolvem a decisão e não contêm a conta nem a resposta."
+        ]
       },
-      "objetivo": "As perguntas preservam a escolha do método e não contêm o cálculo final.",
-      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "objetivo": "Ajudar seu filho com perguntas em escada (o que o problema pede, como desenhar ou testar um caso menor, como conferir), esperando o silêncio entre uma e outra e sem dizer a conta.",
+      "prerequisitos": "Não é preciso saber resolver os problemas: o curso ensina a acompanhar, não a dar a resposta.",
+      "falaDoVideo": true,
       "ilustracao": "materiais/ilustracoes/02-perguntas-que-ajudam-sem-entregar-a-resposta.png",
       "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
     },
@@ -101,41 +302,118 @@
       "numero": 3,
       "titulo": "Usar a tecnologia para enxergar e depois dispensar o apoio",
       "assunto": "pais",
-      "teoria": "Uma ferramenta tem valor quando torna uma relação visível e permite testar uma previsão. Em cubos, vistas diferentes ajudam a reconhecer partes escondidas; em frações, barras ajudam a manter o inteiro de referência; em contagem, uma árvore pode revelar casos esquecidos. Peça a previsão antes de acionar a ferramenta. Depois compare o resultado e pergunte o que explica a diferença. Não transforme a atividade numa sequência de cliques ditada pelo adulto. Termine com outro problema, em desenho estático ou no papel, para observar transferência. O aluno precisa aprender a estratégia, e não depender de ver a resposta surgir na tela. Apoios de toque e teclado podem continuar disponíveis conforme a necessidade.",
+      "teoria": "A tecnologia ajuda quando mostra uma relação que no papel é difícil de ver: mexer, girar, trocar, comparar. Ela atrapalha quando entrega a resposta pronta, como o aplicativo que fotografa o problema e mostra a solução, porque pula justamente o que a olimpíada pede: pensar num problema novo. Combine a ordem: prever antes de mexer, mudar uma coisa por vez, explicar o que mudou. Depois, guarde o recurso e peça a mesma ideia no papel, com números novos. A calculadora entra quando a conta não é o que está sendo treinado. Na prova, não há aplicativo nem celular.",
       "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Usar a tecnologia para enxergar e depois dispensar o apoio",
-          "fala": "Uma ferramenta tem valor quando torna uma relação visível e permite testar uma previsão. Em cubos, vistas diferentes ajudam a reconhecer partes escondidas; em frações, barras ajudam a manter o inteiro de referência; em contagem, uma árvore pode revelar casos esquecidos. Peça a previsão antes de acionar a ferramenta. Depois compare o resultado e pergunte o que explica a diferença. Não transforme a atividade numa sequência de cliques ditada pelo adulto. Termine com outro problema, em desenho estático ou no papel, para observar transferência. O aluno precisa aprender a estratégia, e não depender de ver a resposta surgir na tela. Apoios de toque e teclado podem continuar disponíveis conforme a necessidade.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "O aplicativo que resolve",
+          "fala": "[upbeat, welcoming voice] Na semana passada, eu encontrei o Dedé fazendo a lista da olimpíada em dez minutos. [thoughtful] O segredo era um aplicativo: ele fotografava o problema, e a tela mostrava a solução inteira. Ele copiava. [curious] Então é só proibir o celular? [confident, clear, unhurried voice] Boa pergunta, Zappy! Proibir resolve a cópia, mas joga fora uma coisa boa. A tecnologia ajuda quando mostra uma relação que no papel é difícil de ver: mexer, girar, trocar, comparar. E atrapalha quando entrega a resposta pronta, porque pula justamente o que a olimpíada pede: pensar num problema novo. Além disso, na prova não tem aplicativo nem celular. [curious] O recurso que seu filho usa hoje mostra a relação ou entrega a resposta? [short pause] [upbeat, encouraging voice] Clique em Próxima parte.",
+          "naTela": [
+            [
+              "Na semana passada, eu encontrei o Dedé fazendo a lista da olimpíada em dez minutos.",
+              "quarto do Dedé; ele na escrivaninha, com o celular apontado para a folha; Helena na porta"
+            ],
+            [
+              "O segredo era um aplicativo: ele fotografava o problema, e a tela mostrava a solução inteira.",
+              "na tela do celular, a foto do problema e, embaixo, linhas de solução desfocadas; o lápis do Dedé copiando"
+            ],
+            [
+              "Então é só proibir o celular?",
+              "o Zappy pousa na beira da escrivaninha, longe do celular e da folha"
+            ],
+            [
+              "Boa pergunta, Zappy!",
+              "Helena de frente; ao lado, duas telas desenhadas: uma com um botão “Resolver” e outra com peças que se movem"
+            ],
+            [
+              "E atrapalha quando entrega a resposta pronta, porque pula justamente o que a olimpíada pede: pensar num problema novo.",
+              "a tela com o botão “Resolver” ganha um X discreto; a tela das peças ganha contorno"
+            ],
+            [
+              "O recurso que seu filho usa hoje mostra a relação ou entrega a resposta?",
+              "pausa de 3 s: as duas telas paradas"
+            ]
+          ]
         },
         {
           "key": "caso",
-          "titulo": "Uma situação para analisar",
-          "fala": "Depois de girar uma torre, o estudante acerta a contagem. Mostre outra torre estática e peça que indique como organizaria a contagem sem girá-la.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "A balança no tablet",
+          "fala": "[upbeat, welcoming voice] Com a Debinha, eu usei um aplicativo de balança, com um problema de prova para o terceiro ano. [engaging, energetic, conversational voice] Um gato pesa o mesmo que três coelhos. Um coelho pesa o mesmo que dois ratinhos. Quantos ratinhos pesam o mesmo que um gato? [confident, clear, unhurried voice] Antes de mexer, eu pedi uma aposta. Ela apostou três ratinhos. [engaging, energetic, conversational voice] Aí, uma mudança por vez. Ela trocou um coelho por dois ratinhos, e a balança continuou equilibrada. Trocou o segundo, depois o terceiro: seis ratinhos. [interested, animated voice] Deixa eu trocar tudo de novo! [curious] Antes de guardar o tablet, o que você pediria para ela explicar? [short pause] [confident, clear, unhurried voice] Eu pedi: por que a balança não mexeu quando você trocou? Ela explicou que dois ratinhos pesam o mesmo que um coelho. Aí, sim, o tablet foi para a gaveta. [pleased, lively voice] No papel, um caso novo: um cachorro pesa o mesmo que dois gatos. Quantos ratinhos? Ela desenhou os gatos, trocou cada um pelo que tinha descoberto e contou. [curious] Na sua casa, qual recurso dá para usar assim: prever, mexer uma coisa, explicar e depois guardar? [short pause] [upbeat, encouraging voice] Clique em Próxima parte.",
+          "naTela": [
+            [
+              "Com a Debinha, eu usei um aplicativo de balança, com um problema de prova para o terceiro ano.",
+              "sala; a Debinha no sofá com um tablet; Helena sentada ao lado"
+            ],
+            [
+              "Um gato pesa o mesmo que três coelhos.",
+              "na tela do tablet, uma balança de dois pratos: um gato de um lado, três coelhos do outro, em equilíbrio; ao lado, “1 coelho = 2 ratinhos”"
+            ],
+            [
+              "Antes de mexer, eu pedi uma aposta.",
+              "a balança parada; um cartão “Aposta: 3” aparece ao lado"
+            ],
+            [
+              "Aí, uma mudança por vez.",
+              "cada coelho sai do prato e entram dois ratinhos; a balança fica parada no equilíbrio a cada troca; o cartão da aposta continua ao lado"
+            ],
+            ["Deixa eu trocar tudo de novo!", "a Debinha fala, com o dedo sobre o tablet"],
+            [
+              "Antes de guardar o tablet, o que você pediria para ela explicar?",
+              "pausa de 3 s: o tablet com a balança equilibrada, parado"
+            ],
+            [
+              "Eu pedi: por que a balança não mexeu quando você trocou?",
+              "o tablet entra na gaveta; na mesa, uma folha em branco e um lápis"
+            ],
+            [
+              "No papel, um caso novo: um cachorro pesa o mesmo que dois gatos.",
+              "na folha, o desenho da Debinha: um cachorro, dois gatos, e cada gato vira um grupo de ratinhos desenhados à mão"
+            ],
+            [
+              "Na sua casa, qual recurso dá para usar assim: prever, mexer uma coisa, explicar e depois guardar?",
+              "pausa de 3 s: a folha com o desenho e, ao lado, a gaveta entreaberta com o tablet"
+            ]
+          ]
         },
         {
           "key": "aplicar",
-          "titulo": "Leve a ideia para sua prática",
-          "fala": "Faça previsão, exploração, explicação e novo caso, registrando onde houve ajuda. Confira sua proposta por este critério: O novo caso mobiliza a relação matemática e não somente o mesmo gesto na interface. Quando terminar, clique em Concluir aula.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Nesta semana: prever, mexer, explicar, guardar",
+          "fala": "[upbeat, welcoming voice] Nesta semana, escolha um recurso que seu filho já usa: um aplicativo, a calculadora, um vídeo, ou objetos de casa, como tampinhas. [confident, clear, unhurried voice] Combine a ordem antes de começar: prever, mudar uma coisa só, explicar o que mudou. E, no fim, guardar o recurso e pedir a mesma ideia no papel, com números novos. [thoughtful] A calculadora segue a mesma regra. Quando a conta não é o que está sendo treinado, ela libera a cabeça para o raciocínio. Quando é, fica guardada. [curious] Qual recurso você vai usar, e com que caso novo vai fechar no papel? [short pause] [upbeat, encouraging voice] No Faça você, dois casos com tecnologia. Clique em Próxima parte.",
+          "naTela": [
+            [
+              "Nesta semana, escolha um recurso que seu filho já usa: um aplicativo, a calculadora, um vídeo, ou objetos de casa, como tampinhas.",
+              "Helena de frente; ao lado, quatro ícones aparecem quando nomeados: tablet, calculadora, vídeo e tampinhas"
+            ],
+            [
+              "Combine a ordem antes de começar: prever, mudar uma coisa só, explicar o que mudou.",
+              "quatro etiquetas em fila, acesas uma de cada vez: “Prever”, “Mudar uma coisa”, “Explicar”, “Guardar e refazer”"
+            ],
+            [
+              "A calculadora segue a mesma regra.",
+              "a calculadora ao lado das etiquetas, primeiro acesa, depois guardada"
+            ],
+            [
+              "Qual recurso você vai usar, e com que caso novo vai fechar no papel?",
+              "pausa de 3 s: as quatro etiquetas paradas"
+            ]
+          ]
         }
       ],
       "unidades": [],
-      "experiencia": "Faça previsão, exploração, explicação e novo caso, registrando onde houve ajuda.",
+      "experiencia": "Escolha um recurso que seu filho já usa e combine a ordem: prever, mudar uma coisa, explicar e, no fim, refazer a ideia no papel, num caso novo.",
       "verificacao": {
         "kind": "justification",
-        "prompt": "Faça previsão, exploração, explicação e novo caso, registrando onde houve ajuda.",
-        "answer": "O novo caso mobiliza a relação matemática e não somente o mesmo gesto na interface.",
-        "solution": "O novo caso mobiliza a relação matemática e não somente o mesmo gesto na interface.",
+        "prompt": "Escolha um recurso que seu filho já usa e combine a ordem: prever, mudar uma coisa, explicar e, no fim, refazer a ideia no papel, num caso novo.",
+        "answer": "O recurso serve para prever, testar e explicar; a ideia é retomada no papel, sem o recurso, num caso novo.",
+        "solution": "O recurso serve para prever, testar e explicar; a ideia é retomada no papel, sem o recurso, num caso novo.",
         "rubric": [
-          "O novo caso mobiliza a relação matemática e não somente o mesmo gesto na interface."
+          "O recurso serve para prever, testar e explicar; a ideia é retomada no papel, sem o recurso, num caso novo."
         ]
       },
-      "objetivo": "O novo caso mobiliza a relação matemática e não somente o mesmo gesto na interface.",
-      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "objetivo": "Usar um aplicativo ou outro recurso para seu filho prever, mudar uma coisa e explicar o que viu, e depois guardar o recurso e pedir a mesma ideia no papel, num caso novo.",
+      "prerequisitos": "Não é preciso saber resolver os problemas: o curso ensina a acompanhar, não a dar a resposta.",
+      "falaDoVideo": true,
       "ilustracao": "materiais/ilustracoes/03-usar-a-tecnologia-para-enxergar-e-depois-dispensar-o-apoio.png",
       "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
     },
@@ -144,39 +422,116 @@
       "numero": 4,
       "titulo": "Erro como informação para o próximo ensino",
       "assunto": "pais",
-      "teoria": "O mesmo resultado errado pode nascer de leitura, representação, cálculo, escolha do método ou falta de conferência. Peça que a pessoa mostre o caminho antes de corrigir. Um exemplo: somar denominadores pode indicar que ela ainda não vê frações como unidades de tamanhos diferentes. Retome essa unidade com barras e volte à conta. Faça um registro curto do erro, da ideia que precisa mudar e de um caso novo para testar. Repetir imediatamente o mesmo item pode medir memória da resposta. Uma retomada posterior, com outra aparência, mostra mais sobre a aprendizagem. Evite transformar a correção em uma explicação longa de vários assuntos que não eram o problema.",
+      "teoria": "Um erro conta onde está a dificuldade, se a gente pergunta antes de corrigir. \"Falta de atenção\" é um rótulo que esconde essa informação. Peça que a criança conte como pensou e veja de que tipo é o erro: leitura (entendeu outra pergunta), ideia (usou uma regra que ali não vale), conta (o caminho estava certo e a operação falhou) ou caso esquecido (faltou uma possibilidade). Cada tipo pede uma ajuda: ler junto, desenhar ou testar um caso menor, combinar uma conferência, organizar a lista. Depois, ofereça outro caso parecido, com números diferentes, para ver se a ideia ficou.",
       "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Erro como informação para o próximo ensino",
-          "fala": "O mesmo resultado errado pode nascer de leitura, representação, cálculo, escolha do método ou falta de conferência. Peça que a pessoa mostre o caminho antes de corrigir. Um exemplo: somar denominadores pode indicar que ela ainda não vê frações como unidades de tamanhos diferentes. Retome essa unidade com barras e volte à conta. Faça um registro curto do erro, da ideia que precisa mudar e de um caso novo para testar. Repetir imediatamente o mesmo item pode medir memória da resposta. Uma retomada posterior, com outra aparência, mostra mais sobre a aprendizagem. Evite transformar a correção em uma explicação longa de vários assuntos que não eram o problema.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Foi só falta de atenção",
+          "fala": "[upbeat, welcoming voice] O Dedé fez um simulado de olimpíada na escola e trouxe a folha: doze acertos em vinte. [thoughtful] Foi falta de atenção, mãe, eu sabia fazer tudo. O Júlio concordou: era só prestar mais atenção. Parece uma boa conversa, mas não diz nada sobre o que fazer na semana que vem. [confident, clear, unhurried voice] Um erro conta onde está a dificuldade, se a gente pergunta antes de corrigir. Eu olho de que tipo ele é. Leitura: entendeu outra pergunta. Ideia: usou uma regra que ali não vale. Conta: o caminho estava certo e a operação falhou. Ou caso esquecido: faltou uma possibilidade. [pleased, lively voice] Cada tipo pede uma ajuda diferente. Erro de leitura pede ler junto. Erro de ideia pede um desenho ou um caso menor. Erro de conta pede um jeito de conferir. [curious] Quando seu filho erra, qual dessas gavetas você costuma abrir primeiro? [short pause] [upbeat, encouraging voice] Clique em Próxima parte.",
+          "naTela": [
+            [
+              "O Dedé fez um simulado de olimpíada na escola e trouxe a folha: doze acertos em vinte.",
+              "mesa da cozinha; o Dedé põe a folha do simulado na mesa; o Júlio e a Helena olham"
+            ],
+            [
+              "Foi falta de atenção, mãe, eu sabia fazer tudo.",
+              "o Dedé fala, já se virando para sair; a folha fica na mesa"
+            ],
+            [
+              "O Júlio concordou: era só prestar mais atenção.",
+              "um carimbo “Desatenção” aparece sobre a folha inteira, cobrindo os oito erros"
+            ],
+            [
+              "Um erro conta onde está a dificuldade, se a gente pergunta antes de corrigir.",
+              "o carimbo sai; quatro gavetas aparecem, rotuladas quando nomeadas: “Leitura”, “Ideia”, “Conta”, “Caso esquecido”"
+            ],
+            [
+              "Cada tipo pede uma ajuda diferente.",
+              "embaixo de três gavetas, aparece um desenho pequeno: um livro aberto, um lápis desenhando, um visto de conferência"
+            ],
+            [
+              "Quando seu filho erra, qual dessas gavetas você costuma abrir primeiro?",
+              "pausa de 3 s: as quatro gavetas paradas, fechadas"
+            ]
+          ]
         },
         {
           "key": "caso",
-          "titulo": "Uma situação para analisar",
-          "fala": "O aluno marca 1 dividido por 2 mais 1 dividido por 3 é igual a 2 dividido por 5. Construa sextos, mostre 3 dividido por 6 mais 2 dividido por 6 e peça depois 1 dividido por 2 mais 1 dividido por 4, com outra barra.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "O número que faltou",
+          "fala": "[upbeat, welcoming voice] Um dos erros do Dedé foi neste problema. [engaging, energetic, conversational voice] Quantos números de dois algarismos têm a soma dos algarismos igual a cinco? [thoughtful] Ele marcou quatro. Antes de corrigir, eu pedi: me conta como você pensou. [engaging, energetic, conversational voice] Ele foi listando: catorze, vinte e três, trinta e dois, quarenta e um. Quatro números. [curious] Ouvindo o caminho dele, de que tipo é esse erro? [short pause] [confident, clear, unhurried voice] A leitura estava certa, a ideia estava certa, as contas também. Faltou um caso. Então a ajuda não era explicar de novo: era uma pergunta sobre organizar. [engaging, energetic, conversational voice] Eu perguntei: como você pode arrumar a lista para ter certeza de que não faltou nenhum? Ele reescreveu, começando pelo algarismo das dezenas: um, dois, três, quatro, cinco. [pleased, lively voice] No cinco, ele parou e sorriu: cinquenta. O zero também conta. Ele achou sozinho, e ganhou um jeito de conferir que serve para os próximos. [curious] Se eu tivesse corrigido direto, o que ele teria aprendido? [short pause] [upbeat, encouraging voice] Clique em Próxima parte.",
+          "naTela": [
+            [
+              "Um dos erros do Dedé foi neste problema.",
+              "mesa da cozinha; Helena sentada ao lado do Dedé, com a folha do simulado aberta"
+            ],
+            [
+              "Quantos números de dois algarismos têm a soma dos algarismos igual a cinco?",
+              "o enunciado na folha, em letra grande"
+            ],
+            ["Ele marcou quatro.", "ao lado do enunciado, a resposta “4” marcada; nada riscado"],
+            [
+              "Ele foi listando: catorze, vinte e três, trinta e dois, quarenta e um.",
+              "no rascunho, os números aparecem quando falados: 14, 23, 32, 41"
+            ],
+            [
+              "Ouvindo o caminho dele, de que tipo é esse erro?",
+              "pausa de 3 s: a lista parada; as quatro gavetas pequenas no canto, fechadas"
+            ],
+            [
+              "A leitura estava certa, a ideia estava certa, as contas também.",
+              "a gaveta “Caso esquecido” se abre; as outras três ficam fechadas"
+            ],
+            [
+              "Eu perguntei: como você pode arrumar a lista para ter certeza de que não faltou nenhum?",
+              "a lista se reorganiza pelas dezenas: 14, 23, 32, 41 e uma quinta linha vazia, que pulsa quando a fala chega ao cinco"
+            ],
+            [
+              "No cinco, ele parou e sorriu: cinquenta.",
+              "a quinta linha ganha o 50; o zero ganha um contorno"
+            ],
+            [
+              "Se eu tivesse corrigido direto, o que ele teria aprendido?",
+              "pausa de 3 s: a lista completa parada"
+            ]
+          ]
         },
         {
           "key": "aplicar",
-          "titulo": "Leve a ideia para sua prática",
-          "fala": "Escolha um erro e planeje uma retomada com mudança de representação. Confira sua proposta por este critério: Relaciona a intervenção ao erro observado e usa um item novo para conferir. Quando terminar, clique em Concluir aula.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Nesta semana: pergunte antes de corrigir",
+          "fala": "[upbeat, welcoming voice] Nesta semana, no primeiro erro que aparecer, segure a correção por um minuto. [confident, clear, unhurried voice] Peça: me conta como você pensou. Ouça até o fim, sem completar. Depois, escolha a gaveta: leitura, ideia, conta ou caso esquecido. E feche com outro caso parecido, com números diferentes, para ver se a ideia ficou. Acertar o mesmo problema já corrigido não mostra isso. [thoughtful] Se ele não quiser explicar na hora, tudo bem. A conversa pode ficar para depois do jantar. [curious] Qual vai ser a sua primeira frase quando o erro aparecer? [short pause] [upbeat, encouraging voice] No Faça você, dois erros para você ler. Clique em Próxima parte.",
+          "naTela": [
+            [
+              "Nesta semana, no primeiro erro que aparecer, segure a correção por um minuto.",
+              "Helena de frente; uma folha com um erro circulado ao lado"
+            ],
+            ["Peça: me conta como você pensou.", "as quatro gavetas aparecem embaixo da folha"],
+            [
+              "E feche com outro caso parecido, com números diferentes, para ver se a ideia ficou.",
+              "uma segunda folha entra ao lado da primeira, com números diferentes"
+            ],
+            ["Se ele não quiser explicar na hora, tudo bem.", "as duas folhas paradas na mesa"],
+            [
+              "Qual vai ser a sua primeira frase quando o erro aparecer?",
+              "pausa de 3 s: as duas folhas paradas"
+            ]
+          ]
         }
       ],
       "unidades": [],
-      "experiencia": "Escolha um erro e planeje uma retomada com mudança de representação.",
+      "experiencia": "No próximo erro, peça que seu filho conte como pensou antes de corrigir, anote de que tipo é o erro e escolha uma ajuda que combine com ele.",
       "verificacao": {
         "kind": "justification",
-        "prompt": "Escolha um erro e planeje uma retomada com mudança de representação.",
-        "answer": "Relaciona a intervenção ao erro observado e usa um item novo para conferir.",
-        "solution": "Relaciona a intervenção ao erro observado e usa um item novo para conferir.",
-        "rubric": ["Relaciona a intervenção ao erro observado e usa um item novo para conferir."]
+        "prompt": "No próximo erro, peça que seu filho conte como pensou antes de corrigir, anote de que tipo é o erro e escolha uma ajuda que combine com ele.",
+        "answer": "A causa do erro vem da explicação da criança; a ajuda escolhida combina com o tipo de erro, e um caso novo confere se a ideia ficou.",
+        "solution": "A causa do erro vem da explicação da criança; a ajuda escolhida combina com o tipo de erro, e um caso novo confere se a ideia ficou.",
+        "rubric": [
+          "A causa do erro vem da explicação da criança; a ajuda escolhida combina com o tipo de erro, e um caso novo confere se a ideia ficou."
+        ]
       },
-      "objetivo": "Relaciona a intervenção ao erro observado e usa um item novo para conferir.",
-      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "objetivo": "Antes de corrigir, pedir que seu filho conte como pensou, dizer de que tipo é o erro (leitura, ideia, conta ou caso esquecido) e escolher a ajuda que combina com esse tipo.",
+      "prerequisitos": "Não é preciso saber resolver os problemas: o curso ensina a acompanhar, não a dar a resposta.",
+      "falaDoVideo": true,
       "ilustracao": "materiais/ilustracoes/04-erro-como-informacao-para-o-proximo-ensino.png",
       "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
     },
@@ -185,39 +540,129 @@
       "numero": 5,
       "titulo": "Organizar uma rotina que pode ser retomada",
       "assunto": "pais",
-      "teoria": "A trilha oferece curso, prática básica, intermediária, avançada e simulado. Essa ordem orienta, mas não precisa aprisionar o aluno. Um estudante pode voltar a uma aula sobre frações enquanto resolve contagem avançada. Distribua encontros possíveis para a família e combine uma tarefa pequena com começo e fim. Alterne assuntos já compreendidos com um desafio novo; retome ideias em dias diferentes. Faça pausas e conserve o registro para continuar. O tempo sugerido é uma decisão de planejamento, não uma regra de atenção por idade. Antes da avaliação, reserve uma prova que o aluno ainda não viu. Concluir atividades não deve ser confundido com resolver de forma independente.",
+      "teoria": "Rotina boa é a que aguenta uma semana corrida. Planos de uma hora por dia costumam durar poucos dias. Prefira dois encontros curtos por semana, de quinze a vinte minutos, um problema por vez e um caderno de três colunas: o problema, o que tentou e a próxima tentativa. Quando o tempo acaba, pare, mesmo no meio: o próximo encontro começa pela última coluna. Quando a semana aperta, encurte em vez de cancelar. E traga de volta uma ideia antiga com números novos depois de alguns dias: lembrar depois de um intervalo ajuda a ideia a ficar.",
       "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Organizar uma rotina que pode ser retomada",
-          "fala": "A trilha oferece curso, prática básica, intermediária, avançada e simulado. Essa ordem orienta, mas não precisa aprisionar o aluno. Um estudante pode voltar a uma aula sobre frações enquanto resolve contagem avançada. Distribua encontros possíveis para a família e combine uma tarefa pequena com começo e fim. Alterne assuntos já compreendidos com um desafio novo; retome ideias em dias diferentes. Faça pausas e conserve o registro para continuar. O tempo sugerido é uma decisão de planejamento, não uma regra de atenção por idade. Antes da avaliação, reserve uma prova que o aluno ainda não viu. Concluir atividades não deve ser confundido com resolver de forma independente.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "O plano de uma hora por dia",
+          "fala": "[upbeat, welcoming voice] Em março, a gente fez um plano lindo: uma hora de matemática por dia, todo dia, até a prova. [thoughtful] Durou três dias. Na quinta, teve dentista. Na sexta, todo mundo chegou cansado. E no sábado, a Debinha já estava na porta. [interested, animated voice] Hoje não dá, mãe, tem aniversário da vovó! [thoughtful] Na semana seguinte, o plano inteiro parecia perdido. E a gente parou de vez. [curious] O que fez esse plano acabar: a falta de vontade ou o tamanho dele? [short pause] [confident, clear, unhurried voice] O tamanho. Rotina boa é a que aguenta uma semana corrida. Dois encontros curtos, de quinze a vinte minutos, rendem mais que uma hora que não acontece. E, quando a semana aperta, encurte o encontro em vez de cancelar. Cinco minutos com o caderno aberto já seguram o fio. [curious] Quais dois dias da semana da sua família aguentam quinze minutos? [short pause] [upbeat, encouraging voice] Clique em Próxima parte.",
+          "naTela": [
+            [
+              "Em março, a gente fez um plano lindo: uma hora de matemática por dia, todo dia, até a prova.",
+              "sala; na porta da geladeira, um cartaz com uma tabela de uma hora por dia, todos os dias marcados"
+            ],
+            [
+              "Durou três dias.",
+              "os quadradinhos do cartaz ficam vazios a partir de quinta; no sábado, a Debinha aparece na porta"
+            ],
+            [
+              "Hoje não dá, mãe, tem aniversário da vovó!",
+              "a Debinha fala, com um presente embrulhado na mão"
+            ],
+            [
+              "Na semana seguinte, o plano inteiro parecia perdido.",
+              "o cartaz desliza da geladeira, de leve, e fica no chão"
+            ],
+            [
+              "O que fez esse plano acabar: a falta de vontade ou o tamanho dele?",
+              "pausa de 3 s: o cartaz caído, parado"
+            ],
+            [
+              "O tamanho.",
+              "um cartaz novo, pequeno, com só dois dias marcados na semana e um relógio de quinze minutos"
+            ],
+            [
+              "E, quando a semana aperta, encurte o encontro em vez de cancelar.",
+              "no cartaz curto, um dos encontros fica menor, mas continua marcado"
+            ],
+            [
+              "Quais dois dias da semana da sua família aguentam quinze minutos?",
+              "pausa de 3 s: o cartaz curto parado"
+            ]
+          ]
         },
         {
           "key": "caso",
-          "titulo": "Uma situação para analisar",
-          "fala": "Em vez de resolver vinte questões seguidas de um modelo, o estudante faz poucas, explica uma e reencontra a ideia em outro dia e contexto.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "O colar que ficou pela metade",
+          "fala": "[upbeat, welcoming voice] Na terça, no encontro de quinze minutos, a Debinha pegou este problema. [engaging, energetic, conversational voice] Um colar tem duas contas vermelhas e uma azul, e depois repete: vermelha, vermelha, azul. De que cor é a vigésima conta? Ela começou a desenhar conta por conta, chegou na décima segunda, e o tempo acabou. [curious] O que você faria com o problema pela metade? [short pause] [confident, clear, unhurried voice] A gente não esticou o tempo. Ela preencheu o caderno: problema, o colar; o que tentei, desenhar até a décima segunda; próxima tentativa, achar um jeito mais curto. [pleased, lively voice] Na quinta, ela começou pela última coluna. Olhou o desenho e notou que a azul sempre cai na terceira, na sexta, na nona. Foi pulando de três em três até a décima oitava, e a vigésima ficou vermelha. [confident, clear, unhurried voice] Na semana seguinte, sem avisar, eu trouxe o mesmo colar com outra pergunta: a trigésima primeira conta. Voltar a uma ideia depois de alguns dias, com números novos, ajuda a ideia a ficar. [curious] Que problema da semana passada você poderia trazer de volta, com números novos? [short pause] [upbeat, encouraging voice] Clique em Próxima parte.",
+          "naTela": [
+            [
+              "Na terça, no encontro de quinze minutos, a Debinha pegou este problema.",
+              "mesa da cozinha; a Debinha com o caderno de três colunas; Helena ao lado"
+            ],
+            [
+              "Um colar tem duas contas vermelhas e uma azul, e depois repete: vermelha, vermelha, azul.",
+              "o colar desenhado com contas de contorno grosso: as vermelhas com um círculo, as azuis com um losango; o colar some na metade"
+            ],
+            [
+              "Ela começou a desenhar conta por conta, chegou na décima segunda, e o tempo acabou.",
+              "o desenho da Debinha vai até a conta 12; o relógio da cozinha marca o fim dos quinze minutos"
+            ],
+            [
+              "O que você faria com o problema pela metade?",
+              "pausa de 3 s: o desenho até a conta 12, parado"
+            ],
+            [
+              "A gente não esticou o tempo.",
+              "o caderno de três colunas, preenchido uma coluna de cada vez: “Problema: colar”, “Tentei: desenhar até 12”, “Próxima: jeito mais curto”"
+            ],
+            [
+              "Na quinta, ela começou pela última coluna.",
+              "no desenho, as contas azuis ganham os números 3, 6, 9 e 12, e a sequência continua só com números, em pulos de três, até o 18; o 20 aparece em vermelho"
+            ],
+            [
+              "Na semana seguinte, sem avisar, eu trouxe o mesmo colar com outra pergunta: a trigésima primeira conta.",
+              "uma semana passa no calendário; o colar volta com a pergunta “conta 31?”"
+            ],
+            [
+              "Que problema da semana passada você poderia trazer de volta, com números novos?",
+              "pausa de 3 s: o caderno de três colunas e o colar parados"
+            ]
+          ]
         },
         {
           "key": "aplicar",
-          "titulo": "Leve a ideia para sua prática",
-          "fala": "Monte uma semana com teoria, prática variada, retomada e um encontro livre de prova. Confira sua proposta por este critério: O plano é viável e identifica pelo menos uma retomada posterior com caso novo. Quando terminar, clique em Concluir aula.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Nesta semana: dois encontros e um caderno",
+          "fala": "[upbeat, welcoming voice] Nesta semana, marque dois encontros curtos, em dias que a sua família aguenta. [confident, clear, unhurried voice] Separe um caderno com três colunas: o problema, o que tentou e a próxima tentativa. No segundo encontro, comece pela última coluna. Quando acabar o tempo, pare, mesmo no meio. Um problema aberto, com a próxima tentativa escrita, é um bom começo para o encontro seguinte. [thoughtful] E, na outra semana, traga de volta um problema antigo, com números novos. [curious] Onde esse caderno vai ficar, para ninguém precisar procurar? [short pause] [upbeat, encouraging voice] No Faça você, duas semanas que não saíram como o planejado. Clique em Próxima parte.",
+          "naTela": [
+            [
+              "Nesta semana, marque dois encontros curtos, em dias que a sua família aguenta.",
+              "Helena de frente; um calendário da semana com dois dias marcados"
+            ],
+            [
+              "Separe um caderno com três colunas: o problema, o que tentou e a próxima tentativa.",
+              "o caderno de três colunas com os títulos “Problema”, “Tentei”, “Próxima”"
+            ],
+            [
+              "Quando acabar o tempo, pare, mesmo no meio.",
+              "o caderno com a última coluna preenchida e o problema ainda sem resposta"
+            ],
+            [
+              "E, na outra semana, traga de volta um problema antigo, com números novos.",
+              "o calendário avança uma semana; uma folha antiga volta com os números trocados"
+            ],
+            [
+              "Onde esse caderno vai ficar, para ninguém precisar procurar?",
+              "pausa de 3 s: o caderno parado na mesa"
+            ]
+          ]
         }
       ],
       "unidades": [],
-      "experiencia": "Monte uma semana com teoria, prática variada, retomada e um encontro livre de prova.",
+      "experiencia": "Marque dois encontros curtos nesta semana e use o caderno de três colunas; no segundo encontro, comece pela coluna da próxima tentativa.",
       "verificacao": {
         "kind": "justification",
-        "prompt": "Monte uma semana com teoria, prática variada, retomada e um encontro livre de prova.",
-        "answer": "O plano é viável e identifica pelo menos uma retomada posterior com caso novo.",
-        "solution": "O plano é viável e identifica pelo menos uma retomada posterior com caso novo.",
-        "rubric": ["O plano é viável e identifica pelo menos uma retomada posterior com caso novo."]
+        "prompt": "Marque dois encontros curtos nesta semana e use o caderno de três colunas; no segundo encontro, comece pela coluna da próxima tentativa.",
+        "answer": "O plano cabe na semana real, tem um registro de onde parou e prevê uma retomada com caso novo.",
+        "solution": "O plano cabe na semana real, tem um registro de onde parou e prevê uma retomada com caso novo.",
+        "rubric": [
+          "O plano cabe na semana real, tem um registro de onde parou e prevê uma retomada com caso novo."
+        ]
       },
-      "objetivo": "O plano é viável e identifica pelo menos uma retomada posterior com caso novo.",
-      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "objetivo": "Montar com seu filho dois encontros curtos por semana, com um caderno que registra onde parou e a próxima tentativa, e trazer de volta, dias depois, uma ideia antiga com números novos.",
+      "prerequisitos": "Não é preciso saber resolver os problemas: o curso ensina a acompanhar, não a dar a resposta.",
+      "falaDoVideo": true,
       "ilustracao": "materiais/ilustracoes/05-organizar-uma-rotina-que-pode-ser-retomada.png",
       "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
     },
@@ -226,39 +671,130 @@
       "numero": 6,
       "titulo": "Acompanhar frustração, comparação e pedido de ajuda",
       "assunto": "pais",
-      "teoria": "Uma dificuldade matemática não define valor pessoal. Descreva o que aconteceu: esta tentativa contou um caso duas vezes, em vez de você é distraído. Reconheça uma estratégia observável, como organizar por linhas ou procurar um contraexemplo. Permita pedir pausa, ajuda ou outra forma de responder. Não compare velocidade ou medalhas entre irmãos. Se houver desconforto, reduza demandas simultâneas e conserve uma decisão significativa. Depois da pausa, retome por um caso acessível e volte ao objetivo. Incentivar não é prometer que tudo será fácil; é mostrar um próximo passo que a pessoa pode experimentar. O relato do estudante também ajuda a ajustar a atividade.",
+      "teoria": "No pico da frustração, explicação nenhuma entra: acolha e combine uma pausa. A conversa sobre o problema fica para um momento calmo. Comparar com um colega ou com o irmão só mede velocidade; compare com o próprio caminho, no caderno de semanas atrás. E ensine, num dia tranquilo, um pedido de ajuda que funciona: \"eu tentei isto, parei aqui\". Esse pedido dá a quem ajuda o ponto exato e mantém a criança como autora do próximo passo.",
       "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Acompanhar frustração, comparação e pedido de ajuda",
-          "fala": "Uma dificuldade matemática não define valor pessoal. Descreva o que aconteceu: esta tentativa contou um caso duas vezes, em vez de você é distraído. Reconheça uma estratégia observável, como organizar por linhas ou procurar um contraexemplo. Permita pedir pausa, ajuda ou outra forma de responder. Não compare velocidade ou medalhas entre irmãos. Se houver desconforto, reduza demandas simultâneas e conserve uma decisão significativa. Depois da pausa, retome por um caso acessível e volte ao objetivo. Incentivar não é prometer que tudo será fácil; é mostrar um próximo passo que a pessoa pode experimentar. O relato do estudante também ajuda a ajustar a atividade.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "O colega fez em cinco minutos",
+          "fala": "[upbeat, welcoming voice] Na quarta, o Dedé voltou do clube de matemática da escola e jogou a mochila no chão. [thoughtful] Eu sou ruim nisso, o Lucas fez em cinco minutos. A minha vontade era abrir o caderno e mostrar que ele sabia, sim. Mas, no pico da frustração, explicação nenhuma entra. [curious] O que você diria agora, nessa porta? [short pause] [confident, clear, unhurried voice] Eu falei só: chateia mesmo, quando parece que todo mundo foi mais rápido. Quer uma pausa, e depois do jantar a gente olha juntos? Acolher primeiro não é passar a mão na cabeça. É deixar a conversa sobre o problema para quando ela puder acontecer. [thoughtful] E a comparação com o colega só mede velocidade. Na prova, a pontuação conta acertos, não quem termina primeiro. A comparação que ajuda é com ele mesmo, no caderno de um mês atrás. [curious] Com quem seu filho costuma se comparar? [short pause] [upbeat, encouraging voice] Clique em Próxima parte.",
+          "naTela": [
+            [
+              "Na quarta, o Dedé voltou do clube de matemática da escola e jogou a mochila no chão.",
+              "quarto do Dedé; a mochila caída; o Dedé sentado na cama, de braços cruzados; Helena na porta"
+            ],
+            [
+              "Eu sou ruim nisso, o Lucas fez em cinco minutos.",
+              "o Dedé fala, olhando para o chão"
+            ],
+            [
+              "A minha vontade era abrir o caderno e mostrar que ele sabia, sim.",
+              "Helena com a mão na maçaneta, parada; o caderno fechado na escrivaninha"
+            ],
+            [
+              "O que você diria agora, nessa porta?",
+              "pausa de 3 s: o quarto parado; Helena na porta, o Dedé na cama"
+            ],
+            [
+              "Eu falei só: chateia mesmo, quando parece que todo mundo foi mais rápido.",
+              "Helena se senta na beira da cama, a uma distância confortável; o Dedé descruza os braços"
+            ],
+            [
+              "Acolher primeiro não é passar a mão na cabeça.",
+              "o relógio de parede avança até depois do jantar"
+            ],
+            [
+              "E a comparação com o colega só mede velocidade.",
+              "dois cronômetros lado a lado ganham um X discreto; no lugar, aparecem o caderno do Dedé de um mês atrás e o de hoje"
+            ],
+            [
+              "Com quem seu filho costuma se comparar?",
+              "pausa de 3 s: os dois cadernos lado a lado, parados"
+            ]
+          ]
         },
         {
           "key": "caso",
-          "titulo": "Uma situação para analisar",
-          "fala": "Depois de uma tentativa longa, o aluno quer desistir. Registrem a pista descoberta e combinem voltar a partir dela, sem reiniciar toda a tarefa.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Depois do jantar: até onde você foi?",
+          "fala": "[upbeat, welcoming voice] Depois do jantar, o Dedé trouxe o problema do clube. [engaging, energetic, conversational voice] Um menino gastou um terço da mesada no lanche e um quarto no cinema. Sobraram vinte e cinco reais. Quanto era a mesada? [thoughtful] Ele já tinha tentado duas vezes. Em vez de perguntar o que ele não sabia, eu pedi: me mostra até onde você foi. [engaging, energetic, conversational voice] Ele tinha somado um terço com um quarto e achado sete doze avos. Aí travou: não sabia o que fazer com os vinte e cinco. [curious] Com essa informação, qual seria a sua pergunta? [short pause] [confident, clear, unhurried voice] Eu perguntei: na barra da mesada, onde ficam os vinte e cinco? Ele dividiu a barra em doze partes, pintou sete e viu que os vinte e cinco eram as cinco que sobraram. [pleased, lively voice] Cinco partes, vinte e cinco reais: cada parte vale cinco. Doze partes, sessenta reais. O mesmo menino que se chamava de ruim explicou o caminho inteiro. [confident, clear, unhurried voice] Repare no pedido que funcionou: eu tentei isto, parei aqui. É o pedido de ajuda que vale ensinar, num dia calmo. [curious] Como seu filho pede ajuda hoje, quando trava? [short pause] [upbeat, encouraging voice] Clique em Próxima parte.",
+          "naTela": [
+            [
+              "Depois do jantar, o Dedé trouxe o problema do clube.",
+              "mesa da cozinha à noite; o Dedé com o caderno; Helena ao lado"
+            ],
+            [
+              "Um menino gastou um terço da mesada no lanche e um quarto no cinema.",
+              "o enunciado na folha; ao lado, uma barra da mesada, inteira, sem divisões"
+            ],
+            ["Ele já tinha tentado duas vezes.", "o caderno do Dedé com duas tentativas riscadas"],
+            [
+              "Ele tinha somado um terço com um quarto e achado sete doze avos.",
+              "no caderno: “1/3 + 1/4 = 7/12” e, embaixo, “25 ?”"
+            ],
+            [
+              "Com essa informação, qual seria a sua pergunta?",
+              "pausa de 3 s: o caderno parado no “25 ?”"
+            ],
+            [
+              "Eu perguntei: na barra da mesada, onde ficam os vinte e cinco?",
+              "a barra se divide em 12 partes; 7 ficam cinzas e pintadas; as 5 restantes ganham a etiqueta “R$ 25”"
+            ],
+            [
+              "Cinco partes, vinte e cinco reais: cada parte vale cinco.",
+              "cada parte ganha “R$ 5”; a barra inteira ganha “R$ 60”"
+            ],
+            [
+              "Repare no pedido que funcionou: eu tentei isto, parei aqui.",
+              "um balão com duas linhas: “Tentei…” e “Parei em…”"
+            ],
+            [
+              "Como seu filho pede ajuda hoje, quando trava?",
+              "pausa de 3 s: o balão parado ao lado da barra"
+            ]
+          ]
         },
         {
           "key": "aplicar",
-          "titulo": "Leve a ideia para sua prática",
-          "fala": "Troque três frases de julgamento por descrições de ação e próximos passos. Confira sua proposta por este critério: A linguagem respeita o estudante e o apoio não toma a decisão matemática. Quando terminar, clique em Concluir aula.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Nesta semana: a frase do pedido de ajuda",
+          "fala": "[upbeat, welcoming voice] Nesta semana, num momento calmo, combine com seu filho a frase do pedido de ajuda: eu tentei isto, parei aqui. [confident, clear, unhurried voice] Escreva a frase num papel e deixe junto do caderno. Quando ele travar, aponte o papel, em vez de perguntar o que ele não sabe. Se a frustração vier forte, acolha e combine a pausa. A conversa sobre o problema fica para depois. [thoughtful] E, se a comparação aparecer, abra o caderno de umas semanas atrás e compare com ele mesmo. [curious] Em que momento calmo desta semana dá para combinar essa frase? [short pause] [upbeat, encouraging voice] No Faça você, duas cenas de frustração. Clique em Próxima parte.",
+          "naTela": [
+            [
+              "Nesta semana, num momento calmo, combine com seu filho a frase do pedido de ajuda: eu tentei isto, parei aqui.",
+              "Helena de frente; o balão do pedido ao lado"
+            ],
+            [
+              "Escreva a frase num papel e deixe junto do caderno.",
+              "o papel com a frase, preso na capa do caderno"
+            ],
+            [
+              "Se a frustração vier forte, acolha e combine a pausa.",
+              "o relógio de parede avança; o caderno fechado espera"
+            ],
+            [
+              "E, se a comparação aparecer, abra o caderno de umas semanas atrás e compare com ele mesmo.",
+              "os dois cadernos lado a lado, o antigo e o de hoje"
+            ],
+            [
+              "Em que momento calmo desta semana dá para combinar essa frase?",
+              "pausa de 3 s: o papel com a frase parado no caderno"
+            ]
+          ]
         }
       ],
       "unidades": [],
-      "experiencia": "Troque três frases de julgamento por descrições de ação e próximos passos.",
+      "experiencia": "Num momento calmo, combine com seu filho a frase do pedido de ajuda (\"eu tentei isto, parei aqui\") e deixe a frase escrita junto do caderno.",
       "verificacao": {
         "kind": "justification",
-        "prompt": "Troque três frases de julgamento por descrições de ação e próximos passos.",
-        "answer": "A linguagem respeita o estudante e o apoio não toma a decisão matemática.",
-        "solution": "A linguagem respeita o estudante e o apoio não toma a decisão matemática.",
-        "rubric": ["A linguagem respeita o estudante e o apoio não toma a decisão matemática."]
+        "prompt": "Num momento calmo, combine com seu filho a frase do pedido de ajuda (\"eu tentei isto, parei aqui\") e deixe a frase escrita junto do caderno.",
+        "answer": "A reação acolhe antes de explicar, troca a comparação com outros pelo próprio caminho e transforma o pedido de ajuda num ponto exato.",
+        "solution": "A reação acolhe antes de explicar, troca a comparação com outros pelo próprio caminho e transforma o pedido de ajuda num ponto exato.",
+        "rubric": [
+          "A reação acolhe antes de explicar, troca a comparação com outros pelo próprio caminho e transforma o pedido de ajuda num ponto exato."
+        ]
       },
-      "objetivo": "A linguagem respeita o estudante e o apoio não toma a decisão matemática.",
-      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "objetivo": "Diante da frustração, acolher primeiro e combinar uma pausa; depois, num momento calmo, comparar seu filho com o próprio caminho dele e ensinar um pedido de ajuda que diz o que tentou e onde parou.",
+      "prerequisitos": "Não é preciso saber resolver os problemas: o curso ensina a acompanhar, não a dar a resposta.",
+      "falaDoVideo": true,
       "ilustracao": "materiais/ilustracoes/06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda.png",
       "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
     },
@@ -267,41 +803,117 @@
       "numero": 7,
       "titulo": "Preparar uma tentativa de prova",
       "assunto": "pais",
-      "teoria": "Confira o regulamento da edição, a matrícula e o nível. Canguru usa múltipla escolha e penaliza respostas erradas; OBMEP regular tem fase objetiva e discursiva; Mirim tem duas fases objetivas. Ensine essas diferenças com calma e com o material atual. Antes de cronometrar, verifique se o aluno já conhece o formato e consegue registrar respostas. Treine deixar uma questão e voltar, estimar se uma alternativa faz sentido e conferir o cartão. Na segunda fase da OBMEP, uma resposta precisa explicitar o raciocínio. Condições de acessibilidade e atendimento precisam ser conferidas pela escola conforme as regras; a mediação de estudo em casa não autoriza a mesma ajuda durante a prova.",
+      "teoria": "Na OBMEP, na OBMEP Mirim e no Canguru, quem inscreve é a escola; a família não faz a inscrição. O primeiro passo é perguntar na escola se ela está inscrita, qual é a data e o que levar. Leia com seu filho como a prova funciona: na primeira fase da OBMEP, vinte questões de múltipla escolha em duas horas e meia; na OBMEP Mirim, quinze questões em uma hora e meia; celular não entra. Com antecedência, faça em casa um ensaio curto, com tempo, para treinar uma estratégia: marcar a questão em que não viu caminho, seguir e voltar no fim. O ensaio não mede velocidade. Com uma criança de oito anos, duas questões bastam, sem relógio na mesa. Na véspera, nada de prova longa: material separado, sono de sempre e o caminho combinado.",
       "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Preparar uma tentativa de prova",
-          "fala": "Confira o regulamento da edição, a matrícula e o nível. Canguru usa múltipla escolha e penaliza respostas erradas; OBMEP regular tem fase objetiva e discursiva; Mirim tem duas fases objetivas. Ensine essas diferenças com calma e com o material atual. Antes de cronometrar, verifique se o aluno já conhece o formato e consegue registrar respostas. Treine deixar uma questão e voltar, estimar se uma alternativa faz sentido e conferir o cartão. Na segunda fase da OBMEP, uma resposta precisa explicitar o raciocínio. Condições de acessibilidade e atendimento precisam ser conferidas pela escola conforme as regras; a mediação de estudo em casa não autoriza a mesma ajuda durante a prova.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "A véspera da prova",
+          "fala": "[upbeat, welcoming voice] Faltando uma semana para a primeira fase da OBMEP, o Júlio teve uma ideia: na véspera, uma prova completa em casa, de três horas, para o Dedé treinar. [curious] Faz sentido uma prova longa na véspera? [short pause] [confident, clear, unhurried voice] Na véspera, não: ele chegaria cansado. Preparar a tentativa de prova é outra coisa: saber como a prova funciona, ensaiar uma estratégia com antecedência e deixar a véspera leve. Primeiro, como funciona. Na OBMEP, na OBMEP Mirim e no Canguru, quem inscreve é a escola. A família não faz inscrição: o primeiro passo é perguntar na escola se ela está inscrita e quando é a prova. Depois, leia com seu filho o que a prova pede. Na primeira fase da OBMEP, são vinte questões de múltipla escolha em duas horas e meia. Na OBMEP Mirim, quinze questões em uma hora e meia. E celular não entra. [curious] Você sabe se a escola do seu filho está inscrita este ano? [short pause] [upbeat, encouraging voice] Clique em Próxima parte.",
+          "naTela": [
+            [
+              "Faltando uma semana para a primeira fase da OBMEP, o Júlio teve uma ideia: na véspera, uma prova completa em casa, de três horas, para o Dedé treinar.",
+              "sala; o Júlio com uma pilha de folhas e um cronômetro; o Dedé no sofá; Helena à esquerda"
+            ],
+            [
+              "Faz sentido uma prova longa na véspera?",
+              "pausa de 3 s: a pilha e o cronômetro parados"
+            ],
+            [
+              "Na véspera, não: ele chegaria cansado.",
+              "a pilha some; aparecem três cartões quando nomeados: “Como funciona”, “Ensaio curto”, “Véspera leve”"
+            ],
+            [
+              "Primeiro, como funciona.",
+              "o cartão “Como funciona” cresce; dentro, um prédio de escola com um visto e um bilhete com a data"
+            ],
+            [
+              "Depois, leia com seu filho o que a prova pede.",
+              "duas fichas lado a lado: “OBMEP 1ª fase: 20 questões, 2h30” e “OBMEP Mirim: 15 questões, 1h30”; embaixo, um celular com um X"
+            ],
+            [
+              "Você sabe se a escola do seu filho está inscrita este ano?",
+              "pausa de 3 s: as duas fichas paradas"
+            ]
+          ]
         },
         {
           "key": "caso",
-          "titulo": "Uma situação para analisar",
-          "fala": "Um simulado primeiro sem tempo mostra dificuldades de estratégia; uma tentativa posterior, inédita, pode trabalhar gestão do tempo sem misturar as duas observações.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "O ensaio de trinta minutos",
+          "fala": "[upbeat, welcoming voice] Duas semanas antes, a gente fez um ensaio curto: quatro questões de provas antigas, em trinta minutos. [engaging, energetic, conversational voice] Quatro questões em trinta minutos é o ritmo da prova de verdade: vinte questões em duas horas e meia. [confident, clear, unhurried voice] Vou fazer a segunda até o fim, nem que demore. [thoughtful] Ele ficou vinte minutos na questão dois. A três e a quatro, que eram mais fáceis, ele nem chegou a ler. [curious] O que você combinaria com ele para o próximo ensaio? [short pause] [confident, clear, unhurried voice] A gente combinou uma estratégia: leu e não viu um caminho em alguns minutos, marca a questão, segue para a próxima e volta no fim. O ensaio não é para medir velocidade: é para treinar o que fazer quando trava. [pleased, lively voice] No ensaio seguinte, ele marcou a dois, fez a três e a quatro, e voltou para a dois com dez minutos sobrando. [curious] Na sua casa, o ensaio já cabe em trinta minutos, ou começa com duas questões? [short pause] [upbeat, encouraging voice] Clique em Próxima parte.",
+          "naTela": [
+            [
+              "Duas semanas antes, a gente fez um ensaio curto: quatro questões de provas antigas, em trinta minutos.",
+              "mesa da cozinha; o Dedé com quatro questões na folha; um cronômetro de cozinha; Helena ao lado"
+            ],
+            [
+              "Quatro questões em trinta minutos é o ritmo da prova de verdade: vinte questões em duas horas e meia.",
+              "na folha: “4 questões, 30 min” ao lado de “20 questões, 2h30”"
+            ],
+            [
+              "Vou fazer a segunda até o fim, nem que demore.",
+              "o Dedé fala, curvado sobre a questão dois"
+            ],
+            [
+              "Ele ficou vinte minutos na questão dois.",
+              "o cronômetro avança; a questão 2 cheia de rabiscos; as questões 3 e 4 intocadas, em cinza"
+            ],
+            [
+              "O que você combinaria com ele para o próximo ensaio?",
+              "pausa de 3 s: a folha parada, com as questões 3 e 4 em cinza"
+            ],
+            [
+              "A gente combinou uma estratégia: leu e não viu um caminho em alguns minutos, marca a questão, segue para a próxima e volta no fim.",
+              "na questão 2 aparece uma marquinha; uma seta pula para a 3, e outra volta para a 2 no fim"
+            ],
+            [
+              "No ensaio seguinte, ele marcou a dois, fez a três e a quatro, e voltou para a dois com dez minutos sobrando.",
+              "a segunda folha de ensaio: marquinha na 2, vistos na 3 e na 4, a seta de volta para a 2 e o cronômetro com 10 min"
+            ],
+            [
+              "Na sua casa, o ensaio já cabe em trinta minutos, ou começa com duas questões?",
+              "pausa de 3 s: as duas folhas de ensaio paradas lado a lado"
+            ]
+          ]
         },
         {
           "key": "aplicar",
-          "titulo": "Leve a ideia para sua prática",
-          "fala": "Prepare uma lista com nível, formato, materiais, regras e apoios formalmente previstos. Confira sua proposta por este critério: Diferencia prática apoiada de avaliação independente e não transfere regras de uma olimpíada para outra. Quando terminar, clique em Concluir aula.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Nesta semana: escola, ensaio e véspera",
+          "fala": "[upbeat, welcoming voice] Nesta semana, comece pela escola: pergunte se ela está inscrita, qual é a data e o que seu filho precisa levar. [confident, clear, unhurried voice] Depois, um ensaio curto, com tempo, para treinar marcar, seguir e voltar. Com uma criança de oito anos, como a Debinha, duas questões bastam, e o relógio fica longe da mesa. E a véspera fica leve: material separado, horário de dormir de sempre, o caminho até a escola combinado. Nada de prova longa. [curious] O que da véspera você já pode deixar combinado hoje? [short pause] [upbeat, encouraging voice] No Faça você, dois casos de preparação. Clique em Próxima parte.",
+          "naTela": [
+            [
+              "Nesta semana, comece pela escola: pergunte se ela está inscrita, qual é a data e o que seu filho precisa levar.",
+              "Helena de frente; o bilhete da escola com a data e uma lista curta: “lápis, borracha, caneta”"
+            ],
+            [
+              "Depois, um ensaio curto, com tempo, para treinar marcar, seguir e voltar.",
+              "duas folhas: uma de quatro questões com cronômetro; outra de duas questões com desenhos, sem relógio"
+            ],
+            [
+              "E a véspera fica leve: material separado, horário de dormir de sempre, o caminho até a escola combinado.",
+              "uma mochila com o estojo, uma cama arrumada e um mapinha da casa à escola, um de cada vez"
+            ],
+            [
+              "O que da véspera você já pode deixar combinado hoje?",
+              "pausa de 3 s: os três desenhos da véspera parados"
+            ]
+          ]
         }
       ],
       "unidades": [],
-      "experiencia": "Prepare uma lista com nível, formato, materiais, regras e apoios formalmente previstos.",
+      "experiencia": "Confirme com a escola a inscrição e a data, faça um ensaio curto para treinar marcar, seguir e voltar, e combine a véspera.",
       "verificacao": {
         "kind": "justification",
-        "prompt": "Prepare uma lista com nível, formato, materiais, regras e apoios formalmente previstos.",
-        "answer": "Diferencia prática apoiada de avaliação independente e não transfere regras de uma olimpíada para outra.",
-        "solution": "Diferencia prática apoiada de avaliação independente e não transfere regras de uma olimpíada para outra.",
+        "prompt": "Confirme com a escola a inscrição e a data, faça um ensaio curto para treinar marcar, seguir e voltar, e combine a véspera.",
+        "answer": "A preparação parte das regras oficiais, ensaia uma estratégia de tempo com antecedência e deixa a véspera sem treino extra.",
+        "solution": "A preparação parte das regras oficiais, ensaia uma estratégia de tempo com antecedência e deixa a véspera sem treino extra.",
         "rubric": [
-          "Diferencia prática apoiada de avaliação independente e não transfere regras de uma olimpíada para outra."
+          "A preparação parte das regras oficiais, ensaia uma estratégia de tempo com antecedência e deixa a véspera sem treino extra."
         ]
       },
-      "objetivo": "Diferencia prática apoiada de avaliação independente e não transfere regras de uma olimpíada para outra.",
-      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "objetivo": "Conferir com a escola a inscrição, a data e o que levar, ler com seu filho como a prova funciona, fazer com antecedência um ensaio curto para treinar marcar, seguir e voltar, e deixar a véspera leve.",
+      "prerequisitos": "Não é preciso saber resolver os problemas: o curso ensina a acompanhar, não a dar a resposta.",
+      "falaDoVideo": true,
       "ilustracao": "materiais/ilustracoes/07-preparar-uma-tentativa-de-prova.png",
       "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
     },
@@ -310,43 +922,117 @@
       "numero": 8,
       "titulo": "Ler o resultado e escolher a próxima etapa",
       "assunto": "pais",
-      "teoria": "Depois do simulado, olhe para cada tipo de problema. Um total pode esconder um assunto muito bem compreendido e outro ainda frágil. Separe acerto independente, acerto com pista, erro e questão não tentada. Leia as justificativas e procure padrões: houve problemas de unidade, casos esquecidos ou inferências sem prova? Escolha uma prioridade, retome a explicação correspondente e faça prática nova. Inclua uma conferência posterior. Não converta um único teste em previsão de medalha ou em diagnóstico de capacidade. Concluir o percurso registra participação; o domínio precisa reaparecer em contextos diferentes. Combine o próximo passo com o estudante e preserve também as descobertas que ele já consegue explicar.",
+      "teoria": "O número final de uma prova diz pouco sobre o que fazer depois. Separe as questões por tipo e, nas erradas, pela causa: leitura, ideia, conta, caso esquecido ou tempo. Escolha um foco só para as próximas quatro semanas: o que mais se repete e dá para treinar. Lembre que passar para a segunda fase da OBMEP depende também de vagas: cada escola classifica um número limitado de alunos por nível, pelas notas. Não passar não quer dizer não ter aprendido. E comemore uma estratégia que apareceu na prova, não só a nota.",
       "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Ler o resultado e escolher a próxima etapa",
-          "fala": "Depois do simulado, olhe para cada tipo de problema. Um total pode esconder um assunto muito bem compreendido e outro ainda frágil. Separe acerto independente, acerto com pista, erro e questão não tentada. Leia as justificativas e procure padrões: houve problemas de unidade, casos esquecidos ou inferências sem prova? Escolha uma prioridade, retome a explicação correspondente e faça prática nova. Inclua uma conferência posterior. Não converta um único teste em previsão de medalha ou em diagnóstico de capacidade. Concluir o percurso registra participação; o domínio precisa reaparecer em contextos diferentes. Combine o próximo passo com o estudante e preserve também as descobertas que ele já consegue explicar.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Nove acertos em vinte",
+          "fala": "[upbeat, welcoming voice] Saiu o resultado da primeira fase. O Dedé fez nove acertos em vinte e não foi para a segunda fase. [thoughtful] O Júlio já começou a planejar mais horas de estudo. O Dedé só queria esquecer o assunto. [interested, animated voice] O Dedé perdeu? Mas ele estudou tanto! [confident, clear, unhurried voice] Ninguém perdeu. Passar para a segunda fase depende também de vagas: cada escola classifica um número limitado de alunos por nível, pelas notas. Não passar não quer dizer que ele não aprendeu. O número nove diz pouco sobre o que fazer depois. O que diz é olhar as questões uma por uma: de que tipo eram, e por que cada erro aconteceu. [curious] Quando chega uma nota na sua casa, qual é a primeira pergunta que vocês fazem? [short pause] [upbeat, encouraging voice] Clique em Próxima parte.",
+          "naTela": [
+            [
+              "Saiu o resultado da primeira fase.",
+              "sala; o Dedé com o celular mostrando a nota; o Júlio e a Debinha em volta; Helena à esquerda"
+            ],
+            [
+              "O Júlio já começou a planejar mais horas de estudo.",
+              "o Júlio rabisca um quadro de horas; o Dedé guarda o celular no bolso"
+            ],
+            ["O Dedé perdeu? Mas ele estudou tanto!", "a Debinha fala, olhando para o irmão"],
+            [
+              "Ninguém perdeu.",
+              "um desenho simples: a escola com poucas cadeiras marcadas “2ª fase”; ao lado, o caderno do Dedé, cheio"
+            ],
+            [
+              "O número nove diz pouco sobre o que fazer depois.",
+              "a prova aparece como vinte quadradinhos: nove com visto, onze vazios"
+            ],
+            [
+              "Quando chega uma nota na sua casa, qual é a primeira pergunta que vocês fazem?",
+              "pausa de 3 s: os quadradinhos parados"
+            ]
+          ]
         },
         {
           "key": "caso",
-          "titulo": "Uma situação para analisar",
-          "fala": "Dois alunos acertam o mesmo total. Um precisa retomar geometria; o outro, leitura de condições. Eles precisam de próximos passos diferentes.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Onze erros, três causas",
+          "fala": "[upbeat, welcoming voice] No domingo, com a prova e as soluções oficiais, eu e o Dedé separamos os onze erros. [engaging, energetic, conversational voice] Cinco eram de geometria, e em quatro delas ele tinha lido a figura errado, trocando um lado pelo outro. Quatro ficaram em branco no fim, porque acabou o tempo. E as outras duas eram de contagem, com um caso esquecido em cada uma. [curious] Se você pudesse escolher um foco só para o próximo mês, qual seria? [short pause] [confident, clear, unhurried voice] A gente escolheu a leitura das figuras: é o que mais se repete, e dá para treinar. Um problema de geometria por encontro, com uma pergunta fixa antes de calcular: o que a figura garante, e o que só parece? O tempo melhora junto, com o marcar e voltar do ensaio. Os casos esquecidos ficam para o mês seguinte. Um foco por vez. [pleased, lively voice] E a gente comemorou uma coisa: nas duas questões de contagem que ele acertou, ele tinha organizado a lista, como aprendeu em casa. [curious] Na última prova do seu filho, que estratégia apareceu e vale comemorar? [short pause] [upbeat, encouraging voice] Clique em Próxima parte.",
+          "naTela": [
+            [
+              "No domingo, com a prova e as soluções oficiais, eu e o Dedé separamos os onze erros.",
+              "mesa da cozinha; a prova do Dedé e a folha de soluções; Helena e o Dedé sentados"
+            ],
+            [
+              "Cinco eram de geometria, e em quatro delas ele tinha lido a figura errado, trocando um lado pelo outro.",
+              "os onze quadradinhos vazios se agrupam: cinco ganham um triângulo desenhado; quatro deles, também uma lupa"
+            ],
+            [
+              "Quatro ficaram em branco no fim, porque acabou o tempo.",
+              "outros quatro quadradinhos ganham um relógio; os dois restantes, a gaveta “Caso esquecido”"
+            ],
+            [
+              "Se você pudesse escolher um foco só para o próximo mês, qual seria?",
+              "pausa de 3 s: os três grupos parados: triângulos com lupa, relógios, gavetas"
+            ],
+            [
+              "A gente escolheu a leitura das figuras: é o que mais se repete, e dá para treinar.",
+              "o grupo dos triângulos com lupa ganha contorno; os outros ficam parados, sem X"
+            ],
+            [
+              "O tempo melhora junto, com o marcar e voltar do ensaio.",
+              "o grupo dos relógios ganha uma setinha para o ensaio; o das gavetas, uma etiqueta “mês que vem”"
+            ],
+            [
+              "E a gente comemorou uma coisa: nas duas questões de contagem que ele acertou, ele tinha organizado a lista, como aprendeu em casa.",
+              "dois quadradinhos com visto ganham uma estrelinha; o Dedé sorri"
+            ],
+            [
+              "Na última prova do seu filho, que estratégia apareceu e vale comemorar?",
+              "pausa de 3 s: a prova com os grupos e as estrelinhas, parada"
+            ]
+          ]
         },
         {
           "key": "aplicar",
-          "titulo": "Leve a ideia para sua prática",
-          "fala": "Analise um resultado por tema, apoio e tipo de erro e escreva uma ação para a semana seguinte. Confira sua proposta por este critério: O próximo passo é específico, verificável e não se resume a fazer mais exercícios. Quando terminar, clique em Concluir aula.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Nesta semana: um foco para quatro semanas",
+          "fala": "[upbeat, welcoming voice] Nesta semana, sente com seu filho e com a última prova ou lição corrigida. [confident, clear, unhurried voice] Separe os erros pela causa, escolha um foco só para as próximas quatro semanas e escreva no caderno de três colunas. E anote uma estratégia que apareceu, para comemorar. Se seu filho quiser tentar de novo no ano que vem, o caminho é o deste curso: um problema por vez, perguntas em vez de respostas, o erro como informação e uma rotina que aguenta a semana. [curious] Qual ideia deste curso mais mudou alguma coisa na sua casa? [short pause] [upbeat, encouraging voice] No Faça você, dois resultados para ler. Depois, vem o simulado final da formação. Clique em Próxima parte.",
+          "naTela": [
+            [
+              "Nesta semana, sente com seu filho e com a última prova ou lição corrigida.",
+              "Helena de frente; uma prova corrigida ao lado"
+            ],
+            [
+              "Separe os erros pela causa, escolha um foco só para as próximas quatro semanas e escreva no caderno de três colunas.",
+              "o caderno de três colunas com uma linha no topo: “Foco: ler a figura”"
+            ],
+            [
+              "Se seu filho quiser tentar de novo no ano que vem, o caminho é o deste curso: um problema por vez, perguntas em vez de respostas, o erro como informação e uma rotina que aguenta a semana.",
+              "os desenhos das aulas aparecem em fila: o balão de pergunta, a escada, as gavetas, o caderno de três colunas, o calendário"
+            ],
+            [
+              "Qual ideia deste curso mais mudou alguma coisa na sua casa?",
+              "pausa de 3 s: os desenhos parados em fila"
+            ]
+          ]
         }
       ],
       "unidades": [],
-      "experiencia": "Analise um resultado por tema, apoio e tipo de erro e escreva uma ação para a semana seguinte.",
+      "experiencia": "Com a última prova ou lição corrigida, separe os erros pela causa, escolha um foco para as próximas quatro semanas e anote uma estratégia para comemorar.",
       "verificacao": {
         "kind": "justification",
-        "prompt": "Analise um resultado por tema, apoio e tipo de erro e escreva uma ação para a semana seguinte.",
-        "answer": "O próximo passo é específico, verificável e não se resume a fazer mais exercícios.",
-        "solution": "O próximo passo é específico, verificável e não se resume a fazer mais exercícios.",
+        "prompt": "Com a última prova ou lição corrigida, separe os erros pela causa, escolha um foco para as próximas quatro semanas e anote uma estratégia para comemorar.",
+        "answer": "A leitura do resultado separa tipos e causas dos erros, escolhe um foco possível e reconhece uma estratégia, sem reduzir tudo à nota.",
+        "solution": "A leitura do resultado separa tipos e causas dos erros, escolhe um foco possível e reconhece uma estratégia, sem reduzir tudo à nota.",
         "rubric": [
-          "O próximo passo é específico, verificável e não se resume a fazer mais exercícios."
+          "A leitura do resultado separa tipos e causas dos erros, escolhe um foco possível e reconhece uma estratégia, sem reduzir tudo à nota."
         ]
       },
-      "objetivo": "O próximo passo é específico, verificável e não se resume a fazer mais exercícios.",
-      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "objetivo": "Ler o resultado de uma prova pelo tipo de questão e pela causa de cada erro, separar classificação de aprendizagem, escolher um foco só para as próximas semanas e comemorar uma estratégia que apareceu.",
+      "prerequisitos": "Não é preciso saber resolver os problemas: o curso ensina a acompanhar, não a dar a resposta.",
+      "falaDoVideo": true,
       "ilustracao": "materiais/ilustracoes/08-ler-o-resultado-e-escolher-a-proxima-etapa.png",
       "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
     }
-  ]
+  ],
+  "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs, como professora e mãe; Debinha, Dedé e o Zappy dizem frases curtas com a própria voz."
 }

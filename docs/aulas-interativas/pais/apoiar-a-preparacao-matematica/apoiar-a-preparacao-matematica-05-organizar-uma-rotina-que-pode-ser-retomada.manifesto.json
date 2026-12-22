@@ -6,15 +6,15 @@
   "blocks": [
     {
       "key": "video-5-ideia",
-      "plannedVideo": "Título: Organizar uma rotina que pode ser retomada\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O plano de uma hora por dia\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.roteiro.md, Parte 1."
     },
     {
       "key": "video-5-caso",
-      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.roteiro.md, Parte 2."
+      "plannedVideo": "Título: O colar que ficou pela metade\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.roteiro.md, Parte 2."
     },
     {
       "key": "video-5-aplicar",
-      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.roteiro.md, Parte 3."
+      "plannedVideo": "Título: Nesta semana: dois encontros e um caderno\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.roteiro.md, Parte 3."
     },
     {
       "key": "faca-voce-explorar",
@@ -26,26 +26,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Na terça-feira, a sessão de dez minutos acaba com um problema em aberto. Como facilitar a volta?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Apagar o desenho para começar do zero</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Guardar o desenho com uma nota sobre o próximo passo</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Estender a sessão até terminar</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>A criança já fez um desenho e consegue dizer qual seria a próxima tentativa.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>O encontro de quinze minutos acabou com o problema pela metade. Seu filho já fez um desenho e sabe qual seria a próxima tentativa. O que fazer?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Esticar o encontro até terminar o problema todo</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Anotar a próxima tentativa e guardar o desenho</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Apagar o desenho e recomeçar no próximo dia</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Ainda há outro encontro nesta semana, e o desenho está pronto.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Na terça-feira, a sessão de dez minutos acaba com um problema em aberto. Como facilitar a volta?",
+          "prompt": "O encontro de quinze minutos acabou com o problema pela metade. Seu filho já fez um desenho e sabe qual seria a próxima tentativa. O que fazer?",
           "choices": [
             {
               "id": "a",
-              "label": "Apagar o desenho para começar do zero"
+              "label": "Esticar o encontro até terminar o problema todo"
             },
             {
               "id": "b",
-              "label": "Guardar o desenho com uma nota sobre o próximo passo"
+              "label": "Anotar a próxima tentativa e guardar o desenho"
             },
             {
               "id": "c",
-              "label": "Estender a sessão até terminar"
+              "label": "Apagar o desenho e recomeçar no próximo dia"
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "Um registro curto permite retomar a estratégia e respeitar o tempo combinado."
+          "explanation": "Um registro curto deixa a volta fácil e respeita o tempo combinado. Esticar desgasta o combinado; apagar joga fora o que ele já construiu."
         }
       }
     },
@@ -59,26 +59,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>A rotina planejada não coube nesta semana. Que ajuste preserva a continuidade?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Acumular todas as atividades numa sessão longa</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Cancelar até que os horários voltem a ser ideais</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Escolher um horário breve para retomar e revisar o plano</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Há um exemplo iniciado e dois horários breves possíveis na próxima semana.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>A semana ficou cheia e os dois encontros não cabem. O que preserva a rotina?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Juntar os dois encontros numa sessão longa no domingo</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Pausar a rotina até a agenda voltar ao normal</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Um encontro curto na sexta, pela próxima tentativa</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Há um problema aberto no caderno e dez minutos livres na sexta.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "A rotina planejada não coube nesta semana. Que ajuste preserva a continuidade?",
+          "prompt": "A semana ficou cheia e os dois encontros não cabem. O que preserva a rotina?",
           "choices": [
             {
               "id": "a",
-              "label": "Acumular todas as atividades numa sessão longa"
+              "label": "Juntar os dois encontros numa sessão longa no domingo"
             },
             {
               "id": "b",
-              "label": "Cancelar até que os horários voltem a ser ideais"
+              "label": "Pausar a rotina até a agenda voltar ao normal"
             },
             {
               "id": "c",
-              "label": "Escolher um horário breve para retomar e revisar o plano"
+              "label": "Um encontro curto na sexta, pela próxima tentativa"
             }
           ],
           "correctChoiceId": "c",
-          "explanation": "Uma retomada pequena e definida reduz o custo de recomeçar."
+          "explanation": "Um encontro menor mantém o fio e custa pouco para recomeçar. Juntar tudo cansa, e esperar a agenda ideal costuma virar parada de vez."
         }
       }
     }
@@ -86,8 +86,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Organizar uma rotina que pode ser retomada",
-      "objective": "O plano é viável e identifica pelo menos uma retomada posterior com caso novo.",
+      "title": "O plano de uma hora por dia",
+      "objective": "Montar com seu filho dois encontros curtos por semana, com um caderno que registra onde parou e a próxima tentativa, e trazer de volta, dias depois, uma ideia antiga com números novos.",
       "intent": "explanation",
       "blockKeys": ["video-5-ideia"],
       "workspaceKey": null,
@@ -100,8 +100,8 @@
     },
     {
       "key": "caso",
-      "title": "Uma situação para analisar",
-      "objective": "O plano é viável e identifica pelo menos uma retomada posterior com caso novo.",
+      "title": "O colar que ficou pela metade",
+      "objective": "Montar com seu filho dois encontros curtos por semana, com um caderno que registra onde parou e a próxima tentativa, e trazer de volta, dias depois, uma ideia antiga com números novos.",
       "intent": "explanation",
       "blockKeys": ["video-5-caso"],
       "workspaceKey": null,
@@ -114,8 +114,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Leve a ideia para sua prática",
-      "objective": "O plano é viável e identifica pelo menos uma retomada posterior com caso novo.",
+      "title": "Nesta semana: dois encontros e um caderno",
+      "objective": "Montar com seu filho dois encontros curtos por semana, com um caderno que registra onde parou e a próxima tentativa, e trazer de volta, dias depois, uma ideia antiga com números novos.",
       "intent": "explanation",
       "blockKeys": ["video-5-aplicar"],
       "workspaceKey": null,
