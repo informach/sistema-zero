@@ -1,4 +1,3 @@
-import { TEAM_ROLES } from '@sistemazero/core/identity'
 import type { GatewayConfigInput } from './gateway-config.schema'
 
 type Route = NonNullable<GatewayConfigInput['routes']>[number]
@@ -17,13 +16,12 @@ const CREATE_BODY_BYTES = 256 * 1024
 /** O caminho público do socket: `<prefixo>/:nodeBinding/:roomId?ticket=…`. */
 export const MULTIPLAYER_SOCKET_PATH_PREFIX = '/multiplayer/v1/socket'
 
-/**
- * Quem alcança o Multiplayer pela borda DURANTE A CONSTRUÇÃO (decisão de 07/12/2026): só a equipe,
- * e só na staging (a produção não tem `MULTIPLAYER_URL`). Não é a regra de quem pode jogar: essa
- * é só a `HostingPolicy` do serviço (hoje `ConstructionTeamPolicy`, a mesma lista). Quando os
- * direitos entrarem pela `HostingPolicy`, esta trava sai daqui (fica `statuses: ['active']`).
+/*
+ * A trava da construção (só a equipe, de 07/12/2026) saiu em 22/12/2026 (Etapa 5.5, depois da
+ * outra família e dos convidados): quem pode abrir sala ou jogar é só a `HostingPolicy` do serviço
+ * (`MP_HOSTING_POLICY=members`: a regra do editor, as chaves dos pais e o convite). A borda só
+ * exige conta ativa. A produção continua sem `MULTIPLAYER_URL` (sem rotas do Multiplayer).
  */
-const CONSTRUCTION_ROLES = [...TEAM_ROLES]
 
 function isLoopbackHost(url: URL): boolean {
   const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, '')
@@ -92,7 +90,7 @@ export function multiplayerGatewayFromEnv(
     service: 'multiplayer',
     methods: ['POST'],
     auth: { required: true, mode: 'any', strategies: ['jwt'] },
-    authorize: { roles: CONSTRUCTION_ROLES, statuses: ['active'] },
+    authorize: { statuses: ['active'] },
     transforms: [
       { type: 'header-inject', options: { headers: { 'x-internal-token': token } } },
       { type: 'path-rewrite', options: { stripPrefix: '/multiplayer' } },

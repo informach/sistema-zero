@@ -345,18 +345,20 @@ function sessionsWithoutDeliveryActor(): SessionUser[] {
 }
 
 describe('BFF da sala online (só a equipe, só o projeto salvo de quem pede)', () => {
-  test('quem não é da equipe não alcança nada, nem a borda', async () => {
-    for (const session of [user('customer'), null]) {
-      const s = setup({ session })
-      const responses = [
-        await s.routes.rooms.POST(post({ origin: { kind: 'saved-project', projectId } }, KEY)),
-        await s.routes.admission.POST(post({ generation: 1 }), ctx),
-        await s.routes.artifact.GET(new Request('https://kids.test/x'), ctx),
-        await s.routes.close.POST(post({ generation: 1 }), ctx),
-      ]
-      expect(responses.map((response) => response.status)).toEqual([404, 404, 404, 404])
-      expect(s.calls).toEqual([])
-    }
+  test('sem sessão nada passa; sem a trava da equipe (22/12), quem não é da equipe chega à borda', async () => {
+    const none = setup({ session: null })
+    const responses = [
+      await none.routes.rooms.POST(post({ origin: { kind: 'saved-project', projectId } }, KEY)),
+      await none.routes.admission.POST(post({ generation: 1 }), ctx),
+      await none.routes.artifact.GET(new Request('https://kids.test/x'), ctx),
+      await none.routes.close.POST(post({ generation: 1 }), ctx),
+    ]
+    expect(responses.map((response) => response.status)).toEqual([401, 401, 401, 401])
+    expect(none.calls).toEqual([])
+    // Quem pode entrar é a regra do serviço (a política do Members), não o papel no BFF.
+    const customer = setup({ session: user('customer') })
+    await customer.routes.admission.POST(post({ generation: 1 }), ctx)
+    expect(customer.calls.length).toBeGreaterThan(0)
   })
 
   test('o pedido do navegador escolhe só o projeto; o resto vem do Members e da assinatura', async () => {
@@ -975,11 +977,11 @@ describe('BFF dos convites (Etapa 5.3a, só a equipe)', () => {
     expect(s.calls).toEqual([])
   })
 
-  test('fora da equipe, as rotas nem existem', async () => {
+  test('sem a trava da equipe (22/12), quem não é da equipe chega à borda', async () => {
     const s = setup({ session: user('customer') })
-    expect((await s.routes.invitation.POST(post({}), ctx)).status).toBe(404)
-    expect((await s.routes.requestAdmission.POST(body({ code }))).status).toBe(404)
-    expect(s.calls).toEqual([])
+    await s.routes.invitation.POST(post({}), ctx)
+    await s.routes.requestAdmission.POST(body({ code }))
+    expect(s.calls.length).toBe(2)
   })
 })
 
@@ -1089,12 +1091,12 @@ describe('BFF do responsável da criança de outra família (Etapa 5.3b, só a e
     }
   })
 
-  test('fora da equipe (a trava da construção), as rotas nem existem', async () => {
+  test('sem a trava da equipe (22/12), o responsável que não é da equipe chega à borda', async () => {
     const s = setup({ session: user('customer') })
     const me = s.session as SessionUser
-    expect((await s.routes.guardianAdmissions.GET(post({}), childCtx())).status).toBe(404)
-    expect((await s.routes.guardianRevokeTrustedLink.POST(write(me), linkCtx())).status).toBe(404)
-    expect(s.calls).toEqual([])
+    await s.routes.guardianAdmissions.GET(post({}), childCtx())
+    await s.routes.guardianRevokeTrustedLink.POST(write(me), linkCtx())
+    expect(s.calls.length).toBe(2)
   })
 })
 
@@ -1169,11 +1171,11 @@ describe('BFF dos convidados gratuitos do responsável (Etapa 5.4, só a equipe)
     }
   })
 
-  test('fora da equipe (a trava da construção), as rotas nem existem', async () => {
+  test('sem a trava da equipe (22/12), o responsável que não é da equipe chega à borda', async () => {
     const s = setup({ session: user('customer') })
     const me = s.session as SessionUser
-    expect((await s.routes.guests.GET()).status).toBe(404)
-    expect((await s.routes.guestCode.POST(write(me), guestCtx())).status).toBe(404)
-    expect(s.calls).toEqual([])
+    await s.routes.guests.GET()
+    await s.routes.guestCode.POST(write(me), guestCtx())
+    expect(s.calls.length).toBe(2)
   })
 })

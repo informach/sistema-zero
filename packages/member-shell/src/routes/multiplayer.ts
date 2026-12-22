@@ -16,7 +16,6 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { learningDeliveryActor } from '../lib/learning-delivery-actor'
 import { documentMatchesParentSession, readParentSession } from '../lib/parent-session'
-import { isPrivilegedRole } from '../lib/studio-tier'
 import type { CreationDownloadTicketView, SessionUser } from '../lib/types'
 import { StudioStorageDownloadError, signCreationDownload } from '../server/creation-download'
 import type { CallOpts, GatewayModule, GatewayResponse } from '../server/gateway'
@@ -155,7 +154,6 @@ const json = (body: unknown, status: number, headers: Record<string, string> = {
     status,
     headers: { 'Cache-Control': 'private, no-store', ...headers },
   })
-const notFound = () => json({ error: { code: 'NOT_FOUND' } }, 404)
 const invalid = () => json({ error: { code: 'INVALID_INPUT' } }, 400)
 const conflict = (code: string, message: string) => json({ error: { code, message } }, 409)
 
@@ -413,8 +411,8 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
   }
 
   /**
-   * O ponto único de decisão de toda rota da sala: quem não é da equipe vê 404; da equipe, só a
-   * sessão que fala por si (a conta adulta ou o perfil) segue. Suporte (mesmo em modo de escrita,
+   * O ponto único de decisão de toda rota da sala: só a sessão que fala por si (a conta adulta ou o
+   * perfil) segue; quem pode abrir ou jogar é a regra do serviço (a trava da equipe saiu em 22/12). Suporte (mesmo em modo de escrita,
    * que a borda deixa passar), crachá e sessão sem o SID regular recebem 403 antes de qualquer
    * leitura: nem a cópia de ninguém, nem o corpo, nem a borda.
    */
@@ -422,21 +420,20 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
     { user: SessionUser; actor: DeliveryActor } | Response
   > {
     const user = await deps.session.getSession()
-    if (!user || !isPrivilegedRole(user.role)) return notFound()
+    if (!user) return json({ error: { code: 'UNAUTHORIZED' } }, 401)
     const actor = learningDeliveryActor(user)
     if (!actor) return json({ error: { code: 'FORBIDDEN' } }, 403)
     return { user, actor }
   }
   /**
    * O responsável da criança de outra família (5.3b): só a conta adulta na própria sessão regular
-   * do Família (a régua única `readParentSession`: perfil, criança, suporte e crachá nunca). Fora
-   * da equipe, 404, como as outras rotas da sala, enquanto durar a trava da construção. As
+   * do Família (a régua única `readParentSession`: perfil, criança, suporte e crachá nunca). As
    * escritas exigem que o documento prove a mesma sessão (`x-sz-session`). A guarda de cada
    * criança quem confere é o serviço (pelo Members e o Auth).
    */
   async function guardianSession(write?: Request): Promise<true | Response> {
     const user = await deps.session.getSession()
-    if (!user || !isPrivilegedRole(user.role)) return notFound()
+    if (!user) return json({ error: { code: 'UNAUTHORIZED' } }, 401)
     const verdict = readParentSession(user)
     if (!verdict.ok)
       return verdict.reason === 'unauthorized'

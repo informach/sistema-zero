@@ -3,7 +3,6 @@ import {
   GUEST_SESSION_EXCHANGE_PATH,
   SPONSORED_GUESTS_PATH,
 } from '@sistemazero/core/family-identity/sponsored-play'
-import { TEAM_ROLES } from '@sistemazero/core/identity'
 import type { GatewayConfigInput } from './gateway-config.schema'
 
 type Route = GatewayConfigInput['routes'][number]
@@ -29,9 +28,7 @@ export function sponsoredPlayGatewayRoutes(transforms: Route['transforms']): Rou
     pathPattern,
     service: 'auth',
     auth: { required: true, mode: 'any', strategies: ['jwt'] },
-    // Revisão da 5.4: criar convidado e gerar código seguem a trava da construção do Multiplayer
-    // (só a equipe, como as rotas `/multiplayer/*`); a trava sai junto com a delas.
-    authorize: { statuses: ['active'], roles: [...TEAM_ROLES] },
+    authorize: { statuses: ['active'] },
     transforms,
     rateLimit: { max, windowMs: 60_000, by: 'principal' },
     ...(method === 'GET' ? {} : { maxBodyBytes: 1024, audit: {} }),

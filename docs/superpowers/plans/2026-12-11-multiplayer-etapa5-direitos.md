@@ -307,3 +307,10 @@ O fechamento segue a regra da frente:
 4. recibo em `docs/qa/multiplayer/ETAPA-5-x-*.md`;
 5. integração na staging;
 6. conferência na staging com a conta da equipe e com uma conta Kids de teste.
+
+**Trava da equipe retirada (22/12/2026, pedido dela de fechar o passo 2):** com a 5.3b e a 5.4
+prontas e revisadas, as rotas `/multiplayer/*` e as de convidado na borda exigem só conta ativa, e
+o BFF não confere mais o papel da equipe. Quem abre ou joga é só a `HostingPolicy`
+(`MP_HOSTING_POLICY=members` na staging). Nada abre para as crianças por isso: as chaves dos pais
+nascem desligadas e só aparecem com `MULTIPLAYER_FAMILY_CONTROLS=on`, e a extensão no editor
+continua só para a equipe até as telas da criança (MP-45). A produção continua sem `MULTIPLAYER_URL`.
