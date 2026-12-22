@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Leituras fortes\n\nConstruir um contador e encontrar um erro na comparação do valor de fronteira.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a03-p01"
+      "plannedVideo": "Título: Contar não é somar\n\nConstruir um contador e encontrar um erro na comparação do valor de fronteira.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a03-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O caso que faltava\n\nConstruir um contador e encontrar um erro na comparação do valor de fronteira.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a03-p02"
+      "plannedVideo": "Título: Barrada aos 12\n\nConstruir um contador e encontrar um erro na comparação do valor de fronteira.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a03-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "A sequência é 2, 6, 4. O contador parte de zero.",
+              "rever": "Um contador começa em zero e sobe um cada vez que a regra vale, seja qual for o valor, como a Debinha contando os colegas das embaixadinhas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "contar",
-                  "historia": "A antena registra dois, seis e quatro. Queremos contar quantas leituras atingem quatro ou mais. O contador começa em zero. Para cada valor que atende à regra, some uma ocorrência. Somar os valores mediria outra coisa. Compare as duas formas de atualizar o contador.",
-                  "titulo": "Leituras fortes",
+                  "historia": "Na quadra, a turma fez um desafio de embaixadinhas, e a Debinha anotou o resultado de três colegas: 8, 15 e 12. Ela quer saber quantos chegaram a 10 ou mais. Para isso, ela usa um contador, uma informação guardada que começa em zero. Ela olha um resultado de cada vez: se chegou a 10, o contador sobe um; se não chegou, fica como está. Repare que o contador sobe um por colega, tenha ele feito 12 ou 15. Ele conta quantas vezes a regra valeu, e não quantas embaixadinhas foram. Então, quantos colegas chegaram a 10 ou mais? Mostre com os dedos. Dois: o do 15 e o do 12. Só que o Dedé somou 15 com 12 e disse que a resposta era 27. Esse número responde à pergunta da Debinha? E o que ele mede? Guarde essa ideia, porque daqui a pouco é você quem vai contar as leituras fortes de uma antena.",
+                  "titulo": "Contar não é somar",
                   "quadro": "A sequência é 2, 6, 4. O contador parte de zero.",
                   "grupos": [
                     {
@@ -69,7 +69,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Entradas 3, 4, 5. Esperamos duas leituras de 4 ou mais.",
+              "rever": "Sugestão de uma ferramenta é palpite: reproduza o erro com a mesma entrada, teste o valor do limite e mude uma parte só, como a equipe fez com a idade 12 do cineclube.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -81,8 +81,8 @@
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "depurar",
-                  "historia": "Uma ferramenta de inteligência artificial sugeriu uma regra. Ela passa no teste com dois e seis. Quando o sensor marca quatro, uma leitura se perde. Execute a sugestão, formule uma hipótese e mude só o bloco necessário. Teste outra vez com a mesma entrada.",
-                  "titulo": "O caso que faltava",
+                  "historia": "No laboratório, a equipe montou o aplicativo do cineclube da escola. O filme de sexta é para quem tem 12 anos ou mais, e uma ferramenta de inteligência artificial sugeriu a regra: libera se a idade for maior que 12. O Dedé testou com 10 anos, e o aplicativo barrou. Testou com 15, e liberou. Aí a Debinha, que tem exatamente 12, tentou entrar e foi barrada. Sugestão de máquina é um palpite, e palpite se testa. O jeito é reproduzir o erro, pensar numa hipótese e mudar só uma parte. Responda com o polegar: pela regra sugerida, 12 é maior que 12? Não é, e por isso a Debinha ficou de fora. Por que os testes com 10 e com 15 não pegaram esse erro? E que palavra da regra você trocaria? Agora é a sua vez: conte as leituras fortes da antena e, depois, conserte a regra que uma ferramenta sugeriu.",
+                  "titulo": "Barrada aos 12",
                   "quadro": "Entradas 3, 4, 5. Esperamos duas leituras de 4 ou mais.",
                   "grupos": [
                     {
@@ -117,7 +117,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Leituras fortes",
+      "title": "Contar não é somar",
       "objective": "Construir um contador e encontrar um erro na comparação do valor de fronteira.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -131,7 +131,7 @@
     },
     {
       "key": "parte-2",
-      "title": "O caso que faltava",
+      "title": "Barrada aos 12",
       "objective": "Construir um contador e encontrar um erro na comparação do valor de fronteira.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

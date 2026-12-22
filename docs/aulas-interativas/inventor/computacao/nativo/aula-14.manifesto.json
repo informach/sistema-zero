@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Dois pontos para chegar\n\nProgramar pontuação e encerramento, jogar e revisar o comportamento de uma corrida por turnos.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a14-p01"
+      "plannedVideo": "Título: O Pega-Pipoca\n\nProgramar pontuação e encerramento, jogar e revisar o comportamento de uma corrida por turnos.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a14-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Uma fase mais longa\n\nProgramar pontuação e encerramento, jogar e revisar o comportamento de uma corrida por turnos.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a14-p02"
+      "plannedVideo": "Título: A fase mais longa\n\nProgramar pontuação e encerramento, jogar e revisar o comportamento de uma corrida por turnos.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a14-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Rochas não pontuam. Teste a pista e confira as regras.",
+              "rever": "A regra de um jogo tem peças: quanto vale cada coisa, o placar que guarda os pontos e quando a partida termina. Teste a vitória e a partida sem pontos, como no Pega-Pipoca.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "jogo",
-                  "historia": "Vamos construir um jogo por turnos. Em cada coluna escolha a pista de cima ou a de baixo. Uma estrela vale um ponto e uma rocha não dá pontos. O objetivo é atingir dois pontos e parar imediatamente. Monte a regra. Depois, experimente os dois caminhos e confira o placar.",
-                  "titulo": "Dois pontos para chegar",
+                  "historia": "A dupla programou um jogo, o Pega-Pipoca. A panela solta pipocas e milhos queimados, e você mexe o pote para pegar. A regra do jogo tem três peças: quanto vale cada coisa, onde o placar guarda os pontos e quando a partida termina. Na primeira versão, pipoca vale 1, milho queimado vale zero, e a partida termina quando o placar chega a 5. O placar é uma variável: ele começa em zero e muda a cada pipoca. Pipoca, pipoca, milho queimado, pipoca. Quantos pontos tem o placar? Mostre com os dedos. Três, porque o milho queimado não mudou nada. Para testar, o Dedé só jogou partidas em que ganhava. Por que testar uma partida em que você só pega milho queimado é tão importante quanto testar a vitória? Guarde essa ideia, porque daqui a pouco é você quem vai programar uma corrida por turnos.",
+                  "titulo": "O Pega-Pipoca",
                   "quadro": "Rochas não pontuam. Teste a pista e confira as regras.",
                   "grupos": [
                     {
@@ -69,7 +69,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Estrela vale 1. Rocha vale zero. A nova meta é 3.",
+              "rever": "Para mudar o jogo, reproduza o erro, ache a peça da regra que causa o problema e mude só ela, como a Debinha fez na fase dois do Pega-Pipoca.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -81,8 +81,8 @@
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "ajustar",
-                  "historia": "A equipe quer uma fase de três pontos. Reutilize a regra do placar e mude apenas a meta. A primeira versão ainda para na segunda estrela. Reproduza a falha e confira se a nova versão também funciona quando a nave encontra uma rocha.",
-                  "titulo": "Uma fase mais longa",
+                  "historia": "A turma pediu uma fase mais difícil do Pega-Pipoca, que só termina com 8 pontos. O Dedé mudou o título para fase dois e chamou a turma. Só que a partida acabou de novo no quinto ponto. Antes de mudar tudo, a Debinha seguiu um método: reproduzir o erro, jogando até o quinto ponto, pensar em qual peça da regra fez a partida acabar antes, mudar só essa peça e testar de novo. E ela não deixou o Dedé fazer a pipoca valer 2 para chegar mais rápido, porque aí seria outro jogo. Responda com o polegar: a peça que diz quanto vale a pipoca está errada? Não está: cada pipoca soma 1, como deveria. Então, qual peça da regra você mudaria, e como testaria se a fase dois termina na hora certa? Agora é a sua vez: programe a corrida com placar e meta e, depois, ajuste a regra para uma fase mais longa.",
+                  "titulo": "A fase mais longa",
                   "quadro": "Estrela vale 1. Rocha vale zero. A nova meta é 3.",
                   "grupos": [
                     {
@@ -121,7 +121,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Dois pontos para chegar",
+      "title": "O Pega-Pipoca",
       "objective": "Programar pontuação e encerramento, jogar e revisar o comportamento de uma corrida por turnos.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -135,7 +135,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Uma fase mais longa",
+      "title": "A fase mais longa",
       "objective": "Programar pontuação e encerramento, jogar e revisar o comportamento de uma corrida por turnos.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

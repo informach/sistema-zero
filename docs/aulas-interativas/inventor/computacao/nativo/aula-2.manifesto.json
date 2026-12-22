@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Caminhos ao redor da cratera\n\nRepresentar uma rota com blocos ordenados e combinar repetição e seleção no programa de coleta.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a02-p01"
+      "plannedVideo": "Título: O caminho por mensagem\n\nRepresentar uma rota com blocos ordenados e combinar repetição e seleção no programa de coleta.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a02-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A garra automática\n\nRepresentar uma rota com blocos ordenados e combinar repetição e seleção no programa de coleta.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a02-p02"
+      "plannedVideo": "Título: Carteira por carteira\n\nRepresentar uma rota com blocos ordenados e combinar repetição e seleção no programa de coleta.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a02-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "O robô segue a ordem dos blocos. O centro está bloqueado.",
+              "rever": "Quem executa segue as instruções na ordem em que estão escritas, como o Dedé com a mensagem da Debinha. Trocar a ordem muda onde se chega, e pode existir mais de um caminho certo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "trilha",
-                  "historia": "O veículo começa no canto de baixo, à esquerda. A antena está no canto oposto e existe uma cratera no centro. Cada seta atravessa uma casa. Planeje quatro passos e observe a execução. Há mais de um caminho. Troque a ordem de dois passos para testar sua hipótese.",
-                  "titulo": "Caminhos ao redor da cratera",
+                  "historia": "No primeiro dia, a Debinha mandou ao Dedé, por mensagem, o caminho do laboratório. O certo era: sobe a escada, vira à esquerda e entra na terceira porta. Só que, na pressa, ela trocou duas instruções de lugar. O Dedé seguiu a mensagem na ordem, sem pular nenhuma, e abriu a porta da sala dos professores. As instruções eram as mesmas; o que mudou foi a ordem. Uma sequência de instruções precisas, que alguém executa na ordem, é um algoritmo. Quem executa não adivinha: faz o que está escrito. Compare as duas versões e aponte as instruções que trocaram de lugar. Isso, o vira à esquerda e o entra na terceira porta. Agora pense: existe só um caminho certo até o laboratório? Por quê? Guarde essa ideia, porque daqui a pouco é você quem vai planejar o percurso de um veículo lunar.",
+                  "titulo": "O caminho por mensagem",
                   "quadro": "O robô segue a ordem dos blocos. O centro está bloqueado.",
                   "grupos": [
                     {
@@ -73,7 +73,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Em cada volta, avance e então decida se usa a garra.",
+              "rever": "A repetição faz o mesmo trecho uma vez para cada lugar, e a condição dentro dela decide o que fazer em cada um, como o Dedé recolhendo o que ficou nas carteiras.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -82,8 +82,8 @@
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "ciclo",
-                  "historia": "Na segunda pista, há minério em algumas casas. O veículo avança antes de verificar o chão. Dentro de cada volta, a garra deve fechar só onde houver minério. Esse teste é uma condição. Um bloco de repetição permite percorrer a faixa inteira sem escrever quatro vezes o mesmo comando.",
-                  "titulo": "A garra automática",
+                  "historia": "No fim da aula, o Dedé ficou de recolher o que a turma esqueceu na fileira. Ele faz assim: anda até a próxima carteira, olha em cima e, se tiver alguma coisa esquecida, põe na caixa de achados. Repare nas duas ideias juntas. A repetição faz o mesmo trecho uma vez para cada carteira, sem escrever cinco vezes a mesma coisa. E, dentro dela, a condição decide: só recolhe se tiver objeto. A fileira tem cinco carteiras, e só duas têm coisas esquecidas: um estojo e um fone. Quantas vezes o trecho se repete? Mostre com os dedos. Cinco, uma por carteira, mesmo recolhendo só duas coisas. E se o recolher ficasse fora do se, o que o Dedé faria nas carteiras vazias? Agora é a sua vez: leve o veículo até a antena sem cair na cratera e, depois, programe a garra que recolhe as pedras.",
+                  "titulo": "Carteira por carteira",
                   "quadro": "Em cada volta, avance e então decida se usa a garra.",
                   "grupos": [
                     {
@@ -122,7 +122,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Caminhos ao redor da cratera",
+      "title": "O caminho por mensagem",
       "objective": "Representar uma rota com blocos ordenados e combinar repetição e seleção no programa de coleta.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -136,7 +136,7 @@
     },
     {
       "key": "parte-2",
-      "title": "A garra automática",
+      "title": "Carteira por carteira",
       "objective": "Representar uma rota com blocos ordenados e combinar repetição e seleção no programa de coleta.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

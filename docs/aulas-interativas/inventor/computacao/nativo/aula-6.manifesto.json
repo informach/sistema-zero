@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Da coleta à entrega\n\nDecompor a entrega de uma amostra e reutilizar uma rotina parametrizada.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a06-p01"
+      "plannedVideo": "Título: O vídeo da feira\n\nDecompor a entrega de uma amostra e reutilizar uma rotina parametrizada.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a06-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A mesma rotina em duas bases\n\nDecompor a entrega de uma amostra e reutilizar uma rotina parametrizada.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a06-p02"
+      "plannedVideo": "Título: Uma rotina, duas turmas\n\nDecompor a entrega de uma amostra e reutilizar uma rotina parametrizada.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a06-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Cada módulo depende do resultado do anterior.",
+              "rever": "Módulos são partes que recebem alguma coisa e entregam outra. Cada um depende do que o anterior entregou, como o roteiro, a gravação e a edição do vídeo da feira.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "modulos",
-                  "historia": "Uma equipe cuida do sensor, outra do depósito. O sensor encontra a pedra. A garra pega o objeto encontrado. O depósito recebe o que está na garra. Essas partes menores são módulos. Vamos experimentar o que ocorre quando um módulo começa sem receber o que precisa.",
-                  "titulo": "Da coleta à entrega",
+                  "historia": "Para a feira de ciências, a equipe vai fazer um vídeo de um minuto sobre o veículo lunar. Eles dividiram o trabalho em partes menores: escrever o roteiro, gravar e editar. Cada parte recebe alguma coisa e entrega outra: o roteiro vira a lista de cenas, a gravação vira os vídeos, e a edição junta tudo. Partes assim, feitas e testadas separadamente, se chamam módulos. Só que o Dedé abriu o editor antes de gravar e ficou olhando uma tela vazia: o módulo dele não recebeu o que precisava. Qual módulo tem que começar primeiro? Aponte. O roteiro, porque ele entrega as cenas para a gravação. Agora o vídeo ficou pronto, mas sem som. Em qual módulo você procuraria o problema primeiro, e por quê? Guarde essa ideia, porque daqui a pouco é você quem vai organizar os módulos da entrega de uma amostra.",
+                  "titulo": "O vídeo da feira",
                   "quadro": "Cada módulo depende do resultado do anterior.",
                   "grupos": [
                     {
@@ -69,7 +69,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Uma chamada entrega o lote informado. Sul tem 2, Norte tem 3.",
+              "rever": "Uma rotina tem nome e recebe um número: cada chamada usa o número do seu caso, como a rotina montar kits da Debinha, chamada uma vez para cada turma.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -81,8 +81,8 @@
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "reuso",
-                  "historia": "A rotina entregar recebe um número e faz uma viagem por amostra. Há duas na Base Sul e três na Norte. As equipes podem começar por qualquer base. Uma chamada por base é suficiente se cada uma passar o tamanho correto de seu lote.",
-                  "titulo": "A mesma rotina em duas bases",
+                  "historia": "Na feira, cada turma visitante ganha kits do laboratório, e montar um kit é sempre igual: pegar a caixa, pôr o manual, pôr as peças e fechar. A Debinha transformou isso numa rotina, um trecho com nome, montar kits, que recebe um número e repete os passos uma vez para cada kit. O sexto ano A pediu 3 kits, e o sexto B pediu 4. Em vez de copiar a rotina, ela chama a mesma rotina duas vezes, cada vez com o número da turma. Quantas chamadas da rotina atendem as duas turmas? Mostre com os dedos. Duas: uma com 3 e outra com 4. Agora pense: por que é melhor uma rotina que recebe o número do que duas rotinas copiadas, uma para cada turma? O que acontece quando o manual muda? Agora é a sua vez: ordene os módulos da entrega da amostra e, depois, use a mesma rotina para atender duas bases.",
+                  "titulo": "Uma rotina, duas turmas",
                   "quadro": "Uma chamada entrega o lote informado. Sul tem 2, Norte tem 3.",
                   "grupos": [
                     {
@@ -117,7 +117,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Da coleta à entrega",
+      "title": "O vídeo da feira",
       "objective": "Decompor a entrega de uma amostra e reutilizar uma rotina parametrizada.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -131,7 +131,7 @@
     },
     {
       "key": "parte-2",
-      "title": "A mesma rotina em duas bases",
+      "title": "Uma rotina, duas turmas",
       "objective": "Decompor a entrega de uma amostra e reutilizar uma rotina parametrizada.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

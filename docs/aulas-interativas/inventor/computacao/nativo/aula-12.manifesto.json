@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Do minério à oficina\n\nRelacionar extração, fabricação, uso, reparo e descarte de equipamentos a decisões de consumo.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a12-p01"
+      "plannedVideo": "Título: O controle que anda sozinho\n\nRelacionar extração, fabricação, uso, reparo e descarte de equipamentos a decisões de consumo.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a12-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Depois da missão\n\nRelacionar extração, fabricação, uso, reparo e descarte de equipamentos a decisões de consumo.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a12-p02"
+      "plannedVideo": "Título: O notebook sem conserto\n\nRelacionar extração, fabricação, uso, reparo e descarte de equipamentos a decisões de consumo.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a12-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "O aparelho ainda funciona. Só o cabo removível falhou.",
+              "rever": "Todo aparelho tem uma história que começa na extração e passa pela fábrica, pelo transporte e pelo uso até o descarte. Consertar a peça que falhou adia um aparelho novo, como o controle do Dedé.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "vida",
-                  "historia": "Antes de funcionar, um tablet exigiu extração de minerais, fabricação e transporte. O modelo mais novo apareceu, mas o nosso ainda atende à missão. A falha está no cabo removível. Compare o impacto de trocar tudo com o de substituir só a parte defeituosa.",
-                  "titulo": "Do minério à oficina",
+                  "historia": "O controle de videogame do Dedé começou a andar sozinho: o personagem anda mesmo sem ele tocar no botão. E bem nessa semana saiu um modelo novo, com luzinhas. Só que esse controle tem uma história longa: alguém tirou da terra os metais e o petróleo do plástico, uma fábrica montou as peças, um navio e um caminhão trouxeram tudo, e um dia ele vai virar lixo eletrônico. Cada aparelho novo começa tudo outra vez. Na assistência, o defeito era uma peça do botão gasta, que dá para trocar. Responda com o polegar: o controle antigo ficou inútil só porque saiu outro? Não ficou: ele ainda faz tudo o que o Dedé precisa. Trocar a peça ou comprar outro controle: o que cada escolha muda nessa história? Guarde essa ideia, porque daqui a pouco é você quem vai decidir o destino de um tablet da missão.",
+                  "titulo": "O controle que anda sozinho",
                   "quadro": "O aparelho ainda funciona. Só o cabo removível falhou.",
                   "grupos": [
                     {
@@ -69,7 +69,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "O aparelho contém arquivos da turma. Um adulto acompanha a entrega.",
+              "rever": "Um aparelho sem conserto guarda informações e peças que pedem cuidado: com um adulto, cuide primeiro do que está guardado nele e procure o destino certo para as peças, como no notebook da família da Debinha.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -81,8 +81,8 @@
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "coleta",
-                  "historia": "Um tablet foi avaliado e não tem conserto. As peças podem conter materiais aproveitáveis e substâncias que exigem manejo especializado. Com um adulto, proteja os dados antes da entrega e procure um ponto autorizado. Não desmonte peças nem leve baterias para o lixo comum.",
-                  "titulo": "Depois da missão",
+                  "historia": "Na casa da Debinha, o notebook antigo da família não liga mais e não tem conserto. Alguém sugeriu jogar no lixo de casa. Só que um eletrônico guarda duas coisas que pedem cuidado. Uma são as informações: fotos, documentos, senhas salvas. A outra são as peças: a bateria pode pegar fogo se for amassada, e alguns metais contaminam a terra e a água. E muitas peças têm materiais que podem ser recuperados no lugar certo. Responda com o polegar: o lixo comum é um bom destino para ele? Não é, porque a bateria e os metais precisam de tratamento especial. Antes de entregar, o que precisa sair dele, e quem deveria fazer isso com a Debinha? Agora é a sua vez: resolva a falha de um tablet com menos descarte e, depois, prepare um aparelho sem conserto para o descarte responsável.",
+                  "titulo": "O notebook sem conserto",
                   "quadro": "O aparelho contém arquivos da turma. Um adulto acompanha a entrega.",
                   "grupos": [
                     {
@@ -113,7 +113,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Do minério à oficina",
+      "title": "O controle que anda sozinho",
       "objective": "Relacionar extração, fabricação, uso, reparo e descarte de equipamentos a decisões de consumo.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -127,7 +127,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Depois da missão",
+      "title": "O notebook sem conserto",
       "objective": "Relacionar extração, fabricação, uso, reparo e descarte de equipamentos a decisões de consumo.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

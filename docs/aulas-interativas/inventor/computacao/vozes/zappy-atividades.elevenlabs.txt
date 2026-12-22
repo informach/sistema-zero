@@ -1,0 +1,479 @@
+Oi! Eu sou a Helena, e eu acompanho a turma no laboratório de projetos da escola, onde a equipe prepara a Missão Aurora. Repare no aplicativo de ônibus da Debinha. Ele mostra a linha 702, a chegada em 4 minutos e se o ônibus está lotado: sim. As três parecem dados iguais, mas cada uma serve para uma coisa. Com o 4 dá para fazer conta: daqui a 2 minutos, faltam 2. Já o 702 é o nome da linha, e ninguém soma 1 ao 702. E o lotado só pode ser sim ou não. Na programação, esses jeitos de usar se chamam tipos de dados: texto, número e o tipo lógico, de sim ou não. Qual das três informações você usaria numa conta? Aponte. Isso, os 4 minutos. E o número da sua casa: ele é texto ou número? Por quê? Guarde essa ideia, porque daqui a pouco é você quem vai separar os dados de um veículo lunar.
+
+Separe os dados da nave por tipo.
+
+O nome inteiro é uma etiqueta.
+
+O que pode entrar em uma soma? Qual campo só admite dois estados?
+
+Cada dado tem um tipo pelo uso: número entra em conta, texto dá nome, e o tipo lógico só guarda sim ou não, como no aplicativo de ônibus da Debinha.
+
+O sete identifica a nave junto com Lua.
+
+Conte as células. Depois observe que o sinal só pode estar ligado ou desligado.
+
+Texto identifica, número permite calcular e um valor lógico registra sim ou não.
+
+Na cantina, o aplicativo do cartão da escola responde uma pergunta só: dá para comprar o lanche? Para isso, ele recebe o saldo do cartão e compara com o preço. O dado que entra se chama entrada, e a resposta que sai é a saída. A entrada é um número, porque entra em conta, e a saída é do tipo lógico, porque a pergunta só aceita sim ou não. Definir um problema é isso: dizer o que entra, o que sai e a regra que liga os dois. O lanche custa 6 reais, e o Dedé tem 3 no cartão. Dá para comprar? Responda com o polegar: para cima é sim, para baixo é não. Não dá: 3 não cobre 6. E se o aplicativo recebesse o nome do Dedé no lugar do saldo, ele conseguiria responder? Por quê? Agora é a sua vez: separe por tipo os dados do veículo Lua 7 e, depois, monte a entrada e a saída do teste de partida.
+
+Monte a entrada e a saída do teste de partida.
+
+O que muda quando a nave recarrega?
+
+Que tipo de resposta cabe numa pergunta como “pode sair”?
+
+Definir um problema é dizer o que entra, o que sai e a regra que liga os dois, como o saldo que entra e o sim ou não que sai no aplicativo da cantina.
+
+A regra compara uma medida com três. O nome ou a cor não dão essa medida.
+
+A tela precisa responder à pergunta de partida, não identificar a nave.
+
+O programa recebe uma quantidade e devolve uma decisão. Três já atende ao limite.
+
+No primeiro dia, a Debinha mandou ao Dedé, por mensagem, o caminho do laboratório. O certo era: sobe a escada, vira à esquerda e entra na terceira porta. Só que, na pressa, ela trocou duas instruções de lugar. O Dedé seguiu a mensagem na ordem, sem pular nenhuma, e abriu a porta da sala dos professores. As instruções eram as mesmas; o que mudou foi a ordem. Uma sequência de instruções precisas, que alguém executa na ordem, é um algoritmo. Quem executa não adivinha: faz o que está escrito. Compare as duas versões e aponte as instruções que trocaram de lugar. Isso, o vira à esquerda e o entra na terceira porta. Agora pense: existe só um caminho certo até o laboratório? Por quê? Guarde essa ideia, porque daqui a pouco é você quem vai planejar o percurso de um veículo lunar.
+
+Chegue à antena em quatro passos sem pisar na cratera.
+
+Contorne o centro por uma das bordas.
+
+Veja onde o veículo para. Em que passo ele mudou de direção?
+
+Quem executa segue as instruções na ordem em que estão escritas, como o Dedé com a mensagem da Debinha. Trocar a ordem muda onde se chega, e pode existir mais de um caminho certo.
+
+Observe a borda escolhida.
+
+Procure a cratera no centro. Se mudou de direção cedo demais, troque a segunda seta.
+
+Você criou uma sequência executável. Outra rota funciona se você começar pela outra borda.
+
+No fim da aula, o Dedé ficou de recolher o que a turma esqueceu na fileira. Ele faz assim: anda até a próxima carteira, olha em cima e, se tiver alguma coisa esquecida, põe na caixa de achados. Repare nas duas ideias juntas. A repetição faz o mesmo trecho uma vez para cada carteira, sem escrever cinco vezes a mesma coisa. E, dentro dela, a condição decide: só recolhe se tiver objeto. A fileira tem cinco carteiras, e só duas têm coisas esquecidas: um estojo e um fone. Quantas vezes o trecho se repete? Mostre com os dedos. Cinco, uma por carteira, mesmo recolhendo só duas coisas. E se o recolher ficasse fora do se, o que o Dedé faria nas carteiras vazias? Agora é a sua vez: leve o veículo até a antena sem cair na cratera e, depois, programe a garra que recolhe as pedras.
+
+Visite as quatro casas. Recolha só as pedras.
+
+Compare voltas e casas.
+
+Uma volta não obriga a fechar a garra.
+
+A repetição faz o mesmo trecho uma vez para cada lugar, e a condição dentro dela decide o que fazer em cada um, como o Dedé recolhendo o que ficou nas carteiras.
+
+A faixa não terminou. Conte uma volta por casa.
+
+A garra não deve tentar pegar o chão vazio. Verifique a condição.
+
+A repetição visitou quatro casas. A condição ativou a garra somente nas duas com pedra.
+
+Na quadra, a turma fez um desafio de embaixadinhas, e a Debinha anotou o resultado de três colegas: 8, 15 e 12. Ela quer saber quantos chegaram a 10 ou mais. Para isso, ela usa um contador, uma informação guardada que começa em zero. Ela olha um resultado de cada vez: se chegou a 10, o contador sobe um; se não chegou, fica como está. Repare que o contador sobe um por colega, tenha ele feito 12 ou 15. Ele conta quantas vezes a regra valeu, e não quantas embaixadinhas foram. Então, quantos colegas chegaram a 10 ou mais? Mostre com os dedos. Dois: o do 15 e o do 12. Só que o Dedé somou 15 com 12 e disse que a resposta era 27. Esse número responde à pergunta da Debinha? E o que ele mede? Guarde essa ideia, porque daqui a pouco é você quem vai contar as leituras fortes de uma antena.
+
+Conte as leituras de 4 ou mais.
+
+Quatro também conta.
+
+Uma leitura forte acrescenta uma ocorrência, seja qual for seu valor.
+
+Um contador começa em zero e sobe um cada vez que a regra vale, seja qual for o valor, como a Debinha contando os colegas das embaixadinhas.
+
+Veja se a regra inclui o próprio quatro e todos os maiores.
+
+O objetivo é contar ocorrências. Que bloco acrescenta uma unidade por vez?
+
+Seis e quatro entraram na contagem. O total foi dois.
+
+No laboratório, a equipe montou o aplicativo do cineclube da escola. O filme de sexta é para quem tem 12 anos ou mais, e uma ferramenta de inteligência artificial sugeriu a regra: libera se a idade for maior que 12. O Dedé testou com 10 anos, e o aplicativo barrou. Testou com 15, e liberou. Aí a Debinha, que tem exatamente 12, tentou entrar e foi barrada. Sugestão de máquina é um palpite, e palpite se testa. O jeito é reproduzir o erro, pensar numa hipótese e mudar só uma parte. Responda com o polegar: pela regra sugerida, 12 é maior que 12? Não é, e por isso a Debinha ficou de fora. Por que os testes com 10 e com 15 não pegaram esse erro? E que palavra da regra você trocaria? Agora é a sua vez: conte as leituras fortes da antena e, depois, conserte a regra que uma ferramenta sugeriu.
+
+Teste a regra com 4. Ajuste o contador para incluir o limite.
+
+Repare na leitura do meio.
+
+Maior e maior ou igual dão o mesmo resultado para cinco. E para quatro?
+
+Sugestão de uma ferramenta é palpite: reproduza o erro com a mesma entrada, teste o valor do limite e mude uma parte só, como a equipe fez com a idade 12 do cineclube.
+
+A comparação descartou um valor que precisávamos incluir ou aceitou o menor.
+
+O contador deve subir de um em um para cada leitura aceita.
+
+Com o limite incluído, os valores quatro e cinco contam. Um teste de fronteira revelou o erro.
+
+No lanche do laboratório, cada pessoa ganha 3 pães de queijo. O Dedé fez uma regra rápida: pedir 12. Para a equipe dele, de 4 pessoas, deu certo. Só que a equipe da Debinha tem 5 pessoas, e uma ficou olhando os outros comerem. A regra de sempre 12 só acertou por coincidência. O jeito é separar o que muda do que fica igual. Muda o tamanho da equipe; fica igual a conta, 3 por pessoa. Quando a regra recebe o valor que muda, esse valor se chama parâmetro, e a regra serve para qualquer equipe. Para a equipe de 5, quantos pães de queijo a regra pede? Diga em voz alta. São 15, cinco vezes três. Que terceiro tamanho de equipe você testaria para ter certeza de que não sobrou número fixo na regra? Guarde essa ideia, porque daqui a pouco é você quem vai calcular a energia de estações diferentes.
+
+Produza duas unidades por painel em qualquer estação.
+
+O que varia entre as estações?
+
+Compare somar dois e duplicar quando há quatro painéis.
+
+Separe o que muda do que fica igual: o valor que muda entra na regra como parâmetro, e a mesma conta serve para todos os casos, como os 3 pães de queijo por pessoa.
+
+Usar sempre dois esconde a diferença entre as estações.
+
+Cada painel rende duas unidades. Confira se ambas as estações recebem o dobro.
+
+O parâmetro mudou. A operação continuou a mesma e produziu quatro e oito unidades.
+
+O cartão de ônibus da Debinha começa a semana com 20 reais, e cada passagem custa 4. Quanto sobra depende de quantas viagens ela faz: esse é o parâmetro. A primeira regra do Dedé foi: saldo é 20 menos 4. Com uma viagem, acertou. Com três, continuava dizendo 16, como se as outras viagens fossem de graça. O gasto da semana inteira é o número de viagens vezes o preço de uma. E o saldo é o que tinha menos esse gasto, porque gastar faz o saldo diminuir. Com duas viagens, quanto sobra no cartão? Diga em voz alta. Sobram 12, porque o gasto foi 8. Agora pense: por que a regra de tirar 4 uma vez só acertou justamente no teste com uma viagem? Agora é a sua vez: produza a energia dos painéis em qualquer estação e, depois, calcule quanto sobra numa viagem de vários trechos.
+
+Calcule o saldo para viagens de 1 e 3 trechos.
+
+Quantas vezes se gasta três?
+
+Gastar faz a reserva diminuir.
+
+O gasto é o número de viagens vezes o preço de uma, e o saldo é o que tinha menos o gasto, como no cartão de ônibus da Debinha. Uma regra com o gasto fixo só acerta um caso.
+
+Compare o gasto de um trecho com o gasto de três.
+
+Você já achou o gasto. Confira o sinal da operação final.
+
+Com um trecho sobram nove unidades. Com três, sobram três.
+
+A dupla está criando um jogo, e cada personagem tem uma ficha com dois campos: vida e velocidade. As fichas ficam numa lista, cada uma na sua posição: na primeira, o Raio; na segunda, a Brisa; na terceira, o Tora. O Dedé quer dar 8 de vida à Brisa, e para isso toma duas decisões: qual posição da lista e qual campo da ficha. Aponte onde fica a vida da Brisa. Isso: segunda posição, campo vida. Só que, na pressa, ele mudou a coluna inteira, e todo mundo ficou com 8 de vida. O jogo perdeu a graça: o Raio, que era o mais fraco, virou tão forte quanto a Brisa. Mudar um item é uma coisa; mudar a lista toda é outra. Depois de mudar uma ficha, o que você conferiria para ter certeza de que só ela mudou? Guarde essa ideia, porque daqui a pouco é você quem vai cuidar das fichas de uma frota.
+
+Atualize a carga de Lua para 5. Preserve as outras fichas.
+
+Observe o nome na posição escolhida.
+
+Compare o antes e o depois na coluna da carga.
+
+Para mudar uma ficha, escolha a posição na lista e o campo, e confira as outras fichas depois, como na vida da Brisa no jogo da dupla.
+
+Esse índice aponta para outro veículo.
+
+A ficha está certa. Confira o novo valor da carga.
+
+Atribuir cinco à segunda posição mudou só a carga de Lua.
+
+Agora a dupla quer uma fonte de cura no jogo: cada personagem com vida até 3 ganha mais 4. A Debinha percorre a lista e, em cada posição, faz a mesma pergunta: a vida está em até 3? Se estiver, soma 4; se não estiver, deixa como está. É a mesma decisão, repetida ficha por ficha. Repare que é somar, e não trocar. O Raio tinha 2 e fica com 6, porque o que ele já tinha continua contando. A Brisa, com 8, passa direto, sem mudar. E o Tora, que tinha exatamente 3: com quanto ele fica? Diga em voz alta. Fica com 7, porque até 3 inclui o próprio 3. Agora imagine que alguém troque a pergunta para vida menor que 3. Quem ficaria sem cura sem merecer, e por quê? Agora é a sua vez: atualize a ficha certa da frota e, depois, recarregue só os veículos que precisam de energia.
+
+Some 2 só às cargas de até 2 unidades.
+
+A última ficha está exatamente no limite.
+
+Acrescentar energia preserva o que já havia.
+
+Percorra a lista e faça a mesma pergunta em cada ficha. Somar guarda o valor que já havia, e até 3 inclui o próprio 3, como na fonte de cura do jogo da dupla.
+
+Confira se a comparação inclui um e dois, mas preserva quatro.
+
+Observe a primeira ficha. O valor anterior precisa entrar na conta.
+
+A lista terminou com três, quatro e quatro. Só a primeira e a última fichas receberam energia.
+
+Para a feira de ciências, a equipe vai fazer um vídeo de um minuto sobre o veículo lunar. Eles dividiram o trabalho em partes menores: escrever o roteiro, gravar e editar. Cada parte recebe alguma coisa e entrega outra: o roteiro vira a lista de cenas, a gravação vira os vídeos, e a edição junta tudo. Partes assim, feitas e testadas separadamente, se chamam módulos. Só que o Dedé abriu o editor antes de gravar e ficou olhando uma tela vazia: o módulo dele não recebeu o que precisava. Qual módulo tem que começar primeiro? Aponte. O roteiro, porque ele entrega as cenas para a gravação. Agora o vídeo ficou pronto, mas sem som. Em qual módulo você procuraria o problema primeiro, e por quê? Guarde essa ideia, porque daqui a pouco é você quem vai organizar os módulos da entrega de uma amostra.
+
+Ordene os módulos para entregar uma amostra.
+
+Qual parte encontra a amostra?
+
+O depósito só funciona com a garra cheia.
+
+Módulos são partes que recebem alguma coisa e entregam outra. Cada um depende do que o anterior entregou, como o roteiro, a gravação e a edição do vídeo da feira.
+
+Ainda não sabemos onde a pedra está.
+
+O módulo não recebeu o que precisava. Confira a saída do anterior.
+
+O sensor passou a posição para a garra. A garra entregou a pedra ao depósito.
+
+Na feira, cada turma visitante ganha kits do laboratório, e montar um kit é sempre igual: pegar a caixa, pôr o manual, pôr as peças e fechar. A Debinha transformou isso numa rotina, um trecho com nome, montar kits, que recebe um número e repete os passos uma vez para cada kit. O sexto ano A pediu 3 kits, e o sexto B pediu 4. Em vez de copiar a rotina, ela chama a mesma rotina duas vezes, cada vez com o número da turma. Quantas chamadas da rotina atendem as duas turmas? Mostre com os dedos. Duas: uma com 3 e outra com 4. Agora pense: por que é melhor uma rotina que recebe o número do que duas rotinas copiadas, uma para cada turma? O que acontece quando o manual muda? Agora é a sua vez: ordene os módulos da entrega da amostra e, depois, use a mesma rotina para atender duas bases.
+
+Atenda Sul e Norte uma vez cada, em qualquer ordem.
+
+Confira o tamanho do lote da base escolhida.
+
+A segunda chamada precisa atender a outra base.
+
+Uma rotina tem nome e recebe um número: cada chamada usa o número do seu caso, como a rotina montar kits da Debinha, chamada uma vez para cada turma.
+
+A Base Norte tem três amostras. Ajuste o parâmetro.
+
+Confira o painel das bases. Cada uma precisa receber o lote completo uma única vez.
+
+Dois mais três. A rotina entregou cinco amostras com duas chamadas.
+
+Na gincana, cada equipe ficou num ponto da escola com um rádio: portaria, quadra, biblioteca, cantina e laboratório. Só que, por causa das paredes, cada rádio alcança só alguns. A Debinha desenhou isso no quadro: um círculo para cada ponto e uma linha entre dois pontos quando um rádio alcança o outro, nos dois sentidos. Um desenho assim se chama grafo, e os pontos ligados diretamente são vizinhos. O Dedé, na quadra, precisa avisar o laboratório, que não é vizinho dela. Com o dedo, trace um caminho da quadra até o laboratório. Pela biblioteca: a mensagem pula de rádio em rádio. Agora repare na cantina, que não tem nenhuma linha. Que ligação nova você criaria para ela entrar na rede, e por quê? Guarde essa ideia, porque daqui a pouco é você quem vai ligar as estações de uma base lunar.
+
+Ligue A a D passando por uma única estação.
+
+Uma das pontas da nova ligação deve alcançar D.
+
+Siga as linhas da estação escolhida.
+
+Num grafo, cada linha liga dois vizinhos nos dois sentidos, e a mensagem pode pular de vizinho em vizinho, como nos rádios da gincana.
+
+D ainda está isolada.
+
+A primeira etapa existe, mas o caminho parou. Mude a parada ou a ligação.
+
+A mensagem chegou em dois saltos. Você pode testar uma rota pela outra estação.
+
+Depois da gincana, a escola ficou com os rádios e ganhou mais um na cantina, ligado à quadra e ao laboratório. Agora a Debinha quer saber qual ponto é o mais importante da rede. Uma pista é contar os vizinhos diretos de cada ponto, ou seja, as linhas que chegam nele. Esse número se chama grau. Um ponto que você só alcança passando por outro não é vizinho direto e fica fora da conta. Conte as linhas que chegam na quadra. Mostre com os dedos. Três: portaria, biblioteca e cantina. Num dia de chuva, a ligação entre a biblioteca e o laboratório caiu. Ainda dá para a portaria avisar o laboratório? Por onde, e por que a rede não se partiu? Agora é a sua vez: ligue a base à estação isolada passando por uma só parada e, depois, ache a estação mais conectada quando uma linha cai.
+
+Encontre a estação mais conectada e conte seus vizinhos.
+
+Conte as linhas contínuas de cada círculo.
+
+Não some uma conexão que precisa de intermediário.
+
+O grau de um ponto é o número de vizinhos diretos, as linhas que chegam nele. Quando uma ligação cai, procure outro caminho, como na rede de rádios da escola.
+
+Outra estação tem mais vizinhos diretos. Veja as linhas que chegam até C.
+
+Confira as três pontas que saem de C. A falha não passa por ela.
+
+C está ligada a A, B e D. O grau de C é três.
+
+Na última prova da gincana, a Debinha tinha de mandar ao Dedé a frase secreta da equipe: cachorro come pizza. Pela regra, cada colega levava um cartão só, então ela escreveu uma palavra em cada cartão, e três colegas saíram por corredores diferentes. O Dedé leu os cartões na ordem em que chegaram: pizza come cachorro. Coitado do cachorro. Ainda bem que os cartões tinham número. Na internet é parecido: uma mensagem sai dividida em pedaços numerados, os pacotes, que podem passar por caminhos diferentes. Quem recebe monta tudo pelo número, não pela chegada. Que cartão vem primeiro na frase? Aponte. O número um, cachorro. Por que cada pedaço precisa levar o número, se quem mandou já sabia a ordem? Guarde essa ideia, porque daqui a pouco é você quem vai remontar um recado da base lunar.
+
+Reconstrua o recado na ordem dos números.
+
+Use o número e não a ordem de chegada.
+
+O pacote do meio tem número dois.
+
+Uma mensagem viaja em pacotes numerados que podem chegar fora de ordem. Quem recebe monta pelo número, como os cartões da frase secreta da gincana.
+
+O destino começa pelo pacote de número um.
+
+Observe a primeira posição que saiu da ordem. Não repita um pacote.
+
+O destino recompôs AURORA, apesar de os pacotes terem chegado fora de ordem.
+
+Na rodada seguinte, a frase tinha três cartões de novo, mas chegaram assim: o dois, outra cópia do dois e o três. Um colega achou que o cartão dois tinha se perdido e levou de novo, e o um ficou pelo caminho. A dupla tinha combinado um acordo: cada cartão leva um número, quem recebe confere os números e pede de volta o que faltar. Um acordo assim, seguido igual por quem manda e por quem recebe, se chama protocolo, e a internet funciona com eles. Pelo acordo, que número o Dedé precisa pedir de novo? Mostre com os dedos. O um, que nunca chegou. Agora pense: se só o Dedé conhecesse esse acordo, o que aconteceria quando ele pedisse o cartão que faltou? Por quê? Agora é a sua vez: remonte o recado pelos números e, depois, recupere a mensagem que chegou com falta e repetição.
+
+Recupere o recado sem repetir a última parte.
+
+Uma cópia não ocupa o lugar de outro número.
+
+Que parte ainda não está na lista?
+
+Um protocolo é um acordo que quem manda e quem recebe seguem igual: conferir os números e pedir o que faltar, como a dupla fez com os cartões da gincana.
+
+O pacote três já está guardado.
+
+Confira qual número falta e em que momento a confirmação é segura.
+
+O destino ignorou a cópia, recuperou o dois e confirmou o conjunto completo.
+
+A Debinha precisa mudar só o título do cartaz da feira. Na pasta, há três arquivos com quase o mesmo nome: cartaz final, cartaz final 2 e cartaz final de verdade. O nome não ajuda. O que ajuda são as informações sobre o arquivo, como a data de alteração e o formato. Elas se chamam metadados. O formato diz o que dá para fazer: o arquivo do editor guarda as camadas; a imagem pronta serve para mostrar, mas virou uma figura só. Eu aprovei o cartaz na segunda-feira, e na terça o Dedé mexeu nas cores sem avisar. Olhe as datas e aponte o arquivo alterado por último. Isso, o de terça, com as cores do Dedé. Para mudar o título sem perder o cartaz aprovado, o que ela faz antes de começar a editar? Guarde essa ideia, porque daqui a pouco é você quem vai recuperar uma versão do arquivo da missão.
+
+Recupere a versão editável do dia 8 e trabalhe em uma cópia.
+
+Compare dia e tipo, não só a data.
+
+Qual opção deixa a versão aprovada disponível?
+
+Os metadados, como a data e o formato, ajudam a achar a versão certa quando o nome não ajuda, como no cartaz final de verdade da Debinha. O formato diz se dá para editar.
+
+Só uma versão reúne o dia pedido e as camadas.
+
+Editar por cima da única versão elimina a cópia de referência.
+
+A v1 ficou intacta. A nova cópia está pronta para editar.
+
+Na festa junina, o Dedé precisa mandar por mensagem as cores de um varal: amarela, amarela, amarela, amarela, vermelha, vermelha, vermelha, amarela, amarela. Escrever uma por uma dá trabalho. Então ele escreveu cada grupo seguido da mesma cor: 4 amarelas, 3 vermelhas, 2 amarelas. As amarelas do fim são outro grupo, porque a vermelha ficou no meio. Isso é compactar: guardar a mesma informação com menos símbolos. E sem perda: quem recebe consegue montar o varal de novo. Quantas bandeirinhas tem o varal inteiro? Diga em voz alta. Nove: quatro, mais três, mais duas. E num varal em que cada bandeirinha tem uma cor diferente da vizinha, esse jeito ainda economiza símbolos? Agora é a sua vez: recupere a versão certa do arquivo da missão e, depois, compacte uma faixa de pixels sem perda.
+
+Compacte a faixa e reconstrua os oito pixels.
+
+Procure o primeiro ponto onde a cor muda.
+
+Há dois grupos azuis separados.
+
+Compactar é escrever cada grupo seguido da mesma cor como quantidade e cor. Quem recebe monta tudo de novo sem perda, como as bandeirinhas do Dedé.
+
+O primeiro grupo termina quando aparece o branco.
+
+Confira a troca de cor e conte o último grupo sem juntar os dois azuis.
+
+A3 B2 A3 usa seis símbolos sem espaços e recupera os oito pixels originais.
+
+No intervalo, o Dedé recebeu uma mensagem no chat de um jogo, de um perfil que ele não conhece: ganhe uma roupa rara, é só mandar o código que chegou no seu celular. Corre, que a promoção acaba em cinco minutos. Repare nos sinais: quem pede é desconhecido, tem pressa e quer um código. Esse código funciona como a chave da conta: quem tem pode entrar no seu lugar. E a pressa serve para você não parar para pensar. Mandar o código resolve alguma coisa? Responda com o polegar. Não resolve: quem pede um código assim quer a sua conta. Na dúvida, você pode parar e chamar um adulto de confiança. E se a mensagem parecesse vir de um amigo, como você confirmaria sem usar a própria mensagem? Guarde essa ideia, porque daqui a pouco é você quem vai investigar um pedido suspeito na base lunar.
+
+Interrompa o pedido e confira a origem com segurança.
+
+Quem está pedindo o código?
+
+Confira por um caminho independente da mensagem.
+
+Desconhecido, pressa e pedido de código são sinais de risco. O código é a chave da sua conta e não se manda, como na mensagem do jogo que o Dedé recebeu.
+
+O código é particular. Interrompa a conversa sem repassar o pedido.
+
+Escolha um contato da escola que você já conhece e procure apoio.
+
+O código continuou privado. A escola pode verificar e denunciar o perfil sem espalhar a mensagem.
+
+Para o cartaz da feira, a Debinha instalou um editor de fotos no tablet do laboratório. Logo que abriu, ele pediu três acessos: às fotos, aos contatos e à localização. Uma permissão é a chave que você dá a um aplicativo para mexer numa parte do aparelho. E a pergunta que decide é: para fazer a tarefa, ele precisa disso? Num editor de fotos, os seus contatos e o lugar onde você está não mudam nada na foto. Dos três acessos, aponte o único de que o editor precisa. As fotos. Os outros dois ela pode recusar, e o editor continua funcionando. Agora pense: depois que o cartaz ficou pronto, por que vale fechar até o acesso às fotos? Agora é a sua vez: interrompa um pedido suspeito e confira a origem com segurança e, depois, dê ao gravador da equipe só o acesso de que ele precisa.
+
+Permita só o necessário para gravar e feche o acesso ao terminar.
+
+O aviso é de voz.
+
+A lista de amigos e o local não entram no áudio.
+
+Dê ao aplicativo só a permissão de que a tarefa precisa e feche quando terminar, como a Debinha com o editor de fotos, que só precisava das fotos.
+
+Use o microfone apenas durante a gravação.
+
+Confira os acessos extras e o que ficará aberto ao terminar.
+
+Só o microfone foi autorizado durante a tarefa. Nenhum acesso ficou ativo.
+
+Na escolha da música do vídeo da feira, a equipe se dividiu. A Debinha quer uma música calma, porque o vídeo explica um passo a passo. O Dedé quer uma música rápida, para ninguém dormir. Os dois têm um motivo, e discordar de uma ideia faz parte do trabalho em equipe. O que muda tudo é o jeito de discordar. No grupo, apareceram duas respostas para o Dedé. Uma dizia: que ideia sem noção. A outra: entendi, você quer que o vídeo tenha energia; que tal a gente testar as duas músicas com três colegas? Aponte a resposta que deixa a conversa continuar. Isso, a segunda: ela repete o motivo do Dedé e propõe um teste. Por que dizer o motivo da outra pessoa antes de discordar muda a resposta dela? Guarde essa ideia, porque daqui a pouco é você quem vai responder a uma colega da equipe.
+
+Monte uma resposta que acolha a ideia e proponha um teste.
+
+Que razão Nina apresentou?
+
+Um teste pode comparar propostas sem escolher um lado antes.
+
+Antes de discordar, diga o motivo da outra pessoa e proponha um jeito de comparar, como na escolha das músicas do vídeo da feira.
+
+Retome a preocupação de Nina sem atacar a pessoa.
+
+Falta propor uma ação que permita comparar as rotas.
+
+A resposta reconhece o argumento e convida a equipe a testar as duas opções.
+
+Olhe dois casos inventados, lado a lado. No primeiro, duas pessoas discordam sobre a regra de um jogo, cada uma com o seu motivo. No segundo, um colega é zoado no grupo da turma todo dia, com apelidos e deboche, e já pediu para pararem, mas continuam. A diferença está em três coisas: no segundo, o ataque é à pessoa, e não a uma ideia, se repete e continua depois do pedido para parar. Isso pode ser cyberbullying, e não vira brincadeira só porque alguém ri. Aponte o caso que pode ser cyberbullying. Isso, o segundo. Quem vê pode ajudar, e ninguém precisa resolver isso sozinho. Se você estivesse no grupo, o que faria para ajudar sem espalhar ainda mais as mensagens? Agora é a sua vez: responda a uma colega com respeito e, depois, monte uma resposta de proteção.
+
+Identifique a situação e monte uma resposta de proteção.
+
+Considere a repetição e o impacto sobre a pessoa.
+
+Como apoiar sem ampliar a exposição?
+
+Discordar de uma ideia é diferente de atacar uma pessoa várias vezes, mesmo depois de ela pedir para parar. Quem vê pode ajudar sem espalhar as mensagens e não precisa resolver sozinho.
+
+Discordar sobre uma regra não explica os ataques repetidos à pessoa.
+
+Interrompa a circulação. Apoie quem sofreu e procure mediação, sem exigir confronto.
+
+Você reconheceu o risco e mobilizou ajuda sem espalhar as mensagens. O grupo não precisa resolver isso sozinho.
+
+O controle de videogame do Dedé começou a andar sozinho: o personagem anda mesmo sem ele tocar no botão. E bem nessa semana saiu um modelo novo, com luzinhas. Só que esse controle tem uma história longa: alguém tirou da terra os metais e o petróleo do plástico, uma fábrica montou as peças, um navio e um caminhão trouxeram tudo, e um dia ele vai virar lixo eletrônico. Cada aparelho novo começa tudo outra vez. Na assistência, o defeito era uma peça do botão gasta, que dá para trocar. Responda com o polegar: o controle antigo ficou inútil só porque saiu outro? Não ficou: ele ainda faz tudo o que o Dedé precisa. Trocar a peça ou comprar outro controle: o que cada escolha muda nessa história? Guarde essa ideia, porque daqui a pouco é você quem vai decidir o destino de um tablet da missão.
+
+Ordene a produção e resolva a falha com menos descarte.
+
+De onde vieram os materiais da fábrica?
+
+O que precisa realmente ser trocado?
+
+Todo aparelho tem uma história que começa na extração e passa pela fábrica, pelo transporte e pelo uso até o descarte. Consertar a peça que falhou adia um aparelho novo, como o controle do Dedé.
+
+A fábrica precisa de materiais antes da montagem.
+
+Use a fabricação como segunda etapa e conserve o que ainda funciona.
+
+A troca de um cabo prolonga o uso do aparelho. O lançamento de outro modelo não torna o anterior inútil.
+
+Na casa da Debinha, o notebook antigo da família não liga mais e não tem conserto. Alguém sugeriu jogar no lixo de casa. Só que um eletrônico guarda duas coisas que pedem cuidado. Uma são as informações: fotos, documentos, senhas salvas. A outra são as peças: a bateria pode pegar fogo se for amassada, e alguns metais contaminam a terra e a água. E muitas peças têm materiais que podem ser recuperados no lugar certo. Responda com o polegar: o lixo comum é um bom destino para ele? Não é, porque a bateria e os metais precisam de tratamento especial. Antes de entregar, o que precisa sair dele, e quem deveria fazer isso com a Debinha? Agora é a sua vez: resolva a falha de um tablet com menos descarte e, depois, prepare um aparelho sem conserto para o descarte responsável.
+
+Prepare o aparelho sem conserto para descarte responsável.
+
+Lembre o que ficou guardado nele.
+
+Quem pode lidar com componentes com segurança?
+
+Um aparelho sem conserto guarda informações e peças que pedem cuidado: com um adulto, cuide primeiro do que está guardado nele e procure o destino certo para as peças, como no notebook da família da Debinha.
+
+A entrega também precisa proteger as informações da turma.
+
+Um ponto autorizado encaminha os componentes para tratamento adequado.
+
+O encaminhamento protege dados e reduz o risco de contaminar o ambiente. Materiais podem ser recuperados.
+
+A turma quer saber quanta água de chuva a horta da escola consegue guardar numa semana. Medir de verdade demora, então a equipe montou um modelo: uma versão simplificada, com números inventados para testar a ideia. No modelo, cada dia de chuva junta 5 litros no tambor, e dia seco junta zero. A semana virou uma lista: chuva, seco, seco, chuva, chuva. O programa percorre a lista, olha cada dia e, se for de chuva, soma 5 no total. Quantos dias de chuva tem na lista? Mostre com os dedos. Três, então o modelo prevê 15 litros. O Dedé fez uma versão que somava 5 em todo dia, sem olhar a lista. Que resultado ela daria, e por que ele não serve para a pergunta da turma? Guarde essa ideia, porque daqui a pouco é você quem vai calcular a energia de um painel num modelo de luz e sombra.
+
+Calcule a energia dos quatro períodos do modelo.
+
+Conte os períodos com luz.
+
+O último período também entra no cálculo.
+
+Um modelo percorre a lista e decide em cada item se soma, como o modelo da horta, que soma 5 litros só nos dias de chuva.
+
+Compare os símbolos. A sombra deve contribuir com zero.
+
+Cada período iluminado rende duas unidades. Multiplique antes de somar.
+
+Três períodos iluminados renderam seis unidades no modelo simulado.
+
+Na semana seguinte, a lista do modelo teve um dia de chuva só. Com a mesma regra, a previsão cai. A regra não mudou; mudaram os dados. Quantos litros a menos que na primeira semana? Diga em voz alta. Dez a menos: 5 litros contra 15. Para a feira, a Debinha escreveu no cartaz: a horta junta 5 litros por dia de chuva. Só que essa frase parece uma medição de verdade, e não é. Os números foram inventados, e o modelo deixa coisas de fora: uma chuva forte e uma garoa contam igual, e a água que evapora nem aparece. Quem lê precisa saber de onde vieram os dados. Que outra coisa do mundo real o modelo deixa de fora? E como a Debinha poderia reescrever a frase? Agora é a sua vez: calcule a energia no modelo de luz e sombra e, depois, compare duas séries e diga de onde vieram os dados.
+
+Compare a nova série e assine a fonte dos dados.
+
+Use o mesmo valor por período.
+
+Como os números foram obtidos nesta aula?
+
+Com a mesma regra, outros dados dão outro resultado. Diga sempre que os números vieram do modelo e o que ele deixa de fora, como no cartaz da horta da Debinha.
+
+Dois períodos com duas unidades cada. Confira o produto.
+
+Compare com as seis unidades de A e identifique a origem da lista.
+
+A segunda série produziu duas unidades a menos. A conclusão vale para este modelo escolar.
+
+A dupla programou um jogo, o Pega-Pipoca. A panela solta pipocas e milhos queimados, e você mexe o pote para pegar. A regra do jogo tem três peças: quanto vale cada coisa, onde o placar guarda os pontos e quando a partida termina. Na primeira versão, pipoca vale 1, milho queimado vale zero, e a partida termina quando o placar chega a 5. O placar é uma variável: ele começa em zero e muda a cada pipoca. Pipoca, pipoca, milho queimado, pipoca. Quantos pontos tem o placar? Mostre com os dedos. Três, porque o milho queimado não mudou nada. Para testar, o Dedé só jogou partidas em que ganhava. Por que testar uma partida em que você só pega milho queimado é tão importante quanto testar a vitória? Guarde essa ideia, porque daqui a pouco é você quem vai programar uma corrida por turnos.
+
+Programe a corrida. Uma estrela vale 1 e a meta é 2.
+
+Compare a mudança no placar ao pegar uma estrela.
+
+Um caminho de rochas deve terminar com zero.
+
+A regra de um jogo tem peças: quanto vale cada coisa, o placar que guarda os pontos e quando a partida termina. Teste a vitória e a partida sem pontos, como no Pega-Pipoca.
+
+Uma estrela precisa acrescentar exatamente um ponto.
+
+Observe o placar ao passar pela rocha e o instante em que a corrida deve parar.
+
+O placar distingue estrelas de rochas e a partida termina ao atingir dois pontos. Jogue outra rota.
+
+A turma pediu uma fase mais difícil do Pega-Pipoca, que só termina com 8 pontos. O Dedé mudou o título para fase dois e chamou a turma. Só que a partida acabou de novo no quinto ponto. Antes de mudar tudo, a Debinha seguiu um método: reproduzir o erro, jogando até o quinto ponto, pensar em qual peça da regra fez a partida acabar antes, mudar só essa peça e testar de novo. E ela não deixou o Dedé fazer a pipoca valer 2 para chegar mais rápido, porque aí seria outro jogo. Responda com o polegar: a peça que diz quanto vale a pipoca está errada? Não está: cada pipoca soma 1, como deveria. Então, qual peça da regra você mudaria, e como testaria se a fase dois termina na hora certa? Agora é a sua vez: programe a corrida com placar e meta e, depois, ajuste a regra para uma fase mais longa.
+
+Ajuste a meta para 3 sem mudar o valor dos objetos.
+
+Compare a meta nova com a da primeira fase.
+
+Troque apenas a condição de encerramento.
+
+Para mudar o jogo, reproduza o erro, ache a peça da regra que causa o problema e mude só ela, como a Debinha fez na fase dois do Pega-Pipoca.
+
+O valor da estrela já funcionava. Preserve a mesma pontuação.
+
+Faça a rocha valer zero e confira o limite que encerra esta fase.
+
+A mesma regra serve a duas fases. Alterar a meta mudou quando o jogo termina.
+
+No intervalo, um colega abriu o Pega-Pipoca no tablet da sala e ficou parado, sem saber o que fazer nem como ganhar. O jogo estava pronto, mas faltava conversar com quem joga. Uma página de jogo responde a poucas perguntas: o que é o jogo, como se joga, como a partida termina e quem fez. Esse texto é a documentação, e vale tanto quanto a programação, porque deixa outra pessoa jogar sem você do lado. A Debinha escreveu: Pega-Pipoca, pegue as pipocas com o pote, milho queimado não vale ponto, faça 5 pontos para vencer. Responda com o polegar: só com o título, dá para saber como ganhar? Não dá, porque quem diz como ganhar é a meta. E se a meta mudar de 5 para 8, o que precisa mudar junto na página? Guarde essa ideia, porque daqui a pouco é você quem vai montar a página do seu jogo.
+
+Crie uma página de jogo com título, meta e tema.
+
+O título dá uma identidade à página.
+
+Defina a meta e escolha as cores.
+
+Uma página de jogo diz o que é, como se joga, como termina e quem fez, e muda junto quando a regra muda, como o manual do Pega-Pipoca da Debinha.
+
+Escolha um título para seu jogo.
+
+Complete as decisões para montar o manual.
+
+Página pronta para teste. Confira as instruções com alguém antes de publicar.
+
+A dupla quer mostrar o Pega-Pipoca numa página do mural da escola. Antes, a Debinha leu tudo como se fosse uma pessoa de fora. Na capa, o Dedé pôs uma foto de um colega rindo no intervalo, sem perguntar se ele deixava. Nos créditos estava só feito pelo Dedé, mas a Debinha programou o placar, a base do jogo veio pronta, e uma ferramenta de inteligência artificial deu a ideia do milho queimado. E a página ia ficar aberta para qualquer pessoa da internet. Aponte o que não pode entrar na página sem pedir antes. A foto do colega: imagem de uma pessoa só entra com a autorização dela. E por que vale pôr nos créditos também a ajuda de fora, como a base pronta e a ideia da ferramenta? Agora é a sua vez: crie a página do seu jogo e, depois, prepare o mural da turma com autorização e créditos.
+
+Prepare o mural da turma com autorização e créditos.
+
+Confira a permissão para a imagem escolhida.
+
+Registre tanto o trabalho da equipe quanto o apoio usado.
+
+Antes de publicar, confira a autorização de cada imagem de pessoa, dê crédito a todos que ajudaram, inclusive a base pronta e as ferramentas, e escolha quem vai ver, como na página do Pega-Pipoca.
+
+A foto ainda não tem autorização. Escolha a capa que podemos usar.
+
+Confira quem contribuiu e limite a visualização ao público combinado.
+
+Publicação simulada concluída. A equipe tem um jogo, um manual e um plano seguro para apresentá-los.
