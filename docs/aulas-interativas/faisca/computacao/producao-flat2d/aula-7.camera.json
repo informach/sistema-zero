@@ -1,0 +1,27 @@
+{
+  "computacao-faisca-a07-p01": {
+    "Está escuro no quarto da Debinha.": "Localize a silhueta sobre a cama, o interruptor e a porta antes de aproximar a câmera.",
+    "Cadê o meu ursinho?": "O rosto da Debinha fica em primeiro plano. Só ela fala.",
+    "ela aperta o interruptor na parede": "Observe o indicador chegar ao interruptor. O clique coincide com o toque e a luz muda no mesmo quadro.",
+    "a lâmpada acendeu!": "Ao abrir o plano, o quarto mantém os móveis na mesma posição e a cor do ursinho aparece.",
+    "A mão aperta aqui embaixo,": "O traçado começa no interruptor e termina junto da lâmpada. A Helena acompanha o trajeto com o dedo.",
+    "aperte um interruptor no ar com o dedo.": "Confira a mão inteira, a marca de toque no ar e os dois segundos para imitar.",
+    "Achou o ursinho!": "O ursinho sai da cama e fica entre os braços da Debinha. Confira a passagem junto do cabelo.",
+    "a luz precisa apagar.": "A Debinha volta à parede. A luz continua acesa até o fim da pergunta.",
+    "O que você acha?": "Os três segundos de espera preservam o estado do interruptor e da lâmpada.",
+    "Daqui a pouco você vai testar isso com outra luz.": "A Helena volta ao primeiro plano e convida a criança a testar."
+  },
+  "computacao-faisca-a07-p02": {
+    "O Dedé ganhou uma caixinha de música": "Confira primeiro a retomada do quarto. Na sala, localize o Dedé e os dois botões.",
+    "Esses desenhos contam o que o botão faz.": "O enquadramento aproxima os dois símbolos e preserva a ordem dos botões.",
+    "Esta bolinha com um risquinho em cima é o desenho de ligar,": "Compare o símbolo ampliado com o botão contornado à esquerda.",
+    "muitos aparelhos da sua casa.": "A televisão, o computador e o ventilador aparecem na ordem da fala. Procure o símbolo nos três.",
+    "Quando o Dedé toca nela,": "O dedo do Dedé alcança o botão de ligar. A luz verde, a melodia e as três notas acompanham o toque.",
+    "E este outro é o sinal de mais,": "Apenas o botão de mais recebe o contorno. O de ligar permanece verde.",
+    "Toque nele no ar comigo!": "A Helena toca no ar e o Dedé toca no mais. Espere dois segundos antes do resultado.",
+    "Repare nas notinhas crescendo!": "A mesma melodia volta mais forte e as três notas dão lugar a cinco maiores.",
+    "E se a caixinha estivesse desligada, o sinal de mais ia funcionar?": "O Zappy faz a pergunta com a própria voz. A Helena escuta e a caixinha da direita permanece desligada.",
+    "O que você acha?": "Compare a luz, as notas e o ponto de interrogação. Nenhum botão muda durante os três segundos de espera.",
+    "Agora é a sua vez:": "A Helena convida para a atividade com as duas caixas ainda lado a lado."
+  }
+}

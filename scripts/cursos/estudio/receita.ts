@@ -42,6 +42,7 @@ const artItem = z.strictObject({
   mover: z.array(motion).default([]),
   pulsar: z.array(time).default([]),
   frente: z.boolean().default(false),
+  fundoIntegral: z.literal(true).optional(),
   entradaX: z.number().optional(),
   entrada: z.enum(['fixa', 'crescer']).optional(),
   tracarS: z.number().positive().optional(),
@@ -86,6 +87,8 @@ export const recipe = z.strictObject({
               'sinal',
               'pedra',
               'chuva',
+              'clique',
+              'caixinha',
             ]),
             volume: z.number().min(0).max(1),
           }),
@@ -153,6 +156,8 @@ export const recipe = z.strictObject({
                 'telhado',
                 'dar-mao-d',
                 'dar-mao-e',
+                'pressionar',
+                'abracar',
               ].includes(v),
             'Pose não cadastrada',
           ),
@@ -265,7 +270,8 @@ export function inspect(e: Entry, r: Recipe) {
     r.gestos.some(
       (g) =>
         (g.alvo && !names.includes(g.alvo)) ||
-        ((g.pose === 'olhar' || g.pose.startsWith('apontar-')) && !g.alvo),
+        ((g.pose === 'olhar' || g.pose === 'pressionar' || g.pose.startsWith('apontar-')) &&
+          !g.alvo),
     )
   )
     throw Error('Alvo de atuação ausente')
@@ -644,7 +650,25 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
           ]),
         )
       }
-      if (b.x < 0 || b.y < 0 || b.x + b.width > 1920 || b.y + b.height > 950)
+      // O cenário e o filtro de luz cobrem o quadro. Objetos e texto continuam acima das legendas.
+      const fundo = !actor && obj.fundoIntegral
+      if (
+        fundo &&
+        (b.x !== 0 ||
+          b.y !== 0 ||
+          b.width !== 1920 ||
+          b.height !== 1080 ||
+          obj.entrada !== 'fixa' ||
+          obj.entradaX !== undefined ||
+          obj.textoPx ||
+          obj.mover.length ||
+          obj.pulsar.length ||
+          obj.oscilar ||
+          obj.tracarS ||
+          obj.pegada)
+      )
+        throw Error('O fundo integral precisa ser uma camada fixa de 1920 × 1080 em ' + obj.id)
+      if (b.x < 0 || b.y < 0 || b.x + b.width > 1920 || b.y + b.height > (fundo ? 1080 : 950))
         warnings.push(obj.id + ': fora da área protegida')
       if (obj.textoPx && (obj.textoPx * obj.escala * 360) / 1920 < 12)
         warnings.push(obj.id + ': texto menor que 12 px no celular')
@@ -798,9 +822,10 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
           .at(-1)
         if (!pos || t >= b.end) throw Error('O alvo ainda não está em cena: ' + g.alvo)
         // A ponta fica junto da borda para não cobrir o rosto ou o preço do objeto.
-        if (pose === 'apresentar')
+        const press = pose === 'pressionar'
+        if (pose === 'apresentar' || press)
           pose = pos.x + b.width / 2 > box.x + box.width / 2 ? 'apontar-d' : 'apontar-e'
-        const offset = pose === 'apontar-d' ? 0.16 : pose === 'apontar-e' ? 0.84 : 0.5
+        const offset = press ? 0.5 : pose === 'apontar-d' ? 0.16 : pose === 'apontar-e' ? 0.84 : 0.5
         aim = { x: pos.x + b.width * offset, y: pos.y + b.height * (offset === 0.5 ? 0.5 : 0.63) }
       }
       api.gesture(t, pose, g.ator, aim, g.segundos)
