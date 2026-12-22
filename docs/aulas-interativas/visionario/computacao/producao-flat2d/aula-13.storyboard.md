@@ -30,7 +30,7 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Visionário, Zappy
 
 ## Clipe computacao-visionario-a13-p02 · Uma publicação acessível
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha Visionário · Cenário: `geladeira-solidaria`
+Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha Visionário · Cenário: `geladeira-solidaria`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -40,9 +40,12 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha Visionário · C
 | 4 | “Outro usa leitor de tela,” | comparação | Do lado direito, uma silhueta com fone e um ícone de leitor de tela; o gráfico chega para ele como um retângulo vazio. | Helena `apresentar` | gráfico | quem não vê |
 | 5 | “Sem som e sem legenda, quem assiste fica sabendo do número?” | comparação | A silhueta do ônibus com o som cortado e o vídeo rodando sem texto; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | perceber a barreira |
 | 6 | “Por isso o vídeo leva legenda,” | detalhe | Uma faixa de legenda aparece embaixo do vídeo, e uma folha de transcrição se desdobra ao lado. | Helena `apresentar` e `joinha-baixo`; Debinha `comemorar` | gráfico | confirmar o aquecimento |
-| 7 | “Só que escrever gráfico colorido não diz nada a quem não vê.” | detalhe | Na caixa de descrição da imagem aparece "gráfico colorido"; o leitor de tela lê, e o retângulo vazio continua vazio. | Debinha `pensar` | legenda | o engano da descrição |
-| 8 | “Que descrição deixa quem não vê o gráfico saber o mesmo que quem vê?” | comparação | A caixa de descrição vazia pulsando ao lado do gráfico e, mais adiante, a porta da plataforma da escola com um cadeado; nada é escrito. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | descrever com dados e respeitar o público |
-| 9 | “Agora é a sua vez:” | médio da professora | Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, o boletim da horta com o gráfico de rega e as caixas de transcrição e descrição vazias. | Helena `apresentar` | tela | passar a vez |
+| 7 | “Na descrição eu ponho gráfico colorido.” | próximo | A Debinha fala, digitando no notebook; a caixa de descrição ao lado do gráfico continua vazia. | Debinha `falando` | gráfico | o engano comum |
+| 8 | “Só que isso não diz nada a quem não vê.” | detalhe | Na caixa de descrição da imagem aparece "gráfico colorido"; o leitor de tela lê, e o retângulo vazio continua vazio. | Debinha `pensar` | legenda | o engano da descrição |
+| 9 | “Que descrição deixa quem não vê o gráfico saber o mesmo que quem vê?” | comparação | A caixa de descrição vazia pulsando ao lado do gráfico e, mais adiante, a porta da plataforma da escola com um cadeado; nada é escrito. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | descrever com dados e respeitar o público |
+| 10 | “Agora é a sua vez:” | médio da professora | Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, o boletim da horta com o gráfico de rega e as caixas de transcrição e descrição vazias. | Helena `apresentar` | tela | passar a vez |
+
+**Voz da Debinha:** “Na descrição eu ponho gráfico colorido.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Termina em:** a caixa de descrição vazia ao lado do gráfico e a porta trancada da plataforma da escola e, ao fundo, o boletim da horta com as caixas vazias; Helena em escuta.
 

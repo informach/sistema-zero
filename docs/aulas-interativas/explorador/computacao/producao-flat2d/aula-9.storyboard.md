@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-9.md). V
 
 ## Clipe computacao-explorador-a09-p01 · Cinco o quê?
 
-Duração estimada: 52 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `cozinha-do-clube`
+Duração estimada: 55 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `cozinha-do-clube`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -14,10 +14,13 @@ Duração estimada: 52 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | 2 | “Cinco ovos? Cinco dias para a festa? Cinco amigos” | comparação | Três balões aparecem um por vez em volta do 5: cinco ovos, um calendário com cinco dias marcados e cinco carinhas. | Helena `pensar` | bilhete | abrir as possibilidades |
 | 3 | “Pense numa ideia sua.” | próximo | Os balões somem; fica o bilhete com o 5 sozinho. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | interpretar |
 | 4 | “O cinco é um dado,” | detalhe | O 5 ganha um contorno; ao lado dele, um espaço vazio pulsa, à espera da etiqueta. | Helena `apresentar` | geladeira | nomear a ideia |
-| 5 | “o Dedé escreveu do lado: ovos.” | detalhe | O Dedé escreve; ao lado do 5 aparece a palavra ovos com o desenho de um ovo. | Dedé `apresentar` | número | completar o registro |
-| 6 | “tem cinco ovos na geladeira.” | próximo | A porta da geladeira abre e cinco ovos acendem, um por vez. | Helena `comemorar` | bilhete | conferir a informação |
-| 7 | “E se a etiqueta fosse dias,” | detalhe | A etiqueta troca para dias, com um calendário; nada mais muda. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | número | reinterpretar |
-| 8 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; a geladeira com o bilhete ao fundo. | Helena `apresentar` | geladeira | passar a vez |
+| 5 | “Esse bilhete é meu, eu contei os ovos!” | conjunto | O Dedé entra na cozinha com um lápis e fala, apontando para o bilhete. | Dedé `falando` | bilhete | quem fez o registro |
+| 6 | “o Dedé escreveu do lado: ovos.” | detalhe | O Dedé escreve; ao lado do 5 aparece a palavra ovos com o desenho de um ovo. | Dedé `apresentar` | número | completar o registro |
+| 7 | “tem cinco ovos na geladeira.” | próximo | A porta da geladeira abre e cinco ovos acendem, um por vez. | Helena `comemorar` | bilhete | conferir a informação |
+| 8 | “E se a etiqueta fosse dias,” | detalhe | A etiqueta troca para dias, com um calendário; nada mais muda. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | número | reinterpretar |
+| 9 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; a geladeira com o bilhete ao fundo. | Helena `apresentar` | geladeira | passar a vez |
+
+**Voz do Dedé:** “Esse bilhete é meu, eu contei os ovos!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** bilhete com o 5 e a etiqueta dias na geladeira, sem resposta escrita; Helena em escuta.
 

@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-8.md). V
 
 ## Clipe computacao-visionario-a08-p01 · Uma pergunta aos dados
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-de-aula`
+Duração estimada: 69 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-de-aula`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -14,12 +14,15 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Visionário, Debin
 | 2 | “O primeiro passo é uma consulta:” | detalhe | Um funil de filtro desce sobre a planilha; só as linhas do segundo A atravessam, e as outras ficam esmaecidas. | Helena `apontar-d`, câmera parada na planilha | planilha | nomear a consulta |
 | 3 | “Lá estão 70, 80, uma célula vazia e 90.” | detalhe | Quatro células acendem uma a uma: 70, 80, uma vazia com borda tracejada e 90. | Helena `contar-dedos` | filtro | os dados |
 | 4 | “A célula vazia é do Dedé, que faltou.” | detalhe | Ao lado da célula vazia, um ícone de carteira desocupada; o Dedé, na carteira de trás, encolhe os ombros. | Dedé `surpresa` | notas | a ausência |
-| 5 | “Contando o zero, quanto dá a média?” | detalhe | A célula vazia preenchida com um 0 cinza e a célula da média vazia; câmera parada. **Pausa de 4 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | calcular |
-| 6 | “60: a soma é 240, dividida por 4.” | detalhe | Ao lado das células, a conta 240 dividido por 4 e o resultado 60, na mesma escala das notas. | Helena `contar-dedos`; Debinha `comemorar` | células | confirmar o aquecimento |
-| 7 | “Ele não fez a prova.” | comparação | O 0 cinza some e a célula volta a ficar vazia, tracejada; ao lado, a conta 240 dividido por 3 dá 80, ao lado da conta anterior. | Helena `apresentar` | notas | ausência não é zero |
-| 8 | “O número que divide, o denominador,” | detalhe | Um contorno marca o 4 e o 3 embaixo das duas contas, com a etiqueta "denominador". | Helena `apontar-d` | contas | nomear a ideia |
-| 9 | “Por que a média sem a falta também precisa dizer que só três pessoas fizeram a prova?” | comparação | As duas contas lado a lado e a célula vazia tracejada; câmera parada. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | comunicar a amostra |
-| 10 | “Guarde essa ideia,” | médio da professora | Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, uma tabela de leituras da horta com manhã e tarde, e os números escondidos. | Helena `apresentar` | tela | passar a vez |
+| 5 | “Minha turma não foi tão mal assim!” | próximo | A Debinha fala, inconformada, de braços cruzados diante da planilha; a célula da média fica coberta e as notas, paradas. | Debinha `falando` | notas | a objeção |
+| 6 | “Contando o zero, quanto dá a média?” | detalhe | A célula vazia preenchida com um 0 cinza e a célula da média vazia; câmera parada. **Pausa de 4 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | calcular |
+| 7 | “60: a soma é 240, dividida por 4.” | detalhe | Ao lado das células, a conta 240 dividido por 4 e o resultado 60, na mesma escala das notas. | Helena `contar-dedos`; Debinha `comemorar` | células | confirmar o aquecimento |
+| 8 | “Ele não fez a prova.” | comparação | O 0 cinza some e a célula volta a ficar vazia, tracejada; ao lado, a conta 240 dividido por 3 dá 80, ao lado da conta anterior. | Helena `apresentar` | notas | ausência não é zero |
+| 9 | “O número que divide, o denominador,” | detalhe | Um contorno marca o 4 e o 3 embaixo das duas contas, com a etiqueta "denominador". | Helena `apontar-d` | contas | nomear a ideia |
+| 10 | “Por que a média sem a falta também precisa dizer que só três pessoas fizeram a prova?” | comparação | As duas contas lado a lado e a célula vazia tracejada; câmera parada. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | comunicar a amostra |
+| 11 | “Guarde essa ideia,” | médio da professora | Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, uma tabela de leituras da horta com manhã e tarde, e os números escondidos. | Helena `apresentar` | tela | passar a vez |
+
+**Voz da Debinha:** “Minha turma não foi tão mal assim!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Termina em:** as duas contas lado a lado e a célula vazia e, ao fundo, a tabela de leituras da horta com os números escondidos; Helena em escuta.
 

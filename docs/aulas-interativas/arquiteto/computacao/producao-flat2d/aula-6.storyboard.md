@@ -13,12 +13,15 @@ Duração estimada: 69 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha
 | 1 | “Na eleição do grêmio,” | conjunto | Sala de projetos depois da votação: seis urnas de papelão na bancada, a Debinha e o Dedé de cada lado. | Helena `apresentar`; Debinha `apresentar`; Dedé `apresentar` | sala | situar |
 | 2 | “Sozinha, a Debinha levaria seis minutos.” | detalhe | No painel de estado, uma barra de tempo em escala fixa de 0 a 6 minutos cresce de minuto em minuto, com uma urna em cada trecho. | Helena `contar-dedos`, câmera parada na barra | urnas | o tempo em série |
 | 3 | “o trabalho anda em paralelo.” | comparação | Duas barras na mesma escala, uma em cima da outra, com o nome de cada um; ainda vazias. | Helena `apresentar` | escala | nomear a ideia |
-| 4 | “a Debinha terminou em dois minutos e ficou esperando.” | comparação | As duas barras crescem juntas: a da Debinha para em 2, a do Dedé segue até 4; a Debinha cruza os braços ao lado da barra parada. | Debinha `pensar`; Dedé `apresentar` | escala | o mais lento manda |
-| 5 | “cada um tem um subtotal,” | detalhe | No quadro de hipótese, os subtotais dos dois aparecem em cartões separados e se juntam num total; nenhum número de voto aparece. | Helena `apontar-d` | barras | combinar resultados |
-| 6 | “Como dividir as seis urnas para terminar mais rápido,” | comparação | As seis urnas soltas na bancada e as duas barras vazias na mesma escala; câmera parada. **Pausa de 4 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | equilibrar |
-| 7 | “Três urnas para cada um, em três minutos.” | comparação | Três urnas vão para cada lado, e as duas barras crescem juntas até 3. | Helena `apresentar`; Debinha `comemorar`; Dedé `comemorar` | escala | confirmar o aquecimento |
-| 8 | “E se uma mesma urna fosse contada pelos dois,” | detalhe | Uma urna aparece duplicada, uma cópia em cada lado, com os dois cartões de subtotal parados ao lado; nenhuma soma acontece. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | cada item uma vez |
-| 9 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, os dois balcões da feira com caixas de kits fechadas entre eles. | Helena `apresentar` | balcões | passar a vez |
+| 4 | “Deixa que eu conto quatro, sou mais rápido.” | próximo | O Dedé fala, puxando quatro urnas para o lado dele; duas ficam com a Debinha, e as barras continuam vazias. | Dedé `falando`; Debinha `pensar` | barras | a aposta do Dedé |
+| 5 | “a Debinha terminou em dois minutos e ficou esperando.” | comparação | As duas barras crescem juntas: a da Debinha para em 2, a do Dedé segue até 4; a Debinha cruza os braços ao lado da barra parada. | Debinha `pensar`; Dedé `apresentar` | escala | o mais lento manda |
+| 6 | “cada um tem um subtotal,” | detalhe | No quadro de hipótese, os subtotais dos dois aparecem em cartões separados e se juntam num total; nenhum número de voto aparece. | Helena `apontar-d` | barras | combinar resultados |
+| 7 | “Como dividir as seis urnas para terminar mais rápido,” | comparação | As seis urnas soltas na bancada e as duas barras vazias na mesma escala; câmera parada. **Pausa de 4 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | equilibrar |
+| 8 | “Três urnas para cada um, em três minutos.” | comparação | Três urnas vão para cada lado, e as duas barras crescem juntas até 3. | Helena `apresentar`; Debinha `comemorar`; Dedé `comemorar` | escala | confirmar o aquecimento |
+| 9 | “E se uma mesma urna fosse contada pelos dois,” | detalhe | Uma urna aparece duplicada, uma cópia em cada lado, com os dois cartões de subtotal parados ao lado; nenhuma soma acontece. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | cada item uma vez |
+| 10 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, os dois balcões da feira com caixas de kits fechadas entre eles. | Helena `apresentar` | balcões | passar a vez |
+
+**Voz do Dedé:** “Deixa que eu conto quatro, sou mais rápido.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** a urna duplicada com os dois subtotais parados e os balcões da feira ao fundo; Helena em escuta.
 

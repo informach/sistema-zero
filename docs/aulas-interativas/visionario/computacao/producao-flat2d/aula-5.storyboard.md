@@ -6,20 +6,24 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-5.md). V
 
 ## Clipe computacao-visionario-a05-p01 · Mais de um caminho
 
-Duração estimada: 69 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-de-robotica`
+Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-de-robotica`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O Dedé entrou na equipe de robótica da escola,” | conjunto | Sala de robótica: uma arena de treino no chão e um notebook com o simulador; o Dedé com o crachá da equipe, a Debinha ao lado com o robô nas mãos. | Helena `apresentar`; Dedé `apresentar`; Debinha `repouso` | sala | situar |
+| 1 | “O Dedé entrou na equipe de robótica da escola.” | conjunto | Sala de robótica: uma arena de treino no chão e um notebook com o simulador; o Dedé com o crachá da equipe, a Debinha ao lado com o robô nas mãos. | Helena `apresentar`; Dedé `apresentar`; Debinha `repouso` | sala | situar |
 | 2 | “No simulador, o robô anda numa grade de 4 por 4,” | superior | Vista de cima da grade de 4 por 4 no simulador, com uma rosa dos ventos no canto: norte, sul, leste e oeste. | Helena `apontar-d`, câmera parada na grade | arena | o modelo |
 | 3 | “A largada fica no canto de baixo, à esquerda,” | superior | Uma bandeira de largada acende no canto de baixo à esquerda, e uma de chegada no canto de cima à direita. | Helena `apontar-d` | grade | os pontos |
 | 4 | “e duas casas do meio têm caixas.” | superior | Duas caixas aparecem em casas do meio da grade, com textura listrada de obstáculo. | Helena `apresentar` | bandeiras | o obstáculo |
-| 5 | “O Dedé escreveu o programa de cabeça e mandou rodar.” | superior | O robô sai da largada seguindo uma fila de setas; no terceiro passo, encosta numa caixa e para com um pequeno solavanco. | Dedé `surpresa`; Debinha `pensar` | caixas | o erro |
-| 6 | “Quantos movimentos, no mínimo, separam a largada da chegada?” | superior | A grade com as duas bandeiras e as duas caixas, sem caminho desenhado; câmera parada. **Pausa de 4 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | contar a distância |
-| 7 | “Seis: três para cima e três para a direita,” | superior | Ao lado da grade, três setas para cima e três para a direita acendem uma a uma, soltas, sem formar caminho. | Helena `contar-dedos`; Dedé `comemorar` | grade | confirmar o aquecimento |
-| 8 | “Só que a ordem dos comandos muda as casas visitadas,” | comparação | Duas grades iguais lado a lado, cada uma com as mesmas seis setas soltas embaixo, em ordens diferentes; nenhum caminho é traçado. | Helena `apresentar` | setas | ordem e caminho |
-| 9 | “Por que simular casa por casa antes de mandar o programa para o robô de verdade?” | comparação | As duas grades paradas e, ao fundo, o robô de verdade na arena; câmera parada. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar a simulação |
-| 10 | “Guarde essa ideia,” | médio da professora | Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, uma grade pequena da horta com o centro interditado e o sensor num canto, sem caminho. | Helena `apresentar` | tela | passar a vez |
+| 5 | “O Dedé escreveu o programa de cabeça.” | superior | Uma fila de setas surge de uma vez ao lado da grade; o robô espera na largada. | Dedé `apresentar`; Debinha `pensar` | caixas | o plano |
+| 6 | “Pode rodar, esse vai direto na chegada.” | próximo | O Dedé fala, confiante, com o dedo no botão de rodar; a grade fica parada. | Dedé `falando` | grade | a aposta |
+| 7 | “No terceiro comando, o robô bateu numa caixa.” | superior | O robô sai da largada seguindo uma fila de setas; no terceiro passo, encosta numa caixa e para com um pequeno solavanco. | Dedé `surpresa` | caixas | o erro |
+| 8 | “Quantos movimentos, no mínimo, separam a largada da chegada?” | superior | A grade com as duas bandeiras e as duas caixas, sem caminho desenhado; câmera parada. **Pausa de 4 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | contar a distância |
+| 9 | “Seis: três para cima e três para a direita,” | superior | Ao lado da grade, três setas para cima e três para a direita acendem uma a uma, soltas, sem formar caminho. | Helena `contar-dedos`; Dedé `comemorar` | grade | confirmar o aquecimento |
+| 10 | “Só que a ordem dos comandos muda as casas visitadas,” | comparação | Duas grades iguais lado a lado, cada uma com as mesmas seis setas soltas embaixo, em ordens diferentes; nenhum caminho é traçado. | Helena `apresentar` | setas | ordem e caminho |
+| 11 | “Por que simular casa por casa antes de mandar o programa para o robô de verdade?” | comparação | As duas grades paradas e, ao fundo, o robô de verdade na arena; câmera parada. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar a simulação |
+| 12 | “Guarde essa ideia,” | médio da professora | Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, uma grade pequena da horta com o centro interditado e o sensor num canto, sem caminho. | Helena `apresentar` | tela | passar a vez |
+
+**Voz do Dedé:** “Pode rodar, esse vai direto na chegada.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** as duas grades com as setas soltas e, ao fundo, a grade da horta sem caminho; Helena em escuta.
 

@@ -61,7 +61,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "som",
-                  "historia": "A resposta de uma máquina pode chegar de dois jeitos. Olha o micro-ondas da cozinha do clube: a Debinha aperta o botão para fazer pipoca, e isso é a entrada. Lá dentro a luz acende e o relógio vai contando, e essa saída é para os olhos. Quando a pipoca fica pronta, ele apita, e essa saída é para os ouvidos. Tem saída que a gente vê, como a luz e a tela, e saída que a gente escuta, como o apito e a música. Feche os olhos um instante: como você ia saber que a pipoca ficou pronta? Abra os olhos e aponte uma saída para os olhos no micro-ondas. Agora é a sua vez: mande uma letra para a placa do clube e, depois, faça a campainha tocar.",
+                  "historia": "“Resposta de máquina é sempre uma luz acendendo, né?” Nem sempre, Zappy. A resposta de uma máquina pode chegar de dois jeitos. Olha o micro-ondas da cozinha do clube: a Debinha aperta o botão para fazer pipoca, e isso é a entrada. Lá dentro a luz acende e o relógio vai contando, e essa saída é para os olhos. Quando a pipoca fica pronta, ele apita, e essa saída é para os ouvidos. Tem saída que a gente vê, como a luz e a tela, e saída que a gente escuta, como o apito e a música. Feche os olhos um instante: como você ia saber que a pipoca ficou pronta? Abra os olhos e aponte uma saída para os olhos no micro-ondas. Agora é a sua vez: mande uma letra para a placa do clube e, depois, faça a campainha tocar.",
                   "titulo": "Para os olhos e os ouvidos",
                   "depois": "Por onde deve sair o som do sino?"
                 },

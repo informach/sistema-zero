@@ -21,7 +21,7 @@ PROD = CURSO / 'producao-flat2d'
 ESCREVER = '--escrever' in sys.argv
 sys.path.insert(0, str(REPO / 'docs/propostas/aulas-animadas-2026-12-21'))
 from zappy_no_video import POSES as POSES_ZAPPY  # noqa: E402
-from zappy_no_video import conferir_zappy, linha_da_voz, lote_de_voz  # noqa: E402
+from zappy_no_video import conferir_criancas, conferir_zappy, falas_do_elenco, linha_da_voz, lotes  # noqa: E402
 
 PREFIXO = 'computacao-visionario'
 NOME = {'helena': 'Helena', 'dede-visionario': 'Dedé', 'debinha-visionario': 'Debinha', 'zappy': 'Zappy'}
@@ -43,14 +43,10 @@ def cid(c):
     return f"{PREFIXO}-a{c['aula']:02d}-p{c['p']:02d}"
 
 
-def falas_zappy(c):
-    return [r[0] for r in c['rows'] if any(a == 'zappy' and p == 'falando' for a, p, _ in r[5])]
-
-
 def historia(c):
-    """A história do momento é a fala do vídeo sem tags; na página, a fala do Zappy vai entre aspas."""
+    """A história do momento é a fala do vídeo sem tags; na página, a fala do Zappy, do Dedé e da Debinha vai entre aspas."""
     texto = c['limpa']
-    for f in falas_zappy(c):
+    for _, f in falas_do_elenco(eventos_do_clipe(c)):
         texto = texto.replace(f, f'“{f}”')
     return texto
 
@@ -112,7 +108,8 @@ for c in CLIPES:
         for ator, pose, expr in r[5]:
             if ator not in c['elenco']:
                 problemas.append(f"{c['id']}: {ator} fora do elenco")
-            if pose not in (POSES_ZAPPY if ator == 'zappy' else POSES) or expr not in EXPRS:
+            # Dedé e Debinha usam a pose `falando` na frase deles (STORYBOARD-EDISVG.md, Elenco).
+            if pose not in (POSES_ZAPPY if ator == 'zappy' else POSES | ({'falando'} if ator != 'helena' else set())) or expr not in EXPRS:
                 problemas.append(f"{c['id']}: pose ou expressão fora do vocabulário: {ator} {pose} {expr}")
         for gesto in re.findall(r'`([a-z-]+)`', r[9] or ''):
             if gesto not in POSES:
@@ -121,10 +118,11 @@ for c in CLIPES:
             problemas.append(f"{c['id']}: pausa sem a Helena em escuta em {a}")
         if r[8] and any(ev[0] == 'zappy' for ev in r[5]):
             problemas.append(f"{c['id']}: o Zappy atua na pausa em {a}: a pausa é da professora")
-    falha_z = conferir_zappy({'elenco': c['elenco'], 'eventos': eventos_do_clipe(c)}, f)
-    problemas += [f"{c['id']}: {e}" for e in falha_z]
+    clipe = {'elenco': c['elenco'], 'eventos': eventos_do_clipe(c)}
+    problemas += [f"{c['id']}: {e}" for e in conferir_zappy(clipe, f) + conferir_criancas(clipe, f)]
     c['dur'] = round(len(f) / 13.5 + sum(r[8] or 0 for r in c['rows']))
-    print(c['id'], len(f), 'car', c['dur'], 's', pausas_fala, 'pausas', 'Zappy' if 'zappy' in c['elenco'] else '')
+    vozes = ' '.join(q for q, _ in falas_do_elenco(eventos_do_clipe(c)))
+    print(c['id'], len(f), 'car', c['dur'], 's', pausas_fala, 'pausas', vozes)
 if [c['id'] for c in CLIPES] != [f'{PREFIXO}-a{a:02d}-p{p:02d}' for a in range(1, 16) for p in (1, 2)]:
     problemas.append('os clipes precisam ser os 30 do curso, na ordem')
 if problemas:
@@ -274,5 +272,7 @@ for n, clipes in por_aula.items():
         })
     (PROD / f'aula-{n}.storyboard.md').write_text('\n'.join(out).rstrip('\n') + '\n', encoding='utf-8', newline='\n')
 (PROD / 'cenas.json').write_text(json.dumps(cenas, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
-(CURSO / 'vozes' / 'zappy-videos.elevenlabs.txt').write_text(lote_de_voz(cenas['clipes']), encoding='utf-8', newline='\n')
+# Uma fala por bloco, um arquivo por personagem que fala nos vídeos (zappy_no_video.lotes).
+for arquivo, texto in lotes(cenas['clipes']).items():
+    (CURSO / 'vozes' / arquivo).write_text(texto, encoding='utf-8', newline='\n')
 print('escrito')

@@ -6,12 +6,12 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-6.md). V
 
 ## Clipe computacao-explorador-a06-p01 · O sapo na lagoa
 
-Duração estimada: 52 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `teatro-de-bolso`
+Duração estimada: 50 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `teatro-de-bolso`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Este é o teatro de bolso do clube,” | conjunto | Uma caixa de papelão com cortina vermelha que se abre; o palco está vazio. | Helena `apresentar` | bancada | situar |
-| 2 | “um sapo pulando na lagoa.” | próximo | A Debinha mostra um sapo de papel preso numa varetinha. | Debinha `apresentar` | palco | apresentar a cena |
+| 1 | “Este é o teatro de bolso do clube.” | conjunto | Uma caixa de papelão com cortina vermelha que se abre; o palco está vazio. | Helena `apresentar` | bancada | situar |
+| 2 | “Eu quero um sapo pulando na lagoa!” | próximo | A Debinha fala e mostra um sapo de papel preso numa varetinha. | Debinha `falando` | palco | apresentar a cena |
 | 3 | “a gente divide em partes.” | comparação | Dois cartões grandes ao lado do palco: um com uma paisagem (lugar) e outro com uma seta curva (movimento), ainda vazios. | Helena `apresentar` | palco | nomear a ideia |
 | 4 | “É como arrumar a mochila:” | detalhe | Uma mochila aberta: entra o estojo, depois o caderno, e a mochila fecha. | Helena `apresentar` | cartões | analogia |
 | 5 | “na lagoa ou na neve?” | comparação | Dois fundos lado a lado: uma lagoa com vitórias-régias e uma paisagem de neve com boneco de neve. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | escolher o lugar |
@@ -19,6 +19,8 @@ Duração estimada: 52 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 | 7 | “Isso, ele pula!” | próximo | O sapo faz um arco de pulo no palco. | Helena `comemorar` | palco | confirmar o aquecimento |
 | 8 | “junta as duas partes,” | conjunto | Os dois cartões se encaixam no palco: o fundo da lagoa desce e o sapo pula de uma vitória-régia para outra. | Debinha `comemorar` | cortina | juntar as partes |
 | 9 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; o teatro ao fundo, com a cena montada. | Helena `apresentar` | teatro | passar a vez |
+
+**Voz da Debinha:** “Eu quero um sapo pulando na lagoa!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Termina em:** teatro de bolso com a lagoa e o sapo, os dois cartões encaixados no palco; Helena em escuta.
 

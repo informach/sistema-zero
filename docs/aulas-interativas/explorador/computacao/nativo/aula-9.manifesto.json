@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "folhas",
-                  "historia": "Olha o bilhete que apareceu na porta da geladeira do clube: só um número cinco, bem grande. Cinco o quê? Cinco ovos? Cinco dias para a festa? Cinco amigos que vêm amanhã? Pense numa ideia sua. Pois é, um número sozinho não conta a história inteira. O cinco é um dado, e só vira uma informação que todo mundo entende quando ganha uma etiqueta dizendo o que foi contado. Aí o Dedé escreveu do lado: ovos. Agora ficou claro: tem cinco ovos na geladeira. E se a etiqueta fosse dias, o que o bilhete ia dizer? Guarde essa ideia, porque daqui a pouco é você quem vai registrar uma descoberta na horta do clube.",
+                  "historia": "Olha o bilhete que apareceu na porta da geladeira do clube: só um número cinco, bem grande. Cinco o quê? Cinco ovos? Cinco dias para a festa? Cinco amigos que vêm amanhã? Pense numa ideia sua. Pois é, um número sozinho não conta a história inteira. O cinco é um dado, e só vira uma informação que todo mundo entende quando ganha uma etiqueta dizendo o que foi contado. “Esse bilhete é meu, eu contei os ovos!” Aí o Dedé escreveu do lado: ovos. Agora ficou claro: tem cinco ovos na geladeira. E se a etiqueta fosse dias, o que o bilhete ia dizer? Guarde essa ideia, porque daqui a pouco é você quem vai registrar uma descoberta na horta do clube.",
                   "titulo": "Cinco o quê?",
                   "depois": "Complete o registro. Três o quê?"
                 },

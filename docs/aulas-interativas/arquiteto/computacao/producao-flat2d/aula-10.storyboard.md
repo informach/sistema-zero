@@ -37,7 +37,7 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha Arquiteto · Cen
 | 4 | “com empresas parceiras para fins de marketing, por prazo indeterminado.” | detalhe | Uma frase destacada no meio do cinza, em dois pedaços legíveis: empresas parceiras e prazo indeterminado; um contorno sublinha cada pedaço. | Helena `apontar-d`, câmera parada na frase | termos | a cláusula |
 | 5 | “Três perguntas ajudam a ler um termo:” | detalhe | No quadro de hipótese, três cartões com ícones acendem um por vez: um alvo para a finalidade, uma ampulheta para o prazo e um par de pessoas para o compartilhamento. | Helena `contar-dedos` | frase | como ler |
 | 6 | “Para entregar o prêmio, a loja precisa de um contato?” | detalhe | Os três campos de cadastro e o fone ao lado; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | finalidade |
-| 7 | “Precisa.” | detalhe | O campo do telefone ganha contorno; a frase dos parceiros continua sublinhada ao lado. | Helena `apresentar`, `joinha-cima` | frase | confirmar o aquecimento |
+| 7 | “Precisa.” | detalhe | O campo do telefone ganha contorno; a frase dos parceiros continua sublinhada ao lado. | Helena `apresentar` e `joinha-cima` | frase | confirmar o aquecimento |
 | 8 | “Por que o prazo indeterminado pesa tanto quanto as empresas parceiras?” | comparação | Lado a lado: a ampulheta e um calendário que vira páginas sem chegar ao fim; ao lado, o par de pessoas parado. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | retenção e compartilhamento |
 | 9 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o mapa da feira e a tela de um serviço de lembretes com um interruptor desligado. | Helena `apresentar` | tela | passar a vez |
 

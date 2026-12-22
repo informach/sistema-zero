@@ -102,6 +102,14 @@ A revisão da atividade foi feita sobre os 30 momentos dos manifestos, sem mudar
 
 **O que ficou como estava, de propósito.** As soluções, os grupos, as opções e as previsões (só o nome de duas, sem o "nós"), os números do simulador (`pulso-simulador.ts` tem as leituras de cada cena) e as conclusões que aparecem depois do momento concluído. Os pedidos que são a especificação do projeto continuam dando os números da missão (os 3 L de rega por dia da aula 4, os 2 s e o salvamento sem mouse da aula 2, a 1 h de reserva da aula 14): a decisão do estudante é traduzir essa especificação nas escolhas, como num projeto real.
 
+## Rodada do Dedé e da Debinha (22/12/2026)
+
+Pela decisão de 22/12/2026 (contrato [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md), Elenco), a dupla ganhou frase própria em doze clipes, no máximo um por aula, só onde a cena já pedia uma reação de quem vive a situação. O Dedé fala em a01-p02, a02-p02, a03-p01, a05-p01, a07-p01, a09-p02, a14-p01 e a15-p02; a Debinha, em a04-p01, a08-p01, a10-p02 e a13-p02. As aulas 6, 11 e 12 ficaram sem: a fala já está no limite da atividade, e a frase só entraria cortando conteúdo.
+
+- **O que eles dizem.** Uma frase de até 14 palavras, de adolescente: a aposta que a cena desmente ("Pode rodar, esse vai direto na chegada.", "Sem capa animada, ninguém vai se inscrever."), a objeção ("Mas o meu também está certo, são 3 séries.") ou o plano ("Dá para saber antes, sem esperar a semana passar.", "Vou testar de novo com os comentários do treino."). Nenhuma responde à pausa nem dá pista do Faça você. Onde a Helena narrava o que eles faziam ("O Dedé chegou a 2009 depois de duzentos toques", "O primeiro impulso foi apagar o post", "O Dedé quer testar de novo"), a frase passou a ser deles.
+- **Onde não entram.** Nunca no clipe do Zappy, na pausa ou no primeiro clipe do curso, e a Helena não repete nem conta o que disseram (`conferir_criancas`). Para caber nos 800 caracteres da história, com as aspas, saíram repetições da fala da Helena ("Foi um erro de digitação.", "uma a uma", "que treina para uma olimpíada", "em voz alta" no leitor de tela, "bem diferentes"), sem mexer em pergunta, pausa ou número.
+- **Produção.** No `cenas.json`, a âncora é a frase inteira, com `pose: falando`; o storyboard tem a linha "Voz do Dedé" ou "Voz da Debinha"; as falas estão em `vozes/dede-videos.elevenlabs.txt` e `vozes/debinha-videos.elevenlabs.txt`. A Helena grava o clipe completo, e o Estúdio troca o trecho.
+
 ## O que falta
 
 - Desenhar o acervo listado no [README](README.md) (cenários, figurinos, poses da dupla no estágio Visionário, objetos e diagramas) e gerar as vozes da Helena e do Zappy.

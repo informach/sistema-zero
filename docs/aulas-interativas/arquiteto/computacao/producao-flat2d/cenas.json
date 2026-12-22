@@ -6,10 +6,12 @@
       "clipe": "computacao-arquiteto-a01-p01",
       "aula": 1,
       "titulo": "Uma regra para a lista inteira",
-      "duracaoEstimadaS": 64,
-      "elenco": ["helena", "dede-arquiteto"],
+      "duracaoEstimadaS": 102,
+      "elenco": ["helena", "dede-arquiteto", "zappy"],
       "cenario": "estudio-da-radio",
       "objetos": [
+        "playlist-e-mapa",
+        "quadros-do-curso",
         "maquete-da-estacao",
         "mesa-de-som",
         "lista-de-musicas",
@@ -23,6 +25,36 @@
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Sabe a playlist que se monta sozinha,",
+          "plano": "proximo",
+          "alvo": "playlist-e-mapa"
+        },
+        {
+          "ancora": "Comigo está o Zappy.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Eu testo tudo até quebrar, e depois ajudo a consertar.",
+          "plano": "proximo",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "programar regras que percorrem listas,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Primeiro você assiste a uma situação,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "A turma da escola está organizando a feira de ciência",
           "plano": "medio-da-professora"
         },
         {
@@ -65,15 +97,99 @@
       "eventos": [
         {
           "ancora": "Oi! Eu sou a Helena,",
-          "alvo": "maquete-da-estacao",
+          "alvo": "helena",
           "mecanismo": "aparecer",
-          "detalhe": "Helena na sala de projetos da escola, ao lado da bancada; numa prateleira atrás dela, a maquete da Estação Aberta, uma estação de trem antiga com uma faixa de feira de ciência na fachada"
+          "detalhe": "Helena na sala de projetos da escola, ao lado da bancada de três áreas"
         },
         {
           "ancora": "Oi! Eu sou a Helena,",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Sabe a playlist que se monta sozinha,",
+          "alvo": "playlist-e-mapa",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado de Helena, um celular desenhado com uma playlist e, junto dele, um mapa de bairro com uma rota; as duas telas acendem uma de cada vez"
+        },
+        {
+          "ancora": "Sabe a playlist que se monta sozinha,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Comigo está o Zappy.",
+          "alvo": "zappy",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy entra voando, aceso, e pousa na ponta da bancada, longe do celular e do mapa"
+        },
+        {
+          "ancora": "Comigo está o Zappy.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Comigo está o Zappy.",
+          "alvo": "zappy",
+          "pose": "saudacao",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Eu testo tudo até quebrar, e depois ajudo a consertar.",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "programar regras que percorrem listas,",
+          "alvo": "quadros-do-curso",
+          "mecanismo": "contar",
+          "detalhe": "Três quadros do curso entram um por um, cada um na sua frase: uma lista com uma seta descendo pelos itens, um celular ligado a um prédio de servidores por várias nuvens de rede e um cadeado ao lado de um cartaz; nenhum mostra número nem resposta"
+        },
+        {
+          "ancora": "programar regras que percorrem listas,",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Primeiro você assiste a uma situação,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "zappy",
+          "mecanismo": "trajeto",
+          "detalhe": "Os quadros saem, e o Zappy acena e voa para fora do quadro"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "helena",
+          "pose": "comemorar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "zappy",
+          "pose": "saudacao",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "A turma da escola está organizando a feira de ciência",
+          "alvo": "maquete-da-estacao",
+          "mecanismo": "aparecer",
+          "detalhe": "Numa prateleira atrás de Helena, a maquete da Estação Aberta, uma estação de trem antiga com uma faixa de feira de ciência na fachada"
+        },
+        {
+          "ancora": "A turma da escola está organizando a feira de ciência",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
         },
         {
           "ancora": "quem cuida da rádio da escola é o Dedé.",
@@ -222,6 +338,11 @@
           "alvo": "bau-com-macas"
         },
         {
+          "ancora": "Deixa comigo, eu ponho as maçãs na mochila.",
+          "plano": "proximo",
+          "alvo": "dede-arquiteto"
+        },
+        {
           "ancora": "Ele escreveu 3 na posição 2,",
           "plano": "detalhe",
           "alvo": "escrita-na-posicao-2"
@@ -236,7 +357,7 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "comparar cada posição antes e depois,",
+          "ancora": "compare cada posição antes e depois:",
           "plano": "comparacao"
         },
         {
@@ -245,7 +366,7 @@
           "alvo": "posicoes-da-mochila"
         },
         {
-          "ancora": "Quatro: a que estava lá mais as 3 do baú.",
+          "ancora": "Quatro: a de antes mais as 3 do baú.",
           "plano": "detalhe",
           "alvo": "posicoes-da-mochila"
         },
@@ -314,6 +435,18 @@
           "expressao": "curiosa"
         },
         {
+          "ancora": "Deixa comigo, eu ponho as maçãs na mochila.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Deixa comigo, eu ponho as maçãs na mochila.",
+          "alvo": "debinha-arquiteto",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
           "ancora": "Ele escreveu 3 na posição 2,",
           "alvo": "escrita-na-posicao-2",
           "mecanismo": "troca-de-estado",
@@ -356,13 +489,13 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "comparar cada posição antes e depois,",
+          "ancora": "compare cada posição antes e depois:",
           "alvo": "antes-e-depois",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Um contorno passa de casa em casa nas duas fileiras, ligando cada posição à de baixo"
         },
         {
-          "ancora": "comparar cada posição antes e depois,",
+          "ancora": "compare cada posição antes e depois:",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
@@ -381,19 +514,19 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quatro: a que estava lá mais as 3 do baú.",
+          "ancora": "Quatro: a de antes mais as 3 do baú.",
           "alvo": "posicoes-da-mochila",
           "mecanismo": "troca-de-estado",
           "detalhe": "A casa da maçã passa de 1 para 4; poções e flechas ficam como estavam"
         },
         {
-          "ancora": "Quatro: a que estava lá mais as 3 do baú.",
+          "ancora": "Quatro: a de antes mais as 3 do baú.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Quatro: a que estava lá mais as 3 do baú.",
+          "ancora": "Quatro: a de antes mais as 3 do baú.",
           "alvo": "debinha-arquiteto",
           "pose": "comemorar",
           "expressao": "satisfeita"
@@ -430,8 +563,8 @@
       "clipe": "computacao-arquiteto-a02-p01",
       "aula": 2,
       "titulo": "O menor de cada vez",
-      "duracaoEstimadaS": 64,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 66,
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "cenario": "patio-da-escola",
       "objetos": [
         "figurinhas",
@@ -445,7 +578,7 @@
       ],
       "planos": [
         {
-          "ancora": "O Dedé tem um monte de figurinhas repetidas",
+          "ancora": "O Dedé tem figurinhas repetidas",
           "plano": "conjunto"
         },
         {
@@ -479,7 +612,12 @@
           "plano": "superior"
         },
         {
-          "ancora": "Por que o método manda olhar a pilha inteira a cada rodada,",
+          "ancora": "Não era mais rápido pegar sempre a figurinha de cima?",
+          "plano": "proximo",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "Mas por que o método manda olhar a pilha inteira a cada rodada?",
           "plano": "comparacao"
         },
         {
@@ -489,25 +627,25 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé tem um monte de figurinhas repetidas",
+          "ancora": "O Dedé tem figurinhas repetidas",
           "alvo": "figurinhas",
           "mecanismo": "aparecer",
           "detalhe": "Pátio da escola no intervalo: o Dedé num banco com um maço de figurinhas, a Debinha chegando com o álbum"
         },
         {
-          "ancora": "O Dedé tem um monte de figurinhas repetidas",
+          "ancora": "O Dedé tem figurinhas repetidas",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé tem um monte de figurinhas repetidas",
+          "ancora": "O Dedé tem figurinhas repetidas",
           "alvo": "dede-arquiteto",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "O Dedé tem um monte de figurinhas repetidas",
+          "ancora": "O Dedé tem figurinhas repetidas",
           "alvo": "debinha-arquiteto",
           "pose": "repouso",
           "expressao": "neutra"
@@ -610,13 +748,25 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Por que o método manda olhar a pilha inteira a cada rodada,",
+          "ancora": "Não era mais rápido pegar sempre a figurinha de cima?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Não era mais rápido pegar sempre a figurinha de cima?",
+          "alvo": "dede-arquiteto",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Mas por que o método manda olhar a pilha inteira a cada rodada?",
           "alvo": "figurinha-quinze",
           "mecanismo": "comparar-lado-a-lado",
           "detalhe": "Lado a lado: a pilha que sobrou, 31 e 22, e a figurinha de cima destacada; nenhuma escolha acontece"
         },
         {
-          "ancora": "Por que o método manda olhar a pilha inteira a cada rodada,",
+          "ancora": "Mas por que o método manda olhar a pilha inteira a cada rodada?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -641,7 +791,7 @@
       "clipe": "computacao-arquiteto-a02-p02",
       "aula": 2,
       "titulo": "Metade de cada vez",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "cenario": "patio-da-escola",
       "objetos": [
@@ -682,6 +832,11 @@
           "ancora": "Quando o trecho tem dois meios,",
           "plano": "detalhe",
           "alvo": "dois-meios"
+        },
+        {
+          "ancora": "Menor que 50, e duvido que você acerte.",
+          "plano": "proximo",
+          "alvo": "debinha-arquiteto"
         },
         {
           "ancora": "Qual é o próximo chute?",
@@ -786,6 +941,18 @@
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
+        },
+        {
+          "ancora": "Menor que 50, e duvido que você acerte.",
+          "alvo": "debinha-arquiteto",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Menor que 50, e duvido que você acerte.",
+          "alvo": "dede-arquiteto",
+          "pose": "pensar",
+          "expressao": "duvida"
         },
         {
           "ancora": "Qual é o próximo chute?",
@@ -1065,7 +1232,7 @@
       "clipe": "computacao-arquiteto-a03-p02",
       "aula": 3,
       "titulo": "A volta das chamadas",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "debinha-arquiteto"],
       "cenario": "corredor-da-escola",
       "objetos": [
@@ -1084,7 +1251,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "qual é a sua posição?",
+          "ancora": "Ei, você sabe a sua posição na fila?",
           "plano": "detalhe",
           "alvo": "balao-da-pergunta"
         },
@@ -1140,15 +1307,15 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "qual é a sua posição?",
+          "ancora": "Ei, você sabe a sua posição na fila?",
           "alvo": "balao-da-pergunta",
           "mecanismo": "trajeto",
-          "detalhe": "Um balão com um ponto de interrogação sai da Debinha para a pessoa da frente, que passa outro balão adiante, de cabeça em cabeça"
+          "detalhe": "A Debinha fala com a pessoa da frente; um balão com um ponto de interrogação sai dela, e a pessoa da frente passa outro balão adiante, de cabeça em cabeça"
         },
         {
-          "ancora": "qual é a sua posição?",
+          "ancora": "Ei, você sabe a sua posição na fila?",
           "alvo": "debinha-arquiteto",
-          "pose": "apontar-d",
+          "pose": "falando",
           "expressao": "curiosa"
         },
         {
@@ -1251,7 +1418,7 @@
       "aula": 4,
       "titulo": "Perguntas que abrem ramos",
       "duracaoEstimadaS": 68,
-      "elenco": ["helena", "dede-arquiteto"],
+      "elenco": ["helena", "dede-arquiteto", "zappy"],
       "cenario": "sala-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -1266,7 +1433,7 @@
       ],
       "planos": [
         {
-          "ancora": "Sabe o atendimento automático de um jogo,",
+          "ancora": "O atendimento automático do jogo do Dedé",
           "plano": "conjunto"
         },
         {
@@ -1294,6 +1461,11 @@
           "plano": "medio-da-professora"
         },
         {
+          "ancora": "E se for pagamento e o jogo também travar?",
+          "plano": "proximo",
+          "alvo": "zappy"
+        },
+        {
           "ancora": "Para onde ele vai?",
           "plano": "detalhe",
           "alvo": "arvore-de-decisao"
@@ -1304,7 +1476,7 @@
           "alvo": "caminho-do-dede"
         },
         {
-          "ancora": "Por que quem fala de pagamento nunca vê a segunda pergunta?",
+          "ancora": "E o caso do Zappy: por que ele nunca vê a segunda pergunta?",
           "plano": "comparacao"
         },
         {
@@ -1314,19 +1486,19 @@
       ],
       "eventos": [
         {
-          "ancora": "Sabe o atendimento automático de um jogo,",
+          "ancora": "O atendimento automático do jogo do Dedé",
           "alvo": "celular-do-dede",
           "mecanismo": "aparecer",
           "detalhe": "Sala de projetos: o Dedé na bancada, de cara fechada, com o celular na mão; Helena ao lado"
         },
         {
-          "ancora": "Sabe o atendimento automático de um jogo,",
+          "ancora": "O atendimento automático do jogo do Dedé",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Sabe o atendimento automático de um jogo,",
+          "ancora": "O atendimento automático do jogo do Dedé",
           "alvo": "dede-arquiteto",
           "pose": "pensar",
           "expressao": "duvida"
@@ -1392,6 +1564,18 @@
           "expressao": "descoberta"
         },
         {
+          "ancora": "E se for pagamento e o jogo também travar?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E se for pagamento e o jogo também travar?",
+          "alvo": "dede-arquiteto",
+          "pose": "pensar",
+          "expressao": "curiosa"
+        },
+        {
           "ancora": "Para onde ele vai?",
           "alvo": "helena",
           "pose": "escuta",
@@ -1423,13 +1607,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Por que quem fala de pagamento nunca vê a segunda pergunta?",
+          "ancora": "E o caso do Zappy: por que ele nunca vê a segunda pergunta?",
           "alvo": "arvore-de-decisao",
           "mecanismo": "comparar-lado-a-lado",
           "detalhe": "A árvore com o ramo do pagamento destacado em contorno, ao lado da segunda pergunta sem ligação acesa; nada se move"
         },
         {
-          "ancora": "Por que quem fala de pagamento nunca vê a segunda pergunta?",
+          "ancora": "E o caso do Zappy: por que ele nunca vê a segunda pergunta?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -1881,7 +2065,7 @@
       "clipe": "computacao-arquiteto-a05-p02",
       "aula": 5,
       "titulo": "A seta que faltava",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "cenario": "patio-da-escola",
       "objetos": [
@@ -1911,7 +2095,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "o papel de parede era uma foto da Debinha fazendo careta.",
+          "ancora": "Quem colocou a careta da Debinha no meu papel de parede?",
           "plano": "detalhe",
           "alvo": "papel-de-parede-careta"
         },
@@ -1988,19 +2172,19 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "o papel de parede era uma foto da Debinha fazendo careta.",
+          "ancora": "Quem colocou a careta da Debinha no meu papel de parede?",
           "alvo": "papel-de-parede-careta",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O Dedé volta e pega o celular: na tela, a Debinha mostrando a língua. Ela acena de longe"
+          "detalhe": "O Dedé volta, pega o celular e fala: na tela, a Debinha mostrando a língua. Ela acena de longe"
         },
         {
-          "ancora": "o papel de parede era uma foto da Debinha fazendo careta.",
+          "ancora": "Quem colocou a careta da Debinha no meu papel de parede?",
           "alvo": "dede-arquiteto",
-          "pose": "surpresa",
+          "pose": "falando",
           "expressao": "duvida"
         },
         {
-          "ancora": "o papel de parede era uma foto da Debinha fazendo careta.",
+          "ancora": "Quem colocou a careta da Debinha no meu papel de parede?",
           "alvo": "debinha-arquiteto",
           "pose": "comemorar",
           "expressao": "satisfeita"
@@ -2119,6 +2303,11 @@
           "plano": "comparacao"
         },
         {
+          "ancora": "Deixa que eu conto quatro, sou mais rápido.",
+          "plano": "proximo",
+          "alvo": "dede-arquiteto"
+        },
+        {
           "ancora": "a Debinha terminou em dois minutos e ficou esperando.",
           "plano": "comparacao"
         },
@@ -2193,6 +2382,18 @@
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
+        },
+        {
+          "ancora": "Deixa que eu conto quatro, sou mais rápido.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Deixa que eu conto quatro, sou mais rápido.",
+          "alvo": "debinha-arquiteto",
+          "pose": "pensar",
+          "expressao": "duvida"
         },
         {
           "ancora": "a Debinha terminou em dois minutos e ficou esperando.",
@@ -2503,8 +2704,8 @@
       "clipe": "computacao-arquiteto-a07-p01",
       "aula": 7,
       "titulo": "A viagem do pedido",
-      "duracaoEstimadaS": 66,
-      "elenco": ["helena", "dede-arquiteto"],
+      "duracaoEstimadaS": 67,
+      "elenco": ["helena", "dede-arquiteto", "zappy"],
       "cenario": "sala-de-casa",
       "objetos": [
         "celular-do-dede",
@@ -2519,8 +2720,13 @@
       ],
       "planos": [
         {
-          "ancora": "Quando o Dedé abre um vídeo no celular,",
+          "ancora": "O Dedé abriu um vídeo no celular.",
           "plano": "conjunto"
+        },
+        {
+          "ancora": "Então o vídeo está guardado aqui dentro, né?",
+          "plano": "proximo",
+          "alvo": "zappy"
         },
         {
           "ancora": "chamado servidor.",
@@ -2565,22 +2771,28 @@
       ],
       "eventos": [
         {
-          "ancora": "Quando o Dedé abre um vídeo no celular,",
+          "ancora": "O Dedé abriu um vídeo no celular.",
           "alvo": "video-na-tela",
           "mecanismo": "aparecer",
           "detalhe": "Sala de casa: o Dedé deitado no sofá, de moletom, com o celular mostrando um vídeo; o roteador piscando na estante"
         },
         {
-          "ancora": "Quando o Dedé abre um vídeo no celular,",
+          "ancora": "O Dedé abriu um vídeo no celular.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quando o Dedé abre um vídeo no celular,",
+          "ancora": "O Dedé abriu um vídeo no celular.",
           "alvo": "dede-arquiteto",
           "pose": "repouso",
           "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Então o vídeo está guardado aqui dentro, né?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
         },
         {
           "ancora": "chamado servidor.",
@@ -2711,7 +2923,7 @@
       "clipe": "computacao-arquiteto-a07-p02",
       "aula": 7,
       "titulo": "Qual cópia abrir?",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "debinha-arquiteto"],
       "cenario": "ponto-de-onibus",
       "objetos": [
@@ -2728,6 +2940,11 @@
         {
           "ancora": "A Debinha guarda um print com o horário do ônibus,",
           "plano": "conjunto"
+        },
+        {
+          "ancora": "Com o print, eu nunca perco o ônibus.",
+          "plano": "proximo",
+          "alvo": "debinha-arquiteto"
         },
         {
           "ancora": "e o print é de ontem.",
@@ -2788,6 +3005,12 @@
           "alvo": "debinha-arquiteto",
           "pose": "apresentar",
           "expressao": "neutra"
+        },
+        {
+          "ancora": "Com o print, eu nunca perco o ônibus.",
+          "alvo": "debinha-arquiteto",
+          "pose": "falando",
+          "expressao": "satisfeita"
         },
         {
           "ancora": "e o print é de ontem.",
@@ -2912,7 +3135,7 @@
       "clipe": "computacao-arquiteto-a08-p01",
       "aula": 8,
       "titulo": "Arquivo sem pedido",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "dede-arquiteto"],
       "cenario": "sala-de-casa",
       "objetos": [
@@ -2939,6 +3162,11 @@
           "ancora": "Junto veio um arquivo para instalar.",
           "plano": "detalhe",
           "alvo": "arquivo-do-mod"
+        },
+        {
+          "ancora": "Vou instalar agora, antes que acabe.",
+          "plano": "proximo",
+          "alvo": "dede-arquiteto"
         },
         {
           "ancora": "Três coisas não batem:",
@@ -3011,6 +3239,12 @@
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
+        },
+        {
+          "ancora": "Vou instalar agora, antes que acabe.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "expressao": "satisfeita"
         },
         {
           "ancora": "Três coisas não batem:",
@@ -3106,7 +3340,7 @@
       "aula": 8,
       "titulo": "O que você viu",
       "duracaoEstimadaS": 67,
-      "elenco": ["helena", "debinha-arquiteto"],
+      "elenco": ["helena", "debinha-arquiteto", "zappy"],
       "cenario": "sala-de-casa",
       "objetos": [
         "tablet-da-debinha",
@@ -3133,6 +3367,11 @@
           "ancora": "começaram a pular anúncios.",
           "plano": "detalhe",
           "alvo": "anuncios-pulando"
+        },
+        {
+          "ancora": "É vírus, então apaga tudo, né?",
+          "plano": "proximo",
+          "alvo": "zappy"
         },
         {
           "ancora": "Mas pode ser outra coisa,",
@@ -3200,6 +3439,18 @@
         },
         {
           "ancora": "começaram a pular anúncios.",
+          "alvo": "debinha-arquiteto",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "É vírus, então apaga tudo, né?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "É vírus, então apaga tudo, né?",
           "alvo": "debinha-arquiteto",
           "pose": "pensar",
           "expressao": "duvida"
@@ -3309,6 +3560,11 @@
           "alvo": "pasta-disfarcada"
         },
         {
+          "ancora": "Relaxa, ninguém abre pasta de geografia.",
+          "plano": "proximo",
+          "alvo": "dede-arquiteto"
+        },
+        {
           "ancora": "porque o nome não muda o conteúdo.",
           "plano": "detalhe",
           "alvo": "pasta-disfarcada"
@@ -3378,6 +3634,18 @@
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
+        },
+        {
+          "ancora": "Relaxa, ninguém abre pasta de geografia.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Relaxa, ninguém abre pasta de geografia.",
+          "alvo": "debinha-arquiteto",
+          "pose": "pensar",
+          "expressao": "duvida"
         },
         {
           "ancora": "porque o nome não muda o conteúdo.",
@@ -4256,8 +4524,8 @@
       "clipe": "computacao-arquiteto-a11-p02",
       "aula": 11,
       "titulo": "Anúncio ou teste?",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "debinha-arquiteto"],
+      "duracaoEstimadaS": 66,
+      "elenco": ["helena", "debinha-arquiteto", "zappy"],
       "cenario": "sala-de-casa",
       "objetos": [
         "celular-da-debinha",
@@ -4294,7 +4562,12 @@
           "alvo": "tres-perguntas-da-medida"
         },
         {
-          "ancora": "Mil comentários elogiando contam quantas pessoas gostaram,",
+          "ancora": "Mas mil comentários elogiando não provam nada?",
+          "plano": "proximo",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "quantas pessoas gostaram,",
           "plano": "comparacao"
         },
         {
@@ -4385,13 +4658,25 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Mil comentários elogiando contam quantas pessoas gostaram,",
+          "ancora": "Mas mil comentários elogiando não provam nada?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Mas mil comentários elogiando não provam nada?",
+          "alvo": "debinha-arquiteto",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "quantas pessoas gostaram,",
           "alvo": "comentarios-elogiando",
           "mecanismo": "comparar-lado-a-lado",
           "detalhe": "Lado a lado: uma pilha de balões de comentário com corações e uma bateria com um relógio ao lado, sem números"
         },
         {
-          "ancora": "Mil comentários elogiando contam quantas pessoas gostaram,",
+          "ancora": "quantas pessoas gostaram,",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
@@ -4453,7 +4738,7 @@
       "clipe": "computacao-arquiteto-a12-p01",
       "aula": 12,
       "titulo": "Antes de repassar",
-      "duracaoEstimadaS": 63,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena", "dede-arquiteto"],
       "cenario": "corredor-da-escola",
       "objetos": [
@@ -4476,7 +4761,7 @@
           "alvo": "print-sem-data"
         },
         {
-          "ancora": "O Dedé já ia repassar no grupo da família,",
+          "ancora": "Vou mandar no grupo da família, só por garantia.",
           "plano": "detalhe",
           "alvo": "grupo-da-familia"
         },
@@ -4539,15 +4824,15 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "O Dedé já ia repassar no grupo da família,",
+          "ancora": "Vou mandar no grupo da família, só por garantia.",
           "alvo": "grupo-da-familia",
           "mecanismo": "mover",
-          "detalhe": "O dedo do Dedé arrasta o print em direção ao ícone do grupo da família e para no meio do caminho"
+          "detalhe": "O Dedé fala, e o dedo dele arrasta o print em direção ao ícone do grupo da família e para no meio do caminho"
         },
         {
-          "ancora": "O Dedé já ia repassar no grupo da família,",
+          "ancora": "Vou mandar no grupo da família, só por garantia.",
           "alvo": "dede-arquiteto",
-          "pose": "apontar-d",
+          "pose": "falando",
           "expressao": "atencao"
         },
         {
@@ -5465,6 +5750,11 @@
           "alvo": "botao-de-contestar"
         },
         {
+          "ancora": "Meu primo chega em casa moído, e o aplicativo comemora.",
+          "plano": "proximo",
+          "alvo": "dede-arquiteto"
+        },
+        {
           "ancora": "olha mais de uma medida, inclui quem faz o trabalho",
           "plano": "comparacao"
         },
@@ -5555,6 +5845,12 @@
           "expressao": "atencao"
         },
         {
+          "ancora": "Meu primo chega em casa moído, e o aplicativo comemora.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "expressao": "duvida"
+        },
+        {
           "ancora": "olha mais de uma medida, inclui quem faz o trabalho",
           "alvo": "duas-medidas",
           "mecanismo": "comparar-lado-a-lado",
@@ -5623,8 +5919,8 @@
       "clipe": "computacao-arquiteto-a15-p01",
       "aula": 15,
       "titulo": "Mapa, carga e portão",
-      "duracaoEstimadaS": 65,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 69,
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "cenario": "sala-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -5663,6 +5959,11 @@
           "ancora": "só abre com o troféu.",
           "plano": "detalhe",
           "alvo": "portao-do-podio"
+        },
+        {
+          "ancora": "E se eu chegar sem o troféu?",
+          "plano": "proximo",
+          "alvo": "zappy"
         },
         {
           "ancora": "Pela rota direta, quanto de carga sobra no pódio?",
@@ -5767,6 +6068,12 @@
           "expressao": "descoberta"
         },
         {
+          "ancora": "E se eu chegar sem o troféu?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
           "ancora": "Pela rota direta, quanto de carga sobra no pódio?",
           "alvo": "helena",
           "pose": "escuta",
@@ -5829,7 +6136,7 @@
       "clipe": "computacao-arquiteto-a15-p02",
       "aula": 15,
       "titulo": "Uma fase possível",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "cenario": "sala-de-projetos",
       "objetos": [
@@ -5860,7 +6167,7 @@
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "mudar uma coisa só e testar de novo:",
+          "ancora": "Calma, Dedé: muda uma coisa só e testa de novo.",
           "plano": "detalhe",
           "alvo": "tomada-que-devolve"
         },
@@ -5948,15 +6255,15 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "mudar uma coisa só e testar de novo:",
+          "ancora": "Calma, Dedé: muda uma coisa só e testa de novo.",
           "alvo": "tomada-que-devolve",
           "mecanismo": "lugar-vazio-pulsando",
-          "detalhe": "A barra de carga fica travada em 3, com um cadeado pequeno; a etiqueta da tomada vira um espaço vazio pulsando"
+          "detalhe": "A Debinha fala; a barra de carga fica travada em 3, com um cadeado pequeno, e a etiqueta da tomada vira um espaço vazio pulsando"
         },
         {
-          "ancora": "mudar uma coisa só e testar de novo:",
+          "ancora": "Calma, Dedé: muda uma coisa só e testa de novo.",
           "alvo": "debinha-arquiteto",
-          "pose": "apontar-d",
+          "pose": "falando",
           "expressao": "atencao"
         },
         {

@@ -6,20 +6,23 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-14.md). 
 
 ## Clipe computacao-visionario-a14-p01 · Um plano que cabe no prazo
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-de-projetos`
+Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “As inscrições do cursinho popular abrem na segunda,” | conjunto | Sala de projetos num sábado: os dois na bancada com o site do cursinho em construção na tela grande e um calendário com a segunda circulada. | Helena `apresentar`; Dedé `apresentar`; Debinha `repouso` | sala | situar |
 | 2 | “a dupla tem 8 horas no fim de semana” | detalhe | No painel do meio da bancada, uma régua de 8 horas em escala fixa, vazia. | Helena `apontar-d`, câmera parada na régua | calendário | o limite |
-| 3 | “O Dedé quer uma capa animada, de 5 horas;” | detalhe | Um bloco de 5 horas com estrelinhas de animação, ao lado de um bloco de 1 hora, liso, da capa simples; os dois ficam fora da régua. | Dedé `apresentar`; Helena `contar-dedos` | régua | as duas capas |
-| 4 | “Os textos e o formulário levam 3 horas,” | detalhe | Mais dois blocos fora da régua: textos e formulário, 3 horas, e teste com duas pessoas de fora, 2 horas, com o ícone de duas silhuetas. | Helena `contar-dedos` | régua | as outras partes |
-| 5 | “Com a capa animada, a conta fecha em 8 horas?” | detalhe | A régua de 8 e os blocos da capa animada, dos textos e do teste ao lado; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | somar contra o limite |
-| 6 | “Não fecha: dá 10,” | detalhe | Os três blocos entram na régua e passam da marca de 8; o bloco do teste fica para fora, com textura riscada. | Helena `apresentar` e `joinha-baixo`; Dedé `surpresa` | régua | confirmar o aquecimento |
-| 7 | “Planejar um projeto é recortar a ideia numa entrega que cabe no tempo,” | médio da professora | Helena ao lado da régua, com as etiquetas "teste dentro" e "margem" sobre dois espaços vazios da régua. | Helena `apresentar` | régua | nomear a ideia |
-| 8 | “quem confere a entrega é alguém que não a fez.” | detalhe | Em cada bloco aparece um crachá pequeno de responsável, e no fim da régua, um crachá de revisor com outro rosto. | Helena `apontar-d`; Debinha `apresentar` | régua | responsáveis |
-| 9 | “Por que cortar o teste para caber a animação é a pior troca?” | comparação | Lado a lado, duas réguas de 8: uma com a capa animada e sem o teste, outra com a capa simples e um espaço vazio no fim; nenhuma é marcada. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar o escopo |
-| 10 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; na tela grande, uma régua de horas da horta e blocos de trabalho virados. | Helena `apresentar` | tela | passar a vez |
+| 3 | “Sem capa animada, ninguém vai se inscrever.” | próximo | O Dedé fala, empolgado, mostrando no celular um rascunho da capa com estrelinhas; a régua de 8 horas fica parada. | Dedé `falando` | régua | a aposta |
+| 4 | “A capa animada leva 5 horas;” | detalhe | Um bloco de 5 horas com estrelinhas de animação, ao lado de um bloco de 1 hora, liso, da capa simples; os dois ficam fora da régua. | Helena `contar-dedos` | régua | as duas capas |
+| 5 | “Os textos e o formulário levam 3 horas,” | detalhe | Mais dois blocos fora da régua: textos e formulário, 3 horas, e teste com duas pessoas de fora, 2 horas, com o ícone de duas silhuetas. | Helena `contar-dedos` | régua | as outras partes |
+| 6 | “Com a capa animada, a conta fecha em 8 horas?” | detalhe | A régua de 8 e os blocos da capa animada, dos textos e do teste ao lado; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | somar contra o limite |
+| 7 | “Não fecha: dá 10,” | detalhe | Os três blocos entram na régua e passam da marca de 8; o bloco do teste fica para fora, com textura riscada. | Helena `apresentar` e `joinha-baixo`; Dedé `surpresa` | régua | confirmar o aquecimento |
+| 8 | “Planejar um projeto é recortar a ideia numa entrega que cabe no tempo,” | médio da professora | Helena ao lado da régua, com as etiquetas "teste dentro" e "margem" sobre dois espaços vazios da régua. | Helena `apresentar` | régua | nomear a ideia |
+| 9 | “quem confere a entrega é alguém que não a fez.” | detalhe | Em cada bloco aparece um crachá pequeno de responsável, e no fim da régua, um crachá de revisor com outro rosto. | Helena `apontar-d`; Debinha `apresentar` | régua | responsáveis |
+| 10 | “Por que cortar o teste para caber a animação é a pior troca?” | comparação | Lado a lado, duas réguas de 8: uma com a capa animada e sem o teste, outra com a capa simples e um espaço vazio no fim; nenhuma é marcada. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar o escopo |
+| 11 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; na tela grande, uma régua de horas da horta e blocos de trabalho virados. | Helena `apresentar` | tela | passar a vez |
+
+**Voz do Dedé:** “Sem capa animada, ninguém vai se inscrever.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** as duas réguas lado a lado sem veredito e, ao fundo, a régua de horas da horta com os blocos virados; Helena em escuta.
 

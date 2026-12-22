@@ -32,7 +32,7 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Visionário, Zappy
 
 ## Clipe computacao-visionario-a09-p02 · O placar por grupo
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-de-projetos`
+Duração estimada: 69 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -43,8 +43,11 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Visionário, Debin
 | 5 | “Com gíria, qual foi a taxa de acerto?” | comparação | A pilha de 12 com os sinais de certo e de errado, e a barra geral ao lado; câmera parada. **Pausa de 4 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | calcular por grupo |
 | 6 | “75%: 9 de 12.” | comparação | A barra geral se separa em duas barras na mesma escala, 95 e 75, lado a lado, com a diferença de 20 marcada entre elas. | Helena `contar-dedos`; Dedé `surpresa` | escala | confirmar o aquecimento |
 | 7 | “o desempenho de um modelo se olha grupo por grupo,” | médio da professora | Helena ao lado das duas barras, com a etiqueta "por grupo" no alto. | Helena `apresentar` | barras | nomear a ideia |
-| 8 | “Por que usar comentários que o modelo já viu no treino daria uma nota boa demais?” | comparação | Lado a lado, a pilha de exemplos do treino e uma pilha de comentários novos, ainda sem etiqueta; nenhuma é escolhida. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | separar treino e teste |
-| 9 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; na tela grande, as fotos de folhas da horta separadas em sol e sombra, com os acertos escondidos. | Helena `apresentar` | tela | passar a vez |
+| 8 | “Vou testar de novo com os comentários do treino.” | próximo | O Dedé fala, já puxando a pilha de comentários do treino para o lado do teste; as barras por grupo ficam paradas. | Dedé `falando` | barras | o plano |
+| 9 | “Por que usar comentários que o modelo já viu no treino daria uma nota boa demais?” | comparação | Lado a lado, a pilha de exemplos do treino e uma pilha de comentários novos, ainda sem etiqueta; nenhuma é escolhida. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | separar treino e teste |
+| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; na tela grande, as fotos de folhas da horta separadas em sol e sombra, com os acertos escondidos. | Helena `apresentar` | tela | passar a vez |
+
+**Voz do Dedé:** “Vou testar de novo com os comentários do treino.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** as pilhas de treino e de comentários novos lado a lado e, ao fundo, as fotos de folhas da horta em sol e sombra; Helena em escuta.
 

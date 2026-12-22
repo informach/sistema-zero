@@ -1,6 +1,8 @@
 # Gerador da Computação do Explorador
 
-`dados.py` é a fonte única das 12 aulas: fala de cada clipe, Na tela, títulos, textos de `rever`, storyboards e eventos de cena. `gerar.py --escrever` escreve a partir dele os roteiros (`roteiros/aula-N.md`), os manifestos (`nativo/aula-N.manifesto.json`, só os textos), a voz da professora (`vozes/aulas-explorador.elevenlabs.txt`), os textos do Zappy (`vozes/zappy-atividades.elevenlabs.txt`), os storyboards e o `cenas.json`. Sem `--escrever`, só mostra o tamanho e as pausas de cada clipe.
+`dados.py` é a fonte única das 12 aulas: fala de cada clipe, Na tela, títulos, textos de `rever`, storyboards e eventos de cena. `gerar.py --escrever` escreve a partir dele os roteiros (`roteiros/aula-N.md`), os manifestos (`nativo/aula-N.manifesto.json`, só os textos), a voz da professora (`vozes/aulas-explorador.elevenlabs.txt`, com as frases do Zappy, do Dedé e da Debinha, que a montagem troca pela voz deles), os textos do Zappy na atividade (`vozes/zappy-atividades.elevenlabs.txt`), as falas de cada personagem nos vídeos, uma por bloco (`vozes/zappy-videos.elevenlabs.txt`, `vozes/dede-videos.elevenlabs.txt` e `vozes/debinha-videos.elevenlabs.txt`, pelo `lotes` de [zappy_no_video.py](../../../../../propostas/aulas-animadas-2026-12-21/zappy_no_video.py)), os storyboards, com a linha "Voz do…" de cada fala, e o `cenas.json`. Na história do manifesto, as falas deles vão entre aspas, e a apresentação do curso (até "Vamos começar?") fica de fora. Sem `--escrever`, só confere (âncoras, pausas, o Zappy e as crianças pelo `conferir_zappy` e pelo `conferir_criancas`, história até 800 caracteres) e mostra o tamanho e as pausas de cada clipe.
+
+A fala do Zappy, do Dedé ou da Debinha é a linha de `rows` em que o personagem tem a pose `falando`: a âncora é a frase inteira dele.
 
 Para mudar uma fala ou uma cena, edite `dados.py` e rode, na raiz do repositório:
 

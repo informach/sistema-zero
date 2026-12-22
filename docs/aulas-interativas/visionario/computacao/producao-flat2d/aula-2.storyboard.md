@@ -38,9 +38,12 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Visionário, Debin
 | 5 | “Não: mudaram também o aparelho e a rede.” | comparação | Um contorno passa pela versão, pelo aparelho e pela rede de cada lado: três diferenças marcadas. | Helena `contar-dedos` e `joinha-baixo`; Debinha `surpresa` | barras | confirmar o aquecimento |
 | 6 | “Para avaliar software, você fixa os critérios antes e muda uma coisa só.” | detalhe | No quadro da direita da bancada, uma ficha de critérios com dois espaços em branco, presa antes dos aparelhos; os dois aparelhos ficam iguais e só o site muda. | Helena `apresentar` | aparelhos | nomear a ideia |
 | 7 | “Na versão rápida, a data de nascimento se escolhe voltando o calendário mês a mês.” | detalhe | Na tela da versão rápida, um calendário pequeno; uma seta de voltar o mês é tocada sem parar, e os anos descem um por um. | Dedé `pensar` | versão lenta | a tarefa |
-| 8 | “O Dedé chegou a 2009 depois de duzentos toques e desistiu.” | detalhe | O calendário para em 2009; o Dedé larga o celular na bancada e cruza os braços. | Dedé `surpresa`; Debinha `pensar` | barras | humor e consequência |
-| 9 | “Por que o tempo de abertura não basta” | comparação | As duas versões lado a lado, com as barras de tempo e o calendário parado em 2009; nenhuma é marcada. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar o critério |
-| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; na tela grande, a fileira de sensores virados para baixo e duas versões do painel da horta, sem resultado. | Helena `apresentar` | tela | passar a vez |
+| 8 | “Duzentos toques e eu ainda nem cheguei em 2009!” | próximo | O Dedé fala, com o polegar cansado sobre a tela; o calendário, ainda longe de 2009, continua parado. | Dedé `falando`; Debinha `pensar` | barras | humor |
+| 9 | “O Dedé desistiu.” | detalhe | O calendário para antes de 2009; o Dedé larga o celular na bancada e cruza os braços. | Dedé `surpresa` | barras | a consequência |
+| 10 | “Por que o tempo de abertura não basta” | comparação | As duas versões lado a lado, com as barras de tempo e o calendário parado em 2009; nenhuma é marcada. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar o critério |
+| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; na tela grande, a fileira de sensores virados para baixo e duas versões do painel da horta, sem resultado. | Helena `apresentar` | tela | passar a vez |
+
+**Voz do Dedé:** “Duzentos toques e eu ainda nem cheguei em 2009!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** as duas versões lado a lado sem veredito e, ao fundo, os sensores virados e as duas versões do painel da horta; Helena em escuta.
 

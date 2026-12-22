@@ -31,7 +31,7 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança, Debinha 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “a mesa do som ficou ali do lado,” | superior | Vista de cima: na ponta da terceira fileira aparece a mesa do som, com fios e uma caixa de som. | Helena `apontar-d` | duas fileiras prontas | mudar o caso |
-| 2 | “a última cadeira ia bater na mesa.” | superior | Uma quarta cadeira tracejada aparece em cima da mesa, com estrelinhas de batida. | Dedé `surpresa`, o Dedé segura a quarta cadeira no ar | outras fileiras | a contagem fixa falha |
+| 2 | “Ih, a última cadeira vai bater na mesa!” | superior | Uma quarta cadeira tracejada aparece em cima da mesa, com estrelinhas de batida. | Dedé `falando`, o Dedé fala segurando a quarta cadeira no ar | outras fileiras | a contagem fixa falha |
 | 3 | “antes de cada cadeira, olhar o próximo lugar.” | próximo | A Debinha se abaixa e olha o lugar à frente, com a mão na testa; acima dela, um balão com um olho e um ponto de interrogação. | Debinha `pensar` | fileira | regra que olha antes |
 | 4 | “Se ainda tem espaço, põe a cadeira e anda;” | superior | Uma cadeira entra no lugar livre e a Debinha dá um passo; o próximo lugar ganha um contorno de checagem. | Helena `apresentar` | mesa | continuar |
 | 5 | “se chegou na mesa, para e começa a fileira seguinte.” | superior | O lugar à frente encosta na mesa, e o contorno vira uma placa de pare desenhada, sem texto. | Helena `apresentar` | cadeiras | parar |
@@ -40,6 +40,8 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança, Debinha 
 | 8 | “Três, e ela para sozinha,” | superior | Três cadeiras entram uma a uma, com 1, 2 e 3; a placa de pare aparece encostada na mesa. | Helena `comemorar` | outras fileiras | confirmar a previsão |
 | 9 | “Por que essa regra serve para qualquer fileira,” | comparação | Duas fileiras vazias de tamanhos diferentes, uma curta e uma comprida, lado a lado, com a placa de pare no fim de cada uma. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar |
 | 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o viveiro da estação com a terra em fileiras e a cerca, sem nenhuma muda plantada. | Helena `apresentar` | viveiro | passar a vez |
+
+**Voz do Dedé:** “Ih, a última cadeira vai bater na mesa!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** o viveiro com a cerca e as fileiras de terra vazias; Helena em escuta.
 

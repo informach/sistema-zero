@@ -6,24 +6,27 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-4.md). V
 
 ## Clipe computacao-arquiteto-a04-p01 · Perguntas que abrem ramos
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cenário: `sala-de-projetos`
+Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Zappy · Cenário: `sala-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Sabe o atendimento automático de um jogo,” | conjunto | Sala de projetos: o Dedé na bancada, de cara fechada, com o celular na mão; Helena ao lado. | Helena `apresentar`; Dedé `pensar` | sala | situar |
+| 1 | “O atendimento automático do jogo do Dedé” | conjunto | Sala de projetos: o Dedé na bancada, de cara fechada, com o celular na mão; Helena ao lado. | Helena `apresentar`; Dedé `pensar` | sala | situar |
 | 2 | “primeiro pergunta se o problema é com pagamento.” | detalhe | Na área do objeto, a tela do chat de suporte com a primeira pergunta num balão: pagamento? | Helena `apontar-d` | bancada | a primeira pergunta |
 | 3 | “faz outra pergunta: o jogo trava?” | detalhe | Um segundo balão aparece abaixo do primeiro, ligado pelo ramo do não: trava? | Helena `apontar-d` | primeiro balão | a segunda pergunta |
 | 4 | “se não trava, manda para o fórum.” | detalhe | Três ícones de destino aparecem nas pontas, um de cada vez: pessoa da equipe, página de atualização e fórum. | Helena `contar-dedos`, câmera parada no esquema | perguntas | os destinos |
 | 5 | “a primeira pergunta é a raiz,” | detalhe | O esquema vira uma árvore de cabeça para baixo no quadro de hipótese: o contorno passa pela raiz, pelos ramos do sim e do não e pelas três pontas. | Helena `apresentar` | destinos | estrutura |
 | 6 | “Por isso se chama árvore de decisão.” | médio da professora | Helena ao lado da árvore, com a etiqueta "árvore de decisão" sobre a raiz. | Helena `apresentar` | árvore | nomear a ideia |
-| 7 | “Para onde ele vai?” | detalhe | A árvore inteira, sem nenhum ramo aceso; ao lado, um cartão do caso do Dedé com três ícones: skin, sem pagamento, sem travamento. Câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | percorrer um caso |
-| 8 | “Para o fórum, depois de duas perguntas.” | detalhe | O caminho do Dedé acende da raiz ao fórum, passando pelas duas perguntas. | Helena `apontar-d`; Dedé `comemorar` | outros ramos | confirmar o aquecimento |
-| 9 | “Por que quem fala de pagamento nunca vê a segunda pergunta?” | comparação | A árvore com o ramo do pagamento destacado em contorno, ao lado da segunda pergunta sem ligação acesa; nada se move. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar a ordem |
-| 10 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, o totem de orientação da entrada da feira com a tela apagada. | Helena `apresentar` | totem | passar a vez |
+| 7 | “E se for pagamento e o jogo também travar?” | próximo | O Zappy fala, pousado no alto do quadro, longe dos ramos; a árvore fica parada. | Zappy `falando`; Dedé `pensar` | árvore | o caso de fronteira |
+| 8 | “Para onde ele vai?” | detalhe | A árvore inteira, sem nenhum ramo aceso; ao lado, um cartão do caso do Dedé com três ícones: skin, sem pagamento, sem travamento. Câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | percorrer um caso |
+| 9 | “Para o fórum, depois de duas perguntas.” | detalhe | O caminho do Dedé acende da raiz ao fórum, passando pelas duas perguntas. | Helena `apontar-d`; Dedé `comemorar` | outros ramos | confirmar o aquecimento |
+| 10 | “E o caso do Zappy: por que ele nunca vê a segunda pergunta?” | comparação | A árvore com o ramo do pagamento destacado em contorno, ao lado da segunda pergunta sem ligação acesa; nada se move. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar a ordem |
+| 11 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, o totem de orientação da entrada da feira com a tela apagada. | Helena `apresentar` | totem | passar a vez |
+
+**Voz do Zappy:** “E se for pagamento e o jogo também travar?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** a árvore do suporte com o ramo do pagamento em contorno e o totem da feira apagado ao fundo; Helena em escuta.
 
-**Acervo usado:** `helena`, `dede-arquiteto`; cenário `sala-de-projetos`; objetos `bancada-tres-areas`, `celular-do-dede`, `chat-de-suporte`, `pergunta-pagamento`, `pergunta-trava`, `destinos-do-suporte`, `arvore-de-decisao`, `caminho-do-dede`, `totem-da-feira`.
+**Acervo usado:** `helena`, `dede-arquiteto`, `zappy`; cenário `sala-de-projetos`; objetos `bancada-tres-areas`, `celular-do-dede`, `chat-de-suporte`, `pergunta-pagamento`, `pergunta-trava`, `destinos-do-suporte`, `arvore-de-decisao`, `caminho-do-dede`, `totem-da-feira`.
 
 ## Clipe computacao-arquiteto-a04-p02 · Pontos e ligações
 

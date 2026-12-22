@@ -25,12 +25,12 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha 
 
 ## Clipe computacao-inventor-a15-p02 · Antes de mostrar para a escola
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `laboratorio-de-projetos`
+Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `laboratorio-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “numa página do mural da escola.” | conjunto | A dupla diante do computador da bancada, com a prévia da página do Pega-Pipoca no mural da escola. | Helena `apresentar`; Dedé `apresentar`; Debinha `repouso` | laboratório | situar |
-| 2 | “a Debinha leu tudo como se fosse uma pessoa de fora.” | próximo | A Debinha se afasta da tela, com a mão no queixo, e lê de longe. | Debinha `pensar` | página | revisar |
+| 2 | “Antes de publicar, vou ler tudo como se fosse de fora.” | próximo | A Debinha se afasta da tela, com a mão no queixo, e lê de longe. | Debinha `falando` | página | revisar |
 | 3 | “uma foto de um colega rindo no intervalo,” | detalhe | A capa com a foto do colega, desenhada em silhueta, sem rosto reconhecível. | Helena `apontar-d`, câmera parada na página | créditos | imagem de pessoa |
 | 4 | “Nos créditos estava só feito pelo Dedé,” | detalhe | Os créditos da página com uma linha só, o nome do Dedé. | Helena `apresentar` | capa | créditos |
 | 5 | “mas a Debinha programou o placar,” | detalhe | Ao lado dos créditos, três ícones aparecem um a um: a Debinha com o placar, uma caixa de base pronta e um balão de sugestão de assistente, sem logotipo. | Helena `contar-dedos` | capa | quem contribuiu |
@@ -39,6 +39,8 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha 
 | 8 | “A foto do colega:” | detalhe | A foto ganha um contorno de alerta e um ícone de pedido de autorização. | Helena `apresentar` | créditos | confirmar o aquecimento |
 | 9 | “por que vale pôr nos créditos também a ajuda de fora,” | comparação | Os créditos com só o nome do Dedé ao lado dos três ícones de quem contribuiu, parados. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar o crédito |
 | 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, a página em branco do jogo e o mural da turma com uma capa vazia, um campo de créditos e um cadeado. | Helena `apresentar` | mural | passar a vez |
+
+**Voz da Debinha:** “Antes de publicar, vou ler tudo como se fosse de fora.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Termina em:** os créditos com só o nome do Dedé ao lado dos ícones de quem contribuiu e o mural da turma vazio ao fundo; Helena em escuta.
 

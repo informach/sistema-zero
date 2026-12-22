@@ -6,19 +6,22 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-7.md). V
 
 ## Clipe computacao-visionario-a07-p01 · Só o que a finalidade pede
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `patio-da-escola`
+Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `patio-da-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O grêmio quer saber que horário de intervalo a escola prefere,” | conjunto | Pátio da escola no intervalo: uma mesa do grêmio com um cartaz de votação; o Dedé mostra o formulário no celular para a Debinha. | Helena `apresentar`; Dedé `apresentar`; Debinha `repouso` | pátio | situar |
-| 2 | “Ele pede nome completo, turma, celular, perfil na rede social” | detalhe | O formulário em tela grande, com cinco campos em linhas cinza; cada campo acende quando é dito, sem nenhum dado preenchido. | Helena `contar-dedos`, câmera parada no formulário | pátio | os campos |
-| 3 | “quase nenhum desses dados serve.” | detalhe | Um contorno vai da pergunta do horário até o cartaz de contagem de votos; os outros campos ficam parados, sem marca. | Debinha `pensar` | campos | finalidade |
-| 4 | “Cada dado pessoal guardado é mais uma coisa para proteger” | detalhe | Ao lado de cada campo pessoal aparece um pequeno cofre, um por campo. | Helena `apresentar` | formulário | o custo de guardar |
-| 5 | “A Lei Geral de Proteção de Dados, a LGPD,” | médio da professora | Helena ao lado de um cartão com dois ícones, um alvo para finalidade e uma ampulheta para o tempo de guarda. | Helena `apresentar` | formulário | nomear a regra |
-| 6 | “que campo é necessário?” | detalhe | O formulário inteiro com os cinco campos e o cartaz de contagem ao lado; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | minimizar |
-| 7 | “A pergunta do horário.” | detalhe | Os quatro campos pessoais ficam esmaecidos, com textura de rascunho; a pergunta do horário continua acesa. | Helena `apontar-d`; Dedé `comemorar` | cartaz | confirmar o aquecimento |
-| 8 | “Terminada a votação, por quanto tempo faz sentido guardar as respostas?” | comparação | Uma planilha de respostas com uma ampulheta vazia ao lado, pulsando, e uma fechadura sem chave; nada se decide. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | prazo e acesso |
-| 9 | “Guarde essa ideia,” | médio da professora | Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, o painel da horta com um contador de visitas zerado e um calendário de semanas. | Helena `apresentar` | tela | passar a vez |
+| 2 | “Pedi tudo, vai que um dia precisa.” | próximo | O Dedé fala, orgulhoso, segurando o celular com o formulário; o pátio fica parado. | Dedé `falando` | pátio | o engano comum |
+| 3 | “Ele pede nome completo, turma, celular, perfil na rede social” | detalhe | O formulário em tela grande, com cinco campos em linhas cinza; cada campo acende quando é dito, sem nenhum dado preenchido. | Helena `contar-dedos`, câmera parada no formulário | pátio | os campos |
+| 4 | “quase nenhum desses dados serve.” | detalhe | Um contorno vai da pergunta do horário até o cartaz de contagem de votos; os outros campos ficam parados, sem marca. | Debinha `pensar` | campos | finalidade |
+| 5 | “Cada dado pessoal guardado é mais uma coisa para proteger” | detalhe | Ao lado de cada campo pessoal aparece um pequeno cofre, um por campo. | Helena `apresentar` | formulário | o custo de guardar |
+| 6 | “A Lei Geral de Proteção de Dados, a LGPD,” | médio da professora | Helena ao lado de um cartão com dois ícones, um alvo para finalidade e uma ampulheta para o tempo de guarda. | Helena `apresentar` | formulário | nomear a regra |
+| 7 | “que campo é necessário?” | detalhe | O formulário inteiro com os cinco campos e o cartaz de contagem ao lado; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | minimizar |
+| 8 | “A pergunta do horário.” | detalhe | Os quatro campos pessoais ficam esmaecidos, com textura de rascunho; a pergunta do horário continua acesa. | Helena `apontar-d`; Dedé `comemorar` | cartaz | confirmar o aquecimento |
+| 9 | “Terminada a votação, por quanto tempo faz sentido guardar as respostas?” | comparação | Uma planilha de respostas com uma ampulheta vazia ao lado, pulsando, e uma fechadura sem chave; nada se decide. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | prazo e acesso |
+| 10 | “Guarde essa ideia,” | médio da professora | Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, o painel da horta com um contador de visitas zerado e um calendário de semanas. | Helena `apresentar` | tela | passar a vez |
+
+**Voz do Dedé:** “Pedi tudo, vai que um dia precisa.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** a planilha com a ampulheta vazia e a fechadura sem chave e, ao fundo, o contador de visitas da horta zerado; Helena em escuta.
 

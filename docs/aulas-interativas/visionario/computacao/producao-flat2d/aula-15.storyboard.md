@@ -25,18 +25,21 @@ Duração estimada: 65 s (pela fala) · Elenco: Helena, Dedé Visionário, Debin
 
 ## Clipe computacao-visionario-a15-p02 · Sua entrega ao conselho
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-de-projetos`
+Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Antes da viagem, a dupla apresenta o plano da bateria” | conjunto | Sala de projetos: na tela grande, o painel do Dedé com um número enorme e um selo de "dá conta"; a Debinha olha de braços cruzados. | Helena `apresentar`; Dedé `apresentar`; Debinha `pensar` | sala | situar |
-| 2 | “A Debinha propôs testar antes duas condições:” | comparação | O painel se divide em dois lados com o mesmo estado inicial, um dia de sol e um dia de chuva, cada um com a barra da bateria cheia. | Debinha `apresentar`, câmera parada nos dois lados | painel | testar duas condições |
-| 3 | “a regra explicada, o gráfico dos dois dias,” | detalhe | No painel entram, um por um, a regra em três cartões, o gráfico dos dois dias e uma etiqueta de simulação. | Helena `contar-dedos` | dois lados | o que o painel precisa |
-| 4 | “o crédito da calculadora que eles reaproveitaram de outra turma.” | detalhe | No rodapé do painel, uma ficha de crédito pequena com o ícone de calculadora e "outra turma". | Helena `apontar-d` | painel | autoria |
-| 5 | “O plano passou no dia comum. Isso garante o dia de chuva?” | comparação | O lado do sol com um sinal redondo de aprovado e o lado da chuva sem sinal; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | uma condição não garante a outra |
-| 6 | “Não garante.” | comparação | O lado da chuva ganha uma ficha de teste própria, ainda vazia. | Helena `apresentar` e `joinha-baixo`; Dedé `comemorar` | lado do sol | confirmar o aquecimento |
-| 7 | “Por que um painel feito para outras pessoas decidirem” | comparação | O painel inteiro diante de uma plateia em silhueta, com a etiqueta de simulação e a ficha de crédito pulsando de leve; nenhuma resposta aparece. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | comunicar limites e autoria |
-| 8 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; na tela grande, a horta no dia quente e um painel do Pulso Verde em branco, com o lugar da legenda vazio. | Helena `apresentar` | tela | passar a vez |
+| 2 | “Um número grande no painel resolve: a bateria dá conta.” | próximo | O Dedé fala, orgulhoso, ao lado do número enorme do painel; a Debinha continua de braços cruzados. | Dedé `falando`; Debinha `pensar` | painel | a aposta |
+| 3 | “A Debinha propôs testar antes duas condições:” | comparação | O painel se divide em dois lados com o mesmo estado inicial, um dia de sol e um dia de chuva, cada um com a barra da bateria cheia. | Debinha `apresentar`, câmera parada nos dois lados | painel | testar duas condições |
+| 4 | “a regra explicada, o gráfico dos dois dias,” | detalhe | No painel entram, um por um, a regra em três cartões, o gráfico dos dois dias e uma etiqueta de simulação. | Helena `contar-dedos` | dois lados | o que o painel precisa |
+| 5 | “o crédito da calculadora que eles reaproveitaram de outra turma.” | detalhe | No rodapé do painel, uma ficha de crédito pequena com o ícone de calculadora e "outra turma". | Helena `apontar-d` | painel | autoria |
+| 6 | “O plano passou no dia comum. Isso garante o dia de chuva?” | comparação | O lado do sol com um sinal redondo de aprovado e o lado da chuva sem sinal; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | uma condição não garante a outra |
+| 7 | “Não garante.” | comparação | O lado da chuva ganha uma ficha de teste própria, ainda vazia. | Helena `apresentar` e `joinha-baixo`; Dedé `comemorar` | lado do sol | confirmar o aquecimento |
+| 8 | “Por que um painel feito para outras pessoas decidirem” | comparação | O painel inteiro diante de uma plateia em silhueta, com a etiqueta de simulação e a ficha de crédito pulsando de leve; nenhuma resposta aparece. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | comunicar limites e autoria |
+| 9 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; na tela grande, a horta no dia quente e um painel do Pulso Verde em branco, com o lugar da legenda vazio. | Helena `apresentar` | tela | passar a vez |
+
+**Voz do Dedé:** “Um número grande no painel resolve: a bateria dá conta.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** o painel diante da plateia com a etiqueta de simulação e o crédito e, ao fundo, o painel do Pulso Verde em branco; Helena em escuta.
 

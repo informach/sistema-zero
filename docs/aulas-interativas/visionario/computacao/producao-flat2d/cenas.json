@@ -264,6 +264,11 @@
           "alvo": "media-absurda"
         },
         {
+          "ancora": "Pronto, Física eu nem preciso mais revisar.",
+          "plano": "proximo",
+          "alvo": "dede-visionario"
+        },
+        {
           "ancora": "Um objetivo vira programa aos poucos, em refinamentos:",
           "plano": "comparacao"
         },
@@ -337,8 +342,8 @@
         {
           "ancora": "o Dedé digitou 650 no lugar de 65.",
           "alvo": "dede-visionario",
-          "pose": "surpresa",
-          "expressao": "duvida"
+          "pose": "repouso",
+          "expressao": "neutra"
         },
         {
           "ancora": "A média de Física foi a 260,",
@@ -350,6 +355,18 @@
           "ancora": "A média de Física foi a 260,",
           "alvo": "debinha-visionario",
           "pose": "surpresa",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Pronto, Física eu nem preciso mais revisar.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Pronto, Física eu nem preciso mais revisar.",
+          "alvo": "debinha-visionario",
+          "pose": "pensar",
           "expressao": "duvida"
         },
         {
@@ -696,7 +713,12 @@
           "alvo": "calendario-mes-a-mes"
         },
         {
-          "ancora": "O Dedé chegou a 2009 depois de duzentos toques e desistiu.",
+          "ancora": "Duzentos toques e eu ainda nem cheguei em 2009!",
+          "plano": "proximo",
+          "alvo": "dede-visionario"
+        },
+        {
+          "ancora": "O Dedé desistiu.",
           "plano": "detalhe",
           "alvo": "calendario-mes-a-mes"
         },
@@ -820,22 +842,28 @@
           "expressao": "duvida"
         },
         {
-          "ancora": "O Dedé chegou a 2009 depois de duzentos toques e desistiu.",
-          "alvo": "calendario-mes-a-mes",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "O calendário para em 2009; o Dedé larga o celular na bancada e cruza os braços"
-        },
-        {
-          "ancora": "O Dedé chegou a 2009 depois de duzentos toques e desistiu.",
+          "ancora": "Duzentos toques e eu ainda nem cheguei em 2009!",
           "alvo": "dede-visionario",
-          "pose": "surpresa",
+          "pose": "falando",
           "expressao": "duvida"
         },
         {
-          "ancora": "O Dedé chegou a 2009 depois de duzentos toques e desistiu.",
+          "ancora": "Duzentos toques e eu ainda nem cheguei em 2009!",
           "alvo": "debinha-visionario",
           "pose": "pensar",
           "expressao": "curiosa"
+        },
+        {
+          "ancora": "O Dedé desistiu.",
+          "alvo": "calendario-mes-a-mes",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O calendário para antes de 2009; o Dedé larga o celular na bancada e cruza os braços"
+        },
+        {
+          "ancora": "O Dedé desistiu.",
+          "alvo": "dede-visionario",
+          "pose": "surpresa",
+          "expressao": "duvida"
         },
         {
           "ancora": "Por que o tempo de abertura não basta",
@@ -899,6 +927,11 @@
         {
           "ancora": "Já a primeira versão do Dedé só escrevia na tela: 3 séries.",
           "plano": "comparacao"
+        },
+        {
+          "ancora": "Mas o meu também está certo, são 3 séries.",
+          "plano": "proximo",
+          "alvo": "dede-visionario"
         },
         {
           "ancora": "Era uma etiqueta, um dado, e não um programa.",
@@ -987,6 +1020,12 @@
           "alvo": "dede-visionario",
           "pose": "surpresa",
           "expressao": "duvida"
+        },
+        {
+          "ancora": "Mas o meu também está certo, são 3 séries.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "expressao": "satisfeita"
         },
         {
           "ancora": "Era uma etiqueta, um dado, e não um programa.",
@@ -1299,7 +1338,12 @@
           "alvo": "entrada-e-saida"
         },
         {
-          "ancora": "a Debinha montou um modelo:",
+          "ancora": "Dá para saber antes, sem esperar a semana passar.",
+          "plano": "proximo",
+          "alvo": "debinha-visionario"
+        },
+        {
+          "ancora": "Ela montou um modelo:",
           "plano": "detalhe",
           "alvo": "planilha-do-modelo"
         },
@@ -1377,13 +1421,19 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "a Debinha montou um modelo:",
+          "ancora": "Dá para saber antes, sem esperar a semana passar.",
+          "alvo": "debinha-visionario",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Ela montou um modelo:",
           "alvo": "planilha-do-modelo",
           "mecanismo": "aparecer",
           "detalhe": "A cena vira esquema na bancada: à esquerda, a geladeira em miniatura; no meio, uma planilha com os dias da semana e as colunas entra, sai e saldo, só a segunda preenchida"
         },
         {
-          "ancora": "a Debinha montou um modelo:",
+          "ancora": "Ela montou um modelo:",
           "alvo": "debinha-visionario",
           "pose": "apresentar",
           "expressao": "descoberta"
@@ -1705,7 +1755,7 @@
       "clipe": "computacao-visionario-a05-p01",
       "aula": 5,
       "titulo": "Mais de um caminho",
-      "duracaoEstimadaS": 69,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "cenario": "sala-de-robotica",
       "objetos": [
@@ -1720,7 +1770,7 @@
       ],
       "planos": [
         {
-          "ancora": "O Dedé entrou na equipe de robótica da escola,",
+          "ancora": "O Dedé entrou na equipe de robótica da escola.",
           "plano": "conjunto"
         },
         {
@@ -1736,7 +1786,16 @@
           "plano": "superior"
         },
         {
-          "ancora": "O Dedé escreveu o programa de cabeça e mandou rodar.",
+          "ancora": "O Dedé escreveu o programa de cabeça.",
+          "plano": "superior"
+        },
+        {
+          "ancora": "Pode rodar, esse vai direto na chegada.",
+          "plano": "proximo",
+          "alvo": "dede-visionario"
+        },
+        {
+          "ancora": "No terceiro comando, o robô bateu numa caixa.",
           "plano": "superior"
         },
         {
@@ -1762,25 +1821,25 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé entrou na equipe de robótica da escola,",
+          "ancora": "O Dedé entrou na equipe de robótica da escola.",
           "alvo": "simulador-de-robotica",
           "mecanismo": "aparecer",
           "detalhe": "Sala de robótica: uma arena de treino no chão e um notebook com o simulador; o Dedé com o crachá da equipe, a Debinha ao lado com o robô nas mãos"
         },
         {
-          "ancora": "O Dedé entrou na equipe de robótica da escola,",
+          "ancora": "O Dedé entrou na equipe de robótica da escola.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé entrou na equipe de robótica da escola,",
+          "ancora": "O Dedé entrou na equipe de robótica da escola.",
           "alvo": "dede-visionario",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "O Dedé entrou na equipe de robótica da escola,",
+          "ancora": "O Dedé entrou na equipe de robótica da escola.",
           "alvo": "debinha-visionario",
           "pose": "repouso",
           "expressao": "neutra"
@@ -1822,22 +1881,40 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "O Dedé escreveu o programa de cabeça e mandou rodar.",
+          "ancora": "O Dedé escreveu o programa de cabeça.",
+          "alvo": "programa-de-cabeca",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma fila de setas surge de uma vez ao lado da grade; o robô espera na largada"
+        },
+        {
+          "ancora": "O Dedé escreveu o programa de cabeça.",
+          "alvo": "dede-visionario",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "O Dedé escreveu o programa de cabeça.",
+          "alvo": "debinha-visionario",
+          "pose": "pensar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Pode rodar, esse vai direto na chegada.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "No terceiro comando, o robô bateu numa caixa.",
           "alvo": "programa-de-cabeca",
           "mecanismo": "trajeto",
           "detalhe": "O robô sai da largada seguindo uma fila de setas; no terceiro passo, encosta numa caixa e para com um pequeno solavanco"
         },
         {
-          "ancora": "O Dedé escreveu o programa de cabeça e mandou rodar.",
+          "ancora": "No terceiro comando, o robô bateu numa caixa.",
           "alvo": "dede-visionario",
           "pose": "surpresa",
           "expressao": "duvida"
-        },
-        {
-          "ancora": "O Dedé escreveu o programa de cabeça e mandou rodar.",
-          "alvo": "debinha-visionario",
-          "pose": "pensar",
-          "expressao": "curiosa"
         },
         {
           "ancora": "Quantos movimentos, no mínimo, separam a largada da chegada?",
@@ -2592,7 +2669,7 @@
       "clipe": "computacao-visionario-a07-p01",
       "aula": 7,
       "titulo": "Só o que a finalidade pede",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "cenario": "patio-da-escola",
       "objetos": [
@@ -2608,6 +2685,11 @@
         {
           "ancora": "O grêmio quer saber que horário de intervalo a escola prefere,",
           "plano": "conjunto"
+        },
+        {
+          "ancora": "Pedi tudo, vai que um dia precisa.",
+          "plano": "proximo",
+          "alvo": "dede-visionario"
         },
         {
           "ancora": "Ele pede nome completo, turma, celular, perfil na rede social",
@@ -2671,6 +2753,12 @@
           "alvo": "debinha-visionario",
           "pose": "repouso",
           "expressao": "neutra"
+        },
+        {
+          "ancora": "Pedi tudo, vai que um dia precisa.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "expressao": "satisfeita"
         },
         {
           "ancora": "Ele pede nome completo, turma, celular, perfil na rede social",
@@ -2992,7 +3080,7 @@
       "clipe": "computacao-visionario-a08-p01",
       "aula": 8,
       "titulo": "Uma pergunta aos dados",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 69,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "cenario": "sala-de-aula",
       "objetos": [
@@ -3024,6 +3112,11 @@
           "ancora": "A célula vazia é do Dedé, que faltou.",
           "plano": "detalhe",
           "alvo": "celula-vazia"
+        },
+        {
+          "ancora": "Minha turma não foi tão mal assim!",
+          "plano": "proximo",
+          "alvo": "debinha-visionario"
         },
         {
           "ancora": "Contando o zero, quanto dá a média?",
@@ -3113,6 +3206,12 @@
           "alvo": "dede-visionario",
           "pose": "surpresa",
           "expressao": "neutra"
+        },
+        {
+          "ancora": "Minha turma não foi tão mal assim!",
+          "alvo": "debinha-visionario",
+          "pose": "falando",
+          "expressao": "duvida"
         },
         {
           "ancora": "Contando o zero, quanto dá a média?",
@@ -3646,7 +3745,7 @@
       "clipe": "computacao-visionario-a09-p02",
       "aula": 9,
       "titulo": "O placar por grupo",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 69,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "cenario": "sala-de-projetos",
       "objetos": [
@@ -3687,6 +3786,11 @@
         {
           "ancora": "o desempenho de um modelo se olha grupo por grupo,",
           "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Vou testar de novo com os comentários do treino.",
+          "plano": "proximo",
+          "alvo": "dede-visionario"
         },
         {
           "ancora": "Por que usar comentários que o modelo já viu no treino daria uma nota boa demais?",
@@ -3800,6 +3904,12 @@
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
+        },
+        {
+          "ancora": "Vou testar de novo com os comentários do treino.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "expressao": "satisfeita"
         },
         {
           "ancora": "Por que usar comentários que o modelo já viu no treino daria uma nota boa demais?",
@@ -4063,7 +4173,7 @@
       "clipe": "computacao-visionario-a10-p02",
       "aula": 10,
       "titulo": "Uma versão corrigida",
-      "duracaoEstimadaS": 69,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "debinha-visionario"],
       "cenario": "geladeira-solidaria",
       "objetos": [
@@ -4098,7 +4208,12 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "O primeiro impulso foi apagar o post e publicar outro, quieta.",
+          "ancora": "Vou apagar e postar o número certo, ninguém precisa saber.",
+          "plano": "proximo",
+          "alvo": "debinha-visionario"
+        },
+        {
+          "ancora": "Só que o número errado já tinha sido repassado,",
           "plano": "detalhe",
           "alvo": "post-apagado"
         },
@@ -4191,13 +4306,19 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "O primeiro impulso foi apagar o post e publicar outro, quieta.",
+          "ancora": "Vou apagar e postar o número certo, ninguém precisa saber.",
+          "alvo": "debinha-visionario",
+          "pose": "falando",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Só que o número errado já tinha sido repassado,",
           "alvo": "post-apagado",
           "mecanismo": "troca-de-estado",
           "detalhe": "O post some do grupo, mas cópias dele já aparecem em outros dois grupos em miniatura; um post novo com 1.020 surge sozinho, sem explicação"
         },
         {
-          "ancora": "O primeiro impulso foi apagar o post e publicar outro, quieta.",
+          "ancora": "Só que o número errado já tinha sido repassado,",
           "alvo": "debinha-visionario",
           "pose": "surpresa",
           "expressao": "duvida"
@@ -5282,7 +5403,7 @@
       "clipe": "computacao-visionario-a13-p02",
       "aula": 13,
       "titulo": "Uma publicação acessível",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "debinha-visionario"],
       "cenario": "geladeira-solidaria",
       "objetos": [
@@ -5323,7 +5444,12 @@
           "alvo": "legenda-e-transcricao"
         },
         {
-          "ancora": "Só que escrever gráfico colorido não diz nada a quem não vê.",
+          "ancora": "Na descrição eu ponho gráfico colorido.",
+          "plano": "proximo",
+          "alvo": "debinha-visionario"
+        },
+        {
+          "ancora": "Só que isso não diz nada a quem não vê.",
           "plano": "detalhe",
           "alvo": "descricao-a-escrever"
         },
@@ -5429,13 +5555,19 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Só que escrever gráfico colorido não diz nada a quem não vê.",
+          "ancora": "Na descrição eu ponho gráfico colorido.",
+          "alvo": "debinha-visionario",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Só que isso não diz nada a quem não vê.",
           "alvo": "descricao-a-escrever",
           "mecanismo": "troca-de-estado",
           "detalhe": "Na caixa de descrição da imagem aparece \"gráfico colorido\"; o leitor de tela lê, e o retângulo vazio continua vazio"
         },
         {
-          "ancora": "Só que escrever gráfico colorido não diz nada a quem não vê.",
+          "ancora": "Só que isso não diz nada a quem não vê.",
           "alvo": "debinha-visionario",
           "pose": "pensar",
           "expressao": "duvida"
@@ -5472,7 +5604,7 @@
       "clipe": "computacao-visionario-a14-p01",
       "aula": 14,
       "titulo": "Um plano que cabe no prazo",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "cenario": "sala-de-projetos",
       "objetos": [
@@ -5497,7 +5629,12 @@
           "alvo": "oito-horas"
         },
         {
-          "ancora": "O Dedé quer uma capa animada, de 5 horas;",
+          "ancora": "Sem capa animada, ninguém vai se inscrever.",
+          "plano": "proximo",
+          "alvo": "dede-visionario"
+        },
+        {
+          "ancora": "A capa animada leva 5 horas;",
           "plano": "detalhe",
           "alvo": "capa-animada"
         },
@@ -5572,19 +5709,19 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "O Dedé quer uma capa animada, de 5 horas;",
+          "ancora": "Sem capa animada, ninguém vai se inscrever.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "A capa animada leva 5 horas;",
           "alvo": "capa-animada",
           "mecanismo": "barra-em-escala-fixa",
           "detalhe": "Um bloco de 5 horas com estrelinhas de animação, ao lado de um bloco de 1 hora, liso, da capa simples; os dois ficam fora da régua"
         },
         {
-          "ancora": "O Dedé quer uma capa animada, de 5 horas;",
-          "alvo": "dede-visionario",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "O Dedé quer uma capa animada, de 5 horas;",
+          "ancora": "A capa animada leva 5 horas;",
           "alvo": "helena",
           "pose": "contar-dedos",
           "expressao": "atencao"
@@ -6100,7 +6237,7 @@
       "clipe": "computacao-visionario-a15-p02",
       "aula": 15,
       "titulo": "Sua entrega ao conselho",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "cenario": "sala-de-projetos",
       "objetos": [
@@ -6116,6 +6253,11 @@
         {
           "ancora": "Antes da viagem, a dupla apresenta o plano da bateria",
           "plano": "conjunto"
+        },
+        {
+          "ancora": "Um número grande no painel resolve: a bateria dá conta.",
+          "plano": "proximo",
+          "alvo": "dede-visionario"
         },
         {
           "ancora": "A Debinha propôs testar antes duas condições:",
@@ -6169,6 +6311,18 @@
         },
         {
           "ancora": "Antes da viagem, a dupla apresenta o plano da bateria",
+          "alvo": "debinha-visionario",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Um número grande no painel resolve: a bateria dá conta.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Um número grande no painel resolve: a bateria dá conta.",
           "alvo": "debinha-visionario",
           "pose": "pensar",
           "expressao": "duvida"

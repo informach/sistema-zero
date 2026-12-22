@@ -33,14 +33,17 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Visionário, Debin
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A planilha da Debinha ganhou um problema novo.” | conjunto | O mesmo quarto: a Debinha de braços cruzados diante do notebook; o Dedé com a mão na nuca, ao lado. | Helena `apresentar`; Debinha `pensar`; Dedé `repouso` | quarto | situar |
 | 2 | “as notas de Física eram 60, 70 e 65.” | detalhe | Três células de Física, e cada nota acende quando é dita: 60, 70 e 65; acima, a régua "0 a 100". | Helena `contar-dedos`, câmera parada nas notas | planilha | os dados |
-| 3 | “o Dedé digitou 650 no lugar de 65.” | detalhe | O 65 vira 650, com um zero a mais escorregando para dentro da célula. | Dedé `surpresa` | outras notas | o erro de entrada |
+| 3 | “o Dedé digitou 650 no lugar de 65.” | detalhe | O 65 vira 650, com um zero a mais escorregando para dentro da célula. | Dedé `repouso` | outras notas | o erro de entrada |
 | 4 | “A média de Física foi a 260,” | detalhe | A célula da média pula para 260 e ganha um selo verde de "tudo ótimo"; a régua de 0 a 100 fica parada ao lado. | Debinha `surpresa` | notas | a consequência |
-| 5 | “Um objetivo vira programa aos poucos, em refinamentos:” | comparação | A cena vira esquema na bancada: à direita, o objetivo escrito em cima, "avisar quando revisar"; embaixo dele, degraus vazios que vão se desenhando um por um, sem nome. | Helena `apresentar`, câmera parada no esquema | objetivo | nomear a ideia |
-| 6 | “E uma dessas etapas é validar o dado que entrou: conferir se ele é possível.” | detalhe | Ao lado dos degraus, a régua de 0 a 100 vira um portão de conferência, ainda solto, sem lugar na escada. | Helena `apontar-d` | degraus | a etapa de conferência |
-| 7 | “Uma nota de 650 existe numa prova de 0 a 100?” | detalhe | O 650 diante da régua de 0 a 100; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | conferir a faixa |
-| 8 | “Não existe.” | detalhe | O 650 bate na régua e fica de fora, esmaecido e com textura de rascunho. | Helena `apresentar` e `joinha-baixo`; Dedé `comemorar` | régua | confirmar o aquecimento |
-| 9 | “Em que momento a conferência precisa acontecer” | comparação | Os degraus sem nome e o portão de conferência solto ao lado; um espaço entre os degraus pulsa, sem dizer qual. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar a ordem |
-| 10 | “Agora é a sua vez:” | médio da professora | Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, a maquete da horta e quatro cartões virados para baixo. | Helena `apresentar` | tela | passar a vez |
+| 5 | “Pronto, Física eu nem preciso mais revisar.” | próximo | O Dedé fala, aliviado, com o polegar para cima; a célula de 260 com o selo verde continua parada ao lado. | Dedé `falando`; Debinha `pensar` | planilha | o engano comum |
+| 6 | “Um objetivo vira programa aos poucos, em refinamentos:” | comparação | A cena vira esquema na bancada: à direita, o objetivo escrito em cima, "avisar quando revisar"; embaixo dele, degraus vazios que vão se desenhando um por um, sem nome. | Helena `apresentar`, câmera parada no esquema | objetivo | nomear a ideia |
+| 7 | “E uma dessas etapas é validar o dado que entrou: conferir se ele é possível.” | detalhe | Ao lado dos degraus, a régua de 0 a 100 vira um portão de conferência, ainda solto, sem lugar na escada. | Helena `apontar-d` | degraus | a etapa de conferência |
+| 8 | “Uma nota de 650 existe numa prova de 0 a 100?” | detalhe | O 650 diante da régua de 0 a 100; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | conferir a faixa |
+| 9 | “Não existe.” | detalhe | O 650 bate na régua e fica de fora, esmaecido e com textura de rascunho. | Helena `apresentar` e `joinha-baixo`; Dedé `comemorar` | régua | confirmar o aquecimento |
+| 10 | “Em que momento a conferência precisa acontecer” | comparação | Os degraus sem nome e o portão de conferência solto ao lado; um espaço entre os degraus pulsa, sem dizer qual. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar a ordem |
+| 11 | “Agora é a sua vez:” | médio da professora | Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, a maquete da horta e quatro cartões virados para baixo. | Helena `apresentar` | tela | passar a vez |
+
+**Voz do Dedé:** “Pronto, Física eu nem preciso mais revisar.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** os degraus sem nome com o portão de conferência solto ao lado e, ao fundo, os quatro cartões da horta virados; Helena em escuta.
 

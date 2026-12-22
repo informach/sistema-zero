@@ -14,12 +14,15 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Visionário, Debin
 | 2 | “Você diz quantas séries quer, e ele escreve os comandos:” | detalhe | A cena vira esquema na bancada: à esquerda, uma caixa "gerador" com uma entrada para o número de séries; dela sai uma fita de comandos, CORRER 30 e DESCANSAR 15, um par por vez. | Helena `apontar-d`, câmera parada no esquema | gerador | o gerador |
 | 3 | “O cronômetro executa esses comandos sozinho.” | detalhe | A fita de comandos entra no cronômetro do celular, no meio da bancada; o ponteiro anda e um sino de apito pisca a cada troca. | Debinha `comemorar` | fita | executar |
 | 4 | “Já a primeira versão do Dedé só escrevia na tela: 3 séries.” | comparação | Ao lado da fita, uma etiqueta lisa com "3 séries"; ela entra no cronômetro e o ponteiro não se mexe. | Dedé `surpresa` | fita | dado e programa |
-| 5 | “Era uma etiqueta, um dado, e não um programa.” | comparação | A etiqueta vai para a gaveta "dados" e a fita para a gaveta "programas", lado a lado na bancada. | Helena `apresentar` | cronômetro | distinguir |
-| 6 | “Qual das duas saídas o cronômetro consegue executar?” | comparação | A etiqueta e a fita lado a lado, diante do cronômetro parado; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | distinguir |
-| 7 | “A da Debinha, com os comandos.” | detalhe | Um contorno percorre a fita de comandos até o cronômetro, que volta a andar. | Helena `apontar-d`; Debinha `comemorar` | etiqueta | confirmar o aquecimento |
-| 8 | “Quando um programa escreve outro programa, isso se chama metaprogramação.” | médio da professora | Helena ao lado do esquema, com a etiqueta "metaprogramação" sobre a seta que liga o gerador à fita. | Helena `apresentar` | esquema | nomear a ideia |
-| 9 | “Por que isso ainda não garante um treino certo?” | detalhe | A fita gerada parada diante do cronômetro e, ao lado, um quadro de teste vazio pulsando. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar o teste |
-| 10 | “Guarde essa ideia,” | médio da professora | Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, um robozinho na base da horta e três canteiros numerados, parados. | Helena `apresentar` | tela | passar a vez |
+| 5 | “Mas o meu também está certo, são 3 séries.” | próximo | O Dedé fala, apontando a etiqueta; o ponteiro do cronômetro continua parado. | Dedé `falando` | cronômetro | a objeção |
+| 6 | “Era uma etiqueta, um dado, e não um programa.” | comparação | A etiqueta vai para a gaveta "dados" e a fita para a gaveta "programas", lado a lado na bancada. | Helena `apresentar` | cronômetro | distinguir |
+| 7 | “Qual das duas saídas o cronômetro consegue executar?” | comparação | A etiqueta e a fita lado a lado, diante do cronômetro parado; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | distinguir |
+| 8 | “A da Debinha, com os comandos.” | detalhe | Um contorno percorre a fita de comandos até o cronômetro, que volta a andar. | Helena `apontar-d`; Debinha `comemorar` | etiqueta | confirmar o aquecimento |
+| 9 | “Quando um programa escreve outro programa, isso se chama metaprogramação.” | médio da professora | Helena ao lado do esquema, com a etiqueta "metaprogramação" sobre a seta que liga o gerador à fita. | Helena `apresentar` | esquema | nomear a ideia |
+| 10 | “Por que isso ainda não garante um treino certo?” | detalhe | A fita gerada parada diante do cronômetro e, ao lado, um quadro de teste vazio pulsando. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar o teste |
+| 11 | “Guarde essa ideia,” | médio da professora | Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, um robozinho na base da horta e três canteiros numerados, parados. | Helena `apresentar` | tela | passar a vez |
+
+**Voz do Dedé:** “Mas o meu também está certo, são 3 séries.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** a fita gerada diante do cronômetro, com o quadro de teste vazio, e o robô da horta parado ao fundo; Helena em escuta.
 

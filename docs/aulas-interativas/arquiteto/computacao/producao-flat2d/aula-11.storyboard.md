@@ -27,7 +27,7 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cená
 
 ## Clipe computacao-arquiteto-a11-p02 · Anúncio ou teste?
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha Arquiteto · Cenário: `sala-de-casa`
+Duração estimada: 66 s (pela fala) · Elenco: Helena, Debinha Arquiteto, Zappy · Cenário: `sala-de-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -36,12 +36,15 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha Arquiteto · Cen
 | 3 | “e no fim, um link de compra com desconto.” | detalhe | No fim do vídeo, um botão de compra com um carrinho e uma porcentagem de desconto. | Helena `apontar-d` | vídeo | pista 2 |
 | 4 | “Publicidade paga não quer dizer mentira;” | médio da professora | Helena ao lado do vídeo parado, com as duas pistas visíveis. | Helena `apresentar` | vídeo | interesse não é prova de mentira |
 | 5 | “como essa bateria foi medida, por quanto tempo e por quem?” | detalhe | No quadro de hipótese, três cartões acendem um por vez: uma régua, uma ampulheta e uma pessoa com prancheta. | Helena `contar-dedos`, câmera parada nos cartões | vídeo | método, período e origem |
-| 6 | “Mil comentários elogiando contam quantas pessoas gostaram,” | comparação | Lado a lado: uma pilha de balões de comentário com corações e uma bateria com um relógio ao lado, sem números. | Helena `apresentar` | cartões | popularidade não mede |
-| 7 | “Qual pista mostra que o vídeo é um anúncio?” | detalhe | O vídeo parado com a etiqueta e o botão de compra no lugar; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | reconhecer a finalidade |
-| 8 | “A hashtag publi e o link de compra.” | detalhe | A etiqueta e o botão de compra ganham contorno, um depois do outro. | Helena `apontar-d` | vídeo | confirmar o aquecimento |
-| 9 | “Patrocínio quer dizer que a promessa é falsa?” | detalhe | Os três cartões de pergunta ao lado de um espaço vazio pulsando onde ficaria o teste da bateria. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | verificar a promessa |
-| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o resumo da consulta da feira e um vídeo patrocinado sobre uma catraca, parado no primeiro quadro. | Helena `apresentar` | vídeo | passar a vez |
+| 6 | “Mas mil comentários elogiando não provam nada?” | próximo | O Zappy fala, apontando uma pilha de balões de comentário com corações; o vídeo fica parado. | Zappy `falando`; Debinha `pensar` | vídeo | o engano comum |
+| 7 | “quantas pessoas gostaram,” | comparação | Lado a lado: uma pilha de balões de comentário com corações e uma bateria com um relógio ao lado, sem números. | Helena `apresentar` | cartões | popularidade não mede |
+| 8 | “Qual pista mostra que o vídeo é um anúncio?” | detalhe | O vídeo parado com a etiqueta e o botão de compra no lugar; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | reconhecer a finalidade |
+| 9 | “A hashtag publi e o link de compra.” | detalhe | A etiqueta e o botão de compra ganham contorno, um depois do outro. | Helena `apontar-d` | vídeo | confirmar o aquecimento |
+| 10 | “Patrocínio quer dizer que a promessa é falsa?” | detalhe | Os três cartões de pergunta ao lado de um espaço vazio pulsando onde ficaria o teste da bateria. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | verificar a promessa |
+| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o resumo da consulta da feira e um vídeo patrocinado sobre uma catraca, parado no primeiro quadro. | Helena `apresentar` | vídeo | passar a vez |
+
+**Voz do Zappy:** “Mas mil comentários elogiando não provam nada?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** os três cartões de pergunta ao lado do espaço vazio do teste e o vídeo da catraca parado ao fundo; Helena em escuta.
 
-**Acervo usado:** `helena`, `debinha-arquiteto`; cenário `sala-de-casa`; objetos `celular-da-debinha`, `video-do-fone`, `marca-de-publi`, `link-de-compra`, `tres-perguntas-da-medida`, `comentarios-elogiando`, `teste-da-bateria`, `video-da-catraca`.
+**Acervo usado:** `helena`, `debinha-arquiteto`, `zappy`; cenário `sala-de-casa`; objetos `celular-da-debinha`, `video-do-fone`, `marca-de-publi`, `link-de-compra`, `tres-perguntas-da-medida`, `comentarios-elogiando`, `teste-da-bateria`, `video-da-catraca`.

@@ -30,7 +30,7 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Visionário, Debin
 
 ## Clipe computacao-visionario-a10-p02 · Uma versão corrigida
 
-Duração estimada: 69 s (pela fala) · Elenco: Helena, Debinha Visionário · Cenário: `geladeira-solidaria`
+Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha Visionário · Cenário: `geladeira-solidaria`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,10 +39,13 @@ Duração estimada: 69 s (pela fala) · Elenco: Helena, Debinha Visionário · C
 | 3 | “viu que eram 1.020.” | comparação | Ao lado do post, a planilha da coordenação com 1.020; os algarismos 2 e 0 trocados ganham um contorno nos dois números. | Debinha `surpresa` | post | o erro |
 | 4 | “Quantos quilos a mais o post anunciou?” | comparação | O 1.200 e o 1.020 lado a lado; câmera parada. **Pausa de 4 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | medir o erro |
 | 5 | “180 quilos a mais.” | comparação | Duas barras em escala fixa, 1.200 e 1.020, e a diferença de 180 marcada no topo da maior. | Helena `contar-dedos`; Debinha `pensar` | números | confirmar o aquecimento |
-| 6 | “O primeiro impulso foi apagar o post e publicar outro, quieta.” | detalhe | O post some do grupo, mas cópias dele já aparecem em outros dois grupos em miniatura; um post novo com 1.020 surge sozinho, sem explicação. | Debinha `surpresa` | planilha | o problema de apagar |
-| 7 | “Uma correção que funciona é uma errata:” | detalhe | No grupo, uma mensagem de correção com quatro ícones em fila: o número antigo riscado, o novo, um calendário e a planilha de origem. | Helena `apresentar` | grupo | nomear a ideia |
-| 8 | “Por que avisar no mesmo grupo em que o número errado apareceu,” | comparação | O grupo dos voluntários e um grupo novo lado a lado; o lugar da errata pulsa vazio entre os dois, sem ir para nenhum. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | onde corrigir |
-| 9 | “Agora é a sua vez:” | médio da professora | Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, o gráfico da horta e um boletim com um valor coberto. | Helena `apresentar` | tela | passar a vez |
+| 6 | “Vou apagar e postar o número certo, ninguém precisa saber.” | próximo | A Debinha fala, com o dedo sobre a lixeira do post; o grupo fica parado. | Debinha `falando` | planilha | o primeiro impulso |
+| 7 | “Só que o número errado já tinha sido repassado,” | detalhe | O post some do grupo, mas cópias dele já aparecem em outros dois grupos em miniatura; um post novo com 1.020 surge sozinho, sem explicação. | Debinha `surpresa` | planilha | o problema de apagar |
+| 8 | “Uma correção que funciona é uma errata:” | detalhe | No grupo, uma mensagem de correção com quatro ícones em fila: o número antigo riscado, o novo, um calendário e a planilha de origem. | Helena `apresentar` | grupo | nomear a ideia |
+| 9 | “Por que avisar no mesmo grupo em que o número errado apareceu,” | comparação | O grupo dos voluntários e um grupo novo lado a lado; o lugar da errata pulsa vazio entre os dois, sem ir para nenhum. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | onde corrigir |
+| 10 | “Agora é a sua vez:” | médio da professora | Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, o gráfico da horta e um boletim com um valor coberto. | Helena `apresentar` | tela | passar a vez |
+
+**Voz da Debinha:** “Vou apagar e postar o número certo, ninguém precisa saber.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Termina em:** os dois grupos com o lugar da errata pulsando e, ao fundo, o gráfico e o boletim da horta; Helena em escuta.
 

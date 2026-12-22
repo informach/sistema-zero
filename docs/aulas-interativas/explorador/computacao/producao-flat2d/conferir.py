@@ -7,8 +7,13 @@ Confere que:
 - toda âncora de cenas.json e dos storyboards existe literalmente na fala do clipe (sem as tags de voz);
 - toda citação do Na tela existe na fala da mesma parte;
 - a fala dos roteiros é a do aulas-explorador.elevenlabs.txt, com as mesmas tags, separadas por [long pause];
-- a história de cada momento no manifesto é a fala do vídeo sem tags, com o mesmo título;
-- o arquivo do Zappy reúne, na ordem, os textos que a atividade lê;
+- a história de cada momento no manifesto é a fala do vídeo sem tags (com as falas do Zappy, do
+  Dedé e da Debinha entre aspas e sem a apresentação do curso), com o mesmo título;
+- o arquivo do Zappy da atividade reúne, na ordem, os textos que a atividade lê, e os lotes dos
+  vídeos (zappy-videos, dede-videos, debinha-videos) reúnem as falas de cada um no cenas.json;
+- o Zappy, o Dedé e a Debinha seguem o contrato (zappy_no_video.py): o Zappy entra no máximo em um
+  clipe por aula, e o Dedé e a Debinha falam no máximo em um clipe por aula;
+- o storyboard traz a linha da voz de cada fala do Zappy, do Dedé e da Debinha;
 - as falas usam só as tags de voz do contrato e não têm travessão;
 - a história cabe nos 800 caracteres e a retomada nos 600 que a atividade aceita.
 Só usa a biblioteca padrão.
@@ -22,6 +27,8 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8')
 AQUI = Path(__file__).resolve().parent
 CURSO = AQUI.parent
+sys.path.insert(0, str(AQUI.parents[3] / 'propostas/aulas-animadas-2026-12-21'))
+from zappy_no_video import DE_QUEM, conferir_criancas, conferir_zappy, falas_do_elenco, lotes  # noqa: E402
 TAGS = {
     '[upbeat, welcoming voice]',
     '[engaging, energetic, conversational voice]',
@@ -91,7 +98,24 @@ for c, b in zip(clipes, blocos):
     if re.sub(r'\s+', ' ', b) != re.sub(r'\s+', ' ', c['fala']):
         falha(f"voz: a parte de {c['id']} difere da fala do roteiro")
 
-# Manifestos e Zappy.
+# Vozes do Zappy, do Dedé e da Debinha nos vídeos.
+cenas = json.loads((AQUI / 'cenas.json').read_text(encoding='utf-8'))
+falas_do_clipe = {x['clipe']: falas_do_elenco(x['eventos']) for x in cenas['clipes']}
+for arquivo, texto in lotes(cenas['clipes']).items():
+    caminho = CURSO / 'vozes' / arquivo
+    if not caminho.exists() or caminho.read_text(encoding='utf-8') != texto:
+        falha(f'voz: {arquivo} difere das falas do cenas.json')
+
+
+def historia(cid: str, fala: str) -> str:
+    """Na página, as falas do Zappy, do Dedé e da Debinha vão entre aspas, sem a apresentação do curso."""
+    texto = limpa(fala)
+    for _, f in falas_do_clipe.get(cid, []):
+        texto = texto.replace(f, f'“{f}”')
+    return texto.split('Vamos começar? ', 1)[-1]
+
+
+# Manifestos e Zappy da atividade.
 zappy_esperado = []
 for n in range(1, 13):
     m = json.loads((CURSO / 'nativo' / f'aula-{n}.manifesto.json').read_text(encoding='utf-8'))
@@ -104,7 +128,7 @@ for n in range(1, 13):
         if len(cfg['historia']) > 800 or len(mo.get('rever', '')) > 600:
             falha(f'{cid}: história ou retomada acima do limite da atividade')
         if c:
-            if cfg['historia'] != limpa(c['fala']):
+            if cfg['historia'] != historia(cid, c['fala']):
                 falha(f'{cid}: a história do manifesto difere da fala do vídeo')
             if cfg['titulo'] != c['titulo'] or m['sections'][j]['title'] != c['titulo']:
                 falha(f'{cid}: título do manifesto difere do roteiro')
@@ -119,13 +143,14 @@ if [t.strip() for t in zappy.strip().split('\n\n')] != zappy_esperado:
     falha('zappy: zappy-atividades.elevenlabs.txt não corresponde aos textos dos manifestos')
 
 # cenas.json.
-cenas = json.loads((AQUI / 'cenas.json').read_text(encoding='utf-8'))
 if cenas.get('curso') != 'computacao-explorador':
     falha('cenas.json: curso errado')
 cena_ids = [x['clipe'] for x in cenas['clipes']]
 if cena_ids != ids:
     falha(f'cenas.json: clipes {cena_ids} diferentes dos roteiros')
 ancoras_json: dict[str, set[str]] = {}
+zappy_por_aula: dict[int, int] = {}
+criancas_por_aula: dict[int, int] = {}
 for x in cenas['clipes']:
     c = por_id.get(x['clipe'])
     if not c:
@@ -139,13 +164,28 @@ for x in cenas['clipes']:
             falha(f"cenas.json {x['clipe']}: âncora \"{a}\" não está na fala")
     if not x.get('terminaEm'):
         falha(f"cenas.json {x['clipe']}: falta terminaEm")
-    if 'helena' not in x['elenco'] or 'zappy' in x['elenco']:
-        falha(f"cenas.json {x['clipe']}: elenco precisa de Helena e não leva o Zappy")
+    if 'helena' not in x['elenco']:
+        falha(f"cenas.json {x['clipe']}: elenco precisa de Helena")
+    for erro in conferir_zappy(x, fala) + conferir_criancas(x, fala):
+        falha(f"cenas.json {x['clipe']}: {erro}")
+    if 'zappy' in x['elenco']:
+        zappy_por_aula[x['aula']] = zappy_por_aula.get(x['aula'], 0) + 1
+    if any(q != 'zappy' for q, _ in falas_do_clipe[x['clipe']]):
+        criancas_por_aula[x['aula']] = criancas_por_aula.get(x['aula'], 0) + 1
     if x['aula'] != int(re.search(r'-a(\d{2})-', x['clipe']).group(1)):
         falha(f"cenas.json {x['clipe']}: aula errada")
     pausas = [e for e in x['eventos'] if e.get('pausaS')]
     if not pausas:
         falha(f"cenas.json {x['clipe']}: nenhuma pausa de participação")
+    for p in pausas:
+        if any(e.get('alvo') == 'zappy' and e['ancora'] == p['ancora'] for e in x['eventos']):
+            falha(f"cenas.json {x['clipe']}: o Zappy atua na pausa \"{p['ancora']}\"")
+for aula, vezes in zappy_por_aula.items():
+    if vezes > 1:
+        falha(f'aula {aula}: o Zappy entra em {vezes} clipes; o curso o usa no máximo uma vez por aula')
+for aula, vezes in criancas_por_aula.items():
+    if vezes > 1:
+        falha(f'aula {aula}: o Dedé ou a Debinha falam em {vezes} clipes; no máximo um por aula')
 
 # Storyboards.
 for n in range(1, 13):
@@ -171,6 +211,9 @@ for n in range(1, 13):
             falha(f'{cid}: âncoras do storyboard diferentes das de cenas.json')
         if '**Pausa de' not in s:
             falha(f'{cid}: storyboard sem pausa de participação marcada')
+        for quem, f in falas_do_clipe.get(cid, []):
+            if f'**Voz {DE_QUEM[quem]}:** “{f}”' not in s:
+                falha(f'{cid}: storyboard sem a linha da voz {DE_QUEM[quem]}')
     if vistos != [i for i in ids if i.startswith(f'computacao-explorador-a{n:02d}')]:
         falha(f'aula-{n}.storyboard.md: clipes {vistos}')
 
@@ -178,4 +221,6 @@ if erros:
     print('\n'.join(erros))
     print(f'{len(erros)} problema(s).')
     sys.exit(1)
-print(f'ok: {len(clipes)} clipes, {sum(len(v) for v in ancoras_json.values())} âncoras, voz e manifestos coerentes.')
+print(f'ok: {len(clipes)} clipes, {sum(len(v) for v in ancoras_json.values())} âncoras, '
+      f'{sum(zappy_por_aula.values())} clipes com o Zappy, {sum(criancas_por_aula.values())} com o Dedé ou a Debinha, '
+      'voz e manifestos coerentes.')
