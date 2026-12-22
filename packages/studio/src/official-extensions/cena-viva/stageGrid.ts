@@ -6,10 +6,13 @@
  * O palco tem 6 casas de largura e 4 de altura, nos dois palcos (2D e 3D): o mesmo programa anda
  * igual nos dois. A coluna 0 é a da esquerda e a linha 0 é a de cima.
  */
-import { CENA_DEFAULT_SCENE_ID, CENA_FALLBACK_ACTOR_ID } from '@sistemazero/core/cena-art/defaults'
+import {
+  CENA_DEFAULT_SCENE_ID,
+  CENA_FALLBACK_ACTOR_ID,
+  CENA_VIVA_PALCO_2D,
+} from '@sistemazero/core/cena-art/defaults'
 
-export const CENA_COLUMNS = 6
-export const CENA_ROWS = 4
+export const { columns: CENA_COLUMNS, rows: CENA_ROWS } = CENA_VIVA_PALCO_2D
 
 export const CENA_DEFAULT_SCENE = `pronta:${CENA_DEFAULT_SCENE_ID}` as const
 

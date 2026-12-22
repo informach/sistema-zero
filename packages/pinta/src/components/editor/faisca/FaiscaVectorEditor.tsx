@@ -39,6 +39,7 @@
  * Estúdio, e o "Pronto!" envia o bloco (`useProntoDaFaixa`, festa sem "Meus desenhos"). O
  * Construtor mantém o Conferir (como pílula) e ganha o "Pronto!". Fora da aula nada muda.
  */
+import { CENA_VIVA_PALCO_2D } from '@sistemazero/core/cena-art/defaults'
 import { CREATION_VERSION_LIMITS } from '@sistemazero/core/creations/named-versions'
 import {
   type JSX,
@@ -949,6 +950,40 @@ export function FaiscaVectorEditor({
   if (band === 'arquiteto') return <ArquitetoEditor onBack={onBack} closing={closing} />
   if (band === 'visionario') return <VisionarioEditor onBack={onBack} closing={closing} />
   return <EditorDasFaixas onBack={onBack} closing={closing} band={band} />
+}
+
+/** Grade de visualização. O palco centraliza e recorta cenários com outra proporção. */
+function GradeDaCenaViva({ width, height }: { width: number; height: number }): JSX.Element {
+  const palco = CENA_VIVA_PALCO_2D
+  const scale = Math.min(width / palco.width, height / palco.height)
+  const areaWidth = palco.width * scale
+  const areaHeight = palco.height * scale
+  const left = (width - areaWidth) / 2
+  const top = (height - areaHeight) / 2
+  const verticais = Array.from({ length: palco.columns - 1 }, (_, index) => {
+    const x = left + (areaWidth * (index + 1)) / palco.columns
+    return `M ${x} ${top} v ${areaHeight}`
+  })
+  const horizontais = Array.from({ length: palco.rows - 1 }, (_, index) => {
+    const y = top + (areaHeight * (index + 1)) / palco.rows
+    return `M ${left} ${y} h ${areaWidth}`
+  })
+  const recorte =
+    left > 0.5 || top > 0.5
+      ? `M ${left} ${top} h ${areaWidth} v ${areaHeight} h ${-areaWidth} Z`
+      : ''
+
+  return (
+    <path
+      data-pin-cena-viva-grade=""
+      d={[...verticais, ...horizontais, recorte].join(' ').trimEnd()}
+      fill="none"
+      stroke="#233858"
+      strokeOpacity={0.22}
+      strokeDasharray="4 6"
+      vectorEffect="non-scaling-stroke"
+    />
+  )
 }
 
 /** Faísca, Explorador e Construtor: o mesmo editor, com as partes de cada faixa. */
@@ -1874,7 +1909,14 @@ function EditorDasFaixas({
             </div>
           ) : (
             <div className="pin-faisca-folha" onPointerDownCapture={tocarNaFolha}>
-              <VectorStage layout="faisca" />
+              <VectorStage
+                layout="faisca"
+                overlay={
+                  band === 'faisca' && !aula.naAula && asset.kind === 'vector-background' ? (
+                    <GradeDaCenaViva width={doc.width} height={doc.height} />
+                  ) : null
+                }
+              />
               {tocando ? <ExploradorTocador /> : null}
             </div>
           )}
