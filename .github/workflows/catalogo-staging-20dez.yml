@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'afe7a543a1421665ef4f16cc6675ee30605b37c8'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'ac13fcc96c09dc1ebcfc5f069bd41f063335c46a'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -34,7 +34,7 @@ jobs:
             /docs/aulas-interativas/**/*.manifesto.json
             /docs/aulas-interativas/**/*.biblioteca.json
       - uses: ./.github/actions/setup-railway
-      - name: safe
+      - name: midia
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -681,6 +681,7 @@ jobs:
            const qa=!ids.every(id=>pending.some(v=>v.blockId===id))
            const effective=qa?await preview(testing(variants[current])):previews[current]
            proof(same(ready(effective.sections,ids),b.sections)&&ids.length===pending.length&&ids.every(id=>effective.blocks.some(t=>t.id===id&&['preserve','create'].includes(t.action))),'estrutura diferente')
+           report.push({tipo:live.map(t=>[t.content.provider,t.content.durationSeconds,t.content.src?.startsWith('https://player.vimeo.com/video/'),!!t.content.src]),q:qa,planned:planned(doc).length,current});continue
            proof(live.length&&new Set(live.map(t=>t.content.src)).size===1&&live.every(t=>t.content.provider==='vimeo'&&t.content.durationSeconds===2&&/^https:\/\/player\.vimeo\.com\/video\/\d+(?:\?|$)/.test(t.content.src)),'midia divergente')
            const src=live[0].content.src,videoId=new URL(src).pathname.split('/').at(-1)
            const pdf=slug==='pensar-tambem-se-treina'&&l.slug===slug+'-aula-1'
@@ -709,7 +710,7 @@ jobs:
            return report
           }
           const source=original.replace('return perform(p, call)','return assess(p,call)')+'\n'+assess.toString()
-          for(const [slug,paths] of Object.entries(groups)){
+          for(const [slug,paths] of Object.entries(groups)){if(!slug.startsWith('computacao-realizador-'))continue;
            const stats={}
            for(let i=0;i<paths.length;i+=8){
            const docs=paths.slice(i,i+8).map(x=>['anterior/',''].map(base=>withMaterials(read(base+x),slug.startsWith('matematica-')&&x.includes('/aulas/01-'))))
