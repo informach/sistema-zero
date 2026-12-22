@@ -81,7 +81,7 @@ Expressões (`neutra`, `curiosa`, `duvida`, `descoberta`, `atencao`, `satisfeita
 | `porta-do-quintal` | a06-p01 | adaptar [porta-do-jardim.svg](../../../../../art/aulas/flat-2d/ilustracoes/porta-do-jardim.svg) com cabide e céu trocável; a calçada com o sinal de pedestre é um quadro à parte |
 | `jardim-piquenique` | a06-p02 | desenhar: gramado com árvore à esquerda, casinha com telhado à direita, céu trocável (sol, nuvem, gotas) |
 | `quarto-da-debinha` | a07-p01 | desenhar: quarto com cama, interruptor e lâmpada de teto, em dois estados (escuro e aceso) |
-| `sala-caixinha-de-musica` | a07-p02 | desenhar: sala simples com mesinha |
+| `sala-do-dede` | a07-p02 | ventilador sobre a mesa e fita na grade |
 | `mesa-de-desenho` | a08-p01 | desenhar: mesa com o tablet e o álbum aberto na tela |
 | `corredor-da-escola` | a08-p02 | desenhar: cabides com mochilas e prateleira com caixas |
 | `sala-de-brincar` | a09-p01 | desenhar: sala com porta ao fundo |
@@ -98,7 +98,7 @@ Os objetos que também aparecem na atividade seguem a forma das figuras dela (`p
 | Sequências | `pe-meia-tenis`, `meia`, `tenis`, `vaso-com-flor`, `vaso-so-terra`, `interrogacao`, `copo-de-suco`, `bigode-de-suco`, `laranja-inteira`, `espremedor`, `bancada` | a03 |
 | Caminhos | `tabuleiro-2x3`, `abelha-vista-de-cima`, `borboleta-vista-de-cima`, `flor-vista-de-cima`, `seta-lado`, `seta-cima`, `seta-outro-lado`, `fila-de-setas`, `pedra`, `sinal-de-parada`, `mapa-do-parque`, `balanco`, `torre-de-blocos`, `icone-joinha` | a04, a05 |
 | Condições | `sinal-de-pedestre`, `bonequinho-parado`, `bonequinho-andando`, `cabide`, `guarda-chuva-fechado`, `chapeu`, `sol`, `nuvem`, `gotas`, `gramado-com-arvore`, `casinha-com-telhado`, `toalha`, `cesta`, `quadro-do-combinado` | a06 |
-| Aparelhos | `interruptor`, `lampada-apagada`, `lampada-acesa`, `linha-de-ligacao`, `ursinho`, `cama`, `caixinha-de-musica`, `botao-ligar`, `botao-mais`, `notas-musicais`, `televisao-pequena`, `ventilador-pequeno`, `computador-pequeno` | a07 |
+| Aparelhos | `interruptor`, `lampada-apagada`, `lampada-acesa`, `linha-de-ligacao`, `ursinho`, `cama`, `botao-ligar`, `botao-mais`, `ventilador`, `helices`, `fita` | a07 |
 | Guardar e marcar | `tablet`, `desenho-flor`, `desenho-abelha`, `album`, `miniatura`, `miniaturas-variadas`, `cabides-com-mochilas`, `marca-sol`, `marca-peixe`, `marca-barquinho`, `prateleira`, `caixa-de-cartoes`, `caixas-marcadas` | a08 |
 | Convivência e segurança | `folha-desenho-debinha`, `folha-desenho-dede`, `balao-pergunta`, `pasta`, `primos-ao-longe`, `tablet`, `aviso-desenhado-camera`, `janela`, `mesa` | a09 |
 

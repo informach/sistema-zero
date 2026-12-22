@@ -106,7 +106,7 @@ test('Faísca • o teste da abelha para na pedra e a borboleta aguarda a previs
   )
 })
 
-test('Faísca • o clique coincide com o contato e a caixinha repete a melodia mais forte', () => {
+test('Faísca • a aula 7 prepara as duas ações de cada aparelho do Faça você', () => {
   const partes = clips.filter((e) => e.curso === 'computacao-faisca' && e.c.aula === 7)
   expect(partes).toHaveLength(2)
   const [quarto, sala] = partes.map((e) => recipe.parse(JSON.parse(read(e.file))))
@@ -118,11 +118,44 @@ test('Faísca • o clique coincide com o contato e a caixinha repete a melodia 
     expect(toques.length).toBeGreaterThan(1)
     for (const g of toques) expect(cliques).toContainEqual(g.em)
   }
-  const musica = sala!.som.efeitos!.filter((s) => s.efeito === 'caixinha')
-  expect(musica.at(-1)!.volume).toBeGreaterThan(musica[0]!.volume)
-  expect(sala!.pecas.filter((p) => p.arte.startsWith('faisca-toque-nota-') && !p.ate)).toHaveLength(
-    5,
+  const aula = JSON.parse(
+    read(
+      join(
+        import.meta.dir,
+        '../../../docs/aulas-interativas/faisca/computacao/nativo/aula-7.manifesto.json',
+      ),
+    ),
   )
+  const [luz, vento] = aula.blocks.at(-1).content.activity.momentos
+  expect(luz.interaction.solution).toMatchObject({ cena: 'luz', planos: [[0, 0]] })
+  expect(vento.interaction.solution).toMatchObject({ cena: 'vento', planos: [[1, 0]] })
+  const historia = partes[0]!.texto
+  expect(historia).toMatch(
+    /acendeu e o quarto ficou claro.*onde está o ursinho\?.*\[short pause\].*em cima da cama.*abraço nele.*outra lâmpada/s,
+  )
+  expect(historia).toMatch(
+    /Aperte o botão no ar.*\[short pause\].*Acendeu!.*o que vai acontecer\?.*\[short pause\].*Apagou!/s,
+  )
+  expect(
+    partes[0]!.c.eventos
+      .filter((e: { pausaS?: number }) => e.pausaS)
+      .map((e: { pausaS: number }) => e.pausaS),
+  ).toEqual([3, 2, 3])
+  const fala = partes[1]!.texto
+  expect(fala).toMatch(
+    /acendeu a luz.*mesmo interruptor apagou.*ventilador.*apertou o de ligar.*hélices giram.*sinal de mais.*vento ficou mais forte/s,
+  )
+  expect(fala).toContain(
+    'Acenda e apague a luz da Debinha. Depois, ligue o ventilador do Dedé e aumente o vento.',
+  )
+  const contatos = sala!.gestos.filter((g) => g.ator === 'dede-crianca' && g.pose === 'pressionar')
+  expect(contatos.map((g) => g.alvo)).toEqual(['ligar', 'aumentar'])
+  const giro = sala!.pecas.find((p) => p.id === 'rotor')!.giro!
+  expect(giro[0]!.de).toEqual(contatos[0]!.em)
+  expect(giro.at(-1)!.de).toEqual(contatos[1]!.em)
+  expect(giro.at(-1)!.voltasPorSegundo).toBeGreaterThan(giro[0]!.voltasPorSegundo)
+  const fita = sala!.pecas.find((p) => p.id === 'fita')!
+  for (const contato of contatos) expect(fita.mover.map((m) => m.em)).toContainEqual(contato.em)
 })
 
 test('Faísca • os sinais, os gestos e as condições da aula 6 continuam distintos', () => {

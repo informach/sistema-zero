@@ -10,7 +10,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A caixinha de música\n\nRelacionar controle, aparelho e efeito visível.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a07-p02"
+      "plannedVideo": "Título: O ventilador do Dedé\n\nRelacionar controle, aparelho e efeito visível.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a07-p02"
     },
     {
       "key": "faca-voce",
@@ -35,7 +35,7 @@
                 "config": {
                   "mechanic": "aula_computacao",
                   "cena": "luz",
-                  "historia": "Está escuro no quarto da Debinha. “Cadê o meu ursinho?” Para achar, ela aperta o interruptor na parede e, olha só, a lâmpada acendeu! A mão aperta aqui embaixo, e a mudança aparece lá em cima, na lâmpada. Agora você: aperte um interruptor no ar com o dedo. Achou o ursinho! Mas agora é hora de dormir, e a luz precisa apagar. Será que ela precisa de outro botão para apagar, ou o mesmo interruptor serve? O que você acha? Daqui a pouco você vai testar isso com outra luz.",
+                  "historia": "Já é noite. Está escuro no quarto da Debinha. “Cadê o meu ursinho?” A Debinha quer acender a luz. Na parede tem um botão. Ele se chama interruptor. Olha o que acontece quando ela aperta. A lâmpada acendeu e o quarto ficou claro! Você consegue ver onde está o ursinho? Ali, em cima da cama! Agora a Debinha consegue ver o ursinho e dar um abraço nele. Reparou? Ela apertou o botão aqui embaixo, e a lâmpada acendeu lá em cima. Vamos brincar com outra lâmpada? Imagine que esse botão está aí na sua frente. Aperte o botão no ar com o dedo. Acendeu! E se a gente apertar o mesmo botão de novo, o que vai acontecer? Vamos ver? Apagou! O mesmo botão serve para acender e apagar a luz.",
                   "titulo": "Um quarto iluminado",
                   "depois": "Acendeu! Agora apague a luz."
                 },
@@ -52,7 +52,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Na caixinha de música, o desenho de ligar começava a música, e o sinal de mais deixava mais forte.",
+              "rever": "O botão de ligar fez o ventilador girar. O sinal de mais deixou o vento mais forte.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -61,8 +61,8 @@
                 "config": {
                   "mechanic": "aula_computacao",
                   "cena": "vento",
-                  "historia": "A Debinha apertou o interruptor e a luz acendeu. E se o botão fizer um som? O Dedé ganhou uma caixinha de música com dois botões, e cada botão tem um desenho. Esses desenhos contam o que o botão faz. Esta bolinha com um risquinho em cima é o desenho de ligar, que aparece na televisão, no computador e em muitos aparelhos da sua casa. Quando o Dedé toca nela, olha só: a música começa e as notinhas saem dançando. E este outro é o sinal de mais, que quer dizer mais: mais música, mais forte. Toque nele no ar comigo! Repare nas notinhas crescendo! “E se a caixinha estivesse desligada, o sinal de mais ia funcionar?” O que você acha? Agora é a sua vez: acenda e apague a luz do quarto da Debinha e faça o ventilador do Dedé ventar.",
-                  "titulo": "A caixinha de música",
+                  "historia": "No quarto da Debinha, um toque acendeu a luz. E outro toque no mesmo interruptor apagou! Olha só este botão. A bolinha com um risquinho é o desenho de ligar e desligar. Ele aparece na luz do quarto e também no ventilador do Dedé. Está calor, mas a fitinha nem se mexe. O ventilador está parado. Tem dois botões. Um tem o sinal de mais. O outro tem o desenho de ligar. Aponte no ar qual deles faz o ventilador começar a girar. O Dedé apertou o de ligar. As hélices giram e a fitinha balança de leve. “E se eu quiser mais vento?” Qual botão pode ajudar o Dedé agora? Ele tocou no sinal de mais! Olha a fitinha lá no alto! O vento ficou mais forte. Agora é a sua vez! Acenda e apague a luz da Debinha. Depois, ligue o ventilador do Dedé e aumente o vento.",
+                  "titulo": "O ventilador do Dedé",
                   "depois": "Já está girando. Agora aumente o vento."
                 },
                 "solution": {
@@ -97,7 +97,7 @@
     },
     {
       "key": "parte-2",
-      "title": "A caixinha de música",
+      "title": "O ventilador do Dedé",
       "objective": "Relacionar controle, aparelho e efeito visível.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
