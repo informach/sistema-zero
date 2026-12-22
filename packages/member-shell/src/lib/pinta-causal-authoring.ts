@@ -346,12 +346,29 @@ type AuthoringOptions = {
 }
 
 export function stagePintaCausalWrite(options: AuthoringOptions) {
-  return stageFromQueue(options, true)
+  return stageFromQueue(options, 2)
+}
+
+/** The worker can freeze a draft and later acknowledge it. Only follow the
+ * exact preparation or its receipt, never another edit using the same opId. */
+function uploadAdvanced(group: Unit, current: QueueState) {
+  const sealed = current.sealed?.local
+  if (sealed?.opId === group.opId) return sealed.preparation === group.preparation
+  const pending = current.pending.find(({ opId }) => opId === group.opId)
+  if (pending) return pending.preparation === group.preparation && current.prepared?.has(group.opId)
+  return wasCommitted(group, current)
+}
+
+function wasCommitted(group: Unit, current: QueueState) {
+  return group.members.every(({ itemId, localRevision }) => {
+    const receipt = current.confirmed.get(itemId)
+    return receipt?.opId === group.opId && receipt.localRevision === localRevision
+  })
 }
 
 async function stageFromQueue(
   options: AuthoringOptions,
-  canRefresh: boolean,
+  refreshes: number,
 ): Promise<{ pending: Unit; slots?: PintaQueuedSlots }> {
   const { local, context, remapBase, queuedSlots, deletion } = options
   const state = await local.inspect()
@@ -386,19 +403,10 @@ async function stageFromQueue(
     if (group.baseEpoch !== epoch)
       throw Error('Há uma versão anterior para conferir antes desta mudança.')
     const previous = await local.prepare(group.opId)
-    // The uploader can seal this exact draft between inspect() and prepare().
-    // Rebuild the plan once from the new queue, retaining the editor's original
-    // revisions and read set. A replacement (even with the same opId) is a conflict.
-    if (!previous && canRefresh) {
+    if (!previous && refreshes > 0) {
       options.signal.throwIfAborted()
-      const current = await local.inspect()
-      const sealed = current.sealed?.local
-      const sameDraft = sealed?.opId === group.opId && sealed.preparation === group.preparation
-      const committed = group.members.every(({ itemId, localRevision }) => {
-        const receipt = current.confirmed.get(itemId)
-        return receipt?.opId === group.opId && receipt.localRevision === localRevision
-      })
-      if (sameDraft || committed) return stageFromQueue(options, false)
+      if (uploadAdvanced(group, await local.inspect()))
+        return stageFromQueue(options, refreshes - 1)
     }
     if (!previous || previous.pending.preparation !== group.preparation)
       throw Error('Uma das mudanças guardadas foi atualizada em outra janela.')
@@ -582,20 +590,41 @@ async function stageFromQueue(
     remote: referencePlan,
     signal: options.signal,
   })
-  const pending = await local.stage({
-    shadow,
-    pins,
-    authors: options.authors,
-    opId: replaces[0]?.opId ?? crypto.randomUUID(),
-    baseEpoch: epoch,
-    transitions,
-    readSet,
-    replaces,
-    ...(predecessor ? { follows: predecessor.opId } : {}),
-    ...(options.independent ? { independent: true as const } : {}),
-    ...(options.inverseOf ? { inverseOf: options.inverseOf } : {}),
-    requireKnownInventory: !!remapBase || !!deletion,
-  })
+  let pending: Unit
+  try {
+    pending = await local.stage({
+      shadow,
+      pins,
+      authors: options.authors,
+      opId: replaces[0]?.opId ?? crypto.randomUUID(),
+      baseEpoch: epoch,
+      transitions,
+      readSet,
+      replaces,
+      ...(predecessor ? { follows: predecessor.opId } : {}),
+      ...(options.independent ? { independent: true as const } : {}),
+      ...(options.inverseOf ? { inverseOf: options.inverseOf } : {}),
+      requireKnownInventory: !!remapBase || !!deletion,
+    })
+  } catch (error) {
+    // The same race can occur while encoding the image, after prepare().
+    // The IDB transaction rejected this plan. Rebuild with the original editor
+    // revisions, never replacing the asset or bypassing the conflict checks.
+    if (
+      !(error instanceof PintaLocalStorageError) ||
+      error.constructor !== PintaLocalStorageError ||
+      refreshes === 0
+    )
+      throw error
+    options.signal.throwIfAborted()
+    const current = await local.inspect()
+    const advanced = state.pending.some(
+      (group) => !state.prepared?.has(group.opId) && uploadAdvanced(group, current),
+    )
+    const acknowledged = predecessor && wasCommitted(predecessor, current)
+    if (!advanced && !acknowledged) throw error
+    return stageFromQueue(options, refreshes - 1)
+  }
   const slotLineage = context?.slotLineage
   const slotSource = previousSlots?.source ?? remapBase?.source ?? baseRoot
   return {
