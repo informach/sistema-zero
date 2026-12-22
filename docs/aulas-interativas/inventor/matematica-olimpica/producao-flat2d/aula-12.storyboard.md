@@ -1,6 +1,6 @@
 # Aula 12 · Área e perímetro são perguntas diferentes
 
-Calcular a área de uma figura tirando da área toda o pedaço que saiu, comparar com a divisão em retângulos e distinguir o que acontece com a área e com o contorno. · Faça você: Quantos quadradinhos tem o retângulo todo, de 5 por 7? Complete o registro. Aposta antes de começar: Tirar o pedaço do canto diminui a área. E o contorno? Depois, outro caso: Agora 7 por 6, tirando um pedaço de 3 por 2. Tire o pedaço e diga quanto sobra. · Plano do jogo: Área toda · Tirar o pedaço · O que sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Calcular a área de uma figura tirando da área toda o pedaço que saiu, comparar com a divisão em retângulos e distinguir o que acontece com a área e com o contorno. · Faça você: Quantos quadradinhos tem o retângulo todo, de 7 por 8? Complete o registro. Aposta antes de começar: Tirar o pedaço do canto diminui a área. E o contorno? Depois, outro caso: Agora 7 por 6, tirando um pedaço de 3 por 2. Tire o pedaço e diga quanto sobra. · Plano do jogo: Área toda · Tirar o pedaço · O que sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/12-medidas.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -34,10 +34,10 @@ Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 4 | “Quando vale mais a pena cada estratégia?” | comparacao | As duas metades paradas. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | comparar estratégias |
 | 5 | “Completar o retângulo e tirar o pedaço dá o mesmo que dividir a figura em dois retângulos.” | comparacao | Embaixo do L do Dedé, o rótulo “Dividir em partes”; embaixo do L da Debinha, “Completar e tirar”; os dois 37 acendem juntos. | só a voz da Helena | as duas estratégias | nomear a ideia |
 | 6 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 12; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Área toda”, “Tirar o pedaço”, “O que sobra”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 7 | “O retângulo tem cinco linhas de sete quadradinhos, e um pedaço de três por dois sai do canto.” | conjunto | Visual do jogo: o retângulo de cinco linhas de sete, com o pedaço de três por dois marcado no canto, sem nenhum número. | Helena `apontar-d` (atencao) | retângulo | apresentar o caso |
+| 7 | “O retângulo tem sete linhas de oito quadradinhos, e um pedaço de três por três sai do canto.” | conjunto | Visual do jogo: o retângulo de sete linhas de oito, com o pedaço de três por três marcado no canto, sem nenhum número. | Helena `apontar-d` (atencao) | retângulo | apresentar o caso |
 | 8 | “Antes de contar, aposte: tirar esse pedaço diminui a área.” | conjunto | Nada é contado; o pedaço do canto pulsa. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Último quadro:** o retângulo de cinco linhas de sete do jogo, com o pedaço de três por dois marcado no canto e o cartão do plano ao lado: a aposta fica com quem assiste.
+**Último quadro:** o retângulo de sete linhas de oito do jogo, com o pedaço de três por três marcado no canto e o cartão do plano ao lado: a aposta fica com quem assiste.
 
 **Acervo usado:** `helena`, `dede-inventor`, `debinha-inventor`, cenário `quarto-do-dede-inventor`, objetos `piso-em-L`, `armario`, `malha-de-placas`, `folha-de-contas`, `cartao-do-plano`, `retangulo-do-jogo`, `pedaco-do-jogo`. O que falta desenhar está no [README](README.md).
 

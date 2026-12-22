@@ -1,6 +1,6 @@
 # Aula 24 · Multiplicação pela decomposição dos fatores
 
-Multiplicar cortando os dois lados do retângulo em dezenas e unidades, somar as quatro áreas e explicar por que elas formam o produto inteiro. · Faça você: O retângulo mede 26 por 15. Corte cada lado em dezenas e unidades. Aposta antes de começar: 26 × 15 passa de 300? Depois, outro caso: Agora 34 por 12, sem nenhuma área pronta. Corte os lados. · Plano do jogo: Cortar os lados · Quatro áreas · Somar · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Multiplicar cortando os dois lados do retângulo em dezenas e unidades, somar as quatro áreas e explicar por que elas formam o produto inteiro. · Faça você: O retângulo mede 43 por 16. Corte cada lado em dezenas e unidades. Aposta antes de começar: 43 × 16 passa de 600? Depois, outro caso: Agora 34 por 12, sem nenhuma área pronta. Corte os lados. · Plano do jogo: Cortar os lados · Quatro áreas · Somar · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/24-multiplicar-decompor.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -37,8 +37,8 @@ Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 5 | “Os outros dois pedaços, dez por três e sete por dez.” | comparacao | Os dois retângulos sem cor da malha da Debinha se acendem com 30 e 70; agora as duas malhas ficam iguais. | só a voz da Helena | malha do Dedé | explicar o engano |
 | 6 | “Uma estimativa também avisa: dezessete por treze fica perto de quinze por quinze, que dá duzentos e vinte e cinco.” | medio | Helena de volta; a Debinha refaz a conta na prancheta e sorri; o Dedé faz sinal de positivo. | Helena `apresentar` (satisfeita); Debinha `surpresa`; Dedé `comemorar` | malhas | conferir pela estimativa |
 | 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 24; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Cortar os lados”, “Quatro áreas”, “Somar”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Antes de cortar, aposte: a área passa de trezentos?” | conjunto | Visual do jogo: o retângulo de 26 por 15 sobre a malha, sem nenhum corte. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “Antes de cortar, aposte: a área passa de seiscentos?” | conjunto | Visual do jogo: o retângulo de 43 por 16 sobre a malha, sem nenhum corte. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Último quadro:** o retângulo do jogo, de 26 por 15, sobre a malha e sem nenhum corte, com o cartão do plano ao lado: a aposta fica com quem assiste.
+**Último quadro:** o retângulo do jogo, de 43 por 16, sobre a malha e sem nenhum corte, com o cartão do plano ao lado: a aposta fica com quem assiste.
 
 **Acervo usado:** `helena`, `dede-inventor`, `debinha-inventor`, cenário `horta-da-escola-inventor`, objetos `canteiro-em-malha`, `muda-de-alface`, `prancheta`, `linha-de-corte`, `numeral-grande`, `cartao-do-plano`, `retangulo-do-jogo`. O que falta desenhar está no [README](README.md).

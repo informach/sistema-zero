@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Forme o maior número com 0, 3 e 4. Siga o plano: comece pela centena.",
+                "prompt": "Forme o maior número com 0, 4 e 8. Siga o plano: comece pela centena.",
                 "hints": [
                   "A casa das centenas vale mais: comece por ela, com o maior cartão.",
                   "Toque num cartão e depois na casa."
@@ -38,18 +38,18 @@
                 "config": {
                   "mechanic": "aula_con_casas",
                   "momento": 1,
-                  "cartas": [3, 0, 4],
+                  "cartas": [4, 0, 8],
                   "lacunas": [3],
                   "plano": ["Maior na centena", "Depois a dezena", "Ler o número"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "Com 0, 3 e 4, o maior número vai passar de 400?",
-                    "opcoes": ["Passa de 400", "Não passa"]
+                    "pergunta": "Com 0, 4 e 8, o maior número vai passar de 800?",
+                    "opcoes": ["Passa de 800", "Não passa"]
                   },
                   "porque": {
-                    "pergunta": "Por que 430 é o maior?",
+                    "pergunta": "Por que 840 é o maior?",
                     "itens": [
-                      "Porque 4 + 3 + 0 dá o maior total.",
+                      "Porque 8 + 4 + 0 dá o maior total.",
                       "Porque a centena vale mais: o maior cartão vai nela.",
                       "Porque o zero na frente deixa o número maior."
                     ]
@@ -57,47 +57,47 @@
                 },
                 "solution": {
                   "mechanic": "aula_con_casas",
-                  "numero": 430,
+                  "numero": 840,
                   "registro": [
                     {
-                      "certo": 430,
+                      "certo": 840,
                       "erros": [
                         {
-                          "valor": 7,
-                          "fala": "4 + 3 + 0 soma os algarismos. Cada um vale pela casa: 400, 30 e 0."
+                          "valor": 12,
+                          "fala": "8 + 4 + 0 soma os algarismos. Cada um vale pela casa: 800, 40 e 0."
                         },
                         {
-                          "valor": 403,
+                          "valor": 804,
                           "fala": "Leia na ordem das casas: centena, dezena, unidade."
                         },
                         {
-                          "valor": 340,
+                          "valor": 480,
                           "fala": "Leia na ordem das casas: centena, dezena, unidade."
                         },
                         {
-                          "valor": 304,
+                          "valor": 408,
                           "fala": "Leia na ordem das casas: centena, dezena, unidade."
                         },
                         {
-                          "valor": 34,
+                          "valor": 84,
                           "fala": "Leia na ordem das casas: centena, dezena, unidade."
                         },
                         {
-                          "valor": 43,
+                          "valor": 48,
                           "fala": "Leia na ordem das casas: centena, dezena, unidade."
                         }
                       ],
-                      "outro": "Confira: 400 mais 30 mais 0."
+                      "outro": "Confira: 800 mais 40 mais 0."
                     }
                   ],
-                  "explanation": "Isso! 400 + 30 + 0 = 430, o maior número com 0, 3 e 4.",
+                  "explanation": "Isso! 800 + 40 + 0 = 840, o maior número com 0, 4 e 8.",
                   "previsao": 0,
                   "porque": {
                     "certo": 1,
                     "falas": [
-                      "Somar dá 7 em qualquer ordem. O que muda é a casa de cada cartão.",
-                      "Isso! 400 + 30 + 0 = 430, o maior número com 0, 3 e 4.",
-                      "Zero na frente nem é centena: 034 é só 34."
+                      "Somar dá 12 em qualquer ordem. O que muda é a casa de cada cartão.",
+                      "Isso! 800 + 40 + 0 = 840, o maior número com 0, 4 e 8.",
+                      "Zero na frente nem é centena: 048 é só 48."
                     ]
                   }
                 }
@@ -122,7 +122,7 @@
                   "plano": ["Maior na centena", "Depois a dezena", "Ler o número"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "Agora o 3 vira 5. O maior número muda?",
+                    "pergunta": "Agora o 8 vira 5. O maior número muda?",
                     "opcoes": ["Fica maior", "Fica igual", "Fica menor"]
                   },
                   "porque": {
@@ -138,7 +138,7 @@
                   "mechanic": "aula_con_casas",
                   "numero": 540,
                   "explanation": "540 é o maior. A maior casa ficou com o maior cartão.",
-                  "previsao": 0,
+                  "previsao": 2,
                   "porque": {
                     "certo": 2,
                     "falas": [

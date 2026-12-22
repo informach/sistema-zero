@@ -3,6 +3,7 @@ import { AULAS_ARQUITETO } from '../src/activity-games/aulas-arquiteto'
 import { AULAS_INVENTOR } from '../src/activity-games/aulas-inventor'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
+import { comoAntesDoInventor } from '../src/activity-games/explorador/antes-do-inventor'
 import type { AulaFaiscaMomento } from '../src/activity-games/explorador/aulas-tipos'
 import { K_REVISAO_PEDIDO } from '../src/activity-games/explorador/kit-aulas'
 import { QR1_AULAS } from '../src/activity-games/explorador/qr1-aulas'
@@ -936,8 +937,10 @@ describe('aulas do Arquiteto, grupo qr1 (A01–A09, A11, A12)', () => {
     for (const { aula, m, item } of todos()) {
       const dados = AULAS[aula]
       if (!dados) throw new Error(`Sem aula: ${aula}`)
-      const base = AULAS_INVENTOR[dados.inventor]?.[m - 1]
-      if (!base) throw new Error(`Sem base: ${dados.inventor}`)
+      const doInventor = AULAS_INVENTOR[dados.inventor]?.[m - 1]
+      if (!doInventor) throw new Error(`Sem base: ${dados.inventor}`)
+      // O Inventor como o Arquiteto o conhecia: o caso do momento 1 de antes do caso próprio do Inventor.
+      const base = comoAntesDoInventor(doInventor, dados.inventor, m)
       expect(item.prompt).toBe(base.prompt)
       expect(item.hints).toEqual(base.hints)
       // O "No vídeo:" é o do Inventor de antes da revisão flat 2D do Inventor (22/12/2026), que passou

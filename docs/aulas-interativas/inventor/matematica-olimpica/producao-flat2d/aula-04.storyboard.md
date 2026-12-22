@@ -1,6 +1,6 @@
 # Aula 4 · Razões, proporcionalidade e situações que não são proporcionais
 
-Ler uma escala como o valor de cada centímetro do mapa, passar centímetros a metros conferindo a ordem de grandeza e prever o que acontece com a distância real quando a escala muda. · Faça você: Escala 1 : 2000. Leve a régua até o começo do segmento, ou toque nela. Aposta antes de começar: 3 cm no mapa: na rua dá mais ou menos que 100 m? Depois, outro caso: Agora a escala é 1 : 4000. Meça o segmento com a régua. · Plano do jogo: Medir no mapa · Cada cm vale 2000 · Passar a metros · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Ler uma escala como o valor de cada centímetro do mapa, passar centímetros a metros conferindo a ordem de grandeza e prever o que acontece com a distância real quando a escala muda. · Faça você: Escala 1 : 8000. Leve a régua até o começo do segmento, ou toque nela. Aposta antes de começar: 3 cm no mapa: na rua dá mais ou menos que 100 m? Depois, outro caso: Agora a escala é 1 : 4000. Meça o segmento com a régua. · Plano do jogo: Medir no mapa · Cada cm vale 8000 · Passar a metros · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/04-proporcao.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -37,10 +37,10 @@ Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 6 | “É a proporcionalidade: quando o valor de cada centímetro muda, a distância de verdade muda na mesma proporção.” | comparacao | As duas estratégias com 150 m acesos ao mesmo tempo. | só a voz da Helena | as duas estratégias | nomear a ideia |
 | 7 | “É como o zoom do mapa no celular: quando você afasta o zoom, o mesmo centímetro da tela passa a mostrar muito mais rua.” | proximo (corte) | Desenho de 2 a 3 s no mesmo traço: um celular com um mapa; o zoom se afasta e, no mesmo pedaço da tela, aparecem mais quarteirões. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
 | 8 | “Mas nem tudo é proporcional.” | medio (corte) | Helena de volta; ao lado dela, um gráfico simples de altura por idade que sobe e depois quase para. | Helena `apresentar` (atencao) | gráfico | o limite da ideia |
-| 9 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 4; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Medir no mapa”, “Cada cm vale 2000”, “Passar a metros”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 10 | “Antes de medir, aposte: três centímetros nesse mapa dão mais ou menos que cem metros na rua?” | conjunto | Visual do jogo: o mapa com o segmento, a régua fora dele e a escala 1 : 2000 no canto; nada é medido. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 4; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Medir no mapa”, “Cada cm vale 8000”, “Passar a metros”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 10 | “Antes de medir, aposte: três centímetros nesse mapa dão mais ou menos que cem metros na rua?” | conjunto | Visual do jogo: o mapa com o segmento, a régua fora dele e a escala 1 : 8000 no canto; nada é medido. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Último quadro:** o mapa do jogo com o segmento e a régua fora dele, a escala 1 : 2000 no canto e o cartão do plano ao lado: a aposta fica com quem assiste.
+**Último quadro:** o mapa do jogo com o segmento e a régua fora dele, a escala 1 : 8000 no canto e o cartão do plano ao lado: a aposta fica com quem assiste.
 
 **Acervo usado:** `helena`, `dede-inventor`, `debinha-inventor`, cenário `quarto-do-dede-inventor`, objetos `notebook`, `mapa-da-fase`, `regua-de-escola`, `folha-de-contas`, `grafico-idade-altura`, `cartao-do-plano`, `mapa-do-jogo`, `analogia-zoom-do-mapa`. O que falta desenhar está no [README](README.md).
 

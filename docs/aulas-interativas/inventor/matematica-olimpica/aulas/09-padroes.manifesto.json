@@ -30,46 +30,46 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Estrela, círculo, quadrado... Qual fica na posição 23? Primeiro toque no bloco que se repete.",
+                "prompt": "Estrela, círculo, quadrado... Qual fica na posição 52? Primeiro toque no bloco que se repete.",
                 "hints": [
-                  "Pule de bloco em bloco sem passar do 23. Depois veja quantas posições sobram."
+                  "Pule de bloco em bloco sem passar do 52. Depois veja quantas posições sobram."
                 ],
                 "config": {
                   "mechanic": "aula_con_ciclo",
                   "momento": 1,
                   "bloco": ["estrela", "circulo", "quadrado"],
                   "mostra": 9,
-                  "posicao": 23,
+                  "posicao": 52,
                   "marcado": false,
                   "lacunas": [1],
                   "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
                   "tema": "#0b7a54",
                   "previsao": {
-                    "pergunta": "A posição 23 cai no começo, no meio ou no fim de um bloco?",
+                    "pergunta": "A posição 52 cai no começo, no meio ou no fim de um bloco?",
                     "opcoes": ["Começo", "Meio", "Fim"]
                   },
                   "porque": {
-                    "pergunta": "Por que círculo?",
+                    "pergunta": "Por que estrela?",
                     "itens": [
-                      "Porque 23 é ímpar.",
-                      "23 = 7 blocos de 3 + 2; o 2º do bloco é o círculo.",
-                      "Testei até 9 e o círculo aparece bastante."
+                      "Porque 52 é par.",
+                      "52 = 17 blocos de 3 + 1; o 1º do bloco é a estrela.",
+                      "Testei até 9 e a estrela abre a fila."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_con_ciclo",
-                  "figura": "circulo",
+                  "figura": "estrela",
                   "registro": [
                     {
-                      "certo": 2,
+                      "certo": 1,
                       "erros": [
                         {
                           "valor": 3,
-                          "fala": "Com 3 fecha outro bloco: chegaria ao 24."
+                          "fala": "Com 3 fecha outro bloco: chegaria ao 54."
                         }
                       ],
-                      "outro": "De 21 até 23 faltam quantas?"
+                      "outro": "De 51 até 52 faltam quantas?"
                     }
                   ],
                   "realce": [
@@ -85,23 +85,23 @@
                   ],
                   "porques": [
                     {
-                      "figura": "estrela",
-                      "text": "Sobra 2: é o 2º do bloco.",
+                      "figura": "circulo",
+                      "text": "Sobra 1: é o 1º do bloco.",
                       "marca": "sobra"
                     },
                     {
                       "figura": "quadrado",
-                      "text": "O quadrado fecha o bloco. Sobra 2: é o 2º.",
+                      "text": "O quadrado fecha o bloco, no 51. Sobra 1: é o 1º.",
                       "marca": "sobra"
                     }
                   ],
-                  "explanation": "Isso! 23 = 7 blocos de 3 + 2. Sobra 2: o 2º do bloco é o círculo.",
-                  "previsao": 1,
+                  "explanation": "Isso! 52 = 17 blocos de 3 + 1. Sobra 1: o 1º do bloco é a estrela.",
+                  "previsao": 0,
                   "porque": {
                     "certo": 1,
                     "falas": [
                       "Par ou ímpar não decide: o bloco tem 3 símbolos.",
-                      "Isso! 23 = 7 blocos de 3 + 2. Sobra 2: o 2º do bloco é o círculo.",
+                      "Isso! 52 = 17 blocos de 3 + 1. Sobra 1: o 1º do bloco é a estrela.",
                       "Olhar o começo não basta. O resto por 3 decide."
                     ]
                   }

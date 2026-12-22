@@ -1,6 +1,6 @@
 # Aula 32 · Como saber que não existe uma escolha melhor
 
-Listar em ordem todos os retângulos que se formam com uma quantidade de quadradinhos, saber quando a lista está completa e escolher o de menor contorno com a certeza de não ter esquecido nenhum. · Faça você: Com 12 quadradinhos, que retângulos dá para fazer? 1 × 12 já está na lista. Mude as linhas e guarde. Aposta antes de começar: O retângulo mais comprido, 1 × 12, tem o menor contorno? Depois, outro caso: Agora são 24 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo. · Plano do jogo: Listar todos · Medir o contorno · Escolher o menor · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Listar em ordem todos os retângulos que se formam com uma quantidade de quadradinhos, saber quando a lista está completa e escolher o de menor contorno com a certeza de não ter esquecido nenhum. · Faça você: Com 16 quadradinhos, que retângulos dá para fazer? 1 × 16 já está na lista. Mude as linhas e guarde. Aposta antes de começar: O retângulo mais comprido, 1 × 16, tem o menor contorno? Depois, outro caso: Agora são 24 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo. · Plano do jogo: Listar todos · Medir o contorno · Escolher o menor · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/32-extremos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -37,9 +37,9 @@ Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 5 | “Só a Debinha.” | comparacao | Embaixo dos testes, o rótulo “Dois testes”; embaixo da lista, “Todos os casos”, com contorno. | só a voz da Helena | as duas estratégias | nomear a ideia |
 | 6 | “Nas duas listas da aula, o retângulo mais parecido com um quadrado teve o menor contorno.” | medio | Helena de volta; ao lado dela, as duas tabelas da aula, com a última linha de cada uma acesa. | Helena `apresentar` (atencao) | tabelas | o limite da hipótese |
 | 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 32; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Listar todos”, “Medir o contorno”, “Escolher o menor”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “São doze quadradinhos, e o um por doze já está na lista.” | conjunto | Visual do jogo: os doze quadradinhos soltos e a tabela só com a linha de 1 × 12, sem o contorno. | Helena `apontar-d` (atencao) | tabela | apresentar o caso |
+| 8 | “São dezesseis quadradinhos, e o um por dezesseis já está na lista.” | conjunto | Visual do jogo: os dezesseis quadradinhos soltos e a tabela só com a linha de 1 × 16, sem o contorno. | Helena `apontar-d` (atencao) | tabela | apresentar o caso |
 | 9 | “Antes de testar, aposte: esse retângulo mais comprido tem o menor contorno?” | conjunto | Nenhum quadradinho se mexe. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Último quadro:** os doze quadradinhos do jogo soltos e a tabela só com a linha de 1 × 12, com o cartão do plano ao lado: a aposta fica com quem assiste.
+**Último quadro:** os dezesseis quadradinhos do jogo soltos e a tabela só com a linha de 1 × 16, com o cartão do plano ao lado: a aposta fica com quem assiste.
 
 **Acervo usado:** `helena`, `dede-inventor`, `debinha-inventor`, cenário `horta-comunitaria`, objetos `canteiro-em-malha`, `rolo-de-tela`, `tabela-de-retangulos`, `folha-de-contas`, `cartao-do-plano`, `quadradinho-do-jogo`. O que falta desenhar está no [README](README.md).

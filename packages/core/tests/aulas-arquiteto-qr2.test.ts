@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { AULAS_ARQUITETO } from '../src/activity-games/aulas-arquiteto'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
+import { comoAntesDoInventor } from '../src/activity-games/explorador/antes-do-inventor'
 import type {
   AulaFaiscaMomento,
   AulasFaiscaDoGrupo,
@@ -100,7 +101,8 @@ const doInventor = (aula: number, m: number) => {
   const a = AULAS[aula]
   const base = a?.grupo[a.inventor]?.[m - 1]
   if (!base) throw new Error(`Sem base: ${aula}-${m}`)
-  return base
+  // O Inventor como o Arquiteto o conhecia: o caso do momento 1 de antes do caso próprio do Inventor.
+  return comoAntesDoInventor(base, a.inventor, m as 1 | 2)
 }
 
 // As jogadas do brinquedo que chegam ao fim (as mesmas do Inventor).

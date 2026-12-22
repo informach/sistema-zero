@@ -203,7 +203,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "As cartas são zero, três e quatro.",
+          "ancora": "As cartas são zero, quatro e oito.",
           "plano": "conjunto",
           "alvo": "casas-e-cartoes"
         }
@@ -286,32 +286,32 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "As cartas são zero, três e quatro.",
+          "ancora": "As cartas são zero, quatro e oito.",
           "alvo": "casas-e-cartoes",
           "mecanismo": "aparecer",
-          "detalhe": "Visual do jogo: três casas vazias e os cartões 3, 0 e 4 fora delas, aparecendo quando nomeados."
+          "detalhe": "Visual do jogo: três casas vazias e os cartões 4, 0 e 8 fora delas, aparecendo quando nomeados."
         },
         {
-          "ancora": "As cartas são zero, três e quatro.",
+          "ancora": "As cartas são zero, quatro e oito.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "Antes de montar, faça a sua aposta: o maior número com essas cartas passa de quatrocentos?",
+          "ancora": "Antes de montar, faça a sua aposta: o maior número com essas cartas passa de oitocentos?",
           "alvo": "casas-vazias",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nenhum cartão entra nas casas."
         },
         {
-          "ancora": "Antes de montar, faça a sua aposta: o maior número com essas cartas passa de quatrocentos?",
+          "ancora": "Antes de montar, faça a sua aposta: o maior número com essas cartas passa de oitocentos?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "três casas vazias e os cartões 3, 0 e 4 fora delas, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      "terminaEm": "três casas vazias e os cartões 4, 0 e 8 fora delas, com o cartão do plano ao lado: a aposta fica com quem assiste"
     },
     {
       "clipe": "video-1-conferir",
@@ -620,7 +620,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "A barra tem doze peças.",
+          "ancora": "A barra tem dezoito peças.",
           "plano": "conjunto",
           "alvo": "barra-do-jogo"
         }
@@ -709,32 +709,32 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "A barra tem doze peças.",
+          "ancora": "A barra tem dezoito peças.",
           "alvo": "barra-do-jogo",
           "mecanismo": "aparecer",
-          "detalhe": "Visual do jogo: a barra de 12 peças inteira, sem nenhum corte."
+          "detalhe": "Visual do jogo: a barra de 18 peças inteira, sem nenhum corte."
         },
         {
-          "ancora": "A barra tem doze peças.",
+          "ancora": "A barra tem dezoito peças.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "Antes de cortar, aposte: no fim, vão sobrar mais ou menos que seis peças?",
+          "ancora": "Antes de cortar, aposte: no fim, vão sobrar mais ou menos que nove peças?",
           "alvo": "barra-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nenhum corte aparece."
         },
         {
-          "ancora": "Antes de cortar, aposte: no fim, vão sobrar mais ou menos que seis peças?",
+          "ancora": "Antes de cortar, aposte: no fim, vão sobrar mais ou menos que nove peças?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "a barra de 12 peças do jogo inteira, sem nenhum corte, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      "terminaEm": "a barra de 18 peças do jogo inteira, sem nenhum corte, com o cartão do plano ao lado: a aposta fica com quem assiste"
     },
     {
       "clipe": "video-2-conferir",
@@ -1054,7 +1054,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "A barra toda é cem por cento, igual a duzentos.",
+          "ancora": "A barra toda é cem por cento, igual a oitocentos.",
           "plano": "conjunto",
           "alvo": "barra-do-jogo"
         }
@@ -1125,32 +1125,32 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "A barra toda é cem por cento, igual a duzentos.",
+          "ancora": "A barra toda é cem por cento, igual a oitocentos.",
           "alvo": "barra-do-jogo",
           "mecanismo": "aparecer",
-          "detalhe": "Visual do jogo: a barra inteira, 100% = 200, com as colunas de 10%, sem nenhuma coluna nova."
+          "detalhe": "Visual do jogo: a barra inteira, 100% = 800, com as colunas de 10%, sem nenhuma coluna nova."
         },
         {
-          "ancora": "A barra toda é cem por cento, igual a duzentos.",
+          "ancora": "A barra toda é cem por cento, igual a oitocentos.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "Antes de mexer, aposte: depois de aumentar e de tirar, a barra volta a duzentos, fica acima ou fica abaixo?",
+          "ancora": "Antes de mexer, aposte: depois de aumentar e de tirar, a barra volta a oitocentos, fica acima ou fica abaixo?",
           "alvo": "barra-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nenhuma coluna se mexe."
         },
         {
-          "ancora": "Antes de mexer, aposte: depois de aumentar e de tirar, a barra volta a duzentos, fica acima ou fica abaixo?",
+          "ancora": "Antes de mexer, aposte: depois de aumentar e de tirar, a barra volta a oitocentos, fica acima ou fica abaixo?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "a barra do jogo inteira, cem por cento igual a duzentos, sem nenhuma coluna nova, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      "terminaEm": "a barra do jogo inteira, cem por cento igual a oitocentos, sem nenhuma coluna nova, com o cartão do plano ao lado: a aposta fica com quem assiste"
     },
     {
       "clipe": "video-3-conferir",
@@ -1567,7 +1567,7 @@
           "ancora": "Agora é a sua vez.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 4; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Medir no mapa”, “Cada cm vale 2000”, “Passar a metros”."
+          "detalhe": "Fusão para o palco do jogo da aula 4; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Medir no mapa”, “Cada cm vale 8000”, “Passar a metros”."
         },
         {
           "ancora": "Agora é a sua vez.",
@@ -1579,7 +1579,7 @@
           "ancora": "Antes de medir, aposte: três centímetros nesse mapa dão mais ou menos que cem metros na rua?",
           "alvo": "mapa-do-jogo",
           "mecanismo": "lugar-vazio",
-          "detalhe": "Visual do jogo: o mapa com o segmento, a régua fora dele e a escala 1 : 2000 no canto; nada é medido."
+          "detalhe": "Visual do jogo: o mapa com o segmento, a régua fora dele e a escala 1 : 8000 no canto; nada é medido."
         },
         {
           "ancora": "Antes de medir, aposte: três centímetros nesse mapa dão mais ou menos que cem metros na rua?",
@@ -1589,7 +1589,7 @@
           "pausaS": 3
         }
       ],
-      "terminaEm": "o mapa do jogo com o segmento e a régua fora dele, a escala 1 : 2000 no canto e o cartão do plano ao lado: a aposta fica com quem assiste"
+      "terminaEm": "o mapa do jogo com o segmento e a régua fora dele, a escala 1 : 8000 no canto e o cartão do plano ao lado: a aposta fica com quem assiste"
     },
     {
       "clipe": "video-4-conferir",
@@ -3613,7 +3613,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "A fila é estrela, círculo e quadrado, e a pergunta é a posição vinte e três.",
+          "ancora": "A fila é estrela, círculo e quadrado, e a pergunta é a posição cinquenta e dois.",
           "plano": "conjunto",
           "alvo": "fila-do-jogo"
         }
@@ -3707,32 +3707,32 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "A fila é estrela, círculo e quadrado, e a pergunta é a posição vinte e três.",
+          "ancora": "A fila é estrela, círculo e quadrado, e a pergunta é a posição cinquenta e dois.",
           "alvo": "fila-do-jogo",
           "mecanismo": "aparecer",
-          "detalhe": "Visual do jogo: a fila de estrela, círculo e quadrado, com a casa 23 vazia, sem nenhum bloco marcado."
+          "detalhe": "Visual do jogo: a fila de estrela, círculo e quadrado, com a casa 52 vazia, sem nenhum bloco marcado."
         },
         {
-          "ancora": "A fila é estrela, círculo e quadrado, e a pergunta é a posição vinte e três.",
+          "ancora": "A fila é estrela, círculo e quadrado, e a pergunta é a posição cinquenta e dois.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "Antes de pular, aposte: a posição vinte e três cai no começo, no meio ou no fim de um bloco?",
-          "alvo": "casa-23",
+          "ancora": "Antes de pular, aposte: a posição cinquenta e dois cai no começo, no meio ou no fim de um bloco?",
+          "alvo": "casa-52",
           "mecanismo": "lugar-vazio",
-          "detalhe": "Nenhum bloco é marcado; a casa 23 pulsa."
+          "detalhe": "Nenhum bloco é marcado; a casa 52 pulsa."
         },
         {
-          "ancora": "Antes de pular, aposte: a posição vinte e três cai no começo, no meio ou no fim de um bloco?",
+          "ancora": "Antes de pular, aposte: a posição cinquenta e dois cai no começo, no meio ou no fim de um bloco?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "a fila de estrela, círculo e quadrado do jogo, com a casa 23 vazia e o cartão do plano ao lado: a aposta fica com quem assiste"
+      "terminaEm": "a fila de estrela, círculo e quadrado do jogo, com a casa 52 vazia e o cartão do plano ao lado: a aposta fica com quem assiste"
     },
     {
       "clipe": "video-9-conferir",
@@ -4915,7 +4915,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "O retângulo tem cinco linhas de sete quadradinhos, e um pedaço de três por dois sai do canto.",
+          "ancora": "O retângulo tem sete linhas de oito quadradinhos, e um pedaço de três por três sai do canto.",
           "plano": "conjunto",
           "alvo": "retangulo-do-jogo"
         }
@@ -4980,13 +4980,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "O retângulo tem cinco linhas de sete quadradinhos, e um pedaço de três por dois sai do canto.",
+          "ancora": "O retângulo tem sete linhas de oito quadradinhos, e um pedaço de três por três sai do canto.",
           "alvo": "retangulo-do-jogo",
           "mecanismo": "aparecer",
-          "detalhe": "Visual do jogo: o retângulo de cinco linhas de sete, com o pedaço de três por dois marcado no canto, sem nenhum número."
+          "detalhe": "Visual do jogo: o retângulo de sete linhas de oito, com o pedaço de três por três marcado no canto, sem nenhum número."
         },
         {
-          "ancora": "O retângulo tem cinco linhas de sete quadradinhos, e um pedaço de três por dois sai do canto.",
+          "ancora": "O retângulo tem sete linhas de oito quadradinhos, e um pedaço de três por três sai do canto.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
@@ -5005,7 +5005,7 @@
           "pausaS": 3
         }
       ],
-      "terminaEm": "o retângulo de cinco linhas de sete do jogo, com o pedaço de três por dois marcado no canto e o cartão do plano ao lado: a aposta fica com quem assiste"
+      "terminaEm": "o retângulo de sete linhas de oito do jogo, com o pedaço de três por três marcado no canto e o cartão do plano ao lado: a aposta fica com quem assiste"
     },
     {
       "clipe": "video-12-conferir",
@@ -5768,7 +5768,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "São dois símbolos e cinco molduras, e a casa do cadeado é proibida.",
+          "ancora": "São cinco símbolos e quatro molduras, e a casa do cadeado é proibida.",
           "plano": "conjunto",
           "alvo": "tabela-do-jogo"
         }
@@ -5839,32 +5839,32 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "São dois símbolos e cinco molduras, e a casa do cadeado é proibida.",
+          "ancora": "São cinco símbolos e quatro molduras, e a casa do cadeado é proibida.",
           "alvo": "tabela-do-jogo",
           "mecanismo": "aparecer",
-          "detalhe": "Visual do jogo: a tabela vazia com a estrela e a lua nas linhas, as cinco molduras nas colunas e o cadeado numa casa."
+          "detalhe": "Visual do jogo: a tabela vazia com a estrela, a lua, o coração, a gota e o raio nas linhas, as quatro molduras nas colunas e o cadeado numa casa."
         },
         {
-          "ancora": "São dois símbolos e cinco molduras, e a casa do cadeado é proibida.",
+          "ancora": "São cinco símbolos e quatro molduras, e a casa do cadeado é proibida.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "Antes de testar, aposte: dá mais de sete pares ou até sete?",
+          "ancora": "Antes de testar, aposte: dá mais de nove pares ou até nove?",
           "alvo": "tabela-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nenhuma casa se preenche."
         },
         {
-          "ancora": "Antes de testar, aposte: dá mais de sete pares ou até sete?",
+          "ancora": "Antes de testar, aposte: dá mais de nove pares ou até nove?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "a tabela vazia do jogo, com a estrela e a lua nas linhas, as cinco molduras nas colunas e o cadeado numa casa, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      "terminaEm": "a tabela vazia do jogo, com a estrela, a lua, o coração, a gota e o raio nas linhas, as quatro molduras nas colunas e o cadeado numa casa, e o cartão do plano ao lado: a aposta fica com quem assiste"
     },
     {
       "clipe": "video-14-conferir",
@@ -6175,7 +6175,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "São duas caixas, e a meta é garantir quatro peças numa delas.",
+          "ancora": "São cinco caixas, e a meta é garantir três peças numa delas.",
           "plano": "conjunto",
           "alvo": "caixas-do-jogo"
         }
@@ -6237,7 +6237,7 @@
           "ancora": "Agora é a sua vez, com caixas.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 15; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Pior caso: 3 em cada”, “Mais uma”, “Contar”."
+          "detalhe": "Fusão para o palco do jogo da aula 15; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Pior caso: 2 em cada”, “Mais uma”, “Contar”."
         },
         {
           "ancora": "Agora é a sua vez, com caixas.",
@@ -6246,32 +6246,32 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "São duas caixas, e a meta é garantir quatro peças numa delas.",
+          "ancora": "São cinco caixas, e a meta é garantir três peças numa delas.",
           "alvo": "caixas-do-jogo",
           "mecanismo": "aparecer",
-          "detalhe": "Visual do jogo: as duas caixas vazias e as peças fora delas."
+          "detalhe": "Visual do jogo: as cinco caixas vazias e as peças fora delas."
         },
         {
-          "ancora": "São duas caixas, e a meta é garantir quatro peças numa delas.",
+          "ancora": "São cinco caixas, e a meta é garantir três peças numa delas.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "Antes de pôr, aposte: quatro peças bastam, ou precisa de mais?",
+          "ancora": "Antes de pôr, aposte: três peças bastam, ou precisa de mais?",
           "alvo": "caixas-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nenhuma peça entra nas caixas."
         },
         {
-          "ancora": "Antes de pôr, aposte: quatro peças bastam, ou precisa de mais?",
+          "ancora": "Antes de pôr, aposte: três peças bastam, ou precisa de mais?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "as duas caixas vazias do jogo e as peças fora delas, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      "terminaEm": "as cinco caixas vazias do jogo e as peças fora delas, com o cartão do plano ao lado: a aposta fica com quem assiste"
     },
     {
       "clipe": "video-15-conferir",
@@ -7050,7 +7050,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "A placa diz: todo triângulo é listrado.",
+          "ancora": "A placa diz: todo quadrado é liso.",
           "plano": "conjunto",
           "alvo": "placa-e-cartao"
         }
@@ -7133,13 +7133,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "A placa diz: todo triângulo é listrado.",
+          "ancora": "A placa diz: todo quadrado é liso.",
           "alvo": "placa-e-cartao",
           "mecanismo": "aparecer",
-          "detalhe": "Visual do jogo: a placa “todo triângulo é listrado” e o cartão triangular, sem nada desenhado por dentro."
+          "detalhe": "Visual do jogo: a placa “todo quadrado é liso” e o cartão quadrado, sem nada desenhado por dentro."
         },
         {
-          "ancora": "A placa diz: todo triângulo é listrado.",
+          "ancora": "A placa diz: todo quadrado é liso.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
@@ -7158,7 +7158,7 @@
           "pausaS": 3
         }
       ],
-      "terminaEm": "a placa “todo triângulo é listrado” e o cartão triangular do jogo, sem nada desenhado por dentro, com o cartão do plano ao lado: a pergunta fica com quem assiste"
+      "terminaEm": "a placa “todo quadrado é liso” e o cartão quadrado do jogo, sem nada desenhado por dentro, com o cartão do plano ao lado: a pergunta fica com quem assiste"
     },
     {
       "clipe": "video-17-conferir",
@@ -7917,7 +7917,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "As duas peças são iguais, e com seis cubinhos elas equilibram dezesseis.",
+          "ancora": "As duas peças são iguais, e com nove cubinhos elas equilibram dezessete.",
           "plano": "conjunto",
           "alvo": "balanca-do-jogo"
         }
@@ -7985,7 +7985,7 @@
           "ancora": "Agora é a sua vez, com a balança.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 19; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar o 6”, “Repartir”, “Conferir”."
+          "detalhe": "Fusão para o palco do jogo da aula 19; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar o 9”, “Repartir”, “Conferir”."
         },
         {
           "ancora": "Agora é a sua vez, com a balança.",
@@ -7994,32 +7994,32 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "As duas peças são iguais, e com seis cubinhos elas equilibram dezesseis.",
+          "ancora": "As duas peças são iguais, e com nove cubinhos elas equilibram dezessete.",
           "alvo": "balanca-do-jogo",
           "mecanismo": "aparecer",
-          "detalhe": "Visual do jogo: a balança reta com as duas peças iguais e seis cubinhos de um lado, dezesseis do outro."
+          "detalhe": "Visual do jogo: a balança reta com as duas peças iguais e nove cubinhos de um lado, dezessete do outro."
         },
         {
-          "ancora": "As duas peças são iguais, e com seis cubinhos elas equilibram dezesseis.",
+          "ancora": "As duas peças são iguais, e com nove cubinhos elas equilibram dezessete.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "Antes de tirar qualquer cubinho, aposte: cada peça vale mais ou menos que seis?",
+          "ancora": "Antes de tirar qualquer cubinho, aposte: cada peça vale mais ou menos que nove?",
           "alvo": "balanca-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nenhum cubinho sai."
         },
         {
-          "ancora": "Antes de tirar qualquer cubinho, aposte: cada peça vale mais ou menos que seis?",
+          "ancora": "Antes de tirar qualquer cubinho, aposte: cada peça vale mais ou menos que nove?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "a balança do jogo reta, com as duas peças iguais e seis cubinhos de um lado e dezesseis do outro, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      "terminaEm": "a balança do jogo reta, com as duas peças iguais e nove cubinhos de um lado e dezessete do outro, e o cartão do plano ao lado: a aposta fica com quem assiste"
     },
     {
       "clipe": "video-20-ideia",
@@ -8681,7 +8681,7 @@
       "clipe": "video-22-aplicar",
       "aula": 22,
       "titulo": "Tirar o meio uma vez só",
-      "duracaoEstimadaS": 82,
+      "duracaoEstimadaS": 83,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -8716,7 +8716,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Treze pessoas usam A, onze usam B, e três usam os dois.",
+          "ancora": "Vinte e seis pessoas usam A, dezoito usam B, e seis usam os dois.",
           "plano": "conjunto",
           "alvo": "aros-do-jogo"
         }
@@ -8787,32 +8787,32 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Treze pessoas usam A, onze usam B, e três usam os dois.",
+          "ancora": "Vinte e seis pessoas usam A, dezoito usam B, e seis usam os dois.",
           "alvo": "aros-do-jogo",
           "mecanismo": "aparecer",
-          "detalhe": "Visual do jogo: dois aros vazios, A e B, e os números 13, 11 e 3 ao lado, aparecendo quando falados."
+          "detalhe": "Visual do jogo: dois aros vazios, A e B, e os números 26, 18 e 6 ao lado, aparecendo quando falados."
         },
         {
-          "ancora": "Treze pessoas usam A, onze usam B, e três usam os dois.",
+          "ancora": "Vinte e seis pessoas usam A, dezoito usam B, e seis usam os dois.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "Onde ficam os três que usam os dois, e quantas pessoas usam pelo menos um?",
+          "ancora": "Onde ficam os seis que usam os dois, e quantas pessoas usam pelo menos um?",
           "alvo": "aros-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nenhum número entra nos aros."
         },
         {
-          "ancora": "Onde ficam os três que usam os dois, e quantas pessoas usam pelo menos um?",
+          "ancora": "Onde ficam os seis que usam os dois, e quantas pessoas usam pelo menos um?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "os dois aros vazios do jogo, A e B, com 13, 11 e 3 ao lado e o cartão do plano: a pergunta fica com quem assiste"
+      "terminaEm": "os dois aros vazios do jogo, A e B, com 26, 18 e 6 ao lado e o cartão do plano: a pergunta fica com quem assiste"
     },
     {
       "clipe": "video-23-ideia",
@@ -8975,7 +8975,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Antes de começar, aposte: o resultado dá mais ou menos que dois mil?",
+          "ancora": "Antes de começar, aposte: o resultado dá mais ou menos que quatro mil?",
           "plano": "conjunto",
           "alvo": "quadro-do-jogo"
         }
@@ -9062,20 +9062,20 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Antes de começar, aposte: o resultado dá mais ou menos que dois mil?",
+          "ancora": "Antes de começar, aposte: o resultado dá mais ou menos que quatro mil?",
           "alvo": "quadro-do-jogo",
           "mecanismo": "lugar-vazio",
-          "detalhe": "Visual do jogo: o quadro de ordens com 4006 em fichas e a conta 4006 menos 1756, sem resultado."
+          "detalhe": "Visual do jogo: o quadro de ordens com 5007 em fichas e a conta 5007 menos 1382, sem resultado."
         },
         {
-          "ancora": "Antes de começar, aposte: o resultado dá mais ou menos que dois mil?",
+          "ancora": "Antes de começar, aposte: o resultado dá mais ou menos que quatro mil?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "o quadro de ordens do jogo com 4006 em fichas e a conta 4006 menos 1756 sem resultado, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      "terminaEm": "o quadro de ordens do jogo com 5007 em fichas e a conta 5007 menos 1382 sem resultado, com o cartão do plano ao lado: a aposta fica com quem assiste"
     },
     {
       "clipe": "video-24-ideia",
@@ -9242,7 +9242,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Antes de cortar, aposte: a área passa de trezentos?",
+          "ancora": "Antes de cortar, aposte: a área passa de seiscentos?",
           "plano": "conjunto",
           "alvo": "retangulo-do-jogo"
         }
@@ -9329,20 +9329,20 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Antes de cortar, aposte: a área passa de trezentos?",
+          "ancora": "Antes de cortar, aposte: a área passa de seiscentos?",
           "alvo": "retangulo-do-jogo",
           "mecanismo": "lugar-vazio",
-          "detalhe": "Visual do jogo: o retângulo de 26 por 15 sobre a malha, sem nenhum corte."
+          "detalhe": "Visual do jogo: o retângulo de 43 por 16 sobre a malha, sem nenhum corte."
         },
         {
-          "ancora": "Antes de cortar, aposte: a área passa de trezentos?",
+          "ancora": "Antes de cortar, aposte: a área passa de seiscentos?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "o retângulo do jogo, de 26 por 15, sobre a malha e sem nenhum corte, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      "terminaEm": "o retângulo do jogo, de 43 por 16, sobre a malha e sem nenhum corte, com o cartão do plano ao lado: a aposta fica com quem assiste"
     },
     {
       "clipe": "video-25-ideia",
@@ -9542,7 +9542,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "O estoque tem mil cento e vinte e cinco peças, e cada grupo leva sete.",
+          "ancora": "O estoque tem mil seiscentos e quarenta e sete peças, e cada grupo leva oito.",
           "plano": "conjunto",
           "alvo": "estoque-do-jogo"
         }
@@ -9629,32 +9629,32 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "O estoque tem mil cento e vinte e cinco peças, e cada grupo leva sete.",
+          "ancora": "O estoque tem mil seiscentos e quarenta e sete peças, e cada grupo leva oito.",
           "alvo": "estoque-do-jogo",
           "mecanismo": "aparecer",
-          "detalhe": "Visual do jogo: o estoque com 1125 peças e o grupo de 7, sem nenhum grupo tirado."
+          "detalhe": "Visual do jogo: o estoque com 1647 peças e o grupo de 8, sem nenhum grupo tirado."
         },
         {
-          "ancora": "O estoque tem mil cento e vinte e cinco peças, e cada grupo leva sete.",
+          "ancora": "O estoque tem mil seiscentos e quarenta e sete peças, e cada grupo leva oito.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "Antes de tirar, aposte: cabem mais ou menos que cem grupos?",
+          "ancora": "Antes de tirar, aposte: cabem mais ou menos que duzentos grupos?",
           "alvo": "estoque-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nenhum grupo sai do estoque."
         },
         {
-          "ancora": "Antes de tirar, aposte: cabem mais ou menos que cem grupos?",
+          "ancora": "Antes de tirar, aposte: cabem mais ou menos que duzentos grupos?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "o estoque do jogo com mil cento e vinte e cinco peças e o grupo de sete, sem nenhum grupo tirado, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      "terminaEm": "o estoque do jogo com mil seiscentos e quarenta e sete peças e o grupo de oito, sem nenhum grupo tirado, e o cartão do plano ao lado: a aposta fica com quem assiste"
     },
     {
       "clipe": "video-26-ideia",
@@ -9834,7 +9834,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "O polígono tem nove lados, e um dos cantos é amarelo.",
+          "ancora": "O polígono tem oito lados, e um dos cantos é amarelo.",
           "plano": "conjunto",
           "alvo": "poligono-do-jogo"
         }
@@ -9905,13 +9905,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "O polígono tem nove lados, e um dos cantos é amarelo.",
+          "ancora": "O polígono tem oito lados, e um dos cantos é amarelo.",
           "alvo": "poligono-do-jogo",
           "mecanismo": "aparecer",
-          "detalhe": "Visual do jogo: o polígono de nove lados com o canto amarelo, sem nenhuma diagonal."
+          "detalhe": "Visual do jogo: o polígono de oito lados com o canto amarelo, sem nenhuma diagonal."
         },
         {
-          "ancora": "O polígono tem nove lados, e um dos cantos é amarelo.",
+          "ancora": "O polígono tem oito lados, e um dos cantos é amarelo.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
@@ -9930,7 +9930,7 @@
           "pausaS": 3
         }
       ],
-      "terminaEm": "o polígono de nove lados do jogo com o canto amarelo marcado, sem nenhuma diagonal, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      "terminaEm": "o polígono de oito lados do jogo com o canto amarelo marcado, sem nenhuma diagonal, e o cartão do plano ao lado: a aposta fica com quem assiste"
     },
     {
       "clipe": "video-27-ideia",
@@ -10756,7 +10756,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "São trinta e uma peças, e cabem cinco em cada caixa.",
+          "ancora": "São vinte e seis peças, e cabem cinco em cada caixa.",
           "plano": "conjunto",
           "alvo": "caixas-do-jogo"
         }
@@ -10827,32 +10827,32 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "São trinta e uma peças, e cabem cinco em cada caixa.",
+          "ancora": "São vinte e seis peças, e cabem cinco em cada caixa.",
           "alvo": "caixas-do-jogo",
           "mecanismo": "aparecer",
-          "detalhe": "Visual do jogo: as 31 peças num montinho e as caixas vazias ao lado, aparecendo quando nomeadas."
+          "detalhe": "Visual do jogo: as 26 peças num montinho e as caixas vazias ao lado, aparecendo quando nomeadas."
         },
         {
-          "ancora": "São trinta e uma peças, e cabem cinco em cada caixa.",
+          "ancora": "São vinte e seis peças, e cabem cinco em cada caixa.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "Antes de guardar, aposte: seis caixas bastam, ou precisa de mais?",
+          "ancora": "Antes de guardar, aposte: cinco caixas bastam, ou precisa de mais?",
           "alvo": "caixas-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nenhuma peça entra nas caixas."
         },
         {
-          "ancora": "Antes de guardar, aposte: seis caixas bastam, ou precisa de mais?",
+          "ancora": "Antes de guardar, aposte: cinco caixas bastam, ou precisa de mais?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "as 31 peças num montinho e as caixas vazias do jogo, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      "terminaEm": "as 26 peças num montinho e as caixas vazias do jogo, com o cartão do plano ao lado: a aposta fica com quem assiste"
     },
     {
       "clipe": "video-30-ideia",
@@ -11052,7 +11052,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas.",
+          "ancora": "A caixa aguenta oito quilos e já tem sete mil trezentos e cinquenta gramas.",
           "plano": "conjunto",
           "alvo": "balanca-do-jogo"
         }
@@ -11123,25 +11123,25 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas.",
+          "ancora": "A caixa aguenta oito quilos e já tem sete mil trezentos e cinquenta gramas.",
           "alvo": "balanca-do-jogo",
           "mecanismo": "aparecer",
           "detalhe": "Visual do jogo: a caixa na balança de ponteiro, com o ponteiro antes da linha vermelha."
         },
         {
-          "ancora": "A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas.",
+          "ancora": "A caixa aguenta oito quilos e já tem sete mil trezentos e cinquenta gramas.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "Antes de pôr qualquer peso, aposte: ainda cabe mais ou menos que um quilo?",
+          "ancora": "Antes de pôr qualquer peso, aposte: ainda cabe mais ou menos que meio quilo?",
           "alvo": "balanca-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "O ponteiro não se mexe."
         },
         {
-          "ancora": "Antes de pôr qualquer peso, aposte: ainda cabe mais ou menos que um quilo?",
+          "ancora": "Antes de pôr qualquer peso, aposte: ainda cabe mais ou menos que meio quilo?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -11311,7 +11311,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "O evento começa às nove e quarenta e cinco e dura noventa minutos.",
+          "ancora": "O ensaio começa às oito e meia e dura cento e cinquenta minutos.",
           "plano": "conjunto",
           "alvo": "linha-do-jogo"
         }
@@ -11400,7 +11400,7 @@
           "ancora": "Agora é a sua vez.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 31; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Até as 10h”, “O que passa das 10h”."
+          "detalhe": "Fusão para o palco do jogo da aula 31; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Até as 9h”, “O que passa das 9h”."
         },
         {
           "ancora": "Agora é a sua vez.",
@@ -11409,32 +11409,32 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "O evento começa às nove e quarenta e cinco e dura noventa minutos.",
+          "ancora": "O ensaio começa às oito e meia e dura cento e cinquenta minutos.",
           "alvo": "linha-do-jogo",
           "mecanismo": "aparecer",
-          "detalhe": "Visual do jogo: a linha do tempo começando às 9h45, com a marca das 10h e os blocos apagados."
+          "detalhe": "Visual do jogo: a linha do tempo começando às 8h30, com a marca das 9h e os blocos apagados."
         },
         {
-          "ancora": "O evento começa às nove e quarenta e cinco e dura noventa minutos.",
+          "ancora": "O ensaio começa às oito e meia e dura cento e cinquenta minutos.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "Antes de andar, aposte: o evento passa das dez por mais ou menos de uma hora?",
+          "ancora": "Antes de andar, aposte: o ensaio passa das nove por mais ou menos de uma hora?",
           "alvo": "linha-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nenhum bloco acende."
         },
         {
-          "ancora": "Antes de andar, aposte: o evento passa das dez por mais ou menos de uma hora?",
+          "ancora": "Antes de andar, aposte: o ensaio passa das nove por mais ou menos de uma hora?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "a linha do tempo do jogo começando às 9h45, com a marca das 10h e os blocos apagados, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      "terminaEm": "a linha do tempo do jogo começando às 8h30, com a marca das 9h e os blocos apagados, e o cartão do plano ao lado: a aposta fica com quem assiste"
     },
     {
       "clipe": "video-32-ideia",
@@ -11622,7 +11622,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "São doze quadradinhos, e o um por doze já está na lista.",
+          "ancora": "São dezesseis quadradinhos, e o um por dezesseis já está na lista.",
           "plano": "conjunto",
           "alvo": "quadradinhos-do-jogo"
         }
@@ -11699,13 +11699,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "São doze quadradinhos, e o um por doze já está na lista.",
+          "ancora": "São dezesseis quadradinhos, e o um por dezesseis já está na lista.",
           "alvo": "quadradinhos-do-jogo",
           "mecanismo": "aparecer",
-          "detalhe": "Visual do jogo: os doze quadradinhos soltos e a tabela só com a linha de 1 × 12, sem o contorno."
+          "detalhe": "Visual do jogo: os dezesseis quadradinhos soltos e a tabela só com a linha de 1 × 16, sem o contorno."
         },
         {
-          "ancora": "São doze quadradinhos, e o um por doze já está na lista.",
+          "ancora": "São dezesseis quadradinhos, e o um por dezesseis já está na lista.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
@@ -11724,7 +11724,7 @@
           "pausaS": 3
         }
       ],
-      "terminaEm": "os doze quadradinhos do jogo soltos e a tabela só com a linha de 1 × 12, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      "terminaEm": "os dezesseis quadradinhos do jogo soltos e a tabela só com a linha de 1 × 16, com o cartão do plano ao lado: a aposta fica com quem assiste"
     }
   ]
 }

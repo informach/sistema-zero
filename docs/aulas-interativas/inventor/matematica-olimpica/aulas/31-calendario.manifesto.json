@@ -30,38 +30,38 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h? Ande até as 10h.",
-                "hints": ["Ande até a linha das 10h.", "Quanto andou até ela?"],
+                "prompt": "O ensaio começa às 8h30 e dura 150 minutos. Em quantos minutos passa das 9h? Ande até as 9h.",
+                "hints": ["Ande até a linha das 9h.", "Quanto andou até ela?"],
                 "config": {
                   "mechanic": "aula_con_tempo",
                   "momento": 1,
-                  "inicio": 585,
-                  "passo": 15,
-                  "blocos": 6,
-                  "marco": 600,
-                  "nome": "evento",
+                  "inicio": 510,
+                  "passo": 30,
+                  "blocos": 5,
+                  "marco": 540,
+                  "nome": "ensaio",
                   "lacunas": [
                     {
                       "caixas": 2,
                       "max": 2
                     },
                     {
-                      "caixas": 2,
-                      "max": 2
+                      "caixas": 3,
+                      "max": 3
                     }
                   ],
-                  "plano": ["Até as 10h", "O que passa das 10h"],
+                  "plano": ["Até as 9h", "O que passa das 9h"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "O evento passa das 10h por mais ou menos de 1 hora?",
+                    "pergunta": "O ensaio passa das 9h por mais ou menos de 1 hora?",
                     "opcoes": ["Mais de 1 hora", "Menos"]
                   },
                   "porque": {
-                    "pergunta": "Por que 75?",
+                    "pergunta": "Por que 120?",
                     "itens": [
-                      "Dos 90 minutos, 15 ficam antes das 10h: 90 − 15.",
-                      "Porque 9h45 + 90 = 10h75.",
-                      "Porque 90 − 45 = 45."
+                      "Dos 150 minutos, 30 ficam antes das 9h: 150 − 30.",
+                      "Porque o ensaio acaba às 11h.",
+                      "Porque 150 − 60 = 90."
                     ]
                   }
                 },
@@ -69,38 +69,38 @@
                   "mechanic": "aula_con_tempo",
                   "registro": [
                     {
-                      "certo": 15,
+                      "certo": 30,
                       "erros": [
                         {
-                          "valor": 45,
-                          "fala": "45 é o minuto do começo. Conte de 9h45 até 10h."
+                          "valor": 60,
+                          "fala": "60 é uma hora inteira. Conte de 8h30 até 9h."
                         }
                       ],
-                      "outro": "Conte os minutos do pedaço amarelo, até a linha das 10h."
+                      "outro": "Conte os minutos do pedaço amarelo, até a linha das 9h."
                     },
                     {
-                      "certo": 75,
+                      "certo": 120,
                       "erros": [
                         {
-                          "valor": 90,
-                          "fala": "90 é o evento todo."
+                          "valor": 150,
+                          "fala": "150 é o ensaio todo."
                         },
                         {
-                          "valor": 15,
-                          "fala": "15 é antes das 10h."
+                          "valor": 30,
+                          "fala": "30 é antes das 9h."
                         }
                       ],
-                      "outro": "Conte só os pedaços depois da linha das 10h."
+                      "outro": "Conte só os pedaços depois da linha das 9h."
                     }
                   ],
-                  "explanation": "Isso! 15 minutos até as 10h. Depois das 10h: 90 − 15 = 75 minutos.",
+                  "explanation": "Isso! 30 minutos até as 9h. Depois das 9h: 150 − 30 = 120 minutos.",
                   "previsao": 0,
                   "porque": {
                     "certo": 0,
                     "falas": [
-                      "Isso! 15 minutos até as 10h. Depois das 10h: 90 − 15 = 75 minutos.",
-                      "Uma hora tem 60 minutos: não existe 10h75.",
-                      "45 são os minutos depois das 9h. Antes das 10h faltam 15."
+                      "Isso! 30 minutos até as 9h. Depois das 9h: 150 − 30 = 120 minutos.",
+                      "11h é a hora do fim. A pergunta é quantos minutos passam das 9h.",
+                      "Antes das 9h faltam 30, não 60."
                     ]
                   }
                 }

@@ -1,6 +1,6 @@
 # Aula 2 · Frações com um inteiro de referência
 
-Tirar frações seguidas de uma quantidade dizendo qual é o inteiro em cada passo, e prever o que acontece com o resultado quando a quantidade do começo dobra. · Faça você: A barra tem 12 peças. Use a metade: corte a barra em 2 partes iguais. Aposta antes de começar: Vão sobrar mais ou menos que 6 peças? Depois, outro caso: Agora são 24 peças. Use a metade, depois um terço do que restou. · Plano do jogo: Usar a metade · Terço do resto · Contar o que sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Tirar frações seguidas de uma quantidade dizendo qual é o inteiro em cada passo, e prever o que acontece com o resultado quando a quantidade do começo muda. · Faça você: A barra tem 18 peças. Use a metade: corte a barra em 2 partes iguais. Aposta antes de começar: Vão sobrar mais ou menos que 9 peças? Depois, outro caso: Agora são 24 peças. Use a metade, depois um terço do que restou. · Plano do jogo: Usar a metade · Terço do resto · Contar o que sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/02-fracoes.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -38,10 +38,10 @@ Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 7 | “Porque cada passo pega uma fração do que existe.” | comparacao | Os cortes da barra de 40 deslizam para baixo e caem exatamente sobre os cortes da barra de 80. | só a voz da Helena | folha da Debinha | nomear a ideia |
 | 8 | “Mas isso só vale porque os dois passos são frações.” | medio | Helena de volta; ao lado dela, um cartão com “dê 5” e um ponto de interrogação. | Helena `apresentar` (atencao) | barras | o limite da hipótese |
 | 9 | “Agora é a sua vez, com uma barra.” | medio (fusao) | Fusão para o palco do jogo da aula 2; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Usar a metade”, “Terço do resto”, “Contar o que sobra”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 10 | “A barra tem doze peças.” | conjunto | Visual do jogo: a barra de 12 peças inteira, sem nenhum corte. | Helena `apontar-d` (atencao) | barra | apresentar o caso |
-| 11 | “Antes de cortar, aposte: no fim, vão sobrar mais ou menos que seis peças?” | conjunto | Nenhum corte aparece. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 10 | “A barra tem dezoito peças.” | conjunto | Visual do jogo: a barra de 18 peças inteira, sem nenhum corte. | Helena `apontar-d` (atencao) | barra | apresentar o caso |
+| 11 | “Antes de cortar, aposte: no fim, vão sobrar mais ou menos que nove peças?” | conjunto | Nenhum corte aparece. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Último quadro:** a barra de 12 peças do jogo inteira, sem nenhum corte, com o cartão do plano ao lado: a aposta fica com quem assiste.
+**Último quadro:** a barra de 18 peças do jogo inteira, sem nenhum corte, com o cartão do plano ao lado: a aposta fica com quem assiste.
 
 **Acervo usado:** `helena`, `dede-inventor`, `debinha-inventor`, cenário `laboratorio-maker`, objetos `figurinha`, `album`, `barra-de-quadradinhos`, `folha-de-contas`, `linha-de-corte`, `cartao-do-plano`, `barra-do-jogo`. O que falta desenhar está no [README](README.md).
 

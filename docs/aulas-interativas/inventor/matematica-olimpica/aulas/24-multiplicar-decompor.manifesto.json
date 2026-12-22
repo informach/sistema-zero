@@ -30,17 +30,17 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O retângulo mede 26 por 15. Corte cada lado em dezenas e unidades.",
+                "prompt": "O retângulo mede 43 por 16. Corte cada lado em dezenas e unidades.",
                 "hints": [
                   "Corte cada lado em dezenas e unidades. Depois faça a área de cada parte."
                 ],
                 "config": {
                   "mechanic": "aula_con_produtos",
                   "momento": 1,
-                  "largura": 26,
-                  "altura": 15,
-                  "cortesLargura": [[13, 13], [20, 6], [25, 1]],
-                  "cortesAltura": [[7, 8], [14, 1], [10, 5]],
+                  "largura": 43,
+                  "altura": 16,
+                  "cortesLargura": [[21, 22], [40, 3], [42, 1]],
+                  "cortesAltura": [[8, 8], [15, 1], [10, 6]],
                   "prontas": [0, 3],
                   "malha": true,
                   "ordem": [0, 2, 1, 3],
@@ -48,14 +48,14 @@
                   "plano": ["Cortar os lados", "Quatro áreas", "Somar"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "26 × 15 passa de 300?",
+                    "pergunta": "43 × 16 passa de 600?",
                     "opcoes": ["Passa", "Não passa"]
                   },
                   "porque": {
                     "pergunta": "Por que somar 4 áreas?",
                     "itens": [
-                      "20 × 10 + 6 × 5 basta.",
-                      "26 + 15 = 41, vezes 10.",
+                      "40 × 10 + 3 × 6 basta.",
+                      "43 + 16 = 59, vezes 10.",
                       "Cortar os lados divide o retângulo em 4 partes que formam o todo."
                     ]
                   }
@@ -64,52 +64,52 @@
                   "mechanic": "aula_con_produtos",
                   "registro": [
                     {
-                      "certo": 200
-                    },
-                    {
-                      "certo": 60
-                    },
-                    {
-                      "certo": 100
+                      "certo": 400
                     },
                     {
                       "certo": 30
                     },
                     {
-                      "certo": 390,
+                      "certo": 240
+                    },
+                    {
+                      "certo": 18
+                    },
+                    {
+                      "certo": 688,
                       "erros": [
                         {
-                          "valor": 230,
+                          "valor": 418,
                           "fala": "Faltaram dois retângulos."
                         },
                         {
-                          "valor": 190,
+                          "valor": 288,
                           "fala": "Faltou um retângulo. Some as quatro áreas."
                         },
                         {
-                          "valor": 330,
+                          "valor": 658,
                           "fala": "Faltou um retângulo. Some as quatro áreas."
                         },
                         {
-                          "valor": 290,
+                          "valor": 448,
                           "fala": "Faltou um retângulo. Some as quatro áreas."
                         },
                         {
-                          "valor": 360,
+                          "valor": 670,
                           "fala": "Faltou um retângulo. Some as quatro áreas."
                         }
                       ],
                       "outro": "Some as quatro áreas, uma por uma."
                     }
                   ],
-                  "explanation": "Isso! 200 + 100 + 60 + 30 = 390. Então 26 × 15 = 390.",
+                  "explanation": "Isso! 400 + 240 + 30 + 18 = 688. Então 43 × 16 = 688.",
                   "previsao": 0,
                   "porque": {
                     "certo": 2,
                     "falas": [
-                      "Faltam dois retângulos: 6 × 10 e 20 × 5.",
+                      "Faltam dois retângulos: 3 × 10 e 40 × 6.",
                       "Somar os lados não dá a área.",
-                      "Isso! 200 + 100 + 60 + 30 = 390. Então 26 × 15 = 390."
+                      "Isso! 400 + 240 + 30 + 18 = 688. Então 43 × 16 = 688."
                     ]
                   }
                 }

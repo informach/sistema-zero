@@ -1,6 +1,6 @@
 # Aula 14 · Contagem em etapas e por casos
 
-Contar todos os pares de duas listas como as casas de uma tabela, linhas vezes colunas, tirar só o par proibido e explicar por que a tabela não repete nem esquece nenhum par. · Faça você: Toque num símbolo para testar cada moldura. A casa do cadeado é proibida. Aposta antes de começar: 2 símbolos e 5 molduras: há mais de 7 pares? Depois, outro caso: Agora 4 símbolos e 4 molduras. Um par é proibido. Faça a tabela. · Plano do jogo: Todos os pares · Tirar o proibido · Contar · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Contar todos os pares de duas listas como as casas de uma tabela, linhas vezes colunas, tirar só o par proibido e explicar por que a tabela não repete nem esquece nenhum par. · Faça você: Toque num símbolo para testar cada moldura. A casa do cadeado é proibida. Aposta antes de começar: 5 símbolos e 4 molduras: há mais de 9 pares? Depois, outro caso: Agora 4 símbolos e 4 molduras. Um par é proibido. Faça a tabela. · Plano do jogo: Todos os pares · Tirar o proibido · Contar · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/14-contagem-casos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -36,10 +36,10 @@ Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 5 | “A tabela, porque cada combo tem uma casa só.” | comparacao | A lista da Debinha se reorganiza em grupos de três e se encaixa nas linhas da tabela do Dedé. | só a voz da Helena | tabela do Dedé | comparar estratégias |
 | 6 | “E repare no proibido: só um par é proibido, então só uma casa sai da tabela, e não uma de cada linha.” | detalhe | O cadeado pulsa na única casa cinza; as outras linhas continuam inteiras. | só a voz da Helena | tabela | o limite da ideia |
 | 7 | “Agora é a sua vez, com símbolos e molduras.” | medio (fusao) | Fusão para o palco do jogo da aula 14; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Todos os pares”, “Tirar o proibido”, “Contar”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “São dois símbolos e cinco molduras, e a casa do cadeado é proibida.” | conjunto | Visual do jogo: a tabela vazia com a estrela e a lua nas linhas, as cinco molduras nas colunas e o cadeado numa casa. | Helena `apontar-d` (atencao) | tabela | apresentar o caso |
-| 9 | “Antes de testar, aposte: dá mais de sete pares ou até sete?” | conjunto | Nenhuma casa se preenche. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “São cinco símbolos e quatro molduras, e a casa do cadeado é proibida.” | conjunto | Visual do jogo: a tabela vazia com a estrela, a lua, o coração, a gota e o raio nas linhas, as quatro molduras nas colunas e o cadeado numa casa. | Helena `apontar-d` (atencao) | tabela | apresentar o caso |
+| 9 | “Antes de testar, aposte: dá mais de nove pares ou até nove?” | conjunto | Nenhuma casa se preenche. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Último quadro:** a tabela vazia do jogo, com a estrela e a lua nas linhas, as cinco molduras nas colunas e o cadeado numa casa, e o cartão do plano ao lado: a aposta fica com quem assiste.
+**Último quadro:** a tabela vazia do jogo, com a estrela, a lua, o coração, a gota e o raio nas linhas, as quatro molduras nas colunas e o cadeado numa casa, e o cartão do plano ao lado: a aposta fica com quem assiste.
 
 **Acervo usado:** `helena`, `dede-inventor`, `debinha-inventor`, cenário `lanchonete-da-escola`, objetos `cardapio-de-combos`, `folha-de-lista`, `tabela-de-pares`, `cadeado`, `cartao-do-plano`, `tabela-do-jogo`. O que falta desenhar está no [README](README.md).
 

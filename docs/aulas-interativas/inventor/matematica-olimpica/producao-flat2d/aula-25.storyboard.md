@@ -1,6 +1,6 @@
 # Aula 25 · Dividir em etapas e interpretar o resto
 
-Dividir uma quantidade grande tirando primeiro os grupos grandes e depois os menores, escrever o resultado como grupos vezes o tamanho do grupo mais o resto, e explicar por que o resto é sempre menor que o grupo. · Faça você: Qual é o resto de 1125 dividido por 7? Tire grupos de 7 do estoque. Aposta antes de começar: 1125 ÷ 7: dá mais de 100 grupos? Depois, outro caso: Agora 950 dividido por 6. Tire os grupos e digite só o resto. · Plano do jogo: Grupos grandes · Grupos menores · O que sobra · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Dividir uma quantidade grande tirando primeiro os grupos grandes e depois os menores, escrever o resultado como grupos vezes o tamanho do grupo mais o resto, e explicar por que o resto é sempre menor que o grupo. · Faça você: Qual é o resto de 1647 dividido por 8? Tire grupos de 8 do estoque. Aposta antes de começar: 1647 ÷ 8: dá mais de 200 grupos? Depois, outro caso: Agora 950 dividido por 6. Tire os grupos e digite só o resto. · Plano do jogo: Grupos grandes · Grupos menores · O que sobra · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/25-divisao-euclidiana.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -37,9 +37,9 @@ Duração estimada: 90 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 5 | “Dezessete garrafinhas ainda enchem mais uma caixa de nove.” | comparacao | Nove das 17 garrafinhas do Dedé pulam para uma caixa nova; sobram 8, igual à prancheta da Debinha. | só a voz da Helena | prancheta da Debinha | nomear a ideia |
 | 6 | “O Dedé acrescentou a caixa que faltava, e as duas pranchetas passaram a dizer a mesma coisa.” | conjunto | Volta ao depósito: Dedé corrige a prancheta e mostra para a Debinha, que confere; os dois sorriem. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `repouso` | pranchetas | conferir |
 | 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 25; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Grupos grandes”, “Grupos menores”, “O que sobra”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “O estoque tem mil cento e vinte e cinco peças, e cada grupo leva sete.” | conjunto | Visual do jogo: o estoque com 1125 peças e o grupo de 7, sem nenhum grupo tirado. | Helena `apontar-d` (atencao) | estoque | apresentar o caso |
-| 9 | “Antes de tirar, aposte: cabem mais ou menos que cem grupos?” | conjunto | Nenhum grupo sai do estoque. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “O estoque tem mil seiscentos e quarenta e sete peças, e cada grupo leva oito.” | conjunto | Visual do jogo: o estoque com 1647 peças e o grupo de 8, sem nenhum grupo tirado. | Helena `apontar-d` (atencao) | estoque | apresentar o caso |
+| 9 | “Antes de tirar, aposte: cabem mais ou menos que duzentos grupos?” | conjunto | Nenhum grupo sai do estoque. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Último quadro:** o estoque do jogo com mil cento e vinte e cinco peças e o grupo de sete, sem nenhum grupo tirado, e o cartão do plano ao lado: a aposta fica com quem assiste.
+**Último quadro:** o estoque do jogo com mil seiscentos e quarenta e sete peças e o grupo de oito, sem nenhum grupo tirado, e o cartão do plano ao lado: a aposta fica com quem assiste.
 
 **Acervo usado:** `helena`, `dede-inventor`, `debinha-inventor`, cenário `deposito-da-escola`, objetos `garrafinha-de-agua`, `caixa-de-papelao`, `prancheta`, `folha-de-contas`, `cartao-do-plano`, `estoque-do-jogo`. O que falta desenhar está no [README](README.md).

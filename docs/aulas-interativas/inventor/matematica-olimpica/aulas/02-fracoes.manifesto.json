@@ -30,26 +30,26 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A barra tem 12 peças. Use a metade: corte a barra em 2 partes iguais.",
+                "prompt": "A barra tem 18 peças. Use a metade: corte a barra em 2 partes iguais.",
                 "hints": [
                   "Corte a barra no meio e use uma metade. Depois o resto vira o novo inteiro."
                 ],
                 "config": {
                   "mechanic": "aula_con_fracoes",
                   "momento": 1,
-                  "pecas": 12,
+                  "pecas": 18,
                   "tesouras": true,
                   "lacunas": [1, 1, 1],
                   "plano": ["Usar a metade", "Terço do resto", "Contar o que sobra"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "Vão sobrar mais ou menos que 6 peças?",
-                    "opcoes": ["Mais que 6", "Menos que 6"]
+                    "pergunta": "Vão sobrar mais ou menos que 9 peças?",
+                    "opcoes": ["Mais que 9", "Menos que 9"]
                   },
                   "porque": {
-                    "pergunta": "Por que o terço é de 6, e não de 12?",
+                    "pergunta": "Por que o terço é de 9, e não de 18?",
                     "itens": [
-                      "Porque um terço é sempre 2.",
+                      "Porque um terço é sempre 3.",
                       "Porque 1/2 + 1/3 = 2/5.",
                       "Depois de usar a metade, o inteiro passa a ser o que restou."
                     ]
@@ -57,31 +57,31 @@
                 },
                 "solution": {
                   "mechanic": "aula_con_fracoes",
-                  "sobram": 4,
+                  "sobram": 6,
                   "registro": [
                     {
-                      "certo": 6,
+                      "certo": 9,
                       "outro": "Conte as peças de uma metade."
                     },
                     {
-                      "certo": 2,
+                      "certo": 3,
                       "erros": [
                         {
-                          "valor": 4,
-                          "fala": "4 é o terço de 12. O inteiro agora é o resto: 6."
+                          "valor": 6,
+                          "fala": "6 é o terço de 18. O inteiro agora é o resto: 9."
                         }
                       ],
                       "outro": "Conte as peças da parte que você usou agora."
                     },
                     {
-                      "certo": 4,
+                      "certo": 6,
                       "erros": [
                         {
-                          "valor": 2,
+                          "valor": 3,
                           "fala": "Esse é o terço que você usou. Conte as que ficaram."
                         },
                         {
-                          "valor": 6,
+                          "valor": 9,
                           "fala": "Falta tirar o terço que você usou."
                         }
                       ],
@@ -95,7 +95,7 @@
                     },
                     {
                       "lacuna": 1,
-                      "valor": 4,
+                      "valor": 6,
                       "marca": "resto"
                     },
                     {
@@ -104,12 +104,12 @@
                     },
                     {
                       "lacuna": 2,
-                      "valor": 2,
+                      "valor": 3,
                       "marca": "terco"
                     },
                     {
                       "lacuna": 2,
-                      "valor": 6,
+                      "valor": 9,
                       "marca": "terco"
                     },
                     {
@@ -117,14 +117,14 @@
                       "marca": "sobra"
                     }
                   ],
-                  "explanation": "Isso! Metade de 12 é 6. Um terço de 6 é 2. Sobram 4.",
+                  "explanation": "Isso! Metade de 18 é 9. Um terço de 9 é 3. Sobram 6.",
                   "previsao": 1,
                   "porque": {
                     "certo": 2,
                     "falas": [
-                      "Um terço de 12 seria 4. Aqui o terço é do resto.",
+                      "Um terço de 18 seria 6. Aqui o terço é do resto.",
                       "Não se somam denominadores. Cada fração tem o seu inteiro.",
-                      "Isso! Metade de 12 é 6. Um terço de 6 é 2. Sobram 4."
+                      "Isso! Metade de 18 é 9. Um terço de 9 é 3. Sobram 6."
                     ]
                   }
                 }
@@ -148,8 +148,8 @@
                   "plano": ["Usar a metade", "Terço do resto", "Contar o que sobra"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "Agora são 24 peças, o dobro. Sobra o dobro de antes?",
-                    "opcoes": ["Sim, o dobro", "Não"]
+                    "pergunta": "De 18 sobraram 6, um terço da barra. Com 24, sobra um terço de novo?",
+                    "opcoes": ["Sim, um terço", "Não"]
                   },
                   "porque": {
                     "pergunta": "Por que sobram 8?",
@@ -221,7 +221,7 @@
     {
       "key": "ideia",
       "title": "O que sobrou vira o novo inteiro",
-      "objective": "Tirar frações seguidas de uma quantidade dizendo qual é o inteiro em cada passo, e prever o que acontece com o resultado quando a quantidade do começo dobra.",
+      "objective": "Tirar frações seguidas de uma quantidade dizendo qual é o inteiro em cada passo, e prever o que acontece com o resultado quando a quantidade do começo muda.",
       "intent": "explanation",
       "blockKeys": ["video-2-ideia"],
       "workspaceKey": null,
@@ -235,7 +235,7 @@
     {
       "key": "ideia-1",
       "title": "Se o começo dobra",
-      "objective": "Tirar frações seguidas de uma quantidade dizendo qual é o inteiro em cada passo, e prever o que acontece com o resultado quando a quantidade do começo dobra.",
+      "objective": "Tirar frações seguidas de uma quantidade dizendo qual é o inteiro em cada passo, e prever o que acontece com o resultado quando a quantidade do começo muda.",
       "intent": "explanation",
       "blockKeys": ["video-2-ideia-1"],
       "workspaceKey": null,
@@ -249,7 +249,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Tirar frações seguidas de uma quantidade dizendo qual é o inteiro em cada passo, e prever o que acontece com o resultado quando a quantidade do começo dobra.",
+      "objective": "Tirar frações seguidas de uma quantidade dizendo qual é o inteiro em cada passo, e prever o que acontece com o resultado quando a quantidade do começo muda.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -263,7 +263,7 @@
     {
       "key": "conferir",
       "title": "Olho no raciocínio: o terço de quê?",
-      "objective": "Tirar frações seguidas de uma quantidade dizendo qual é o inteiro em cada passo, e prever o que acontece com o resultado quando a quantidade do começo dobra.",
+      "objective": "Tirar frações seguidas de uma quantidade dizendo qual é o inteiro em cada passo, e prever o que acontece com o resultado quando a quantidade do começo muda.",
       "intent": "explanation",
       "blockKeys": ["video-2-conferir"],
       "workspaceKey": null,

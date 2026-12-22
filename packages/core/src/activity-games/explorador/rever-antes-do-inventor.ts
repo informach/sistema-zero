@@ -1,10 +1,9 @@
-import type { AulaFaiscaMomento, AulasFaiscaDoGrupo } from './aulas-tipos'
-
 /**
  * O "No vídeo:" dos momentos do Inventor antes da revisão dos vídeos em flat 2D (22/12/2026), pela aula do
  * Inventor. Na revisão, o Inventor passou a citar frases dos próprios vídeos (`inventor_video/`, sem a
  * resposta), que o Arquiteto e o Realizador, que partem destes momentos (`qr1-aulas.ts` a `qr3-aulas.ts` e
  * `rr2-aulas.ts`), não dizem: para eles fica o texto de antes, até a revisão dos vídeos de cada faixa.
+ * Quem o aplica é o `comoAntesDoInventor` (`antes-do-inventor.ts`), junto com o caso de antes do momento 1.
  */
 export const REVER_ANTES_DO_INVENTOR_FLAT2D: Readonly<Record<number, readonly [string, string]>> = {
   1: [
@@ -135,28 +134,4 @@ export const REVER_ANTES_DO_INVENTOR_FLAT2D: Readonly<Record<number, readonly [s
     'No vídeo: com 12 quadradinhos, 1 × 12, 2 × 6 e 3 × 4. Contornos 26, 16 e 14.',
     'No vídeo: liste todos os pares de lados. Como todos foram vistos, 14 é o menor.',
   ],
-}
-
-/** O momento do Inventor com o "No vídeo:" de antes da revisão flat 2D. */
-export function comReverAntesDoInventor(
-  momento: AulaFaiscaMomento,
-  aula: number,
-  m: 1 | 2,
-): AulaFaiscaMomento {
-  const rever = REVER_ANTES_DO_INVENTOR_FLAT2D[aula]?.[m - 1]
-  if (!rever) throw new Error(`Rever de antes ausente: aula ${aula} do Inventor, momento ${m}.`)
-  return { ...momento, rever }
-}
-
-/** As aulas do Inventor com o "No vídeo:" de antes da revisão flat 2D (para as faixas que partem delas). */
-export function inventorComReverDeAntes(grupo: AulasFaiscaDoGrupo): AulasFaiscaDoGrupo {
-  return Object.fromEntries(
-    Object.entries(grupo).map(([aula, [m1, m2]]) => [
-      aula,
-      [
-        comReverAntesDoInventor(m1, Number(aula), 1),
-        comReverAntesDoInventor(m2, Number(aula), 2),
-      ] as const,
-    ]),
-  )
 }

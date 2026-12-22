@@ -30,26 +30,26 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Com 12 quadradinhos, que retângulos dá para fazer? 1 × 12 já está na lista. Mude as linhas e guarde.",
+                "prompt": "Com 16 quadradinhos, que retângulos dá para fazer? 1 × 16 já está na lista. Mude as linhas e guarde.",
                 "hints": ["Mude as linhas uma de cada vez.", "Guarde cada retângulo novo."],
                 "config": {
                   "mechanic": "aula_con_retangulos",
                   "momento": 1,
-                  "quadradinhos": 12,
-                  "linhasMax": 6,
-                  "prontos": [[1, 12]],
+                  "quadradinhos": 16,
+                  "linhasMax": 8,
+                  "prontos": [[1, 16]],
                   "plano": ["Listar todos", "Medir o contorno", "Escolher o menor"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "O retângulo mais comprido, 1 × 12, tem o menor contorno?",
+                    "pergunta": "O retângulo mais comprido, 1 × 16, tem o menor contorno?",
                     "opcoes": ["Tem", "Não tem"]
                   },
                   "porque": {
-                    "pergunta": "Como saber que 14 é o menor?",
+                    "pergunta": "Como saber que 16 é o menor?",
                     "itens": [
-                      "Porque 3 × 4 parece um quadrado.",
-                      "A lista tem todos os retângulos de 12, e 14 é o menor contorno dela.",
-                      "Testei dois e o 14 ganhou."
+                      "Porque 4 × 4 é um quadrado.",
+                      "A lista tem todos os retângulos de 16, e 16 é o menor contorno dela.",
+                      "Testei dois e o 16 ganhou."
                     ]
                   }
                 },
@@ -57,41 +57,41 @@
                   "mechanic": "aula_con_retangulos",
                   "registro": [
                     {
+                      "certo": 20,
+                      "erros": [
+                        {
+                          "valor": 16,
+                          "fala": "16 são os quadradinhos de dentro. Some os 4 lados: 2 + 8 + 2 + 8."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "Isso é só a metade. Some os 4 lados: 2 + 8 + 2 + 8."
+                        }
+                      ],
+                      "outro": "Some os 4 lados: 2 + 8 + 2 + 8."
+                    },
+                    {
                       "certo": 16,
                       "erros": [
                         {
-                          "valor": 12,
-                          "fala": "12 são os quadradinhos de dentro. Some os 4 lados: 2 + 6 + 2 + 6."
-                        },
-                        {
                           "valor": 8,
-                          "fala": "Isso é só a metade. Some os 4 lados: 2 + 6 + 2 + 6."
-                        }
-                      ],
-                      "outro": "Some os 4 lados: 2 + 6 + 2 + 6."
-                    },
-                    {
-                      "certo": 14,
-                      "erros": [
-                        {
-                          "valor": 12,
-                          "fala": "12 são os quadradinhos de dentro. Some os 4 lados: 3 + 4 + 3 + 4."
+                          "fala": "Isso é só a metade. Some os 4 lados: 4 + 4 + 4 + 4."
                         },
                         {
-                          "valor": 7,
-                          "fala": "Isso é só a metade. Some os 4 lados: 3 + 4 + 3 + 4."
+                          "valor": 4,
+                          "fala": "4 é só um lado. Some os 4 lados: 4 + 4 + 4 + 4."
                         }
                       ],
-                      "outro": "Some os 4 lados: 3 + 4 + 3 + 4."
+                      "outro": "Some os 4 lados: 4 + 4 + 4 + 4."
                     }
                   ],
-                  "explanation": "Isso! 3 × 4 tem o menor contorno: 14. Conferimos todas as escolhas.",
+                  "explanation": "Isso! 4 × 4 tem o menor contorno: 16. Conferimos todas as escolhas.",
                   "previsao": 1,
                   "porque": {
                     "certo": 1,
                     "falas": [
-                      "Parecer ajuda a prever, mas a lista completa prova.",
-                      "Isso! 3 × 4 tem o menor contorno: 14. Conferimos todas as escolhas.",
+                      "Ser quadrado ajuda a prever, mas a lista completa prova.",
+                      "Isso! 4 × 4 tem o menor contorno: 16. Conferimos todas as escolhas.",
                       "Dois testes não bastam: confira todos os retângulos."
                     ]
                   }

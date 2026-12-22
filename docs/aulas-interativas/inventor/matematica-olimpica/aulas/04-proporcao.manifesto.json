@@ -30,28 +30,28 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Escala 1 : 2000. Leve a régua até o começo do segmento, ou toque nela.",
+                "prompt": "Escala 1 : 8000. Leve a régua até o começo do segmento, ou toque nela.",
                 "hints": [
                   "Ponha o 0 da régua no começo do segmento.",
-                  "Cada cm do mapa vale 2000 cm de verdade. E 100 cm = 1 m."
+                  "Cada cm do mapa vale 8000 cm de verdade. E 100 cm = 1 m."
                 ],
                 "config": {
                   "mechanic": "aula_con_escala",
                   "momento": 1,
-                  "escala": 2000,
+                  "escala": 8000,
                   "cm": 3,
                   "cartas": [2, 3, 4],
-                  "lacunas": [4, 4],
-                  "plano": ["Medir no mapa", "Cada cm vale 2000", "Passar a metros"],
+                  "lacunas": [5, 5],
+                  "plano": ["Medir no mapa", "Cada cm vale 8000", "Passar a metros"],
                   "tema": "#7036a7",
                   "previsao": {
                     "pergunta": "3 cm no mapa: na rua dá mais ou menos que 100 m?",
                     "opcoes": ["Mais de 100 m", "Menos de 100 m"]
                   },
                   "porque": {
-                    "pergunta": "Por que 6000 cm são 60 m?",
+                    "pergunta": "Por que 24000 cm são 240 m?",
                     "itens": [
-                      "1 m tem 100 cm: 6000 ÷ 100 = 60.",
+                      "1 m tem 100 cm: 24000 ÷ 100 = 240.",
                       "Porque 1 m tem 1000 cm.",
                       "É só tirar um zero."
                     ]
@@ -74,41 +74,41 @@
                   },
                   "registro": [
                     {
-                      "certo": 6000,
-                      "outro": "Olhe o contador: três cm de 2000 cm cada."
+                      "certo": 24000,
+                      "outro": "Olhe o contador: três cm de 8000 cm cada."
                     },
                     {
-                      "certo": 60,
+                      "certo": 240,
                       "erros": [
                         {
-                          "valor": 6000,
+                          "valor": 24000,
                           "fala": "Isso está em centímetros. A pergunta pede metros."
                         },
                         {
-                          "valor": 600,
+                          "valor": 2400,
                           "fala": "1 m tem 100 cm, não 10."
                         },
                         {
-                          "valor": 6,
+                          "valor": 24,
                           "fala": "1 m tem 100 cm, não 1000."
                         }
                       ],
-                      "outro": "Cada 100 cm é 1 m. Quantos 100 cabem em 6000?"
+                      "outro": "Cada 100 cm é 1 m. Quantos 100 cabem em 24000?"
                     }
                   ],
                   "falas": [
-                    "Escala 1 : 2000. Leve a régua até o começo do segmento, ou toque nela.",
+                    "Escala 1 : 8000. Leve a régua até o começo do segmento, ou toque nela.",
                     "O 0 está no começo. Quanto mede o segmento no mapa?",
-                    "Isso: 3 cm. Cada cm do mapa vale 2000 cm de verdade. Toque em cada cm.",
-                    "Três cm: complete o registro. 3 × 2000 é igual a quanto?",
-                    "Isso: 6000 cm. Agora passe para metros: 100 cm = 1 m."
+                    "Isso: 3 cm. Cada cm do mapa vale 8000 cm de verdade. Toque em cada cm.",
+                    "Três cm: complete o registro. 3 × 8000 é igual a quanto?",
+                    "Isso: 24000 cm. Agora passe para metros: 100 cm = 1 m."
                   ],
-                  "explanation": "Isso! 3 × 2000 cm = 6000 cm, que são 60 m.",
-                  "previsao": 1,
+                  "explanation": "Isso! 3 × 8000 cm = 24000 cm, que são 240 m.",
+                  "previsao": 0,
                   "porque": {
                     "certo": 0,
                     "falas": [
-                      "Isso! 3 × 2000 cm = 6000 cm, que são 60 m.",
+                      "Isso! 3 × 8000 cm = 24000 cm, que são 240 m.",
                       "1 m tem 100 cm. São 1000 m que fazem 1 km.",
                       "Tirar um zero divide por 10. Para metros, divida por 100."
                     ]
@@ -138,15 +138,15 @@
                   "plano": ["Medir no mapa", "Cada cm vale 4000", "Passar a metros"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "A escala passou para 1 : 4000. E a distância de verdade?",
+                    "pergunta": "A escala passou de 1 : 8000 para 1 : 4000. E a distância de verdade?",
                     "opcoes": ["Dobra", "Fica igual", "Cai pela metade"]
                   },
                   "porque": {
-                    "pergunta": "Por que a distância dobrou?",
+                    "pergunta": "Por que a distância caiu pela metade?",
                     "itens": [
-                      "Porque o segmento ficou maior no mapa.",
-                      "Cada cm do mapa passou a valer 4000 cm, o dobro de 2000.",
-                      "Porque soma: 2000 + 2000."
+                      "Porque o segmento ficou menor no mapa.",
+                      "Cada cm do mapa passou a valer 4000 cm, a metade de 8000.",
+                      "Porque subtrai: 8000 − 4000."
                     ]
                   }
                 },
@@ -192,13 +192,13 @@
                     "Agora passe para metros: 100 cm = 1 m. Quantos metros?"
                   ],
                   "explanation": "Isso! 3 × 4000 cm = 12000 cm, que são 120 m.",
-                  "previsao": 0,
+                  "previsao": 2,
                   "porque": {
                     "certo": 1,
                     "falas": [
                       "O segmento continua com 3 cm. Mudou a escala.",
                       "Isso! 3 × 4000 cm = 12000 cm, que são 120 m.",
-                      "Não se soma: cada cm vale 4000, então multiplica por 3."
+                      "Não se subtrai: cada cm vale 4000, então multiplica por 3."
                     ]
                   }
                 }

@@ -30,30 +30,30 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A barra toda é 100% = 200. Aumente 20%: toque nas colunas novas.",
+                "prompt": "A barra toda é 100% = 800. Aumente 20%: toque nas colunas novas.",
                 "hints": [
-                  "Cada coluna da barra é 10% de 200.",
+                  "Cada coluna da barra é 10% de 800.",
                   "Depois do aumento, a nova barra é o novo valor: tire um quarto dela."
                 ],
                 "config": {
                   "mechanic": "aula_con_porcento",
                   "momento": 1,
-                  "base": 200,
+                  "base": 800,
                   "aumento": 20,
                   "desconto": 25,
-                  "lacunas": [2, 3, 2, 3],
+                  "lacunas": [3, 3, 3, 3],
                   "plano": ["Aumentar 20%", "Nova base", "Tirar 25%"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "Aumenta 20% e depois diminui 25%. Volta a 200?",
-                    "opcoes": ["Volta a 200", "Fica acima", "Fica abaixo"]
+                    "pergunta": "Aumenta 20% e depois diminui 25%. Volta a 800?",
+                    "opcoes": ["Volta a 800", "Fica acima", "Fica abaixo"]
                   },
                   "porque": {
-                    "pergunta": "Por que não voltou a 200?",
+                    "pergunta": "Por que não voltou a 800?",
                     "itens": [
                       "Aumentar e diminuir sempre se anulam.",
-                      "Os 25% são do novo valor, 240, que é maior que 200.",
-                      "Porque 20% de 200 é 20."
+                      "Os 25% são do novo valor, 960, que é maior que 800.",
+                      "Porque 20% de 800 é 80."
                     ]
                   }
                 },
@@ -61,51 +61,51 @@
                   "mechanic": "aula_con_porcento",
                   "registro": [
                     {
-                      "certo": 40,
+                      "certo": 160,
                       "erros": [
                         {
-                          "valor": 20,
-                          "fala": "20 é 10%, uma coluna só. 20% são duas colunas."
+                          "valor": 80,
+                          "fala": "80 é 10%, uma coluna só. 20% são duas colunas."
                         }
                       ],
-                      "outro": "Cada coluna é 10% de 200. Quanto valem duas?"
+                      "outro": "Cada coluna é 10% de 800. Quanto valem duas?"
+                    },
+                    {
+                      "certo": 960,
+                      "outro": "Confira: 800 mais os 160 do aumento."
                     },
                     {
                       "certo": 240,
-                      "outro": "Confira: 200 mais os 40 do aumento."
-                    },
-                    {
-                      "certo": 60,
                       "erros": [
                         {
-                          "valor": 50,
-                          "fala": "Os 25% são do novo valor, 240."
+                          "valor": 200,
+                          "fala": "Os 25% são do novo valor, 960."
                         }
                       ],
-                      "outro": "25% é um quarto: reparta 240 em 4 partes iguais."
+                      "outro": "25% é um quarto: reparta 960 em 4 partes iguais."
                     },
                     {
-                      "certo": 180,
-                      "outro": "Confira: 240 menos os 60 que saíram."
+                      "certo": 720,
+                      "outro": "Confira: 960 menos os 240 que saíram."
                     }
                   ],
                   "falas": [
-                    "A barra toda é 100% = 200. Aumente 20%: toque nas colunas novas.",
-                    "Duas colunas novas: 20%. Quanto é 20% de 200? Use o teclado.",
-                    "Isso: 20% de 200 é 40. Agora 200 + 40.",
-                    "200 aumentou para 240. A base mudou: toque em Nova barra.",
-                    "Agora 100% são 240. Tire 25%, um quarto: toque num quarto da barra.",
-                    "Você tirou um quarto. Quanto é 25% de 240?",
-                    "Isso: um quarto de 240 é 60. Agora 240 − 60."
+                    "A barra toda é 100% = 800. Aumente 20%: toque nas colunas novas.",
+                    "Duas colunas novas: 20%. Quanto é 20% de 800? Use o teclado.",
+                    "Isso: 20% de 800 é 160. Agora 800 + 160.",
+                    "800 aumentou para 960. A base mudou: toque em Nova barra.",
+                    "Agora 100% são 960. Tire 25%, um quarto: toque num quarto da barra.",
+                    "Você tirou um quarto. Quanto é 25% de 960?",
+                    "Isso: um quarto de 960 é 240. Agora 960 − 240."
                   ],
-                  "explanation": "Isso! 200 virou 240, e 25% de 240 é 60: sobram 180.",
+                  "explanation": "Isso! 800 virou 960, e 25% de 960 é 240: sobram 720.",
                   "previsao": 2,
                   "porque": {
                     "certo": 1,
                     "falas": [
-                      "Se anulassem, voltaria a 200. Deu 180.",
-                      "Isso! 200 virou 240, e 25% de 240 é 60: sobram 180.",
-                      "20% de 200 são 40: duas colunas de 20."
+                      "Se anulassem, voltaria a 800. Deu 720.",
+                      "Isso! 800 virou 960, e 25% de 960 é 240: sobram 720.",
+                      "20% de 800 são 160: duas colunas de 80."
                     ]
                   }
                 }
@@ -133,7 +133,7 @@
                   "plano": ["Aumentar 20%", "Nova base", "Tirar 25%"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "Com 400, o dobro de 200, o resultado é o dobro de 180?",
+                    "pergunta": "Com 400, a metade de 800, o resultado é a metade de 720?",
                     "opcoes": ["Sim", "Não"]
                   },
                   "porque": {

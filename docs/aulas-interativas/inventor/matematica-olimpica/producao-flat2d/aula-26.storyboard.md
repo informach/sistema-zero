@@ -1,6 +1,6 @@
 # Aula 26 · Lados, cantos e decomposições de polígonos
 
-Somar os ângulos de um polígono cortando-o em triângulos com as diagonais de um canto e explicar, pelos lados que encostam nesse canto, por que os triângulos são sempre dois a menos que os lados. · Faça você: Qual é a soma dos ângulos de um polígono de 9 lados? Do canto amarelo, trace as diagonais. Aposta antes de começar: De um canto do polígono de 9 lados saem quantos triângulos? Depois, outro caso: Agora um polígono de 7 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos. · Plano do jogo: Diagonais de um canto · Contar triângulos · 180 cada · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Somar os ângulos de um polígono cortando-o em triângulos com as diagonais de um canto e explicar, pelos lados que encostam nesse canto, por que os triângulos são sempre dois a menos que os lados. · Faça você: Qual é a soma dos ângulos de um polígono de 8 lados? Do canto amarelo, trace as diagonais. Aposta antes de começar: De um canto do polígono de 8 lados saem quantos triângulos? Depois, outro caso: Agora um polígono de 7 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos. · Plano do jogo: Diagonais de um canto · Contar triângulos · 180 cada · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/26-poligonos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -36,9 +36,9 @@ Duração estimada: 87 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 5 | “A Debinha procurou o porquê no desenho.” | comparacao | Na metade direita, o hexágono grande: cada lado longe do canto amarelo acende junto com o seu triângulo; os dois lados que encostam no canto ficam cinza. | só a voz da Helena | tabela | mostrar a estratégia 2 |
 | 6 | “A tabela do Dedé mostrou o padrão, e o desenho da Debinha explicou por que ele vale sempre.” | comparacao | As duas metades acesas juntas; embaixo, “lados − 2 = triângulos”. | só a voz da Helena | as duas estratégias | comparar estratégias |
 | 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 26; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Diagonais de um canto”, “Contar triângulos”, “180 cada”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “O polígono tem nove lados, e um dos cantos é amarelo.” | conjunto | Visual do jogo: o polígono de nove lados com o canto amarelo, sem nenhuma diagonal. | Helena `apontar-d` (atencao) | polígono | apresentar o caso |
+| 8 | “O polígono tem oito lados, e um dos cantos é amarelo.” | conjunto | Visual do jogo: o polígono de oito lados com o canto amarelo, sem nenhuma diagonal. | Helena `apontar-d` (atencao) | polígono | apresentar o caso |
 | 9 | “Antes de traçar, aposte: quantos triângulos vão sair do canto amarelo?” | conjunto | Nenhuma diagonal aparece. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Último quadro:** o polígono de nove lados do jogo com o canto amarelo marcado, sem nenhuma diagonal, e o cartão do plano ao lado: a aposta fica com quem assiste.
+**Último quadro:** o polígono de oito lados do jogo com o canto amarelo marcado, sem nenhuma diagonal, e o cartão do plano ao lado: a aposta fica com quem assiste.
 
 **Acervo usado:** `helena`, `dede-inventor`, `debinha-inventor`, cenário `sala-de-aula-fundamental`, objetos `quadro-branco`, `tabela-de-poligonos`, `quadrilatero`, `pentagono`, `hexagono`, `octogono`, `decagono`, `diagonal`, `cartao-do-plano`, `poligono-do-jogo`. O que falta desenhar está no [README](README.md).

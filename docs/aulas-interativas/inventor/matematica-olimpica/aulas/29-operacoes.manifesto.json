@@ -30,29 +30,29 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Guarde as 31 peças. Cabem 5 em cada caixa. Toque numa caixa para encher.",
+                "prompt": "Guarde as 26 peças. Cabem 5 em cada caixa. Toque numa caixa para encher.",
                 "hints": [
                   "Toque numa caixa vazia: ela enche com 5. A sobra também precisa de caixa."
                 ],
                 "config": {
                   "mechanic": "aula_con_guardar",
                   "momento": 1,
-                  "pecas": 31,
+                  "pecas": 26,
                   "cabe": 5,
                   "caixas": 8,
                   "lacunas": [1, 1],
                   "plano": ["Encher caixas", "Ver a sobra", "Contar caixas"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "31 peças em caixas de 5: bastam 6 caixas?",
+                    "pergunta": "26 peças em caixas de 5: bastam 5 caixas?",
                     "opcoes": ["Bastam", "Precisa mais"]
                   },
                   "porque": {
-                    "pergunta": "Por que 7 caixas?",
+                    "pergunta": "Por que 6 caixas?",
                     "itens": [
-                      "31 ÷ 5 dá 6, então 6 caixas.",
-                      "6 caixas guardam 30; a peça que sobra também precisa de caixa.",
-                      "Porque 5 + 2 = 7."
+                      "26 ÷ 5 dá 5, então 5 caixas.",
+                      "5 caixas guardam 25; a peça que sobra também precisa de caixa.",
+                      "Porque 26 termina em 6."
                     ]
                   }
                 },
@@ -67,47 +67,43 @@
                           "fala": "Olhe o montinho: ainda tem peça fora das caixas."
                         },
                         {
-                          "valor": 30,
-                          "fala": "30 já estão nas caixas. Quantas ficaram fora?"
-                        },
-                        {
-                          "valor": 6,
-                          "fala": "6 são as caixas cheias. Quantas peças ficaram fora?"
+                          "valor": 25,
+                          "fala": "25 já estão nas caixas. Quantas ficaram fora?"
                         },
                         {
                           "valor": 5,
-                          "fala": "5 cabem numa caixa. Quantas ficaram fora?"
+                          "fala": "5 são as caixas cheias. Quantas peças ficaram fora?"
                         }
                       ],
                       "outro": "Conte as peças que ficaram no montinho."
                     },
                     {
-                      "certo": 7,
+                      "certo": 6,
                       "erros": [
                         {
-                          "valor": 6,
+                          "valor": 5,
                           "fala": "A peça que sobrou também precisa de caixa."
                         },
                         {
                           "valor": 8,
-                          "fala": "A 8ª ficou vazia."
+                          "fala": "A 7ª e a 8ª ficaram vazias."
                         },
                         {
-                          "valor": 31,
-                          "fala": "31 são as peças, não as caixas."
+                          "valor": 26,
+                          "fala": "26 são as peças, não as caixas."
                         }
                       ],
                       "outro": "Conte as caixas que têm peças."
                     }
                   ],
-                  "explanation": "Isso! 6 caixas guardam 30. A peça que sobrou precisa da caixa 7.",
+                  "explanation": "Isso! 5 caixas guardam 25. A peça que sobrou precisa da caixa 6.",
                   "previsao": 1,
                   "porque": {
                     "certo": 1,
                     "falas": [
-                      "6 caixas deixam 1 peça fora.",
-                      "Isso! 6 caixas guardam 30. A peça que sobrou precisa da caixa 7.",
-                      "Esse 2 não vem do problema."
+                      "5 caixas deixam 1 peça fora.",
+                      "Isso! 5 caixas guardam 25. A peça que sobrou precisa da caixa 6.",
+                      "O 6 do 26 não conta caixas. Veja a peça que sobrou."
                     ]
                   }
                 }

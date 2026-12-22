@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Qual é o resto de 1125 dividido por 7? Tire grupos de 7 do estoque.",
+                "prompt": "Qual é o resto de 1647 dividido por 8? Tire grupos de 8 do estoque.",
                 "hints": [
                   "Comece pelos grupos grandes.",
                   "Quando não couber, passe para os menores."
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_con_divisao",
                   "momento": 1,
-                  "dividendo": 1125,
-                  "divisor": 7,
+                  "dividendo": 1647,
+                  "divisor": 8,
                   "lacunas": [
                     {
                       "caixas": 3,
@@ -53,15 +53,15 @@
                   "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
                   "tema": "#8a5a00",
                   "previsao": {
-                    "pergunta": "1125 ÷ 7: dá mais de 100 grupos?",
-                    "opcoes": ["Mais de 100", "Menos de 100"]
+                    "pergunta": "1647 ÷ 8: dá mais de 200 grupos?",
+                    "opcoes": ["Mais de 200", "Menos de 200"]
                   },
                   "porque": {
-                    "pergunta": "Por que o resto é 5?",
+                    "pergunta": "Por que o resto é 7?",
                     "itens": [
-                      "Depois de 160 grupos sobram 5, e 5 é menos que 7.",
-                      "Porque 1125 termina em 5.",
-                      "Porque são 160 grupos."
+                      "Depois de 205 grupos sobram 7, e 7 é menos que 8.",
+                      "Porque 1647 termina em 7.",
+                      "Porque são 205 grupos."
                     ]
                   }
                 },
@@ -69,44 +69,40 @@
                   "mechanic": "aula_con_divisao",
                   "registro": [
                     {
-                      "certo": 160,
+                      "certo": 205,
                       "erros": [
                         {
-                          "valor": 1120,
-                          "fala": "1120 é o que os grupos usaram. Aqui vai quantos grupos."
+                          "valor": 1640,
+                          "fala": "1640 é o que os grupos usaram. Aqui vai quantos grupos."
                         },
                         {
-                          "valor": 106,
-                          "fala": "Cada toque do meio são 10 grupos. Veja o contador de grupos."
+                          "valor": 25,
+                          "fala": "Os 2 toques de 100 grupos valem 200. Veja o contador de grupos."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "8 é o tamanho do grupo. Aqui vai quantos grupos."
                         },
                         {
                           "valor": 7,
-                          "fala": "Cada toque do meio são 10 grupos. Veja o contador de grupos."
-                        },
-                        {
-                          "valor": 16,
-                          "fala": "Cada toque do meio são 10 grupos. Veja o contador de grupos."
-                        },
-                        {
-                          "valor": 5,
-                          "fala": "5 é o que sobrou. Aqui vai quantos grupos."
+                          "fala": "7 é o que sobrou. Aqui vai quantos grupos."
                         }
                       ],
                       "outro": "Confira: some os grupos de cada etapa."
                     },
                     {
-                      "certo": 5,
+                      "certo": 7,
                       "outro": "Confira: o resto é o que fica no estoque no fim."
                     }
                   ],
-                  "explanation": "Isso! 1125 = 7 × 160 + 5. Sobram 5: o resto é 5.",
+                  "explanation": "Isso! 1647 = 8 × 205 + 7. Sobram 7: o resto é 7.",
                   "previsao": 0,
                   "porque": {
                     "certo": 0,
                     "falas": [
-                      "Isso! 1125 = 7 × 160 + 5. Sobram 5: o resto é 5.",
-                      "1135 também termina em 5 e sobra 1.",
-                      "160 são os grupos. O resto é o que não forma grupo."
+                      "Isso! 1647 = 8 × 205 + 7. Sobram 7: o resto é 7.",
+                      "1657 também termina em 7 e sobra 1.",
+                      "205 são os grupos. O resto é o que não forma grupo."
                     ]
                   }
                 }

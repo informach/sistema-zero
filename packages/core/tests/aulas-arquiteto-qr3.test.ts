@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { AULAS_ARQUITETO } from '../src/activity-games/aulas-arquiteto'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
+import { comoAntesDoInventor } from '../src/activity-games/explorador/antes-do-inventor'
 import type {
   AulaFaiscaMomento,
   AulasFaiscaDoGrupo,
@@ -888,8 +889,11 @@ describe('aulas do Arquiteto que reaproveitam o Inventor (qr3: A29–A38)', () =
   test('o brinquedo, os números e as falas são os do Inventor; mudam o tema e o passo', () => {
     for (const { aula, item, chave } of todos()) {
       const esperado = AULAS[aula]
-      const base = esperado?.grupo[esperado.inventor]?.[Number(chave.at(-1)) - 1]
-      if (!base) throw new Error(`Sem base: ${chave}`)
+      const m = Number(chave.at(-1)) as 1 | 2
+      const doInventor = esperado?.grupo[esperado.inventor]?.[m - 1]
+      if (!doInventor) throw new Error(`Sem base: ${chave}`)
+      // O Inventor como o Arquiteto o conhecia: o caso de antes do caso próprio do Inventor.
+      const base = comoAntesDoInventor(doInventor, esperado.inventor, m)
       expect(item.prompt).toBe(base.prompt)
       expect(item.hints).toEqual(base.hints)
       // O "No vídeo:" é o do Inventor de antes da revisão flat 2D do Inventor (22/12/2026), que passou

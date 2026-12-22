@@ -1,6 +1,6 @@
 # Aula 3 · A porcentagem precisa de uma base
 
-Calcular um aumento seguido de um desconto com a barra de colunas de dez por cento, refazendo a base depois de cada mudança, e explicar por que o valor não volta ao de antes. · Faça você: A barra toda é 100% = 200. Aumente 20%: toque nas colunas novas. Aposta antes de começar: Aumenta 20% e depois diminui 25%. Volta a 200? Depois, outro caso: Agora 400 aumenta 20% e depois perde 25% do novo valor. Use a barra. · Plano do jogo: Aumentar 20% · Nova base · Tirar 25% · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Calcular um aumento seguido de um desconto com a barra de colunas de dez por cento, refazendo a base depois de cada mudança, e explicar por que o valor não volta ao de antes. · Faça você: A barra toda é 100% = 800. Aumente 20%: toque nas colunas novas. Aposta antes de começar: Aumenta 20% e depois diminui 25%. Volta a 800? Depois, outro caso: Agora 400 aumenta 20% e depois perde 25% do novo valor. Use a barra. · Plano do jogo: Aumentar 20% · Nova base · Tirar 25% · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/03-porcentagem.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -37,10 +37,10 @@ Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 5 | “Dá para saber o fim sem refazer nada?” | comparacao | Nada se mexe. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
 | 6 | “Dá.” | comparacao | A barra da Debinha se estica até o dobro, com as colunas dobrando junto; 88 aparece; na folha do Dedé, 100 + 10 = 110 e 110 − 22 = 88. | só a voz da Helena | barra de 50 | conferir |
 | 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 3; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Aumentar 20%”, “Nova base”, “Tirar 25%”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “A barra toda é cem por cento, igual a duzentos.” | conjunto | Visual do jogo: a barra inteira, 100% = 200, com as colunas de 10%, sem nenhuma coluna nova. | Helena `apontar-d` (atencao) | barra | apresentar o caso |
-| 9 | “Antes de mexer, aposte: depois de aumentar e de tirar, a barra volta a duzentos, fica acima ou fica abaixo?” | conjunto | Nenhuma coluna se mexe. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “A barra toda é cem por cento, igual a oitocentos.” | conjunto | Visual do jogo: a barra inteira, 100% = 800, com as colunas de 10%, sem nenhuma coluna nova. | Helena `apontar-d` (atencao) | barra | apresentar o caso |
+| 9 | “Antes de mexer, aposte: depois de aumentar e de tirar, a barra volta a oitocentos, fica acima ou fica abaixo?” | conjunto | Nenhuma coluna se mexe. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Último quadro:** a barra do jogo inteira, cem por cento igual a duzentos, sem nenhuma coluna nova, com o cartão do plano ao lado: a aposta fica com quem assiste.
+**Último quadro:** a barra do jogo inteira, cem por cento igual a oitocentos, sem nenhuma coluna nova, com o cartão do plano ao lado: a aposta fica com quem assiste.
 
 **Acervo usado:** `helena`, `dede-inventor`, `debinha-inventor`, cenário `clube-de-programacao`, objetos `notebook`, `personagem-do-jogo`, `barra-de-forca`, `coluna-de-dez-por-cento`, `folha-de-contas`, `cartao-do-plano`, `barra-do-jogo`. O que falta desenhar está no [README](README.md).
 

@@ -75,15 +75,16 @@ const AULAS: Readonly<
 
 // As jogadas do brinquedo que chegam ao fim (as mesmas do Construtor).
 const em = (...caixas: number[]) => caixas.map((caixa, peca) => ({ peca, caixa }))
-const cheiaTabela1 = [0, 1, 2, 3, 4, 5, 6, 8, 9]
+// I14 M1: 5 símbolos × 4 molduras; o proibido (raio no quadrado) é a casa 4 × 4 + 1 = 17.
+const cheiaTabela1 = Array.from({ length: 20 }, (_, k) => k).filter((k) => k !== 17)
 const cheiaTabela2 = Array.from({ length: 16 }, (_, k) => k).filter((k) => k !== 9)
-const seteCaixas = em(0, 1, 0, 1, 0, 1, 1)
+const onzeCaixas = em(0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0)
 const trezeCaixas = em(0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 2)
-const T1 = aulaDivisaoEtapas(1125, 7)
+const T1 = aulaDivisaoEtapas(1647, 8)
 const T2 = aulaDivisaoEtapas(950, 6)
-const lista12 = [
-  [2, 6],
-  [3, 4],
+const lista16 = [
+  [2, 8],
+  [4, 4],
 ]
 const lista24 = [
   [1, 24],
@@ -92,29 +93,29 @@ const lista24 = [
   [4, 6],
 ]
 const VENCE: Readonly<Record<string, Record<string, unknown>>> = {
-  '14-1': { casas: cheiaTabela1, registro: [10, 9] },
+  '14-1': { casas: cheiaTabela1, registro: [20, 19] },
   '14-2': { casas: cheiaTabela2, registro: [15] },
-  '15-1': { postas: seteCaixas, registro: [6, 7] },
+  '15-1': { postas: onzeCaixas, registro: [10, 11] },
   '15-2': { postas: trezeCaixas, registro: [13] },
-  '19-1': { tirados: [6, 6], registro: [10, 5, 16] },
+  '19-1': { tirados: [9, 9], registro: [8, 4, 17] },
   '19-2': { registro: [8, 5, 18] },
-  '22-1': { regiao: 1, registro: [10, 8, 21] },
+  '22-1': { regiao: 1, registro: [20, 12, 38] },
   '22-2': { regiao: 1, registro: [22] },
-  '23-1': { trocas: [1, 1, 0, 0], registro: [0, 5, 2, 2, 4006] },
+  '23-1': { trocas: [1, 1, 0, 0], registro: [5, 2, 6, 3, 5007] },
   '23-2': { trocas: [1, 1, 1, 0], registro: [1757, 3005] },
-  '24-1': { corteLargura: 1, corteAltura: 2, registro: [null, 60, 100, null, 390] },
+  '24-1': { corteLargura: 1, corteAltura: 2, registro: [null, 30, 240, null, 688] },
   '24-2': { corteLargura: 1, corteAltura: 0, registro: [300, 40, 60, 8, 408] },
-  '25-1': { tiradas: T1, registro: [160, 5] },
+  '25-1': { tiradas: T1, registro: [205, 7] },
   '25-2': { tiradas: T2, registro: [2] },
-  '26-1': { diagonais: [2, 3, 4, 5, 6, 7], registro: [7, 1260] },
+  '26-1': { diagonais: [2, 3, 4, 5, 6], registro: [6, 1080] },
   '26-2': { diagonais: [2, 3, 4, 5], registro: [900] },
-  '29-1': { caixas: [5, 5, 5, 5, 5, 5, 1, 0], registro: [1, 7] },
+  '29-1': { caixas: [5, 5, 5, 5, 5, 1, 0, 0], registro: [1, 6] },
   '29-2': { caixas: [6, 6, 6, 6, 6, 6, 6, 5, 0], registro: [8] },
-  '30-1': { registro: [6000, 350], pesos: [100, 100, 100, 50] },
+  '30-1': { registro: [8000, 650], pesos: [100, 100, 100, 100, 100, 100, 50] },
   '30-2': { registro: [3000, 525], pesos: [100, 100, 100, 100, 100, 25] },
-  '31-1': { andou: 6, registro: [15, 75] },
+  '31-1': { andou: 5, registro: [30, 120] },
   '31-2': { andou: 10, registro: [90] },
-  '32-1': { lista: lista12, registro: [16, 14], escolha: 2 },
+  '32-1': { lista: lista16, registro: [20, 16], escolha: 2 },
   '32-2': { lista: lista24, registro: [50, 28, 22, 20], escolha: 3 },
 }
 
@@ -135,9 +136,9 @@ const PASSO: Readonly<
   >
 > = {
   '14-1': {
-    prever: '2 símbolos e 5 molduras: há mais de 7 pares?',
+    prever: '5 símbolos e 4 molduras: há mais de 9 pares?',
     previsao: 0,
-    porque: 'Por que 2 × 5 − 1?',
+    porque: 'Por que 5 × 4 − 1?',
     certo: 0,
     errados: {
       1: 'Somar conta as peças, não os pares.',
@@ -155,13 +156,13 @@ const PASSO: Readonly<
     },
   },
   '15-1': {
-    prever: 'Para garantir 4 numa caixa, com 2 caixas, bastam 4 peças?',
+    prever: 'Para garantir 3 numa caixa, com 5 caixas, bastam 3 peças?',
     previsao: 1,
-    porque: 'Por que 7?',
+    porque: 'Por que 11?',
     certo: 1,
     errados: {
       0: 'Garantir é no pior caso, não com sorte.',
-      2: 'Conta que bate por acaso. O pior caso é 3 + 3, mais 1.',
+      2: 'Conta que bate por acaso. O pior caso é 5 × 2, mais 1.',
     },
   },
   '15-2': {
@@ -175,13 +176,13 @@ const PASSO: Readonly<
     },
   },
   '19-1': {
-    prever: 'Duas peças e mais 6 somam 16. Cada peça vale mais que 6?',
+    prever: 'Duas peças e mais 9 somam 17. Cada peça vale mais que 9?',
     previsao: 1,
-    porque: 'Por que tirar o 6 primeiro?',
+    porque: 'Por que tirar o 9 primeiro?',
     certo: 1,
     errados: {
-      0: '16 ÷ 2 reparte também o 6. Tire o 6: 10 ÷ 2.',
-      2: '6 são as unidades soltas, não a peça.',
+      0: '17 ÷ 2 reparte também o 9. Tire o 9: 8 ÷ 2.',
+      2: '9 são as unidades soltas, não a peça.',
     },
   },
   '19-2': {
@@ -195,12 +196,12 @@ const PASSO: Readonly<
     },
   },
   '22-1': {
-    prever: 'Quem usa pelo menos um: dá 13 + 11 = 24?',
+    prever: 'Quem usa pelo menos um: dá 26 + 18 = 44?',
     previsao: 1,
-    porque: 'Por que tirar 3?',
+    porque: 'Por que tirar 6?',
     certo: 1,
     errados: {
-      0: 'Os 3 usam os dois: estão no meio dos aros.',
+      0: 'Os 6 usam os dois: estão no meio dos aros.',
       2: 'Tira-se o meio, que muda de caso para caso.',
     },
   },
@@ -215,13 +216,13 @@ const PASSO: Readonly<
     },
   },
   '23-1': {
-    prever: '4006 − 1756 dá mais ou menos que 2000?',
-    previsao: 0,
+    prever: '5007 − 1382 dá mais ou menos que 4000?',
+    previsao: 1,
     porque: 'Por que trocar um milhar?',
     certo: 0,
     errados: {
-      1: 'De 0 não se tiram 5. A troca traz 10 da ordem de cima.',
-      2: 'Isso daria 3750. Tira-se o de baixo do de cima, trocando quando falta.',
+      1: 'De 0 não se tiram 8. A troca traz 10 da ordem de cima.',
+      2: 'Isso daria 4385. Tira-se o de baixo do de cima, trocando quando falta.',
     },
   },
   '23-2': {
@@ -235,14 +236,11 @@ const PASSO: Readonly<
     },
   },
   '24-1': {
-    prever: '26 × 15 passa de 300?',
+    prever: '43 × 16 passa de 600?',
     previsao: 0,
     porque: 'Por que somar 4 áreas?',
     certo: 2,
-    errados: {
-      0: 'Faltam dois retângulos: 6 × 10 e 20 × 5.',
-      1: 'Somar os lados não dá a área.',
-    },
+    errados: { 0: 'Faltam dois retângulos: 3 × 10 e 40 × 6.', 1: 'Somar os lados não dá a área.' },
   },
   '24-2': {
     prever: '34 × 12 passa de 400?',
@@ -252,13 +250,13 @@ const PASSO: Readonly<
     errados: { 1: 'Faltaram 30 × 2 e 4 × 10.', 2: 'O 2 multiplica o 34 todo: 34 × 2 = 68.' },
   },
   '25-1': {
-    prever: '1125 ÷ 7: dá mais de 100 grupos?',
+    prever: '1647 ÷ 8: dá mais de 200 grupos?',
     previsao: 0,
-    porque: 'Por que o resto é 5?',
+    porque: 'Por que o resto é 7?',
     certo: 0,
     errados: {
-      1: '1135 também termina em 5 e sobra 1.',
-      2: '160 são os grupos. O resto é o que não forma grupo.',
+      1: '1657 também termina em 7 e sobra 1.',
+      2: '205 são os grupos. O resto é o que não forma grupo.',
     },
   },
   '25-2': {
@@ -272,17 +270,17 @@ const PASSO: Readonly<
     },
   },
   '26-1': {
-    prever: 'De um canto do polígono de 9 lados saem quantos triângulos?',
+    prever: 'De um canto do polígono de 8 lados saem quantos triângulos?',
     previsao: 1,
-    porque: 'Por que 7 triângulos?',
+    porque: 'Por que 6 triângulos?',
     certo: 0,
     errados: {
-      1: 'Os dois lados do canto ficam no mesmo triângulo: são 7.',
+      1: 'Os dois lados do canto ficam no mesmo triângulo: são 6.',
       2: 'Isso usa a resposta para achar a resposta. Conte as diagonais.',
     },
   },
   '26-2': {
-    prever: 'Com 7 lados, a soma é menor que 1260?',
+    prever: 'Com 7 lados, a soma é menor que 1080?',
     previsao: 0,
     porque: 'Por que 900?',
     certo: 2,
@@ -292,11 +290,14 @@ const PASSO: Readonly<
     },
   },
   '29-1': {
-    prever: '31 peças em caixas de 5: bastam 6 caixas?',
+    prever: '26 peças em caixas de 5: bastam 5 caixas?',
     previsao: 1,
-    porque: 'Por que 7 caixas?',
+    porque: 'Por que 6 caixas?',
     certo: 1,
-    errados: { 0: '6 caixas deixam 1 peça fora.', 2: 'Esse 2 não vem do problema.' },
+    errados: {
+      0: '5 caixas deixam 1 peça fora.',
+      2: 'O 6 do 26 não conta caixas. Veja a peça que sobrou.',
+    },
   },
   '29-2': {
     prever: '47 em caixas de 6: vai sobrar peça depois das caixas cheias?',
@@ -309,11 +310,11 @@ const PASSO: Readonly<
     },
   },
   '30-1': {
-    prever: 'A caixa aguenta 6 kg e já tem 5650 g. Ainda cabe mais de 1 kg?',
-    previsao: 1,
-    porque: 'Por que passar 6 kg para gramas?',
+    prever: 'A caixa aguenta 8 kg e já tem 7350 g. Ainda cabe mais de meio quilo?',
+    previsao: 0,
+    porque: 'Por que passar 8 kg para gramas?',
     certo: 0,
-    errados: { 1: 'O 6 está em quilos: essa conta mistura unidades.', 2: '1 kg são 1000 g.' },
+    errados: { 1: 'O 8 está em quilos: essa conta mistura unidades.', 2: '1 kg são 1000 g.' },
   },
   '30-2': {
     prever: 'Agora aguenta 3 kg e já tem 2475 g. Cabe mais de 500 g?',
@@ -326,13 +327,13 @@ const PASSO: Readonly<
     },
   },
   '31-1': {
-    prever: 'O evento passa das 10h por mais ou menos de 1 hora?',
+    prever: 'O ensaio passa das 9h por mais ou menos de 1 hora?',
     previsao: 0,
-    porque: 'Por que 75?',
+    porque: 'Por que 120?',
     certo: 0,
     errados: {
-      1: 'Uma hora tem 60 minutos: não existe 10h75.',
-      2: '45 são os minutos depois das 9h. Antes das 10h faltam 15.',
+      1: '11h é a hora do fim. A pergunta é quantos minutos passam das 9h.',
+      2: 'Antes das 9h faltam 30, não 60.',
     },
   },
   '31-2': {
@@ -346,12 +347,12 @@ const PASSO: Readonly<
     },
   },
   '32-1': {
-    prever: 'O retângulo mais comprido, 1\u00a0×\u00a012, tem o menor contorno?',
+    prever: 'O retângulo mais comprido, 1\u00a0×\u00a016, tem o menor contorno?',
     previsao: 1,
-    porque: 'Como saber que 14 é o menor?',
+    porque: 'Como saber que 16 é o menor?',
     certo: 1,
     errados: {
-      0: 'Parecer ajuda a prever, mas a lista completa prova.',
+      0: 'Ser quadrado ajuda a prever, mas a lista completa prova.',
       2: 'Dois testes não bastam: confira todos os retângulos.',
     },
   },
@@ -370,32 +371,32 @@ const PASSO: Readonly<
 /** Um erro do brinquedo de cada momento (os do Construtor): a jogada e o porquê exato. */
 const ERRO: Readonly<Record<string, readonly [Record<string, unknown>, string]>> = {
   '14-1': [
-    { casas: cheiaTabela1, registro: [7] },
-    '2 mais 5 conta as peças, não os pares. Cada linha tem 5 casas.',
+    { casas: cheiaTabela1, registro: [9] },
+    '5 mais 4 conta as peças, não os pares. Cada linha tem 4 casas.',
   ],
   '14-2': [{ casas: cheiaTabela2, registro: [16] }, '16 é a tabela toda. Um par é proibido.'],
   '15-1': [
-    { postas: seteCaixas, registro: [6, 6] },
-    'Com 6 dá para não ter 4. Conte a peça a mais.',
+    { postas: onzeCaixas, registro: [10, 10] },
+    'Com 10 dá para não ter 3. Conte a peça a mais.',
   ],
   '15-2': [{ postas: trezeCaixas, registro: [12] }, 'Com 12 todas ficam com 3.'],
   '19-1': [
-    { tirados: [6, 6], registro: [22] },
-    '22 é 16 mais 6. Tirar é menos: conte o que ficou do lado do 16.',
+    { tirados: [9, 9], registro: [26] },
+    '26 é 17 mais 9. Tirar é menos: conte o que ficou do lado do 17.',
   ],
   '19-2': [{ registro: [6] }, '6 mais 6 dá 12, não 16.'],
-  '22-1': [{ regiao: 1, registro: [10, 8, 24] }, 'Os 3 do meio foram contados duas vezes.'],
+  '22-1': [{ regiao: 1, registro: [20, 12, 44] }, 'Os 6 do meio foram contados duas vezes.'],
   '22-2': [{ regiao: 1, registro: [17] }, 'Tirou o meio duas vezes.'],
   '23-1': [
-    { trocas: [1, 1, 0, 0], registro: [0, 5, 2, 2, 494] },
-    'Para conferir, some: 2250 mais 1756.',
+    { trocas: [1, 1, 0, 0], registro: [5, 2, 6, 3, 2243] },
+    'Para conferir, some: 3625 mais 1382.',
   ],
   '23-2': [
     { registro: [2243] },
     'Em cada ordem você tirou o menor do maior. Quando falta, troque.',
   ],
   '24-1': [
-    { corteLargura: 1, corteAltura: 2, registro: [null, 60, 100, null, 230] },
+    { corteLargura: 1, corteAltura: 2, registro: [null, 30, 240, null, 418] },
     'Faltaram dois retângulos.',
   ],
   '24-2': [
@@ -403,33 +404,33 @@ const ERRO: Readonly<Record<string, readonly [Record<string, unknown>, string]>>
     'Faltaram dois retângulos: 30 × 2 e 4 × 10.',
   ],
   '25-1': [
-    { tiradas: T1, registro: [106, null] },
-    'Cada toque do meio são 10 grupos. Veja o contador de grupos.',
+    { tiradas: T1, registro: [25, null] },
+    'Os 2 toques de 100 grupos valem 200. Veja o contador de grupos.',
   ],
   '25-2': [{ tiradas: T2, registro: [158] }, '158 são os grupos. A pergunta é o resto.'],
   '26-1': [
-    { diagonais: [2, 3, 4, 5, 6, 7], registro: [6, null] },
-    '6 são as diagonais. Conte os triângulos pintados.',
+    { diagonais: [2, 3, 4, 5, 6], registro: [5, null] },
+    '5 são as diagonais. Conte os triângulos pintados.',
   ],
   '26-2': [{ diagonais: [2, 3, 4, 5], registro: [1260] }, '1260 é para 9 lados.'],
   '29-1': [
-    { caixas: [5, 5, 5, 5, 5, 5, 1, 0], registro: [1, 6] },
+    { caixas: [5, 5, 5, 5, 5, 1, 0, 0], registro: [1, 5] },
     'A peça que sobrou também precisa de caixa.',
   ],
   '29-2': [
     { caixas: [6, 6, 6, 6, 6, 6, 6, 0, 0], registro: [5] },
     '5 são as peças que sobram, não as caixas.',
   ],
-  '30-1': [{ registro: [600, null] }, '1 kg são 1000 g. 600 g não chega nem a 1 kg.'],
+  '30-1': [{ registro: [800, null] }, '1 kg são 1000 g. 800 g não chega nem a 1 kg.'],
   '30-2': [
     { registro: [3000, 2472], pesos: [100, 100, 100, 100, 100, 25] },
     '3 está em quilos e 2475 em gramas.',
   ],
-  '31-1': [{ andou: 1, registro: [45, null] }, '45 é o minuto do começo. Conte de 9h45 até 10h.'],
+  '31-1': [{ andou: 1, registro: [60, null] }, '60 é uma hora inteira. Conte de 8h30 até 9h.'],
   '31-2': [{ andou: 10, registro: [100] }, '100 é o filme todo.'],
   '32-1': [
-    { lista: lista12, registro: [12, null] },
-    '12 são os quadradinhos de dentro. Some os 4 lados: 2 + 6 + 2 + 6.',
+    { lista: lista16, registro: [16, null] },
+    '16 são os quadradinhos de dentro. Some os 4 lados: 2 + 8 + 2 + 8.',
   ],
   '32-2': [
     { lista: lista24, registro: [24, null, null, null] },
@@ -464,15 +465,16 @@ describe('aulas do Inventor que reaproveitam o Construtor (nr2)', () => {
     }
   })
 
-  test('o brinquedo, os números e as falas são os do Construtor; só o tema e o passo mudam', () => {
+  test('o momento 2 é o do Construtor; só o tema e o passo mudam', () => {
     for (const { aula, item, chave } of todos()) {
-      const base = AULAS[aula]?.base[Number(chave.at(-1)) - 1]
+      if (chave.at(-1) !== '2') continue
+      const base = AULAS[aula]?.base[1]
       if (!base) throw new Error(`Sem base: ${chave}`)
       expect(item.prompt).toBe(base.prompt)
       expect(item.hints).toEqual(base.hints)
       // O "No vídeo:" é o do Inventor: cita os vídeos do Inventor (revisão flat 2D de 22/12/2026),
       // e não os do Construtor.
-      expect(item.rever).toBe(REVER_DO_INVENTOR_NR2[aula]?.[Number(chave.at(-1)) - 1] as never)
+      expect(item.rever).toBe(REVER_DO_INVENTOR_NR2[aula]?.[1] as never)
       expect(item.rever).not.toBe(base.rever)
       const { tema, previsao, porque, ...resto } = item.config as Record<string, unknown>
       const { tema: _temaBase, ...restoBase } = base.config as Record<string, unknown>
@@ -488,6 +490,34 @@ describe('aulas do Inventor que reaproveitam o Construtor (nr2)', () => {
       expect(previsaoSol).toBeDefined()
       expect(porqueSol).toBeDefined()
       expect(restoSol).toEqual(base.solution as Record<string, unknown>)
+    }
+  })
+
+  test('o momento 1 tem um caso próprio do Inventor: o mesmo brinquedo, outros números', () => {
+    for (const { aula, item, chave } of todos()) {
+      if (chave.at(-1) !== '1') continue
+      const [c1, c2] = AULAS[aula]?.base ?? []
+      if (!c1 || !c2) throw new Error(`Sem base: ${chave}`)
+      expect(item.rever).toBe(REVER_DO_INVENTOR_NR2[aula]?.[0] as never)
+      const {
+        tema: _t,
+        previsao: _p,
+        porque: _q,
+        plano,
+        ...resto
+      } = item.config as Record<string, unknown>
+      const numeros = (config: unknown) => {
+        const { tema: _a, plano: _b, ...outros } = config as Record<string, unknown>
+        return outros
+      }
+      expect(cfg(item).mechanic).toBe(cfg(c1).mechanic)
+      expect(cfg(item).momento).toBe(1)
+      expect((plano as readonly string[]).length).toBe(cfg(c1).plano.length)
+      // Nem o caso do momento 1 nem o do momento 2 do Construtor: quem vem de lá joga um caso novo.
+      expect(resto).not.toEqual(numeros(c1.config))
+      expect(resto).not.toEqual(numeros(c2.config))
+      expect(item.solution).not.toMatchObject(c1.solution as Record<string, unknown>)
+      expect(sol(item).explanation).not.toBe(sol(c1).explanation)
     }
   })
 

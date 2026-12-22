@@ -1,6 +1,6 @@
 # Aula 15 · Garantir exige olhar o pior caso
 
-Achar quantos objetos garantem um tanto numa mesma caixa montando o pior caso, todas com uma a menos do que o pedido, e somando mais um; distinguir o que é possível do que é garantido. · Faça você: Quantas peças garantem 4 numa caixa? Monte o pior caso: 3 em cada. Aposta antes de começar: Para garantir 4 numa caixa, com 2 caixas, bastam 4 peças? Depois, outro caso: Agora 4 caixas. Pior caso: ponha sem deixar 4 numa. Toque na caixa para pôr. · Plano do jogo: Pior caso: 3 em cada · Mais uma · Contar · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Achar quantos objetos garantem um tanto numa mesma caixa montando o pior caso, todas com uma a menos do que o pedido, e somando mais um; distinguir o que é possível do que é garantido. · Faça você: Quantas peças garantem 3 numa caixa? Monte o pior caso: 2 em cada. Aposta antes de começar: Para garantir 3 numa caixa, com 5 caixas, bastam 3 peças? Depois, outro caso: Agora 4 caixas. Pior caso: ponha sem deixar 4 numa. Toque na caixa para pôr. · Plano do jogo: Pior caso: 2 em cada · Mais uma · Contar · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/15-gavetas.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -35,11 +35,11 @@ Duração estimada: 83 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 4 | “Por que eles não bastam para garantir?” | comparacao | As duas metades paradas. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | comparar estratégias |
 | 5 | “Porque testes que deram certo mostram que é possível, e não que sempre acontece.” | comparacao | Uma nona carta cai sobre um dos montes, que vira 3 e acende; as linhas do Dedé ficam com o rótulo “Possível”, e os montes, com “Garantido”. | só a voz da Helena | testes do Dedé | comparar estratégias |
 | 6 | “No pior caso, todos os montes ficam com uma a menos do que o pedido.” | detalhe | Os quatro montes de 2 com o rótulo “3 − 1” em cima de cada um; a nona carta ao lado com “+ 1”. | só a voz da Helena | montes | nomear a ideia |
-| 7 | “Agora é a sua vez, com caixas.” | medio (fusao) | Fusão para o palco do jogo da aula 15; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Pior caso: 3 em cada”, “Mais uma”, “Contar”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “São duas caixas, e a meta é garantir quatro peças numa delas.” | conjunto | Visual do jogo: as duas caixas vazias e as peças fora delas. | Helena `apontar-d` (atencao) | caixas | apresentar o caso |
-| 9 | “Antes de pôr, aposte: quatro peças bastam, ou precisa de mais?” | conjunto | Nenhuma peça entra nas caixas. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 7 | “Agora é a sua vez, com caixas.” | medio (fusao) | Fusão para o palco do jogo da aula 15; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Pior caso: 2 em cada”, “Mais uma”, “Contar”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 8 | “São cinco caixas, e a meta é garantir três peças numa delas.” | conjunto | Visual do jogo: as cinco caixas vazias e as peças fora delas. | Helena `apontar-d` (atencao) | caixas | apresentar o caso |
+| 9 | “Antes de pôr, aposte: três peças bastam, ou precisa de mais?” | conjunto | Nenhuma peça entra nas caixas. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Último quadro:** as duas caixas vazias do jogo e as peças fora delas, com o cartão do plano ao lado: a aposta fica com quem assiste.
+**Último quadro:** as cinco caixas vazias do jogo e as peças fora delas, com o cartão do plano ao lado: a aposta fica com quem assiste.
 
 **Acervo usado:** `helena`, `dede-inventor`, `debinha-inventor`, cenário `sala-do-gremio`, objetos `baralho`, `carta-de-naipe`, `monte-de-cartas`, `folha-de-testes`, `cartao-do-plano`, `caixa-do-jogo`, `peca-do-jogo`. O que falta desenhar está no [README](README.md).
 

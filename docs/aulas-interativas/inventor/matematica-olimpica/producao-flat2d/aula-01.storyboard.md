@@ -1,6 +1,6 @@
 # Aula 1 · Contar, comparar e transformar quantidades
 
-Formar o maior número com três cartões pondo o maior na casa que vale mais e justificar, pelo valor de cada casa, por que nenhuma outra ordem ganha. · Faça você: Forme o maior número com 0, 3 e 4. Siga o plano: comece pela centena. Aposta antes de começar: Com 0, 3 e 4, o maior número vai passar de 400? Depois, outro caso: Agora sem registro: forme o maior número com 0, 4 e 5. · Plano do jogo: Maior na centena · Depois a dezena · Ler o número · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Formar o maior número com três cartões pondo o maior na casa que vale mais e justificar, pelo valor de cada casa, por que nenhuma outra ordem ganha. · Faça você: Forme o maior número com 0, 4 e 8. Siga o plano: comece pela centena. Aposta antes de começar: Com 0, 4 e 8, o maior número vai passar de 800? Depois, outro caso: Agora sem registro: forme o maior número com 0, 4 e 5. · Plano do jogo: Maior na centena · Depois a dezena · Ler o número · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/01-contar-e-comparar.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -39,10 +39,10 @@ Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 6 | “O que cada estratégia mostra que a outra não mostra?” | comparacao | As duas metades paradas, lado a lado. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | comparar estratégias |
 | 7 | “A tabela do Dedé mostra que não sobrou nenhum candidato, porque olhou todos.” | comparacao | Embaixo da tabela, o rótulo “Olhou todos”; embaixo das casas, “Explica o porquê”; atrás da tabela, uma tabela-fantasma muito comprida desce além do quadro. | só a voz da Helena | as duas estratégias | comparar estratégias |
 | 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 1; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Maior na centena”, “Depois a dezena”, “Ler o número”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “As cartas são zero, três e quatro.” | conjunto | Visual do jogo: três casas vazias e os cartões 3, 0 e 4 fora delas, aparecendo quando nomeados. | Helena `apontar-d` (atencao) | casas vazias | apresentar o caso |
-| 10 | “Antes de montar, faça a sua aposta: o maior número com essas cartas passa de quatrocentos?” | conjunto | Nenhum cartão entra nas casas. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “As cartas são zero, quatro e oito.” | conjunto | Visual do jogo: três casas vazias e os cartões 4, 0 e 8 fora delas, aparecendo quando nomeados. | Helena `apontar-d` (atencao) | casas vazias | apresentar o caso |
+| 10 | “Antes de montar, faça a sua aposta: o maior número com essas cartas passa de oitocentos?” | conjunto | Nenhum cartão entra nas casas. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Último quadro:** três casas vazias e os cartões 3, 0 e 4 fora delas, com o cartão do plano ao lado: a aposta fica com quem assiste.
+**Último quadro:** três casas vazias e os cartões 4, 0 e 8 fora delas, com o cartão do plano ao lado: a aposta fica com quem assiste.
 
 **Acervo usado:** `helena`, `dede-inventor`, `debinha-inventor`, cenário `clube-de-programacao`, objetos `carta-de-numero`, `tabela-de-ordens`, `casa-tracejada`, `numeral-grande`, `cartao-do-plano`, `cartao-do-jogo`. O que falta desenhar está no [README](README.md).
 

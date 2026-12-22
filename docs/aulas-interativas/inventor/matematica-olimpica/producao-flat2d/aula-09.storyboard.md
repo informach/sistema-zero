@@ -1,6 +1,6 @@
 # Aula 9 · Do desenho à generalização
 
-Achar o que fica numa posição distante de uma sequência que se repete, pulando blocos inteiros e olhando a sobra, e explicar por que sobra zero cai no último lugar do bloco. · Faça você: Estrela, círculo, quadrado... Qual fica na posição 23? Primeiro toque no bloco que se repete. Aposta antes de começar: A posição 23 cai no começo, no meio ou no fim de um bloco? Depois, outro caso: Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo. · Plano do jogo: Achar o bloco · Pular blocos · Ver a sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Achar o que fica numa posição distante de uma sequência que se repete, pulando blocos inteiros e olhando a sobra, e explicar por que sobra zero cai no último lugar do bloco. · Faça você: Estrela, círculo, quadrado... Qual fica na posição 52? Primeiro toque no bloco que se repete. Aposta antes de começar: A posição 52 cai no começo, no meio ou no fim de um bloco? Depois, outro caso: Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo. · Plano do jogo: Achar o bloco · Pular blocos · Ver a sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/09-padroes.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -38,10 +38,10 @@ Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 6 | “A última.” | comparacao | O último arco da reta do Dedé e o 0 da conta da Debinha acendem juntos; a quinta capa da playlist ganha contorno. | só a voz da Helena | as duas estratégias | nomear a ideia |
 | 7 | “A contagem do Dedé mostra o porquê, e a divisão da Debinha é mais rápida com números grandes.” | comparacao | Embaixo da reta, o rótulo “Mostra o porquê”; embaixo da conta, “Rápida com números grandes”. | só a voz da Helena | as duas estratégias | comparar estratégias |
 | 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 9; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Achar o bloco”, “Pular blocos”, “Ver a sobra”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “A fila é estrela, círculo e quadrado, e a pergunta é a posição vinte e três.” | conjunto | Visual do jogo: a fila de estrela, círculo e quadrado, com a casa 23 vazia, sem nenhum bloco marcado. | Helena `apontar-d` (atencao) | fila | apresentar o caso |
-| 10 | “Antes de pular, aposte: a posição vinte e três cai no começo, no meio ou no fim de um bloco?” | conjunto | Nenhum bloco é marcado; a casa 23 pulsa. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “A fila é estrela, círculo e quadrado, e a pergunta é a posição cinquenta e dois.” | conjunto | Visual do jogo: a fila de estrela, círculo e quadrado, com a casa 52 vazia, sem nenhum bloco marcado. | Helena `apontar-d` (atencao) | fila | apresentar o caso |
+| 10 | “Antes de pular, aposte: a posição cinquenta e dois cai no começo, no meio ou no fim de um bloco?” | conjunto | Nenhum bloco é marcado; a casa 52 pulsa. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Último quadro:** a fila de estrela, círculo e quadrado do jogo, com a casa 23 vazia e o cartão do plano ao lado: a aposta fica com quem assiste.
+**Último quadro:** a fila de estrela, círculo e quadrado do jogo, com a casa 52 vazia e o cartão do plano ao lado: a aposta fica com quem assiste.
 
 **Acervo usado:** `helena`, `dede-inventor`, `debinha-inventor`, cenário `onibus-da-excursao`, objetos `celular`, `caixinha-de-som`, `capa-de-musica`, `reta-numerada`, `arco-de-bloco`, `folha-de-contas`, `cartao-do-plano`, `figura-do-jogo`. O que falta desenhar está no [README](README.md).
 

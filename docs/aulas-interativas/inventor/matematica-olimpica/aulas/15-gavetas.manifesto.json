@@ -30,66 +30,66 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Quantas peças garantem 4 numa caixa? Monte o pior caso: 3 em cada.",
+                "prompt": "Quantas peças garantem 3 numa caixa? Monte o pior caso: 2 em cada.",
                 "hints": [
-                  "Espalhe: ponha nas caixas por igual, sem deixar 4 numa.",
+                  "Espalhe: ponha nas caixas por igual, sem deixar 3 numa.",
                   "Toque numa caixa para pôr a próxima peça."
                 ],
                 "config": {
                   "mechanic": "aula_con_caixas",
                   "momento": 1,
-                  "caixas": 2,
-                  "limite": 3,
-                  "pecas": 8,
-                  "lacunas": [1, 1],
-                  "plano": ["Pior caso: 3 em cada", "Mais uma", "Contar"],
+                  "caixas": 5,
+                  "limite": 2,
+                  "pecas": 12,
+                  "lacunas": [2, 2],
+                  "plano": ["Pior caso: 2 em cada", "Mais uma", "Contar"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "Para garantir 4 numa caixa, com 2 caixas, bastam 4 peças?",
+                    "pergunta": "Para garantir 3 numa caixa, com 5 caixas, bastam 3 peças?",
                     "opcoes": ["Bastam", "Precisa mais"]
                   },
                   "porque": {
-                    "pergunta": "Por que 7?",
+                    "pergunta": "Por que 11?",
                     "itens": [
-                      "Com sorte, 4 peças bastam.",
-                      "No pior caso ficam 3 e 3; a 7ª peça faz 4.",
-                      "Porque 2 × 4 − 1."
+                      "Com sorte, 3 peças bastam.",
+                      "No pior caso ficam 2 em cada caixa; a 11ª peça faz 3.",
+                      "Porque 4 × 3 − 1."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_con_caixas",
-                  "espalhar": "Com 4 numa caixa ficou fácil. Espalhe.",
+                  "espalhar": "Com 3 numa caixa ficou fácil. Espalhe.",
                   "registro": [
                     {
-                      "certo": 6,
-                      "outro": "Conte as peças nas duas caixas: 3 e 3."
+                      "certo": 10,
+                      "outro": "Conte as peças nas cinco caixas: 2 em cada."
                     },
                     {
-                      "certo": 7,
+                      "certo": 11,
                       "erros": [
                         {
-                          "valor": 6,
-                          "fala": "Com 6 dá para não ter 4. Conte a peça a mais."
+                          "valor": 10,
+                          "fala": "Com 10 dá para não ter 3. Conte a peça a mais."
                         }
                       ],
-                      "outro": "Some a peça que fez 4: 6 mais 1."
+                      "outro": "Some a peça que fez 3: 10 mais 1."
                     }
                   ],
                   "falas": [
-                    "Quantas peças garantem 4 numa caixa? Monte o pior caso: 3 em cada.",
-                    "3 em cada: é o pior caso. Complete o registro: 3 + 3 é quanto?",
-                    "6 peças e ainda nenhuma caixa com 4. Ponha mais uma.",
-                    "Mais uma fez 4 numa caixa! Complete: 6 + 1 é quanto?"
+                    "Quantas peças garantem 3 numa caixa? Monte o pior caso: 2 em cada.",
+                    "2 em cada: é o pior caso. Complete o registro: 5 × 2 é quanto?",
+                    "10 peças e ainda nenhuma caixa com 3. Ponha mais uma.",
+                    "Mais uma fez 3 numa caixa! Complete: 10 + 1 é quanto?"
                   ],
-                  "explanation": "Isso! No pior caso, 3 em cada: 6. Mais uma garante 4: 7.",
+                  "explanation": "Isso! No pior caso, 2 em cada: 10. Mais uma garante 3: 11.",
                   "previsao": 1,
                   "porque": {
                     "certo": 1,
                     "falas": [
                       "Garantir é no pior caso, não com sorte.",
-                      "Isso! No pior caso, 3 em cada: 6. Mais uma garante 4: 7.",
-                      "Conta que bate por acaso. O pior caso é 3 + 3, mais 1."
+                      "Isso! No pior caso, 2 em cada: 10. Mais uma garante 3: 11.",
+                      "Conta que bate por acaso. O pior caso é 5 × 2, mais 1."
                     ]
                   }
                 }

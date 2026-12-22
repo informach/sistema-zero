@@ -71,7 +71,7 @@ AULAS = {
    ]),
    C('Tirar o meio uma vez só', [H, D, B], 'sala-de-aula-fundamental', {D: 'dede-inventor-escola', B: 'debinha-inventor-escola'},
      ['quadro-branco', 'mascara-de-teatro', 'nota-musical', 'aro-desenhado', 'conta-armada', 'cartao-do-plano', 'aros-do-jogo'],
-     'os dois aros vazios do jogo, A e B, com 13, 11 e 3 ao lado e o cartão do plano: a pergunta fica com quem assiste', [
+     'os dois aros vazios do jogo, A e B, com 26, 18 e 6 ao lado e o cartão do plano: a pergunta fica com quem assiste', [
     F('w', 'Na semana cultural, catorze colegas se inscreveram no teatro, dez na música, e sete nas duas oficinas.', 'conjunto', 'Sala do 6º ano; no quadro branco, uma máscara de teatro com 14, uma nota musical com 10 e as duas juntas com 7; Dedé e Debinha de uniforme diante do quadro. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'quadro', 'situar', 'aparecer', 'cena'),
     F('e', 'O Dedé foi pela conta: catorze mais dez, vinte e quatro, menos os sete do meio: dezessete.', 'comparacao', 'Na metade esquerda do quadro, a conta do Dedé, uma parte de cada vez: 14 + 10 = 24 e 24 − 7 = 17.', '', 'quadro', 'mostrar a estratégia 1', 'aparecer', 'conta-do-dede'),
     F('e', 'A Debinha foi pelas regiões: só teatro são sete, só música são três, e o meio tem sete. Sete, mais três, mais sete: dezessete também.', 'comparacao', 'Na metade direita, na mesma altura, os aros da Debinha com 7, 7 e 3 nas regiões, acesos um de cada vez.', '', 'conta do Dedé', 'mostrar a estratégia 2', 'contar', 'aros-da-debinha'),
@@ -79,8 +79,8 @@ AULAS = {
     F('r', 'Porque a soma dos dois grupos conta o meio duas vezes, então tire o meio uma vez só. Tirando duas vezes, os sete colegas das duas oficinas sumiriam da contagem.', 'comparacao', 'O meio aparece dentro do 14 e dentro do 10; um dos dois brilhos some; ao lado, a conta 24 − 7 − 7 = 10 aparece riscada, e o meio dos aros fica vazio por um instante.', '', 'aros da Debinha', 'explicar', 'contorno', 'duas-estrategias'),
     F('p', 'A conta é mais rápida, e o desenho mostra cada pessoa no lugar dela. Quando os dois concordam, a resposta fica segura.', 'comparacao', 'O 17 acende ao mesmo tempo na conta e nos aros.', '', 'as duas estratégias', 'comparar estratégias', 'comparar', 'duas-estrategias'),
     F('u', 'Agora é a sua vez, com dois aros. O plano tem três passos: os dois juntos, só A e só B, e todos.', 'medio', 'Fusão para o palco do jogo da aula 22; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Os dois juntos”, “Só A e só B”, “Todos”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('e', 'Treze pessoas usam A, onze usam B, e três usam os dois.', 'conjunto', 'Visual do jogo: dois aros vazios, A e B, e os números 13, 11 e 3 ao lado, aparecendo quando falados.', 'h:apontar-d/atencao', 'aros vazios', 'apresentar o caso', 'aparecer', 'aros-do-jogo'),
-    F('c', 'Onde ficam os três que usam os dois, e quantas pessoas usam pelo menos um?', 'conjunto', 'Nenhum número entra nos aros.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'aros-do-jogo', pausa=3),
+    F('e', 'Vinte e seis pessoas usam A, dezoito usam B, e seis usam os dois.', 'conjunto', 'Visual do jogo: dois aros vazios, A e B, e os números 26, 18 e 6 ao lado, aparecendo quando falados.', 'h:apontar-d/atencao', 'aros vazios', 'apresentar o caso', 'aparecer', 'aros-do-jogo'),
+    F('c', 'Onde ficam os seis que usam os dois, e quantas pessoas usam pelo menos um?', 'conjunto', 'Nenhum número entra nos aros.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'aros-do-jogo', pausa=3),
     X('u', 'Para descobrir, clique em Próxima parte.'),
    ]),
   ]),
@@ -106,7 +106,7 @@ AULAS = {
    ]),
    C('Conferir somando', [H, D, B], 'clube-de-programacao', {D: 'dede-inventor-escola', B: 'debinha-inventor-escola'},
      ['telao-de-ranking', 'conta-armada', 'numeral-grande', 'cartao-do-plano', 'quadro-do-jogo'],
-     'o quadro de ordens do jogo com 4006 em fichas e a conta 4006 menos 1756 sem resultado, com o cartão do plano ao lado: a aposta fica com quem assiste', [
+     'o quadro de ordens do jogo com 5007 em fichas e a conta 5007 menos 1382 sem resultado, com o cartão do plano ao lado: a aposta fica com quem assiste', [
     F('w', 'No campeonato de jogos da escola, o time da Debinha tem cinco mil e dois pontos, e o do Dedé, dois mil setecentos e trinta e seis. Quanto falta para o time do Dedé empatar?', 'conjunto', 'Sala do clube; no telão, o ranking com 5002 e 2736; Dedé e Debinha de uniforme diante dos notebooks. Helena à esquerda.', 'h:apresentar/curiosa d:sentado b:sentado', 'telão', 'situar', 'aparecer', 'cena'),
     F('t', 'O Dedé foi rápido: em cada casa, tirou o número menor do maior e chegou a três mil trezentos e setenta e quatro.', 'comparacao', 'Na metade esquerda, a conta armada do Dedé, coluna por coluna: 4, 3, 7 e 3; 3374 embaixo.', '', 'telão', 'mostrar a estratégia 1', 'aparecer', 'conta-do-dede'),
     F('e', 'A Debinha fez com as trocas, como no jogo das moedas, e chegou a dois mil duzentos e sessenta e seis.', 'comparacao', 'Na metade direita, na mesma altura, a conta da Debinha com as trocas marcadas em cima das colunas: 2266.', '', 'conta do Dedé', 'mostrar a estratégia 2', 'aparecer', 'conta-da-debinha'),
@@ -114,7 +114,7 @@ AULAS = {
     F('n', 'Some o resultado com o que foi tirado: tem de voltar ao número de cima. Com o resultado do Dedé, a soma passa de seis mil. Com o da Debinha, volta exatamente a cinco mil e dois.', 'comparacao', 'Embaixo de cada conta, a soma de conferência: 3374 + 2736 = 6110, com um x vermelho; 2266 + 2736 = 5002, com um visto verde.', '', 'as contas', 'conferir', 'comparar', 'conferencia'),
     F('r', 'O atalho do Dedé esqueceu que, em três casas, o número de cima era o menor. Ali precisava de troca, e não de inverter a conta.', 'medio', 'Helena de volta; Dedé olha a conta e faz cara de descoberta; Debinha aponta a coluna das unidades.', 'h:apresentar/atencao d:surpresa b:apontar-d', 'contas', 'explicar o engano', 'troca-estado', 'cena'),
     F('u', 'Agora é a sua vez. O plano tem três passos: trocar quando falta, tirar por ordem e conferir somando.', 'medio', 'Fusão para o palco do jogo da aula 23; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Trocar quando falta”, “Tirar por ordem”, “Conferir somando”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'A conta é quatro mil e seis menos mil setecentos e cinquenta e seis. Antes de começar, aposte: o resultado dá mais ou menos que dois mil?', 'conjunto', 'Visual do jogo: o quadro de ordens com 4006 em fichas e a conta 4006 menos 1756, sem resultado.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'quadro-do-jogo', pausa=3, ancora='Antes de começar, aposte: o resultado dá mais ou menos que dois mil?'),
+    F('c', 'A conta é cinco mil e sete menos mil trezentos e oitenta e dois. Antes de começar, aposte: o resultado dá mais ou menos que quatro mil?', 'conjunto', 'Visual do jogo: o quadro de ordens com 5007 em fichas e a conta 5007 menos 1382, sem resultado.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'quadro-do-jogo', pausa=3, ancora='Antes de começar, aposte: o resultado dá mais ou menos que quatro mil?'),
     X('u', 'Para descobrir, clique em Próxima parte.'),
    ]),
   ]),
@@ -141,7 +141,7 @@ AULAS = {
    ]),
    C('Os quatro pedaços', [H, D, B], 'horta-da-escola-inventor', {D: 'dede-inventor-horta', B: 'debinha-inventor-horta'},
      ['canteiro-em-malha', 'muda-de-alface', 'prancheta', 'linha-de-corte', 'numeral-grande', 'cartao-do-plano', 'retangulo-do-jogo'],
-     'o retângulo do jogo, de 26 por 15, sobre a malha e sem nenhum corte, com o cartão do plano ao lado: a aposta fica com quem assiste', [
+     'o retângulo do jogo, de 43 por 16, sobre a malha e sem nenhum corte, com o cartão do plano ao lado: a aposta fica com quem assiste', [
     F('w', 'Na horta da escola, a Debinha e o Dedé vão plantar alface num canteiro de dezessete covas por treze.', 'conjunto', 'Horta da escola; Dedé e Debinha de luvas e chapéu diante de um canteiro marcado por barbante em malha de 17 por 13. Helena à esquerda.', 'h:apresentar/curiosa b:repouso d:repouso', 'canteiro', 'situar', 'aparecer', 'cena'),
     F('t', 'A Debinha cortou os lados e fez dez vezes dez, cem, mais sete vezes três, vinte e um: cento e vinte e uma mudas.', 'comparacao', 'Na metade esquerda, a malha da Debinha com os cortes e só dois pedaços pintados, o de 10 por 10 e o de 7 por 3; 121 embaixo.', '', 'canteiro', 'mostrar a estratégia 1', 'aparecer', 'malha-da-debinha'),
     F('e', 'O Dedé fez os quatro pedaços: cem, mais trinta, mais setenta, mais vinte e um. Duzentas e vinte e uma mudas.', 'comparacao', 'Na metade direita, na mesma escala, a malha do Dedé com os quatro pedaços pintados: 100, 30, 70 e 21; 221 embaixo.', '', 'malha da Debinha', 'mostrar a estratégia 2', 'contar', 'malha-do-dede'),
@@ -149,7 +149,7 @@ AULAS = {
     F('r', 'Os outros dois pedaços, dez por três e sete por dez. Os quatro pedaços cobrem o retângulo inteiro, sem sobrar nem repetir, por isso todos entram na soma.', 'comparacao', 'Os dois retângulos sem cor da malha da Debinha se acendem com 30 e 70; agora as duas malhas ficam iguais.', '', 'malha do Dedé', 'explicar o engano', 'contorno', 'malha-da-debinha'),
     F('p', 'Uma estimativa também avisa: dezessete por treze fica perto de quinze por quinze, que dá duzentos e vinte e cinco. Cento e vinte e um estava longe demais.', 'medio', 'Helena de volta; a Debinha refaz a conta na prancheta e sorri; o Dedé faz sinal de positivo.', 'h:apresentar/satisfeita b:surpresa d:comemorar', 'malhas', 'conferir pela estimativa', 'troca-estado', 'cena'),
     F('u', 'Agora é a sua vez. O plano tem três passos: cortar os lados, fazer as quatro áreas e somar.', 'medio', 'Fusão para o palco do jogo da aula 24; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Cortar os lados”, “Quatro áreas”, “Somar”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'O retângulo mede vinte e seis por quinze. Antes de cortar, aposte: a área passa de trezentos?', 'conjunto', 'Visual do jogo: o retângulo de 26 por 15 sobre a malha, sem nenhum corte.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'retangulo-do-jogo', pausa=3, ancora='Antes de cortar, aposte: a área passa de trezentos?'),
+    F('c', 'O retângulo mede quarenta e três por dezesseis. Antes de cortar, aposte: a área passa de seiscentos?', 'conjunto', 'Visual do jogo: o retângulo de 43 por 16 sobre a malha, sem nenhum corte.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'retangulo-do-jogo', pausa=3, ancora='Antes de cortar, aposte: a área passa de seiscentos?'),
     X('u', 'Para descobrir, clique em Próxima parte.'),
    ]),
   ]),

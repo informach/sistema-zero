@@ -1,6 +1,6 @@
 # Aula 17 · Pistas, certezas e contraexemplos
 
-Tirar de uma regra com todo só o que ela garante, sem usá-la ao contrário, e derrubar uma conclusão com um contraexemplo, sabendo que vários testes favoráveis não bastam. · Faça você: Comece pelo plano: toque na placa e leia a regra. Aposta antes de começar: A regra fala de todo triângulo. Ela diz algo dos quadrados? Depois, outro caso: Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra. · Plano do jogo: Ler a regra · Olhar o cartão · Concluir · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Tirar de uma regra com todo só o que ela garante, sem usá-la ao contrário, e derrubar uma conclusão com um contraexemplo, sabendo que vários testes favoráveis não bastam. · Faça você: Comece pelo plano: toque na placa e leia a regra. Aposta antes de começar: A regra fala de todo quadrado. Ela diz algo dos círculos? Depois, outro caso: Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra. · Plano do jogo: Ler a regra · Olhar o cartão · Concluir · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/17-logica.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -37,10 +37,10 @@ Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 6 | “Por que eles não bastaram?” | comparacao | As duas metades paradas, lado a lado. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | comparar estratégias |
 | 7 | “Porque testes que dão certo só falam daqueles casos.” | comparacao | Embaixo da tabela, o rótulo “Só esses casos”; embaixo do baú, “Derruba a conclusão”. | só a voz da Helena | as duas estratégias | comparar estratégias |
 | 8 | “Agora é a sua vez, com cartões.” | medio (fusao) | Fusão para o palco do jogo da aula 17; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Ler a regra”, “Olhar o cartão”, “Concluir”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “A placa diz: todo triângulo é listrado.” | conjunto | Visual do jogo: a placa “todo triângulo é listrado” e o cartão triangular, sem nada desenhado por dentro. | Helena `apontar-d` (atencao) | cartão | apresentar o caso |
+| 9 | “A placa diz: todo quadrado é liso.” | conjunto | Visual do jogo: a placa “todo quadrado é liso” e o cartão quadrado, sem nada desenhado por dentro. | Helena `apontar-d` (atencao) | cartão | apresentar o caso |
 | 10 | “O que essa regra garante sobre esse cartão?” | conjunto | O cartão continua sem nada por dentro. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Último quadro:** a placa “todo triângulo é listrado” e o cartão triangular do jogo, sem nada desenhado por dentro, com o cartão do plano ao lado: a pergunta fica com quem assiste.
+**Último quadro:** a placa “todo quadrado é liso” e o cartão quadrado do jogo, sem nada desenhado por dentro, com o cartão do plano ao lado: a pergunta fica com quem assiste.
 
 **Acervo usado:** `helena`, `dede-inventor`, `debinha-inventor`, cenário `escape-room-da-feira`, objetos `bau`, `fita-verde`, `pista-de-papel`, `placa-da-regra`, `tabela-de-testes`, `cartao-do-plano`, `cartao-do-jogo`. O que falta desenhar está no [README](README.md).
 

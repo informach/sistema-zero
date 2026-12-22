@@ -1,6 +1,6 @@
 # Aula 19 · Códigos e números escondidos
 
-Descobrir o valor escondido num código tirando dos dois lados o que já se conhece e repartindo o resto, começando pela pista de um símbolo só e conferindo os valores em todas as pistas. · Faça você: As duas peças são iguais. Tire 6 cubinhos dos dois lados, um de cada vez. Aposta antes de começar: Duas peças e mais 6 somam 16. Cada peça vale mais que 6? Depois, outro caso: Cada símbolo esconde um número. Quanto vale a estrela? Olhe a pista 1. · Plano do jogo: Tirar o 6 · Repartir · Conferir · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Descobrir o valor escondido num código tirando dos dois lados o que já se conhece e repartindo o resto, começando pela pista de um símbolo só e conferindo os valores em todas as pistas. · Faça você: As duas peças são iguais. Tire 9 cubinhos dos dois lados, um de cada vez. Aposta antes de começar: Duas peças e mais 9 somam 17. Cada peça vale mais que 9? Depois, outro caso: Cada símbolo esconde um número. Quanto vale a estrela? Olhe a pista 1. · Plano do jogo: Tirar o 9 · Repartir · Conferir · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/19-codigos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -35,10 +35,10 @@ Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 4 | “E o sol, quanto vale?” | comparacao | Nada se mexe; a pista 2 pulsa. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
 | 5 | “Na segunda pista, coração mais sol vale dez.” | comparacao | Na metade direita, sol = 4; depois a pista 3 acende com 4 + 4 + 6 = 14 e um sinal de certo. | só a voz da Helena | tabela da Debinha | conferir |
 | 6 | “O chute pode até acertar uma pista por sorte.” | comparacao | As duas metades lado a lado: a tabela de chutes com um X e as contas do Dedé com três sinais de certo. | só a voz da Helena | as duas estratégias | comparar estratégias |
-| 7 | “Agora é a sua vez, com a balança.” | medio (fusao) | Fusão para o palco do jogo da aula 19; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar o 6”, “Repartir”, “Conferir”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “As duas peças são iguais, e com seis cubinhos elas equilibram dezesseis.” | conjunto | Visual do jogo: a balança reta com as duas peças iguais e seis cubinhos de um lado, dezesseis do outro. | Helena `apontar-d` (atencao) | balança | apresentar o caso |
-| 9 | “Antes de tirar qualquer cubinho, aposte: cada peça vale mais ou menos que seis?” | conjunto | Nenhum cubinho sai. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 7 | “Agora é a sua vez, com a balança.” | medio (fusao) | Fusão para o palco do jogo da aula 19; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar o 9”, “Repartir”, “Conferir”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 8 | “As duas peças são iguais, e com nove cubinhos elas equilibram dezessete.” | conjunto | Visual do jogo: a balança reta com as duas peças iguais e nove cubinhos de um lado, dezessete do outro. | Helena `apontar-d` (atencao) | balança | apresentar o caso |
+| 9 | “Antes de tirar qualquer cubinho, aposte: cada peça vale mais ou menos que nove?” | conjunto | Nenhum cubinho sai. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Último quadro:** a balança do jogo reta, com as duas peças iguais e seis cubinhos de um lado e dezesseis do outro, e o cartão do plano ao lado: a aposta fica com quem assiste.
+**Último quadro:** a balança do jogo reta, com as duas peças iguais e nove cubinhos de um lado e dezessete do outro, e o cartão do plano ao lado: a aposta fica com quem assiste.
 
 **Acervo usado:** `helena`, `dede-inventor`, `debinha-inventor`, cenário `quarto-da-debinha-inventor`, objetos `mensagem-cifrada`, `simbolo-coracao`, `simbolo-sol`, `tabela-de-chutes`, `cartao-do-plano`, `balanca-do-jogo`, `cubinho`. O que falta desenhar está no [README](README.md).

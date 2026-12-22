@@ -1,6 +1,6 @@
 # Aula 30 · Comprimento, massa e capacidade: a unidade importa
 
-Pôr as duas medidas na mesma unidade antes de subtrair, achar quanto ainda cabe até um limite completando até ele e conferir o resultado somando. · Faça você: A caixa aguenta 6 kg e já tem 5650 g. Primeiro, tudo em gramas: 6 kg são quantos gramas? Aposta antes de começar: A caixa aguenta 6 kg e já tem 5650 g. Ainda cabe mais de 1 kg? Depois, outro caso: Agora aguenta 3 kg e já tem 2475 g. Quantos gramas ainda cabem? · Plano do jogo: Tudo em gramas · Completar até o limite · Quanto falta · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Pôr as duas medidas na mesma unidade antes de subtrair, achar quanto ainda cabe até um limite completando até ele e conferir o resultado somando. · Faça você: A caixa aguenta 8 kg e já tem 7350 g. Primeiro, tudo em gramas: 8 kg são quantos gramas? Aposta antes de começar: A caixa aguenta 8 kg e já tem 7350 g. Ainda cabe mais de meio quilo? Depois, outro caso: Agora aguenta 3 kg e já tem 2475 g. Quantos gramas ainda cabem? · Plano do jogo: Tudo em gramas · Completar até o limite · Quanto falta · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/30-medidas-unidades.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -36,8 +36,8 @@ Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 5 | “Completar evita as trocas em cadeia por cima dos zeros, e a conta armada funciona em qualquer caso.” | comparacao | Embaixo da conta, o rótulo “Funciona sempre”; embaixo da reta, “Sem trocas”. | só a voz da Helena | as duas estratégias | comparar estratégias |
 | 6 | “Para ter certeza, complete até o limite e confira somando: mil trezentos e sessenta mais seiscentos e quarenta dá dois mil.” | detalhe | Aparece 1360 + 640 = 2000, e a mala na balança chega exatamente ao limite. | só a voz da Helena | reta | conferir |
 | 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 30; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tudo em gramas”, “Completar até o limite”, “Quanto falta”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas.” | conjunto | Visual do jogo: a caixa na balança de ponteiro, com o ponteiro antes da linha vermelha. | Helena `apontar-d` (atencao) | balança | apresentar o caso |
-| 9 | “Antes de pôr qualquer peso, aposte: ainda cabe mais ou menos que um quilo?” | conjunto | O ponteiro não se mexe. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “A caixa aguenta oito quilos e já tem sete mil trezentos e cinquenta gramas.” | conjunto | Visual do jogo: a caixa na balança de ponteiro, com o ponteiro antes da linha vermelha. | Helena `apontar-d` (atencao) | balança | apresentar o caso |
+| 9 | “Antes de pôr qualquer peso, aposte: ainda cabe mais ou menos que meio quilo?” | conjunto | O ponteiro não se mexe. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** a caixa do jogo na balança de ponteiro, com o ponteiro antes da linha vermelha e o cartão do plano ao lado: a aposta fica com quem assiste.
 

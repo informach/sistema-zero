@@ -1,6 +1,6 @@
 # Aula 31 · Semanas, meses e intervalos de tempo
 
-Achar quanto de um intervalo passa de uma hora marcada cortando o tempo no marco: primeiro quanto falta até ele, depois o que sobra do total. · Faça você: O evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h? Ande até as 10h. Aposta antes de começar: O evento passa das 10h por mais ou menos de 1 hora? Depois, outro caso: O filme começa às 14h50 e dura 100 minutos. Em quantos minutos passa das 15h? · Plano do jogo: Até as 10h · O que passa das 10h · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Achar quanto de um intervalo passa de uma hora marcada cortando o tempo no marco: primeiro quanto falta até ele, depois o que sobra do total. · Faça você: O ensaio começa às 8h30 e dura 150 minutos. Em quantos minutos passa das 9h? Ande até as 9h. Aposta antes de começar: O ensaio passa das 9h por mais ou menos de 1 hora? Depois, outro caso: O filme começa às 14h50 e dura 100 minutos. Em quantos minutos passa das 15h? · Plano do jogo: Até as 9h · O que passa das 9h · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/31-calendario.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -35,10 +35,10 @@ Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 5 | “A Debinha achou a hora do fim, duas e cinquenta e cinco, e mediu do sinal até lá: cinquenta e cinco minutos.” | comparacao | Na metade direita, na mesma escala, a linha da Debinha com o fim marcado em 14h55 e o trecho de 14h até 14h55 aceso com 55 min. | só a voz da Helena | linha do Dedé | mostrar a estratégia 2 |
 | 6 | “Por que os dois caminhos tinham de dar igual?” | comparacao | As duas linhas paradas, uma sobre a outra, com a bandeirinha das 14h alinhada. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | comparar estratégias |
 | 7 | “Porque os dois olham o mesmo pedaço da linha, o que fica depois da bandeirinha: um mede esse pedaço, o outro tira do total o pedaço de antes.” | comparacao | O trecho depois da bandeirinha acende ao mesmo tempo nas duas linhas. | só a voz da Helena | as duas linhas | nomear a ideia |
-| 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 31; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Até as 10h”, “O que passa das 10h”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “O evento começa às nove e quarenta e cinco e dura noventa minutos.” | conjunto | Visual do jogo: a linha do tempo começando às 9h45, com a marca das 10h e os blocos apagados. | Helena `apontar-d` (atencao) | linha | apresentar o caso |
-| 10 | “Antes de andar, aposte: o evento passa das dez por mais ou menos de uma hora?” | conjunto | Nenhum bloco acende. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 31; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Até as 9h”, “O que passa das 9h”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 9 | “O ensaio começa às oito e meia e dura cento e cinquenta minutos.” | conjunto | Visual do jogo: a linha do tempo começando às 8h30, com a marca das 9h e os blocos apagados. | Helena `apontar-d` (atencao) | linha | apresentar o caso |
+| 10 | “Antes de andar, aposte: o ensaio passa das nove por mais ou menos de uma hora?” | conjunto | Nenhum bloco acende. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Último quadro:** a linha do tempo do jogo começando às 9h45, com a marca das 10h e os blocos apagados, e o cartão do plano ao lado: a aposta fica com quem assiste.
+**Último quadro:** a linha do tempo do jogo começando às 8h30, com a marca das 9h e os blocos apagados, e o cartão do plano ao lado: a aposta fica com quem assiste.
 
 **Acervo usado:** `helena`, `dede-inventor`, `debinha-inventor`, cenário `sala-de-aula-fundamental`, objetos `relogio-de-ponteiros`, `linha-do-tempo`, `bandeirinha-do-marco`, `folha-de-contas`, `balao-de-pensamento`, `cartao-do-plano`, `linha-do-tempo-do-jogo`. O que falta desenhar está no [README](README.md).

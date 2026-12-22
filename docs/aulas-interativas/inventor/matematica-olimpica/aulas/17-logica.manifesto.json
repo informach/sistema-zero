@@ -32,29 +32,29 @@
                 "kind": "faisca_game",
                 "prompt": "Comece pelo plano: toque na placa e leia a regra.",
                 "hints": [
-                  "Leia a regra: ela fala de todo triângulo.",
-                  "O cartão é um triângulo. O que a regra diz dele?"
+                  "Leia a regra: ela fala de todo quadrado.",
+                  "O cartão é um quadrado. O que a regra diz dele?"
                 ],
                 "config": {
                   "mechanic": "aula_con_pistas",
                   "momento": 1,
                   "regra": {
-                    "forma": "triangulo",
-                    "pintura": "listrado"
+                    "forma": "quadrado",
+                    "pintura": "liso"
                   },
-                  "cartao": "triangulo",
+                  "cartao": "quadrado",
                   "plano": ["Ler a regra", "Olhar o cartão", "Concluir"],
                   "tema": "#a51957",
                   "previsao": {
-                    "pergunta": "A regra fala de todo triângulo. Ela diz algo dos quadrados?",
+                    "pergunta": "A regra fala de todo quadrado. Ela diz algo dos círculos?",
                     "opcoes": ["Diz", "Não diz"]
                   },
                   "porque": {
-                    "pergunta": "Por que ele tem que ser listrado?",
+                    "pergunta": "Por que ele tem que ser liso?",
                     "itens": [
-                      "A regra vale para todo triângulo, e este é triângulo.",
-                      "A maioria dos cartões é listrada.",
-                      "Porque eu vi as listras."
+                      "A regra vale para todo quadrado, e este é quadrado.",
+                      "A maioria dos cartões é lisa.",
+                      "Porque eu vi que era liso."
                     ]
                   }
                 },
@@ -62,39 +62,39 @@
                   "mechanic": "aula_con_pistas",
                   "falas": [
                     "Comece pelo plano: toque na placa e leia a regra.",
-                    "A regra: todo triângulo é listrado. Agora toque no cartão.",
-                    "O cartão é um triângulo. Como ele é por dentro?",
+                    "A regra: todo quadrado é liso. Agora toque no cartão.",
+                    "O cartão é um quadrado. Como ele é por dentro?",
                     "Isso! Agora complete o registro: leve o desenho certo para a lacuna."
                   ],
                   "conclusao": {
-                    "certa": "listrado",
+                    "certa": "liso",
                     "erros": [
                       {
-                        "valor": "liso",
-                        "fala": "Liso não pode: a regra vale para todo triângulo."
+                        "valor": "listrado",
+                        "fala": "Listrado não pode: a regra vale para todo quadrado."
                       },
                       {
                         "valor": "nao",
-                        "fala": "Dá para saber, sim. A regra garante: todo triângulo é listrado."
+                        "fala": "Dá para saber, sim. A regra garante: todo quadrado é liso."
                       }
                     ]
                   },
                   "desenho": {
-                    "certa": "listrado",
+                    "certa": "liso",
                     "erros": [
                       {
-                        "valor": "liso",
-                        "fala": "Liso não pode: o cartão é triângulo, e todo triângulo é listrado."
+                        "valor": "listrado",
+                        "fala": "Listrado não pode: o cartão é quadrado, e todo quadrado é liso."
                       }
                     ]
                   },
-                  "explanation": "Isso! A regra vale para todo triângulo: esse cartão é listrado.",
+                  "explanation": "Isso! A regra vale para todo quadrado: esse cartão é liso.",
                   "previsao": 1,
                   "porque": {
                     "certo": 0,
                     "falas": [
-                      "Isso! A regra vale para todo triângulo: esse cartão é listrado.",
-                      "Maioria não garante. A regra sobre todo triângulo garante.",
+                      "Isso! A regra vale para todo quadrado: esse cartão é liso.",
+                      "Maioria não garante. A regra sobre todo quadrado garante.",
                       "O cartão estava virado: quem garante é a regra."
                     ]
                   }

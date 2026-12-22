@@ -1,6 +1,6 @@
 # Aula 29 · Escolher e conferir as quatro operações
 
-Decidir quantos grupos guardam todas as peças fazendo grupos cheios e olhando a sobra, e explicar por que uma sobra, mesmo pequena, pede mais um grupo. · Faça você: Guarde as 31 peças. Cabem 5 em cada caixa. Toque numa caixa para encher. Aposta antes de começar: 31 peças em caixas de 5: bastam 6 caixas? Depois, outro caso: Agora são 47 peças e cabem 6 em cada caixa. Guarde todas. · Plano do jogo: Encher caixas · Ver a sobra · Contar caixas · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Decidir quantos grupos guardam todas as peças fazendo grupos cheios e olhando a sobra, e explicar por que uma sobra, mesmo pequena, pede mais um grupo. · Faça você: Guarde as 26 peças. Cabem 5 em cada caixa. Toque numa caixa para encher. Aposta antes de começar: 26 peças em caixas de 5: bastam 5 caixas? Depois, outro caso: Agora são 47 peças e cabem 6 em cada caixa. Guarde todas. · Plano do jogo: Encher caixas · Ver a sobra · Contar caixas · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/29-operacoes.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -36,9 +36,9 @@ Duração estimada: 87 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 5 | “A reta da Debinha mostra cada mesa enchendo; a tabuada do Dedé chega mais rápido quando o número é grande.” | comparacao | Embaixo da reta, o rótulo “Cada mesa”; embaixo da tabuada, “Mais rápido”; nas duas metades, cinco bolinhas soltas acendem. | só a voz da Helena | as duas estratégias | nomear a ideia |
 | 6 | “Sobraram cinco pessoas.” | detalhe | As cinco bolinhas soltas vão para uma nona mesa, com um lugar vazio. | só a voz da Helena | mesas cheias | interpretar a sobra |
 | 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 29; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Encher caixas”, “Ver a sobra”, “Contar caixas”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “São trinta e uma peças, e cabem cinco em cada caixa.” | conjunto | Visual do jogo: as 31 peças num montinho e as caixas vazias ao lado, aparecendo quando nomeadas. | Helena `apontar-d` (atencao) | caixas vazias | apresentar o caso |
-| 9 | “Antes de guardar, aposte: seis caixas bastam, ou precisa de mais?” | conjunto | Nenhuma peça entra nas caixas. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “São vinte e seis peças, e cabem cinco em cada caixa.” | conjunto | Visual do jogo: as 26 peças num montinho e as caixas vazias ao lado, aparecendo quando nomeadas. | Helena `apontar-d` (atencao) | caixas vazias | apresentar o caso |
+| 9 | “Antes de guardar, aposte: cinco caixas bastam, ou precisa de mais?” | conjunto | Nenhuma peça entra nas caixas. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Último quadro:** as 31 peças num montinho e as caixas vazias do jogo, com o cartão do plano ao lado: a aposta fica com quem assiste.
+**Último quadro:** as 26 peças num montinho e as caixas vazias do jogo, com o cartão do plano ao lado: a aposta fica com quem assiste.
 
 **Acervo usado:** `helena`, `dede-inventor`, `debinha-inventor`, cenário `salao-do-churrasco`, objetos `mesa-de-seis-lugares`, `reta-numerada`, `tabuada`, `bolinha-de-pessoa`, `cartao-do-plano`, `caixas-do-jogo`, `peca-do-jogo`. O que falta desenhar está no [README](README.md).

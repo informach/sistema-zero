@@ -34,7 +34,7 @@ AULAS = {
    ]),
    C('A tabela e a regra', [H, D, B], 'clube-de-programacao', {D: 'dede-inventor-escola', B: 'debinha-inventor-escola'},
      ['carta-de-numero', 'tabela-de-ordens', 'casa-tracejada', 'numeral-grande', 'cartao-do-plano', 'cartao-do-jogo'],
-     'três casas vazias e os cartões 3, 0 e 4 fora delas, com o cartão do plano ao lado: a aposta fica com quem assiste', [
+     'três casas vazias e os cartões 4, 0 e 8 fora delas, com o cartão do plano ao lado: a aposta fica com quem assiste', [
     F('w', 'No clube de programação da escola, a Debinha quis conferir a regra do Dedé com outras cartas: dois, nove e seis.', 'conjunto', 'Sala do clube; Dedé e Debinha de uniforme na bancada, com o notebook aberto e três cartas grandes, 2, 9 e 6. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'bancada', 'situar', 'aparecer', 'cena'),
     F('e', 'O Dedé fez uma tabela com todas as ordens possíveis, da menor para a maior: são seis números.', 'comparacao', 'Na metade esquerda do quadro, uma tabela cresce linha a linha: 269, 296, 629, 692, 926 e 962.', '', 'cartas', 'mostrar a estratégia 1', 'aparecer', 'tabela-do-dede'),
     F('e', 'A Debinha foi casa por casa: o nove na centena, porque é a casa que vale mais. Sobraram o dois e o seis.', 'comparacao', 'Na metade direita, na mesma altura, três casas tracejadas da Debinha; o 9 entra na centena; o 2 e o 6 ficam fora, esperando.', '', 'tabela do Dedé', 'mostrar a estratégia 2', 'mover', 'casas-da-debinha'),
@@ -43,8 +43,8 @@ AULAS = {
     F('c', 'Os dois chegaram ao mesmo número. O que cada estratégia mostra que a outra não mostra?', 'comparacao', 'As duas metades paradas, lado a lado.', '', 'tudo', 'comparar estratégias', alvo='duas-estrategias', pausa=3, ancora='O que cada estratégia mostra que a outra não mostra?'),
     F('p', 'A tabela do Dedé mostra que não sobrou nenhum candidato, porque olhou todos. A regra da Debinha explica por que o maior vence, e continua rápida com mais cartas: com cinco cartas, a tabela teria cento e vinte linhas.', 'comparacao', 'Embaixo da tabela, o rótulo “Olhou todos”; embaixo das casas, “Explica o porquê”; atrás da tabela, uma tabela-fantasma muito comprida desce além do quadro.', '', 'as duas estratégias', 'comparar estratégias', 'comparar', 'duas-estrategias'),
     F('u', 'Agora é a sua vez. O plano tem três passos: primeiro, o maior na centena; depois, a dezena; e, por fim, ler o número.', 'medio', 'Fusão para o palco do jogo da aula 1; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Maior na centena”, “Depois a dezena”, “Ler o número”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('e', 'As cartas são zero, três e quatro.', 'conjunto', 'Visual do jogo: três casas vazias e os cartões 3, 0 e 4 fora delas, aparecendo quando nomeados.', 'h:apontar-d/atencao', 'casas vazias', 'apresentar o caso', 'aparecer', 'casas-e-cartoes'),
-    F('c', 'Antes de montar, faça a sua aposta: o maior número com essas cartas passa de quatrocentos?', 'conjunto', 'Nenhum cartão entra nas casas.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'casas-vazias', pausa=3),
+    F('e', 'As cartas são zero, quatro e oito.', 'conjunto', 'Visual do jogo: três casas vazias e os cartões 4, 0 e 8 fora delas, aparecendo quando nomeados.', 'h:apontar-d/atencao', 'casas vazias', 'apresentar o caso', 'aparecer', 'casas-e-cartoes'),
+    F('c', 'Antes de montar, faça a sua aposta: o maior número com essas cartas passa de oitocentos?', 'conjunto', 'Nenhum cartão entra nas casas.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'casas-vazias', pausa=3),
     X('u', 'Para descobrir, clique em Próxima parte.'),
    ]),
    C('Olho no raciocínio: setenta e cinco contra oito', [H, D, B], 'quadra-da-escola', {D: 'dede-inventor-esporte', B: 'debinha-inventor-esporte'},
@@ -64,7 +64,7 @@ AULAS = {
 
  # ───────────── Aula 2 · frações do resto (jogo: aula_con_fracoes, com previsão e "Por quê?")
  2: dict(
-  objetivo='Tirar frações seguidas de uma quantidade dizendo qual é o inteiro em cada passo, e prever o que acontece com o resultado quando a quantidade do começo dobra.',
+  objetivo='Tirar frações seguidas de uma quantidade dizendo qual é o inteiro em cada passo, e prever o que acontece com o resultado quando a quantidade do começo muda.',
   rever=('No vídeo: depois do primeiro passo, o que sobrou vira o novo inteiro.',
          'No vídeo: em cada passo, diga qual é o inteiro.'),
   clipes=[
@@ -83,7 +83,7 @@ AULAS = {
    ]),
    C('Se o começo dobra', [H, D, B], 'laboratorio-maker', {D: 'dede-inventor', B: 'debinha-inventor'},
      ['figurinha', 'album', 'barra-de-quadradinhos', 'folha-de-contas', 'linha-de-corte', 'cartao-do-plano', 'barra-do-jogo'],
-     'a barra de 12 peças do jogo inteira, sem nenhum corte, com o cartão do plano ao lado: a aposta fica com quem assiste', [
+     'a barra de 18 peças do jogo inteira, sem nenhum corte, com o cartão do plano ao lado: a aposta fica com quem assiste', [
     F('w', 'O Dedé tinha quarenta figurinhas repetidas. Trocou um quarto delas com a Debinha e, depois, metade do que sobrou com o primo.', 'conjunto', 'Bancada do laboratório; Dedé com um monte de figurinhas e um álbum aberto; Debinha ao lado. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'figurinhas', 'situar', 'aparecer', 'cena'),
     F('n', 'Em cada passo, diga qual é o inteiro. No primeiro, são as quarenta: um quarto são dez, e sobram trinta. No segundo, o inteiro são as trinta: metade são quinze, e ficam quinze com o Dedé.', 'detalhe', 'Uma barra de 40 quadradinhos: um quarto, 10, fica cinza; os 30 restantes ganham contorno e se cortam ao meio; 15 ficam claros.', '', 'barra', 'retomar a ideia', 'separar-juntar', 'barra'),
     F('c', 'E se ele tivesse oitenta repetidas, o dobro? Quantas ficariam com ele?', 'detalhe', 'Nada se mexe.', '', 'tudo', 'prever', alvo='barra', pausa=3, ancora='E se ele tivesse oitenta repetidas, o dobro?'),
@@ -93,8 +93,8 @@ AULAS = {
     F('p', 'Porque cada passo pega uma fração do que existe. Se o começo dobra, cada pedaço dobra junto, e o que sobra também dobra.', 'comparacao', 'Os cortes da barra de 40 deslizam para baixo e caem exatamente sobre os cortes da barra de 80.', '', 'folha da Debinha', 'nomear a ideia', 'comparar', 'barras-do-dede'),
     F('t', 'Mas isso só vale porque os dois passos são frações. Se um passo fosse dar cinco figurinhas, dobrar o começo não dobraria o fim.', 'medio', 'Helena de volta; ao lado dela, um cartão com “dê 5” e um ponto de interrogação.', 'h:apresentar/atencao', 'barras', 'o limite da hipótese', 'aparecer', 'cena'),
     F('u', 'Agora é a sua vez, com uma barra. O plano tem três passos: usar a metade, um terço do resto e contar o que sobra.', 'medio', 'Fusão para o palco do jogo da aula 2; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Usar a metade”, “Terço do resto”, “Contar o que sobra”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('e', 'A barra tem doze peças.', 'conjunto', 'Visual do jogo: a barra de 12 peças inteira, sem nenhum corte.', 'h:apontar-d/atencao', 'barra', 'apresentar o caso', 'aparecer', 'barra-do-jogo'),
-    F('c', 'Antes de cortar, aposte: no fim, vão sobrar mais ou menos que seis peças?', 'conjunto', 'Nenhum corte aparece.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'barra-do-jogo', pausa=3),
+    F('e', 'A barra tem dezoito peças.', 'conjunto', 'Visual do jogo: a barra de 18 peças inteira, sem nenhum corte.', 'h:apontar-d/atencao', 'barra', 'apresentar o caso', 'aparecer', 'barra-do-jogo'),
+    F('c', 'Antes de cortar, aposte: no fim, vão sobrar mais ou menos que nove peças?', 'conjunto', 'Nenhum corte aparece.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'barra-do-jogo', pausa=3),
     X('u', 'Para descobrir, clique em Próxima parte.'),
    ]),
    C('Olho no raciocínio: o terço de quê?', [H, D, B], 'cozinha-de-casa', {D: 'dede-inventor', B: 'debinha-inventor'},
@@ -133,7 +133,7 @@ AULAS = {
    ]),
    C('Passo a passo ou pela barra', [H, D, B], 'clube-de-programacao', {D: 'dede-inventor-escola', B: 'debinha-inventor-escola'},
      ['notebook', 'personagem-do-jogo', 'barra-de-forca', 'coluna-de-dez-por-cento', 'folha-de-contas', 'cartao-do-plano', 'barra-do-jogo'],
-     'a barra do jogo inteira, cem por cento igual a duzentos, sem nenhuma coluna nova, com o cartão do plano ao lado: a aposta fica com quem assiste', [
+     'a barra do jogo inteira, cem por cento igual a oitocentos, sem nenhuma coluna nova, com o cartão do plano ao lado: a aposta fica com quem assiste', [
     F('w', 'No jogo que a Debinha está fazendo, a força do herói começa em cinquenta. Um poder aumenta a força em dez por cento, e depois um veneno tira vinte por cento.', 'conjunto', 'Sala do clube; no notebook da Debinha, um herói com uma barra de força marcada 50, um frasco de poder e um frasco de veneno. Dedé ao lado. Helena à esquerda.', 'h:apresentar/curiosa b:sentado d:sentado', 'notebook', 'situar', 'aparecer', 'cena'),
     F('e', 'O Dedé foi passo a passo: dez por cento de cinquenta são cinco, e a força foi para cinquenta e cinco; vinte por cento de cinquenta e cinco são onze, e ela caiu para quarenta e quatro.', 'comparacao', 'Na metade esquerda, a folha de contas do Dedé, uma linha de cada vez: 50 + 5 = 55 e 55 − 11 = 44.', '', 'notebook', 'mostrar a estratégia 1', 'aparecer', 'contas-do-dede'),
     F('e', 'A Debinha usou a barra: uma coluna a mais no aumento e, depois, duas colunas da barra nova a menos.', 'comparacao', 'Na metade direita, na mesma altura, a barra de força da Debinha: ganha uma coluna de 5, vira 55, é redividida em 10 colunas de 5,5 e perde duas.', '', 'folha do Dedé', 'mostrar a estratégia 2', 'barra', 'barra-da-debinha'),
@@ -141,8 +141,8 @@ AULAS = {
     F('c', 'E se a força começasse em cem, o dobro? Dá para saber o fim sem refazer nada?', 'comparacao', 'Nada se mexe.', '', 'tudo', 'prever', alvo='duas-estrategias', pausa=3, ancora='Dá para saber o fim sem refazer nada?'),
     F('n', 'Dá. Cada coluna dobra junto com a barra, então o fim também dobra: oitenta e oito. O Dedé refez as contas e confirmou.', 'comparacao', 'A barra da Debinha se estica até o dobro, com as colunas dobrando junto; 88 aparece; na folha do Dedé, 100 + 10 = 110 e 110 − 22 = 88.', '', 'barra de 50', 'conferir', 'barra', 'duas-estrategias'),
     F('u', 'Agora é a sua vez. O plano tem três passos: aumentar vinte por cento, fazer a nova base e tirar vinte e cinco por cento.', 'medio', 'Fusão para o palco do jogo da aula 3; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Aumentar 20%”, “Nova base”, “Tirar 25%”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('e', 'A barra toda é cem por cento, igual a duzentos.', 'conjunto', 'Visual do jogo: a barra inteira, 100% = 200, com as colunas de 10%, sem nenhuma coluna nova.', 'h:apontar-d/atencao', 'barra', 'apresentar o caso', 'aparecer', 'barra-do-jogo'),
-    F('c', 'Antes de mexer, aposte: depois de aumentar e de tirar, a barra volta a duzentos, fica acima ou fica abaixo?', 'conjunto', 'Nenhuma coluna se mexe.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'barra-do-jogo', pausa=3),
+    F('e', 'A barra toda é cem por cento, igual a oitocentos.', 'conjunto', 'Visual do jogo: a barra inteira, 100% = 800, com as colunas de 10%, sem nenhuma coluna nova.', 'h:apontar-d/atencao', 'barra', 'apresentar o caso', 'aparecer', 'barra-do-jogo'),
+    F('c', 'Antes de mexer, aposte: depois de aumentar e de tirar, a barra volta a oitocentos, fica acima ou fica abaixo?', 'conjunto', 'Nenhuma coluna se mexe.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'barra-do-jogo', pausa=3),
     X('u', 'Para descobrir, clique em Próxima parte.'),
    ]),
    C('Olho no raciocínio: desconto em cima de desconto', [H, D, B], 'loja-de-esportes', {D: 'dede-inventor', B: 'debinha-inventor'},
@@ -180,7 +180,7 @@ AULAS = {
    ]),
    C('Quando a escala muda', [H, D, B], 'quarto-do-dede-inventor', {D: 'dede-inventor', B: 'debinha-inventor'},
      ['notebook', 'mapa-da-fase', 'regua-de-escola', 'folha-de-contas', 'grafico-idade-altura', 'cartao-do-plano', 'mapa-do-jogo', 'analogia-zoom-do-mapa'],
-     'o mapa do jogo com o segmento e a régua fora dele, a escala 1 : 2000 no canto e o cartão do plano ao lado: a aposta fica com quem assiste', [
+     'o mapa do jogo com o segmento e a régua fora dele, a escala 1 : 8000 no canto e o cartão do plano ao lado: a aposta fica com quem assiste', [
     F('w', 'No mapa da fase que o Dedé desenhou, cada centímetro valia dez metros do jogo, e um corredor de cinco centímetros tinha cinquenta metros.', 'conjunto', 'Quarto do Dedé; no notebook, o mapa da fase com um corredor marcado e o rótulo 1 cm = 10 m; Debinha sentada ao lado. Helena à esquerda.', 'h:apresentar/curiosa d:sentado b:sentado', 'notebook', 'situar', 'aparecer', 'cena'),
     F('e', 'Depois, ele resolveu que o mundo do jogo seria maior: sem redesenhar o mapa, cada centímetro passou a valer trinta metros.', 'detalhe', 'O rótulo do mapa troca para 1 cm = 30 m; o corredor continua com os mesmos 5 cm na régua.', '', 'mapa', 'mudar a escala', 'troca-estado', 'rotulo'),
     F('c', 'O corredor continua com cinco centímetros no mapa. E de verdade, dentro do jogo?', 'detalhe', 'Nada se mexe.', '', 'tudo', 'prever', alvo='corredor', pausa=3, ancora='E de verdade, dentro do jogo?'),
@@ -189,8 +189,8 @@ AULAS = {
     F('p', 'É a proporcionalidade: quando o valor de cada centímetro muda, a distância de verdade muda na mesma proporção.', 'comparacao', 'As duas estratégias com 150 m acesos ao mesmo tempo.', '', 'as duas estratégias', 'nomear a ideia', 'comparar', 'duas-estrategias'),
     F('e', 'É como o zoom do mapa no celular: quando você afasta o zoom, o mesmo centímetro da tela passa a mostrar muito mais rua.', 'proximo', 'Desenho de 2 a 3 s no mesmo traço: um celular com um mapa; o zoom se afasta e, no mesmo pedaço da tela, aparecem mais quarteirões.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
     F('t', 'Mas nem tudo é proporcional. A idade e a altura, por exemplo: com o dobro da idade, ninguém fica com o dobro da altura.', 'medio', 'Helena de volta; ao lado dela, um gráfico simples de altura por idade que sobe e depois quase para.', 'h:apresentar/atencao', 'gráfico', 'o limite da ideia', 'aparecer', 'grafico', transicao='corte'),
-    F('u', 'Agora é a sua vez. O plano tem três passos: medir no mapa, lembrar que cada centímetro vale dois mil e passar a metros.', 'medio', 'Fusão para o palco do jogo da aula 4; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Medir no mapa”, “Cada cm vale 2000”, “Passar a metros”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'O mapa tem escala um para dois mil. Antes de medir, aposte: três centímetros nesse mapa dão mais ou menos que cem metros na rua?', 'conjunto', 'Visual do jogo: o mapa com o segmento, a régua fora dele e a escala 1 : 2000 no canto; nada é medido.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'mapa-do-jogo', pausa=3, ancora='Antes de medir, aposte: três centímetros nesse mapa dão mais ou menos que cem metros na rua?'),
+    F('u', 'Agora é a sua vez. O plano tem três passos: medir no mapa, lembrar que cada centímetro vale oito mil e passar a metros.', 'medio', 'Fusão para o palco do jogo da aula 4; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Medir no mapa”, “Cada cm vale 8000”, “Passar a metros”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
+    F('c', 'O mapa tem escala um para oito mil. Antes de medir, aposte: três centímetros nesse mapa dão mais ou menos que cem metros na rua?', 'conjunto', 'Visual do jogo: o mapa com o segmento, a régua fora dele e a escala 1 : 8000 no canto; nada é medido.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'mapa-do-jogo', pausa=3, ancora='Antes de medir, aposte: três centímetros nesse mapa dão mais ou menos que cem metros na rua?'),
     X('u', 'Para descobrir, clique em Próxima parte.'),
    ]),
    C('Olho no raciocínio: um quarto do tamanho de uma piscina', [H, D, B], 'quarto-da-debinha-inventor', {D: 'dede-inventor', B: 'debinha-inventor'},

@@ -1,6 +1,6 @@
 # Aula 22 · Conjuntos que se sobrepõem
 
-Contar quem está em pelo menos um de dois grupos pondo no meio quem está nos dois, e explicar por que a soma dos dois grupos conta o meio duas vezes. · Faça você: 13 usam A, 11 usam B e 3 usam os dois. Onde ficam os 3? Toque na região. Aposta antes de começar: Quem usa pelo menos um: dá 13 + 11 = 24? Depois, outro caso: Agora: 15 usam A, 12 usam B e 5 usam os dois. Quantos usam pelo menos um? · Plano do jogo: Os dois juntos · Só A e só B · Todos · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Contar quem está em pelo menos um de dois grupos pondo no meio quem está nos dois, e explicar por que a soma dos dois grupos conta o meio duas vezes. · Faça você: 26 usam A, 18 usam B e 6 usam os dois. Onde ficam os 6? Toque na região. Aposta antes de começar: Quem usa pelo menos um: dá 26 + 18 = 44? Depois, outro caso: Agora: 15 usam A, 12 usam B e 5 usam os dois. Quantos usam pelo menos um? · Plano do jogo: Os dois juntos · Só A e só B · Todos · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/22-conjuntos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -25,7 +25,7 @@ Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-22-aplicar · Tirar o meio uma vez só
 
-Duração estimada: 82 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `sala-de-aula-fundamental` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`, Debinha Inventor `debinha-inventor-escola`
+Duração estimada: 83 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `sala-de-aula-fundamental` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`, Debinha Inventor `debinha-inventor-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -36,9 +36,9 @@ Duração estimada: 82 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 5 | “Porque a soma dos dois grupos conta o meio duas vezes, então tire o meio uma vez só.” | comparacao | O meio aparece dentro do 14 e dentro do 10; um dos dois brilhos some; ao lado, a conta 24 − 7 − 7 = 10 aparece riscada, e o meio dos aros fica vazio por um instante. | só a voz da Helena | aros da Debinha | explicar |
 | 6 | “A conta é mais rápida, e o desenho mostra cada pessoa no lugar dela.” | comparacao | O 17 acende ao mesmo tempo na conta e nos aros. | só a voz da Helena | as duas estratégias | comparar estratégias |
 | 7 | “Agora é a sua vez, com dois aros.” | medio (fusao) | Fusão para o palco do jogo da aula 22; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Os dois juntos”, “Só A e só B”, “Todos”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Treze pessoas usam A, onze usam B, e três usam os dois.” | conjunto | Visual do jogo: dois aros vazios, A e B, e os números 13, 11 e 3 ao lado, aparecendo quando falados. | Helena `apontar-d` (atencao) | aros vazios | apresentar o caso |
-| 9 | “Onde ficam os três que usam os dois, e quantas pessoas usam pelo menos um?” | conjunto | Nenhum número entra nos aros. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “Vinte e seis pessoas usam A, dezoito usam B, e seis usam os dois.” | conjunto | Visual do jogo: dois aros vazios, A e B, e os números 26, 18 e 6 ao lado, aparecendo quando falados. | Helena `apontar-d` (atencao) | aros vazios | apresentar o caso |
+| 9 | “Onde ficam os seis que usam os dois, e quantas pessoas usam pelo menos um?” | conjunto | Nenhum número entra nos aros. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Último quadro:** os dois aros vazios do jogo, A e B, com 13, 11 e 3 ao lado e o cartão do plano: a pergunta fica com quem assiste.
+**Último quadro:** os dois aros vazios do jogo, A e B, com 26, 18 e 6 ao lado e o cartão do plano: a pergunta fica com quem assiste.
 
 **Acervo usado:** `helena`, `dede-inventor`, `debinha-inventor`, cenário `sala-de-aula-fundamental`, objetos `quadro-branco`, `mascara-de-teatro`, `nota-musical`, `aro-desenhado`, `conta-armada`, `cartao-do-plano`, `aros-do-jogo`. O que falta desenhar está no [README](README.md).
