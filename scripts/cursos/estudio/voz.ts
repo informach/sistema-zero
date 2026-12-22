@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -9,7 +9,42 @@ const { alignment, anchor, spoken } = await import(
   pathToFileURL(join(EDISVG_APP, '../../packages/edi-speech/src/phones.ts')).href
 )
 type Interval = { start: number; end: number; text: string }
-function part(name: string) {
+// Mede cada tomada mono antes de juntar os personagens e inserir as pausas.
+// Ganho constante preserva a interpretação. O limitador compensa o próprio atraso.
+export function nivelarVoz(raw: Buffer) {
+  const input = ['-nostats', '-hide_banner', '-f', 's16le', '-ar', '48000', '-ac', '1', '-i', '-']
+  const meter = spawnSync(
+    'ffmpeg',
+    [...input, '-af', 'ebur128=framelog=verbose', '-f', 'null', '-'],
+    {
+      input: raw,
+      windowsHide: true,
+    },
+  )
+  if (meter.error) throw meter.error
+  const level = Number(meter.stderr.toString().match(/\bI:\s*(-?[\d.]+) LUFS/)?.[1])
+  if (meter.status !== 0 || !Number.isFinite(level) || level < -55)
+    throw Error('Não foi possível medir a voz. Confira a gravação antes de montar a aula.')
+  // A margem de 1 LU cobre a redução do limitador e das codificações MP3/AAC.
+  const gain = Math.min(12, -17 - level)
+  const result = execFileSync(
+    'ffmpeg',
+    [
+      '-v',
+      'error',
+      ...input,
+      '-af',
+      `volume=${gain.toFixed(2)}dB,alimiter=limit=0.77:attack=5:release=80:level=0:latency=1`,
+      '-f',
+      's16le',
+      '-',
+    ],
+    { input: raw, maxBuffer: 64e6, windowsHide: true },
+  )
+  if (result.length !== raw.length) throw Error('O ajuste de volume alterou a duração da tomada')
+  return result
+}
+function part(name: string, nivelar: boolean) {
   const base = join(work, name),
     source = JSON.parse(read(base + '.json')),
     text = read(base + '.txt').trim()
@@ -24,7 +59,7 @@ function part(name: string) {
     ['-v', 'error', '-i', base + '.mp3', '-ar', '48000', '-ac', '1', '-f', 's16le', '-'],
     { maxBuffer: 64e6 },
   )
-  return { text, raw, phones, words }
+  return { text, raw: nivelar ? nivelarVoz(raw) : raw, phones, words }
 }
 const hz = 96000
 function saveTiming(out: string, pauses: { start: number; end: number }[]) {
@@ -41,13 +76,13 @@ type Line = {
   vez?: number
   retiming?: [number, number][]
 }
-function replaceLines(take: ReturnType<typeof part>, lines: Line[]) {
+function replaceLines(take: ReturnType<typeof part>, lines: Line[], nivelar: boolean) {
   const cuts = lines
     .map((line) => ({ ...line, ...anchor(take.words, line.fala, line.vez) }))
     .sort((a, b) => b.start - a.start)
   let limit = take.raw.length / hz
   for (const cut of cuts) {
-    const guest = part(cut.tomada)
+    const guest = part(cut.tomada, nivelar)
     if (cut.retiming) {
       const map = cut.retiming
       if (
@@ -118,11 +153,12 @@ export function narrar(
   lines: Line[] = [],
   estimateIncludesPauses = false,
   margin = 0,
+  nivelar = false,
 ) {
   if (estimate === undefined) {
-    const take = part(name)
+    const take = part(name, nivelar)
     if (take.text !== text.trim()) throw Error('Voz e roteiro divergentes')
-    replaceLines(take, lines)
+    replaceLines(take, lines, nivelar)
     return finalize(take, text, stops, out, lines, margin)
   }
   const tokens = spoken(text)

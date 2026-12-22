@@ -35,13 +35,30 @@ REFERENCES={
  'zappy':'art/edisvg/derived/zappy-falando.edisvg'
 }
 
+def espelhar_braco_zappy(svg):
+ # No arquivo do EdiSVG o traço avulso da direita tem duas pinturas extras
+ # de ponta a ponta. Use as três peças da esquerda no mesmo plano, atrás
+ # do corpo, refletindo em x=250 antes de aplicar a escala do personagem.
+ def grupo(node):
+  matches=re.findall(fr'<g data-edi-object="node-{node}[^"]*" [^>]*>((?:<path [^>]*></path>)+)</g>',svg)
+  if len(matches)!=1:raise ValueError(f'Confira o braço do Zappy no EdiSVG ({node})')
+  return matches[0]
+ pecas=''.join(grupo(node) for node in ('29056f62','1dec174c','2a267142'))
+ antigo=grupo('5f729476')
+ if antigo.count('<path ')!=3 or pecas.count('<path ')!=3 or 'viewBox="0 0 500 500"' not in svg:
+  raise ValueError('A arte oficial do Zappy mudou. Confira traços e eixo de simetria.')
+ direito=f'<g id="zappy-braco-direito" transform="translate(500 0) scale(-1 1)">{pecas}</g>'
+ inicio=svg.index('<g data-edi-object="node-29056f62')
+ fim=svg.index('<g data-edi-object="node-5f729476')
+ return svg[:inicio]+direito+svg[inicio:fim]+svg[svg.index('</g>',fim)+4:]
+
 def source(row):
  cid,label,age,gender,hs,shirt=row
  if cid=='zappy':
   original=(HERE/'zappy-oficial.svg').read_text(encoding='utf-8').strip()
-  inner=re.sub(r'^<svg\b[^>]*>|</svg>$','',original)
+  inner=re.sub(r'^<svg\b[^>]*>|</svg>$','',espelhar_braco_zappy(original))
   body=f'<g data-character="zappy" data-official="true" data-label="Zappy oficial" data-canonical-source="art/edisvg/derived/zappy-falando.edisvg"><g transform="translate(0 110) scale(.96)">{inner}</g></g>'
-  desc='Arte oficial existente, exportada pelo renderer original do EdiSVG. Geometria preservada; sem redesenho.'
+  desc='Zappy oficial do EdiSVG com o braço direito espelhado a partir do esquerdo.'
  else:
   body=desenho.body(row)
   desc='Rosto, cabelo e óculos do acervo canônico; roupa por idade, sexo e função; geometria vetorial articulável.'

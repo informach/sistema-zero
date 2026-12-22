@@ -4,11 +4,47 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { catalog } from './catalogo'
 import { isSpark, sparkModel } from './faisca'
-import { read } from './kit'
-import { inspect, prepare, recipe } from './receita'
+import { art, read } from './kit'
+import { inspect, prepare, recipe, zappyArt } from './receita'
 import { textoDoDialogo } from './unidade'
+import { nivelarVoz } from './voz'
 
 const clips = catalog().filter(isSpark)
+
+test('Faísca • Zappy mantém os três traços do braço esquerdo em espelho durante a fala', () => {
+  const source = read(join(art, 'prototipos/zappy.svg'))
+  const paths = ['29056f62', '1dec174c', '2a267142'].map((id) => {
+    const piece = source.split('<g data-edi-object="node-' + id)[1]?.split('</g>')[0]
+    return piece?.match(/<path [^>]+><\/path>/)?.[0]
+  })
+  expect(paths.every(Boolean)).toBe(true)
+  const speaking = zappyArt(source)
+  expect(speaking).toContain(
+    '<g id="zappy-braco-direito" transform="translate(500 0) scale(-1 1)">' +
+      paths.join('') +
+      '</g>',
+  )
+  expect(source).not.toContain('data-edi-object="node-5f729476')
+})
+
+test('Faísca • nivela as vozes sem deslocar a fala nem preencher o silêncio', () => {
+  const tone = (amplitude: number) => {
+    const raw = Buffer.alloc(2 * 48000)
+    for (let i = 4800; i < 43200; i++)
+      raw.writeInt16LE(Math.round(amplitude * Math.sin((Math.PI * i) / 24)), i * 2)
+    const adjusted = nivelarVoz(raw)
+    expect(adjusted.length).toBe(raw.length)
+    expect(adjusted.subarray(0, 9600).equals(Buffer.alloc(9600))).toBe(true)
+    expect(adjusted.subarray(86400).equals(Buffer.alloc(9600))).toBe(true)
+    return adjusted.readInt16LE(2 * 24012)
+  }
+  const quiet = tone(3200)
+  const loud = tone(12000)
+  expect(quiet).toBeGreaterThan(3200)
+  expect(loud).toBeLessThan(12000)
+  expect(Math.abs(20 * Math.log10(quiet / loud))).toBeLessThan(0.3)
+  expect(() => nivelarVoz(Buffer.alloc(96000))).toThrow()
+})
 
 test('Faísca • a direção de voz do Zappy preserva as palavras da pergunta', () => {
   const fala = 'Ih, será que ficaram mais ursinhos?'

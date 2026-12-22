@@ -1,0 +1,764 @@
+{
+  "versao": 1,
+  "cenario": "faisca-mat-sala",
+  "marca": false,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 190,
+      "y": 126,
+      "escala": 1.12
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1730,
+      "y": 267,
+      "escala": 0.96,
+      "ate": "agora é a sua vez"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Eu quero o mesmo tanto nas duas garagens!",
+      "tomada": "fala-dede-matematica-3"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "azul",
+      "arte": "faisca-mat-garagem-azul",
+      "x": 405,
+      "y": 168,
+      "escala": 1,
+      "ate": "agora é a sua vez",
+      "entrada": "fixa"
+    },
+    {
+      "id": "amarela",
+      "arte": "faisca-mat-garagem-amarela",
+      "x": 1095,
+      "y": 168,
+      "escala": 1,
+      "ate": "agora é a sua vez",
+      "entrada": "fixa"
+    },
+    {
+      "id": "foco-3",
+      "arte": "faisca-mat-foco",
+      "x": 472,
+      "y": 736,
+      "escala": 1,
+      "de": {
+        "fala": "acompanhe o carrinho vermelho",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": "ele sai da garagem",
+      "entrada": "crescer"
+    },
+    {
+      "id": "carro-verde",
+      "arte": "faisca-mat-carro-verde",
+      "x": 495,
+      "y": 299,
+      "escala": 1,
+      "ate": "agora é a sua vez",
+      "entrada": "fixa",
+      "mover": []
+    },
+    {
+      "id": "carro-roxo",
+      "arte": "faisca-mat-carro-roxo",
+      "x": 495,
+      "y": 447,
+      "escala": 1,
+      "ate": "agora é a sua vez",
+      "entrada": "fixa",
+      "mover": []
+    },
+    {
+      "id": "carro-laranja",
+      "arte": "faisca-mat-carro-laranja",
+      "x": 495,
+      "y": 595,
+      "escala": 1,
+      "ate": "agora é a sua vez",
+      "entrada": "fixa",
+      "mover": []
+    },
+    {
+      "id": "carro-vermelho",
+      "arte": "faisca-mat-carro-vermelho",
+      "x": 495,
+      "y": 743,
+      "escala": 1,
+      "ate": "agora é a sua vez",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "ele sai da garagem",
+            "offset": 0.22,
+            "vez": 1
+          },
+          "x": 850,
+          "y": 743,
+          "duracao": 1.22,
+          "arco": 5
+        },
+        {
+          "em": {
+            "fala": "e entra na amarela",
+            "offset": 0.03,
+            "vez": 1
+          },
+          "x": 1185,
+          "y": 595,
+          "duracao": 1.08,
+          "arco": 25
+        }
+      ]
+    },
+    {
+      "id": "carro-rosa",
+      "arte": "faisca-mat-carro-rosa",
+      "x": 1185,
+      "y": 299,
+      "escala": 1,
+      "ate": "agora é a sua vez",
+      "entrada": "fixa",
+      "mover": []
+    },
+    {
+      "id": "carro-turquesa",
+      "arte": "faisca-mat-carro-turquesa",
+      "x": 1185,
+      "y": 447,
+      "escala": 1,
+      "ate": "agora é a sua vez",
+      "entrada": "fixa",
+      "mover": []
+    },
+    {
+      "id": "retoma-0",
+      "arte": "faisca-mat-par",
+      "x": 727,
+      "y": 341,
+      "escala": 1,
+      "de": "fazendo pares sobram",
+      "ate": {
+        "fala": "acompanhe o carrinho vermelho",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "retoma-1",
+      "arte": "faisca-mat-par",
+      "x": 727,
+      "y": 489,
+      "escala": 1,
+      "de": {
+        "fala": "fazendo pares sobram",
+        "offset": 0.55,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "acompanhe o carrinho vermelho",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "seta-sai",
+      "arte": "faisca-mat-destaque",
+      "x": 297,
+      "y": 757,
+      "escala": 0.94,
+      "de": {
+        "fala": "uma garagem perde",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "ate": "e a outra ganha",
+      "entrada": "crescer"
+    },
+    {
+      "id": "seta-chega",
+      "arte": "faisca-mat-destaque",
+      "x": 1014,
+      "y": 614,
+      "escala": 0.94,
+      "de": {
+        "fala": "e a outra ganha",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "ate": "uma mudança só",
+      "entrada": "crescer"
+    },
+    {
+      "id": "tres-azul",
+      "arte": "faisca-mat-n3",
+      "x": 559,
+      "y": 754,
+      "escala": 1.04,
+      "de": {
+        "fala": "três na azul",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "ate": "vamos conferir com os pares",
+      "entrada": "crescer"
+    },
+    {
+      "id": "tres-amarelo",
+      "arte": "faisca-mat-n3",
+      "x": 1250,
+      "y": 754,
+      "escala": 1.04,
+      "de": "e três na amarela",
+      "ate": "vamos conferir com os pares",
+      "entrada": "crescer"
+    },
+    {
+      "id": "linha-0",
+      "arte": "faisca-mat-par",
+      "x": 727,
+      "y": 341,
+      "escala": 1,
+      "de": {
+        "fala": "um par dois pares",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "ate": "agora é a sua vez",
+      "entrada": "crescer"
+    },
+    {
+      "id": "linha-1",
+      "arte": "faisca-mat-par",
+      "x": 727,
+      "y": 489,
+      "escala": 1,
+      "de": {
+        "fala": "dois pares três pares",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "ate": "agora é a sua vez",
+      "entrada": "crescer"
+    },
+    {
+      "id": "linha-2",
+      "arte": "faisca-mat-par",
+      "x": 727,
+      "y": 637,
+      "escala": 1,
+      "de": {
+        "fala": "três pares todos",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "ate": "agora é a sua vez",
+      "entrada": "crescer"
+    },
+    {
+      "id": "mesa",
+      "arte": "faisca-mat-jogo-pratos",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "um prato tem cinco",
+      "entrada": "fixa",
+      "fundoIntegral": true
+    },
+    {
+      "id": "prato-0",
+      "arte": "faisca-mat-prato",
+      "x": 148,
+      "y": 245,
+      "escala": 1.46,
+      "de": "um prato tem cinco",
+      "entrada": "fixa"
+    },
+    {
+      "id": "morango-0-0",
+      "arte": "faisca-mat-morango",
+      "x": 263.34000000000003,
+      "y": 391,
+      "escala": 1.6222222222222222,
+      "de": "um prato tem cinco",
+      "entrada": "crescer"
+    },
+    {
+      "id": "morango-0-1",
+      "arte": "faisca-mat-morango",
+      "x": 400.58,
+      "y": 391,
+      "escala": 1.6222222222222222,
+      "de": "um prato tem cinco",
+      "entrada": "crescer"
+    },
+    {
+      "id": "morango-0-2",
+      "arte": "faisca-mat-morango",
+      "x": 537.8199999999999,
+      "y": 391,
+      "escala": 1.6222222222222222,
+      "de": "um prato tem cinco",
+      "entrada": "crescer"
+    },
+    {
+      "id": "morango-0-3",
+      "arte": "faisca-mat-morango",
+      "x": 675.06,
+      "y": 391,
+      "escala": 1.6222222222222222,
+      "de": "um prato tem cinco",
+      "entrada": "crescer"
+    },
+    {
+      "id": "morango-0-4",
+      "arte": "faisca-mat-morango",
+      "x": 469.2,
+      "y": 519.48,
+      "escala": 1.6222222222222222,
+      "de": "um prato tem cinco",
+      "entrada": "crescer"
+    },
+    {
+      "id": "prato-1",
+      "arte": "faisca-mat-prato",
+      "x": 1012,
+      "y": 245,
+      "escala": 1.46,
+      "de": "um prato tem cinco",
+      "entrada": "fixa"
+    },
+    {
+      "id": "morango-1-0",
+      "arte": "faisca-mat-morango",
+      "x": 1195.96,
+      "y": 455.24,
+      "escala": 1.6222222222222222,
+      "de": "o outro tem três",
+      "entrada": "crescer"
+    },
+    {
+      "id": "morango-1-1",
+      "arte": "faisca-mat-morango",
+      "x": 1333.2,
+      "y": 455.24,
+      "escala": 1.6222222222222222,
+      "de": "o outro tem três",
+      "entrada": "crescer"
+    },
+    {
+      "id": "morango-1-2",
+      "arte": "faisca-mat-morango",
+      "x": 1470.44,
+      "y": 455.24,
+      "escala": 1.6222222222222222,
+      "de": "o outro tem três",
+      "entrada": "crescer"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.45,
+      "pose": "apresentar",
+      "segundos": 1.73
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "E se a gente passar",
+        "offset": 0.48,
+        "vez": 1
+      },
+      "pose": "pensar",
+      "segundos": 1.68
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "todos têm par",
+        "offset": 0.5,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.8
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "todos têm par",
+        "offset": 0.43,
+        "vez": 1
+      },
+      "pose": "maos-ao-alto",
+      "segundos": 1.64
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "agora é a sua vez",
+        "offset": 0.42,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.75
+    }
+  ],
+  "camera": [
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "ate": "fazendo pares sobram",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "carro-verde",
+      "de": "fazendo pares sobram",
+      "ate": {
+        "fala": "eu quero o mesmo tanto",
+        "offset": -0.07,
+        "vez": 1
+      },
+      "zoom": 1.32,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "dede-crianca",
+      "de": {
+        "fala": "eu quero o mesmo tanto",
+        "offset": -0.07,
+        "vez": 1
+      },
+      "ate": "E se a gente passar",
+      "zoom": 1.8,
+      "centroX": 1380,
+      "centroY": 444,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "dx": -360,
+          "dy": -140
+        },
+        {
+          "ids": [
+            "helena",
+            "carro-verde",
+            "carro-roxo",
+            "carro-laranja",
+            "carro-vermelho",
+            "carro-rosa",
+            "carro-turquesa",
+            "azul",
+            "amarela",
+            "retoma-0",
+            "retoma-1"
+          ],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "E se a gente passar",
+      "ate": {
+        "fala": "acompanhe o carrinho vermelho",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "carro-vermelho",
+      "de": {
+        "fala": "acompanhe o carrinho vermelho",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": "Reparou uma garagem",
+      "zoom": 1.41,
+      "centroX": 960,
+      "centroY": 601,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "carro-laranja",
+      "de": "Reparou uma garagem",
+      "ate": "Quantos carrinhos ficaram",
+      "zoom": 1.3,
+      "centroX": 960,
+      "centroY": 539,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "Quantos carrinhos ficaram",
+      "ate": {
+        "fala": "três na azul",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "carro-roxo",
+      "de": {
+        "fala": "três na azul",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "ate": "vamos conferir com os pares",
+      "zoom": 1.32,
+      "centroX": 960,
+      "centroY": 542,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "carro-verde",
+      "de": "vamos conferir com os pares",
+      "ate": "todos têm par",
+      "zoom": 1.36,
+      "centroX": 960,
+      "centroY": 538,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "todos têm par",
+      "ate": "agora é a sua vez",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": "agora é a sua vez",
+      "ate": "um prato tem cinco",
+      "zoom": 2.1,
+      "centroX": 960,
+      "centroY": 312,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 770,
+          "dy": -50
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "prato-0",
+      "de": "um prato tem cinco",
+      "ate": {
+        "fala": "experimente",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "prato-0",
+      "de": {
+        "fala": "experimente",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "zoom": 1.08,
+      "centroX": 960,
+      "centroY": 520,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "som": {
+    "efeitos": [
+      {
+        "em": "fazendo pares sobram",
+        "efeito": "clique",
+        "volume": 0.27
+      },
+      {
+        "em": {
+          "fala": "fazendo pares sobram",
+          "offset": 0.55,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.27
+      },
+      {
+        "em": {
+          "fala": "ele sai da garagem",
+          "offset": 0.38,
+          "vez": 1
+        },
+        "efeito": "tecido",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "e entra na amarela",
+          "offset": 0.92,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "um par dois pares",
+          "offset": 0.12,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.27
+      },
+      {
+        "em": {
+          "fala": "dois pares três pares",
+          "offset": 0.12,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.27
+      },
+      {
+        "em": {
+          "fala": "três pares todos",
+          "offset": 0.12,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.27
+      },
+      {
+        "em": {
+          "fala": "um prato tem cinco",
+          "offset": 0.25,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.26
+      },
+      {
+        "em": {
+          "fala": "o outro tem três",
+          "offset": 0.25,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.26
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "O vermelho passa da quarta vaga para a terceira do outro lado",
+      "ilustracao": "carro-vermelho"
+    },
+    {
+      "acao": "Conferência dos três pares",
+      "ilustracao": "linha-2"
+    },
+    {
+      "acao": "Cinco morangos no prato esquerdo e três no direito",
+      "ilustracao": "morango-1-2"
+    }
+  ]
+}

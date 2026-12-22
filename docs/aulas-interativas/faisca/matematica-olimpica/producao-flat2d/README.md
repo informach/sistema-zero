@@ -1,6 +1,6 @@
 # Matemática da Faísca em flat 2D: o acervo da produção
 
-Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 24 clipes, cerca de 19 minutos (1.167 s estimados com as pausas de participação, antes das margens de corte). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
+Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 24 clipes, cerca de 21 minutos (1.233 s estimados com as pausas de participação, antes das margens de corte). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
 
 | Arquivo | O que tem |
 | --- | --- |
@@ -82,6 +82,23 @@ O [pacote editável da aula 2](https://github.com/informach/sistema-zero-aulas-p
 - Nas sete pausas, espere a resposta antes de destacar a dupla ou mostrar números. Verifique o caminho até o ninho quadro a quadro. A palha fica atrás dos patinhos.
 - O jogo começa com quatro pedras cinzas no lago e duas laranjas no carrinho. Mantenha as cores e posições enquanto a Helena explica a ida e a volta. A criança faz as duas ações no jogo.
 
+## Aula 3 · Como deixar os grupos iguais
+
+O [pacote editável da aula 3](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-3-2026-12-22T23-20-09-573Z-3c9ca3.zip) contém o EdiAula e os dois EdiSVG. Consulte as [notas de câmera](aula-03.camera.json). A montagem tem 4.603 quadros a 30 fps. Corte no quadro 2.211 (01:13,700), durante o silêncio.
+
+- Na primeira parte, ligue um carrinho de cada garagem por vez. Espere a previsão da criança antes de destacar as duas sobras. Mostre o mesmo tipo de ligação entre Dedé e Debinha. Zappy fala por si ao perceber que ficou sem par.
+- Reabra a segunda parte com quatro carrinhos na garagem azul e dois na amarela. Depois do pedido do Dedé, acompanhe a transferência do carrinho vermelho sem cortes. Conte os três de cada lado e refaça os pares.
+- Preserve três pausas para resposta em cada parte. No convite ao jogo, mostre cinco morangos em um prato e três no outro. Deixe a criança decidir qual morango mover.
+- Confira os braços do Zappy com as asas abertas e durante a fala. O gerador de protótipos espelha as três peças do braço esquerdo no eixo central do SVG. Use o protótipo da aula para preservar a correção.
+
+### Volume a partir da aula 3
+
+Na Matemática do Faísca, o estúdio mede cada tomada em mono e nivela as vozes antes de inserir os diálogos e as pausas. Para a revisão, espere cerca de −18 LUFS integrados no MP4 e pico real abaixo de −1 dBTP. Escute a passagem da Helena para os outros personagens e a retomada no mesmo volume. Confira também o arquivo final com o comando abaixo. As aulas 1 e 2 mantêm a mixagem anterior.
+
+~~~sh
+ffmpeg -hide_banner -nostats -i aula.mp4 -vn -af ebur128=peak=true:framelog=verbose -f null -
+~~~
+
 ## Cenários
 
 A [sala com tapete](../../../../../art/aulas/estudio/faisca-mat-sala.svg) e as peças da primeira aula ficam em `art/aulas/estudio/faisca-mat-*.svg`. Nas próximas aulas, mantenha fundos claros e destaque o objeto da ação pela forma e pela posição.
@@ -122,7 +139,7 @@ Todos faltam no acervo. Objetos grandes, contorno firme, cor nunca como única p
 
 - **Aula 1**: `cadeirinha` (×3), quatro ursinhos, um deles com laço azul, quatro numerais, mão de indicação, quatro lugares tracejados e três blocos nas cores do jogo. Consulte as [receitas](../../../../../art/aulas/receitas/matematica-olimpica-faisca) e as [notas de câmera](aula-01.camera.json).
 - **Aula 2**: `patinho` (×5, nadando e saindo), `ninho`, `pedra-do-lago`, `carrinho-de-pedras`.
-- **Aula 3**: `garagem-azul`, `garagem-amarela`, `carrinho-de-brinquedo` (×6), `seta-sai`, `seta-chega` (sem números), `prato`, `morango`.
+- **Aula 3** usa garagens azul e amarela, seis carrinhos, ligações entre pares, marcação de sobras, seta de transferência, dois pratos e oito morangos.
 - **Aula 4**: `fio-do-colar`, `conta-redonda`, `conta-quadrada`, `arco-de-grupo` (contorno progressivo), `figura-palma`, `figura-toque`, `lugar-tracejado`, `notas-musicais`.
 - **Aula 5**: `quadrado-de-papel` (deitado e girado, mesmo tamanho), `tesoura-sem-ponta`, `ponto-de-canto`, `triangulo-do-jogo`.
 - **Aula 6**: `tabuleiro-de-trilha`, `pino`, `dado` (faces 1 a 6 em pintas), arco de pulo (trajeto), `pedra-do-jardim`, `mao-de-helena` (mão solta, para apontar sem o corpo).
@@ -137,7 +154,7 @@ Todos faltam no acervo. Objetos grandes, contorno firme, cor nunca como única p
 
 | Aula | Desenho | Frase da fala |
 | --- | --- | --- |
-| 3 | Dedé e Debinha dançando de mãos dadas e o Zappy ao lado, sem par | “É como dançar em pares” |
+| 3 | Dedé e Debinha ligados como os carrinhos, com Zappy ao lado | “E eu fiquei sem par!” |
 | 4 | Debinha cantando, o mesmo grupo de notas voltando duas vezes | “É como o refrão de uma música” |
 | 5 | Dedé de cabeça para baixo na cambalhota, sorrindo | “É como você dando uma cambalhota” |
 | 8 | Dedé e Debinha lado a lado na linha de largada | “É como numa corrida” |

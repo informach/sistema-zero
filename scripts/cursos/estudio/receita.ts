@@ -357,6 +357,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
     r.dialogos,
     isSpark(e) && !!e.c.duracaoEstimadaS,
     margin,
+    e.curso === 'matematica-olimpica-faisca' && e.c.aula >= 3,
   )
   const { at, duration } = voice
   const pauses = JSON.parse(read(join(out, 'pausas.json'))) as { start: number; end: number }[]

@@ -32,7 +32,7 @@ Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos), 12 aulas, 
 
 **Evidência.** As 24 falas tinham uma única tag, `[engaging, energetic, conversational voice]`, no começo. As frases eram definições soltas (“Uma coleção pode mudar. Juntar traz peças para ela; retirar leva peças embora.”, “Uma previsão pode ser certa, possível ou impossível.”), com vocabulário de adulto (coleção, previsão, possível, impossível, unidade, referências).
 
-**Correção.** Conversa com conectores (então, por isso, mas, e aí), o porquê junto de cada resultado, chamados de atenção pontuais (“Olha só”, “Repare”) e a direção de voz por intenção: `[upbeat, welcoming voice]` na abertura, `[curious]` nas perguntas, `[confident, clear, unhurried voice]` nas contagens, `[pleased, lively voice]` no resultado e `[upbeat, encouraging voice]` no convite. As palavras difíceis viraram as da criança: “pode sair”, “não pode sair”, “com certeza”, “o mesmo tanto”, “o pedacinho que volta”, “blocos iguais”. Cada analogia vem de casa ou da brincadeira: dança das cadeiras, dançar em pares, refrão de música, cambalhota, linha de largada, enxugar a mão antes de lavar.
+**Correção.** Conversa com conectores (então, por isso, mas, e aí), o porquê junto de cada resultado, chamados de atenção pontuais (“Olha só”, “Repare”) e a direção de voz por intenção: `[upbeat, welcoming voice]` na abertura, `[curious]` nas perguntas, `[confident, clear, unhurried voice]` nas contagens, `[pleased, lively voice]` no resultado e `[upbeat, encouraging voice]` no convite. As palavras difíceis viraram as da criança: “pode sair”, “não pode sair”, “com certeza”, “o mesmo tanto”, “o pedacinho que volta”, “blocos iguais”. Cada analogia vem de casa ou da brincadeira: dança das cadeiras, formar pares de carrinhos, refrão de música, cambalhota, linha de largada, enxugar a mão antes de lavar.
 
 ### 6. O roteiro não descrevia a aula que existe na plataforma
 
@@ -93,7 +93,7 @@ O curso não dizia qual habilidade da BNCC cada aula trabalha nem o que ela prep
 | Aula | O que mudou |
 | --- | --- |
 | 1 | A Helena se apresenta |
-| 3 | A analogia de atravessar a rua de mãos dadas com outra criança saiu, por segurança. Ficou a dança em pares |
+| 3 | A analogia de atravessar a rua de mãos dadas com outra criança saiu, por segurança. Dedé e Debinha formam um par, como os carrinhos. Zappy fica sem par. A transferência de um carrinho prepara a troca entre os pratos de morangos |
 | 4 | "Contar as contas" confundia; agora são pecinhas |
 | 9 | Meia e tênis já era o exemplo da aula 3 de Computação. Aqui virou lavar as mãos. No calendário, um risquinho por dia no lugar de "Dia dois, um dia" |
 | 11 | As três palavras da EF01MA20 aparecem na fala: não pode, talvez, com certeza |
