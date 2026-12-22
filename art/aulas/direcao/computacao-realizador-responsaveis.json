@@ -12,9 +12,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "925351697389ba96720b79a3f5df79f2b85e6dfbf86f27f59b9f6e3be2e40252",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Separar endereço e arquivo baixado. Interromper o sinal e conservar o arquivo local.",
       "planos": [
@@ -80,10 +78,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "1322ceb24d82530a680853358a7bc1e6b95fc830ea6d33925f989601eb8bc75f",
       "locutor": "helena",
-      "elenco": [
-        "helena",
-        "julio"
-      ],
+      "elenco": ["helena", "julio"],
       "cenario": "mesa-de-estudo",
       "direcao": "Júlio afasta a mão do aparelho. Esperar a previsão antes de comparar os dois ícones.",
       "planos": [
@@ -149,9 +144,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "6ba05a51ecf1a2e9160f47425f81281230aace7c7bbcf9da32e7485aff5d4303",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Fixar dois lugares e três cartões em ordem de chegada. Preservar a espera.",
       "planos": [
@@ -217,11 +210,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "8c72a29a503fce8fb1f6eda512840cf6332e61ca745979df43ce886f2e15eea6",
       "locutor": "helena",
-      "elenco": [
-        "helena",
-        "julio",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "julio", "debinha-crianca"],
       "cenario": "mesa-de-estudo",
       "direcao": "Debinha troca a ordem dos pedidos. Júlio repete a regra sobre a fila nova.",
       "planos": [
@@ -276,9 +265,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "4f5bb078c76bec7b1a49f2a101e70101ecada6eaac82af232c6c12e7374b4b3f",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Mostrar capacidade e reservas em faixas alinhadas. Destacar só os lugares livres.",
       "planos": [
@@ -344,9 +331,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "ab32ad7ef25c52240707ee782d4cf78c6ad7bbea1ff604c00f7579740cbea747",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Mover uma peça para a reserva. Retirar a disponibilidade no mesmo instante.",
       "planos": [
@@ -412,9 +397,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "249cf5a3ef218e071e30a65de84bff66fd780725f1b2409c7aafaf844a856d61",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Contornar os identificadores repetidos. Aproximar as linhas sem somá-las.",
       "planos": [
@@ -480,10 +463,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "5c8c38188b2740c7871d6378719dd7c8dd7b32c5d27dbf660c6a412e0150852f",
       "locutor": "helena",
-      "elenco": [
-        "helena",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor"],
       "cenario": "mesa-de-estudo",
       "direcao": "Dedé cria marcas fictícias. Comparar duas ocorrências com dois pedidos diferentes.",
       "planos": [
@@ -538,9 +518,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "9858c0b0ada9bb5093b320a99831ca97eb7be17e6dadee81618e6c72cd3e814a",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Manter o resultado e contar comparações em duas rotinas.",
       "planos": [
@@ -606,10 +584,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "14dc5d6efdd104a71d63ce24a2de075f019a192a25d511d5bdeccfffdab475a7",
       "locutor": "helena",
-      "elenco": [
-        "helena",
-        "julio"
-      ],
+      "elenco": ["helena", "julio"],
       "cenario": "mesa-de-estudo",
       "direcao": "Júlio altera um caso pequeno e verifica novamente o resultado.",
       "planos": [
@@ -675,9 +650,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "536c3073ef07cb9d441f1c2cb2020d2e58b3d9d08268836e23972921061164ce",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Animar pedido e resposta entre aparelho, roteador e serviço, um sentido por vez.",
       "planos": [
@@ -743,9 +716,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "707bacea994afefd523a4d415c310223513b1dff1e23fbf39c29057e94e02bd3",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Parar o pedido em trânsito antes de um segundo toque. Acompanhar a volta com o dedo.",
       "planos": [
@@ -811,9 +782,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "c0c036ffff256d8a08153a43099943945bd87342102dd5d99668669a2c1600ff",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Separar senha de atendimento de credencial pessoal. Usar dados fictícios.",
       "planos": [
@@ -879,9 +848,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "7fe26f7e26d0b0b4bfe5eecdc17962d1b393767b730775cb148266ca6bba5cbd",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Interromper a conversa e abrir para um adulto disponível. Ocultar a tela de contato.",
       "planos": [
@@ -936,9 +903,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "2f1274925bf5a98246a1f3895f57f0d3cc056d2b8c2ee0f5c4dec3b3b422bb91",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Congelar o estado após as chegadas e de novo após as saídas.",
       "planos": [
@@ -1004,10 +969,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "23186f3df5bcb27a60681b74d097010f652ef29555b0780195a0d654d840598e",
       "locutor": "helena",
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "mesa-de-estudo",
       "direcao": "Debinha monta duas fotografias com peças de mesa. Conservar o intervalo entre elas.",
       "planos": [
@@ -1073,9 +1035,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "0459ca82c8db29811befe4edab3c3a41cb74e432eb88a7833fa8f6ecf3ec0d8b",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Isolar a alegação no anúncio e confrontá-la com a fonte responsável.",
       "planos": [
@@ -1141,10 +1101,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "f08895060d54e93eec8252b6adbd7e232d7c25a849b9d23d7f5be7b02704b543",
       "locutor": "helena",
-      "elenco": [
-        "helena",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor"],
       "cenario": "mesa-de-estudo",
       "direcao": "Aproximar datas de duas fontes. Dedé aponta a data antes de revisar o resumo.",
       "planos": [
@@ -1210,9 +1167,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "a6afbcf0ba6be1e18c115a95178f504b016fe8a2ead9858c4d7b1f8e440ec886",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Reutilizar o mesmo número em etiqueta e regra. Indicar qual estado muda.",
       "planos": [
@@ -1278,10 +1233,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "7f8ab37acfc004b3a9ea01231b39eacfcdbc9a8d14d0a9a659a970bd1c2e57a8",
       "locutor": "helena",
-      "elenco": [
-        "helena",
-        "julio"
-      ],
+      "elenco": ["helena", "julio"],
       "cenario": "mesa-de-estudo",
       "direcao": "Separar fim do brinquedo de interrupção da tentativa. Júlio devolve o controle.",
       "planos": [
@@ -1336,9 +1288,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "16b301ecff130a0a6da428f8351b5743440e6cc0260865ff0c21e0fe33353b16",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Traçar a rota do carrinho por trechos mantendo a bancada no quadro.",
       "planos": [
@@ -1404,10 +1354,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "385b7ace7c44a91c60db784238e4adfba8d9668cf669c2f81392e68c48d8b529",
       "locutor": "helena",
-      "elenco": [
-        "helena",
-        "julio"
-      ],
+      "elenco": ["helena", "julio"],
       "cenario": "mesa-de-estudo",
       "direcao": "Júlio representa o robô. Congelar o gesto na instrução ambígua e esperar a revisão.",
       "planos": [
@@ -1473,9 +1420,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "21e6523a598f38725423eb6a265b99320e9fb6517f8c9cfe6172e9e2e11f51dc",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Mostrar em trilhas separadas registro manual, importação e conferência.",
       "planos": [
@@ -1541,9 +1486,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "bb273c590aa2d719a92a3083586de0e7b893e08268d95688910207faadd69363",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Alternar os papéis de propor, executar e conferir. Conservar a decisão do jovem.",
       "planos": [
@@ -1598,9 +1541,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "16733a4afe70df71ba8ed4a0d4ad5feb16a23c5cd959756d110b92b1c4de1e41",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Ocultar o conteúdo ofensivo. Mostrar interrupção do repasse e busca de apoio.",
       "planos": [
@@ -1666,9 +1607,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "38044b6f4005e22c3399cb002e01dcc9d2950de5c2d070c4f640eabf57bca6b4",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Helena escuta com a tela virada para baixo. Retirar estímulos enquanto acolhe.",
       "planos": [
@@ -1734,9 +1673,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "67e661c8dc9c873417e774f6eb9cfcffba11b9450e00d55df65dc6168dbc63a9",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Dispor as três obras junto às respectivas condições de uso.",
       "planos": [
@@ -1802,9 +1739,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "9e3916ebcf035845d522b19f636ad44dd201513446709bfa2407d172a1d9aac9",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Fixar a origem e levar uma cópia do crédito para o convite de família.",
       "planos": [
@@ -1870,9 +1805,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "7b14cf70b6f346553f698c20f0c0351d7ae3a9ba4ed5585304ce83427cf2c9ea",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Manter oito lugares à vista. Separar manhã e tarde e registrar a espera.",
       "planos": [
@@ -1938,9 +1871,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "f6fabc8a0839fc00d01717f5c406dd641deb5accf60e958b8977f80fe1301d69",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Trocar a procura do dia sem mudar a capacidade. Conservar o caso anterior ao lado.",
       "planos": [
@@ -1995,9 +1926,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "46d48b06a88b7b262b6eb6169a24ca6ebdc9cff86067c95667610746a3633141",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Mostrar uma palma e duas batidas de pé com enquadramento de corpo inteiro.",
       "planos": [
@@ -2052,10 +1981,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "d85cab85fd3fed83d50f38bda1bb895b0ce82df89caa44e9764e008d69a48a2e",
       "locutor": "helena",
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "mesa-de-estudo",
       "direcao": "Debinha inventa a próxima sequência com objetos. Helena espera antes de imitar.",
       "planos": [
@@ -2121,9 +2047,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "b4e1016eb6a46c01698db28d7d55826f2e90a81ae0e936f56ad44c2b0f35ab2c",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Desenhar rio, ponte e destinos. Retirar detalhes sem mudar o acesso.",
       "planos": [
@@ -2178,10 +2102,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "96aa3d3ebea9ad366c2d3cef1076647c1b407c8c252563d92f330d1462985e0e",
       "locutor": "helena",
-      "elenco": [
-        "helena",
-        "julio"
-      ],
+      "elenco": ["helena", "julio"],
       "cenario": "mesa-de-estudo",
       "direcao": "Júlio tenta usar o desenho e para na dúvida. Deixar a autora decidir qual pista falta.",
       "planos": [
@@ -2236,9 +2157,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "afa7a29dbece02d119758dd3496212f792620af386c44cc327a1a96696b02ab7",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Percorrer a grade primeiro por linha e depois por coluna. Manter a origem.",
       "planos": [
@@ -2293,9 +2212,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "173b8eb5ddd9902f218978ffbc95a061894bfe14fe5ae11c2e40c9c824856fc1",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Cobrir a linha vizinha com papel e retirar o apoio após a indicação.",
       "planos": [
@@ -2361,9 +2278,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "45b7e1322997a7b9d7d835d928da74e569b78e37f4417a3cbee2346555255f10",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Separar código do livro e quantidade. Manter zeros à esquerda no identificador.",
       "planos": [
@@ -2418,10 +2333,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "137cc346731acb2e542f6f9655baf66789676be2649d404c292106c1eda9589d",
       "locutor": "helena",
-      "elenco": [
-        "helena",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor"],
       "cenario": "mesa-de-estudo",
       "direcao": "Dedé inventa um cadastro de brincadeira. Mostrar qual coluna aceita uma soma.",
       "planos": [
@@ -2487,9 +2399,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "c883aab11501c60a9a3c6b7eea3cc953457062f696c17f4473687499f0b41937",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Caminhar pela lista com um cursor. Conservar as posições já comparadas.",
       "planos": [
@@ -2544,11 +2454,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "b6eb0d167739322c221e4bba8a8c55db001580f8d6061a9c79ea0db10622ab2a",
       "locutor": "helena",
-      "elenco": [
-        "helena",
-        "julio",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "mesa-de-estudo",
       "direcao": "Júlio escolhe o alvo. Dedé conduz a busca sem o cursor antecipar o resultado.",
       "planos": [
@@ -2614,9 +2520,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "37cd65c0702d1a1b447bdaa394edbf63c4c4a99944204619b988dd9756c263bd",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Fixar o total e atualizar o disponível depois de cada empréstimo.",
       "planos": [
@@ -2682,9 +2586,7 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "5cf7d8b36773383a836ce459024f622c40a99a9b6a29942d646804247fbd76bf",
       "locutor": "helena",
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-estudo",
       "direcao": "Transferir a regra para um objeto da casa. Mostrar o que se mantém entre os casos.",
       "planos": [
