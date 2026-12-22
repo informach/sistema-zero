@@ -188,17 +188,19 @@ describe('galeria: as três faixas', () => {
  * A tela inicial por faixa (11/12/2026): só a apresentação muda. Abrir, renomear, copiar e apagar
  * continuam lá em todas as faixas.
  */
-async function galeriaNaFaixa(band: AgeBand, ...nomes: string[]): Promise<void> {
+async function galeriaNaFaixa(band: AgeBand, ...nomes: string[]) {
   const assets = nomes.map((name) => createPixelSpriteAsset({ name, frameSize: 32 }))
+  const persistence = createMemoryPersistence(assets)
   render(
     <PintaApp
-      persistence={createMemoryPersistence(assets)}
+      persistence={persistence}
       adapter={{ presentation: creatorPedagogicalPresentation('pinta', band) }}
     />,
   )
   await waitFor(() => {
     expect(screen.getByRole('button', { name: new RegExp(`Abrir ${nomes[0]}`) })).toBeTruthy()
   })
+  return persistence
 }
 
 describe('galeria: a tela inicial por faixa', () => {
@@ -226,7 +228,7 @@ describe('galeria: a tela inicial por faixa', () => {
   })
 
   it('Explorador pode começar sem digitar e editar a sugestão sem substituir outro desenho', async () => {
-    await galeriaNaFaixa('explorador', 'heroi-2', 'heroi')
+    const persistence = await galeriaNaFaixa('explorador', 'heroi-2', 'heroi')
     const click = (name: RegExp | string) => fireEvent.click(screen.getByRole('button', { name }))
     click('Novo desenho')
     click(/Vetor/)
@@ -242,6 +244,11 @@ describe('galeria: a tela inicial por faixa', () => {
     expect(start.disabled).toBe(true)
     fireEvent.change(input, { target: { value: 'foguete' } })
     expect(start.disabled).toBe(false)
+    fireEvent.click(start)
+    await waitFor(async () => {
+      const names = (await persistence.listAllAssets()).map((asset) => asset.name).sort()
+      expect(names).toEqual(['foguete', 'heroi', 'heroi-2'])
+    })
   })
 
   it('Explorador: a frase do que fazer e o "Novo desenho" grande, com os cartões de sempre', async () => {

@@ -76,7 +76,7 @@ export function usePintaDrawingMarks(
                 .map((d) => d.name),
             )
             const name = uniqueName(target, taken)
-            if (!name || !(await galleryRef.current.rename(mark.itemId, name))) continue
+            if (!(await galleryRef.current.rename(mark.itemId, name))) continue
           }
           await adapter.resolve(mark.id, 'applied')
         } catch {
