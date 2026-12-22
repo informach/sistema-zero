@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-2-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 02-tempo-e-medidas.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Primeiro até a hora cheia\n\nFala integral e direção visual no roteiro 02-tempo-e-medidas.roteiro.md, Parte 1."
     },
     {
       "key": "video-2-ideia-1",
-      "plannedVideo": "Título: Horas e minutos\n\nFala integral e direção visual no roteiro 02-tempo-e-medidas.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-2-ideia-2",
-      "plannedVideo": "Título: Dias, semanas e meses\n\nFala integral e direção visual no roteiro 02-tempo-e-medidas.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-2-ideia-3",
-      "plannedVideo": "Título: Comprimentos\n\nFala integral e direção visual no roteiro 02-tempo-e-medidas.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-2-ideia-4",
-      "plannedVideo": "Título: Peso e capacidade\n\nFala integral e direção visual no roteiro 02-tempo-e-medidas.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-2-ideia-5",
-      "plannedVideo": "Título: Medir para resolver\n\nFala integral e direção visual no roteiro 02-tempo-e-medidas.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Dois caminhos, o mesmo tempo\n\nFala integral e direção visual no roteiro 02-tempo-e-medidas.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: das 8h20 às 9h são 40 minutos; mais 70 até 10h10: 110.",
+              "rever": "No vídeo: o jeito esperto é andar primeiro até a hora cheia.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -93,7 +77,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: avance até a hora cheia, conte as horas e complete os minutos restantes.",
+              "rever": "No vídeo: uma hora tem sessenta minutos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -156,14 +140,14 @@
     },
     {
       "key": "video-2-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 02-tempo-e-medidas.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no engano: setenta minutos não cabem numa hora\n\nFala integral e direção visual no roteiro 02-tempo-e-medidas.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
+      "title": "Primeiro até a hora cheia",
+      "objective": "Calcular quanto tempo passa entre dois horários andando até a hora cheia, lembrando que uma hora tem sessenta minutos.",
       "intent": "explanation",
       "blockKeys": ["video-2-ideia"],
       "workspaceKey": null,
@@ -176,8 +160,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Horas e minutos",
-      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
+      "title": "Dois caminhos, o mesmo tempo",
+      "objective": "Calcular quanto tempo passa entre dois horários andando até a hora cheia, lembrando que uma hora tem sessenta minutos.",
       "intent": "explanation",
       "blockKeys": ["video-2-ideia-1"],
       "workspaceKey": null,
@@ -189,65 +173,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Dias, semanas e meses",
-      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-2-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-2-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Comprimentos",
-      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-2-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-2-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Peso e capacidade",
-      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-2-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-2-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Medir para resolver",
-      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-2-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-2-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
+      "objective": "Calcular quanto tempo passa entre dois horários andando até a hora cheia, lembrando que uma hora tem sessenta minutos.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -260,8 +188,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
+      "title": "Olho no engano: setenta minutos não cabem numa hora",
+      "objective": "Calcular quanto tempo passa entre dois horários andando até a hora cheia, lembrando que uma hora tem sessenta minutos.",
       "intent": "explanation",
       "blockKeys": ["video-2-conferir"],
       "workspaceKey": null,
@@ -273,5 +201,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-2-ideia-2",
+    "video-2-ideia-3",
+    "video-2-ideia-4",
+    "video-2-ideia-5"
+  ]
 }

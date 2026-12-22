@@ -2,9 +2,9 @@ import type { AulasFaiscaDoGrupo } from './aulas-tipos'
 
 /**
  * Os dois momentos de cada aula do grupo 5 do curso do Construtor (aulas 21–25), dos protótipos
- * `C21-Divisao` … `C25-Diagonais` (canvas de 18/12/2026). Nas aulas 16–25 o momento 1 é a
- * verificação do roteiro (o exemplo do vídeo 2) e o momento 2, o mesmo problema com dados trocados
- * e uma etapa de apoio a menos. `prompt` é a primeira fala do Zappy; `hints`, as dicas; `rever`, a
+ * `C21-Divisao` … `C25-Diagonais` (canvas de 18/12/2026). Nas aulas 16–25 o momento 1 é o caso em
+ * que o vídeo 2 para, sem resolvê-lo (revisão de 22/12/2026), e o momento 2, o mesmo problema com
+ * dados trocados e uma etapa de apoio a menos. `prompt` é a primeira fala do Zappy; `hints`, as dicas; `rever`, a
  * frase do vídeo; o `plano` e o `tema` vão na config; a fala da festa, em `explanation`.
  */
 const TEMA = '#a51957'
@@ -35,7 +35,7 @@ export const K5_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Qual é o resto de 1125 dividido por 7? Tire grupos de 7 do estoque.',
       hints: ['Comece pelos grupos grandes.', 'Quando não couber, passe para os menores.'],
-      rever: 'No vídeo: 1125 é igual a 7 vezes 160 mais 5.',
+      rever: 'No vídeo: primeiro, os grupos grandes; quando não couber mais, os grupos menores.',
       config: {
         mechanic: 'aula_con_divisao',
         momento: 1,
@@ -70,7 +70,7 @@ export const K5_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora 950 dividido por 6. Tire os grupos e digite só o resto.',
       hints: ['Tire 100 grupos de 6, depois grupos de 10, depois de 1. O que sobra?'],
-      rever: 'No vídeo: cem grupos de 7 usam 700 e deixam 534. Depois, grupos menores.',
+      rever: 'No vídeo: o resto é sempre menor que o grupo, senão caberia mais um.',
       config: {
         mechanic: 'aula_con_divisao',
         momento: 2,
@@ -99,7 +99,7 @@ export const K5_AULAS: AulasFaiscaDoGrupo = {
       prompt:
         'A caixa aguenta 6 kg e já tem 5650 g. Primeiro, tudo em gramas: 6 kg são quantos gramas?',
       hints: ['1 kg são 1000 g.', 'Ponha pesos até o ponteiro chegar na linha vermelha.'],
-      rever: 'No vídeo: a caixa aguenta 6 kg e já tem 5650 g. O limite é 6000 g: sobram 350 g.',
+      rever: 'No vídeo: antes de comparar, ponha tudo na mesma unidade: um quilo são mil gramas.',
       config: {
         mechanic: 'aula_con_unidade',
         momento: 1,
@@ -134,7 +134,7 @@ export const K5_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora aguenta 3 kg e já tem 2475 g. Quantos gramas ainda cabem?',
       hints: ['Primeiro passe os quilos para gramas.', 'Depois complete até a linha.'],
-      rever: 'No vídeo: 6 kg viraram 6000 g. Depois, 6000 menos o que já estava na caixa.',
+      rever: 'No vídeo: completar até o limite dá o mesmo que tirar.',
       config: {
         mechanic: 'aula_con_unidade',
         momento: 2,
@@ -173,7 +173,7 @@ export const K5_AULAS: AulasFaiscaDoGrupo = {
       prompt:
         'O evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h? Ande até as 10h.',
       hints: ['Ande até a linha das 10h.', 'Quanto andou até ela?'],
-      rever: 'No vídeo: começa às 9h45 e dura 90 minutos. Faltam 15 para as dez. 90 menos 15: 75.',
+      rever: 'No vídeo: primeiro ande até o marco, depois veja o que passa dele.',
       config: {
         mechanic: 'aula_con_tempo',
         momento: 1,
@@ -212,7 +212,7 @@ export const K5_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'O filme começa às 14h50 e dura 100 minutos. Em quantos minutos passa das 15h?',
       hints: ['Primeiro até as 15h.', 'Depois conte o que passa das 15h.'],
-      rever: 'No vídeo: faltam 15 minutos para as dez. Depois, 90 menos 15.',
+      rever: 'No vídeo: o que passa do marco é o total menos o pedaço até o marco.',
       config: {
         mechanic: 'aula_con_tempo',
         momento: 2,
@@ -247,7 +247,7 @@ export const K5_AULAS: AulasFaiscaDoGrupo = {
       prompt:
         'Com 12 quadradinhos, que retângulos dá para fazer? 1 × 12 já está na lista. Mude as linhas e guarde.',
       hints: ['Mude as linhas uma de cada vez.', 'Guarde cada retângulo novo.'],
-      rever: 'No vídeo: com 12 quadradinhos, 1 × 12, 2 × 6 e 3 × 4. Contornos 26, 16 e 14.',
+      rever: 'No vídeo: só dá para dizer que é o menor depois de olhar todas as escolhas.',
       config: {
         mechanic: 'aula_con_retangulos',
         momento: 1,
@@ -267,7 +267,8 @@ export const K5_AULAS: AulasFaiscaDoGrupo = {
       prompt:
         'Agora são 24 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo.',
       hints: ['Teste todas as linhas.', 'Só guarde os que fecham retângulo.'],
-      rever: 'No vídeo: liste todos os pares de lados. Como todos foram vistos, 14 é o menor.',
+      rever:
+        'No vídeo: quando as fileiras passam do tamanho de cada fileira, os retângulos começam a se repetir virados.',
       config: {
         mechanic: 'aula_con_retangulos',
         momento: 2,
@@ -290,7 +291,8 @@ export const K5_AULAS: AulasFaiscaDoGrupo = {
       prompt:
         'Qual é a soma dos ângulos de um polígono de 9 lados? Do canto amarelo, trace as diagonais.',
       hints: ['Do canto amarelo, toque nos cantos que não são vizinhos.'],
-      rever: 'No vídeo: são 7 triângulos de 180°: 1260°.',
+      rever:
+        'No vídeo: de um canto só, as diagonais dividem o polígono em triângulos, e cada triângulo vale meia volta.',
       config: {
         mechanic: 'aula_con_diagonais',
         momento: 1,
@@ -323,7 +325,8 @@ export const K5_AULAS: AulasFaiscaDoGrupo = {
       prompt:
         'Agora um polígono de 7 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos.',
       hints: ['Trace todas as diagonais do canto amarelo.', 'Cada triângulo tem 180°.'],
-      rever: 'No vídeo: um polígono de 9 lados vira 7 triângulos de 180°.',
+      rever:
+        'No vídeo: os três cantos de um triângulo juntos fazem meia volta, cento e oitenta graus.',
       config: {
         mechanic: 'aula_con_diagonais',
         momento: 2,

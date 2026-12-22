@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-8-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 08-medidas.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A área conta quadradinhos\n\nFala integral e direção visual no roteiro 08-medidas.roteiro.md, Parte 1."
     },
     {
       "key": "video-8-ideia-1",
-      "plannedVideo": "Título: Por dentro e pela borda\n\nFala integral e direção visual no roteiro 08-medidas.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-8-ideia-2",
-      "plannedVideo": "Título: Tirar uma peça muda o quê?\n\nFala integral e direção visual no roteiro 08-medidas.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-8-ideia-3",
-      "plannedVideo": "Título: Contorno e cobertura\n\nFala integral e direção visual no roteiro 08-medidas.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-8-ideia-4",
-      "plannedVideo": "Título: Compor e recortar áreas\n\nFala integral e direção visual no roteiro 08-medidas.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-8-ideia-5",
-      "plannedVideo": "Título: Medidas em representações\n\nFala integral e direção visual no roteiro 08-medidas.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Primeiro o todo, depois o pedaço\n\nFala integral e direção visual no roteiro 08-medidas.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: de um retângulo 5 por 7, tira-se um 3 por 2. Área total, menos o pedaço.",
+              "rever": "No vídeo: a área é isso: quantos quadradinhos cobrem a figura por dentro.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -97,7 +81,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: área total, menos a área do pedaço que saiu.",
+              "rever": "No vídeo: quando falta um pedaço, primeiro a área toda, depois tire o pedaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -152,14 +136,14 @@
     },
     {
       "key": "video-8-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 08-medidas.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no engano: somar os lados não dá a área\n\nFala integral e direção visual no roteiro 08-medidas.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
+      "title": "A área conta quadradinhos",
+      "objective": "Contar a área de um retângulo por linhas iguais e achar a área que sobra tirando o pedaço que saiu, sem confundir área com a soma dos lados.",
       "intent": "explanation",
       "blockKeys": ["video-8-ideia"],
       "workspaceKey": null,
@@ -172,8 +156,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Por dentro e pela borda",
-      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
+      "title": "Primeiro o todo, depois o pedaço",
+      "objective": "Contar a área de um retângulo por linhas iguais e achar a área que sobra tirando o pedaço que saiu, sem confundir área com a soma dos lados.",
       "intent": "explanation",
       "blockKeys": ["video-8-ideia-1"],
       "workspaceKey": null,
@@ -185,65 +169,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Tirar uma peça muda o quê?",
-      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-8-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-8-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Contorno e cobertura",
-      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-8-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-8-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Compor e recortar áreas",
-      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-8-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-8-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Medidas em representações",
-      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-8-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-8-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
+      "objective": "Contar a área de um retângulo por linhas iguais e achar a área que sobra tirando o pedaço que saiu, sem confundir área com a soma dos lados.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -256,8 +184,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
+      "title": "Olho no engano: somar os lados não dá a área",
+      "objective": "Contar a área de um retângulo por linhas iguais e achar a área que sobra tirando o pedaço que saiu, sem confundir área com a soma dos lados.",
       "intent": "explanation",
       "blockKeys": ["video-8-conferir"],
       "workspaceKey": null,
@@ -269,5 +197,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-8-ideia-2",
+    "video-8-ideia-3",
+    "video-8-ideia-4",
+    "video-8-ideia-5"
+  ]
 }

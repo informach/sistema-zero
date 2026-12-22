@@ -18,7 +18,8 @@ export const K1_AULAS: AulasFaiscaDoGrupo = {
         'A casa das centenas vale mais: comece por ela, com o maior cartão.',
         'Toque num cartão e depois na casa.',
       ],
-      rever: 'No vídeo: a maior ordem recebe 4, depois 3; zero fica na unidade. O maior é 430.',
+      rever:
+        'No vídeo: o maior cartão vai para a casa que vale mais, o seguinte para a dezena, e o menor fica na unidade.',
       config: {
         mechanic: 'aula_con_casas',
         momento: 1,
@@ -56,7 +57,7 @@ export const K1_AULAS: AulasFaiscaDoGrupo = {
         'Siga o plano: o maior cartão na centena, depois a dezena.',
         'Toque num cartão e depois na casa.',
       ],
-      rever: 'No vídeo: relacione cada algarismo ao valor da casa que ele ocupa.',
+      rever: 'No vídeo: uma centena vale mais do que tudo o que cabe nas outras duas casas.',
       config: {
         mechanic: 'aula_con_casas',
         momento: 2,
@@ -76,7 +77,7 @@ export const K1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'A sessão começa às 8h20 e termina às 10h10. Ande pela linha até a bandeira.',
       hints: ['Ande de 10 em 10 até as 9h. Depois use o +1 hora.'],
-      rever: 'No vídeo: das 8h20 às 9h são 40 minutos; mais 70 até 10h10: 110.',
+      rever: 'No vídeo: o jeito esperto é andar primeiro até a hora cheia.',
       config: {
         mechanic: 'aula_con_duracao',
         momento: 1,
@@ -109,7 +110,7 @@ export const K1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora começa às 8h30 e termina às 10h10. Ande e depois digite o total.',
       hints: ['Primeiro chegue à hora cheia. Uma hora tem 60 minutos, não 100.'],
-      rever: 'No vídeo: avance até a hora cheia, conte as horas e complete os minutos restantes.',
+      rever: 'No vídeo: uma hora tem sessenta minutos.',
       config: {
         mechanic: 'aula_con_duracao',
         momento: 2,
@@ -150,7 +151,7 @@ export const K1_AULAS: AulasFaiscaDoGrupo = {
       prompt:
         'Estrela, círculo, quadrado... Qual fica na posição 23? Primeiro toque no bloco que se repete.',
       hints: ['Pule de bloco em bloco sem passar do 23. Depois veja quantas posições sobram.'],
-      rever: 'No vídeo: use o resto da posição na divisão por três. Na posição 23 fica o círculo.',
+      rever: 'No vídeo: pule de bloco em bloco, sem desenhar todas.',
       config: {
         mechanic: 'aula_con_ciclo',
         momento: 1,
@@ -190,7 +191,7 @@ export const K1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo.',
       hints: ['Pule blocos até o 30. Se não sobrar nada, é o último do bloco.'],
-      rever: 'No vídeo: resto zero indica o terceiro símbolo do bloco.',
+      rever: 'No vídeo: quando não sobra nada, a posição cai no fim do bloco.',
       config: {
         mechanic: 'aula_con_ciclo',
         momento: 2,
@@ -221,7 +222,7 @@ export const K1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'A barra tem 12 peças. Use a metade: corte a barra em 2 partes iguais.',
       hints: ['Corte a barra no meio e use uma metade. Depois o resto vira o novo inteiro.'],
-      rever: 'No vídeo: após usar metade, restam 6. Um terço dessas é 2; sobram 4.',
+      rever: 'No vídeo: o resto vira o novo inteiro.',
       config: {
         mechanic: 'aula_con_fracoes',
         momento: 1,
@@ -264,7 +265,8 @@ export const K1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora são 24 peças. Use a metade, depois um terço do que restou.',
       hints: ['Primeiro a metade. Depois um terço do que restou, não das 24.'],
-      rever: 'No vídeo: marque qual é o todo antes e depois de cada ação.',
+      rever:
+        'No vídeo: a fração sempre fala de um inteiro: antes de calcular, pergunte de qual inteiro.',
       config: {
         mechanic: 'aula_con_fracoes',
         momento: 2,
@@ -302,7 +304,7 @@ export const K1_AULAS: AulasFaiscaDoGrupo = {
       prompt:
         'Duas caixas iguais e 2 pequenas pesam o mesmo que 12 pequenas. Tire o mesmo dos dois lados.',
       hints: ['Tire uma pequena de um lado e uma do outro, até sobrar só as caixas.'],
-      rever: 'No vídeo: retire 2: sobram 10; divida por duas peças: 5.',
+      rever: 'No vídeo: tirar o mesmo dos dois lados mantém o equilíbrio.',
       config: {
         mechanic: 'aula_con_balanca',
         momento: 1,
@@ -339,7 +341,7 @@ export const K1_AULAS: AulasFaiscaDoGrupo = {
       prompt:
         'Agora 2 caixas e 4 pequenas contra 12. Tire dos dois lados e digite quanto vale cada caixa.',
       hints: ['Tire as 4 pequenas dos dois lados. Depois reparta o que ficou em 2.'],
-      rever: 'No vídeo: mostre o que os dois lados representam e preserve a equivalência.',
+      rever: 'No vídeo: repartir é mais rápido, e conferir no começo mostra que a resposta vale.',
       config: {
         mechanic: 'aula_con_balanca',
         momento: 2,

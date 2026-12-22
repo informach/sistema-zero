@@ -60,7 +60,7 @@
     "slug": "matematica-olimpica-construtor",
     "estado": "autoria-local",
     "pasta": "docs/aulas-interativas/construtor/matematica-olimpica",
-    "apresentador": "A definir pela direção: Helena ou Júlio. Avatar em vídeo; nenhuma voz foi atribuída.",
+    "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé e Debinha atuam sem voz própria.",
     "didaticaDoPerfil": {
       "entrada": "Separar compreensão do enunciado, domínio da operação e uso da representação. Ensinar unidades, legenda e referência usadas.",
       "modelo": "Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.",
@@ -69,7 +69,7 @@
       "evidencia": "Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual."
     },
     "aulas": 25,
-    "partes": 125
+    "partes": 65
   },
   {
     "nome": "Inventor",

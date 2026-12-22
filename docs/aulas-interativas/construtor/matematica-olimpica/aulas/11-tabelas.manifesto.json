@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-11-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 11-tabelas.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Primeiro, pôr em ordem\n\nFala integral e direção visual no roteiro 11-tabelas.roteiro.md, Parte 1."
     },
     {
       "key": "video-11-ideia-1",
-      "plannedVideo": "Título: Linhas e colunas\n\nFala integral e direção visual no roteiro 11-tabelas.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-11-ideia-2",
-      "plannedVideo": "Título: Totais e diferenças\n\nFala integral e direção visual no roteiro 11-tabelas.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-11-ideia-3",
-      "plannedVideo": "Título: Barras que contam\n\nFala integral e direção visual no roteiro 11-tabelas.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-11-ideia-4",
-      "plannedVideo": "Título: Completar a tabela\n\nFala integral e direção visual no roteiro 11-tabelas.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-11-ideia-5",
-      "plannedVideo": "Título: Perguntas para a tabela\n\nFala integral e direção visual no roteiro 11-tabelas.roteiro.md, Parte 6."
+      "plannedVideo": "Título: O valor do meio se chama mediana\n\nFala integral e direção visual no roteiro 11-tabelas.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: as medidas são 2, 4 e 9. Em ordem, a mediana é a central.",
+              "rever": "No vídeo: o do meio só vale com a fila em ordem.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -99,7 +83,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: ponha os valores em ordem; a mediana é o valor central.",
+              "rever": "No vídeo: esse valor do meio, com tudo em ordem, tem um nome: mediana.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -153,14 +137,14 @@
     },
     {
       "key": "video-11-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 11-tabelas.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no engano: o meio da lista bagunçada\n\nFala integral e direção visual no roteiro 11-tabelas.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "title": "Primeiro, pôr em ordem",
+      "objective": "Pôr medidas em ordem antes de escolher a do meio e chamar esse valor de mediana, explicando por que a fila precisa estar em ordem.",
       "intent": "explanation",
       "blockKeys": ["video-11-ideia"],
       "workspaceKey": null,
@@ -173,8 +157,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Linhas e colunas",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "title": "O valor do meio se chama mediana",
+      "objective": "Pôr medidas em ordem antes de escolher a do meio e chamar esse valor de mediana, explicando por que a fila precisa estar em ordem.",
       "intent": "explanation",
       "blockKeys": ["video-11-ideia-1"],
       "workspaceKey": null,
@@ -186,65 +170,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Totais e diferenças",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-11-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-11-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Barras que contam",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-11-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-11-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Completar a tabela",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-11-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-11-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Perguntas para a tabela",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-11-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-11-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "objective": "Pôr medidas em ordem antes de escolher a do meio e chamar esse valor de mediana, explicando por que a fila precisa estar em ordem.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -257,8 +185,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "title": "Olho no engano: o meio da lista bagunçada",
+      "objective": "Pôr medidas em ordem antes de escolher a do meio e chamar esse valor de mediana, explicando por que a fila precisa estar em ordem.",
       "intent": "explanation",
       "blockKeys": ["video-11-conferir"],
       "workspaceKey": null,
@@ -270,5 +198,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-11-ideia-2",
+    "video-11-ideia-3",
+    "video-11-ideia-4",
+    "video-11-ideia-5"
+  ]
 }

@@ -8,7 +8,10 @@ import { K3_AULAS } from '../src/activity-games/explorador/k3-aulas'
 import { K4_AULAS } from '../src/activity-games/explorador/k4-aulas'
 import { aulaDivisaoEtapas } from '../src/activity-games/explorador/k5'
 import { K5_AULAS } from '../src/activity-games/explorador/k5-aulas'
-import { NR2_AULAS } from '../src/activity-games/explorador/nr2-aulas'
+import {
+  NR2_AULAS,
+  REVER_ANTES_DO_CONSTRUTOR_FLAT2D,
+} from '../src/activity-games/explorador/nr2-aulas'
 import {
   type ActivityFaiscaGameState,
   createFaiscaGameState,
@@ -470,7 +473,9 @@ describe('aulas do Inventor que reaproveitam o Construtor (nr2)', () => {
       if (!base) throw new Error(`Sem base: ${chave}`)
       expect(item.prompt).toBe(base.prompt)
       expect(item.hints).toEqual(base.hints)
-      expect(item.rever).toBe(base.rever)
+      // O "No vídeo:" é o do Inventor: o texto de antes da revisão flat 2D do Construtor
+      // (22/12/2026), que passou a citar os próprios vídeos.
+      expect(Object.values(REVER_ANTES_DO_CONSTRUTOR_FLAT2D).flat()).toContain(item.rever)
       const { tema, previsao, porque, ...resto } = item.config as Record<string, unknown>
       const { tema: _temaBase, ...restoBase } = base.config as Record<string, unknown>
       expect(tema).toBe(AULAS[aula]?.tema as never)

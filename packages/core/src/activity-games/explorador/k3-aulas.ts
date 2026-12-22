@@ -24,7 +24,7 @@ export const K3_AULAS: AulasFaiscaDoGrupo = {
         'A menor vai à esquerda e a maior à direita.',
         'Toque numa barra e depois no lugar dela.',
       ],
-      rever: 'No vídeo: as medidas são 2, 4 e 9. Em ordem, a mediana é a central.',
+      rever: 'No vídeo: o do meio só vale com a fila em ordem.',
       config: {
         mechanic: 'aula_con_mediana',
         momento: 1,
@@ -63,7 +63,7 @@ export const K3_AULAS: AulasFaiscaDoGrupo = {
         'Ponha em ordem antes de achar o meio.',
         'A mediana é a do meio, com a fila em ordem.',
       ],
-      rever: 'No vídeo: ponha os valores em ordem; a mediana é o valor central.',
+      rever: 'No vídeo: esse valor do meio, com tudo em ordem, tem um nome: mediana.',
       config: {
         mechanic: 'aula_con_mediana',
         momento: 2,
@@ -101,8 +101,7 @@ export const K3_AULAS: AulasFaiscaDoGrupo = {
         'Leia a regra: ela fala de todo triângulo.',
         'O cartão é um triângulo. O que a regra diz dele?',
       ],
-      rever:
-        'No vídeo: todos os triangulares são listrados. Um cartão é triangular: ele é listrado.',
+      rever: 'No vídeo: uma regra com todo vale para cada um daquele tipo.',
       config: {
         mechanic: 'aula_con_pistas',
         momento: 1,
@@ -147,7 +146,8 @@ export const K3_AULAS: AulasFaiscaDoGrupo = {
         'Monte cartões listrados de várias formas e veja a tabela.',
         'Procure um cartão listrado que respeite a regra sem ser triângulo.',
       ],
-      rever: 'No vídeo: confira cada pista sem trocar possível por necessário.',
+      rever:
+        'No vídeo: um exemplo que mostra que uma frase não vale sempre se chama contraexemplo.',
       config: {
         mechanic: 'aula_con_pistas',
         momento: 2,
@@ -177,7 +177,7 @@ export const K3_AULAS: AulasFaiscaDoGrupo = {
         'Cada coluna da barra é 10% de 200.',
         'Depois do aumento, a nova barra é o novo valor: tire um quarto dela.',
       ],
-      rever: 'No vídeo: 200 vezes 1,2 vezes 0,75 é igual a 180.',
+      rever: 'No vídeo: cada coluna da barra é dez por cento.',
       config: {
         mechanic: 'aula_con_porcento',
         momento: 1,
@@ -222,7 +222,7 @@ export const K3_AULAS: AulasFaiscaDoGrupo = {
         'Primeiro aumente, depois faça a nova barra e tire um quarto dela.',
         'Os 25% são do novo valor, não de 400.',
       ],
-      rever: 'No vídeo: em mudanças sucessivas, a segunda taxa usa o novo valor.',
+      rever: 'No vídeo: depois do aumento, a base mudou.',
       config: {
         mechanic: 'aula_con_porcento',
         momento: 2,
@@ -264,7 +264,7 @@ export const K3_AULAS: AulasFaiscaDoGrupo = {
         'Ponha o 0 da régua no começo do segmento.',
         'Cada cm do mapa vale 2000 cm de verdade. E 100 cm = 1 m.',
       ],
-      rever: 'No vídeo: 3 vezes 2000 cm é igual a 6000 cm, que é igual a 60 m.',
+      rever: 'No vídeo: cada centímetro do mapa vale muitos centímetros de verdade.',
       config: {
         mechanic: 'aula_con_escala',
         momento: 1,
@@ -312,7 +312,7 @@ export const K3_AULAS: AulasFaiscaDoGrupo = {
         'Meça, conte os cm e passe para metros: 100 cm = 1 m.',
         'Com 1 : 4000, cada cm do mapa vale 4000 cm de verdade.',
       ],
-      rever: 'No vídeo: mantenha as grandezas e a unidade identificadas.',
+      rever: 'No vídeo: cem centímetros fazem um metro.',
       config: {
         mechanic: 'aula_con_escala',
         momento: 2,
@@ -360,7 +360,7 @@ export const K3_AULAS: AulasFaiscaDoGrupo = {
         'Espalhe: ponha nas caixas por igual, sem deixar 4 numa.',
         'Toque numa caixa para pôr a próxima peça.',
       ],
-      rever: 'No vídeo: sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro.',
+      rever: 'No vídeo: para garantir, monte o pior caso e depois ponha mais uma.',
       config: {
         mechanic: 'aula_con_caixas',
         momento: 1,
@@ -397,7 +397,7 @@ export const K3_AULAS: AulasFaiscaDoGrupo = {
         'Encha todas as caixas por igual, uma de cada vez.',
         'Com todas com 3, o que faz a próxima peça?',
       ],
-      rever: 'No vídeo: para garantir, pense no pior caso: espalhe o máximo.',
+      rever: 'No vídeo: o pior caso enche todas as caixas até o limite, sem passar.',
       config: {
         mechanic: 'aula_con_caixas',
         momento: 2,

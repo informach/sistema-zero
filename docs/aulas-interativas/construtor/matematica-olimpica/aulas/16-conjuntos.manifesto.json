@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-16-ideia",
-      "plannedVideo": "Título: Conjuntos que se sobrepõem\n\nFala integral e direção visual no roteiro 16-conjuntos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Quem está nos dois fica no meio\n\nFala integral e direção visual no roteiro 16-conjuntos.roteiro.md, Parte 1."
     },
     {
       "key": "video-16-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 16-conjuntos.roteiro.md, Parte 2."
+      "plannedVideo": "Título: O meio não conta duas vezes\n\nFala integral e direção visual no roteiro 16-conjuntos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: some e retire a interseção: 13 mais 11 menos 3 é igual a 21.",
+              "rever": "No vídeo: cada um aparece uma vez só no desenho, mesmo quem faz as duas coisas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -87,7 +87,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: o desenho precisa distinguir só A, A e B, e só B.",
+              "rever": "No vídeo: quando você soma os dois grupos, o meio aparece duas vezes, e é preciso tirar uma vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -133,8 +133,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Conjuntos que se sobrepõem",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Quem está nos dois fica no meio",
+      "objective": "Contar quem está em pelo menos um de dois grupos pondo no meio quem está nos dois, para que cada pessoa conte uma vez só.",
       "intent": "explanation",
       "blockKeys": ["video-16-ideia"],
       "workspaceKey": null,
@@ -147,8 +147,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "O meio não conta duas vezes",
+      "objective": "Contar quem está em pelo menos um de dois grupos pondo no meio quem está nos dois, para que cada pessoa conte uma vez só.",
       "intent": "explanation",
       "blockKeys": ["video-16-aplicar"],
       "workspaceKey": null,
@@ -162,7 +162,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Contar quem está em pelo menos um de dois grupos pondo no meio quem está nos dois, para que cada pessoa conte uma vez só.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

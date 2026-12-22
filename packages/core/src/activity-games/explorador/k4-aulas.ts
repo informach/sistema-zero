@@ -4,8 +4,8 @@ import type { AulasFaiscaDoGrupo } from './aulas-tipos'
  * Os dois momentos de cada aula do grupo 4 do curso do Construtor (aulas 16–20), com as falas, os
  * números e os porquês dos protótipos do canvas de 18/12/2026 (`C16-Aros`, `C17-Codigo`,
  * `C18-Guardar`, `C19-Trocas`, `C20-Produtos`). Nas aulas 16–20 a seção vem depois do vídeo 2,
- * que resolve a própria verificação: o momento 1 é a verificação e o momento 2, o mesmo problema
- * com dados trocados (e uma etapa de apoio a menos).
+ * que para no caso do momento 1 sem resolvê-lo (revisão de 22/12/2026); o momento 2 é o mesmo
+ * problema com dados trocados (e uma etapa de apoio a menos). O `rever` cita uma frase dos vídeos.
  */
 const TEMA = '#b5470a'
 
@@ -15,7 +15,7 @@ export const K4_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: '13 usam A, 11 usam B e 3 usam os dois. Onde ficam os 3? Toque na região.',
       hints: ['Quem usa os dois fica dentro dos dois aros: no meio.'],
-      rever: 'No vídeo: some e retire a interseção: 13 mais 11 menos 3 é igual a 21.',
+      rever: 'No vídeo: cada um aparece uma vez só no desenho, mesmo quem faz as duas coisas.',
       config: {
         mechanic: 'aula_con_aros',
         momento: 1,
@@ -54,7 +54,8 @@ export const K4_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora: 15 usam A, 12 usam B e 5 usam os dois. Quantos usam pelo menos um?',
       hints: ['Ponha o 5 no meio. Depois pense em só A e só B.'],
-      rever: 'No vídeo: o desenho precisa distinguir só A, A e B, e só B.',
+      rever:
+        'No vídeo: quando você soma os dois grupos, o meio aparece duas vezes, e é preciso tirar uma vez.',
       config: {
         mechanic: 'aula_con_aros',
         momento: 2,
@@ -86,7 +87,7 @@ export const K4_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'As duas peças são iguais. Tire 6 cubinhos dos dois lados, um de cada vez.',
       hints: ['Tire um cubinho de um lado e depois um do outro. A balança fica reta.'],
-      rever: 'No vídeo: duas peças e mais 6 dão 16. Retire 6: sobram 10. Divida por duas peças: 5.',
+      rever: 'No vídeo: tire o que você já conhece dos dois lados.',
       config: {
         mechanic: 'aula_con_codigo',
         momento: 1,
@@ -136,8 +137,7 @@ export const K4_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Cada símbolo esconde um número. Quanto vale a estrela? Olhe a pista 1.',
       hints: ['Na pista 1 só há estrelas: duas iguais que dão 16.'],
-      rever:
-        'No vídeo: estrela mais estrela vale 14, cada estrela 7. Estrela mais lua vale 11: a lua vale 4.',
+      rever: 'No vídeo: comece pela pista mais simples e confira os valores em todas.',
       config: {
         mechanic: 'aula_con_codigo',
         momento: 2,
@@ -167,8 +167,7 @@ export const K4_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Guarde as 31 peças. Cabem 5 em cada caixa. Toque numa caixa para encher.',
       hints: ['Toque numa caixa vazia: ela enche com 5. A sobra também precisa de caixa.'],
-      rever:
-        'No vídeo: 31 peças, caixas de 5. 6 caixas guardam 30, mas sobra uma: é preciso a caixa 7.',
+      rever: 'No vídeo: a sobra também precisa de lugar.',
       config: {
         mechanic: 'aula_con_guardar',
         momento: 1,
@@ -208,8 +207,7 @@ export const K4_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora são 47 peças e cabem 6 em cada caixa. Guarde todas.',
       hints: ['Encha caixas até não caber mais uma cheia. E as peças que sobram?'],
-      rever:
-        'No vídeo: 6 caixas guardavam 30 e sobrava uma peça. A sobra também precisou de caixa.',
+      rever: 'No vídeo: a pergunta decide o que fazer com a sobra.',
       config: {
         mechanic: 'aula_con_guardar',
         momento: 2,
@@ -244,7 +242,8 @@ export const K4_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Comece pelas unidades: 6 − 6. Escreva o resultado embaixo da conta.',
       hints: ['Comece pelas unidades. Se em cima tem menos, troque 1 ficha da ordem de cima.'],
-      rever: 'No vídeo: reagrupe pelas ordens e subtraia. Dá 2250; somando 1756, volta a 4006.',
+      rever:
+        'No vídeo: quando falta numa casa, troque uma ficha da casa da esquerda por dez fichas menores, e só depois tire.',
       config: {
         mechanic: 'aula_con_trocas',
         momento: 1,
@@ -275,7 +274,8 @@ export const K4_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora 3005 − 1248, sem ajuda por coluna. Troque no quadro e escreva o resultado.',
       hints: ['Nas unidades, 5 − 8 não dá. Dezenas e centenas estão vazias: comece pelo milhar.'],
-      rever: 'No vídeo: 10 unidades formam 1 dezena, 10 dezenas 1 centena e 10 centenas 1 milhar.',
+      rever:
+        'No vídeo: é uma troca em cadeia, sempre da esquerda para a direita. Se a soma volta ao começo, a conta de menos está certa.',
       config: {
         mechanic: 'aula_con_trocas',
         momento: 2,
@@ -316,7 +316,8 @@ export const K4_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'O retângulo mede 26 por 15. Corte cada lado em dezenas e unidades.',
       hints: ['Corte cada lado em dezenas e unidades. Depois faça a área de cada parte.'],
-      rever: 'No vídeo: 26 vezes 14. Os quatro retângulos têm 200, 80, 60 e 24: somam 364.',
+      rever:
+        'No vídeo: cortar em dezenas e unidades transforma uma conta difícil em quatro contas fáceis.',
       config: {
         mechanic: 'aula_con_produtos',
         momento: 1,
@@ -365,7 +366,8 @@ export const K4_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora 34 por 12, sem nenhuma área pronta. Corte os lados.',
       hints: ['Corte cada lado em dezenas e unidades. Faça as 4 áreas e some todas.'],
-      rever: 'No vídeo: divida os dois lados em dezenas e unidades e some as quatro áreas.',
+      rever:
+        'No vídeo: são sempre quatro pedaços, e, se você esquecer um, a área fica menor do que é.',
       config: {
         mechanic: 'aula_con_produtos',
         momento: 2,

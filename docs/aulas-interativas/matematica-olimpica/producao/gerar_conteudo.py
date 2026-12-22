@@ -19,7 +19,7 @@ AGES={'faisca':(5,6),'explorador':(7,8),'construtor':(9,10),'inventor':(11,12),'
 GRADES={'faisca':(0,1),'explorador':(2,3),'construtor':(4,5),'inventor':(6,7),'arquiteto':(8,9),'visionario':(10,12),'realizador':(2,12)}
 
 # Faixas cujos vídeos são aulas animadas em flat 2D (fala, Na tela e storyboard da revisão de 22/12/2026).
-FLAT2D=('faisca','explorador')
+FLAT2D=('faisca','explorador','construtor')
 # Na conferência (`--check`), dump e write não escrevem: guardam aqui os arquivos que ficariam diferentes.
 CHECK=None
 
@@ -112,13 +112,15 @@ def make_course(band):
             th=adapt_theory(band,k,th)
             q=problem(SKILL_TOPIC[k][0],1,14)
             lessons.append(dict(id=k,numero=len(lessons)+1,titulo=t,assunto=k,teoria=th,erro='Conferir domínio, unidade, condições e a validade da transformação usada.',partes=[make_part('ideia',t,th),make_part('aplicar','Um exemplo para conferir',q['prompt']+' '+q['solution']+' Quando terminar, clique em Concluir aula.')],unidades=[],experiencia=tech,verificacao=q,objetivo='Aplicar e justificar a relação apresentada no complemento.',prerequisitos='Conferir o domínio dos fundamentos indicados no mapa do curso.'))
-        if band=='explorador':
-            # Os vídeos do Explorador (revisão de 22/12/2026, flat 2D): fala, objetivo, títulos e Na tela vêm de
-            # explorador_video/, frase a frase com a folha do storyboard. Teoria, unidades e verificação continuam
-            # como resumo editorial e fonte da apostila; `falaDoVideo` impede o enrich de reescrever as partes.
-            from explorador_video import EXPLORADOR_VIDEO,montar,na_tela,chaves
+        if band in ('explorador','construtor'):
+            # Os vídeos do Explorador e do Construtor (revisão de 22/12/2026, flat 2D): fala, objetivo, títulos e Na
+            # tela vêm de explorador_video/ e construtor_video/, frase a frase com a folha do storyboard. Teoria,
+            # unidades e verificação continuam como resumo editorial e fonte da apostila; `falaDoVideo` impede o
+            # enrich de reescrever as partes.
+            if band=='explorador':from explorador_video import EXPLORADOR_VIDEO as VIDEO,montar,na_tela,chaves
+            else:from construtor_video import CONSTRUTOR_VIDEO as VIDEO,montar,na_tela,chaves
             for a in lessons:
-                v=EXPLORADOR_VIDEO[a['numero']];partes=[]
+                v=VIDEO[a['numero']];partes=[]
                 for key,clipe in zip(chaves(a['numero']),v['clipes']):
                     fala,linhas=montar(clipe);partes.append(make_part(key,clipe['titulo'],fala,na_tela(linhas)))
                 a.update(partes=partes,objetivo=v['objetivo'],falaDoVideo=True)
@@ -179,7 +181,8 @@ def export_course(c,so_aulas=False):
         if faisca and game:
             # O "Faça você" é o jogo do catálogo do core (AULAS_FAISCA ou AULAS_EXPLORADOR), posto no manifesto pelo faca-voce-<faixa>.ts.
             antes='Depois do vídeo 2, o jogo da '+('Faísca' if c['band']=='faisca' else 'aula')+', acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois.'
-            if c['band']=='explorador' and any(p['key']=='conferir' for p in lesson['partes']):antes+=' Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.'
+            if c['band']=='construtor':antes+=' Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos.'
+            if c['band'] in ('explorador','construtor') and any(p['key']=='conferir' for p in lesson['partes']):antes+=' Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.'
             apostila='\n**Na apostila (Sua vez de descobrir):** ' if c['band']=='faisca' else '\n**Verificação da apostila:** '
             facavoce=['## Faça você\n',antes+'\n']+[f'{k}. **{m["title"]}:** {m["interaction"]["prompt"]} Rever: “{m["rever"]}”' for k,m in enumerate(game['momentos'],1)]+[apostila+lesson['verificacao']['prompt']+' Referência para quem acompanha: '+lesson['verificacao']['solution']+'\n','**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.\n']
         for j,part in enumerate(lesson['partes'],1):
@@ -218,9 +221,11 @@ def export_course(c,so_aulas=False):
         manifest=dict(version=5,courseSlug=c['slug'],lessonSlug=c['slug']+'-'+stem,title=lesson['titulo'],blocks=blocks,sections=sections)
         # Faísca e Explorador: a aposentadoria da pergunta antiga continua; o faca-voce-<faixa>.ts põe o jogo depois.
         retire=list(old_manifest.get('retireBlockKeys',[])) if faisca else []
-        if c['band']=='explorador':
-            # Os exemplos resolvidos que saíram na revisão de 22/12/2026 (vídeos 3 a 6 das aulas 1 a 13).
-            from explorador_video import aposentados
+        if c['band'] in ('explorador','construtor'):
+            # Os exemplos resolvidos que saíram na revisão de 22/12/2026 (vídeos 3 a 6 das aulas 1 a 13 do
+            # Explorador e das aulas 1 a 15 do Construtor).
+            if c['band']=='explorador':from explorador_video import aposentados
+            else:from construtor_video import aposentados
             retire+=[k for k in aposentados(number) if k not in retire]
         if retire:manifest['retireBlockKeys']=retire
         if CHECK is not None and path.with_suffix('.manifesto.json').exists():
@@ -297,7 +302,7 @@ def curate():
     return result
 
 def regerar_faixa(band,check=False):
-    """Só as aulas de uma faixa em flat 2D (Faísca ou Explorador): curso-editorial, roteiros, falas e manifestos; a
+    """Só as aulas de uma faixa em flat 2D (Faísca, Explorador ou Construtor): curso-editorial, roteiros, falas e manifestos; a
     linha da faixa no catálogo comum recebe os metadados novos. Roda o faca-voce-<faixa>.ts (o jogo do catálogo do
     core volta aos manifestos), escreve os roteiros de novo para o Faça você deles citar o jogo de agora e formata os
     JSON com o Biome. Não mexe nas outras faixas, na apostila nem em README, modulos e fontes.
@@ -389,7 +394,7 @@ def main():
     print(json.dumps(dict(cursos=len(courses),aulas=sum(len(c['aulas']) for c in courses),partes=sum(len(a['partes']) for c in courses for a in c['aulas']),novas=len(bank),curadas=sum(len(x) for x in old.values())),ensure_ascii=False))
 
 if __name__=='__main__':
-    # --faixa faisca|explorador  regera só essa faixa (--so-faisca = --faixa faisca); com --check, só confere.
+    # --faixa faisca|explorador|construtor  regera só essa faixa (--so-faisca = --faixa faisca); com --check, só confere.
     faixa='faisca' if '--so-faisca' in sys.argv else sys.argv[sys.argv.index('--faixa')+1] if '--faixa' in sys.argv else None
     if faixa and faixa not in FLAT2D:sys.exit(f'--faixa aceita {", ".join(FLAT2D)}; as outras faixas regeram com o gerador completo.')
     regerar_faixa(faixa,'--check' in sys.argv) if faixa else main()

@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-19-ideia",
-      "plannedVideo": "Título: Somar e subtrair entendendo as trocas\n\nFala integral e direção visual no roteiro 19-trocas-posicionais.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Trocar quando falta\n\nFala integral e direção visual no roteiro 19-trocas-posicionais.roteiro.md, Parte 1."
     },
     {
       "key": "video-19-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 19-trocas-posicionais.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Trocar em cadeia e conferir somando\n\nFala integral e direção visual no roteiro 19-trocas-posicionais.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: reagrupe pelas ordens e subtraia. Dá 2250; somando 1756, volta a 4006.",
+              "rever": "No vídeo: quando falta numa casa, troque uma ficha da casa da esquerda por dez fichas menores, e só depois tire.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -76,7 +76,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: 10 unidades formam 1 dezena, 10 dezenas 1 centena e 10 centenas 1 milhar.",
+              "rever": "No vídeo: é uma troca em cadeia, sempre da esquerda para a direita. Se a soma volta ao começo, a conta de menos está certa.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -137,8 +137,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Somar e subtrair entendendo as trocas",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Trocar quando falta",
+      "objective": "Subtrair números de até quatro algarismos trocando uma ficha da casa da esquerda quando falta, inclusive em cadeia, e conferir somando.",
       "intent": "explanation",
       "blockKeys": ["video-19-ideia"],
       "workspaceKey": null,
@@ -151,8 +151,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Trocar em cadeia e conferir somando",
+      "objective": "Subtrair números de até quatro algarismos trocando uma ficha da casa da esquerda quando falta, inclusive em cadeia, e conferir somando.",
       "intent": "explanation",
       "blockKeys": ["video-19-aplicar"],
       "workspaceKey": null,
@@ -166,7 +166,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Subtrair números de até quatro algarismos trocando uma ficha da casa da esquerda quando falta, inclusive em cadeia, e conferir somando.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

@@ -1,12 +1,14 @@
 # Aula 6 · Compor sem perder a geometria
 
-**Objetivo observável:** Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.
+**Objetivo observável:** Contar os cubinhos de um bloco por camadas, sem esquecer os escondidos, e cobrir um tabuleiro com peças de dois quadradinhos sem buraco.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-06.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,106 +16,57 @@
 
 **Modelo:** Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.
 
-**Participacao:** Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.
+**Participação:** Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.
 
 **Retirada:** Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.
 
-**Evidencia:** Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual.
+**Evidência:** Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Contar por camadas
 
 **Clipe:** `video-6-ideia`
 
-**Na tela:** No "Mover peças rígidas conserva o tamanho de cada peça", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na cantina da escola, o Dedé ajudou a guardar as caixinhas de suco, que chegaram empilhadas num bloco.", cantina; Dedé de uniforme ao lado de um bloco de caixinhas de suco sobre o balcão. Helena à esquerda. No "De frente, ele vê cinco caixinhas em cada fileira e duas fileiras, uma em cima da outra.", vista de frente do bloco: duas fileiras de 5 caixinhas. No "Então o bloco tem só dez caixinhas?", pausa de 3 s: nada se mexe. No "Olhando de cima, aparece o que a frente escondia: atrás da primeira fila tem mais duas filas iguais.", vista de cima desenhada para isso: três filas de 5 caixinhas; as duas filas de trás acendem. No "Contando fila por fila: cinco, dez, quinze.", as filas acendem uma de cada vez, com 5, 10 e 15; o 15 fica grande. No "E quantas camadas iguais o bloco tem?", pausa de 3 s: volta ao bloco de frente; as duas camadas parecem iguais. No "Duas.", as duas camadas se separam um pouco, cada uma com 15, e o 30 aparece grande. No "É como contar os apartamentos de um prédio: você conta os de um andar e depois quantos andares iguais ele tem.", desenho de 2 a 3 s: um prédio de quatro andares com três janelas em cada; um andar acende e depois os outros, um por um. No "Com as duas mãos, uma em cima da outra, mostre as camadas do bloco do Dedé.", pausa de 3 s: volta à cantina; as duas camadas do bloco pulsam.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Mover peças rígidas conserva o tamanho de cada peça. Girar ou refletir pode mudar o encaixe sem mudar a área. Ao preencher um alvo, todas as peças precisam caber, não pode haver sobreposição e nenhum espaço pode faltar. Conferir apenas a soma das áreas é necessário, mas não garante que o encaixe exista. Observe cantos, bordas e regiões estreitas: uma peça pode ser forçada por uma dessas restrições. Em 3D, duas peças podem parecer juntas numa vista e se sobrepor em profundidade. Compare vistas de cima, frente e lado. Desfazer uma tentativa não é perder o trabalho: registre o que ela mostrou e conserve a restrição descoberta. Termine com uma explicação do encaixe e teste um alvo diferente.
+[upbeat, welcoming voice] Na cantina da escola, o Dedé ajudou a guardar as caixinhas de suco, que chegaram empilhadas num bloco. [engaging, energetic, conversational voice] De frente, ele vê cinco caixinhas em cada fileira e duas fileiras, uma em cima da outra. [curious] Então o bloco tem só dez caixinhas? [short pause] [engaging, energetic, conversational voice] Olhando de cima, aparece o que a frente escondia: atrás da primeira fila tem mais duas filas iguais. Cada camada tem três filas de cinco. [confident, clear, unhurried voice] Contando fila por fila: cinco, dez, quinze. São quinze caixinhas numa camada. [curious] E quantas camadas iguais o bloco tem? [short pause] [pleased, lively voice] Duas. Quinze embaixo e quinze em cima: trinta caixinhas. Conte uma camada e depois quantas camadas iguais o bloco tem. [engaging, energetic, conversational voice] É como contar os apartamentos de um prédio: você conta os de um andar e depois quantos andares iguais ele tem. [upbeat, encouraging voice] Com as duas mãos, uma em cima da outra, mostre as camadas do bloco do Dedé. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Peças que formam figuras
+## Parte 2 · Cobrir sem buraco
 
 **Clipe:** `video-6-ideia-1`
 
-**Na tela:** No "Vou mostrar como uma informação do enunciado aparece na representação", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um retângulo tem 5 linhas e 3 colunas de quadradinhos unitários. Qual é a área? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque a superfície contada e explique a unidade quadrada.].
+**Na tela:** No "A Debinha vai forrar um canto do quarto com placas de borracha.", quarto da Debinha; um canto do chão quadriculado em três linhas de 6; Debinha e Dedé sentados com uma pilha de placas de dois quadradinhos. Helena à esquerda. No "Quantas placas ela vai usar?", pausa de 3 s: nada se mexe. No "A Debinha foi encaixando placa por placa, umas deitadas e outras em pé, sem deixar buraco e sem pôr uma em cima da outra.", vista de cima do canto: as placas entram uma de cada vez, algumas deitadas e outras em pé, até cobrir tudo; um 9 aparece. No "O Dedé nem encaixou: contou os quadradinhos, três linhas de seis, dezoito, e repartiu de dois em dois.", lado a lado: o canto coberto da Debinha e a folha do Dedé com 3 linhas de 6, 18, e 18 em grupos de 2, 9. No "Isso muda quantas placas cabem?", pausa de 3 s: uma placa deitada e uma em pé lado a lado, paradas. No "Não muda.", a placa deitada gira e fica em pé; os dois quadradinhos que ela cobre ganham contorno nas duas posições. No "Agora é a sua vez, com cubinhos.", fusão para o palco do jogo da aula 6; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Uma camada”, “Quantas camadas”, “O bloco todo”. No "O bloco tem seis cubinhos de comprimento, dois de largura e dois de altura.", visual do jogo: o bloco de cubinhos visto de frente, com as medidas 6, 2 e 2 aparecendo nos lados quando nomeadas. No "Quantos cubinhos tem uma camada?", pausa de 3 s: nenhum número aparece sobre o bloco.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Vou mostrar como uma informação do enunciado aparece na representação. Marque a superfície contada e explique a unidade quadrada. Um retângulo tem 5 linhas e 3 colunas de quadradinhos unitários. Qual é a área? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 5 vezes 3 é igual a 15 unidades quadradas. Confira a unidade e ligue cada passo à situação.
+[upbeat, welcoming voice] A Debinha vai forrar um canto do quarto com placas de borracha. O canto tem três linhas de seis quadradinhos, e cada placa cobre dois quadradinhos. [curious] Quantas placas ela vai usar? [short pause] [engaging, energetic, conversational voice] A Debinha foi encaixando placa por placa, umas deitadas e outras em pé, sem deixar buraco e sem pôr uma em cima da outra. No fim, contou nove placas. O Dedé nem encaixou: contou os quadradinhos, três linhas de seis, dezoito, e repartiu de dois em dois. Também deu nove. [curious] A Debinha usou placas em pé e deitadas. Isso muda quantas placas cabem? [short pause] [pleased, lively voice] Não muda. Deitada ou em pé, a peça cobre dois quadradinhos: girar não muda o tamanho dela. Por isso a conta do Dedé funciona, desde que dê para cobrir sem buraco. [upbeat, encouraging voice] Agora é a sua vez, com cubinhos. O plano tem três passos: primeiro, uma camada; depois, quantas camadas; e, por fim, o bloco todo. [engaging, energetic, conversational voice] O bloco tem seis cubinhos de comprimento, dois de largura e dois de altura. [curious] Quantos cubinhos tem uma camada? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · O contorno da figura
+## Faça você
 
-**Clipe:** `video-6-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Observe uma condição de cada vez", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diferencie cubos, faces e vistas; confira o que pode ficar escondido.].
+1. **Como no vídeo:** Um bloco de 6, por 2, por 2. Quantos cubinhos tem uma camada? Use as vistas. Rever: “No vídeo: conte uma camada e depois quantas camadas iguais o bloco tem.”
+2. **Agora outro caso:** Cubra o tabuleiro 4 por 6 com dominós. Toque numa casa para pôr uma peça. Rever: “No vídeo: deitada ou em pé, a peça cobre dois quadradinhos.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Referência para quem acompanha: Área total 42, menos 6: 36.
 
-```text
-[engaging, energetic, conversational voice] Observe uma condição de cada vez. Depois vamos usá-las juntas. Diferencie cubos, faces e vistas; confira o que pode ficar escondido. Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. São duas camadas com 12 cubos: 24. Mostre onde as duas condições foram respeitadas. Compare outro caso: Um quadradinho tem 4 lados de 1 centímetro. Dois quadradinhos encostados lado a lado formam um retângulo. Qual é o contorno desse retângulo, em centímetros? Pause para tentar. Ao continuar, confira: 8 lados ao todo, menos os 2 lados encostados: 6.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Dobrar, cortar e abrir
-
-**Clipe:** `video-6-ideia-3`
-
-**Na tela:** No "Complete um registro parcial antes de conferir a resolução", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: De um retângulo 5 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque a superfície contada e explique a unidade quadrada.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Complete um registro parcial antes de conferir a resolução. Marque a superfície contada e explique a unidade quadrada. De um retângulo 5 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Área total 35, menos 6: 29. Compare o passo completado e explique a relação usada. Compare outro caso: Uma folha é dobrada ao meio uma vez. Quantas camadas de papel ficam sobrepostas? Pause para tentar. Ao continuar, confira: Uma dobra ao meio junta duas metades.
-```
-
-## Parte 5 · Cobrir sem deixar buracos
-
-**Clipe:** `video-6-ideia-4`
-
-**Na tela:** No "Neste caso, escolha uma representação", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma construção tem três colunas de alturas 3, 4 e 5, todas apoiadas na mesa e completas. Quantos cubinhos há? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diferencie cubos, faces e vistas; confira o que pode ficar escondido.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Neste caso, escolha uma representação. Faça uma previsão antes da conta. Diferencie cubos, faces e vistas; confira o que pode ficar escondido. Uma construção tem três colunas de alturas 3, 4 e 5, todas apoiadas na mesa e completas. Quantos cubinhos há? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Somando as alturas: 3 mais 4 mais 5 é igual a 12. Confira o resultado por outra leitura do modelo ou pela operação inversa. Compare outro caso: Um tabuleiro de 4 por 6 quadradinhos será coberto com peças de 2 quadradinhos (dominós). Quantas peças são necessárias? Pause para tentar. Ao continuar, confira: 4 vezes 6 é igual a 24 quadradinhos; 24 dividido por 2 é igual a 12 peças.
-```
-
-## Parte 6 · Mover sem mudar
-
-**Clipe:** `video-6-ideia-5`
-
-**Na tela:** No "Resolva com uma etapa a menos de apoio", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: De um retângulo 7 por 5, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque a superfície contada e explique a unidade quadrada.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Resolva com uma etapa a menos de apoio. As convenções podem continuar visíveis. Marque a superfície contada e explique a unidade quadrada. De um retângulo 7 por 5, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Área total 35, menos 6: 29. Diga o que você precisou retomar e mostre como usaria a ideia em outro caso. Compare outro caso: Uma peça em forma de L é girada meia volta. O que muda? Pause para tentar. Ao continuar, confira: Girar não acrescenta nem tira nada da peça: a quantidade de quadradinhos e o contorno continuam iguais.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no engano: as caixas de trás também contam
 
 **Clipe:** `video-6-conferir`
 
-**Na tela:** No "Achar que áreas iguais garantem encaixe ou aceitar uma montagem espacial olhando somente uma projeção", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A Debinha está arrumando a despensa, e as caixas de leite formam uma pilha bem certinha.", despensa; Debinha diante de uma pilha de caixas de leite vista de frente: duas fileiras de 3. Helena à esquerda. No "De frente, ela vê três caixas em cada fileira e duas fileiras.", um balão de pensamento sobre a Debinha com o numeral 6. No "Será que são só seis?", pausa de 3 s: nada se mexe. No "A Debinha contou só as caixas que aparecem.", vista de cima da pilha: três filas de 3; as duas filas de trás acendem. No "Então cada camada tem três filas de três, nove caixas.", as filas acendem com 3, 6 e 9; depois as duas camadas, com 9 e 18. No "Por isso, antes de contar um bloco, olhe também de cima: as filas de trás não aparecem de frente, mas estão lá.", o balão da Debinha some; ela faz cara de descoberta. No "Explique em voz alta, como se fosse para a Debinha, por que a pilha tem mais do que seis caixas.", pausa de 3 s: a cena parada na pilha, com a vista de cima ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Achar que áreas iguais garantem encaixe ou aceitar uma montagem espacial olhando somente uma projeção. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] A Debinha está arrumando a despensa, e as caixas de leite formam uma pilha bem certinha. [thoughtful] De frente, ela vê três caixas em cada fileira e duas fileiras. Aí ela disse: são seis caixas de leite. [curious] Será que são só seis? [short pause] [reassuring, encouraging voice] A Debinha contou só as caixas que aparecem. A pilha vai até o fundo da prateleira, e atrás da primeira fila tem mais duas filas iguais, escondidas. [confident, clear, unhurried voice] Então cada camada tem três filas de três, nove caixas. Com duas camadas, são dezoito caixas de leite. [engaging, energetic, conversational voice] Por isso, antes de contar um bloco, olhe também de cima: as filas de trás não aparecem de frente, mas estão lá. [upbeat, encouraging voice] Explique em voz alta, como se fosse para a Debinha, por que a pilha tem mais do que seis caixas. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?
-
-**Referência para quem acompanha:** Área total 42, menos 6: 36.
-
-## Experiência ou aplicação breve
-
-Motor nativo de peças 2D/3D, botões de giro e vistas fixas; aceitar qualquer montagem geometricamente válida.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

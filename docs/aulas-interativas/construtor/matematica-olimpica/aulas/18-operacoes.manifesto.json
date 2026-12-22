@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-18-ideia",
-      "plannedVideo": "Título: Escolher e conferir as quatro operações\n\nFala integral e direção visual no roteiro 18-operacoes.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A sobra também precisa de lugar\n\nFala integral e direção visual no roteiro 18-operacoes.roteiro.md, Parte 1."
     },
     {
       "key": "video-18-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 18-operacoes.roteiro.md, Parte 2."
+      "plannedVideo": "Título: A pergunta decide o que fazer com a sobra\n\nFala integral e direção visual no roteiro 18-operacoes.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 31 peças, caixas de 5. 6 caixas guardam 30, mas sobra uma: é preciso a caixa 7.",
+              "rever": "No vídeo: a sobra também precisa de lugar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -95,7 +95,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: 6 caixas guardavam 30 e sobrava uma peça. A sobra também precisou de caixa.",
+              "rever": "No vídeo: a pergunta decide o que fazer com a sobra.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -149,8 +149,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Escolher e conferir as quatro operações",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "A sobra também precisa de lugar",
+      "objective": "Guardar uma quantidade em caixas iguais enchendo caixas inteiras, olhando a sobra e decidindo, pela pergunta, se ela precisa de mais uma caixa.",
       "intent": "explanation",
       "blockKeys": ["video-18-ideia"],
       "workspaceKey": null,
@@ -163,8 +163,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "A pergunta decide o que fazer com a sobra",
+      "objective": "Guardar uma quantidade em caixas iguais enchendo caixas inteiras, olhando a sobra e decidindo, pela pergunta, se ela precisa de mais uma caixa.",
       "intent": "explanation",
       "blockKeys": ["video-18-aplicar"],
       "workspaceKey": null,
@@ -178,7 +178,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Guardar uma quantidade em caixas iguais enchendo caixas inteiras, olhando a sobra e decidindo, pela pergunta, se ela precisa de mais uma caixa.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

@@ -1,12 +1,14 @@
 # Aula 11 · Ler dados antes de calcular
 
-**Objetivo observável:** Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.
+**Objetivo observável:** Pôr medidas em ordem antes de escolher a do meio e chamar esse valor de mediana, explicando por que a fila precisa estar em ordem.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-11.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,106 +16,57 @@
 
 **Modelo:** Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.
 
-**Participacao:** Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.
+**Participação:** Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.
 
 **Retirada:** Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.
 
-**Evidencia:** Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual.
+**Evidência:** Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Primeiro, pôr em ordem
 
 **Clipe:** `video-11-ideia`
 
-**Na tela:** No "Uma tabela cruza informações", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na horta da escola, a Debinha mediu três mudas de feijão: uma com catorze centímetros, outra com oito e outra com dez.", horta da escola; Debinha agachada ao lado de três mudas, na ordem 14, 8 e 10 cm, com a régua de madeira fincada na terra; as etiquetas com as medidas aparecem quando faladas. Helena à esquerda. No "Qual das três mudas tem a altura do meio, nem a maior nem a menor?", pausa de 3 s: nada se mexe. No "Olhando a horta do jeito que está, a do meio do canteiro é a de oito.", cada muda vira uma barra vertical com a sua medida embaixo, na mesma ordem do canteiro: 14, 8, 10; a barra do meio, a de 8, pisca e ganha um traço. No "Por isso, primeiro a gente põe as medidas em ordem: a menor à esquerda e a maior à direita.", as barras deslizam e trocam de lugar até ficar em ordem: 8, 10 e 14. No "Agora sim, a do meio é a de dez centímetros.", a barra de 10, no meio da fila ordenada, acende. No "É como as bonecas russas enfileiradas da menor para a maior: só depois da fila arrumada dá para apontar a boneca do meio.", desenho de 2 a 3 s: cinco bonecas russas de tamanhos diferentes, misturadas, que se arrumam da menor para a maior; a terceira ganha contorno. No "Diga em voz alta as três medidas das mudas, da menor para a maior.", pausa de 3 s: volta às três barras em ordem, paradas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma tabela cruza informações. Primeiro leia o título, depois o significado das linhas, colunas, legendas e unidades. Uma célula pode representar o encontro entre uma categoria e um horário, não um total. Some somente quantidades comparáveis. Para descobrir um valor ausente, use o total e retire os valores conhecidos, conferindo se as categorias não se sobrepõem. Em gráficos, observe onde a escala começa e o valor de cada intervalo. Barras desenhadas com larguras diferentes podem enganar; a quantidade deve ser lida no eixo combinado. Uma conclusão precisa responder à pergunta usando apenas os dados disponíveis. Ter mais observações numa categoria não explica, sozinho, a causa dessa diferença. Mostre o cálculo e diga o que ele permite concluir.
+[upbeat, welcoming voice] Na horta da escola, a Debinha mediu três mudas de feijão: uma com catorze centímetros, outra com oito e outra com dez. [curious] Qual das três mudas tem a altura do meio, nem a maior nem a menor? [short pause] [engaging, energetic, conversational voice] Olhando a horta do jeito que está, a do meio do canteiro é a de oito. Mas ela é a menor de todas, então não pode ser a altura do meio. [confident, clear, unhurried voice] Por isso, primeiro a gente põe as medidas em ordem: a menor à esquerda e a maior à direita. Oito, dez, catorze. [pleased, lively voice] Agora sim, a do meio é a de dez centímetros. O do meio só vale com a fila em ordem. [engaging, energetic, conversational voice] É como as bonecas russas enfileiradas da menor para a maior: só depois da fila arrumada dá para apontar a boneca do meio. [upbeat, encouraging voice] Diga em voz alta as três medidas das mudas, da menor para a maior. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Linhas e colunas
+## Parte 2 · O valor do meio se chama mediana
 
 **Clipe:** `video-11-ideia-1`
 
-**Na tela:** No "Vou mostrar como uma informação do enunciado aparece na representação", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma tabela tem frequências 5, 3 e 3 em categorias exclusivas. Qual é o total? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Leia categorias, unidade e escala antes de comparar números.].
+**Na tela:** No "Na aula de educação física, o Dedé deu três saltos em distância: cento e trinta centímetros, cento e cinquenta e cento e dez.", quadra da escola; Dedé na areia do salto, com três marcas no chão; Debinha segura a fita métrica. Helena à esquerda. No "A professora pediu o salto do meio.", três barras com 130, 150 e 110 deslizam até ficar em ordem: 110, 130, 150; a do meio acende. No "O Dedé fez de outro jeito: riscou o salto maior e riscou o menor.", lado a lado: a fila em ordem da Debinha e a folha do Dedé, com 150 e 110 riscados e o 130 circulado. No "Por que o jeito do Dedé também funciona?", pausa de 3 s: nada se mexe. No "Porque, tirando as duas pontas, a maior e a menor, só sobra quem está no meio da fila em ordem.", na fila da Debinha, as barras das pontas ficam cinza e a do meio continua acesa, igual ao círculo da folha do Dedé. No "Esse valor do meio, com tudo em ordem, tem um nome: mediana.", Helena volta; atrás dela, a fila em ordem com a barra do meio acesa e a palavra mediana embaixo. No "Agora é a sua vez, com barras.", fusão para o palco do jogo da aula 11; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Pôr em ordem”, “Achar a do meio”. No "As medidas são nove, dois e quatro, nessa ordem.", visual do jogo: três barras fora de ordem, 9, 2 e 4, aparecendo quando nomeadas. No "Qual delas é a mediana?", pausa de 3 s: nenhuma barra se mexe nem acende.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Vou mostrar como uma informação do enunciado aparece na representação. Leia categorias, unidade e escala antes de comparar números. Uma tabela tem frequências 5, 3 e 3 em categorias exclusivas. Qual é o total? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Somando as três frequências: 11. Confira a unidade e ligue cada passo à situação. Compare outro caso: Tabela de frutas vendidas: segunda 12 maçãs e 8 peras; terça 15 maçãs e 10 peras; quarta 9 maçãs e 14 peras. Quantas peras foram vendidas na terça? Pause para tentar. Ao continuar, confira: Linha da terça, coluna das peras: 10.
+[upbeat, welcoming voice] Na aula de educação física, o Dedé deu três saltos em distância: cento e trinta centímetros, cento e cinquenta e cento e dez. [engaging, energetic, conversational voice] A professora pediu o salto do meio. A Debinha pôs os três em ordem: cento e dez, cento e trinta, cento e cinquenta. O do meio é cento e trinta. O Dedé fez de outro jeito: riscou o salto maior e riscou o menor. O que sobrou foi o do meio, cento e trinta também. [curious] Por que o jeito do Dedé também funciona? [short pause] [pleased, lively voice] Porque, tirando as duas pontas, a maior e a menor, só sobra quem está no meio da fila em ordem. Os dois jeitos chegam ao mesmo valor. [engaging, energetic, conversational voice] Esse valor do meio, com tudo em ordem, tem um nome: mediana. [upbeat, encouraging voice] Agora é a sua vez, com barras. O plano tem dois passos: primeiro, pôr em ordem; depois, achar a do meio. [engaging, energetic, conversational voice] As medidas são nove, dois e quatro, nessa ordem. [curious] Qual delas é a mediana? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Totais e diferenças
+## Faça você
 
-**Clipe:** `video-11-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Observe uma condição de cada vez", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma tabela tem frequências 6, 4 e 3 em categorias exclusivas. Qual é o total? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Leia categorias, unidade e escala antes de comparar números.].
+1. **Como no vídeo:** As medidas são 9, 2 e 4. Ponha as barras em ordem: a menor à esquerda. Rever: “No vídeo: o do meio só vale com a fila em ordem.”
+2. **Agora outro caso:** Agora 11, 4 e 6. Qual é a mediana? Ponha em ordem e digite. Rever: “No vídeo: esse valor do meio, com tudo em ordem, tem um nome: mediana.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** As medidas são 4, 6 e 11. Qual é a mediana? Referência para quem acompanha: Os valores estão em ordem; a mediana é o central.
 
-```text
-[engaging, energetic, conversational voice] Observe uma condição de cada vez. Depois vamos usá-las juntas. Leia categorias, unidade e escala antes de comparar números. Uma tabela tem frequências 6, 4 e 3 em categorias exclusivas. Qual é o total? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Somando as três frequências: 13. Mostre onde as duas condições foram respeitadas. Compare outro caso: Vendas de uma barraca: sexta 20 pipocas e 15 sucos; sábado 35 pipocas e 25 sucos; domingo 30 pipocas e 20 sucos. Quantas pipocas foram vendidas nos três dias? Pause para tentar. Ao continuar, confira: 20 mais 35 mais 30 é igual a 85.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Barras que contam
-
-**Clipe:** `video-11-ideia-3`
-
-**Na tela:** No "Complete um registro parcial antes de conferir a resolução", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: As medidas são 2, 4 e 9. Qual é a mediana? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Leia categorias, unidade e escala antes de comparar números.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Complete um registro parcial antes de conferir a resolução. Leia categorias, unidade e escala antes de comparar números. As medidas são 2, 4 e 9. Qual é a mediana? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Os valores estão em ordem; a mediana é o central. Compare o passo completado e explique a relação usada.
-```
-
-## Parte 5 · Completar a tabela
-
-**Clipe:** `video-11-ideia-4`
-
-**Na tela:** No "Neste caso, escolha uma representação", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: As medidas são 3, 5 e 10. Qual é a mediana? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Leia categorias, unidade e escala antes de comparar números.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Neste caso, escolha uma representação. Faça uma previsão antes da conta. Leia categorias, unidade e escala antes de comparar números. As medidas são 3, 5 e 10. Qual é a mediana? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Os valores estão em ordem; a mediana é o central. Confira o resultado por outra leitura do modelo ou pela operação inversa. Compare outro caso: Tabela de uma turma: 14 meninas, meninos desconhecidos, total 27. Quantos meninos há? Pause para tentar. Ao continuar, confira: 27 menos 14 é igual a 13.
-```
-
-## Parte 6 · Perguntas para a tabela
-
-**Clipe:** `video-11-ideia-5`
-
-**Na tela:** No "Resolva com uma etapa a menos de apoio", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: As medidas são 4, 6 e 11. Qual é a mediana? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Leia categorias, unidade e escala antes de comparar números.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Resolva com uma etapa a menos de apoio. As convenções podem continuar visíveis. Leia categorias, unidade e escala antes de comparar números. As medidas são 4, 6 e 11. Qual é a mediana? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Os valores estão em ordem; a mediana é o central. Diga o que você precisou retomar e mostre como usaria a ideia em outro caso. Compare outro caso: Tabela de altura em centímetros: Ana 128 no ano passado e 135 este ano; Beto 131 e 136. Quem cresceu mais? Pause para tentar. Ao continuar, confira: Ana: 135 menos 128 é igual a 7. Beto: 136 menos 131 é igual a 5.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no engano: o meio da lista bagunçada
 
 **Clipe:** `video-11-conferir`
 
-**Na tela:** No "Somar subtotais com seus próprios componentes ou ler a altura da barra sem conferir a escala", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No quintal, a Debinha jogou três rodadas de basquete e anotou os pontos no quadro: oito, catorze e três.", quintal com a cesta baixa; Debinha com a bola; no quadro de giz, 8, 14 e 3, um embaixo do outro. Dedé ao lado. Helena à esquerda. No "O Dedé olhou o quadro e disse: a mediana é catorze, porque o catorze está no meio da lista.", Dedé aponta o 14 do quadro; um balão de pensamento sobre ele mostra o 14 circulado. No "O Dedé acertou a mediana?", pausa de 3 s: nada se mexe. No "Não acertou.", os três números viram barras na ordem do quadro, 8, 14 e 3; a barra de 14, a mais alta, ganha contorno. No "Em ordem fica assim: três, oito, catorze.", as barras deslizam até ficar em ordem: 3, 8 e 14; a do meio acende. No "Então, antes de procurar o meio, sempre arrume a fila.", o balão do Dedé some; ele faz cara de descoberta. No "Explique em voz alta, como se fosse para o Dedé, por que o catorze não é a mediana.", pausa de 3 s: a cena parada nas barras em ordem.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Somar subtotais com seus próprios componentes ou ler a altura da barra sem conferir a escala. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] No quintal, a Debinha jogou três rodadas de basquete e anotou os pontos no quadro: oito, catorze e três. [thoughtful] O Dedé olhou o quadro e disse: a mediana é catorze, porque o catorze está no meio da lista. [curious] O Dedé acertou a mediana? [short pause] [reassuring, encouraging voice] Não acertou. O catorze está no meio da lista do jeito que ela foi escrita, mas a lista não estava em ordem. Na verdade, o catorze é o maior de todos. [confident, clear, unhurried voice] Em ordem fica assim: três, oito, catorze. A mediana é oito. [engaging, energetic, conversational voice] Então, antes de procurar o meio, sempre arrume a fila. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, por que o catorze não é a mediana. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-As medidas são 4, 6 e 11. Qual é a mediana?
-
-**Referência para quem acompanha:** Os valores estão em ordem; a mediana é o central.
-
-## Experiência ou aplicação breve
-
-Tabela e gráfico ligados: alterar um dado, prever qual barra muda e conferir sem alterar as demais.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

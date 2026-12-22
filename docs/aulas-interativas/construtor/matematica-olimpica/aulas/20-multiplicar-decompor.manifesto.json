@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-20-ideia",
-      "plannedVideo": "Título: Multiplicação pela decomposição dos fatores\n\nFala integral e direção visual no roteiro 20-multiplicar-decompor.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Cortar para contar\n\nFala integral e direção visual no roteiro 20-multiplicar-decompor.roteiro.md, Parte 1."
     },
     {
       "key": "video-20-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 20-multiplicar-decompor.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Quatro pedaços que se somam\n\nFala integral e direção visual no roteiro 20-multiplicar-decompor.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 26 vezes 14. Os quatro retângulos têm 200, 80, 60 e 24: somam 364.",
+              "rever": "No vídeo: cortar em dezenas e unidades transforma uma conta difícil em quatro contas fáceis.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -97,7 +97,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: divida os dois lados em dezenas e unidades e some as quatro áreas.",
+              "rever": "No vídeo: são sempre quatro pedaços, e, se você esquecer um, a área fica menor do que é.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -169,8 +169,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Multiplicação pela decomposição dos fatores",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Cortar para contar",
+      "objective": "Multiplicar dois números de dois algarismos cortando o retângulo em dezenas e unidades, achando as quatro áreas e somando todas.",
       "intent": "explanation",
       "blockKeys": ["video-20-ideia"],
       "workspaceKey": null,
@@ -183,8 +183,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Quatro pedaços que se somam",
+      "objective": "Multiplicar dois números de dois algarismos cortando o retângulo em dezenas e unidades, achando as quatro áreas e somando todas.",
       "intent": "explanation",
       "blockKeys": ["video-20-aplicar"],
       "workspaceKey": null,
@@ -198,7 +198,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Multiplicar dois números de dois algarismos cortando o retângulo em dezenas e unidades, achando as quatro áreas e somando todas.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

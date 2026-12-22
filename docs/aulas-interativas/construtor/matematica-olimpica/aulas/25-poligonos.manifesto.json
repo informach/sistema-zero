@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-25-ideia",
-      "plannedVideo": "Título: Lados, cantos e decomposições de polígonos\n\nFala integral e direção visual no roteiro 25-poligonos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Três cantos, meia volta\n\nFala integral e direção visual no roteiro 25-poligonos.roteiro.md, Parte 1."
     },
     {
       "key": "video-25-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 25-poligonos.roteiro.md, Parte 2."
+      "plannedVideo": "Título: De um canto só\n\nFala integral e direção visual no roteiro 25-poligonos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: são 7 triângulos de 180°: 1260°.",
+              "rever": "No vídeo: de um canto só, as diagonais dividem o polígono em triângulos, e cada triângulo vale meia volta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -80,7 +80,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: um polígono de 9 lados vira 7 triângulos de 180°.",
+              "rever": "No vídeo: os três cantos de um triângulo juntos fazem meia volta, cento e oitenta graus.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -133,8 +133,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Lados, cantos e decomposições de polígonos",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Três cantos, meia volta",
+      "objective": "Achar a soma dos ângulos de um polígono traçando as diagonais de um só canto e contando triângulos de cento e oitenta graus.",
       "intent": "explanation",
       "blockKeys": ["video-25-ideia"],
       "workspaceKey": null,
@@ -147,8 +147,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "De um canto só",
+      "objective": "Achar a soma dos ângulos de um polígono traçando as diagonais de um só canto e contando triângulos de cento e oitenta graus.",
       "intent": "explanation",
       "blockKeys": ["video-25-aplicar"],
       "workspaceKey": null,
@@ -162,7 +162,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Achar a soma dos ângulos de um polígono traçando as diagonais de um só canto e contando triângulos de cento e oitenta graus.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

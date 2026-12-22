@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-22-ideia",
-      "plannedVideo": "Título: Comprimento, massa e capacidade: a unidade importa\n\nFala integral e direção visual no roteiro 22-medidas-unidades.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Tudo na mesma unidade\n\nFala integral e direção visual no roteiro 22-medidas-unidades.roteiro.md, Parte 1."
     },
     {
       "key": "video-22-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 22-medidas-unidades.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Completar até o limite\n\nFala integral e direção visual no roteiro 22-medidas-unidades.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: a caixa aguenta 6 kg e já tem 5650 g. O limite é 6000 g: sobram 350 g.",
+              "rever": "No vídeo: antes de comparar, ponha tudo na mesma unidade: um quilo são mil gramas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -99,7 +99,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: 6 kg viraram 6000 g. Depois, 6000 menos o que já estava na caixa.",
+              "rever": "No vídeo: completar até o limite dá o mesmo que tirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -174,8 +174,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Comprimento, massa e capacidade: a unidade importa",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Tudo na mesma unidade",
+      "objective": "Passar quilos para gramas antes de comparar ou de fazer a conta e descobrir quanto falta para um limite completando até ele.",
       "intent": "explanation",
       "blockKeys": ["video-22-ideia"],
       "workspaceKey": null,
@@ -188,8 +188,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Completar até o limite",
+      "objective": "Passar quilos para gramas antes de comparar ou de fazer a conta e descobrir quanto falta para um limite completando até ele.",
       "intent": "explanation",
       "blockKeys": ["video-22-aplicar"],
       "workspaceKey": null,
@@ -203,7 +203,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Passar quilos para gramas antes de comparar ou de fazer a conta e descobrir quanto falta para um limite completando até ele.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

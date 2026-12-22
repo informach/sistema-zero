@@ -35,10 +35,70 @@ type Razoes = Readonly<{
   cartoes: readonly (readonly [texto: string, porque: string])[]
 }>
 
+/**
+ * O "No vídeo:" destes momentos, pela aula do Construtor de onde vêm. Na revisão de 22/12/2026 o
+ * Construtor passou a citar frases dos próprios vídeos (flat 2D, `k2-aulas.ts` a `k5-aulas.ts`), que o
+ * Inventor e as faixas que partem destes momentos não dizem: aqui fica o texto de antes, até a
+ * revisão dos vídeos de cada faixa.
+ */
+export const REVER_ANTES_DO_CONSTRUTOR_FLAT2D: Readonly<Record<number, readonly [string, string]>> =
+  {
+    9: [
+      'No vídeo: 2 símbolos e 5 molduras. Conte todos os pares e tire o proibido.',
+      'No vídeo: conte todos os pares e retire só o proibido.',
+    ],
+    15: [
+      'No vídeo: sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro.',
+      'No vídeo: para garantir, pense no pior caso: espalhe o máximo.',
+    ],
+    16: [
+      'No vídeo: some e retire a interseção: 13 mais 11 menos 3 é igual a 21.',
+      'No vídeo: o desenho precisa distinguir só A, A e B, e só B.',
+    ],
+    17: [
+      'No vídeo: duas peças e mais 6 dão 16. Retire 6: sobram 10. Divida por duas peças: 5.',
+      'No vídeo: estrela mais estrela vale 14, cada estrela 7. Estrela mais lua vale 11: a lua vale 4.',
+    ],
+    18: [
+      'No vídeo: 31 peças, caixas de 5. 6 caixas guardam 30, mas sobra uma: é preciso a caixa 7.',
+      'No vídeo: 6 caixas guardavam 30 e sobrava uma peça. A sobra também precisou de caixa.',
+    ],
+    19: [
+      'No vídeo: reagrupe pelas ordens e subtraia. Dá 2250; somando 1756, volta a 4006.',
+      'No vídeo: 10 unidades formam 1 dezena, 10 dezenas 1 centena e 10 centenas 1 milhar.',
+    ],
+    20: [
+      'No vídeo: 26 vezes 14. Os quatro retângulos têm 200, 80, 60 e 24: somam 364.',
+      'No vídeo: divida os dois lados em dezenas e unidades e some as quatro áreas.',
+    ],
+    21: [
+      'No vídeo: 1125 é igual a 7 vezes 160 mais 5.',
+      'No vídeo: cem grupos de 7 usam 700 e deixam 534. Depois, grupos menores.',
+    ],
+    22: [
+      'No vídeo: a caixa aguenta 6 kg e já tem 5650 g. O limite é 6000 g: sobram 350 g.',
+      'No vídeo: 6 kg viraram 6000 g. Depois, 6000 menos o que já estava na caixa.',
+    ],
+    23: [
+      'No vídeo: começa às 9h45 e dura 90 minutos. Faltam 15 para as dez. 90 menos 15: 75.',
+      'No vídeo: faltam 15 minutos para as dez. Depois, 90 menos 15.',
+    ],
+    24: [
+      'No vídeo: com 12 quadradinhos, 1 × 12, 2 × 6 e 3 × 4. Contornos 26, 16 e 14.',
+      'No vídeo: liste todos os pares de lados. Como todos foram vistos, 14 é o menor.',
+    ],
+    25: [
+      'No vídeo: são 7 triângulos de 180°: 1260°.',
+      'No vídeo: um polígono de 9 lados vira 7 triângulos de 180°.',
+    ],
+  }
+
 function doConstrutor(grupo: AulasFaiscaDoGrupo, aula: number, m: 1 | 2): AulaFaiscaMomento {
   const momento = grupo[aula]?.[m - 1]
-  if (!momento) throw new Error(`Momento do Construtor ausente: aula ${aula}, momento ${m}.`)
-  return momento
+  const rever = REVER_ANTES_DO_CONSTRUTOR_FLAT2D[aula]?.[m - 1]
+  if (!momento || !rever)
+    throw new Error(`Momento do Construtor ausente: aula ${aula}, momento ${m}.`)
+  return { ...momento, rever }
 }
 
 /** O momento do Construtor com o tema do Inventor, a previsão e o porquê. */
