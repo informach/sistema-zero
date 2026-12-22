@@ -235,7 +235,7 @@ export function IconeForma({
   cor,
   cheia = false,
 }: {
-  forma: FaiscaForma
+  forma: FaiscaForma | 'linha'
   cor: string
   cheia?: boolean
 }): JSX.Element {
@@ -249,6 +249,8 @@ export function IconeForma({
   const desenho = (traco: (typeof camadas)[number]): ReactNode => {
     const props = { ...traco, strokeLinejoin: 'round' as const }
     switch (forma) {
+      case 'linha':
+        return <line x1="5" y1="19" x2="19" y2="5" strokeLinecap="round" {...props} />
       case 'bola':
         return <circle cx="12" cy="12" r="10" {...props} />
       case 'quadrado':

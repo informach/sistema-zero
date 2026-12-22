@@ -18,10 +18,7 @@
       "width": 360,
       "height": 869,
       "mode": "RGBA",
-      "alphaRange": [
-        0,
-        255
-      ],
+      "alphaRange": [0, 255],
       "hasFullyTransparentPixel": true
     },
     {
@@ -37,10 +34,7 @@
       "width": 360,
       "height": 640,
       "mode": "RGBA",
-      "alphaRange": [
-        0,
-        255
-      ],
+      "alphaRange": [0, 255],
       "hasFullyTransparentPixel": true
     },
     {
@@ -56,10 +50,7 @@
       "width": 1536,
       "height": 1024,
       "mode": "RGBA",
-      "alphaRange": [
-        0,
-        254
-      ],
+      "alphaRange": [0, 254],
       "hasFullyTransparentPixel": true
     },
     {
@@ -75,10 +66,7 @@
       "width": 1535,
       "height": 1025,
       "mode": "RGBA",
-      "alphaRange": [
-        0,
-        255
-      ],
+      "alphaRange": [0, 255],
       "hasFullyTransparentPixel": true
     },
     {
@@ -94,10 +82,7 @@
       "width": 1024,
       "height": 1536,
       "mode": "RGBA",
-      "alphaRange": [
-        0,
-        254
-      ],
+      "alphaRange": [0, 254],
       "hasFullyTransparentPixel": true
     },
     {
@@ -113,10 +98,7 @@
       "width": 360,
       "height": 360,
       "mode": "RGBA",
-      "alphaRange": [
-        0,
-        255
-      ],
+      "alphaRange": [0, 255],
       "hasFullyTransparentPixel": true
     },
     {
@@ -132,10 +114,7 @@
       "width": 880,
       "height": 1019,
       "mode": "RGBA",
-      "alphaRange": [
-        0,
-        255
-      ],
+      "alphaRange": [0, 255],
       "hasFullyTransparentPixel": true
     },
     {
@@ -151,10 +130,7 @@
       "width": 300,
       "height": 300,
       "mode": "RGBA",
-      "alphaRange": [
-        0,
-        255
-      ],
+      "alphaRange": [0, 255],
       "hasFullyTransparentPixel": true
     },
     {

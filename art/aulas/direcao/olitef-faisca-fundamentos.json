@@ -9,11 +9,7 @@
       "clipe": "olitef-faisca-fundamentos-a01-p01",
       "aula": 1,
       "duracaoEstimadaS": 80,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "loja-brincadeira",
       "objetos": [
         "quadrinho-pagar",
@@ -299,11 +295,7 @@
       "clipe": "olitef-faisca-fundamentos-a01-p02",
       "aula": 1,
       "duracaoEstimadaS": 57,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "loja-brincadeira",
       "objetos": [
         "maquininha",
@@ -473,12 +465,7 @@
       "clipe": "olitef-faisca-fundamentos-a02-p01",
       "aula": 2,
       "duracaoEstimadaS": 56,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "dede-crianca", "zappy"],
       "cenario": "mesa-desenho",
       "objetos": [
         "folha-casa",
@@ -628,10 +615,7 @@
       "clipe": "olitef-faisca-fundamentos-a02-p02",
       "aula": 2,
       "duracaoEstimadaS": 47,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "loja-brincadeira",
       "objetos": [
         "carteira",
@@ -797,19 +781,9 @@
       "clipe": "olitef-faisca-fundamentos-a03-p01",
       "aula": 3,
       "duracaoEstimadaS": 55,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "pracinha-barracas",
-      "objetos": [
-        "barraca-sol",
-        "barraca-lua",
-        "lapis",
-        "ficha",
-        "arco-par",
-        "placa-preco"
-      ],
+      "objetos": ["barraca-sol", "barraca-lua", "lapis", "ficha", "arco-par", "placa-preco"],
       "planos": [
         {
           "ancora": "Na pracinha tem duas barracas",
@@ -945,18 +919,9 @@
       "clipe": "olitef-faisca-fundamentos-a03-p02",
       "aula": 3,
       "duracaoEstimadaS": 55,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "mesa-trilha",
-      "objetos": [
-        "bola",
-        "ficha",
-        "trilha-seis",
-        "lugar-vazio"
-      ],
+      "objetos": ["bola", "ficha", "trilha-seis", "lugar-vazio"],
       "planos": [
         {
           "ancora": "Debinha quer comprar uma bola que custa seis fichas",
@@ -1083,17 +1048,9 @@
       "clipe": "olitef-faisca-fundamentos-a04-p01",
       "aula": 4,
       "duracaoEstimadaS": 56,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "mesa-caixa",
-      "objetos": [
-        "caixa-guardar",
-        "ficha",
-        "trajeto-pontilhado"
-      ],
+      "objetos": ["caixa-guardar", "ficha", "trajeto-pontilhado"],
       "planos": [
         {
           "ancora": "Debinha tem uma caixa de guardar fichas",
@@ -1276,10 +1233,7 @@
       "clipe": "olitef-faisca-fundamentos-a04-p02",
       "aula": 4,
       "duracaoEstimadaS": 50,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "calcada-pipoca",
       "objetos": [
         "caixa-guardar",
@@ -1468,19 +1422,9 @@
       "clipe": "olitef-faisca-fundamentos-a05-p01",
       "aula": 5,
       "duracaoEstimadaS": 52,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "dede-crianca", "zappy"],
       "cenario": "barraca-suco",
-      "objetos": [
-        "ficha",
-        "copo-suco",
-        "calendario-sois",
-        "meme-laco-presente"
-      ],
+      "objetos": ["ficha", "copo-suco", "calendario-sois", "meme-laco-presente"],
       "planos": [
         {
           "ancora": "Dedé quer comprar um suco",
@@ -1646,18 +1590,9 @@
       "clipe": "olitef-faisca-fundamentos-a05-p02",
       "aula": 5,
       "duracaoEstimadaS": 55,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "praca-governo",
-      "objetos": [
-        "caixa-guardar",
-        "predio-governo",
-        "parquinho",
-        "ficha",
-        "seta"
-      ],
+      "objetos": ["caixa-guardar", "predio-governo", "parquinho", "ficha", "seta"],
       "planos": [
         {
           "ancora": "Lembra da caixa de guardar?",
@@ -1827,12 +1762,7 @@
       "clipe": "olitef-faisca-fundamentos-a06-p01",
       "aula": 6,
       "duracaoEstimadaS": 57,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "dede-crianca", "zappy"],
       "cenario": "barraca-limonada",
       "objetos": [
         "cartao-estrela",
@@ -1980,11 +1910,7 @@
       "clipe": "olitef-faisca-fundamentos-a06-p02",
       "aula": 6,
       "duracaoEstimadaS": 56,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "cenario": "feira-rua",
       "objetos": [
         "barraca-feira",

@@ -158,7 +158,11 @@ async function oficina(area, tabName) {
       disabled: rows.some((r) => !r.receita || !r.gravado),
       onclick: () => action('editavel-aula'),
     })
-    el(area, 'p', 'Passe o ZIP para a revisão. No EdiAula, abra o pacote e use Editar no EdiSVG em cada cena. Salve e aguarde a animação substituir a imagem provisória antes de exportar.')
+    el(
+      area,
+      'p',
+      'Passe o ZIP para a revisão. No EdiAula, abra o pacote e use Editar no EdiSVG em cada cena. Salve e aguarde a animação substituir a imagem provisória antes de exportar.',
+    )
     el(bar, 'button', 'Prévia MP4 em lote', { onclick: () => action('lote-aula') })
     el(bar, 'button', 'Unir prévias MP4', {
       disabled: rows.some((r) => !r.filme || r.pendencias.length),

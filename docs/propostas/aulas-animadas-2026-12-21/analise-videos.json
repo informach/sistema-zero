@@ -70,10 +70,7 @@
       "detailStart": 1,
       "detailEnd": 9,
       "detail": [
-        [
-          "00:01–00:02",
-          "Título entra em blocos; corpo ainda quase em repouso."
-        ],
+        ["00:01–00:02", "Título entra em blocos; corpo ainda quase em repouso."],
         [
           "00:02–00:04",
           "Gesto abre o espaço do conteúdo; boca assume silhuetas diferentes e a cabeça inclina."
@@ -202,10 +199,7 @@
           "02:58,00–02:58,50",
           "Expressão passa de sorriso para preocupação; o celular permanece na mão."
         ],
-        [
-          "02:59–03:01",
-          "O corpo reduz o gesto, a cabeça inclina e as sobrancelhas mudam."
-        ],
+        ["02:59–03:01", "O corpo reduz o gesto, a cabeça inclina e as sobrancelhas mudam."],
         [
           "~03:01,25 e ~03:02,50",
           "Os olhos aparecem fechados em amostras da sequência, com os óculos/rosto estáveis."
@@ -320,22 +314,13 @@
       "detailStart": 50,
       "detailEnd": 58,
       "detail": [
-        [
-          "00:50–00:51",
-          "Gato sentado; câmera e cenário estáveis."
-        ],
-        [
-          "~00:51,25",
-          "Silhueta muda para alongamento; não é um deslocamento da câmera."
-        ],
+        ["00:50–00:51", "Gato sentado; câmera e cenário estáveis."],
+        ["~00:51,25", "Silhueta muda para alongamento; não é um deslocamento da câmera."],
         [
           "00:53,75–00:56,25",
           "Contorno azul percorre/seleciona partes do animal, primeiro patas e depois cauda."
         ],
-        [
-          "~00:56,50",
-          "Retorno à pose sentada; o rótulo continua no mesmo lugar."
-        ]
+        ["~00:56,50", "Retorno à pose sentada; o rótulo continua no mesmo lugar."]
       ],
       "takeaway": "A atenção pode ser conduzida por uma única linha de contorno, sem zoom, efeitos de luz ou apresentador gesticulando ao lado.",
       "caution": "Nomear e reconhecer não basta para todas as aulas de 5–10 anos. No Construtor, a mesma linguagem precisa sustentar comparação, relação e escolha. A versão final não deve copiar a decoração dos rótulos de terceiros.",
@@ -454,22 +439,10 @@
       "detailStart": 158,
       "detailEnd": 166,
       "detail": [
-        [
-          "02:38–02:40,50",
-          "Caixa rosa e termo variam de escala; quadro mantém posição."
-        ],
-        [
-          "~02:40,75",
-          "O termo se eleva e deixa espaço entre x e =9."
-        ],
-        [
-          "02:42,25–02:42,75",
-          "O bloco se desloca para a direita e o sinal muda na sequência."
-        ],
-        [
-          "02:43–02:45,75",
-          "A caixa fica suspensa à direita antes do novo arranjo da conta."
-        ]
+        ["02:38–02:40,50", "Caixa rosa e termo variam de escala; quadro mantém posição."],
+        ["~02:40,75", "O termo se eleva e deixa espaço entre x e =9."],
+        ["02:42,25–02:42,75", "O bloco se desloca para a direita e o sinal muda na sequência."],
+        ["02:43–02:45,75", "A caixa fica suspensa à direita antes do novo arranjo da conta."]
       ],
       "takeaway": "Objetos tipográficos separados permitem mover, destacar e comparar um raciocínio com excelente legibilidade.",
       "caution": "A animação de um termo atravessando o sinal de igualdade pode consolidar uma regra mecânica se o motivo não for ensinado. Para nosso material, representar a mesma operação nos dois membros e conservar a igualdade.",
@@ -530,12 +503,7 @@
           "Rosto e gato ocupam o enquadramento.",
           "A aproximação serve à intenção da fala; não mostra uma nova tarefa."
         ],
-        [
-          66,
-          "Interface em tela cheia",
-          "Lista de mensagens.",
-          "O conteúdo assume o foco."
-        ],
+        [66, "Interface em tela cheia", "Lista de mensagens.", "O conteúdo assume o foco."],
         [
           96,
           "Apresentadora + lista",
@@ -594,14 +562,8 @@
       "detailStart": 118,
       "detailEnd": 126,
       "detail": [
-        [
-          "01:58–02:00",
-          "Cursor indica endereço em plano de detalhe."
-        ],
-        [
-          "~02:00,50",
-          "Uma parte do texto assume a cor de destaque."
-        ],
+        ["01:58–02:00", "Cursor indica endereço em plano de detalhe."],
+        ["~02:00,50", "Uma parte do texto assume a cor de destaque."],
         [
           "~02:00,75–02:01,25",
           "A composição abre espaço e o exemplo em balão cresce até seu tamanho de repouso."
@@ -726,18 +688,9 @@
           "01:36–01:37,75",
           "As cápsulas e os grupos se deslocam para fora do quadro; fundo e moldura permanecem."
         ],
-        [
-          "01:38–01:39",
-          "O grupo roxo reaparece à esquerda e assenta; o registro mostra 2."
-        ],
-        [
-          "~01:41,25–01:42",
-          "O grupo amarelo entra à direita, com a quantidade preservada."
-        ],
-        [
-          "01:42,50–01:43",
-          "O registro completa 2+3 enquanto as cápsulas ficam em repouso."
-        ]
+        ["01:38–01:39", "O grupo roxo reaparece à esquerda e assenta; o registro mostra 2."],
+        ["~01:41,25–01:42", "O grupo amarelo entra à direita, com a quantidade preservada."],
+        ["01:42,50–01:43", "O registro completa 2+3 enquanto as cápsulas ficam em repouso."]
       ],
       "takeaway": "O movimento pode representar uma transformação matemática, desde que preserve os objetos e torne a invariância do total observável.",
       "caution": "A saída de todos os grupos tira temporariamente a referência da tela. Na nossa versão, testar uma troca por trajetos que conserve uma comparação, ou manter uma miniatura do estado anterior. Não exigir essa operação de uma faixa que ainda precisa vivenciar as quantidades.",
@@ -850,10 +803,7 @@
       "detailStart": 138,
       "detailEnd": 146,
       "detail": [
-        [
-          "02:18–02:20",
-          "Enquadramento próximo mantém fundo e corpo quase fixos."
-        ],
+        ["02:18–02:20", "Enquadramento próximo mantém fundo e corpo quase fixos."],
         [
           "02:20–02:24",
           "Boca alterna abertura, sorriso e forma arredondada; o resto do rosto sustenta a expressão."
@@ -978,10 +928,7 @@
           "02:25,75–02:26,50",
           "Peça rosa recebe destaque; uma camada amarela reduz o contraste do entorno."
         ],
-        [
-          "~02:27,50–02:28,75",
-          "A área de destino recebe sinalização própria."
-        ],
+        ["~02:27,50–02:28,75", "A área de destino recebe sinalização própria."],
         [
           "~02:29–02:29,75",
           "Uma cópia da peça percorre o caminho e assenta no primeiro espaço; a origem continua visível."
@@ -1112,14 +1059,8 @@
           "02:28–02:30,50",
           "Realce azul percorre retorno, condição e etapas. A topologia do fluxo permanece fixa."
         ],
-        [
-          "~02:30,75–02:31,50",
-          "Marca verde no teste e realce de etapas mostram outro ciclo."
-        ],
-        [
-          "~02:32,75",
-          "A marca no teste passa a X vermelho; o caminho de saída assume o foco."
-        ],
+        ["~02:30,75–02:31,50", "Marca verde no teste e realce de etapas mostram outro ciclo."],
+        ["~02:32,75", "A marca no teste passa a X vermelho; o caminho de saída assume o foco."],
         [
           "02:33–02:35,75",
           "A condição e o ramo final ficam estáveis, sem movimento adicional de câmera."
@@ -1236,18 +1177,9 @@
       "detailStart": 77,
       "detailEnd": 85,
       "detail": [
-        [
-          "01:17–01:19,75",
-          "Primeiro arco +10 é mantido; a cena sustenta a leitura."
-        ],
-        [
-          "~01:20–01:20,75",
-          "Segundo arco cresce sobre a reta até alcançar o próximo marco."
-        ],
-        [
-          "~01:21",
-          "Ponto de chegada e arco já estão completos."
-        ],
+        ["01:17–01:19,75", "Primeiro arco +10 é mantido; a cena sustenta a leitura."],
+        ["~01:20–01:20,75", "Segundo arco cresce sobre a reta até alcançar o próximo marco."],
+        ["~01:21", "Ponto de chegada e arco já estão completos."],
         [
           "01:21–01:24,75",
           "Os dois intervalos permanecem visíveis; a câmera não precisa continuar se aproximando."
@@ -1364,18 +1296,12 @@
       "detailStart": 108,
       "detailEnd": 116,
       "detail": [
-        [
-          "01:48–01:49,25",
-          "Bordas dos espaços chamam atenção para o destino."
-        ],
+        ["01:48–01:49,25", "Bordas dos espaços chamam atenção para o destino."],
         [
           "~01:51–01:52,75",
           "Cópia da seta sobe da paleta, percorre um trajeto e assenta no primeiro espaço."
         ],
-        [
-          "01:53–01:54",
-          "A cópia já inserida fica parada; a paleta conserva o original."
-        ],
+        ["01:53–01:54", "A cópia já inserida fica parada; a paleta conserva o original."],
         [
           "~01:54,25–01:55,75",
           "Outra cópia percorre o caminho até o espaço seguinte. A câmera continua estável."

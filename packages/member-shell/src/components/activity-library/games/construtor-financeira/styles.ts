@@ -26,14 +26,14 @@ select {
   padding: 9px 15px;
   font-weight: 700;
   box-shadow: 0 3px #dde5f3;
-  transition: transform 0.15s;
+  transition: border-color 0.15s;
 }
+/* O próximo passo pode trocar a altura do painel. Mantenha o alvo sob o ponteiro. */
 button:hover {
-  transform: translateY(-2px);
   border-color: #5263dd;
 }
 button:active {
-  transform: translateY(2px);
+  filter: brightness(0.94);
 }
 button:focus-visible,
 input:focus-visible {
