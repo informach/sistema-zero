@@ -38,7 +38,7 @@
         "questions": [
           {
             "id": "q1",
-            "prompt": "Theo esqueceu a terceira instrução. O que testar primeiro?",
+            "prompt": "Dedé esqueceu a terceira instrução. O que testar primeiro?",
             "choices": [
               {
                 "id": "a",

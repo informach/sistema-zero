@@ -12,7 +12,7 @@ for(const asset of cast){
  if(asset.kind==='official-existing'){
   report.push({id:asset.id,status:'fonte-oficial-preservada',project:'art/edisvg/derived/zappy-falando.edisvg'});continue;
  }
- const cena=new Cena({chave:`familia-${asset.id}`,titulo:`${asset.nome} · flat 2D`,largura:480,altura:760,quadros:1});
+ const cena=new Cena({chave:asset.kind==='guest'?`convidada-${asset.id}`:`familia-${asset.id}`,titulo:`${asset.nome} · flat 2D`,largura:480,altura:760,quadros:1});
  let svg=readFileSync(join(root,asset.path),'utf8'),part=0;
  // Metadados data-* pertencem ao laboratório web. Conservar a hierarquia,
  // nomear os grupos e retirar apenas anotações que o importador não aceita.
@@ -29,4 +29,4 @@ for(const asset of cast){
  report.push({id:asset.id,status:'importado-validado-e-descrito-pelo-renderer-EdiSVG',project:`art/aulas/flat-2d/edisvg/${file}`,preview:`art/aulas/flat-2d/edisvg/${asset.id}-preview.svg`,version:project.version,artboards:project.artboards.length,animation:'estatico; sem-sincronia-de-voz'});
 }
 writeFileSync(join(here,'importacao-edisvg.json'),JSON.stringify({method:'Cena.svg → inspectSvgImport → parseProject → serializeProject',scope:'Importação e validação estática do projeto no EdiSVG.',assets:report},null,2)+'\n');
-console.log('12 projetos da família importados e validados; Zappy aponta para sua fonte oficial.');
+console.log('12 projetos da família e Vivi importados e validados; Zappy aponta para sua fonte oficial.');

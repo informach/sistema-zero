@@ -98,3 +98,13 @@ packages/studio/src/examples/python/pgzero/*/caverna.txt
 
 # Trechos de vídeos de terceiros usados só na consulta local da proposta de aulas animadas (repositório público)
 docs/propostas/aulas-animadas-2026-12-21/evidencias/
+# O arquivo de apresentação local inclui os trechos de referência e a foto de origem.
+docs/propostas/aulas-animadas-2026-12-21.zip
+art/aulas/flat-2d/referencias/vivi.avif
+
+# Arquivo temporário de deploy e cópias geradas antes da migração de community.
+packages/studio-runtime/.runtime-release.wrangler.jsonc
+packages/community/next-env.d.ts
+packages/community/public/edisvg/
+packages/community/public/sounds/celebracao.mp3
+packages/community/public/zappy/coin.webp

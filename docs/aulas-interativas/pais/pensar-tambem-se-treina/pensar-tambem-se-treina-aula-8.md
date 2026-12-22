@@ -7,7 +7,7 @@ Combinar uma semana de prática e decidir com a criança o que manter, mudar ou 
 | Parte | O que a explicação desenvolve |
 | --- | --- |
 | 1. Uma semana que cabe na rotina | Preencher um plano com uma meta escolhida em conjunto e uma data de revisão. |
-| 2. A família da Paula, um mês depois | Revisar a pista da garrafa e a primeira ação do Theo. Decidir como continuar. |
+| 2. Nossa família, um mês depois | Revisar a pista da garrafa e a primeira ação do Dedé. Decidir como continuar. |
 
 ## Para fazer em casa
 

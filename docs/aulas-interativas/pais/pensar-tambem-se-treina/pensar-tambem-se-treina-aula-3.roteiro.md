@@ -1,6 +1,6 @@
 # Roteiro de produção · pensar-tambem-se-treina-aula-3
 
-Manter a conversa com o responsável. O avatar acompanha a narração. Usar legendas e descrever em voz alta os dados necessários para resolver os desafios. As cenas de Paula, Bia e Theo são fictícias.
+Helena narra como mãe. Júlio, Debinha (8) e Dedé (12) participam das cenas fictícias da família. Só a pessoa que fala articula a boca. Usar legendas e descrever em voz alta os dados necessários para resolver os desafios.
 
 ## Parte 1. Descobrir a regra
 
@@ -13,9 +13,9 @@ Manter a conversa com o responsável. O avatar acompanha a narração. Usar lege
 ```text
 [upbeat, welcoming voice] Que bom te ver de novo! Agora que você conhece o mapa do pensamento, a gente começa os campos de treino. [engaging, energetic, conversational voice] O primeiro é o raciocínio lógico: descobrir padrões, entender regras e pensar em passos.
 
-[engaging, energetic, conversational voice] Na lição da Bia, o enunciado dizia que um grupo de três figuras sempre se repetia na mesma ordem. Círculo, quadrado, quadrado. Círculo, quadrado, quadrado. Círculo. E agora? [short pause] A Bia disse quadrado. Acertou. Como será que descobriu?
+[engaging, energetic, conversational voice] Na lição da Debinha, o enunciado dizia que um grupo de três figuras sempre se repetia na mesma ordem. Círculo, quadrado, quadrado. Círculo, quadrado, quadrado. Círculo. E agora? [short pause] A Debinha disse quadrado. Acertou. Como será que descobriu?
 
-[confident, clear, unhurried voice] Para responder, a Bia fez três coisas. Olhou os exemplos. Percebeu um grupo que se repetia. E usou esse grupo para prever o que vinha depois. [engaging, energetic, conversational voice] É isso que a gente chama de descobrir a regra. E esse tipo de raciocínio aparece em todo lugar: na tabuada, no calendário, na música, até no jeito como o ônibus passa no ponto.
+[confident, clear, unhurried voice] Para responder, a Debinha fez três coisas. Olhou os exemplos. Percebeu um grupo que se repetia. E usou esse grupo para prever o que vinha depois. [engaging, energetic, conversational voice] É isso que a gente chama de descobrir a regra. E esse tipo de raciocínio aparece em todo lugar: na tabuada, no calendário, na música, até no jeito como o ônibus passa no ponto.
 
 [thoughtful] Agora olha estes números sem enunciado. Um, dois, quatro. Qual é o próximo? Muita gente diz oito, porque vai dobrando. Mas também pode ser sete, somando um, depois dois, depois três. Com esses três números, as duas regras servem. O próximo número pode separar essas duas hipóteses, embora ainda dê para inventar outras.
 
@@ -35,15 +35,15 @@ Manter a conversa com o responsável. O avatar acompanha a narração. Usar lege
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Em um jogo da Bia, o personagem precisa pegar a chave do farol e chegar até a porta. Será que só pegar a chave já abre a porta? [short pause] Nesse jogo, a porta só confere a chave quando o personagem chega até ela. Se chegou com a chave, abre. Se chegou sem ela, avisa que falta a chave.
+[engaging, energetic, conversational voice] Em um jogo da Debinha, o personagem precisa pegar a chave do farol e chegar até a porta. Será que só pegar a chave já abre a porta? [short pause] Nesse jogo, a porta só confere a chave quando o personagem chega até ela. Se chegou com a chave, abre. Se chegou sem ela, avisa que falta a chave.
 
 [curious] Repara na forma dessa regra. [engaging, energetic, conversational voice] Se acontece uma coisa, então acontece outra. É o famoso se, então. Ele está em quase todo jogo, em quase todo aplicativo e em muitas decisões do dia a dia.
 
-[thoughtful] A Bia previu três resultados. Longe da porta, mesmo com a chave, nada acontece. Na porta, sem a chave, aparece o aviso. Na porta, com a chave, dá para entrar. Mas na hora de testar, ela passou direto sem a chave. Aí voltou aos blocos para conferir a condição que faltava.
+[thoughtful] A Debinha previu três resultados. Longe da porta, mesmo com a chave, nada acontece. Na porta, sem a chave, aparece o aviso. Na porta, com a chave, dá para entrar. Mas na hora de testar, ela passou direto sem a chave. Aí voltou aos blocos para conferir a condição que faltava.
 
 [pleased, lively voice] Se ela só tivesse jogado com a chave na mão, talvez nem percebesse o problema. Quem testa uma regra também precisa escolher um caso em que o resultado deveria ser diferente.
 
-[curious] E se o combinado for “Se a lição terminar antes das seis, dá tempo de jogar”? O Theo terminou às seis em ponto. Antes das seis inclui seis em ponto? Não. E a frase, sozinha, diz o que acontece às seis? Também não. A Paula percebeu que precisava combinar com ele como ficava esse caso.
+[curious] E se o combinado for “Se a lição terminar antes das seis, dá tempo de jogar”? O Dedé terminou às seis em ponto. Antes das seis inclui seis em ponto? Não. E a frase, sozinha, diz o que acontece às seis? Também não. Eu percebi que precisava combinar com ele como ficava esse caso.
 
 [thoughtful] Com os maiores, dá para ir além. Se chove forte numa rua descoberta, a rua fica molhada. Cheguei e vi a rua molhada. Então choveu? Talvez alguém tenha lavado a calçada. O se, então funciona num sentido e nem sempre funciona no sentido contrário.
 

@@ -175,7 +175,7 @@
                         "name": "path 3",
                         "tag": "path",
                         "attrs": {
-                          "d": "M184 377H296Q299 417 294.0 447H186.0Q181 417 184 377Z",
+                          "d": "M187 377H293Q299 417 294.0 447H186.0Q181 417 187 377Z",
                           "fill": "#2a2d33"
                         },
                         "text": "",
@@ -880,7 +880,7 @@
                         "name": "path 28",
                         "tag": "path",
                         "attrs": {
-                          "d": "M176 259.0Q190 242.0 216 236.0H264Q290 242.0 304 259.0Q292 327.0 296 378.0L296 406Q240 426 184 406L184 378.0Q188 327.0 176 259.0Z",
+                          "d": "M176 259.0Q190 242.0 216 236.0H264Q290 242.0 304 259.0Q292 327.0 296 378.0L297 406Q240 426 183 406L184 378.0Q188 327.0 176 259.0Z",
                           "fill": "#213c61"
                         },
                         "text": "",
@@ -901,7 +901,7 @@
                         "name": "path 29",
                         "tag": "path",
                         "attrs": {
-                          "d": "M300 261.0Q292 327.0 296 378.0L296 406L287 408L287 375.0Q284 325.0 291 265.0Z",
+                          "d": "M300 261.0Q292 327.0 296 378.0L297 406L288 408L287 375.0Q284 325.0 291 265.0Z",
                           "fill": "#17323c",
                           "opacity": ".07"
                         },
@@ -966,7 +966,7 @@
                             "name": "path 31",
                             "tag": "path",
                             "attrs": {
-                              "d": "M218 209.0H262V250.0Q241 268.0 217 250.0Z",
+                              "d": "M218 209.0H262V249.0Q240 270.0 218 249.0Z",
                               "fill": "#edb38b"
                             },
                             "text": "",
@@ -987,8 +987,9 @@
                             "name": "path 32",
                             "tag": "path",
                             "attrs": {
-                              "d": "M218 210.0H262V237.0Q242 251.0 218 237.0Z",
-                              "fill": "#d69872"
+                              "d": "M218 210.0H262V234.0Q242 246.0 218 235.0Z",
+                              "fill": "#d69872",
+                              "opacity": ".73"
                             },
                             "text": "",
                             "transform": {
@@ -1007,16 +1008,10 @@
                       },
                       {
                         "id": "node-dede-43",
-                        "name": "path 33",
-                        "tag": "path",
+                        "name": "g 33",
+                        "tag": "g",
                         "attrs": {
-                          "d": "M214 244.0Q240 266.0 266 244.0",
-                          "fill": "none",
-                          "opacity": "0.45",
-                          "stroke": "#17323c",
-                          "stroke-width": "4",
-                          "stroke-linecap": "round",
-                          "stroke-linejoin": "round"
+                          "transform": "translate(240 267.0)"
                         },
                         "text": "",
                         "transform": {
@@ -1029,37 +1024,59 @@
                         },
                         "visible": true,
                         "locked": false,
-                        "children": []
+                        "children": [
+                          {
+                            "id": "node-dede-44",
+                            "name": "path 34",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M-22-19Q0 2 22-19L27-16Q0 12-27-16Z",
+                              "fill": "#35557e"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-dede-45",
+                            "name": "path 35",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M-22-19Q0 2 22-19",
+                              "fill": "none",
+                              "opacity": "1",
+                              "stroke": "#162e52",
+                              "stroke-width": "1.6",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          }
+                        ]
                       },
                       {
-                        "id": "node-dede-44",
-                        "name": "path 34",
-                        "tag": "path",
-                        "attrs": {
-                          "d": "M216 246.0Q240 263.0 264 246.0",
-                          "fill": "none",
-                          "opacity": "1",
-                          "stroke": "#213c61",
-                          "stroke-width": "2",
-                          "stroke-linecap": "round",
-                          "stroke-linejoin": "round"
-                        },
-                        "text": "",
-                        "transform": {
-                          "x": 0,
-                          "y": 0,
-                          "rotation": 0,
-                          "sx": 1,
-                          "sy": 1,
-                          "opacity": 100
-                        },
-                        "visible": true,
-                        "locked": false,
-                        "children": []
-                      },
-                      {
-                        "id": "node-dede-45",
-                        "name": "path 35",
+                        "id": "node-dede-46",
+                        "name": "path 36",
                         "tag": "path",
                         "attrs": {
                           "d": "M188 312.0l14 13M292 312.0l-14 13",
@@ -1084,8 +1101,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-dede-46",
-                        "name": "polygon 36",
+                        "id": "node-dede-47",
+                        "name": "polygon 37",
                         "tag": "polygon",
                         "attrs": {
                           "points": "240.0,312.0 244.1,323.3 256.2,323.7 246.7,331.2 250.0,342.8 240.0,336.0 230.0,342.8 233.3,331.2 223.8,323.7 235.9,323.3",
@@ -1105,7 +1122,7 @@
                         "children": []
                       },
                       {
-                        "id": "node-dede-47",
+                        "id": "node-dede-48",
                         "name": "dede-crianca-braco-e-9",
                         "tag": "g",
                         "attrs": {
@@ -1124,8 +1141,8 @@
                         "locked": false,
                         "children": [
                           {
-                            "id": "node-dede-48",
-                            "name": "path 37",
+                            "id": "node-dede-49",
+                            "name": "path 38",
                             "tag": "path",
                             "attrs": {
                               "d": "M-19 11Q-23 18-18 43L-14 91Q0 105 15 91L20 38Q23 13 11 9Z",
@@ -1145,8 +1162,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-49",
-                            "name": "path 38",
+                            "id": "node-dede-50",
+                            "name": "path 39",
                             "tag": "path",
                             "attrs": {
                               "d": "M-18 25L-10 28L-7 88Q-7 98 0 99Q-15 102-15 90Z",
@@ -1166,8 +1183,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-50",
-                            "name": "path 39",
+                            "id": "node-dede-51",
+                            "name": "path 40",
                             "tag": "path",
                             "attrs": {
                               "d": "M-24-10Q-2-25 24-10Q27 12 22 35Q0 45-21 35Q-27 12-24-10Z",
@@ -1187,8 +1204,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-51",
-                            "name": "path 40",
+                            "id": "node-dede-52",
+                            "name": "path 41",
                             "tag": "path",
                             "attrs": {
                               "d": "M-22 25Q0 34 22 24L22 35Q0 45-21 35Z",
@@ -1209,8 +1226,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-52",
-                            "name": "ellipse 41",
+                            "id": "node-dede-53",
+                            "name": "ellipse 42",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "0",
@@ -1233,7 +1250,7 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-53",
+                            "id": "node-dede-54",
                             "name": "dede-crianca-antebraco-e-10",
                             "tag": "g",
                             "attrs": {
@@ -1252,8 +1269,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-54",
-                                "name": "path 42",
+                                "id": "node-dede-55",
+                                "name": "path 43",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-16 -2H16L10 85H-10Z",
@@ -1273,7 +1290,7 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-55",
+                                "id": "node-dede-56",
                                 "name": "dede-crianca-mao-e-11",
                                 "tag": "g",
                                 "attrs": {
@@ -1292,8 +1309,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-56",
-                                    "name": "g 43",
+                                    "id": "node-dede-57",
+                                    "name": "g 44",
                                     "tag": "g",
                                     "attrs": {
                                       "transform": "scale(-1 1)"
@@ -1311,7 +1328,7 @@
                                     "locked": false,
                                     "children": [
                                       {
-                                        "id": "node-dede-57",
+                                        "id": "node-dede-58",
                                         "name": "dede-crianca-open-12",
                                         "tag": "g",
                                         "attrs": {},
@@ -1328,8 +1345,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-58",
-                                            "name": "path 44",
+                                            "id": "node-dede-59",
+                                            "name": "path 45",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9C11-2 13 4 12 11L11 25C11 30 7 33 5 30L3 32C0 35-3 33-4 30C-7 31-10 28-10 24L-11 12C-13 18-17 18-18 14C-18 10-13 4-12 0Z",
@@ -1349,8 +1366,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-59",
-                                            "name": "path 45",
+                                            "id": "node-dede-60",
+                                            "name": "path 46",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-5 16L-4 27M1 17L2 28M7 16L7 26M-11 10L-7 16",
@@ -1377,7 +1394,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-60",
+                                        "id": "node-dede-61",
                                         "name": "dede-crianca-present-13",
                                         "tag": "g",
                                         "attrs": {
@@ -1396,8 +1413,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-61",
-                                            "name": "path 46",
+                                            "id": "node-dede-62",
+                                            "name": "path 47",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-6L8-6L10 5L14-10Q18-15 21-10L17 13L25-2Q30-6 32-1L23 22Q19 35 7 36L-10 27L-25 11Q-29 6-24 3Q-20 2-12 11L-14-9Q-14-15-10-12Z",
@@ -1417,8 +1434,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-62",
-                                            "name": "path 47",
+                                            "id": "node-dede-63",
+                                            "name": "path 48",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-8 13Q1 8 9 17M8 26L15 22",
@@ -1445,7 +1462,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-63",
+                                        "id": "node-dede-64",
                                         "name": "dede-crianca-point-14",
                                         "tag": "g",
                                         "attrs": {
@@ -1464,8 +1481,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-64",
-                                            "name": "path 48",
+                                            "id": "node-dede-65",
+                                            "name": "path 49",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9C11-2 13 4 12 11L11 41C11 46 5 46 5 41L4 25Q3 29 0 28Q-3 28-3 24L-3 21Q-4 26-7 25Q-10 25-10 21L-10 18Q-11 23-13 21Q-15 20-13 16L-11 12C-13 18-17 18-18 14C-18 10-13 4-12 0Z",
@@ -1485,8 +1502,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-65",
-                                            "name": "path 49",
+                                            "id": "node-dede-66",
+                                            "name": "path 50",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-11 10L-7 16M-3 20L2 21M-9 17L-5 19M8 31V39",
@@ -1513,7 +1530,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-66",
+                                        "id": "node-dede-67",
                                         "name": "dede-crianca-alto-15",
                                         "tag": "g",
                                         "attrs": {
@@ -1532,8 +1549,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-67",
-                                            "name": "path 50",
+                                            "id": "node-dede-68",
+                                            "name": "path 51",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9L11 6Q13 12 18 14C25 17 23 23 18 22L10 18L12 35C12 40 6 41 5 36L3 24L4 41C4 46-2 46-3 41L-4 24L-6 38C-7 43-13 42-12 37L-11 22L-15 31C-17 35-22 33-21 29L-15 13Q-11 4-9-7Z",
@@ -1553,8 +1570,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-68",
-                                            "name": "path 51",
+                                            "id": "node-dede-69",
+                                            "name": "path 52",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M10 8Q3 9 2 17M-10 16Q-5 20 1 19M-6 4Q-2 6 1 5",
@@ -1581,7 +1598,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-69",
+                                        "id": "node-dede-70",
                                         "name": "dede-crianca-palma-16",
                                         "tag": "g",
                                         "attrs": {
@@ -1600,38 +1617,11 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-70",
-                                            "name": "path 52",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M-8 6Q-10-4-9-15L-9-39C-9-44-4-45-3-41Q1-44 3-39Q8-39 8-33Q13-33 12-26L11-12Q10-2 7 5Z",
-                                              "fill": "#e7a680"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
-                                          },
-                                          {
                                             "id": "node-dede-71",
-                                            "name": "path 53",
-                                            "tag": "path",
+                                            "name": "g 53",
+                                            "tag": "g",
                                             "attrs": {
-                                              "d": "M-3-41L-3-24M3-39L3-24M8-33L8-22",
-                                              "fill": "none",
-                                              "opacity": "1",
-                                              "stroke": "#c6815d",
-                                              "stroke-width": "1",
-                                              "stroke-linecap": "round",
-                                              "stroke-linejoin": "round"
+                                              "transform": "translate(-0.1719 0)"
                                             },
                                             "text": "",
                                             "transform": {
@@ -1644,33 +1634,107 @@
                                             },
                                             "visible": true,
                                             "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-dede-72",
-                                            "name": "path 54",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M-8-40V-13Q-9-8-6-5M8-17Q6-10 2-7",
-                                              "fill": "none",
-                                              "opacity": "1",
-                                              "stroke": "#b46b50",
-                                              "stroke-width": "1.1",
-                                              "stroke-linecap": "round",
-                                              "stroke-linejoin": "round"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
+                                            "children": [
+                                              {
+                                                "id": "node-dede-72",
+                                                "name": "path 54",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-4.6 6.6Q-8.6 5.6-8.6 1.5V-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3C10.45-20.9 9.7-16.1 9.45-10.5L9.25-5C9.1-1 10 1 8 4Q6 8.5 2.1 8.5Q-2.8 8.5-4.6 6.6Z",
+                                                  "fill": "#edb38b"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-dede-73",
+                                                "name": "path 55",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-3.35-42.1L-1.75-24M1-39.1L2.5-24.5M4.7-35.4L6-25",
+                                                  "fill": "none",
+                                                  "opacity": "1",
+                                                  "stroke": "#c48662",
+                                                  "stroke-width": "1.08",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-dede-74",
+                                                "name": "path 56",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-8.6-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3",
+                                                  "fill": "none",
+                                                  "opacity": "0.84",
+                                                  "stroke": "#c48662",
+                                                  "stroke-width": "0.83",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-dede-75",
+                                                "name": "path 57",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-8.6-42.1V1.5Q-8.6 4.6-6 6",
+                                                  "fill": "none",
+                                                  "opacity": "1",
+                                                  "stroke": "#b97350",
+                                                  "stroke-width": "1.02",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              }
+                                            ]
                                           }
                                         ]
                                       }
@@ -1683,7 +1747,7 @@
                         ]
                       },
                       {
-                        "id": "node-dede-73",
+                        "id": "node-dede-76",
                         "name": "dede-crianca-braco-d-17",
                         "tag": "g",
                         "attrs": {
@@ -1702,8 +1766,8 @@
                         "locked": false,
                         "children": [
                           {
-                            "id": "node-dede-74",
-                            "name": "path 55",
+                            "id": "node-dede-77",
+                            "name": "path 58",
                             "tag": "path",
                             "attrs": {
                               "d": "M-19 11Q-23 18-18 43L-14 91Q0 105 15 91L20 38Q23 13 11 9Z",
@@ -1723,8 +1787,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-75",
-                            "name": "path 56",
+                            "id": "node-dede-78",
+                            "name": "path 59",
                             "tag": "path",
                             "attrs": {
                               "d": "M-18 25L-10 28L-7 88Q-7 98 0 99Q-15 102-15 90Z",
@@ -1744,8 +1808,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-76",
-                            "name": "path 57",
+                            "id": "node-dede-79",
+                            "name": "path 60",
                             "tag": "path",
                             "attrs": {
                               "d": "M-24-10Q-2-25 24-10Q27 12 22 35Q0 45-21 35Q-27 12-24-10Z",
@@ -1765,8 +1829,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-77",
-                            "name": "path 58",
+                            "id": "node-dede-80",
+                            "name": "path 61",
                             "tag": "path",
                             "attrs": {
                               "d": "M-22 25Q0 34 22 24L22 35Q0 45-21 35Z",
@@ -1787,8 +1851,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-78",
-                            "name": "ellipse 59",
+                            "id": "node-dede-81",
+                            "name": "ellipse 62",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "0",
@@ -1811,7 +1875,7 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-79",
+                            "id": "node-dede-82",
                             "name": "dede-crianca-antebraco-d-18",
                             "tag": "g",
                             "attrs": {
@@ -1830,8 +1894,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-80",
-                                "name": "path 60",
+                                "id": "node-dede-83",
+                                "name": "path 63",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-16 -2H16L10 85H-10Z",
@@ -1851,7 +1915,7 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-81",
+                                "id": "node-dede-84",
                                 "name": "dede-crianca-mao-d-19",
                                 "tag": "g",
                                 "attrs": {
@@ -1870,8 +1934,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-82",
-                                    "name": "g 61",
+                                    "id": "node-dede-85",
+                                    "name": "g 64",
                                     "tag": "g",
                                     "attrs": {},
                                     "text": "",
@@ -1887,7 +1951,7 @@
                                     "locked": false,
                                     "children": [
                                       {
-                                        "id": "node-dede-83",
+                                        "id": "node-dede-86",
                                         "name": "dede-crianca-open-20",
                                         "tag": "g",
                                         "attrs": {},
@@ -1904,8 +1968,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-84",
-                                            "name": "path 62",
+                                            "id": "node-dede-87",
+                                            "name": "path 65",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9C11-2 13 4 12 11L11 25C11 30 7 33 5 30L3 32C0 35-3 33-4 30C-7 31-10 28-10 24L-11 12C-13 18-17 18-18 14C-18 10-13 4-12 0Z",
@@ -1925,8 +1989,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-85",
-                                            "name": "path 63",
+                                            "id": "node-dede-88",
+                                            "name": "path 66",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-5 16L-4 27M1 17L2 28M7 16L7 26M-11 10L-7 16",
@@ -1934,74 +1998,6 @@
                                               "opacity": "1",
                                               "stroke": "#c48662",
                                               "stroke-width": "1.1",
-                                              "stroke-linecap": "round",
-                                              "stroke-linejoin": "round"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "id": "node-dede-86",
-                                        "name": "dede-crianca-present-21",
-                                        "tag": "g",
-                                        "attrs": {
-                                          "display": "none"
-                                        },
-                                        "text": "",
-                                        "transform": {
-                                          "x": 0,
-                                          "y": 0,
-                                          "rotation": 0,
-                                          "sx": 1,
-                                          "sy": 1,
-                                          "opacity": 100
-                                        },
-                                        "visible": true,
-                                        "locked": false,
-                                        "children": [
-                                          {
-                                            "id": "node-dede-87",
-                                            "name": "path 64",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M-9-6L8-6L10 5L14-10Q18-15 21-10L17 13L25-2Q30-6 32-1L23 22Q19 35 7 36L-10 27L-25 11Q-29 6-24 3Q-20 2-12 11L-14-9Q-14-15-10-12Z",
-                                              "fill": "#edb38b"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-dede-88",
-                                            "name": "path 65",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M-8 13Q1 8 9 17M8 26L15 22",
-                                              "fill": "none",
-                                              "opacity": "1",
-                                              "stroke": "#c48662",
-                                              "stroke-width": "1.2",
                                               "stroke-linecap": "round",
                                               "stroke-linejoin": "round"
                                             },
@@ -2022,7 +2018,7 @@
                                       },
                                       {
                                         "id": "node-dede-89",
-                                        "name": "dede-crianca-point-22",
+                                        "name": "dede-crianca-present-21",
                                         "tag": "g",
                                         "attrs": {
                                           "display": "none"
@@ -2041,7 +2037,75 @@
                                         "children": [
                                           {
                                             "id": "node-dede-90",
-                                            "name": "path 66",
+                                            "name": "path 67",
+                                            "tag": "path",
+                                            "attrs": {
+                                              "d": "M-9-6L8-6L10 5L14-10Q18-15 21-10L17 13L25-2Q30-6 32-1L23 22Q19 35 7 36L-10 27L-25 11Q-29 6-24 3Q-20 2-12 11L-14-9Q-14-15-10-12Z",
+                                              "fill": "#edb38b"
+                                            },
+                                            "text": "",
+                                            "transform": {
+                                              "x": 0,
+                                              "y": 0,
+                                              "rotation": 0,
+                                              "sx": 1,
+                                              "sy": 1,
+                                              "opacity": 100
+                                            },
+                                            "visible": true,
+                                            "locked": false,
+                                            "children": []
+                                          },
+                                          {
+                                            "id": "node-dede-91",
+                                            "name": "path 68",
+                                            "tag": "path",
+                                            "attrs": {
+                                              "d": "M-8 13Q1 8 9 17M8 26L15 22",
+                                              "fill": "none",
+                                              "opacity": "1",
+                                              "stroke": "#c48662",
+                                              "stroke-width": "1.2",
+                                              "stroke-linecap": "round",
+                                              "stroke-linejoin": "round"
+                                            },
+                                            "text": "",
+                                            "transform": {
+                                              "x": 0,
+                                              "y": 0,
+                                              "rotation": 0,
+                                              "sx": 1,
+                                              "sy": 1,
+                                              "opacity": 100
+                                            },
+                                            "visible": true,
+                                            "locked": false,
+                                            "children": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "node-dede-92",
+                                        "name": "dede-crianca-point-22",
+                                        "tag": "g",
+                                        "attrs": {
+                                          "display": "none"
+                                        },
+                                        "text": "",
+                                        "transform": {
+                                          "x": 0,
+                                          "y": 0,
+                                          "rotation": 0,
+                                          "sx": 1,
+                                          "sy": 1,
+                                          "opacity": 100
+                                        },
+                                        "visible": true,
+                                        "locked": false,
+                                        "children": [
+                                          {
+                                            "id": "node-dede-93",
+                                            "name": "path 69",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9C11-2 13 4 12 11L11 41C11 46 5 46 5 41L4 25Q3 29 0 28Q-3 28-3 24L-3 21Q-4 26-7 25Q-10 25-10 21L-10 18Q-11 23-13 21Q-15 20-13 16L-11 12C-13 18-17 18-18 14C-18 10-13 4-12 0Z",
@@ -2061,8 +2125,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-91",
-                                            "name": "path 67",
+                                            "id": "node-dede-94",
+                                            "name": "path 70",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-11 10L-7 16M-3 20L2 21M-9 17L-5 19M8 31V39",
@@ -2089,7 +2153,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-92",
+                                        "id": "node-dede-95",
                                         "name": "dede-crianca-alto-23",
                                         "tag": "g",
                                         "attrs": {
@@ -2108,8 +2172,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-93",
-                                            "name": "path 68",
+                                            "id": "node-dede-96",
+                                            "name": "path 71",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9L11 6Q13 12 18 14C25 17 23 23 18 22L10 18L12 35C12 40 6 41 5 36L3 24L4 41C4 46-2 46-3 41L-4 24L-6 38C-7 43-13 42-12 37L-11 22L-15 31C-17 35-22 33-21 29L-15 13Q-11 4-9-7Z",
@@ -2129,8 +2193,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-94",
-                                            "name": "path 69",
+                                            "id": "node-dede-97",
+                                            "name": "path 72",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M10 8Q3 9 2 17M-10 16Q-5 20 1 19M-6 4Q-2 6 1 5",
@@ -2157,7 +2221,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-95",
+                                        "id": "node-dede-98",
                                         "name": "dede-crianca-palma-24",
                                         "tag": "g",
                                         "attrs": {
@@ -2176,85 +2240,11 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-96",
-                                            "name": "path 70",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M-8 6Q-10-4-9-15L-9-39C-9-44-4-45-3-41Q1-44 3-39Q8-39 8-33Q13-33 12-26L11-12Q10-2 7 5Z",
-                                              "fill": "#edb38b"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-dede-97",
-                                            "name": "path 71",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M-3-41L-3-24M3-39L3-24M8-33L8-22",
-                                              "fill": "none",
-                                              "opacity": "1",
-                                              "stroke": "#c6815d",
-                                              "stroke-width": "1",
-                                              "stroke-linecap": "round",
-                                              "stroke-linejoin": "round"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-dede-98",
-                                            "name": "path 72",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M6-5Q-3-7-5-17L-8-23Q-7-28-3-25L4-18Q10-13 8-7",
-                                              "fill": "#edb38b"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
-                                          },
-                                          {
                                             "id": "node-dede-99",
-                                            "name": "path 73",
-                                            "tag": "path",
+                                            "name": "g 73",
+                                            "tag": "g",
                                             "attrs": {
-                                              "d": "M6-6Q-2-7-5-17L-8-23Q-7-28-3-25L4-18",
-                                              "fill": "none",
-                                              "opacity": "1",
-                                              "stroke": "#bd7656",
-                                              "stroke-width": "1.1",
-                                              "stroke-linecap": "round",
-                                              "stroke-linejoin": "round"
+                                              "transform": "translate(-0.1719 0)"
                                             },
                                             "text": "",
                                             "transform": {
@@ -2267,7 +2257,107 @@
                                             },
                                             "visible": true,
                                             "locked": false,
-                                            "children": []
+                                            "children": [
+                                              {
+                                                "id": "node-dede-100",
+                                                "name": "path 74",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-4.6 6.6Q-8.6 5.6-8.6 1.5V-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3C10.45-20.9 9.7-16.1 9.45-10.5L9.25-5C9.1-1 10 1 8 4Q6 8.5 2.1 8.5Q-2.8 8.5-4.6 6.6Z",
+                                                  "fill": "#edb38b"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-dede-101",
+                                                "name": "path 75",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-3.35-42.1L-1.75-24M1-39.1L2.5-24.5M4.7-35.4L6-25",
+                                                  "fill": "none",
+                                                  "opacity": "1",
+                                                  "stroke": "#c48662",
+                                                  "stroke-width": "1.08",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-dede-102",
+                                                "name": "path 76",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-8.6-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3",
+                                                  "fill": "none",
+                                                  "opacity": "0.84",
+                                                  "stroke": "#c48662",
+                                                  "stroke-width": "0.83",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-dede-103",
+                                                "name": "path 77",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-8.6-42.1V1.5Q-8.6 4.6-6 6",
+                                                  "fill": "none",
+                                                  "opacity": "1",
+                                                  "stroke": "#b97350",
+                                                  "stroke-width": "1.02",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              }
+                                            ]
                                           }
                                         ]
                                       }
@@ -2280,7 +2370,7 @@
                         ]
                       },
                       {
-                        "id": "node-dede-100",
+                        "id": "node-dede-104",
                         "name": "dede-crianca-cabeca-25",
                         "tag": "g",
                         "attrs": {
@@ -2299,8 +2389,8 @@
                         "locked": false,
                         "children": [
                           {
-                            "id": "node-dede-101",
-                            "name": "ellipse 74",
+                            "id": "node-dede-105",
+                            "name": "ellipse 78",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "-76",
@@ -2323,8 +2413,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-102",
-                            "name": "ellipse 75",
+                            "id": "node-dede-106",
+                            "name": "ellipse 79",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "76",
@@ -2347,8 +2437,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-103",
-                            "name": "path 76",
+                            "id": "node-dede-107",
+                            "name": "path 80",
                             "tag": "path",
                             "attrs": {
                               "d": "M-79 1Q-69 8-76 19M79 1Q69 8 76 19",
@@ -2373,8 +2463,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-104",
-                            "name": "path 77",
+                            "id": "node-dede-108",
+                            "name": "path 81",
                             "tag": "path",
                             "attrs": {
                               "d": "M-77-43C-80-77-39-96 1-93C43-94 78-74 77-41L74 21C70 53 42 82 5 86C-32 88-64 64-72 35Z",
@@ -2394,8 +2484,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-105",
-                            "name": "path 78",
+                            "id": "node-dede-109",
+                            "name": "path 82",
                             "tag": "path",
                             "attrs": {
                               "d": "M-71-28C-72 9-64 47-39 65Q-12 86 12 81C-28 102-62 62-69 33Z",
@@ -2416,8 +2506,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-106",
-                            "name": "ellipse 79",
+                            "id": "node-dede-110",
+                            "name": "ellipse 83",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "-50",
@@ -2441,8 +2531,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-107",
-                            "name": "ellipse 80",
+                            "id": "node-dede-111",
+                            "name": "ellipse 84",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "50",
@@ -2466,7 +2556,7 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-108",
+                            "id": "node-dede-112",
                             "name": "dede-crianca-olhos-26",
                             "tag": "g",
                             "attrs": {},
@@ -2483,7 +2573,7 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-109",
+                                "id": "node-dede-113",
                                 "name": "dede-crianca-e-27",
                                 "tag": "g",
                                 "attrs": {
@@ -2502,8 +2592,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-110",
-                                    "name": "g 81",
+                                    "id": "node-dede-114",
+                                    "name": "g 85",
                                     "tag": "g",
                                     "attrs": {},
                                     "text": "",
@@ -2519,8 +2609,8 @@
                                     "locked": false,
                                     "children": [
                                       {
-                                        "id": "node-dede-111",
-                                        "name": "path 82",
+                                        "id": "node-dede-115",
+                                        "name": "path 86",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-25 0C-19 -22 18 -21 25 0C20 21 -18 21 -25 0Z",
@@ -2540,8 +2630,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-dede-112",
-                                        "name": "g 83",
+                                        "id": "node-dede-116",
+                                        "name": "g 87",
                                         "tag": "g",
                                         "attrs": {},
                                         "text": "",
@@ -2557,7 +2647,7 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-113",
+                                            "id": "node-dede-117",
                                             "name": "dede-crianca-e-28",
                                             "tag": "g",
                                             "attrs": {},
@@ -2574,8 +2664,8 @@
                                             "locked": false,
                                             "children": [
                                               {
-                                                "id": "node-dede-114",
-                                                "name": "ellipse 84",
+                                                "id": "node-dede-118",
+                                                "name": "ellipse 88",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -2598,8 +2688,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-115",
-                                                "name": "ellipse 85",
+                                                "id": "node-dede-119",
+                                                "name": "ellipse 89",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -2622,8 +2712,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-116",
-                                                "name": "ellipse 86",
+                                                "id": "node-dede-120",
+                                                "name": "ellipse 90",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -2646,8 +2736,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-117",
-                                                "name": "ellipse 87",
+                                                "id": "node-dede-121",
+                                                "name": "ellipse 91",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "-3",
@@ -2670,8 +2760,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-118",
-                                                "name": "ellipse 88",
+                                                "id": "node-dede-122",
+                                                "name": "ellipse 92",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "6",
@@ -2696,8 +2786,8 @@
                                             ]
                                           },
                                           {
-                                            "id": "node-dede-119",
-                                            "name": "Recorte · g 83",
+                                            "id": "node-dede-123",
+                                            "name": "Recorte · g 87",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-25 0C-19 -22 18 -21 25 0C20 21 -18 21 -25 0Z",
@@ -2721,14 +2811,14 @@
                                         ],
                                         "effects": {
                                           "clip": {
-                                            "sourceId": "node-dede-119",
+                                            "sourceId": "node-dede-123",
                                             "rule": "nonzero"
                                           }
                                         }
                                       },
                                       {
-                                        "id": "node-dede-120",
-                                        "name": "path 89",
+                                        "id": "node-dede-124",
+                                        "name": "path 93",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-25 0C-19 -22 18 -21 25 0",
@@ -2753,8 +2843,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-dede-121",
-                                        "name": "Recorte · g 81",
+                                        "id": "node-dede-125",
+                                        "name": "Recorte · g 85",
                                         "tag": "rect",
                                         "attrs": {
                                           "x": "-29",
@@ -2783,14 +2873,14 @@
                                     ],
                                     "effects": {
                                       "clip": {
-                                        "sourceId": "node-dede-121",
+                                        "sourceId": "node-dede-125",
                                         "rule": "nonzero"
                                       }
                                     }
                                   },
                                   {
-                                    "id": "node-dede-122",
-                                    "name": "path 90",
+                                    "id": "node-dede-126",
+                                    "name": "path 94",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-23 0Q0 13 23 0",
@@ -2816,7 +2906,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-123",
+                                "id": "node-dede-127",
                                 "name": "dede-crianca-d-29",
                                 "tag": "g",
                                 "attrs": {
@@ -2835,8 +2925,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-124",
-                                    "name": "g 91",
+                                    "id": "node-dede-128",
+                                    "name": "g 95",
                                     "tag": "g",
                                     "attrs": {},
                                     "text": "",
@@ -2852,8 +2942,8 @@
                                     "locked": false,
                                     "children": [
                                       {
-                                        "id": "node-dede-125",
-                                        "name": "path 92",
+                                        "id": "node-dede-129",
+                                        "name": "path 96",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-25 0C-19 -22 18 -21 25 0C20 21 -18 21 -25 0Z",
@@ -2873,8 +2963,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-dede-126",
-                                        "name": "g 93",
+                                        "id": "node-dede-130",
+                                        "name": "g 97",
                                         "tag": "g",
                                         "attrs": {},
                                         "text": "",
@@ -2890,7 +2980,7 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-127",
+                                            "id": "node-dede-131",
                                             "name": "dede-crianca-d-30",
                                             "tag": "g",
                                             "attrs": {},
@@ -2907,8 +2997,8 @@
                                             "locked": false,
                                             "children": [
                                               {
-                                                "id": "node-dede-128",
-                                                "name": "ellipse 94",
+                                                "id": "node-dede-132",
+                                                "name": "ellipse 98",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -2931,8 +3021,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-129",
-                                                "name": "ellipse 95",
+                                                "id": "node-dede-133",
+                                                "name": "ellipse 99",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -2955,8 +3045,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-130",
-                                                "name": "ellipse 96",
+                                                "id": "node-dede-134",
+                                                "name": "ellipse 100",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -2979,8 +3069,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-131",
-                                                "name": "ellipse 97",
+                                                "id": "node-dede-135",
+                                                "name": "ellipse 101",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "-3",
@@ -3003,8 +3093,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-132",
-                                                "name": "ellipse 98",
+                                                "id": "node-dede-136",
+                                                "name": "ellipse 102",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "6",
@@ -3029,8 +3119,8 @@
                                             ]
                                           },
                                           {
-                                            "id": "node-dede-133",
-                                            "name": "Recorte · g 93",
+                                            "id": "node-dede-137",
+                                            "name": "Recorte · g 97",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-25 0C-19 -22 18 -21 25 0C20 21 -18 21 -25 0Z",
@@ -3054,14 +3144,14 @@
                                         ],
                                         "effects": {
                                           "clip": {
-                                            "sourceId": "node-dede-133",
+                                            "sourceId": "node-dede-137",
                                             "rule": "nonzero"
                                           }
                                         }
                                       },
                                       {
-                                        "id": "node-dede-134",
-                                        "name": "path 99",
+                                        "id": "node-dede-138",
+                                        "name": "path 103",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-25 0C-19 -22 18 -21 25 0",
@@ -3086,8 +3176,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-dede-135",
-                                        "name": "Recorte · g 91",
+                                        "id": "node-dede-139",
+                                        "name": "Recorte · g 95",
                                         "tag": "rect",
                                         "attrs": {
                                           "x": "-29",
@@ -3116,14 +3206,14 @@
                                     ],
                                     "effects": {
                                       "clip": {
-                                        "sourceId": "node-dede-135",
+                                        "sourceId": "node-dede-139",
                                         "rule": "nonzero"
                                       }
                                     }
                                   },
                                   {
-                                    "id": "node-dede-136",
-                                    "name": "path 100",
+                                    "id": "node-dede-140",
+                                    "name": "path 104",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-23 0Q0 13 23 0",
@@ -3151,8 +3241,8 @@
                             ]
                           },
                           {
-                            "id": "node-dede-137",
-                            "name": "path 101",
+                            "id": "node-dede-141",
+                            "name": "path 105",
                             "tag": "path",
                             "attrs": {
                               "d": "M-5 11Q-8 25-12 31Q-1 40 12 31Q5 27 4 14Z",
@@ -3172,8 +3262,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-138",
-                            "name": "path 102",
+                            "id": "node-dede-142",
+                            "name": "path 106",
                             "tag": "path",
                             "attrs": {
                               "d": "M-10 32Q1 37 11 30",
@@ -3198,7 +3288,7 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-139",
+                            "id": "node-dede-143",
                             "name": "dede-crianca-sobrancelha-e-31",
                             "tag": "g",
                             "attrs": {},
@@ -3215,8 +3305,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-140",
-                                "name": "path 103",
+                                "id": "node-dede-144",
+                                "name": "path 107",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-59-33Q-37-46-17-36",
@@ -3243,7 +3333,7 @@
                             ]
                           },
                           {
-                            "id": "node-dede-141",
+                            "id": "node-dede-145",
                             "name": "dede-crianca-sobrancelha-d-32",
                             "tag": "g",
                             "attrs": {},
@@ -3260,8 +3350,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-142",
-                                "name": "path 104",
+                                "id": "node-dede-146",
+                                "name": "path 108",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M17-36Q38-46 59-33",
@@ -3288,7 +3378,7 @@
                             ]
                           },
                           {
-                            "id": "node-dede-143",
+                            "id": "node-dede-147",
                             "name": "dede-crianca-boca-33",
                             "tag": "g",
                             "attrs": {
@@ -3307,7 +3397,7 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-144",
+                                "id": "node-dede-148",
                                 "name": "dede-crianca-boca-rest",
                                 "tag": "g",
                                 "attrs": {},
@@ -3324,8 +3414,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-145",
-                                    "name": "path 105",
+                                    "id": "node-dede-149",
+                                    "name": "path 109",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-25-1Q-1 8 25-3C20 12 10 22-2 21C-13 20-22 10-25-1Z",
@@ -3345,8 +3435,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-146",
-                                    "name": "path 106",
+                                    "id": "node-dede-150",
+                                    "name": "path 110",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-22 1Q0 9 23-1L18 7Q-1 14-18 7Z",
@@ -3366,8 +3456,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-147",
-                                    "name": "path 107",
+                                    "id": "node-dede-151",
+                                    "name": "path 111",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-11 17Q0 11 11 17Q-1 24-11 17Z",
@@ -3387,8 +3477,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-148",
-                                    "name": "path 108",
+                                    "id": "node-dede-152",
+                                    "name": "path 112",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-28-2Q-25-5-22-3M22-5Q25-7 28-4",
@@ -3415,7 +3505,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-149",
+                                "id": "node-dede-153",
                                 "name": "dede-crianca-boca-MBP",
                                 "tag": "g",
                                 "attrs": {
@@ -3434,8 +3524,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-150",
-                                    "name": "path 109",
+                                    "id": "node-dede-154",
+                                    "name": "path 113",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-24 2Q-10-4 0 0Q12-5 25 1Q10 13 0 9Q-12 13-24 2Z",
@@ -3457,7 +3547,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-151",
+                                "id": "node-dede-155",
                                 "name": "dede-crianca-boca-A",
                                 "tag": "g",
                                 "attrs": {
@@ -3476,8 +3566,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-152",
-                                    "name": "path 110",
+                                    "id": "node-dede-156",
+                                    "name": "path 114",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-24-3Q0-13 24-3Q22 28 0 29Q-22 28-24-3Z",
@@ -3497,8 +3587,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-153",
-                                    "name": "path 111",
+                                    "id": "node-dede-157",
+                                    "name": "path 115",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-16 21Q0 10 16 21Q0 35-16 21Z",
@@ -3518,8 +3608,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-154",
-                                    "name": "path 112",
+                                    "id": "node-dede-158",
+                                    "name": "path 116",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-21-2Q0-8 21-2L18 5Q0 9-18 5Z",
@@ -3541,7 +3631,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-155",
+                                "id": "node-dede-159",
                                 "name": "dede-crianca-boca-E",
                                 "tag": "g",
                                 "attrs": {
@@ -3560,8 +3650,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-156",
-                                    "name": "path 113",
+                                    "id": "node-dede-160",
+                                    "name": "path 117",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-29-2Q0 6 29-2Q21 23 0 24Q-21 23-29-2Z",
@@ -3581,8 +3671,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-157",
-                                    "name": "path 114",
+                                    "id": "node-dede-161",
+                                    "name": "path 118",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-26 0Q0 8 26 0L21 8Q0 14-21 8Z",
@@ -3602,8 +3692,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-158",
-                                    "name": "path 115",
+                                    "id": "node-dede-162",
+                                    "name": "path 119",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-12 19Q0 13 12 19Q0 26-12 19",
@@ -3625,7 +3715,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-159",
+                                "id": "node-dede-163",
                                 "name": "dede-crianca-boca-I",
                                 "tag": "g",
                                 "attrs": {
@@ -3644,8 +3734,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-160",
-                                    "name": "path 116",
+                                    "id": "node-dede-164",
+                                    "name": "path 120",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-28-1Q0 3 28-1L23 12Q0 23-23 12Z",
@@ -3671,7 +3761,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-161",
+                                "id": "node-dede-165",
                                 "name": "dede-crianca-boca-O",
                                 "tag": "g",
                                 "attrs": {
@@ -3690,8 +3780,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-162",
-                                    "name": "ellipse 117",
+                                    "id": "node-dede-166",
+                                    "name": "ellipse 121",
                                     "tag": "ellipse",
                                     "attrs": {
                                       "cx": "0",
@@ -3714,8 +3804,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-163",
-                                    "name": "ellipse 118",
+                                    "id": "node-dede-167",
+                                    "name": "ellipse 122",
                                     "tag": "ellipse",
                                     "attrs": {
                                       "cx": "0",
@@ -3740,7 +3830,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-164",
+                                "id": "node-dede-168",
                                 "name": "dede-crianca-boca-U",
                                 "tag": "g",
                                 "attrs": {
@@ -3759,8 +3849,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-165",
-                                    "name": "ellipse 119",
+                                    "id": "node-dede-169",
+                                    "name": "ellipse 123",
                                     "tag": "ellipse",
                                     "attrs": {
                                       "cx": "0",
@@ -3785,7 +3875,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-166",
+                                "id": "node-dede-170",
                                 "name": "dede-crianca-boca-FV",
                                 "tag": "g",
                                 "attrs": {
@@ -3804,8 +3894,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-167",
-                                    "name": "path 120",
+                                    "id": "node-dede-171",
+                                    "name": "path 124",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-23 1Q0 9 23 1Q16 18 0 19Q-16 18-23 1Z",
@@ -3825,8 +3915,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-168",
-                                    "name": "path 121",
+                                    "id": "node-dede-172",
+                                    "name": "path 125",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-19 2Q0 8 19 2L13 8H-13Z",
@@ -3848,7 +3938,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-169",
+                                "id": "node-dede-173",
                                 "name": "dede-crianca-boca-L",
                                 "tag": "g",
                                 "attrs": {
@@ -3867,8 +3957,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-170",
-                                    "name": "ellipse 122",
+                                    "id": "node-dede-174",
+                                    "name": "ellipse 126",
                                     "tag": "ellipse",
                                     "attrs": {
                                       "cx": "0",
@@ -3891,8 +3981,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-171",
-                                    "name": "path 123",
+                                    "id": "node-dede-175",
+                                    "name": "path 127",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-10 21V4Q0-5 10 4V21Z",
@@ -3914,7 +4004,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-172",
+                                "id": "node-dede-176",
                                 "name": "dede-crianca-boca-SZ",
                                 "tag": "g",
                                 "attrs": {
@@ -3933,8 +4023,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-173",
-                                    "name": "path 124",
+                                    "id": "node-dede-177",
+                                    "name": "path 128",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-25-1Q0-8 25-1L20 12Q0 18-20 12Z",
@@ -3958,8 +4048,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-174",
-                                    "name": "path 125",
+                                    "id": "node-dede-178",
+                                    "name": "path 129",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-18 5H18",
@@ -3988,7 +4078,7 @@
                             ]
                           },
                           {
-                            "id": "node-dede-175",
+                            "id": "node-dede-179",
                             "name": "dede-crianca-oculos-34",
                             "tag": "g",
                             "attrs": {},
@@ -4005,8 +4095,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-176",
-                                "name": "path 126",
+                                "id": "node-dede-180",
+                                "name": "path 130",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-72-19Q-40-27-9-19L-10 16Q-40 28-68 17ZM9-19Q40-27 72-19L68 17Q40 28 10 16Z",
@@ -4030,8 +4120,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-177",
-                                "name": "path 127",
+                                "id": "node-dede-181",
+                                "name": "path 131",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-9-9Q0-15 9-9M-73-13L-82-9M73-13L82-9",
@@ -4056,8 +4146,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-178",
-                                "name": "ellipse 128",
+                                "id": "node-dede-182",
+                                "name": "ellipse 132",
                                 "tag": "ellipse",
                                 "attrs": {
                                   "cx": "-70",
@@ -4080,8 +4170,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-179",
-                                "name": "ellipse 129",
+                                "id": "node-dede-183",
+                                "name": "ellipse 133",
                                 "tag": "ellipse",
                                 "attrs": {
                                   "cx": "70",
@@ -4104,8 +4194,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-180",
-                                "name": "path 130",
+                                "id": "node-dede-184",
+                                "name": "path 134",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-61-16Q-47-21-36-20M23-18Q35-22 45-21",
@@ -4132,7 +4222,7 @@
                             ]
                           },
                           {
-                            "id": "node-dede-181",
+                            "id": "node-dede-185",
                             "name": "dede-crianca-cabelo-frente-35",
                             "tag": "g",
                             "attrs": {},
@@ -4149,8 +4239,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-182",
-                                "name": "path 131",
+                                "id": "node-dede-186",
+                                "name": "path 135",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-77-44C-81-71-64-95-44-97C-36-112-14-110-4-102C15-117 44-105 48-94C68-100 85-87 83-73C61-82 45-68 29-67C11-62-2-73-10-77C-29-64-48-66-58-63C-64-52-68-47-77-44Z",
@@ -4170,8 +4260,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-183",
-                                "name": "path 132",
+                                "id": "node-dede-187",
+                                "name": "path 136",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-62-78Q-42-97-23-93M-26-78Q-9-93 9-91M14-99Q32-104 43-92M47-82Q60-91 73-81",

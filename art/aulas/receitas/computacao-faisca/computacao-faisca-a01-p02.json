@@ -1,0 +1,302 @@
+{
+  "versao": 1,
+  "cenario": "ceu",
+  "marca": false,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 225,
+      "y": 151,
+      "escala": 1.15
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1679,
+      "y": 331,
+      "escala": 0.9,
+      "de": "O Dedé"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "casa-0",
+      "arte": "lua",
+      "x": 415,
+      "y": 300,
+      "de": 2.5,
+      "pulsar": [
+        {
+          "fala": "palma",
+          "vez": 2,
+          "offset": 0.02
+        }
+      ]
+    },
+    {
+      "id": "casa-1",
+      "arte": "estrela",
+      "x": 601,
+      "y": 300,
+      "de": 2.7,
+      "pulsar": [
+        {
+          "fala": "mãos",
+          "vez": 2,
+          "offset": 0.02
+        }
+      ]
+    },
+    {
+      "id": "casa-2",
+      "arte": "lua",
+      "x": 787,
+      "y": 300,
+      "de": 2.9,
+      "pulsar": [
+        {
+          "fala": "palma",
+          "vez": 3,
+          "offset": 0.02
+        }
+      ]
+    },
+    {
+      "id": "casa-3",
+      "arte": "estrela",
+      "x": 973,
+      "y": 300,
+      "de": 3.1,
+      "pulsar": [
+        {
+          "fala": "mãos",
+          "vez": 3,
+          "offset": 0.02
+        }
+      ]
+    },
+    {
+      "id": "casa-4",
+      "arte": "vazio",
+      "x": 1159,
+      "y": 300,
+      "de": 3.35
+    },
+    {
+      "id": "casa-5",
+      "arte": "vazio",
+      "x": 1345,
+      "y": 300,
+      "de": 3.35
+    },
+    {
+      "id": "par-0",
+      "arte": "arco",
+      "x": 423,
+      "y": 474,
+      "de": {
+        "fala": "duas figuras",
+        "offset": 0
+      }
+    },
+    {
+      "id": "par-1",
+      "arte": "arco",
+      "x": 795,
+      "y": 474,
+      "de": {
+        "fala": "duas figuras",
+        "offset": 0.54
+      }
+    },
+    {
+      "id": "lembranca-0",
+      "arte": "flor",
+      "x": 439,
+      "y": 64,
+      "de": {
+        "fala": "o jeito de repetir",
+        "offset": 0.0
+      },
+      "escala": 0.7
+    },
+    {
+      "id": "lembranca-1",
+      "arte": "abelha",
+      "x": 625,
+      "y": 64,
+      "de": {
+        "fala": "o jeito de repetir",
+        "offset": 0.18
+      },
+      "escala": 0.7
+    },
+    {
+      "id": "lembranca-2",
+      "arte": "flor",
+      "x": 811,
+      "y": 64,
+      "de": {
+        "fala": "o jeito de repetir",
+        "offset": 0.36
+      },
+      "escala": 0.7
+    },
+    {
+      "id": "lembranca-3",
+      "arte": "abelha",
+      "x": 997,
+      "y": 64,
+      "de": {
+        "fala": "o jeito de repetir",
+        "offset": 0.54
+      },
+      "escala": 0.7
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.3,
+      "pose": "aceno",
+      "segundos": 1.1
+    },
+    {
+      "ator": "helena",
+      "em": 2.5,
+      "pose": "apontar-d",
+      "segundos": 2.2,
+      "alvo": "casa-0"
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "palma",
+        "vez": 1,
+        "offset": 0.02
+      },
+      "pose": "palma",
+      "segundos": 0.76
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "mãos",
+        "vez": 1,
+        "offset": 0.02
+      },
+      "pose": "maos-ao-alto",
+      "segundos": 0.76
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "palma",
+        "vez": 2,
+        "offset": 0.02
+      },
+      "pose": "palma",
+      "segundos": 0.56
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "mãos",
+        "vez": 2,
+        "offset": 0.02
+      },
+      "pose": "maos-ao-alto",
+      "segundos": 0.56
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "palma",
+        "vez": 3,
+        "offset": 0.02
+      },
+      "pose": "palma",
+      "segundos": 0.56
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "mãos",
+        "vez": 3,
+        "offset": 0.02
+      },
+      "pose": "maos-ao-alto",
+      "segundos": 0.56
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "palma",
+        "vez": 2,
+        "offset": 0.02
+      },
+      "pose": "palma",
+      "segundos": 0.56
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "mãos",
+        "vez": 2,
+        "offset": 0.02
+      },
+      "pose": "maos-ao-alto",
+      "segundos": 0.56
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "palma",
+        "vez": 3,
+        "offset": 0.02
+      },
+      "pose": "palma",
+      "segundos": 0.56
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "mãos",
+        "vez": 3,
+        "offset": 0.02
+      },
+      "pose": "maos-ao-alto",
+      "segundos": 0.56
+    }
+  ],
+  "camera": [
+    {
+      "de": {
+        "fala": "duas figuras",
+        "offset": -0.25
+      },
+      "ate": {
+        "fala": "as figuras mudaram",
+        "offset": -0.05
+      },
+      "alvo": "casa-2",
+      "zoom": 1.65,
+      "centroX": 965
+    }
+  ],
+  "som": {
+    "palma": 1,
+    "abelha": 0.4,
+    "ambiente": "noite",
+    "volume": 0.85
+  },
+  "situacoes": [
+    {
+      "acao": "Reconhecer o par que se repete",
+      "ilustracao": "casa-0"
+    },
+    {
+      "acao": "Representar a segunda figura com um gesto",
+      "ilustracao": "casa-1"
+    }
+  ]
+}

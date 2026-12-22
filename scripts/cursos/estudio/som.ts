@@ -1,0 +1,109 @@
+/** Foley procedural mono em 48 kHz. O relógio é o mesmo da animação. */
+import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+export const lengths = { palma: 0.26, abelha: 0.78, jardim: 1.48, noite: 1.6 }
+export type Sound = { efeito: keyof typeof lengths; quadro: number; volume: number }
+const hz = 48000
+const tau = 2 * Math.PI
+export function samples(event: Sound) {
+  const { efeito, quadro, volume } = event
+  let seed = quadro + 711
+  const noise = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+    return seed / 2147483648 - 1
+  }
+  const size = Math.round(hz * lengths[efeito])
+  const out = new Float32Array(size)
+  let phase = 0,
+    low = 0,
+    mid = 0,
+    peak = 0
+  const tone = 1 + noise() * 0.042
+  for (let i = 0; i < size; i++) {
+    const t = i / hz,
+      u = i / size,
+      n = noise()
+    let a = 0
+    if (efeito === 'palma') {
+      // Dois impacts próximos da palma e dos dedos, mais duas reflexões curtas.
+      low += 0.12 * (n - low)
+      mid += 0.66 * (n - mid)
+      const burst = (s: number) => (s < 0 ? 0 : Math.min(1, s * 4000) * Math.exp(-s * 100))
+      a =
+        (mid - low) *
+        (0.94 * burst(t) +
+          0.72 * burst(t - 0.009) +
+          0.3 * burst(t - 0.018) +
+          0.13 * Math.exp(-31 * t))
+      a += 0.13 * Math.sin(tau * t * 890 * tone) * Math.exp(-115 * t)
+      if (i > 1250) a += 0.17 * out[i - 1251]!
+      if (i > 2030) a += 0.08 * out[i - 2031]!
+    } else if (efeito === 'abelha') {
+      phase +=
+        (tau * (219 + 26 * Math.sin(tau * 0.77 * u) + 4 * Math.sin(tau * 35 * t) + 2 * n) * tone) /
+        hz
+      const wings =
+        Math.sin(phase) +
+        0.52 * Math.sin(phase * 2) +
+        0.31 * Math.sin(phase * 3) +
+        0.13 * Math.sin(phase * 5)
+      a = wings * Math.sin(Math.PI * u) ** 1.6 * (0.84 + 0.16 * Math.sin(tau * 18 * t))
+    } else {
+      const day = efeito === 'jardim',
+        p = t % (day ? 0.49 : 0.67)
+      const local = day ? p : p % 0.071
+      const f = day ? 2140 + 710 * Math.sin(17 * p) : 3470 + 90 * Math.sin(39 * p)
+      phase += (tau * f * tone) / hz
+      a =
+        Math.sin(phase) *
+        Math.sin(Math.PI * u) *
+        Math.sin(Math.PI * Math.min(1, local / (day ? 0.2 : 0.06))) ** 2 *
+        Math.max(0, 1 - p / 0.32)
+    }
+    out[i] = a
+    peak = Math.max(peak, Math.abs(a))
+  }
+  const gain =
+    ({ palma: 0.24, abelha: 0.039, jardim: 0.013, noite: 0.009 }[efeito] * volume) /
+    Math.max(0.001, peak)
+  return out.map((a) => a * gain)
+}
+export function mix(pcm: Buffer, cues: Sound[], out: string) {
+  const data = Buffer.from(pcm)
+  for (const cue of cues) {
+    const offset = cue.quadro * (hz / 30)
+    const fx = samples(cue)
+    if (offset < 0 || offset + fx.length > data.length / 2) throw Error('Efeito fora da aula')
+    for (let i = 0; i < fx.length; i++) {
+      const pos = 2 * (offset + i)
+      const v = data.readInt16LE(pos) / 32768
+      const room = Math.min(1, Math.max(0, 0.97 - Math.abs(v)) / 0.24)
+      data.writeInt16LE(Math.round((v + fx[i]! * room) * 32768), pos)
+    }
+  }
+  const file = join(out, 'mix.mp3')
+  execFileSync(
+    'ffmpeg',
+    [
+      '-v',
+      'error',
+      '-f',
+      's16le',
+      '-ar',
+      '48000',
+      '-ac',
+      '1',
+      '-i',
+      '-',
+      '-c:a',
+      'libmp3lame',
+      '-b:a',
+      '160k',
+      '-y',
+      file,
+    ],
+    { input: data },
+  )
+  return readFileSync(file).toString('base64')
+}

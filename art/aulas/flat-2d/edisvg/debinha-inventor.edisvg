@@ -175,7 +175,7 @@
                         "name": "path 3",
                         "tag": "path",
                         "attrs": {
-                          "d": "M187 390H293Q296 430 291.0 460H189.0Q184 430 187 390Z",
+                          "d": "M190 390H290Q296 430 291.0 460H189.0Q184 430 190 390Z",
                           "fill": "#34364b"
                         },
                         "text": "",
@@ -866,7 +866,7 @@
                         "name": "path 28",
                         "tag": "path",
                         "attrs": {
-                          "d": "M178 243.83999999999997Q190 226.83999999999997 216 220.83999999999997H264Q290 226.83999999999997 302 243.83999999999997Q290 311.84 293 362.84L298 419Q240 439 182 419L187 362.84Q190 311.84 178 243.83999999999997Z",
+                          "d": "M178 243.83999999999997Q190 226.83999999999997 216 220.83999999999997H264Q290 226.83999999999997 302 243.83999999999997Q290 311.84 293 362.84L298 419Q286 425 269 427L268 406H212L211 427Q194 425 182 419L187 362.84Q190 311.84 178 243.83999999999997Z",
                           "fill": "#8eaccb"
                         },
                         "text": "",
@@ -906,32 +906,6 @@
                       },
                       {
                         "id": "node-debinha-inventor-39",
-                        "name": "path 30",
-                        "tag": "path",
-                        "attrs": {
-                          "d": "M192 413Q240 425 288 413",
-                          "fill": "none",
-                          "opacity": "0.35",
-                          "stroke": "#17323c",
-                          "stroke-width": "1.3",
-                          "stroke-linecap": "round",
-                          "stroke-linejoin": "round"
-                        },
-                        "text": "",
-                        "transform": {
-                          "x": 0,
-                          "y": 0,
-                          "rotation": 0,
-                          "sx": 1,
-                          "sy": 1,
-                          "opacity": 100
-                        },
-                        "visible": true,
-                        "locked": false,
-                        "children": []
-                      },
-                      {
-                        "id": "node-debinha-inventor-40",
                         "name": "debinha-inventor-pescoco-8",
                         "tag": "g",
                         "attrs": {},
@@ -948,11 +922,11 @@
                         "locked": false,
                         "children": [
                           {
-                            "id": "node-debinha-inventor-41",
-                            "name": "path 31",
+                            "id": "node-debinha-inventor-40",
+                            "name": "path 30",
                             "tag": "path",
                             "attrs": {
-                              "d": "M218 193.83999999999997H262V234.83999999999997Q241 252.83999999999997 217 234.83999999999997Z",
+                              "d": "M218 193.83999999999997H262V233.83999999999997Q240 254.83999999999997 218 233.83999999999997Z",
                               "fill": "#edb38b"
                             },
                             "text": "",
@@ -969,12 +943,13 @@
                             "children": []
                           },
                           {
-                            "id": "node-debinha-inventor-42",
-                            "name": "path 32",
+                            "id": "node-debinha-inventor-41",
+                            "name": "path 31",
                             "tag": "path",
                             "attrs": {
-                              "d": "M218 194.83999999999997H262V221.83999999999997Q242 235.83999999999997 218 221.83999999999997Z",
-                              "fill": "#d69872"
+                              "d": "M218 194.83999999999997H262V218.83999999999997Q242 230.83999999999997 218 219.83999999999997Z",
+                              "fill": "#d69872",
+                              "opacity": ".73"
                             },
                             "text": "",
                             "transform": {
@@ -992,11 +967,11 @@
                         ]
                       },
                       {
-                        "id": "node-debinha-inventor-43",
-                        "name": "path 33",
+                        "id": "node-debinha-inventor-42",
+                        "name": "path 32",
                         "tag": "path",
                         "attrs": {
-                          "d": "M218 227.83999999999997Q240 245.83999999999997 262 227.83999999999997L273 420H207Z",
+                          "d": "M218 232.83999999999997Q240 253.83999999999997 262 232.83999999999997L269 416Q240 421 211 416Z",
                           "fill": "#ea9aa7"
                         },
                         "text": "",
@@ -1013,12 +988,11 @@
                         "children": []
                       },
                       {
-                        "id": "node-debinha-inventor-44",
-                        "name": "path 34",
-                        "tag": "path",
+                        "id": "node-debinha-inventor-43",
+                        "name": "g 33",
+                        "tag": "g",
                         "attrs": {
-                          "d": "M214 222.83999999999997L225 253.83999999999997L211 420H187L178 243.83999999999997Z",
-                          "fill": "#8eaccb"
+                          "transform": "translate(240 251.83999999999997) scale(-1 1)"
                         },
                         "text": "",
                         "transform": {
@@ -1031,41 +1005,62 @@
                         },
                         "visible": true,
                         "locked": false,
-                        "children": []
-                      },
-                      {
-                        "id": "node-debinha-inventor-45",
-                        "name": "path 35",
-                        "tag": "path",
-                        "attrs": {
-                          "d": "M266 222.83999999999997L255 253.83999999999997L270 420H293L302 243.83999999999997Z",
-                          "fill": "#8eaccb"
-                        },
-                        "text": "",
-                        "transform": {
-                          "x": 0,
-                          "y": 0,
-                          "rotation": 0,
-                          "sx": 1,
-                          "sy": 1,
-                          "opacity": 100
-                        },
-                        "visible": true,
-                        "locked": false,
-                        "children": []
+                        "children": [
+                          {
+                            "id": "node-debinha-inventor-44",
+                            "name": "path 34",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L15 2L29 175.16000000000003L39 172.16000000000003L39-20Z",
+                              "fill": "#8eaccb"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-debinha-inventor-45",
+                            "name": "path 35",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L15 2L29 174.16000000000003",
+                              "fill": "none",
+                              "opacity": "0.3",
+                              "stroke": "#17323c",
+                              "stroke-width": "1.4",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          }
+                        ]
                       },
                       {
                         "id": "node-debinha-inventor-46",
-                        "name": "path 36",
-                        "tag": "path",
+                        "name": "g 36",
+                        "tag": "g",
                         "attrs": {
-                          "d": "M215 229.83999999999997L225 254.83999999999997L211 418M265 229.83999999999997L255 254.83999999999997L270 418",
-                          "fill": "none",
-                          "opacity": "0.3",
-                          "stroke": "#17323c",
-                          "stroke-width": "1.5",
-                          "stroke-linecap": "round",
-                          "stroke-linejoin": "round"
+                          "transform": "translate(240 251.83999999999997) scale(1 1)"
                         },
                         "text": "",
                         "transform": {
@@ -1078,61 +1073,283 @@
                         },
                         "visible": true,
                         "locked": false,
-                        "children": []
-                      },
-                      {
-                        "id": "node-debinha-inventor-47",
-                        "name": "path 37",
-                        "tag": "path",
-                        "attrs": {
-                          "d": "M211 224.83999999999997L227 252.83999999999997L209 269.84L199 239.83999999999997Z",
-                          "fill": "#8eaccb",
-                          "stroke": "#17323c",
-                          "stroke-width": "1.1",
-                          "stroke-linecap": "round",
-                          "stroke-linejoin": "round"
-                        },
-                        "text": "",
-                        "transform": {
-                          "x": 0,
-                          "y": 0,
-                          "rotation": 0,
-                          "sx": 1,
-                          "sy": 1,
-                          "opacity": 100
-                        },
-                        "visible": true,
-                        "locked": false,
-                        "children": []
-                      },
-                      {
-                        "id": "node-debinha-inventor-48",
-                        "name": "path 38",
-                        "tag": "path",
-                        "attrs": {
-                          "d": "M269 224.83999999999997L253 252.83999999999997L271 269.84L281 239.83999999999997Z",
-                          "fill": "#8eaccb",
-                          "stroke": "#17323c",
-                          "stroke-width": "1.1",
-                          "stroke-linecap": "round",
-                          "stroke-linejoin": "round"
-                        },
-                        "text": "",
-                        "transform": {
-                          "x": 0,
-                          "y": 0,
-                          "rotation": 0,
-                          "sx": 1,
-                          "sy": 1,
-                          "opacity": 100
-                        },
-                        "visible": true,
-                        "locked": false,
-                        "children": []
+                        "children": [
+                          {
+                            "id": "node-debinha-inventor-47",
+                            "name": "path 37",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L15 2L29 175.16000000000003L39 172.16000000000003L39-20Z",
+                              "fill": "#8eaccb"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-debinha-inventor-48",
+                            "name": "path 38",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L15 2L29 174.16000000000003",
+                              "fill": "none",
+                              "opacity": "0.3",
+                              "stroke": "#17323c",
+                              "stroke-width": "1.4",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          }
+                        ]
                       },
                       {
                         "id": "node-debinha-inventor-49",
-                        "name": "path 39",
+                        "name": "g 39",
+                        "tag": "g",
+                        "attrs": {
+                          "transform": "translate(240 251.83999999999997) scale(-1 1)"
+                        },
+                        "text": "",
+                        "transform": {
+                          "x": 0,
+                          "y": 0,
+                          "rotation": 0,
+                          "sx": 1,
+                          "sy": 1,
+                          "opacity": 100
+                        },
+                        "visible": true,
+                        "locked": false,
+                        "children": [
+                          {
+                            "id": "node-debinha-inventor-50",
+                            "name": "path 40",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L33-19L28 15L14 0Z",
+                              "fill": "#17323c",
+                              "opacity": ".21"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-debinha-inventor-51",
+                            "name": "path 41",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L33-20L28 12L14 0Z",
+                              "fill": "#8eaccb"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-debinha-inventor-52",
+                            "name": "path 42",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L33-20L28 12L14 0Z",
+                              "fill": "#fff9eb",
+                              "opacity": ".12"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-debinha-inventor-53",
+                            "name": "path 43",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L14 0L28 12L33-20",
+                              "fill": "none",
+                              "opacity": "0.38",
+                              "stroke": "#17323c",
+                              "stroke-width": "1.12",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "node-debinha-inventor-54",
+                        "name": "g 44",
+                        "tag": "g",
+                        "attrs": {
+                          "transform": "translate(240 251.83999999999997) scale(1 1)"
+                        },
+                        "text": "",
+                        "transform": {
+                          "x": 0,
+                          "y": 0,
+                          "rotation": 0,
+                          "sx": 1,
+                          "sy": 1,
+                          "opacity": 100
+                        },
+                        "visible": true,
+                        "locked": false,
+                        "children": [
+                          {
+                            "id": "node-debinha-inventor-55",
+                            "name": "path 45",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L33-19L28 15L14 0Z",
+                              "fill": "#17323c",
+                              "opacity": ".21"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-debinha-inventor-56",
+                            "name": "path 46",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L33-20L28 12L14 0Z",
+                              "fill": "#8eaccb"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-debinha-inventor-57",
+                            "name": "path 47",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L33-20L28 12L14 0Z",
+                              "fill": "#fff9eb",
+                              "opacity": ".12"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-debinha-inventor-58",
+                            "name": "path 48",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L14 0L28 12L33-20",
+                              "fill": "none",
+                              "opacity": "0.38",
+                              "stroke": "#17323c",
+                              "stroke-width": "1.12",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "node-debinha-inventor-59",
+                        "name": "path 49",
                         "tag": "path",
                         "attrs": {
                           "d": "M186 295.84H214V317.84Q200 327.84 186 317.84Z",
@@ -1157,8 +1374,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-debinha-inventor-50",
-                        "name": "ellipse 40",
+                        "id": "node-debinha-inventor-60",
+                        "name": "ellipse 50",
                         "tag": "ellipse",
                         "attrs": {
                           "cx": "273",
@@ -1181,8 +1398,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-debinha-inventor-51",
-                        "name": "ellipse 41",
+                        "id": "node-debinha-inventor-61",
+                        "name": "ellipse 51",
                         "tag": "ellipse",
                         "attrs": {
                           "cx": "273",
@@ -1205,8 +1422,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-debinha-inventor-52",
-                        "name": "ellipse 42",
+                        "id": "node-debinha-inventor-62",
+                        "name": "ellipse 52",
                         "tag": "ellipse",
                         "attrs": {
                           "cx": "273",
@@ -1229,8 +1446,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-debinha-inventor-53",
-                        "name": "ellipse 43",
+                        "id": "node-debinha-inventor-63",
+                        "name": "ellipse 53",
                         "tag": "ellipse",
                         "attrs": {
                           "cx": "273",
@@ -1253,8 +1470,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-debinha-inventor-54",
-                        "name": "path 44",
+                        "id": "node-debinha-inventor-64",
+                        "name": "path 54",
                         "tag": "path",
                         "attrs": {
                           "d": "M190 296.84l14 13M290 296.84l-14 13",
@@ -1279,8 +1496,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-debinha-inventor-55",
-                        "name": "path 45",
+                        "id": "node-debinha-inventor-65",
+                        "name": "path 55",
                         "tag": "path",
                         "attrs": {
                           "d": "M182 409Q240 419 298 409L320 504Q240 520 160 504Z",
@@ -1300,8 +1517,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-debinha-inventor-56",
-                        "name": "path 46",
+                        "id": "node-debinha-inventor-66",
+                        "name": "path 56",
                         "tag": "path",
                         "attrs": {
                           "d": "M208.1 418L193.8 500",
@@ -1326,8 +1543,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-debinha-inventor-57",
-                        "name": "path 47",
+                        "id": "node-debinha-inventor-67",
+                        "name": "path 57",
                         "tag": "path",
                         "attrs": {
                           "d": "M229.6 418L224.9 500",
@@ -1352,8 +1569,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-debinha-inventor-58",
-                        "name": "path 48",
+                        "id": "node-debinha-inventor-68",
+                        "name": "path 58",
                         "tag": "path",
                         "attrs": {
                           "d": "M250.4 418L255.1 500",
@@ -1378,8 +1595,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-debinha-inventor-59",
-                        "name": "path 49",
+                        "id": "node-debinha-inventor-69",
+                        "name": "path 59",
                         "tag": "path",
                         "attrs": {
                           "d": "M271.9 418L286.2 500",
@@ -1404,8 +1621,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-debinha-inventor-60",
-                        "name": "path 50",
+                        "id": "node-debinha-inventor-70",
+                        "name": "path 60",
                         "tag": "path",
                         "attrs": {
                           "d": "M166 501Q240 515 314 501",
@@ -1430,7 +1647,7 @@
                         "children": []
                       },
                       {
-                        "id": "node-debinha-inventor-61",
+                        "id": "node-debinha-inventor-71",
                         "name": "debinha-inventor-braco-e-9",
                         "tag": "g",
                         "attrs": {
@@ -1449,8 +1666,8 @@
                         "locked": false,
                         "children": [
                           {
-                            "id": "node-debinha-inventor-62",
-                            "name": "path 51",
+                            "id": "node-debinha-inventor-72",
+                            "name": "path 61",
                             "tag": "path",
                             "attrs": {
                               "d": "M-24-10Q-2-25 24-10Q27 12 22 35Q0 45-21 35Q-27 12-24-10Z",
@@ -1470,8 +1687,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-debinha-inventor-63",
-                            "name": "path 52",
+                            "id": "node-debinha-inventor-73",
+                            "name": "path 62",
                             "tag": "path",
                             "attrs": {
                               "d": "M-23 12Q0 24 23 12L18 89H-18Z",
@@ -1491,8 +1708,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-debinha-inventor-64",
-                            "name": "path 53",
+                            "id": "node-debinha-inventor-74",
+                            "name": "path 63",
                             "tag": "path",
                             "attrs": {
                               "d": "M-18 29L-14 71",
@@ -1517,8 +1734,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-debinha-inventor-65",
-                            "name": "ellipse 54",
+                            "id": "node-debinha-inventor-75",
+                            "name": "ellipse 64",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "0",
@@ -1541,7 +1758,7 @@
                             "children": []
                           },
                           {
-                            "id": "node-debinha-inventor-66",
+                            "id": "node-debinha-inventor-76",
                             "name": "debinha-inventor-antebraco-e-10",
                             "tag": "g",
                             "attrs": {
@@ -1560,8 +1777,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-debinha-inventor-67",
-                                "name": "path 55",
+                                "id": "node-debinha-inventor-77",
+                                "name": "path 65",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-14 32H14L10 85H-10Z",
@@ -1581,8 +1798,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-debinha-inventor-68",
-                                "name": "path 56",
+                                "id": "node-debinha-inventor-78",
+                                "name": "path 66",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-18 0H18L16 34Q0 41 -16 34Z",
@@ -1602,8 +1819,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-debinha-inventor-69",
-                                "name": "path 57",
+                                "id": "node-debinha-inventor-79",
+                                "name": "path 67",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-15 29Q0 35 15 29",
@@ -1628,7 +1845,7 @@
                                 "children": []
                               },
                               {
-                                "id": "node-debinha-inventor-70",
+                                "id": "node-debinha-inventor-80",
                                 "name": "debinha-inventor-mao-e-11",
                                 "tag": "g",
                                 "attrs": {
@@ -1647,8 +1864,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-debinha-inventor-71",
-                                    "name": "g 58",
+                                    "id": "node-debinha-inventor-81",
+                                    "name": "g 68",
                                     "tag": "g",
                                     "attrs": {
                                       "transform": "scale(-1 1)"
@@ -1666,7 +1883,7 @@
                                     "locked": false,
                                     "children": [
                                       {
-                                        "id": "node-debinha-inventor-72",
+                                        "id": "node-debinha-inventor-82",
                                         "name": "debinha-inventor-open-12",
                                         "tag": "g",
                                         "attrs": {},
@@ -1683,8 +1900,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-debinha-inventor-73",
-                                            "name": "path 59",
+                                            "id": "node-debinha-inventor-83",
+                                            "name": "path 69",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9C11-2 13 4 12 11L11 25C11 30 7 33 5 30L3 32C0 35-3 33-4 30C-7 31-10 28-10 24L-11 12C-13 18-17 18-18 14C-18 10-13 4-12 0Z",
@@ -1704,8 +1921,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-debinha-inventor-74",
-                                            "name": "path 60",
+                                            "id": "node-debinha-inventor-84",
+                                            "name": "path 70",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-5 16L-4 27M1 17L2 28M7 16L7 26M-11 10L-7 16",
@@ -1732,7 +1949,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-debinha-inventor-75",
+                                        "id": "node-debinha-inventor-85",
                                         "name": "debinha-inventor-present-13",
                                         "tag": "g",
                                         "attrs": {
@@ -1751,8 +1968,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-debinha-inventor-76",
-                                            "name": "path 61",
+                                            "id": "node-debinha-inventor-86",
+                                            "name": "path 71",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-6L8-6L10 5L14-10Q18-15 21-10L17 13L25-2Q30-6 32-1L23 22Q19 35 7 36L-10 27L-25 11Q-29 6-24 3Q-20 2-12 11L-14-9Q-14-15-10-12Z",
@@ -1772,8 +1989,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-debinha-inventor-77",
-                                            "name": "path 62",
+                                            "id": "node-debinha-inventor-87",
+                                            "name": "path 72",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-8 13Q1 8 9 17M8 26L15 22",
@@ -1800,7 +2017,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-debinha-inventor-78",
+                                        "id": "node-debinha-inventor-88",
                                         "name": "debinha-inventor-point-14",
                                         "tag": "g",
                                         "attrs": {
@@ -1819,8 +2036,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-debinha-inventor-79",
-                                            "name": "path 63",
+                                            "id": "node-debinha-inventor-89",
+                                            "name": "path 73",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9C11-2 13 4 12 11L11 41C11 46 5 46 5 41L4 25Q3 29 0 28Q-3 28-3 24L-3 21Q-4 26-7 25Q-10 25-10 21L-10 18Q-11 23-13 21Q-15 20-13 16L-11 12C-13 18-17 18-18 14C-18 10-13 4-12 0Z",
@@ -1840,8 +2057,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-debinha-inventor-80",
-                                            "name": "path 64",
+                                            "id": "node-debinha-inventor-90",
+                                            "name": "path 74",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-11 10L-7 16M-3 20L2 21M-9 17L-5 19M8 31V39",
@@ -1868,7 +2085,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-debinha-inventor-81",
+                                        "id": "node-debinha-inventor-91",
                                         "name": "debinha-inventor-alto-15",
                                         "tag": "g",
                                         "attrs": {
@@ -1887,8 +2104,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-debinha-inventor-82",
-                                            "name": "path 65",
+                                            "id": "node-debinha-inventor-92",
+                                            "name": "path 75",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9L11 6Q13 12 18 14C25 17 23 23 18 22L10 18L12 35C12 40 6 41 5 36L3 24L4 41C4 46-2 46-3 41L-4 24L-6 38C-7 43-13 42-12 37L-11 22L-15 31C-17 35-22 33-21 29L-15 13Q-11 4-9-7Z",
@@ -1908,8 +2125,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-debinha-inventor-83",
-                                            "name": "path 66",
+                                            "id": "node-debinha-inventor-93",
+                                            "name": "path 76",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M10 8Q3 9 2 17M-10 16Q-5 20 1 19M-6 4Q-2 6 1 5",
@@ -1936,7 +2153,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-debinha-inventor-84",
+                                        "id": "node-debinha-inventor-94",
                                         "name": "debinha-inventor-palma-16",
                                         "tag": "g",
                                         "attrs": {
@@ -1955,12 +2172,11 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-debinha-inventor-85",
-                                            "name": "path 67",
-                                            "tag": "path",
+                                            "id": "node-debinha-inventor-95",
+                                            "name": "g 77",
+                                            "tag": "g",
                                             "attrs": {
-                                              "d": "M-8 6Q-10-4-9-15L-9-39C-9-44-4-45-3-41Q1-44 3-39Q8-39 8-33Q13-33 12-26L11-12Q10-2 7 5Z",
-                                              "fill": "#e7a680"
+                                              "transform": "translate(0.2667 0)"
                                             },
                                             "text": "",
                                             "transform": {
@@ -1973,59 +2189,107 @@
                                             },
                                             "visible": true,
                                             "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-debinha-inventor-86",
-                                            "name": "path 68",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M-3-41L-3-24M3-39L3-24M8-33L8-22",
-                                              "fill": "none",
-                                              "opacity": "1",
-                                              "stroke": "#c6815d",
-                                              "stroke-width": "1",
-                                              "stroke-linecap": "round",
-                                              "stroke-linejoin": "round"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-debinha-inventor-87",
-                                            "name": "path 69",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M-8-40V-13Q-9-8-6-5M8-17Q6-10 2-7",
-                                              "fill": "none",
-                                              "opacity": "1",
-                                              "stroke": "#b46b50",
-                                              "stroke-width": "1.1",
-                                              "stroke-linecap": "round",
-                                              "stroke-linejoin": "round"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
+                                            "children": [
+                                              {
+                                                "id": "node-debinha-inventor-96",
+                                                "name": "path 78",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-4.6 6.6Q-8.6 5.6-8.6 1.5V-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3C10.45-20.9 9.7-16.1 9.45-10.5L9.25-5C9.1-1 10 1 8 4Q6 8.5 2.1 8.5Q-2.8 8.5-4.6 6.6Z",
+                                                  "fill": "#edb38b"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-debinha-inventor-97",
+                                                "name": "path 79",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-3.35-42.1L-1.75-24M1-39.1L2.5-24.5M4.7-35.4L6-25",
+                                                  "fill": "none",
+                                                  "opacity": "1",
+                                                  "stroke": "#c48662",
+                                                  "stroke-width": "1.08",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-debinha-inventor-98",
+                                                "name": "path 80",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-8.6-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3",
+                                                  "fill": "none",
+                                                  "opacity": "0.84",
+                                                  "stroke": "#c48662",
+                                                  "stroke-width": "0.83",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-debinha-inventor-99",
+                                                "name": "path 81",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-8.6-42.1V1.5Q-8.6 4.6-6 6",
+                                                  "fill": "none",
+                                                  "opacity": "1",
+                                                  "stroke": "#b97350",
+                                                  "stroke-width": "1.02",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              }
+                                            ]
                                           }
                                         ]
                                       }
@@ -2038,7 +2302,7 @@
                         ]
                       },
                       {
-                        "id": "node-debinha-inventor-88",
+                        "id": "node-debinha-inventor-100",
                         "name": "debinha-inventor-braco-d-17",
                         "tag": "g",
                         "attrs": {
@@ -2057,8 +2321,8 @@
                         "locked": false,
                         "children": [
                           {
-                            "id": "node-debinha-inventor-89",
-                            "name": "path 70",
+                            "id": "node-debinha-inventor-101",
+                            "name": "path 82",
                             "tag": "path",
                             "attrs": {
                               "d": "M-24-10Q-2-25 24-10Q27 12 22 35Q0 45-21 35Q-27 12-24-10Z",
@@ -2078,8 +2342,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-debinha-inventor-90",
-                            "name": "path 71",
+                            "id": "node-debinha-inventor-102",
+                            "name": "path 83",
                             "tag": "path",
                             "attrs": {
                               "d": "M-23 12Q0 24 23 12L18 89H-18Z",
@@ -2099,8 +2363,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-debinha-inventor-91",
-                            "name": "path 72",
+                            "id": "node-debinha-inventor-103",
+                            "name": "path 84",
                             "tag": "path",
                             "attrs": {
                               "d": "M-18 29L-14 71",
@@ -2125,8 +2389,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-debinha-inventor-92",
-                            "name": "ellipse 73",
+                            "id": "node-debinha-inventor-104",
+                            "name": "ellipse 85",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "0",
@@ -2149,7 +2413,7 @@
                             "children": []
                           },
                           {
-                            "id": "node-debinha-inventor-93",
+                            "id": "node-debinha-inventor-105",
                             "name": "debinha-inventor-antebraco-d-18",
                             "tag": "g",
                             "attrs": {
@@ -2168,8 +2432,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-debinha-inventor-94",
-                                "name": "path 74",
+                                "id": "node-debinha-inventor-106",
+                                "name": "path 86",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-14 32H14L10 85H-10Z",
@@ -2189,8 +2453,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-debinha-inventor-95",
-                                "name": "path 75",
+                                "id": "node-debinha-inventor-107",
+                                "name": "path 87",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-18 0H18L16 34Q0 41 -16 34Z",
@@ -2210,8 +2474,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-debinha-inventor-96",
-                                "name": "path 76",
+                                "id": "node-debinha-inventor-108",
+                                "name": "path 88",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-15 29Q0 35 15 29",
@@ -2236,7 +2500,7 @@
                                 "children": []
                               },
                               {
-                                "id": "node-debinha-inventor-97",
+                                "id": "node-debinha-inventor-109",
                                 "name": "debinha-inventor-mao-d-19",
                                 "tag": "g",
                                 "attrs": {
@@ -2255,8 +2519,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-debinha-inventor-98",
-                                    "name": "g 77",
+                                    "id": "node-debinha-inventor-110",
+                                    "name": "g 89",
                                     "tag": "g",
                                     "attrs": {},
                                     "text": "",
@@ -2272,7 +2536,7 @@
                                     "locked": false,
                                     "children": [
                                       {
-                                        "id": "node-debinha-inventor-99",
+                                        "id": "node-debinha-inventor-111",
                                         "name": "debinha-inventor-open-20",
                                         "tag": "g",
                                         "attrs": {},
@@ -2289,8 +2553,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-debinha-inventor-100",
-                                            "name": "path 78",
+                                            "id": "node-debinha-inventor-112",
+                                            "name": "path 90",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9C11-2 13 4 12 11L11 25C11 30 7 33 5 30L3 32C0 35-3 33-4 30C-7 31-10 28-10 24L-11 12C-13 18-17 18-18 14C-18 10-13 4-12 0Z",
@@ -2310,8 +2574,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-debinha-inventor-101",
-                                            "name": "path 79",
+                                            "id": "node-debinha-inventor-113",
+                                            "name": "path 91",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-5 16L-4 27M1 17L2 28M7 16L7 26M-11 10L-7 16",
@@ -2338,7 +2602,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-debinha-inventor-102",
+                                        "id": "node-debinha-inventor-114",
                                         "name": "debinha-inventor-present-21",
                                         "tag": "g",
                                         "attrs": {
@@ -2357,8 +2621,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-debinha-inventor-103",
-                                            "name": "path 80",
+                                            "id": "node-debinha-inventor-115",
+                                            "name": "path 92",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-6L8-6L10 5L14-10Q18-15 21-10L17 13L25-2Q30-6 32-1L23 22Q19 35 7 36L-10 27L-25 11Q-29 6-24 3Q-20 2-12 11L-14-9Q-14-15-10-12Z",
@@ -2378,8 +2642,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-debinha-inventor-104",
-                                            "name": "path 81",
+                                            "id": "node-debinha-inventor-116",
+                                            "name": "path 93",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-8 13Q1 8 9 17M8 26L15 22",
@@ -2406,7 +2670,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-debinha-inventor-105",
+                                        "id": "node-debinha-inventor-117",
                                         "name": "debinha-inventor-point-22",
                                         "tag": "g",
                                         "attrs": {
@@ -2425,8 +2689,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-debinha-inventor-106",
-                                            "name": "path 82",
+                                            "id": "node-debinha-inventor-118",
+                                            "name": "path 94",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9C11-2 13 4 12 11L11 41C11 46 5 46 5 41L4 25Q3 29 0 28Q-3 28-3 24L-3 21Q-4 26-7 25Q-10 25-10 21L-10 18Q-11 23-13 21Q-15 20-13 16L-11 12C-13 18-17 18-18 14C-18 10-13 4-12 0Z",
@@ -2446,8 +2710,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-debinha-inventor-107",
-                                            "name": "path 83",
+                                            "id": "node-debinha-inventor-119",
+                                            "name": "path 95",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-11 10L-7 16M-3 20L2 21M-9 17L-5 19M8 31V39",
@@ -2474,7 +2738,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-debinha-inventor-108",
+                                        "id": "node-debinha-inventor-120",
                                         "name": "debinha-inventor-alto-23",
                                         "tag": "g",
                                         "attrs": {
@@ -2493,8 +2757,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-debinha-inventor-109",
-                                            "name": "path 84",
+                                            "id": "node-debinha-inventor-121",
+                                            "name": "path 96",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9L11 6Q13 12 18 14C25 17 23 23 18 22L10 18L12 35C12 40 6 41 5 36L3 24L4 41C4 46-2 46-3 41L-4 24L-6 38C-7 43-13 42-12 37L-11 22L-15 31C-17 35-22 33-21 29L-15 13Q-11 4-9-7Z",
@@ -2514,8 +2778,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-debinha-inventor-110",
-                                            "name": "path 85",
+                                            "id": "node-debinha-inventor-122",
+                                            "name": "path 97",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M10 8Q3 9 2 17M-10 16Q-5 20 1 19M-6 4Q-2 6 1 5",
@@ -2542,7 +2806,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-debinha-inventor-111",
+                                        "id": "node-debinha-inventor-123",
                                         "name": "debinha-inventor-palma-24",
                                         "tag": "g",
                                         "attrs": {
@@ -2561,12 +2825,11 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-debinha-inventor-112",
-                                            "name": "path 86",
-                                            "tag": "path",
+                                            "id": "node-debinha-inventor-124",
+                                            "name": "g 98",
+                                            "tag": "g",
                                             "attrs": {
-                                              "d": "M-8 6Q-10-4-9-15L-9-39C-9-44-4-45-3-41Q1-44 3-39Q8-39 8-33Q13-33 12-26L11-12Q10-2 7 5Z",
-                                              "fill": "#edb38b"
+                                              "transform": "translate(0.2667 0)"
                                             },
                                             "text": "",
                                             "transform": {
@@ -2579,80 +2842,107 @@
                                             },
                                             "visible": true,
                                             "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-debinha-inventor-113",
-                                            "name": "path 87",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M-3-41L-3-24M3-39L3-24M8-33L8-22",
-                                              "fill": "none",
-                                              "opacity": "1",
-                                              "stroke": "#c6815d",
-                                              "stroke-width": "1",
-                                              "stroke-linecap": "round",
-                                              "stroke-linejoin": "round"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-debinha-inventor-114",
-                                            "name": "path 88",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M6-5Q-3-7-5-17L-8-23Q-7-28-3-25L4-18Q10-13 8-7",
-                                              "fill": "#edb38b"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-debinha-inventor-115",
-                                            "name": "path 89",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M6-6Q-2-7-5-17L-8-23Q-7-28-3-25L4-18",
-                                              "fill": "none",
-                                              "opacity": "1",
-                                              "stroke": "#bd7656",
-                                              "stroke-width": "1.1",
-                                              "stroke-linecap": "round",
-                                              "stroke-linejoin": "round"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
+                                            "children": [
+                                              {
+                                                "id": "node-debinha-inventor-125",
+                                                "name": "path 99",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-4.6 6.6Q-8.6 5.6-8.6 1.5V-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3C10.45-20.9 9.7-16.1 9.45-10.5L9.25-5C9.1-1 10 1 8 4Q6 8.5 2.1 8.5Q-2.8 8.5-4.6 6.6Z",
+                                                  "fill": "#edb38b"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-debinha-inventor-126",
+                                                "name": "path 100",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-3.35-42.1L-1.75-24M1-39.1L2.5-24.5M4.7-35.4L6-25",
+                                                  "fill": "none",
+                                                  "opacity": "1",
+                                                  "stroke": "#c48662",
+                                                  "stroke-width": "1.08",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-debinha-inventor-127",
+                                                "name": "path 101",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-8.6-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3",
+                                                  "fill": "none",
+                                                  "opacity": "0.84",
+                                                  "stroke": "#c48662",
+                                                  "stroke-width": "0.83",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-debinha-inventor-128",
+                                                "name": "path 102",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-8.6-42.1V1.5Q-8.6 4.6-6 6",
+                                                  "fill": "none",
+                                                  "opacity": "1",
+                                                  "stroke": "#b97350",
+                                                  "stroke-width": "1.02",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              }
+                                            ]
                                           }
                                         ]
                                       }
@@ -2665,7 +2955,7 @@
                         ]
                       },
                       {
-                        "id": "node-debinha-inventor-116",
+                        "id": "node-debinha-inventor-129",
                         "name": "debinha-inventor-cabeca-25",
                         "tag": "g",
                         "attrs": {
@@ -2684,8 +2974,8 @@
                         "locked": false,
                         "children": [
                           {
-                            "id": "node-debinha-inventor-117",
-                            "name": "ellipse 90",
+                            "id": "node-debinha-inventor-130",
+                            "name": "ellipse 103",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "-76",
@@ -2708,8 +2998,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-debinha-inventor-118",
-                            "name": "ellipse 91",
+                            "id": "node-debinha-inventor-131",
+                            "name": "ellipse 104",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "76",
@@ -2732,8 +3022,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-debinha-inventor-119",
-                            "name": "path 92",
+                            "id": "node-debinha-inventor-132",
+                            "name": "path 105",
                             "tag": "path",
                             "attrs": {
                               "d": "M-79 1Q-69 8-76 19M79 1Q69 8 76 19",
@@ -2758,8 +3048,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-debinha-inventor-120",
-                            "name": "path 93",
+                            "id": "node-debinha-inventor-133",
+                            "name": "path 106",
                             "tag": "path",
                             "attrs": {
                               "d": "M-74-43C-77-74-41-92 0-90C43-94 76-72 76-42L70 26C63 56 39 86 3 90C-32 89-62 64-69 35Z",
@@ -2779,8 +3069,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-debinha-inventor-121",
-                            "name": "path 94",
+                            "id": "node-debinha-inventor-134",
+                            "name": "path 107",
                             "tag": "path",
                             "attrs": {
                               "d": "M-71-28C-72 9-64 47-39 65Q-12 86 12 81C-28 102-62 62-69 33Z",
@@ -2801,8 +3091,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-debinha-inventor-122",
-                            "name": "ellipse 95",
+                            "id": "node-debinha-inventor-135",
+                            "name": "ellipse 108",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "-50",
@@ -2826,8 +3116,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-debinha-inventor-123",
-                            "name": "ellipse 96",
+                            "id": "node-debinha-inventor-136",
+                            "name": "ellipse 109",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "50",
@@ -2851,7 +3141,7 @@
                             "children": []
                           },
                           {
-                            "id": "node-debinha-inventor-124",
+                            "id": "node-debinha-inventor-137",
                             "name": "debinha-inventor-olhos-26",
                             "tag": "g",
                             "attrs": {},
@@ -2868,7 +3158,7 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-debinha-inventor-125",
+                                "id": "node-debinha-inventor-138",
                                 "name": "debinha-inventor-e-27",
                                 "tag": "g",
                                 "attrs": {
@@ -2887,8 +3177,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-debinha-inventor-126",
-                                    "name": "g 97",
+                                    "id": "node-debinha-inventor-139",
+                                    "name": "g 110",
                                     "tag": "g",
                                     "attrs": {},
                                     "text": "",
@@ -2904,8 +3194,8 @@
                                     "locked": false,
                                     "children": [
                                       {
-                                        "id": "node-debinha-inventor-127",
-                                        "name": "path 98",
+                                        "id": "node-debinha-inventor-140",
+                                        "name": "path 111",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-24 0C-18 -19.7 17 -18.7 24 0C19 18.7 -17 18.7 -24 0Z",
@@ -2925,8 +3215,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-debinha-inventor-128",
-                                        "name": "g 99",
+                                        "id": "node-debinha-inventor-141",
+                                        "name": "g 112",
                                         "tag": "g",
                                         "attrs": {},
                                         "text": "",
@@ -2942,7 +3232,7 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-debinha-inventor-129",
+                                            "id": "node-debinha-inventor-142",
                                             "name": "debinha-inventor-e-28",
                                             "tag": "g",
                                             "attrs": {},
@@ -2959,8 +3249,8 @@
                                             "locked": false,
                                             "children": [
                                               {
-                                                "id": "node-debinha-inventor-130",
-                                                "name": "ellipse 100",
+                                                "id": "node-debinha-inventor-143",
+                                                "name": "ellipse 113",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -2983,8 +3273,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-debinha-inventor-131",
-                                                "name": "ellipse 101",
+                                                "id": "node-debinha-inventor-144",
+                                                "name": "ellipse 114",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -3007,8 +3297,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-debinha-inventor-132",
-                                                "name": "ellipse 102",
+                                                "id": "node-debinha-inventor-145",
+                                                "name": "ellipse 115",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -3031,8 +3321,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-debinha-inventor-133",
-                                                "name": "ellipse 103",
+                                                "id": "node-debinha-inventor-146",
+                                                "name": "ellipse 116",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "-3",
@@ -3055,8 +3345,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-debinha-inventor-134",
-                                                "name": "ellipse 104",
+                                                "id": "node-debinha-inventor-147",
+                                                "name": "ellipse 117",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "6",
@@ -3081,8 +3371,8 @@
                                             ]
                                           },
                                           {
-                                            "id": "node-debinha-inventor-135",
-                                            "name": "Recorte · g 99",
+                                            "id": "node-debinha-inventor-148",
+                                            "name": "Recorte · g 112",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-24 0C-18 -19.7 17 -18.7 24 0C19 18.7 -17 18.7 -24 0Z",
@@ -3106,14 +3396,14 @@
                                         ],
                                         "effects": {
                                           "clip": {
-                                            "sourceId": "node-debinha-inventor-135",
+                                            "sourceId": "node-debinha-inventor-148",
                                             "rule": "nonzero"
                                           }
                                         }
                                       },
                                       {
-                                        "id": "node-debinha-inventor-136",
-                                        "name": "path 105",
+                                        "id": "node-debinha-inventor-149",
+                                        "name": "path 118",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-24 0C-18 -19.7 17 -18.7 24 0",
@@ -3138,8 +3428,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-debinha-inventor-137",
-                                        "name": "path 106",
+                                        "id": "node-debinha-inventor-150",
+                                        "name": "path 119",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-24 0l-4-3M24 0l4-3",
@@ -3164,8 +3454,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-debinha-inventor-138",
-                                        "name": "Recorte · g 97",
+                                        "id": "node-debinha-inventor-151",
+                                        "name": "Recorte · g 110",
                                         "tag": "rect",
                                         "attrs": {
                                           "x": "-29",
@@ -3194,14 +3484,14 @@
                                     ],
                                     "effects": {
                                       "clip": {
-                                        "sourceId": "node-debinha-inventor-138",
+                                        "sourceId": "node-debinha-inventor-151",
                                         "rule": "nonzero"
                                       }
                                     }
                                   },
                                   {
-                                    "id": "node-debinha-inventor-139",
-                                    "name": "path 107",
+                                    "id": "node-debinha-inventor-152",
+                                    "name": "path 120",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-23 0Q0 13 23 0",
@@ -3227,7 +3517,7 @@
                                 ]
                               },
                               {
-                                "id": "node-debinha-inventor-140",
+                                "id": "node-debinha-inventor-153",
                                 "name": "debinha-inventor-d-29",
                                 "tag": "g",
                                 "attrs": {
@@ -3246,8 +3536,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-debinha-inventor-141",
-                                    "name": "g 108",
+                                    "id": "node-debinha-inventor-154",
+                                    "name": "g 121",
                                     "tag": "g",
                                     "attrs": {},
                                     "text": "",
@@ -3263,8 +3553,8 @@
                                     "locked": false,
                                     "children": [
                                       {
-                                        "id": "node-debinha-inventor-142",
-                                        "name": "path 109",
+                                        "id": "node-debinha-inventor-155",
+                                        "name": "path 122",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-24 0C-18 -19.7 17 -18.7 24 0C19 18.7 -17 18.7 -24 0Z",
@@ -3284,8 +3574,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-debinha-inventor-143",
-                                        "name": "g 110",
+                                        "id": "node-debinha-inventor-156",
+                                        "name": "g 123",
                                         "tag": "g",
                                         "attrs": {},
                                         "text": "",
@@ -3301,7 +3591,7 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-debinha-inventor-144",
+                                            "id": "node-debinha-inventor-157",
                                             "name": "debinha-inventor-d-30",
                                             "tag": "g",
                                             "attrs": {},
@@ -3318,8 +3608,8 @@
                                             "locked": false,
                                             "children": [
                                               {
-                                                "id": "node-debinha-inventor-145",
-                                                "name": "ellipse 111",
+                                                "id": "node-debinha-inventor-158",
+                                                "name": "ellipse 124",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -3342,8 +3632,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-debinha-inventor-146",
-                                                "name": "ellipse 112",
+                                                "id": "node-debinha-inventor-159",
+                                                "name": "ellipse 125",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -3366,8 +3656,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-debinha-inventor-147",
-                                                "name": "ellipse 113",
+                                                "id": "node-debinha-inventor-160",
+                                                "name": "ellipse 126",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -3390,8 +3680,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-debinha-inventor-148",
-                                                "name": "ellipse 114",
+                                                "id": "node-debinha-inventor-161",
+                                                "name": "ellipse 127",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "-3",
@@ -3414,8 +3704,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-debinha-inventor-149",
-                                                "name": "ellipse 115",
+                                                "id": "node-debinha-inventor-162",
+                                                "name": "ellipse 128",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "6",
@@ -3440,8 +3730,8 @@
                                             ]
                                           },
                                           {
-                                            "id": "node-debinha-inventor-150",
-                                            "name": "Recorte · g 110",
+                                            "id": "node-debinha-inventor-163",
+                                            "name": "Recorte · g 123",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-24 0C-18 -19.7 17 -18.7 24 0C19 18.7 -17 18.7 -24 0Z",
@@ -3465,14 +3755,14 @@
                                         ],
                                         "effects": {
                                           "clip": {
-                                            "sourceId": "node-debinha-inventor-150",
+                                            "sourceId": "node-debinha-inventor-163",
                                             "rule": "nonzero"
                                           }
                                         }
                                       },
                                       {
-                                        "id": "node-debinha-inventor-151",
-                                        "name": "path 116",
+                                        "id": "node-debinha-inventor-164",
+                                        "name": "path 129",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-24 0C-18 -19.7 17 -18.7 24 0",
@@ -3497,8 +3787,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-debinha-inventor-152",
-                                        "name": "path 117",
+                                        "id": "node-debinha-inventor-165",
+                                        "name": "path 130",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-24 0l-4-3M24 0l4-3",
@@ -3523,8 +3813,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-debinha-inventor-153",
-                                        "name": "Recorte · g 108",
+                                        "id": "node-debinha-inventor-166",
+                                        "name": "Recorte · g 121",
                                         "tag": "rect",
                                         "attrs": {
                                           "x": "-29",
@@ -3553,14 +3843,14 @@
                                     ],
                                     "effects": {
                                       "clip": {
-                                        "sourceId": "node-debinha-inventor-153",
+                                        "sourceId": "node-debinha-inventor-166",
                                         "rule": "nonzero"
                                       }
                                     }
                                   },
                                   {
-                                    "id": "node-debinha-inventor-154",
-                                    "name": "path 118",
+                                    "id": "node-debinha-inventor-167",
+                                    "name": "path 131",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-23 0Q0 13 23 0",
@@ -3588,8 +3878,8 @@
                             ]
                           },
                           {
-                            "id": "node-debinha-inventor-155",
-                            "name": "path 119",
+                            "id": "node-debinha-inventor-168",
+                            "name": "path 132",
                             "tag": "path",
                             "attrs": {
                               "d": "M-5 11Q-8 25-12 31Q-1 40 12 31Q5 27 4 14Z",
@@ -3609,8 +3899,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-debinha-inventor-156",
-                            "name": "path 120",
+                            "id": "node-debinha-inventor-169",
+                            "name": "path 133",
                             "tag": "path",
                             "attrs": {
                               "d": "M-10 32Q1 37 11 30",
@@ -3635,7 +3925,7 @@
                             "children": []
                           },
                           {
-                            "id": "node-debinha-inventor-157",
+                            "id": "node-debinha-inventor-170",
                             "name": "debinha-inventor-sobrancelha-e-31",
                             "tag": "g",
                             "attrs": {},
@@ -3652,8 +3942,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-debinha-inventor-158",
-                                "name": "path 121",
+                                "id": "node-debinha-inventor-171",
+                                "name": "path 134",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-58-31Q-39-45-19-33",
@@ -3680,7 +3970,7 @@
                             ]
                           },
                           {
-                            "id": "node-debinha-inventor-159",
+                            "id": "node-debinha-inventor-172",
                             "name": "debinha-inventor-sobrancelha-d-32",
                             "tag": "g",
                             "attrs": {},
@@ -3697,8 +3987,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-debinha-inventor-160",
-                                "name": "path 122",
+                                "id": "node-debinha-inventor-173",
+                                "name": "path 135",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M19-33Q39-45 58-31",
@@ -3725,7 +4015,7 @@
                             ]
                           },
                           {
-                            "id": "node-debinha-inventor-161",
+                            "id": "node-debinha-inventor-174",
                             "name": "debinha-inventor-boca-33",
                             "tag": "g",
                             "attrs": {
@@ -3744,7 +4034,7 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-debinha-inventor-162",
+                                "id": "node-debinha-inventor-175",
                                 "name": "debinha-inventor-boca-rest",
                                 "tag": "g",
                                 "attrs": {},
@@ -3761,8 +4051,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-debinha-inventor-163",
-                                    "name": "path 123",
+                                    "id": "node-debinha-inventor-176",
+                                    "name": "path 136",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-24 0Q0 15 25-1",
@@ -3787,8 +4077,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-debinha-inventor-164",
-                                    "name": "path 124",
+                                    "id": "node-debinha-inventor-177",
+                                    "name": "path 137",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-14 13Q1 18 16 12",
@@ -3815,7 +4105,7 @@
                                 ]
                               },
                               {
-                                "id": "node-debinha-inventor-165",
+                                "id": "node-debinha-inventor-178",
                                 "name": "debinha-inventor-boca-MBP",
                                 "tag": "g",
                                 "attrs": {
@@ -3834,8 +4124,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-debinha-inventor-166",
-                                    "name": "path 125",
+                                    "id": "node-debinha-inventor-179",
+                                    "name": "path 138",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-24 2Q-10-4 0 0Q12-5 25 1Q10 13 0 9Q-12 13-24 2Z",
@@ -3857,7 +4147,7 @@
                                 ]
                               },
                               {
-                                "id": "node-debinha-inventor-167",
+                                "id": "node-debinha-inventor-180",
                                 "name": "debinha-inventor-boca-A",
                                 "tag": "g",
                                 "attrs": {
@@ -3876,8 +4166,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-debinha-inventor-168",
-                                    "name": "path 126",
+                                    "id": "node-debinha-inventor-181",
+                                    "name": "path 139",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-24-3Q0-13 24-3Q22 28 0 29Q-22 28-24-3Z",
@@ -3897,8 +4187,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-debinha-inventor-169",
-                                    "name": "path 127",
+                                    "id": "node-debinha-inventor-182",
+                                    "name": "path 140",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-16 21Q0 10 16 21Q0 35-16 21Z",
@@ -3918,8 +4208,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-debinha-inventor-170",
-                                    "name": "path 128",
+                                    "id": "node-debinha-inventor-183",
+                                    "name": "path 141",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-21-2Q0-8 21-2L18 5Q0 9-18 5Z",
@@ -3941,7 +4231,7 @@
                                 ]
                               },
                               {
-                                "id": "node-debinha-inventor-171",
+                                "id": "node-debinha-inventor-184",
                                 "name": "debinha-inventor-boca-E",
                                 "tag": "g",
                                 "attrs": {
@@ -3960,8 +4250,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-debinha-inventor-172",
-                                    "name": "path 129",
+                                    "id": "node-debinha-inventor-185",
+                                    "name": "path 142",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-29-2Q0 6 29-2Q21 23 0 24Q-21 23-29-2Z",
@@ -3981,8 +4271,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-debinha-inventor-173",
-                                    "name": "path 130",
+                                    "id": "node-debinha-inventor-186",
+                                    "name": "path 143",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-26 0Q0 8 26 0L21 8Q0 14-21 8Z",
@@ -4002,8 +4292,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-debinha-inventor-174",
-                                    "name": "path 131",
+                                    "id": "node-debinha-inventor-187",
+                                    "name": "path 144",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-12 19Q0 13 12 19Q0 26-12 19",
@@ -4025,7 +4315,7 @@
                                 ]
                               },
                               {
-                                "id": "node-debinha-inventor-175",
+                                "id": "node-debinha-inventor-188",
                                 "name": "debinha-inventor-boca-I",
                                 "tag": "g",
                                 "attrs": {
@@ -4044,8 +4334,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-debinha-inventor-176",
-                                    "name": "path 132",
+                                    "id": "node-debinha-inventor-189",
+                                    "name": "path 145",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-28-1Q0 3 28-1L23 12Q0 23-23 12Z",
@@ -4071,7 +4361,7 @@
                                 ]
                               },
                               {
-                                "id": "node-debinha-inventor-177",
+                                "id": "node-debinha-inventor-190",
                                 "name": "debinha-inventor-boca-O",
                                 "tag": "g",
                                 "attrs": {
@@ -4090,8 +4380,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-debinha-inventor-178",
-                                    "name": "ellipse 133",
+                                    "id": "node-debinha-inventor-191",
+                                    "name": "ellipse 146",
                                     "tag": "ellipse",
                                     "attrs": {
                                       "cx": "0",
@@ -4114,8 +4404,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-debinha-inventor-179",
-                                    "name": "ellipse 134",
+                                    "id": "node-debinha-inventor-192",
+                                    "name": "ellipse 147",
                                     "tag": "ellipse",
                                     "attrs": {
                                       "cx": "0",
@@ -4140,7 +4430,7 @@
                                 ]
                               },
                               {
-                                "id": "node-debinha-inventor-180",
+                                "id": "node-debinha-inventor-193",
                                 "name": "debinha-inventor-boca-U",
                                 "tag": "g",
                                 "attrs": {
@@ -4159,8 +4449,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-debinha-inventor-181",
-                                    "name": "ellipse 135",
+                                    "id": "node-debinha-inventor-194",
+                                    "name": "ellipse 148",
                                     "tag": "ellipse",
                                     "attrs": {
                                       "cx": "0",
@@ -4185,7 +4475,7 @@
                                 ]
                               },
                               {
-                                "id": "node-debinha-inventor-182",
+                                "id": "node-debinha-inventor-195",
                                 "name": "debinha-inventor-boca-FV",
                                 "tag": "g",
                                 "attrs": {
@@ -4204,8 +4494,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-debinha-inventor-183",
-                                    "name": "path 136",
+                                    "id": "node-debinha-inventor-196",
+                                    "name": "path 149",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-23 1Q0 9 23 1Q16 18 0 19Q-16 18-23 1Z",
@@ -4225,8 +4515,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-debinha-inventor-184",
-                                    "name": "path 137",
+                                    "id": "node-debinha-inventor-197",
+                                    "name": "path 150",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-19 2Q0 8 19 2L13 8H-13Z",
@@ -4248,7 +4538,7 @@
                                 ]
                               },
                               {
-                                "id": "node-debinha-inventor-185",
+                                "id": "node-debinha-inventor-198",
                                 "name": "debinha-inventor-boca-L",
                                 "tag": "g",
                                 "attrs": {
@@ -4267,8 +4557,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-debinha-inventor-186",
-                                    "name": "ellipse 138",
+                                    "id": "node-debinha-inventor-199",
+                                    "name": "ellipse 151",
                                     "tag": "ellipse",
                                     "attrs": {
                                       "cx": "0",
@@ -4291,8 +4581,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-debinha-inventor-187",
-                                    "name": "path 139",
+                                    "id": "node-debinha-inventor-200",
+                                    "name": "path 152",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-10 21V4Q0-5 10 4V21Z",
@@ -4314,7 +4604,7 @@
                                 ]
                               },
                               {
-                                "id": "node-debinha-inventor-188",
+                                "id": "node-debinha-inventor-201",
                                 "name": "debinha-inventor-boca-SZ",
                                 "tag": "g",
                                 "attrs": {
@@ -4333,8 +4623,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-debinha-inventor-189",
-                                    "name": "path 140",
+                                    "id": "node-debinha-inventor-202",
+                                    "name": "path 153",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-25-1Q0-8 25-1L20 12Q0 18-20 12Z",
@@ -4358,8 +4648,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-debinha-inventor-190",
-                                    "name": "path 141",
+                                    "id": "node-debinha-inventor-203",
+                                    "name": "path 154",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-18 5H18",
@@ -4388,7 +4678,7 @@
                             ]
                           },
                           {
-                            "id": "node-debinha-inventor-191",
+                            "id": "node-debinha-inventor-204",
                             "name": "debinha-inventor-oculos-34",
                             "tag": "g",
                             "attrs": {},
@@ -4405,8 +4695,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-debinha-inventor-192",
-                                "name": "path 142",
+                                "id": "node-debinha-inventor-205",
+                                "name": "path 155",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-74-16C-59-27-26-27-10-15C-6-3-11 17-23 24C-38 33-60 24-66 13ZM10-15C26-27 59-27 74-16L66 13C60 24 38 33 23 24C11 17 6-3 10-15Z",
@@ -4430,8 +4720,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-debinha-inventor-193",
-                                "name": "path 143",
+                                "id": "node-debinha-inventor-206",
+                                "name": "path 156",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-9-9Q0-15 9-9M-73-13L-82-9M73-13L82-9",
@@ -4456,8 +4746,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-debinha-inventor-194",
-                                "name": "ellipse 144",
+                                "id": "node-debinha-inventor-207",
+                                "name": "ellipse 157",
                                 "tag": "ellipse",
                                 "attrs": {
                                   "cx": "-70",
@@ -4480,8 +4770,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-debinha-inventor-195",
-                                "name": "ellipse 145",
+                                "id": "node-debinha-inventor-208",
+                                "name": "ellipse 158",
                                 "tag": "ellipse",
                                 "attrs": {
                                   "cx": "70",
@@ -4504,8 +4794,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-debinha-inventor-196",
-                                "name": "path 146",
+                                "id": "node-debinha-inventor-209",
+                                "name": "path 159",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-61-16Q-47-21-36-20M23-18Q35-22 45-21",
@@ -4532,7 +4822,7 @@
                             ]
                           },
                           {
-                            "id": "node-debinha-inventor-197",
+                            "id": "node-debinha-inventor-210",
                             "name": "debinha-inventor-cabelo-frente-35",
                             "tag": "g",
                             "attrs": {},
@@ -4549,8 +4839,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-debinha-inventor-198",
-                                "name": "path 147",
+                                "id": "node-debinha-inventor-211",
+                                "name": "path 160",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-89-42C-91-78-56-106-19-101C15-113 61-95 79-71C86-58 87-45 84-30C72-32 61-44 58-56C51-39 40-33 27-34C31-44 32-55 29-61C19-40 5-31-9-30C-6-40-5-48-7-58C-22-37-36-28-54-30C-47-39-40-50-41-59C-52-44-69-35-89-30Z",
@@ -4570,8 +4860,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-debinha-inventor-199",
-                                "name": "path 148",
+                                "id": "node-debinha-inventor-212",
+                                "name": "path 161",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-88-30C-102-10-95 3-94 16C-108 32-96 48-91 53C-106 72-94 93-76 94C-87 106-73 121-60 119C-83 131-105 116-102 99C-122 92-115 70-109 61C-124 44-111 23-108 19C-118 0-106-21-99-27Z",
@@ -4591,8 +4881,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-debinha-inventor-200",
-                                "name": "path 149",
+                                "id": "node-debinha-inventor-213",
+                                "name": "path 162",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M86-27C105-15 102 3 98 15C113 29 106 44 100 51C116 68 103 89 93 92C107 105 91 124 70 118C87 110 80 95 78 90C90 78 83 63 82 55C96 39 89 29 86 22C99 7 87-8 86-27Z",
@@ -4612,8 +4902,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-debinha-inventor-201",
-                                "name": "path 150",
+                                "id": "node-debinha-inventor-214",
+                                "name": "path 163",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-74-56C-63-74-44-89-23-92M-8-91Q15-88 17-63M39-85Q60-78 65-59M-91 0Q-102 15-90 28M-96 60Q-106 77-91 87M96 30Q106 42 95 55M94 75Q103 89 90 101",

@@ -15,15 +15,15 @@
       "raster": false,
       "reference": "packages/funnel/public/img/desafio-primeiro-jogo/familia-helena-julio-kids.webp",
       "source": "acervo-canonico",
-      "sha256": "c2f15340c4f06cacca38c46c4385df2238949151087192e8bbbfe20909f43003",
+      "sha256": "d0b24efa0a8c954d728eaa66846a2685e85a3844de86071264d1aabb283b6525",
       "wardrobe": {
-        "style": "wrap",
-        "shirt": "#ae416e",
-        "inner": "#f4ead8",
+        "style": "casaco-leve",
+        "shirt": "#dc9043",
+        "inner": "#fff1d6",
         "sleeve": "long",
-        "pants": "#3a3f4f",
+        "pants": "#30494c",
         "shoe": "#a7785c",
-        "label": "Blusa transpassada em tom de amora, pingente dourado, calça grafite e sapatilha caramelo."
+        "label": "Casaco leve ocre com forro coral, blusa creme, pingente dourado, calça ajustada verde-petróleo e sapatilha caramelo."
       }
     },
     {
@@ -37,7 +37,7 @@
       "raster": false,
       "reference": "packages/funnel/public/img/desafio-primeiro-jogo/familia-helena-julio-kids.webp",
       "source": "acervo-canonico",
-      "sha256": "acd43768cfd58081eff95237ba91ce4d28447b8b038c1de500dced2bd35d187f",
+      "sha256": "8b1ed1bf925edc6a1aa0e2bb16384327bb60055167cc181785d52071d1d8fa1e",
       "wardrobe": {
         "style": "overshirt",
         "shirt": "#5c6675",
@@ -59,7 +59,7 @@
       "raster": false,
       "reference": "packages/funnel/public/img/desafio-primeiro-jogo/dede-fala.webp",
       "source": "acervo-canonico",
-      "sha256": "bd84f83e4428ccc1495d83df73217aeca61e8cfafa0d9cd1786c32af0dd9ac7a",
+      "sha256": "e5b5576bbeca2a8c45da0abaa992847975b7cc37db5c13e5a5d89670247bd505",
       "wardrobe": {
         "style": "tee",
         "shirt": "#213c61",
@@ -82,7 +82,7 @@
       "raster": false,
       "reference": "packages/funnel/public/img/desafio-primeiro-jogo/debinha-fala.webp",
       "source": "acervo-canonico",
-      "sha256": "e86593a60e457204fdaf084b5faa3df7bd89436d71f692055cee9e473eafe4dc",
+      "sha256": "76ad71b457fa09e11c5f2863529c2dc302ab6490795938cff5e50d6492286c97",
       "wardrobe": {
         "style": "dress",
         "shirt": "#ea9aa7",
@@ -109,7 +109,7 @@
       "raster": false,
       "reference": "docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adolescentes.png",
       "source": "acervo-canonico",
-      "sha256": "8b19d1a96125ecd4e49ffb6ffe0f4c54b1974bda9f60aae1d59b03ad22770e62",
+      "sha256": "786bdb673d940007e84c9e6c1dd8038e17d4891131e8223b2fc7bbd5e6461c09",
       "wardrobe": {
         "style": "overshirt",
         "shirt": "#b8413b",
@@ -131,7 +131,7 @@
       "raster": false,
       "reference": "docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adolescentes.png",
       "source": "acervo-canonico",
-      "sha256": "3cadce6ef794f675c193dcf237ec0bd33d019fa3e2234654da3c02bfed794233",
+      "sha256": "21390d145e5469a06624cb5b0244e8b47848ddd1851003e7cedefdba13a1d75a",
       "wardrobe": {
         "style": "jacket",
         "shirt": "#8eaccb",
@@ -158,7 +158,7 @@
       "raster": false,
       "reference": "docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adolescentes.png",
       "source": "acervo-canonico",
-      "sha256": "785c654380724d339bd35f7a57f14cc300b80ba36913e392497424fba0f2b3ca",
+      "sha256": "0ae041abcea67fbc9cd240ef42c61f842495ded6c70c7fc3a345b1e645b7b4b6",
       "wardrobe": {
         "style": "hoodie",
         "shirt": "#22385e",
@@ -180,7 +180,7 @@
       "raster": false,
       "reference": "docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adolescentes.png",
       "source": "acervo-canonico",
-      "sha256": "9d8035e3e76a403cf255c6b98b1f512779b2116adb3d0de3beb62e0935fcef93",
+      "sha256": "82a668dd6f865544d04127c30dbb793bf4f813d37b8504f37c9675f596b7ea0f",
       "wardrobe": {
         "style": "cardigan",
         "shirt": "#d98fa0",
@@ -202,7 +202,7 @@
       "raster": false,
       "reference": "docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adolescentes.png",
       "source": "acervo-canonico",
-      "sha256": "3835127b8dd127594052f6d49e4c70501a8b6e5b657d4da782e224f305ca7766",
+      "sha256": "e93e5cb60fc87dfe37439b86f2ed8ecaff34cfe341b5e1e090e5010805a8e654",
       "wardrobe": {
         "style": "jacket",
         "shirt": "#4a5a46",
@@ -224,7 +224,7 @@
       "raster": false,
       "reference": "docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adolescentes.png",
       "source": "acervo-canonico",
-      "sha256": "d9db0ac6c3c07fac7509f2d534a04778e069aa0a7ca655090f6798cf6e02522c",
+      "sha256": "2b4b95ca019e4aa0fa36ccf5441fe559b330d2345a8d603ab55285cf709a1148",
       "wardrobe": {
         "style": "jacket",
         "shirt": "#c77f92",
@@ -246,7 +246,7 @@
       "raster": false,
       "reference": "docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adultos.png",
       "source": "acervo-canonico",
-      "sha256": "9b6b70126667de232f205cfb6e6ea6ad7a81601ee44724c8095368b7b45fe78f",
+      "sha256": "96db9c3362f2ddc273375b17c96563fbb6df0d802c50066ec2b320cfdedfe87b",
       "wardrobe": {
         "style": "shirt",
         "shirt": "#22355a",
@@ -269,7 +269,7 @@
       "raster": false,
       "reference": "docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adultos.png",
       "source": "acervo-canonico",
-      "sha256": "811f345d8cd0ec41b10354f7803f342452ad194a67f5c6652b8352f6dcc7d141",
+      "sha256": "70465247aa7af198a6d683926a883020a3038cd6227f6a7a122b984bcb5f504b",
       "wardrobe": {
         "style": "shirt",
         "shirt": "#e28f9d",
@@ -280,6 +280,30 @@
         "belt": "#7a5a4c",
         "label": "Camisa rosa de manga dobrada, cinto fino, calça azul-marinho e sapatilha creme."
       }
+    },
+    {
+      "id": "vivi",
+      "nome": "Vivi",
+      "idade": "docente",
+      "path": "art/aulas/flat-2d/prototipos/vivi.svg",
+      "estado": "desenho-flat; figurino-por-idade-e-funcao; importado-no-edisvg",
+      "kind": "guest",
+      "view": "frontal",
+      "raster": false,
+      "reference": "art/aulas/flat-2d/referencias/vivi.avif",
+      "source": "referencia-fornecida",
+      "sha256": "ed367243be1ee76ad786a97c6b594da9881972faf84c66b86fa361678e6dc37a",
+      "wardrobe": {
+        "style": "vestido-pregas",
+        "shirt": "#31252f",
+        "inner": "#231c26",
+        "sleeve": "straps",
+        "pants": "#edb38b",
+        "shoe": "#372532",
+        "label": "Vestido preto de pregas, argolas e colares dourados, relógio e pulseira."
+      },
+      "nomeCompleto": "Vivianne Lima",
+      "papel": "Psicóloga convidada"
     },
     {
       "id": "zappy",

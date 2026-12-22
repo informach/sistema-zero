@@ -7,10 +7,11 @@ from html import escape
 
 INK='#34313b'; SKIN='#edb38b'; SHADE='#d4916a'; LIGHT='#f7c8a4'
 WARDROBE={
+ 'vivi':dict(style='vestido-pregas',shirt='#31252f',inner='#231c26',sleeve='straps',pants=SKIN,shoe='#372532',label='Vestido preto de pregas, argolas e colares dourados, relógio e pulseira.'),
  # A identidade está no rosto, no cabelo e nos óculos. A roupa acompanha idade, sexo e função,
  # com uma cor-assinatura: azul-marinho e tênis vermelho na linha de Dedé; rosa na de Debinha;
- # azul-marinho dos professores em Helena e Júlio.
- 'helena':dict(style='wrap',shirt='#ae416e',inner='#f4ead8',sleeve='long',pants='#3a3f4f',shoe='#a7785c',label='Blusa transpassada em tom de amora, pingente dourado, calça grafite e sapatilha caramelo.'),
+ # Helena usa os tons quentes do casaco e Júlio, azul-marinho.
+ 'helena':dict(style='casaco-leve',shirt='#dc9043',inner='#fff1d6',sleeve='long',pants='#30494c',shoe='#a7785c',label='Casaco leve ocre com forro coral, blusa creme, pingente dourado, calça ajustada verde-petróleo e sapatilha caramelo.'),
  'julio':dict(style='overshirt',shirt='#5c6675',inner='#22304d',sleeve='rolled',pants='#a8946f',shoe='#5a3f2e',label='Professor: sobrecamisa cinza aberta sobre camiseta azul-marinho, calça cáqui e sapato marrom.'),
  'dede-crianca':dict(style='tee',shirt='#213c61',inner='#213c61',sleeve='short',pants='#2a2d33',shoe='#d9473f',badge='star',label='Camiseta azul-marinho com estrela amarela, calça escura e tênis vermelho.'),
  'debinha-crianca':dict(style='dress',shirt='#ea9aa7',inner='#fbe3e4',sleeve='short',pants='#34364b',shoe='#ec97a6',skirt=dict(color='#ea9aa7',length=.6,width=88),label='Vestido rosa com gola clara, legging azul-marinho e sapatilha rosa.'),
@@ -74,7 +75,7 @@ def hair(kind):
  return back,front
 
 def eyes(cid,kind,adult=False):
- female=kind in ('helena','debinha'); child='crianca' in cid
+ female=kind in ('helena','debinha','vivi'); child='crianca' in cid
  ry=19 if child and female else 17 if child else 13 if adult else 14.7
  rx=25 if child else 23 if adult else 24
  iris=14 if child and female else 13 if child else 10.4 if adult else 11.6
@@ -101,7 +102,7 @@ def glasses(kind):
  return out+'</g>'
 
 def mouths(cid,kind):
- female=kind in ('helena','debinha');lip='#9b584c' if female else '#925940'
+ female=kind in ('helena','debinha','vivi');lip='#9b584c' if female else '#925940'
  shapes={
  'rest':line('M-24 0Q0 15 25-1',lip,2.5)+line('M-14 13Q1 18 16 12','#cf8c74',1.8),
  'MBP':p('M-24 2Q-10-4 0 0Q12-5 25 1Q10 13 0 9Q-12 13-24 2Z',lip),
@@ -113,13 +114,17 @@ def mouths(cid,kind):
  'FV':p('M-23 1Q0 9 23 1Q16 18 0 19Q-16 18-23 1Z','#703239')+p('M-19 2Q0 8 19 2L13 8H-13Z','#fff8eb'),
  'L':ellipse(0,7,19,18,'#703239')+p('M-10 21V4Q0-5 10 4V21Z','#e78283'),
  'SZ':p('M-25-1Q0-8 25-1L20 12Q0 18-20 12Z','#fff8eb',lip,1.5)+line('M-18 5H18',lip,1.3)}
+ if cid=='vivi':
+  shapes['rest']=p('M-28-3Q-13 0-6-1L0 1Q6-1 12 0Q21 0 27-4C15 16-12 18-28-3Z','#cd6060')+line('M-28-3Q-3 7 27-4','#883d39',1.8)+line('M-14 7Q-5 11 5 9','#ff9790',1.6)
+  shapes['MBP']=p('M-24 1Q-6-5 0-1Q6-5 24 1Q0 18-24 1Z','#c75a58')+line('M-23 1Q0 5 23 1','#803d38',1.7)
  if cid in ('debinha-crianca','dede-crianca'):
   shapes['rest']=p('M-25-1Q-1 8 25-3C20 12 10 22-2 21C-13 20-22 10-25-1Z','#713438')+p('M-22 1Q0 9 23-1L18 7Q-1 14-18 7Z','#fff9ec')+p('M-11 17Q0 11 11 17Q-1 24-11 17Z','#eb9990')+line('M-28-2Q-25-5-22-3M22-5Q25-7 28-4','#b8755d',1.6)
  return '<g data-part="boca" transform="translate(0 53)">'+''.join(f'<g data-viseme="{key}" id="{cid}-boca-{key}"'+('' if key=='rest' else ' style="display:none"')+'>'+shape+'</g>' for key,shape in shapes.items())+'</g>'
 
 def face(cid,kind,adult):
  child='crianca' in cid
- if kind=='julio':jaw='M-72-48C-73-76-40-91 0-88C44-90 72-72 73-43L69 31C64 62 41 91 5 96C-30 96-59 72-66 43Z'
+ if kind=='vivi':jaw='M-72-46C-74-89-30-95 1-91Q78-96 73-39L69 22Q67 49 42 68Q15 91 1 90Q-19 91-46 67Q-70 47-71 21Z'
+ elif kind=='julio':jaw='M-72-48C-73-76-40-91 0-88C44-90 72-72 73-43L69 31C64 62 41 91 5 96C-30 96-59 72-66 43Z'
  elif kind=='helena':jaw='M-72-43C-78-74-40-90-2-88C37-91 74-71 74-40L70 21C67 53 40 85 6 90C-28 92-57 68-65 41Z'
  elif kind=='debinha':jaw='M-78-42C-81-76-40-93 0-92C41-94 81-73 80-42L80 25C78 57 40 84 1 85C-40 85-76 60-80 29Z' if child else 'M-74-43C-77-74-41-92 0-90C43-94 76-72 76-42L70 26C63 56 39 86 3 90C-32 89-62 64-69 35Z'
  else:jaw='M-77-43C-80-77-39-96 1-93C43-94 78-74 77-41L74 21C70 53 42 82 5 86C-32 88-64 64-72 35Z' if child else 'M-73-44C-76-77-39-96 1-92C44-94 76-73 76-42L70 24C65 57 39 88 5 93C-30 92-61 64-68 34Z'
@@ -131,16 +136,20 @@ def face(cid,kind,adult):
  s+=eyes(cid,kind,adult)
  if kind=='julio':s+=p('M-7 9C-12 23-15 34-9 39Q3 46 14 36Q8 30 5 28L2 11Z','#e2a17a')+line('M-9 37Q3 44 14 36','#bb7c5c',1.7)
  else:s+=p('M-5 11Q-8 25-12 31Q-1 40 12 31Q5 27 4 14Z','#e3a47d')+line('M-10 32Q1 37 11 30','#bc7c5b',1.6)
- if kind=='helena':brows=('M-58-32Q-38-44-17-33','M17-33Q36-43 56-32');bw=4.8
+ if kind=='vivi':
+  brows=('M-58-29Q-44-38-17-27','M17-27Q44-38 58-29');bw=5.6
+  for x in (-76,76):
+   s+=f'<g transform="translate({x} 0)">'+p('M0 24C-9 23-8 45 0 45C8 45 9 23 0 24Z','none','#ae6926',3)+line('M-5 31Q-6 44 1 44','#ffda85',2)+'</g>'
+ elif kind=='helena':brows=('M-58-32Q-38-44-17-33','M17-33Q36-43 56-32');bw=4.8
  elif kind=='debinha':brows=('M-58-31Q-39-45-19-33','M19-33Q39-45 58-31');bw=4.1
  elif kind=='julio':brows=('M-57-33Q-37-44-16-36','M17-36Q40-45 59-34');bw=6.5
  else:brows=('M-59-33Q-37-46-17-36','M17-36Q38-46 59-33');bw=6
  for side,d in zip(['e','d'],brows):s+=f'<g data-part="sobrancelha-{side}">{line(d,"#483022",bw)}</g>'
  if adult:s+=line('M-63 29Q-56 24-51 27M52 27Q58 24 63 28','#bc886b',1.2,.5)
- s+=mouths(cid,kind)+glasses(kind)
+ s+=mouths(cid,kind)+('' if cid=='vivi' else glasses(kind))
  return s
 
-def hand(side):
+def hand(side,scale):
  # Repouso: dedos juntos para baixo; polegar interno. Cada lado é espelhado
  # anatomicamente, em vez de colar a mesma mão nos dois punhos.
  resting=p('M-9-7H9C11-2 13 4 12 11L11 25C11 30 7 33 5 30L3 32C0 35-3 33-4 30C-7 31-10 28-10 24L-11 12C-13 18-17 18-18 14C-18 10-13 4-12 0Z',SKIN)
@@ -160,15 +169,15 @@ def hand(side):
  # Mão frontal, polegar radial voltado para o centro quando o braço sobe.
  raised=p('M-9-7H9L11 6Q13 12 18 14C25 17 23 23 18 22L10 18L12 35C12 40 6 41 5 36L3 24L4 41C4 46-2 46-3 41L-4 24L-6 38C-7 43-13 42-12 37L-11 22L-15 31C-17 35-22 33-21 29L-15 13Q-11 4-9-7Z',SKIN)
  raised+=line('M10 8Q3 9 2 17M-10 16Q-5 20 1 19M-6 4Q-2 6 1 5','#bc7757',1.25)
- # Em perfil, a aresta de contato é x=-9. As mãos não são recortes idênticos.
- near=side=='d'
- clap=p('M-8 6Q-10-4-9-15L-9-39C-9-44-4-45-3-41Q1-44 3-39Q8-39 8-33Q13-33 12-26L11-12Q10-2 7 5Z',SKIN if near else '#e7a680')
- clap+=line('M-3-41L-3-24M3-39L3-24M8-33L8-22','#c6815d',1)
- if near:
-  clap+=p('M6-5Q-3-7-5-17L-8-23Q-7-28-3-25L4-18Q10-13 8-7',SKIN)
-  clap+=line('M6-6Q-2-7-5-17L-8-23Q-7-28-3-25L4-18','#bd7656',1.1)
- else:
-  clap+=line('M-8-40V-13Q-9-8-6-5M8-17Q6-10 2-7','#b46b50',1.1)
+ # Um perfil por mão. A borda interna é reta dos dedos à base da palma.
+ # Mantém a escala, o punho e o contorno externo da família durante a batida.
+ clap=p('M-4.6 6.6Q-8.6 5.6-8.6 1.5V-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3C10.45-20.9 9.7-16.1 9.45-10.5L9.25-5C9.1-1 10 1 8 4Q6 8.5 2.1 8.5Q-2.8 8.5-4.6 6.6Z',SKIN)
+ # Os mesmos traços simples da mão em repouso, sem vincos nas articulações.
+ clap+=line('M-3.35-42.1L-1.75-24M1-39.1L2.5-24.5M4.7-35.4L6-25','#c48662',1.08)
+ clap+=line('M-8.6-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3','#c48662',.83,.84)
+ clap+=line('M-8.6-42.1V1.5Q-8.6 4.6-6 6','#b97350',1.02)
+ # O contato fica a 10 unidades do punho em todas as escalas do elenco.
+ clap=f'<g transform="translate({8.6-10/scale:.4f} 0)">{clap}</g>'
  return '<g data-hand-anatomy="'+side+'"'+(' transform="scale(-1 1)"' if side=='e' else '')+'>'+f'<g data-hand="open">{resting}</g><g data-hand="present" style="display:none">{presenting}</g><g data-hand="point" data-point-tip-x="8" data-point-tip-y="44" style="display:none">{pointing}</g><g data-hand="alto" style="display:none">{raised}</g><g data-hand="palma" style="display:none">{clap}</g></g>'
 
 def shoes(side,color,female=False):
@@ -182,10 +191,83 @@ def shoes(side,color,female=False):
  else:shoe+=p('M-18 1Q0 7 18 1L19 7Q0 13-19 7Z',color)+ellipse(15,5,2,2,'#e7d4b8')
  return shoe
 
+def calca_helena(x,side,hip,leg,pants,shoe):
+ # Os mesmos pivôs da pelve, do joelho e do pé. Do lado de fora, a curva
+ # do tecido acompanha a coxa e a panturrilha e afunila acima da sapatilha.
+ sign=1 if side=='d' else -1
+ s=f'<g data-part="coxa-{side}" transform="translate({x:.1f} {hip})"><g transform="scale({sign} 1)">'
+ s+=p('M-27.5-32H25C35-2 27 31 22 63C19 82 15 103 17 119Q1 127-16 121C-18 92-26 64-27.5 19Z',pants)
+ s+=p('M24-13Q30 13 18 76L15 99Q21 30 19 14Z','#fff5dc',opacity='.07')
+ s+=line('M-8 1Q6-1 15-12','#193537',1.3,.48)
+ s+=f'</g><g data-part="canela-{side}" transform="translate(0 {leg})"><g transform="scale({sign} 1)">'
+ s+=p('M-11 88H11L10 121Q0 131-10 121Z',SKIN)
+ s+=p('M-16.5-6Q0-13 16.7-6C23 20 16 52 12 100Q1 102-12 100Q-14 62-17 31Q-18 8-16.5-6Z',pants)
+ s+=p('M15 3Q18 27 11 90L9 89Q14 40 12 12Z','#ffeaca',opacity='.08')
+ s+=line('M-11 96Q0 98 12 96M-14 1Q-8-3 0-2M-12 4L-5 3','#193537',1.35,.54)
+ s+=line('M-13-3Q-8-6-2-6','#d4e9d8',1,.42)
+ s+=f'</g><g data-part="pe-{side}" transform="translate(0 {leg+1}) scale(1.18)">'
+ s+=p('M-13-5C-16 2-20 12-20 21Q-19 33 0 33Q19 33 20 21C20 11 16 2 13-5Z','#744832')
+ s+=p('M-13-7C-17 2-21 14-20 20C-19 32 19 32 20 20Q20 11 13-7Z',shoe)
+ s+=p('M-9-10H9Q15 10 0 10Q-15 10-9-10Z',SKIN)
+ s+=line('M-16 20Q0 24 16 20','#f7d8a5',1,.65)
+ return s+'</g></g></g>'
+
+def cabelo_vivi():
+ # A massa de trás e as mechas da testa seguem a cabeça. A onda longa
+ # repousa no ombro e fica atrás dos antebraços durante os gestos.
+ back=p('M-100 39C-87-39-75-119 7-118C89-119 92-51 105 31C111 76 139 117 113 190Q89 223 34 201L-24 192Q-83 210-117 169C-129 130-108 89-100 39Z','#985333')
+ back+=p('M-77-17C-61 54-98 101-59 176L-16 150L40 148Q92 104 74-34Z','#653525')
+ back+=p('M-97 25C-112 102-143 127-105 174Q-117 134-92 103Q-67 64-74-4Z','#e4a356')
+ back+=p('M-92 54C-96 113-117 113-104 153Q-103 135-87 108Q-74 83-78 43Z','#ffd48a')
+ back+=p('M76 14Q120 106 105 167Q137 136 110 61L89-17Z','#db8a46')
+ front=p('M9-74C-40-96-54-45-69-2C-84 47-94 86-116 113Q-97 43-90-21C-80-98-34-135 9-117C62-126 90-77 93-24Q97 22 116 76Q91 60 77 33C51-14 71-82 9-74Z','#bd713c')
+ front+=p('M7-79C-20-110-58-79-70-36Q-83 35-109 89Q-92 44-85-24C-82-80-36-128 7-79Z','#f0ae5c')
+ front+=p('M6-85C-45-143-92-48-90-4C-83-88-27-138 6-85Z','#ffe09c')
+ front+=p('M6-76C-49-102-55-25-85 34C-66-20-66-102-9-85Z','#ffcf79')
+ front+=p('M9-74Q-16-95-41-64Q-24-89 9-82Q43-105 65-49Q43-84 9-74Z','#824327')
+ front+=p('M11-81C40-118 77-71 80-33C82 9 91 29 107 54C77 39 75 10 68-36Q57-95 11-81Z','#ffcf79')
+ front+=p('M12-91Q53-141 85-44Q48-117 12-91Z','#ec9f54')
+ front+=p('M9-77Q-10-110-48-99Q-8-119 9-91Q34-121 62-93Q31-106 9-77Z','#8f4a2d')
+ front+=p('M4-83Q-26-106-54-74Q-33-100 4-83ZM14-83Q42-103 66-69Q50-106 14-83Z','#713926')
+ front+=p('M-58-69C-77-39-75-3-103 60Q-89 10-83-22Q-75-55-58-69ZM66-64C83-38 78 8 106 43Q86 9 84-21Q80-53 66-64Z','#ffe099')
+ front+=line('M5-81Q-13-104-38-99M15-91Q32-109 47-102','#db9052',1.7)
+ front+=line('M15-87Q57-117 75-40M-73-42Q-51-97-18-90','#ffe7a9',2.6,.84)
+ return back,front
+
+def vestido_vivi(sy):
+ # Decote quadrado, alças, cintura da própria peça e pregas da saia.
+ s=f'<g transform="translate(240 {sy})">'
+ s+=p('M-72-8Q-65-21-48-24Q-38-26-22-31H22Q38-26 48-24Q65-21 72-8L64 44H-64Z',SKIN)
+ # A alça nasce na curva superior do ombro e entra por baixo do corpete.
+ for sign in (-1,1):
+  s+=f'<g transform="scale({sign} 1)">'
+  s+=p('M48-24.4Q41-25.8 36-27.6Q30 1 31 31H43Q41-2 48-24Z','#30242c')
+  s+=line('M38-24Q33-3 33 23','#493642',1.15)+'</g>'
+ s+=p('M-67 37Q-59 25-41 23L-15 22L-14 28H14L15 22L41 23Q59 25 67 37C76 62 51 85 52 120H-52C-51 85-76 62-67 37Z','#31252f')
+ s+=p('M-17 30H17L7 100H-7Z','#231c26')
+ s+=line('M-41 30Q-46 64-28 103M41 30Q46 64 28 103M-51 95Q0 100 51 95','#1c1823',1.5,.7)
+ s+=p('M-51 112Q-87 171-94 255Q0 270 94 255Q87 171 51 112Z','#302531')
+ for sign in [-1,1]:
+  s+=f'<g transform="scale({sign} 1)">'
+  s+=p('M16 118Q12 153 18 260L6 261Q5 172 16 118ZM38 115Q64 157 79 257L65 258Q58 159 38 115Z','#201a24')
+  s+=p('M18 122Q11 205 20 260L43 259Q37 159 18 122Z','#53404c',opacity='.43')
+  s+=p('M42 119Q71 166 81 256L89 255Q77 165 42 119Z','#69525c',opacity='.24')+'</g>'
+ s+=p('M-52 105Q0 109 52 105L53 119Q0 123-53 119Z','#241e2a')
+ s+=line('M-52 106Q0 110 52 106','#53424a',1.4)
+ s+=line('M-25-28Q-20-11 1-5Q18-11 24-27M-26-28Q-16-6 10 8Q24-1 29-25','#b17338',1.6)
+ s+=line('M-25-29Q-20-12 1-6Q18-12 24-28M-26-29Q-16-7 10 7Q24-2 29-26','#ffe096',1.25)
+ s+=ellipse(10,8,4.3,4.3,'#b57035')+ellipse(10,7.5,3.7,3.7,'#ffdc89')
+ s+=line('M-3-3Q-1-11 1-4Q4-11 5-4','#ffe49c',1.9)
+ s+=p('M58-79C86-46 51-13 54 10C58 39 80 65 26 104C54 54 18 47 25 10Q34-15 58-79Z','#a35c37')
+ s+=p('M61-66C52-18 9 1 41 43Q54 63 31 95C59 73 58 44 43 21C27-13 70-21 61-66Z','#f3b160')
+ s+=p('M63-62C73-28 35-9 46 20Q62 51 46 75C73 38 42 23 54-6Q72-27 63-62Z','#ffd589')
+ s+=p('M39-9Q19 8 39 35Q55 58 36 85Q50 59 34 38Q13 10 39-9Z','#ffe199')
+ return s+'</g>'
+
 def body(row):
  cid,label,age,gender,hs,shirt=row
  child=age=='criança';adult=age in ('adulto','docente');female=gender=='f'
- kind='helena' if cid=='helena' else 'julio' if cid=='julio' else 'debinha' if female else 'dede'
+ kind=cid if cid in ('vivi','helena','julio') else 'debinha' if female else 'dede'
  outfit=WARDROBE[cid];shirt=outfit['shirt'];style=outfit['style']
  # Adapta proporção, sem trocar os marcadores faciais da família.
  hs=1.04 if child and female else 1.0 if child else .94 if age=='11–12' else .87 if age=='13–14' else .82 if age=='15–17' else .79
@@ -196,13 +278,13 @@ def body(row):
  leg=119 if adult else 120 if not child else 110
  floor=hip+leg*2+40
  silhouettes={
- 'helena':(74,55,69),'julio':(91,76,69),'andre':(87,69,65),'debora':(71,53,67),
+ 'vivi':(71,52,68),'helena':(74,55,69),'julio':(91,76,69),'andre':(87,69,65),'debora':(71,53,67),
  'dede-crianca':(64,56,56),'debinha-crianca':(60,52,56),
  'dede-inventor':(70,60,59),'debinha-inventor':(62,53,58),
  'dede-arquiteto':(76,64,62),'debinha-arquiteto':(65,54,61),
  'dede-visionario':(82,67,64),'debinha-visionario':(69,54,65)}
  sw,waist,hips=silhouettes[cid]
- back,front=hair(kind)
+ back,front=cabelo_vivi() if cid=='vivi' else hair(kind)
  head_transform=f'translate(240 {hy}) scale({hs})'
  s=ellipse(240,floor+4,104,9,'#112d49',opacity='.1')
  s+=f'<g data-part="cabelo-tras" data-head-x="240" data-head-y="{hy}" data-head-scale="{hs}" transform="{head_transform}">{back}</g>'
@@ -210,8 +292,19 @@ def body(row):
  skirt=outfit.get('skirt')
  tw=max(25,waist*.5);kw=tw*.8;aw=tw*.64;c=waist*.5
  # Pelve contínua até as coxas: nenhuma faixa mais larga que a cintura acima das pernas.
- s+=p(f'M{240-waist} {hip-40}H{240+waist}Q{240+waist+3} {hip} {240+c+tw-2} {hip+30}H{240-c-tw+2}Q{240-waist-3} {hip} {240-waist} {hip-40}Z',pants)
+ top=waist if cid=='helena' else waist-3
+ s+=p(f'M{240-top} {hip-40}H{240+top}Q{240+waist+3} {hip} {240+c+tw-2} {hip+30}H{240-c-tw+2}Q{240-waist-3} {hip} {240-top} {hip-40}Z',pants)
  for side,x in [('e',240-c),('d',240+c)]:
+  if cid=='vivi':
+   s+=f'<g data-part="coxa-{side}" transform="translate({x:.1f} {hip})">'+p('M-26-22H26L16 121H-16Z',SKIN)
+   s+=f'<g data-part="canela-{side}" transform="translate(0 {leg})">'+p('M-16-4H16Q21 17 16 47L10 122H-10L-16 47Q-21 17-16-4Z',SKIN)
+   s+=line('M-10 4Q-5 8 4 6','#d68b64',1.4,.65)
+   s+=f'<g data-part="pe-{side}" transform="translate(0 {leg+1}) scale(1.18)">'
+   s+=p('M-14-6L-20 17C-25 39 25 39 20 17L14-6Z',outfit['shoe'])+p('M-10-9H10Q14 10 0 10Q-14 10-10-9Z',SKIN)+line('M-17 25Q0 31 17 25','#b79265',1.5)+'</g></g></g>'
+   continue
+  if cid=='helena':
+   s+=calca_helena(x,side,hip,leg,pants,outfit['shoe'])
+   continue
   s+=f'<g data-part="coxa-{side}" transform="translate({x:.1f} {hip})">'
   s+=p(f'M{-tw:.1f}-25Q0-33 {tw:.1f}-24L{kw*.96:.1f} {leg+3}Q0 {leg+12} {-kw:.1f} {leg+1}Z',pants)
   s+=p(f'M{-tw+5:.1f}-20L{-tw+15:.1f}-21L{-kw+12:.1f} {leg-8}L{-kw+3:.1f} {leg}Z',pants_light,opacity='.07')
@@ -222,7 +315,7 @@ def body(row):
   s+=line(f'M{-aw-1:.1f} {leg-3}Q0 {leg+3} {aw+1:.1f} {leg-3}','#10182a',1.6,.25)
   shoe=outfit['shoe']
   s+=f'<g data-part="pe-{side}" transform="translate(0 {leg+1}) scale({1.12 if child else 1.18})">{shoes(side,shoe,female)}</g></g></g>'
- if not skirt:
+ if not skirt and cid not in ('helena','vivi'):
   s+=line(f'M{240-waist+3} {hip-36}H{240+waist-3}','#10182a',2,.22)+line(f'M240 {hip-34}V{hip+6}','#10182a',1.6,.22)
  # Braços preenchidos, mangas e mãos; sem membros formados por um traço grosso.
  sleeve_dark='#17323c'
@@ -234,8 +327,11 @@ def body(row):
   if not covered:
    s+=p('M-19 11Q-23 18-18 43L-14 91Q0 105 15 91L20 38Q23 13 11 9Z',SKIN)
    s+=p('M-18 25L-10 28L-7 88Q-7 98 0 99Q-15 102-15 90Z','#d69972')
-  s+=p('M-24-10Q-2-25 24-10Q27 12 22 35Q0 45-21 35Q-27 12-24-10Z',shirt)
-  if not covered:s+=p('M-22 25Q0 34 22 24L22 35Q0 45-21 35Z',sleeve_dark,opacity='.18')
+  if cid=='vivi':
+   s+=p('M-20 22C-23-1-15-17 0-17C14-17 19-2 19 22L15 91H-15Z',SKIN)
+   if side=='e':s+=line('M-12 53Q-7 51-6 54L-2 53L1 55L8 53M-8 58L-2 59L5 58','#7d4a40',.85,.73)
+  else:s+=p('M-24-10Q-2-25 24-10Q27 12 22 35Q0 45-21 35Q-27 12-24-10Z',shirt)
+  if not covered and cid!='vivi':s+=p('M-22 25Q0 34 22 24L22 35Q0 45-21 35Z',sleeve_dark,opacity='.18')
   if outfit['sleeve'] in ('long','rolled'):
    s+=p('M-23 12Q0 24 23 12L18 89H-18Z',shirt)
    s+=line('M-18 29L-14 71',sleeve_dark,1.4,.13)
@@ -245,59 +341,116 @@ def body(row):
   end=68 if outfit['sleeve']=='long' else 34 if covered else 0
   w=11 if end==68 else 14 if covered else 16
   s+=p(f'M{-w} {end-2}H{w}L10 85H-10Z',SKIN)
+  if cid=='vivi':
+   if side=='d':
+    s+=line('M0 48C-15 36-3 31 0 38C3 31 15 36 0 48Z','#915549',1.2)
+    s+=p('M-12 60H12V69H-12Z','#acacae')+line('M-11 62H11M-11 66H11','#faf2df',1.1)
+    s+=ellipse(0,64,7,7,'#806747')+ellipse(0,64,5.5,5.5,'#fff6de')+line('M-3 62L0 64L2 61','#755640',1.1)
+   else:
+    s+=line('M-12 66Q0 70 12 65','#a16a3a',3)+line('M-12 65Q0 69 12 64','#ffe3a1',2.2)
   if covered:
    s+=p(f'M-18 0H18L{w+2} {end}Q0 {end+7} {-w-2} {end}Z',shirt)
    s+=line(f'M{-w-1} {end-5}Q0 {end+1} {w+1} {end-5}',sleeve_dark,1.2,.18)
-  s+=f'<g data-part="mao-{side}" transform="translate(0 84) scale({1.14 if child else 1.2})">{hand(side)}</g></g></g>'
+  s+=f'<g data-part="mao-{side}" transform="translate(0 84) scale({1.14 if child else 1.2})">{hand(side,1.14 if child else 1.2)}</g></g></g>'
  arms=s
  s=torso
- # Camiseta ou camisa com silhueta ajustada à família.
- s+=p(f'M{240-sw} {sy-8}Q190 {sy-25} 216 {sy-31}H264Q290 {sy-25} {240+sw} {sy-8}Q{240+sw-12} {sy+60} {240+waist} {sy+111}L{240+hips} {hip-11}Q240 {hip+9} {240-hips} {hip-11}L{240-waist} {sy+111}Q{240-sw+12} {sy+60} {240-sw} {sy-8}Z',shirt)
- s+=p(f'M{240+sw-4} {sy-6}Q{240+sw-12} {sy+60} {240+waist} {sy+111}L{240+hips} {hip-11}L{240+hips-9} {hip-9}L{240+waist-9} {sy+108}Q{240+sw-20} {sy+58} {240+sw-13} {sy-2}Z',sleeve_dark,opacity='.07')
- s+=line(f'M{240-waist+5} {hip-17}Q240 {hip-5} {240+waist-5} {hip-17}',sleeve_dark,1.3,.35)
- # Pescoço está explicitamente à frente do cabelo posterior.
- s+=f'<g data-part="pescoco">'+p(f'M218 {chin-24}H262V{sy-17}Q241 {sy+1} 217 {sy-17}Z',SKIN)
- s+=p(f'M218 {chin-23}H262V{chin+4}Q242 {chin+18} 218 {chin+4}Z','#d69872')+'</g>'
- if style=='wrap':
+ if cid=='vivi':shirt=SKIN
+ # Uma única barra por peça. A camisa por dentro termina sob o cinto.
+ tucked=bool(outfit.get('belt'))
+ opened=style in ('cardigan','overshirt','jacket')
+ hem_x=waist+1 if tucked else max(hips,waist+1)
+ hem_y=hip-19 if tucked else hip-11
+ if style=='casaco-leve':
+  hem_y=hip-22
+  edge=f'Q309 {hip-13} 264 {hip-9}L267 {hip-68}H213L216 {hip-9}Q171 {hip-13} 171 {hem_y}'
+ elif tucked:
+  edge=f'H{240-hem_x}'
+ elif opened:
+  # O recorte central do casaco deixa a camiseta chegar ao cós.
+  edge=f'Q{240+hem_x-12} {hip-5} 269 {hip-3}L268 {hip-24}H212L211 {hip-3}Q{240-hem_x+12} {hip-5} {240-hem_x} {hip-11}'
+ else:
+  edge=f'Q240 {hip+9} {240-hem_x} {hem_y}'
+ s+=p(f'M{240-sw} {sy-8}Q190 {sy-25} 216 {sy-31}H264Q290 {sy-25} {240+sw} {sy-8}Q{240+sw-12} {sy+60} {240+waist} {sy+111}L{240+hem_x} {hem_y}{edge}L{240-waist} {sy+111}Q{240-sw+12} {sy+60} {240-sw} {sy-8}Z',shirt)
+ s+=p(f'M{240+sw-4} {sy-6}Q{240+sw-12} {sy+60} {240+waist} {sy+111}L{240+hem_x} {hem_y}L{240+hem_x-9} {hem_y+2}L{240+waist-9} {sy+108}Q{240+sw-20} {sy+58} {240+sw-13} {sy-2}Z',sleeve_dark,opacity='.07')
+ if style in ('tee','hoodie'):
+  s+=line(f'M{240-waist+5} {hip-17}Q240 {hip-5} {240+waist-5} {hip-17}',sleeve_dark,1.3,.35)
+ # O decote é uma única curva compartilhada pela pele e pela roupa.
+ # A sombra fica sob o queixo, sem atravessar o acabamento da gola.
+ s+=f'<g data-part="pescoco">'+p(f'M218 {chin-24}H262V{sy-18}Q240 {sy+3} 218 {sy-18}Z',SKIN)
+ s+=p(f'M218 {chin-23}H262V{chin+1}Q242 {chin+13} 218 {chin+2}Z','#d69872',opacity='.73')+'</g>'
+ if cid=='vivi':
+  s+=vestido_vivi(sy)
+ elif style=='casaco-leve':
+  # Casaco aberto sobre blusa de malha. A modelagem usa a base do corpo,
+  # sem mudar ombros, cintura, quadril ou os pivôs dos braços.
   s+=f'<g transform="translate(240 {sy})">'
-  s+=p('M-22-30Q-16-3 0 15Q17-2 22-30Z',SKIN)
-  s+=p('M-23-30Q-12 15 38 47Q-5 30-30-27Z','#cf6188')
-  s+=p('M23-30Q10 17-53 65L-49 113Q-16 56 12 25Q30-4 32-26Z',shirt)
-  s+=p('M23-30Q14 11-53 65Q-50 72-49 74Q21 19 30-27Z','#da7095')
-  s+=line('M-52 79Q-21 55 14 18M-51 87Q-22 75-9 60','#792343',1.5,.45)
-  s+=line('M-18-22Q-10-3 0 1Q10-3 18-22','#996133',1.6)
-  s+=p('M0-1Q-8 6 0 9Q8 6 0-1Z','#ffdb89','#b77935',1)
-  s+=p('M-55 107Q-9 115 55 107V119Q0 127-55 119Z','#8d315f')
-  s+=ellipse(-38,114,7,7,'#ffce84')+ellipse(-38,114,4,4,'#8d315f')+'</g>'
+  s+=p('M-28-20Q0 5 28-20L35 64Q30 96 35 145H-35Q-30 96-35 64Z',outfit['inner'])
+  s+=line('M-26-14Q0 8 26-14','#edcc9f',1.45)
+  s+=p('M-34 137Q0 141 34 137L23 197H-23Z',pants)
+  s+=line('M-29 144Q0 147 29 144M-3 146V176Q4 175 4 168V146','#203a3c',1.2,.54)
+  for sign in (-1,1):
+   s+=f'<g transform="scale({sign} 1)">'
+   s+=p('M23-28L45-23L51 89L59 174Q45 185 23 187C27 138 21 111 25 79Q32 33 23-28Z',shirt)
+   s+=p('M22-31Q34-28 46-23C40 7 35 39 25 79Q29 25 22-31Z','#da745d')
+   s+=p('M22-31L34-27L23-13Z','#c65e50')
+   s+=line('M46-23C40 7 35 39 25 79','#fff2d8',1.5)
+   s+=p('M34 122Q44 121 56 117L60 143Q47 149 35 149Z','#f1ab59',opacity='.38')
+   s+=line('M34 122Q44 121 56 117L60 143Q47 149 35 149Z','#ffe5b4',1.25,.95)
+   s+=line('M25 87Q22 109 26 130M29 177Q42 176 50 173','#b66a32',1,.51)+'</g>'
+  # A corrente começa nas duas bordas do pescoço e repousa sobre a blusa.
+  s+=line('M-22-34C-19-18-12-3 0 5C12-3 19-18 22-34','#975d2b',1.65)
+  s+=line('M-21-33Q-16-10 0 4Q16-10 21-33','#f6c568',.74)
+  s+=ellipse(0,5,1.7,1.7,'#ad6b32')
+  s+=p('M0 5C-2 7-5 9-5 12A5 5 0 0 0 5 12Q5 9 0 5Z','#ffcd68','#ac6a32',1.15)
+  s+=ellipse(-1.4,11.1,1.3,1.7,'#fff1b2')+'</g>'
  elif style in ('shirt','blouse'):
-  s+=p(f'M217 {sy-29}L240 {sy-5}L222 {sy+14}L204 {sy-17}Z',shirt, sleeve_dark,1.1)
-  s+=p(f'M262 {sy-29}L241 {sy-5}L258 {sy+14}L276 {sy-17}Z',shirt,sleeve_dark,1.1)
+  s+=f'<g transform="translate(240 {sy})">'
+  s+=p('M-22-31L0-5L22-31V-20H-22Z',SKIN)
+  for sign in (-1,1):
+   s+=f'<g transform="scale({sign} 1)">'
+   s+=p('M22-30L37-19L19 13L0-4Z',sleeve_dark,opacity='.22')
+   s+=p('M22-31L37-20L19 10L0-5Z',shirt)
+   s+=p('M22-31L37-20L19 10L0-5Z','#ffffff',opacity='.1')
+   s+=line('M0-5L19 10L37-20',sleeve_dark,1.1,.36)+'</g>'
+  s+='</g>'
   s+=line(f'M240 {sy-5}V{hip-10}',sleeve_dark,1.3,.6)
   for y in range(int(sy+28),int(hip-14),31):s+=ellipse(248,y,2,2,'#f6e5d6')
   s+=line(f'M{240+waist-27} {sy+40}H{240+waist-3}',sleeve_dark,1.2,.4)
  elif style in ('cardigan','overshirt','jacket'):
-  s+=p(f'M218 {sy-24}Q240 {sy-6} 262 {sy-24}L273 {hip-10}H207Z',outfit['inner'])
-  s+=p(f'M214 {sy-29}L225 {sy+2}L211 {hip-10}H{240-waist}L{240-sw} {sy-8}Z',shirt)
-  s+=p(f'M266 {sy-29}L255 {sy+2}L270 {hip-10}H{240+waist}L{240+sw} {sy-8}Z',shirt)
-  s+=line(f'M215 {sy-22}L225 {sy+3}L211 {hip-12}M265 {sy-22}L255 {sy+3}L270 {hip-12}',sleeve_dark,1.5,.3)
+  s+=p(f'M218 {sy-19}Q240 {sy+2} 262 {sy-19}L269 {hip-14}Q240 {hip-9} 211 {hip-14}Z',outfit['inner'])
+  for sign in (-1,1):
+   s+=f'<g transform="translate(240 {sy}) scale({sign} 1)">'
+   s+=p(f'M22-31L15 2L29 {hip-sy-3}L39 {hip-sy-6}L39-20Z',shirt)
+   s+=line(f'M22-30L15 2L29 {hip-sy-4}',sleeve_dark,1.4,.3)+'</g>'
   if style in ('jacket','overshirt'):
-   s+=p(f'M211 {sy-27}L227 {sy+1}L209 {sy+18}L199 {sy-12}Z',shirt,sleeve_dark,1.1)
-   s+=p(f'M269 {sy-27}L253 {sy+1}L271 {sy+18}L281 {sy-12}Z',shirt,sleeve_dark,1.1)
+   for sign in (-1,1):
+    s+=f'<g transform="translate(240 {sy}) scale({sign} 1)">'
+    s+=p('M22-30L33-19L28 15L14 0Z',sleeve_dark,opacity='.21')
+    s+=p('M22-31L33-20L28 12L14 0Z',shirt)
+    s+=p('M22-31L33-20L28 12L14 0Z','#fff9eb',opacity='.12')
+    s+=line('M22-30L14 0L28 12L33-20',sleeve_dark,1.12,.38)+'</g>'
    s+=line(f'M186 {sy+44}H214V{sy+66}Q200 {sy+76} 186 {sy+66}Z',sleeve_dark,1.2,.35)
   for y in range(int(sy+38),int(hip-14),35):s+=ellipse(281 if style=='cardigan' else 273,y,1.7,1.7,'#eee1c9')
  elif style=='hoodie':
-  s+=p(f'M204 {sy-27}Q240 {sy-3} 276 {sy-27}L272 {sy-5}Q240 {sy+23} 208 {sy-5}Z',outfit['inner'])
+  s+=p(f'M206 {sy-25}L218 {sy-19}Q240 {sy+2} 262 {sy-19}L274 {sy-25}Q280 {sy-7} 267 {sy+1}Q240 {sy+21} 213 {sy+1}Q201 {sy-7} 206 {sy-25}Z',outfit['inner'])
   s+=line(f'M222 {sy-3}V{sy+42}M258 {sy-3}V{sy+42}',outfit['inner'],2.5)
   s+=ellipse(222,sy+43,2.5,3.5,outfit['inner'])+ellipse(258,sy+43,2.5,3.5,outfit['inner'])
   s+=p(f'M205 {hip-64}H275L287 {hip-26}Q240 {hip-9} 193 {hip-26}Z',shirt,sleeve_dark,1.2)
   s+=line(f'M209 {hip-59}L203 {hip-36}M271 {hip-59}L277 {hip-36}',outfit['inner'],1.5,.45)
- else:
-  s+=line(f'M214 {sy-23}Q240 {sy-1} 266 {sy-23}',sleeve_dark,4,.45)
-  s+=line(f'M216 {sy-21}Q240 {sy-4} 264 {sy-21}',shirt,2)
- s+=line(f'M{240-sw+12} {sy+45}l14 13M{240+sw-12} {sy+45}l-14 13',sleeve_dark,1.2,.3)
+ elif style=='tee':
+  # A ribana encosta no pescoço sem deixar uma faixa de pele por baixo.
+  s+=f'<g transform="translate(240 {sy})">'
+  s+=p('M-22-19Q0 2 22-19L27-16Q0 12-27-16Z','#35557e')
+  s+=line('M-22-19Q0 2 22-19','#162e52',1.6)+'</g>'
+ if style not in ('casaco-leve','vestido-pregas'):
+  s+=line(f'M{240-sw+12} {sy+45}l14 13M{240+sw-12} {sy+45}l-14 13',sleeve_dark,1.2,.3)
  if style=='dress':
-  # Gola arredondada clara e costura na cintura do vestido.
-  s+=p(f'M214 {sy-25}Q227 {sy-2} 240 {sy-13}Q253 {sy-2} 266 {sy-25}L260 {sy-12}Q250 {sy+6} 240 {sy-4}Q230 {sy+6} 220 {sy-12}Z',outfit['inner'])
+  s+=f'<g transform="translate(240 {sy})">'
+  for sign in (-1,1):
+   s+=f'<g transform="scale({sign} 1)">'
+   s+=p('M0-7Q10-7 22-18Q29-16 27-8C23 5 7 10 0-4Z','#c66a80',opacity='.45')
+   s+=p('M0-8Q11-8 22-19Q29-17 27-10C24 3 8 8 0-6Z','#fff1e5')+'</g>'
+  s+=ellipse(0,5,2,2,'#fff0e2')+'</g>'
   s+=line(f'M{240-waist+4} {hip-30}Q240 {hip-24} {240+waist-4} {hip-30}',sleeve_dark,1.6,.3)
  if outfit.get('badge')=='star':
   cx,cy=240,sy+62
@@ -315,4 +468,6 @@ def body(row):
  # Antebraços passam diante do peito no contato.
  s+=arms
  s+=f'<g data-part="cabeca" data-head-x="240" data-head-y="{hy}" data-head-scale="{hs}" transform="{head_transform}">{face(cid,kind,adult)}<g data-part="cabelo-frente">{front}</g></g>'
+ if cid=='vivi':
+  s=s.replace(SKIN,'#f2a374').replace('#d69972','#df875c').replace('#d69872','#da8056').replace('#e3a47d','#e79265').replace('#7a4b2b','#683820')
  return f'<g id="{cid}-corpo" data-character="{cid}" data-age="{age}" data-label="{label}" data-floor-y="{floor}" data-art-source="acervo-canonico; figurino-por-idade-e-funcao">{s}</g>'

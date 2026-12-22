@@ -51,21 +51,25 @@
       const dx=240+s*(56-25*ready-21*contact)-x,dy=48-18*ready+3*contact;
       const b=s*Math.acos((dx*dx+dy*dy-89**2-84**2)/(2*89*84));
       const a=Math.atan2(-dx,dy)-Math.atan2(84*Math.sin(b),89+84*Math.cos(b));
-      const upper=-10*s+clap*(a*180/Math.PI+10*s)-raised*139*s;
-      const lower=5*s+clap*(b*180/Math.PI-5*s)-raised*22*s;
+      const actor=root.dataset.character;
+      const raise=({'debinha-crianca':96,'debinha-inventor':104,'debinha-arquiteto':111,'debinha-visionario':117,debora:120,vivi:119,helena:126})[actor]??139;
+      const arc=actor.startsWith('debinha-')||actor==='debora'||actor==='vivi'
+        ? [[10,5],[13,28],[17,65],[21,110],[38,147],[60,160],[83,165]]
+        : [[10,5],[4,28],[-10,69],[-14,111],[9,150],[45,174],[86,180]];
+      arc.push([10+raise,166]);
+      const k=Math.min(6,Math.floor(raised*7)),f=raised*7-k;
+      const [up,down]=arc[k].map((n,i)=>n+(arc[k+1][i]-n)*f);
+      const upper=-up*s+clap*(a*180/Math.PI+10*s);
+      const lower=(up-down)*s+clap*(b*180/Math.PI-5*s);
       arm.setAttribute('transform','translate('+x+' '+y+') rotate('+upper+')');
       fore.setAttribute('transform','translate(0 89) rotate('+lower+')');
-      const pose=clap>.99?'palma':raised>.42?'alto':'open';
+      const pose=clap>.99?'palma':raised>.26?'alto':'open';
       for(const h of arm.querySelectorAll('[data-hand]')){
         h.style.display=h.dataset.hand===pose?'':'none';
         if(h.dataset.hand==='palma'){
           h.setAttribute('transform','rotate('+(-(upper+lower)*s)+')');
-          const pad=h.querySelector('[data-part="apoio-palma-'+side+'"]');
-          const open=h.querySelector('[data-part="aberta-palma-'+side+'"]');
-          if(pad)pad.style.display=contact>=.999?'':'none';
-          if(open)open.style.display=contact>=.999?'none':'';
         }
-        if(h.dataset.hand==='alto')h.setAttribute('transform','rotate('+(24*(1-raised))+') scale('+(.48+.52*raised)+' 1)');
+        if(h.dataset.hand==='alto')h.setAttribute('transform','rotate('+(10*(1-raised))+') scale('+(.48+.52*raised)+' 1)');
       }
     }
   }
@@ -81,6 +85,11 @@
     rigState={blink:0,look:0,gesture:0,mouth:'rest',tilt:0};renderRig();
     $('#rig-state').textContent='Personagem alterado. Poses demonstrativas, sem áudio.';
   });
+  const requestedActor=new URLSearchParams(location.search).get('personagem');
+  if(requestedActor&&[...$('#rig-character').options].some(o=>o.value===requestedActor)){
+    $('#rig-character').value=requestedActor;
+    $('#rig-character').dispatchEvent(new Event('change'));
+  }
   [['#rig-blink','blink'],['#rig-look','look'],['#rig-gesture','gesture'],['#rig-mouth','mouth']].forEach(([id,key])=>$(id).addEventListener('input',event=>{
     stop();rigState[key]=key==='mouth'?event.target.value:+event.target.value;renderRig();$('#rig-state').textContent='Estado manual. A geometria vetorial é atualizada pelos controles.';
   }));

@@ -175,7 +175,7 @@
                         "name": "path 3",
                         "tag": "path",
                         "attrs": {
-                          "d": "M180 390H300Q303 430 298.0 460H182.0Q177 430 180 390Z",
+                          "d": "M183 390H297Q303 430 298.0 460H182.0Q177 430 183 390Z",
                           "fill": "#2f4a70"
                         },
                         "text": "",
@@ -880,7 +880,7 @@
                         "name": "path 28",
                         "tag": "path",
                         "attrs": {
-                          "d": "M170 243.83999999999997Q190 226.83999999999997 216 220.83999999999997H264Q290 226.83999999999997 310 243.83999999999997Q298 311.84 300 362.84L299 419Q240 439 181 419L180 362.84Q182 311.84 170 243.83999999999997Z",
+                          "d": "M170 243.83999999999997Q190 226.83999999999997 216 220.83999999999997H264Q290 226.83999999999997 310 243.83999999999997Q298 311.84 300 362.84L301 419Q289 425 269 427L268 406H212L211 427Q191 425 179 419L180 362.84Q182 311.84 170 243.83999999999997Z",
                           "fill": "#b8413b"
                         },
                         "text": "",
@@ -901,7 +901,7 @@
                         "name": "path 29",
                         "tag": "path",
                         "attrs": {
-                          "d": "M306 245.83999999999997Q298 311.84 300 362.84L299 419L290 421L291 359.84Q290 309.84 297 249.83999999999997Z",
+                          "d": "M306 245.83999999999997Q298 311.84 300 362.84L301 419L292 421L291 359.84Q290 309.84 297 249.83999999999997Z",
                           "fill": "#17323c",
                           "opacity": ".07"
                         },
@@ -920,32 +920,6 @@
                       },
                       {
                         "id": "node-dede-inventor-39",
-                        "name": "path 30",
-                        "tag": "path",
-                        "attrs": {
-                          "d": "M185 413Q240 425 295 413",
-                          "fill": "none",
-                          "opacity": "0.35",
-                          "stroke": "#17323c",
-                          "stroke-width": "1.3",
-                          "stroke-linecap": "round",
-                          "stroke-linejoin": "round"
-                        },
-                        "text": "",
-                        "transform": {
-                          "x": 0,
-                          "y": 0,
-                          "rotation": 0,
-                          "sx": 1,
-                          "sy": 1,
-                          "opacity": 100
-                        },
-                        "visible": true,
-                        "locked": false,
-                        "children": []
-                      },
-                      {
-                        "id": "node-dede-inventor-40",
                         "name": "dede-inventor-pescoco-8",
                         "tag": "g",
                         "attrs": {},
@@ -962,11 +936,11 @@
                         "locked": false,
                         "children": [
                           {
-                            "id": "node-dede-inventor-41",
-                            "name": "path 31",
+                            "id": "node-dede-inventor-40",
+                            "name": "path 30",
                             "tag": "path",
                             "attrs": {
-                              "d": "M218 193.83999999999997H262V234.83999999999997Q241 252.83999999999997 217 234.83999999999997Z",
+                              "d": "M218 193.83999999999997H262V233.83999999999997Q240 254.83999999999997 218 233.83999999999997Z",
                               "fill": "#edb38b"
                             },
                             "text": "",
@@ -983,12 +957,13 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-inventor-42",
-                            "name": "path 32",
+                            "id": "node-dede-inventor-41",
+                            "name": "path 31",
                             "tag": "path",
                             "attrs": {
-                              "d": "M218 194.83999999999997H262V221.83999999999997Q242 235.83999999999997 218 221.83999999999997Z",
-                              "fill": "#d69872"
+                              "d": "M218 194.83999999999997H262V218.83999999999997Q242 230.83999999999997 218 219.83999999999997Z",
+                              "fill": "#d69872",
+                              "opacity": ".73"
                             },
                             "text": "",
                             "transform": {
@@ -1006,11 +981,11 @@
                         ]
                       },
                       {
-                        "id": "node-dede-inventor-43",
-                        "name": "path 33",
+                        "id": "node-dede-inventor-42",
+                        "name": "path 32",
                         "tag": "path",
                         "attrs": {
-                          "d": "M218 227.83999999999997Q240 245.83999999999997 262 227.83999999999997L273 420H207Z",
+                          "d": "M218 232.83999999999997Q240 253.83999999999997 262 232.83999999999997L269 416Q240 421 211 416Z",
                           "fill": "#213c61"
                         },
                         "text": "",
@@ -1027,12 +1002,11 @@
                         "children": []
                       },
                       {
-                        "id": "node-dede-inventor-44",
-                        "name": "path 34",
-                        "tag": "path",
+                        "id": "node-dede-inventor-43",
+                        "name": "g 33",
+                        "tag": "g",
                         "attrs": {
-                          "d": "M214 222.83999999999997L225 253.83999999999997L211 420H180L170 243.83999999999997Z",
-                          "fill": "#b8413b"
+                          "transform": "translate(240 251.83999999999997) scale(-1 1)"
                         },
                         "text": "",
                         "transform": {
@@ -1045,41 +1019,62 @@
                         },
                         "visible": true,
                         "locked": false,
-                        "children": []
-                      },
-                      {
-                        "id": "node-dede-inventor-45",
-                        "name": "path 35",
-                        "tag": "path",
-                        "attrs": {
-                          "d": "M266 222.83999999999997L255 253.83999999999997L270 420H300L310 243.83999999999997Z",
-                          "fill": "#b8413b"
-                        },
-                        "text": "",
-                        "transform": {
-                          "x": 0,
-                          "y": 0,
-                          "rotation": 0,
-                          "sx": 1,
-                          "sy": 1,
-                          "opacity": 100
-                        },
-                        "visible": true,
-                        "locked": false,
-                        "children": []
+                        "children": [
+                          {
+                            "id": "node-dede-inventor-44",
+                            "name": "path 34",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L15 2L29 175.16000000000003L39 172.16000000000003L39-20Z",
+                              "fill": "#b8413b"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-dede-inventor-45",
+                            "name": "path 35",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L15 2L29 174.16000000000003",
+                              "fill": "none",
+                              "opacity": "0.3",
+                              "stroke": "#17323c",
+                              "stroke-width": "1.4",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          }
+                        ]
                       },
                       {
                         "id": "node-dede-inventor-46",
-                        "name": "path 36",
-                        "tag": "path",
+                        "name": "g 36",
+                        "tag": "g",
                         "attrs": {
-                          "d": "M215 229.83999999999997L225 254.83999999999997L211 418M265 229.83999999999997L255 254.83999999999997L270 418",
-                          "fill": "none",
-                          "opacity": "0.3",
-                          "stroke": "#17323c",
-                          "stroke-width": "1.5",
-                          "stroke-linecap": "round",
-                          "stroke-linejoin": "round"
+                          "transform": "translate(240 251.83999999999997) scale(1 1)"
                         },
                         "text": "",
                         "transform": {
@@ -1092,61 +1087,283 @@
                         },
                         "visible": true,
                         "locked": false,
-                        "children": []
-                      },
-                      {
-                        "id": "node-dede-inventor-47",
-                        "name": "path 37",
-                        "tag": "path",
-                        "attrs": {
-                          "d": "M211 224.83999999999997L227 252.83999999999997L209 269.84L199 239.83999999999997Z",
-                          "fill": "#b8413b",
-                          "stroke": "#17323c",
-                          "stroke-width": "1.1",
-                          "stroke-linecap": "round",
-                          "stroke-linejoin": "round"
-                        },
-                        "text": "",
-                        "transform": {
-                          "x": 0,
-                          "y": 0,
-                          "rotation": 0,
-                          "sx": 1,
-                          "sy": 1,
-                          "opacity": 100
-                        },
-                        "visible": true,
-                        "locked": false,
-                        "children": []
-                      },
-                      {
-                        "id": "node-dede-inventor-48",
-                        "name": "path 38",
-                        "tag": "path",
-                        "attrs": {
-                          "d": "M269 224.83999999999997L253 252.83999999999997L271 269.84L281 239.83999999999997Z",
-                          "fill": "#b8413b",
-                          "stroke": "#17323c",
-                          "stroke-width": "1.1",
-                          "stroke-linecap": "round",
-                          "stroke-linejoin": "round"
-                        },
-                        "text": "",
-                        "transform": {
-                          "x": 0,
-                          "y": 0,
-                          "rotation": 0,
-                          "sx": 1,
-                          "sy": 1,
-                          "opacity": 100
-                        },
-                        "visible": true,
-                        "locked": false,
-                        "children": []
+                        "children": [
+                          {
+                            "id": "node-dede-inventor-47",
+                            "name": "path 37",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L15 2L29 175.16000000000003L39 172.16000000000003L39-20Z",
+                              "fill": "#b8413b"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-dede-inventor-48",
+                            "name": "path 38",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L15 2L29 174.16000000000003",
+                              "fill": "none",
+                              "opacity": "0.3",
+                              "stroke": "#17323c",
+                              "stroke-width": "1.4",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          }
+                        ]
                       },
                       {
                         "id": "node-dede-inventor-49",
-                        "name": "path 39",
+                        "name": "g 39",
+                        "tag": "g",
+                        "attrs": {
+                          "transform": "translate(240 251.83999999999997) scale(-1 1)"
+                        },
+                        "text": "",
+                        "transform": {
+                          "x": 0,
+                          "y": 0,
+                          "rotation": 0,
+                          "sx": 1,
+                          "sy": 1,
+                          "opacity": 100
+                        },
+                        "visible": true,
+                        "locked": false,
+                        "children": [
+                          {
+                            "id": "node-dede-inventor-50",
+                            "name": "path 40",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L33-19L28 15L14 0Z",
+                              "fill": "#17323c",
+                              "opacity": ".21"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-dede-inventor-51",
+                            "name": "path 41",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L33-20L28 12L14 0Z",
+                              "fill": "#b8413b"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-dede-inventor-52",
+                            "name": "path 42",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L33-20L28 12L14 0Z",
+                              "fill": "#fff9eb",
+                              "opacity": ".12"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-dede-inventor-53",
+                            "name": "path 43",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L14 0L28 12L33-20",
+                              "fill": "none",
+                              "opacity": "0.38",
+                              "stroke": "#17323c",
+                              "stroke-width": "1.12",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "node-dede-inventor-54",
+                        "name": "g 44",
+                        "tag": "g",
+                        "attrs": {
+                          "transform": "translate(240 251.83999999999997) scale(1 1)"
+                        },
+                        "text": "",
+                        "transform": {
+                          "x": 0,
+                          "y": 0,
+                          "rotation": 0,
+                          "sx": 1,
+                          "sy": 1,
+                          "opacity": 100
+                        },
+                        "visible": true,
+                        "locked": false,
+                        "children": [
+                          {
+                            "id": "node-dede-inventor-55",
+                            "name": "path 45",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L33-19L28 15L14 0Z",
+                              "fill": "#17323c",
+                              "opacity": ".21"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-dede-inventor-56",
+                            "name": "path 46",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L33-20L28 12L14 0Z",
+                              "fill": "#b8413b"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-dede-inventor-57",
+                            "name": "path 47",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L33-20L28 12L14 0Z",
+                              "fill": "#fff9eb",
+                              "opacity": ".12"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-dede-inventor-58",
+                            "name": "path 48",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L14 0L28 12L33-20",
+                              "fill": "none",
+                              "opacity": "0.38",
+                              "stroke": "#17323c",
+                              "stroke-width": "1.12",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "node-dede-inventor-59",
+                        "name": "path 49",
                         "tag": "path",
                         "attrs": {
                           "d": "M186 295.84H214V317.84Q200 327.84 186 317.84Z",
@@ -1171,8 +1388,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-dede-inventor-50",
-                        "name": "ellipse 40",
+                        "id": "node-dede-inventor-60",
+                        "name": "ellipse 50",
                         "tag": "ellipse",
                         "attrs": {
                           "cx": "273",
@@ -1195,8 +1412,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-dede-inventor-51",
-                        "name": "ellipse 41",
+                        "id": "node-dede-inventor-61",
+                        "name": "ellipse 51",
                         "tag": "ellipse",
                         "attrs": {
                           "cx": "273",
@@ -1219,8 +1436,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-dede-inventor-52",
-                        "name": "ellipse 42",
+                        "id": "node-dede-inventor-62",
+                        "name": "ellipse 52",
                         "tag": "ellipse",
                         "attrs": {
                           "cx": "273",
@@ -1243,8 +1460,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-dede-inventor-53",
-                        "name": "ellipse 43",
+                        "id": "node-dede-inventor-63",
+                        "name": "ellipse 53",
                         "tag": "ellipse",
                         "attrs": {
                           "cx": "273",
@@ -1267,8 +1484,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-dede-inventor-54",
-                        "name": "path 44",
+                        "id": "node-dede-inventor-64",
+                        "name": "path 54",
                         "tag": "path",
                         "attrs": {
                           "d": "M182 296.84l14 13M298 296.84l-14 13",
@@ -1293,7 +1510,7 @@
                         "children": []
                       },
                       {
-                        "id": "node-dede-inventor-55",
+                        "id": "node-dede-inventor-65",
                         "name": "dede-inventor-braco-e-9",
                         "tag": "g",
                         "attrs": {
@@ -1312,8 +1529,8 @@
                         "locked": false,
                         "children": [
                           {
-                            "id": "node-dede-inventor-56",
-                            "name": "path 45",
+                            "id": "node-dede-inventor-66",
+                            "name": "path 55",
                             "tag": "path",
                             "attrs": {
                               "d": "M-19 11Q-23 18-18 43L-14 91Q0 105 15 91L20 38Q23 13 11 9Z",
@@ -1333,8 +1550,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-inventor-57",
-                            "name": "path 46",
+                            "id": "node-dede-inventor-67",
+                            "name": "path 56",
                             "tag": "path",
                             "attrs": {
                               "d": "M-18 25L-10 28L-7 88Q-7 98 0 99Q-15 102-15 90Z",
@@ -1354,8 +1571,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-inventor-58",
-                            "name": "path 47",
+                            "id": "node-dede-inventor-68",
+                            "name": "path 57",
                             "tag": "path",
                             "attrs": {
                               "d": "M-24-10Q-2-25 24-10Q27 12 22 35Q0 45-21 35Q-27 12-24-10Z",
@@ -1375,8 +1592,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-inventor-59",
-                            "name": "path 48",
+                            "id": "node-dede-inventor-69",
+                            "name": "path 58",
                             "tag": "path",
                             "attrs": {
                               "d": "M-22 25Q0 34 22 24L22 35Q0 45-21 35Z",
@@ -1397,8 +1614,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-inventor-60",
-                            "name": "ellipse 49",
+                            "id": "node-dede-inventor-70",
+                            "name": "ellipse 59",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "0",
@@ -1421,7 +1638,7 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-inventor-61",
+                            "id": "node-dede-inventor-71",
                             "name": "dede-inventor-antebraco-e-10",
                             "tag": "g",
                             "attrs": {
@@ -1440,8 +1657,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-inventor-62",
-                                "name": "path 50",
+                                "id": "node-dede-inventor-72",
+                                "name": "path 60",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-16 -2H16L10 85H-10Z",
@@ -1461,7 +1678,7 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-inventor-63",
+                                "id": "node-dede-inventor-73",
                                 "name": "dede-inventor-mao-e-11",
                                 "tag": "g",
                                 "attrs": {
@@ -1480,8 +1697,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-inventor-64",
-                                    "name": "g 51",
+                                    "id": "node-dede-inventor-74",
+                                    "name": "g 61",
                                     "tag": "g",
                                     "attrs": {
                                       "transform": "scale(-1 1)"
@@ -1499,7 +1716,7 @@
                                     "locked": false,
                                     "children": [
                                       {
-                                        "id": "node-dede-inventor-65",
+                                        "id": "node-dede-inventor-75",
                                         "name": "dede-inventor-open-12",
                                         "tag": "g",
                                         "attrs": {},
@@ -1516,8 +1733,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-inventor-66",
-                                            "name": "path 52",
+                                            "id": "node-dede-inventor-76",
+                                            "name": "path 62",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9C11-2 13 4 12 11L11 25C11 30 7 33 5 30L3 32C0 35-3 33-4 30C-7 31-10 28-10 24L-11 12C-13 18-17 18-18 14C-18 10-13 4-12 0Z",
@@ -1537,8 +1754,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-inventor-67",
-                                            "name": "path 53",
+                                            "id": "node-dede-inventor-77",
+                                            "name": "path 63",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-5 16L-4 27M1 17L2 28M7 16L7 26M-11 10L-7 16",
@@ -1565,7 +1782,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-inventor-68",
+                                        "id": "node-dede-inventor-78",
                                         "name": "dede-inventor-present-13",
                                         "tag": "g",
                                         "attrs": {
@@ -1584,8 +1801,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-inventor-69",
-                                            "name": "path 54",
+                                            "id": "node-dede-inventor-79",
+                                            "name": "path 64",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-6L8-6L10 5L14-10Q18-15 21-10L17 13L25-2Q30-6 32-1L23 22Q19 35 7 36L-10 27L-25 11Q-29 6-24 3Q-20 2-12 11L-14-9Q-14-15-10-12Z",
@@ -1605,8 +1822,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-inventor-70",
-                                            "name": "path 55",
+                                            "id": "node-dede-inventor-80",
+                                            "name": "path 65",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-8 13Q1 8 9 17M8 26L15 22",
@@ -1633,7 +1850,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-inventor-71",
+                                        "id": "node-dede-inventor-81",
                                         "name": "dede-inventor-point-14",
                                         "tag": "g",
                                         "attrs": {
@@ -1652,8 +1869,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-inventor-72",
-                                            "name": "path 56",
+                                            "id": "node-dede-inventor-82",
+                                            "name": "path 66",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9C11-2 13 4 12 11L11 41C11 46 5 46 5 41L4 25Q3 29 0 28Q-3 28-3 24L-3 21Q-4 26-7 25Q-10 25-10 21L-10 18Q-11 23-13 21Q-15 20-13 16L-11 12C-13 18-17 18-18 14C-18 10-13 4-12 0Z",
@@ -1673,8 +1890,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-inventor-73",
-                                            "name": "path 57",
+                                            "id": "node-dede-inventor-83",
+                                            "name": "path 67",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-11 10L-7 16M-3 20L2 21M-9 17L-5 19M8 31V39",
@@ -1701,7 +1918,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-inventor-74",
+                                        "id": "node-dede-inventor-84",
                                         "name": "dede-inventor-alto-15",
                                         "tag": "g",
                                         "attrs": {
@@ -1720,8 +1937,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-inventor-75",
-                                            "name": "path 58",
+                                            "id": "node-dede-inventor-85",
+                                            "name": "path 68",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9L11 6Q13 12 18 14C25 17 23 23 18 22L10 18L12 35C12 40 6 41 5 36L3 24L4 41C4 46-2 46-3 41L-4 24L-6 38C-7 43-13 42-12 37L-11 22L-15 31C-17 35-22 33-21 29L-15 13Q-11 4-9-7Z",
@@ -1741,8 +1958,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-inventor-76",
-                                            "name": "path 59",
+                                            "id": "node-dede-inventor-86",
+                                            "name": "path 69",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M10 8Q3 9 2 17M-10 16Q-5 20 1 19M-6 4Q-2 6 1 5",
@@ -1769,7 +1986,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-inventor-77",
+                                        "id": "node-dede-inventor-87",
                                         "name": "dede-inventor-palma-16",
                                         "tag": "g",
                                         "attrs": {
@@ -1788,12 +2005,11 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-inventor-78",
-                                            "name": "path 60",
-                                            "tag": "path",
+                                            "id": "node-dede-inventor-88",
+                                            "name": "g 70",
+                                            "tag": "g",
                                             "attrs": {
-                                              "d": "M-8 6Q-10-4-9-15L-9-39C-9-44-4-45-3-41Q1-44 3-39Q8-39 8-33Q13-33 12-26L11-12Q10-2 7 5Z",
-                                              "fill": "#e7a680"
+                                              "transform": "translate(0.2667 0)"
                                             },
                                             "text": "",
                                             "transform": {
@@ -1806,59 +2022,107 @@
                                             },
                                             "visible": true,
                                             "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-dede-inventor-79",
-                                            "name": "path 61",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M-3-41L-3-24M3-39L3-24M8-33L8-22",
-                                              "fill": "none",
-                                              "opacity": "1",
-                                              "stroke": "#c6815d",
-                                              "stroke-width": "1",
-                                              "stroke-linecap": "round",
-                                              "stroke-linejoin": "round"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-dede-inventor-80",
-                                            "name": "path 62",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M-8-40V-13Q-9-8-6-5M8-17Q6-10 2-7",
-                                              "fill": "none",
-                                              "opacity": "1",
-                                              "stroke": "#b46b50",
-                                              "stroke-width": "1.1",
-                                              "stroke-linecap": "round",
-                                              "stroke-linejoin": "round"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
+                                            "children": [
+                                              {
+                                                "id": "node-dede-inventor-89",
+                                                "name": "path 71",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-4.6 6.6Q-8.6 5.6-8.6 1.5V-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3C10.45-20.9 9.7-16.1 9.45-10.5L9.25-5C9.1-1 10 1 8 4Q6 8.5 2.1 8.5Q-2.8 8.5-4.6 6.6Z",
+                                                  "fill": "#edb38b"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-dede-inventor-90",
+                                                "name": "path 72",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-3.35-42.1L-1.75-24M1-39.1L2.5-24.5M4.7-35.4L6-25",
+                                                  "fill": "none",
+                                                  "opacity": "1",
+                                                  "stroke": "#c48662",
+                                                  "stroke-width": "1.08",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-dede-inventor-91",
+                                                "name": "path 73",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-8.6-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3",
+                                                  "fill": "none",
+                                                  "opacity": "0.84",
+                                                  "stroke": "#c48662",
+                                                  "stroke-width": "0.83",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-dede-inventor-92",
+                                                "name": "path 74",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-8.6-42.1V1.5Q-8.6 4.6-6 6",
+                                                  "fill": "none",
+                                                  "opacity": "1",
+                                                  "stroke": "#b97350",
+                                                  "stroke-width": "1.02",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              }
+                                            ]
                                           }
                                         ]
                                       }
@@ -1871,7 +2135,7 @@
                         ]
                       },
                       {
-                        "id": "node-dede-inventor-81",
+                        "id": "node-dede-inventor-93",
                         "name": "dede-inventor-braco-d-17",
                         "tag": "g",
                         "attrs": {
@@ -1890,8 +2154,8 @@
                         "locked": false,
                         "children": [
                           {
-                            "id": "node-dede-inventor-82",
-                            "name": "path 63",
+                            "id": "node-dede-inventor-94",
+                            "name": "path 75",
                             "tag": "path",
                             "attrs": {
                               "d": "M-19 11Q-23 18-18 43L-14 91Q0 105 15 91L20 38Q23 13 11 9Z",
@@ -1911,8 +2175,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-inventor-83",
-                            "name": "path 64",
+                            "id": "node-dede-inventor-95",
+                            "name": "path 76",
                             "tag": "path",
                             "attrs": {
                               "d": "M-18 25L-10 28L-7 88Q-7 98 0 99Q-15 102-15 90Z",
@@ -1932,8 +2196,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-inventor-84",
-                            "name": "path 65",
+                            "id": "node-dede-inventor-96",
+                            "name": "path 77",
                             "tag": "path",
                             "attrs": {
                               "d": "M-24-10Q-2-25 24-10Q27 12 22 35Q0 45-21 35Q-27 12-24-10Z",
@@ -1953,8 +2217,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-inventor-85",
-                            "name": "path 66",
+                            "id": "node-dede-inventor-97",
+                            "name": "path 78",
                             "tag": "path",
                             "attrs": {
                               "d": "M-22 25Q0 34 22 24L22 35Q0 45-21 35Z",
@@ -1975,8 +2239,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-inventor-86",
-                            "name": "ellipse 67",
+                            "id": "node-dede-inventor-98",
+                            "name": "ellipse 79",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "0",
@@ -1999,7 +2263,7 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-inventor-87",
+                            "id": "node-dede-inventor-99",
                             "name": "dede-inventor-antebraco-d-18",
                             "tag": "g",
                             "attrs": {
@@ -2018,8 +2282,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-inventor-88",
-                                "name": "path 68",
+                                "id": "node-dede-inventor-100",
+                                "name": "path 80",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-16 -2H16L10 85H-10Z",
@@ -2039,7 +2303,7 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-inventor-89",
+                                "id": "node-dede-inventor-101",
                                 "name": "dede-inventor-mao-d-19",
                                 "tag": "g",
                                 "attrs": {
@@ -2058,8 +2322,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-inventor-90",
-                                    "name": "g 69",
+                                    "id": "node-dede-inventor-102",
+                                    "name": "g 81",
                                     "tag": "g",
                                     "attrs": {},
                                     "text": "",
@@ -2075,7 +2339,7 @@
                                     "locked": false,
                                     "children": [
                                       {
-                                        "id": "node-dede-inventor-91",
+                                        "id": "node-dede-inventor-103",
                                         "name": "dede-inventor-open-20",
                                         "tag": "g",
                                         "attrs": {},
@@ -2092,8 +2356,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-inventor-92",
-                                            "name": "path 70",
+                                            "id": "node-dede-inventor-104",
+                                            "name": "path 82",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9C11-2 13 4 12 11L11 25C11 30 7 33 5 30L3 32C0 35-3 33-4 30C-7 31-10 28-10 24L-11 12C-13 18-17 18-18 14C-18 10-13 4-12 0Z",
@@ -2113,8 +2377,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-inventor-93",
-                                            "name": "path 71",
+                                            "id": "node-dede-inventor-105",
+                                            "name": "path 83",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-5 16L-4 27M1 17L2 28M7 16L7 26M-11 10L-7 16",
@@ -2141,7 +2405,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-inventor-94",
+                                        "id": "node-dede-inventor-106",
                                         "name": "dede-inventor-present-21",
                                         "tag": "g",
                                         "attrs": {
@@ -2160,8 +2424,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-inventor-95",
-                                            "name": "path 72",
+                                            "id": "node-dede-inventor-107",
+                                            "name": "path 84",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-6L8-6L10 5L14-10Q18-15 21-10L17 13L25-2Q30-6 32-1L23 22Q19 35 7 36L-10 27L-25 11Q-29 6-24 3Q-20 2-12 11L-14-9Q-14-15-10-12Z",
@@ -2181,8 +2445,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-inventor-96",
-                                            "name": "path 73",
+                                            "id": "node-dede-inventor-108",
+                                            "name": "path 85",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-8 13Q1 8 9 17M8 26L15 22",
@@ -2209,7 +2473,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-inventor-97",
+                                        "id": "node-dede-inventor-109",
                                         "name": "dede-inventor-point-22",
                                         "tag": "g",
                                         "attrs": {
@@ -2228,8 +2492,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-inventor-98",
-                                            "name": "path 74",
+                                            "id": "node-dede-inventor-110",
+                                            "name": "path 86",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9C11-2 13 4 12 11L11 41C11 46 5 46 5 41L4 25Q3 29 0 28Q-3 28-3 24L-3 21Q-4 26-7 25Q-10 25-10 21L-10 18Q-11 23-13 21Q-15 20-13 16L-11 12C-13 18-17 18-18 14C-18 10-13 4-12 0Z",
@@ -2249,8 +2513,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-inventor-99",
-                                            "name": "path 75",
+                                            "id": "node-dede-inventor-111",
+                                            "name": "path 87",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-11 10L-7 16M-3 20L2 21M-9 17L-5 19M8 31V39",
@@ -2277,7 +2541,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-inventor-100",
+                                        "id": "node-dede-inventor-112",
                                         "name": "dede-inventor-alto-23",
                                         "tag": "g",
                                         "attrs": {
@@ -2296,8 +2560,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-inventor-101",
-                                            "name": "path 76",
+                                            "id": "node-dede-inventor-113",
+                                            "name": "path 88",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9L11 6Q13 12 18 14C25 17 23 23 18 22L10 18L12 35C12 40 6 41 5 36L3 24L4 41C4 46-2 46-3 41L-4 24L-6 38C-7 43-13 42-12 37L-11 22L-15 31C-17 35-22 33-21 29L-15 13Q-11 4-9-7Z",
@@ -2317,8 +2581,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-inventor-102",
-                                            "name": "path 77",
+                                            "id": "node-dede-inventor-114",
+                                            "name": "path 89",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M10 8Q3 9 2 17M-10 16Q-5 20 1 19M-6 4Q-2 6 1 5",
@@ -2345,7 +2609,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-inventor-103",
+                                        "id": "node-dede-inventor-115",
                                         "name": "dede-inventor-palma-24",
                                         "tag": "g",
                                         "attrs": {
@@ -2364,12 +2628,11 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-inventor-104",
-                                            "name": "path 78",
-                                            "tag": "path",
+                                            "id": "node-dede-inventor-116",
+                                            "name": "g 90",
+                                            "tag": "g",
                                             "attrs": {
-                                              "d": "M-8 6Q-10-4-9-15L-9-39C-9-44-4-45-3-41Q1-44 3-39Q8-39 8-33Q13-33 12-26L11-12Q10-2 7 5Z",
-                                              "fill": "#edb38b"
+                                              "transform": "translate(0.2667 0)"
                                             },
                                             "text": "",
                                             "transform": {
@@ -2382,80 +2645,107 @@
                                             },
                                             "visible": true,
                                             "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-dede-inventor-105",
-                                            "name": "path 79",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M-3-41L-3-24M3-39L3-24M8-33L8-22",
-                                              "fill": "none",
-                                              "opacity": "1",
-                                              "stroke": "#c6815d",
-                                              "stroke-width": "1",
-                                              "stroke-linecap": "round",
-                                              "stroke-linejoin": "round"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-dede-inventor-106",
-                                            "name": "path 80",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M6-5Q-3-7-5-17L-8-23Q-7-28-3-25L4-18Q10-13 8-7",
-                                              "fill": "#edb38b"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-dede-inventor-107",
-                                            "name": "path 81",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M6-6Q-2-7-5-17L-8-23Q-7-28-3-25L4-18",
-                                              "fill": "none",
-                                              "opacity": "1",
-                                              "stroke": "#bd7656",
-                                              "stroke-width": "1.1",
-                                              "stroke-linecap": "round",
-                                              "stroke-linejoin": "round"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
+                                            "children": [
+                                              {
+                                                "id": "node-dede-inventor-117",
+                                                "name": "path 91",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-4.6 6.6Q-8.6 5.6-8.6 1.5V-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3C10.45-20.9 9.7-16.1 9.45-10.5L9.25-5C9.1-1 10 1 8 4Q6 8.5 2.1 8.5Q-2.8 8.5-4.6 6.6Z",
+                                                  "fill": "#edb38b"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-dede-inventor-118",
+                                                "name": "path 92",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-3.35-42.1L-1.75-24M1-39.1L2.5-24.5M4.7-35.4L6-25",
+                                                  "fill": "none",
+                                                  "opacity": "1",
+                                                  "stroke": "#c48662",
+                                                  "stroke-width": "1.08",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-dede-inventor-119",
+                                                "name": "path 93",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-8.6-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3",
+                                                  "fill": "none",
+                                                  "opacity": "0.84",
+                                                  "stroke": "#c48662",
+                                                  "stroke-width": "0.83",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-dede-inventor-120",
+                                                "name": "path 94",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-8.6-42.1V1.5Q-8.6 4.6-6 6",
+                                                  "fill": "none",
+                                                  "opacity": "1",
+                                                  "stroke": "#b97350",
+                                                  "stroke-width": "1.02",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              }
+                                            ]
                                           }
                                         ]
                                       }
@@ -2468,7 +2758,7 @@
                         ]
                       },
                       {
-                        "id": "node-dede-inventor-108",
+                        "id": "node-dede-inventor-121",
                         "name": "dede-inventor-cabeca-25",
                         "tag": "g",
                         "attrs": {
@@ -2487,8 +2777,8 @@
                         "locked": false,
                         "children": [
                           {
-                            "id": "node-dede-inventor-109",
-                            "name": "ellipse 82",
+                            "id": "node-dede-inventor-122",
+                            "name": "ellipse 95",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "-76",
@@ -2511,8 +2801,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-inventor-110",
-                            "name": "ellipse 83",
+                            "id": "node-dede-inventor-123",
+                            "name": "ellipse 96",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "76",
@@ -2535,8 +2825,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-inventor-111",
-                            "name": "path 84",
+                            "id": "node-dede-inventor-124",
+                            "name": "path 97",
                             "tag": "path",
                             "attrs": {
                               "d": "M-79 1Q-69 8-76 19M79 1Q69 8 76 19",
@@ -2561,8 +2851,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-inventor-112",
-                            "name": "path 85",
+                            "id": "node-dede-inventor-125",
+                            "name": "path 98",
                             "tag": "path",
                             "attrs": {
                               "d": "M-73-44C-76-77-39-96 1-92C44-94 76-73 76-42L70 24C65 57 39 88 5 93C-30 92-61 64-68 34Z",
@@ -2582,8 +2872,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-inventor-113",
-                            "name": "path 86",
+                            "id": "node-dede-inventor-126",
+                            "name": "path 99",
                             "tag": "path",
                             "attrs": {
                               "d": "M-71-28C-72 9-64 47-39 65Q-12 86 12 81C-28 102-62 62-69 33Z",
@@ -2604,8 +2894,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-inventor-114",
-                            "name": "ellipse 87",
+                            "id": "node-dede-inventor-127",
+                            "name": "ellipse 100",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "-50",
@@ -2629,8 +2919,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-inventor-115",
-                            "name": "ellipse 88",
+                            "id": "node-dede-inventor-128",
+                            "name": "ellipse 101",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "50",
@@ -2654,7 +2944,7 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-inventor-116",
+                            "id": "node-dede-inventor-129",
                             "name": "dede-inventor-olhos-26",
                             "tag": "g",
                             "attrs": {},
@@ -2671,7 +2961,7 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-inventor-117",
+                                "id": "node-dede-inventor-130",
                                 "name": "dede-inventor-e-27",
                                 "tag": "g",
                                 "attrs": {
@@ -2690,8 +2980,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-inventor-118",
-                                    "name": "g 89",
+                                    "id": "node-dede-inventor-131",
+                                    "name": "g 102",
                                     "tag": "g",
                                     "attrs": {},
                                     "text": "",
@@ -2707,8 +2997,8 @@
                                     "locked": false,
                                     "children": [
                                       {
-                                        "id": "node-dede-inventor-119",
-                                        "name": "path 90",
+                                        "id": "node-dede-inventor-132",
+                                        "name": "path 103",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-24 0C-18 -19.7 17 -18.7 24 0C19 18.7 -17 18.7 -24 0Z",
@@ -2728,8 +3018,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-dede-inventor-120",
-                                        "name": "g 91",
+                                        "id": "node-dede-inventor-133",
+                                        "name": "g 104",
                                         "tag": "g",
                                         "attrs": {},
                                         "text": "",
@@ -2745,7 +3035,7 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-inventor-121",
+                                            "id": "node-dede-inventor-134",
                                             "name": "dede-inventor-e-28",
                                             "tag": "g",
                                             "attrs": {},
@@ -2762,8 +3052,8 @@
                                             "locked": false,
                                             "children": [
                                               {
-                                                "id": "node-dede-inventor-122",
-                                                "name": "ellipse 92",
+                                                "id": "node-dede-inventor-135",
+                                                "name": "ellipse 105",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -2786,8 +3076,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-inventor-123",
-                                                "name": "ellipse 93",
+                                                "id": "node-dede-inventor-136",
+                                                "name": "ellipse 106",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -2810,8 +3100,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-inventor-124",
-                                                "name": "ellipse 94",
+                                                "id": "node-dede-inventor-137",
+                                                "name": "ellipse 107",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -2834,8 +3124,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-inventor-125",
-                                                "name": "ellipse 95",
+                                                "id": "node-dede-inventor-138",
+                                                "name": "ellipse 108",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "-3",
@@ -2858,8 +3148,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-inventor-126",
-                                                "name": "ellipse 96",
+                                                "id": "node-dede-inventor-139",
+                                                "name": "ellipse 109",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "6",
@@ -2884,8 +3174,8 @@
                                             ]
                                           },
                                           {
-                                            "id": "node-dede-inventor-127",
-                                            "name": "Recorte · g 91",
+                                            "id": "node-dede-inventor-140",
+                                            "name": "Recorte · g 104",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-24 0C-18 -19.7 17 -18.7 24 0C19 18.7 -17 18.7 -24 0Z",
@@ -2909,14 +3199,14 @@
                                         ],
                                         "effects": {
                                           "clip": {
-                                            "sourceId": "node-dede-inventor-127",
+                                            "sourceId": "node-dede-inventor-140",
                                             "rule": "nonzero"
                                           }
                                         }
                                       },
                                       {
-                                        "id": "node-dede-inventor-128",
-                                        "name": "path 97",
+                                        "id": "node-dede-inventor-141",
+                                        "name": "path 110",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-24 0C-18 -19.7 17 -18.7 24 0",
@@ -2941,8 +3231,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-dede-inventor-129",
-                                        "name": "Recorte · g 89",
+                                        "id": "node-dede-inventor-142",
+                                        "name": "Recorte · g 102",
                                         "tag": "rect",
                                         "attrs": {
                                           "x": "-29",
@@ -2971,14 +3261,14 @@
                                     ],
                                     "effects": {
                                       "clip": {
-                                        "sourceId": "node-dede-inventor-129",
+                                        "sourceId": "node-dede-inventor-142",
                                         "rule": "nonzero"
                                       }
                                     }
                                   },
                                   {
-                                    "id": "node-dede-inventor-130",
-                                    "name": "path 98",
+                                    "id": "node-dede-inventor-143",
+                                    "name": "path 111",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-23 0Q0 13 23 0",
@@ -3004,7 +3294,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-inventor-131",
+                                "id": "node-dede-inventor-144",
                                 "name": "dede-inventor-d-29",
                                 "tag": "g",
                                 "attrs": {
@@ -3023,8 +3313,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-inventor-132",
-                                    "name": "g 99",
+                                    "id": "node-dede-inventor-145",
+                                    "name": "g 112",
                                     "tag": "g",
                                     "attrs": {},
                                     "text": "",
@@ -3040,8 +3330,8 @@
                                     "locked": false,
                                     "children": [
                                       {
-                                        "id": "node-dede-inventor-133",
-                                        "name": "path 100",
+                                        "id": "node-dede-inventor-146",
+                                        "name": "path 113",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-24 0C-18 -19.7 17 -18.7 24 0C19 18.7 -17 18.7 -24 0Z",
@@ -3061,8 +3351,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-dede-inventor-134",
-                                        "name": "g 101",
+                                        "id": "node-dede-inventor-147",
+                                        "name": "g 114",
                                         "tag": "g",
                                         "attrs": {},
                                         "text": "",
@@ -3078,7 +3368,7 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-inventor-135",
+                                            "id": "node-dede-inventor-148",
                                             "name": "dede-inventor-d-30",
                                             "tag": "g",
                                             "attrs": {},
@@ -3095,8 +3385,8 @@
                                             "locked": false,
                                             "children": [
                                               {
-                                                "id": "node-dede-inventor-136",
-                                                "name": "ellipse 102",
+                                                "id": "node-dede-inventor-149",
+                                                "name": "ellipse 115",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -3119,8 +3409,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-inventor-137",
-                                                "name": "ellipse 103",
+                                                "id": "node-dede-inventor-150",
+                                                "name": "ellipse 116",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -3143,8 +3433,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-inventor-138",
-                                                "name": "ellipse 104",
+                                                "id": "node-dede-inventor-151",
+                                                "name": "ellipse 117",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -3167,8 +3457,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-inventor-139",
-                                                "name": "ellipse 105",
+                                                "id": "node-dede-inventor-152",
+                                                "name": "ellipse 118",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "-3",
@@ -3191,8 +3481,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-inventor-140",
-                                                "name": "ellipse 106",
+                                                "id": "node-dede-inventor-153",
+                                                "name": "ellipse 119",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "6",
@@ -3217,8 +3507,8 @@
                                             ]
                                           },
                                           {
-                                            "id": "node-dede-inventor-141",
-                                            "name": "Recorte · g 101",
+                                            "id": "node-dede-inventor-154",
+                                            "name": "Recorte · g 114",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-24 0C-18 -19.7 17 -18.7 24 0C19 18.7 -17 18.7 -24 0Z",
@@ -3242,14 +3532,14 @@
                                         ],
                                         "effects": {
                                           "clip": {
-                                            "sourceId": "node-dede-inventor-141",
+                                            "sourceId": "node-dede-inventor-154",
                                             "rule": "nonzero"
                                           }
                                         }
                                       },
                                       {
-                                        "id": "node-dede-inventor-142",
-                                        "name": "path 107",
+                                        "id": "node-dede-inventor-155",
+                                        "name": "path 120",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-24 0C-18 -19.7 17 -18.7 24 0",
@@ -3274,8 +3564,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-dede-inventor-143",
-                                        "name": "Recorte · g 99",
+                                        "id": "node-dede-inventor-156",
+                                        "name": "Recorte · g 112",
                                         "tag": "rect",
                                         "attrs": {
                                           "x": "-29",
@@ -3304,14 +3594,14 @@
                                     ],
                                     "effects": {
                                       "clip": {
-                                        "sourceId": "node-dede-inventor-143",
+                                        "sourceId": "node-dede-inventor-156",
                                         "rule": "nonzero"
                                       }
                                     }
                                   },
                                   {
-                                    "id": "node-dede-inventor-144",
-                                    "name": "path 108",
+                                    "id": "node-dede-inventor-157",
+                                    "name": "path 121",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-23 0Q0 13 23 0",
@@ -3339,8 +3629,8 @@
                             ]
                           },
                           {
-                            "id": "node-dede-inventor-145",
-                            "name": "path 109",
+                            "id": "node-dede-inventor-158",
+                            "name": "path 122",
                             "tag": "path",
                             "attrs": {
                               "d": "M-5 11Q-8 25-12 31Q-1 40 12 31Q5 27 4 14Z",
@@ -3360,8 +3650,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-inventor-146",
-                            "name": "path 110",
+                            "id": "node-dede-inventor-159",
+                            "name": "path 123",
                             "tag": "path",
                             "attrs": {
                               "d": "M-10 32Q1 37 11 30",
@@ -3386,7 +3676,7 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-inventor-147",
+                            "id": "node-dede-inventor-160",
                             "name": "dede-inventor-sobrancelha-e-31",
                             "tag": "g",
                             "attrs": {},
@@ -3403,8 +3693,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-inventor-148",
-                                "name": "path 111",
+                                "id": "node-dede-inventor-161",
+                                "name": "path 124",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-59-33Q-37-46-17-36",
@@ -3431,7 +3721,7 @@
                             ]
                           },
                           {
-                            "id": "node-dede-inventor-149",
+                            "id": "node-dede-inventor-162",
                             "name": "dede-inventor-sobrancelha-d-32",
                             "tag": "g",
                             "attrs": {},
@@ -3448,8 +3738,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-inventor-150",
-                                "name": "path 112",
+                                "id": "node-dede-inventor-163",
+                                "name": "path 125",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M17-36Q38-46 59-33",
@@ -3476,7 +3766,7 @@
                             ]
                           },
                           {
-                            "id": "node-dede-inventor-151",
+                            "id": "node-dede-inventor-164",
                             "name": "dede-inventor-boca-33",
                             "tag": "g",
                             "attrs": {
@@ -3495,7 +3785,7 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-inventor-152",
+                                "id": "node-dede-inventor-165",
                                 "name": "dede-inventor-boca-rest",
                                 "tag": "g",
                                 "attrs": {},
@@ -3512,8 +3802,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-inventor-153",
-                                    "name": "path 113",
+                                    "id": "node-dede-inventor-166",
+                                    "name": "path 126",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-24 0Q0 15 25-1",
@@ -3538,8 +3828,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-inventor-154",
-                                    "name": "path 114",
+                                    "id": "node-dede-inventor-167",
+                                    "name": "path 127",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-14 13Q1 18 16 12",
@@ -3566,7 +3856,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-inventor-155",
+                                "id": "node-dede-inventor-168",
                                 "name": "dede-inventor-boca-MBP",
                                 "tag": "g",
                                 "attrs": {
@@ -3585,8 +3875,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-inventor-156",
-                                    "name": "path 115",
+                                    "id": "node-dede-inventor-169",
+                                    "name": "path 128",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-24 2Q-10-4 0 0Q12-5 25 1Q10 13 0 9Q-12 13-24 2Z",
@@ -3608,7 +3898,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-inventor-157",
+                                "id": "node-dede-inventor-170",
                                 "name": "dede-inventor-boca-A",
                                 "tag": "g",
                                 "attrs": {
@@ -3627,8 +3917,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-inventor-158",
-                                    "name": "path 116",
+                                    "id": "node-dede-inventor-171",
+                                    "name": "path 129",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-24-3Q0-13 24-3Q22 28 0 29Q-22 28-24-3Z",
@@ -3648,8 +3938,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-inventor-159",
-                                    "name": "path 117",
+                                    "id": "node-dede-inventor-172",
+                                    "name": "path 130",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-16 21Q0 10 16 21Q0 35-16 21Z",
@@ -3669,8 +3959,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-inventor-160",
-                                    "name": "path 118",
+                                    "id": "node-dede-inventor-173",
+                                    "name": "path 131",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-21-2Q0-8 21-2L18 5Q0 9-18 5Z",
@@ -3692,7 +3982,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-inventor-161",
+                                "id": "node-dede-inventor-174",
                                 "name": "dede-inventor-boca-E",
                                 "tag": "g",
                                 "attrs": {
@@ -3711,8 +4001,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-inventor-162",
-                                    "name": "path 119",
+                                    "id": "node-dede-inventor-175",
+                                    "name": "path 132",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-29-2Q0 6 29-2Q21 23 0 24Q-21 23-29-2Z",
@@ -3732,8 +4022,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-inventor-163",
-                                    "name": "path 120",
+                                    "id": "node-dede-inventor-176",
+                                    "name": "path 133",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-26 0Q0 8 26 0L21 8Q0 14-21 8Z",
@@ -3753,8 +4043,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-inventor-164",
-                                    "name": "path 121",
+                                    "id": "node-dede-inventor-177",
+                                    "name": "path 134",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-12 19Q0 13 12 19Q0 26-12 19",
@@ -3776,7 +4066,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-inventor-165",
+                                "id": "node-dede-inventor-178",
                                 "name": "dede-inventor-boca-I",
                                 "tag": "g",
                                 "attrs": {
@@ -3795,8 +4085,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-inventor-166",
-                                    "name": "path 122",
+                                    "id": "node-dede-inventor-179",
+                                    "name": "path 135",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-28-1Q0 3 28-1L23 12Q0 23-23 12Z",
@@ -3822,7 +4112,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-inventor-167",
+                                "id": "node-dede-inventor-180",
                                 "name": "dede-inventor-boca-O",
                                 "tag": "g",
                                 "attrs": {
@@ -3841,8 +4131,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-inventor-168",
-                                    "name": "ellipse 123",
+                                    "id": "node-dede-inventor-181",
+                                    "name": "ellipse 136",
                                     "tag": "ellipse",
                                     "attrs": {
                                       "cx": "0",
@@ -3865,8 +4155,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-inventor-169",
-                                    "name": "ellipse 124",
+                                    "id": "node-dede-inventor-182",
+                                    "name": "ellipse 137",
                                     "tag": "ellipse",
                                     "attrs": {
                                       "cx": "0",
@@ -3891,7 +4181,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-inventor-170",
+                                "id": "node-dede-inventor-183",
                                 "name": "dede-inventor-boca-U",
                                 "tag": "g",
                                 "attrs": {
@@ -3910,8 +4200,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-inventor-171",
-                                    "name": "ellipse 125",
+                                    "id": "node-dede-inventor-184",
+                                    "name": "ellipse 138",
                                     "tag": "ellipse",
                                     "attrs": {
                                       "cx": "0",
@@ -3936,7 +4226,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-inventor-172",
+                                "id": "node-dede-inventor-185",
                                 "name": "dede-inventor-boca-FV",
                                 "tag": "g",
                                 "attrs": {
@@ -3955,8 +4245,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-inventor-173",
-                                    "name": "path 126",
+                                    "id": "node-dede-inventor-186",
+                                    "name": "path 139",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-23 1Q0 9 23 1Q16 18 0 19Q-16 18-23 1Z",
@@ -3976,8 +4266,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-inventor-174",
-                                    "name": "path 127",
+                                    "id": "node-dede-inventor-187",
+                                    "name": "path 140",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-19 2Q0 8 19 2L13 8H-13Z",
@@ -3999,7 +4289,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-inventor-175",
+                                "id": "node-dede-inventor-188",
                                 "name": "dede-inventor-boca-L",
                                 "tag": "g",
                                 "attrs": {
@@ -4018,8 +4308,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-inventor-176",
-                                    "name": "ellipse 128",
+                                    "id": "node-dede-inventor-189",
+                                    "name": "ellipse 141",
                                     "tag": "ellipse",
                                     "attrs": {
                                       "cx": "0",
@@ -4042,8 +4332,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-inventor-177",
-                                    "name": "path 129",
+                                    "id": "node-dede-inventor-190",
+                                    "name": "path 142",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-10 21V4Q0-5 10 4V21Z",
@@ -4065,7 +4355,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-inventor-178",
+                                "id": "node-dede-inventor-191",
                                 "name": "dede-inventor-boca-SZ",
                                 "tag": "g",
                                 "attrs": {
@@ -4084,8 +4374,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-inventor-179",
-                                    "name": "path 130",
+                                    "id": "node-dede-inventor-192",
+                                    "name": "path 143",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-25-1Q0-8 25-1L20 12Q0 18-20 12Z",
@@ -4109,8 +4399,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-inventor-180",
-                                    "name": "path 131",
+                                    "id": "node-dede-inventor-193",
+                                    "name": "path 144",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-18 5H18",
@@ -4139,7 +4429,7 @@
                             ]
                           },
                           {
-                            "id": "node-dede-inventor-181",
+                            "id": "node-dede-inventor-194",
                             "name": "dede-inventor-oculos-34",
                             "tag": "g",
                             "attrs": {},
@@ -4156,8 +4446,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-inventor-182",
-                                "name": "path 132",
+                                "id": "node-dede-inventor-195",
+                                "name": "path 145",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-72-19Q-40-27-9-19L-10 16Q-40 28-68 17ZM9-19Q40-27 72-19L68 17Q40 28 10 16Z",
@@ -4181,8 +4471,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-inventor-183",
-                                "name": "path 133",
+                                "id": "node-dede-inventor-196",
+                                "name": "path 146",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-9-9Q0-15 9-9M-73-13L-82-9M73-13L82-9",
@@ -4207,8 +4497,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-inventor-184",
-                                "name": "ellipse 134",
+                                "id": "node-dede-inventor-197",
+                                "name": "ellipse 147",
                                 "tag": "ellipse",
                                 "attrs": {
                                   "cx": "-70",
@@ -4231,8 +4521,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-inventor-185",
-                                "name": "ellipse 135",
+                                "id": "node-dede-inventor-198",
+                                "name": "ellipse 148",
                                 "tag": "ellipse",
                                 "attrs": {
                                   "cx": "70",
@@ -4255,8 +4545,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-inventor-186",
-                                "name": "path 136",
+                                "id": "node-dede-inventor-199",
+                                "name": "path 149",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-61-16Q-47-21-36-20M23-18Q35-22 45-21",
@@ -4283,7 +4573,7 @@
                             ]
                           },
                           {
-                            "id": "node-dede-inventor-187",
+                            "id": "node-dede-inventor-200",
                             "name": "dede-inventor-cabelo-frente-35",
                             "tag": "g",
                             "attrs": {},
@@ -4300,8 +4590,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-inventor-188",
-                                "name": "path 137",
+                                "id": "node-dede-inventor-201",
+                                "name": "path 150",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-77-44C-81-71-64-95-44-97C-36-112-14-110-4-102C15-117 44-105 48-94C68-100 85-87 83-73C61-82 45-68 29-67C11-62-2-73-10-77C-29-64-48-66-58-63C-64-52-68-47-77-44Z",
@@ -4321,8 +4611,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-inventor-189",
-                                "name": "path 138",
+                                "id": "node-dede-inventor-202",
+                                "name": "path 151",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-62-78Q-42-97-23-93M-26-78Q-9-93 9-91M14-99Q32-104 43-92M47-82Q60-91 73-81",

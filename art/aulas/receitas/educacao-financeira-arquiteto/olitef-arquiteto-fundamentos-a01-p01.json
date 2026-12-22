@@ -1,0 +1,230 @@
+{
+  "versao": 1,
+  "cenario": "bancada",
+  "atores": [
+    {
+      "id": "julio",
+      "x": 212,
+      "y": 137,
+      "escala": 1.21
+    },
+    {
+      "id": "debinha-arquiteto",
+      "x": 1690,
+      "y": 220,
+      "escala": 1.04,
+      "ate": "Compare tudo"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "troca",
+      "arte": "troca",
+      "x": 524.0,
+      "y": 135.0,
+      "de": 0,
+      "ate": "Compare tudo",
+      "escala": 0.94
+    },
+    {
+      "id": "recusa",
+      "arte": "recusa",
+      "x": 959.02,
+      "y": 388.58,
+      "de": "não aceitar",
+      "ate": "o dinheiro",
+      "escala": 1.09302
+    },
+    {
+      "id": "moeda",
+      "arte": "moeda",
+      "x": 775.4,
+      "y": 372.19,
+      "de": "o dinheiro",
+      "ate": "Compare tudo",
+      "mover": [
+        {
+          "em": "pagar pelo",
+          "x": 1125.16,
+          "y": 371.09,
+          "arco": 64,
+          "duracao": 0.85
+        }
+      ],
+      "escala": 1.09302
+    },
+    {
+      "id": "orcamento",
+      "arte": "orcamento",
+      "x": 606.0,
+      "y": 114.0,
+      "de": "Compare tudo",
+      "escala": 1.1
+    },
+    {
+      "id": "reserva",
+      "arte": "reserva",
+      "x": 670.9,
+      "y": 317.5,
+      "de": "proteja quarenta",
+      "ate": "aumente a reserva",
+      "escala": 1.1
+    },
+    {
+      "id": "reserva-txt",
+      "arte": "reserva-txt",
+      "x": 654.4,
+      "y": 449.5,
+      "de": "proteja quarenta",
+      "ate": "aumente a reserva",
+      "escala": 1.1
+    },
+    {
+      "id": "aumento",
+      "arte": "aumento",
+      "x": 670.9,
+      "y": 317.5,
+      "de": "aumente a reserva",
+      "escala": 1.1
+    },
+    {
+      "id": "aumento-txt",
+      "arte": "aumento-txt",
+      "x": 654.4,
+      "y": 449.5,
+      "de": "aumente a reserva",
+      "escala": 1.1
+    },
+    {
+      "id": "impressao",
+      "arte": "impressao",
+      "x": 908.5,
+      "y": 317.5,
+      "de": "impressões de oitenta",
+      "mover": [
+        {
+          "em": "aumente a reserva",
+          "x": 997.6,
+          "y": 317.5,
+          "duracao": 0.32
+        }
+      ],
+      "escala": 1.1
+    },
+    {
+      "id": "impressao-txt",
+      "arte": "impressao-txt",
+      "x": 1213.2,
+      "y": 449.5,
+      "de": "impressões de oitenta",
+      "escala": 1.1
+    },
+    {
+      "id": "incognita",
+      "arte": "incognita",
+      "x": 1546.5,
+      "y": 318.6,
+      "de": "quanto para",
+      "escala": 1.1
+    },
+    {
+      "id": "opcoes",
+      "arte": "opcoes-fotos",
+      "x": 672.0,
+      "y": 646.4,
+      "de": "teste painel",
+      "escala": 1.1
+    },
+    {
+      "id": "escolha",
+      "arte": "decisao",
+      "x": 526,
+      "y": 814,
+      "ate": "Compare tudo"
+    },
+    {
+      "id": "saldo-inicial",
+      "arte": "saldo-inicial",
+      "x": 667.6,
+      "y": 556.2,
+      "de": "Restam cento",
+      "ate": "quanto para",
+      "escala": 1.1
+    },
+    {
+      "id": "saldo-fotos",
+      "arte": "saldo-fotos",
+      "x": 667.6,
+      "y": 556.2,
+      "de": "quanto para",
+      "ate": "aumente a reserva",
+      "escala": 1.1
+    },
+    {
+      "id": "saldo-revisto",
+      "arte": "saldo-revisto",
+      "x": 667.6,
+      "y": 556.2,
+      "de": "aumente a reserva",
+      "escala": 1.1
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "julio",
+      "em": 2,
+      "pose": "apontar-d",
+      "segundos": 1.5,
+      "alvo": "troca"
+    },
+    {
+      "ator": "julio",
+      "em": "Compare tudo",
+      "pose": "apontar-d",
+      "segundos": 1.5,
+      "alvo": "orcamento"
+    },
+    {
+      "ator": "julio",
+      "em": "proteja quarenta",
+      "pose": "apontar-d",
+      "segundos": 1.5,
+      "alvo": "reserva"
+    },
+    {
+      "ator": "julio",
+      "em": "impressões de oitenta",
+      "pose": "apontar-d",
+      "segundos": 1.5,
+      "alvo": "impressao"
+    },
+    {
+      "ator": "julio",
+      "em": "aumente a reserva",
+      "pose": "apontar-d",
+      "segundos": 1.5,
+      "alvo": "aumento"
+    },
+    {
+      "ator": "debinha-arquiteto",
+      "em": "Se a gráfica",
+      "pose": "olhar",
+      "alvo": "troca",
+      "segundos": 2.5
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Trocar uma fotografia pelo serviço de impressão",
+      "ilustracao": "troca"
+    },
+    {
+      "acao": "Pagar pelo trabalho",
+      "ilustracao": "moeda"
+    },
+    {
+      "acao": "Comparar dois suportes após mudar a reserva",
+      "ilustracao": "opcoes"
+    }
+  ]
+}

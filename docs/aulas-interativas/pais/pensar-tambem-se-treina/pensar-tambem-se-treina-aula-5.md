@@ -39,7 +39,7 @@ Escolha um projeto que tenha público, como um vídeo para a feira da escola. An
 
 Resposta B. O prazo e os requisitos ajudam a escolher o primeiro passo.
 
-**Bia quer mostrar o jogo só em casa. Como treinar a apresentação?**
+**Debinha quer mostrar o jogo só em casa. Como treinar a apresentação?**
 
 - A. Convidá-la a explicar uma escolha a alguém que ela escolher.
 - B. Exigir uma publicação para fechar o projeto.

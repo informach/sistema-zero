@@ -6,7 +6,7 @@ Descrever uma situação sem rotular a criança e distinguir uma associação de
 
 | Parte | O que a explicação desenvolve |
 | --- | --- |
-| 1. Boas-vindas: uma semana na casa da Paula | Conhecer Paula, Bia e Theo e observar uma dificuldade sem presumir sua causa. |
+| 1. Boas-vindas: uma semana na nossa casa | Conhecer Helena, Júlio, Debinha e Dedé e observar uma dificuldade sem presumir sua causa. |
 | 2. Por que vale a pena | Distinguir o acompanhamento de uma população, a avaliação escolar e a decisão de uma família. |
 | 3. Treino é treino | Comparar prática e transferência e escolher uma cena para observar. |
 
@@ -20,7 +20,7 @@ Descrever uma situação sem rotular a criança e distinguir uma associação de
 
 **Um exemplo de registro**
 
-Ao ouvir três pedidos, Bia trouxe o caderno e perguntou o que faltava. Com duas figuras à vista, buscou os outros objetos. Ainda não sabemos o que fez a diferença.
+Ao ouvir três pedidos, Debinha trouxe o caderno e perguntou o que faltava. Com duas figuras à vista, buscou os outros objetos. Ainda não sabemos o que fez a diferença.
 
 ## Outras idades, outras escolhas
 

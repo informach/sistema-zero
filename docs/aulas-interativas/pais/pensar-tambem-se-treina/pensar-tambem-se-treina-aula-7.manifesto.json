@@ -34,7 +34,7 @@
         "questions": [
           {
             "id": "q1",
-            "prompt": "Theo dividiu o trabalho com uma dica. Como registrar?",
+            "prompt": "Dedé dividiu o trabalho com uma dica. Como registrar?",
             "choices": [
               {
                 "id": "a",

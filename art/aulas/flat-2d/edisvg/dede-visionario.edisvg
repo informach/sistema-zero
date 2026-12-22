@@ -175,7 +175,7 @@
                         "name": "path 3",
                         "tag": "path",
                         "attrs": {
-                          "d": "M173 390H307Q310 430 305.0 460H175.0Q170 430 173 390Z",
+                          "d": "M176 390H304Q310 430 305.0 460H175.0Q170 430 176 390Z",
                           "fill": "#2b2f38"
                         },
                         "text": "",
@@ -880,7 +880,7 @@
                         "name": "path 28",
                         "tag": "path",
                         "attrs": {
-                          "d": "M158 228.51999999999998Q190 211.51999999999998 216 205.51999999999998H264Q290 211.51999999999998 322 228.51999999999998Q310 296.52 307 347.52L304 419Q240 439 176 419L173 347.52Q170 296.52 158 228.51999999999998Z",
+                          "d": "M158 228.51999999999998Q190 211.51999999999998 216 205.51999999999998H264Q290 211.51999999999998 322 228.51999999999998Q310 296.52 307 347.52L308 419Q296 425 269 427L268 406H212L211 427Q184 425 172 419L173 347.52Q170 296.52 158 228.51999999999998Z",
                           "fill": "#4a5a46"
                         },
                         "text": "",
@@ -901,7 +901,7 @@
                         "name": "path 29",
                         "tag": "path",
                         "attrs": {
-                          "d": "M318 230.51999999999998Q310 296.52 307 347.52L304 419L295 421L298 344.52Q302 294.52 309 234.51999999999998Z",
+                          "d": "M318 230.51999999999998Q310 296.52 307 347.52L308 419L299 421L298 344.52Q302 294.52 309 234.51999999999998Z",
                           "fill": "#17323c",
                           "opacity": ".07"
                         },
@@ -920,32 +920,6 @@
                       },
                       {
                         "id": "node-dede-visionario-39",
-                        "name": "path 30",
-                        "tag": "path",
-                        "attrs": {
-                          "d": "M178 413Q240 425 302 413",
-                          "fill": "none",
-                          "opacity": "0.35",
-                          "stroke": "#17323c",
-                          "stroke-width": "1.3",
-                          "stroke-linecap": "round",
-                          "stroke-linejoin": "round"
-                        },
-                        "text": "",
-                        "transform": {
-                          "x": 0,
-                          "y": 0,
-                          "rotation": 0,
-                          "sx": 1,
-                          "sy": 1,
-                          "opacity": 100
-                        },
-                        "visible": true,
-                        "locked": false,
-                        "children": []
-                      },
-                      {
-                        "id": "node-dede-visionario-40",
                         "name": "dede-visionario-pescoco-8",
                         "tag": "g",
                         "attrs": {},
@@ -962,11 +936,11 @@
                         "locked": false,
                         "children": [
                           {
-                            "id": "node-dede-visionario-41",
-                            "name": "path 31",
+                            "id": "node-dede-visionario-40",
+                            "name": "path 30",
                             "tag": "path",
                             "attrs": {
-                              "d": "M218 178.51999999999998H262V219.51999999999998Q241 237.51999999999998 217 219.51999999999998Z",
+                              "d": "M218 178.51999999999998H262V218.51999999999998Q240 239.51999999999998 218 218.51999999999998Z",
                               "fill": "#edb38b"
                             },
                             "text": "",
@@ -983,12 +957,13 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-visionario-42",
-                            "name": "path 32",
+                            "id": "node-dede-visionario-41",
+                            "name": "path 31",
                             "tag": "path",
                             "attrs": {
-                              "d": "M218 179.51999999999998H262V206.51999999999998Q242 220.51999999999998 218 206.51999999999998Z",
-                              "fill": "#d69872"
+                              "d": "M218 179.51999999999998H262V203.51999999999998Q242 215.51999999999998 218 204.51999999999998Z",
+                              "fill": "#d69872",
+                              "opacity": ".73"
                             },
                             "text": "",
                             "transform": {
@@ -1006,11 +981,11 @@
                         ]
                       },
                       {
-                        "id": "node-dede-visionario-43",
-                        "name": "path 33",
+                        "id": "node-dede-visionario-42",
+                        "name": "path 32",
                         "tag": "path",
                         "attrs": {
-                          "d": "M218 212.51999999999998Q240 230.51999999999998 262 212.51999999999998L273 420H207Z",
+                          "d": "M218 217.51999999999998Q240 238.51999999999998 262 217.51999999999998L269 416Q240 421 211 416Z",
                           "fill": "#213c61"
                         },
                         "text": "",
@@ -1027,12 +1002,11 @@
                         "children": []
                       },
                       {
-                        "id": "node-dede-visionario-44",
-                        "name": "path 34",
-                        "tag": "path",
+                        "id": "node-dede-visionario-43",
+                        "name": "g 33",
+                        "tag": "g",
                         "attrs": {
-                          "d": "M214 207.51999999999998L225 238.51999999999998L211 420H173L158 228.51999999999998Z",
-                          "fill": "#4a5a46"
+                          "transform": "translate(240 236.51999999999998) scale(-1 1)"
                         },
                         "text": "",
                         "transform": {
@@ -1045,41 +1019,62 @@
                         },
                         "visible": true,
                         "locked": false,
-                        "children": []
-                      },
-                      {
-                        "id": "node-dede-visionario-45",
-                        "name": "path 35",
-                        "tag": "path",
-                        "attrs": {
-                          "d": "M266 207.51999999999998L255 238.51999999999998L270 420H307L322 228.51999999999998Z",
-                          "fill": "#4a5a46"
-                        },
-                        "text": "",
-                        "transform": {
-                          "x": 0,
-                          "y": 0,
-                          "rotation": 0,
-                          "sx": 1,
-                          "sy": 1,
-                          "opacity": 100
-                        },
-                        "visible": true,
-                        "locked": false,
-                        "children": []
+                        "children": [
+                          {
+                            "id": "node-dede-visionario-44",
+                            "name": "path 34",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L15 2L29 190.48000000000002L39 187.48000000000002L39-20Z",
+                              "fill": "#4a5a46"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-dede-visionario-45",
+                            "name": "path 35",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L15 2L29 189.48000000000002",
+                              "fill": "none",
+                              "opacity": "0.3",
+                              "stroke": "#17323c",
+                              "stroke-width": "1.4",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          }
+                        ]
                       },
                       {
                         "id": "node-dede-visionario-46",
-                        "name": "path 36",
-                        "tag": "path",
+                        "name": "g 36",
+                        "tag": "g",
                         "attrs": {
-                          "d": "M215 214.51999999999998L225 239.51999999999998L211 418M265 214.51999999999998L255 239.51999999999998L270 418",
-                          "fill": "none",
-                          "opacity": "0.3",
-                          "stroke": "#17323c",
-                          "stroke-width": "1.5",
-                          "stroke-linecap": "round",
-                          "stroke-linejoin": "round"
+                          "transform": "translate(240 236.51999999999998) scale(1 1)"
                         },
                         "text": "",
                         "transform": {
@@ -1092,61 +1087,283 @@
                         },
                         "visible": true,
                         "locked": false,
-                        "children": []
-                      },
-                      {
-                        "id": "node-dede-visionario-47",
-                        "name": "path 37",
-                        "tag": "path",
-                        "attrs": {
-                          "d": "M211 209.51999999999998L227 237.51999999999998L209 254.51999999999998L199 224.51999999999998Z",
-                          "fill": "#4a5a46",
-                          "stroke": "#17323c",
-                          "stroke-width": "1.1",
-                          "stroke-linecap": "round",
-                          "stroke-linejoin": "round"
-                        },
-                        "text": "",
-                        "transform": {
-                          "x": 0,
-                          "y": 0,
-                          "rotation": 0,
-                          "sx": 1,
-                          "sy": 1,
-                          "opacity": 100
-                        },
-                        "visible": true,
-                        "locked": false,
-                        "children": []
-                      },
-                      {
-                        "id": "node-dede-visionario-48",
-                        "name": "path 38",
-                        "tag": "path",
-                        "attrs": {
-                          "d": "M269 209.51999999999998L253 237.51999999999998L271 254.51999999999998L281 224.51999999999998Z",
-                          "fill": "#4a5a46",
-                          "stroke": "#17323c",
-                          "stroke-width": "1.1",
-                          "stroke-linecap": "round",
-                          "stroke-linejoin": "round"
-                        },
-                        "text": "",
-                        "transform": {
-                          "x": 0,
-                          "y": 0,
-                          "rotation": 0,
-                          "sx": 1,
-                          "sy": 1,
-                          "opacity": 100
-                        },
-                        "visible": true,
-                        "locked": false,
-                        "children": []
+                        "children": [
+                          {
+                            "id": "node-dede-visionario-47",
+                            "name": "path 37",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L15 2L29 190.48000000000002L39 187.48000000000002L39-20Z",
+                              "fill": "#4a5a46"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-dede-visionario-48",
+                            "name": "path 38",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L15 2L29 189.48000000000002",
+                              "fill": "none",
+                              "opacity": "0.3",
+                              "stroke": "#17323c",
+                              "stroke-width": "1.4",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          }
+                        ]
                       },
                       {
                         "id": "node-dede-visionario-49",
-                        "name": "path 39",
+                        "name": "g 39",
+                        "tag": "g",
+                        "attrs": {
+                          "transform": "translate(240 236.51999999999998) scale(-1 1)"
+                        },
+                        "text": "",
+                        "transform": {
+                          "x": 0,
+                          "y": 0,
+                          "rotation": 0,
+                          "sx": 1,
+                          "sy": 1,
+                          "opacity": 100
+                        },
+                        "visible": true,
+                        "locked": false,
+                        "children": [
+                          {
+                            "id": "node-dede-visionario-50",
+                            "name": "path 40",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L33-19L28 15L14 0Z",
+                              "fill": "#17323c",
+                              "opacity": ".21"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-dede-visionario-51",
+                            "name": "path 41",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L33-20L28 12L14 0Z",
+                              "fill": "#4a5a46"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-dede-visionario-52",
+                            "name": "path 42",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L33-20L28 12L14 0Z",
+                              "fill": "#fff9eb",
+                              "opacity": ".12"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-dede-visionario-53",
+                            "name": "path 43",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L14 0L28 12L33-20",
+                              "fill": "none",
+                              "opacity": "0.38",
+                              "stroke": "#17323c",
+                              "stroke-width": "1.12",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "node-dede-visionario-54",
+                        "name": "g 44",
+                        "tag": "g",
+                        "attrs": {
+                          "transform": "translate(240 236.51999999999998) scale(1 1)"
+                        },
+                        "text": "",
+                        "transform": {
+                          "x": 0,
+                          "y": 0,
+                          "rotation": 0,
+                          "sx": 1,
+                          "sy": 1,
+                          "opacity": 100
+                        },
+                        "visible": true,
+                        "locked": false,
+                        "children": [
+                          {
+                            "id": "node-dede-visionario-55",
+                            "name": "path 45",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L33-19L28 15L14 0Z",
+                              "fill": "#17323c",
+                              "opacity": ".21"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-dede-visionario-56",
+                            "name": "path 46",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L33-20L28 12L14 0Z",
+                              "fill": "#4a5a46"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-dede-visionario-57",
+                            "name": "path 47",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L33-20L28 12L14 0Z",
+                              "fill": "#fff9eb",
+                              "opacity": ".12"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-dede-visionario-58",
+                            "name": "path 48",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L14 0L28 12L33-20",
+                              "fill": "none",
+                              "opacity": "0.38",
+                              "stroke": "#17323c",
+                              "stroke-width": "1.12",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "node-dede-visionario-59",
+                        "name": "path 49",
                         "tag": "path",
                         "attrs": {
                           "d": "M186 280.52H214V302.52Q200 312.52 186 302.52Z",
@@ -1171,8 +1388,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-dede-visionario-50",
-                        "name": "ellipse 40",
+                        "id": "node-dede-visionario-60",
+                        "name": "ellipse 50",
                         "tag": "ellipse",
                         "attrs": {
                           "cx": "273",
@@ -1195,8 +1412,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-dede-visionario-51",
-                        "name": "ellipse 41",
+                        "id": "node-dede-visionario-61",
+                        "name": "ellipse 51",
                         "tag": "ellipse",
                         "attrs": {
                           "cx": "273",
@@ -1219,8 +1436,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-dede-visionario-52",
-                        "name": "ellipse 42",
+                        "id": "node-dede-visionario-62",
+                        "name": "ellipse 52",
                         "tag": "ellipse",
                         "attrs": {
                           "cx": "273",
@@ -1243,8 +1460,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-dede-visionario-53",
-                        "name": "ellipse 43",
+                        "id": "node-dede-visionario-63",
+                        "name": "ellipse 53",
                         "tag": "ellipse",
                         "attrs": {
                           "cx": "273",
@@ -1267,8 +1484,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-dede-visionario-54",
-                        "name": "ellipse 44",
+                        "id": "node-dede-visionario-64",
+                        "name": "ellipse 54",
                         "tag": "ellipse",
                         "attrs": {
                           "cx": "273",
@@ -1291,8 +1508,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-dede-visionario-55",
-                        "name": "path 45",
+                        "id": "node-dede-visionario-65",
+                        "name": "path 55",
                         "tag": "path",
                         "attrs": {
                           "d": "M170 281.52l14 13M310 281.52l-14 13",
@@ -1317,7 +1534,7 @@
                         "children": []
                       },
                       {
-                        "id": "node-dede-visionario-56",
+                        "id": "node-dede-visionario-66",
                         "name": "dede-visionario-braco-e-9",
                         "tag": "g",
                         "attrs": {
@@ -1336,8 +1553,8 @@
                         "locked": false,
                         "children": [
                           {
-                            "id": "node-dede-visionario-57",
-                            "name": "path 46",
+                            "id": "node-dede-visionario-67",
+                            "name": "path 56",
                             "tag": "path",
                             "attrs": {
                               "d": "M-24-10Q-2-25 24-10Q27 12 22 35Q0 45-21 35Q-27 12-24-10Z",
@@ -1357,8 +1574,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-visionario-58",
-                            "name": "path 47",
+                            "id": "node-dede-visionario-68",
+                            "name": "path 57",
                             "tag": "path",
                             "attrs": {
                               "d": "M-23 12Q0 24 23 12L18 89H-18Z",
@@ -1378,8 +1595,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-visionario-59",
-                            "name": "path 48",
+                            "id": "node-dede-visionario-69",
+                            "name": "path 58",
                             "tag": "path",
                             "attrs": {
                               "d": "M-18 29L-14 71",
@@ -1404,8 +1621,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-visionario-60",
-                            "name": "ellipse 49",
+                            "id": "node-dede-visionario-70",
+                            "name": "ellipse 59",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "0",
@@ -1428,7 +1645,7 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-visionario-61",
+                            "id": "node-dede-visionario-71",
                             "name": "dede-visionario-antebraco-e-10",
                             "tag": "g",
                             "attrs": {
@@ -1447,8 +1664,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-visionario-62",
-                                "name": "path 50",
+                                "id": "node-dede-visionario-72",
+                                "name": "path 60",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-11 66H11L10 85H-10Z",
@@ -1468,8 +1685,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-visionario-63",
-                                "name": "path 51",
+                                "id": "node-dede-visionario-73",
+                                "name": "path 61",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-18 0H18L13 68Q0 75 -13 68Z",
@@ -1489,8 +1706,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-visionario-64",
-                                "name": "path 52",
+                                "id": "node-dede-visionario-74",
+                                "name": "path 62",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-12 63Q0 69 12 63",
@@ -1515,7 +1732,7 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-visionario-65",
+                                "id": "node-dede-visionario-75",
                                 "name": "dede-visionario-mao-e-11",
                                 "tag": "g",
                                 "attrs": {
@@ -1534,8 +1751,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-visionario-66",
-                                    "name": "g 53",
+                                    "id": "node-dede-visionario-76",
+                                    "name": "g 63",
                                     "tag": "g",
                                     "attrs": {
                                       "transform": "scale(-1 1)"
@@ -1553,7 +1770,7 @@
                                     "locked": false,
                                     "children": [
                                       {
-                                        "id": "node-dede-visionario-67",
+                                        "id": "node-dede-visionario-77",
                                         "name": "dede-visionario-open-12",
                                         "tag": "g",
                                         "attrs": {},
@@ -1570,8 +1787,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-visionario-68",
-                                            "name": "path 54",
+                                            "id": "node-dede-visionario-78",
+                                            "name": "path 64",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9C11-2 13 4 12 11L11 25C11 30 7 33 5 30L3 32C0 35-3 33-4 30C-7 31-10 28-10 24L-11 12C-13 18-17 18-18 14C-18 10-13 4-12 0Z",
@@ -1591,8 +1808,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-visionario-69",
-                                            "name": "path 55",
+                                            "id": "node-dede-visionario-79",
+                                            "name": "path 65",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-5 16L-4 27M1 17L2 28M7 16L7 26M-11 10L-7 16",
@@ -1619,7 +1836,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-visionario-70",
+                                        "id": "node-dede-visionario-80",
                                         "name": "dede-visionario-present-13",
                                         "tag": "g",
                                         "attrs": {
@@ -1638,8 +1855,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-visionario-71",
-                                            "name": "path 56",
+                                            "id": "node-dede-visionario-81",
+                                            "name": "path 66",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-6L8-6L10 5L14-10Q18-15 21-10L17 13L25-2Q30-6 32-1L23 22Q19 35 7 36L-10 27L-25 11Q-29 6-24 3Q-20 2-12 11L-14-9Q-14-15-10-12Z",
@@ -1659,8 +1876,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-visionario-72",
-                                            "name": "path 57",
+                                            "id": "node-dede-visionario-82",
+                                            "name": "path 67",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-8 13Q1 8 9 17M8 26L15 22",
@@ -1687,7 +1904,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-visionario-73",
+                                        "id": "node-dede-visionario-83",
                                         "name": "dede-visionario-point-14",
                                         "tag": "g",
                                         "attrs": {
@@ -1706,8 +1923,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-visionario-74",
-                                            "name": "path 58",
+                                            "id": "node-dede-visionario-84",
+                                            "name": "path 68",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9C11-2 13 4 12 11L11 41C11 46 5 46 5 41L4 25Q3 29 0 28Q-3 28-3 24L-3 21Q-4 26-7 25Q-10 25-10 21L-10 18Q-11 23-13 21Q-15 20-13 16L-11 12C-13 18-17 18-18 14C-18 10-13 4-12 0Z",
@@ -1727,8 +1944,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-visionario-75",
-                                            "name": "path 59",
+                                            "id": "node-dede-visionario-85",
+                                            "name": "path 69",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-11 10L-7 16M-3 20L2 21M-9 17L-5 19M8 31V39",
@@ -1755,7 +1972,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-visionario-76",
+                                        "id": "node-dede-visionario-86",
                                         "name": "dede-visionario-alto-15",
                                         "tag": "g",
                                         "attrs": {
@@ -1774,8 +1991,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-visionario-77",
-                                            "name": "path 60",
+                                            "id": "node-dede-visionario-87",
+                                            "name": "path 70",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9L11 6Q13 12 18 14C25 17 23 23 18 22L10 18L12 35C12 40 6 41 5 36L3 24L4 41C4 46-2 46-3 41L-4 24L-6 38C-7 43-13 42-12 37L-11 22L-15 31C-17 35-22 33-21 29L-15 13Q-11 4-9-7Z",
@@ -1795,8 +2012,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-visionario-78",
-                                            "name": "path 61",
+                                            "id": "node-dede-visionario-88",
+                                            "name": "path 71",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M10 8Q3 9 2 17M-10 16Q-5 20 1 19M-6 4Q-2 6 1 5",
@@ -1823,7 +2040,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-visionario-79",
+                                        "id": "node-dede-visionario-89",
                                         "name": "dede-visionario-palma-16",
                                         "tag": "g",
                                         "attrs": {
@@ -1842,12 +2059,11 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-visionario-80",
-                                            "name": "path 62",
-                                            "tag": "path",
+                                            "id": "node-dede-visionario-90",
+                                            "name": "g 72",
+                                            "tag": "g",
                                             "attrs": {
-                                              "d": "M-8 6Q-10-4-9-15L-9-39C-9-44-4-45-3-41Q1-44 3-39Q8-39 8-33Q13-33 12-26L11-12Q10-2 7 5Z",
-                                              "fill": "#e7a680"
+                                              "transform": "translate(0.2667 0)"
                                             },
                                             "text": "",
                                             "transform": {
@@ -1860,59 +2076,107 @@
                                             },
                                             "visible": true,
                                             "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-dede-visionario-81",
-                                            "name": "path 63",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M-3-41L-3-24M3-39L3-24M8-33L8-22",
-                                              "fill": "none",
-                                              "opacity": "1",
-                                              "stroke": "#c6815d",
-                                              "stroke-width": "1",
-                                              "stroke-linecap": "round",
-                                              "stroke-linejoin": "round"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-dede-visionario-82",
-                                            "name": "path 64",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M-8-40V-13Q-9-8-6-5M8-17Q6-10 2-7",
-                                              "fill": "none",
-                                              "opacity": "1",
-                                              "stroke": "#b46b50",
-                                              "stroke-width": "1.1",
-                                              "stroke-linecap": "round",
-                                              "stroke-linejoin": "round"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
+                                            "children": [
+                                              {
+                                                "id": "node-dede-visionario-91",
+                                                "name": "path 73",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-4.6 6.6Q-8.6 5.6-8.6 1.5V-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3C10.45-20.9 9.7-16.1 9.45-10.5L9.25-5C9.1-1 10 1 8 4Q6 8.5 2.1 8.5Q-2.8 8.5-4.6 6.6Z",
+                                                  "fill": "#edb38b"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-dede-visionario-92",
+                                                "name": "path 74",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-3.35-42.1L-1.75-24M1-39.1L2.5-24.5M4.7-35.4L6-25",
+                                                  "fill": "none",
+                                                  "opacity": "1",
+                                                  "stroke": "#c48662",
+                                                  "stroke-width": "1.08",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-dede-visionario-93",
+                                                "name": "path 75",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-8.6-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3",
+                                                  "fill": "none",
+                                                  "opacity": "0.84",
+                                                  "stroke": "#c48662",
+                                                  "stroke-width": "0.83",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-dede-visionario-94",
+                                                "name": "path 76",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-8.6-42.1V1.5Q-8.6 4.6-6 6",
+                                                  "fill": "none",
+                                                  "opacity": "1",
+                                                  "stroke": "#b97350",
+                                                  "stroke-width": "1.02",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              }
+                                            ]
                                           }
                                         ]
                                       }
@@ -1925,7 +2189,7 @@
                         ]
                       },
                       {
-                        "id": "node-dede-visionario-83",
+                        "id": "node-dede-visionario-95",
                         "name": "dede-visionario-braco-d-17",
                         "tag": "g",
                         "attrs": {
@@ -1944,8 +2208,8 @@
                         "locked": false,
                         "children": [
                           {
-                            "id": "node-dede-visionario-84",
-                            "name": "path 65",
+                            "id": "node-dede-visionario-96",
+                            "name": "path 77",
                             "tag": "path",
                             "attrs": {
                               "d": "M-24-10Q-2-25 24-10Q27 12 22 35Q0 45-21 35Q-27 12-24-10Z",
@@ -1965,8 +2229,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-visionario-85",
-                            "name": "path 66",
+                            "id": "node-dede-visionario-97",
+                            "name": "path 78",
                             "tag": "path",
                             "attrs": {
                               "d": "M-23 12Q0 24 23 12L18 89H-18Z",
@@ -1986,8 +2250,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-visionario-86",
-                            "name": "path 67",
+                            "id": "node-dede-visionario-98",
+                            "name": "path 79",
                             "tag": "path",
                             "attrs": {
                               "d": "M-18 29L-14 71",
@@ -2012,8 +2276,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-visionario-87",
-                            "name": "ellipse 68",
+                            "id": "node-dede-visionario-99",
+                            "name": "ellipse 80",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "0",
@@ -2036,7 +2300,7 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-visionario-88",
+                            "id": "node-dede-visionario-100",
                             "name": "dede-visionario-antebraco-d-18",
                             "tag": "g",
                             "attrs": {
@@ -2055,8 +2319,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-visionario-89",
-                                "name": "path 69",
+                                "id": "node-dede-visionario-101",
+                                "name": "path 81",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-11 66H11L10 85H-10Z",
@@ -2076,8 +2340,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-visionario-90",
-                                "name": "path 70",
+                                "id": "node-dede-visionario-102",
+                                "name": "path 82",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-18 0H18L13 68Q0 75 -13 68Z",
@@ -2097,8 +2361,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-visionario-91",
-                                "name": "path 71",
+                                "id": "node-dede-visionario-103",
+                                "name": "path 83",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-12 63Q0 69 12 63",
@@ -2123,7 +2387,7 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-visionario-92",
+                                "id": "node-dede-visionario-104",
                                 "name": "dede-visionario-mao-d-19",
                                 "tag": "g",
                                 "attrs": {
@@ -2142,8 +2406,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-visionario-93",
-                                    "name": "g 72",
+                                    "id": "node-dede-visionario-105",
+                                    "name": "g 84",
                                     "tag": "g",
                                     "attrs": {},
                                     "text": "",
@@ -2159,7 +2423,7 @@
                                     "locked": false,
                                     "children": [
                                       {
-                                        "id": "node-dede-visionario-94",
+                                        "id": "node-dede-visionario-106",
                                         "name": "dede-visionario-open-20",
                                         "tag": "g",
                                         "attrs": {},
@@ -2176,8 +2440,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-visionario-95",
-                                            "name": "path 73",
+                                            "id": "node-dede-visionario-107",
+                                            "name": "path 85",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9C11-2 13 4 12 11L11 25C11 30 7 33 5 30L3 32C0 35-3 33-4 30C-7 31-10 28-10 24L-11 12C-13 18-17 18-18 14C-18 10-13 4-12 0Z",
@@ -2197,8 +2461,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-visionario-96",
-                                            "name": "path 74",
+                                            "id": "node-dede-visionario-108",
+                                            "name": "path 86",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-5 16L-4 27M1 17L2 28M7 16L7 26M-11 10L-7 16",
@@ -2225,7 +2489,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-visionario-97",
+                                        "id": "node-dede-visionario-109",
                                         "name": "dede-visionario-present-21",
                                         "tag": "g",
                                         "attrs": {
@@ -2244,8 +2508,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-visionario-98",
-                                            "name": "path 75",
+                                            "id": "node-dede-visionario-110",
+                                            "name": "path 87",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-6L8-6L10 5L14-10Q18-15 21-10L17 13L25-2Q30-6 32-1L23 22Q19 35 7 36L-10 27L-25 11Q-29 6-24 3Q-20 2-12 11L-14-9Q-14-15-10-12Z",
@@ -2265,8 +2529,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-visionario-99",
-                                            "name": "path 76",
+                                            "id": "node-dede-visionario-111",
+                                            "name": "path 88",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-8 13Q1 8 9 17M8 26L15 22",
@@ -2293,7 +2557,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-visionario-100",
+                                        "id": "node-dede-visionario-112",
                                         "name": "dede-visionario-point-22",
                                         "tag": "g",
                                         "attrs": {
@@ -2312,8 +2576,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-visionario-101",
-                                            "name": "path 77",
+                                            "id": "node-dede-visionario-113",
+                                            "name": "path 89",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9C11-2 13 4 12 11L11 41C11 46 5 46 5 41L4 25Q3 29 0 28Q-3 28-3 24L-3 21Q-4 26-7 25Q-10 25-10 21L-10 18Q-11 23-13 21Q-15 20-13 16L-11 12C-13 18-17 18-18 14C-18 10-13 4-12 0Z",
@@ -2333,8 +2597,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-visionario-102",
-                                            "name": "path 78",
+                                            "id": "node-dede-visionario-114",
+                                            "name": "path 90",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-11 10L-7 16M-3 20L2 21M-9 17L-5 19M8 31V39",
@@ -2361,7 +2625,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-visionario-103",
+                                        "id": "node-dede-visionario-115",
                                         "name": "dede-visionario-alto-23",
                                         "tag": "g",
                                         "attrs": {
@@ -2380,8 +2644,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-visionario-104",
-                                            "name": "path 79",
+                                            "id": "node-dede-visionario-116",
+                                            "name": "path 91",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9L11 6Q13 12 18 14C25 17 23 23 18 22L10 18L12 35C12 40 6 41 5 36L3 24L4 41C4 46-2 46-3 41L-4 24L-6 38C-7 43-13 42-12 37L-11 22L-15 31C-17 35-22 33-21 29L-15 13Q-11 4-9-7Z",
@@ -2401,8 +2665,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-dede-visionario-105",
-                                            "name": "path 80",
+                                            "id": "node-dede-visionario-117",
+                                            "name": "path 92",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M10 8Q3 9 2 17M-10 16Q-5 20 1 19M-6 4Q-2 6 1 5",
@@ -2429,7 +2693,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-dede-visionario-106",
+                                        "id": "node-dede-visionario-118",
                                         "name": "dede-visionario-palma-24",
                                         "tag": "g",
                                         "attrs": {
@@ -2448,12 +2712,11 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-visionario-107",
-                                            "name": "path 81",
-                                            "tag": "path",
+                                            "id": "node-dede-visionario-119",
+                                            "name": "g 93",
+                                            "tag": "g",
                                             "attrs": {
-                                              "d": "M-8 6Q-10-4-9-15L-9-39C-9-44-4-45-3-41Q1-44 3-39Q8-39 8-33Q13-33 12-26L11-12Q10-2 7 5Z",
-                                              "fill": "#edb38b"
+                                              "transform": "translate(0.2667 0)"
                                             },
                                             "text": "",
                                             "transform": {
@@ -2466,80 +2729,107 @@
                                             },
                                             "visible": true,
                                             "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-dede-visionario-108",
-                                            "name": "path 82",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M-3-41L-3-24M3-39L3-24M8-33L8-22",
-                                              "fill": "none",
-                                              "opacity": "1",
-                                              "stroke": "#c6815d",
-                                              "stroke-width": "1",
-                                              "stroke-linecap": "round",
-                                              "stroke-linejoin": "round"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-dede-visionario-109",
-                                            "name": "path 83",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M6-5Q-3-7-5-17L-8-23Q-7-28-3-25L4-18Q10-13 8-7",
-                                              "fill": "#edb38b"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-dede-visionario-110",
-                                            "name": "path 84",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M6-6Q-2-7-5-17L-8-23Q-7-28-3-25L4-18",
-                                              "fill": "none",
-                                              "opacity": "1",
-                                              "stroke": "#bd7656",
-                                              "stroke-width": "1.1",
-                                              "stroke-linecap": "round",
-                                              "stroke-linejoin": "round"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
+                                            "children": [
+                                              {
+                                                "id": "node-dede-visionario-120",
+                                                "name": "path 94",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-4.6 6.6Q-8.6 5.6-8.6 1.5V-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3C10.45-20.9 9.7-16.1 9.45-10.5L9.25-5C9.1-1 10 1 8 4Q6 8.5 2.1 8.5Q-2.8 8.5-4.6 6.6Z",
+                                                  "fill": "#edb38b"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-dede-visionario-121",
+                                                "name": "path 95",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-3.35-42.1L-1.75-24M1-39.1L2.5-24.5M4.7-35.4L6-25",
+                                                  "fill": "none",
+                                                  "opacity": "1",
+                                                  "stroke": "#c48662",
+                                                  "stroke-width": "1.08",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-dede-visionario-122",
+                                                "name": "path 96",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-8.6-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3",
+                                                  "fill": "none",
+                                                  "opacity": "0.84",
+                                                  "stroke": "#c48662",
+                                                  "stroke-width": "0.83",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-dede-visionario-123",
+                                                "name": "path 97",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-8.6-42.1V1.5Q-8.6 4.6-6 6",
+                                                  "fill": "none",
+                                                  "opacity": "1",
+                                                  "stroke": "#b97350",
+                                                  "stroke-width": "1.02",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              }
+                                            ]
                                           }
                                         ]
                                       }
@@ -2552,7 +2842,7 @@
                         ]
                       },
                       {
-                        "id": "node-dede-visionario-111",
+                        "id": "node-dede-visionario-124",
                         "name": "dede-visionario-cabeca-25",
                         "tag": "g",
                         "attrs": {
@@ -2571,8 +2861,8 @@
                         "locked": false,
                         "children": [
                           {
-                            "id": "node-dede-visionario-112",
-                            "name": "ellipse 85",
+                            "id": "node-dede-visionario-125",
+                            "name": "ellipse 98",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "-76",
@@ -2595,8 +2885,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-visionario-113",
-                            "name": "ellipse 86",
+                            "id": "node-dede-visionario-126",
+                            "name": "ellipse 99",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "76",
@@ -2619,8 +2909,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-visionario-114",
-                            "name": "path 87",
+                            "id": "node-dede-visionario-127",
+                            "name": "path 100",
                             "tag": "path",
                             "attrs": {
                               "d": "M-79 1Q-69 8-76 19M79 1Q69 8 76 19",
@@ -2645,8 +2935,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-visionario-115",
-                            "name": "path 88",
+                            "id": "node-dede-visionario-128",
+                            "name": "path 101",
                             "tag": "path",
                             "attrs": {
                               "d": "M-73-44C-76-77-39-96 1-92C44-94 76-73 76-42L70 24C65 57 39 88 5 93C-30 92-61 64-68 34Z",
@@ -2666,8 +2956,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-visionario-116",
-                            "name": "path 89",
+                            "id": "node-dede-visionario-129",
+                            "name": "path 102",
                             "tag": "path",
                             "attrs": {
                               "d": "M-71-28C-72 9-64 47-39 65Q-12 86 12 81C-28 102-62 62-69 33Z",
@@ -2688,8 +2978,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-visionario-117",
-                            "name": "ellipse 90",
+                            "id": "node-dede-visionario-130",
+                            "name": "ellipse 103",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "-50",
@@ -2713,8 +3003,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-visionario-118",
-                            "name": "ellipse 91",
+                            "id": "node-dede-visionario-131",
+                            "name": "ellipse 104",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "50",
@@ -2738,7 +3028,7 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-visionario-119",
+                            "id": "node-dede-visionario-132",
                             "name": "dede-visionario-olhos-26",
                             "tag": "g",
                             "attrs": {},
@@ -2755,7 +3045,7 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-visionario-120",
+                                "id": "node-dede-visionario-133",
                                 "name": "dede-visionario-e-27",
                                 "tag": "g",
                                 "attrs": {
@@ -2774,8 +3064,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-visionario-121",
-                                    "name": "g 92",
+                                    "id": "node-dede-visionario-134",
+                                    "name": "g 105",
                                     "tag": "g",
                                     "attrs": {},
                                     "text": "",
@@ -2791,8 +3081,8 @@
                                     "locked": false,
                                     "children": [
                                       {
-                                        "id": "node-dede-visionario-122",
-                                        "name": "path 93",
+                                        "id": "node-dede-visionario-135",
+                                        "name": "path 106",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-24 0C-18 -19.7 17 -18.7 24 0C19 18.7 -17 18.7 -24 0Z",
@@ -2812,8 +3102,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-dede-visionario-123",
-                                        "name": "g 94",
+                                        "id": "node-dede-visionario-136",
+                                        "name": "g 107",
                                         "tag": "g",
                                         "attrs": {},
                                         "text": "",
@@ -2829,7 +3119,7 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-visionario-124",
+                                            "id": "node-dede-visionario-137",
                                             "name": "dede-visionario-e-28",
                                             "tag": "g",
                                             "attrs": {},
@@ -2846,8 +3136,8 @@
                                             "locked": false,
                                             "children": [
                                               {
-                                                "id": "node-dede-visionario-125",
-                                                "name": "ellipse 95",
+                                                "id": "node-dede-visionario-138",
+                                                "name": "ellipse 108",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -2870,8 +3160,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-visionario-126",
-                                                "name": "ellipse 96",
+                                                "id": "node-dede-visionario-139",
+                                                "name": "ellipse 109",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -2894,8 +3184,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-visionario-127",
-                                                "name": "ellipse 97",
+                                                "id": "node-dede-visionario-140",
+                                                "name": "ellipse 110",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -2918,8 +3208,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-visionario-128",
-                                                "name": "ellipse 98",
+                                                "id": "node-dede-visionario-141",
+                                                "name": "ellipse 111",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "-3",
@@ -2942,8 +3232,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-visionario-129",
-                                                "name": "ellipse 99",
+                                                "id": "node-dede-visionario-142",
+                                                "name": "ellipse 112",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "6",
@@ -2968,8 +3258,8 @@
                                             ]
                                           },
                                           {
-                                            "id": "node-dede-visionario-130",
-                                            "name": "Recorte · g 94",
+                                            "id": "node-dede-visionario-143",
+                                            "name": "Recorte · g 107",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-24 0C-18 -19.7 17 -18.7 24 0C19 18.7 -17 18.7 -24 0Z",
@@ -2993,14 +3283,14 @@
                                         ],
                                         "effects": {
                                           "clip": {
-                                            "sourceId": "node-dede-visionario-130",
+                                            "sourceId": "node-dede-visionario-143",
                                             "rule": "nonzero"
                                           }
                                         }
                                       },
                                       {
-                                        "id": "node-dede-visionario-131",
-                                        "name": "path 100",
+                                        "id": "node-dede-visionario-144",
+                                        "name": "path 113",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-24 0C-18 -19.7 17 -18.7 24 0",
@@ -3025,8 +3315,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-dede-visionario-132",
-                                        "name": "Recorte · g 92",
+                                        "id": "node-dede-visionario-145",
+                                        "name": "Recorte · g 105",
                                         "tag": "rect",
                                         "attrs": {
                                           "x": "-29",
@@ -3055,14 +3345,14 @@
                                     ],
                                     "effects": {
                                       "clip": {
-                                        "sourceId": "node-dede-visionario-132",
+                                        "sourceId": "node-dede-visionario-145",
                                         "rule": "nonzero"
                                       }
                                     }
                                   },
                                   {
-                                    "id": "node-dede-visionario-133",
-                                    "name": "path 101",
+                                    "id": "node-dede-visionario-146",
+                                    "name": "path 114",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-23 0Q0 13 23 0",
@@ -3088,7 +3378,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-visionario-134",
+                                "id": "node-dede-visionario-147",
                                 "name": "dede-visionario-d-29",
                                 "tag": "g",
                                 "attrs": {
@@ -3107,8 +3397,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-visionario-135",
-                                    "name": "g 102",
+                                    "id": "node-dede-visionario-148",
+                                    "name": "g 115",
                                     "tag": "g",
                                     "attrs": {},
                                     "text": "",
@@ -3124,8 +3414,8 @@
                                     "locked": false,
                                     "children": [
                                       {
-                                        "id": "node-dede-visionario-136",
-                                        "name": "path 103",
+                                        "id": "node-dede-visionario-149",
+                                        "name": "path 116",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-24 0C-18 -19.7 17 -18.7 24 0C19 18.7 -17 18.7 -24 0Z",
@@ -3145,8 +3435,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-dede-visionario-137",
-                                        "name": "g 104",
+                                        "id": "node-dede-visionario-150",
+                                        "name": "g 117",
                                         "tag": "g",
                                         "attrs": {},
                                         "text": "",
@@ -3162,7 +3452,7 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-dede-visionario-138",
+                                            "id": "node-dede-visionario-151",
                                             "name": "dede-visionario-d-30",
                                             "tag": "g",
                                             "attrs": {},
@@ -3179,8 +3469,8 @@
                                             "locked": false,
                                             "children": [
                                               {
-                                                "id": "node-dede-visionario-139",
-                                                "name": "ellipse 105",
+                                                "id": "node-dede-visionario-152",
+                                                "name": "ellipse 118",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -3203,8 +3493,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-visionario-140",
-                                                "name": "ellipse 106",
+                                                "id": "node-dede-visionario-153",
+                                                "name": "ellipse 119",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -3227,8 +3517,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-visionario-141",
-                                                "name": "ellipse 107",
+                                                "id": "node-dede-visionario-154",
+                                                "name": "ellipse 120",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -3251,8 +3541,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-visionario-142",
-                                                "name": "ellipse 108",
+                                                "id": "node-dede-visionario-155",
+                                                "name": "ellipse 121",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "-3",
@@ -3275,8 +3565,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-dede-visionario-143",
-                                                "name": "ellipse 109",
+                                                "id": "node-dede-visionario-156",
+                                                "name": "ellipse 122",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "6",
@@ -3301,8 +3591,8 @@
                                             ]
                                           },
                                           {
-                                            "id": "node-dede-visionario-144",
-                                            "name": "Recorte · g 104",
+                                            "id": "node-dede-visionario-157",
+                                            "name": "Recorte · g 117",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-24 0C-18 -19.7 17 -18.7 24 0C19 18.7 -17 18.7 -24 0Z",
@@ -3326,14 +3616,14 @@
                                         ],
                                         "effects": {
                                           "clip": {
-                                            "sourceId": "node-dede-visionario-144",
+                                            "sourceId": "node-dede-visionario-157",
                                             "rule": "nonzero"
                                           }
                                         }
                                       },
                                       {
-                                        "id": "node-dede-visionario-145",
-                                        "name": "path 110",
+                                        "id": "node-dede-visionario-158",
+                                        "name": "path 123",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-24 0C-18 -19.7 17 -18.7 24 0",
@@ -3358,8 +3648,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-dede-visionario-146",
-                                        "name": "Recorte · g 102",
+                                        "id": "node-dede-visionario-159",
+                                        "name": "Recorte · g 115",
                                         "tag": "rect",
                                         "attrs": {
                                           "x": "-29",
@@ -3388,14 +3678,14 @@
                                     ],
                                     "effects": {
                                       "clip": {
-                                        "sourceId": "node-dede-visionario-146",
+                                        "sourceId": "node-dede-visionario-159",
                                         "rule": "nonzero"
                                       }
                                     }
                                   },
                                   {
-                                    "id": "node-dede-visionario-147",
-                                    "name": "path 111",
+                                    "id": "node-dede-visionario-160",
+                                    "name": "path 124",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-23 0Q0 13 23 0",
@@ -3423,8 +3713,8 @@
                             ]
                           },
                           {
-                            "id": "node-dede-visionario-148",
-                            "name": "path 112",
+                            "id": "node-dede-visionario-161",
+                            "name": "path 125",
                             "tag": "path",
                             "attrs": {
                               "d": "M-5 11Q-8 25-12 31Q-1 40 12 31Q5 27 4 14Z",
@@ -3444,8 +3734,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-visionario-149",
-                            "name": "path 113",
+                            "id": "node-dede-visionario-162",
+                            "name": "path 126",
                             "tag": "path",
                             "attrs": {
                               "d": "M-10 32Q1 37 11 30",
@@ -3470,7 +3760,7 @@
                             "children": []
                           },
                           {
-                            "id": "node-dede-visionario-150",
+                            "id": "node-dede-visionario-163",
                             "name": "dede-visionario-sobrancelha-e-31",
                             "tag": "g",
                             "attrs": {},
@@ -3487,8 +3777,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-visionario-151",
-                                "name": "path 114",
+                                "id": "node-dede-visionario-164",
+                                "name": "path 127",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-59-33Q-37-46-17-36",
@@ -3515,7 +3805,7 @@
                             ]
                           },
                           {
-                            "id": "node-dede-visionario-152",
+                            "id": "node-dede-visionario-165",
                             "name": "dede-visionario-sobrancelha-d-32",
                             "tag": "g",
                             "attrs": {},
@@ -3532,8 +3822,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-visionario-153",
-                                "name": "path 115",
+                                "id": "node-dede-visionario-166",
+                                "name": "path 128",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M17-36Q38-46 59-33",
@@ -3560,7 +3850,7 @@
                             ]
                           },
                           {
-                            "id": "node-dede-visionario-154",
+                            "id": "node-dede-visionario-167",
                             "name": "dede-visionario-boca-33",
                             "tag": "g",
                             "attrs": {
@@ -3579,7 +3869,7 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-visionario-155",
+                                "id": "node-dede-visionario-168",
                                 "name": "dede-visionario-boca-rest",
                                 "tag": "g",
                                 "attrs": {},
@@ -3596,8 +3886,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-visionario-156",
-                                    "name": "path 116",
+                                    "id": "node-dede-visionario-169",
+                                    "name": "path 129",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-24 0Q0 15 25-1",
@@ -3622,8 +3912,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-visionario-157",
-                                    "name": "path 117",
+                                    "id": "node-dede-visionario-170",
+                                    "name": "path 130",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-14 13Q1 18 16 12",
@@ -3650,7 +3940,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-visionario-158",
+                                "id": "node-dede-visionario-171",
                                 "name": "dede-visionario-boca-MBP",
                                 "tag": "g",
                                 "attrs": {
@@ -3669,8 +3959,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-visionario-159",
-                                    "name": "path 118",
+                                    "id": "node-dede-visionario-172",
+                                    "name": "path 131",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-24 2Q-10-4 0 0Q12-5 25 1Q10 13 0 9Q-12 13-24 2Z",
@@ -3692,7 +3982,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-visionario-160",
+                                "id": "node-dede-visionario-173",
                                 "name": "dede-visionario-boca-A",
                                 "tag": "g",
                                 "attrs": {
@@ -3711,8 +4001,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-visionario-161",
-                                    "name": "path 119",
+                                    "id": "node-dede-visionario-174",
+                                    "name": "path 132",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-24-3Q0-13 24-3Q22 28 0 29Q-22 28-24-3Z",
@@ -3732,8 +4022,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-visionario-162",
-                                    "name": "path 120",
+                                    "id": "node-dede-visionario-175",
+                                    "name": "path 133",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-16 21Q0 10 16 21Q0 35-16 21Z",
@@ -3753,8 +4043,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-visionario-163",
-                                    "name": "path 121",
+                                    "id": "node-dede-visionario-176",
+                                    "name": "path 134",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-21-2Q0-8 21-2L18 5Q0 9-18 5Z",
@@ -3776,7 +4066,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-visionario-164",
+                                "id": "node-dede-visionario-177",
                                 "name": "dede-visionario-boca-E",
                                 "tag": "g",
                                 "attrs": {
@@ -3795,8 +4085,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-visionario-165",
-                                    "name": "path 122",
+                                    "id": "node-dede-visionario-178",
+                                    "name": "path 135",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-29-2Q0 6 29-2Q21 23 0 24Q-21 23-29-2Z",
@@ -3816,8 +4106,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-visionario-166",
-                                    "name": "path 123",
+                                    "id": "node-dede-visionario-179",
+                                    "name": "path 136",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-26 0Q0 8 26 0L21 8Q0 14-21 8Z",
@@ -3837,8 +4127,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-visionario-167",
-                                    "name": "path 124",
+                                    "id": "node-dede-visionario-180",
+                                    "name": "path 137",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-12 19Q0 13 12 19Q0 26-12 19",
@@ -3860,7 +4150,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-visionario-168",
+                                "id": "node-dede-visionario-181",
                                 "name": "dede-visionario-boca-I",
                                 "tag": "g",
                                 "attrs": {
@@ -3879,8 +4169,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-visionario-169",
-                                    "name": "path 125",
+                                    "id": "node-dede-visionario-182",
+                                    "name": "path 138",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-28-1Q0 3 28-1L23 12Q0 23-23 12Z",
@@ -3906,7 +4196,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-visionario-170",
+                                "id": "node-dede-visionario-183",
                                 "name": "dede-visionario-boca-O",
                                 "tag": "g",
                                 "attrs": {
@@ -3925,8 +4215,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-visionario-171",
-                                    "name": "ellipse 126",
+                                    "id": "node-dede-visionario-184",
+                                    "name": "ellipse 139",
                                     "tag": "ellipse",
                                     "attrs": {
                                       "cx": "0",
@@ -3949,8 +4239,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-visionario-172",
-                                    "name": "ellipse 127",
+                                    "id": "node-dede-visionario-185",
+                                    "name": "ellipse 140",
                                     "tag": "ellipse",
                                     "attrs": {
                                       "cx": "0",
@@ -3975,7 +4265,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-visionario-173",
+                                "id": "node-dede-visionario-186",
                                 "name": "dede-visionario-boca-U",
                                 "tag": "g",
                                 "attrs": {
@@ -3994,8 +4284,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-visionario-174",
-                                    "name": "ellipse 128",
+                                    "id": "node-dede-visionario-187",
+                                    "name": "ellipse 141",
                                     "tag": "ellipse",
                                     "attrs": {
                                       "cx": "0",
@@ -4020,7 +4310,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-visionario-175",
+                                "id": "node-dede-visionario-188",
                                 "name": "dede-visionario-boca-FV",
                                 "tag": "g",
                                 "attrs": {
@@ -4039,8 +4329,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-visionario-176",
-                                    "name": "path 129",
+                                    "id": "node-dede-visionario-189",
+                                    "name": "path 142",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-23 1Q0 9 23 1Q16 18 0 19Q-16 18-23 1Z",
@@ -4060,8 +4350,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-visionario-177",
-                                    "name": "path 130",
+                                    "id": "node-dede-visionario-190",
+                                    "name": "path 143",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-19 2Q0 8 19 2L13 8H-13Z",
@@ -4083,7 +4373,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-visionario-178",
+                                "id": "node-dede-visionario-191",
                                 "name": "dede-visionario-boca-L",
                                 "tag": "g",
                                 "attrs": {
@@ -4102,8 +4392,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-visionario-179",
-                                    "name": "ellipse 131",
+                                    "id": "node-dede-visionario-192",
+                                    "name": "ellipse 144",
                                     "tag": "ellipse",
                                     "attrs": {
                                       "cx": "0",
@@ -4126,8 +4416,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-visionario-180",
-                                    "name": "path 132",
+                                    "id": "node-dede-visionario-193",
+                                    "name": "path 145",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-10 21V4Q0-5 10 4V21Z",
@@ -4149,7 +4439,7 @@
                                 ]
                               },
                               {
-                                "id": "node-dede-visionario-181",
+                                "id": "node-dede-visionario-194",
                                 "name": "dede-visionario-boca-SZ",
                                 "tag": "g",
                                 "attrs": {
@@ -4168,8 +4458,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-dede-visionario-182",
-                                    "name": "path 133",
+                                    "id": "node-dede-visionario-195",
+                                    "name": "path 146",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-25-1Q0-8 25-1L20 12Q0 18-20 12Z",
@@ -4193,8 +4483,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-dede-visionario-183",
-                                    "name": "path 134",
+                                    "id": "node-dede-visionario-196",
+                                    "name": "path 147",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-18 5H18",
@@ -4223,7 +4513,7 @@
                             ]
                           },
                           {
-                            "id": "node-dede-visionario-184",
+                            "id": "node-dede-visionario-197",
                             "name": "dede-visionario-oculos-34",
                             "tag": "g",
                             "attrs": {},
@@ -4240,8 +4530,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-visionario-185",
-                                "name": "path 135",
+                                "id": "node-dede-visionario-198",
+                                "name": "path 148",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-72-19Q-40-27-9-19L-10 16Q-40 28-68 17ZM9-19Q40-27 72-19L68 17Q40 28 10 16Z",
@@ -4265,8 +4555,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-visionario-186",
-                                "name": "path 136",
+                                "id": "node-dede-visionario-199",
+                                "name": "path 149",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-9-9Q0-15 9-9M-73-13L-82-9M73-13L82-9",
@@ -4291,8 +4581,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-visionario-187",
-                                "name": "ellipse 137",
+                                "id": "node-dede-visionario-200",
+                                "name": "ellipse 150",
                                 "tag": "ellipse",
                                 "attrs": {
                                   "cx": "-70",
@@ -4315,8 +4605,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-visionario-188",
-                                "name": "ellipse 138",
+                                "id": "node-dede-visionario-201",
+                                "name": "ellipse 151",
                                 "tag": "ellipse",
                                 "attrs": {
                                   "cx": "70",
@@ -4339,8 +4629,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-visionario-189",
-                                "name": "path 139",
+                                "id": "node-dede-visionario-202",
+                                "name": "path 152",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-61-16Q-47-21-36-20M23-18Q35-22 45-21",
@@ -4367,7 +4657,7 @@
                             ]
                           },
                           {
-                            "id": "node-dede-visionario-190",
+                            "id": "node-dede-visionario-203",
                             "name": "dede-visionario-cabelo-frente-35",
                             "tag": "g",
                             "attrs": {},
@@ -4384,8 +4674,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-dede-visionario-191",
-                                "name": "path 140",
+                                "id": "node-dede-visionario-204",
+                                "name": "path 153",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-77-44C-81-71-64-95-44-97C-36-112-14-110-4-102C15-117 44-105 48-94C68-100 85-87 83-73C61-82 45-68 29-67C11-62-2-73-10-77C-29-64-48-66-58-63C-64-52-68-47-77-44Z",
@@ -4405,8 +4695,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-dede-visionario-192",
-                                "name": "path 141",
+                                "id": "node-dede-visionario-205",
+                                "name": "path 154",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-62-78Q-42-97-23-93M-26-78Q-9-93 9-91M14-99Q32-104 43-92M47-82Q60-91 73-81",

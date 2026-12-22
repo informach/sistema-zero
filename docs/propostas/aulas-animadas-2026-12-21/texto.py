@@ -99,15 +99,15 @@ section('adultos','Adultos: clareza, aplicação e respeito ao iniciante.', '''
 section('familia','Redesenhar a família é criar um acervo de atuação.', '''
 <p class="intro">A família do acervo é a referência de identidade. O desenho flat preserva rosto, cabelo e óculos, veste cada personagem de acordo com a idade, o sexo e a função, e acrescenta a estrutura para animar.</p>
 <div class="table-wrap"><table><thead><tr><th>Personagem</th><th>Marcas de identidade</th><th>Construção para animar</th></tr></thead><tbody>
-<tr><td>Helena e Júlio</td><td>Helena: cachos escuros e óculos de tartaruga; como professora, blusa transpassada em tom de amora com pingente dourado. Júlio: cabelo curto castanho e óculos pretos retangulares; sobrecamisa cinza sobre a camiseta azul-marinho dos professores e calça cáqui.</td><td>Frente e três quartos, gestos de condução (apontar, apresentar, palma, mãos ao alto, escuta), expressões e dez poses de boca.</td></tr>
+<tr><td>Helena e Júlio</td><td>Helena: cachos escuros e óculos de tartaruga; como professora, casaco leve ocre com forro coral, blusa creme, calça ajustada verde-petróleo e pingente dourado. Júlio: cabelo curto castanho e óculos pretos retangulares; sobrecamisa cinza sobre a camiseta azul-marinho dos professores e calça cáqui.</td><td>Frente e três quartos, gestos de condução (apontar, apresentar, palma, mãos ao alto, escuta), expressões e dez poses de boca.</td></tr>
 <tr><td>Dedé e Debinha · crianças</td><td>Dedé: cabelo preto, óculos pretos, camiseta azul-marinho com estrela e tênis vermelho. Debinha: cabelo castanho ondulado com franja, óculos magenta, vestido rosa de gola clara, legging e sapatilha rosa.</td><td>Proporção infantil, curiosidade, dúvida e descoberta; as mesmas poses de gesto do professor para a criança imitar.</td></tr>
 <tr><td>Dedé e Debinha · adolescentes</td><td>Os mesmos rostos, cabelos e óculos, em três estágios: 11–12, 13–14 e 15–17. Dedé continua no azul e no tênis vermelho; Debinha, no rosa.</td><td>Muda anatomia, rosto, atuação e roupa: camisa aberta, moletom e jaqueta para ele; jaqueta jeans com saia, cardigã com jeans e blazer para ela.</td></tr>
 <tr><td>André e Débora · adultos</td><td>André: camisa azul-marinho por dentro da calça preta, com cinto. Débora: camisa rosa por dentro da calça azul-marinho, cinto fino e sapatilha creme. Mesmos rostos, cabelos e óculos.</td><td>Proporções adultas, gestos e papéis do Realizador.</td></tr>
 <tr><td>Família dos cursos para pais</td><td>Helena, Júlio, Debinha (8) e Dedé (12).</td><td>Usar Debinha criança e Dedé Inventor nas cenas da família atual.</td></tr>
 <tr><td>Zappy</td><td>Arte oficial, sem redesenho.</td><td>Usa os controles de fala, asas e voo do projeto oficial no EdiSVG.</td></tr>
 </tbody></table></div>
-<p>Quem faz reconhecer o mesmo Dedé aos 6 e aos 16 anos é o rosto, o cabelo e os óculos, mais uma cor-assinatura: azul-marinho e tênis vermelho na linha de Dedé, rosa na de Debinha, azul-marinho nos professores. A roupa muda com a idade, o sexo e a função, e cada cena pode trocá-la (casaco, avental, uniforme da escola, roupa de festa) sem redesenhar o personagem: o figurino é uma camada própria do rig.</p>
-<div class="note"><strong>Doze desenhos da família e o Zappy oficial.</strong>Cada desenho é SVG com peças separadas e foi importado e validado no formato do EdiSVG. <a href="revisao-visual.html">Compare cada um com a imagem de referência, de perto, com as mãos e os cenários.</a></div>
+<p>Quem faz reconhecer o mesmo Dedé aos 6 e aos 16 anos é o rosto, o cabelo e os óculos, mais uma cor-assinatura: azul-marinho e tênis vermelho na linha de Dedé, rosa na de Debinha, azul-marinho na camiseta do Júlio. A roupa muda com a idade, o sexo e a função, e cada cena pode trocá-la (casaco, avental, uniforme da escola, roupa de festa) sem redesenhar o personagem: o figurino é uma camada própria do rig.</p>
+<div class="note"><strong>Doze desenhos da família, <a href="#vivi">Vivi, psicóloga convidada</a>, e o Zappy oficial.</strong>Cada desenho é SVG com peças separadas e foi importado e validado no formato do EdiSVG. <a href="revisao-visual.html">Compare cada um com a imagem de referência, de perto, com as mãos e os cenários.</a></div>
 @@CAST_GALLERY@@
 <h3 style="margin-top:30px">Como o desenho se completa</h3>
 <ol><li><b>Vistas.</b> Frente pronta; três quartos para Helena, Júlio e o estágio de cada piloto. Perfil e costas só quando uma cena pedir. Espelhar a frente não cria outra vista.</li><li><b>Poses de gesto.</b> Palma, mãos ao alto, apresentar, apontar com os dois braços, escuta e pensar, com mãos desenhadas para cada pose.</li><li><b>Expressões.</b> Curiosidade, dúvida, descoberta, atenção e satisfação, cada uma como um conjunto de olhos, sobrancelhas, boca e inclinação.</li><li><b>Família dos pais.</b> Júlio, Debinha criança e Dedé Inventor contracenam com Helena.</li><li><b>Teste de atuação.</b> Uma fala curta, um apontar, um olhar para o objeto e uma reação por personagem, sem emendas no cotovelo nem óculos fora do nariz.</li></ol>
@@ -194,7 +194,7 @@ section('roteiros','Três pilotos com roteiros que já existem.', '''
 section('producao','A ferramenta já tem a base. O fluxo se fecha com os pilotos.', '''
 <p class="intro">O código do Informach Apps já tem autoria, rig, narração e a ligação com o EdiAula. O trabalho é ligar essas peças numa cadeia sem HeyGen e conferir o arquivo final.</p>
 <div class="table-wrap"><table><thead><tr><th>O que existe no código</th><th>O que isso dá</th><th>O que fazemos</th></tr></thead><tbody>
-<tr><td>Importação e serialização <code>.edisvg</code> (<code>scripts/cursos/lib/edisvg.ts</code>)</td><td>Criar cenas por programa, com IDs estáveis e trilhas.</td><td>Os 12 personagens já entram por aqui; as cenas dos pilotos também.</td></tr>
+<tr><td>Importação e serialização <code>.edisvg</code> (<code>scripts/cursos/lib/edisvg.ts</code>)</td><td>Criar cenas por programa, com IDs estáveis e trilhas.</td><td>Os 12 desenhos da família, a Vivi e as cenas dos pilotos passam por essa etapa.</td></tr>
 <tr><td>Rig em <code>apps/edisvg/src/shared/rig.ts</code> e <code>packages/edi-motion/src/rig</code></td><td>Ossos, vínculos, deformação e interpolação.</td><td>Ligar os pivôs dos personagens ao rig e testar os gestos dos pilotos.</td></tr>
 <tr><td>Pipeline de narração e palavras (<code>pipelineEngine.ts</code>, <code>narration.ts</code>)</td><td>Áudio e tempo das palavras para distribuir as cenas.</td><td>Acrescentar a tabela de poses de boca do capítulo 10 e levar o áudio para o arquivo exportado.</td></tr>
 <tr><td>Render de vínculo RGBA → WebM VP9 com alfa (<code>src/main/linkRender.ts</code>)</td><td>Personagem com fundo transparente sobre a aula, com atualização versionada.</td><td>Usar nas cenas em que o personagem fica sobre captura real.</td></tr>
@@ -232,7 +232,7 @@ section('acervo','Organizar para reutilizar e corrigir uma vez.', '''
 <pre>art/aulas/
   catalogo.json                 # referências do acervo
   flat-2d/
-    prototipos.json             # 12 desenhos da família + Zappy oficial
+    prototipos.json             # 12 desenhos da família + Vivi + Zappy oficial
     prototipos/*.svg            # fonte vetorial, peças separadas
     edisvg/*.edisvg             # projetos importados no EdiSVG
     ilustracoes/*.svg           # cenários e objetos

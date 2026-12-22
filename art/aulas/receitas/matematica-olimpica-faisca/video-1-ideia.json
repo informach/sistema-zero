@@ -1,0 +1,153 @@
+{
+  "versao": 1,
+  "cenario": "tapete",
+  "atores": [
+    {
+      "id": "helena",
+      "x": 220,
+      "y": 125,
+      "escala": 1.17
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1693,
+      "y": 297,
+      "escala": 0.96
+    }
+  ],
+  "pecas": [
+    {
+      "id": "mesa",
+      "arte": "mesa-brincar",
+      "x": 0,
+      "y": 35
+    },
+    {
+      "id": "cadeira-0",
+      "arte": "cadeirinha",
+      "x": 510,
+      "y": 302,
+      "escala": 1.05
+    },
+    {
+      "id": "cadeira-1",
+      "arte": "cadeirinha",
+      "x": 813,
+      "y": 302,
+      "escala": 1.05
+    },
+    {
+      "id": "cadeira-2",
+      "arte": "cadeirinha",
+      "x": 1116,
+      "y": 302,
+      "escala": 1.05
+    },
+    {
+      "id": "canela",
+      "arte": "urso-canela",
+      "x": 468,
+      "y": 648,
+      "escala": 0.93,
+      "mover": [
+        {
+          "em": "um ursinho aqui",
+          "x": 522,
+          "y": 233,
+          "duracao": 0.53,
+          "arco": 24
+        }
+      ]
+    },
+    {
+      "id": "mel",
+      "arte": "urso-mel",
+      "x": 726,
+      "y": 648,
+      "escala": 0.93,
+      "mover": [
+        {
+          "em": "outro aqui",
+          "x": 825,
+          "y": 233,
+          "duracao": 0.53,
+          "arco": 24
+        }
+      ]
+    },
+    {
+      "id": "cacau",
+      "arte": "urso-cacau",
+      "x": 984,
+      "y": 648,
+      "escala": 0.93,
+      "mover": [
+        {
+          "em": "mais um aqui",
+          "x": 1128,
+          "y": 233,
+          "duracao": 0.53,
+          "arco": 24
+        }
+      ]
+    },
+    {
+      "id": "baunilha",
+      "arte": "urso-baunilha",
+      "x": 1242,
+      "y": 648,
+      "escala": 0.93,
+      "mover": []
+    },
+    {
+      "id": "atencao",
+      "arte": "realce",
+      "x": 1281,
+      "y": 578,
+      "de": "sobrou um ursinho",
+      "ate": "É igual à dança"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.32,
+      "pose": "apresentar",
+      "segundos": 2.4
+    },
+    {
+      "ator": "helena",
+      "em": "É só pôr",
+      "pose": "apontar-d",
+      "segundos": 3.1,
+      "alvo": "cadeira-0"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "as cadeiras ficaram",
+      "pose": "apontar-e",
+      "segundos": 1.8,
+      "alvo": "baunilha"
+    },
+    {
+      "ator": "helena",
+      "em": "Um em cada lugar",
+      "pose": "apresentar",
+      "segundos": 2.1
+    },
+    {
+      "ator": "dede-crianca",
+      "em": 1.2,
+      "pose": "pensar",
+      "alvo": "mel",
+      "segundos": 1.6
+    }
+  ],
+  "camera": [],
+  "situacoes": [
+    {
+      "acao": "Distribuir os ursos um a um",
+      "ilustracao": "canela"
+    }
+  ]
+}

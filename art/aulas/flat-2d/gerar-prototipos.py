@@ -21,9 +21,11 @@ CAST=[
  ('debinha-visionario','Debinha · Visionário','15–17','f',.82,'#dc97a7'),
  ('andre','André','adulto','m',.79,'#253f60'),
  ('debora','Débora','adulto','f',.79,'#dc97a7'),
+ ('vivi','Vivi','docente','f',.79,'#31252f'),
  ('zappy','Zappy · arte oficial','todas','mascote',1,'#ffc02e'),
 ]
 REFERENCES={
+ 'vivi':'art/aulas/flat-2d/referencias/vivi.avif',
  'helena':'packages/funnel/public/img/desafio-primeiro-jogo/familia-helena-julio-kids.webp',
  'julio':'packages/funnel/public/img/desafio-primeiro-jogo/familia-helena-julio-kids.webp',
  'dede-crianca':'packages/funnel/public/img/desafio-primeiro-jogo/dede-fala.webp',
@@ -43,17 +45,28 @@ def source(row):
  else:
   body=desenho.body(row)
   desc='Rosto, cabelo e óculos do acervo canônico; roupa por idade, sexo e função; geometria vetorial articulável.'
+ if cid=='vivi':desc='Vivianne Lima, a Vivi, psicóloga convidada. Avatar vetorial articulado.'
  return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 760" width="480" height="760" role="img" aria-labelledby="{cid}-titulo"><title id="{cid}-titulo">{escape(label)} — flat 2D</title><desc>{desc}</desc>{body}</svg>'
 
 if __name__=='__main__':
  if not (HERE/'zappy-oficial.svg').exists():raise SystemExit('Exporte a fonte oficial: bun art/aulas/flat-2d/exportar-zappy.ts')
+ import runpy
+ pieces=runpy.run_path(str(HERE/'pecas.py')) if (HERE/'prototipos.json').exists() else None
  records=[]
  for row in CAST:
   cid,label,age,*_=row
-  svg=source(row);(DEST/f'{cid}.svg').write_text(svg+'\n',encoding='utf-8')
+  svg=source(row)
+  target=DEST/f'{cid}.svg'
+  if cid!='zappy' and pieces:
+   svg=pieces['resolve'](cid,svg)
+   if target.exists() and target.read_text(encoding='utf8')!=svg+'\n':
+    pieces['store'](cid,target.read_text(encoding='utf8'))
+  target.write_text(svg+'\n',encoding='utf-8',newline='\n')
   ref=REFERENCES.get(cid,REFERENCES['adulto' if age=='adulto' else 'adolescente'])
   record={'id':cid,'nome':label,'idade':age,'path':f'art/aulas/flat-2d/prototipos/{cid}.svg','estado':'arte-oficial-reutilizada; exportacao-estatica' if cid=='zappy' else 'desenho-flat; figurino-por-idade-e-funcao; importado-no-edisvg','kind':'official-existing' if cid=='zappy' else 'family-redraw','view':'frontal','raster':False,'reference':ref,'source':'acervo-canonico','sha256':hashlib.sha256((svg+'\n').encode()).hexdigest()}
   if cid!='zappy':record['wardrobe']=desenho.WARDROBE[cid]
+  if cid=='vivi':
+   record.update(kind='guest',nomeCompleto='Vivianne Lima',papel='Psicóloga convidada',source='referencia-fornecida')
   records.append(record)
  (HERE/'prototipos.json').write_text(json.dumps({'schemaVersion':2,'direction':'flat-2d-vector-only','source':'acervo-canonico','status':'art-review; official-zappy-preserved','assets':records},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
- print('12 desenhos da família; 1 Zappy oficial preservado.')
+ print('12 desenhos da família; Vivi convidada; 1 Zappy oficial preservado.')

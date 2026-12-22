@@ -111,6 +111,15 @@
       "animation": "estatico; sem-sincronia-de-voz"
     },
     {
+      "id": "vivi",
+      "status": "importado-validado-e-descrito-pelo-renderer-EdiSVG",
+      "project": "art/aulas/flat-2d/edisvg/vivi.edisvg",
+      "preview": "art/aulas/flat-2d/edisvg/vivi-preview.svg",
+      "version": 29,
+      "artboards": 1,
+      "animation": "estatico; sem-sincronia-de-voz"
+    },
+    {
       "id": "zappy",
       "status": "fonte-oficial-preservada",
       "project": "art/edisvg/derived/zappy-falando.edisvg"

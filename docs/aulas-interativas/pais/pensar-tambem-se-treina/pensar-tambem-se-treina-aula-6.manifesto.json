@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-a6-mesada",
-      "plannedVideo": "Título: A mesada da Bia\n\nConstruir um combinado com uma situação e uma ação possível."
+      "plannedVideo": "Título: A mesada da Debinha\n\nConstruir um combinado com uma situação e uma ação possível."
     },
     {
       "key": "video-a6-comparar",
@@ -82,7 +82,7 @@
   "sections": [
     {
       "key": "mesada",
-      "title": "A mesada da Bia",
+      "title": "A mesada da Debinha",
       "objective": "Construir um combinado com uma situação e uma ação possível.",
       "intent": "explanation",
       "blockKeys": ["video-a6-mesada"],

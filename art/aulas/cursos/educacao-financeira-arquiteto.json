@@ -1,0 +1,19 @@
+{
+  "curso": "educacao-financeira-arquiteto",
+  "area": "kids",
+  "faixa": "arquiteto",
+  "papel": "aluno",
+  "pasta": "arquiteto/educacao-financeira/roteiros",
+  "locutor": "julio",
+  "elenco": [
+    "julio"
+  ],
+  "excecoes": {
+    "olitef-arquiteto-fundamentos-a01-p01": {
+      "elenco": [
+        "julio",
+        "debinha-arquiteto"
+      ]
+    }
+  }
+}

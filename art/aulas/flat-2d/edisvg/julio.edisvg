@@ -175,7 +175,7 @@
                         "name": "path 3",
                         "tag": "path",
                         "attrs": {
-                          "d": "M164 403H316Q319 443 314.0 473H166.0Q161 443 164 403Z",
+                          "d": "M167 403H313Q319 443 314.0 473H166.0Q161 443 167 403Z",
                           "fill": "#a8946f"
                         },
                         "text": "",
@@ -880,7 +880,7 @@
                         "name": "path 28",
                         "tag": "path",
                         "attrs": {
-                          "d": "M149 243.84Q190 226.84 216 220.84H264Q290 226.84 331 243.84Q319 311.84000000000003 316 362.84000000000003L309 432Q240 452 171 432L164 362.84000000000003Q161 311.84000000000003 149 243.84Z",
+                          "d": "M149 243.84Q190 226.84 216 220.84H264Q290 226.84 331 243.84Q319 311.84000000000003 316 362.84000000000003L317 432Q305 438 269 440L268 419H212L211 440Q175 438 163 432L164 362.84000000000003Q161 311.84000000000003 149 243.84Z",
                           "fill": "#5c6675"
                         },
                         "text": "",
@@ -901,7 +901,7 @@
                         "name": "path 29",
                         "tag": "path",
                         "attrs": {
-                          "d": "M327 245.84Q319 311.84000000000003 316 362.84000000000003L309 432L300 434L307 359.84000000000003Q311 309.84000000000003 318 249.84Z",
+                          "d": "M327 245.84Q319 311.84000000000003 316 362.84000000000003L317 432L308 434L307 359.84000000000003Q311 309.84000000000003 318 249.84Z",
                           "fill": "#17323c",
                           "opacity": ".07"
                         },
@@ -920,32 +920,6 @@
                       },
                       {
                         "id": "node-julio-39",
-                        "name": "path 30",
-                        "tag": "path",
-                        "attrs": {
-                          "d": "M169 426Q240 438 311 426",
-                          "fill": "none",
-                          "opacity": "0.35",
-                          "stroke": "#17323c",
-                          "stroke-width": "1.3",
-                          "stroke-linecap": "round",
-                          "stroke-linejoin": "round"
-                        },
-                        "text": "",
-                        "transform": {
-                          "x": 0,
-                          "y": 0,
-                          "rotation": 0,
-                          "sx": 1,
-                          "sy": 1,
-                          "opacity": 100
-                        },
-                        "visible": true,
-                        "locked": false,
-                        "children": []
-                      },
-                      {
-                        "id": "node-julio-40",
                         "name": "julio-pescoco-8",
                         "tag": "g",
                         "attrs": {},
@@ -962,11 +936,11 @@
                         "locked": false,
                         "children": [
                           {
-                            "id": "node-julio-41",
-                            "name": "path 31",
+                            "id": "node-julio-40",
+                            "name": "path 30",
                             "tag": "path",
                             "attrs": {
-                              "d": "M218 183.84H262V234.84Q241 252.84 217 234.84Z",
+                              "d": "M218 183.84H262V233.84Q240 254.84 218 233.84Z",
                               "fill": "#edb38b"
                             },
                             "text": "",
@@ -983,12 +957,13 @@
                             "children": []
                           },
                           {
-                            "id": "node-julio-42",
-                            "name": "path 32",
+                            "id": "node-julio-41",
+                            "name": "path 31",
                             "tag": "path",
                             "attrs": {
-                              "d": "M218 184.84H262V211.84Q242 225.84 218 211.84Z",
-                              "fill": "#d69872"
+                              "d": "M218 184.84H262V208.84Q242 220.84 218 209.84Z",
+                              "fill": "#d69872",
+                              "opacity": ".73"
                             },
                             "text": "",
                             "transform": {
@@ -1006,11 +981,11 @@
                         ]
                       },
                       {
-                        "id": "node-julio-43",
-                        "name": "path 33",
+                        "id": "node-julio-42",
+                        "name": "path 32",
                         "tag": "path",
                         "attrs": {
-                          "d": "M218 227.84Q240 245.84 262 227.84L273 433H207Z",
+                          "d": "M218 232.84Q240 253.84 262 232.84L269 429Q240 434 211 429Z",
                           "fill": "#22304d"
                         },
                         "text": "",
@@ -1027,12 +1002,11 @@
                         "children": []
                       },
                       {
-                        "id": "node-julio-44",
-                        "name": "path 34",
-                        "tag": "path",
+                        "id": "node-julio-43",
+                        "name": "g 33",
+                        "tag": "g",
                         "attrs": {
-                          "d": "M214 222.84L225 253.84L211 433H164L149 243.84Z",
-                          "fill": "#5c6675"
+                          "transform": "translate(240 251.84) scale(-1 1)"
                         },
                         "text": "",
                         "transform": {
@@ -1045,41 +1019,62 @@
                         },
                         "visible": true,
                         "locked": false,
-                        "children": []
-                      },
-                      {
-                        "id": "node-julio-45",
-                        "name": "path 35",
-                        "tag": "path",
-                        "attrs": {
-                          "d": "M266 222.84L255 253.84L270 433H316L331 243.84Z",
-                          "fill": "#5c6675"
-                        },
-                        "text": "",
-                        "transform": {
-                          "x": 0,
-                          "y": 0,
-                          "rotation": 0,
-                          "sx": 1,
-                          "sy": 1,
-                          "opacity": 100
-                        },
-                        "visible": true,
-                        "locked": false,
-                        "children": []
+                        "children": [
+                          {
+                            "id": "node-julio-44",
+                            "name": "path 34",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L15 2L29 188.16L39 185.16L39-20Z",
+                              "fill": "#5c6675"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-julio-45",
+                            "name": "path 35",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L15 2L29 187.16",
+                              "fill": "none",
+                              "opacity": "0.3",
+                              "stroke": "#17323c",
+                              "stroke-width": "1.4",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          }
+                        ]
                       },
                       {
                         "id": "node-julio-46",
-                        "name": "path 36",
-                        "tag": "path",
+                        "name": "g 36",
+                        "tag": "g",
                         "attrs": {
-                          "d": "M215 229.84L225 254.84L211 431M265 229.84L255 254.84L270 431",
-                          "fill": "none",
-                          "opacity": "0.3",
-                          "stroke": "#17323c",
-                          "stroke-width": "1.5",
-                          "stroke-linecap": "round",
-                          "stroke-linejoin": "round"
+                          "transform": "translate(240 251.84) scale(1 1)"
                         },
                         "text": "",
                         "transform": {
@@ -1092,61 +1087,283 @@
                         },
                         "visible": true,
                         "locked": false,
-                        "children": []
-                      },
-                      {
-                        "id": "node-julio-47",
-                        "name": "path 37",
-                        "tag": "path",
-                        "attrs": {
-                          "d": "M211 224.84L227 252.84L209 269.84000000000003L199 239.84Z",
-                          "fill": "#5c6675",
-                          "stroke": "#17323c",
-                          "stroke-width": "1.1",
-                          "stroke-linecap": "round",
-                          "stroke-linejoin": "round"
-                        },
-                        "text": "",
-                        "transform": {
-                          "x": 0,
-                          "y": 0,
-                          "rotation": 0,
-                          "sx": 1,
-                          "sy": 1,
-                          "opacity": 100
-                        },
-                        "visible": true,
-                        "locked": false,
-                        "children": []
-                      },
-                      {
-                        "id": "node-julio-48",
-                        "name": "path 38",
-                        "tag": "path",
-                        "attrs": {
-                          "d": "M269 224.84L253 252.84L271 269.84000000000003L281 239.84Z",
-                          "fill": "#5c6675",
-                          "stroke": "#17323c",
-                          "stroke-width": "1.1",
-                          "stroke-linecap": "round",
-                          "stroke-linejoin": "round"
-                        },
-                        "text": "",
-                        "transform": {
-                          "x": 0,
-                          "y": 0,
-                          "rotation": 0,
-                          "sx": 1,
-                          "sy": 1,
-                          "opacity": 100
-                        },
-                        "visible": true,
-                        "locked": false,
-                        "children": []
+                        "children": [
+                          {
+                            "id": "node-julio-47",
+                            "name": "path 37",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L15 2L29 188.16L39 185.16L39-20Z",
+                              "fill": "#5c6675"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-julio-48",
+                            "name": "path 38",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L15 2L29 187.16",
+                              "fill": "none",
+                              "opacity": "0.3",
+                              "stroke": "#17323c",
+                              "stroke-width": "1.4",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          }
+                        ]
                       },
                       {
                         "id": "node-julio-49",
-                        "name": "path 39",
+                        "name": "g 39",
+                        "tag": "g",
+                        "attrs": {
+                          "transform": "translate(240 251.84) scale(-1 1)"
+                        },
+                        "text": "",
+                        "transform": {
+                          "x": 0,
+                          "y": 0,
+                          "rotation": 0,
+                          "sx": 1,
+                          "sy": 1,
+                          "opacity": 100
+                        },
+                        "visible": true,
+                        "locked": false,
+                        "children": [
+                          {
+                            "id": "node-julio-50",
+                            "name": "path 40",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L33-19L28 15L14 0Z",
+                              "fill": "#17323c",
+                              "opacity": ".21"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-julio-51",
+                            "name": "path 41",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L33-20L28 12L14 0Z",
+                              "fill": "#5c6675"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-julio-52",
+                            "name": "path 42",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L33-20L28 12L14 0Z",
+                              "fill": "#fff9eb",
+                              "opacity": ".12"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-julio-53",
+                            "name": "path 43",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L14 0L28 12L33-20",
+                              "fill": "none",
+                              "opacity": "0.38",
+                              "stroke": "#17323c",
+                              "stroke-width": "1.12",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "node-julio-54",
+                        "name": "g 44",
+                        "tag": "g",
+                        "attrs": {
+                          "transform": "translate(240 251.84) scale(1 1)"
+                        },
+                        "text": "",
+                        "transform": {
+                          "x": 0,
+                          "y": 0,
+                          "rotation": 0,
+                          "sx": 1,
+                          "sy": 1,
+                          "opacity": 100
+                        },
+                        "visible": true,
+                        "locked": false,
+                        "children": [
+                          {
+                            "id": "node-julio-55",
+                            "name": "path 45",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L33-19L28 15L14 0Z",
+                              "fill": "#17323c",
+                              "opacity": ".21"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-julio-56",
+                            "name": "path 46",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L33-20L28 12L14 0Z",
+                              "fill": "#5c6675"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-julio-57",
+                            "name": "path 47",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-31L33-20L28 12L14 0Z",
+                              "fill": "#fff9eb",
+                              "opacity": ".12"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          },
+                          {
+                            "id": "node-julio-58",
+                            "name": "path 48",
+                            "tag": "path",
+                            "attrs": {
+                              "d": "M22-30L14 0L28 12L33-20",
+                              "fill": "none",
+                              "opacity": "0.38",
+                              "stroke": "#17323c",
+                              "stroke-width": "1.12",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            },
+                            "text": "",
+                            "transform": {
+                              "x": 0,
+                              "y": 0,
+                              "rotation": 0,
+                              "sx": 1,
+                              "sy": 1,
+                              "opacity": 100
+                            },
+                            "visible": true,
+                            "locked": false,
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "node-julio-59",
+                        "name": "path 49",
                         "tag": "path",
                         "attrs": {
                           "d": "M186 295.84000000000003H214V317.84000000000003Q200 327.84000000000003 186 317.84000000000003Z",
@@ -1171,8 +1388,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-julio-50",
-                        "name": "ellipse 40",
+                        "id": "node-julio-60",
+                        "name": "ellipse 50",
                         "tag": "ellipse",
                         "attrs": {
                           "cx": "273",
@@ -1195,8 +1412,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-julio-51",
-                        "name": "ellipse 41",
+                        "id": "node-julio-61",
+                        "name": "ellipse 51",
                         "tag": "ellipse",
                         "attrs": {
                           "cx": "273",
@@ -1219,8 +1436,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-julio-52",
-                        "name": "ellipse 42",
+                        "id": "node-julio-62",
+                        "name": "ellipse 52",
                         "tag": "ellipse",
                         "attrs": {
                           "cx": "273",
@@ -1243,8 +1460,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-julio-53",
-                        "name": "ellipse 43",
+                        "id": "node-julio-63",
+                        "name": "ellipse 53",
                         "tag": "ellipse",
                         "attrs": {
                           "cx": "273",
@@ -1267,8 +1484,8 @@
                         "children": []
                       },
                       {
-                        "id": "node-julio-54",
-                        "name": "path 44",
+                        "id": "node-julio-64",
+                        "name": "path 54",
                         "tag": "path",
                         "attrs": {
                           "d": "M161 296.84000000000003l14 13M319 296.84000000000003l-14 13",
@@ -1293,7 +1510,7 @@
                         "children": []
                       },
                       {
-                        "id": "node-julio-55",
+                        "id": "node-julio-65",
                         "name": "julio-braco-e-9",
                         "tag": "g",
                         "attrs": {
@@ -1312,8 +1529,8 @@
                         "locked": false,
                         "children": [
                           {
-                            "id": "node-julio-56",
-                            "name": "path 45",
+                            "id": "node-julio-66",
+                            "name": "path 55",
                             "tag": "path",
                             "attrs": {
                               "d": "M-24-10Q-2-25 24-10Q27 12 22 35Q0 45-21 35Q-27 12-24-10Z",
@@ -1333,8 +1550,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-julio-57",
-                            "name": "path 46",
+                            "id": "node-julio-67",
+                            "name": "path 56",
                             "tag": "path",
                             "attrs": {
                               "d": "M-23 12Q0 24 23 12L18 89H-18Z",
@@ -1354,8 +1571,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-julio-58",
-                            "name": "path 47",
+                            "id": "node-julio-68",
+                            "name": "path 57",
                             "tag": "path",
                             "attrs": {
                               "d": "M-18 29L-14 71",
@@ -1380,8 +1597,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-julio-59",
-                            "name": "ellipse 48",
+                            "id": "node-julio-69",
+                            "name": "ellipse 58",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "0",
@@ -1404,7 +1621,7 @@
                             "children": []
                           },
                           {
-                            "id": "node-julio-60",
+                            "id": "node-julio-70",
                             "name": "julio-antebraco-e-10",
                             "tag": "g",
                             "attrs": {
@@ -1423,8 +1640,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-julio-61",
-                                "name": "path 49",
+                                "id": "node-julio-71",
+                                "name": "path 59",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-14 32H14L10 85H-10Z",
@@ -1444,8 +1661,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-julio-62",
-                                "name": "path 50",
+                                "id": "node-julio-72",
+                                "name": "path 60",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-18 0H18L16 34Q0 41 -16 34Z",
@@ -1465,8 +1682,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-julio-63",
-                                "name": "path 51",
+                                "id": "node-julio-73",
+                                "name": "path 61",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-15 29Q0 35 15 29",
@@ -1491,7 +1708,7 @@
                                 "children": []
                               },
                               {
-                                "id": "node-julio-64",
+                                "id": "node-julio-74",
                                 "name": "julio-mao-e-11",
                                 "tag": "g",
                                 "attrs": {
@@ -1510,8 +1727,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-julio-65",
-                                    "name": "g 52",
+                                    "id": "node-julio-75",
+                                    "name": "g 62",
                                     "tag": "g",
                                     "attrs": {
                                       "transform": "scale(-1 1)"
@@ -1529,7 +1746,7 @@
                                     "locked": false,
                                     "children": [
                                       {
-                                        "id": "node-julio-66",
+                                        "id": "node-julio-76",
                                         "name": "julio-open-12",
                                         "tag": "g",
                                         "attrs": {},
@@ -1546,8 +1763,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-julio-67",
-                                            "name": "path 53",
+                                            "id": "node-julio-77",
+                                            "name": "path 63",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9C11-2 13 4 12 11L11 25C11 30 7 33 5 30L3 32C0 35-3 33-4 30C-7 31-10 28-10 24L-11 12C-13 18-17 18-18 14C-18 10-13 4-12 0Z",
@@ -1567,8 +1784,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-julio-68",
-                                            "name": "path 54",
+                                            "id": "node-julio-78",
+                                            "name": "path 64",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-5 16L-4 27M1 17L2 28M7 16L7 26M-11 10L-7 16",
@@ -1595,7 +1812,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-julio-69",
+                                        "id": "node-julio-79",
                                         "name": "julio-present-13",
                                         "tag": "g",
                                         "attrs": {
@@ -1614,8 +1831,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-julio-70",
-                                            "name": "path 55",
+                                            "id": "node-julio-80",
+                                            "name": "path 65",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-6L8-6L10 5L14-10Q18-15 21-10L17 13L25-2Q30-6 32-1L23 22Q19 35 7 36L-10 27L-25 11Q-29 6-24 3Q-20 2-12 11L-14-9Q-14-15-10-12Z",
@@ -1635,8 +1852,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-julio-71",
-                                            "name": "path 56",
+                                            "id": "node-julio-81",
+                                            "name": "path 66",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-8 13Q1 8 9 17M8 26L15 22",
@@ -1663,7 +1880,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-julio-72",
+                                        "id": "node-julio-82",
                                         "name": "julio-point-14",
                                         "tag": "g",
                                         "attrs": {
@@ -1682,8 +1899,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-julio-73",
-                                            "name": "path 57",
+                                            "id": "node-julio-83",
+                                            "name": "path 67",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9C11-2 13 4 12 11L11 41C11 46 5 46 5 41L4 25Q3 29 0 28Q-3 28-3 24L-3 21Q-4 26-7 25Q-10 25-10 21L-10 18Q-11 23-13 21Q-15 20-13 16L-11 12C-13 18-17 18-18 14C-18 10-13 4-12 0Z",
@@ -1703,8 +1920,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-julio-74",
-                                            "name": "path 58",
+                                            "id": "node-julio-84",
+                                            "name": "path 68",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-11 10L-7 16M-3 20L2 21M-9 17L-5 19M8 31V39",
@@ -1731,7 +1948,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-julio-75",
+                                        "id": "node-julio-85",
                                         "name": "julio-alto-15",
                                         "tag": "g",
                                         "attrs": {
@@ -1750,8 +1967,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-julio-76",
-                                            "name": "path 59",
+                                            "id": "node-julio-86",
+                                            "name": "path 69",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9L11 6Q13 12 18 14C25 17 23 23 18 22L10 18L12 35C12 40 6 41 5 36L3 24L4 41C4 46-2 46-3 41L-4 24L-6 38C-7 43-13 42-12 37L-11 22L-15 31C-17 35-22 33-21 29L-15 13Q-11 4-9-7Z",
@@ -1771,8 +1988,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-julio-77",
-                                            "name": "path 60",
+                                            "id": "node-julio-87",
+                                            "name": "path 70",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M10 8Q3 9 2 17M-10 16Q-5 20 1 19M-6 4Q-2 6 1 5",
@@ -1799,7 +2016,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-julio-78",
+                                        "id": "node-julio-88",
                                         "name": "julio-palma-16",
                                         "tag": "g",
                                         "attrs": {
@@ -1818,12 +2035,11 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-julio-79",
-                                            "name": "path 61",
-                                            "tag": "path",
+                                            "id": "node-julio-89",
+                                            "name": "g 71",
+                                            "tag": "g",
                                             "attrs": {
-                                              "d": "M-8 6Q-10-4-9-15L-9-39C-9-44-4-45-3-41Q1-44 3-39Q8-39 8-33Q13-33 12-26L11-12Q10-2 7 5Z",
-                                              "fill": "#e7a680"
+                                              "transform": "translate(0.2667 0)"
                                             },
                                             "text": "",
                                             "transform": {
@@ -1836,59 +2052,107 @@
                                             },
                                             "visible": true,
                                             "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-julio-80",
-                                            "name": "path 62",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M-3-41L-3-24M3-39L3-24M8-33L8-22",
-                                              "fill": "none",
-                                              "opacity": "1",
-                                              "stroke": "#c6815d",
-                                              "stroke-width": "1",
-                                              "stroke-linecap": "round",
-                                              "stroke-linejoin": "round"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-julio-81",
-                                            "name": "path 63",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M-8-40V-13Q-9-8-6-5M8-17Q6-10 2-7",
-                                              "fill": "none",
-                                              "opacity": "1",
-                                              "stroke": "#b46b50",
-                                              "stroke-width": "1.1",
-                                              "stroke-linecap": "round",
-                                              "stroke-linejoin": "round"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
+                                            "children": [
+                                              {
+                                                "id": "node-julio-90",
+                                                "name": "path 72",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-4.6 6.6Q-8.6 5.6-8.6 1.5V-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3C10.45-20.9 9.7-16.1 9.45-10.5L9.25-5C9.1-1 10 1 8 4Q6 8.5 2.1 8.5Q-2.8 8.5-4.6 6.6Z",
+                                                  "fill": "#edb38b"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-julio-91",
+                                                "name": "path 73",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-3.35-42.1L-1.75-24M1-39.1L2.5-24.5M4.7-35.4L6-25",
+                                                  "fill": "none",
+                                                  "opacity": "1",
+                                                  "stroke": "#c48662",
+                                                  "stroke-width": "1.08",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-julio-92",
+                                                "name": "path 74",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-8.6-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3",
+                                                  "fill": "none",
+                                                  "opacity": "0.84",
+                                                  "stroke": "#c48662",
+                                                  "stroke-width": "0.83",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-julio-93",
+                                                "name": "path 75",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-8.6-42.1V1.5Q-8.6 4.6-6 6",
+                                                  "fill": "none",
+                                                  "opacity": "1",
+                                                  "stroke": "#b97350",
+                                                  "stroke-width": "1.02",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              }
+                                            ]
                                           }
                                         ]
                                       }
@@ -1901,7 +2165,7 @@
                         ]
                       },
                       {
-                        "id": "node-julio-82",
+                        "id": "node-julio-94",
                         "name": "julio-braco-d-17",
                         "tag": "g",
                         "attrs": {
@@ -1920,8 +2184,8 @@
                         "locked": false,
                         "children": [
                           {
-                            "id": "node-julio-83",
-                            "name": "path 64",
+                            "id": "node-julio-95",
+                            "name": "path 76",
                             "tag": "path",
                             "attrs": {
                               "d": "M-24-10Q-2-25 24-10Q27 12 22 35Q0 45-21 35Q-27 12-24-10Z",
@@ -1941,8 +2205,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-julio-84",
-                            "name": "path 65",
+                            "id": "node-julio-96",
+                            "name": "path 77",
                             "tag": "path",
                             "attrs": {
                               "d": "M-23 12Q0 24 23 12L18 89H-18Z",
@@ -1962,8 +2226,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-julio-85",
-                            "name": "path 66",
+                            "id": "node-julio-97",
+                            "name": "path 78",
                             "tag": "path",
                             "attrs": {
                               "d": "M-18 29L-14 71",
@@ -1988,8 +2252,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-julio-86",
-                            "name": "ellipse 67",
+                            "id": "node-julio-98",
+                            "name": "ellipse 79",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "0",
@@ -2012,7 +2276,7 @@
                             "children": []
                           },
                           {
-                            "id": "node-julio-87",
+                            "id": "node-julio-99",
                             "name": "julio-antebraco-d-18",
                             "tag": "g",
                             "attrs": {
@@ -2031,8 +2295,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-julio-88",
-                                "name": "path 68",
+                                "id": "node-julio-100",
+                                "name": "path 80",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-14 32H14L10 85H-10Z",
@@ -2052,8 +2316,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-julio-89",
-                                "name": "path 69",
+                                "id": "node-julio-101",
+                                "name": "path 81",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-18 0H18L16 34Q0 41 -16 34Z",
@@ -2073,8 +2337,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-julio-90",
-                                "name": "path 70",
+                                "id": "node-julio-102",
+                                "name": "path 82",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-15 29Q0 35 15 29",
@@ -2099,7 +2363,7 @@
                                 "children": []
                               },
                               {
-                                "id": "node-julio-91",
+                                "id": "node-julio-103",
                                 "name": "julio-mao-d-19",
                                 "tag": "g",
                                 "attrs": {
@@ -2118,8 +2382,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-julio-92",
-                                    "name": "g 71",
+                                    "id": "node-julio-104",
+                                    "name": "g 83",
                                     "tag": "g",
                                     "attrs": {},
                                     "text": "",
@@ -2135,7 +2399,7 @@
                                     "locked": false,
                                     "children": [
                                       {
-                                        "id": "node-julio-93",
+                                        "id": "node-julio-105",
                                         "name": "julio-open-20",
                                         "tag": "g",
                                         "attrs": {},
@@ -2152,8 +2416,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-julio-94",
-                                            "name": "path 72",
+                                            "id": "node-julio-106",
+                                            "name": "path 84",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9C11-2 13 4 12 11L11 25C11 30 7 33 5 30L3 32C0 35-3 33-4 30C-7 31-10 28-10 24L-11 12C-13 18-17 18-18 14C-18 10-13 4-12 0Z",
@@ -2173,8 +2437,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-julio-95",
-                                            "name": "path 73",
+                                            "id": "node-julio-107",
+                                            "name": "path 85",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-5 16L-4 27M1 17L2 28M7 16L7 26M-11 10L-7 16",
@@ -2201,7 +2465,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-julio-96",
+                                        "id": "node-julio-108",
                                         "name": "julio-present-21",
                                         "tag": "g",
                                         "attrs": {
@@ -2220,8 +2484,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-julio-97",
-                                            "name": "path 74",
+                                            "id": "node-julio-109",
+                                            "name": "path 86",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-6L8-6L10 5L14-10Q18-15 21-10L17 13L25-2Q30-6 32-1L23 22Q19 35 7 36L-10 27L-25 11Q-29 6-24 3Q-20 2-12 11L-14-9Q-14-15-10-12Z",
@@ -2241,8 +2505,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-julio-98",
-                                            "name": "path 75",
+                                            "id": "node-julio-110",
+                                            "name": "path 87",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-8 13Q1 8 9 17M8 26L15 22",
@@ -2269,7 +2533,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-julio-99",
+                                        "id": "node-julio-111",
                                         "name": "julio-point-22",
                                         "tag": "g",
                                         "attrs": {
@@ -2288,8 +2552,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-julio-100",
-                                            "name": "path 76",
+                                            "id": "node-julio-112",
+                                            "name": "path 88",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9C11-2 13 4 12 11L11 41C11 46 5 46 5 41L4 25Q3 29 0 28Q-3 28-3 24L-3 21Q-4 26-7 25Q-10 25-10 21L-10 18Q-11 23-13 21Q-15 20-13 16L-11 12C-13 18-17 18-18 14C-18 10-13 4-12 0Z",
@@ -2309,8 +2573,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-julio-101",
-                                            "name": "path 77",
+                                            "id": "node-julio-113",
+                                            "name": "path 89",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-11 10L-7 16M-3 20L2 21M-9 17L-5 19M8 31V39",
@@ -2337,7 +2601,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-julio-102",
+                                        "id": "node-julio-114",
                                         "name": "julio-alto-23",
                                         "tag": "g",
                                         "attrs": {
@@ -2356,8 +2620,8 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-julio-103",
-                                            "name": "path 78",
+                                            "id": "node-julio-115",
+                                            "name": "path 90",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-9-7H9L11 6Q13 12 18 14C25 17 23 23 18 22L10 18L12 35C12 40 6 41 5 36L3 24L4 41C4 46-2 46-3 41L-4 24L-6 38C-7 43-13 42-12 37L-11 22L-15 31C-17 35-22 33-21 29L-15 13Q-11 4-9-7Z",
@@ -2377,8 +2641,8 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "node-julio-104",
-                                            "name": "path 79",
+                                            "id": "node-julio-116",
+                                            "name": "path 91",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M10 8Q3 9 2 17M-10 16Q-5 20 1 19M-6 4Q-2 6 1 5",
@@ -2405,7 +2669,7 @@
                                         ]
                                       },
                                       {
-                                        "id": "node-julio-105",
+                                        "id": "node-julio-117",
                                         "name": "julio-palma-24",
                                         "tag": "g",
                                         "attrs": {
@@ -2424,12 +2688,11 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-julio-106",
-                                            "name": "path 80",
-                                            "tag": "path",
+                                            "id": "node-julio-118",
+                                            "name": "g 92",
+                                            "tag": "g",
                                             "attrs": {
-                                              "d": "M-8 6Q-10-4-9-15L-9-39C-9-44-4-45-3-41Q1-44 3-39Q8-39 8-33Q13-33 12-26L11-12Q10-2 7 5Z",
-                                              "fill": "#edb38b"
+                                              "transform": "translate(0.2667 0)"
                                             },
                                             "text": "",
                                             "transform": {
@@ -2442,80 +2705,107 @@
                                             },
                                             "visible": true,
                                             "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-julio-107",
-                                            "name": "path 81",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M-3-41L-3-24M3-39L3-24M8-33L8-22",
-                                              "fill": "none",
-                                              "opacity": "1",
-                                              "stroke": "#c6815d",
-                                              "stroke-width": "1",
-                                              "stroke-linecap": "round",
-                                              "stroke-linejoin": "round"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-julio-108",
-                                            "name": "path 82",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M6-5Q-3-7-5-17L-8-23Q-7-28-3-25L4-18Q10-13 8-7",
-                                              "fill": "#edb38b"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
-                                          },
-                                          {
-                                            "id": "node-julio-109",
-                                            "name": "path 83",
-                                            "tag": "path",
-                                            "attrs": {
-                                              "d": "M6-6Q-2-7-5-17L-8-23Q-7-28-3-25L4-18",
-                                              "fill": "none",
-                                              "opacity": "1",
-                                              "stroke": "#bd7656",
-                                              "stroke-width": "1.1",
-                                              "stroke-linecap": "round",
-                                              "stroke-linejoin": "round"
-                                            },
-                                            "text": "",
-                                            "transform": {
-                                              "x": 0,
-                                              "y": 0,
-                                              "rotation": 0,
-                                              "sx": 1,
-                                              "sy": 1,
-                                              "opacity": 100
-                                            },
-                                            "visible": true,
-                                            "locked": false,
-                                            "children": []
+                                            "children": [
+                                              {
+                                                "id": "node-julio-119",
+                                                "name": "path 93",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-4.6 6.6Q-8.6 5.6-8.6 1.5V-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3C10.45-20.9 9.7-16.1 9.45-10.5L9.25-5C9.1-1 10 1 8 4Q6 8.5 2.1 8.5Q-2.8 8.5-4.6 6.6Z",
+                                                  "fill": "#edb38b"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-julio-120",
+                                                "name": "path 94",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-3.35-42.1L-1.75-24M1-39.1L2.5-24.5M4.7-35.4L6-25",
+                                                  "fill": "none",
+                                                  "opacity": "1",
+                                                  "stroke": "#c48662",
+                                                  "stroke-width": "1.08",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-julio-121",
+                                                "name": "path 95",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-8.6-42.55C-8.6-45-4.1-45.3-3.35-42.1Q.5-43.6 1-39.1Q4.1-40 4.7-35.4Q7.2-35.8 7.8-26.3",
+                                                  "fill": "none",
+                                                  "opacity": "0.84",
+                                                  "stroke": "#c48662",
+                                                  "stroke-width": "0.83",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "node-julio-122",
+                                                "name": "path 96",
+                                                "tag": "path",
+                                                "attrs": {
+                                                  "d": "M-8.6-42.1V1.5Q-8.6 4.6-6 6",
+                                                  "fill": "none",
+                                                  "opacity": "1",
+                                                  "stroke": "#b97350",
+                                                  "stroke-width": "1.02",
+                                                  "stroke-linecap": "round",
+                                                  "stroke-linejoin": "round"
+                                                },
+                                                "text": "",
+                                                "transform": {
+                                                  "x": 0,
+                                                  "y": 0,
+                                                  "rotation": 0,
+                                                  "sx": 1,
+                                                  "sy": 1,
+                                                  "opacity": 100
+                                                },
+                                                "visible": true,
+                                                "locked": false,
+                                                "children": []
+                                              }
+                                            ]
                                           }
                                         ]
                                       }
@@ -2528,7 +2818,7 @@
                         ]
                       },
                       {
-                        "id": "node-julio-110",
+                        "id": "node-julio-123",
                         "name": "julio-cabeca-25",
                         "tag": "g",
                         "attrs": {
@@ -2547,8 +2837,8 @@
                         "locked": false,
                         "children": [
                           {
-                            "id": "node-julio-111",
-                            "name": "ellipse 84",
+                            "id": "node-julio-124",
+                            "name": "ellipse 97",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "-76",
@@ -2571,8 +2861,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-julio-112",
-                            "name": "ellipse 85",
+                            "id": "node-julio-125",
+                            "name": "ellipse 98",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "76",
@@ -2595,8 +2885,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-julio-113",
-                            "name": "path 86",
+                            "id": "node-julio-126",
+                            "name": "path 99",
                             "tag": "path",
                             "attrs": {
                               "d": "M-79 1Q-69 8-76 19M79 1Q69 8 76 19",
@@ -2621,8 +2911,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-julio-114",
-                            "name": "path 87",
+                            "id": "node-julio-127",
+                            "name": "path 100",
                             "tag": "path",
                             "attrs": {
                               "d": "M-72-48C-73-76-40-91 0-88C44-90 72-72 73-43L69 31C64 62 41 91 5 96C-30 96-59 72-66 43Z",
@@ -2642,8 +2932,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-julio-115",
-                            "name": "path 88",
+                            "id": "node-julio-128",
+                            "name": "path 101",
                             "tag": "path",
                             "attrs": {
                               "d": "M-71-28C-72 9-64 47-39 65Q-12 86 12 81C-28 102-62 62-69 33Z",
@@ -2664,8 +2954,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-julio-116",
-                            "name": "ellipse 89",
+                            "id": "node-julio-129",
+                            "name": "ellipse 102",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "-50",
@@ -2689,8 +2979,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-julio-117",
-                            "name": "ellipse 90",
+                            "id": "node-julio-130",
+                            "name": "ellipse 103",
                             "tag": "ellipse",
                             "attrs": {
                               "cx": "50",
@@ -2714,7 +3004,7 @@
                             "children": []
                           },
                           {
-                            "id": "node-julio-118",
+                            "id": "node-julio-131",
                             "name": "julio-olhos-26",
                             "tag": "g",
                             "attrs": {},
@@ -2731,7 +3021,7 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-julio-119",
+                                "id": "node-julio-132",
                                 "name": "julio-e-27",
                                 "tag": "g",
                                 "attrs": {
@@ -2750,8 +3040,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-julio-120",
-                                    "name": "g 91",
+                                    "id": "node-julio-133",
+                                    "name": "g 104",
                                     "tag": "g",
                                     "attrs": {},
                                     "text": "",
@@ -2767,8 +3057,8 @@
                                     "locked": false,
                                     "children": [
                                       {
-                                        "id": "node-julio-121",
-                                        "name": "path 92",
+                                        "id": "node-julio-134",
+                                        "name": "path 105",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-23 0C-17 -18 16 -17 23 0C18 17 -16 17 -23 0Z",
@@ -2788,8 +3078,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-julio-122",
-                                        "name": "g 93",
+                                        "id": "node-julio-135",
+                                        "name": "g 106",
                                         "tag": "g",
                                         "attrs": {},
                                         "text": "",
@@ -2805,7 +3095,7 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-julio-123",
+                                            "id": "node-julio-136",
                                             "name": "julio-e-28",
                                             "tag": "g",
                                             "attrs": {},
@@ -2822,8 +3112,8 @@
                                             "locked": false,
                                             "children": [
                                               {
-                                                "id": "node-julio-124",
-                                                "name": "ellipse 94",
+                                                "id": "node-julio-137",
+                                                "name": "ellipse 107",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -2846,8 +3136,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-julio-125",
-                                                "name": "ellipse 95",
+                                                "id": "node-julio-138",
+                                                "name": "ellipse 108",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -2870,8 +3160,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-julio-126",
-                                                "name": "ellipse 96",
+                                                "id": "node-julio-139",
+                                                "name": "ellipse 109",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -2894,8 +3184,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-julio-127",
-                                                "name": "ellipse 97",
+                                                "id": "node-julio-140",
+                                                "name": "ellipse 110",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "-3",
@@ -2918,8 +3208,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-julio-128",
-                                                "name": "ellipse 98",
+                                                "id": "node-julio-141",
+                                                "name": "ellipse 111",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "6",
@@ -2944,8 +3234,8 @@
                                             ]
                                           },
                                           {
-                                            "id": "node-julio-129",
-                                            "name": "Recorte · g 93",
+                                            "id": "node-julio-142",
+                                            "name": "Recorte · g 106",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-23 0C-17 -18 16 -17 23 0C18 17 -16 17 -23 0Z",
@@ -2969,14 +3259,14 @@
                                         ],
                                         "effects": {
                                           "clip": {
-                                            "sourceId": "node-julio-129",
+                                            "sourceId": "node-julio-142",
                                             "rule": "nonzero"
                                           }
                                         }
                                       },
                                       {
-                                        "id": "node-julio-130",
-                                        "name": "path 99",
+                                        "id": "node-julio-143",
+                                        "name": "path 112",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-23 0C-17 -18 16 -17 23 0",
@@ -3001,8 +3291,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-julio-131",
-                                        "name": "Recorte · g 91",
+                                        "id": "node-julio-144",
+                                        "name": "Recorte · g 104",
                                         "tag": "rect",
                                         "attrs": {
                                           "x": "-29",
@@ -3031,14 +3321,14 @@
                                     ],
                                     "effects": {
                                       "clip": {
-                                        "sourceId": "node-julio-131",
+                                        "sourceId": "node-julio-144",
                                         "rule": "nonzero"
                                       }
                                     }
                                   },
                                   {
-                                    "id": "node-julio-132",
-                                    "name": "path 100",
+                                    "id": "node-julio-145",
+                                    "name": "path 113",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-23 0Q0 13 23 0",
@@ -3064,7 +3354,7 @@
                                 ]
                               },
                               {
-                                "id": "node-julio-133",
+                                "id": "node-julio-146",
                                 "name": "julio-d-29",
                                 "tag": "g",
                                 "attrs": {
@@ -3083,8 +3373,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-julio-134",
-                                    "name": "g 101",
+                                    "id": "node-julio-147",
+                                    "name": "g 114",
                                     "tag": "g",
                                     "attrs": {},
                                     "text": "",
@@ -3100,8 +3390,8 @@
                                     "locked": false,
                                     "children": [
                                       {
-                                        "id": "node-julio-135",
-                                        "name": "path 102",
+                                        "id": "node-julio-148",
+                                        "name": "path 115",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-23 0C-17 -18 16 -17 23 0C18 17 -16 17 -23 0Z",
@@ -3121,8 +3411,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-julio-136",
-                                        "name": "g 103",
+                                        "id": "node-julio-149",
+                                        "name": "g 116",
                                         "tag": "g",
                                         "attrs": {},
                                         "text": "",
@@ -3138,7 +3428,7 @@
                                         "locked": false,
                                         "children": [
                                           {
-                                            "id": "node-julio-137",
+                                            "id": "node-julio-150",
                                             "name": "julio-d-30",
                                             "tag": "g",
                                             "attrs": {},
@@ -3155,8 +3445,8 @@
                                             "locked": false,
                                             "children": [
                                               {
-                                                "id": "node-julio-138",
-                                                "name": "ellipse 104",
+                                                "id": "node-julio-151",
+                                                "name": "ellipse 117",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -3179,8 +3469,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-julio-139",
-                                                "name": "ellipse 105",
+                                                "id": "node-julio-152",
+                                                "name": "ellipse 118",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -3203,8 +3493,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-julio-140",
-                                                "name": "ellipse 106",
+                                                "id": "node-julio-153",
+                                                "name": "ellipse 119",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "1",
@@ -3227,8 +3517,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-julio-141",
-                                                "name": "ellipse 107",
+                                                "id": "node-julio-154",
+                                                "name": "ellipse 120",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "-3",
@@ -3251,8 +3541,8 @@
                                                 "children": []
                                               },
                                               {
-                                                "id": "node-julio-142",
-                                                "name": "ellipse 108",
+                                                "id": "node-julio-155",
+                                                "name": "ellipse 121",
                                                 "tag": "ellipse",
                                                 "attrs": {
                                                   "cx": "6",
@@ -3277,8 +3567,8 @@
                                             ]
                                           },
                                           {
-                                            "id": "node-julio-143",
-                                            "name": "Recorte · g 103",
+                                            "id": "node-julio-156",
+                                            "name": "Recorte · g 116",
                                             "tag": "path",
                                             "attrs": {
                                               "d": "M-23 0C-17 -18 16 -17 23 0C18 17 -16 17 -23 0Z",
@@ -3302,14 +3592,14 @@
                                         ],
                                         "effects": {
                                           "clip": {
-                                            "sourceId": "node-julio-143",
+                                            "sourceId": "node-julio-156",
                                             "rule": "nonzero"
                                           }
                                         }
                                       },
                                       {
-                                        "id": "node-julio-144",
-                                        "name": "path 109",
+                                        "id": "node-julio-157",
+                                        "name": "path 122",
                                         "tag": "path",
                                         "attrs": {
                                           "d": "M-23 0C-17 -18 16 -17 23 0",
@@ -3334,8 +3624,8 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "node-julio-145",
-                                        "name": "Recorte · g 101",
+                                        "id": "node-julio-158",
+                                        "name": "Recorte · g 114",
                                         "tag": "rect",
                                         "attrs": {
                                           "x": "-29",
@@ -3364,14 +3654,14 @@
                                     ],
                                     "effects": {
                                       "clip": {
-                                        "sourceId": "node-julio-145",
+                                        "sourceId": "node-julio-158",
                                         "rule": "nonzero"
                                       }
                                     }
                                   },
                                   {
-                                    "id": "node-julio-146",
-                                    "name": "path 110",
+                                    "id": "node-julio-159",
+                                    "name": "path 123",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-23 0Q0 13 23 0",
@@ -3399,8 +3689,8 @@
                             ]
                           },
                           {
-                            "id": "node-julio-147",
-                            "name": "path 111",
+                            "id": "node-julio-160",
+                            "name": "path 124",
                             "tag": "path",
                             "attrs": {
                               "d": "M-7 9C-12 23-15 34-9 39Q3 46 14 36Q8 30 5 28L2 11Z",
@@ -3420,8 +3710,8 @@
                             "children": []
                           },
                           {
-                            "id": "node-julio-148",
-                            "name": "path 112",
+                            "id": "node-julio-161",
+                            "name": "path 125",
                             "tag": "path",
                             "attrs": {
                               "d": "M-9 37Q3 44 14 36",
@@ -3446,7 +3736,7 @@
                             "children": []
                           },
                           {
-                            "id": "node-julio-149",
+                            "id": "node-julio-162",
                             "name": "julio-sobrancelha-e-31",
                             "tag": "g",
                             "attrs": {},
@@ -3463,8 +3753,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-julio-150",
-                                "name": "path 113",
+                                "id": "node-julio-163",
+                                "name": "path 126",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-57-33Q-37-44-16-36",
@@ -3491,7 +3781,7 @@
                             ]
                           },
                           {
-                            "id": "node-julio-151",
+                            "id": "node-julio-164",
                             "name": "julio-sobrancelha-d-32",
                             "tag": "g",
                             "attrs": {},
@@ -3508,8 +3798,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-julio-152",
-                                "name": "path 114",
+                                "id": "node-julio-165",
+                                "name": "path 127",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M17-36Q40-45 59-34",
@@ -3536,8 +3826,8 @@
                             ]
                           },
                           {
-                            "id": "node-julio-153",
-                            "name": "path 115",
+                            "id": "node-julio-166",
+                            "name": "path 128",
                             "tag": "path",
                             "attrs": {
                               "d": "M-63 29Q-56 24-51 27M52 27Q58 24 63 28",
@@ -3562,7 +3852,7 @@
                             "children": []
                           },
                           {
-                            "id": "node-julio-154",
+                            "id": "node-julio-167",
                             "name": "julio-boca-33",
                             "tag": "g",
                             "attrs": {
@@ -3581,7 +3871,7 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-julio-155",
+                                "id": "node-julio-168",
                                 "name": "julio-boca-rest",
                                 "tag": "g",
                                 "attrs": {},
@@ -3598,8 +3888,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-julio-156",
-                                    "name": "path 116",
+                                    "id": "node-julio-169",
+                                    "name": "path 129",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-24 0Q0 15 25-1",
@@ -3624,8 +3914,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-julio-157",
-                                    "name": "path 117",
+                                    "id": "node-julio-170",
+                                    "name": "path 130",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-14 13Q1 18 16 12",
@@ -3652,7 +3942,7 @@
                                 ]
                               },
                               {
-                                "id": "node-julio-158",
+                                "id": "node-julio-171",
                                 "name": "julio-boca-MBP",
                                 "tag": "g",
                                 "attrs": {
@@ -3671,8 +3961,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-julio-159",
-                                    "name": "path 118",
+                                    "id": "node-julio-172",
+                                    "name": "path 131",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-24 2Q-10-4 0 0Q12-5 25 1Q10 13 0 9Q-12 13-24 2Z",
@@ -3694,7 +3984,7 @@
                                 ]
                               },
                               {
-                                "id": "node-julio-160",
+                                "id": "node-julio-173",
                                 "name": "julio-boca-A",
                                 "tag": "g",
                                 "attrs": {
@@ -3713,8 +4003,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-julio-161",
-                                    "name": "path 119",
+                                    "id": "node-julio-174",
+                                    "name": "path 132",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-24-3Q0-13 24-3Q22 28 0 29Q-22 28-24-3Z",
@@ -3734,8 +4024,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-julio-162",
-                                    "name": "path 120",
+                                    "id": "node-julio-175",
+                                    "name": "path 133",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-16 21Q0 10 16 21Q0 35-16 21Z",
@@ -3755,8 +4045,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-julio-163",
-                                    "name": "path 121",
+                                    "id": "node-julio-176",
+                                    "name": "path 134",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-21-2Q0-8 21-2L18 5Q0 9-18 5Z",
@@ -3778,7 +4068,7 @@
                                 ]
                               },
                               {
-                                "id": "node-julio-164",
+                                "id": "node-julio-177",
                                 "name": "julio-boca-E",
                                 "tag": "g",
                                 "attrs": {
@@ -3797,8 +4087,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-julio-165",
-                                    "name": "path 122",
+                                    "id": "node-julio-178",
+                                    "name": "path 135",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-29-2Q0 6 29-2Q21 23 0 24Q-21 23-29-2Z",
@@ -3818,8 +4108,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-julio-166",
-                                    "name": "path 123",
+                                    "id": "node-julio-179",
+                                    "name": "path 136",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-26 0Q0 8 26 0L21 8Q0 14-21 8Z",
@@ -3839,8 +4129,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-julio-167",
-                                    "name": "path 124",
+                                    "id": "node-julio-180",
+                                    "name": "path 137",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-12 19Q0 13 12 19Q0 26-12 19",
@@ -3862,7 +4152,7 @@
                                 ]
                               },
                               {
-                                "id": "node-julio-168",
+                                "id": "node-julio-181",
                                 "name": "julio-boca-I",
                                 "tag": "g",
                                 "attrs": {
@@ -3881,8 +4171,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-julio-169",
-                                    "name": "path 125",
+                                    "id": "node-julio-182",
+                                    "name": "path 138",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-28-1Q0 3 28-1L23 12Q0 23-23 12Z",
@@ -3908,7 +4198,7 @@
                                 ]
                               },
                               {
-                                "id": "node-julio-170",
+                                "id": "node-julio-183",
                                 "name": "julio-boca-O",
                                 "tag": "g",
                                 "attrs": {
@@ -3927,8 +4217,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-julio-171",
-                                    "name": "ellipse 126",
+                                    "id": "node-julio-184",
+                                    "name": "ellipse 139",
                                     "tag": "ellipse",
                                     "attrs": {
                                       "cx": "0",
@@ -3951,8 +4241,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-julio-172",
-                                    "name": "ellipse 127",
+                                    "id": "node-julio-185",
+                                    "name": "ellipse 140",
                                     "tag": "ellipse",
                                     "attrs": {
                                       "cx": "0",
@@ -3977,7 +4267,7 @@
                                 ]
                               },
                               {
-                                "id": "node-julio-173",
+                                "id": "node-julio-186",
                                 "name": "julio-boca-U",
                                 "tag": "g",
                                 "attrs": {
@@ -3996,8 +4286,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-julio-174",
-                                    "name": "ellipse 128",
+                                    "id": "node-julio-187",
+                                    "name": "ellipse 141",
                                     "tag": "ellipse",
                                     "attrs": {
                                       "cx": "0",
@@ -4022,7 +4312,7 @@
                                 ]
                               },
                               {
-                                "id": "node-julio-175",
+                                "id": "node-julio-188",
                                 "name": "julio-boca-FV",
                                 "tag": "g",
                                 "attrs": {
@@ -4041,8 +4331,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-julio-176",
-                                    "name": "path 129",
+                                    "id": "node-julio-189",
+                                    "name": "path 142",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-23 1Q0 9 23 1Q16 18 0 19Q-16 18-23 1Z",
@@ -4062,8 +4352,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-julio-177",
-                                    "name": "path 130",
+                                    "id": "node-julio-190",
+                                    "name": "path 143",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-19 2Q0 8 19 2L13 8H-13Z",
@@ -4085,7 +4375,7 @@
                                 ]
                               },
                               {
-                                "id": "node-julio-178",
+                                "id": "node-julio-191",
                                 "name": "julio-boca-L",
                                 "tag": "g",
                                 "attrs": {
@@ -4104,8 +4394,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-julio-179",
-                                    "name": "ellipse 131",
+                                    "id": "node-julio-192",
+                                    "name": "ellipse 144",
                                     "tag": "ellipse",
                                     "attrs": {
                                       "cx": "0",
@@ -4128,8 +4418,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-julio-180",
-                                    "name": "path 132",
+                                    "id": "node-julio-193",
+                                    "name": "path 145",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-10 21V4Q0-5 10 4V21Z",
@@ -4151,7 +4441,7 @@
                                 ]
                               },
                               {
-                                "id": "node-julio-181",
+                                "id": "node-julio-194",
                                 "name": "julio-boca-SZ",
                                 "tag": "g",
                                 "attrs": {
@@ -4170,8 +4460,8 @@
                                 "locked": false,
                                 "children": [
                                   {
-                                    "id": "node-julio-182",
-                                    "name": "path 133",
+                                    "id": "node-julio-195",
+                                    "name": "path 146",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-25-1Q0-8 25-1L20 12Q0 18-20 12Z",
@@ -4195,8 +4485,8 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "node-julio-183",
-                                    "name": "path 134",
+                                    "id": "node-julio-196",
+                                    "name": "path 147",
                                     "tag": "path",
                                     "attrs": {
                                       "d": "M-18 5H18",
@@ -4225,7 +4515,7 @@
                             ]
                           },
                           {
-                            "id": "node-julio-184",
+                            "id": "node-julio-197",
                             "name": "julio-oculos-34",
                             "tag": "g",
                             "attrs": {},
@@ -4242,8 +4532,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-julio-185",
-                                "name": "path 135",
+                                "id": "node-julio-198",
+                                "name": "path 148",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-72-19Q-40-27-9-19L-10 16Q-40 28-68 17ZM9-19Q40-27 72-19L68 17Q40 28 10 16Z",
@@ -4267,8 +4557,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-julio-186",
-                                "name": "path 136",
+                                "id": "node-julio-199",
+                                "name": "path 149",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-9-9Q0-15 9-9M-73-13L-82-9M73-13L82-9",
@@ -4293,8 +4583,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-julio-187",
-                                "name": "ellipse 137",
+                                "id": "node-julio-200",
+                                "name": "ellipse 150",
                                 "tag": "ellipse",
                                 "attrs": {
                                   "cx": "-70",
@@ -4317,8 +4607,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-julio-188",
-                                "name": "ellipse 138",
+                                "id": "node-julio-201",
+                                "name": "ellipse 151",
                                 "tag": "ellipse",
                                 "attrs": {
                                   "cx": "70",
@@ -4341,8 +4631,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-julio-189",
-                                "name": "path 139",
+                                "id": "node-julio-202",
+                                "name": "path 152",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-61-16Q-47-21-36-20M23-18Q35-22 45-21",
@@ -4369,7 +4659,7 @@
                             ]
                           },
                           {
-                            "id": "node-julio-190",
+                            "id": "node-julio-203",
                             "name": "julio-cabelo-frente-35",
                             "tag": "g",
                             "attrs": {},
@@ -4386,8 +4676,8 @@
                             "locked": false,
                             "children": [
                               {
-                                "id": "node-julio-191",
-                                "name": "path 140",
+                                "id": "node-julio-204",
+                                "name": "path 153",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-73-51C-76-80-52-96-30-91C-12-109 12-99 21-89C34-99 52-91 57-78C35-83 30-73 20-70C5-67-5-73-13-80C-29-72-38-77-47-77C-52-66-61-57-73-51Z",
@@ -4407,8 +4697,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-julio-192",
-                                "name": "path 141",
+                                "id": "node-julio-205",
+                                "name": "path 154",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-77-36L-63-28L-64 0L-75 3Z",
@@ -4428,8 +4718,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-julio-193",
-                                "name": "path 142",
+                                "id": "node-julio-206",
+                                "name": "path 155",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M77-36L64-28L65 0L75 3Z",
@@ -4449,8 +4739,8 @@
                                 "children": []
                               },
                               {
-                                "id": "node-julio-194",
-                                "name": "path 143",
+                                "id": "node-julio-207",
+                                "name": "path 156",
                                 "tag": "path",
                                 "attrs": {
                                   "d": "M-58-73Q-38-91-22-85M-8-91Q3-97 15-85M-69-50L-70-28",

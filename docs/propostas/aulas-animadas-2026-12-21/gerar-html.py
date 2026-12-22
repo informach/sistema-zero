@@ -62,7 +62,7 @@ def references():
     return ''.join(out)
 
 def gallery():
-    return '<div class="gallery">'+''.join(f'<figure class="portrait"><div class="art">{inline(c["id"],"gal-"+c["id"])}</div><figcaption><b>{e(c["nome"])}</b>{e(c["idade"])} · frontal<br><span class="mini">'+('Arte oficial preservada' if c.get('kind')=='official-existing' else 'Fonte vetorial articulada')+f'</span><br><a href="../../../{c["path"]}" download>Arquivo SVG</a></figcaption></figure>' for c in CAST)+'</div>'
+    return '<div class="gallery">'+''.join(f'<figure class="portrait"><div class="art">{inline(c["id"],"gal-"+c["id"])}</div><figcaption><b>{e(c["nome"])}</b>{e(c["idade"])} · frontal<br><span class="mini">'+('Arte oficial preservada' if c.get('kind')=='official-existing' else 'Fonte vetorial articulada')+f'</span><br><a href="../../../{c["path"]}" download>Arquivo SVG</a></figcaption></figure>' for c in CAST if c.get('kind')!='guest')+'</div>'+f'''<article id="vivi" class="vivi-guest"><div>{inline("vivi","gal-vivi")}</div><div><span class="tag">Psicóloga convidada</span><h3>Vivianne Lima · Vivi</h3><p>No treinamento para pais de crianças autistas, Vivi conduz a aula. A família pode participar das cenas que ilustram situações de casa.</p><p>Voz de produção <strong>ViviPro</strong> no ElevenLabs. <a href="evidencias/vivi-voz.mp4">Ver e ouvir a amostra sincronizada de 3 segundos</a>.</p><p>O teste manual de atuação funciona sem som.</p><p><a href="revisao-visual.html?personagem=vivi#comparar">Comparar com a referência</a> · <a href="index.html?personagem=vivi#rig">Testar a atuação</a></p><p><a href="../../../art/aulas/flat-2d/prototipos/vivi.svg" download>Baixar SVG</a> · <a href="../../../art/aulas/flat-2d/edisvg/vivi.edisvg" download>Projeto EdiSVG</a></p></div></article>'''
 
 def cover():
     out='<rect width="1440" height="590" fill="#eaf1ff"/><path d="M0 490Q340 390 715 475T1440 440V590H0Z" fill="#d8e5f8"/>'
@@ -199,7 +199,7 @@ def main():
      'REFERENCES':references(),'CHILD_PROFILES':profiles('child'),'TEEN_PROFILES':profiles('teen'),
      'CAST_GALLERY':gallery(),'LESSON_STAGE':lesson(),'CAMERA_STAGE':camera(),'TRANSITION_STAGE':transition(),
      'RIG_INITIAL':inline('helena','rig-inicial',True),
-     'CAST_OPTIONS':''.join(f'<option value="{c["id"]}">{e(c["nome"])} · {e(c["idade"])}</option>' for c in CAST if c.get('kind')!='official-existing'),
+     'CAST_OPTIONS':''.join(f'<option value="{c["id"]}">{e(c["nome"])} · {e(c.get("papel",c["idade"]))}</option>' for c in CAST if c.get('kind')!='official-existing'),
      'RIG_TEMPLATES':''.join(f'<template id="rig-template-{c["id"]}">{inline(c["id"],"rig-tpl-"+c["id"])}</template>' for c in CAST if c.get('kind')!='official-existing'),
      'STORYBOARDS':storyboards()}
     chapters=[];nav=[]
