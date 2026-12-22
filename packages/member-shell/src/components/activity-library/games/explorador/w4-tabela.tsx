@@ -1,13 +1,14 @@
 'use client'
 
 import {
-  VIS_TABELA_FACES,
   visTabelaCasa,
   visTabelaCertos,
   visTabelaDaSoma,
+  visTabelaFaces,
   visTabelaFala,
   visTabelaLado,
   visTabelaMaximos,
+  visTabelaNomes,
   visTabelaSemCara,
   visTabelaSomaDe,
   visTabelaTotal,
@@ -32,6 +33,10 @@ import type { ExploradorGameProps } from './tipos'
  * (o X pisca) e `soma` (as casas marcadas piscam). Tudo por toque: não há arrasto.
  *
  * As coordenadas são as do quadro (1152 × 552): as do protótipo menos 24 e 112.
+ *
+ * Com `eventos` (só nas moedas, o Realizador 45): os nomes e as saídas do dia a dia (“1º cliente”,
+ * “Pix”, “cartão”) no lugar das moedas; cada saída vira uma ficha dourada com a inicial, e “sem
+ * cara” vira “sem <1ª saída>”. Sem o campo, a tela de sempre.
  */
 
 /** A geometria de cada tabela: moedas e dados. */
@@ -55,13 +60,17 @@ function Estilos() {
 const PULSA = 'w4-pulsa .6s ease-in-out 3'
 const APARECE = 'w4-aparece .3s ease both'
 
-/** Uma moeda (cara com rosto, coroa com coroa) no quadro 24 × 24, escalada para `s`. */
+/**
+ * Uma moeda (cara com rosto, coroa com coroa) no quadro 24 × 24, escalada para `s`. Com `letra`
+ * (as saídas do dia a dia, `eventos`), a ficha dourada mostra a inicial no lugar do desenho.
+ */
 function Moeda({
   face,
+  letra,
   x = 0,
   y = 0,
   s = 24,
-}: Readonly<{ face: string; x?: number; y?: number; s?: number }>) {
+}: Readonly<{ face: string; letra?: string; x?: number; y?: number; s?: number }>) {
   return (
     <g transform={`translate(${x} ${y}) scale(${(s / 24).toFixed(4)})`}>
       <circle cx="12" cy="12" r="10.6" fill={OURO} stroke={OURO_ESCURO} strokeWidth="1.6" />
@@ -74,7 +83,19 @@ function Moeda({
         strokeWidth=".8"
         strokeOpacity=".6"
       />
-      {face === 'cara' ? (
+      {letra !== undefined ? (
+        <text
+          x="12"
+          y="16.4"
+          textAnchor="middle"
+          fontSize="11.5"
+          fontWeight="800"
+          fill={MARROM}
+          fontFamily="var(--font-nunito, Nunito), var(--font-sans, sans-serif)"
+        >
+          {letra}
+        </text>
+      ) : face === 'cara' ? (
         <>
           <circle cx="9" cy="10.5" r="1.4" fill={MARROM} />
           <circle cx="15" cy="10.5" r="1.4" fill={MARROM} />
@@ -184,6 +205,12 @@ export function VisTabelaGame({
   const parado = disabled || mode === 'still'
   const tema = temaAula(config.tema)
   const moedas = config.objeto === 'moedas'
+  /** As saídas e os nomes: as faces das moedas, ou os do dia a dia (`eventos`). */
+  const faces = visTabelaFaces(config)
+  const nomes = visTabelaNomes(config)
+  const dia = config.eventos !== undefined
+  const alvo = dia ? (faces[0] ?? '') : 'cara'
+  const letra = (face: string) => (dia ? face.charAt(0).toUpperCase() : undefined)
   const g = G[config.objeto]
   const lado = visTabelaLado(config)
   const total = visTabelaTotal(config)
@@ -228,7 +255,7 @@ export function VisTabelaGame({
     onPlay({ ...play, casas: depois })
     if (depois.length >= total) return onSay(visTabelaFala.pronta(config))
     if (moedas && lista.some(([i, j]) => visTabelaSemCara(config, i, j)))
-      return onSay(visTabelaFala.semCara)
+      return onSay(visTabelaFala.semAlvo(config))
     if (lista.length > 1) return onSay(visTabelaFala.linha(config, fim[0], total - depois.length))
     onSay(visTabelaFala.casa(config, fim[0], fim[1]))
   }
@@ -333,8 +360,8 @@ export function VisTabelaGame({
             color: tema.deep,
           }}
         >
-          <span style={{ alignSelf: 'flex-end' }}>{moedas ? '2ª moeda →' : '2º →'}</span>
-          <span>{moedas ? '1ª moeda ↓' : '1º ↓'}</span>
+          <span style={{ alignSelf: 'flex-end' }}>{moedas ? `${nomes[1]} →` : '2º →'}</span>
+          <span>{moedas ? `${nomes[0]} ↓` : '1º ↓'}</span>
         </div>
 
         {/* As colunas: as faces da 2ª moeda, ou o 2º dado */}
@@ -343,7 +370,7 @@ export function VisTabelaGame({
             <div
               key={j}
               role="img"
-              aria-label={`2ª moeda: ${VIS_TABELA_FACES[j]}`}
+              aria-label={`${nomes[1]}: ${faces[j]}`}
               className="flex items-center justify-center"
               style={{
                 ...em(x(j), g.top, g.cw, g.hh),
@@ -353,11 +380,9 @@ export function VisTabelaGame({
               }}
             >
               <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
-                <Moeda face={VIS_TABELA_FACES[j] ?? 'cara'} />
+                <Moeda face={faces[j] ?? 'cara'} letra={letra(faces[j] ?? '')} />
               </svg>
-              <span style={{ ...BALOO, fontSize: 22, color: tema.deep }}>
-                {VIS_TABELA_FACES[j]}
-              </span>
+              <span style={{ ...BALOO, fontSize: 22, color: tema.deep }}>{faces[j]}</span>
             </div>
           ) : (
             <div
@@ -379,15 +404,17 @@ export function VisTabelaGame({
         {/* As linhas: a face da 1ª moeda, ou o 1º dado; e as casas */}
         {linhas.map((i) => {
           const linhaCheia = linhas.every((j) => casas.has(visTabelaCasa(config, i, j)))
-          const face = VIS_TABELA_FACES[i] ?? 'cara'
+          const face = faces[i] ?? 'cara'
           return (
             <div key={i}>
               <button
                 type="button"
                 aria-label={
-                  moedas
-                    ? `1ª moeda: ${face}. Testar as faces da 2ª`
-                    : `1º dado: ${i + 1}. Preencher a linha`
+                  !moedas
+                    ? `1º dado: ${i + 1}. Preencher a linha`
+                    : dia
+                      ? `${nomes[0]}: ${face}. Testar os do ${nomes[1]}`
+                      : `1ª moeda: ${face}. Testar as faces da 2ª`
                 }
                 disabled={parado}
                 onClick={() => tocaLinha(i)}
@@ -405,7 +432,7 @@ export function VisTabelaGame({
                 {moedas ? (
                   <>
                     <svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true">
-                      <Moeda face={face} />
+                      <Moeda face={face} letra={letra(face)} />
                     </svg>
                     <span style={{ ...BALOO, fontSize: 20, color: tema.deep }}>{face}</span>
                   </>
@@ -435,12 +462,18 @@ export function VisTabelaGame({
                       ? tema.board
                       : '#ffffff'
                 const pisca = (sem && on && piscaX) || (sete && piscaSoma)
-                const outra = moedas ? (VIS_TABELA_FACES[j] ?? 'cara') : ''
+                const outra = moedas ? (faces[j] ?? 'cara') : ''
                 return (
                   <button
                     key={j}
                     type="button"
-                    aria-label={moedas ? `${face} na 1ª, ${outra} na 2ª` : `${i + 1} e ${j + 1}`}
+                    aria-label={
+                      !moedas
+                        ? `${i + 1} e ${j + 1}`
+                        : dia
+                          ? `${face} no ${nomes[0]}, ${outra} no ${nomes[1]}`
+                          : `${face} na 1ª, ${outra} na 2ª`
+                    }
                     aria-pressed={moedas || !cheia ? on : sete}
                     data-casa={k}
                     disabled={parado}
@@ -467,8 +500,8 @@ export function VisTabelaGame({
                         aria-hidden="true"
                         style={{ opacity: sem ? 0.45 : 1, animation: APARECE }}
                       >
-                        <Moeda face={face} x={0} y={1} />
-                        <Moeda face={outra} x={27} y={1} />
+                        <Moeda face={face} letra={letra(face)} x={0} y={1} />
+                        <Moeda face={outra} letra={letra(outra)} x={27} y={1} />
                       </svg>
                     ) : null}
                     {moedas && sem && on ? (
@@ -499,7 +532,7 @@ export function VisTabelaGame({
                             color: '#a8222e',
                           }}
                         >
-                          sem cara
+                          sem {alvo}
                         </span>
                       </>
                     ) : null}
@@ -608,12 +641,12 @@ export function VisTabelaGame({
           >
             {`${total} − 1 =`}
           </span>
-          {lacuna(1, 518, REG_Y, 1, 'Casos com cara')}
+          {lacuna(1, 518, REG_Y, 1, `Casos com ${alvo}`)}
 
           {/* A chance de ao menos uma cara */}
           <div
             role="group"
-            aria-label="A chance de ao menos uma cara"
+            aria-label={dia ? `A chance de ao menos um ${alvo}` : 'A chance de ao menos uma cara'}
             style={{
               ...em(548, 84, 290, 250),
               boxSizing: 'border-box',
@@ -635,7 +668,7 @@ export function VisTabelaGame({
             >
               a chance de
               <br />
-              ao menos uma cara
+              {dia ? `ao menos um ${alvo}` : 'ao menos uma cara'}
             </span>
             <div
               aria-live="polite"
@@ -661,10 +694,10 @@ export function VisTabelaGame({
               }}
             >
               {ok(1)
-                ? `${certos[1]} casos com cara, de ${certos[0]}`
+                ? `${certos[1]} casos com ${alvo}, de ${certos[0]}`
                 : ok(0)
-                  ? `casos com cara, de ${certos[0]}`
-                  : 'casos com cara, de todos'}
+                  ? `casos com ${alvo}, de ${certos[0]}`
+                  : `casos com ${alvo}, de todos`}
             </span>
           </div>
         </>

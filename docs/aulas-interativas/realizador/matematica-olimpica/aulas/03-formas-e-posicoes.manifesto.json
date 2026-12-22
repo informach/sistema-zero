@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-3-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O que a vista de cima esconde\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 1."
     },
     {
       "key": "video-3-ideia-1",
-      "plannedVideo": "Título: Lados e cantos\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-3-ideia-2",
-      "plannedVideo": "Título: Sólidos à nossa volta\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-3-ideia-3",
-      "plannedVideo": "Título: Direita, esquerda e entre\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-3-ideia-4",
-      "plannedVideo": "Título: Caminhos na malha\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-3-ideia-5",
-      "plannedVideo": "Título: Montar e ver\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Tocar uma a uma ou somar as alturas\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: três colunas de 2, 3 e 4, apoiadas na mesa. Somando as alturas: 9.",
+              "rever": "No vídeo: de cima aparece só o topo de cada pilha.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -51,26 +35,26 @@
                 "config": {
                   "mechanic": "aula_rea_vistas",
                   "momento": 1,
-                  "alturas": [2, 3, 4],
+                  "alturas": [3, 5, 2],
                   "parcelas": true,
                   "plano": ["Ver de frente", "Contar as colunas", "Somar"],
                   "tema": "#2b3d6e",
                   "previsao": {
-                    "pergunta": "Olhando de cima, quantos quadrados você vai ver?",
-                    "opcoes": ["3", "9"]
+                    "pergunta": "Olhando de cima, o que você vai ver?",
+                    "opcoes": ["Um quadrado por coluna", "Um quadrado por cubinho"]
                   },
                   "situacao": {
-                    "contexto": "No depósito há 3 pilhas de caixas iguais, com 5, 7 e 6 caixas. Vistas de cima, aparecem só 3 tampas. Quantas caixas há?",
+                    "contexto": "No estoque, os sacos de argamassa estão em 3 pilhas, de 8, 6 e 9 sacos. Do alto da escada, aparecem só 3. Quantos há?",
                     "metodos": [
-                      "Contar as tampas que aparecem: 3",
-                      "Somar a altura de cada pilha",
-                      "Estimar pelo tamanho do depósito"
+                      "Contar os sacos que aparecem do alto",
+                      "Somar a altura das 3 pilhas",
+                      "Ver quanto foi comprado no mês"
                     ],
-                    "pergunta": "Por que esse caminho serve?",
+                    "pergunta": "Por que esse caminho conta todos os sacos?",
                     "razoes": [
-                      "Porque de cima dá para ver tudo.",
-                      "Porque as pilhas estão em ordem de altura.",
-                      "Cada caixa está em uma pilha só: somar as pilhas conta todas, sem repetir."
+                      "Porque a pilha mais alta tem 9, e as outras são parecidas.",
+                      "Porque do alto dá para ver todas as pilhas.",
+                      "Cada saco está em uma pilha só: somar as alturas conta todos, sem repetir."
                     ]
                   }
                 },
@@ -78,22 +62,22 @@
                   "mechanic": "aula_rea_vistas",
                   "registro": [
                     {
-                      "certo": 9,
+                      "certo": 10,
                       "erros": [
                         {
                           "valor": 3,
                           "fala": "3 é o que se vê de cima: só os topos. Embaixo de cada topo há uma coluna."
                         },
                         {
-                          "valor": 4,
-                          "fala": "4 é só a coluna mais alta. As outras também têm cubinhos."
+                          "valor": 5,
+                          "fala": "5 é só a coluna mais alta. As outras também têm cubinhos."
                         },
                         {
-                          "valor": 12,
-                          "fala": "Nem toda coluna tem 4: os tracejados não existem. Conte cada coluna como ela é."
+                          "valor": 15,
+                          "fala": "Nem toda coluna tem 5: os tracejados não existem. Conte cada coluna como ela é."
                         },
                         {
-                          "valor": 24,
+                          "valor": 30,
                           "fala": "Multiplicar as alturas não conta cubinhos: cada cubinho está numa coluna só."
                         }
                       ],
@@ -106,28 +90,28 @@
                       "marca": "cima"
                     },
                     {
-                      "valor": 4,
+                      "valor": 5,
                       "marca": "alta"
                     },
                     {
-                      "valor": 12,
+                      "valor": 15,
                       "marca": "cheias"
                     }
                   ],
-                  "explanation": "Isso! 2 + 3 + 4 = 9 cubinhos: cada coluna conta com a sua altura.",
+                  "explanation": "Isso! 3 + 5 + 2 = 10 cubinhos: cada coluna conta com a sua altura, e nenhum cubinho entra duas vezes.",
                   "previsao": 0,
                   "situacao": {
                     "metodo": 1,
                     "falasMetodos": [
-                      "3 são só os topos. Embaixo de cada tampa há uma pilha inteira.",
-                      "É a mesma matemática da aula: 5 + 7 + 6 = 18 caixas, cada pilha com sua altura.",
-                      "Faz sentido na vida, mas não responde: a pergunta pede o número exato de caixas."
+                      "Do alto aparece só o saco de cima de cada pilha: embaixo de cada um há uma pilha inteira.",
+                      "É a mesma matemática da aula: 8 + 6 + 9 = 23 sacos, cada pilha com a sua altura.",
+                      "Faz sentido na loja, mas não responde: o que foi comprado não é o que está nas pilhas hoje."
                     ],
                     "certa": 2,
                     "falas": [
-                      "De cima só aparecem 3 tampas: as caixas de baixo ficam escondidas.",
-                      "A ordem não muda nada: em qualquer ordem, 5 + 7 + 6 = 18.",
-                      "Isso! 2 + 3 + 4 = 9 cubinhos: cada coluna conta com a sua altura."
+                      "Pela mais alta seriam 3 × 9 = 27, 4 a mais: as pilhas não têm a mesma altura.",
+                      "Ver as pilhas não é ver os sacos: do alto, cada pilha mostra só 1.",
+                      "Isso! 3 + 5 + 2 = 10 cubinhos: cada coluna conta com a sua altura, e nenhum cubinho entra duas vezes."
                     ]
                   }
                 }
@@ -136,24 +120,24 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
+              "rever": "No vídeo: a vista de frente mostra a altura de cada pilha.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora colunas de 4, 5 e 6. Quantos cubinhos há ao todo? Use as vistas e o teclado.",
+                "prompt": "Agora colunas de 4, 6 e 3. Quantos cubinhos há ao todo? Use as vistas e o teclado.",
                 "hints": [
                   "Uma vista sozinha pode esconder cubinhos. Qual vista mostra as alturas?"
                 ],
                 "config": {
                   "mechanic": "aula_rea_vistas",
                   "momento": 2,
-                  "alturas": [4, 5, 6],
+                  "alturas": [4, 6, 3],
                   "parcelas": false,
                   "plano": ["Ver de frente", "Somar as colunas"],
                   "tema": "#2b3d6e",
                   "previsao": {
-                    "pergunta": "Cada coluna ganhou 2 cubinhos. O total aumenta quanto?",
-                    "opcoes": ["2", "6", "9"]
+                    "pergunta": "Cada coluna ganhou 1 cubinho. O total aumenta quanto?",
+                    "opcoes": ["Aumenta 1", "Aumenta 3", "Aumenta 6"]
                   },
                   "situacao": {
                     "contexto": "Uma estante tem 4 prateleiras. De frente, aparecem 6 livros em cada uma, mas atrás de cada livro há outro. Quantos livros há?",
@@ -174,7 +158,7 @@
                   "mechanic": "aula_rea_vistas",
                   "registro": [
                     {
-                      "certo": 15,
+                      "certo": 13,
                       "erros": [
                         {
                           "valor": 3,
@@ -187,6 +171,14 @@
                         {
                           "valor": 18,
                           "fala": "Nem toda coluna tem 6: os tracejados não existem. Conte cada coluna como ela é."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 era o total de antes. Cada coluna ganhou cubinhos: olhe de frente."
+                        },
+                        {
+                          "valor": 72,
+                          "fala": "Multiplicar as alturas não conta cubinhos: cada cubinho está numa coluna só."
                         }
                       ],
                       "outro": "Olhe de frente e some a altura de cada coluna."
@@ -206,7 +198,7 @@
                       "marca": "cheias"
                     }
                   ],
-                  "explanation": "4 + 5 + 6 = 15 cubinhos, contando os que a vista esconde.",
+                  "explanation": "4 + 6 + 3 = 13 cubinhos, contando os que a vista de cima esconde: 3 a mais que antes, um por coluna.",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 0,
@@ -218,7 +210,7 @@
                     "certa": 1,
                     "falas": [
                       "Estimativa não prova: com 5 livros por prateleira, seriam 40.",
-                      "4 + 5 + 6 = 15 cubinhos, contando os que a vista esconde.",
+                      "4 + 6 + 3 = 13 cubinhos, contando os que a vista de cima esconde: 3 a mais que antes, um por coluna.",
                       "Ser par não tem a ver: o que dobra a conta é a fileira escondida atrás."
                     ]
                   }
@@ -231,14 +223,14 @@
     },
     {
       "key": "video-3-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: as caixas do fundo da prateleira\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
+      "title": "O que a vista de cima esconde",
+      "objective": "Contar os blocos de uma construção a partir de vistas fixas, explicar o que a vista de cima e a de frente mostram e escondem e somar as alturas das colunas, sem contar nenhum bloco duas vezes nem deixar bloco escondido de fora.",
       "intent": "explanation",
       "blockKeys": ["video-3-ideia"],
       "workspaceKey": null,
@@ -251,8 +243,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Lados e cantos",
-      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
+      "title": "Tocar uma a uma ou somar as alturas",
+      "objective": "Contar os blocos de uma construção a partir de vistas fixas, explicar o que a vista de cima e a de frente mostram e escondem e somar as alturas das colunas, sem contar nenhum bloco duas vezes nem deixar bloco escondido de fora.",
       "intent": "explanation",
       "blockKeys": ["video-3-ideia-1"],
       "workspaceKey": null,
@@ -264,65 +256,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Sólidos à nossa volta",
-      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-3-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-3-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Direita, esquerda e entre",
-      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-3-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-3-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Caminhos na malha",
-      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-3-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-3-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Montar e ver",
-      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-3-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-3-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
+      "objective": "Contar os blocos de uma construção a partir de vistas fixas, explicar o que a vista de cima e a de frente mostram e escondem e somar as alturas das colunas, sem contar nenhum bloco duas vezes nem deixar bloco escondido de fora.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -335,8 +271,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
+      "title": "Conferir a solução: as caixas do fundo da prateleira",
+      "objective": "Contar os blocos de uma construção a partir de vistas fixas, explicar o que a vista de cima e a de frente mostram e escondem e somar as alturas das colunas, sem contar nenhum bloco duas vezes nem deixar bloco escondido de fora.",
       "intent": "explanation",
       "blockKeys": ["video-3-conferir"],
       "workspaceKey": null,
@@ -348,5 +284,13 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-3-ideia-2",
+    "video-3-ideia-3",
+    "video-3-ideia-4",
+    "video-3-ideia-5"
+  ]
 }

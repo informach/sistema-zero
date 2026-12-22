@@ -475,9 +475,10 @@ const regras = defineExplorador(
 /**
  * As figuras de A15 (públicas): os lados do menor e os do maior (o lado `i` do maior corresponde
  * ao lado `i` do menor: o dobro), e a área do menor. A razão é sempre 2: 4 cópias cobrem o maior.
- * O Arquiteto 15 (e o Realizador 36) usam o retângulo 3-4-5 e o isósceles 5-5-6; o Visionário 15
- * (revisão de 22/12/2026), o retângulo 5-12-13 e o escaleno 13-14-15, com a área do maior de 3
- * algarismos.
+ * O Arquiteto 15 (e o protótipo do Realizador 36) usam o retângulo 3-4-5 e o isósceles 5-5-6; o
+ * Visionário 15 (revisão de 22/12/2026), o retângulo 5-12-13 e o escaleno 13-14-15, com a área do
+ * maior de 3 algarismos; o Realizador 36 (mesma revisão), o retângulo 8-15-17 e o isósceles
+ * 10-10-16.
  */
 export const ARQ_SEMELHANCA_FIGURAS = {
   /** O triângulo retângulo 3-4-5 (área 6); o maior, 6-8-10, desenhado girado. */
@@ -488,12 +489,23 @@ export const ARQ_SEMELHANCA_FIGURAS = {
   'retangulo-5-12-13': { menor: [5, 12, 13], maior: [10, 24, 26], area: 30 },
   /** O escaleno 13-14-15 (base 14, altura 12: área 84); o maior, 26-28-30, com a base em pé. */
   'escaleno-13-14-15': { menor: [13, 14, 15], maior: [26, 28, 30], area: 84 },
+  /**
+   * O triângulo retângulo 8-15-17 (área 60); o maior, 16-30-34, girado (Realizador 36, revisão de
+   * 22/12/2026, momento 1).
+   */
+  'retangulo-8-15-17': { menor: [8, 15, 17], maior: [16, 30, 34], area: 60 },
+  /**
+   * O isósceles 10-10-16 (base 16, altura 6: área 48); o maior, 20-20-32, com a base em pé
+   * (Realizador 36, revisão de 22/12/2026, momento 2).
+   */
+  'isosceles-10-10-16': { menor: [16, 10, 10], maior: [32, 20, 20], area: 48 },
 } as const
 export type ArqSemelhancaFigura = keyof typeof ARQ_SEMELHANCA_FIGURAS
 /** As figuras com ângulo reto: só elas cobrem o maior com a cópia da pilha (o momento 1). */
 export const ARQ_SEMELHANCA_RETOS: readonly ArqSemelhancaFigura[] = [
   'retangulo',
   'retangulo-5-12-13',
+  'retangulo-8-15-17',
 ]
 /** As cópias do menor que cobrem o maior (razão 2: 2 × 2). */
 export const ARQ_SEMELHANCA_COPIAS = 4
@@ -508,7 +520,14 @@ const semelhancaConfig = z
   .strictObject({
     mechanic: z.literal('aula_arq_semelhanca'),
     momento,
-    figura: z.enum(['retangulo', 'isosceles', 'retangulo-5-12-13', 'escaleno-13-14-15']),
+    figura: z.enum([
+      'retangulo',
+      'isosceles',
+      'retangulo-5-12-13',
+      'escaleno-13-14-15',
+      'retangulo-8-15-17',
+      'isosceles-10-10-16',
+    ]),
     card: z.never().optional(),
     ...KIT_CONFIG,
   })

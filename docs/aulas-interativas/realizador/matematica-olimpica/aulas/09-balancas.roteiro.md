@@ -1,14 +1,14 @@
 # Aula 9 · Igualdades que se mantêm
 
-**Objetivo observável:** Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.
+**Objetivo observável:** Manter uma igualdade tirando o mesmo dos dois lados, escrever a situação como a vezes x mais b igual a c, repartir o que sobra entre as partes iguais e conferir o valor recolocando-o na conta.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-09.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. André e Débora, as versões adultas do Dedé e da Debinha no acervo flat 2D (`art/aulas/flat-2d/`, `andre` e `debora`, adultos jovens de 18 a 24 anos), vivem a situação real de cada clipe e, só nos clipes que o storyboard indica, dizem uma frase curta de adulto com a própria voz (uma decisão, uma dúvida prática ou um atalho tentador, nunca a resposta); todo adulto ilustrado é um dos dois. O Zappy fica nas atividades e aparece raramente no vídeo: além da abertura do curso, só nos clipes que o storyboard indica, como contraponto breve, com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
-**Personagens adultos:** usar André e Débora como evoluções adultas do Dedé e da Debinha, mantendo fisionomia reconhecível. No Realizador aluno, representar adultos jovens de 18 a 24 anos; nos casos de mediação, ajustar ao papel da cena. A escolha do avatar docente Helena ou Júlio permanece independente.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de uma escolha de caminho ou de um pedido de conferência é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Usar situação significativa e modelo visual antes de notação extensa. Explicar todos os fundamentos necessários, independentemente de idade ou escolaridade declarada.
 
-**Participacao:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
+**Participação:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
 
 **Retirada:** Combinar um próximo passo possível e testar em outro contexto. Ajustar a ajuda ao que foi observado, conservando acessibilidade e registro.
 
-**Evidencia:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
+**Evidência:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · A balança do rejunte
 
 **Clipe:** `video-9-ideia`
 
-**Na tela:** No "Uma balança em equilíbrio representa duas quantidades iguais", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na balança da loja, o André pesou três sacos iguais de rejunte junto com um balde de quatro quilos: deu vinte e dois quilos.", loja de materiais; André de uniforme diante da balança de pratos: à esquerda, 3 sacos iguais e um balde de 4 kg; à direita, pesos que somam 22 kg. Helena à esquerda. No "Se faz tempo que você não monta uma equação: o sinal de igual diz que os dois lados pesam o mesmo, como a balança parada.", embaixo da balança: 3x + 4 = 22; sob cada parte, o nome: “3 sacos”, “o balde”, “o outro prato”. No "O que precisa sair dos pratos para sobrarem só os sacos à esquerda?", pausa de 3 s: o balde pisca; os pratos parados, iguais. No "Quatro quilos, dos dois lados.", o balde sai da esquerda e 4 kg saem da direita, juntos; a balança fica parada. Embaixo: 3x = 18 e x = 6; os 18 kg se repartem em 3 montes de 6. No "Duas condições: o que sai de um prato sai do outro, e só se reparte igual quando os sacos são iguais.", a etiqueta “o mesmo dos dois lados; partes iguais”; ao lado, 6 + 6 + 6 + 4 = 22 com um visto. No "No quadro de decisão, a conta de luz da Débora: cento e quarenta reais, vinte de taxa de iluminação, e o consumo dela e o da colega foram iguais.", quadro de decisão. Situação: “Conta de R$ 140; taxa de R$ 20; consumos iguais”. Caminhos: “140 ÷ 2”, “Tirar a taxa e dividir por 2”, “Comparar com o mês passado”. No "Qual caminho dá o consumo de cada uma?", pausa de 3 s: os três caminhos parados, sem marca. No "Tirar a taxa e dividir: dois x mais vinte é igual a cento e quarenta, e a taxa não é consumo.", em Razão: 2x + 20 = 140, com a taxa saindo dos dois lados; “140 ÷ 2” com a etiqueta “reparte a taxa junto”. No "Diga em voz alta como você confere, na balança, o peso de um saco de rejunte.", pausa de 3 s: volta à balança com os três sacos, a igualdade e o quadro, parados.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma balança em equilíbrio representa duas quantidades iguais. Retirar o mesmo peso dos dois lados conserva a igualdade; retirar de um lado apenas pode desfazê-la. Se dois blocos iguais pesam o mesmo que seis peças pequenas, cada bloco equivale a três dessas peças. Explique primeiro a troca com objetos, depois registre-a com símbolos. Em comparações, maior quantidade de objetos não significa maior massa: é preciso conhecer o valor de cada tipo. Se uma balança mostra somente mais pesado, ela produz uma desigualdade, não uma igualdade. Combine relações usando uma unidade comum. Para conferir um valor escondido, recoloque-o em todas as balanças. Uma resposta que funciona em uma só relação ainda pode estar errada.
+[upbeat, welcoming voice] Na balança da loja, o André pesou três sacos iguais de rejunte junto com um balde de quatro quilos: deu vinte e dois quilos. Quanto pesa um saco? [confident, clear, unhurried voice] Se faz tempo que você não monta uma equação: o sinal de igual diz que os dois lados pesam o mesmo, como a balança parada. Chame de x o peso de um saco. Três x mais quatro é igual a vinte e dois. [curious] O que precisa sair dos pratos para sobrarem só os sacos à esquerda? [short pause] [confident, clear, unhurried voice] Quatro quilos, dos dois lados. Tirar o mesmo dos dois lados mantém a igualdade: três x é igual a dezoito. Os sacos são iguais, então cada um leva um terço: x igual a seis. [thoughtful] Duas condições: o que sai de um prato sai do outro, e só se reparte igual quando os sacos são iguais. Para conferir, recoloque o valor: três vezes seis, mais quatro, dá vinte e dois. [engaging, energetic, conversational voice] No quadro de decisão, a conta de luz da Débora: cento e quarenta reais, vinte de taxa de iluminação, e o consumo dela e o da colega foram iguais. Os caminhos: dividir cento e quarenta por dois; tirar a taxa e dividir por dois; ou comparar com o mês passado. [curious] Qual caminho dá o consumo de cada uma? [short pause] [pleased, lively voice] Tirar a taxa e dividir: dois x mais vinte é igual a cento e quarenta, e a taxa não é consumo. Dividir tudo reparte a taxa junto; o mês passado responde outra pergunta. [upbeat, encouraging voice] Diga em voz alta como você confere, na balança, o peso de um saco de rejunte. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Pratos em equilíbrio
+## Parte 2 · Tentar valores ou desfazer a conta
 
 **Clipe:** `video-9-ideia-1`
 
-**Na tela:** No "Comece dizendo o que esta situação pede", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: 5+□=8. Qual é o número escondido? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência.].
+**Na tela:** No "No sábado, o André fez quatro entregas de mesmo valor pelo aplicativo e ganhou dez reais de bônus: o extrato mostra cinquenta e oito reais.", quarto e sala do André; ele com o celular no extrato: “4 entregas + bônus R$ 10 = R$ 58”; Débora à escrivaninha com apostilas. Helena à esquerda. No "O André tenta valores.", metade esquerda: a tabela das tentativas do André: 10 → 50 (pouco), 13 → 62 (passou), 12 → 58 (bateu). No "A Débora desenha a balança: quatro entregas e o bônus de um lado, cinquenta e oito do outro.", metade direita, os mesmos dados: 4x + 10 = 58; os 10 saem dos dois lados, 4x = 48, x = 12. No "Se o bônus fosse maior e o total o mesmo, cada entrega valeria mais ou menos?", pausa de 3 s: as duas metades paradas; o bônus “R$ 10” pisca com um ponto de interrogação. No "Menos: o bônus sai antes, e sobra menos para repartir.", embaixo da esquerda, o rótulo “Confere cada palpite”; embaixo da direita, “Vale para qualquer número”. No "Agora é a sua vez.", fusão para o palco do jogo da aula 9; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar dos dois lados”, “Repartir”, “Conferir”. No "Duas caixas iguais e dois quilos equilibram doze quilos.", visual do jogo: a balança em equilíbrio, 2 caixas “?” e 2 pesos de 1 kg à esquerda, 12 pesos de 1 kg à direita. No "Antes de tirar, aposte: se você tirar dois quilos só do prato da esquerda, a balança continua igual?", pausa de 3 s: nenhum peso sai.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Mostre o que os dois lados representam e preserve a equivalência. 5 mais um número escondido é igual a 8. Qual é o número escondido? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 8 menos 5 é igual a 3. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+[upbeat, welcoming voice] No sábado, o André fez quatro entregas de mesmo valor pelo aplicativo e ganhou dez reais de bônus: o extrato mostra cinquenta e oito reais. Quanto valeu cada entrega? A Débora está com ele, estudando. [engaging, energetic, conversational voice] O André tenta valores. Dez reais por entrega? Quarenta, mais dez, cinquenta: pouco. Treze? Cinquenta e dois, mais dez, sessenta e dois: passou. Doze: quarenta e oito, mais dez, cinquenta e oito. Bateu. A Débora desenha a balança: quatro entregas e o bônus de um lado, cinquenta e oito do outro. Tira os dez dos dois lados: quatro entregas valem quarenta e oito. Reparte por quatro: doze. [curious] Se o bônus fosse maior e o total o mesmo, cada entrega valeria mais ou menos? E qual dos dois jeitos mostra isso melhor? [short pause] [pleased, lively voice] Menos: o bônus sai antes, e sobra menos para repartir. A balança mostra isso sem nenhuma tentativa, e vale para qualquer número, até quando o valor não é redondo. Tentar valores também funciona e já confere cada palpite, mas pode demorar. Primeiro tire dos dois lados a parte fixa; depois reparta o resto. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: tirar dos dois lados, repartir e conferir. [engaging, energetic, conversational voice] Duas caixas iguais e dois quilos equilibram doze quilos. [curious] Antes de tirar, aposte: se você tirar dois quilos só do prato da esquerda, a balança continua igual? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Trocas justas
+## Faça você
 
-**Clipe:** `video-9-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-**Na tela:** No "Use a representação que ajudar a organizar os dados e registre uma previsão", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: 6+□=10. Qual é o número escondido? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência.].
+1. **Como no vídeo:** Duas caixas iguais e 2 kg equilibram 12 kg. Siga o plano: tire o mesmo dos dois lados. Rever: “No vídeo: tirar o mesmo dos dois lados mantém a igualdade.”
+2. **Agora outro caso:** Agora 2 caixas e 6 kg contra 12 kg. Tire dos dois lados e digite quanto pesa cada caixa. Rever: “No vídeo: primeiro tire dos dois lados a parte fixa; depois reparta o resto.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça? Referência para quem acompanha: Retire 4: sobram 8; divida por duas peças: 4.
 
-```text
-[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Mostre o que os dois lados representam e preserve a equivalência. 6 mais um número escondido é igual a 10. Qual é o número escondido? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 10 menos 6 é igual a 4. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Quem é mais pesado?
-
-**Clipe:** `video-9-ideia-3`
-
-**Na tela:** No "Resolva este caso em etapas e mantenha um registro que permita retomar depois", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Duas peças iguais e mais 2 unidades somam 12. Quanto vale cada peça? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Mostre o que os dois lados representam e preserve a equivalência. Duas peças iguais e mais 2 unidades somam 12. Quanto vale cada peça? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Retire 2: sobram 10; divida por duas peças: 5. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
-```
-
-## Parte 5 · O peso escondido
-
-**Clipe:** `video-9-ideia-4`
-
-**Na tela:** No "Observe uma mudança na pergunta e decida quais partes do método permanecem úteis", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Duas peças iguais e mais 3 unidades somam 15. Quanto vale cada peça? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Mostre o que os dois lados representam e preserve a equivalência. Duas peças iguais e mais 3 unidades somam 15. Quanto vale cada peça? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Retire 3: sobram 12; divida por duas peças: 6. Diga por que a resposta atende à situação, além de conferir a conta.
-```
-
-## Parte 6 · Balanças com números
-
-**Clipe:** `video-9-ideia-5`
-
-**Na tela:** No "Prepare uma justificativa para este novo caso, com o apoio necessário", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma coleção tem o triplo de outra. Ao transferir 4 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Mostre o que os dois lados representam e preserve a equivalência. Uma coleção tem o triplo de outra. Ao transferir 4 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Na menor havia 4; na maior, 12. Se a menor é x, 3x menos 4 é igual a x mais 4, então x é igual a 4. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Conferir a solução: a mensalidade do curso de inglês
 
 **Clipe:** `video-9-conferir`
 
-**Na tela:** No "Transformar um prato inclinado em igualdade ou trocar objetos diferentes como se tivessem o mesmo peso", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No cursinho, o André viu o folheto de um curso de inglês: a matrícula e quatro mensalidades iguais somam setecentos reais, e a matrícula custa cem.", sala do cursinho; André com o folheto: “Matrícula + 4 mensalidades = R$ 700; matrícula R$ 100”; Débora ao lado. Helena à esquerda. No "Ele escreveu em linhas.", solução em linhas numeradas, uma de cada vez: 1. “100 + 4x = 700.” 2. “700 ÷ 4 = 175.” 3. “175 − 100 = 75.” 4. “Mensalidade: R$ 75.”. No "Recoloque o valor na conta e procure a linha que não se sustenta.", pausa de 3 s: nada se mexe; as quatro linhas paradas. No "Quatro vezes setenta e cinco, mais cem, dá quatrocentos, e não setecentos.", ao lado: 4 × 75 + 100 = 400 ≠ 700 com um X; embaixo da linha 2, “175 = x + 25”; a linha 3 ganha contorno. No "A operação vale quando vai inteira para os dois lados, e na mesma ordem para todas as partes.", embaixo, a etiqueta “tirar a parte fixa, depois dividir”. No "O André reescreveu as linhas dois e três: tiro a matrícula dos dois lados, seiscentos; divido por quatro, cento e cinquenta reais.", André risca as linhas 2 e 3 e escreve “700 − 100 = 600; 600 ÷ 4 = 150.”; Débora confere: 4 × 150 + 100 = 700. No "Diga em voz alta como você confere os cento e cinquenta reais na conta do curso.", pausa de 3 s: a solução reescrita parada, com a conferência embaixo.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Transformar um prato inclinado em igualdade ou trocar objetos diferentes como se tivessem o mesmo peso. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] No cursinho, o André viu o folheto de um curso de inglês: a matrícula e quatro mensalidades iguais somam setecentos reais, e a matrícula custa cem. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: matrícula mais quatro mensalidades é igual a setecentos. Dois: setecentos dividido por quatro, cento e setenta e cinco. Três: tiro os cem da matrícula, setenta e cinco. Quatro: cada mensalidade custa setenta e cinco reais. [curious] Recoloque o valor na conta e procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] Quatro vezes setenta e cinco, mais cem, dá quatrocentos, e não setecentos. A linha dois dividiu os dois lados por quatro, e com isso a matrícula também foi dividida: no lado de cá ficou um quarto dela, vinte e cinco. A linha três tirou os cem inteiros, como se a matrícula não tivesse sido dividida. [confident, clear, unhurried voice] A operação vale quando vai inteira para os dois lados, e na mesma ordem para todas as partes. O jeito seguro: primeiro tirar a parte fixa, depois dividir. [pleased, lively voice] O André reescreveu as linhas dois e três: tiro a matrícula dos dois lados, seiscentos; divido por quatro, cento e cinquenta reais. [upbeat, encouraging voice] Diga em voz alta como você confere os cento e cinquenta reais na conta do curso. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Faça você na aula
-
-Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
-
-### Como no vídeo
-
-Duas caixas iguais e 2 kg equilibram 12 kg. Siga o plano: tire o mesmo dos dois lados.
-
-### Agora outro caso
-
-Agora 2 caixas e 4 kg contra 12 kg. Tire dos dois lados e digite quanto pesa cada caixa.

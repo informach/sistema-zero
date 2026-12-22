@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-68-ideia",
-      "plannedVideo": "Título: Raízes, estimativas e operações que preservam o valor\n\nFala integral e direção visual no roteiro 68-radicais.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Entre dois quadrados\n\nFala integral e direção visual no roteiro 68-radicais.roteiro.md, Parte 1."
     },
     {
       "key": "video-68-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 68-radicais.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Calculadora ou quadrados vizinhos\n\nFala integral e direção visual no roteiro 68-radicais.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,79 +26,77 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 36 < 37 < 49, então a raiz de 37 fica entre 6 e 7.",
+              "rever": "No vídeo: a raiz fica entre os lados dos quadrados vizinhos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "√37: cresça o quadrado até passar de 37 quadradinhos. Toque em + borda, ou arraste o canto.",
-                "hints": ["Cresça o quadrado até passar de 37. O de antes ainda cabia."],
+                "prompt": "√160: cresça o quadrado até passar de 160 quadradinhos. Toque em + borda, ou arraste o canto.",
+                "hints": [
+                  "Cresça o quadrado até passar de 160. Depois olhe o quadrado que ainda cabia."
+                ],
                 "config": {
                   "mechanic": "aula_vis_entre_quadrados",
                   "momento": 1,
-                  "numero": 37,
-                  "plano": ["Passar de 37", "O que cabe", "Os vizinhos"],
+                  "numero": 160,
+                  "plano": ["Passar de 160", "O que cabe", "Os vizinhos"],
                   "tema": "#455066",
                   "previsao": {
-                    "pergunta": "√37 é um número inteiro?",
-                    "opcoes": ["Sim, é inteiro", "Não: fica entre dois"]
+                    "pergunta": "Antes de crescer: √160 fica perto da metade de 160, ou abaixo de 20?",
+                    "opcoes": ["Perto de 80", "Abaixo de 20"]
                   },
                   "situacao": {
-                    "contexto": "Uma sala quadrada tem 50 m² de piso, e você quer saber o lado para comprar rodapé. O lado fica entre quais metros inteiros?",
+                    "contexto": "Um salão quadrado vai ter 130 m² de piso, e você quer o lado para comprar rodapé. O lado fica entre quais metros inteiros?",
                     "metodos": [
-                      "Dividir 50 por 2: o lado tem 25 m",
-                      "Achar os quadrados vizinhos de 50",
+                      "Dividir 130 por 2: o lado tem 65 m",
+                      "Achar os quadrados vizinhos de 130",
                       "Medir com passos e arredondar"
                     ],
-                    "pergunta": "O que garante que fica entre 7 e 8?",
+                    "pergunta": "O que garante que fica entre 11 e 12?",
                     "razoes": [
-                      "Porque 50 está perto de 49.",
-                      "Porque 50 termina em 0.",
-                      "7 × 7 = 49 cabe em 50, e 8 × 8 = 64 já passa."
+                      "Porque 130 está perto de 121.",
+                      "11 × 11 = 121 cabe em 130, e 12 × 12 = 144 já passa.",
+                      "Porque 130 termina em 0."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_vis_entre_quadrados",
-                  "menor": 6,
+                  "menor": 12,
                   "registro": [
                     {
-                      "certo": 6,
+                      "certo": 12,
                       "erros": [
                         {
-                          "valor": 7,
-                          "fala": "7 × 7 = 49 é o quadrado que passou. Sem a borda amarela, conte a fila de cima."
+                          "valor": 13,
+                          "fala": "13 × 13 = 169 é o quadrado que passou. Sem a borda amarela, conte a fila de cima."
                         },
                         {
-                          "valor": 18,
-                          "fala": "36 ÷ 2 = 18 é a metade, não a raiz. 18 × 18 = 324."
+                          "valor": 72,
+                          "fala": "144 ÷ 2 = 72 é a metade, não a raiz. 72 × 72 = 5.184."
                         },
                         {
-                          "valor": 36,
-                          "fala": "36 é a área, todos os quadradinhos. A raiz é o lado: uma fila só."
+                          "valor": 80,
+                          "fala": "80 é a metade de 160, não a raiz. 80 × 80 = 6.400."
                         }
                       ],
-                      "outro": "A raiz de 36 é o lado do quadrado de 36. Conte a fila de cima."
+                      "outro": "A raiz do quadrado que cabe é o lado dele. Conte a fila de cima."
                     }
                   ],
                   "faixas": [
                     {
                       "de": 1,
                       "ate": 15,
-                      "fala": "Com lado {n} seriam {n} × {n} = {q}, não 36. Conte a fila de cima.",
+                      "fala": "Com lado {n} seriam {n} × {n} = {q}, não 144. Conte a fila de cima.",
                       "marca": "fila"
                     }
                   ],
-                  "abaixo": "6 × 6 = 36 ainda é menos que 37: a raiz passa de 6.",
-                  "acima": "7 × 7 = 49 já passa de 37: a raiz fica antes de 7.",
+                  "abaixo": "Compare: 160 já passa do quadrado que cabe. A raiz pode ficar antes do lado dele?",
+                  "acima": "Compare: o quadrado amarelo já passa de 160. A raiz pode chegar ao lado dele?",
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 7,
-                      "marca": "fila"
-                    },
-                    {
-                      "lacuna": 0,
-                      "valor": 36,
+                      "valor": 13,
                       "marca": "fila"
                     },
                     {
@@ -106,20 +104,20 @@
                       "marca": "fila"
                     }
                   ],
-                  "explanation": "Isso! 36 < 37 < 49: √37 fica entre 6 e 7. O menor é 6.",
+                  "explanation": "Isso! 144 < 160 < 169: √160 fica entre 12 e 13. O menor é 12, mesmo que √160 ≈ 12,6 arredonde para 13.",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 1,
                     "falasMetodos": [
-                      "25 × 25 = 625 m², muito mais que 50. A metade não é a raiz.",
-                      "É a mesma matemática da aula: 49 < 50 < 64, então o lado fica entre 7 e 8 m.",
-                      "Faz sentido na vida, mas não responde: passos variam, e a pergunta é entre quais metros."
+                      "65 × 65 = 4.225 m², muito mais que 130. A metade não é a raiz.",
+                      "É a mesma matemática da aula: 121 < 130 < 144, então o lado fica entre 11 e 12 m.",
+                      "Faz sentido na obra, mas não responde: passos variam, e a pergunta é entre quais metros."
                     ],
-                    "certa": 2,
+                    "certa": 1,
                     "falas": [
-                      "\"Perto\" não decide: 63 fica longe de 49, e o lado ainda fica entre 7 e 8.",
-                      "40 também termina em 0, e o lado fica entre 6 e 7: 36 < 40 < 49.",
-                      "Isso! 36 < 37 < 49: √37 fica entre 6 e 7. O menor é 6."
+                      "\"Perto\" não decide: 143 fica longe de 121, e o lado ainda fica entre 11 e 12.",
+                      "Isso! 144 < 160 < 169: √160 fica entre 12 e 13. O menor é 12, mesmo que √160 ≈ 12,6 arredonde para 13.",
+                      "Terminar em 0 não decide: 150 também termina em 0, e o lado fica entre 12 e 13: 144 < 150 < 169."
                     ]
                   }
                 }
@@ -128,81 +126,86 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: 16 < 20 < 25, então a raiz de 20 está entre 4 e 5.",
+              "rever": "No vídeo: o menor inteiro é o lado do maior quadrado que cabe.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 90 quadradinhos. Cresça até passar e ache o menor inteiro.",
-                "hints": ["Cresça até passar de 90. Compare com os quadrados vizinhos."],
+                "prompt": "Agora 70 quadradinhos. Cresça até passar e ache o menor inteiro.",
+                "hints": ["Cresça até passar de 70. O quadrado de antes ainda cabia."],
                 "config": {
                   "mechanic": "aula_vis_entre_quadrados",
                   "momento": 2,
-                  "numero": 90,
-                  "plano": ["Passar de 90", "O menor inteiro"],
+                  "numero": 70,
+                  "plano": ["Passar de 70", "O menor inteiro"],
                   "tema": "#455066",
                   "previsao": {
-                    "pergunta": "De 37 para 90 quadradinhos. A raiz chega a dobrar?",
-                    "opcoes": ["Chega a dobrar", "Não chega"]
+                    "pergunta": "De 160 para 70 quadradinhos, menos da metade. A raiz também cai para menos da metade?",
+                    "opcoes": ["Cai para menos da metade", "Não cai tanto"]
                   },
                   "situacao": {
-                    "contexto": "Num evento, 90 cadeiras vão formar um bloco quadrado, com filas e colunas iguais. Qual o maior bloco completo? Quantas filas?",
+                    "contexto": "Num auditório, 110 cadeiras vão formar um bloco quadrado, com filas e colunas iguais. Qual o maior bloco completo? Quantas filas?",
                     "metodos": [
                       "Ir arrumando e ver onde para",
-                      "Fazer 10 filas de 9, que dá 90",
-                      "Achar os quadrados vizinhos de 90"
+                      "Fazer 11 filas de 10, que dá 110",
+                      "Achar os quadrados vizinhos de 110"
                     ],
-                    "pergunta": "Por que dá para confiar nas 9 filas?",
+                    "pergunta": "Por que dá para confiar nas 10 filas?",
                     "razoes": [
-                      "Porque 9 é o primeiro algarismo de 90.",
-                      "9 × 9 = 81 cabe em 90, e 10 × 10 = 100 já passa.",
+                      "Porque 10 são os dois primeiros algarismos de 110.",
+                      "10 × 10 = 100 cabe em 110, e 11 × 11 = 121 já passa.",
                       "Porque um bloco sempre deixa cadeiras sobrando."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_vis_entre_quadrados",
-                  "menor": 9,
+                  "menor": 8,
                   "registro": [
                     {
-                      "certo": 9,
+                      "certo": 8,
                       "erros": [
                         {
-                          "valor": 10,
-                          "fala": "10 × 10 = 100 já passa de 90: a raiz fica antes de 10. Esse é o maior."
+                          "valor": 9,
+                          "fala": "9 × 9 = 81 já passa de 70. O menor inteiro é o lado de um quadrado que ainda cabe."
                         },
                         {
-                          "valor": 45,
-                          "fala": "90 ÷ 2 = 45 é a metade, não a raiz. 45 × 45 = 2.025."
+                          "valor": 35,
+                          "fala": "35 é a metade de 70, não a raiz. 35 × 35 = 1.225."
                         },
                         {
-                          "valor": 81,
-                          "fala": "81 é a área do 9 por 9, não o lado. Conte a fila de cima sem a borda."
+                          "valor": 64,
+                          "fala": "64 é a área do quadrado que cabe, não o lado. Conte a fila de cima sem a borda."
                         },
                         {
-                          "valor": 90,
-                          "fala": "90 é a quantidade de quadradinhos. A raiz é um lado."
+                          "valor": 70,
+                          "fala": "70 é a quantidade de quadradinhos. A raiz é um lado."
                         }
                       ],
-                      "outro": "Sem a borda amarela o quadrado cabe em 90. Conte o lado dele."
+                      "outro": "Sem a borda amarela o quadrado cabe em 70. Conte o lado dele."
                     }
                   ],
                   "faixas": [
                     {
                       "de": 1,
-                      "ate": 8,
-                      "fala": "{n} × {n} = {q} cabe, mas 9 × 9 = 81 também cabe. Há um inteiro maior.",
+                      "ate": 7,
+                      "fala": "{n} × {n} = {q} cabe em 70, mas um quadrado maior ainda cabe. Há um inteiro maior.",
                       "marca": "fila"
                     },
                     {
-                      "de": 11,
-                      "ate": 15,
-                      "fala": "{n} × {n} = {q} passa bem de 90. Olhe o quadrado que passou primeiro."
+                      "de": 10,
+                      "ate": 99,
+                      "fala": "{n} × {n} = {q} passa bem de 70. Olhe o quadrado que passou primeiro."
                     }
                   ],
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 10,
+                      "valor": 9,
+                      "marca": "fila"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 64,
                       "marca": "fila"
                     },
                     {
@@ -210,20 +213,20 @@
                       "marca": "fila"
                     }
                   ],
-                  "explanation": "81 < 90 < 100: √90 fica entre 9 e 10. O menor é 9.",
+                  "explanation": "Isso! 64 < 70 < 81: √70 fica entre 8 e 9. O menor é 8, o lado do maior quadrado que cabe.",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 2,
                     "falasMetodos": [
                       "Faz sentido na vida, mas não responde: a pergunta é quantas filas, antes de arrumar.",
-                      "10 filas de 9 é um retângulo, não um quadrado: filas e colunas precisam ser iguais.",
-                      "É a mesma matemática da aula: 81 < 90 < 100. O bloco tem 9 filas de 9, e sobram 9."
+                      "11 filas de 10 é um retângulo, não um quadrado: filas e colunas precisam ser iguais.",
+                      "É a mesma matemática da aula: 100 < 110 < 121. O bloco tem 10 filas de 10, e sobram 10."
                     ],
                     "certa": 1,
                     "falas": [
-                      "Coincidência: com 50 cadeiras o 1º algarismo é 5, e o bloco tem 7 filas (49).",
-                      "81 < 90 < 100: √90 fica entre 9 e 10. O menor é 9.",
-                      "Nem sempre: com 100 cadeiras, o bloco 10 × 10 usa todas."
+                      "Coincidência: com 150 cadeiras os dois primeiros são 15, e o bloco tem 12 filas.",
+                      "Isso! 64 < 70 < 81: √70 fica entre 8 e 9. O menor é 8, o lado do maior quadrado que cabe.",
+                      "Nem sempre: com 121 cadeiras, o bloco 11 × 11 usa todas."
                     ]
                   }
                 }
@@ -237,8 +240,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Raízes, estimativas e operações que preservam o valor",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Entre dois quadrados",
+      "objective": "Localizar a raiz quadrada de um número que não é quadrado perfeito entre dois inteiros consecutivos pelos quadrados vizinhos (a² ≤ n < (a + 1)² ⇒ a ≤ √n < a + 1), achar o menor deles sem arredondar e escolher, numa situação real, o inteiro que garante a medida.",
       "intent": "explanation",
       "blockKeys": ["video-68-ideia"],
       "workspaceKey": null,
@@ -251,8 +254,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Calculadora ou quadrados vizinhos",
+      "objective": "Localizar a raiz quadrada de um número que não é quadrado perfeito entre dois inteiros consecutivos pelos quadrados vizinhos (a² ≤ n < (a + 1)² ⇒ a ≤ √n < a + 1), achar o menor deles sem arredondar e escolher, numa situação real, o inteiro que garante a medida.",
       "intent": "explanation",
       "blockKeys": ["video-68-aplicar"],
       "workspaceKey": null,
@@ -266,7 +269,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Localizar a raiz quadrada de um número que não é quadrado perfeito entre dois inteiros consecutivos pelos quadrados vizinhos (a² ≤ n < (a + 1)² ⇒ a ≤ √n < a + 1), achar o menor deles sem arredondar e escolher, numa situação real, o inteiro que garante a medida.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

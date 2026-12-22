@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { AULAS_REALIZADOR } from '../src/activity-games/aulas-realizador'
+import { AULAS_REALIZADOR_BASE } from '../src/activity-games/aulas-realizador'
 import { AULAS_VISIONARIO_BASE } from '../src/activity-games/aulas-visionario'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
@@ -1415,7 +1415,7 @@ describe('aulas do Realizador que reaproveitam o Visionário (rr3)', () => {
     for (const [aula, pair] of Object.entries(RR3_AULAS)) {
       const esperado = AULAS[Number(aula)]
       expect(pair).toHaveLength(2)
-      expect(AULAS_REALIZADOR[Number(aula)]).toBe(pair as never)
+      expect(AULAS_REALIZADOR_BASE[Number(aula)]).toBe(pair as never)
       expect(temaRealizador(Number(aula))).toBe(esperado?.tema as never)
       for (const [index, item] of pair.entries()) {
         const config = cfg(item)

@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-36-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 36-semelhanca.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O fator dos lados\n\nFala integral e direção visual no roteiro 36-semelhanca.roteiro.md, Parte 1."
     },
     {
       "key": "video-36-ideia-1",
-      "plannedVideo": "Título: Figuras com a mesma forma\n\nFala integral e direção visual no roteiro 36-semelhanca.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-36-ideia-2",
-      "plannedVideo": "Título: Razão de semelhança e medidas\n\nFala integral e direção visual no roteiro 36-semelhanca.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-36-ideia-3",
-      "plannedVideo": "Título: Triângulos que se repetem\n\nFala integral e direção visual no roteiro 36-semelhanca.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-36-ideia-4",
-      "plannedVideo": "Título: Áreas de figuras semelhantes\n\nFala integral e direção visual no roteiro 36-semelhanca.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-36-ideia-5",
-      "plannedVideo": "Título: Semelhança para argumentar\n\nFala integral e direção visual no roteiro 36-semelhanca.roteiro.md, Parte 6."
+      "plannedVideo": "Título: A área pelo fator ao quadrado\n\nFala integral e direção visual no roteiro 36-semelhanca.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,44 +26,48 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: razão 2, área do menor 6. A razão das áreas é 2 × 2 = 4: área 24.",
+              "rever": "No vídeo: lados correspondentes ficam na mesma posição e mantêm a mesma razão.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O maior é o menor ampliado e girado. Toque num lado do menor e no lado que corresponde a ele no maior.",
+                "prompt": "O maior é o menor, de área 60, ampliado e girado. Toque num lado do menor e no lado que corresponde a ele no maior.",
                 "hints": ["Ligue cada lado do menor ao lado do maior que é o dobro dele."],
                 "config": {
                   "mechanic": "aula_arq_semelhanca",
                   "momento": 1,
-                  "figura": "retangulo",
+                  "figura": "retangulo-8-15-17",
                   "plano": ["Ligar os lados", "Cobrir com cópias", "Área do maior"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "O lado dobra. Quantas cópias do menor cobrem o maior?",
-                    "opcoes": ["2 cópias", "4 cópias", "8 cópias"]
+                    "pergunta": "A área do menor é 60. Com o lado dobrado, a do maior passa de 200?",
+                    "opcoes": ["Passa", "Não passa"]
                   },
                   "situacao": {
-                    "contexto": "Uma foto de 10 cm × 15 cm vai ser ampliada com os dois lados multiplicados por 2. Quantas vezes a área aumenta?",
+                    "contexto": "Uma planta baixa de 20 cm × 30 cm vai ser impressa com os dois lados multiplicados por 3. Quantas vezes a área do papel aumenta?",
                     "metodos": [
-                      "Dobrar: a área aumenta 2 vezes",
-                      "Pedir o orçamento na gráfica",
-                      "Usar o fator ao quadrado: 2 × 2"
+                      "Usar o fator ao quadrado: 3 × 3",
+                      "Triplicar: a área aumenta 3 vezes",
+                      "Pedir o orçamento na gráfica"
                     ],
-                    "pergunta": "Por que a área multiplica por 4?",
+                    "pergunta": "Por que a área multiplica por 9?",
                     "razoes": [
-                      "Porque a foto tem 4 cantos.",
-                      "Os dois lados dobram: 20 × 30 = 600, e 600 ÷ 150 = 4.",
-                      "Porque ampliar sempre multiplica a área por 4."
+                      "Porque ampliar sempre multiplica a área por 9.",
+                      "Os dois lados triplicam: 60 × 90 = 5.400, e 5.400 ÷ 600 = 9.",
+                      "Porque 3 + 3 + 3 = 9."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_arq_semelhanca",
-                  "areaMaior": 24,
+                  "areaMaior": 240,
                   "registro": [
                     {
                       "certo": 4,
                       "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "2 é o fator do lado. Conte as cópias que cobrem o maior."
+                        },
                         {
                           "valor": 8,
                           "fala": "Conte só as cópias dentro do maior."
@@ -88,38 +76,34 @@
                       "outro": "O lado é que dobrou. Conte as cópias que cobrem o maior."
                     },
                     {
-                      "certo": 24,
+                      "certo": 240,
                       "erros": [
                         {
-                          "valor": 12,
-                          "fala": "12 = 6 × 2 usa o fator do lado. São 4 cópias de 6."
+                          "valor": 120,
+                          "fala": "120 = 60 × 2 usa o fator do lado. A área segue as cópias que cobrem o maior."
                         },
                         {
-                          "valor": 10,
-                          "fala": "6 + 4 soma. São 4 cópias, cada uma de área 6."
-                        },
-                        {
-                          "valor": 36,
-                          "fala": "36 = 6 × 6. São 4 cópias de 6."
+                          "valor": 64,
+                          "fala": "60 + 4 soma. Cada cópia tem a área inteira do menor."
                         }
                       ],
-                      "outro": "Cada cópia tem área 6. Junte as 4."
+                      "outro": "Cada cópia tem a área do menor. Junte todas as que cobrem o maior."
                     }
                   ],
-                  "explanation": "Isso! Área 24: o lado dobrou e a área ficou 4 vezes maior.",
-                  "previsao": 1,
+                  "explanation": "Isso! Lado × 2, área × 4: 4 cópias de 60 dão 240.",
+                  "previsao": 0,
                   "situacao": {
-                    "metodo": 2,
+                    "metodo": 0,
                     "falasMetodos": [
-                      "× 2 vale para cada lado. A área usa os dois lados, e os dois dobram juntos.",
-                      "Faz sentido na vida, mas não responde: a pergunta é quanto a área cresce.",
-                      "É a mesma matemática da aula: lados × 2, área × 4. 150 cm² viram 600 cm²."
+                      "É a mesma matemática da aula: lados × 3, área × 9. 600 cm² viram 5.400 cm².",
+                      "× 3 vale para cada lado. A área usa os dois lados, e os dois triplicam juntos.",
+                      "Faz sentido na gráfica, mas não responde: a pergunta é quanto a área cresce."
                     ],
                     "certa": 1,
                     "falas": [
-                      "Um triângulo tem 3 cantos e, com os lados × 2, a área também vira × 4.",
-                      "Isso! Área 24: o lado dobrou e a área ficou 4 vezes maior.",
-                      "Depende do fator: com os lados × 3, a área vira × 9, não × 4."
+                      "Depende do fator: com os lados × 2, a área vira × 4, não × 9.",
+                      "Isso! Lado × 2, área × 4: 4 cópias de 60 dão 240.",
+                      "Somar o fator não é a regra: com os lados × 4, 4 + 4 + 4 = 12, e a área vira × 16."
                     ]
                   }
                 }
@@ -128,70 +112,74 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: razão 2 e área 9 → 36. A área multiplica por 4, não por 2.",
+              "rever": "No vídeo: com o lado multiplicado por k, a área fica multiplicada por k ao quadrado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora o menor tem área 12. Ligue cada lado do menor ao lado correspondente do maior.",
+                "prompt": "Agora o menor tem área 48. Ligue cada lado do menor ao lado correspondente do maior.",
                 "hints": ["O lado dobrou. Quantas cópias do menor cobrem o maior?"],
                 "config": {
                   "mechanic": "aula_arq_semelhanca",
                   "momento": 2,
-                  "figura": "isosceles",
+                  "figura": "isosceles-10-10-16",
                   "plano": ["Ligar os lados", "Área do maior"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "Agora o menor tem área 12. O número de cópias muda?",
-                    "opcoes": ["Continua 4", "Vira 8"]
+                    "pergunta": "Agora o menor tem área 48. O número de cópias que cobrem o maior muda?",
+                    "opcoes": ["Continua o mesmo", "Muda"]
                   },
                   "situacao": {
-                    "contexto": "Uma parede de 12 m² gasta 2 litros de tinta. Outra, com a mesma forma, tem as medidas dobradas. Quantos litros ela gasta?",
+                    "contexto": "Um piso de 15 m² gastou 3 sacos de argamassa. Outro cômodo, com a mesma forma, tem as medidas dobradas. Quantos sacos ele gasta?",
                     "metodos": [
-                      "Área × 4: 48 m², então 8 litros",
-                      "Dobrar a tinta: 4 litros",
-                      "Comprar uma lata a mais por garantia"
+                      "Dobrar os sacos: 6",
+                      "Área × 4: 60 m², então 12 sacos",
+                      "Comprar um saco a mais por garantia"
                     ],
-                    "pergunta": "O que garante os 8 litros?",
+                    "pergunta": "O que garante os 12 sacos?",
                     "razoes": [
-                      "Porque a tinta sempre dobra quando a parede cresce.",
-                      "Porque 12 × 2 = 24 m².",
-                      "A tinta segue a área: 12 × 4 = 48 m², e 48 m² gastam 4 × 2 = 8 litros."
+                      "A argamassa segue a área: 15 × 4 = 60 m², e 60 m² pedem 4 × 3 = 12 sacos.",
+                      "Porque 15 × 2 = 30 m².",
+                      "Porque o material sempre dobra quando o cômodo cresce."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_arq_semelhanca",
-                  "areaMaior": 48,
+                  "areaMaior": 192,
                   "registro": [
                     {
-                      "certo": 48,
+                      "certo": 192,
                       "erros": [
                         {
-                          "valor": 24,
-                          "fala": "24 = 12 × 2 usa o fator do lado. Veja: 2 cópias cobrem só metade."
+                          "valor": 96,
+                          "fala": "96 = 48 × 2 usa o fator do lado. Veja: 2 cópias cobrem só metade."
                         },
                         {
-                          "valor": 36,
-                          "fala": "36 = 12 × 3: três cópias ainda não cobrem o maior."
+                          "valor": 144,
+                          "fala": "144 = 48 × 3: três cópias ainda não cobrem o maior."
+                        },
+                        {
+                          "valor": 52,
+                          "fala": "48 + 4 soma. Cada cópia tem a área inteira do menor."
                         }
                       ],
-                      "outro": "O lado dobrou. Quantas cópias de área 12 cobrem o maior?"
+                      "outro": "O lado dobrou. Quantas cópias de área 48 cobrem o maior?"
                     }
                   ],
-                  "explanation": "Área 48: o lado dobrou e cabem 4 cópias de área 12.",
+                  "explanation": "Área 192: o lado dobrou e cabem 4 cópias de área 48.",
                   "previsao": 0,
                   "situacao": {
-                    "metodo": 0,
+                    "metodo": 1,
                     "falasMetodos": [
-                      "É a mesma matemática da aula: medidas × 2, área × 4. São 48 m² e 8 litros.",
-                      "Dobrar vale para as medidas. A tinta segue a área, que cresce mais que o dobro.",
-                      "Faz sentido na vida, mas não responde: a pergunta é quantos litros a parede pede."
+                      "Dobrar vale para as medidas. A argamassa segue a área, que cresce mais que o dobro.",
+                      "É a mesma matemática da aula: medidas × 2, área × 4. São 60 m² e 12 sacos.",
+                      "Sobra ajuda na obra, mas não responde: a pergunta é quanto o cômodo pede."
                     ],
-                    "certa": 2,
+                    "certa": 0,
                     "falas": [
-                      "Não há essa regra: com as medidas × 3, a área vira × 9, e a tinta também.",
-                      "24 m² seria dobrar uma medida só. Com as duas dobradas, 12 vira 48.",
-                      "Área 48: o lado dobrou e cabem 4 cópias de área 12."
+                      "Área 192: o lado dobrou e cabem 4 cópias de área 48.",
+                      "30 m² seria dobrar uma medida só. Com as duas dobradas, 15 vira 60.",
+                      "Não há essa regra: com as medidas × 3, a área vira × 9, e a argamassa também."
                     ]
                   }
                 }
@@ -203,14 +191,14 @@
     },
     {
       "key": "video-36-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 36-semelhanca.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: a pizza uma vez e meia maior\n\nFala integral e direção visual no roteiro 36-semelhanca.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
+      "title": "O fator dos lados",
+      "objective": "Reconhecer figuras semelhantes pelos lados correspondentes em razão constante, calcular uma medida pelo fator de semelhança e justificar, cobrindo a figura ampliada com cópias, que a área cresce pelo quadrado do fator.",
       "intent": "explanation",
       "blockKeys": ["video-36-ideia"],
       "workspaceKey": null,
@@ -223,8 +211,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Figuras com a mesma forma",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
+      "title": "A área pelo fator ao quadrado",
+      "objective": "Reconhecer figuras semelhantes pelos lados correspondentes em razão constante, calcular uma medida pelo fator de semelhança e justificar, cobrindo a figura ampliada com cópias, que a área cresce pelo quadrado do fator.",
       "intent": "explanation",
       "blockKeys": ["video-36-ideia-1"],
       "workspaceKey": null,
@@ -236,65 +224,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Razão de semelhança e medidas",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-36-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-36-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Triângulos que se repetem",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-36-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-36-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Áreas de figuras semelhantes",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-36-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-36-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Semelhança para argumentar",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-36-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-36-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
+      "objective": "Reconhecer figuras semelhantes pelos lados correspondentes em razão constante, calcular uma medida pelo fator de semelhança e justificar, cobrindo a figura ampliada com cópias, que a área cresce pelo quadrado do fator.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -307,8 +239,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
+      "title": "Conferir a solução: a pizza uma vez e meia maior",
+      "objective": "Reconhecer figuras semelhantes pelos lados correspondentes em razão constante, calcular uma medida pelo fator de semelhança e justificar, cobrindo a figura ampliada com cópias, que a área cresce pelo quadrado do fator.",
       "intent": "explanation",
       "blockKeys": ["video-36-conferir"],
       "workspaceKey": null,
@@ -320,5 +252,13 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-36-ideia-2",
+    "video-36-ideia-3",
+    "video-36-ideia-4",
+    "video-36-ideia-5"
+  ]
 }

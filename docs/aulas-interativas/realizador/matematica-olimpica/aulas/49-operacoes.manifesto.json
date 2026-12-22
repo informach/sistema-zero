@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-49-ideia",
-      "plannedVideo": "Título: Escolher e conferir as quatro operações\n\nFala integral e direção visual no roteiro 49-operacoes.roteiro.md, Parte 1."
+      "plannedVideo": "Título: As telhas em pacotes fechados\n\nFala integral e direção visual no roteiro 49-operacoes.roteiro.md, Parte 1."
     },
     {
       "key": "video-49-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 49-operacoes.roteiro.md, Parte 2."
+      "plannedVideo": "Título: A calculadora e o resto\n\nFala integral e direção visual no roteiro 49-operacoes.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,25 +26,25 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 31 peças, caixas de 5. 6 caixas guardam 30, mas sobra uma: é preciso a caixa 7.",
+              "rever": "No vídeo: O resto é sempre menor que o tamanho do pacote.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Guarde as 31 peças. Cabem 5 em cada caixa. Toque numa caixa para encher.",
+                "prompt": "Guarde as 52 peças. Cabem 6 em cada caixa. Toque numa caixa para encher.",
                 "hints": [
-                  "Toque numa caixa vazia: ela enche com 5. A sobra também precisa de caixa."
+                  "Cada toque numa caixa vazia a enche com 6. Quando não couber outra cheia, olhe o que ficou de fora."
                 ],
                 "config": {
                   "mechanic": "aula_con_guardar",
                   "momento": 1,
-                  "pecas": 31,
-                  "cabe": 5,
-                  "caixas": 8,
+                  "pecas": 52,
+                  "cabe": 6,
+                  "caixas": 9,
                   "lacunas": [1, 1],
                   "plano": ["Encher caixas", "Ver a sobra", "Contar caixas"],
                   "tema": "#2d6a1f",
                   "previsao": {
-                    "pergunta": "31 peças em caixas de 5: bastam 6 caixas?",
+                    "pergunta": "52 peças em caixas de 6: bastam 8 caixas?",
                     "opcoes": ["Bastam", "Precisa mais"]
                   },
                   "situacao": {
@@ -60,53 +60,50 @@
                       "Os 2 sacos que sobram também precisam ir: o resto pede mais uma viagem.",
                       "Porque 7 é o mais perto de 50 ÷ 8."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_guardar",
                   "registro": [
                     {
-                      "certo": 1,
+                      "certo": 4,
                       "erros": [
                         {
                           "valor": 0,
                           "fala": "Olhe o montinho: ainda tem peça fora das caixas."
                         },
                         {
-                          "valor": 30,
-                          "fala": "30 já estão nas caixas. Quantas ficaram fora?"
+                          "valor": 48,
+                          "fala": "48 já estão nas caixas. Quantas ficaram fora?"
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "8 são as caixas cheias. Quantas peças ficaram fora?"
                         },
                         {
                           "valor": 6,
-                          "fala": "6 são as caixas cheias. Quantas peças ficaram fora?"
-                        },
-                        {
-                          "valor": 5,
-                          "fala": "5 cabem numa caixa. Quantas ficaram fora?"
+                          "fala": "6 cabem numa caixa. Quantas ficaram fora?"
                         }
                       ],
                       "outro": "Conte as peças que ficaram no montinho."
                     },
                     {
-                      "certo": 7,
+                      "certo": 9,
                       "erros": [
                         {
-                          "valor": 6,
-                          "fala": "A peça que sobrou também precisa de caixa."
-                        },
-                        {
                           "valor": 8,
-                          "fala": "A 8ª ficou vazia."
+                          "fala": "As 4 peças que sobraram também precisam de caixa."
                         },
                         {
-                          "valor": 31,
-                          "fala": "31 são as peças, não as caixas."
+                          "valor": 52,
+                          "fala": "52 são as peças, não as caixas."
                         }
                       ],
                       "outro": "Conte as caixas que têm peças."
                     }
                   ],
-                  "explanation": "Isso! 6 caixas guardam 30. A peça que sobrou precisa da caixa 7.",
+                  "explanation": "Isso! 52 = 6 × 8 + 4: 8 caixas guardam 48, e as 4 que sobram pedem a caixa 9.",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 2,
@@ -118,7 +115,7 @@
                     "certa": 1,
                     "falas": [
                       "Nem sempre: com 48 sacos, 48 ÷ 8 = 6 exato, e 6 viagens bastam.",
-                      "Isso! 6 caixas guardam 30. A peça que sobrou precisa da caixa 7.",
+                      "Isso! 52 = 6 × 8 + 4: 8 caixas guardam 48, e as 4 que sobram pedem a caixa 9.",
                       "50 ÷ 8 = 6,25: o mais perto é 6, e 6 viagens deixam 2 sacos para trás."
                     ]
                   }
@@ -128,24 +125,26 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: 6 caixas guardavam 30 e sobrava uma peça. A sobra também precisou de caixa.",
+              "rever": "No vídeo: Para conferir, multiplique e junte o resto.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora são 47 peças e cabem 6 em cada caixa. Guarde todas.",
-                "hints": ["Encha caixas até não caber mais uma cheia. E as peças que sobram?"],
+                "prompt": "Agora são 37 peças e cabem 5 em cada caixa. Guarde todas.",
+                "hints": [
+                  "Encha caixas até não caber outra cheia. O que ficou de fora também precisa ir."
+                ],
                 "config": {
                   "mechanic": "aula_con_guardar",
                   "momento": 2,
-                  "pecas": 47,
-                  "cabe": 6,
+                  "pecas": 37,
+                  "cabe": 5,
                   "caixas": 9,
                   "lacunas": [1],
                   "plano": ["Encher caixas", "Ver a sobra", "Contar caixas"],
                   "tema": "#2d6a1f",
                   "previsao": {
-                    "pergunta": "47 em caixas de 6: vai sobrar peça depois das caixas cheias?",
-                    "opcoes": ["Sobra", "Fica certinho"]
+                    "pergunta": "37 peças em caixas de 5: a última caixa usada fica cheia?",
+                    "opcoes": ["Fica cheia", "Fica com menos de 5"]
                   },
                   "situacao": {
                     "contexto": "Um cartão de transporte tem R$ 47 de crédito, e cada passagem custa R$ 6. Quantas passagens inteiras dá para pagar?",
@@ -160,7 +159,8 @@
                       "Porque 47 ÷ 6 dá quase 8.",
                       "7 × 6 = 42 cabe no crédito; a sobra de R$ 5 é menor que uma passagem."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_guardar",
@@ -170,26 +170,26 @@
                       "erros": [
                         {
                           "valor": 7,
-                          "fala": "Sobraram 5 peças fora. Elas também precisam de caixa."
+                          "fala": "Sobraram peças fora. Elas também precisam de caixa."
                         },
                         {
-                          "valor": 5,
-                          "fala": "5 são as peças que sobram, não as caixas."
+                          "valor": 2,
+                          "fala": "2 são as peças que sobram, não as caixas."
                         },
                         {
                           "valor": 9,
                           "fala": "A 9ª ficaria vazia."
                         },
                         {
-                          "valor": 47,
-                          "fala": "47 são as peças, não as caixas."
+                          "valor": 37,
+                          "fala": "37 são as peças, não as caixas."
                         }
                       ],
                       "outro": "Conte as caixas cheias. E as peças que sobram?"
                     }
                   ],
-                  "explanation": "Isso! 7 caixas guardam 42. As 5 que sobram precisam da caixa 8.",
-                  "previsao": 0,
+                  "explanation": "Isso! 37 = 5 × 7 + 2: 7 caixas cheias, e as 2 que sobram pedem a caixa 8.",
+                  "previsao": 1,
                   "situacao": {
                     "metodo": 0,
                     "falasMetodos": [
@@ -201,7 +201,7 @@
                     "falas": [
                       "Não é regra de subir ou descer: decide o que o resto significa em cada caso.",
                       "Quase 8 não paga 8: 8 passagens custam R$ 48, e o cartão tem R$ 47.",
-                      "Isso! 7 caixas guardam 42. As 5 que sobram precisam da caixa 8."
+                      "Isso! 37 = 5 × 7 + 2: 7 caixas cheias, e as 2 que sobram pedem a caixa 8."
                     ]
                   }
                 }
@@ -215,8 +215,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Escolher e conferir as quatro operações",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "As telhas em pacotes fechados",
+      "objective": "Escolher a divisão para formar grupos iguais, escrever o total como divisor vezes quociente mais resto, com o resto menor que o divisor, decidir pelo contexto se o resto pede mais um grupo ou fica de fora e conferir multiplicando e juntando o resto.",
       "intent": "explanation",
       "blockKeys": ["video-49-ideia"],
       "workspaceKey": null,
@@ -229,8 +229,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "A calculadora e o resto",
+      "objective": "Escolher a divisão para formar grupos iguais, escrever o total como divisor vezes quociente mais resto, com o resto menor que o divisor, decidir pelo contexto se o resto pede mais um grupo ou fica de fora e conferir multiplicando e juntando o resto.",
       "intent": "explanation",
       "blockKeys": ["video-49-aplicar"],
       "workspaceKey": null,
@@ -244,7 +244,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Escolher a divisão para formar grupos iguais, escrever o total como divisor vezes quociente mais resto, com o resto menor que o divisor, decidir pelo contexto se o resto pede mais um grupo ou fica de fora e conferir multiplicando e juntando o resto.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

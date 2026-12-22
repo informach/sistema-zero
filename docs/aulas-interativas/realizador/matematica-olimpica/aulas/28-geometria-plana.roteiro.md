@@ -1,14 +1,14 @@
 # Aula 28 · Relações geométricas que explicam a figura
 
-**Objetivo observável:** Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.
+**Objetivo observável:** Dividir um polígono convexo em triângulos a partir de um canto, calcular a soma dos ângulos internos como (n − 2) · 180°, usar a soma para achar um canto que falta e reconhecer que dividir a soma igualmente entre os cantos só vale no polígono regular.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-28.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. André e Débora, as versões adultas do Dedé e da Debinha no acervo flat 2D (`art/aulas/flat-2d/`, `andre` e `debora`, adultos jovens de 18 a 24 anos), vivem a situação real de cada clipe e, só nos clipes que o storyboard indica, dizem uma frase curta de adulto com a própria voz (uma decisão, uma dúvida prática ou um atalho tentador, nunca a resposta); todo adulto ilustrado é um dos dois. O Zappy fica nas atividades e aparece raramente no vídeo: além da abertura do curso, só nos clipes que o storyboard indica, como contraponto breve, com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
-**Personagens adultos:** usar André e Débora como evoluções adultas do Dedé e da Debinha, mantendo fisionomia reconhecível. No Realizador aluno, representar adultos jovens de 18 a 24 anos; nos casos de mediação, ajustar ao papel da cena. A escolha do avatar docente Helena ou Júlio permanece independente.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de uma escolha de caminho ou de um pedido de conferência é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Usar situação significativa e modelo visual antes de notação extensa. Explicar todos os fundamentos necessários, independentemente de idade ou escolaridade declarada.
 
-**Participacao:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
+**Participação:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
 
 **Retirada:** Combinar um próximo passo possível e testar em outro contexto. Ajustar a ajuda ao que foi observado, conservando acessibilidade e registro.
 
-**Evidencia:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
+**Evidência:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · A bancada de cinco cantos
 
 **Clipe:** `video-28-ideia`
 
-**Na tela:** No "Uma figura fornece relações, não somente uma aparência", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Um cliente encomendou uma bancada de pedra de cinco cantos para a cozinha.", loja de materiais; André no balcão com o desenho da bancada de cinco cantos e as medidas 90°, 90°, 135°, 135° e um canto com “?”. Helena à esquerda. No "Quanto deve medir o quinto canto para a pedra fechar?", o desenho parado; o quinto canto pisca. No "Se faz tempo que você não mexe com ângulos: o ângulo mede a abertura entre duas linhas, e os ângulos de um triângulo somam cento e oitenta graus.", um triângulo com os três ângulos marcados em cores; os três arcos se juntam numa meia-volta: 180°. No "Do canto de cima, o André traça as diagonais para os cantos não vizinhos: duas diagonais, três triângulos.", no desenho da bancada, duas diagonais saem do canto de cima; os três triângulos se pintam, um de cada vez. No "Na notação: num polígono de n lados, de um canto saem n menos três diagonais e n menos dois triângulos.", embaixo: S = (n − 2) · 180°; sob n, “o número de lados”; sob n − 2, “os triângulos de um canto”; sob S, “a soma dos ângulos internos”. No "Por que vale: os triângulos cobrem a figura sem sobrar nem sobrepor, e os ângulos deles formam os cantos.", os ângulos dos três triângulos se encaixam nos cinco cantos da bancada; a condição: “polígono convexo”. No "Cinco cantos, três triângulos: quinhentos e quarenta graus.", ao lado: (5 − 2) · 180° = 540° e 540° − 450° = 90°; o quinto canto ganha “90°”. No "No quadro, uma decisão do André: outro cliente quer uma moldura de quatro cantos, cada um com cem graus.", o quadro de decisão aparece com as três áreas fixas; na área Situação: “Moldura de 4 cantos, cada um com 100°. Fecha?”. No "Três caminhos: comparar com dois triângulos; aceitar, porque cada canto é quase reto; ou medir as ripas.", na área Caminhos, três cartões: “Dois triângulos”, “Quase reto, aceita”, “Medir as ripas”. No "Qual caminho decide, e por quê?", pausa de 3 s: a área Razão vazia, tracejada. No "Quatro cantos de cem somam quatrocentos, e uma diagonal divide o quadrilátero em dois triângulos: trezentos e sessenta.", na área Razão: “4 · 100° = 400°, mas 2 · 180° = 360°: não fecha”; o cartão “Quase reto” ganha “passa da soma”. No "Diga em voz alta a soma dos ângulos de um polígono de oito lados.", pausa de 3 s: volta ao quadro de decisão completo, parado, com a bancada dividida ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma figura fornece relações, não somente uma aparência. Marque ângulos retos, lados iguais e paralelismo apenas quando forem dados ou demonstrados. Ângulos opostos pelo vértice são iguais; em um triângulo plano, a soma interna é cento e oitenta graus. Triângulos com a mesma altura têm áreas proporcionais às bases; a área é base vezes altura perpendicular dividida por dois. Ao decompor uma figura, preserve áreas e procure regiões comuns que possam ser canceladas. Em círculos, distinga raio, diâmetro, comprimento da circunferência e área. O comprimento é dois pi vezes o raio; a área é pi vezes o quadrado do raio. Setores correspondem a frações da volta completa. Antes da conta, identifique quais relações justificam a fórmula escolhida.
+[upbeat, welcoming voice] Um cliente encomendou uma bancada de pedra de cinco cantos para a cozinha. Ele mediu quatro cantos: noventa, noventa, cento e trinta e cinco e cento e trinta e cinco graus. [curious] Quanto deve medir o quinto canto para a pedra fechar? [confident, clear, unhurried voice] Se faz tempo que você não mexe com ângulos: o ângulo mede a abertura entre duas linhas, e os ângulos de um triângulo somam cento e oitenta graus. [engaging, energetic, conversational voice] Do canto de cima, o André traça as diagonais para os cantos não vizinhos: duas diagonais, três triângulos. [confident, clear, unhurried voice] Na notação: num polígono de n lados, de um canto saem n menos três diagonais e n menos dois triângulos. A soma dos ângulos é n menos dois, vezes cento e oitenta graus. [thoughtful] Por que vale: os triângulos cobrem a figura sem sobrar nem sobrepor, e os ângulos deles formam os cantos. Isso num polígono convexo, com as diagonais por dentro. [pleased, lively voice] Cinco cantos, três triângulos: quinhentos e quarenta graus. Os quatro medidos somam quatrocentos e cinquenta: o quinto mede noventa. [thoughtful] No quadro, uma decisão do André: outro cliente quer uma moldura de quatro cantos, cada um com cem graus. Dá para montar? [engaging, energetic, conversational voice] Três caminhos: comparar com dois triângulos; aceitar, porque cada canto é quase reto; ou medir as ripas. [curious] Qual caminho decide, e por quê? [short pause] [pleased, lively voice] Quatro cantos de cem somam quatrocentos, e uma diagonal divide o quadrilátero em dois triângulos: trezentos e sessenta. Não fecha. O quase reto, repetido, passa da soma; as ripas respondem a outra pergunta. [upbeat, encouraging voice] Diga em voz alta a soma dos ângulos de um polígono de oito lados. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Ângulos que se encontram
+## Parte 2 · Um ponto no meio ou um canto só
 
 **Clipe:** `video-28-ideia-1`
 
-**Na tela:** No "Comece dizendo o que esta situação pede", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um triângulo tem ângulos de 35° e 55°. Quanto mede o terceiro? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+**Na tela:** No "Estudando para o concurso, a Débora e o André pegam uma questão: quanto somam os ângulos internos de um polígono de nove lados?", mesa de estudo à noite; André e Débora sentados com a apostila do concurso aberta na questão do polígono de nove lados. Helena à esquerda. No "O André marca um ponto no meio e liga aos nove cantos: nove triângulos, nove vezes cento e oitenta.", na metade esquerda, o eneágono do André com um ponto no meio e nove triângulos; embaixo, 9 · 180° − 360° = 1260°. No "A Débora fica num canto só: de lá saem seis diagonais e sete triângulos.", na metade direita, na mesma altura, o eneágono da Débora com seis diagonais de um canto e sete triângulos; embaixo, (9 − 2) · 180° = 1260°. No "Num polígono com um canto para dentro, como uma bancada em L, qual dos dois métodos ainda funciona?", pausa de 3 s: as duas metades paradas; embaixo, o contorno de uma bancada em L, com o canto para dentro. No "O ponto do André precisa enxergar todos os cantos, e no L esse ponto não existe.", na esquerda, o ponto no L com uma linha que sai da figura e um X; na direita, o L dividido em triângulos por diagonais bem escolhidas. No "O ponto no meio é um bom jeito de ver a figura.", embaixo da esquerda, o rótulo “Bom para ver a figura”; embaixo da direita, “Vale em qualquer polígono simples”. No "Agora é a sua vez.", fusão para o palco do jogo da aula 28; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Diagonais de um canto”, “Contar triângulos”, “180 cada”. No "O polígono tem sete lados: é o heptágono, com o canto amarelo em cima.", visual do jogo: o heptágono com os cantos marcados e o canto de cima em amarelo; nenhuma diagonal. No "Antes de traçar, aposte: quantos triângulos saem de um canto do heptágono?", pausa de 3 s: nenhuma diagonal é traçada.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Identifique os dados, a condição e a pergunta antes de decidir. Um triângulo tem ângulos de 35° e 55°. Quanto mede o terceiro? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A soma dos dois é 90°; 180° menos 90° é igual a 90°. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+[upbeat, welcoming voice] Estudando para o concurso, a Débora e o André pegam uma questão: quanto somam os ângulos internos de um polígono de nove lados? [engaging, energetic, conversational voice] O André marca um ponto no meio e liga aos nove cantos: nove triângulos, nove vezes cento e oitenta. Os ângulos em volta do ponto não são cantos do polígono: ele tira trezentos e sessenta, e fica mil duzentos e sessenta. A Débora fica num canto só: de lá saem seis diagonais e sete triângulos. Sete vezes cento e oitenta: mil duzentos e sessenta, o mesmo número. [curious] Num polígono com um canto para dentro, como uma bancada em L, qual dos dois métodos ainda funciona? [short pause] [reassuring, encouraging voice] O ponto do André precisa enxergar todos os cantos, e no L esse ponto não existe. A conta da Débora vale em qualquer polígono simples, sem lados que se cruzem: são sempre n menos dois triângulos, escolhendo bem as diagonais. [pleased, lively voice] O ponto no meio é um bom jeito de ver a figura. A conta da Débora vale mais longe e mostra o que muda a cada lado a mais. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: diagonais de um canto, contar triângulos e cento e oitenta cada. [engaging, energetic, conversational voice] O polígono tem sete lados: é o heptágono, com o canto amarelo em cima. [curious] Antes de traçar, aposte: quantos triângulos saem de um canto do heptágono? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Semelhança e razões
+## Faça você
 
-**Clipe:** `video-28-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-**Na tela:** No "Use a representação que ajudar a organizar os dados e registre uma previsão", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Qual é a área dividida por π de um círculo de raio 6? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+1. **Como no vídeo:** Quanto somam os ângulos do heptágono, 7 lados? Do canto amarelo, trace as diagonais. Rever: “No vídeo: de um canto saem n menos três diagonais e n menos dois triângulos.”
+2. **Agora outro caso:** Agora o decágono, 10 lados. Trace as diagonais do canto amarelo e ache a soma. Rever: “No vídeo: a soma dos ângulos é n menos dois, vezes cento e oitenta graus.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Um polígono regular tem 6 lados. Quanto mede a soma dos ângulos internos? Referência para quem acompanha: De um vértice, dividimos em 4 triângulos: 720°.
 
-```text
-[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique os dados, a condição e a pergunta antes de decidir. Qual é a área dividida por pi de um círculo de raio 6? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A é igual a pi r ao quadrado é igual a 36 pi . Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Áreas por decomposição
-
-**Clipe:** `video-28-ideia-3`
-
-**Na tela:** No "Resolva este caso em etapas e mantenha um registro que permita retomar depois", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: De um retângulo 5 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque a superfície contada e explique a unidade quadrada.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Marque a superfície contada e explique a unidade quadrada. De um retângulo 5 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Área total 35, menos 6: 29. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
-```
-
-## Parte 5 · Círculos
-
-**Clipe:** `video-28-ideia-4`
-
-**Na tela:** No "Observe uma mudança na pergunta e decida quais partes do método permanecem úteis", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um polígono regular tem 5 lados. Quanto mede a soma dos ângulos internos? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Identifique os dados, a condição e a pergunta antes de decidir. Um polígono regular tem 5 lados. Quanto mede a soma dos ângulos internos? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. De um vértice, dividimos em 3 triângulos: 540°. Diga por que a resposta atende à situação, além de conferir a conta.
-```
-
-## Parte 6 · Argumentar com figuras
-
-**Clipe:** `video-28-ideia-5`
-
-**Na tela:** No "Prepare uma justificativa para este novo caso, com o apoio necessário", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: O raio de um círculo dobra. Compare o comprimento da circunferência e a área e explique por que os fatores são diferentes. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Identifique os dados, a condição e a pergunta antes de decidir. O raio de um círculo dobra. Compare o comprimento da circunferência e a área e explique por que os fatores são diferentes. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Comprimento dobra: 2 pi ·2r é igual a 2(2 pi r). Área quadruplica: pi (2r) ao quadrado é igual a 4 pi r ao quadrado. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Conferir a solução: o corte da peça de cinco lados
 
 **Clipe:** `video-28-conferir`
 
-**Na tela:** No "Usar um lado inclinado como altura sem verificar perpendicularidade ou concluir igualdade de medidas só pela", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na loja, o André vai cortar uma peça de granito de cinco lados para um nicho.", loja de materiais; André junto à serra de bancada, com o desenho da peça: dois cantos de 90°, um de 100° e dois marcados com “x”. Débora, de visita, ao lado do balcão. Helena à esquerda. No "Cinco cantos, soma conhecida: divido igual e corto todos no mesmo ângulo.", André fala, ajustando a serra de bancada; nada mais se mexe. No "Ele escreveu em linhas.", solução em linhas numeradas, uma de cada vez: 1. “5 lados.” 2. “3 triângulos: 540°.” 3. “540° ÷ 5 = 108° por canto.” 4. “Serra em 108° nos 5 cantos.”. No "Compare a linha três com o desenho do cliente e procure o que não se sustenta.", pausa de 3 s: nada se mexe; as quatro linhas paradas e o desenho da peça ao lado. No "A linha três supôs que os cinco cantos são iguais, e não são: dois são retos e um tem cem graus.", a linha 3 ganha contorno e o rótulo “supôs cantos iguais”; no desenho, os cantos de 90°, 90° e 100° acendem. No "Os três cantos conhecidos somam duzentos e oitenta.", embaixo: 90° + 90° + 100° = 280°; 540° − 280° = 260°; 260° ÷ 2 = 130°. No "O André reescreveu a linha três: a soma é quinhentos e quarenta; tiro os cantos conhecidos e reparto o resto entre os dois iguais.", André risca a linha 3 e escreve “540° − cantos conhecidos; o resto, entre os 2 iguais.”; Débora confere. No "Diga em voz alta quando dá para dividir a soma dos ângulos igualmente entre os cantos.", pausa de 3 s: a solução reescrita parada, com a conta embaixo.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Usar um lado inclinado como altura sem verificar perpendicularidade ou concluir igualdade de medidas só pela aparência. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Na loja, o André vai cortar uma peça de granito de cinco lados para um nicho. O desenho do cliente tem dois cantos retos e um de cem graus; os outros dois são iguais entre si. [confident, clear, unhurried voice] Cinco cantos, soma conhecida: divido igual e corto todos no mesmo ângulo. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: a peça tem cinco lados. Dois: de um canto, três triângulos, quinhentos e quarenta graus. Três: quinhentos e quarenta dividido por cinco, cento e oito graus por canto. Quatro: regulo a serra em cento e oito graus para os cinco cantos. [curious] Compare a linha três com o desenho do cliente e procure o que não se sustenta. [short pause] [reassuring, encouraging voice] A linha três supôs que os cinco cantos são iguais, e não são: dois são retos e um tem cem graus. Dividir a soma igualmente só vale no polígono regular, com todos os cantos iguais. [confident, clear, unhurried voice] Os três cantos conhecidos somam duzentos e oitenta. Sobram duzentos e sessenta para os dois iguais: cento e trinta graus cada. [pleased, lively voice] O André reescreveu a linha três: a soma é quinhentos e quarenta; tiro os cantos conhecidos e reparto o resto entre os dois iguais. [upbeat, encouraging voice] Diga em voz alta quando dá para dividir a soma dos ângulos igualmente entre os cantos. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Faça você na aula
-
-Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
-
-### Como no vídeo
-
-Quanto somam os ângulos do pentágono? Do canto amarelo, trace as diagonais.
-
-### Agora outro caso
-
-Agora o hexágono, 6 lados. Trace as diagonais do canto amarelo e ache a soma.

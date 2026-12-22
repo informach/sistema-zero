@@ -156,7 +156,7 @@
     "slug": "matematica-olimpica-realizador",
     "estado": "autoria-local",
     "pasta": "docs/aulas-interativas/realizador/matematica-olimpica",
-    "apresentador": "A definir pela direção: Helena ou Júlio. Avatar em vídeo; nenhuma voz foi atribuída.",
+    "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; André, Débora e o Zappy dizem frases curtas com a própria voz.",
     "didaticaDoPerfil": {
       "entrada": "Partir do propósito da pessoa e de seu repertório real. Conferir leitura, vocabulário, operações e recursos de acesso com tratamento adulto.",
       "modelo": "Usar situação significativa e modelo visual antes de notação extensa. Explicar todos os fundamentos necessários, independentemente de idade ou escolaridade declarada.",
@@ -165,7 +165,7 @@
       "evidencia": "Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática."
     },
     "aulas": 68,
-    "partes": 371
+    "partes": 183
   },
   {
     "nome": "Pais e responsáveis",

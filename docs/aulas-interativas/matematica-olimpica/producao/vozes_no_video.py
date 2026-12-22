@@ -1,8 +1,10 @@
-"""As vozes do Zappy, do Dedé e da Debinha na fonte dos vídeos de Matemática, do Explorador ao Visionário.
+"""As vozes do Zappy, do Dedé e da Debinha na fonte dos vídeos de Matemática, do Explorador ao Visionário, e do
+Zappy, do André e da Débora (as versões adultas do Dedé e da Debinha) no Realizador.
 
 Contrato: `docs/propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md` (seções Elenco, Zappy e A abertura do
 curso), com as regras que dá para conferir por programa em `zappy_no_video.py`. Na fonte de cada faixa
-(`<faixa>_video/`), `Z(...)` é a fala do Zappy e `V('d' ou 'b', ...)`, a do Dedé ou da Debinha; a Helena grava o
+(`<faixa>_video/`), `Z(...)` é a fala do Zappy e `V('d' ou 'b', ...)`, a do Dedé ou da Debinha (no Realizador,
+`d` é o André e `b`, a Débora); a Helena grava o
 clipe inteiro com essas frases, e a montagem troca cada uma pela tomada de quem fala.
 
 Aqui, por clipe: as regras comuns (`conferir_zappy`, `conferir_criancas`); o Zappy na arte oficial, fora da pausa e
@@ -105,20 +107,27 @@ def conferir_aula(n, clipes_montados):
 
 
 NOME = {'z': 'Zappy', 'd': 'Dedé', 'b': 'Debinha'}
+# No Realizador, os mesmos papéis são do André e da Débora.
+NOME_DA_FAIXA = {'realizador': {'z': 'Zappy', 'd': 'André', 'b': 'Débora'}}
 
 
-def falas_do_curso(fontes, chaves, montar):
+def falas_do_curso(fontes, chaves, montar, nomes=NOME):
     """[(clipe, quem, frase, função)] de todo o curso, na ordem (`fontes`: {aula: [clipe da fonte, ...]})."""
     out = []
     for n in sorted(fontes):
         for key, c in zip(chaves(n), fontes[n]):
             for l in montar(c)[1]:
-                out += [(f'video-{n}-{key}', NOME[quem], l['ancora'], l['funcao']) for quem, pose, _ in atores(l) if pose == 'falando']
+                out += [(f'video-{n}-{key}', nomes[quem], l['ancora'], l['funcao']) for quem, pose, _ in atores(l) if pose == 'falando']
     return out
 
 
-def secao_das_vozes(fontes, chaves, montar):
+def secao_das_vozes(fontes, chaves, montar, faixa=None):
     """A seção do README do acervo com a fala de cada um, na ordem dos clipes."""
+    if faixa == 'realizador':
+        return ['## Onde o Zappy, o André e a Débora falam\n',
+                'Cada frase é dita com a voz de quem fala. A Helena grava o clipe inteiro com a frase, para dar o tempo, e a montagem troca só aquele trecho pela tomada de quem fala (`../vozes/zappy-videos.elevenlabs.txt`, `../vozes/andre-videos.elevenlabs.txt` e `../vozes/debora-videos.elevenlabs.txt`). Depois da fala do Zappy, a Helena responde pelo nome; a fala do André ou da Débora ela não repete nem conta.\n',
+                '| Clipe | Quem | A fala | Função |', '| --- | --- | --- | --- |',
+                *[f'| `{clipe}` | {quem} | “{frase}” | {funcao} |' for clipe, quem, frase, funcao in falas_do_curso(fontes, chaves, montar, NOME_DA_FAIXA['realizador'])], '']
     return ['## Onde o Zappy, o Dedé e a Debinha falam\n',
             'Cada frase é dita com a voz de quem fala. A Helena grava o clipe inteiro com a frase, para dar o tempo, e a montagem troca só aquele trecho pela tomada de quem fala (`../vozes/zappy-videos.elevenlabs.txt`, `../vozes/dede-videos.elevenlabs.txt` e `../vozes/debinha-videos.elevenlabs.txt`). Depois da fala do Zappy, a Helena responde pelo nome; a fala do Dedé ou da Debinha ela não repete nem conta.\n',
             '| Clipe | Quem | A fala | Função |', '| --- | --- | --- | --- |',
@@ -127,7 +136,8 @@ def secao_das_vozes(fontes, chaves, montar):
 
 def main():
     import importlib
-    faixa = sys.argv[1] if len(sys.argv) > 1 else sys.exit('uso: vozes_no_video.py <explorador|construtor|inventor|arquiteto|visionario>')
+    faixa = sys.argv[1] if len(sys.argv) > 1 else sys.exit('uso: vozes_no_video.py <explorador|construtor|inventor|arquiteto|visionario|realizador>')
+    nomes = NOME_DA_FAIXA.get(faixa, NOME)
     mod = importlib.import_module(f'{faixa}_video')
     video = getattr(mod, f'{faixa.upper()}_VIDEO')
     quem_id = {'h': mod.H, 'd': mod.D, 'b': mod.B, 'z': 'zappy'}
@@ -138,13 +148,13 @@ def main():
             fala, linhas = mod.montar(c)
             montados.append((c, linhas))
             erros += conferir_clipe(f'aula {n}, clipe {i + 1} ({c["titulo"]})', c, fala, linhas, quem_id, abertura=n == 1 and i == 0)
-            lista += [(n, i + 1, {'z': 'Zappy', 'd': 'Dedé', 'b': 'Debinha'}[q], f) for q, f in falas(linhas)]
+            lista += [(n, i + 1, nomes[q], f) for q, f in falas(linhas)]
         erros += conferir_aula(n, montados)
     for n, i, quem, f in lista:
         print(f'{n}.{i} {quem}: {f}')
     zappy = sorted({n for n, _, q, _ in lista if q == 'Zappy'})
     criancas = sorted({n for n, _, q, _ in lista if q != 'Zappy'})
-    print(f'Zappy em {len(zappy)} de {len(video)} aulas; Dedé ou Debinha falando em {len(criancas)} aulas.')
+    print(f'Zappy em {len(zappy)} de {len(video)} aulas; {nomes["d"]} ou {nomes["b"]} falando em {len(criancas)} aulas.')
     if erros:
         print('\n'.join(erros))
         print(f'{len(erros)} problema(s).')

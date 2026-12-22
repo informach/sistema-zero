@@ -1,14 +1,14 @@
 # Aula 68 · Raízes, estimativas e operações que preservam o valor
 
-**Objetivo observável:** Aplicar e justificar a relação apresentada no complemento.
+**Objetivo observável:** Localizar a raiz quadrada de um número que não é quadrado perfeito entre dois inteiros consecutivos pelos quadrados vizinhos (a² ≤ n < (a + 1)² ⇒ a ≤ √n < a + 1), achar o menor deles sem arredondar e escolher, numa situação real, o inteiro que garante a medida.
 
 **Pré-requisitos e apoio:** Conferir o domínio dos fundamentos indicados no mapa do curso. Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-68.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. André e Débora, as versões adultas do Dedé e da Debinha no acervo flat 2D (`art/aulas/flat-2d/`, `andre` e `debora`, adultos jovens de 18 a 24 anos), vivem a situação real de cada clipe e, só nos clipes que o storyboard indica, dizem uma frase curta de adulto com a própria voz (uma decisão, uma dúvida prática ou um atalho tentador, nunca a resposta); todo adulto ilustrado é um dos dois. O Zappy fica nas atividades e aparece raramente no vídeo: além da abertura do curso, só nos clipes que o storyboard indica, como contraponto breve, com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
-**Personagens adultos:** usar André e Débora como evoluções adultas do Dedé e da Debinha, mantendo fisionomia reconhecível. No Realizador aluno, representar adultos jovens de 18 a 24 anos; nos casos de mediação, ajustar ao papel da cena. A escolha do avatar docente Helena ou Júlio permanece independente.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de uma escolha de caminho ou de um pedido de conferência é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,46 +16,45 @@
 
 **Modelo:** Usar situação significativa e modelo visual antes de notação extensa. Explicar todos os fundamentos necessários, independentemente de idade ou escolaridade declarada.
 
-**Participacao:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
+**Participação:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
 
 **Retirada:** Combinar um próximo passo possível e testar em outro contexto. Ajustar a ajuda ao que foi observado, conservando acessibilidade e registro.
 
-**Evidencia:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
+**Evidência:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · Raízes, estimativas e operações que preservam o valor
+## Parte 1 · Entre dois quadrados
 
 **Clipe:** `video-68-ideia`
 
-**Na tela:** No "A raiz quadrada real de um número não negativo é o único número não negativo cujo", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No condomínio, a Débora ganhou trinta metros quadrados de grama em placas para um canteiro quadrado, e quer saber quanto mede o lado.", varanda do apartamento da Débora; as placas de grama empilhadas com “30 m²” e o canteiro marcado no chão. Débora com a trena; Helena à esquerda. No "O lado é a raiz de trinta.", dois quadrados de placas: 5 × 5 = 25 (cabe) e 6 × 6 = 36 (passa), com a marca dos 30. No "Então a raiz de trinta fica entre quais inteiros?", pausa de 3 s: os dois quadrados parados, com um ponto de interrogação entre eles. No "Entre cinco e seis.", embaixo: a² ≤ n < (a + 1)² ⇒ a ≤ √n < a + 1; com 25 ≤ 30 < 36: 5 ≤ √30 < 6; a legenda: a = o lado do maior quadrado que cabe; n ≥ 0. No "Na calculadora, a raiz de trinta dá cinco vírgula quatro e pouco; os quadrados vizinhos dão o mesmo intervalo, com prova.", ao lado: √30 ≈ 5,48 dentro do intervalo de 5 a 6. No "No quadro de decisão, a Débora precisa de uma lona quadrada que cubra pelo menos vinte e oito metros quadrados da varanda, e a loja só vende lado de metro inteiro.", quadro de decisão. Situação: “Lona quadrada que cubra 28 m²; lado inteiro.” Caminhos: “Arredondar a raiz”; “Olhar os quadrados vizinhos”; “Perguntar o preço do metro”. Razão: vazia. No "Qual caminho garante que a lona cobre a varanda?", pausa de 3 s: os três caminhos pulsam, um de cada vez. No "Os quadrados vizinhos: cinco por cinco dá vinte e cinco, e não cobre; seis por seis dá trinta e seis, e cobre.", na área Razão: 25 < 28 < 36; lado 6 cobre; “arredondar: 5” riscado. No "Explique em voz alta por que a raiz de trinta não é cinco nem seis.", pausa de 3 s: volta à varanda com os quadrados, a prova e o quadro de decisão, parados.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] A raiz quadrada real de um número não negativo é o único número não negativo cujo quadrado dá aquele valor. Assim, a raiz de nove é três; a equação x ao quadrado é igual a 9 tem duas soluções, três e menos três. Não confunda essas duas perguntas. Como 16<20<25, a raiz de vinte está entre quatro e cinco. Fatorar vinte como quatro vezes cinco mostra que sua raiz é duas vezes a raiz de cinco. Para a e b não negativos, a raiz de ab é o produto das raízes. Não existe regra correspondente para somas: a raiz de nove mais dezesseis é cinco, mas três mais quatro é sete. O módulo resolve a ambiguidade: a raiz de x ao quadrado é |x|, inclusive quando x é negativo. Ao elevar uma equação ao quadrado, podem surgir candidatos extras; verifique-os na equação original. Para racionalizar 1/(raiz de dois mais um), multiplique numerador e denominador por raiz de dois menos um. O denominador vira dois menos um e o valor é raiz de dois menos um. A transformação exige que os denominadores usados sejam não nulos. Em estimativas, compare quadrados exatos antes de aproximar decimais.
+[upbeat, welcoming voice] No condomínio, a Débora ganhou trinta metros quadrados de grama em placas para um canteiro quadrado, e quer saber quanto mede o lado. [confident, clear, unhurried voice] O lado é a raiz de trinta. Ela testou quadrados: cinco por cinco dá vinte e cinco, que cabe; seis por seis dá trinta e seis, que passa. [curious] Então a raiz de trinta fica entre quais inteiros? [short pause] [thoughtful] Entre cinco e seis. Por que vale sempre: entre números maiores ou iguais a zero, quem tem o quadrado maior é maior. Se a ao quadrado é menor ou igual a n, e n é menor que a mais um ao quadrado, a raiz de n fica entre a e a mais um. A raiz fica entre os lados dos quadrados vizinhos. [confident, clear, unhurried voice] Na calculadora, a raiz de trinta dá cinco vírgula quatro e pouco; os quadrados vizinhos dão o mesmo intervalo, com prova. [thoughtful] No quadro de decisão, a Débora precisa de uma lona quadrada que cubra pelo menos vinte e oito metros quadrados da varanda, e a loja só vende lado de metro inteiro. Os caminhos: arredondar a raiz para o inteiro mais perto; olhar os quadrados vizinhos; ou perguntar o preço do metro. [curious] Qual caminho garante que a lona cobre a varanda? [short pause] [pleased, lively voice] Os quadrados vizinhos: cinco por cinco dá vinte e cinco, e não cobre; seis por seis dá trinta e seis, e cobre. A raiz de vinte e oito é cinco vírgula três e pouco, e arredondar dá cinco, que fica curto. [upbeat, encouraging voice] Explique em voz alta por que a raiz de trinta não é cinco nem seis. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Um exemplo para conferir
+## Parte 2 · Calculadora ou quadrados vizinhos
 
 **Clipe:** `video-68-aplicar`
 
-**Na tela:** No "Use a representação que ajudar a organizar os dados e registre uma previsão", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Esta é a última aula do curso.", mesa de estudo; no caderno, a questão: “Terreno quadrado de 300 m²: o lado fica entre quais inteiros?”. André com a calculadora, Débora com o lápis; Helena à esquerda. No "Vou arredondar o que a calculadora mostrar, que é mais rápido.", André fala, com a calculadora na mão; nada mais se mexe. No "Na calculadora, a raiz de trezentos dá dezessete vírgula três e pouco: entre dezessete e dezoito.", metade esquerda: a calculadora com √300 ≈ 17,32. No "A Débora foi pelos quadrados vizinhos: dezessete ao quadrado é duzentos e oitenta e nove, que cabe; dezoito ao quadrado é trezentos e vinte e quatro, que passa.", metade direita, o mesmo 300 de partida: 17² = 289 ≤ 300 < 324 = 18². No "O que cada método mostra que o outro não mostra?", pausa de 3 s: as duas metades paradas, lado a lado. No "A calculadora é rápida e mostra a casa decimal, mas leva à tentação de arredondar, e arredondar só dá o menor inteiro quando o número fica mais perto do quadrado de baixo.", embaixo do André, o rótulo “Rápida, mas tenta arredondar”; embaixo da Débora, “Prova para qualquer número”. No "Agora é a sua vez.", fusão para o palco do jogo da aula 68; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Passar de 160”, “O que cabe”, “Os vizinhos”. No "No jogo, o quadrado cresce borda a borda até passar de cento e sessenta quadradinhos.", visual do jogo: a malha 15 × 15 com o quadrado de 1 quadradinho, o botão + borda e o alvo 160. No "Faça a sua aposta: antes de crescer, a raiz de cento e sessenta fica perto da metade, oitenta, ou abaixo de vinte?", pausa de 3 s: nenhuma borda entra.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique as condições e a pergunta antes de decidir. A raiz quadrada de 37 fica estritamente entre quais inteiros consecutivos? Informe o menor. Pause para preparar sua ideia. Depois continue para conferir. 36<37<49, então a raiz fica entre 6 e 7. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Esta é a última aula do curso. Na mesa de estudo, o André e a Débora resolvem uma questão de concurso: um terreno quadrado de trezentos metros quadrados tem o lado entre quais metros inteiros? [confident, clear, unhurried voice] Vou arredondar o que a calculadora mostrar, que é mais rápido. Na calculadora, a raiz de trezentos dá dezessete vírgula três e pouco: entre dezessete e dezoito. [engaging, energetic, conversational voice] A Débora foi pelos quadrados vizinhos: dezessete ao quadrado é duzentos e oitenta e nove, que cabe; dezoito ao quadrado é trezentos e vinte e quatro, que passa. [curious] Os dois acharam dezessete e dezoito. O que cada método mostra que o outro não mostra? [short pause] [pleased, lively voice] A calculadora é rápida e mostra a casa decimal, mas leva à tentação de arredondar, e arredondar só dá o menor inteiro quando o número fica mais perto do quadrado de baixo. Os quadrados vizinhos provam o intervalo para qualquer número e funcionam numa prova sem calculadora. O menor inteiro é o lado do maior quadrado que cabe. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, passar de cento e sessenta; depois, o que cabe; e, por fim, os vizinhos. [engaging, energetic, conversational voice] No jogo, o quadrado cresce borda a borda até passar de cento e sessenta quadradinhos. [curious] Faça a sua aposta: antes de crescer, a raiz de cento e sessenta fica perto da metade, oitenta, ou abaixo de vinte? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Faça você na aula
+## Faça você
 
-Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha.
 
-### Como no vídeo
+1. **Como no vídeo:** √160: cresça o quadrado até passar de 160 quadradinhos. Toque em + borda, ou arraste o canto. Rever: “No vídeo: a raiz fica entre os lados dos quadrados vizinhos.”
+2. **Agora outro caso:** Agora 70 quadradinhos. Cresça até passar e ache o menor inteiro. Rever: “No vídeo: o menor inteiro é o lado do maior quadrado que cabe.”
 
-√37: cresça o quadrado até passar de 37 quadradinhos. Toque em + borda, ou arraste o canto.
+**Verificação da apostila:** A raiz quadrada de 37 fica estritamente entre quais inteiros consecutivos? Informe o menor. Referência para quem acompanha: 36<37<49, então a raiz fica entre 6 e 7.
 
-### Agora outro caso
-
-Agora 90 quadradinhos. Cresça até passar e ache o menor inteiro.
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

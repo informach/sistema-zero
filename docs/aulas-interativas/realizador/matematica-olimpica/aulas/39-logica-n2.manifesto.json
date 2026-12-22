@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-39-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 39-logica-n2.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Quando a regra vale para todos\n\nFala integral e direção visual no roteiro 39-logica-n2.roteiro.md, Parte 1."
     },
     {
       "key": "video-39-ideia-1",
-      "plannedVideo": "Título: Verdade, mentira e contradição\n\nFala integral e direção visual no roteiro 39-logica-n2.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-39-ideia-2",
-      "plannedVideo": "Título: Tabelas de possibilidades\n\nFala integral e direção visual no roteiro 39-logica-n2.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-39-ideia-3",
-      "plannedVideo": "Título: Dedução em cadeia\n\nFala integral e direção visual no roteiro 39-logica-n2.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-39-ideia-4",
-      "plannedVideo": "Título: Interpretar procedimentos\n\nFala integral e direção visual no roteiro 39-logica-n2.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-39-ideia-5",
-      "plannedVideo": "Título: Lógica para argumentar\n\nFala integral e direção visual no roteiro 39-logica-n2.roteiro.md, Parte 6."
+      "plannedVideo": "Título: A volta da regra\n\nFala integral e direção visual no roteiro 39-logica-n2.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,41 +26,41 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: todos os triangulares são listrados. Um cartão é triangular: ele é listrado.",
+              "rever": "No vídeo: se a regra vale para todos, ela vale para o caso que você tem na mão.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Comece pelo plano: toque na placa e leia a regra.",
                 "hints": [
-                  "Leia a regra: ela fala de todo triângulo.",
-                  "O cartão é um triângulo. O que a regra diz dele?"
+                  "Leia a regra: ela fala de todos os quadrados.",
+                  "O cartão virado é um quadrado. O que a regra diz de todo quadrado?"
                 ],
                 "config": {
                   "mechanic": "aula_con_pistas",
                   "momento": 1,
                   "regra": {
-                    "forma": "triangulo",
+                    "forma": "quadrado",
                     "pintura": "listrado"
                   },
-                  "cartao": "triangulo",
+                  "cartao": "quadrado",
                   "plano": ["Ler a regra", "Olhar o cartão", "Concluir"],
                   "tema": "#a3271f",
                   "previsao": {
-                    "pergunta": "O cartão é triângulo. Dá para saber como ele é por dentro sem virar?",
-                    "opcoes": ["Dá, pela regra", "Só virando"]
+                    "pergunta": "O cartão virado é um quadrado. A regra basta para saber como ele é por dentro?",
+                    "opcoes": ["Basta", "Só virando"]
                   },
                   "situacao": {
-                    "contexto": "Regras do condomínio: toda vaga coberta tem tomada, e toda vaga com tomada aceita carro elétrico. A vaga 12 é coberta. Aceita?",
+                    "contexto": "Na loja, pedido acima de R$ 500 passa pela gerente, e o que passa por ela é registrado. Um pedido de R$ 800 é registrado?",
                     "metodos": [
-                      "Encadear: coberta → tomada → elétrico",
-                      "Não dá para saber se a vaga tem tomada",
-                      "Perguntar ao síndico"
+                      "Encadear: acima de 500 → gerente → registro",
+                      "Não dá: ninguém disse que foi à gerente",
+                      "Ligar para a gerente e perguntar"
                     ],
                     "pergunta": "O que garante a resposta?",
                     "razoes": [
-                      "Cada regra vale para todas: a 12 entra na 1ª, e o resultado entra na 2ª.",
-                      "Vagas cobertas costumam ser as melhores.",
-                      "Toda vaga que aceita elétrico é coberta."
+                      "Pedidos grandes costumam ser registrados.",
+                      "Cada regra vale para todos: o pedido entra na 1ª, e o resultado entra na 2ª.",
+                      "Todo pedido registrado passou pela gerente."
                     ]
                   }
                 },
@@ -84,8 +68,8 @@
                   "mechanic": "aula_con_pistas",
                   "falas": [
                     "Comece pelo plano: toque na placa e leia a regra.",
-                    "A regra: todo triângulo é listrado. Agora toque no cartão.",
-                    "O cartão é um triângulo. Como ele é por dentro?",
+                    "A regra: todo quadrado é listrado. Agora toque no cartão.",
+                    "O cartão é um quadrado. Como ele é por dentro?",
                     "Isso! Agora complete o registro: leve o desenho certo para a lacuna."
                   ],
                   "conclusao": {
@@ -93,11 +77,11 @@
                     "erros": [
                       {
                         "valor": "liso",
-                        "fala": "Liso não pode: a regra vale para todo triângulo."
+                        "fala": "Liso iria contra a regra: ela fala de todos os quadrados."
                       },
                       {
                         "valor": "nao",
-                        "fala": "Dá para saber, sim. A regra garante: todo triângulo é listrado."
+                        "fala": "Dá para saber: a regra cobre todo quadrado, e o cartão é um quadrado."
                       }
                     ]
                   },
@@ -106,24 +90,24 @@
                     "erros": [
                       {
                         "valor": "liso",
-                        "fala": "Liso não pode: o cartão é triângulo, e todo triângulo é listrado."
+                        "fala": "O registro repete a conclusão: pela regra, um quadrado não pode ser liso."
                       }
                     ]
                   },
-                  "explanation": "Isso! A regra vale para todo triângulo: esse cartão é listrado.",
+                  "explanation": "Isso! A regra vale para todo quadrado: esse cartão é listrado.",
                   "previsao": 0,
                   "situacao": {
                     "metodo": 0,
                     "falasMetodos": [
-                      "É a mesma dedução da aula, em cadeia: coberta dá tomada, e tomada dá carro elétrico. Aceita.",
-                      "Dá, sim: a 1ª regra garante a tomada em toda vaga coberta. Aí a 2ª regra vale.",
-                      "Faz sentido na vida, mas não responde: a pergunta é o que as regras garantem."
+                      "É a mesma ideia da aula, em cadeia: R$ 800 passa de R$ 500, vai à gerente e é registrado.",
+                      "Dá, sim: a 1ª regra manda à gerente todo pedido acima de R$ 500. Aí a 2ª regra vale.",
+                      "Faz sentido no trabalho, mas não responde: a pergunta é o que as regras garantem."
                     ],
-                    "certa": 0,
+                    "certa": 1,
                     "falas": [
-                      "Isso! A regra vale para todo triângulo: esse cartão é listrado.",
-                      "Costume não garante: o que liga coberta a elétrico são as 2 regras, uma após a outra.",
-                      "Isso é a recíproca, que ninguém disse: uma vaga descoberta com tomada também aceita."
+                      "Costume não garante: o que liga o valor ao registro são as 2 regras, uma depois da outra.",
+                      "Isso! A regra vale para todo quadrado: esse cartão é listrado.",
+                      "Isso é a recíproca, que ninguém disse: um pedido pequeno também pode ser registrado."
                     ]
                   }
                 }
@@ -132,64 +116,64 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: confira cada pista sem trocar possível por necessário.",
+              "rever": "No vídeo: um único caso que cumpre a regra e quebra a volta derruba a volta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra.",
+                "prompt": "Um cartão é liso. Precisa ser círculo? Monte cartões e teste a regra.",
                 "hints": [
-                  "Monte cartões listrados de várias formas e veja a tabela.",
-                  "Procure um cartão listrado que respeite a regra sem ser triângulo."
+                  "Monte cartões lisos de formas diferentes e leia a tabela.",
+                  "Procure um cartão liso que respeite a regra sem ser círculo."
                 ],
                 "config": {
                   "mechanic": "aula_con_pistas",
                   "momento": 2,
                   "regra": {
-                    "forma": "triangulo",
-                    "pintura": "listrado"
+                    "forma": "circulo",
+                    "pintura": "liso"
                   },
                   "respostaPorRazao": true,
                   "plano": ["Montar cartões", "Conferir a regra", "Concluir"],
                   "tema": "#a3271f",
                   "previsao": {
-                    "pergunta": "Agora a pista vem ao contrário: o cartão é listrado. A conclusão continua garantida?",
-                    "opcoes": ["Continua", "Não continua"]
+                    "pergunta": "Agora a pista vem ao contrário: o cartão é liso. Dá para garantir que é círculo?",
+                    "opcoes": ["Dá", "Não dá"]
                   },
                   "situacao": {
-                    "contexto": "O procedimento do estoque manda todo item vencido para a caixa vermelha. Um item está na caixa vermelha. Ele está vencido, com certeza?",
+                    "contexto": "Na empresa, todo atestado médico abona a falta. A falta de uma colega foi abonada. Ela apresentou atestado, com certeza?",
                     "metodos": [
-                      "Sim: a caixa vermelha é dos vencidos",
-                      "Ver se outro item pode ir para a vermelha",
-                      "Cheirar o produto para ver"
+                      "Sim: falta abonada é falta com atestado",
+                      "Ver se outro motivo também abona falta",
+                      "Perguntar a ela, por curiosidade"
                     ],
-                    "pergunta": "Por que dá para confiar na resposta?",
+                    "pergunta": "Por que não dá para ter certeza?",
                     "razoes": [
-                      "A maioria dos itens da caixa vermelha está vencida.",
-                      "\"Vencido → vermelha\" e \"vermelha → vencido\" dizem a mesma coisa.",
-                      "O procedimento só diz para onde vão os vencidos: não proíbe outros ali."
+                      "A regra só diz o que o atestado faz: não proíbe outros motivos de abono.",
+                      "Quase todo abono vem de atestado.",
+                      "\"Atestado → abono\" e \"abono → atestado\" dizem a mesma coisa."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_con_pistas",
                   "falas": [
-                    "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra."
+                    "Um cartão é liso. Precisa ser círculo? Monte cartões e teste a regra."
                   ],
-                  "dica": "Teste outras formas listradas.",
-                  "explanation": "Não precisa! Um listrado pode ser de outra forma e respeitar a regra.",
+                  "dica": "Teste outras formas lisas.",
+                  "explanation": "Não precisa! Um liso pode ser de outra forma e respeitar a regra.",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 1,
                     "falasMetodos": [
-                      "Isso troca a hipótese: o procedimento diz vencido → vermelha, e não vermelha → vencido.",
-                      "É a mesma ideia da aula: um item avariado na vermelha não quebra o procedimento. Não é certeza.",
-                      "Faz sentido na vida, mas não responde: a pergunta é o que o procedimento garante."
+                      "Isso troca a regra: ela diz atestado → abono, e não abono → atestado.",
+                      "É a mesma ideia da aula: uma falta abonada por doação de sangue não quebra a regra. Não é certeza.",
+                      "Faz sentido entre colegas, mas não responde: a pergunta é o que a regra garante."
                     ],
-                    "certa": 2,
+                    "certa": 0,
                     "falas": [
-                      "Maioria não é todos: 1 item avariado na vermelha já basta para dizer não.",
-                      "Não dizem: um item avariado na vermelha cumpre a 1ª frase e derruba a 2ª.",
-                      "Não precisa! Um listrado pode ser de outra forma e respeitar a regra."
+                      "Não precisa! Um liso pode ser de outra forma e respeitar a regra.",
+                      "Quase todos não é todos: 1 abono por doação de sangue já basta para dizer não.",
+                      "Não dizem: um abono por doação de sangue cumpre a 1ª frase e derruba a 2ª."
                     ]
                   }
                 }
@@ -201,14 +185,14 @@
     },
     {
       "key": "video-39-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 39-logica-n2.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: o crachá da portaria\n\nFala integral e direção visual no roteiro 39-logica-n2.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
+      "title": "Quando a regra vale para todos",
+      "objective": "Tirar de uma regra “todo A é B” a conclusão garantida para um caso que é A, encadear duas regras e mostrar com um único contraexemplo que a volta (“todo B é A”) não está garantida.",
       "intent": "explanation",
       "blockKeys": ["video-39-ideia"],
       "workspaceKey": null,
@@ -221,8 +205,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Verdade, mentira e contradição",
-      "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
+      "title": "A volta da regra",
+      "objective": "Tirar de uma regra “todo A é B” a conclusão garantida para um caso que é A, encadear duas regras e mostrar com um único contraexemplo que a volta (“todo B é A”) não está garantida.",
       "intent": "explanation",
       "blockKeys": ["video-39-ideia-1"],
       "workspaceKey": null,
@@ -234,65 +218,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Tabelas de possibilidades",
-      "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-39-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-39-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Dedução em cadeia",
-      "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-39-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-39-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Interpretar procedimentos",
-      "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-39-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-39-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Lógica para argumentar",
-      "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-39-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-39-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
+      "objective": "Tirar de uma regra “todo A é B” a conclusão garantida para um caso que é A, encadear duas regras e mostrar com um único contraexemplo que a volta (“todo B é A”) não está garantida.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -305,8 +233,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
+      "title": "Conferir a solução: o crachá da portaria",
+      "objective": "Tirar de uma regra “todo A é B” a conclusão garantida para um caso que é A, encadear duas regras e mostrar com um único contraexemplo que a volta (“todo B é A”) não está garantida.",
       "intent": "explanation",
       "blockKeys": ["video-39-conferir"],
       "workspaceKey": null,
@@ -318,5 +246,12 @@
       }
     }
   ],
-  "retireBlockKeys": ["faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-39-ideia-2",
+    "video-39-ideia-3",
+    "video-39-ideia-4",
+    "video-39-ideia-5"
+  ]
 }

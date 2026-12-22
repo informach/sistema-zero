@@ -7,8 +7,8 @@
  * seção `revisao` (a da pergunta, se ainda existirem) e põe o bloco interativo `faca-voce` (o jogo
  * com os dois momentos do catálogo `AULAS_REALIZADOR` do core, com a previsão e a situação nova)
  * com a sua seção (intenção de aplicação, concluída pelo jogo). Nas aulas 1 a 47 a seção entra
- * antes do vídeo 7 (`conferir`, o erro comum que fecha a aula); nas aulas 48 a 68, que têm dois
- * vídeos, depois do vídeo 2. O rascunho que já tinha a pergunta a aposenta por `retireBlockKeys`.
+ * antes do vídeo 3 (`conferir`, "Conferir a solução", que fecha a aula; até a revisão dos vídeos
+ * flat 2D de 22/12/2026 era o vídeo 7); nas aulas 48 a 68, que têm dois vídeos, depois do vídeo 2. O rascunho que já tinha a pergunta a aposenta por `retireBlockKeys`.
  * As práticas HTML da segunda edição são retiradas pelas chaves, sem duplicar exercícios.
  *
  *   bun docs/aulas-interativas/matematica-olimpica/producao/faca-voce-realizador.ts          (escreve)
@@ -30,7 +30,7 @@ const PERGUNTA_ANTIGA = 'verificacao'
 const PRATICAS_ANTERIORES = ['faca-voce-explorar', 'faca-voce-aplicar']
 // A regeneração também precisa reconhecer as 58 perguntas da primeira edição.
 const SEM_PERGUNTA = new Set([2, 12, 19, 23, 26, 32, 39, 42, 46, 47])
-/** A seção do vídeo 7 (aulas 1 a 47): o "Faça você" vem logo antes dela. */
+/** A seção do vídeo que fecha as aulas 1 a 47 (`conferir`): o "Faça você" vem logo antes dela. */
 const FECHAMENTO = 'conferir'
 
 type Bloco = { key: string; [campo: string]: unknown }
@@ -132,23 +132,11 @@ function main() {
     const atual = JSON.parse(readFileSync(caminho, 'utf8')) as Manifesto
     const novo = comFacaVoceRealizador(atual, numero)
     if (!isLearningManifest(novo)) throw new Error(`${nome}: o manifesto novo não é válido.`)
-    const roteiro = caminho.replace(/\.manifesto\.json$/, '.roteiro.md')
-    const original = readFileSync(roteiro, 'utf8')
-    const base = original
-      .split('\n## Faça você na aula\n')[0]!
-      .split('\n## Verificação formativa\n')[0]!
-      .trimEnd()
-    const posicao = numero <= 47 ? 'antes do vídeo de fechamento' : 'depois do segundo vídeo'
-    const casos = AULAS_REALIZADOR[numero]!.map(
-      (m, i) => '### ' + MOMENTOS_REALIZADOR[i]!.title + '\n\n' + m.prompt,
-    ).join('\n\n')
-    const revisado = `${base}\n\n## Faça você na aula\n\nInserir o jogo ${posicao}. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.\n\n${casos}\n`
-    if (JSON.stringify(novo) === JSON.stringify(atual) && original === revisado) continue
+    // O roteiro é do `gerar_conteudo.py --faixa realizador` (flat 2D, 22/12/2026): a seção "Faça você" dele já cita
+    // o jogo do catálogo. Este script só põe o jogo no manifesto.
+    if (JSON.stringify(novo) === JSON.stringify(atual)) continue
     diferentes.push(nome)
-    if (!conferir) {
-      writeFileSync(caminho, formatarJson(novo))
-      writeFileSync(roteiro, revisado)
-    }
+    if (!conferir) writeFileSync(caminho, formatarJson(novo))
   }
   if (conferir && diferentes.length) {
     console.error(`Fora do catálogo (rode sem --check): ${diferentes.join(', ')}`)

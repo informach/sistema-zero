@@ -414,6 +414,12 @@ function Bolinhas({
 const BX = 40
 const BY = 84
 const CS = 80
+/**
+ * A casa do tabuleiro 7×7 (Realizador 23, revisão de 22/12/2026): com 80 px o tabuleiro passava
+ * por cima do painel (x 476). Até 5×5, a casa de sempre.
+ */
+const CS_7 = 56
+const casaDoLado = (lado: number) => (lado > 5 ? CS_7 : CS)
 
 function DominoIcone({ deitado }: Readonly<{ deitado: boolean }>) {
   return deitado ? (
@@ -465,6 +471,7 @@ function Tabuleiro({
   const parado = disabled || mode === 'still'
   const tema = temaAula(config.tema)
   const lado = config.lado ?? 5
+  const cs = casaDoLado(lado)
   const casas = lado * lado
   const passou = disabled && play.registro[0] != null
   const acertou = acertouN1(marks, play, passou)
@@ -549,7 +556,7 @@ function Tabuleiro({
       <span
         aria-hidden="true"
         style={{
-          ...em(BX - 6, BY - 6, lado * CS + 12, lado * CS + 12),
+          ...em(BX - 6, BY - 6, lado * cs + 12, lado * cs + 12),
           borderRadius: 18,
           background: tema.deep,
           zIndex: 4,
@@ -571,7 +578,7 @@ function Tabuleiro({
             onClick={() => tocaCasa(r, c)}
             className="border-0 p-0"
             style={{
-              ...em(BX + c * CS, BY + r * CS, CS, CS),
+              ...em(BX + c * cs, BY + r * cs, cs, cs),
               borderRadius: 4,
               background: ultima ? COR.amarelo : escura ? tema.light : '#ffffff',
               boxShadow: ultima ? 'inset 0 0 0 4px #c2410c' : undefined,
@@ -584,15 +591,15 @@ function Tabuleiro({
       })}
       {play.dominos.map((d) => {
         const h = d.d === 'h'
-        const w = h ? 2 * CS - 10 : CS - 10
-        const hh = h ? CS - 10 : 2 * CS - 10
+        const w = h ? 2 * cs - 10 : cs - 10
+        const hh = h ? cs - 10 : 2 * cs - 10
         return (
           <span
             key={`${d.r}_${d.c}`}
             aria-hidden="true"
             className="n1-anima"
             style={{
-              ...em(BX + d.c * CS + 5, BY + d.r * CS + 5, w, hh),
+              ...em(BX + d.c * cs + 5, BY + d.r * cs + 5, w, hh),
               boxSizing: 'border-box',
               borderRadius: 14,
               background: '#ffffff',
@@ -625,7 +632,7 @@ function Tabuleiro({
                 className="grid place-items-center"
                 style={{
                   ...BALOO,
-                  ...em(BX + c * CS + 4, BY + r * CS + 4, 30, 26),
+                  ...em(BX + c * cs + 4, BY + r * cs + 4, 30, 26),
                   borderRadius: 8,
                   fontSize: 17,
                   color: '#ffffff',

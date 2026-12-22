@@ -1,5 +1,33 @@
 # CLAUDE.md — @sistemazero/core
 
+## Os jogos de Matemática do Realizador com caso próprio (22/12/2026)
+
+`activity-games/aulas-realizador.ts` tem DOIS catálogos, no molde do Visionário. `AULAS_REALIZADOR_BASE`
+são os protótipos de 19/12 (`rr1`–`rr4`, `y1`–`y3`): nunca mudam (os testes `aulas-realizador-rr*`/`-y*`
+importam o `_BASE`). `AULAS_REALIZADOR` (o que o curso usa) = `comCasosDoRealizador(BASE, CASOS_RV1…11,
+REVER_DO_REALIZADOR)` (`explorador/realizador-casos.ts`): o caso próprio de cada momento (`rv1-casos.ts` a
+`rv11-casos.ts`: `prompt`, `hints`, `config` e `solution` mesclados campo a campo, `prever` e `situacao`;
+a fala da razão certa da situação nova é a `explanation`) e o "No vídeo:" dos vídeos flat 2D
+(`rever-do-realizador.ts`, ESCRITO pelo
+`docs/aulas-interativas/matematica-olimpica/producao/realizador_video/rever_no_core.py`, não à mão).
+Conferência: `realizador_video/catalogos.ts --comparar registros/catalogos-antes.json` (só `realizador/`
+muda) e `registros/repetidos.ts --falhar` (nenhum caso igual ao de outra faixa, de um protótipo ou de
+outra aula do Realizador). Testes: `tests/aulas-realizador-casos-1..11` (o curso) e
+`tests/aulas-realizador-rr*`/`-y*` (os protótipos). Os testes das outras faixas que conferiam "nenhuma
+outra faixa liga `semAntecipar`" olham o `AULAS_REALIZADOR_BASE`.
+Mecânicas mudadas na mesma revisão, só por acréscimo (campo ausente = como antes; as outras faixas não
+mudam): `semAntecipar?: true` em `aula_rea_mediana` e `aula_rea_balanca` (`y3.ts`); a semelhança
+`aula_arq_semelhanca` (`q1.ts`) ganhou `retangulo-8-15-17` (também em `ARQ_SEMELHANCA_RETOS`) e
+`isosceles-10-10-16`; `aula_arq_separadores` (`q2.ts`) aceita `listar?: 2..6` (momento 1) e
+`reserva?: 1..2` (momento 2), e só com um deles até 6 objetos e 8 posições (`arqListar`,
+`arqTotalDeObjetos`, `arqComReserva`); `aula_vis_separadores` (`w3.ts`) aceita `filaLonga?: true` (7 e 8
+peças; `VIS_SEP_MAX_PECAS`, `VIS_SEP_MAX_PECAS_LONGA`); `aula_vis_tabela_casos` (`w4.ts`) aceita
+`eventos?: {nomes, faces}` só nas moedas (`visTabelaFaces`, `visTabelaNomes`, `visTabelaFala.semAlvo`);
+`aula_con_pistas` (`k3.ts`): `aulaConPistasFora`, no momento 1 com o cartão de OUTRA forma que a da
+regra, a conclusão certa é "não dá para saber", sem `desenho` e com 3 falas. Os componentes do
+member-shell `n1-paridade` (casa de 56 px no 7 × 7), `q1-semelhanca`, `q2-separadores`,
+`w3-separadores`, `w4-tabela` e `k3-pistas` acompanham (conferir num navegador).
+
 ## O "Ver exemplo" da Computação do Realizador (22/12/2026)
 
 `activity-games/explorador/aula-rl-computacao.ts` (Oficina do Bairro) ganhou `config.exemplo`, como o

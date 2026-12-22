@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-12-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 12-padroes-iniciais.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O treino do dia vinte e oito\n\nFala integral e direção visual no roteiro 12-padroes-iniciais.roteiro.md, Parte 1."
     },
     {
       "key": "video-12-ideia-1",
-      "plannedVideo": "Título: O que vem depois?\n\nFala integral e direção visual no roteiro 12-padroes-iniciais.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-12-ideia-2",
-      "plannedVideo": "Título: Qual é a regra?\n\nFala integral e direção visual no roteiro 12-padroes-iniciais.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-12-ideia-3",
-      "plannedVideo": "Título: Padrões que dão voltas\n\nFala integral e direção visual no roteiro 12-padroes-iniciais.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-12-ideia-4",
-      "plannedVideo": "Título: Padrões em tabelas e figuras\n\nFala integral e direção visual no roteiro 12-padroes-iniciais.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-12-ideia-5",
-      "plannedVideo": "Título: Padrões para resolver problemas\n\nFala integral e direção visual no roteiro 12-padroes-iniciais.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Contar de bloco em bloco ou olhar a diferença\n\nFala integral e direção visual no roteiro 12-padroes-iniciais.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: use o resto da posição na divisão por três; resto zero indica o terceiro símbolo.",
+              "rever": "No vídeo: resto zero não é o começo do bloco: é o último elemento dele.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -87,10 +71,10 @@
                       "erros": [
                         {
                           "valor": 3,
-                          "fala": "Com mais 3 seria outro bloco, até o 27. O 8º bloco já chega ao 24."
+                          "fala": "Com mais 3 seria outro bloco, até o 27, depois do 24. Conte só o que fica depois dos blocos inteiros."
                         }
                       ],
-                      "outro": "Veja onde termina o 8º bloco. Passa alguma posição até o 24?"
+                      "outro": "Compare onde termina o último bloco inteiro com o 24: sobra alguma posição?"
                     }
                   ],
                   "realce": [
@@ -107,12 +91,12 @@
                   "porques": [
                     {
                       "figura": "estrela",
-                      "text": "Sobra 0 não é o começo: o 24 fecha o 8º bloco. A estrela volta no 25.",
+                      "text": "A estrela abre o bloco: seria sobra 1. Confira a sobra do registro.",
                       "marca": "ultimo"
                     },
                     {
                       "figura": "circulo",
-                      "text": "Círculo fica no meio do bloco. Sobra 0: o 24 fecha o bloco.",
+                      "text": "O círculo fica no meio do bloco: seria sobra 2. Confira a sobra do registro.",
                       "marca": "meio"
                     }
                   ],
@@ -138,69 +122,71 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: resto zero indica o terceiro símbolo do bloco.",
+              "rever": "No vídeo: só o resto decide: blocos inteiros não mudam o elemento.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo.",
-                "hints": ["Pule blocos até o 30. Se não sobrar nada, é o último do bloco."],
+                "prompt": "Agora a posição 46. O bloco já está marcado: pule blocos e escolha o símbolo.",
+                "hints": [
+                  "Pule blocos sem passar do 46 e conte quantas posições sobram depois do último bloco inteiro."
+                ],
                 "config": {
                   "mechanic": "aula_con_ciclo",
                   "momento": 2,
                   "bloco": ["estrela", "circulo", "quadrado"],
                   "mostra": 9,
-                  "posicao": 30,
+                  "posicao": 46,
                   "marcado": true,
                   "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
                   "tema": "#0b7a3e",
                   "previsao": {
-                    "pergunta": "Do 24 ao 30 são mais 6 posições. O símbolo muda?",
-                    "opcoes": ["Muda", "Continua quadrado"]
+                    "pergunta": "Do 24 ao 46 são mais 22 posições. O símbolo continua o quadrado?",
+                    "opcoes": ["Continua quadrado", "Muda"]
                   },
                   "situacao": {
-                    "contexto": "Numa planilha, as linhas repetem as cores azul, cinza, branco. A linha 1 é azul. Qual é a cor da linha 30?",
+                    "contexto": "A coleta seletiva da rua alterna papel, plástico e vidro, um por semana. A semana 1 é de papel. Que coleta cai na semana 50?",
                     "metodos": [
-                      "Ver a sobra de 30 na divisão por 3",
-                      "Pegar a cor que mais aparece na tela",
-                      "30 ÷ 3 = 10: a 10ª cor"
+                      "50 termina em zero: fecha a volta, vidro",
+                      "Perguntar ao vizinho que separa o lixo",
+                      "Ver a sobra de 50 na divisão por 3"
                     ],
-                    "pergunta": "Por que dá para confiar na resposta?",
+                    "pergunta": "Por que dá para confiar no plástico?",
                     "razoes": [
-                      "A linha 30 fecha o 10º bloco, e todo bloco termina no branco.",
-                      "Porque 30 é um número redondo.",
-                      "Porque a planilha começa no azul."
+                      "Porque 50 é par, e o plástico é a 2ª coleta.",
+                      "Depois de 16 voltas inteiras sobram 2 semanas, e a 2ª da volta é o plástico.",
+                      "Porque 50 ÷ 3 dá 16 e pouco, e 16 é par."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_con_ciclo",
-                  "figura": "quadrado",
+                  "figura": "estrela",
                   "porques": [
                     {
-                      "figura": "estrela",
-                      "text": "Sobra zero: a posição 30 fecha o 10º bloco.",
-                      "marca": "ultimo"
+                      "figura": "circulo",
+                      "text": "O círculo fica no meio do bloco: seria sobra 2. Conte as posições depois do último bloco inteiro.",
+                      "marca": "sobra"
                     },
                     {
-                      "figura": "circulo",
-                      "text": "Círculo fica no meio do bloco.",
-                      "marca": "meio"
+                      "figura": "quadrado",
+                      "text": "O quadrado fecha o bloco: seria sobra zero. Confira se sobra alguma posição depois dos blocos.",
+                      "marca": "ultimo"
                     }
                   ],
-                  "explanation": "Quadrado! Sobra zero: o 30 fecha o 10º bloco.",
+                  "explanation": "Estrela! 46 = 3 × 15 + 1: sobra 1 depois do 15º bloco, e o 1º do bloco é a estrela. Do 24 ao 46 são 22 posições, que não é múltiplo de 3.",
                   "previsao": 1,
                   "situacao": {
-                    "metodo": 0,
+                    "metodo": 2,
                     "falasMetodos": [
-                      "É a mesma matemática da aula: 30 = 10 blocos de 3, sem sobra. Fecha o bloco: branco.",
-                      "Faz sentido na vida, mas não responde: as 3 cores se repetem igual; a vez vem da conta.",
-                      "10 é quantos blocos cabem, não o lugar dentro do bloco. O lugar vem da sobra."
+                      "Terminar em zero não fecha uma volta de 3: o 48 fecha a 16ª volta, e sobram 2 semanas.",
+                      "Faz sentido na rua, mas não responde: a coleta tem regra, e a conta diz qual é.",
+                      "É a mesma matemática da aula: 50 = 3 × 16 + 2. Sobram 2: a 2ª da volta, plástico."
                     ],
-                    "certa": 0,
+                    "certa": 1,
                     "falas": [
-                      "Quadrado! Sobra zero: o 30 fecha o 10º bloco.",
-                      "Redondo não decide: a linha 10 também é redonda e é azul.",
-                      "O começo só diz o 1º do bloco. Quem decide a linha 30 é a sobra da divisão por 3."
+                      "Ser par não decide: a semana 52 também é par e cai no papel.",
+                      "Estrela! 46 = 3 × 15 + 1: sobra 1 depois do 15º bloco, e o 1º do bloco é a estrela. Do 24 ao 46 são 22 posições, que não é múltiplo de 3.",
+                      "16 é quantas voltas cabem, não o lugar dentro da volta. Quem decide é a sobra."
                     ]
                   }
                 }
@@ -212,14 +198,14 @@
     },
     {
       "key": "video-12-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 12-padroes-iniciais.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: o boleto de trinta em trinta dias\n\nFala integral e direção visual no roteiro 12-padroes-iniciais.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar padrões em números, tabelas e desenhos, conferindo condições e resultado.",
+      "title": "O treino do dia vinte e oito",
+      "objective": "Achar o elemento de uma posição num padrão que se repete escrevendo a posição como n = k · q + r, reconhecer que resto zero corresponde ao último elemento do bloco e justificar que posições cuja diferença é múltiplo do tamanho do bloco têm o mesmo elemento.",
       "intent": "explanation",
       "blockKeys": ["video-12-ideia"],
       "workspaceKey": null,
@@ -232,8 +218,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "O que vem depois?",
-      "objective": "Explicar e aplicar padrões em números, tabelas e desenhos, conferindo condições e resultado.",
+      "title": "Contar de bloco em bloco ou olhar a diferença",
+      "objective": "Achar o elemento de uma posição num padrão que se repete escrevendo a posição como n = k · q + r, reconhecer que resto zero corresponde ao último elemento do bloco e justificar que posições cuja diferença é múltiplo do tamanho do bloco têm o mesmo elemento.",
       "intent": "explanation",
       "blockKeys": ["video-12-ideia-1"],
       "workspaceKey": null,
@@ -245,65 +231,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Qual é a regra?",
-      "objective": "Explicar e aplicar padrões em números, tabelas e desenhos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-12-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-12-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Padrões que dão voltas",
-      "objective": "Explicar e aplicar padrões em números, tabelas e desenhos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-12-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-12-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Padrões em tabelas e figuras",
-      "objective": "Explicar e aplicar padrões em números, tabelas e desenhos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-12-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-12-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Padrões para resolver problemas",
-      "objective": "Explicar e aplicar padrões em números, tabelas e desenhos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-12-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-12-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar padrões em números, tabelas e desenhos, conferindo condições e resultado.",
+      "objective": "Achar o elemento de uma posição num padrão que se repete escrevendo a posição como n = k · q + r, reconhecer que resto zero corresponde ao último elemento do bloco e justificar que posições cuja diferença é múltiplo do tamanho do bloco têm o mesmo elemento.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -316,8 +246,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar padrões em números, tabelas e desenhos, conferindo condições e resultado.",
+      "title": "Conferir a solução: o boleto de trinta em trinta dias",
+      "objective": "Achar o elemento de uma posição num padrão que se repete escrevendo a posição como n = k · q + r, reconhecer que resto zero corresponde ao último elemento do bloco e justificar que posições cuja diferença é múltiplo do tamanho do bloco têm o mesmo elemento.",
       "intent": "explanation",
       "blockKeys": ["video-12-conferir"],
       "workspaceKey": null,
@@ -329,5 +259,12 @@
       }
     }
   ],
-  "retireBlockKeys": ["faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-12-ideia-2",
+    "video-12-ideia-3",
+    "video-12-ideia-4",
+    "video-12-ideia-5"
+  ]
 }

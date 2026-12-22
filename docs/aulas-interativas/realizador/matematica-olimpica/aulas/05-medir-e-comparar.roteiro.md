@@ -1,14 +1,14 @@
 # Aula 5 · O que uma medida realmente conta
 
-**Objetivo observável:** Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.
+**Objetivo observável:** Comparar duas medidas passando as duas para a mesma unidade, alinhar os começos para ler a diferença como a sobra do mais comprido e justificar por que comparar só os números de medidas em unidades diferentes engana.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-05.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. André e Débora, as versões adultas do Dedé e da Debinha no acervo flat 2D (`art/aulas/flat-2d/`, `andre` e `debora`, adultos jovens de 18 a 24 anos), vivem a situação real de cada clipe e, só nos clipes que o storyboard indica, dizem uma frase curta de adulto com a própria voz (uma decisão, uma dúvida prática ou um atalho tentador, nunca a resposta); todo adulto ilustrado é um dos dois. O Zappy fica nas atividades e aparece raramente no vídeo: além da abertura do curso, só nos clipes que o storyboard indica, como contraponto breve, com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
-**Personagens adultos:** usar André e Débora como evoluções adultas do Dedé e da Debinha, mantendo fisionomia reconhecível. No Realizador aluno, representar adultos jovens de 18 a 24 anos; nos casos de mediação, ajustar ao papel da cena. A escolha do avatar docente Helena ou Júlio permanece independente.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de uma escolha de caminho ou de um pedido de conferência é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Usar situação significativa e modelo visual antes de notação extensa. Explicar todos os fundamentos necessários, independentemente de idade ou escolaridade declarada.
 
-**Participacao:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
+**Participação:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
 
 **Retirada:** Combinar um próximo passo possível e testar em outro contexto. Ajustar a ajuda ao que foi observado, conservando acessibilidade e registro.
 
-**Evidencia:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
+**Evidência:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Mesma unidade antes da conta
 
 **Clipe:** `video-5-ideia`
 
-**Na tela:** No "Medir é comparar uma grandeza com uma unidade combinada", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No balcão, um cliente leva dois pedaços de cano: um de um metro e trinta, outro de cento e dezoito centímetros.", loja de materiais; dois canos no balcão com as etiquetas “1,30 m” e “118 cm”; André com a trena. Helena à esquerda. No "Pelos números, cento e dezoito parece muito mais que um vírgula três.", as duas etiquetas lado a lado; embaixo, “118” e “1,3” com um ponto de interrogação; as unidades “m” e “cm” destacadas. No "Se faz tempo que você não converte: um metro tem cem centímetros.", embaixo: 1 m = 100 cm; ao lado, 1,30 m = 100 cm + 30 cm = 130 cm. No "Agora, na mesma unidade: qual cano é o maior, e por quantos centímetros?", pausa de 3 s: 130 cm e 118 cm lado a lado, parados. No "Na notação, a diferença é b menos a, com as duas medidas em centímetros: cento e trinta menos cento e dezoito, doze centímetros a mais no cano de um metro e trinta.", embaixo: d = b − a; sob as letras, “a maior” e “a menor”, “em cm”; ao lado, 130 − 118 = 12 cm. No "Antes de comparar, ponha as duas medidas na mesma unidade.", a frase aparece embaixo, com o “mesma unidade” contornado. No "No quadro de decisão, a Débora vai comprar uma cortina: a janela tem um metro e sessenta de largura, e a cortina da promoção tem cento e cinquenta e cinco centímetros.", o quadro de decisão com as três áreas fixas; na área Situação: “Janela: 1,60 m. Cortina: 155 cm. Ela cobre a janela?”. No "Os caminhos: comparar um vírgula seis com cento e cinquenta e cinco; passar a janela para centímetros e comparar; ou escolher a cor.", na área Caminhos, três cartões: “Comparar 1,6 com 155”, “Passar para cm e comparar”, “Escolher a cor”. No "Qual caminho diz se a cortina cobre a janela?", pausa de 3 s: os três cartões parados. No "Passar para centímetros: a janela tem cento e sessenta, e a cortina fica cinco centímetros curta.", o cartão do meio ganha um visto; na área Razão: “Só na mesma unidade o número compara a medida.”. No "Diga em voz alta qual é maior, um metro e meio ou cento e quarenta centímetros, e por quanto.", pausa de 3 s: volta ao quadro de decisão completo, parado, com a notação ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Medir é comparar uma grandeza com uma unidade combinada. Um lápis pode medir seis blocos pequenos ou três blocos maiores: o objeto não mudou, mudou a unidade. Para comparar comprimentos, alinhe os começos. Na régua, use a diferença entre a marca final e a inicial; o objeto não precisa começar no zero. Massa, capacidade e comprimento descrevem propriedades diferentes. Um recipiente alto não garante maior capacidade. Faça primeiro uma previsão e depois compare com uma unidade estável. Calendários organizam dias; relógios organizam partes do dia. Dinheiro pode representar equivalências entre cédulas e moedas, mas nesta trilha o objetivo é o raciocínio numérico, sem entrar no currículo de finanças. Sempre escreva ou diga a unidade da resposta.
+[upbeat, welcoming voice] No balcão, um cliente leva dois pedaços de cano: um de um metro e trinta, outro de cento e dezoito centímetros. Quer saber qual é maior, e por quanto. [thoughtful] Pelos números, cento e dezoito parece muito mais que um vírgula três. Mas medir é comparar com uma unidade, e aqui as unidades são diferentes. [confident, clear, unhurried voice] Se faz tempo que você não converte: um metro tem cem centímetros. Então um metro e trinta são cento e trinta centímetros. [curious] Agora, na mesma unidade: qual cano é o maior, e por quantos centímetros? [short pause] [confident, clear, unhurried voice] Na notação, a diferença é b menos a, com as duas medidas em centímetros: cento e trinta menos cento e dezoito, doze centímetros a mais no cano de um metro e trinta. [pleased, lively voice] Antes de comparar, ponha as duas medidas na mesma unidade. O número só compara medidas quando a unidade é a mesma. [thoughtful] No quadro de decisão, a Débora vai comprar uma cortina: a janela tem um metro e sessenta de largura, e a cortina da promoção tem cento e cinquenta e cinco centímetros. [engaging, energetic, conversational voice] Os caminhos: comparar um vírgula seis com cento e cinquenta e cinco; passar a janela para centímetros e comparar; ou escolher a cor. [curious] Qual caminho diz se a cortina cobre a janela? [short pause] [pleased, lively voice] Passar para centímetros: a janela tem cento e sessenta, e a cortina fica cinco centímetros curta. Comparar um vírgula seis com cento e cinquenta e cinco mistura unidades, e a cor responde outra pergunta. [upbeat, encouraging voice] Diga em voz alta qual é maior, um metro e meio ou cento e quarenta centímetros, e por quanto. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Maior, menor, mais comprido
+## Parte 2 · Alinhar os começos
 
 **Clipe:** `video-5-ideia-1`
 
-**Na tela:** No "Comece dizendo o que esta situação pede", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma fita começa na marca 5 e termina na marca 8 de uma régua em centímetros. Quanto mede? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Use a mesma unidade e observe a diferença entre início e fim.].
+**Na tela:** No "A Débora precisa de dois sarrafos para uma prateleira e compara as sobras: um sarrafo de um metro com outro de cento e sete centímetros, e um de quatro metros com outro de quatrocentos e quatro centímetros.", loja de materiais; dois pares de sarrafos no balcão com as etiquetas “1 m” e “107 cm”, “4 m” e “404 cm”; André ao lado, Débora com a trena. Helena à esquerda. No "Quatro metros contra quatrocentos e quatro: diferença grande, com certeza.", André fala, apontando o par mais comprido; nada mais se mexe. No "A Débora encosta os sarrafos de cada par lado a lado, alinha os começos na mesma marca e lê na trena a sobra do mais comprido: sete centímetros no primeiro par, quatro no segundo.", na metade esquerda, os sarrafos de cada par alinhados no começo; a sobra do mais comprido acende: 7 cm e 4 cm. No "A conta com a mesma unidade chega ao mesmo lugar sem trena: quatro metros são quatrocentos centímetros, e de quatrocentos a quatrocentos e quatro sobram quatro.", na metade direita, na mesma altura: 1 m = 100 cm, 107 − 100 = 7; 4 m = 400 cm, 404 − 400 = 4. No "E se a Débora não alinhasse os começos, encostando um sarrafo cinco centímetros à frente do outro?", pausa de 3 s: as duas metades paradas; na esquerda, um sarrafo desliza para a frente do outro, com um ponto de interrogação. No "A sobra lida mudaria cinco centímetros, e a comparação erraria.", na esquerda, o sarrafo volta à linha do começo; os dois pares lado a lado: 7 cm e 4 cm, com “mais metros, menos sobra” embaixo. No "Alinhar e ler a sobra mostra a diferença com o material na mão.", embaixo da esquerda, o rótulo “Mostra a sobra, com o material”; embaixo da direita, “Só com os números, na mesma unidade”. No "Agora é a sua vez.", fusão para o palco do jogo da aula 5; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tudo em cm”, “Alinhar os começos”, “Ver a diferença”. No "O fio A mede dois metros, em blocos de um metro; o fio B vem medido em centímetros.", visual do jogo: o fio A em dois blocos de 1 m e o fio B com a etiqueta 235 cm, com os começos desalinhados. No "Antes de trocar os metros, aposte pelos dois fios na tela: qual é o mais comprido?", pausa de 3 s: nenhum bloco é trocado; os fios parados.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Use a mesma unidade e observe a diferença entre início e fim. Uma fita começa na marca 5 e termina na marca 8 de uma régua em centímetros. Quanto mede? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 8 menos 5 é igual a 3 cm. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+[upbeat, welcoming voice] A Débora precisa de dois sarrafos para uma prateleira e compara as sobras: um sarrafo de um metro com outro de cento e sete centímetros, e um de quatro metros com outro de quatrocentos e quatro centímetros. [confident, clear, unhurried voice] Quatro metros contra quatrocentos e quatro: diferença grande, com certeza. [engaging, energetic, conversational voice] A Débora encosta os sarrafos de cada par lado a lado, alinha os começos na mesma marca e lê na trena a sobra do mais comprido: sete centímetros no primeiro par, quatro no segundo. A conta com a mesma unidade chega ao mesmo lugar sem trena: quatro metros são quatrocentos centímetros, e de quatrocentos a quatrocentos e quatro sobram quatro. [curious] E se a Débora não alinhasse os começos, encostando um sarrafo cinco centímetros à frente do outro? O que a trena mostraria? [short pause] [reassuring, encouraging voice] A sobra lida mudaria cinco centímetros, e a comparação erraria. Com os começos alinhados, a diferença é a sobra do mais comprido. E mais metros não quer dizer mais diferença: o par de quatro metros sobrou menos. [pleased, lively voice] Alinhar e ler a sobra mostra a diferença com o material na mão. A conta em centímetros serve sem o material, só com os números, desde que as duas medidas estejam na mesma unidade. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: tudo em centímetros, alinhar os começos e ver a diferença. [engaging, energetic, conversational voice] O fio A mede dois metros, em blocos de um metro; o fio B vem medido em centímetros. [curious] Antes de trocar os metros, aposte pelos dois fios na tela: qual é o mais comprido? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Pesado e leve, cheio e vazio
+## Faça você
 
-**Clipe:** `video-5-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-**Na tela:** No "Use a representação que ajudar a organizar os dados e registre uma previsão", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma tarefa começa às 9h e dura 40 minutos. Quantos minutos depois das 9h ela termina? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+1. **Como no vídeo:** Fio A: 2 m. Fio B: 235 cm. Qual é a diferença, em cm? Siga o plano: comece trocando os metros. Rever: “No vídeo: antes de comparar, ponha as duas medidas na mesma unidade.”
+2. **Agora outro caso:** Agora 4 m e 432 cm. Troque os metros, alinhe os começos e diga a diferença em cm. Rever: “No vídeo: com os começos alinhados, a diferença é a sobra do mais comprido.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Uma fita mede 4 metros e outra mede 435 centímetros. Qual é a diferença, em centímetros? Referência para quem acompanha: 4 m=400 cm; a diferença é 35 cm.
 
-```text
-[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique os dados, a condição e a pergunta antes de decidir. Uma tarefa começa às 9h e dura 40 minutos. Quantos minutos depois das 9h ela termina? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Termina às 9h40; o intervalo é 40 minutos. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Horas e dias
-
-**Clipe:** `video-5-ideia-3`
-
-**Na tela:** No "Resolva este caso em etapas e mantenha um registro que permita retomar depois", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma fita mede 2 metros e outra mede 235 centímetros. Qual é a diferença, em centímetros? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Use a mesma unidade e observe a diferença entre início e fim.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Use a mesma unidade e observe a diferença entre início e fim. Uma fita mede 2 metros e outra mede 235 centímetros. Qual é a diferença, em centímetros? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 2 m é igual a 200 cm; a diferença é 35 cm. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
-```
-
-## Parte 5 · Dinheiro de brincadeira
-
-**Clipe:** `video-5-ideia-4`
-
-**Na tela:** No "Observe uma mudança na pergunta e decida quais partes do método permanecem úteis", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma sessão começa às 8h25 e termina às 10h10. Quantos minutos dura? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Identifique os dados, a condição e a pergunta antes de decidir. Uma sessão começa às 8h25 e termina às 10h10. Quantos minutos dura? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Das 8h25 às 9h são 35 minutos; mais 70 até 10h10: 105. Diga por que a resposta atende à situação, além de conferir a conta.
-```
-
-## Parte 6 · Qual medida usar?
-
-**Clipe:** `video-5-ideia-5`
-
-**Na tela:** No "Prepare uma justificativa para este novo caso, com o apoio necessário", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Dois colegas medem a mesma mesa. Um usa uma peça de 10 cm e conta 12; outro usa uma de 15 cm e conta 8. Sem espaços nem sobreposição, as duas medidas podem estar corretas? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Use a mesma unidade e observe a diferença entre início e fim.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Use a mesma unidade e observe a diferença entre início e fim. Dois colegas medem a mesma mesa. Um usa uma peça de 10 cm e conta 12; outro usa uma de 15 cm e conta 8. Sem espaços nem sobreposição, as duas medidas podem estar corretas? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Sim: 12 vezes 10 é igual a 120 cm e 8 vezes 15 é igual a 120 cm. A quantidade de unidades depende do tamanho da unidade. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Conferir a solução: o rodapé que faltou
 
 **Clipe:** `video-5-conferir`
 
-**Na tela:** No "Ler só a marca final da régua ou comparar números de medidas feitas com unidades diferentes", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O André vai pôr rodapé numa parede de quatro metros e meio do apartamento.", apartamento do André; a parede da sala com a medida “4,5 m” e o pedaço de rodapé encostado, com a etiqueta “430 cm”; Débora ajudando a segurar. Helena à esquerda. No "Ele escreveu em linhas.", solução em linhas numeradas, uma de cada vez: 1. “Parede: 4,5 m.” 2. “Rodapé: 430 cm.” 3. “430 > 4,5.” 4. “Sobra rodapé: não comprar outro.”. No "Procure a linha que não se sustenta.", pausa de 3 s: nada se mexe; as quatro linhas paradas. No "A linha três comparou números de unidades diferentes, como se fossem a mesma.", a linha 3 ganha contorno e o rótulo “m e cm”; ao lado, 4,5 m = 450 cm e 450 − 430 = 20 cm, faltando. No "Com os começos alinhados na parede, a sobra é da parede, não do rodapé.", embaixo, o rodapé alinhado no começo da parede; a parte da parede sem rodapé acende: 20 cm; o “não comprar” da linha 4 é riscado. No "O André reescreveu a linha três: em centímetros, quatrocentos e trinta é menos que quatrocentos e cinquenta; faltam vinte.", André risca a linha 3 e escreve “430 cm < 450 cm: faltam 20 cm.”; Débora mede a sobra da parede com a trena. No "Diga em voz alta quantos centímetros tem uma parede de um metro e oitenta, e por que a unidade vem antes da comparação.", pausa de 3 s: a solução reescrita parada, com a conta embaixo.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Ler só a marca final da régua ou comparar números de medidas feitas com unidades diferentes. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] O André vai pôr rodapé numa parede de quatro metros e meio do apartamento. Sobrou na loja um pedaço de quatrocentos e trinta centímetros. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: a parede tem quatro vírgula cinco metros. Dois: o pedaço tem quatrocentos e trinta centímetros. Três: quatrocentos e trinta é muito mais que quatro vírgula cinco. Quatro: o pedaço sobra; não preciso comprar outro. [curious] Procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] A linha três comparou números de unidades diferentes, como se fossem a mesma. Em centímetros, a parede tem quatrocentos e cinquenta: o pedaço fica vinte centímetros curto. [confident, clear, unhurried voice] Com os começos alinhados na parede, a sobra é da parede, não do rodapé. A decisão muda: precisa de mais um pedaço de pelo menos vinte centímetros, e com folga para o corte. [pleased, lively voice] O André reescreveu a linha três: em centímetros, quatrocentos e trinta é menos que quatrocentos e cinquenta; faltam vinte. [upbeat, encouraging voice] Diga em voz alta quantos centímetros tem uma parede de um metro e oitenta, e por que a unidade vem antes da comparação. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Faça você na aula
-
-Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
-
-### Como no vídeo
-
-Fio A: 2 m. Fio B: 235 cm. Qual é a diferença, em cm? Siga o plano: comece trocando os metros.
-
-### Agora outro caso
-
-Agora 4 m e 435 cm. Troque os metros, alinhe os começos e diga a diferença em cm.

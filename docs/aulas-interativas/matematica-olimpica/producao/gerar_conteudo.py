@@ -19,7 +19,7 @@ AGES={'faisca':(5,6),'explorador':(7,8),'construtor':(9,10),'inventor':(11,12),'
 GRADES={'faisca':(0,1),'explorador':(2,3),'construtor':(4,5),'inventor':(6,7),'arquiteto':(8,9),'visionario':(10,12),'realizador':(2,12)}
 
 # Faixas cujos vídeos são aulas animadas em flat 2D (fala, Na tela e storyboard da revisão de 22/12/2026).
-FLAT2D=('faisca','explorador','construtor','inventor','arquiteto','visionario')
+FLAT2D=('faisca','explorador','construtor','inventor','arquiteto','visionario','realizador')
 # Na conferência (`--check`), dump e write não escrevem: guardam aqui os arquivos que ficariam diferentes.
 CHECK=None
 
@@ -112,10 +112,10 @@ def make_course(band):
             th=adapt_theory(band,k,th)
             q=problem(SKILL_TOPIC[k][0],1,14)
             lessons.append(dict(id=k,numero=len(lessons)+1,titulo=t,assunto=k,teoria=th,erro='Conferir domínio, unidade, condições e a validade da transformação usada.',partes=[make_part('ideia',t,th),make_part('aplicar','Um exemplo para conferir',q['prompt']+' '+q['solution']+' Quando terminar, clique em Concluir aula.')],unidades=[],experiencia=tech,verificacao=q,objetivo='Aplicar e justificar a relação apresentada no complemento.',prerequisitos='Conferir o domínio dos fundamentos indicados no mapa do curso.'))
-        if band in ('explorador','construtor','inventor','arquiteto','visionario'):
-            # Os vídeos do Explorador, do Construtor, do Inventor, do Arquiteto e do Visionário (revisão de 22/12/2026,
-            # flat 2D): fala, objetivo, títulos e Na tela vêm de explorador_video/, construtor_video/, inventor_video/,
-            # arquiteto_video/ e visionario_video/, frase a frase com a
+        if band in ('explorador','construtor','inventor','arquiteto','visionario','realizador'):
+            # Os vídeos do Explorador, do Construtor, do Inventor, do Arquiteto, do Visionário e do Realizador (revisão de
+            # 22/12/2026, flat 2D): fala, objetivo, títulos e Na tela vêm de explorador_video/, construtor_video/,
+            # inventor_video/, arquiteto_video/, visionario_video/ e realizador_video/, frase a frase com a
             # folha do storyboard. Teoria,
             # unidades e verificação continuam como resumo editorial e fonte da apostila; `falaDoVideo` impede o
             # enrich de reescrever as partes.
@@ -123,13 +123,14 @@ def make_course(band):
             elif band=='construtor':from construtor_video import CONSTRUTOR_VIDEO as VIDEO,montar,na_tela,chaves
             elif band=='inventor':from inventor_video import INVENTOR_VIDEO as VIDEO,montar,na_tela,chaves
             elif band=='arquiteto':from arquiteto_video import ARQUITETO_VIDEO as VIDEO,montar,na_tela,chaves
-            else:from visionario_video import VISIONARIO_VIDEO as VIDEO,montar,na_tela,chaves
+            elif band=='visionario':from visionario_video import VISIONARIO_VIDEO as VIDEO,montar,na_tela,chaves
+            else:from realizador_video import REALIZADOR_VIDEO as VIDEO,montar,na_tela,chaves
             for a in lessons:
                 v=VIDEO[a['numero']];partes=[]
                 for key,clipe in zip(chaves(a['numero']),v['clipes']):
                     fala,linhas=montar(clipe);partes.append(make_part(key,clipe['titulo'],fala,na_tela(linhas)))
                 a.update(partes=partes,objetivo=v['objetivo'],falaDoVideo=True)
-    meta['apresentador']='Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé, Debinha e o Zappy dizem frases curtas com a própria voz.' if band in FLAT2D else 'A definir pela direção: Helena ou Júlio. Avatar em vídeo; nenhuma voz foi atribuída.'
+    meta['apresentador']=('Helena, desenhada em flat 2D e com a voz do ElevenLabs; André, Débora e o Zappy dizem frases curtas com a própria voz.' if band=='realizador' else 'Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé, Debinha e o Zappy dizem frases curtas com a própria voz.') if band in FLAT2D else 'A definir pela direção: Helena ou Júlio. Avatar em vídeo; nenhuma voz foi atribuída.'
     meta['aulas']=lessons
     return meta
 
@@ -180,9 +181,12 @@ def export_course(c,so_aulas=False):
         elif c['band']=='visionario' and faisca:
             # Visionário em flat 2D: a versão Visionário (15 a 17 anos) do acervo; o Zappy só onde o storyboard indica.
             script[4:6]=['**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Visionário (15 a 17 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz (uma aposta, uma objeção ou um plano, nunca a resposta); todo jovem ilustrado é um dos dois. O Zappy entra só nos clipes que o storyboard indica, como parceiro de teste ou contraponto, com uma frase curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.\n','**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de um pedido de prova, de condição ou de contraexemplo é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.\n']
+        elif c['band']=='realizador' and faisca:
+            # Realizador em flat 2D: André e Débora, as versões adultas do Dedé e da Debinha; o Zappy raramente no vídeo.
+            script[4:6]=['**Personagens:** Helena conduz e fala. André e Débora, as versões adultas do Dedé e da Debinha no acervo flat 2D (`art/aulas/flat-2d/`, `andre` e `debora`, adultos jovens de 18 a 24 anos), vivem a situação real de cada clipe e, só nos clipes que o storyboard indica, dizem uma frase curta de adulto com a própria voz (uma decisão, uma dúvida prática ou um atalho tentador, nunca a resposta); todo adulto ilustrado é um dos dois. O Zappy fica nas atividades e aparece raramente no vídeo: além da abertura do curso, só nos clipes que o storyboard indica, como contraponto breve, com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.\n','**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de uma escolha de caminho ou de um pedido de conferência é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.\n']
         elif c['band'] in ['inventor','arquiteto','visionario']:
             script.append('**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.\n')
-        if c['band'] in ['realizador','pais','professores']:
+        if c['band'] in ['realizador','pais','professores'] and not faisca:
             script.append('**Personagens adultos:** usar André e Débora como evoluções adultas do Dedé e da Debinha, mantendo fisionomia reconhecível. No Realizador aluno, representar adultos jovens de 18 a 24 anos; nos casos de mediação, ajustar ao papel da cena. A escolha do avatar docente Helena ou Júlio permanece independente.\n')
         if lesson.get('planoDidatico'):
             labels=dict(entrada='Entrada',modelo='Modelo',participacao='Participação',retirada='Retirada',evidencia='Evidência',formaDeRegistro='Forma de registro') if faisca else {}
@@ -202,6 +206,8 @@ def export_course(c,so_aulas=False):
             if c['band']=='arquiteto' and any(p['key']=='conferir' for p in lesson['partes']):antes+=' Depois do jogo, o vídeo 3 revisa com critério uma solução escrita em linhas, com o engano comum da aula, e fecha a aula.'
             if c['band']=='visionario':antes+=' Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira.'
             if c['band']=='visionario' and any(p['key']=='conferir' for p in lesson['partes']):antes+=' Depois do jogo, o vídeo 3 (“Prova ou contraexemplo”) testa a fronteira de um argumento escrito em linhas e fecha a aula.'
+            if c['band']=='realizador':antes+=' Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha.'
+            if c['band']=='realizador' and any(p['key']=='conferir' for p in lesson['partes']):antes+=' Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.'
             apostila='\n**Na apostila (Sua vez de descobrir):** ' if c['band']=='faisca' else '\n**Verificação da apostila:** '
             facavoce=['## Faça você\n',antes+'\n']+[f'{k}. **{m["title"]}:** {m["interaction"]["prompt"]} Rever: “{m["rever"]}”' for k,m in enumerate(game['momentos'],1)]+[apostila+lesson['verificacao']['prompt']+' Referência para quem acompanha: '+lesson['verificacao']['solution']+'\n','**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.\n']
         for j,part in enumerate(lesson['partes'],1):
@@ -240,15 +246,16 @@ def export_course(c,so_aulas=False):
         manifest=dict(version=5,courseSlug=c['slug'],lessonSlug=c['slug']+'-'+stem,title=lesson['titulo'],blocks=blocks,sections=sections)
         # Faísca e Explorador: a aposentadoria da pergunta antiga continua; o faca-voce-<faixa>.ts põe o jogo depois.
         retire=list(old_manifest.get('retireBlockKeys',[])) if faisca else []
-        if c['band'] in ('explorador','construtor','inventor','arquiteto','visionario'):
+        if c['band'] in ('explorador','construtor','inventor','arquiteto','visionario','realizador'):
             # Os exemplos resolvidos que saíram na revisão de 22/12/2026 (vídeos 3 a 6 das aulas 1 a 13 do
             # Explorador, das aulas 1 a 15 do Construtor, das aulas 1 a 18 do Inventor, das aulas 1 a 22 do
-            # Arquiteto e das aulas 1 a 23 do Visionário).
+            # Arquiteto, das aulas 1 a 23 do Visionário e das aulas 1 a 47 do Realizador).
             if c['band']=='explorador':from explorador_video import aposentados
             elif c['band']=='construtor':from construtor_video import aposentados
             elif c['band']=='inventor':from inventor_video import aposentados
             elif c['band']=='arquiteto':from arquiteto_video import aposentados
-            else:from visionario_video import aposentados
+            elif c['band']=='visionario':from visionario_video import aposentados
+            else:from realizador_video import aposentados
             retire+=[k for k in aposentados(number) if k not in retire]
         if retire:manifest['retireBlockKeys']=retire
         if CHECK is not None and path.with_suffix('.manifesto.json').exists():
@@ -325,7 +332,7 @@ def curate():
     return result
 
 def regerar_faixa(band,check=False):
-    """Só as aulas de uma faixa em flat 2D (Faísca, Explorador, Construtor, Inventor, Arquiteto ou Visionário): curso-editorial, roteiros, falas e manifestos; a
+    """Só as aulas de uma faixa em flat 2D (Faísca, Explorador, Construtor, Inventor, Arquiteto, Visionário ou Realizador): curso-editorial, roteiros, falas e manifestos; a
     linha da faixa no catálogo comum recebe os metadados novos. Roda o faca-voce-<faixa>.ts (o jogo do catálogo do
     core volta aos manifestos), escreve os roteiros de novo para o Faça você deles citar o jogo de agora e formata os
     JSON com o Biome. Não mexe nas outras faixas, na apostila nem em README, modulos e fontes.
@@ -417,7 +424,7 @@ def main():
     print(json.dumps(dict(cursos=len(courses),aulas=sum(len(c['aulas']) for c in courses),partes=sum(len(a['partes']) for c in courses for a in c['aulas']),novas=len(bank),curadas=sum(len(x) for x in old.values())),ensure_ascii=False))
 
 if __name__=='__main__':
-    # --faixa faisca|explorador|construtor|inventor|arquiteto|visionario  regera só essa faixa (--so-faisca = --faixa faisca); com --check, só confere.
+    # --faixa faisca|explorador|construtor|inventor|arquiteto|visionario|realizador  regera só essa faixa (--so-faisca = --faixa faisca); com --check, só confere.
     faixa='faisca' if '--so-faisca' in sys.argv else sys.argv[sys.argv.index('--faixa')+1] if '--faixa' in sys.argv else None
     if faixa and faixa not in FLAT2D:sys.exit(f'--faixa aceita {", ".join(FLAT2D)}; as outras faixas regeram com o gerador completo.')
     regerar_faixa(faixa,'--check' in sys.argv) if faixa else main()

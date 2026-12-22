@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-32-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 32-invariantes.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A sobra que fica\n\nFala integral e direção visual no roteiro 32-invariantes.roteiro.md, Parte 1."
     },
     {
       "key": "video-32-ideia-1",
-      "plannedVideo": "Título: O que não muda\n\nFala integral e direção visual no roteiro 32-invariantes.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-32-ideia-2",
-      "plannedVideo": "Título: Colorir para provar\n\nFala integral e direção visual no roteiro 32-invariantes.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-32-ideia-3",
-      "plannedVideo": "Título: Casos extremos\n\nFala integral e direção visual no roteiro 32-invariantes.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-32-ideia-4",
-      "plannedVideo": "Título: Contar de dois jeitos\n\nFala integral e direção visual no roteiro 32-invariantes.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-32-ideia-5",
-      "plannedVideo": "Título: Invariantes para provar\n\nFala integral e direção visual no roteiro 32-invariantes.roteiro.md, Parte 6."
+      "plannedVideo": "Título: A soma que não muda\n\nFala integral e direção visual no roteiro 32-invariantes.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,39 +26,40 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: começa com 5 e cada jogada põe ou tira 2. Todos ficam ímpares; 12 é par.",
+              "rever": "No vídeo: mais dois ou menos dois mexe só em pares; a sobra do começo não muda.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Comece com 5 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes e tente chegar a 12.",
+                "prompt": "Comece com 13 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes e tente chegar a 6.",
                 "hints": ["Jogue e olhe o histórico: o que todos os números têm em comum?"],
                 "config": {
                   "mechanic": "aula_inv_invariante",
                   "momento": 1,
-                  "montes": [5],
-                  "alvo": [12],
+                  "montes": [13],
+                  "alvo": [6],
                   "jogadas": 4,
                   "lacunas": [1, 1],
                   "plano": ["Jogar", "Olhar o histórico", "Concluir"],
                   "tema": "#8a5a00",
                   "previsao": {
-                    "pergunta": "Começando em 5, com +2 e −2, dá para chegar a 12?",
+                    "pergunta": "Começando em 13, com +2 e −2, dá para chegar a 6?",
                     "opcoes": ["Dá", "Não dá"]
                   },
                   "situacao": {
-                    "contexto": "Sem troco no caixa, você só tem notas de R$ 2. A conta deu R$ 15. Dá para pagar o valor exato?",
+                    "contexto": "Um caixa só recebe e paga em notas de R$ 2. Abriu o dia com R$ 37. Pode fechar o dia com exatamente R$ 50?",
                     "metodos": [
-                      "Testar 3 quantias e seguir o padrão",
-                      "Ver a paridade: notas de 2 só somam par",
-                      "Pagar R$ 16 e deixar o troco"
+                      "Simular 3 dias de movimento e ver",
+                      "Ver a paridade: ±2 não muda o ímpar",
+                      "Contar as notas da gaveta agora"
                     ],
                     "pergunta": "O que garante que não dá?",
                     "razoes": [
-                      "Testei até R$ 10 e nunca deu ímpar.",
-                      "R$ 15 é um valor grande demais.",
-                      "Cada nota de R$ 2 soma um par: o total começa em 0 e fica sempre par."
+                      "Em 3 dias de teste, nunca fechou par.",
+                      "R$ 50 é muito mais que R$ 37.",
+                      "Cada nota de 2 tira ou põe um par: 37 é ímpar e o total fica ímpar."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_inv_invariante",
@@ -83,16 +68,12 @@
                       "certo": 1,
                       "erros": [
                         {
-                          "valor": 2,
-                          "fala": "2 são os pares. A sobra é a peça sem par."
-                        },
-                        {
-                          "valor": 5,
-                          "fala": "5 são todas as peças. Quantas ficam sem par?"
+                          "valor": 6,
+                          "fala": "Esses são os pares. A sobra é o que ficou fora deles."
                         },
                         {
                           "valor": 0,
-                          "fala": "Olhe o desenho: uma peça ficou sem par."
+                          "fala": "Olhe o desenho: alguma peça ficou sem par?"
                         }
                       ],
                       "outro": "Se sobrassem 2, elas formariam mais um par."
@@ -112,20 +93,20 @@
                       "outro": "A jogada mexe só em pares: a sobra continua a de antes."
                     }
                   ],
-                  "explanation": "Isso! A sobra é sempre 1: todo número do jogo é ímpar. 12 é par: não dá.",
+                  "explanation": "Isso! A sobra fica sempre 1: todo número do jogo é ímpar. 6 é par: não dá para chegar.",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 1,
                     "falasMetodos": [
-                      "Testar 2, 4 e 6 sugere, mas não prova: é preciso ver que toda nota mantém o total par.",
-                      "É a mesma matemática da aula: cada nota de 2 mantém o total par. 15 é ímpar: não dá.",
-                      "Faz sentido no caixa, mas não responde: a pergunta é se dá para pagar o valor exato."
+                      "Simular alguns dias sugere, mas não prova: é preciso ver que cada nota mantém a paridade.",
+                      "É a mesma matemática da aula: cada nota de 2 mantém o total ímpar. 50 é par: não fecha.",
+                      "Contar ajuda no caixa, mas não responde: a pergunta é se 50 é possível."
                     ],
                     "certa": 2,
                     "falas": [
-                      "Testar até 10 não cobre 12, 14, 16… A prova é: cada nota soma 2, e par + 2 é par.",
-                      "Não é o tamanho: R$ 16, maior que 15, sai com 8 notas. O que conta é ser par.",
-                      "Isso! A sobra é sempre 1: todo número do jogo é ímpar. 12 é par: não dá."
+                      "Testes não cobrem todos os dias. A prova: ímpar mais ou menos 2 continua ímpar.",
+                      "Não é o tamanho: R$ 39 também é mais, e fecha com uma nota a mais. O que conta é a paridade.",
+                      "Isso! A sobra fica sempre 1: todo número do jogo é ímpar. 6 é par: não dá para chegar."
                     ]
                   }
                 }
@@ -134,37 +115,37 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: de (3, 9), a + 1 e b − 1 conservam a soma 12; (5, 8) soma 13.",
+              "rever": "No vídeo: passar de um monte para o outro não muda a soma dos dois.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora dois montes: a = 3 e b = 9. Passe 1 de b para a, 3 vezes. Alvo: (5, 8).",
+                "prompt": "Agora dois montes: a = 5 e b = 14. Passe 1 de b para a, 4 vezes. Alvo: (9, 11).",
                 "hints": ["Some cada dupla do histórico. Essa soma muda quando você passa 1?"],
                 "config": {
                   "mechanic": "aula_inv_invariante",
                   "momento": 2,
-                  "montes": [3, 9],
-                  "alvo": [5, 8],
-                  "jogadas": 3,
+                  "montes": [5, 14],
+                  "alvo": [9, 11],
+                  "jogadas": 4,
                   "lacunas": [2, 2],
                   "plano": ["Jogar", "Olhar o histórico", "Concluir"],
                   "tema": "#8a5a00",
                   "previsao": {
-                    "pergunta": "De (3, 9), passando 1 de cada vez, dá para chegar a (5, 8)?",
+                    "pergunta": "De (5, 14), passando 1 de b para a, dá para chegar a (9, 11)?",
                     "opcoes": ["Dá", "Não dá"]
                   },
                   "situacao": {
-                    "contexto": "No app do banco, a poupança tem R$ 300 e a corrente R$ 900. Você só transfere entre as duas. Dá para ficar com R$ 500 e R$ 800?",
+                    "contexto": "Duas filiais têm 120 e 80 cadeiras. O gerente só transfere cadeiras entre elas. Dá para ficar com 150 e 60?",
                     "metodos": [
-                      "Comparar os totais: 300 + 900 e 500 + 800",
-                      "Perguntar ao gerente do banco",
-                      "Olhar só a poupança: 300 vira 500"
+                      "Olhar só a 1ª filial: 120 vira 150",
+                      "Comparar os totais: 120 + 80 e 150 + 60",
+                      "Pedir mais cadeiras ao fornecedor"
                     ],
                     "pergunta": "Por que dá para ter certeza de que não dá?",
                     "razoes": [
-                      "A corrente nunca pode diminuir.",
-                      "Transferir tira de uma e põe na outra: o total fica 1200; o alvo soma 1300.",
-                      "Tentei 3 transferências e não deu."
+                      "A 2ª filial nunca pode ficar com menos cadeiras.",
+                      "Transferir tira de uma e põe na outra: o total fica 200; o alvo soma 210.",
+                      "Tentei 4 transferências e não deu."
                     ]
                   }
                 },
@@ -172,44 +153,48 @@
                   "mechanic": "aula_inv_invariante",
                   "registro": [
                     {
-                      "certo": 12,
+                      "certo": 19,
                       "erros": [
                         {
-                          "valor": 27,
-                          "fala": "Aqui é somar, não multiplicar: 3 mais 9."
-                        }
-                      ],
-                      "outro": "Some as duas quantidades da 1ª dupla: 3 e 9."
-                    },
-                    {
-                      "certo": 13,
-                      "erros": [
-                        {
-                          "valor": 12,
-                          "fala": "5 + 8 não dá 12. Conte de novo: 5 mais 8."
+                          "valor": 70,
+                          "fala": "Aqui é somar, não multiplicar: 5 mais 14."
                         },
                         {
-                          "valor": 40,
-                          "fala": "Aqui é somar, não multiplicar: 5 mais 8."
+                          "valor": 9,
+                          "fala": "Esse é o a de agora. Some a 1ª dupla do histórico."
                         }
                       ],
-                      "outro": "Confira: some 5 e 8."
+                      "outro": "Some as duas quantidades da 1ª dupla: 5 e 14."
+                    },
+                    {
+                      "certo": 20,
+                      "erros": [
+                        {
+                          "valor": 19,
+                          "fala": "Essa é a soma do começo. Agora some o alvo: 9 mais 11."
+                        },
+                        {
+                          "valor": 99,
+                          "fala": "Aqui é somar, não multiplicar: 9 mais 11."
+                        }
+                      ],
+                      "outro": "Confira: some 9 e 11."
                     }
                   ],
-                  "explanation": "Isso! A soma fica sempre 12, e (5, 8) soma 13. Não dá para chegar.",
+                  "explanation": "Isso! A soma fica sempre 19, e (9, 11) soma 20. Não dá para chegar.",
                   "previsao": 1,
                   "situacao": {
-                    "metodo": 0,
+                    "metodo": 1,
                     "falasMetodos": [
-                      "É a mesma matemática da aula: transferir não muda o total, 1200. O alvo soma 1300: não dá.",
-                      "Faz sentido na vida, mas não responde: a conta mostra se o alvo é possível.",
-                      "300 vira 500 com 200 da corrente, mas ela cai para 700, não 800. Olhe as duas juntas."
+                      "120 vira 150 com 30 da outra, mas ela cai para 50, não 60. Olhe as duas juntas.",
+                      "É a mesma matemática da aula: transferir não muda o total, 200. O alvo soma 210: não dá.",
+                      "Comprar muda o problema: a pergunta é só com transferências entre as filiais."
                     ],
                     "certa": 1,
                     "falas": [
-                      "Pode: cada transferência para a poupança tira da corrente. O que não muda é o total.",
-                      "Isso! A soma fica sempre 12, e (5, 8) soma 13. Não dá para chegar.",
-                      "3 tentativas não cobrem todas. A prova é o total: 1200 depois de qualquer transferência."
+                      "Pode: cada transferência para a 1ª tira da 2ª. O que não muda é o total.",
+                      "Isso! A soma fica sempre 19, e (9, 11) soma 20. Não dá para chegar.",
+                      "4 tentativas não cobrem todas. A prova é o total: 200 depois de qualquer transferência."
                     ]
                   }
                 }
@@ -221,14 +206,14 @@
     },
     {
       "key": "video-32-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 32-invariantes.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: a soma igual que não basta\n\nFala integral e direção visual no roteiro 32-invariantes.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
+      "title": "A sobra que fica",
+      "objective": "Encontrar a quantidade que uma operação nunca muda (a sobra com mais ou menos dois, a soma numa transferência), registrá-la no histórico e usá-la para provar que um alvo não pode ser alcançado, distinguindo a prova de algumas tentativas.",
       "intent": "explanation",
       "blockKeys": ["video-32-ideia"],
       "workspaceKey": null,
@@ -241,8 +226,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "O que não muda",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
+      "title": "A soma que não muda",
+      "objective": "Encontrar a quantidade que uma operação nunca muda (a sobra com mais ou menos dois, a soma numa transferência), registrá-la no histórico e usá-la para provar que um alvo não pode ser alcançado, distinguindo a prova de algumas tentativas.",
       "intent": "explanation",
       "blockKeys": ["video-32-ideia-1"],
       "workspaceKey": null,
@@ -254,65 +239,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Colorir para provar",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-32-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-32-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Casos extremos",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-32-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-32-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Contar de dois jeitos",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-32-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-32-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Invariantes para provar",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-32-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-32-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
+      "objective": "Encontrar a quantidade que uma operação nunca muda (a sobra com mais ou menos dois, a soma numa transferência), registrá-la no histórico e usá-la para provar que um alvo não pode ser alcançado, distinguindo a prova de algumas tentativas.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -325,8 +254,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
+      "title": "Conferir a solução: a soma igual que não basta",
+      "objective": "Encontrar a quantidade que uma operação nunca muda (a sobra com mais ou menos dois, a soma numa transferência), registrá-la no histórico e usá-la para provar que um alvo não pode ser alcançado, distinguindo a prova de algumas tentativas.",
       "intent": "explanation",
       "blockKeys": ["video-32-conferir"],
       "workspaceKey": null,
@@ -338,5 +267,12 @@
       }
     }
   ],
-  "retireBlockKeys": ["faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-32-ideia-2",
+    "video-32-ideia-3",
+    "video-32-ideia-4",
+    "video-32-ideia-5"
+  ]
 }

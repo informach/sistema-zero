@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-67-ideia",
-      "plannedVideo": "Título: Quando objetos iguais mudam a contagem\n\nFala integral e direção visual no roteiro 67-repeticao-combinatoria.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Uma fila para cada divisão\n\nFala integral e direção visual no roteiro 67-repeticao-combinatoria.roteiro.md, Parte 1."
     },
     {
       "key": "video-67-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 67-repeticao-combinatoria.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Listar com ordem ou escolher lugares\n\nFala integral e direção visual no roteiro 67-repeticao-combinatoria.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,86 +26,93 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 6 peças e duas barras. Escolher 2 lugares em 8: C(8, 2) = 28.",
+              "rever": "No vídeo: cada divisão vira uma única fila, e cada fila vira uma única divisão.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "6 peças iguais, 3 caixas. Ponha os 2 separadores: toque num separador e depois numa posição.",
-                "hints": ["Ponha os 2 separadores. Cada fila diferente é uma distribuição."],
+                "prompt": "7 peças iguais, 3 caixas. Ponha os 2 separadores: toque num separador e depois numa posição.",
+                "hints": [
+                  "Ponha os 2 separadores. As peças entre eles dizem quantas vão em cada caixa."
+                ],
                 "config": {
                   "mechanic": "aula_vis_separadores",
                   "momento": 1,
-                  "pecas": 6,
+                  "pecas": 7,
                   "listar": 3,
                   "plano": ["Pôr os separadores", "Listar algumas", "Contar sem listar"],
                   "tema": "#455066",
                   "previsao": {
-                    "pergunta": "6 peças iguais em 3 caixas, vazia vale. Quantas distribuições?",
-                    "opcoes": ["Menos de 20", "De 20 a 40", "Mais de 40"]
+                    "pergunta": "7 peças iguais em 3 caixas, caixa vazia vale. As distribuições passam de 30?",
+                    "opcoes": ["Passam de 30", "Não passam"]
                   },
                   "situacao": {
-                    "contexto": "Uma equipe de 3 pessoas vai dividir 8 plantões iguais de fim de semana; alguém pode ficar sem nenhum. Quantas divisões há?",
+                    "contexto": "Você vai doar 6 cestas básicas iguais para 3 instituições; uma pode ficar sem nenhuma. De quantos jeitos dá para dividir?",
                     "metodos": [
-                      "Fazer um rodízio, como sempre",
-                      "Fazer 10 × 9 = 90",
-                      "Pensar em 8 plantões e 2 separadores"
+                      "Fazer 8 × 7 = 56",
+                      "Pensar em 6 cestas e 2 separadores",
+                      "Dar 2 para cada uma, que é justo"
                     ],
-                    "pergunta": "O que garante que são 45?",
+                    "pergunta": "O que garante que são 28?",
                     "razoes": [
+                      "Porque com 3 instituições são sempre 28 jeitos.",
                       "Cada divisão vira uma única fila com 2 separadores, e cada fila, uma divisão.",
-                      "Porque com 3 pessoas são sempre 45 divisões.",
-                      "Porque cada pessoa faz no máximo 8 plantões."
+                      "Porque cada instituição recebe no máximo 6 cestas."
                     ]
-                  }
+                  },
+                  "filaLonga": true
                 },
                 "solution": {
                   "mechanic": "aula_vis_separadores",
-                  "filas": 28,
+                  "filas": 36,
                   "registro": [
                     {
-                      "certo": 28,
+                      "certo": 36,
                       "erros": [
                         {
-                          "valor": 56,
-                          "fala": "8 × 7 = 56 conta cada fila 2 vezes: os separadores são iguais. Divida por 2."
-                        },
-                        {
-                          "valor": 10,
-                          "fala": "10 seria sem caixa vazia. Aqui vale: a fila 6, 0, 0 também conta."
+                          "valor": 72,
+                          "fala": "9 × 8 = 72 conta cada fila 2 vezes: os separadores são iguais. Divida por 2."
                         },
                         {
                           "valor": 15,
-                          "fala": "15 era com 4 peças, em 6 posições. Agora são 8 posições."
+                          "fala": "15 seria sem caixa vazia. Aqui vale: a fila 7, 0, 0 também conta."
                         },
                         {
-                          "valor": 64,
-                          "fala": "8 × 8 deixa os 2 separadores na mesma posição. Não pode."
+                          "valor": 81,
+                          "fala": "9 × 9 deixa os 2 separadores na mesma posição. Não pode."
+                        },
+                        {
+                          "valor": 28,
+                          "fala": "28 = 8 × 7 ÷ 2 esquece uma posição: com 7 peças e 2 separadores, a fila tem 9."
+                        },
+                        {
+                          "valor": 21,
+                          "fala": "21 = 7 × 6 ÷ 2 escolhe entre as 7 peças. Os separadores também ocupam lugar: a fila tem 9 posições."
                         }
                       ],
-                      "outro": "Faça 8 × 7 e divida por 2. Cada fila é uma escolha de 2 posições."
+                      "outro": "Cada fila é uma escolha de 2 posições entre 9. Confira a conta da tela."
                     }
                   ],
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 10,
+                      "valor": 15,
                       "marca": "vazia"
                     }
                   ],
-                  "explanation": "Isso! 2 separadores em 8 posições: 8 × 7 ÷ 2 = 28 distribuições.",
-                  "previsao": 1,
+                  "explanation": "Isso! 2 separadores em 9 posições: 9 × 8 ÷ 2 = 36. Cada distribuição é uma fila, e cada fila, uma distribuição.",
+                  "previsao": 0,
                   "situacao": {
-                    "metodo": 2,
+                    "metodo": 1,
                     "falasMetodos": [
-                      "Faz sentido na vida, mas não responde: a pergunta é quantas divisões existem.",
-                      "90 conta cada divisão 2 vezes: trocar os 2 separadores dá a mesma fila. Falta ÷ 2.",
-                      "É a mesma matemática da aula: 10 lugares, 2 separadores. 10 × 9 ÷ 2 = 45."
+                      "56 conta cada divisão 2 vezes: trocar os 2 separadores dá a mesma fila. Falta ÷ 2.",
+                      "É a mesma matemática da aula: 8 lugares, 2 separadores. 8 × 7 ÷ 2 = 28.",
+                      "Faz sentido como escolha, mas não conta: a pergunta é quantas divisões existem."
                     ],
-                    "certa": 0,
+                    "certa": 1,
                     "falas": [
-                      "Isso! 2 separadores em 8 posições: 8 × 7 ÷ 2 = 28 distribuições.",
-                      "Depende dos plantões: com 6 plantões e as mesmas 3 pessoas, são 28.",
-                      "Vale, mas não conta: 9 opções por pessoa dariam 9 × 9 × 9 = 729, sem somar 8."
+                      "Depende das cestas: com 4 cestas e as mesmas 3 instituições, são 15.",
+                      "Isso! 2 separadores em 9 posições: 9 × 8 ÷ 2 = 36. Cada distribuição é uma fila, e cada fila, uma distribuição.",
+                      "Vale, mas não conta: 7 opções por instituição dariam 7 × 7 × 7 = 343, sem somar 6."
                     ]
                   }
                 }
@@ -114,89 +121,86 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: 4 peças e duas barras em 6 lugares: C(6, 2) = 15.",
+              "rever": "No vídeo: contar filas é escolher onde ficam as duas barras.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 5 peças e 7 posições. Monte uma fila com os 2 separadores.",
-                "hints": ["Cada fila é uma escolha de 2 posições em 7 para os separadores."],
+                "prompt": "Agora 8 peças e 10 posições. Monte uma fila com os 2 separadores.",
+                "hints": ["Onde ficam os 2 separadores, entre as 10 posições, decide a fila."],
                 "config": {
                   "mechanic": "aula_vis_separadores",
                   "momento": 2,
-                  "pecas": 5,
+                  "pecas": 8,
                   "plano": ["Pôr os separadores", "Contar as filas"],
                   "tema": "#455066",
                   "previsao": {
-                    "pergunta": "De 6 para 5 peças. As distribuições...",
-                    "opcoes": ["Caem 1", "Caem 7", "Não mudam"]
+                    "pergunta": "De 7 para 8 peças. As distribuições crescem quanto?",
+                    "opcoes": ["Crescem 1", "Crescem 9", "Não mudam"]
                   },
                   "situacao": {
-                    "contexto": "Uma padaria tem 3 tipos de pão de queijo. Você leva 7, podendo repetir o tipo. Quantas escolhas diferentes de quantidades há?",
+                    "contexto": "Uma sorveteria tem 3 sabores. Você pede 4 bolas, podendo repetir o sabor. Quantas escolhas de quantidades há?",
                     "metodos": [
-                      "Pensar em 7 pães e 2 separadores",
+                      "Pensar em 4 bolas e 2 separadores",
                       "Pedir o de sempre",
-                      "Contar sem tipo vazio: 6 × 5 ÷ 2 = 15"
+                      "Contar sem sabor vazio: 3 × 2 ÷ 2 = 3"
                     ],
-                    "pergunta": "Por que dá para confiar no 36?",
+                    "pergunta": "Por que dá para confiar no 15?",
                     "razoes": [
-                      "Porque 36 é 6 × 6, um quadrado.",
-                      "Tipo vazio vale, e cada escolha é uma fila de 7 pães e 2 separadores.",
-                      "Porque a ordem de pegar os pães importa."
+                      "Porque 15 é ímpar, como os 3 sabores.",
+                      "Sabor vazio vale, e cada escolha é uma fila de 4 bolas e 2 separadores.",
+                      "Porque a ordem das bolas no copo importa."
                     ]
-                  }
+                  },
+                  "filaLonga": true
                 },
                 "solution": {
                   "mechanic": "aula_vis_separadores",
-                  "filas": 21,
+                  "filas": 45,
                   "registro": [
                     {
-                      "certo": 21,
+                      "certo": 45,
                       "erros": [
                         {
-                          "valor": 42,
-                          "fala": "7 × 6 = 42 conta cada fila 2 vezes: trocar os separadores dá a mesma fila."
+                          "valor": 90,
+                          "fala": "10 × 9 = 90 conta cada fila 2 vezes: trocar os separadores dá a mesma fila."
                         },
                         {
-                          "valor": 6,
-                          "fala": "Caixa vazia vale: a fila 5, 0, 0 também conta. 6 é sem caixa vazia."
+                          "valor": 21,
+                          "fala": "Caixa vazia vale: a fila 8, 0, 0 também conta. 21 é sem caixa vazia."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "36 era com 7 peças, em 9 posições. Agora são 10 posições."
                         },
                         {
                           "valor": 28,
-                          "fala": "28 era com 6 peças, em 8 posições. Agora são 7 posições."
-                        },
-                        {
-                          "valor": 15,
-                          "fala": "15 seria com 4 peças, em 6 posições. Agora são 7 posições."
-                        },
-                        {
-                          "valor": 49,
-                          "fala": "7 × 7 deixa os 2 separadores na mesma posição. Não pode."
+                          "fala": "28 = 8 × 7 ÷ 2 escolhe entre as 8 peças. Os separadores também ocupam lugar: são 10 posições."
                         }
                       ],
-                      "outro": "São 7 posições. Escolha 2 para os separadores: 7 × 6, e divida por 2."
+                      "outro": "São 10 posições. Escolha 2 para os separadores e não conte a mesma fila duas vezes."
                     }
                   ],
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 6,
+                      "valor": 21,
                       "marca": "vazia"
                     }
                   ],
-                  "explanation": "21 filas: 2 separadores em 7 posições, 7 × 6 ÷ 2 = 21.",
+                  "explanation": "Isso! 2 separadores em 10 posições: 10 × 9 ÷ 2 = 45. Uma peça a mais põe uma posição a mais na fila.",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 0,
                     "falasMetodos": [
-                      "É a mesma matemática da aula: 9 lugares, 2 separadores. 9 × 8 ÷ 2 = 36.",
+                      "É a mesma matemática da aula: 6 lugares, 2 separadores. 6 × 5 ÷ 2 = 15.",
                       "Faz sentido na vida, mas não responde: a pergunta é quantas escolhas existem.",
-                      "15 seria levando pelo menos 1 de cada tipo. Aqui um tipo pode ficar de fora."
+                      "3 seria levando pelo menos 1 bola de cada sabor. Aqui um sabor pode ficar de fora."
                     ],
                     "certa": 1,
                     "falas": [
-                      "Coincidência: com 6 pães seriam 8 × 7 ÷ 2 = 28, que não é quadrado.",
-                      "21 filas: 2 separadores em 7 posições, 7 × 6 ÷ 2 = 21.",
-                      "Se a ordem importasse, seriam 3 × 3 × … = 2.187. Aqui só contam as quantidades."
+                      "Coincidência: com 3 bolas seriam 5 × 4 ÷ 2 = 10, que é par.",
+                      "Isso! 2 separadores em 10 posições: 10 × 9 ÷ 2 = 45. Uma peça a mais põe uma posição a mais na fila.",
+                      "Se a ordem importasse, seriam 3 × 3 × 3 × 3 = 81. Aqui só contam as quantidades."
                     ]
                   }
                 }
@@ -210,8 +214,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Quando objetos iguais mudam a contagem",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Uma fila para cada divisão",
+      "objective": "Contar as distribuições de peças iguais em três caixas com nome, caixa vazia valendo, pela fila de peças e dois separadores (escolher 2 posições em n + 2, C(n + 2, 2)), justificar a correspondência nos dois sentidos e reconhecer quando a conta muda (peças diferentes).",
       "intent": "explanation",
       "blockKeys": ["video-67-ideia"],
       "workspaceKey": null,
@@ -224,8 +228,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Listar com ordem ou escolher lugares",
+      "objective": "Contar as distribuições de peças iguais em três caixas com nome, caixa vazia valendo, pela fila de peças e dois separadores (escolher 2 posições em n + 2, C(n + 2, 2)), justificar a correspondência nos dois sentidos e reconhecer quando a conta muda (peças diferentes).",
       "intent": "explanation",
       "blockKeys": ["video-67-aplicar"],
       "workspaceKey": null,
@@ -239,7 +243,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Contar as distribuições de peças iguais em três caixas com nome, caixa vazia valendo, pela fila de peças e dois separadores (escolher 2 posições em n + 2, C(n + 2, 2)), justificar a correspondência nos dois sentidos e reconhecer quando a conta muda (peças diferentes).",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

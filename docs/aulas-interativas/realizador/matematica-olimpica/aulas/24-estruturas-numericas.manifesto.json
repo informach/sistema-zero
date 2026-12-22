@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-24-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 24-estruturas-numericas.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Dois fornecedores, um pátio\n\nFala integral e direção visual no roteiro 24-estruturas-numericas.roteiro.md, Parte 1."
     },
     {
       "key": "video-24-ideia-1",
-      "plannedVideo": "Título: Fatorar para enxergar\n\nFala integral e direção visual no roteiro 24-estruturas-numericas.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-24-ideia-2",
-      "plannedVideo": "Título: MDC e MMC\n\nFala integral e direção visual no roteiro 24-estruturas-numericas.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-24-ideia-3",
-      "plannedVideo": "Título: Restos e congruências\n\nFala integral e direção visual no roteiro 24-estruturas-numericas.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-24-ideia-4",
-      "plannedVideo": "Título: Dígitos e representações\n\nFala integral e direção visual no roteiro 24-estruturas-numericas.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-24-ideia-5",
-      "plannedVideo": "Título: Provar com inteiros\n\nFala integral e direção visual no roteiro 24-estruturas-numericas.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Listar ou decompor\n\nFala integral e direção visual no roteiro 24-estruturas-numericas.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,25 +26,27 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: MMC(12, 18) = 36. Os sinais voltam a coincidir aos 36 s.",
+              "rever": "No vídeo: todo encontro é múltiplo do mínimo múltiplo comum.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O sino A toca a cada 12 s e o apito B a cada 18 s. Toque em +12 s para marcar A.",
-                "hints": ["Marque os toques de A e de B. Onde as duas trilhas tocam juntas?"],
+                "prompt": "O sino A toca a cada 15 s e o apito B a cada 25 s. Toque em +15 s para marcar A.",
+                "hints": [
+                  "Marque os toques das duas trilhas. O primeiro encontro é o menor múltiplo comum, não o produto."
+                ],
                 "config": {
                   "mechanic": "aula_inv_sinais",
                   "momento": 1,
-                  "a": 12,
-                  "b": 18,
-                  "ate": 72,
-                  "marca": 6,
+                  "a": 15,
+                  "b": 25,
+                  "ate": 75,
+                  "marca": 5,
                   "brilho": true,
                   "multiplos": true,
                   "plano": ["Toques de A", "Toques de B", "O primeiro encontro"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "Os sinais voltam a tocar juntos antes de 1 minuto?",
+                    "pergunta": "Com 15 s e 25 s, os sinais voltam a tocar juntos antes de 1 minuto?",
                     "opcoes": ["Antes", "Depois"]
                   },
                   "situacao": {
@@ -80,32 +66,32 @@
                 },
                 "solution": {
                   "mechanic": "aula_inv_sinais",
-                  "encontro": 36,
+                  "encontro": 75,
                   "registro": [
                     {
-                      "certo": 36,
+                      "certo": 45,
                       "erros": [
                         {
-                          "valor": 48,
-                          "fala": "48 vem depois. Qual vem logo depois de 24?"
+                          "valor": 55,
+                          "fala": "55 é 30 + 25, o passo de B. A toca a cada 15 s."
                         }
                       ],
-                      "outro": "A toca a cada 12 s: some 12 ao 24."
+                      "outro": "Os toques de A vão de 15 em 15. Confira o toque que vem depois do 30."
                     },
                     {
-                      "certo": 36,
+                      "certo": 75,
                       "erros": [
                         {
-                          "valor": 216,
-                          "fala": "12 × 18 também é um encontro, mas não o primeiro."
+                          "valor": 375,
+                          "fala": "15 × 25 também é um encontro, mas não o primeiro."
                         },
                         {
-                          "valor": 6,
-                          "fala": "6 divide os dois. A pergunta é quando tocam juntos."
+                          "valor": 5,
+                          "fala": "5 divide os dois. A pergunta é quando tocam juntos."
                         },
                         {
-                          "valor": 30,
-                          "fala": "Somar não dá o encontro: 30 não é múltiplo de 12."
+                          "valor": 40,
+                          "fala": "Somar não dá o encontro: 40 não é múltiplo de 15."
                         }
                       ],
                       "outro": "Procure a primeira marca que brilha nas duas trilhas."
@@ -113,13 +99,13 @@
                   ],
                   "toques": {
                     "ambos": "{n} também é encontro, mas antes já tocaram juntos.",
-                    "soA": "Aos {n} s só um sinal toca.",
-                    "soB": "Aos {n} s só um sinal toca."
+                    "soA": "Aos {n} s só o sino A toca.",
+                    "soB": "Aos {n} s só o apito B toca."
                   },
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 48,
+                      "valor": 55,
                       "marca": "trilha-a"
                     },
                     {
@@ -127,8 +113,8 @@
                       "marca": "trilha-a"
                     }
                   ],
-                  "explanation": "Isso! 36 está nas duas listas: o primeiro encontro é aos 36 s.",
-                  "previsao": 0,
+                  "explanation": "Isso! 75 está nas duas listas: 15 = 3 × 5 e 25 = 5², e o MMC é 3 × 5² = 75.",
+                  "previsao": 1,
                   "situacao": {
                     "metodo": 2,
                     "falasMetodos": [
@@ -138,7 +124,7 @@
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! 36 está nas duas listas: o primeiro encontro é aos 36 s.",
+                      "Isso! 75 está nas duas listas: 15 = 3 × 5 e 25 = 5², e o MMC é 3 × 5² = 75.",
                       "Ser o dobro é coincidência: com 8 e 10, o dobro de 10 é 20, e 20 não é múltiplo de 8.",
                       "Somar não dá múltiplo: 20 copos seriam 2 pacotes e meio de 8."
                     ]
@@ -149,17 +135,17 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: liste os múltiplos de cada um e ache o primeiro comum.",
+              "rever": "No vídeo: cada primo entra com o maior expoente.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 16 s e 24 s, sem o registro do meio. Marque os toques de A.",
-                "hints": ["Marque as duas trilhas e procure o primeiro número que está nas duas."],
+                "prompt": "Agora 24 s e 32 s, sem o registro do meio. Marque os toques de A.",
+                "hints": ["Decomponha: 24 = 2³ × 3 e 32 = 2⁵. Depois confira nas trilhas."],
                 "config": {
                   "mechanic": "aula_inv_sinais",
                   "momento": 2,
-                  "a": 16,
-                  "b": 24,
+                  "a": 24,
+                  "b": 32,
                   "ate": 96,
                   "marca": 8,
                   "brilho": false,
@@ -167,33 +153,33 @@
                   "plano": ["Toques de A", "Toques de B", "O primeiro encontro"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "16 e 24. Vão coincidir antes de 16 × 24 segundos?",
-                    "opcoes": ["Antes", "Só em 16 × 24"]
+                    "pergunta": "O primeiro encontro de 24 s e 32 s é um múltiplo de 32. É o próprio 32?",
+                    "opcoes": ["É o 32", "Vem depois"]
                   },
                   "situacao": {
-                    "contexto": "Numa oficina, o óleo de uma máquina é trocado a cada 6 semanas e o filtro a cada 8. Hoje trocaram os dois. Quando trocam juntos de novo?",
+                    "contexto": "Na fábrica, uma máquina para para manutenção a cada 20 dias; outra, a cada 30. Hoje as duas pararam juntas. Quando param juntas de novo?",
                     "metodos": [
-                      "Achar o MMC: múltiplos de 6 e de 8",
-                      "Somar os prazos: 6 + 8 = 14",
-                      "Trocar tudo junto quando lembrar"
+                      "Decompor: 20 = 2² × 5 e 30 = 2 × 3 × 5",
+                      "Multiplicar: 20 × 30 = 600 dias",
+                      "Marcar a revisão quando der"
                     ],
-                    "pergunta": "Por que dá para confiar em 24 semanas?",
+                    "pergunta": "Por que dá para confiar nos 60 dias?",
                     "razoes": [
-                      "Porque 6 × 8 = 48, e a metade é 24.",
-                      "24 é múltiplo de 6 e de 8, e nenhum número menor é.",
-                      "Porque 24 é múltiplo do prazo maior, 8."
+                      "Porque 20 + 30 = 50 fica perto de 60.",
+                      "O encontro tem os primos dos dois, cada um com o maior expoente: nada menor serve.",
+                      "Porque 60 é múltiplo do prazo maior, 30."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_inv_sinais",
-                  "encontro": 48,
+                  "encontro": 96,
                   "registro": [
                     {
-                      "certo": 48,
+                      "certo": 96,
                       "erros": [
                         {
-                          "valor": 384,
+                          "valor": 768,
                           "fala": "Também é encontro, mas antes já tocaram juntos."
                         },
                         {
@@ -201,36 +187,36 @@
                           "fala": "Aos 8 s nenhum sinal toca."
                         },
                         {
-                          "valor": 24,
-                          "fala": "A toca aos 16, 32, 48: não toca aos 24."
+                          "valor": 32,
+                          "fala": "A toca aos 24, 48, 72: não toca aos 32."
                         },
                         {
-                          "valor": 40,
-                          "fala": "Somar não dá o encontro: A não toca aos 40."
+                          "valor": 56,
+                          "fala": "Somar não dá o encontro: A não toca aos 56."
                         }
                       ],
-                      "outro": "Compare as marcas: quando as duas trilhas tocam?"
+                      "outro": "Compare as marcas: quando as duas trilhas tocam juntas?"
                     }
                   ],
                   "toques": {
                     "ambos": "Também é encontro, mas antes já tocaram juntos.",
-                    "soA": "A toca aos {n}, mas B não: B toca aos 24, 48, 72.",
-                    "soB": "B toca aos {n}, mas A não: A toca aos 16, 32, 48."
+                    "soA": "A toca aos {n}, mas B não: confira os toques de B, de 32 em 32.",
+                    "soB": "B toca aos {n}, mas A não: confira os toques de A, de 24 em 24."
                   },
-                  "explanation": "48 s! É o primeiro número que está nas duas listas.",
-                  "previsao": 0,
+                  "explanation": "96 s! 24 = 2³ × 3 e 32 = 2⁵: cada primo com o maior expoente, 2⁵ × 3 = 96.",
+                  "previsao": 1,
                   "situacao": {
                     "metodo": 0,
                     "falasMetodos": [
-                      "É a mesma matemática da aula: 6, 12, 18, 24 e 8, 16, 24. Juntos de novo em 24 semanas.",
-                      "Na semana 14 não há troca nenhuma: 14 não é múltiplo de 6 nem de 8.",
-                      "Faz sentido na vida, mas não responde: a pergunta é quando as duas trocas caem juntas."
+                      "É a mesma matemática da aula: cada primo com o maior expoente, 2² × 3 × 5 = 60. Juntas de novo em 60 dias.",
+                      "600 também é um encontro, mas não o primeiro: o 2 e o 5 comuns entraram duas vezes.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quando as duas paradas coincidem."
                     ],
                     "certa": 1,
                     "falas": [
-                      "A metade é coincidência: com 3 e 5 semanas, a metade de 15 é 7,5, e o encontro é em 15.",
-                      "48 s! É o primeiro número que está nas duas listas.",
-                      "16 também é múltiplo de 8, mas não de 6: precisa ser múltiplo dos dois."
+                      "Somar não dá múltiplo comum: 50 não é múltiplo de 20 nem de 30.",
+                      "96 s! 24 = 2³ × 3 e 32 = 2⁵: cada primo com o maior expoente, 2⁵ × 3 = 96.",
+                      "90 também é múltiplo de 30 e não é de 20: precisa ser múltiplo dos dois."
                     ]
                   }
                 }
@@ -242,14 +228,14 @@
     },
     {
       "key": "video-24-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 24-estruturas-numericas.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: os dois ônibus\n\nFala integral e direção visual no roteiro 24-estruturas-numericas.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
+      "title": "Dois fornecedores, um pátio",
+      "objective": "Representar dois períodos pela decomposição em primos, achar o primeiro encontro como o mínimo múltiplo comum (cada primo com o maior expoente), justificar que todo encontro é múltiplo dele e reconhecer quando o produto dos períodos não é o primeiro encontro.",
       "intent": "explanation",
       "blockKeys": ["video-24-ideia"],
       "workspaceKey": null,
@@ -262,8 +248,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Fatorar para enxergar",
-      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
+      "title": "Listar ou decompor",
+      "objective": "Representar dois períodos pela decomposição em primos, achar o primeiro encontro como o mínimo múltiplo comum (cada primo com o maior expoente), justificar que todo encontro é múltiplo dele e reconhecer quando o produto dos períodos não é o primeiro encontro.",
       "intent": "explanation",
       "blockKeys": ["video-24-ideia-1"],
       "workspaceKey": null,
@@ -275,65 +261,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "MDC e MMC",
-      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-24-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-24-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Restos e congruências",
-      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-24-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-24-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Dígitos e representações",
-      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-24-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-24-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Provar com inteiros",
-      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-24-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-24-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
+      "objective": "Representar dois períodos pela decomposição em primos, achar o primeiro encontro como o mínimo múltiplo comum (cada primo com o maior expoente), justificar que todo encontro é múltiplo dele e reconhecer quando o produto dos períodos não é o primeiro encontro.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -346,8 +276,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
+      "title": "Conferir a solução: os dois ônibus",
+      "objective": "Representar dois períodos pela decomposição em primos, achar o primeiro encontro como o mínimo múltiplo comum (cada primo com o maior expoente), justificar que todo encontro é múltiplo dele e reconhecer quando o produto dos períodos não é o primeiro encontro.",
       "intent": "explanation",
       "blockKeys": ["video-24-conferir"],
       "workspaceKey": null,
@@ -359,5 +289,13 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-24-ideia-2",
+    "video-24-ideia-3",
+    "video-24-ideia-4",
+    "video-24-ideia-5"
+  ]
 }

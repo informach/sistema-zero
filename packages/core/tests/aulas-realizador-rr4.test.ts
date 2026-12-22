@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { AULAS_ARQUITETO_BASE } from '../src/activity-games/aulas-arquiteto'
-import { AULAS_REALIZADOR } from '../src/activity-games/aulas-realizador'
+import { AULAS_REALIZADOR_BASE } from '../src/activity-games/aulas-realizador'
 import { AULAS_VISIONARIO_BASE } from '../src/activity-games/aulas-visionario'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
@@ -1666,7 +1666,7 @@ describe('aulas do Realizador que reaproveitam brinquedos (rr4: R53–R68)', () 
     for (const [aula, pair] of Object.entries(RR4_AULAS)) {
       const esperado = AULAS[Number(aula)]
       expect(pair).toHaveLength(2)
-      expect(AULAS_REALIZADOR[Number(aula)]).toBe(pair as never)
+      expect(AULAS_REALIZADOR_BASE[Number(aula)]).toBe(pair as never)
       for (const [index, item] of pair.entries()) {
         const config = cfg(item)
         expect(config.mechanic).toBe(esperado?.mechanic as never)

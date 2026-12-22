@@ -29,7 +29,8 @@ import {
  * mais:
  * - V33 (`aula_vis_separadores`): até 6 peças (fila de até 8 posições, 28 filas), as falas com
  *   “peças”, e o momento 1 lista só algumas filas (`listar`, 3 no protótipo) antes de contar sem
- *   listar (“8 × 7 ÷ 2 = ☐☐”). O momento 2 monta uma fila e digita “filas = ☐☐”.
+ *   listar (“8 × 7 ÷ 2 = ☐☐”). O momento 2 monta uma fila e digita “filas = ☐☐”. Com `filaLonga`
+ *   (acréscimo do Realizador, revisão de 22/12/2026), 7 e 8 peças (fila de 9 e 10 posições).
  * - V34 (`aula_vis_entre_quadrados`): o número não é um quadrado perfeito. O quadrado cresce até
  *   PASSAR do número e trava no primeiro que passa, com a última borda em amarelo. Momento 1: o
  *   registro “√36 = ☐” (o quadrado que cabe) e o intervalo entre os cartões “5 e 6 · 6 e 7 ·
@@ -138,8 +139,18 @@ function registroPlayIssue(
 
 // ── V33 · Peças iguais e separadores ──────────────────────────────────────────────────────
 
-/** A posição de um separador na fila (0 = a primeira; até 8 posições). */
-const posicao = xint(0, 7)
+/**
+ * A posição de um separador na fila (0 = a primeira; até 8 posições, ou até 10 com a fila longa do
+ * Realizador, `filaLonga`).
+ */
+const posicao = xint(0, 9)
+/** As peças de sempre (fila de até 8 posições, 28 filas). */
+export const VIS_SEP_MAX_PECAS = 6
+/**
+ * As peças com a fila longa (`filaLonga`, revisão do Realizador de 22/12/2026): fila de até 10
+ * posições, 45 filas. Sem o campo, o teto continua `VIS_SEP_MAX_PECAS`.
+ */
+export const VIS_SEP_MAX_PECAS_LONGA = 8
 /** Uma fila montada: a posição do separador 1 e a do separador 2. */
 const fila = z.tuple([posicao, posicao]).readonly()
 
@@ -156,9 +167,15 @@ const separadoresConfig = z
     mechanic: z.literal('aula_vis_separadores'),
     momento,
     /** As peças iguais (a fila tem 2 posições a mais, as dos separadores). */
-    pecas: xint(1, 6),
+    pecas: xint(1, VIS_SEP_MAX_PECAS_LONGA),
     /** Momento 1: quantas filas a lista pede antes de contar sem listar. */
     listar: xint(1, 6).optional(),
+    /**
+     * `true` (o caso próprio do Realizador, revisão de 22/12/2026): aceita 7 e 8 peças (fila de 9 e
+     * 10 posições, 36 e 45 filas); a tela aperta o passo da fila para caber no mesmo quadro.
+     * Ausente = até 6 peças, como antes (o Visionário continua igual).
+     */
+    filaLonga: z.literal(true).optional(),
     card: z.never().optional(),
     ...KIT_CONFIG,
   })
@@ -182,8 +199,8 @@ export const VIS_SEP_REALCES = ['vazia'] as const
 const separadoresSolution = z
   .strictObject({
     mechanic: z.literal('aula_vis_separadores'),
-    /** Quantas filas diferentes existem (2 posições em `pecas + 2`). */
-    filas: xint(1, 28),
+    /** Quantas filas diferentes existem (2 posições em `pecas + 2`; até 45 com a fila longa). */
+    filas: xint(1, 45),
     registro: kregistroSolucao,
     realce: realce.optional(),
     explanation: xexplanation,
@@ -256,6 +273,8 @@ const separadores = defineExplorador(
       home: 'Distribuam 6 balas iguais em 3 potes (pote vazio vale) com 2 palitos como separadores: listem 3 jeitos e depois contem sem listar, 8 posições, escolha 2: 8 × 7 ÷ 2 = 28. E sem pote vazio?',
     },
     configIssue(config) {
+      if (!config.filaLonga && config.pecas > VIS_SEP_MAX_PECAS)
+        return [['pecas'], `Até ${VIS_SEP_MAX_PECAS} peças: a fila tem até 8 posições.`]
       if (config.momento === 1) {
         if (config.listar === undefined)
           return [['listar'], 'O momento 1 diz quantas filas a lista pede.']

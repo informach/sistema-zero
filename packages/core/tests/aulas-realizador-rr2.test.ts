@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { AULAS_ARQUITETO_BASE } from '../src/activity-games/aulas-arquiteto'
 import { AULAS_INVENTOR } from '../src/activity-games/aulas-inventor'
-import { AULAS_REALIZADOR } from '../src/activity-games/aulas-realizador'
+import { AULAS_REALIZADOR_BASE } from '../src/activity-games/aulas-realizador'
 import { AULAS_VISIONARIO_BASE } from '../src/activity-games/aulas-visionario'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
@@ -1399,7 +1399,7 @@ describe('aulas do Realizador, grupo rr2 (as que reaproveitam brinquedos)', () =
     ])
     for (const [aula, par] of Object.entries(RR2_AULAS)) {
       expect(par).toHaveLength(2)
-      expect(AULAS_REALIZADOR[Number(aula)]).toBe(par)
+      expect(AULAS_REALIZADOR_BASE[Number(aula)]).toBe(par)
     }
     expect(todos()).toHaveLength(28)
   })

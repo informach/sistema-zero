@@ -90,6 +90,11 @@ const medianaConfig = z
     medidas: z.array(xint(1, 12)).length(3).refine(xunique).readonly(),
     /** A barra cuja medida se lê primeiro na escala (sem rótulo até o registro). Sem: sem rótulos. */
     ler: xint(0, 2).optional(),
+    /**
+     * Com a fila pronta, a fala não lista as medidas em ordem (a do centro seria a mediana, a lacuna
+     * ainda vazia): aponta a barra do centro (revisão do Realizador de 22/12/2026). Sem: como antes.
+     */
+    semAntecipar: z.literal(true).optional(),
     card: z.never().optional(),
     ...KIT_CONFIG,
   })
@@ -114,7 +119,7 @@ const medianaSolution = z
     ...KIT_SOLUCAO,
   })
   .readonly()
-type MedianaBase = Readonly<{ medidas: readonly number[]; ler?: number }>
+type MedianaBase = Readonly<{ medidas: readonly number[]; ler?: number; semAntecipar?: true }>
 
 /** As letras das barras. */
 export const REA_MEDIANA_LETRAS = ['A', 'B', 'C'] as const
@@ -170,6 +175,8 @@ export const reaMedianaFala = {
     k === 1 ? `Isso: a ${letra(i)} é a menor. E a próxima?` : 'Isso. Falta a mais alta.',
   emOrdem: (config: MedianaBase) => {
     if (config.ler === undefined) return 'Em ordem. Qual é a mediana? Leia o valor na escala.'
+    if (config.semAntecipar)
+      return 'Em ordem. Qual é a mediana? Olhe a barra do centro da fila e complete o registro.'
     const [a, b, c] = reaMediana(config).valores
     return `Em ordem: ${a}, ${b} e ${c}. Qual é a mediana? Complete o registro.`
   },
@@ -283,6 +290,12 @@ const balancaConfig = z
     junto: xint(1, 6),
     /** Os pesos de 1 kg do prato da direita. */
     direita: xint(3, 16),
+    /**
+     * Momento 1: com só as caixas na balança, a fala não diz quantos quilos ficaram à direita (a
+     * resposta da 1ª lacuna, ainda vazia): aponta os pesos da direita (revisão do Realizador de
+     * 22/12/2026). Sem: como antes.
+     */
+    semAntecipar: z.literal(true).optional(),
     card: z.never().optional(),
     ...KIT_CONFIG,
   })
@@ -308,7 +321,13 @@ const balancaSolution = z
     ...KIT_SOLUCAO,
   })
   .readonly()
-type BalancaBase = Readonly<{ momento: 1 | 2; caixas: number; junto: number; direita: number }>
+type BalancaBase = Readonly<{
+  momento: 1 | 2
+  caixas: number
+  junto: number
+  direita: number
+  semAntecipar?: true
+}>
 type BalancaPecas = Readonly<{ caixas: number; junto: number; direita: number }>
 
 /** Quantas peças a balança tem. */
@@ -406,7 +425,9 @@ export const reaBalancaFala = {
     if (agora.igual) {
       if (agora.pronto)
         return config.momento === 1
-          ? `Igual! Só as caixas contra ${agora.direita} kg. Complete o registro: ${config.direita} − ${config.junto} é quanto?`
+          ? config.semAntecipar
+            ? `Igual! Só as caixas contra os pesos da direita. Complete o registro: ${config.direita} − ${config.junto} é quanto?`
+            : `Igual! Só as caixas contra ${agora.direita} kg. Complete o registro: ${config.direita} − ${config.junto} é quanto?`
           : `Igual! ${config.caixas} caixas contra ${agora.direita} kg. Quanto pesa cada caixa?`
       return 'Igual de novo! Continue: tire o mesmo dos dois lados.'
     }

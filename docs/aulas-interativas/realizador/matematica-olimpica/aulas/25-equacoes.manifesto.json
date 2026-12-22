@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-25-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 25-equacoes.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Dois pedidos, uma diferença\n\nFala integral e direção visual no roteiro 25-equacoes.roteiro.md, Parte 1."
     },
     {
       "key": "video-25-ideia-1",
-      "plannedVideo": "Título: Da frase à igualdade\n\nFala integral e direção visual no roteiro 25-equacoes.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-25-ideia-2",
-      "plannedVideo": "Título: Mantendo o equilíbrio\n\nFala integral e direção visual no roteiro 25-equacoes.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-25-ideia-3",
-      "plannedVideo": "Título: Problemas que viram equações\n\nFala integral e direção visual no roteiro 25-equacoes.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-25-ideia-4",
-      "plannedVideo": "Título: Duas incógnitas, duas condições\n\nFala integral e direção visual no roteiro 25-equacoes.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-25-ideia-5",
-      "plannedVideo": "Título: Equações que argumentam\n\nFala integral e direção visual no roteiro 25-equacoes.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Testar valores ou somar as equações\n\nFala integral e direção visual no roteiro 25-equacoes.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,21 +26,23 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: dois números somam 7; a diferença é 3. O maior é 5.",
+              "rever": "No vídeo: sem o pedaço da diferença, sobram duas partes iguais.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Juntos são 7; o maior tem o pedaço 3 a mais. Tire o pedaço: arraste, toque nele ou no botão.",
-                "hints": ["Tire o pedaço da diferença. As duas barras que sobram são iguais."],
+                "prompt": "Juntos são 31; o maior tem o pedaço 17 a mais. Tire o pedaço: arraste, toque nele ou no botão.",
+                "hints": [
+                  "Sem o pedaço da diferença, sobram duas barras iguais. Comece tirando o pedaço."
+                ],
                 "config": {
                   "mechanic": "aula_inv_barras",
                   "momento": 1,
-                  "soma": 7,
-                  "diferenca": 3,
+                  "soma": 31,
+                  "diferenca": 17,
                   "plano": ["Tirar a diferença", "Repartir", "Achar o maior"],
                   "tema": "#a51957",
                   "previsao": {
-                    "pergunta": "Soma 7, diferença 3. O maior passa da metade de 7?",
+                    "pergunta": "Soma 31 e diferença 17. O maior passa da metade de 31?",
                     "opcoes": ["Passa", "Não passa"]
                   },
                   "situacao": {
@@ -76,51 +62,45 @@
                 },
                 "solution": {
                   "mechanic": "aula_inv_barras",
-                  "maior": 5,
+                  "maior": 24,
                   "registro": [
                     {
-                      "certo": 4,
+                      "certo": 14,
                       "erros": [
                         {
-                          "valor": 10,
-                          "fala": "Tire o pedaço: 7 menos 3, não mais."
+                          "valor": 48,
+                          "fala": "O pedaço sai da soma: 31 menos 17, não mais."
                         }
                       ],
-                      "outro": "Tire a diferença da soma: 7 menos o pedaço."
+                      "outro": "Tire a diferença da soma: o que sobra são as duas barras iguais."
                     },
                     {
-                      "certo": 2,
-                      "erros": [
-                        {
-                          "valor": 4,
-                          "fala": "4 são as duas barras iguais juntas."
-                        }
-                      ],
-                      "outro": "Reparta em 2 barras iguais."
+                      "certo": 7,
+                      "outro": "As duas barras iguais dividem o que sobrou: quanto fica em cada uma?"
                     },
                     {
-                      "certo": 5,
+                      "certo": 24,
                       "erros": [
-                        {
-                          "valor": 2,
-                          "fala": "2 é o menor. O maior tem o pedaço 3 a mais."
-                        },
-                        {
-                          "valor": 3,
-                          "fala": "3 é só o pedaço. Some o menor e o pedaço."
-                        },
                         {
                           "valor": 7,
-                          "fala": "7 é a soma dos dois."
+                          "fala": "7 é o menor. O maior tem o pedaço 17 a mais."
+                        },
+                        {
+                          "valor": 17,
+                          "fala": "17 é só o pedaço. Junte o menor e o pedaço."
+                        },
+                        {
+                          "valor": 31,
+                          "fala": "31 é a soma dos dois."
                         }
                       ],
-                      "outro": "Some o menor e o pedaço."
+                      "outro": "Junte o menor e o pedaço que voltou."
                     }
                   ],
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 10,
+                      "valor": 48,
                       "marca": "pedaco"
                     },
                     {
@@ -129,25 +109,20 @@
                     },
                     {
                       "lacuna": 1,
-                      "valor": 4,
-                      "marca": "iguais"
-                    },
-                    {
-                      "lacuna": 1,
                       "marca": "iguais"
                     },
                     {
                       "lacuna": 2,
-                      "valor": 2,
+                      "valor": 7,
                       "marca": "pedaco"
                     },
                     {
                       "lacuna": 2,
-                      "valor": 3,
+                      "valor": 17,
                       "marca": "iguais"
                     }
                   ],
-                  "explanation": "Isso! O maior é 5: 5 + 2 = 7 e 5 − 2 = 3.",
+                  "explanation": "Isso! O maior é 24: 24 + 7 = 31 e 24 − 7 = 17.",
                   "previsao": 0,
                   "situacao": {
                     "metodo": 1,
@@ -160,7 +135,7 @@
                     "falas": [
                       "7 também passa da metade, mas 7 e 3 têm diferença 4, não 2.",
                       "Isso não vem dos dados. Quem decide são as condições: soma 10 e diferença 2.",
-                      "Isso! O maior é 5: 5 + 2 = 7 e 5 − 2 = 3."
+                      "Isso! O maior é 24: 24 + 7 = 31 e 24 − 7 = 17."
                     ]
                   }
                 }
@@ -169,77 +144,125 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: tire a diferença, reparta e devolva o pedaço ao maior.",
+              "rever": "No vídeo: somando as duas equações, o menor desaparece.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora somam 8 e a diferença é 0. Comece tirando a diferença.",
-                "hints": ["Sem diferença, as duas barras são iguais: reparta a soma."],
+                "prompt": "Agora somam 38 e a diferença é 12. Tire o pedaço e descubra o maior.",
+                "hints": [
+                  "Tire o pedaço, reparta o que sobra entre as duas barras e devolva o pedaço ao maior."
+                ],
                 "config": {
                   "mechanic": "aula_inv_barras",
                   "momento": 2,
-                  "soma": 8,
-                  "diferenca": 0,
+                  "soma": 38,
+                  "diferenca": 12,
                   "plano": ["Tirar a diferença", "Achar o maior"],
                   "tema": "#a51957",
                   "previsao": {
-                    "pergunta": "Diferença 0: os dois números são iguais?",
-                    "opcoes": ["Iguais", "Diferentes"]
+                    "pergunta": "Soma 38 e diferença 12. O menor dos dois passa da diferença?",
+                    "opcoes": ["Passa de 12", "Não passa"]
                   },
                   "situacao": {
-                    "contexto": "Duas pessoas dividem um aluguel de R$ 1.600 e vão pagar valores com diferença 0. Quanto paga cada uma?",
+                    "contexto": "Duas pessoas dividem um aluguel de R$ 1.600. Quem fica com a suíte paga R$ 200 a mais. Quanto paga cada uma?",
                     "metodos": [
-                      "Diferença 0: partes iguais, 1.600 ÷ 2",
-                      "Uma paga R$ 1.600 e a outra R$ 0",
+                      "Metade para cada: 1.600 ÷ 2",
+                      "Tirar os R$ 200, repartir e devolver",
                       "Quem ganha mais paga mais"
                     ],
-                    "pergunta": "Por que dá para confiar em R$ 800?",
+                    "pergunta": "Por que dá para confiar em R$ 900 e R$ 700?",
                     "razoes": [
-                      "Porque a metade é sempre a resposta.",
-                      "800 + 800 = 1.600 e 800 − 800 = 0: as duas condições valem.",
-                      "Porque 800 é um número redondo."
+                      "Porque 900 fica perto da metade.",
+                      "900 + 700 = 1.600 e 900 − 700 = 200: as duas condições valem.",
+                      "Porque a suíte é o quarto maior."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_inv_barras",
-                  "maior": 4,
+                  "maior": 25,
                   "registro": [
                     {
-                      "certo": 4,
+                      "certo": 25,
                       "erros": [
                         {
-                          "valor": 8,
-                          "fala": "8 é a soma dos dois."
+                          "valor": 19,
+                          "fala": "19 é a metade da soma: assim os dois seriam iguais, e a diferença é 12."
                         },
                         {
-                          "valor": 0,
-                          "fala": "0 é a diferença."
+                          "valor": 26,
+                          "fala": "26 são as duas barras iguais juntas. Reparta e devolva o pedaço."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "13 é o menor. O maior tem o pedaço a mais."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "12 é só o pedaço da diferença."
+                        },
+                        {
+                          "valor": 50,
+                          "fala": "38 + 12 junta o pedaço à soma. O pedaço sai antes de repartir."
+                        },
+                        {
+                          "valor": 31,
+                          "fala": "19 + 12 conta o pedaço demais: a metade da soma já tem metade do pedaço."
                         }
                       ],
-                      "outro": "Reparta a soma entre as duas barras iguais."
+                      "outro": "Tire o pedaço, reparta o que sobra e devolva o pedaço ao maior."
                     }
                   ],
                   "realce": [
                     {
                       "lacuna": 0,
+                      "valor": 19,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 26,
+                      "marca": "iguais"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 13,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 12,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 50,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 31,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
                       "marca": "iguais"
                     }
                   ],
-                  "explanation": "O maior é 4: com diferença 0, os dois são iguais.",
+                  "explanation": "O maior é 25: 25 + 13 = 38 e 25 − 13 = 12.",
                   "previsao": 0,
                   "situacao": {
-                    "metodo": 0,
+                    "metodo": 1,
                     "falasMetodos": [
-                      "É a mesma matemática da aula: sem diferença, as partes são iguais. R$ 800 cada.",
-                      "1.600 + 0 dá a soma, mas a diferença seria 1.600, não 0.",
-                      "Faz sentido na vida, mas não responde: o combinado aqui é diferença 0."
+                      "Metade para cada dá diferença 0, e a suíte paga R$ 200 a mais.",
+                      "É a mesma matemática da aula: tira os R$ 200, reparte o resto e devolve à suíte: R$ 900 e R$ 700.",
+                      "Faz sentido na vida, mas não responde: o combinado aqui é a diferença de R$ 200."
                     ],
                     "certa": 1,
                     "falas": [
-                      "Só quando a diferença é 0. Com soma 10 e diferença 2, as partes são 6 e 4.",
-                      "O maior é 4: com diferença 0, os dois são iguais.",
-                      "Ser redondo não prova: 1.000 e 600 também somam 1.600, mas diferem 400."
+                      "Perto da metade não basta: 850 e 750 somam 1.600, mas a diferença é só 100.",
+                      "O maior é 25: 25 + 13 = 38 e 25 − 13 = 12.",
+                      "O tamanho do quarto não entra na conta: quem decide são a soma e a diferença combinadas."
                     ]
                   }
                 }
@@ -251,14 +274,14 @@
     },
     {
       "key": "video-25-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 25-equacoes.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: as duas turmas do cursinho\n\nFala integral e direção visual no roteiro 25-equacoes.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
+      "title": "Dois pedidos, uma diferença",
+      "objective": "Achar dois números pela soma e pela diferença tirando o pedaço da diferença, repartindo e devolvendo o pedaço ao maior, escrever a situação como x + y = S e x − y = D, resolver somando as equações e reconhecer quando não existe resposta inteira (S e D de paridades diferentes) ou positiva (D maior que S).",
       "intent": "explanation",
       "blockKeys": ["video-25-ideia"],
       "workspaceKey": null,
@@ -271,8 +294,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Da frase à igualdade",
-      "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
+      "title": "Testar valores ou somar as equações",
+      "objective": "Achar dois números pela soma e pela diferença tirando o pedaço da diferença, repartindo e devolvendo o pedaço ao maior, escrever a situação como x + y = S e x − y = D, resolver somando as equações e reconhecer quando não existe resposta inteira (S e D de paridades diferentes) ou positiva (D maior que S).",
       "intent": "explanation",
       "blockKeys": ["video-25-ideia-1"],
       "workspaceKey": null,
@@ -284,65 +307,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Mantendo o equilíbrio",
-      "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-25-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-25-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Problemas que viram equações",
-      "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-25-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-25-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Duas incógnitas, duas condições",
-      "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-25-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-25-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Equações que argumentam",
-      "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-25-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-25-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
+      "objective": "Achar dois números pela soma e pela diferença tirando o pedaço da diferença, repartindo e devolvendo o pedaço ao maior, escrever a situação como x + y = S e x − y = D, resolver somando as equações e reconhecer quando não existe resposta inteira (S e D de paridades diferentes) ou positiva (D maior que S).",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -355,8 +322,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
+      "title": "Conferir a solução: as duas turmas do cursinho",
+      "objective": "Achar dois números pela soma e pela diferença tirando o pedaço da diferença, repartindo e devolvendo o pedaço ao maior, escrever a situação como x + y = S e x − y = D, resolver somando as equações e reconhecer quando não existe resposta inteira (S e D de paridades diferentes) ou positiva (D maior que S).",
       "intent": "explanation",
       "blockKeys": ["video-25-conferir"],
       "workspaceKey": null,
@@ -368,5 +335,13 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-25-ideia-2",
+    "video-25-ideia-3",
+    "video-25-ideia-4",
+    "video-25-ideia-5"
+  ]
 }

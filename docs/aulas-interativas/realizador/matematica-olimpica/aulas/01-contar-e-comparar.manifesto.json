@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-1-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O valor de cada casa\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 1."
     },
     {
       "key": "video-1-ideia-1",
-      "plannedVideo": "Título: Quantos são?\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-1-ideia-2",
-      "plannedVideo": "Título: Mais ou menos?\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-1-ideia-3",
-      "plannedVideo": "Título: Juntar e separar\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-1-ideia-4",
-      "plannedVideo": "Título: Dobro, metade e grupos\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-1-ideia-5",
-      "plannedVideo": "Título: Pensar antes de contar\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Quanto muda quando um algarismo sobe\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,90 +26,90 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: a maior ordem recebe 4, depois 3; zero fica na unidade. O maior é 430.",
+              "rever": "No vídeo: cada casa vale dez vezes a casa da direita.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Forme o maior número com 0, 3 e 4. Siga o plano: comece pela centena.",
+                "prompt": "Forme o maior número com 0, 5 e 7. Siga o plano: comece pela centena.",
                 "hints": [
-                  "A casa das centenas vale mais: comece por ela, com o maior cartão.",
+                  "A centena vale dez vezes a dezena: comece por ela, com o maior cartão.",
                   "Toque num cartão e depois na casa."
                 ],
                 "config": {
                   "mechanic": "aula_con_casas",
                   "momento": 1,
-                  "cartas": [3, 0, 4],
+                  "cartas": [5, 0, 7],
                   "lacunas": [3],
                   "plano": ["Maior na centena", "Depois a dezena", "Ler o número"],
                   "tema": "#2b3d6e",
                   "previsao": {
-                    "pergunta": "Com 0, 3 e 4, o maior número vai passar de 400?",
-                    "opcoes": ["Passa de 400", "Não passa"]
+                    "pergunta": "Com 0, 5 e 7, o maior número passa de 740?",
+                    "opcoes": ["Passa de 740", "Não passa"]
                   },
                   "situacao": {
-                    "contexto": "Um aplicativo pede um código de 3 dígitos usando 2, 7 e 0, cada um uma vez. Qual é o maior código possível?",
+                    "contexto": "O cofre da loja pede um código de 3 dígitos com 6, 0 e 3, cada um uma vez, e a regra é usar o maior. Qual é o código?",
                     "metodos": [
-                      "Somar os dígitos: 2 + 7 + 0",
+                      "Ler os dígitos na ordem em que vieram: 603",
                       "Pôr o maior dígito na casa que vale mais",
-                      "Usar um código fácil de lembrar"
+                      "Somar os dígitos: 6 + 0 + 3"
                     ],
                     "pergunta": "Por que esse caminho dá o maior código?",
                     "razoes": [
-                      "Cada casa vale 10 vezes a da direita: o maior dígito rende mais à esquerda.",
-                      "Porque códigos sempre começam pelo maior dígito.",
-                      "Porque o zero não conta em nenhuma casa."
+                      "Porque código de cofre sempre começa pelo maior dígito.",
+                      "Cada casa vale dez vezes a da direita: o maior dígito rende mais à esquerda.",
+                      "Porque o zero não vale nada em nenhuma casa."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_con_casas",
-                  "numero": 430,
+                  "numero": 750,
                   "registro": [
                     {
-                      "certo": 430,
+                      "certo": 750,
                       "erros": [
                         {
-                          "valor": 7,
-                          "fala": "4 + 3 + 0 soma os algarismos. Cada um vale pela casa: 400, 30 e 0."
+                          "valor": 12,
+                          "fala": "Isso soma os algarismos. Cada um vale pela casa em que está: o da centena vale cem vezes ele."
                         },
                         {
-                          "valor": 403,
+                          "valor": 705,
                           "fala": "Leia na ordem das casas: centena, dezena, unidade."
                         },
                         {
-                          "valor": 340,
+                          "valor": 570,
                           "fala": "Leia na ordem das casas: centena, dezena, unidade."
                         },
                         {
-                          "valor": 304,
+                          "valor": 507,
                           "fala": "Leia na ordem das casas: centena, dezena, unidade."
                         },
                         {
-                          "valor": 34,
+                          "valor": 75,
                           "fala": "Leia na ordem das casas: centena, dezena, unidade."
                         },
                         {
-                          "valor": 43,
+                          "valor": 57,
                           "fala": "Leia na ordem das casas: centena, dezena, unidade."
                         }
                       ],
-                      "outro": "Confira: 400 mais 30 mais 0."
+                      "outro": "Leia o número que você montou, casa por casa, da esquerda para a direita."
                     }
                   ],
-                  "explanation": "Isso! 400 + 30 + 0 = 430, o maior número com 0, 3 e 4.",
+                  "explanation": "Isso! 7 × 100 + 5 × 10 + 0 = 750, o maior número com 0, 5 e 7: o maior cartão rende mais na casa que vale mais.",
                   "previsao": 0,
                   "situacao": {
                     "metodo": 1,
                     "falasMetodos": [
-                      "Somar dá 9, mas a pergunta é a posição: cada casa vale diferente.",
-                      "É a mesma matemática da aula: 7 na centena, 2 na dezena, 0 na unidade. Dá 720.",
-                      "Faz sentido na vida, mas não responde: a pergunta é sobre o valor das casas."
+                      "603 começa bem, mas o 3 rende mais na dezena que o 0: 630 é maior.",
+                      "É a mesma matemática da aula: 6 na centena, 3 na dezena, 0 na unidade. Dá 630.",
+                      "Somar dá 9, mas a pergunta é o maior código: cada dígito vale pela casa em que está."
                     ],
-                    "certa": 0,
+                    "certa": 1,
                     "falas": [
-                      "Isso! 400 + 30 + 0 = 430, o maior número com 0, 3 e 4.",
-                      "Não há essa regra: 270 também é um código. 720 é o maior por causa do valor das casas.",
-                      "O zero conta: em 720 ele ocupa a unidade e mantém o 7 nas centenas."
+                      "Não há essa regra: 306 também é um código. 630 é o maior por causa do valor das casas.",
+                      "Isso! 7 × 100 + 5 × 10 + 0 = 750, o maior número com 0, 5 e 7: o maior cartão rende mais na casa que vale mais.",
+                      "O zero vale: em 630 ele segura a unidade e deixa o 3 na dezena."
                     ]
                   }
                 }
@@ -134,57 +118,58 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: relacione cada algarismo ao valor da casa que ele ocupa.",
+              "rever": "No vídeo: o algarismo vale pela casa em que fica, e a ordem dos cartões decide a casa.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora sem registro: forme o maior número com 0, 4 e 5.",
+                "prompt": "Agora sem registro: forme o maior número com 0, 6 e 7.",
                 "hints": [
-                  "Siga o plano: o maior cartão na centena, depois a dezena.",
+                  "Mudou um cartão só. Veja em que casa ele fica e quanto essa casa vale.",
                   "Toque num cartão e depois na casa."
                 ],
                 "config": {
                   "mechanic": "aula_con_casas",
                   "momento": 2,
-                  "cartas": [4, 0, 5],
+                  "cartas": [6, 7, 0],
                   "plano": ["Maior na centena", "Depois a dezena", "Ler o número"],
                   "tema": "#2b3d6e",
                   "previsao": {
-                    "pergunta": "Agora o 3 vira 5. O maior número muda?",
-                    "opcoes": ["Fica maior", "Fica igual", "Fica menor"]
+                    "pergunta": "Agora o 5 vira 6. Quanto o maior número aumenta?",
+                    "opcoes": ["Aumenta 1", "Aumenta 10", "Aumenta 100"]
                   },
                   "situacao": {
-                    "contexto": "Uma conta de R$ 405 vai ser paga com notas de 100, de 10 e moedas de 1, usando o mínimo de peças. Quantas notas de 100?",
+                    "contexto": "Um boleto é de R$ 465, mas a Débora digitou R$ 475 no aplicativo do banco. Quanto ela pagaria a mais?",
                     "metodos": [
-                      "Contar os algarismos de 405: 3",
-                      "Pagar com o que estiver na carteira",
-                      "Ler o algarismo da casa das centenas"
+                      "Fazer 7 − 6 = 1: um real a mais",
+                      "Ver em que casa o algarismo mudou",
+                      "Pagar e pedir o estorno depois"
                     ],
-                    "pergunta": "O que garante que são 4 notas de 100?",
+                    "pergunta": "O que garante que são R$ 10 a mais?",
                     "razoes": [
-                      "O 4 é o maior algarismo de 405.",
-                      "O 4 está na casa das centenas: vale 4 × 100 = 400.",
-                      "O zero do meio pode ser ignorado."
+                      "Porque 7 é maior que 6.",
+                      "Porque erro de digitação custa sempre 1 real.",
+                      "Na dezena, cada unidade vale 10: um a mais ali são 10 reais."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_casas",
-                  "numero": 540,
-                  "explanation": "540 é o maior. A maior casa ficou com o maior cartão.",
-                  "previsao": 0,
+                  "numero": 760,
+                  "explanation": "760 é o maior. O 5 da dezena virou 6, e o número subiu só 10: a dezena vale 10.",
+                  "previsao": 1,
                   "situacao": {
-                    "metodo": 2,
+                    "metodo": 1,
                     "falasMetodos": [
-                      "3 é quantos algarismos há, não quantas notas de 100.",
-                      "Resolve na prática, mas não diz quantas notas de 100 o valor pede.",
-                      "É a mesma matemática da aula: o 4 está nas centenas. São 4 notas de 100."
+                      "7 − 6 compara os algarismos, mas o 7 está na dezena: vale 70, e o 6 valia 60.",
+                      "É a mesma matemática da aula: só a dezena mudou, de 6 para 7. São 10 reais a mais.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quanto ela pagaria a mais."
                     ],
-                    "certa": 1,
+                    "certa": 2,
                     "falas": [
-                      "Em 459 o maior é 9, e ele está na unidade: o que conta é a casa, não o tamanho.",
-                      "540 é o maior. A maior casa ficou com o maior cartão.",
-                      "Sem o zero, 405 viraria 45: o zero segura a casa das dezenas."
+                      "Ser maior diz que ela paga a mais, não quanto: é a casa que diz que são 10 reais.",
+                      "Depende da casa: o mesmo erro na centena custaria 100 reais.",
+                      "760 é o maior. O 5 da dezena virou 6, e o número subiu só 10: a dezena vale 10."
                     ]
                   }
                 }
@@ -196,14 +181,14 @@
     },
     {
       "key": "video-1-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: o menor código\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "title": "O valor de cada casa",
+      "objective": "Formar o maior número de três algarismos com três cartões, justificar a escolha pelo valor de cada casa (cada casa vale dez vezes a da direita), escrever o número como centenas, dezenas e unidades e prever quanto ele muda quando o algarismo de uma casa aumenta em um.",
       "intent": "explanation",
       "blockKeys": ["video-1-ideia"],
       "workspaceKey": null,
@@ -216,8 +201,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Quantos são?",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "title": "Quanto muda quando um algarismo sobe",
+      "objective": "Formar o maior número de três algarismos com três cartões, justificar a escolha pelo valor de cada casa (cada casa vale dez vezes a da direita), escrever o número como centenas, dezenas e unidades e prever quanto ele muda quando o algarismo de uma casa aumenta em um.",
       "intent": "explanation",
       "blockKeys": ["video-1-ideia-1"],
       "workspaceKey": null,
@@ -229,65 +214,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Mais ou menos?",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-1-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-1-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Juntar e separar",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-1-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-1-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Dobro, metade e grupos",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-1-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-1-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Pensar antes de contar",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-1-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-1-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "objective": "Formar o maior número de três algarismos com três cartões, justificar a escolha pelo valor de cada casa (cada casa vale dez vezes a da direita), escrever o número como centenas, dezenas e unidades e prever quanto ele muda quando o algarismo de uma casa aumenta em um.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -300,8 +229,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "title": "Conferir a solução: o menor código",
+      "objective": "Formar o maior número de três algarismos com três cartões, justificar a escolha pelo valor de cada casa (cada casa vale dez vezes a da direita), escrever o número como centenas, dezenas e unidades e prever quanto ele muda quando o algarismo de uma casa aumenta em um.",
       "intent": "explanation",
       "blockKeys": ["video-1-conferir"],
       "workspaceKey": null,
@@ -313,5 +242,13 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-1-ideia-2",
+    "video-1-ideia-3",
+    "video-1-ideia-4",
+    "video-1-ideia-5"
+  ]
 }

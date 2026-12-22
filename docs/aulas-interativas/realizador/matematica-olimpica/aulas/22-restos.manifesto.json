@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-22-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 22-restos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Latas na prateleira\n\nFala integral e direção visual no roteiro 22-restos.roteiro.md, Parte 1."
     },
     {
       "key": "video-22-ideia-1",
-      "plannedVideo": "Título: O que o resto conta\n\nFala integral e direção visual no roteiro 22-restos.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-22-ideia-2",
-      "plannedVideo": "Título: Critérios que economizam contas\n\nFala integral e direção visual no roteiro 22-restos.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-22-ideia-3",
-      "plannedVideo": "Título: Restos que se somam e se multiplicam\n\nFala integral e direção visual no roteiro 22-restos.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-22-ideia-4",
-      "plannedVideo": "Título: Problemas que só o resto resolve\n\nFala integral e direção visual no roteiro 22-restos.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-22-ideia-5",
-      "plannedVideo": "Título: Restos para provar\n\nFala integral e direção visual no roteiro 22-restos.roteiro.md, Parte 6."
+      "plannedVideo": "Título: O dia da semana do boleto\n\nFala integral e direção visual no roteiro 22-restos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,23 +26,23 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 16 = 3 × 5 + 1; 1 é menor que 3.",
+              "rever": "No vídeo: o resto é sempre menor que o tamanho do grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "16 peças. Faça grupos de 3: toque em \"+1 grupo de 3\".",
+                "prompt": "20 peças. Faça grupos de 6: toque em \"+1 grupo de 6\".",
                 "hints": [
-                  "Faça grupos de 3 até não caber mais nenhum. O que fica solto é o resto."
+                  "Feche grupos de 6 enquanto der. O que fica solto precisa ser menor que 6."
                 ],
                 "config": {
                   "mechanic": "aula_inv_restos",
                   "momento": 1,
-                  "divisor": 3,
-                  "pecas": 16,
-                  "plano": ["Grupos de 3", "Ver a sobra", "Registrar"],
+                  "divisor": 6,
+                  "pecas": 20,
+                  "plano": ["Grupos de 6", "Ver a sobra", "Registrar"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "16 em grupos de 3: vai sobrar alguma peça?",
+                    "pergunta": "20 peças em grupos de 6: vai sobrar alguma peça?",
                     "opcoes": ["Sobra", "Não sobra"]
                   },
                   "situacao": {
@@ -74,25 +58,30 @@
                       "Porque o resto é sempre perto da metade do divisor.",
                       "Porque 30 é par."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_inv_restos",
-                  "resto": 1,
-                  "quociente": 5,
+                  "resto": 2,
+                  "quociente": 3,
                   "registro": [
                     {
-                      "certo": 5,
+                      "certo": 3,
                       "erros": [
                         {
+                          "valor": 2,
+                          "fala": "Com 8 sobrando, ainda cabe um grupo de 6."
+                        },
+                        {
                           "valor": 4,
-                          "fala": "Com 4 sobrando, ainda cabe um grupo de 3."
+                          "fala": "4 grupos de 6 pedem 24 peças, e só há 20."
                         }
                       ],
                       "outro": "Conte as bandejas cheias."
                     },
                     {
-                      "certo": 1,
+                      "certo": 2,
                       "erros": [
                         {
                           "valor": 0,
@@ -102,11 +91,11 @@
                       "outro": "Conte as peças que ficaram fora das bandejas."
                     }
                   ],
-                  "grande": "O resto é sempre menor que 3. Com {n} soltas, ainda cabe um grupo.",
+                  "grande": "O resto é sempre menor que 6. Com {n} soltas, ainda cabe um grupo.",
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 4,
+                      "valor": 2,
                       "marca": "sobra"
                     },
                     {
@@ -119,7 +108,7 @@
                       "marca": "sobra"
                     }
                   ],
-                  "explanation": "Isso! 16 = 3 × 5 + 1. O resto, 1, é menor que 3.",
+                  "explanation": "Isso! 20 = 6 × 3 + 2. O resto, 2, é menor que 6.",
                   "previsao": 0,
                   "situacao": {
                     "metodo": 1,
@@ -130,7 +119,7 @@
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! 16 = 3 × 5 + 1. O resto, 1, é menor que 3.",
+                      "Isso! 20 = 6 × 3 + 2. O resto, 2, é menor que 6.",
                       "Não há essa regra: com 33 pessoas, 33 = 8 × 4 + 1, sobra só 1.",
                       "Ser par não decide: 32 também é par, e 32 = 8 × 4 não deixa ninguém de fora."
                     ]
@@ -141,23 +130,23 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: 3 × 2 + 1 = 7, cujo resto por 5 é 2.",
+              "rever": "No vídeo: em somas e produtos, dá para trocar cada número pelo seu resto.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Os cartões deixam resto 2 por 5. Toque num deles e veja a máquina.",
-                "hints": ["Toque num cartão e veja onde o ponteiro para. Depois teste outro."],
+                "prompt": "Os cartões deixam resto 2 por 6. Toque num deles e veja a máquina.",
+                "hints": ["Teste um cartão, depois outro. Compare onde o ponteiro para nos dois."],
                 "config": {
                   "mechanic": "aula_inv_restos",
                   "momento": 2,
-                  "divisor": 5,
-                  "cartoes": [7, 12, 17],
-                  "vezes": 3,
+                  "divisor": 6,
+                  "cartoes": [8, 14, 20],
+                  "vezes": 4,
                   "mais": 1,
                   "plano": ["Testar um número", "Testar outro", "Concluir"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "Um número deixa resto 2 por 5. O triplo mais 1 deixa que resto?",
+                    "pergunta": "Um número deixa resto 2 por 6. Quatro vezes ele, mais 1, deixa que resto?",
                     "opcoes": ["Sempre o mesmo", "Depende do número"]
                   },
                   "situacao": {
@@ -173,26 +162,45 @@
                       "Os 20 de cada caixa formam fardos inteiros; só os restos decidem a sobra.",
                       "Porque o resto nunca muda numa conta."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_inv_restos",
-                  "resto": 2,
+                  "resto": 3,
                   "registro": [
                     {
-                      "certo": 2,
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 9,
+                          "fala": "9 é 4 × 2 + 1, mas ainda dá uma volta no relógio de 6."
+                        }
+                      ],
                       "outro": "Olhe a casa onde o ponteiro parou."
                     },
                     {
-                      "certo": 2,
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 9,
+                          "fala": "9 é 4 × 2 + 1, mas ainda dá uma volta no relógio de 6."
+                        }
+                      ],
                       "outro": "Olhe a casa onde o ponteiro parou."
                     },
                     {
-                      "certo": 2,
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 9,
+                          "fala": "9 é 4 × 2 + 1, mas ainda dá uma volta no relógio de 6."
+                        }
+                      ],
                       "outro": "Nos dois testes o ponteiro parou na mesma casa. Qual?"
                     }
                   ],
-                  "grande": "O resto por 5 vai de 0 a 4.",
+                  "grande": "O resto por 6 vai de 0 a 5.",
                   "voltas": "{n} são as voltas completas. O resto é onde o ponteiro parou.",
                   "realce": [
                     {
@@ -204,7 +212,7 @@
                       "marca": "ponteiro"
                     }
                   ],
-                  "explanation": "O resto é sempre 2: só o resto do número importa.",
+                  "explanation": "O resto é sempre 3: n = 6q + 2 dá 4n + 1 = 6(4q + 1) + 3.",
                   "previsao": 0,
                   "situacao": {
                     "metodo": 2,
@@ -216,7 +224,7 @@
                     "certa": 1,
                     "falas": [
                       "Terminar igual não basta: por 3, 22 deixa 1 e 2 deixa 2. Vale porque 20 é múltiplo de 5.",
-                      "O resto é sempre 2: só o resto do número importa.",
+                      "O resto é sempre 3: n = 6q + 2 dá 4n + 1 = 6(4q + 1) + 3.",
                       "Muda, sim: o resto 2 virou 7 na conta e só voltou a 2 ao reduzir por 5."
                     ]
                   }
@@ -229,14 +237,14 @@
     },
     {
       "key": "video-22-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 22-restos.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: o rodízio do café\n\nFala integral e direção visual no roteiro 22-restos.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
+      "title": "Latas na prateleira",
+      "objective": "Escrever uma divisão como n = d · q + r com o resto entre zero e d − 1, explicar por que o resto é sempre menor que o divisor e mostrar que, em somas e produtos, só o resto de cada número decide o resto do resultado.",
       "intent": "explanation",
       "blockKeys": ["video-22-ideia"],
       "workspaceKey": null,
@@ -249,8 +257,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "O que o resto conta",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
+      "title": "O dia da semana do boleto",
+      "objective": "Escrever uma divisão como n = d · q + r com o resto entre zero e d − 1, explicar por que o resto é sempre menor que o divisor e mostrar que, em somas e produtos, só o resto de cada número decide o resto do resultado.",
       "intent": "explanation",
       "blockKeys": ["video-22-ideia-1"],
       "workspaceKey": null,
@@ -262,65 +270,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Critérios que economizam contas",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-22-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-22-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Restos que se somam e se multiplicam",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-22-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-22-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Problemas que só o resto resolve",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-22-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-22-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Restos para provar",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-22-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-22-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
+      "objective": "Escrever uma divisão como n = d · q + r com o resto entre zero e d − 1, explicar por que o resto é sempre menor que o divisor e mostrar que, em somas e produtos, só o resto de cada número decide o resto do resultado.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -333,8 +285,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
+      "title": "Conferir a solução: o rodízio do café",
+      "objective": "Escrever uma divisão como n = d · q + r com o resto entre zero e d − 1, explicar por que o resto é sempre menor que o divisor e mostrar que, em somas e produtos, só o resto de cada número decide o resto do resultado.",
       "intent": "explanation",
       "blockKeys": ["video-22-conferir"],
       "workspaceKey": null,
@@ -346,5 +298,13 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-22-ideia-2",
+    "video-22-ideia-3",
+    "video-22-ideia-4",
+    "video-22-ideia-5"
+  ]
 }

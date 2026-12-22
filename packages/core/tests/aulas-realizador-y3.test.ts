@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { AULAS_REALIZADOR } from '../src/activity-games/aulas-realizador'
+import { AULAS_REALIZADOR_BASE } from '../src/activity-games/aulas-realizador'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import { isAulaExploradorMechanic } from '../src/activity-games/explorador'
@@ -304,7 +304,7 @@ describe('aulas do Realizador, grupo y3 (R08, R09, R16)', () => {
     for (const [aula, { mechanic, planos }] of Object.entries(AULAS)) {
       const pair = Y3_AULAS[Number(aula)]
       expect(pair).toHaveLength(2)
-      expect(AULAS_REALIZADOR[Number(aula)]).toBe(pair as never)
+      expect(AULAS_REALIZADOR_BASE[Number(aula)]).toBe(pair as never)
       for (const [index, item] of (pair ?? []).entries()) {
         expect(item.config.mechanic).toBe(mechanic as never)
         expect(isAulaExploradorMechanic(item.config.mechanic)).toBe(true)

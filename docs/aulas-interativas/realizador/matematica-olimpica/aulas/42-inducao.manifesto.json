@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-42-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 42-inducao.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Camadas que fecham quadrados\n\nFala integral e direção visual no roteiro 42-inducao.roteiro.md, Parte 1."
     },
     {
       "key": "video-42-ideia-1",
-      "plannedVideo": "Título: Do caso pequeno à conjectura\n\nFala integral e direção visual no roteiro 42-inducao.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-42-ideia-2",
-      "plannedVideo": "Título: O passo que puxa o próximo\n\nFala integral e direção visual no roteiro 42-inducao.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-42-ideia-3",
-      "plannedVideo": "Título: Somas e desigualdades\n\nFala integral e direção visual no roteiro 42-inducao.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-42-ideia-4",
-      "plannedVideo": "Título: Processos que se repetem\n\nFala integral e direção visual no roteiro 42-inducao.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-42-ideia-5",
-      "plannedVideo": "Título: Generalizar com cuidado\n\nFala integral e direção visual no roteiro 42-inducao.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Muitos casos ou base e passo\n\nFala integral e direção visual no roteiro 42-inducao.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,114 +26,36 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: a soma dos 7 primeiros ímpares é 7² = 49.",
+              "rever": "No vídeo: cada camada em L é um ímpar e fecha o quadrado seguinte.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Monte o quadrado por camadas. Cada camada é um ímpar: toque nela e no quadrado.",
-                "hints": ["A camada nova abraça o quadrado: um braço de cada lado e o canto."],
+                "hints": [
+                  "Comece pela camada menor. Cada camada abraça o quadrado de antes, com o canto."
+                ],
                 "config": {
                   "mechanic": "aula_vis_inducao",
                   "momento": 1,
-                  "cartoes": [5, 1, 11, 3, 13, 7, 9],
-                  "plano": ["Camada nova em L", "Até o lado 7", "Somar tudo"],
+                  "cartoes": [7, 3, 9, 1, 5],
+                  "plano": ["Camada nova em L", "Até o lado 5", "Somar tudo"],
                   "tema": "#1f6f5c",
                   "previsao": {
-                    "pergunta": "Cada ímpar vira uma camada em L. Depois de 7 camadas, a figura é um quadrado?",
-                    "opcoes": ["É um quadrado", "Fica torta"]
+                    "pergunta": "Somando os 5 primeiros ímpares, o total passa de 20?",
+                    "opcoes": ["Passa de 20", "Não passa"]
                   },
                   "situacao": {
-                    "contexto": "Numa obra, quem está num degrau da escada sempre consegue subir ao próximo. O pedreiro está no 1º degrau. Ele chega ao 30º?",
+                    "contexto": "Num prédio, quem recebe um aviso sempre repassa ao vizinho do andar de cima. O morador do 1º andar recebeu. O do 12º vai saber?",
                     "metodos": [
-                      "Base e passo: está no 1º e sempre sobe 1",
-                      "Subir até o 5º e concluir",
-                      "Ver se ele parece cansado"
+                      "Base e passo: o 1º recebeu, e cada um repassa",
+                      "Conferir até o 4º andar e concluir",
+                      "Ver se o do 12º está em casa"
                     ],
-                    "pergunta": "O que garante que ele chega ao 30º?",
+                    "pergunta": "O que garante que o aviso chega ao 12º?",
                     "razoes": [
-                      "Ele já subiu 5 degraus sem problema.",
-                      "Começa no 1º e, de qualquer degrau, sobe ao próximo: a cadeia não para.",
-                      "Escadas de obra têm no máximo 30 degraus."
-                    ]
-                  }
-                },
-                "solution": {
-                  "mechanic": "aula_vis_inducao",
-                  "total": 49,
-                  "registro": [
-                    {
-                      "certo": 49,
-                      "erros": [
-                        {
-                          "valor": 14,
-                          "fala": "14 = 7 + 7 só conta dois lados. O quadrado tem 7 linhas de 7."
-                        },
-                        {
-                          "valor": 13,
-                          "fala": "13 é só a última camada. Some todas, ou conte o quadrado."
-                        },
-                        {
-                          "valor": 36,
-                          "fala": "36 é o quadrado 6 × 6: falta a camada 13."
-                        },
-                        {
-                          "valor": 64,
-                          "fala": "64 é 8 × 8, mas o quadrado tem lado 7."
-                        }
-                      ],
-                      "outro": "Conte os quadradinhos do quadrado: são 7 linhas iguais."
-                    }
-                  ],
-                  "explanation": "Isso! 1 + 3 + 5 + 7 + 9 + 11 + 13 = 49 = 7².",
-                  "previsao": 0,
-                  "situacao": {
-                    "metodo": 0,
-                    "falasMetodos": [
-                      "É a mesma ideia da aula: a base (1º degrau) e o passo (ao próximo) levam a todos. Chega.",
-                      "Até o 5º são só 5 exemplos. O que garante o 30º é o passo valer em todo degrau.",
-                      "Faz sentido na vida, mas não responde: a pergunta é o que as duas condições garantem."
-                    ],
-                    "certa": 1,
-                    "falas": [
-                      "5 exemplos não bastam: o que leva ao 30º é subir de qualquer degrau ao próximo.",
-                      "Isso! 1 + 3 + 5 + 7 + 9 + 11 + 13 = 49 = 7².",
-                      "Isso nem está nos dados: com 50 degraus, a cadeia também chegaria ao fim."
-                    ]
-                  }
-                }
-              }
-            },
-            {
-              "key": "outro-caso",
-              "title": "Agora outro caso",
-              "rever": "No vídeo: o termo novo é 2k + 1, e k² + 2k + 1 = (k + 1)².",
-              "interaction": {
-                "version": 1,
-                "kind": "faisca_game",
-                "prompt": "O quadrado antigo tem lado k = 4. Qual camada leva ao lado k + 1?",
-                "hints": ["Conte a camada nova: dois braços de k e o canto."],
-                "config": {
-                  "mechanic": "aula_vis_inducao",
-                  "momento": 2,
-                  "k": 4,
-                  "plano": ["Camada nova", "Fechar o quadrado", "Conferir com k = 4"],
-                  "tema": "#1f6f5c",
-                  "previsao": {
-                    "pergunta": "Antes, 7 camadas uma a uma. Para valer em todo k, é preciso montar todas?",
-                    "opcoes": ["É preciso", "Não: basta o passo"]
-                  },
-                  "situacao": {
-                    "contexto": "Num grupo de 20 pessoas, quem recebe um aviso repassa a quem ainda não recebeu. Ninguém recebeu ainda. Todos vão saber?",
-                    "metodos": [
-                      "Sim: cada um repassa ao próximo",
-                      "Conferir se alguém recebeu o 1º aviso",
-                      "Esperar para ver o que acontece"
-                    ],
-                    "pergunta": "Por que a resposta é não?",
-                    "razoes": [
-                      "O passo só leva adiante se a cadeia começar: falta a base, o 1º aviso.",
-                      "20 pessoas é gente demais para um aviso.",
-                      "Se todos vão saber, então alguém já recebeu antes."
+                      "Já chegou a 4 andares sem falhar.",
+                      "Prédios assim têm no máximo 12 andares.",
+                      "Começa no 1º e, de qualquer andar, passa ao de cima: a cadeia não para."
                     ]
                   }
                 },
@@ -161,35 +67,119 @@
                       "certo": 25,
                       "erros": [
                         {
-                          "valor": 81,
-                          "fala": "81 é (2k + 1)² = 9 × 9, não o quadrado novo."
+                          "valor": 10,
+                          "fala": "10 = 5 + 5 só conta dois lados. Conte todos os quadradinhos."
                         },
                         {
-                          "valor": 17,
-                          "fala": "17 = 16 + 1: a camada nova tem 9 quadradinhos, não 1."
+                          "valor": 9,
+                          "fala": "9 é só a última camada. Some todas, ou conte o quadrado."
                         },
                         {
-                          "valor": 24,
-                          "fala": "16 + 8 esquece o canto: a camada tem 9."
+                          "valor": 16,
+                          "fala": "16 é o quadrado 4 × 4: falta a camada 9."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "30 = 5 × 6: confira quantas colunas o quadrado tem."
                         }
                       ],
-                      "outro": "Some os 16 da parte antiga com os 9 da camada nova."
+                      "outro": "Conte os quadradinhos do quadrado pronto, linha por linha."
                     }
                   ],
-                  "explanation": "k² + 2k + 1 = (k + 1)². Com k = 4: 16 + 9 = 25 = 5².",
+                  "explanation": "Isso! 1 + 3 + 5 + 7 + 9 = 25 = 5².",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma ideia da aula: a base (1º andar) e o passo (ao de cima) levam a todos. Chega.",
+                      "Até o 4º são só 4 exemplos. O que garante o 12º é o passo valer em todo andar.",
+                      "Faz sentido no prédio, mas não responde: a pergunta é o que as duas condições garantem."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "4 exemplos não bastam: o que leva ao 12º é repassar de qualquer andar ao de cima.",
+                      "Isso nem está nos dados: com 30 andares, a cadeia também chegaria ao topo.",
+                      "Isso! 1 + 3 + 5 + 7 + 9 = 25 = 5²."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a base inicia a cadeia e o passo garante que ela continua.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O quadrado antigo tem lado k = 5. Qual camada leva ao lado k + 1?",
+                "hints": ["A camada nova tem dois braços de k e mais o canto. Conte cada parte."],
+                "config": {
+                  "mechanic": "aula_vis_inducao",
+                  "momento": 2,
+                  "k": 5,
+                  "plano": ["Camada nova", "Fechar o quadrado", "Conferir com k = 5"],
+                  "tema": "#1f6f5c",
+                  "previsao": {
+                    "pergunta": "Do 5 × 5 para o 6 × 6, a camada nova tem um número par ou ímpar de quadradinhos?",
+                    "opcoes": ["Par", "Ímpar"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa equipe de 15 pessoas, quem aprende o sistema novo ensina um colega que não sabe. Ninguém aprendeu ainda. Todos vão aprender?",
+                    "metodos": [
+                      "Sim: cada um ensina o próximo",
+                      "Conferir se alguém foi treinado primeiro",
+                      "Esperar o fim do mês"
+                    ],
+                    "pergunta": "Por que a resposta é não?",
+                    "razoes": [
+                      "15 pessoas é gente demais para um treinamento.",
+                      "Se todos vão aprender, então alguém já sabia antes.",
+                      "O passo só leva adiante se a cadeia começar: falta a base, o 1º que aprende."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_inducao",
+                  "total": 36,
+                  "registro": [
+                    {
+                      "certo": 36,
+                      "erros": [
+                        {
+                          "valor": 35,
+                          "fala": "25 + 10 esquece o canto: a camada tem 11."
+                        },
+                        {
+                          "valor": 26,
+                          "fala": "26 = 25 + 1: a camada nova tem 11 quadradinhos, não 1."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "30 = 25 + 5 cobre um braço só: a camada tem dois braços e o canto."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "11 é só a camada nova. Some a parte antiga também."
+                        }
+                      ],
+                      "outro": "Some a parte antiga com a camada nova."
+                    }
+                  ],
+                  "explanation": "k² + 2k + 1 = (k + 1)². Com k = 5: 25 + 11 = 36 = 6².",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 1,
                     "falasMetodos": [
-                      "O passo existe, mas ninguém recebeu: sem o 1º caso, a cadeia nem começa.",
-                      "É a mesma ideia da aula: sem a base, o passo não leva a ninguém. Assim, ninguém fica sabendo.",
-                      "Faz sentido na vida, mas não responde: a pergunta é o que a regra garante."
+                      "O passo existe, mas ninguém aprendeu: sem o 1º caso, a cadeia nem começa.",
+                      "É a mesma ideia da aula: sem a base, o passo não leva a ninguém. Assim, ninguém aprende.",
+                      "Faz sentido no trabalho, mas não responde: a pergunta é o que a regra garante."
                     ],
-                    "certa": 0,
+                    "certa": 2,
                     "falas": [
-                      "k² + 2k + 1 = (k + 1)². Com k = 4: 16 + 9 = 25 = 5².",
-                      "O número não importa: com um 1º aviso, o repasse chegaria aos 20.",
-                      "Isso usa a conclusão como premissa: parte do que se quer provar."
+                      "O número não importa: com um 1º treinado, o repasse chegaria aos 15.",
+                      "Isso usa a conclusão como premissa: parte do que se quer provar.",
+                      "k² + 2k + 1 = (k + 1)². Com k = 5: 25 + 11 = 36 = 6²."
                     ]
                   }
                 }
@@ -201,14 +191,14 @@
     },
     {
       "key": "video-42-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 42-inducao.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: a fórmula dos primos\n\nFala integral e direção visual no roteiro 42-inducao.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar passar de exemplos para uma prova, conferindo condições e resultado.",
+      "title": "Camadas que fecham quadrados",
+      "objective": "Mostrar com camadas em L que a soma dos n primeiros ímpares é n², escrever o passo da indução k² + (2k + 1) = (k + 1)² e explicar por que a base e o passo, juntos, provam para todo n, enquanto exemplos, mesmo muitos, não provam.",
       "intent": "explanation",
       "blockKeys": ["video-42-ideia"],
       "workspaceKey": null,
@@ -221,8 +211,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Do caso pequeno à conjectura",
-      "objective": "Explicar e aplicar passar de exemplos para uma prova, conferindo condições e resultado.",
+      "title": "Muitos casos ou base e passo",
+      "objective": "Mostrar com camadas em L que a soma dos n primeiros ímpares é n², escrever o passo da indução k² + (2k + 1) = (k + 1)² e explicar por que a base e o passo, juntos, provam para todo n, enquanto exemplos, mesmo muitos, não provam.",
       "intent": "explanation",
       "blockKeys": ["video-42-ideia-1"],
       "workspaceKey": null,
@@ -234,65 +224,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "O passo que puxa o próximo",
-      "objective": "Explicar e aplicar passar de exemplos para uma prova, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-42-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-42-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Somas e desigualdades",
-      "objective": "Explicar e aplicar passar de exemplos para uma prova, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-42-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-42-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Processos que se repetem",
-      "objective": "Explicar e aplicar passar de exemplos para uma prova, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-42-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-42-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Generalizar com cuidado",
-      "objective": "Explicar e aplicar passar de exemplos para uma prova, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-42-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-42-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar passar de exemplos para uma prova, conferindo condições e resultado.",
+      "objective": "Mostrar com camadas em L que a soma dos n primeiros ímpares é n², escrever o passo da indução k² + (2k + 1) = (k + 1)² e explicar por que a base e o passo, juntos, provam para todo n, enquanto exemplos, mesmo muitos, não provam.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -305,8 +239,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar passar de exemplos para uma prova, conferindo condições e resultado.",
+      "title": "Conferir a solução: a fórmula dos primos",
+      "objective": "Mostrar com camadas em L que a soma dos n primeiros ímpares é n², escrever o passo da indução k² + (2k + 1) = (k + 1)² e explicar por que a base e o passo, juntos, provam para todo n, enquanto exemplos, mesmo muitos, não provam.",
       "intent": "explanation",
       "blockKeys": ["video-42-conferir"],
       "workspaceKey": null,
@@ -318,5 +252,12 @@
       }
     }
   ],
-  "retireBlockKeys": ["faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-42-ideia-2",
+    "video-42-ideia-3",
+    "video-42-ideia-4",
+    "video-42-ideia-5"
+  ]
 }

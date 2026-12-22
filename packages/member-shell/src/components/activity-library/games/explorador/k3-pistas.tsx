@@ -6,6 +6,7 @@ import {
   AULA_CON_FORMAS,
   AULA_CON_PINTURAS,
   aulaConPistasContra,
+  aulaConPistasFora,
   aulaConPistasPassoM2,
   aulaConPistasPorque,
   aulaConPistasQuebra,
@@ -32,7 +33,9 @@ import { useX3Arrasto } from './x3-comum'
  * Momento 1: a placa da regra (“Todo triângulo é listrado”), o cartão virado (só o contorno) e,
  * pelo plano, ler a regra (tocar na placa), olhar o cartão (tocar nele) e concluir “Como ele é por
  * dentro?”; depois o registro “É triângulo, então é ☐”: levar o desenho listrado à lacuna
- * (arrastar, ou tocar no desenho e na lacuna). No fim o cartão aparece listrado.
+ * (arrastar, ou tocar no desenho e na lacuna). No fim o cartão aparece listrado. Com o cartão de
+ * outra forma (`aulaConPistasFora`, Realizador 46), a conclusão fecha o brinquedo: sem registro,
+ * e o cartão continua virado (a regra não diz como ele é).
  *
  * Momento 2: a fábrica (forma × pintura, “Fazer cartão”) e a tabela de tentativas com ✓ ou ✗ e o
  * porquê de cada cartão, que fica visível. Com um contraexemplo, “Precisa ser triângulo?” Sim / Não.
@@ -237,7 +240,9 @@ function Momento1({
     desenho: play.desenho && marks.has(`desenho-${play.desenho}`) ? null : play.desenho,
   }
   const concluiu = base.conclusao !== null
-  const revela = disabled && base.desenho !== null
+  /** O cartão de outra forma (R46): a regra não fala dele; não há registro nem revelação. */
+  const fora = aulaConPistasFora(config)
+  const revela = disabled && !fora && base.desenho !== null
   const [sel, setSel] = useState<Pintura | null>(null)
 
   function tocarPlaca() {
@@ -468,7 +473,7 @@ function Momento1({
         </>
       ) : null}
 
-      {concluiu ? (
+      {concluiu && !fora ? (
         <>
           <div
             aria-hidden="true"

@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-45-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 45-probabilidade-em.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Pelo menos um: conte o contrário\n\nFala integral e direção visual no roteiro 45-probabilidade-em.roteiro.md, Parte 1."
     },
     {
       "key": "video-45-ideia-1",
-      "plannedVideo": "Título: Casos favoráveis, casos possíveis\n\nFala integral e direção visual no roteiro 45-probabilidade-em.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-45-ideia-2",
-      "plannedVideo": "Título: Contar para calcular\n\nFala integral e direção visual no roteiro 45-probabilidade-em.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-45-ideia-3",
-      "plannedVideo": "Título: Ou, e, não\n\nFala integral e direção visual no roteiro 45-probabilidade-em.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-45-ideia-4",
-      "plannedVideo": "Título: Dado que...\n\nFala integral e direção visual no roteiro 45-probabilidade-em.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-45-ideia-5",
-      "plannedVideo": "Título: Decidir com probabilidade\n\nFala integral e direção visual no roteiro 45-probabilidade-em.roteiro.md, Parte 6."
+      "plannedVideo": "Título: As somas de dois dados\n\nFala integral e direção visual no roteiro 45-probabilidade-em.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,20 +26,22 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: o contrário é nenhuma cara, com chance 1/4. Logo, 1 − 1/4 = 3/4.",
+              "rever": "No vídeo: os casos com pelo menos um e o caso com nenhum dividem a tabela inteira.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Duas moedas. Toque numa face da 1ª moeda para testar as faces da 2ª.",
-                "hints": ["Toque numa face da 1ª moeda: ela testa as duas faces da 2ª."],
+                "prompt": "Dois clientes: cada um paga no Pix ou no cartão, meio a meio. Toque num resultado do 1º cliente.",
+                "hints": [
+                  "Toque num resultado do 1º cliente: a linha testa os dois do 2º cliente."
+                ],
                 "config": {
                   "mechanic": "aula_vis_tabela_casos",
                   "momento": 1,
                   "objeto": "moedas",
-                  "plano": ["Todos os casos", "Tirar sem cara", "A chance"],
+                  "plano": ["Todos os casos", "Tirar sem Pix", "A chance"],
                   "tema": "#6b4fa0",
                   "previsao": {
-                    "pergunta": "Com 2 moedas, sair 0, 1 ou 2 caras: os três têm a mesma chance?",
+                    "pergunta": "Dois clientes, Pix ou cartão: nenhum, 1 ou 2 no Pix têm a mesma chance?",
                     "opcoes": ["Mesma chance", "Não têm"]
                   },
                   "situacao": {
@@ -71,6 +57,10 @@
                       "Respostas independentes: os 4 casos (sim-sim, sim-não…) têm a mesma chance.",
                       "Com 2 tentativas, a chance sempre dobra."
                     ]
+                  },
+                  "eventos": {
+                    "nomes": ["1º cliente", "2º cliente"],
+                    "faces": ["Pix", "cartão"]
                   }
                 },
                 "solution": {
@@ -81,32 +71,32 @@
                       "erros": [
                         {
                           "valor": 3,
-                          "fala": "3 conta 2 caras, 1 cara e 0 cara. Mas cara-coroa e coroa-cara são 2 casas."
+                          "fala": "Esse total conta 2 Pix, 1 Pix e nenhum Pix. Mas Pix e cartão, e cartão e Pix, são 2 casas."
                         },
                         {
                           "valor": 2,
-                          "fala": "2 são as moedas. Cada uma tem 2 faces: conte as casas, 2 linhas de 2."
+                          "fala": "2 são os clientes. Conte as casas da tabela: uma para cada par de resultados."
                         }
                       ],
-                      "outro": "Conte as casas da tabela: 2 linhas de 2."
+                      "outro": "Conte as casas da tabela: cada linha é um resultado do 1º cliente."
                     },
                     {
                       "certo": 3,
                       "erros": [
                         {
                           "valor": 4,
-                          "fala": "4 conta também coroa-coroa, que não tem cara. Tire esse caso."
+                          "fala": "Esse total conta também cartão e cartão, que não tem Pix. Tire esse caso."
                         },
                         {
                           "valor": 2,
-                          "fala": "Cara-coroa e coroa-cara são casos diferentes, e os dois têm cara."
+                          "fala": "Pix e cartão, e cartão e Pix, são casos diferentes, e os dois têm Pix."
                         },
                         {
                           "valor": 1,
-                          "fala": "Ao menos uma cara vale também para as casas com uma cara só."
+                          "fala": "Ao menos um Pix vale também para as casas com um Pix só."
                         }
                       ],
-                      "outro": "Confira: 4 menos o caso sem cara."
+                      "outro": "Conte as casas que têm pelo menos um Pix."
                     }
                   ],
                   "realce": [
@@ -140,7 +130,7 @@
                       "marca": "contas"
                     }
                   ],
-                  "explanation": "Isso! 4 casos com a mesma chance; só coroa-coroa fica sem cara: 3/4.",
+                  "explanation": "Isso! 4 casos com a mesma chance; só cartão e cartão fica sem Pix: 3/4.",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 0,
@@ -152,7 +142,7 @@
                     "certa": 1,
                     "falas": [
                       "São 4 casos, não 2: sim-sim, sim-não, não-sim e não-não.",
-                      "Isso! 4 casos com a mesma chance; só coroa-coroa fica sem cara: 3/4.",
+                      "Isso! 4 casos com a mesma chance; só cartão e cartão fica sem Pix: 3/4.",
                       "Dobrar daria 1/2 × 2 = 1, certeza. Mas não-não ainda pode acontecer."
                     ]
                   }
@@ -162,35 +152,37 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: os resultados de dois lançamentos são pares, e as somas não têm a mesma chance.",
+              "rever": "No vídeo: somas diferentes podem ocupar números diferentes de casas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora dois dados. Toque num número do 1º dado: a linha ganha as somas.",
-                "hints": ["Preencha a tabela e procure as casas com soma 7."],
+                "hints": [
+                  "Preencha a tabela e marque cada casa com soma 5; depois compare com as 36."
+                ],
                 "config": {
                   "mechanic": "aula_vis_tabela_casos",
                   "momento": 2,
                   "objeto": "dados",
-                  "soma": 7,
-                  "plano": ["Todos os pares", "Marcar soma 7", "A chance"],
+                  "soma": 5,
+                  "plano": ["Todos os pares", "Marcar soma 5", "A chance"],
                   "tema": "#6b4fa0",
                   "previsao": {
-                    "pergunta": "Agora 2 dados. Soma 7 e soma 12: qual sai mais?",
-                    "opcoes": ["A 7", "Mesma chance", "A 12"]
+                    "pergunta": "Agora 2 dados. A soma 5 e a soma 8: qual sai mais?",
+                    "opcoes": ["A 5", "Mesma chance", "A 8"]
                   },
                   "situacao": {
-                    "contexto": "De 30 clientes, 12 pagaram no cartão e 4 desses pediram nota. Sorteando 1 que pagou no cartão, qual a chance de ter pedido nota?",
+                    "contexto": "Num sorteio da loja, o cliente lança 2 dados: soma 2 ou soma 12 ganha um vale. O gerente diz que a chance é 2 em 11, porque são 11 somas.",
                     "metodos": [
-                      "Pensar que pouca gente pede nota",
-                      "4 em 30: quem pediu nota entre todos",
-                      "Contar só quem pagou no cartão: 4 em 12"
+                      "Contar as casas da tabela dos 2 dados",
+                      "Aceitar: 2 somas entre 11",
+                      "Fazer o sorteio uma vez e ver"
                     ],
-                    "pergunta": "O que garante o 1/3?",
+                    "pergunta": "Por que a chance é 2 em 36, e não 2 em 11?",
                     "razoes": [
-                      "O sorteio é entre os 12 do cartão, cada um com a mesma chance; 4 pediram.",
-                      "Nota fiscal sai em 1 de cada 3 compras.",
-                      "Quanto mais clientes, menor a chance."
+                      "Os 36 pares têm a mesma chance, e as somas 2 e 12 ocupam 1 casa cada.",
+                      "Somas grandes são mais raras que as pequenas.",
+                      "Com 2 dados, toda soma tem a mesma chance."
                     ]
                   }
                 },
@@ -198,28 +190,36 @@
                   "mechanic": "aula_vis_tabela_casos",
                   "registro": [
                     {
-                      "certo": 6,
+                      "certo": 9,
                       "erros": [
                         {
-                          "valor": 11,
-                          "fala": "Há 11 somas, de 2 a 12, mas não valem igual: a 7 tem 6 casas; a 2, só 1."
+                          "valor": 4,
+                          "fala": "4 são as casas marcadas. A pergunta é outra: 4 em 36 é 1 em quantas?"
                         },
                         {
                           "valor": 36,
-                          "fala": "36 são todos os pares. A soma 7 tem 6 deles: 6 em 36 é 1 em quantas?"
+                          "fala": "36 são todos os pares. A chance compara as casas marcadas com as 36."
                         },
                         {
-                          "valor": 7,
-                          "fala": "7 é a soma pedida. A chance vem das casas: 6 em 36."
+                          "valor": 5,
+                          "fala": "5 é a soma pedida. A chance vem das casas marcadas, entre as 36."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "Há 11 somas possíveis, mas não valem igual: cada soma ocupa um número diferente de casas."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "18 seria com 2 casas, como se 1 + 4 e 4 + 1 fossem uma só. Conte as casas marcadas."
                         }
                       ],
-                      "outro": "Separe as 36 casas em grupos de 6, um para cada soma 7 marcada."
+                      "outro": "Confira: 4 casas em 36. Quantas vezes o 4 cabe no 36?"
                     }
                   ],
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 11,
+                      "valor": 4,
                       "marca": "soma"
                     },
                     {
@@ -229,7 +229,17 @@
                     },
                     {
                       "lacuna": 0,
-                      "valor": 7,
+                      "valor": 5,
+                      "marca": "soma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 11,
+                      "marca": "soma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 18,
                       "marca": "soma"
                     },
                     {
@@ -237,20 +247,20 @@
                       "marca": "soma"
                     }
                   ],
-                  "explanation": "Isso! A soma 7 ocupa 6 das 36 casas: 6/36 = 1/6.",
-                  "previsao": 0,
+                  "explanation": "Isso! A soma 5 ocupa 4 das 36 casas: 4/36 = 1/9. A soma 8 ocupa 5.",
+                  "previsao": 2,
                   "situacao": {
-                    "metodo": 2,
+                    "metodo": 0,
                     "falasMetodos": [
-                      "Faz sentido na vida, mas não responde: a chance sai da contagem dos casos.",
-                      "4/30 olha todos os clientes. A pergunta já diz que pagou no cartão: o universo é 12.",
-                      "É a mesma matemática da aula: a condição restringe o universo. 4 em 12 = 1/3."
+                      "É a mesma matemática da aula: as somas 2 e 12 ocupam uma casa cada; a chance é 1/18.",
+                      "As 11 somas não valem igual: a soma 7 ocupa 6 casas, e a 2, uma só.",
+                      "Faz sentido na vida, mas não responde: uma vez só não mede a chance."
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! A soma 7 ocupa 6 das 36 casas: 6/36 = 1/6.",
-                      "Isso não está nos dados: entre todos, 4 de 30 pediram, bem menos que 1/3.",
-                      "O total não entra: com 300 clientes e os mesmos 12 no cartão, ainda é 4/12."
+                      "Isso! A soma 5 ocupa 4 das 36 casas: 4/36 = 1/9. A soma 8 ocupa 5.",
+                      "A soma 12 é tão rara quanto a 2, e a 7, do meio, é a mais comum.",
+                      "Só os pares valem igual: a soma 7 ocupa 6 casas, e a 2, uma só."
                     ]
                   }
                 }
@@ -262,14 +272,14 @@
     },
     {
       "key": "video-45-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 45-probabilidade-em.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: somar chances que se sobrepõem\n\nFala integral e direção visual no roteiro 45-probabilidade-em.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
+      "title": "Pelo menos um: conte o contrário",
+      "objective": "Listar numa tabela os casos de dois acontecimentos independentes, conferir que têm a mesma chance, calcular a chance de ao menos um pelo caso contrário e mostrar, contando casas, que as somas de dois dados não têm todas a mesma chance.",
       "intent": "explanation",
       "blockKeys": ["video-45-ideia"],
       "workspaceKey": null,
@@ -282,8 +292,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Casos favoráveis, casos possíveis",
-      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
+      "title": "As somas de dois dados",
+      "objective": "Listar numa tabela os casos de dois acontecimentos independentes, conferir que têm a mesma chance, calcular a chance de ao menos um pelo caso contrário e mostrar, contando casas, que as somas de dois dados não têm todas a mesma chance.",
       "intent": "explanation",
       "blockKeys": ["video-45-ideia-1"],
       "workspaceKey": null,
@@ -295,65 +305,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Contar para calcular",
-      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-45-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-45-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Ou, e, não",
-      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-45-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-45-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Dado que...",
-      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-45-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-45-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Decidir com probabilidade",
-      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-45-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-45-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
+      "objective": "Listar numa tabela os casos de dois acontecimentos independentes, conferir que têm a mesma chance, calcular a chance de ao menos um pelo caso contrário e mostrar, contando casas, que as somas de dois dados não têm todas a mesma chance.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -366,8 +320,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
+      "title": "Conferir a solução: somar chances que se sobrepõem",
+      "objective": "Listar numa tabela os casos de dois acontecimentos independentes, conferir que têm a mesma chance, calcular a chance de ao menos um pelo caso contrário e mostrar, contando casas, que as somas de dois dados não têm todas a mesma chance.",
       "intent": "explanation",
       "blockKeys": ["video-45-conferir"],
       "workspaceKey": null,
@@ -379,5 +333,13 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-45-ideia-2",
+    "video-45-ideia-3",
+    "video-45-ideia-4",
+    "video-45-ideia-5"
+  ]
 }

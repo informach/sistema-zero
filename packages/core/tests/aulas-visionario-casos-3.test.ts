@@ -668,7 +668,8 @@ describe('Visionário, módulo 3 (aulas 11 a 15): o caso próprio', () => {
       maior: [6, 8, 10],
       area: 6,
     })
-    expect(ARQ_SEMELHANCA_RETOS).toEqual(['retangulo', 'retangulo-5-12-13'])
+    // As retas do Visionário (o Realizador acrescentou a `retangulo-8-15-17` depois, só por acréscimo).
+    expect(ARQ_SEMELHANCA_RETOS.slice(0, 2)).toEqual(['retangulo', 'retangulo-5-12-13'])
     // O momento 1 cobre com a cópia da pilha: só figura com ângulo reto.
     expect(aceita(15, 1, { figura: 'retangulo' })).toBe(true)
     expect(aceita(15, 1, { figura: 'escaleno-13-14-15' })).toBe(false)

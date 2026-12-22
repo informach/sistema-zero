@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-51-ideia",
-      "plannedVideo": "Título: Semanas, meses e intervalos de tempo\n\nFala integral e direção visual no roteiro 51-calendario.roteiro.md, Parte 1."
+      "plannedVideo": "Título: As entregas de sábado\n\nFala integral e direção visual no roteiro 51-calendario.roteiro.md, Parte 1."
     },
     {
       "key": "video-51-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 51-calendario.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Quanto da prova passa das nove\n\nFala integral e direção visual no roteiro 51-calendario.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,35 +26,38 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: começa às 9h45 e dura 90 minutos. Faltam 15 para as dez. 90 menos 15: 75.",
+              "rever": "No vídeo: Parar na hora cheia faz a troca de sessenta minutos por uma hora.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h? Ande até as 10h.",
-                "hints": ["Ande até a linha das 10h.", "Quanto andou até ela?"],
+                "prompt": "O turno começa às 6h35 e dura 175 minutos. Em quantos minutos passa das 7h? Ande até as 7h.",
+                "hints": [
+                  "Ande pedaço por pedaço até a linha das 7h.",
+                  "Quantos minutos andou até ela?"
+                ],
                 "config": {
                   "mechanic": "aula_con_tempo",
                   "momento": 1,
-                  "inicio": 585,
-                  "passo": 15,
-                  "blocos": 6,
-                  "marco": 600,
-                  "nome": "evento",
+                  "inicio": 395,
+                  "passo": 25,
+                  "blocos": 7,
+                  "marco": 420,
+                  "nome": "turno",
                   "lacunas": [
                     {
                       "caixas": 2,
                       "max": 2
                     },
                     {
-                      "caixas": 2,
-                      "max": 2
+                      "caixas": 3,
+                      "max": 3
                     }
                   ],
-                  "plano": ["Até as 10h", "O que passa das 10h"],
+                  "plano": ["Até as 7h", "O que passa das 7h"],
                   "tema": "#2d6a1f",
                   "previsao": {
-                    "pergunta": "O evento passa das 10h por mais ou menos de 1 hora?",
-                    "opcoes": ["Mais de 1 hora", "Menos"]
+                    "pergunta": "O turno passa das 7h por mais ou menos de 2 horas?",
+                    "opcoes": ["Mais de 2 horas", "Menos de 2 horas"]
                   },
                   "situacao": {
                     "contexto": "O último ônibus sai às 22h35 e a viagem dura 50 minutos. A que horas ele chega?",
@@ -75,31 +78,39 @@
                   "mechanic": "aula_con_tempo",
                   "registro": [
                     {
-                      "certo": 15,
+                      "certo": 25,
                       "erros": [
                         {
-                          "valor": 45,
-                          "fala": "45 é o minuto do começo. Conte de 9h45 até 10h."
-                        }
-                      ],
-                      "outro": "Conte os minutos do pedaço amarelo, até a linha das 10h."
-                    },
-                    {
-                      "certo": 75,
-                      "erros": [
-                        {
-                          "valor": 90,
-                          "fala": "90 é o evento todo."
+                          "valor": 35,
+                          "fala": "35 é o minuto do começo. Conte de 6h35 até 7h."
                         },
                         {
-                          "valor": 15,
-                          "fala": "15 é antes das 10h."
+                          "valor": 60,
+                          "fala": "60 é uma hora inteira. Conte de 6h35 até 7h."
                         }
                       ],
-                      "outro": "Conte só os pedaços depois da linha das 10h."
+                      "outro": "Conte os minutos do pedaço amarelo, até a linha das 7h."
+                    },
+                    {
+                      "certo": 150,
+                      "erros": [
+                        {
+                          "valor": 175,
+                          "fala": "175 é o turno todo."
+                        },
+                        {
+                          "valor": 25,
+                          "fala": "25 é antes das 7h."
+                        },
+                        {
+                          "valor": 140,
+                          "fala": "Esse tirou 35, o minuto do relógio. Tire só o pedaço antes das 7h."
+                        }
+                      ],
+                      "outro": "Conte só os pedaços depois da linha das 7h."
                     }
                   ],
-                  "explanation": "Isso! 15 minutos até as 10h. Depois das 10h: 90 − 15 = 75 minutos.",
+                  "explanation": "Isso! 25 minutos até as 7h. Depois das 7h: 175 − 25 = 150 minutos, até as 9h30.",
                   "previsao": 0,
                   "situacao": {
                     "metodo": 1,
@@ -110,7 +121,7 @@
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! 15 minutos até as 10h. Depois das 10h: 90 − 15 = 75 minutos.",
+                      "Isso! 25 minutos até as 7h. Depois das 7h: 175 − 25 = 150 minutos, até as 9h30.",
                       "Não há essa regra: com 90 minutos de viagem, chegaria à 0h05.",
                       "Não: 100 centavos fazem 1 real, mas 60 minutos fazem 1 hora."
                     ]
@@ -121,31 +132,31 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: faltam 15 minutos para as dez. Depois, 90 menos 15.",
+              "rever": "No vídeo: O que passa do marco é a duração menos o pedaço antes dele.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O filme começa às 14h50 e dura 100 minutos. Em quantos minutos passa das 15h?",
-                "hints": ["Primeiro até as 15h.", "Depois conte o que passa das 15h."],
+                "prompt": "O simulado começa às 13h30 e dura 330 minutos. Em quantos minutos passa das 14h?",
+                "hints": ["Primeiro até as 14h.", "Depois conte só o que passa das 14h."],
                 "config": {
                   "mechanic": "aula_con_tempo",
                   "momento": 2,
-                  "inicio": 890,
-                  "passo": 10,
-                  "blocos": 10,
-                  "marco": 900,
-                  "nome": "filme",
+                  "inicio": 810,
+                  "passo": 30,
+                  "blocos": 11,
+                  "marco": 840,
+                  "nome": "simulado",
                   "lacunas": [
                     {
-                      "caixas": 2,
+                      "caixas": 3,
                       "max": 3
                     }
                   ],
-                  "plano": ["Até as 15h", "O que passa das 15h"],
+                  "plano": ["Até as 14h", "O que passa das 14h"],
                   "tema": "#2d6a1f",
                   "previsao": {
-                    "pergunta": "O filme passa das 15h por mais de 1 hora?",
-                    "opcoes": ["Mais", "Menos"]
+                    "pergunta": "O simulado passa das 14h por mais ou menos de 4 horas?",
+                    "opcoes": ["Mais de 4 horas", "Menos de 4 horas"]
                   },
                   "situacao": {
                     "contexto": "O prazo de 10 dias para entregar documentos começa a contar em 26 de abril. Em que dia ele termina?",
@@ -166,21 +177,21 @@
                   "mechanic": "aula_con_tempo",
                   "registro": [
                     {
-                      "certo": 90,
+                      "certo": 300,
                       "erros": [
                         {
-                          "valor": 100,
-                          "fala": "100 é o filme todo."
+                          "valor": 330,
+                          "fala": "330 é o simulado todo."
                         },
                         {
-                          "valor": 10,
-                          "fala": "10 é antes das 15h."
+                          "valor": 30,
+                          "fala": "Esses 30 minutos ficam antes das 14h."
                         }
                       ],
-                      "outro": "Conte só os pedaços depois da linha das 15h."
+                      "outro": "Conte só os pedaços depois da linha das 14h."
                     }
                   ],
-                  "explanation": "Isso! 10 minutos até as 15h. Depois: 100 − 10 = 90 minutos.",
+                  "explanation": "Isso! 30 minutos até as 14h. Depois: 330 − 30 = 300 minutos, até as 19h.",
                   "previsao": 0,
                   "situacao": {
                     "metodo": 2,
@@ -192,7 +203,7 @@
                     "certa": 1,
                     "falas": [
                       "Não há essa regra: 10 dias a partir de 5 de abril terminam em 15 de abril.",
-                      "Isso! 10 minutos até as 15h. Depois: 100 − 10 = 90 minutos.",
+                      "Isso! 30 minutos até as 14h. Depois: 330 − 30 = 300 minutos, até as 19h.",
                       "Tirar 30 só vale em mês de 30 dias: de 26 de março, que tem 31, cai em 5 de abril."
                     ]
                   }
@@ -207,8 +218,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Semanas, meses e intervalos de tempo",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "As entregas de sábado",
+      "objective": "Partir um intervalo de tempo na hora cheia (até ela e depois dela), trocar sessenta minutos por uma hora ao somar horários, calcular o que passa de um horário marcado como a duração menos o pedaço antes dele e usar o fim do mês do mesmo jeito nos prazos.",
       "intent": "explanation",
       "blockKeys": ["video-51-ideia"],
       "workspaceKey": null,
@@ -221,8 +232,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Quanto da prova passa das nove",
+      "objective": "Partir um intervalo de tempo na hora cheia (até ela e depois dela), trocar sessenta minutos por uma hora ao somar horários, calcular o que passa de um horário marcado como a duração menos o pedaço antes dele e usar o fim do mês do mesmo jeito nos prazos.",
       "intent": "explanation",
       "blockKeys": ["video-51-aplicar"],
       "workspaceKey": null,
@@ -236,7 +247,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Partir um intervalo de tempo na hora cheia (até ela e depois dela), trocar sessenta minutos por uma hora ao somar horários, calcular o que passa de um horário marcado como a duração menos o pedaço antes dele e usar o fim do mês do mesmo jeito nos prazos.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

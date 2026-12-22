@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-65-ideia",
-      "plannedVideo": "Título: Retas, planos e distâncias em três dimensões\n\nFala integral e direção visual no roteiro 65-analitica-espacial.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Da reta para uma equação só\n\nFala integral e direção visual no roteiro 65-analitica-espacial.roteiro.md, Parte 1."
     },
     {
       "key": "video-65-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 65-analitica-espacial.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Andar na reta ou substituir\n\nFala integral e direção visual no roteiro 65-analitica-espacial.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,34 +26,34 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: t + 2t + 3t = 36, então t = 6.",
+              "rever": "No vídeo: troque x, y e z da equação do plano pelas coordenadas da reta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "P anda na reta t(1, 2, 3). Qual t põe P no plano x + y + z = 36? Substitua primeiro.",
-                "hints": ["Troque x, y e z da equação do plano por t, 2t e 3t."],
+                "prompt": "P anda na reta t(1, 2, 3). Qual t põe P no plano x + y + z = 18? Substitua primeiro.",
+                "hints": ["Troque x, y e z da equação do plano pelas coordenadas de P na reta."],
                 "config": {
                   "mechanic": "aula_vis_reta3d",
                   "momento": 1,
-                  "total": 36,
+                  "total": 18,
                   "plano": ["Substituir", "Achar t", "Conferir no desenho"],
                   "tema": "#455066",
                   "previsao": {
-                    "pergunta": "O t que leva P ao plano x + y + z = 36 é:",
-                    "opcoes": ["t = 36", "Menor que 36", "Maior que 36"]
+                    "pergunta": "O t que leva P ao plano x + y + z = 18 fica:",
+                    "opcoes": ["Igual a 18", "Perto de 9", "Abaixo de 5"]
                   },
                   "situacao": {
-                    "contexto": "Numa vaquinha, 3 colegas depositam por semana R$ 10, R$ 20 e R$ 30. Em quantas semanas o total chega a R$ 360?",
+                    "contexto": "Dois amigos guardam dinheiro juntos: um põe R$ 15 por semana e o outro, R$ 25. Em quantas semanas chegam a R$ 280?",
                     "metodos": [
-                      "Dividir 360 por 30, o maior depósito",
-                      "Esperar e ir olhando o saldo",
-                      "Escrever o total da semana t e igualar a 360"
+                      "Dividir 280 por 25, o maior depósito",
+                      "Escrever o total da semana t e igualar a 280",
+                      "Ir guardando e olhar o saldo"
                     ],
-                    "pergunta": "O que garante as 6 semanas?",
+                    "pergunta": "O que garante as 7 semanas?",
                     "razoes": [
-                      "Em 6 semanas: 60 + 120 + 180 = 360. A conta fecha.",
-                      "Porque dividir por 60 sempre dá semanas inteiras.",
-                      "Porque o maior depósito, R$ 30, manda na conta."
+                      "Em 7 semanas: 105 + 175 = 280. A conta fecha.",
+                      "Porque dividir por 40 sempre dá um número inteiro.",
+                      "Porque quem põe mais, R$ 25, decide o prazo."
                     ]
                   }
                 },
@@ -66,38 +66,54 @@
                         {
                           "valor": 3,
                           "fala": "Só 3t olha o z. Junte os três: t + 2t + 3t."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "Só 2t olha o y. Junte os três: t + 2t + 3t."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "t + 2t + 3t: conte os t de novo, sem esquecer o primeiro."
                         }
                       ],
                       "outro": "Junte os termos: t, 2t e 3t são quantos t ao todo?"
                     },
                     {
-                      "certo": 6,
+                      "certo": 3,
                       "erros": [
                         {
-                          "valor": 36,
-                          "fala": "36 é o lado direito. A reta dá t + 2t + 3t = 6t = 36: t é bem menor."
+                          "valor": 18,
+                          "fala": "18 é o lado direito. A reta dá 6t = 18: t é bem menor."
                         },
                         {
-                          "valor": 30,
-                          "fala": "36 − 6 tira. 6t quer dizer 6 vezes t."
+                          "valor": 12,
+                          "fala": "18 − 6 tira. 6t quer dizer 6 vezes t."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 é quantos t há na soma. Agora resolva 6t = 18: que número vezes 6 dá 18?"
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "2t = 18 olha só o y. A soma toda é 6t."
                         }
                       ]
                     }
                   ],
-                  "explanation": "Isso! t = 6: P = (6, 12, 18) e 6 + 12 + 18 = 36.",
-                  "previsao": 1,
+                  "explanation": "Isso! t = 3: P = (3, 6, 9) e 3 + 6 + 9 = 18. A reta fura o plano num ponto só.",
+                  "previsao": 2,
                   "situacao": {
-                    "metodo": 2,
+                    "metodo": 1,
                     "falasMetodos": [
-                      "360 ÷ 30 = 12 olha um depósito só. Os três entram juntos: R$ 60 por semana.",
-                      "Faz sentido na vida, mas não responde: a pergunta é quantas semanas, antes de começar.",
-                      "É a mesma matemática da aula: 10t + 20t + 30t = 60t = 360. São 6 semanas."
+                      "280 ÷ 25 = 11,2 olha um depósito só. Os dois entram juntos: R$ 40 por semana.",
+                      "É a mesma matemática da aula: 15t + 25t = 40t = 280. São 7 semanas.",
+                      "Faz sentido na vida, mas não responde: a pergunta pede o prazo antes de começar."
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! t = 6: P = (6, 12, 18) e 6 + 12 + 18 = 36.",
-                      "Nem sempre: com meta de R$ 390, 390 ÷ 60 = 6,5. Aqui deu inteiro.",
-                      "Só com os R$ 30 seriam 12 semanas. Os três juntos chegam em 6."
+                      "Isso! t = 3: P = (3, 6, 9) e 3 + 6 + 9 = 18. A reta fura o plano num ponto só.",
+                      "Nem sempre: com meta de R$ 300, 300 ÷ 40 = 7,5. Aqui deu inteiro.",
+                      "Só com os R$ 25 seriam mais de 11 semanas. Os dois juntos chegam antes."
                     ]
                   }
                 }
@@ -106,34 +122,34 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: t + 2t + 3t = 36 deu t = 6. Agora o plano é x + y + z = 24.",
+              "rever": "No vídeo: a substituição transforma três coordenadas numa equação só, em t.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora o plano é x + y + z = 24. Qual t põe P nele?",
-                "hints": ["A reta é a mesma: x + y + z continua sendo 6t."],
+                "prompt": "Agora o plano é x + y + z = 12. Qual t põe P nele?",
+                "hints": ["A reta é a mesma: x + y + z continua sendo a mesma conta em t."],
                 "config": {
                   "mechanic": "aula_vis_reta3d",
                   "momento": 2,
-                  "total": 24,
+                  "total": 12,
                   "plano": ["Achar t", "Conferir no desenho"],
                   "tema": "#455066",
                   "previsao": {
-                    "pergunta": "Agora o plano é x + y + z = 24. O t fica:",
-                    "opcoes": ["Menor que 6", "Igual a 6", "Maior que 6"]
+                    "pergunta": "Agora o plano é x + y + z = 12. O ponto P fica mais perto ou mais longe da origem?",
+                    "opcoes": ["Mais perto", "Mais longe", "No mesmo lugar"]
                   },
                   "situacao": {
-                    "contexto": "Dois ônibus saem da mesma rodoviária em sentidos opostos, a 50 km/h e a 70 km/h. Em quantas horas ficam a 480 km um do outro?",
+                    "contexto": "Duas equipes asfaltam uma estrada de 21 km vindo das pontas: uma faz 1,5 km por dia, a outra 2 km. Em quantos dias se encontram?",
                     "metodos": [
-                      "Somar o que os dois andam em t horas",
-                      "Dividir 480 por 70, o mais rápido",
-                      "Ver no aplicativo de mapas"
+                      "Somar o que as duas fazem em t dias",
+                      "Dividir 21 por 2, a equipe mais rápida",
+                      "Esperar e medir no fim de cada dia"
                     ],
-                    "pergunta": "Por que dá para confiar nas 4 horas?",
+                    "pergunta": "Por que dá para confiar nos 6 dias?",
                     "razoes": [
-                      "Porque viagens de ônibus costumam levar 4 horas.",
-                      "Porque 480 é múltiplo de 4.",
-                      "Em 4 h: 200 km + 280 km = 480 km. A conta fecha."
+                      "Porque obra de estrada leva cerca de uma semana.",
+                      "Em 6 dias: 9 km + 12 km = 21 km. A conta fecha.",
+                      "Porque 21 é múltiplo de 3."
                     ]
                   }
                 },
@@ -141,41 +157,37 @@
                   "mechanic": "aula_vis_reta3d",
                   "registro": [
                     {
-                      "certo": 4,
+                      "certo": 2,
                       "erros": [
                         {
-                          "valor": 24,
-                          "fala": "24 é o lado direito. A reta dá t + 2t + 3t = 6t = 24: t é bem menor."
-                        },
-                        {
-                          "valor": 18,
-                          "fala": "24 − 6 tira. 6t quer dizer 6 vezes t."
-                        },
-                        {
-                          "valor": 8,
-                          "fala": "3t = 24 olha só o z. A soma toda é t + 2t + 3t."
-                        },
-                        {
                           "valor": 12,
-                          "fala": "2t = 24 olha só o y. A soma toda é t + 2t + 3t."
+                          "fala": "12 é o lado direito. A reta dá t + 2t + 3t = 6t = 12: t é bem menor."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 sai de 12 − 6 ou de 2t = 12. A soma toda é 6t = 12: 6 vezes t."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "3t = 12 olha só o z. A soma toda é t + 2t + 3t."
                         }
                       ]
                     }
                   ],
-                  "explanation": "Com t = 4, P = (4, 8, 12) e 4 + 8 + 12 = 24: P está no plano.",
+                  "explanation": "Com t = 2, P = (2, 4, 6) e 2 + 4 + 6 = 12: P está no plano.",
                   "previsao": 0,
                   "situacao": {
                     "metodo": 0,
                     "falasMetodos": [
-                      "É a mesma matemática da aula: 50t + 70t = 120t = 480. São 4 horas.",
-                      "480 ÷ 70 dá quase 7 h: olha um ônibus só. Os dois se afastam juntos.",
-                      "Faz sentido na vida, mas não responde: a pergunta é quando ficam a 480 km um do outro."
+                      "É a mesma matemática da aula: 1,5t + 2t = 3,5t = 21. São 6 dias.",
+                      "21 ÷ 2 = 10,5 dias olha uma equipe só. As duas trabalham ao mesmo tempo.",
+                      "Faz sentido na obra, mas não responde: a pergunta é o prazo antes de começar."
                     ],
-                    "certa": 2,
+                    "certa": 1,
                     "falas": [
-                      "Costume não prova: a 40 km/h cada um, levariam 6 h. Quem decide é a conta.",
-                      "480 também é múltiplo de 6 e de 8: ser múltiplo não escolhe a hora certa.",
-                      "Com t = 4, P = (4, 8, 12) e 4 + 8 + 12 = 24: P está no plano."
+                      "Costume não prova: com 1 km por dia cada uma, levariam 10,5 dias.",
+                      "Com t = 2, P = (2, 4, 6) e 2 + 4 + 6 = 12: P está no plano.",
+                      "21 também é múltiplo de 7: ser múltiplo não escolhe o dia certo."
                     ]
                   }
                 }
@@ -189,8 +201,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Retas, planos e distâncias em três dimensões",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Da reta para uma equação só",
+      "objective": "Achar o ponto em que uma reta P = t · v fura um plano, substituindo as coordenadas da reta na equação do plano e resolvendo a equação em t, conferir no desenho, reconhecer quando há um ponto, nenhum ou a reta inteira e medir a distância no espaço pela raiz da soma dos quadrados.",
       "intent": "explanation",
       "blockKeys": ["video-65-ideia"],
       "workspaceKey": null,
@@ -203,8 +215,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Andar na reta ou substituir",
+      "objective": "Achar o ponto em que uma reta P = t · v fura um plano, substituindo as coordenadas da reta na equação do plano e resolvendo a equação em t, conferir no desenho, reconhecer quando há um ponto, nenhum ou a reta inteira e medir a distância no espaço pela raiz da soma dos quadrados.",
       "intent": "explanation",
       "blockKeys": ["video-65-aplicar"],
       "workspaceKey": null,
@@ -218,7 +230,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Achar o ponto em que uma reta P = t · v fura um plano, substituindo as coordenadas da reta na equação do plano e resolvendo a equação em t, conferir no desenho, reconhecer quando há um ponto, nenhum ou a reta inteira e medir a distância no espaço pela raiz da soma dos quadrados.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
