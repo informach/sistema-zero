@@ -170,7 +170,7 @@ export function FaiscaBoard({
     pinta !== 'opening'
   const canTryPinta =
     !readOnly &&
-    Boolean(who?.strokes?.length) &&
+    Boolean(who?.strokes?.length || who?.image) &&
     balloon === null &&
     studio !== 'opening' &&
     pinta !== 'opening'

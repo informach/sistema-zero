@@ -18,8 +18,10 @@ export {
   FAISCA_DESCRIBED_ACTOR_ART,
   FAISCA_SKETCH_INK,
   FAISCA_SKETCH_SPRITE_SIZE,
+  faiscaPintaSketchId,
   faiscaSketchPaths,
   faiscaSketchSprite,
+  isFaiscaPintaSketchId,
   strokePath,
 } from './faisca-sketch'
 

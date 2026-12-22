@@ -1,5 +1,9 @@
 import { afterAll, beforeAll, expect, spyOn, test } from 'bun:test'
-import { faiscaSketchSprite, type PensaFaiscaStory } from '@sistemazero/core/pensa/faisca'
+import {
+  faiscaPintaSketchId,
+  faiscaSketchSprite,
+  type PensaFaiscaStory,
+} from '@sistemazero/core/pensa/faisca'
 import { IDBFactory, IDBKeyRange, IDBObjectStore } from 'fake-indexeddb'
 import { buildCenaScene } from '../official-extensions/cena-viva/codec'
 import {
@@ -311,4 +315,29 @@ test('só o primeiro jogo da ideia vincula o personagem com suas poses, sem muda
     { name: 'meu-desenho', source: 'upload', dataUrl: image },
     { name: 'meu-cenario', source: 'upload', background: true },
   ])
+})
+
+test('Caprichar leva a arte confirmada no plano para um sprite independente no jogo', async () => {
+  const namespace = crypto.randomUUID()
+  const image = 'data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA=='
+  let imports = 0
+  const { id } = await openCenaProjectFromPensaStory(
+    {
+      ...story,
+      personagemPintaId: faiscaPintaSketchId(boardId, '12ab34cd56'),
+      imagens: { quem: image },
+    },
+    {
+      namespace,
+      boardId,
+      loadActor: async () => {
+        imports++
+        return null
+      },
+    },
+  )
+  const saved = await loadProjectById(id, getProjectStorageScope(namespace))
+  expect(saved?.assets[0]).toMatchObject({ name: 'meu-desenho', source: 'upload', dataUrl: image })
+  expect(saved?.assets[0]?.libId).toBeUndefined()
+  expect(imports).toBe(0)
 })

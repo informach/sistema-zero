@@ -40,6 +40,12 @@ export class PensaStudioOpenError extends Error {
 
 export type PensaMascotPose = 'happy' | 'thinking' | 'celebrating' | 'sleeping' | 'speaking'
 
+export interface PensaPintaSketchOrigin {
+  nodeId: string
+  /** Os traços serializados ou a imagem que estava em Quem? na saída. */
+  art: string
+}
+
 /** Browser integration only. Project availability is supplied by the server. */
 export interface PensaHostAdapter {
   /** Editorial previews use an ephemeral board transport rather than the learner's account. */
@@ -94,12 +100,12 @@ export interface PensaHostAdapter {
    * campo, o botão não aparece.
    */
   onOpenStudio?: (input: { story: PensaFaiscaStory; boardId: string }) => Promise<void>
-  /** Leva os traços guardados de Quem? para um desenho editável no Pinta. */
-  onOpenPintaSketch?: (boardId: string, original: { nodeId: string; strokes: string }) => void
+  /** Abre a cópia editável de Quem? no Pinta. */
+  onOpenPintaSketch?: (boardId: string, original: PensaPintaSketchOrigin) => void
   /** Retorno explícito do Pinta, consumido uma vez no quadro de origem. */
   takePintaSketchReturn?: (
     boardId: string,
-  ) => { nodeId: string; strokes: string; image: string; source: string } | null
+  ) => (PensaPintaSketchOrigin & { image: string; source: string }) | null
   /**
    * O selo "No Estúdio" da galeria da Faísca (15/12/2026): dos quadros pedidos, os que já têm o
    * projeto da ideia no Estúdio deste aparelho. Sem o campo (ou falhando), nenhum cartão mostra
