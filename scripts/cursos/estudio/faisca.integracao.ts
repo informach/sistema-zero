@@ -6,8 +6,15 @@ import { catalog } from './catalogo'
 import { isSpark, sparkModel } from './faisca'
 import { read } from './kit'
 import { inspect, prepare, recipe } from './receita'
+import { textoDoDialogo } from './unidade'
 
 const clips = catalog().filter(isSpark)
+
+test('Faísca • a direção de voz do Zappy preserva as palavras da pergunta', () => {
+  const fala = 'Ih, será que ficaram mais ursinhos?'
+  expect(textoDoDialogo('[curious] Ih, [short pause] será que ficaram mais ursinhos?')).toBe(fala)
+  expect(textoDoDialogo('[curious] Ih, será que ficaram menos ursinhos?')).not.toBe(fala)
+})
 
 test('Faísca • elenco, intervenções e alvos dos três cursos', () => {
   expect(clips).toHaveLength(54)

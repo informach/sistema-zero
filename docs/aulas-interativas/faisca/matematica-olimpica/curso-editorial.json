@@ -24,7 +24,7 @@
         {
           "key": "ideia",
           "titulo": "Um ursinho em cada cadeira",
-          "fala": "[upbeat, welcoming voice] Oi! Eu sou a Helena, e este é o nosso curso de matemática. Comigo está o Zappy, o vaga-lume. [curious] Matemática é só fazer conta? [engaging, energetic, conversational voice] É muito mais, Zappy! É brincar de pensar. Aqui, você vai contar, montar figuras e seguir pistas, como um detetive. Primeiro a gente assiste, e depois é você quem brinca. [upbeat, encouraging voice] Vamos começar? O Dedé está arrumando um lanche de faz de conta. Ele colocou três cadeirinhas e trouxe os ursinhos. [curious] Será que tem uma cadeira para cada ursinho? [short pause] [engaging, energetic, conversational voice] Para descobrir, nem precisa contar. É só pôr um ursinho em cada cadeira, um de cada vez. [confident, clear, unhurried voice] Um ursinho aqui, outro aqui e mais um aqui. [pleased, lively voice] Olha só: as cadeiras ficaram cheias, mas sobrou um ursinho em pé. [engaging, energetic, conversational voice] Então tem mais ursinhos do que cadeiras. É igual à dança das cadeiras: quem fica sem lugar mostra que faltou cadeira. Um em cada lugar mostra se sobra ou se falta. [upbeat, encouraging voice] Aponte para o ursinho que ficou sem cadeira. [short pause] Achou? Então toque em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] Oi! Eu sou a Helena, e este é o nosso curso de matemática. Comigo está o Zappy, o vaga-lume. [curious] Matemática é só fazer conta? [engaging, energetic, conversational voice] É muito mais, Zappy! É brincar de pensar. Aqui, você vai contar, montar figuras e seguir pistas, como um detetive. Primeiro a gente assiste, e depois é você quem brinca. [upbeat, encouraging voice] Vamos começar? O Dedé está arrumando um lanche de faz de conta. Ele colocou três cadeirinhas e trouxe quatro ursinhos. [curious] Será que tem uma cadeira para cada ursinho? [short pause] [engaging, energetic, conversational voice] Vamos experimentar. É só pôr um ursinho em cada cadeira, um de cada vez. [confident, clear, unhurried voice] Um ursinho aqui. Outro aqui. E mais um aqui. [curious] Olhe bem. Aponte para o ursinho que ficou sem cadeira. [short pause] [pleased] É esse de lacinho azul! [engaging, energetic, conversational voice] Cada cadeira já tem um ursinho, e ainda sobrou um. Tem mais ursinhos do que cadeiras. Faltou uma cadeira. Um em cada lugar mostra se sobra ou se falta. [upbeat, encouraging voice] E se a gente espalhar os ursinhos pelo tapete? [short pause] Vamos descobrir na próxima parte!",
           "naTela": [
             ["Comigo está o Zappy", "o Zappy entra voando e pousa ao lado de Helena"],
             [
@@ -37,55 +37,50 @@
             ],
             [
               "depois é você quem brinca",
-              "uma mão de criança encaixa a peça que falta no quadrinho do quadrado"
+              "a mão de criança toca a figura e as duas metades formam um quadrado"
             ],
             ["Vamos começar?", "os quadrinhos e o Zappy saem; fica o tapete da sala"],
             [
               "O Dedé está arrumando um lanche",
-              "Dedé no tapete, com três cadeirinhas em fila e quatro ursinhos num montinho; Helena à esquerda"
+              "Dedé olha o tapete, com três cadeiras em fila e quatro ursinhos à frente"
             ],
-            ["Será que tem uma cadeira para cada ursinho?", "pausa: Helena escuta e nada se mexe"],
-            ["Um ursinho aqui", "cada ursinho vai para uma cadeira quando a fala diz aqui"],
-            ["sobrou um ursinho em pé", "o ursinho sem cadeira ganha um contorno que pulsa"],
+            ["Será que tem uma cadeira para cada ursinho?", "esperar sem indicar a resposta"],
             [
-              "É igual à dança das cadeiras",
-              "desenho de 2 a 3 segundos: a roda da dança das cadeiras com um ursinho sem lugar"
+              "Um ursinho aqui. Outro aqui. E mais um aqui.",
+              "um ursinho vai para cada cadeira, no ritmo da voz"
             ],
+            ["Aponte para o ursinho que ficou sem cadeira.", "segurar a cena sem destaque"],
             [
-              "Aponte para o ursinho que ficou sem cadeira.",
-              "pausa com a cena parada no ursinho em pé"
+              "É esse de lacinho azul!",
+              "destacar o ursinho de laço azul e preservar as três cadeiras ocupadas"
             ]
           ]
         },
         {
           "key": "exemplo",
           "titulo": "Contar cada um uma vez",
-          "fala": "[engaging, energetic, conversational voice] O Dedé tinha quatro ursinhos na mesa do lanche. Ele espalhou os ursinhos pelo tapete. [curious] Ih, será que ficaram mais ursinhos? [short pause] [engaging, energetic, conversational voice] Vamos contar juntos, Zappy, tocando em cada ursinho uma vez só. Repare: o ursinho que eu já contei vai para o lado, assim eu não conto de novo. [confident, clear, unhurried voice] Conte comigo: um, dois, três, quatro. [engaging, energetic, conversational voice] O último número que eu falo diz quantos ursinhos tem: quatro, os mesmos de antes. Espalhar não traz ursinho novo e não leva nenhum embora. [upbeat, encouraging voice] Agora é a sua vez, com as peças coloridas. Tem quatro lugares e três peças. Será que dá uma peça para cada lugar? [short pause] Para descobrir, toque em Próxima parte.",
+          "fala": "[warm, welcoming voice] Olha o lanche de faz de conta do Dedé! Ele trouxe quatro ursinhos. Três estão nas cadeiras e um ficou sem lugar. [curious] Agora o Dedé espalhou os quatro pelo tapete. [curious] Ih, será que ficaram mais ursinhos? [short pause] [engaging, energetic, conversational voice] Vamos conferir, Zappy! Cada vez que eu tocar num ursinho, ele vai para a fila. Assim eu sei qual já contei. [upbeat, encouraging voice] Aponte junto comigo, uma vez para cada ursinho. [slowly, clearly] Um. Dois. Três. Quatro. [curious] Quantos ursinhos são ao todo? Mostre com os dedos. [short pause] [pleased, lively voice] Quatro! O último número que a gente falou diz quantos ursinhos tem na fila. [engaging, energetic, conversational voice] Olha o que acontece quando o Dedé espalha os quatro de novo. Espalhar não traz ursinho novo e não leva nenhum embora. [upbeat] Agora é a sua vez, com as peças coloridas. Cada peça vai num lugar, como cada ursinho numa cadeira. Tem quatro lugares e três peças. [curious] Será que dá uma peça para cada lugar? [short pause] [upbeat, encouraging voice] Experimente! Depois, vai aparecer outro grupo de peças. Toque em cada uma só uma vez para contar. Vamos brincar?",
           "naTela": [
-            ["espalhou os ursinhos pelo tapete", "os quatro ursinhos se espalham pelo tapete"],
             [
-              "Ih, será que ficaram mais ursinhos?",
-              "o Zappy, na beira do tapete e longe dos ursinhos, faz a pergunta; pausa com os ursinhos espalhados"
+              "Olha o lanche de faz de conta do Dedé!",
+              "retomar os três ursinhos nas cadeiras e o de laço azul no tapete"
             ],
+            ["Agora o Dedé espalhou", "os mesmos quatro se afastam sem cruzar"],
+            ["Ih, será que ficaram mais ursinhos?", "Zappy pergunta e espera"],
             [
-              "o ursinho que eu já contei vai para o lado",
-              "o dedo de Helena toca um ursinho e ele vai para uma fileira ao lado"
+              "Um. Dois. Três. Quatro.",
+              "a mão toca um ursinho por vez e ele entra na fila com o seu número"
             ],
-            [
-              "Conte comigo: um, dois, três, quatro.",
-              "cada ursinho acende e ganha o seu número quando a fala diz o número"
-            ],
-            [
-              "Espalhar não traz ursinho novo",
-              "os ursinhos voltam a se espalhar e continuam quatro"
-            ],
+            ["Mostre com os dedos.", "esperar com a fila inteira visível"],
+            ["O último número", "destacar o quatro"],
+            ["quando o Dedé espalha", "mostrar os mesmos quatro se afastando"],
             [
               "Tem quatro lugares e três peças.",
-              "troca para o visual do jogo: quatro lugares tracejados e três peças coloridas fora deles"
+              "quatro espaços vazios e três peças como no primeiro jogo"
             ],
             [
               "Será que dá uma peça para cada lugar?",
-              "pausa final com as peças paradas fora dos lugares"
+              "aguardar sem encaixar peças e convidar para as duas brincadeiras"
             ]
           ]
         }
