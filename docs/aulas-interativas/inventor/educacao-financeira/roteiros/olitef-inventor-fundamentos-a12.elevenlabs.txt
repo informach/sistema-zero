@@ -1,13 +1,13 @@
-[curious] Uma ação foi comprada por oitenta reais e vendida por setenta e seis. Se considerarmos só o preço, perdemos quatro reais. Mas houve um pagamento de seis reais em dividendos enquanto a pessoa era acionista. O que muda no resultado?
+[upbeat, welcoming voice] Lembra da fatia de pizza? Numa simulação do clube, Dedé comprou uma ação da sorveteria da cidade por quarenta reais. No verão, a sorveteria lucrou e dividiu uma parte com os sócios: Dedé recebeu três reais, e essa parte do lucro se chama dividendo. Num dia de calor, a cotação chegou a quarenta e cinco, mas ele não vendeu. Meses depois, vendeu por trinta e oito. Ele perdeu dinheiro?
 
-[engaging, conversational voice] Uma cotação em outro dia mostrou oitenta e oito reais. A pessoa não vendeu naquele dia. Qual valor deve aparecer no caixa? Some apenas as entradas reais e retire o custo de compra. Depois compare o resultado com os oitenta iniciais.
+[confident, clear, unhurried voice] Para saber, conte só o dinheiro que passou de verdade pela mão dele. Saíram quarenta na compra. Voltaram trinta e oito na venda e três de dividendo, quarenta e um. Então sobrou um real, sem contar taxas e impostos, e esse é o resultado bruto. Os quarenta e cinco daquele dia de calor não entram, porque ele não vendeu: cotação não é dinheiro no bolso. E o dividendo não é garantido; depende de a empresa ter lucro e decidir dividir.
 
-[engaging, conversational voice] Dividendos são distribuições de resultados quando realizadas. Não são garantidos todo mês. Nesta conta bruta, ignoramos taxas e impostos. Teste mentalmente a mesma operação sem dividendo. A direção do resultado se mantém?
+[curious] Agora outra ação: comprada por oitenta, vendida por setenta e seis, com um dividendo de seis enquanto a pessoa era sócia, e uma cotação de oitenta e oito num outro dia. Antes da conta, um palpite: o resultado fica positivo, negativo ou zero?
 
 [long pause]
 
-[curious] Uma manchete diz que a bolsa subiu. Isso significa que todas as ações ficaram mais caras? A B3 organiza negociações. Sua história inclui a união de Bovespa e BM e F em dois mil e oito e a integração com a Cetip em dois mil e dezessete.
+[curious] Onde as pessoas compram e vendem pedaços de empresas? Num lugar parecido com uma feira, só que organizado por computadores, em que quem quer vender encontra quem quer comprar. Esse lugar é a bolsa de valores, e no Brasil ela se chama B3.
 
-[engaging, conversational voice] O Ibovespa é um índice. Ele acompanha uma carteira de referência com pesos definidos. Uma empresa pode cair enquanto outras sobem. Um fundo de índice, o ETF, busca acompanhar o comportamento de uma referência.
+[engaging, energetic, conversational voice] Nas notícias aparece também o Ibovespa. Ele não é um lugar: é um índice, um número que resume como foi um grupo grande de ações, como o placar de um time. O placar conta como o time foi no jogo, mas não conta o que cada jogador fez. Na bolsa também se negociam fundos, que são como cestas que juntam vários investimentos. O ETF é um fundo que tenta acompanhar um índice. O FII junta imóveis, como prédios e galpões, e o que ele paga e o preço da cota mudam conforme esses imóveis. Nenhum desses nomes é promessa de ganho.
 
-[engaging, conversational voice] Um fundo imobiliário reúne ativos ligados ao setor de imóveis. O Fiagro se liga às cadeias do agronegócio. BDRs são certificados negociados no Brasil que representam valores mobiliários do exterior. Organize os cartões pela característica que os distingue, sem usar o nome como promessa de ganho.
+[thoughtful] Agora a manchete do dia diz que o Ibovespa subiu. Só com essa notícia, dá para dizer que todas as ações do grupo subiram?

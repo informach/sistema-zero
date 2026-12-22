@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-inventor",
   "lessonSlug": "educacao-financeira-inventor-aula-11",
-  "title": "Emissores e proteções",
+  "title": "Quem deve e quem protege",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Quem recebe o empréstimo?\n\nDistinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a11-p01"
+      "plannedVideo": "Título: Quem recebe o empréstimo?\n\nSeguir o dinheiro até quem emitiu cada papel, separar a dívida do banco ou da empresa da ação, que é participação, e não confundir quem emite com quem oferece.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a11-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Proteção tem cobertura e limite\n\nReconhecer o papel e os limites de garantias sem concluir risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a11-p02"
+      "plannedVideo": "Título: Proteção tem cobertura e limite\n\nReconhecer o FGC como uma proteção com regras e limite, que cobre alguns produtos e não outros, e aplicar o limite por pessoa em cada grupo de bancos.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a11-p02"
     },
     {
       "key": "faca-voce",
@@ -81,7 +81,7 @@
                 "kind": "faisca_game",
                 "prompt": "Calcule a parcela que supera o limite do exemplo.",
                 "hints": [
-                  "Some os dois valores antes de aplicar o limite uma única vez.",
+                  "Confira se os dois bancos são do mesmo grupo antes de aplicar o limite.",
                   "Compare o grupo financeiro, além das marcas comerciais."
                 ],
                 "config": {
@@ -115,7 +115,7 @@
                   "inicio": [[2, 1, 0]],
                   "fim": 2,
                   "previsao": 2,
-                  "ajuste": "Revise o registro. Some os dois valores antes de aplicar o limite uma única vez.",
+                  "ajuste": "Revise o registro. Confira se os dois bancos são do mesmo grupo antes de aplicar o limite.",
                   "tente": "Teste a explicação. Compare o grupo financeiro, além das marcas comerciais.",
                   "explanation": "R$ 265 mil ultrapassam o limite em R$ 15 mil. Existem outros critérios e um teto global. O FGCoop segue regulamento próprio."
                 }
@@ -130,7 +130,7 @@
     {
       "key": "parte-1",
       "title": "Quem recebe o empréstimo?",
-      "objective": "Distinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.",
+      "objective": "Seguir o dinheiro até quem emitiu cada papel, separar a dívida do banco ou da empresa da ação, que é participação, e não confundir quem emite com quem oferece.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -144,7 +144,7 @@
     {
       "key": "parte-2",
       "title": "Proteção tem cobertura e limite",
-      "objective": "Reconhecer o papel e os limites de garantias sem concluir risco zero.",
+      "objective": "Reconhecer o FGC como uma proteção com regras e limite, que cobre alguns produtos e não outros, e aplicar o limite por pessoa em cada grupo de bancos.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

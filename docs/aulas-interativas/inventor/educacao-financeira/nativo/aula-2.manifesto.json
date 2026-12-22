@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que importa nesta escolha?\n\nComparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a02-p01"
+      "plannedVideo": "Título: O que importa nesta escolha?\n\nSeparar o que impede um objetivo, o que já se tem e o que só cria pressa numa escolha de compra, e rever a prioridade quando um dado muda.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a02-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Entradas, saídas e saldo\n\nOrganizar receitas e despesas do mesmo período e calcular ou representar o saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a02-p02"
+      "plannedVideo": "Título: Entradas, saídas e saldo\n\nCalcular o resultado de um mês com as entradas e saídas do mesmo período, somar o saldo inicial para achar o saldo final e deixar fora o dinheiro prometido para depois.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a02-p02"
     },
     {
       "key": "faca-voce",
@@ -81,7 +81,7 @@
                 "kind": "faisca_game",
                 "prompt": "Registre abril uma única vez.",
                 "hints": [
-                  "O valor inicial já está no painel. Deixe o mês seguinte fora.",
+                  "O valor inicial já está no painel. Confira em que mês cada lançamento acontece.",
                   "Compare o que já existia no primeiro dia com o que entrou menos o que saiu."
                 ],
                 "config": {
@@ -116,7 +116,7 @@
                   "inicio": [[0, 2, 3]],
                   "fim": 2,
                   "previsao": 0,
-                  "ajuste": "Revise o registro. O valor inicial já está no painel. Deixe o mês seguinte fora.",
+                  "ajuste": "Revise o registro. O valor inicial já está no painel. Confira em que mês cada lançamento acontece.",
                   "tente": "Teste a explicação. Compare o que já existia no primeiro dia com o que entrou menos o que saiu.",
                   "explanation": "Receitas menos despesas dão R$ 30. Somar o caixa inicial leva a R$ 60. O patrocínio de maio não paga uma conta de abril."
                 }
@@ -131,7 +131,7 @@
     {
       "key": "parte-1",
       "title": "O que importa nesta escolha?",
-      "objective": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
+      "objective": "Separar o que impede um objetivo, o que já se tem e o que só cria pressa numa escolha de compra, e rever a prioridade quando um dado muda.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -145,7 +145,7 @@
     {
       "key": "parte-2",
       "title": "Entradas, saídas e saldo",
-      "objective": "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.",
+      "objective": "Calcular o resultado de um mês com as entradas e saídas do mesmo período, somar o saldo inicial para achar o saldo final e deixar fora o dinheiro prometido para depois.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

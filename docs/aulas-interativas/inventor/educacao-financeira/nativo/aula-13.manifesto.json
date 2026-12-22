@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-inventor",
   "lessonSlug": "educacao-financeira-inventor-aula-13",
-  "title": "Ler situações e continuar a preparação",
+  "title": "Ler com calma e conferir",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Ofertas, pressão e proteção dos dados\n\nReconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a13-p01"
+      "plannedVideo": "Título: Ofertas, pressão e proteção dos dados\n\nComparar ofertas pelo total confirmado, com entrega e desconto oficial, mesmo sob pressão, e não compartilhar código nem senha.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a13-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Como pensar e conferir suas respostas\n\nIdentificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a13-p02"
+      "plannedVideo": "Título: O que a pergunta pede?\n\nAchar a palavra que decide uma pergunta, a unidade e o período da resposta, separar os dados que ela pede e conferir o resultado por estimativa.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a13-p02"
     },
     {
       "key": "faca-voce",
@@ -88,7 +88,7 @@
                 "kind": "faisca_game",
                 "prompt": "Reconstrua a conta com a unidade de cada etapa.",
                 "hints": [
-                  "Subtraia o capital. Divida apenas os juros pelo capital recebido.",
+                  "Quanto foi só de juros? Compare esse valor com o que foi emprestado.",
                   "Releia se foi pedida uma taxa mensal ou a do período todo."
                 ],
                 "config": {
@@ -122,7 +122,7 @@
                   "inicio": [[2, 0, 3]],
                   "fim": 0,
                   "previsao": 2,
-                  "ajuste": "Revise o registro. Subtraia o capital. Divida apenas os juros pelo capital recebido.",
+                  "ajuste": "Revise o registro. Quanto foi só de juros? Compare esse valor com o que foi emprestado.",
                   "tente": "Teste a explicação. Releia se foi pedida uma taxa mensal ou a do período todo.",
                   "explanation": "Os juros foram R$ 36. Dividir por R$ 240 dá 0,15 ou 15% no período. Só no modelo simples dividir por três daria a taxa mensal de 5%."
                 }
@@ -137,7 +137,7 @@
     {
       "key": "parte-1",
       "title": "Ofertas, pressão e proteção dos dados",
-      "objective": "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.",
+      "objective": "Comparar ofertas pelo total confirmado, com entrega e desconto oficial, mesmo sob pressão, e não compartilhar código nem senha.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -150,8 +150,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Como pensar e conferir suas respostas",
-      "objective": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
+      "title": "O que a pergunta pede?",
+      "objective": "Achar a palavra que decide uma pergunta, a unidade e o período da resposta, separar os dados que ela pede e conferir o resultado por estimativa.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

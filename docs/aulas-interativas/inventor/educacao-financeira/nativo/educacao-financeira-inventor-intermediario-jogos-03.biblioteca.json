@@ -310,7 +310,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+              "Assista à parte de vídeo “O que já está na conta hoje?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -788,7 +788,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Monte o caixa de maio, partindo de zero. Os recibos misturam duas datas.",
-                    "hints": ["O extra aumenta o caixa. A entrega é de outro mês."],
+                    "hints": ["Leia a data de cada recibo. Depois veja se o valor entra ou sai."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -825,7 +825,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Monte o caixa de maio, partindo de zero. Os recibos misturam duas datas.",
-                    "hints": ["O extra aumenta o caixa. A entrega é de outro mês."],
+                    "hints": ["Leia a data de cada recibo. Depois veja se o valor entra ou sai."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -1724,7 +1724,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Uma peça de R$ 100 sobe 10% e depois recebe desconto de 10%.",
-                    "hints": ["Use o preço depois da primeira mudança."],
+                    "hints": [
+                      "Aplique o aumento. Depois compare o desconto calculado em cada base."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -1761,7 +1763,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Uma peça de R$ 200 sobe 10% e depois recebe desconto de 10%.",
-                    "hints": ["Use o preço depois da primeira mudança."],
+                    "hints": [
+                      "Aplique o aumento. Depois compare o desconto calculado em cada base."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -1954,7 +1958,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "R$ 100 a juros simples de 10% por mês, durante dois meses. Sem aportes.",
-                    "hints": ["No simples, retome o valor inicial."],
+                    "hints": [
+                      "Releia a regra do regime simples no caderno. Depois teste cada base."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -1991,7 +1997,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "R$ 200 a juros simples de 10% por mês, durante dois meses. Sem aportes.",
-                    "hints": ["No simples, retome o valor inicial."],
+                    "hints": [
+                      "Releia a regra do regime simples no caderno. Depois teste cada base."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -2029,7 +2037,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Juros simples de 10% por período sobre R$ 200, por dois períodos, sem outros movimentos.",
-                    "hints": ["No simples, calcule os dois ganhos sobre o capital inicial."],
+                    "hints": [
+                      "Releia a regra do regime simples. Qual valor serve de base em cada período?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -2184,7 +2194,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "R$ 100 a juros compostos de 10% por mês, durante dois meses. Sem aportes.",
-                    "hints": ["No composto, os juros anteriores também rendem."],
+                    "hints": [
+                      "Releia a regra do regime composto no caderno. Depois teste cada base."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -2221,7 +2233,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "R$ 200 a juros compostos de 10% por mês, durante dois meses. Sem aportes.",
-                    "hints": ["No composto, os juros anteriores também rendem."],
+                    "hints": [
+                      "Releia a regra do regime composto no caderno. Depois teste cada base."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -2259,7 +2273,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "R$ 200 rendem 10% por período, no regime composto. Após um período o saldo é R$ 220.",
-                    "hints": ["Use o saldo já atualizado antes de calcular os próximos juros."],
+                    "hints": [
+                      "Releia a regra do regime composto. Qual valor serve de base no segundo período?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -2396,7 +2412,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Uma parcela faz parte de um compromisso” do curso de educação financeira."
+              "Assista à parte de vídeo “O que a prestação paga?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -3104,7 +3120,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Na vila, o moinho vendeu farinha ao padeiro. Pão e cortes de cabelo foram vendidos às famílias.",
-                    "hints": ["O preço do pão já inclui a farinha."],
+                    "hints": [
+                      "Para cada valor, pergunte: é produção final ou já foi contado em outro?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -3316,7 +3334,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Guardar, investir e ter um objetivo” do curso de educação financeira."
+              "Assista à parte de vídeo “De onde veio o aumento?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -3546,7 +3564,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+              "Assista à parte de vídeo “Três riscos, três perguntas” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -4006,7 +4024,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+              "Assista à parte de vídeo “Cento e dez por cento de quê?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -4025,7 +4043,7 @@
                     "version": 1,
                     "prompt": "O CDI simulado é de 8% ao ano. Calcule em um único período.",
                     "hints": [
-                      "Cada bloco vale um décimo do CDI. Use dez blocos para representar 100% dele."
+                      "Cada bloco vale um décimo do CDI. Quantos blocos formam o CDI inteiro?"
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -4468,7 +4486,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -5162,7 +5180,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+              "Assista à parte de vídeo “O resultado de uma ação” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -5180,7 +5198,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Uma participação custou R$ 50. Houve uma distribuição de R$ 6, sem custos. Simule duas vendas possíveis.",
-                    "hints": ["Some a distribuição à venda A e desconte a compra."],
+                    "hints": [
+                      "Pense em tudo o que entrou com a participação e no que saiu na compra."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -5217,7 +5237,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Uma participação custou R$ 60. Houve uma distribuição de R$ 8, sem custos. Simule duas vendas possíveis.",
-                    "hints": ["Some a distribuição à venda A e desconte a compra."],
+                    "hints": [
+                      "Pense em tudo o que entrou com a participação e no que saiu na compra."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -5392,7 +5414,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+              "Assista à parte de vídeo “A bolsa, o placar e os fundos” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -5485,7 +5507,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O clube quer acompanhar um índice sem montar ações uma a uma. O fundo E busca seguir esse índice.",
-                    "hints": ["Acompanhar uma referência também expõe a quedas."],
+                    "hints": ["Leia cada frase e pense no que o ETF tenta acompanhar."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -5856,7 +5878,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Como pensar e conferir suas respostas” do curso de educação financeira."
+              "Assista à parte de vídeo “O que a pergunta pede?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -6086,7 +6108,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+              "Assista à parte de vídeo “O que já está na conta hoje?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -6314,7 +6336,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+              "Assista à parte de vídeo “Cento e dez por cento de quê?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -6597,7 +6619,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O aniversário é amanhã. Qual registro mostra dinheiro já creditado, em vez de uma previsão?",
-                    "hints": ["Procure o lançamento, a data e a descrição."],
+                    "hints": ["Abra os dois cartões. Qual deles registra algo que já aconteceu?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -6770,7 +6792,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -6998,7 +7020,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -7228,7 +7250,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -8140,7 +8162,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+              "Assista à parte de vídeo “A bolsa, o placar e os fundos” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -8368,7 +8390,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+              "Assista à parte de vídeo “A bolsa, o placar e os fundos” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -8596,7 +8618,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+              "Assista à parte de vídeo “O resultado de uma ação” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -8614,7 +8636,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Uma participação custou R$ 40. Houve uma distribuição de R$ 1, sem custos. Simule duas vendas possíveis.",
-                    "hints": ["Some a distribuição à venda A e desconte a compra."],
+                    "hints": [
+                      "Pense em tudo o que entrou com a participação e no que saiu na compra."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -8651,7 +8675,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Uma participação custou R$ 40. Houve uma distribuição de R$ 5, sem custos. Simule duas vendas possíveis.",
-                    "hints": ["Some a distribuição à venda A e desconte a compra."],
+                    "hints": [
+                      "Pense em tudo o que entrou com a participação e no que saiu na compra."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -8843,7 +8869,7 @@
                     "version": 1,
                     "prompt": "A meta Selic simulada é de 8% ao ano. Primeiro represente a meta inteira.",
                     "hints": [
-                      "Dez blocos representam a referência inteira, antes de aplicar a regra da poupança."
+                      "Quantos blocos formam a referência inteira? Ainda não aplique a regra da poupança."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -9345,9 +9371,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Meta de R$ 1.200 em oito meses, com R$ 200 guardados. Sem juros.",
-                    "hints": [
-                      "Desconte o que já está guardado e divida o restante pelos oito meses."
-                    ],
+                    "hints": ["Quanto ainda falta para a meta? Em quantos meses você vai juntar?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -9621,7 +9645,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "R$ 1.000 a 1% ao mês, durante seis meses, sem aportes. No composto, use os centavos só para exibir o resultado.",
-                    "hints": ["No composto, cada saldo passa a ser a base do mês seguinte."],
+                    "hints": [
+                      "Compare os dois regimes mês a mês. Em qual deles os juros entram na conta seguinte?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -9986,7 +10012,7 @@
             "solution": null,
             "estimatedMinutes": 5,
             "prerequisites": [
-              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+              "Assista à parte de vídeo “Três riscos, três perguntas” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -10448,7 +10474,7 @@
             "solution": null,
             "estimatedMinutes": 5,
             "prerequisites": [
-              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+              "Assista à parte de vídeo “O resultado de uma ação” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",

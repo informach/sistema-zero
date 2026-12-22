@@ -1,13 +1,13 @@
-[curious] Uma pessoa separou dinheiro no dia oito de maio e depositou na poupança. Precisa retirar tudo em sete de junho. Pode sacar? E vai receber o rendimento daquele ciclo? São duas perguntas com respostas diferentes.
+[upbeat, welcoming voice] Poupar é guardar uma parte do dinheiro para depois, num cofrinho, numa gaveta ou num banco. Já a poupança é um produto do banco, com regras próprias. Parece tudo a mesma coisa? Não é: uma é o que você faz, e a outra é onde o dinheiro pode ficar.
 
-[engaging, conversational voice] Para pessoa física, o rendimento é creditado no aniversário e considera o menor saldo do período. Ao retirar tudo antes do dia oito, aquele depósito não completa o ciclo. Poupar é um hábito. A conta de poupança é um produto com regras próprias.
+[confident, clear, unhurried voice] Uma regra da poupança é o aniversário do depósito. Se a avó de Debinha deposita no dia quinze de agosto, o aniversário é no dia quinze de setembro, e é nesse dia que o rendimento do mês entra, calculado sobre o menor saldo do período. Mas o dinheiro fica à mão: ela pode sacar no dia vinte de agosto, se precisar. Só que, se tirar tudo antes do dia quinze de setembro, aquele depósito não completa o ciclo, e o rendimento dele não vem. Poder sacar é uma data; receber o rendimento é outra.
 
-[engaging, conversational voice] Na regra nova, há a Taxa Referencial mais uma parcela adicional. Acima de oito vírgula cinco por cento ao ano para a meta Selic, essa parcela é meio por cento ao mês. Com meta igual ou menor, usa-se setenta por cento da meta anual, convertidos em taxa mensal. Depósitos antigos podem seguir outra regra.
+[curious] Agora um depósito único foi feito no dia oito de maio. A pessoa pode precisar tirar tudo no dia sete de junho. Se o dinheiro ficar na conta, qual é a primeira data em que o rendimento entra?
 
 [long pause]
 
-[curious] Quem recebe o empréstimo quando compramos um título público federal na emissão? O governo federal. O Tesouro Direto facilita o acesso de pessoas físicas. O Tesouro Selic acompanha a taxa de referência, o Prefixado tem taxa combinada e o IPCA mais combina inflação e taxa real.
+[curious] A escola pública, o posto de saúde e a pracinha custam dinheiro, e às vezes o governo federal pega dinheiro emprestado para pagar as contas do país. Um jeito de emprestar para ele é comprar um título público, do Tesouro Nacional. A compra pode acontecer pelo aplicativo de um banco ou de uma corretora, mas quem deve é o governo federal: o banco só faz a ponte.
 
-[engaging, conversational voice] Alguns títulos têm uma fase de acumulação e outra de renda mensal. No Educa mais, a renda dura cinco anos. No Renda mais, vinte. Imagine que os pagamentos dos dois comecem no mesmo ano. Quantos meses aparecem em cada linha?
+[engaging, energetic, conversational voice] Alguns títulos têm um objetivo no próprio nome, como juntar para os estudos ou garantir uma renda mensal por muitos anos. Imagine um que paga renda por dois anos e outro, por seis. Dois anos são vinte e quatro meses, e seis anos, setenta e dois: o segundo tem três vezes mais pagamentos. Dá para dizer que ele paga três vezes mais dinheiro? Não dá, porque contar pagamentos não diz o valor de cada um.
 
-[engaging, conversational voice] Esses pagamentos incluem devolução do investimento e rendimentos. Uma linha mais longa não basta para concluir quanto dinheiro alguém vai receber. Também é importante lembrar que vender um título antes do vencimento pode mudar o resultado.
+[thoughtful] Agora dois títulos do Tesouro, o Educa Mais e o Renda Mais, começam a pagar no mesmo ano. Um paga renda mensal por cinco anos, e o outro, por vinte. Quantos pagamentos tem cada um, e o que essa comparação permite concluir?

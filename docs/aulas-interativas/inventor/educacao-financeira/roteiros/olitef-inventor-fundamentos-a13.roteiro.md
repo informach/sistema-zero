@@ -1,39 +1,39 @@
-# Ler situações e continuar a preparação
+# Ler com calma e conferir
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. Ofertas, pressão e proteção dos dados
 
-**Objetivo:** Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.
+**Objetivo:** Comparar ofertas pelo total confirmado, com entrega e desconto oficial, mesmo sob pressão, e não compartilhar código nem senha.
 
 **Clipe:** `olitef-inventor-fundamentos-a13-p01`
 
-**Na tela:** No "O anúncio mostra cento e quarenta reais", abrir dois carrinhos com o mesmo produto e destacar as linhas de entrega e desconto. No "Chegou uma mensagem prometendo mais vinte reais de desconto em troca de um código de acesso", mostrar uma mensagem fictícia sem link ou campo de entrada, fechar e voltar aos carrinhos. No "Além do preço, confira prazo, identidade do vendedor e se a cobrança se repete", marcar as condições verificadas e deixar a promessa suspeita fora da soma.
+**Na tela:** No "Debinha quer um tênis novo", quarto de Debinha: ela diante do notebook desenhado, com o tênis num balão. Helena entra pela esquerda. No "com um relógio piscando: só hoje!", a página da loja A com o tênis, a etiqueta 140 e um relógio de contagem que pisca, sem marca, link ou botão. No "Na loja B, cento e quarenta e quatro", a página da loja B ao lado, com 144 e o selo de entrega incluída. No "Qual parece mais barata?", as duas etiquetas paradas. Pausa de três segundos. No "abra o carrinho", o carrinho de A abre embaixo da página, com as linhas produto, frete, desconto e total. No "acrescenta dezoito de frete e tira doze de um desconto oficial", as linhas do frete, 18, e do desconto oficial, 12, acendem uma de cada vez; o total fica vazio. No "tirando o desconto uma vez só", o desconto ganha um contorno com o número 1, sinal de que entra uma única vez; o total continua vazio. No "chega uma mensagem", um balão de mensagem desenhado com um cadeado e a palavra código, prometendo mais 20, sem link, botão ou campo de dados. No "Código e senha não se mandam para ninguém", o cadeado do balão fica fechado e o balão ganha um contorno de pare. No "O certo é parar", debinha fecha a mensagem e se vira para a avó, que se aproxima. No "qual loja sai mais barata?", as duas lojas de volta, o carrinho de A com frete e desconto e o total vazio. Pausa de quatro segundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] O anúncio mostra cento e quarenta reais. No carrinho aparecem dezoito de frete e doze de desconto oficial. Outra loja entrega por cento e quarenta e quatro. Qual delas cobra menos pelas mesmas condições?
+[curious] Debinha quer um tênis novo e achou o mesmo modelo em duas lojas pela internet. Na loja A, o anúncio mostra cento e quarenta reais, com um relógio piscando: só hoje! Na loja B, cento e quarenta e quatro, com a entrega incluída. Qual parece mais barata?
 
-[engaging, conversational voice] Chegou uma mensagem prometendo mais vinte reais de desconto em troca de um código de acesso. Pare aqui. Não compartilhe código nem senha. Feche a mensagem e procure um adulto de confiança para consultar o canal oficial. Use apenas os valores confirmados.
+[confident, clear, unhurried voice] Antes de correr, abra o carrinho, porque é ali que aparece o total. Na loja A, o carrinho acrescenta dezoito de frete e tira doze de um desconto oficial da loja. Então monte o total de A juntando o produto e o frete e tirando o desconto uma vez só, e só depois compare com B. Quem decide é a conta, não o relógio do anúncio.
 
-[engaging, conversational voice] Além do preço, confira prazo, identidade do vendedor e se a cobrança se repete. Um teste gratuito pode virar assinatura. A urgência do anúncio não impede que você faça uma pausa. Mostre quais dados sustentam sua comparação.
+[thoughtful] E, de repente, chega uma mensagem: mande o código que chegou no seu celular e ganhe mais vinte reais de desconto! Código e senha não se mandam para ninguém, nem um pedacinho deles, porque eles abrem a sua conta. O certo é parar, fechar a mensagem e chamar um adulto de confiança para conferir no canal oficial da loja. Com os dados confirmados, qual loja sai mais barata?
 ```
 
-## Parte 2. Como pensar e conferir suas respostas
+## Parte 2. O que a pergunta pede?
 
-**Objetivo:** Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.
+**Objetivo:** Achar a palavra que decide uma pergunta, a unidade e o período da resposta, separar os dados que ela pede e conferir o resultado por estimativa.
 
 **Clipe:** `olitef-inventor-fundamentos-a13-p02`
 
-**Na tela:** No "Uma equipe recebeu duzentos e quarenta reais e devolveu duzentos e setenta e seis depois de três meses", sublinhar a expressão do período e separar capital, montante e prazo. No "Comece pela diferença", montar uma barra de dez por cento e outra de cinco ao lado de trinta e seis reais. No "Uma colega escolheu cinco por cento porque viu três meses", contrastar a taxa do período com uma taxa mensal simples e demonstrar a revisão sem cronômetro.
+**Na tela:** No "Numa prova, às vezes a gente erra uma conta", helena em plano médio, com um balão de pergunta ao lado. No "o plano de celular de Dedé custa trinta reais por mês", dedé à mesa com o celular; um cartão com 30 por mês e a pergunta quanto no ano?, com as palavras ainda sem destaque. No "Qual é a palavra que decide?", o cartão parado, sem palavra sublinhada. Pausa de três segundos. No "É ano", a palavra ano ganha um sublinhado. No "trezentos e sessenta reais por ano", um calendário de doze meses com 30 em cada um e 360 embaixo; o 30 sozinho aparece apagado ao lado, como a resposta de outra pergunta. Câmera parada. No "vale seguir quatro passos", quatro ícones em fila, sem relógio nem nota: um olho lendo, um sublinhado, uma lupa nos dados e um visto de conferir. No "Palavras como total, por mês e exceto", as três palavras em cartões, cada uma com o seu sublinhado. No "Agora uma questão de prova", um cartão de questão com duas barras alinhadas, 240 e 276, e a linha do tempo de três meses; nenhuma palavra sublinhada. No "A questão pede a taxa total do período", a frase da pergunta aparece no cartão, ainda sem destaque. No "quais dados você vai usar?", as barras sem nenhuma parte destacada e a pergunta sem sublinhado. Pausa de quatro segundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Uma equipe recebeu duzentos e quarenta reais e devolveu duzentos e setenta e seis depois de três meses. A questão pede a taxa total do período. Antes de abrir as alternativas, destaque a palavra total. Que unidade a resposta precisa ter?
+[upbeat, welcoming voice] Numa prova, às vezes a gente erra uma conta que sabia fazer só porque respondeu outra pergunta. Olha este caso: o plano de celular de Dedé custa trinta reais por mês, e a questão pergunta quanto ele gasta no ano. Qual é a palavra que decide?
 
-[engaging, conversational voice] Comece pela diferença. Foram trinta e seis reais de juros. Para transformar em taxa, divida os juros pelo capital recebido. Dá para conferir por estimativa. Dez por cento de duzentos e quarenta são vinte e quatro, e cinco por cento são doze.
+[engaging, energetic, conversational voice] É ano. Então a resposta não é trinta, que é o valor de um mês, e sim doze vezes trinta, trezentos e sessenta reais por ano. Por isso vale seguir quatro passos: ler a pergunta com calma, achar a palavra que decide e a unidade da resposta, separar só os dados que ela pede e, no fim, conferir por estimativa se a resposta faz sentido. Palavras como total, por mês e exceto mudam tudo.
 
-[engaging, conversational voice] Uma colega escolheu cinco por cento porque viu três meses. Que pergunta ela pode ter respondido? Volte à unidade e ao regime de juros. Em uma prova, marque dúvidas para revisar, confira palavras como exceto e compare cada afirmativa com os dados antes de entregar.
+[curious] Agora uma questão de prova: uma equipe pegou duzentos e quarenta reais emprestados e devolveu duzentos e setenta e seis, três meses depois, sem outras cobranças. A questão pede a taxa total do período. Qual é a palavra que decide, e quais dados você vai usar?
 ```

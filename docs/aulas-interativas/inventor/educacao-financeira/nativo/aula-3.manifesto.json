@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Comparar o que realmente se compra\n\nComparar quantidades equivalentes, preço por unidade e custo completo.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a03-p01"
+      "plannedVideo": "Título: Comparar o que realmente se compra\n\nComparar ofertas pelo preço por unidade e pelo total da mesma quantidade, incluindo a entrega.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a03-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nRelacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a03-p02"
+      "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nCalcular quanto falta para uma meta, prever o prazo com aportes iguais e comparar dois ajustes quando um aporte muda.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a03-p02"
     },
     {
       "key": "faca-voce",
@@ -32,7 +32,7 @@
                 "kind": "faisca_game",
                 "prompt": "Monte os totais para a mesma quantidade.",
                 "hints": [
-                  "Use três pacotes de A e dois de B. Some um frete ao pedido de A.",
+                  "Quantos pacotes de cada loja fazem sessenta adesivos? Veja como cada loja cobra a entrega.",
                   "Quanto A economiza em produtos? Compare esse valor ao frete único."
                 ],
                 "config": {
@@ -66,7 +66,7 @@
                   "inicio": [[1, 2, 0]],
                   "fim": 1,
                   "previsao": 1,
-                  "ajuste": "Revise o registro. Use três pacotes de A e dois de B. Some um frete ao pedido de A.",
+                  "ajuste": "Revise o registro. Quantos pacotes de cada loja fazem sessenta adesivos? Veja como cada loja cobra a entrega.",
                   "tente": "Teste a explicação. Quanto A economiza em produtos? Compare esse valor ao frete único.",
                   "explanation": "Em A, cada adesivo custa R$ 0,70 antes da entrega. Os R$ 42 viram R$ 48. B entrega os mesmos 60 adesivos por R$ 46."
                 }
@@ -130,7 +130,7 @@
     {
       "key": "parte-1",
       "title": "Comparar o que realmente se compra",
-      "objective": "Comparar quantidades equivalentes, preço por unidade e custo completo.",
+      "objective": "Comparar ofertas pelo preço por unidade e pelo total da mesma quantidade, incluindo a entrega.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -144,7 +144,7 @@
     {
       "key": "parte-2",
       "title": "Quanto falta e em quanto tempo?",
-      "objective": "Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.",
+      "objective": "Calcular quanto falta para uma meta, prever o prazo com aportes iguais e comparar dois ajustes quando um aporte muda.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

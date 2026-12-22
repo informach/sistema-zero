@@ -1,13 +1,13 @@
-[curious] A mesma empresa pode oferecer uma dívida e uma participação. Na debênture, a empresa recebe um empréstimo. Na ação, quem compra passa a deter uma parte da empresa. Que compromisso muda de um caso para o outro?
+[upbeat, welcoming voice] Debinha estava ao lado da avó quando o aplicativo do banco mostrou uma lista: CDB, debênture, ação. A avó perguntou: e quem fica com o meu dinheiro? Ótima pergunta, e o segredo é seguir a seta até quem emitiu o papel, que nem sempre é o dono do aplicativo.
 
-[engaging, conversational voice] No Certificado de Depósito Bancário, o CDB, o emissor é o banco. No Recibo de Depósito Cooperativo, o RDC, o depósito é feito em uma cooperativa de crédito. Identificar o emissor ajuda a investigar quem deve pagar.
+[engaging, energetic, conversational voice] Num CDB, a pessoa empresta para um banco: quem emite e deve é o banco que aparece no papel, mesmo quando a oferta está no aplicativo de outro. Numa debênture, quem pega o dinheiro emprestado é uma empresa, como uma fábrica de bicicletas. Nesses casos, quem aplica é credor: tem o direito de receber de volta, com juros, se o emissor conseguir pagar. Já a ação é diferente. Ela não é empréstimo, é um pedaço da empresa, como uma fatia de pizza, e quem tem uma ação é sócio: pode ganhar ou perder junto com a empresa.
 
-[engaging, conversational voice] A letra de crédito imobiliário e a letra de crédito do agronegócio são chamadas de LCI e LCA. São emitidas por instituições financeiras. O setor indicado não torna o comprador dono de um imóvel ou de uma fazenda. Verifique sempre prazo, remuneração e proteção aplicável.
+[curious] Agora pense numa cooperativa de crédito, que funciona como um banco dos próprios associados. Quando alguém deposita nela, para onde aponta a seta, e esse depósito é dívida ou participação?
 
 [long pause]
 
-[curious] Duas marcas de banco representam dois limites de proteção? Vamos investigar um único titular com cento e setenta mil reais em CDB e noventa e cinco mil em RDB. Ambos são elegíveis e os valores já incluem juros.
+[curious] Lembra do CDB, em que a pessoa empresta para o banco? E se o banco quebrar e não conseguir devolver? Para alguns produtos, como o CDB, o RDB e a poupança, existe uma proteção chamada FGC, o Fundo Garantidor de Créditos. Ele funciona como um escudo: se o banco não pagar, o FGC devolve o dinheiro, até um limite.
 
-[engaging, conversational voice] Na garantia ordinária do Fundo Garantidor de Créditos, o limite é de duzentos e cinquenta mil reais por CPF ou CNPJ, por instituição ou conglomerado financeiro. Some as posições desse grupo antes de aplicar o limite. Existe ainda um teto global de um milhão de reais em quatro anos.
+[engaging, energetic, conversational voice] Só que o escudo tem regras escritas. Ele não cobre tudo: ação, debênture e título do Tesouro ficam de fora, mesmo quando aparecem no aplicativo de um banco. E o limite é de duzentos e cinquenta mil reais por pessoa, em cada grupo de bancos. Grupo, aqui, é uma família de bancos com o mesmo dono, que os contratos chamam de conglomerado. Se alguém tem duzentos mil num banco do grupo Sol e cento e cinquenta mil num banco do grupo Lua, são dois grupos, cada um com o seu limite, e tudo fica coberto.
 
-[engaging, conversational voice] A proteção depende de condições. Cooperativas têm o FGCoop, com regulamento próprio. Ações, cotas de fundos, debêntures e títulos do Tesouro não recebem essa garantia ordinária do FGC. Comprar pelo aplicativo de um banco não muda a natureza do produto.
+[thoughtful] Agora uma pessoa tem cento e setenta mil reais num CDB e noventa e cinco mil num RDB, em dois bancos com nomes diferentes, mas do mesmo grupo. Cada banco ganha o seu escudo, ou os dois dividem um só? E quanto ficaria fora?

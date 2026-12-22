@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-inventor",
   "lessonSlug": "educacao-financeira-inventor-aula-7",
-  "title": "Entender a economia",
+  "title": "Notícias da economia",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: A taxa de referência e o Copom\n\nDistinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a07-p01"
+      "plannedVideo": "Título: A taxa de referência e o Copom\n\nReconhecer a Selic como taxa básica decidida pelo Copom, ler a unidade e o período de cada indicador e calcular uma mudança em pontos percentuais.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a07-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Produção não conta toda a história\n\nExplicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a07-p02"
+      "plannedVideo": "Título: Produção não conta toda a história\n\nExplicar que o PIB soma os bens e serviços finais produzidos num lugar e num período, sem contar duas vezes nem incluir revendas, e discutir o que esse total não mostra.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a07-p02"
     },
     {
       "key": "faca-voce",
@@ -85,8 +85,8 @@
                 "kind": "faisca_game",
                 "prompt": "Monte o total de bens e serviços finais novos.",
                 "hints": [
-                  "O preço do pão já contém a farinha. O celular foi produzido em outro período.",
-                  "Um total da cidade não mostra quanto chegou a cada família."
+                  "Pergunte de cada linha: foi produzido agora? Já está dentro de outro produto?",
+                  "Volte à pergunta: o que você precisaria saber sobre cada pessoa?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -120,8 +120,8 @@
                   "inicio": [[1, 3]],
                   "fim": 0,
                   "previsao": 0,
-                  "ajuste": "Revise o registro. O preço do pão já contém a farinha. O celular foi produzido em outro período.",
-                  "tente": "Teste a explicação. Um total da cidade não mostra quanto chegou a cada família.",
+                  "ajuste": "Revise o registro. Pergunte de cada linha: foi produzido agora? Já está dentro de outro produto?",
+                  "tente": "Teste a explicação. Volte à pergunta: o que você precisaria saber sobre cada pessoa?",
                   "explanation": "Pães e serviços somam R$ 240. A farinha já está no pão. Para estudar bem-estar também precisamos conhecer renda, acesso a serviços e outras condições."
                 }
               }
@@ -135,7 +135,7 @@
     {
       "key": "parte-1",
       "title": "A taxa de referência e o Copom",
-      "objective": "Distinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.",
+      "objective": "Reconhecer a Selic como taxa básica decidida pelo Copom, ler a unidade e o período de cada indicador e calcular uma mudança em pontos percentuais.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -149,7 +149,7 @@
     {
       "key": "parte-2",
       "title": "Produção não conta toda a história",
-      "objective": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
+      "objective": "Explicar que o PIB soma os bens e serviços finais produzidos num lugar e num período, sem contar duas vezes nem incluir revendas, e discutir o que esse total não mostra.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

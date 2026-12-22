@@ -38,7 +38,7 @@
   "discount": [
     "Aplique o aumento primeiro.",
     "Experimente usar o preço antigo.",
-    "Teste o desconto sobre o novo preço.",
+    "Agora teste a outra base.",
     "O preço final mudou quando a base mudou."
   ],
   "growth": [
@@ -68,7 +68,7 @@
   "race": [
     "Avance um mês nas duas aplicações.",
     "Os dois saldos são iguais. Veja o segundo mês.",
-    "Surgiu uma diferença de 34 centavos. Vou voltar ao primeiro mês.",
+    "Surgiu uma diferença. Vou voltar ao primeiro mês.",
     "A diferença sumiu. No mês seguinte, qual saldo volta a render?"
   ],
   "time": [

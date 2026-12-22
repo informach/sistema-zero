@@ -1,0 +1,84 @@
+"""Gera aula-NN.storyboard.md e cenas.json do Inventor a partir de um só conjunto de dados (cenas_dados.py).
+
+Uso, na raiz do repositório:
+    python docs/aulas-interativas/inventor/educacao-financeira/producao-flat2d/gerar_storyboards.py
+
+A fala vem de roteiros/curso.json; cenas_dados.py guarda só a cena, a atuação, as pausas e o último quadro de cada
+clipe, e o mesmo conjunto monta o Na tela do curso.json (aplicar_revisao_20261222.py). Cada âncora precisa existir
+literalmente na fala: o gerador recusa a âncora que não está lá. Depois de gerar, rode conferir.py.
+"""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+SAIDA = Path(__file__).resolve().parent
+sys.path.insert(0, str(SAIDA))
+from cenas_dados import AULAS, CENARIOS, NOMES  # noqa: E402
+
+PASTA = SAIDA.parent
+curso = json.loads((PASTA / 'roteiros/curso.json').read_text(encoding='utf-8'))
+partes = {p['key']: (li, p) for li, l in enumerate(curso['lessons'], 1) for p in l['parts']}
+
+
+def duracao(parte, linhas):
+    palavras = len(parte['script'].split())
+    return round(palavras / 2.3 + sum(l['pausa'] or 0 for l in linhas))
+
+
+def objetos_md(objs):
+    return ', '.join('`' + o + '`' for o in objs)
+
+
+cenas = dict(curso='olitef-inventor-fundamentos', versao=1, clipes=[])
+for n, aula in AULAS.items():
+    licao = curso['lessons'][n - 1]
+    md = [f'# Aula {n} · {licao["title"]}', '',
+          f'**Objetivo observável:** {aula["objetivo"]} · **BNCC:** {aula["bncc"].replace(" · ", ", ")} · **Faça você:** {aula["faca"]}', '',
+          'A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.', '']
+    for chave, clipe in aula['clipes'].items():
+        li, parte = partes[chave]
+        assert li == n, chave
+        linhas = clipe['linhas']
+        for l in linhas:
+            assert l['ancora'] in parte['script'], (chave, l['ancora'])
+        seg = duracao(parte, linhas)
+        pausas = [l['pausa'] for l in linhas if l['pausa']]
+        md += [f'## Clipe {chave} · {parte["title"]}',
+               f'Duração estimada: {seg} s (pela fala, com {sum(pausas)} s de pausas) · Elenco: ' + ', '.join(NOMES[e] for e in clipe['elenco']) + f' · Cenário: {CENARIOS[clipe["cenario"]]}', '',
+               '| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |',
+               '| --- | --- | --- | --- | --- | --- | --- |']
+        for i, l in enumerate(linhas, 1):
+            md.append(f'| {i} | “{l["ancora"]}” | {l["plano"]} | {l["imagem"]} | {l["atuacao"]} | {l["fica"]} | {l["funcao"]} |')
+        md += ['', f'**Pausas de participação:** {len(pausas)}, somando {sum(pausas)} s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.',
+               '', f'**Último quadro:** {clipe["termina"]}', '',
+               '**Acervo usado:** elenco ' + ', '.join('`' + e + '`' for e in clipe['elenco']) + f'; cenário `{clipe["cenario"]}`; objetos {objetos_md(clipe["objetos"])}. O que ainda falta desenhar está no [README](README.md).', '']
+        planos, eventos, ultimo = [], [], None
+        for l in linhas:
+            if (l['plano'], l['plano_alvo']) != ultimo:
+                p = dict(ancora=l['ancora'], plano=l['plano'])
+                if l['plano_alvo']:
+                    p['alvo'] = l['plano_alvo']
+                planos.append(p)
+                ultimo = (l['plano'], l['plano_alvo'])
+            if l['alvo'] != 'helena':
+                eventos.append(dict(ancora=l['ancora'], alvo=l['alvo'], mecanismo=l['mecanismo'], detalhe=l['imagem'].replace('**', '')))
+            if l['pose']:
+                e = dict(ancora=l['ancora'], alvo='helena', pose=l['pose'])
+                if l['pausa']:
+                    e['pausaS'] = l['pausa']
+                eventos.append(e)
+            elif l['pausa']:
+                raise ValueError('pausa sem pose: ' + chave)
+        cenas['clipes'].append(dict(clipe=chave, aula=n, duracaoEstimadaS=seg, elenco=clipe['elenco'], cenario=clipe['cenario'], objetos=clipe['objetos'], planos=planos, eventos=eventos, terminaEm=clipe['termina']))
+    (SAIDA / f'aula-{n:02d}.storyboard.md').write_bytes(('\n'.join(md)).encode('utf-8'))
+(SAIDA / 'cenas.json').write_bytes((json.dumps(cenas, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
+# O repositório formata JSON com o Biome; sem ele o cenas.json sai válido, só com outra quebra de linha.
+RAIZ = SAIDA.parents[4]
+biome = RAIZ / 'node_modules/.bin' / ('biome.exe' if sys.platform == 'win32' else 'biome')
+if not biome.exists():
+    biome = RAIZ / 'node_modules/.bin/biome'
+if biome.exists():
+    subprocess.run([str(biome), 'format', '--write', (SAIDA / 'cenas.json').relative_to(RAIZ).as_posix()], cwd=RAIZ, check=True, capture_output=True, shell=sys.platform == 'win32')
+total = sum(c['duracaoEstimadaS'] for c in cenas['clipes'])
+print(f"{len(cenas['clipes'])} clipes; duração total estimada {total} s; de {min(c['duracaoEstimadaS'] for c in cenas['clipes'])} a {max(c['duracaoEstimadaS'] for c in cenas['clipes'])} s por clipe.")

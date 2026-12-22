@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Uma parcela faz parte de um compromisso\n\nComparar total, prazo e condições de crédito e distinguir juros de amortização.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a06-p01"
+      "plannedVideo": "Título: O que a prestação paga?\n\nSeparar a prestação de um empréstimo em juros do mês e amortização e explicar por que só a amortização diminui a dívida.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a06-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nRelacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a06-p02"
+      "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nComparar um aumento de renda com um aumento de preço, reconhecer a perda de poder de compra e distinguir o preço de uma cesta da inflação medida por um índice.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a06-p02"
     },
     {
       "key": "faca-voce",
@@ -32,7 +32,7 @@
                 "kind": "faisca_game",
                 "prompt": "Separe os juros da parte que reduz a dívida.",
                 "hints": [
-                  "Calcule 5% de R$ 300. Retire os juros da prestação para achar a amortização.",
+                  "Ache primeiro os juros do mês sobre o saldo. Que parte da prestação sobra depois deles?",
                   "A prestação tem duas funções. Some suas duas partes."
                 ],
                 "config": {
@@ -66,7 +66,7 @@
                   "inicio": [[3, 1, 2]],
                   "fim": 1,
                   "previsao": 1,
-                  "ajuste": "Revise o registro. Calcule 5% de R$ 300. Retire os juros da prestação para achar a amortização.",
+                  "ajuste": "Revise o registro. Ache primeiro os juros do mês sobre o saldo. Que parte da prestação sobra depois deles?",
                   "tente": "Teste a explicação. A prestação tem duas funções. Some suas duas partes.",
                   "explanation": "A prestação cobre R$ 15 de juros e amortiza R$ 80. O saldo devedor passa a R$ 220. Não se descontam os R$ 95 inteiros do principal."
                 }
@@ -129,8 +129,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Uma parcela faz parte de um compromisso",
-      "objective": "Comparar total, prazo e condições de crédito e distinguir juros de amortização.",
+      "title": "O que a prestação paga?",
+      "objective": "Separar a prestação de um empréstimo em juros do mês e amortização e explicar por que só a amortização diminui a dívida.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -144,7 +144,7 @@
     {
       "key": "parte-2",
       "title": "O mesmo dinheiro compra a mesma coisa?",
-      "objective": "Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.",
+      "objective": "Comparar um aumento de renda com um aumento de preço, reconhecer a perda de poder de compra e distinguir o preço de uma cesta da inflação medida por um índice.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
