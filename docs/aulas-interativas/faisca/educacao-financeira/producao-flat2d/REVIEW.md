@@ -132,3 +132,17 @@ Todas as correções abaixo já estão na fonte e nos derivados regenerados. Os 
 ## O que só a gravação e o teste com crianças confirmam
 
 A escuta da voz gerada (as direções são ponto de partida de ensaio), a duração real de cada pausa e se 50 s por clipe sustentam a atenção. A proposta pede o teste com três crianças da faixa antes da produção em lote; os pontos a observar são a resposta por gesto na aula 2, a compreensão do governo na aula 5 e do "talvez" na aula 6.
+
+## Segunda revisão (22/12/2026): BNCC, OLITEF e Zappy
+
+| Clipe | O que faltava | O que mudou |
+| --- | --- | --- |
+| 1.1 | A EF01MA19 pede moedas e cédulas do real, e o curso só mostrava fichas. A Helena não se apresentava | A moeda de um real aparece ao lado da ficha: "cada ficha é uma moeda de um real de faz de conta". A Helena se apresenta |
+| 1.2 | A nota não aparecia em nenhum lugar | "A gente pode pagar com moeda, com nota e também com o celular" |
+| 2 a 5 | A EF01MA19 estava declarada nas aulas 2 e 5, e a EF01MA16 nas aulas 4 e 5, sem atividade que as sustentasse | Declaração corrigida. A aula 5 ganhou a EI03EO07, sobre resolver combinados com respeito |
+
+A BNCC não tem Educação financeira como matéria. O que cada aula cobre, e até onde, está em [ALINHAMENTO.md](../../ALINHAMENTO.md). A OLITEF ainda não recebe esta idade: cada storyboard mostra a linha da matriz do curso como preparação de base.
+
+O Zappy entrou em um clipe de cada aula. Na 2.1 ele tenta desenhar com a bola; nas outras cinco, faz a pergunta que a criança faria.
+
+**Fica para depois.** Os títulos "O lugar da negociação" e "Conhecer uma participação" soam adultos para a faixa. Eles também estão na apostila, nas bibliotecas e nos roteiros de áudio já gerados, então a troca precisa ser feita em todos de uma vez, pelo workflow completo do curso.

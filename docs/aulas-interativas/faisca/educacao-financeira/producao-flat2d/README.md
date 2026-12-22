@@ -1,6 +1,6 @@
 # Educação financeira · Faísca · produção em flat 2D
 
-Doze clipes em seis aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 629 s no total, de 48 a 56 s por clipe, já com 3 a 8 s de pausas de participação em cada um.
+Doze clipes em seis aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 656 s no total, de 48 a 59 s por clipe, já com 3 a 8 s de pausas de participação em cada um.
 
 | Arquivo | Para que serve |
 | --- | --- |
@@ -22,7 +22,7 @@ A família vem do acervo canônico ([`art/aulas/flat-2d/prototipos.json`](../../
 | Dedé criança | `dede-crianca` | Camiseta azul-marinho com estrela, calça escura, tênis vermelho e óculos pretos, como no acervo. Figurinos de cena: meio avental amarelo-claro de vendedor na barraca de limonada (aula 6, a estrela da camiseta continua à vista) e bolsos da calça virados para fora quando está sem fichas (aula 5). | Brinca no quintal, pede emprestado, devolve, vende limonada, quer comprar o cartão. Sem voz própria. |
 | Figurantes | `figurante-pipoqueiro`, `figurantes-fila`, `figurantes-feira` | Adultos e crianças de fundo no mesmo traço, sem rosto detalhado: pipoqueiro de boné e avental, fila de clientes, feirante e cliente com sacola. Não são da família. | Só ambientam; nunca recebem destaque nem gesto que concorra com o conteúdo. |
 
-O Zappy não aparece nem fala nestes vídeos: ele orienta na página e no Faça você.
+O Zappy entra em seis clipes, um por aula, com uma dúvida curta citada pela Helena ou um engano que a criança desfaz (arte oficial; regras em `zappy_no_video.py`). Ele fica longe das fichas e nunca dá a resposta. Na página, continua orientando o Faça você. O alinhamento com a BNCC e a OLITEF está em [ALINHAMENTO.md](../../ALINHAMENTO.md).
 
 ### Poses e expressões
 
@@ -80,7 +80,8 @@ A ficha é a peça central: a mesma arte em todos os clipes e a mesma do Faça v
 | `sol`, `nuvem-chuva`, `bifurcacao` | Os dois caminhos do valor do cartão, com seis e quatro fichas na mesma escala das cinco | parados, piscando juntos | 6 |
 | `laranjas`, `contorno-continuo`, `contorno-tracejado` | O que se vende e o lugar, com dois tipos de traço | contornado, sem contorno | 6 |
 | `interrogacao`, `seta-troca` | Ponto de interrogação desenhado e a seta curva de ida e volta da troca | parado, pulsando | 1, 2, 4, 6 |
-| `meme-celular-cartola`, `meme-bola-sem-traco`, `meme-laco-presente` | Memes vetoriais de 2 s, no traço da aula | só no instante da comparação | 1, 2, 5 |
+| `moeda-um-real`, `nota-dois-reais` | Moeda e nota do real em desenho simplificado, sem reproduzir a nota verdadeira | paradas | 1 |
+| `cartola`, `meme-bola-sem-traco`, `meme-laco-presente` | Memes vetoriais de 2 s, no traço da aula | só no instante da comparação | 1, 2, 5 |
 
 ## Mecanismos do curso
 

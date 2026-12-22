@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_computacao",
                   "cena": "cartao",
-                  "historia": "A Debinha fez dois desenhos, uma flor e uma abelha, e gostou tanto da flor que quer ver de novo amanhã. Então ela guarda a flor no álbum e, olha só, o desenho fica pequenininho, como uma figurinha. Essa figurinha se chama miniatura: é a mesma flor, só que menor, para caber junto com os outros desenhos. No outro dia, o álbum está cheio de miniaturas. Como a Debinha vai achar a flor dela no meio de tantas? Aponte a flor. Daqui a pouco é você quem vai escolher um desenho para guardar e encontrar de novo.",
+                  "historia": "A Debinha fez dois desenhos no tablet, uma flor e uma abelha, e gostou tanto da flor que quer ver de novo amanhã. Então ela guarda a flor no álbum e, olha só, o desenho fica pequenininho, como uma figurinha. O Zappy estranhou: ué, essa é outra flor? É a mesma flor, só que menor, para caber junto com os outros desenhos. Essa figurinha se chama miniatura. No outro dia, o álbum está cheio de miniaturas. Como a Debinha vai achar a flor dela no meio de tantas? Aponte a flor. Daqui a pouco é você quem vai escolher um desenho para guardar e encontrar de novo.",
                   "titulo": "Meu desenho",
                   "depois": "Guardado! Encontre seu desenho entre as miniaturas."
                 },

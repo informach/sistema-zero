@@ -6,13 +6,13 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-6.md). V
 
 ## Clipe computacao-faisca-a06-p01 · Olhe o céu
 
-Duração estimada: 54 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `porta-do-quintal`
+Duração estimada: 56 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `porta-do-quintal`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Sabe o sinal de atravessar a rua,” | conjunto | Calçada com o sinal de pedestre: bonequinho parado no quadro de cima, bonequinho andando no de baixo, os dois apagados. | Helena ao lado do sinal | rua | analogia |
 | 2 | “Quando o bonequinho está parado,” | detalhe | Acende o quadro de cima, com o bonequinho parado. | Helena aponta o quadro de cima | quadro de baixo apagado | mostrar a condição |
-| 3 | “quando ele está andando,” | detalhe | Apaga o de cima e acende o de baixo, com o bonequinho andando. | Helena aponta o quadro de baixo | rua | mostrar a condição |
+| 3 | “quando ele está andando,” | detalhe | Apaga o de cima e acende o de baixo, com o bonequinho andando. Na calçada, Helena dá a mão para a Debinha. | Helena aponta o quadro de baixo | rua | mostrar a condição |
 | 4 | “mão parada na frente, assim.” | médio da professora | Helena mostra a palma para a câmera. **Pausa de 2 s.** | Helena `mao-pare` e espera | sinal | participar com o corpo |
 | 5 | “dedinhos andando no ar.” | médio da professora | Os dedos de Helena andam no ar. **Pausa de 2 s.** | Helena `dedos-andando` e espera | sinal | participar com o corpo |
 | 6 | “Na porta estão pendurados o guarda-chuva e o chapéu.” | conjunto | Íris para a porta do quintal: Debinha na porta, cabide com guarda-chuva fechado e chapéu de sol. | Helena aponta o cabide | céu ainda claro | situar |
@@ -26,7 +26,7 @@ Duração estimada: 54 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 
 ## Clipe computacao-faisca-a06-p02 · Piquenique no jardim
 
-Duração estimada: 56 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `jardim-piquenique`
+Duração estimada: 63 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `jardim-piquenique`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -35,10 +35,11 @@ Duração estimada: 56 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | 3 | “e se chover, a cesta vai para dentro da casinha.” | conjunto | Ao lado, outro quadrinho: nuvem e cesta na casinha. Os dois ficam no alto até o fim. | Helena aponta a casinha | cena | mostrar o combinado |
 | 4 | “abra os braços bem grandes.” | médio da professora | Helena abre os braços. **Pausa de 2 s.** | Helena `bracos-abertos` e espera | quadro do combinado | participar com o corpo |
 | 5 | “faça um telhado com as mãos em cima da cabeça.” | médio da professora | Helena junta as mãos sobre a cabeça. **Pausa de 2 s.** | Helena `telhado` e espera | quadro do combinado | participar com o corpo |
-| 6 | “ele olha o céu de novo cada vez que precisa escolher.” | conjunto | O céu passa de sol para nuvens e volta para sol; Dedé olha para cima a cada troca. Gramado e casinha não mudam de lugar. | Dedé olha para cima a cada troca | lugares | nomear a ideia |
-| 7 | “E se as gotas voltarem bem na hora do lanche?” | conjunto | Nuvens e gotas; Dedé fica parado no meio com a cesta. **Pausa de 3 s.** | Dedé `surpresa`; Helena `escuta` | Dedé e cesta | prever |
-| 8 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; a cena com chuva ao fundo. | Helena `apresentar` para a câmera | cena | passar a vez |
+| 6 | “O Zappy perguntou:” | conjunto | O Zappy aparece ao lado da cesta, olhando para cima; o céu continua de sol. | Zappy `pensando`; Helena olha para ele | céu e lugares | pergunta curta do Zappy |
+| 7 | “ele olha o céu de novo cada vez que precisa escolher.” | conjunto | O céu passa de sol para nuvens e volta para sol; Dedé olha para cima a cada troca. Gramado e casinha não mudam de lugar. | Dedé olha para cima a cada troca | lugares | nomear a ideia |
+| 8 | “E se as gotas voltarem bem na hora do lanche?” | conjunto | Nuvens e gotas; Dedé fica parado no meio com a cesta. **Pausa de 3 s.** | Dedé `surpresa`; Helena `escuta` | Dedé e cesta | prever |
+| 9 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; a cena com chuva ao fundo. | Helena `apresentar` para a câmera | cena | passar a vez |
 
 **Termina em:** Dedé parado no meio com a cesta, gotas caindo, gramado e casinha nos mesmos lugares, quadro do combinado no alto; Helena convidando.
 
-**Acervo usado:** `helena`, `dede-crianca`; cenário `jardim-piquenique`; objetos `gramado-com-arvore`, `casinha-com-telhado`, `toalha`, `cesta`, `sol`, `nuvem`, `gotas`, `quadro-do-combinado`.
+**Acervo usado:** `helena`, `dede-crianca`, `zappy`; cenário `jardim-piquenique`; objetos `gramado-com-arvore`, `casinha-com-telhado`, `toalha`, `cesta`, `sol`, `nuvem`, `gotas`, `quadro-do-combinado`.

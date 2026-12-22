@@ -6,7 +6,7 @@
 
 **Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-03.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta citada pela Helena, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
 **Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
@@ -28,12 +28,12 @@
 
 **Clipe:** `video-3-ideia`
 
-**Na tela:** No "O Dedé guardou os carrinhos em duas garagens", Dedé entre duas garagens de brinquedo, uma azul com quatro carrinhos e uma amarela com dois. No "Qual garagem tem mais carrinhos?", pausa com as garagens paradas. No "Um par, mais um par.", os carrinhos saem em pares, um de cada garagem, e uma linha liga cada par. No "dois carrinhos ficaram sem par", os dois carrinhos da garagem azul sem par ganham contorno. No "É como dar as mãos para atravessar a rua", desenho de 2 a 3 segundos: Dedé e Debinha de mãos dadas e um ursinho sem mão para dar. No "Aponte para os carrinhos que ficaram sem par.", pausa com os carrinhos sem par em destaque.
+**Na tela:** No "O Dedé guardou os carrinhos em duas garagens", Dedé entre duas garagens de brinquedo, uma azul com quatro carrinhos e uma amarela com dois. No "Qual garagem tem mais carrinhos?", pausa com as garagens paradas. No "Um par, mais um par.", os carrinhos saem em pares, um de cada garagem, e uma linha liga cada par. No "dois carrinhos ficaram sem par", os dois carrinhos da garagem azul sem par ganham contorno. No "É como dançar em pares", desenho de 2 a 3 segundos: Dedé e Debinha dançam de mãos dadas e o Zappy fica ao lado, sem par, batendo as asas no ritmo. No "Aponte para os carrinhos que ficaram sem par.", pausa com os carrinhos sem par em destaque.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé guardou os carrinhos em duas garagens. [curious] Qual garagem tem mais carrinhos? [short pause] [engaging, energetic, conversational voice] Dá para descobrir fazendo pares: um carrinho de cada garagem, lado a lado. [confident, clear, unhurried voice] Um par, mais um par. [pleased, lively voice] Olha só: dois carrinhos ficaram sem par, e os dois são da garagem azul. [engaging, energetic, conversational voice] Quem sobra sem par mostra o lado que tem mais. É como dar as mãos para atravessar a rua: quem fica sem mão para dar sobrou. [upbeat, encouraging voice] Aponte para os carrinhos que ficaram sem par. [short pause] Agora clique em Próxima parte.
+[upbeat, welcoming voice] O Dedé guardou os carrinhos em duas garagens. [curious] Qual garagem tem mais carrinhos? [short pause] [engaging, energetic, conversational voice] Dá para descobrir fazendo pares: um carrinho de cada garagem, lado a lado. [confident, clear, unhurried voice] Um par, mais um par. [pleased, lively voice] Olha só: dois carrinhos ficaram sem par, e os dois são da garagem azul. [engaging, energetic, conversational voice] Quem sobra sem par mostra o lado que tem mais. É como dançar em pares: a Debinha dança com o Dedé, e o Zappy sobrou, sem par. [upbeat, encouraging voice] Aponte para os carrinhos que ficaram sem par. [short pause] Agora toque em Próxima parte.
 ```
 
 ## Parte 2 · Passar um deixa igual
@@ -45,7 +45,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] O Dedé quer as duas garagens com o mesmo tanto de carrinhos. [curious] O que ele pode fazer? [short pause] [engaging, energetic, conversational voice] Ele pega um carrinho da garagem que tem mais e leva para a outra. Repare: uma garagem perde um e a outra ganha um. Por isso, uma mudança só já mexe nos dois lados. [confident, clear, unhurried voice] Vamos conferir com pares: um par, dois pares, três pares. [pleased, lively voice] Nenhum sobrou, então ficaram iguais. [upbeat, encouraging voice] Agora é a sua vez, com morangos. Um prato tem cinco, o outro tem três. Como deixar os dois pratos iguais? [short pause] Para descobrir, clique em Próxima parte.
+[engaging, energetic, conversational voice] O Dedé quer as duas garagens com o mesmo tanto de carrinhos. [curious] O que ele pode fazer? [short pause] [engaging, energetic, conversational voice] Ele pega um carrinho da garagem que tem mais e leva para a outra. Repare: uma garagem perde um e a outra ganha um. Por isso, uma mudança só já mexe nos dois lados. [confident, clear, unhurried voice] Vamos conferir com pares: um par, dois pares, três pares. [pleased, lively voice] Nenhum sobrou, então ficaram iguais. [upbeat, encouraging voice] Agora é a sua vez, com morangos. Um prato tem cinco, o outro tem três. Como deixar os dois pratos iguais? [short pause] Para descobrir, toque em Próxima parte.
 ```
 
 ## Faça você

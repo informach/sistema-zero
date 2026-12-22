@@ -2,17 +2,19 @@
 
 Conferir com pares que dois grupos têm o mesmo tanto e mostrar como descobriu. · Faça você: A fila comprida tem mais? Faça pares para descobrir: toque uma de cima e uma de baixo. Depois, outro caso: Ponha peças nas duas bandejas: uma em fila, outra espalhada. Deixe as duas iguais e toque em Conferir.
 
+BNCC: EI03EO04, EF01MA03 · Base para as olimpíadas (OBMEP Mirim e Canguru): conferir e mostrar como descobriu · [Alinhamento da faixa](../../ALINHAMENTO.md)
+
 Fala completa e Na tela: [roteiro da aula](../aulas/12-mostrar.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela.
 
 ## Clipe video-12-ideia · Fila comprida engana
 
-Duração estimada: 42 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O Dedé enfileirou os carrinhos bem separados, numa fila comprida.” | conjunto | Dedé e Debinha no tapete; a fila de carrinhos, comprida, em cima. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | tapete | situar |
 | 2 | “A Debinha deixou as bonecas juntinhas.” | conjunto | As quatro bonecas juntinhas embaixo. | Helena `apontar-d` (atencao) | carrinhos | situar |
-| 3 | “E o Dedé achou que tinha mais.” | conjunto | Dedé abre os braços, orgulhoso; Debinha cruza os braços. | Helena `repouso` (curiosa); Dedé `maos-ao-alto`; Debinha `pensar` | filas | apresentar o conflito |
+| 3 | “E o Dedé achou que tinha mais carrinhos do que bonecas.” | conjunto | Dedé abre os braços, orgulhoso; Debinha cruza os braços. | Helena `repouso` (curiosa); Dedé `maos-ao-alto`; Debinha `pensar` | filas | apresentar o conflito |
 | 4 | “Será?” | conjunto | Tudo parado. **pausa de 3 s** | Helena `escuta` (duvida) | tudo | prever |
 | 5 | “Um par, dois pares, três pares, quatro pares.” | detalhe | Uma linha liga cada carrinho a uma boneca quando o número é falado. | Helena `contar-dedos` (atencao) | pares já ligados | fazer pares |
 | 6 | “Nenhum ficou sem par.” | detalhe | As quatro linhas paradas. | Helena `apresentar` (descoberta); Dedé `surpresa`; Debinha `comemorar` | tudo | mostrar o resultado |

@@ -6,7 +6,7 @@
 
 **Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-02.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta citada pela Helena, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
 **Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
@@ -33,7 +33,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Na lagoa da praça, a Debinha está olhando os patinhos. Tem três patinhos nadando. [curious] E olha quem vem chegando: mais dois! [engaging, energetic, conversational voice] Antes de contar tudo, eu deixo os que chegaram um pouquinho separados, para a gente ver o que mudou. [curious] Quantos patinhos tem na lagoa agora? [short pause] [confident, clear, unhurried voice] Vamos contar todos: um, dois, três, quatro, cinco. [pleased, lively voice] Cinco patinhos! [engaging, energetic, conversational voice] Quando chega alguém, a turma fica maior. Por isso a gente conta todos, os que já estavam e os que chegaram. [upbeat, encouraging voice] Mostre com os dedos quantos patinhos chegaram. [short pause] Agora clique em Próxima parte.
+[upbeat, welcoming voice] Na lagoa da praça, a Debinha está olhando os patinhos. Tem três patinhos nadando. [curious] E olha quem vem chegando: mais dois! [engaging, energetic, conversational voice] Antes de contar tudo, eu deixo os que chegaram um pouquinho separados, para a gente ver o que mudou. [curious] Quantos patinhos tem na lagoa agora? [short pause] [confident, clear, unhurried voice] Vamos contar todos: um, dois, três, quatro, cinco. [pleased, lively voice] Cinco patinhos! [engaging, energetic, conversational voice] Quando chega alguém, a turma fica maior. Por isso a gente conta todos, os que já estavam e os que chegaram. [upbeat, encouraging voice] Mostre com os dedos quantos patinhos chegaram. [short pause] Agora toque em Próxima parte.
 ```
 
 ## Parte 2 · Saíram dois patinhos
@@ -45,7 +45,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Ficou tarde, e dois patinhos voltaram para o ninho. [curious] Quantos ficaram na lagoa? [short pause] [engaging, energetic, conversational voice] Repare: saíram dois, e a lagoa voltou a ficar como era no começo, com três patinhos. Quando alguém sai, a turma fica menor. E se os mesmos que chegaram vão embora, volta a ser como era antes. [upbeat, encouraging voice] Agora é a sua vez, no lago das pedras. Tem quatro pedras, e o carrinho trouxe mais duas. Quantas pedras vão ficar no lago? [short pause] Para descobrir, clique em Próxima parte.
+[engaging, energetic, conversational voice] Ficou tarde, e dois patinhos voltaram para o ninho. [curious] Quantos ficaram na lagoa? [short pause] [engaging, energetic, conversational voice] Repare: saíram dois, e a lagoa voltou a ficar como era no começo, com três patinhos. Quando alguém sai, a turma fica menor. E se os mesmos que chegaram vão embora, volta a ser como era antes. [upbeat, encouraging voice] Agora é a sua vez, no lago das pedras. Tem quatro pedras, e o carrinho trouxe mais duas. Quantas pedras vão ficar no lago? [short pause] Para descobrir, toque em Próxima parte.
 ```
 
 ## Faça você

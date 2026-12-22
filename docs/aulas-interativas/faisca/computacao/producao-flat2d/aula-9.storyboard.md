@@ -26,18 +26,19 @@ Duração estimada: 54 s (pela fala) · Elenco: Helena, Debinha criança, Dedé 
 
 ## Clipe computacao-faisca-a09-p02 · Hora de pedir ajuda
 
-Duração estimada: 57 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `sala-com-janela`
+Duração estimada: 64 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `sala-com-janela`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Às vezes a tela mostra uma coisa que a gente não esperava,” | conjunto | Debinha com o tablet; no tablet surge um aviso desenhado: câmera com ponto de interrogação, sem texto, sem botão de enviar. | Debinha `surpresa` | sala | situar |
-| 2 | “Você para e chama um adulto de confiança,” | conjunto | Debinha afasta as mãos do tablet e olha para o lado; Helena entra e fica ao lado dela, olhando o aviso. | Debinha tira as mãos; Helena chega calma | aviso inerte | pedir ajuda |
-| 3 | “Aponte para a pessoa que você chamaria.” | médio da professora | Helena se vira para a câmera; a cena fica parada. **Pausa de 3 s.** | Helena `escuta` | tudo | participar |
-| 4 | “E parar também é bom em outras horas,” | conjunto | Helena desliga o tablet e o deixa na mesa. | Helena `apresentar` | mesa | nomear a ideia |
-| 5 | “olhar bem longe, pela janela,” | conjunto | Debinha olha pela janela; árvores e céu ao longe. | Debinha olha para longe | tablet | mostrar a pausa |
-| 6 | “Estique comigo!” | conjunto | Helena e Debinha esticam os braços bem alto. **Pausa de 3 s.** | as duas `esticar` e esperam | tablet desligado | participar com o corpo |
-| 7 | “Agora é a sua vez:” | médio da professora | Helena baixa os braços e convida; o tablet continua desligado. | Helena `apresentar` para a câmera | tablet | passar a vez |
+| 2 | “E a sua foto é só sua,” | próximo | Ao lado da Debinha aparece, pequeno, o desenho dela da parte anterior; o aviso continua parado na tela. | Helena, no canto, olha para a câmera | aviso inerte | ligar a foto ao que é de cada um |
+| 3 | “Você para e chama um adulto de confiança,” | conjunto | Debinha afasta as mãos do tablet e olha para o lado; Helena entra e fica ao lado dela, olhando o aviso. | Debinha tira as mãos; Helena chega calma | aviso inerte | pedir ajuda |
+| 4 | “Aponte para a pessoa que você chamaria.” | médio da professora | Helena se vira para a câmera; a cena fica parada. **Pausa de 3 s.** | Helena `escuta` | tudo | participar |
+| 5 | “E parar também é bom em outras horas,” | conjunto | Helena desliga o tablet e o deixa na mesa. | Helena `apresentar` | mesa | nomear a ideia |
+| 6 | “olhar bem longe, pela janela,” | conjunto | Debinha olha pela janela; árvores e céu ao longe. | Debinha olha para longe | tablet | mostrar a pausa |
+| 7 | “Estique comigo e com o Zappy!” | conjunto | Helena e Debinha esticam os braços bem alto; o Zappy, perto da janela, abre as asas e fica parado. **Pausa de 3 s.** | as duas `esticar` e esperam | tablet desligado | participar com o corpo |
+| 8 | “Agora é a sua vez:” | médio da professora | Helena baixa os braços e convida; o tablet continua desligado. | Helena `apresentar` para a câmera | tablet | passar a vez |
 
 **Termina em:** tablet desligado na mesa, Helena e Debinha com os braços esticados, janela ao fundo.
 
-**Acervo usado:** `helena`, `debinha-crianca`; cenário `sala-com-janela`; objetos `tablet`, `aviso-desenhado-camera`, `janela`, `mesa`.
+**Acervo usado:** `helena`, `debinha-crianca`, `zappy`; cenário `sala-com-janela`; objetos `tablet`, `aviso-desenhado-camera`, `folha-desenho-debinha`, `janela`, `mesa`.

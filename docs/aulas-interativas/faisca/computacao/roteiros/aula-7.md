@@ -2,7 +2,7 @@
 
 Relacionar controle, aparelho e efeito visível.
 
-EI03CO07 · EI03CO08 · EI03CO09
+EI03CO07 · EI03CO08 · EI03CO09 · EF01CO06
 
 ## Um quarto iluminado
 
@@ -20,9 +20,9 @@ computacao-faisca-a07-p01
 
 computacao-faisca-a07-p02
 
-[upbeat, welcoming voice] O Dedé ganhou uma caixinha de música com dois botões, e cada botão tem um desenho. [engaging, energetic, conversational voice] Esses desenhos contam o que o botão faz. Esta bolinha com um risquinho em cima é o desenho de ligar, que aparece em muitos aparelhos da sua casa. Quando o Dedé toca nela, olha só: a música começa e as notinhas saem dançando. [interested, animated voice] E este outro é o sinal de mais, que quer dizer mais: mais música, mais forte. Toque nele no ar comigo! [short pause] Repare nas notinhas crescendo! [curious] E pensa comigo: se a caixinha estivesse desligada, será que o sinal de mais ia funcionar? [short pause] [upbeat, encouraging voice] Agora é a sua vez: acenda e apague a luz do quarto da Debinha e faça o ventilador do Dedé ventar.
+[upbeat, welcoming voice] O Dedé ganhou uma caixinha de música com dois botões, e cada botão tem um desenho. [engaging, energetic, conversational voice] Esses desenhos contam o que o botão faz. Esta bolinha com um risquinho em cima é o desenho de ligar, que aparece na televisão, no computador e em muitos aparelhos da sua casa. Quando o Dedé toca nela, olha só: a música começa e as notinhas saem dançando. [interested, animated voice] E este outro é o sinal de mais, que quer dizer mais: mais música, mais forte. Toque nele no ar comigo! [short pause] Repare nas notinhas crescendo! [curious] O Zappy ficou pensando: se a caixinha estivesse desligada, será que o sinal de mais ia funcionar? [short pause] [upbeat, encouraging voice] Agora é a sua vez: acenda e apague a luz do quarto da Debinha e faça o ventilador do Dedé ventar.
 
-**Na tela.** No "O Dedé ganhou uma caixinha de música", Dedé aparece com a caixinha fechada e os dois botões grandes na frente. No "Esta bolinha com um risquinho", o botão de ligar recebe um contorno e aparece grande ao lado. No "muitos aparelhos da sua casa", uma televisão, um ventilador e um rádio aparecem pequenos, cada um com o mesmo desenho. No "Quando o Dedé toca nela", a música começa e três notinhas saem da caixinha. No "o sinal de mais", o outro botão recebe contorno. No "Repare nas notinhas crescendo!", as notinhas ficam maiores e mais numerosas. No "se a caixinha estivesse desligada", a caixinha aparece pequena e apagada ao lado, sem notinhas, e nada é testado. Plano a plano em [aula-7.storyboard.md](../producao-flat2d/aula-7.storyboard.md).
+**Na tela.** No "O Dedé ganhou uma caixinha de música", Dedé aparece com a caixinha fechada e os dois botões grandes na frente. No "Esta bolinha com um risquinho", o botão de ligar recebe um contorno e aparece grande ao lado. No "muitos aparelhos da sua casa", uma televisão, um computador e um ventilador aparecem pequenos, cada um com o mesmo desenho. No "Quando o Dedé toca nela", a música começa e três notinhas saem da caixinha. No "o sinal de mais", o outro botão recebe contorno. No "Repare nas notinhas crescendo!", as notinhas ficam maiores e mais numerosas. No "O Zappy ficou pensando", o Zappy aparece no canto, longe dos botões. No "se a caixinha estivesse desligada", a caixinha aparece pequena e apagada ao lado, sem notinhas, e nada é testado. Plano a plano em [aula-7.storyboard.md](../producao-flat2d/aula-7.storyboard.md).
 
 **Faça você.** Ligue o ventilador.
 
@@ -30,4 +30,4 @@ computacao-faisca-a07-p02
 
 ## Para observar
 
-Com um adulto, procurem em casa o desenho de ligar em outros aparelhos e prevejam o efeito antes de usar. Comparem tocar na tela e pressionar uma tecla.
+Com um adulto, procurem em casa o desenho de ligar em outros aparelhos e prevejam o efeito antes de usar. Comparem tocar na tela e pressionar uma tecla. Achem também um brinquedo que funciona sem ligar, como a bola.

@@ -13,6 +13,14 @@
       "x": 1693,
       "y": 297,
       "escala": 0.96
+    },
+    {
+      "id": "zappy",
+      "x": 960,
+      "y": 0,
+      "escala": 0.56,
+      "de": "O Zappy olhou",
+      "ate": "Agora é a sua vez"
     }
   ],
   "pecas": [

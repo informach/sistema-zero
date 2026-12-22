@@ -8,12 +8,12 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-faisca-fundamentos-a04-p01`
 
-**Na tela:** No "Debinha tem uma caixa de guardar fichas", mostrar a caixa aberta com duas fichas e acender uma de cada vez. No "Agora ela fecha a tampa", fechar a tampa da caixa. No "O que você acha, quando abrir", pausar três segundos com a caixa fechada e Helena em escuta, sem som e sem brilho na caixa. No "Vamos abrir a caixa", abrir a tampa e mostrar as mesmas duas fichas, nos mesmos lugares. No "Siga essa ficha com o dedo até a caixa", mover a terceira ficha da mão de Debinha até a caixa por um trajeto pontilhado que fica visível. No "De onde veio a ficha nova?", pausar três segundos para a criança apontar, com o trajeto ainda à vista e sem duplicar a ficha. No "Agora é a sua vez de guardar uma ficha", voltar ao começo, com duas fichas na caixa e a terceira na mão de Debinha.
+**Na tela:** No "Debinha tem uma caixa de guardar fichas", mostrar a caixa aberta com duas fichas e acender uma de cada vez. No "Agora ela fecha a tampa", fechar a tampa da caixa. No "O Zappy perguntou", o Zappy aparece do lado de fora, olhando a caixa fechada. No "O que você acha?", pausar três segundos com a caixa fechada e Helena em escuta, sem som e sem brilho na caixa. No "Vamos abrir a caixa", abrir a tampa e mostrar as mesmas duas fichas, nos mesmos lugares. No "Siga essa ficha com o dedo até a caixa", mover a terceira ficha da mão de Debinha até a caixa por um trajeto pontilhado que fica visível. No "De onde veio a ficha nova?", pausar três segundos para a criança apontar, com o trajeto ainda à vista e sem duplicar a ficha. No "Agora é a sua vez de guardar uma ficha", voltar ao começo, com duas fichas na caixa e a terceira na mão de Debinha.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Debinha tem uma caixa de guardar fichas. Espie lá dentro: tem duas fichas. Agora ela fecha a tampa, e a gente espera um pouquinho. O que você acha, quando abrir, vai ter mais fichas?
+[curious] Debinha tem uma caixa de guardar fichas. Espie lá dentro: tem duas fichas. Agora ela fecha a tampa, e a gente espera um pouquinho. O Zappy perguntou: quando abrir, vai ter mais fichas? O que você acha?
 
 [pleased, lively voice] Vamos abrir a caixa. Uma, duas. Continuam duas! A caixa guardou, mas não fez ficha nova. Agora olha a mão de Debinha: ela tem mais uma ficha. Siga essa ficha com o dedo até a caixa.
 

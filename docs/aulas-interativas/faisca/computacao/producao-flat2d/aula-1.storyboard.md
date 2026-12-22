@@ -25,11 +25,11 @@ Duração estimada: 48 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 
 ## Clipe computacao-faisca-a01-p02 · Quando escurece
 
-Duração estimada: 56 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `ceu-noturno-cordao`
+Duração estimada: 56 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `ceu-noturno-cordao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “E quando escurece?” | conjunto | Fusão de 1 s: o céu do jardim escurece, aparecem lua e estrelas no fundo. | Helena olha para cima | cordão vazio | mudar o caso |
+| 1 | “E quando escurece?” | conjunto | Fusão de 1 s: o céu do jardim escurece, aparecem lua e estrelas no fundo. O Zappy, vaga-lume, aparece aceso no canto de baixo, longe do cordão, e fica ali até o fim. | Helena olha para cima; Zappy `saudacao` curta | cordão vazio | mudar o caso |
 | 2 | “O Dedé também fez um cordão,” | conjunto | Dedé entra segurando o cordão; lua, estrela, lua e estrela já penduradas; dois lugares tracejados no fim. | Dedé `apresentar` | Helena | situar |
 | 3 | “duas figuras de cada vez:” | próximo | Arco envolve lua e estrela; depois o segundo par. | Helena `apontar-d` acompanhando os arcos | lugares vazios | observar |
 | 4 | “Vamos lá!” | conjunto | Ícones de palma e mãos ao alto sobre lua e estrela; cada figura brilha quando o gesto dela acontece. | Helena alterna `palma` e `maos-ao-alto`; Dedé imita | fila e arcos | representar com o corpo |
@@ -37,6 +37,6 @@ Duração estimada: 56 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | 6 | “o jeito de repetir é o mesmo.” | comparação | A fila do jardim desce pequena sobre o céu; os arcos das duas filas acendem juntos. | Helena aponta uma fila e depois a outra | as figuras | transferir a ideia |
 | 7 | “Agora é a sua vez:” | médio da professora | Helena volta ao centro; as duas filas ficam com os lugares vazios pulsando. | Helena `apresentar` para a câmera | filas | passar a vez |
 
-**Termina em:** céu com lua, estrela, lua, estrela e dois lugares vazios; acima, a fila do jardim em tamanho menor, também com dois lugares vazios; Helena em repouso.
+**Termina em:** céu com lua, estrela, lua, estrela e dois lugares vazios; acima, a fila do jardim em tamanho menor, também com dois lugares vazios; Helena em repouso e Zappy parado no canto.
 
-**Acervo usado:** `helena`, `dede-crianca`; cenário `ceu-noturno-cordao`; objetos `cordao-seis-lugares`, `lua`, `estrela`, `arco-do-par`, `lugar-vazio`, `icone-palma`, `icone-maos-ao-alto`, `flor`, `abelha`.
+**Acervo usado:** `helena`, `dede-crianca`, `zappy`; cenário `ceu-noturno-cordao`; objetos `cordao-seis-lugares`, `lua`, `estrela`, `arco-do-par`, `lugar-vazio`, `icone-palma`, `icone-maos-ao-alto`, `flor`, `abelha`.

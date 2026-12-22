@@ -14,7 +14,7 @@ VOZ = CURSO / 'vozes'
 PROD = CURSO / 'producao-flat2d'
 PROD.mkdir(exist_ok=True)
 
-NOMES = {'helena': 'Helena', 'debinha-crianca': 'Debinha criança', 'dede-crianca': 'Dedé criança'}
+NOMES = {'helena': 'Helena', 'debinha-crianca': 'Debinha criança', 'dede-crianca': 'Dedé criança', 'zappy': 'Zappy'}
 PLANO = {'conjunto': 'conjunto', 'médio da professora': 'medio-da-professora', 'próximo': 'proximo',
          'detalhe': 'detalhe', 'comparação': 'comparacao', 'superior': 'superior'}
 

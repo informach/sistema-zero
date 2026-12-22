@@ -337,7 +337,13 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
       if (start > 0) check(start, start + 0.38, obj.id)
       if (end < duration) check(end - 0.18, end, obj.id)
       const actor = !('arte' in obj)
-      const xml = actor ? svg(obj.id, true) : svg(obj.arte)
+      // O Zappy entra como desenho pronto. Os data-* do acervo não existem no leitor do EdiSVG.
+      const xml =
+        obj.id === 'zappy'
+          ? svg('zappy', true).replace(/ data-[a-z-]+="[^"]*"/g, '')
+          : actor
+            ? svg(obj.id, true)
+            : svg(obj.arte)
       const box = xml
         .match(/viewBox="([^"]+)"/)?.[1]
         ?.split(/[ ,]+/)

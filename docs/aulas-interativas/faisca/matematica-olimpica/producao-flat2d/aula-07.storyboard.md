@@ -2,11 +2,13 @@
 
 Cobrir uma figura com peças, sem buraco e sem uma peça em cima da outra, girando a peça quando precisar. · Faça você: Cubra o quadrado tracejado com as duas peças. Depois, outro caso: Agora cubra este retângulo com as três peças.
 
+BNCC: EI03ET01, EF01MA14 · Base para as olimpíadas (OBMEP Mirim e Canguru): compor uma figura com peças · [Alinhamento da faixa](../../ALINHAMENTO.md)
+
 Fala completa e Na tela: [roteiro da aula](../aulas/07-montagem.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela.
 
 ## Clipe video-7-ideia · Sem buraco e sem peça em cima
 
-Duração estimada: 45 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Dedé criança `dede-pijama`
+Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `quarto-do-dede` · Figurino: Dedé criança `dede-pijama`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,13 +17,13 @@ Duração estimada: 45 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 3 | “Ficou bom?” | superior | O vão visível, parado. **pausa de 3 s** | Helena `escuta` (duvida); Dedé `pensar` | tudo | prever |
 | 4 | “ficou um buraco no meio” | superior | O vão ganha contorno pulsante. | Helena `apontar-d` (descoberta) | peças | mostrar o problema |
 | 5 | “Então ele empurra a peça até encostar.” | superior | A peça desliza e fecha o vão. | Helena `apresentar` (atencao) | a outra peça | corrigir |
-| 6 | “E se uma peça ficar em cima da outra?” | superior | Uma peça sobe em cima da outra, aparece um pedaço vazio do contorno e a peça volta. | Helena `apontar-d` (duvida) | contorno | mostrar o outro erro |
+| 6 | “e se uma peça ficar em cima da outra?” | superior | O Zappy, na beira do quadro e longe do vão, faz a pergunta. Uma peça sobe em cima da outra, aparece um pedaço vazio do contorno e a peça volta. | Helena `apontar-d` (duvida); Zappy `pensando` (curiosa) | contorno | mostrar o outro erro |
 | 7 | “Pronto: o cantinho ficou todo coberto.” | superior | O tapete coberto, sem vão. | Helena `apresentar` (satisfeita); Dedé `comemorar` | tudo | mostrar o resultado |
 | 8 | “Aponte onde estava o buraco.” | superior | Marca leve onde era o vão. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `apontar-d` | tudo | passar a vez |
 
 **Último quadro:** o tapete coberto com a marca leve de onde estava o buraco.
 
-**Acervo usado:** `helena`, `dede-crianca`, cenário `quarto-do-dede`, objetos `peca-de-encaixe`, `contorno-tracejado`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `dede-crianca`, `zappy`, cenário `quarto-do-dede`, objetos `peca-de-encaixe`, `contorno-tracejado`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-7-exemplo · Girar para caber
 

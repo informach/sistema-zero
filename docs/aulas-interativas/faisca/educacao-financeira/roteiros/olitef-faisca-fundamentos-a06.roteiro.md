@@ -8,7 +8,7 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-faisca-fundamentos-a06-p01`
 
-**Na tela:** No "Dedé montou uma barraca de limonada", mostrar a barraca com Dedé de avental e Debinha ao lado. No "Por isso ela ganhou este cartão com uma estrela", o cartão aparece na mão de Debinha e a câmera se aproxima dele. No "Hoje, o cartão vale cinco fichas", alinhar cinco fichas ao lado do cartão. No "Só que o valor do cartão pode mudar", abrir dois caminhos a partir do cartão: em cima, um sol com seis fichas; embaixo, uma nuvem de chuva com quatro fichas, na mesma escala das cinco. No "Mostre o caminho em que o cartão vale menos", pausar três segundos com os dois caminhos parados. No "E amanhã, vai fazer sol ou vai chover?", voltar à bifurcação com um ponto de interrogação no céu e os dois caminhos com o mesmo destaque, sem marcar nenhum como certo.
+**Na tela:** No "Dedé montou uma barraca de limonada", mostrar a barraca com Dedé de avental e Debinha ao lado. No "Por isso ela ganhou este cartão com uma estrela", o cartão aparece na mão de Debinha e a câmera se aproxima dele. No "Hoje, o cartão vale cinco fichas", alinhar cinco fichas ao lado do cartão. No "Só que o valor do cartão pode mudar", abrir dois caminhos a partir do cartão: em cima, um sol com seis fichas; embaixo, uma nuvem de chuva com quatro fichas, na mesma escala das cinco. No "Mostre o caminho em que o cartão vale menos", pausar três segundos com os dois caminhos parados. No "e amanhã, vai fazer sol ou vai chover?", o Zappy olha para o céu do lado de fora dos caminhos; voltar à bifurcação com um ponto de interrogação no céu e os dois caminhos com o mesmo destaque, sem marcar nenhum como certo.
 
 **Fala para ElevenLabs:**
 
@@ -17,7 +17,7 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 [interested, animated voice] Só que o valor do cartão pode mudar. Num dia de sol, todo mundo quer limonada, e o cartão passa a valer seis fichas. Num dia de chuva, quase ninguém compra, e ele passa a valer quatro. Mostre o caminho em que o cartão vale menos.
 
-[thoughtful] E amanhã, vai fazer sol ou vai chover? Ninguém sabe com certeza. Por isso o valor do cartão é um talvez: talvez suba, talvez desça. E aí, dá para prometer que amanhã o cartão vai valer mais?
+[thoughtful] O Zappy perguntou: e amanhã, vai fazer sol ou vai chover? Ninguém sabe com certeza, nem ele. Por isso o valor do cartão é um talvez: talvez suba, talvez desça. E aí, dá para prometer que amanhã o cartão vai valer mais?
 ```
 
 ## Parte 2. O lugar da negociação

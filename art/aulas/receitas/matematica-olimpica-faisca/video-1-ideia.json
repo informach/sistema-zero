@@ -137,7 +137,10 @@
     },
     {
       "ator": "dede-crianca",
-      "em": 1.2,
+      "em": {
+        "fala": "O Dedé está arrumando",
+        "offset": 0.6
+      },
       "pose": "pensar",
       "alvo": "mel",
       "segundos": 1.6

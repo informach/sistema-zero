@@ -5,14 +5,23 @@
     {
       "clipe": "olitef-faisca-fundamentos-a01-p01",
       "aula": 1,
-      "duracaoEstimadaS": 48,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "loja-brincadeira",
-      "objetos": ["ficha", "carteira", "lapis", "balcao-lugares", "seta-troca"],
+      "objetos": ["ficha", "carteira", "lapis", "balcao-lugares", "seta-troca", "moeda-um-real"],
       "planos": [
+        {
+          "ancora": "Oi! Eu sou a Helena.",
+          "plano": "médio"
+        },
         {
           "ancora": "Debinha quer um lápis novo para desenhar",
           "plano": "conjunto"
+        },
+        {
+          "ancora": "Sabe a moeda de um real?",
+          "plano": "detalhe",
+          "alvo": "moeda e ficha"
         },
         {
           "ancora": "Olha a carteira dela",
@@ -48,6 +57,11 @@
       ],
       "eventos": [
         {
+          "ancora": "Oi! Eu sou a Helena.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
           "ancora": "Debinha quer um lápis novo para desenhar",
           "alvo": "cena",
           "mecanismo": "aparecer",
@@ -57,6 +71,12 @@
           "ancora": "Debinha quer um lápis novo para desenhar",
           "alvo": "helena",
           "pose": "apresentar"
+        },
+        {
+          "ancora": "Sabe a moeda de um real?",
+          "alvo": "moeda-um-real",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Desenho simplificado de uma moeda de um real, grande, com o numeral 1. Em “cada ficha”, a ficha amarela com estrela aparece ao lado, do mesmo tamanho."
         },
         {
           "ancora": "Olha a carteira dela",
@@ -144,8 +164,8 @@
     {
       "clipe": "olitef-faisca-fundamentos-a01-p02",
       "aula": 1,
-      "duracaoEstimadaS": 52,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 58,
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "loja-brincadeira",
       "objetos": [
         "maquininha",
@@ -153,16 +173,23 @@
         "bolinha-azul",
         "picole",
         "balcao-lugares",
-        "meme-celular-cartola"
+        "cartola",
+        "moeda-um-real",
+        "nota-dois-reais"
       ],
       "planos": [
         {
-          "ancora": "Sabe quando um adulto paga alguma coisa",
+          "ancora": "A gente pode pagar com moeda",
+          "plano": "próximo",
+          "alvo": "moeda e nota"
+        },
+        {
+          "ancora": "Sabe quando um adulto encosta o celular na maquininha?",
           "plano": "próximo",
           "alvo": "maquininha"
         },
         {
-          "ancora": "Parece mágica, mas não é",
+          "ancora": "O Zappy perguntou: é mágica?",
           "plano": "médio"
         },
         {
@@ -194,26 +221,37 @@
       ],
       "eventos": [
         {
-          "ancora": "Sabe quando um adulto paga alguma coisa",
+          "ancora": "A gente pode pagar com moeda",
+          "alvo": "moeda-um-real",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma moeda de um real e uma nota de dois reais, em desenho simplificado, aparecem uma de cada vez; depois o celular."
+        },
+        {
+          "ancora": "A gente pode pagar com moeda",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Sabe quando um adulto encosta o celular na maquininha?",
           "alvo": "maquininha",
           "mecanismo": "aparecer",
           "detalhe": "Inserto desenhado: uma mão adulta encosta um celular numa maquininha, sem marca, sem aplicativo e sem números."
         },
         {
-          "ancora": "Sabe quando um adulto paga alguma coisa",
-          "alvo": "helena",
-          "pose": "apresentar"
-        },
-        {
-          "ancora": "Parece mágica, mas não é",
-          "alvo": "meme-celular-cartola",
+          "ancora": "O Zappy perguntou: é mágica?",
+          "alvo": "cartola",
           "mecanismo": "troca de estado",
-          "detalhe": "Meme vetorial de 2 s: o celular ganha uma cartola de mágico, que cai e some."
+          "detalhe": "O Zappy aparece do lado oposto ao celular com uma cartola de mágico. Em “Não é, não!”, a cartola cai e some."
         },
         {
-          "ancora": "Parece mágica, mas não é",
+          "ancora": "O Zappy perguntou: é mágica?",
+          "alvo": "zappy",
+          "pose": "pensando"
+        },
+        {
+          "ancora": "O Zappy perguntou: é mágica?",
           "alvo": "helena",
-          "pose": "pensar"
+          "pose": "repouso"
         },
         {
           "ancora": "Debinha tem um celular de faz de conta",
@@ -274,7 +312,7 @@
       "clipe": "olitef-faisca-fundamentos-a02-p01",
       "aula": 2,
       "duracaoEstimadaS": 53,
-      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
+      "elenco": ["helena", "debinha-crianca", "dede-crianca", "zappy"],
       "cenario": "mesa-desenho",
       "objetos": [
         "folha-casa",
@@ -304,7 +342,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "A bola é legal, mas bola não desenha",
+          "ancora": "O Zappy até tentou, mas bola não desenha!",
           "plano": "detalhe"
         },
         {
@@ -359,13 +397,18 @@
           "detalhe": "As três fichas vão para o balcão e o lápis para Debinha; um contorno progressivo traça o telhado da casa."
         },
         {
-          "ancora": "A bola é legal, mas bola não desenha",
+          "ancora": "O Zappy até tentou, mas bola não desenha!",
           "alvo": "meme-bola-sem-traco",
           "mecanismo": "trajeto",
-          "detalhe": "Meme vetorial de 2 s: a bola rola por cima da folha e não deixa traço."
+          "detalhe": "Quadro de humor de 2 s: o Zappy empurra a bola por cima de um papel em branco e nenhum traço aparece."
         },
         {
-          "ancora": "A bola é legal, mas bola não desenha",
+          "ancora": "O Zappy até tentou, mas bola não desenha!",
+          "alvo": "zappy",
+          "pose": "alivio"
+        },
+        {
+          "ancora": "O Zappy até tentou, mas bola não desenha!",
           "alvo": "helena",
           "pose": "apresentar"
         },
@@ -644,8 +687,8 @@
     {
       "clipe": "olitef-faisca-fundamentos-a03-p02",
       "aula": 3,
-      "duracaoEstimadaS": 49,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 56,
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "mesa-trilha",
       "objetos": ["bola", "ficha", "trilha-seis", "lugar-vazio"],
       "planos": [
@@ -659,7 +702,7 @@
           "alvo": "trilha"
         },
         {
-          "ancora": "Guardar um pouco de cada vez",
+          "ancora": "O Zappy perguntou: já dá para levar a bola?",
           "plano": "conjunto"
         },
         {
@@ -711,6 +754,22 @@
           "detalhe": "As quatro fichas acendem, uma por número falado."
         },
         {
+          "ancora": "O Zappy perguntou: já dá para levar a bola?",
+          "alvo": "trilha-seis",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy aparece no canto da mesa, longe da trilha. Os lugares vazios continuam à vista, sem destaque."
+        },
+        {
+          "ancora": "O Zappy perguntou: já dá para levar a bola?",
+          "alvo": "zappy",
+          "pose": "pensando"
+        },
+        {
+          "ancora": "O Zappy perguntou: já dá para levar a bola?",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
           "ancora": "Guardar um pouco de cada vez",
           "alvo": "bola",
           "mecanismo": "troca de estado",
@@ -739,8 +798,8 @@
     {
       "clipe": "olitef-faisca-fundamentos-a04-p01",
       "aula": 4,
-      "duracaoEstimadaS": 56,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 57,
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "mesa-caixa",
       "objetos": ["caixa-guardar", "ficha", "trajeto-pontilhado"],
       "planos": [
@@ -801,7 +860,23 @@
           "detalhe": "A tampa fecha."
         },
         {
-          "ancora": "O que você acha, quando abrir",
+          "ancora": "O Zappy perguntou: quando abrir",
+          "alvo": "caixa-guardar",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy aparece ao lado da mesa, olhando a caixa fechada."
+        },
+        {
+          "ancora": "O Zappy perguntou: quando abrir",
+          "alvo": "zappy",
+          "pose": "pensando"
+        },
+        {
+          "ancora": "O Zappy perguntou: quando abrir",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O que você acha?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -1027,8 +1102,8 @@
     {
       "clipe": "olitef-faisca-fundamentos-a05-p01",
       "aula": 5,
-      "duracaoEstimadaS": 51,
-      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
+      "duracaoEstimadaS": 53,
+      "elenco": ["helena", "debinha-crianca", "dede-crianca", "zappy"],
       "cenario": "barraca-suco",
       "objetos": ["ficha", "copo-suco", "calendario-sois", "meme-laco-presente"],
       "planos": [
@@ -1051,7 +1126,11 @@
           "alvo": "mão de Dedé"
         },
         {
-          "ancora": "Mas a ficha não virou dele",
+          "ancora": "O Zappy perguntou: então ela é dele para sempre?",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "emprestar não é dar de presente",
           "plano": "comparação"
         },
         {
@@ -1108,13 +1187,29 @@
           "detalhe": "Contorno na ficha na mão de Dedé."
         },
         {
-          "ancora": "Mas a ficha não virou dele",
+          "ancora": "O Zappy perguntou: então ela é dele para sempre?",
+          "alvo": "ficha",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy aparece atrás da barraca, longe da ficha."
+        },
+        {
+          "ancora": "O Zappy perguntou: então ela é dele para sempre?",
+          "alvo": "zappy",
+          "pose": "pensando"
+        },
+        {
+          "ancora": "O Zappy perguntou: então ela é dele para sempre?",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "emprestar não é dar de presente",
           "alvo": "meme-laco-presente",
           "mecanismo": "troca de estado",
           "detalhe": "Meme vetorial de 2 s: um laço de presente aparece sobre a ficha e é riscado com um X desenhado."
         },
         {
-          "ancora": "Mas a ficha não virou dele",
+          "ancora": "emprestar não é dar de presente",
           "alvo": "helena",
           "pose": "apresentar"
         },
@@ -1281,8 +1376,8 @@
     {
       "clipe": "olitef-faisca-fundamentos-a06-p01",
       "aula": 6,
-      "duracaoEstimadaS": 56,
-      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
+      "duracaoEstimadaS": 59,
+      "elenco": ["helena", "debinha-crianca", "dede-crianca", "zappy"],
       "cenario": "barraca-limonada",
       "objetos": [
         "cartao-estrela",
@@ -1369,13 +1464,18 @@
           "pausaS": 3
         },
         {
-          "ancora": "E amanhã, vai fazer sol ou vai chover?",
+          "ancora": "e amanhã, vai fazer sol ou vai chover?",
           "alvo": "interrogacao",
           "mecanismo": "aparecer",
-          "detalhe": "Volta à bifurcação com um ponto de interrogação no céu."
+          "detalhe": "Volta à bifurcação com um ponto de interrogação no céu. O Zappy olha para o alto, do lado de fora dos dois caminhos."
         },
         {
-          "ancora": "E amanhã, vai fazer sol ou vai chover?",
+          "ancora": "e amanhã, vai fazer sol ou vai chover?",
+          "alvo": "zappy",
+          "pose": "pensando"
+        },
+        {
+          "ancora": "e amanhã, vai fazer sol ou vai chover?",
           "alvo": "helena",
           "pose": "pensar"
         },

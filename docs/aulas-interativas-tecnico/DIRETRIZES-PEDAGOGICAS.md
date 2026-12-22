@@ -232,7 +232,7 @@ Exemplo: “Talvez você esteja pensando: ‘No meu jogo ainda não funcionou.�
 
 Registrar ID, clipe, personagem, frase exata, ocorrência e âncoras anterior/posterior no roteiro de produção. Não colocar essas notas no TXT de voz. Manter um personagem por aula e alternar quando fizer sentido; nenhuma cota de aparições ou intervenção em todo clipe. Os dois podem perguntar, descobrir e corrigir. Não transferir passos essenciais para uma faixa exclusiva do kids.
 
-O [contrato de voz](DIRETRIZES-VOZ-ELEVENLABS.md) define tags, pausas, arquivos e conferência da edição. Zappy permanece na página, separado da gravação.
+O [contrato de voz](DIRETRIZES-VOZ-ELEVENLABS.md) define tags, pausas, arquivos e conferência da edição. Nos cursos gravados, Zappy permanece na página, separado da gravação. Nas aulas animadas em flat 2D ele pode entrar na cena quando tiver função, com as regras do [contrato de storyboard](../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 
 ## 7. Como manter as decisões vivas
 

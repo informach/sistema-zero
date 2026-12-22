@@ -6,7 +6,7 @@
 
 **Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-11.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta citada pela Helena, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
 **Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
@@ -28,12 +28,12 @@
 
 **Clipe:** `video-11-ideia`
 
-**Na tela:** No "O Dedé tem uma caixa com carrinhos e bolas.", a caixa aberta, em corte, mostra os carrinhos e as bolas; Dedé de olhos fechados com a mão em cima. No "Pode sair um carrinho?", pausa com um cartão de carrinho ao lado da caixa. No "E uma boneca, pode sair?", pausa com um cartão de boneca ao lado da caixa. No "Não pode: não tem nenhuma boneca lá dentro.", o cartão da boneca ganha um contorno tracejado e fica de fora. No "pode sair uma bola?", pausa com um cartão de bola; Helena faz sim e não com a cabeça, devagar, sem responder.
+**Na tela:** No "O Dedé tem uma caixa com carrinhos e bolas.", a caixa aberta, em corte, mostra os carrinhos e as bolas; Dedé de olhos fechados com a mão em cima. No "Pode sair um carrinho?", pausa com um cartão de carrinho ao lado da caixa. No "e uma boneca, pode sair?", o Zappy aparece ao lado do cartão de boneca; pausa. No "Não pode: não tem nenhuma boneca lá dentro.", o cartão da boneca ganha um contorno tracejado e fica de fora. No "pode sair uma bola?", pausa com um cartão de bola; Helena faz sim e não com a cabeça, devagar, sem responder.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé tem uma caixa com carrinhos e bolas. Ele vai pegar um brinquedo sem olhar. [curious] Pode sair um carrinho? [short pause] [engaging, energetic, conversational voice] Pode, porque tem carrinho na caixa. [curious] E uma boneca, pode sair? [short pause] [engaging, energetic, conversational voice] Não pode: não tem nenhuma boneca lá dentro. Antes de dizer o que pode sair, a gente olha o que tem dentro. O que não está lá dentro não pode sair. [upbeat, encouraging voice] Responda com a cabeça, sim ou não: pode sair uma bola? [short pause] Agora clique em Próxima parte.
+[upbeat, welcoming voice] O Dedé tem uma caixa com carrinhos e bolas. Ele vai pegar um brinquedo sem olhar. [curious] Pode sair um carrinho? [short pause] [engaging, energetic, conversational voice] Pode, porque tem carrinho na caixa. [curious] O Zappy perguntou: e uma boneca, pode sair? [short pause] [engaging, energetic, conversational voice] Não pode: não tem nenhuma boneca lá dentro. Antes de dizer o que pode sair, a gente olha o que tem dentro. O que não está lá dentro não pode sair. [upbeat, encouraging voice] Responda com a cabeça, sim ou não: pode sair uma bola? [short pause] Agora toque em Próxima parte.
 ```
 
 ## Parte 2 · Quando só tem um tipo
@@ -45,7 +45,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Agora o Dedé guardou só bolas num saco. [curious] Se ele pegar um brinquedo sem olhar, o que vai sair? [short pause] [engaging, energetic, conversational voice] Uma bola, com certeza, porque só tem bola. Quando só tem um tipo, vai sair esse tipo, com certeza. Mas na caixa misturada, a bola pode sair e pode não sair: é possível, mas não é certeza. [upbeat, encouraging voice] Agora é a sua vez. A sacola tem três estrelas. O que pode sair dela, e o que não pode? [short pause] Para descobrir, clique em Próxima parte.
+[engaging, energetic, conversational voice] Agora o Dedé guardou só bolas num saco. [curious] Se ele pegar um brinquedo sem olhar, o que vai sair? [short pause] [engaging, energetic, conversational voice] Uma bola, com certeza, porque só tem bola. Quando só tem um tipo, vai sair esse tipo, com certeza. Mas na caixa misturada, a bola pode sair e pode não sair: é um talvez. [upbeat, encouraging voice] Agora é a sua vez. A sacola tem três estrelas. O que pode sair dela, e o que não pode? [short pause] Para descobrir, toque em Próxima parte.
 ```
 
 ## Faça você

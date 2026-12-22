@@ -9,7 +9,8 @@ Confere que:
 - a fala dos roteiros é a do aulas-faisca.elevenlabs.txt, com as mesmas tags, separadas por [long pause];
 - a história de cada momento no manifesto é a fala do vídeo sem tags, com o mesmo título;
 - o arquivo do Zappy reúne, na ordem, os textos que a atividade lê;
-- as falas usam só as tags de voz do contrato e não têm travessão.
+- as falas usam só as tags de voz do contrato e não têm travessão;
+- o Zappy segue o contrato (zappy_no_video.py): só com função, sem conduzir pausa nem apontar resposta.
 Só usa a biblioteca padrão.
 """
 
@@ -31,10 +32,11 @@ TAGS = {
     '[interested, animated voice]',
     '[confident, clear, unhurried voice]',
     '[reassuring, encouraging voice]',
-    '[playful]',
     '[short pause]',
 }
 erros: list[str] = []
+sys.path.insert(0, str(AQUI.parents[4] / 'docs/propostas/aulas-animadas-2026-12-21'))
+from zappy_no_video import conferir_zappy  # noqa: E402
 
 
 def falha(msg: str) -> None:
@@ -136,8 +138,10 @@ for x in cenas['clipes']:
             falha(f"cenas.json {x['clipe']}: âncora \"{a}\" não está na fala")
     if not x.get('terminaEm'):
         falha(f"cenas.json {x['clipe']}: falta terminaEm")
-    if 'helena' not in x['elenco'] or 'zappy' in x['elenco']:
-        falha(f"cenas.json {x['clipe']}: elenco precisa de Helena e não leva o Zappy")
+    if 'helena' not in x['elenco']:
+        falha(f"cenas.json {x['clipe']}: elenco precisa de Helena")
+    for erro in conferir_zappy(x, fala):
+        falha(f"cenas.json {x['clipe']}: {erro}")
     if x['aula'] != int(x['clipe'][19:21]):
         falha(f"cenas.json {x['clipe']}: aula errada")
     pausas = [e for e in x['eventos'] if e.get('pausaS')]

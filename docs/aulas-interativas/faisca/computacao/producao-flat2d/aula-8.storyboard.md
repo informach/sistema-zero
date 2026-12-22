@@ -6,20 +6,21 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-8.md). V
 
 ## Clipe computacao-faisca-a08-p01 · Meu desenho
 
-Duração estimada: 44 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `mesa-de-desenho`
+Duração estimada: 49 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `mesa-de-desenho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A Debinha fez dois desenhos,” | conjunto | Debinha à mesa com a folha da flor e a folha da abelha. | Debinha mostra as folhas | mesa | situar |
-| 2 | “ela guarda a flor no álbum” | próximo | A folha da flor entra no álbum e encolhe até uma miniatura, que fica na primeira casa do álbum; a folha da abelha fica na mesa. | Debinha coloca a folha | folha da abelha | guardar |
-| 3 | “é a mesma flor, só que menor,” | comparação | A flor grande volta ao lado da miniatura, na mesma posição e cores; um contorno liga as duas. | Helena aponta a grande e a pequena | álbum | representar |
-| 4 | “o álbum está cheio de miniaturas.” | próximo | Fusão: o álbum se enche de miniaturas (casa, carro, sol, peixe, a flor no meio). | Debinha `pensar` | álbum | abrir a busca |
-| 5 | “Aponte a flor.” | próximo | Nenhuma miniatura se destaca. **Pausa de 3 s.** | Helena `escuta` | tudo | reencontrar |
-| 6 | “Daqui a pouco é você quem vai escolher” | médio da professora | Helena volta ao primeiro plano; o álbum ao fundo. | Helena `apresentar` para a câmera | álbum | passar a vez |
+| 1 | “A Debinha fez dois desenhos no tablet,” | conjunto | Debinha à mesa com o tablet; na tela, o desenho da flor e o da abelha. | Debinha mostra a tela | mesa | situar |
+| 2 | “ela guarda a flor no álbum” | próximo | O desenho da flor entra no álbum da tela e encolhe até uma miniatura, que fica na primeira casa do álbum; o desenho da abelha fica fora dele. | Debinha toca o álbum | desenho da abelha | guardar |
+| 3 | “O Zappy estranhou:” | conjunto | O Zappy aparece do outro lado da mesa e olha a miniatura de longe, sem cobrir a tela. | Zappy `pensando`, cabeça de lado | tablet | engano que a criança resolve |
+| 4 | “É a mesma flor, só que menor,” | comparação | A flor grande volta ao lado da miniatura, na mesma posição e cores; um contorno liga as duas. | Helena aponta a grande e a pequena | álbum | representar |
+| 5 | “o álbum está cheio de miniaturas.” | próximo | Fusão: o álbum se enche de miniaturas (casa, carro, sol, peixe, a flor no meio). | Debinha `pensar` | álbum | abrir a busca |
+| 6 | “Aponte a flor.” | próximo | Nenhuma miniatura se destaca. **Pausa de 3 s.** | Helena `escuta` | tudo | reencontrar |
+| 7 | “Daqui a pouco é você quem vai escolher” | médio da professora | Helena volta ao primeiro plano; o álbum ao fundo. | Helena `apresentar` para a câmera | álbum | passar a vez |
 
-**Termina em:** álbum aberto cheio de miniaturas, a flor entre elas, nenhuma destacada; Helena em escuta.
+**Termina em:** álbum aberto na tela, cheio de miniaturas, a flor entre elas, nenhuma destacada; Helena em escuta.
 
-**Acervo usado:** `helena`, `debinha-crianca`; cenário `mesa-de-desenho`; objetos `folha-flor`, `folha-abelha`, `album`, `miniatura`, `miniaturas-variadas`.
+**Acervo usado:** `helena`, `debinha-crianca`, `zappy`; cenário `mesa-de-desenho`; objetos `tablet`, `desenho-flor`, `desenho-abelha`, `album`, `miniatura`, `miniaturas-variadas`.
 
 ## Clipe computacao-faisca-a08-p02 · Uma marca para a caixa
 

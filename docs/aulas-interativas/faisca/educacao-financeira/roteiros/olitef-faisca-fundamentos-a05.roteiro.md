@@ -8,14 +8,14 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-faisca-fundamentos-a05-p01`
 
-**Na tela:** No "Dedé quer comprar um suco", mostrar Dedé diante da barraca de suco e Debinha ao lado com uma ficha na mão. No "os dois combinam que a ficha volta amanhã", Dedé e Debinha apertam as mãos e um sol aparece no calendário. No "Hoje, Debinha entrega a ficha", mover a ficha da mão de Debinha até a mão de Dedé. No "Com quem a ficha ficou agora?", pausar três segundos para a criança apontar. No "Agora o sol se põe e nasce de novo", fazer a passagem do dia com o céu escurecendo e clareando e um segundo sol no calendário. No "Mostre com o dedo para onde ela vai", parar com a ficha na mão de Dedé, sem seta e sem mover a ficha.
+**Na tela:** No "Dedé quer comprar um suco", mostrar Dedé diante da barraca de suco e Debinha ao lado com uma ficha na mão. No "os dois combinam que a ficha volta amanhã", Dedé e Debinha apertam as mãos e um sol aparece no calendário. No "Hoje, Debinha entrega a ficha", mover a ficha da mão de Debinha até a mão de Dedé. No "Com quem a ficha ficou agora?", pausar três segundos para a criança apontar. No "O Zappy perguntou", o Zappy aparece atrás da barraca, longe da ficha. No "Agora o sol se põe e nasce de novo", fazer a passagem do dia com o céu escurecendo e clareando e um segundo sol no calendário. No "Mostre com o dedo para onde ela vai", parar com a ficha na mão de Dedé, sem seta e sem mover a ficha.
 
 **Fala para ElevenLabs:**
 
 ```text
 [warmly] Dedé quer comprar um suco, mas está sem fichas. Então ele pede uma ficha emprestada para Debinha. Antes de entregar, Debinha pergunta quando ele vai devolver, e os dois combinam que a ficha volta amanhã.
 
-[engaging, energetic, conversational voice] Hoje, Debinha entrega a ficha. Com quem a ficha ficou agora? Aponte. Com Dedé! Mas a ficha não virou dele, porque emprestar não é dar de presente. Quem empresta combina quando a ficha volta.
+[engaging, energetic, conversational voice] Hoje, Debinha entrega a ficha. Com quem a ficha ficou agora? Aponte. Com Dedé! O Zappy perguntou: então ela é dele para sempre? Não, porque emprestar não é dar de presente. Quem empresta combina quando a ficha volta.
 
 [curious] Agora o sol se põe e nasce de novo, e chegou o dia combinado. O que você acha: a ficha fica com Dedé ou volta para Debinha? Mostre com o dedo para onde ela vai.
 ```

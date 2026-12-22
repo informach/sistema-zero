@@ -2,6 +2,8 @@
 
 Comparar comprimentos com o mesmo começo e medir com blocos iguais. · Faça você: Encoste as duas fitas na linha de partida. Depois, outro caso: Meça as fitas: ponha blocos debaixo de cada uma.
 
+BNCC: EI03ET01, EF01MA15 · Base para as olimpíadas (OBMEP Mirim e Canguru): comparar e medir comprimentos · [Alinhamento da faixa](../../ALINHAMENTO.md)
+
 Fala completa e Na tela: [roteiro da aula](../aulas/08-comprimento.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela.
 
 ## Clipe video-8-ideia · Começar na mesma linha

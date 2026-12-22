@@ -2,6 +2,8 @@
 
 Mostrar o que chegou e o que saiu antes de contar quantos ficaram. · Faça você: Quatro pedras no lago. Chegaram duas no carrinho. Leve as duas para o lago. Depois, outro caso: Cinco pedras no lago. Chegaram mais duas. Leve para o lago.
 
+BNCC: EI03ET07, EF01MA08 · Base para as olimpíadas (OBMEP Mirim e Canguru): acompanhar uma transformação: o que chegou e o que saiu · [Alinhamento da faixa](../../ALINHAMENTO.md)
+
 Fala completa e Na tela: [roteiro da aula](../aulas/02-juntar-retirar.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela.
 
 ## Clipe video-2-ideia · Chegaram mais patinhos

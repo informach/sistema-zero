@@ -6,7 +6,7 @@
 
 **Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-04.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta citada pela Helena, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
 **Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
@@ -28,12 +28,12 @@
 
 **Clipe:** `video-4-ideia`
 
-**Na tela:** No "A Debinha está fazendo um colar.", Debinha à mesa com um fio e uma tigela de contas. No "duas contas redondas e uma quadrada", as contas entram no fio na ordem falada. No "Percebeu o pedacinho que volta?", pausa com o fio parado. No "A parte que recomeça", um arco envolve cada pedacinho de três contas. No "Três contas.", as três contas do primeiro pedacinho acendem uma de cada vez. No "E qual conta vem agora?", pausa com um lugar vazio pulsando no fim do fio. No "Uma redonda", a conta redonda entra no lugar vazio.
+**Na tela:** No "A Debinha está fazendo um colar.", Debinha à mesa com um fio e uma tigela de contas. No "duas pecinhas redondas e uma quadrada", as contas entram no fio na ordem falada. No "Percebeu o pedacinho que volta?", pausa com o fio parado. No "A parte que recomeça", um arco envolve cada pedacinho de três contas. No "Três pecinhas.", as três contas do primeiro pedacinho acendem uma de cada vez. No "E qual pecinha vem agora?", pausa com um lugar vazio pulsando no fim do fio. No "Uma redonda", a conta redonda entra no lugar vazio.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] A Debinha está fazendo um colar. Ela põe duas contas redondas e uma quadrada. Depois, de novo: duas redondas e uma quadrada. [curious] Percebeu o pedacinho que volta? [short pause] [engaging, energetic, conversational voice] A parte que recomeça é o pedacinho que volta sempre igual, na mesma ordem. É como o refrão de uma música, que volta do mesmo jeitinho. [confident, clear, unhurried voice] Vamos contar as contas desse pedacinho: redonda, redonda, quadrada. Três contas. [curious] E qual conta vem agora? [short pause] [pleased, lively voice] Uma redonda, porque o pedacinho começa de novo. [upbeat, encouraging voice] Passe o dedo no ar mostrando o pedacinho que volta. [short pause] Agora clique em Próxima parte.
+[upbeat, welcoming voice] A Debinha está fazendo um colar. Ela põe duas pecinhas redondas e uma quadrada. Depois, de novo: duas redondas e uma quadrada. [curious] Percebeu o pedacinho que volta? [short pause] [engaging, energetic, conversational voice] A parte que recomeça é o pedacinho que volta sempre igual, na mesma ordem. É como o refrão de uma música, que volta do mesmo jeitinho. [confident, clear, unhurried voice] Vamos contar as pecinhas desse pedaço: redonda, redonda, quadrada. Três pecinhas. [curious] E qual pecinha vem agora? [short pause] [pleased, lively voice] Uma redonda, porque o pedacinho começa de novo. [upbeat, encouraging voice] Passe o dedo no ar mostrando o pedacinho que volta. [short pause] Agora toque em Próxima parte.
 ```
 
 ## Parte 2 · Um ritmo com o corpo
@@ -45,7 +45,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Agora a Debinha inventou um ritmo com o corpo: bate palma e depois toca na mesa. Falar e fazer junto ajuda a sentir o pedacinho que volta. [upbeat, encouraging voice] Faça comigo: [confident, clear, unhurried voice] palma, toque na mesa, palma, toque na mesa. [curious] E agora, qual é o próximo gesto? [short pause] [upbeat, encouraging voice] Guarde o seu palpite. Agora é a sua vez de descobrir, com as figuras dos gestos. Clique em Próxima parte.
+[engaging, energetic, conversational voice] Agora a Debinha inventou um ritmo com o corpo: bate palma e depois toca na mesa. Falar e fazer junto ajuda a sentir o pedacinho que volta. [upbeat, encouraging voice] Faça comigo: [confident, clear, unhurried voice] palma, toque na mesa, palma, toque na mesa. [curious] E agora, qual é o próximo gesto? [short pause] [upbeat, encouraging voice] Guarde o seu palpite. Agora é a sua vez de descobrir, com as figuras dos gestos. Toque em Próxima parte.
 ```
 
 ## Faça você

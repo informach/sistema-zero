@@ -32,13 +32,13 @@ Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos), 12 aulas, 
 
 **Evidência.** As 24 falas tinham uma única tag, `[engaging, energetic, conversational voice]`, no começo. As frases eram definições soltas (“Uma coleção pode mudar. Juntar traz peças para ela; retirar leva peças embora.”, “Uma previsão pode ser certa, possível ou impossível.”), com vocabulário de adulto (coleção, previsão, possível, impossível, unidade, referências).
 
-**Correção.** Conversa com conectores (então, por isso, mas, e aí), o porquê junto de cada resultado, chamados de atenção pontuais (“Olha só”, “Repare”) e a direção de voz por intenção: `[upbeat, welcoming voice]` na abertura, `[curious]` nas perguntas, `[confident, clear, unhurried voice]` nas contagens, `[pleased, lively voice]` no resultado e `[upbeat, encouraging voice]` no convite. As palavras difíceis viraram as da criança: “pode sair”, “não pode sair”, “com certeza”, “o mesmo tanto”, “o pedacinho que volta”, “blocos iguais”. Cada analogia vem de casa ou da brincadeira: dança das cadeiras, dar as mãos para atravessar a rua, refrão de música, cambalhota, linha de largada, calçar o tênis antes da meia.
+**Correção.** Conversa com conectores (então, por isso, mas, e aí), o porquê junto de cada resultado, chamados de atenção pontuais (“Olha só”, “Repare”) e a direção de voz por intenção: `[upbeat, welcoming voice]` na abertura, `[curious]` nas perguntas, `[confident, clear, unhurried voice]` nas contagens, `[pleased, lively voice]` no resultado e `[upbeat, encouraging voice]` no convite. As palavras difíceis viraram as da criança: “pode sair”, “não pode sair”, “com certeza”, “o mesmo tanto”, “o pedacinho que volta”, “blocos iguais”. Cada analogia vem de casa ou da brincadeira: dança das cadeiras, dançar em pares, refrão de música, cambalhota, linha de largada, enxugar a mão antes de lavar.
 
 ### 6. O roteiro não descrevia a aula que existe na plataforma
 
 **Evidência.** O roteiro terminava em “Verificação formativa” e “Experiência ou aplicação breve: Manipulação breve com peças e representação grande”, mas a aula real tem o jogo Faça você do catálogo `AULAS_FAISCA`, com dois momentos. O objetivo “Mostrar a relação por uma escolha, construção ou previsão.” era igual nas 12 aulas e nas 36 seções dos manifestos, e as partes se chamavam “Uma descoberta para observar” e “Veja uma possibilidade” em todas as aulas. O apresentador estava “A definir pela direção: Helena ou Júlio”, e o contrato fixa Helena na Faísca.
 
-**Correção.** Cada roteiro tem a seção Faça você com o pedido e o Rever dos dois momentos, lidos do manifesto, e a página “Sua vez de descobrir” da apostila como referência. Cada aula tem um objetivo observável próprio e cada parte um título próprio (são os que aparecem em Partes da aula). O cabeçalho diz quem conduz (Helena), que Dedé e Debinha atuam sem voz e que o Zappy não entra no vídeo, e liga o storyboard da aula. O catálogo comum registra Helena.
+**Correção.** Cada roteiro tem a seção Faça você com o pedido e o Rever dos dois momentos, lidos do manifesto, e a página “Sua vez de descobrir” da apostila como referência. Cada aula tem um objetivo observável próprio e cada parte um título próprio (são os que aparecem em Partes da aula). O cabeçalho diz quem conduz (Helena), que Dedé e Debinha atuam sem voz, e liga o storyboard da aula. O catálogo comum registra Helena.
 
 ### 7. A aula 12 falava com o adulto
 
@@ -70,11 +70,11 @@ O que fica como estava, de propósito: os jogos do Faça você (mecânicas, núm
 
 **Aula 8 · Comparar com o mesmo começo.** Problema: duas ideias (alinhar e medir com unidade) e a resposta da comparação. Correção: clipe 1, as cobrinhas de massinha alinhadas na beirada da mesa (a linha de largada); clipe 2, medir com blocos iguais, um do lado do outro, parado nas duas fitas do jogo com começos diferentes.
 
-**Aula 9 · Antes, depois e o que se repete no dia.** Problema: ordem, calendário, semanas e duração numa fala só, com “Vamos procurar um dia conhecido (…) sem exigir que você leia os nomes sozinho”. Correção: clipe 1, a ordem de calçar meia, tênis e cadarço (o tênis antes da meia como desenho de humor); clipe 2, o casulo e a borboleta na fileira de dias, o dia do começo ainda não passou, parado nas figuras da sementinha embaralhadas. O título ficou (a apostila usa).
+**Aula 9 · Antes, depois e o que se repete no dia.** Problema: ordem, calendário, semanas e duração numa fala só, com “Vamos procurar um dia conhecido (…) sem exigir que você leia os nomes sozinho”. Correção: clipe 1, a ordem de lavar as mãos, sabão, água e toalha (a toalha antes da água como desenho de humor); clipe 2, o casulo e a borboleta na fileira de dias, o dia do começo ainda não passou, parado nas figuras da sementinha embaralhadas. O título ficou (a apostila usa).
 
 **Aula 10 · O que as pistas deixam escolher.** Problema: as duas pistas do momento 2 viravam a frase de abertura, e o vídeo escolhia o triângulo do momento 1. Correção: clipe 1, a adivinha com uma pista (é redondo); clipe 2, duas pistas (redondo e com listras) conferidas uma de cada vez, com o dado listrado que combina só com uma; a cena para no cartão “três lados” e nas três peças.
 
-**Aula 11 · Pode, não pode, vai acontecer.** Problema: certo, possível e impossível em linguagem de adulto, e a resposta da lua. Correção: clipe 1, a caixa de carrinhos e bolas do Dedé, o que não está lá dentro não pode sair; clipe 2, o saco só de bolas (vai sair com certeza) comparado com a caixa misturada (pode, mas não é certeza), parado na sacola de três estrelas e nos cestos vazios.
+**Aula 11 · Pode, não pode, vai acontecer.** Problema: certo, possível e impossível em linguagem de adulto, e a resposta da lua. Correção: clipe 1, a caixa de carrinhos e bolas do Dedé, o que não está lá dentro não pode sair; clipe 2, o saco só de bolas (vai sair com certeza) comparado com a caixa misturada (talvez), parado na sacola de três estrelas e nos cestos vazios.
 
 **Aula 12 · Mostre como você descobriu.** Problema: fala dirigida ao adulto, sem relação com o jogo da aula. Correção: clipe 1, a fila comprida de carrinhos do Dedé contra as bonecas juntinhas da Debinha, conferidas por pares; clipe 2, o mesmo tanto de muitos jeitos e os jeitos de mostrar como descobriu, parado nas duas filas de cinco peças.
 
@@ -85,3 +85,19 @@ O que fica como estava, de propósito: os jogos do Faça você (mecânicas, núm
 - **Acervo.** Desenhar o que o [README](README.md) lista como faltando (poses `escuta`, `contar-dedos`, `palma`, `pensar`, `comemorar`, `sentado`, `agachado`, os cenários, os objetos e os figurinos de cena) e montar a aula 1 como piloto.
 - **Ensaio.** Acompanhar a aula piloto com três crianças da faixa, como pede a proposta: o que já sabem, as pausas, para onde vai a atenção, o Faça você e uma pergunta de transferência. Teste automatizado não comprova compreensão infantil.
 - **Coluna de experiência da matriz.** A `matriz-de-cobertura.csv` e o campo `experiencia` do `curso-editorial.json` continuam com a descrição genérica (“Manipulação breve com peças…”); a regeneração completa (`gerar_conteudo.py` sem opção) é a que reescreve a matriz de todas as faixas.
+
+## Segunda revisão (22/12/2026): BNCC, olimpíadas e Zappy
+
+O curso não dizia qual habilidade da BNCC cada aula trabalha nem o que ela prepara para a OBMEP e o Canguru. Agora os 12 storyboards dizem, e o `conferir.py` recusa uma aula sem essa linha. O alcance e o que fica de fora estão em [ALINHAMENTO.md](../../ALINHAMENTO.md). A criança desta idade ainda não faz nenhuma das duas provas, então o texto fala em preparação de base.
+
+| Aula | O que mudou |
+| --- | --- |
+| 1 | A Helena se apresenta |
+| 3 | A analogia de atravessar a rua de mãos dadas com outra criança saiu, por segurança. Ficou a dança em pares |
+| 4 | "Contar as contas" confundia; agora são pecinhas |
+| 9 | Meia e tênis já era o exemplo da aula 3 de Computação. Aqui virou lavar as mãos. No calendário, um risquinho por dia no lugar de "Dia dois, um dia" |
+| 11 | As três palavras da EF01MA20 aparecem na fala: não pode, talvez, com certeza |
+| 12 | "Achou que tinha mais" ganhou a comparação inteira: mais carrinhos do que bonecas |
+| Todas | O convite do fim diz "toque em Próxima parte", porque a faixa usa tablet |
+
+O Zappy entrou em oito clipes. As aulas 2, 4, 8 e 12 ficaram sem ele porque a cena não precisava.

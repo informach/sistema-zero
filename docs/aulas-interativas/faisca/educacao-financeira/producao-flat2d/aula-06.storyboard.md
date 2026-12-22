@@ -2,10 +2,12 @@
 
 **Objetivo observável:** Mostrar que o valor do cartão pode subir ou descer e separar o que se vende do lugar onde se vende. · **BNCC:** EF01MA20, EF01MA03, EI03ET05 · **Faça você:** Como no vídeo: mostrar o caminho em que o cartão vale menos e o caminho em que vale mais. Agora outro caso: na feira dos cartões, mostrar o que está à venda e o lugar onde as pessoas se encontram.
 
+**Base para a OLITEF:** MA03/MT01 a MT03 da matriz do curso, como preparação de base: a olimpíada ainda não recebe esta idade. [Alinhamento da faixa](../../ALINHAMENTO.md)
+
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Sem texto escrito na cena: números, objetos e símbolos fazem o trabalho.
 
 ## Clipe olitef-faisca-fundamentos-a06-p01 · Um valor que pode mudar
-Duração estimada: 56 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: barraca de limonada
+Duração estimada: 59 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança, Zappy · Cenário: barraca de limonada
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,7 +19,7 @@ Duração estimada: 56 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debin
 | 6 | “Num dia de sol” | comparação | Caminho de cima: sol, fila de clientes na barraca e seis fichas na mesma escala das cinco. | sem personagem no quadro | caminho de baixo | possibilidade de subir |
 | 7 | “Num dia de chuva” | comparação | Caminho de baixo: nuvem de chuva, barraca vazia e quatro fichas na mesma escala. | sem personagem no quadro | caminho de cima | possibilidade de descer |
 | 8 | “Mostre o caminho em que o cartão vale menos” | comparação | Os dois caminhos parados. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: apontar |
-| 9 | “E amanhã, vai fazer sol ou vai chover?” | comparação | Volta à bifurcação com um ponto de interrogação no céu. | Helena `pensar` | caminhos | incerteza |
+| 9 | “e amanhã, vai fazer sol ou vai chover?” | comparação | Volta à bifurcação com um ponto de interrogação no céu. O Zappy olha para o alto, do lado de fora dos dois caminhos. | Helena `pensar`; Zappy `pensando` | caminhos | incerteza |
 | 10 | “talvez suba, talvez desça” | comparação | Os dois caminhos piscam juntos, com o mesmo destaque. | Helena `apresentar` com uma mão para cima e outra para baixo | tudo | nomear a ideia |
 | 11 | “E aí, dá para prometer que amanhã o cartão vai valer mais?” | comparação | Imagem parada, nenhum caminho marcado. **Pausa de 3 s.** | Helena `escuta` | tudo | passar a vez |
 
@@ -25,7 +27,7 @@ Duração estimada: 56 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debin
 
 **Último quadro:** Bifurcação com o caminho do sol e o da chuva com o mesmo destaque e um ponto de interrogação no céu; nenhum caminho marcado.
 
-**Acervo usado:** elenco `helena`, `debinha-crianca`, `dede-crianca`; cenário `barraca-limonada`; objetos `cartao-estrela`, `barraca-miniatura`, `ficha`, `sol`, `nuvem-chuva`, `figurantes-fila`, `bifurcacao`, `interrogacao`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-crianca`, `dede-crianca`, `zappy`; cenário `barraca-limonada`; objetos `cartao-estrela`, `barraca-miniatura`, `ficha`, `sol`, `nuvem-chuva`, `figurantes-fila`, `bifurcacao`, `interrogacao`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-faisca-fundamentos-a06-p02 · O lugar da negociação
 Duração estimada: 56 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: feira de rua
