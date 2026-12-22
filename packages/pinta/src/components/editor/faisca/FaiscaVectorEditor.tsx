@@ -581,7 +581,7 @@ function CartaDeOpcoes({
             aria-pressed={linhaAtiva}
             onClick={onLinha}
           >
-            <IconeInstrumento tool="linha" />
+            <IconeForma forma="linha" cor={cor} />
           </button>
         ) : null}
         {formas.map((forma) => (
