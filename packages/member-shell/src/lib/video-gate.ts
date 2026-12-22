@@ -85,6 +85,7 @@ export function liveVideoPendingItems({
   if (posicoes.length === 0 || posicoes.length !== videos.length) return items
   let mudou = false
   const saida = items.slice()
+  const confirmando = new Set<SectionPendingItem>()
   posicoes.forEach((posicao, n) => {
     const video = videos[n]
     const item = items[posicao]
@@ -97,12 +98,24 @@ export function liveVideoPendingItems({
       saved ? videoWatchedFraction(saved.answers) : 0,
       local && local.revision === video.blockRevision ? local.fraction : 0,
     )
+    // A faixa pode continuar com a lista antiga enquanto o servidor atualiza a parte.
+    // Priorize as ações que faltam, sem mudar o estado que libera a próxima parte.
+    if (fraction >= VIDEO_WATCH_THRESHOLD) {
+      confirmando.add(item)
+      return
+    }
     const agora = Math.min(100, Math.floor(fraction * 100))
     const dito = /(\d+)\s*%/.exec(item.text)
     if (!dito || agora <= Number(dito[1])) return
     saida[posicao] = { ...item, text: item.text.replace(dito[0], `${agora}%`) }
     mudou = true
   })
+  if (confirmando.size) {
+    const restantes = saida.filter((item) => !confirmando.has(item))
+    return restantes.length
+      ? restantes
+      : [{ kind: 'lesson', text: 'Aguardando a confirmação do vídeo.' }]
+  }
   return mudou ? saida : items
 }
 

@@ -94,7 +94,7 @@ test('sem hipótese escrita a verificação não inventa entrada no diário', ()
   expect(lerDiario(window.localStorage, chaveDoDiario('v'))).toEqual([])
 })
 
-test('a faixa do Inventor fala da hipótese', () => {
+test('a faixa do Inventor só afirma o que a verificação do projeto comprovou', () => {
   const certa = render(
     <ConstrutorRespostaFaixa
       resposta={verificacao(true)}
@@ -103,7 +103,8 @@ test('a faixa do Inventor fala da hipótese', () => {
       continuationAction={<button type="button">Continuar</button>}
     />,
   )
-  expect(certa.getByText('Sua hipótese se confirmou')).toBeTruthy()
+  expect(certa.getByText('O projeto passou nos testes!')).toBeTruthy()
+  expect(certa.queryByText(/hipótese se confirmou|está no seu diário/i)).toBeNull()
   cleanup()
   const errada = render(
     <ConstrutorRespostaFaixa
@@ -114,7 +115,7 @@ test('a faixa do Inventor fala da hipótese', () => {
     />,
   )
   expect(errada.getByText('Ainda não: 1 de 2 casos batem')).toBeTruthy()
-  expect(errada.getByRole('button', { name: /Voltar à hipótese/ })).toBeTruthy()
+  expect(errada.getByRole('button', { name: /Testar de novo/ })).toBeTruthy()
 })
 
 test('"Conte o que você aprendeu" em três partes vai para a conta, e o que estava no aparelho sobe', async () => {
