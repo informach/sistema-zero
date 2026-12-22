@@ -39,25 +39,32 @@
   }
   function ritmo(root,t){
     const beat=7.05;
-    const clap=phase(t,beat-.42,beat-.11)-phase(t,beat+.22,beat+.52);
-    const contact=phase(t,beat-.11,beat)-phase(t,beat+.10,beat+.22);
+    const clap=phase(t,beat-.41,beat-.27)-phase(t,beat+.44,beat+.56);
+    const ready=phase(t,beat-.27,beat-.15)-phase(t,beat+.33,beat+.44);
+    const contact=phase(t,beat-.11,beat)-phase(t,beat+.13,beat+.23);
     const raised=phase(t,7.83,8.18)-phase(t,8.82,9.22);
     for(const side of ['e','d']){
       const arm=root.querySelector('[data-part="braco-'+side+'"]'),s=side==='d'?1:-1;
       if(!arm)continue;
       const fore=arm.querySelector('[data-part="antebraco-'+side+'"]');
       const x=Number(arm.dataset.shoulderX),y=Number(arm.dataset.shoulderY);
-      const dx=240+s*(49-39*contact)-x,dy=54-11*contact+2*s;
+      const dx=240+s*(56-25*ready-21*contact)-x,dy=48-18*ready+3*contact;
       const b=s*Math.acos((dx*dx+dy*dy-89**2-84**2)/(2*89*84));
       const a=Math.atan2(-dx,dy)-Math.atan2(84*Math.sin(b),89+84*Math.cos(b));
       const upper=-10*s+clap*(a*180/Math.PI+10*s)-raised*139*s;
       const lower=5*s+clap*(b*180/Math.PI-5*s)-raised*22*s;
       arm.setAttribute('transform','translate('+x+' '+y+') rotate('+upper+')');
       fore.setAttribute('transform','translate(0 89) rotate('+lower+')');
-      const pose=clap>.42?'palma':raised>.42?'alto':'open';
+      const pose=clap>.99?'palma':raised>.42?'alto':'open';
       for(const h of arm.querySelectorAll('[data-hand]')){
         h.style.display=h.dataset.hand===pose?'':'none';
-        if(h.dataset.hand==='palma')h.setAttribute('transform','rotate('+(-(upper+lower)*s+9*(1-contact))+')');
+        if(h.dataset.hand==='palma'){
+          h.setAttribute('transform','rotate('+(-(upper+lower)*s)+')');
+          const pad=h.querySelector('[data-part="apoio-palma-'+side+'"]');
+          const open=h.querySelector('[data-part="aberta-palma-'+side+'"]');
+          if(pad)pad.style.display=contact>=.999?'':'none';
+          if(open)open.style.display=contact>=.999?'none':'';
+        }
         if(h.dataset.hand==='alto')h.setAttribute('transform','rotate('+(24*(1-raised))+') scale('+(.48+.52*raised)+' 1)');
       }
     }
@@ -95,7 +102,7 @@
 
   const audiences={
     infantil:{kicker:'Descobrir fazendo · Faísca 5–6',title:'Computação · Quem vem depois?',copy:'Primeiros segundos do clipe computacao-faisca-a01-p01, com a fala do roteiro. Helena conduz, Debinha enfeitou o jardim. O dedo percorre a fila da esquerda para a direita, um arco envolve cada par e os dois lugares vazios continuam vazios: completar é a vez da criança.',bg:'#f8edd6',camera:'Plano conjunto fixo: Helena, Debinha e a fila inteira no quadro do começo ao fim.',acting:'Atuação: olhar de Helena para a fila, gesto que acompanha o dedo, boca só nos trechos de fala. Debinha olha a fila; Zappy fica fora dela.',action:'Depois do vídeo: Faça você. Flor, abelha, flor, abelha. Continue a fila.',label:'COMPUTAÇÃO · FAÍSCA · QUEM VEM DEPOIS?',captions:['Debinha enfeitou o jardim. Uma flor, uma abelha.','Outra flor, outra abelha. Percebeu o pedacinho que volta?','Vou bater uma palma para a flor e levantar as mãos para a abelha.','Vamos repetir? Agora faltam dois enfeites.'],speech:[[0,2.7],[3.1,5.8],[6.2,8.8],[9.2,10.8]]},
-    juvenil:{kicker:'Laboratório de ideias · Arquiteto 13–14',title:'Educação financeira · Para que existe dinheiro?',copy:'Primeiros segundos do clipe olitef-arquiteto-fundamentos-a01-p01. Júlio narra; Debinha, na versão Arquiteto, prepara uma mostra de fotos. A troca direta falha, a verba vira uma unidade comum e a parte do suporte fica como pergunta.',bg:'#e8eff8',camera:'Plano de trabalho estável: a barra da verba não se move enquanto é lida.',acting:'Atuação: Júlio aponta a bancada e recolhe o gesto antes dos números. Debinha olha o que muda.',action:'Depois do vídeo: o estudante compara painel e varal com a reserva maior.',label:'EDUCAÇÃO FINANCEIRA · ARQUITETO · PARA QUE EXISTE DINHEIRO?',captions:['Uma mostra de fotos precisa de impressões e de um suporte.','Se a gráfica não aceitar uma foto em troca, o dinheiro paga o trabalho.','Compare tudo na mesma unidade. Dos 180 reais, proteja 40.','Restam 140. Impressões de R$ 89,50 deixam quanto para o suporte?'],speech:[[0,2.8],[3.1,5.8],[6.1,8.8],[9.1,11.4]]},
+    juvenil:{kicker:'Laboratório de ideias · Arquiteto 13–14',title:'Educação financeira · Para que existe dinheiro?',copy:'Primeiros segundos do clipe olitef-arquiteto-fundamentos-a01-p01. Helena narra; Debinha, na versão Arquiteto, prepara uma mostra de fotos. A troca direta falha, a verba vira uma unidade comum e a parte do suporte fica como pergunta.',bg:'#e8eff8',camera:'Plano de trabalho estável: a barra da verba não se move enquanto é lida.',acting:'Atuação: Helena aponta a bancada e recolhe o gesto antes dos números. Debinha olha o que muda.',action:'Depois do vídeo: o estudante compara painel e varal com a reserva maior.',label:'EDUCAÇÃO FINANCEIRA · ARQUITETO · PARA QUE EXISTE DINHEIRO?',captions:['Uma mostra de fotos precisa de impressões e de um suporte.','Se a gráfica não aceitar uma foto em troca, o dinheiro paga o trabalho.','Compare tudo na mesma unidade. Dos 180 reais, proteja 40.','Restam 140. Impressões de R$ 89,50 deixam quanto para o suporte?'],speech:[[0,2.8],[3.1,5.8],[6.1,8.8],[9.1,11.4]]},
     adulto:{kicker:'Entender para aplicar · pais e responsáveis',title:'Pensar também se treina · aula 1',copy:'Trecho do clipe video-a1-abertura do curso para pais. Helena narra como mãe. A folha de Dedé com cinco pedidos e o papel que cobre quatro linhas. A imagem mostra a estratégia; a fala explica por que ela ajuda.',bg:'#f1f1e9',camera:'Plano estável na folha; Helena ocupa a lateral e não cobre o texto.',acting:'Atuação: Helena aponta a folha uma vez e volta ao repouso; o papel desliza enquanto ela fala.',action:'Depois do vídeo: a família escolhe uma tarefa e testa a mesma ajuda.',label:'PENSAR TAMBÉM SE TREINA · AULA 1 · BOAS-VINDAS',captions:['“Dedé, me mostra onde ficou difícil?”','Tinha cinco coisas ali, todas parecendo urgentes.','Quando eu cobri quatro linhas com um papel,','o Dedé conseguiu ler a primeira com calma.'],speech:[[0,2.4],[3,5.6],[6,8.4],[9,11.2]]}
   };
   let audience='infantil',lessonTime=0;

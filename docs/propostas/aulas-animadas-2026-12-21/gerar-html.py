@@ -122,7 +122,7 @@ def adult_props():
 def lesson():
     s='<rect id="lesson-bg" width="1920" height="1080" fill="#fff5d9"/><g id="lesson-world">'
     cast={'infantil':(kids_props(),[('helena',1330,160,.97),('debinha-crianca',100,220,.88)],(1160,600,.34)),
-          'juvenil':(teen_props(),[('julio',1330,160,.97),('debinha-arquiteto',60,220,.88)],None),
+          'juvenil':(teen_props(),[('helena',1330,160,.97),('debinha-arquiteto',60,220,.88)],None),
           'adulto':(adult_props(),[('helena',1330,160,.97)],None)}
     for kind,(props,people,zappy) in cast.items():
         s+=f'<g data-lesson-cast="{kind}"'+('' if kind=='infantil' else ' style="display:none"')+'>'+art.background(kind)+props
@@ -166,10 +166,10 @@ PILOTS=[
   ('Detalhe do cordão','Vamos descobrir o que volta? Olhe duas figuras de cada vez.','Um arco envolve lua e estrela. Os outros pares ficam sem marca.','Olhar o par antes de continuar.'),
   ('Mesmo detalhe','Aponte a primeira. E agora a segunda.','O dedo de Helena para na lua, espera 1,5 s, passa para a estrela e espera de novo. A lacuna não é preenchida.','Dar tempo para a criança apontar junto.'),
   ('Médio + cordão','Você pode usar os mesmos gestos de antes com as novas figuras.','Helena faz palma na lua e mãos ao alto na estrela. Corte para o cordão com a lacuna; repouso.','Transferir o gesto para o caso novo.')]),
- ('p2','Piloto 2 · Educação financeira · Arquiteto 13–14','“Para que existe dinheiro?”, aula 1, clipe olitef-arquiteto-fundamentos-a01-p01','docs/aulas-interativas/arquiteto/educacao-financeira/roteiros/olitef-arquiteto-fundamentos-a01.roteiro.md','Júlio narra; Debinha, versão Arquiteto, monta uma mostra de fotos. Laboratório de ideias.',[
-  ('Geral da bancada','Uma mostra de fotos precisa de impressões e de um suporte.','Debinha Arquiteto organiza fotos na bancada; Júlio ao lado. A bancada tem três áreas fixas: fotos, gráfica e verba.','Situação com consequência real.'),
+ ('p2','Piloto 2 · Educação financeira · Arquiteto 13–14','“Para que existe dinheiro?”, aula 1, clipe olitef-arquiteto-fundamentos-a01-p01','docs/aulas-interativas/arquiteto/educacao-financeira/roteiros/olitef-arquiteto-fundamentos-a01.roteiro.md','Helena narra; Debinha, versão Arquiteto, monta uma mostra de fotos. Laboratório de ideias.',[
+  ('Geral da bancada','Uma mostra de fotos precisa de impressões e de um suporte.','Debinha Arquiteto organiza fotos na bancada; Helena ao lado. A bancada tem três áreas fixas: fotos, gráfica e verba.','Situação com consequência real.'),
   ('Comparação','Se a gráfica não aceitar uma foto em troca da impressão,','Seta foto ⇄ impressão entre as duas áreas. Um corte risca a troca.','Mostrar o limite da troca direta.'),
-  ('Mesma comparação','o dinheiro permite pagar pelo trabalho sem encontrar duas pessoas que queiram trocar exatamente seus produtos.','A seta riscada dá lugar a uma moeda que vai e o serviço que volta. Júlio sai do quadro para liberar a leitura.','O dinheiro como unidade de troca.'),
+  ('Mesma comparação','o dinheiro permite pagar pelo trabalho sem encontrar duas pessoas que queiram trocar exatamente seus produtos.','A seta riscada dá lugar a uma moeda que vai e o serviço que volta. Helena sai do quadro para liberar a leitura.','O dinheiro como unidade de troca.'),
   ('Detalhe da verba','Compare tudo na mesma unidade. Dos cento e oitenta reais, proteja quarenta para a próxima mostra.','Barra de R$ 180 em escala fixa. A parte de R$ 40 se separa e ganha o rótulo RESERVA.','Uma só unidade para comparar.'),
   ('Mesmo detalhe','Restam cento e quarenta para o pedido. Impressões de oitenta e nove reais e cinquenta centavos deixam quanto para o suporte?','A parte de impressões ocupa R$ 89,50 da barra. O que sobra fica pontilhado com “?”. Pausa de 3 s, sem número.','Pedir o cálculo antes de mostrar.'),
   ('Comparação de propostas','Teste painel e varal separadamente. Um custa cinquenta reais e o outro, trinta e dois.','Painel e varal lado a lado, cada um com o seu tamanho na mesma escala, encostados no espaço do suporte.','Testar uma hipótese de cada vez.'),
