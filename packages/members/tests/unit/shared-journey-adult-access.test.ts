@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { CheckAccessService } from '../../src/application/access/check-access.service'
+import { ListCatalogService } from '../../src/application/list-catalog/list-catalog.service'
 import type { Course } from '../../src/domain/course/course'
 import type { CourseSession } from '../../src/domain/course/course-distribution'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
@@ -196,4 +197,30 @@ test('o pacote não atravessa sessão, aluno, expiração nem cria equivalência
       ),
     ).rejects.toBeInstanceOf(AccessDeniedError)
   }
+})
+
+test('o catálogo do Família mostra a Jornada e deixa a formação docente no Escola', async () => {
+  const teacher: Course = {
+    ...canonical,
+    id: copy.id,
+    slug: 'formacao',
+    audience: 'adult',
+    origin: 'app_specific',
+    destination: 'escola',
+  }
+  const list = new ListCatalogService(
+    {
+      listPublishedCourses: async () => [{ ...canonical, createdAt: now, updatedAt: now }, teacher],
+      countPublishedLessonsByCourseIds: async () => new Map(),
+      adultJourneyReading: async () => ({ converted: true, aliases: new Map() }),
+    },
+    { listActiveByUser: async () => [] },
+    { listCourseMilestones: async () => new Map() },
+    () => now,
+    { owners: async () => [] },
+    async () => ({ endsAt: now.getTime() + 86400000, validUntil: now.getTime() + 1200 }),
+  )
+  const catalogue = await list.execute(accountId, false, 'adult', accountId, 'child', familyAdult)
+  expect(catalogue).toHaveLength(1)
+  expect(catalogue[0]).toMatchObject({ hasAccess: true })
 })

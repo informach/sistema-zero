@@ -1,7 +1,8 @@
 import { type CourseLearner, isParentsCourse } from '@sistemazero/core/course/learner'
 import { isTeamRole } from '@sistemazero/core/identity'
 import { LearningStorageContextSchema } from '@sistemazero/core/learning-identity'
-import { type CourseAudience, isCourseAccessible } from '../../domain/course/course'
+import { type Course, type CourseAudience, isCourseAccessible } from '../../domain/course/course'
+import { courseServesSession } from '../../domain/course/course-distribution'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import {
   independentCourseAccessReason,
@@ -146,9 +147,7 @@ export class LearnerCoursesService {
       !selection.master
         ? await this.deps.parentSchool?.(ownAccountId)
         : null
-    const coveredByFamily = (
-      course: Parameters<typeof familyDigitalCourse>[0] & { learner?: unknown },
-    ) =>
+    const coveredByFamily = (course: Course) =>
       !!family &&
       (parents
         ? isParentsCourse(course) && course.status === 'published'
@@ -205,6 +204,9 @@ export class LearnerCoursesService {
     const courses = candidates.filter(
         (course) =>
           course.modality === 'recorded' &&
+          (!adultReader ||
+            request.actor.session?.app !== 'familia' ||
+            courseServesSession(course, request.actor.session)) &&
           isCourseAccessible(course.status) &&
           (!recorded?.supplemental || !isParentsCourse(course)) &&
           (!profileLicense ||

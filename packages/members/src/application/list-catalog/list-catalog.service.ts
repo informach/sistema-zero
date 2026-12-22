@@ -1,6 +1,6 @@
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseAudience } from '../../domain/course/course'
-import type { CourseSession } from '../../domain/course/course-distribution'
+import { type CourseSession, courseServesSession } from '../../domain/course/course-distribution'
 import {
   independentCourseAccessReason,
   parentsCourseAccessReason,
@@ -58,7 +58,7 @@ export class ListCatalogService {
       await assertKidsProfileOfAccount(this.kidsRegistry, userId, accountId ?? userId)
     // `hasAccess` resolve a matrícula pela CONTA (sessão de perfil → accountId). Os marcos (o selo)
     // são os do ledger da pessoa, na vitrine pedida.
-    const [published, active, ledgerMilestones, reading] = await Promise.all([
+    const [catalogue, active, ledgerMilestones, reading] = await Promise.all([
       this.courses.listPublishedCourses(audience, learner),
       this.entitlements.listActiveByUser(accountId ?? userId, this.clock()),
       parents ? Promise.resolve(null) : this.gamification.listCourseMilestones(userId, audience),
@@ -67,6 +67,12 @@ export class ListCatalogService {
         ? this.courses.adultJourneyReading()
         : Promise.resolve(NO_ADULT_JOURNEY_READING),
     ])
+    // O catálogo adulto também inclui a formação exclusiva do Escola. Uma oferta
+    // do Família não a abre, portanto não a ofereça na página de assinatura.
+    const published =
+      audience === 'adult' && session?.app === 'familia'
+        ? catalogue.filter((course) => courseServesSession(course, session))
+        : catalogue
     // O curso da Jornada vale para o adulto pela compra da cópia ou pela chave-mestra dele; a
     // compra do Kids pelo slug do canônico não conta (J7).
     const sharedForAdult = (course: { origin?: string | null }) =>
