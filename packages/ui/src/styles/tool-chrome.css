@@ -943,6 +943,12 @@
     min-height: min(34rem, calc(100% - 4.875rem));
     overflow-y: clip;
   }
+  /* Na Cena Viva, a barra de blocos e os cartões de personagens deixam pouco palco
+     acima do plano. Reservar o topo da ideia e rolar para os passos. Na coluna
+     lateral o flex abaixo volta a usar a largura disponível. */
+  .has-panel .sz-tool-mission-layout__work:where(:has(+ .sz-idea:not(.is-collapsed))) {
+    flex-basis: calc(100% - 10rem);
+  }
   .sz-tool-mission-panel {
     flex: none;
     min-height: 0;

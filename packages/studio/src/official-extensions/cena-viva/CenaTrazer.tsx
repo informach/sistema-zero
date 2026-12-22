@@ -9,7 +9,7 @@ import {
 import { primeSpeech, speak, speechAvailable } from '../../core/deviceSpeech'
 import { normalizeSearchText } from '../../core/searchText'
 import { captureProjectStorageScope } from '../../state/projectStorageRuntime'
-import { useProjectStoreApi } from '../../state/projectStore'
+import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
 import { type StudioMoldaCreationSummary, useStudioMoldaLibrary } from '../../studio/molda-library'
 import { type StudioPintaDrawingSummary, useStudioPintaLibrary } from '../../studio/pinta-library'
 import { fitDrawing, isCenaSceneAsset } from './assetPicture'
@@ -58,7 +58,10 @@ interface Item {
   role?: StudioPintaDrawingSummary['role']
 }
 
-type Lista = { fase: 'carregando' } | { fase: 'erro' } | { fase: 'pronta'; itens: Item[] }
+type Lista =
+  | { fase: 'carregando' }
+  | { fase: 'erro'; modulo: boolean }
+  | { fase: 'pronta'; itens: Item[] }
 
 /** Segurar este tempo diz o nome e não traz. */
 export const CENA_TRAZER_SEGURAR_MS = 600
@@ -113,6 +116,7 @@ export function CenaTrazer(props: CenaTrazerProps): JSX.Element | null {
   const pinta = useStudioPintaLibrary()
   const molda = useStudioMoldaLibrary()
   const storeApi = useProjectStoreApi()
+  const precisaGuardar = useProjectStore((s) => s.isDirty || Boolean(s.saveError))
   const mesa = palco === '3d'
   const faisca = jeito === 'faisca'
   const [filtro, setFiltro] = useState<CenaTrazerFiltro>(mesa ? 'personagens' : props.inicial)
@@ -196,8 +200,17 @@ export function CenaTrazer(props: CenaTrazerProps): JSX.Element | null {
       .then((itens) => {
         if (!cancelado && vida.ativa) setLista({ fase: 'pronta', itens })
       })
-      .catch(() => {
-        if (!cancelado && vida.ativa && !signal.aborted) setLista({ fase: 'erro' })
+      .catch((cause: unknown) => {
+        if (cancelado || !vida.ativa || signal.aborted) return
+        // Uma aba anterior ao deploy pode pedir um arquivo que já saiu do ar.
+        // Não recarregar automaticamente: pode haver um jogo em edição.
+        const modulo =
+          cause instanceof Error &&
+          (cause.name === 'ChunkLoadError' ||
+            /failed to load chunk|loading chunk .* failed|dynamically imported module|importing a module script failed/i.test(
+              cause.message,
+            ))
+        setLista({ fase: 'erro', modulo })
       })
     return () => {
       cancelado = true
@@ -327,7 +340,11 @@ export function CenaTrazer(props: CenaTrazerProps): JSX.Element | null {
       const nome = await garantir(item, signal, atual)
       if (nome === null || !atual()) return
       if (!isCenaName(nome)) {
-        setErro('Este desenho tem um nome que a cena não aceita. Troque o nome no Pinta.')
+        setErro(
+          mesa
+            ? 'Troque o nome do modelo no Molda e tente de novo.'
+            : 'Troque o nome do desenho no Pinta e tente de novo.',
+        )
         return
       }
       const falado = nomeFalado(nome)
@@ -477,7 +494,22 @@ export function CenaTrazer(props: CenaTrazerProps): JSX.Element | null {
             </p>
           ) : lista.fase === 'erro' ? (
             <div className="sz-cena-gaveta__aviso">
-              <p>Não deu para abrir os desenhos.</p>
+              <p role="alert">
+                {mesa ? 'Não deu para abrir os modelos.' : 'Não deu para abrir os desenhos.'}
+              </p>
+              {lista.modulo ? (
+                precisaGuardar ? (
+                  <p>Guarde o jogo antes de atualizar a página.</p>
+                ) : (
+                  <button
+                    type="button"
+                    className="sz-cena-gaveta__tentar"
+                    onClick={() => window.location.reload()}
+                  >
+                    Atualizar a página
+                  </button>
+                )
+              ) : null}
               <button
                 type="button"
                 className="sz-cena-gaveta__tentar"

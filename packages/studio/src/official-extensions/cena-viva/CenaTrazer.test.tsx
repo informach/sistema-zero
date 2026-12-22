@@ -297,6 +297,39 @@ describe('a gaveta Trazer do Pinta e do Molda (Cena Viva, 16/12/2026)', () => {
     expect(await screen.findByRole('button', { name: 'dragao verde' })).toBeTruthy()
   })
 
+  it('na mesa, um módulo antigo permite atualizar a página só depois de guardar o jogo', async () => {
+    const molda: StudioMoldaLibraryAdapter = {
+      list: async () => {
+        throw new Error('Failed to load chunk /_next/static/chunks/abc.js')
+      },
+      import: async () => ({ ok: false, error: 'Não encontrado.' }),
+    }
+    const stores = stage({ palco: '3d', molda })
+    stores.project.setState({ isDirty: true })
+    fireEvent.click(await screen.findByRole('button', { name: 'Pôr um personagem' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Trazer do Molda' }))
+    expect(await screen.findByText('Não deu para abrir os modelos.')).toBeTruthy()
+    expect(screen.queryByText('Atualizar a página')).toBeNull()
+    expect(screen.getByText('Guarde o jogo antes de atualizar a página.')).toBeTruthy()
+    act(() => stores.project.setState({ isDirty: false }))
+    expect(await screen.findByRole('button', { name: 'Atualizar a página' })).toBeTruthy()
+  })
+
+  it('falha comum do Pinta permite tentar de novo sem recarregar o jogo', async () => {
+    const { adapter } = fakePinta()
+    let tentativas = 0
+    adapter.list = async () => {
+      if (++tentativas === 1) throw new Error('offline')
+      return DRAWINGS
+    }
+    stage({ pinta: adapter })
+    await openCharacters()
+    expect(await screen.findByText('Não deu para abrir os desenhos.')).toBeTruthy()
+    expect(screen.queryByText('Atualizar a página')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+    expect(await screen.findByRole('button', { name: 'dragao verde' })).toBeTruthy()
+  })
+
   it('mesa 3D: só os modelos do Molda; a revisão do Molda é aceita sem perguntar', async () => {
     const creations: StudioMoldaCreationSummary[] = [
       { id: 'm1', name: 'foguete', kind: 'model', updatedAt: 3, thumbDataUrl: PNG },

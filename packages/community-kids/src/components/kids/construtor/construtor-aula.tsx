@@ -296,8 +296,8 @@ export function ConstrutorRespostaFaixa({
   onFechar: () => void
   continuationAction: ReactNode
   /**
-   * O Inventor (prancha P6 da proposta dele): a faixa fala da hipótese ("Sua hipótese se
-   * confirmou" ou "Ainda não") e manda conferir as partes ligadas ou voltar à hipótese.
+   * A faixa informa o resultado do projeto. Só a investigação sabe se houve
+   * uma hipótese e se o resultado foi registrado no diário.
    */
   inventor?: boolean
 }) {
@@ -309,7 +309,7 @@ export function ConstrutorRespostaFaixa({
   const falta = resposta.objectives.find((objetivo) => !objetivo.optional && !objetivo.passed)
   const titulo = inventor
     ? resposta.passed
-      ? 'Sua hipótese se confirmou'
+      ? 'O projeto passou nos testes!'
       : `Ainda não: ${batem} de ${total} ${total === 1 ? 'caso bate' : 'casos batem'}`
     : `${resposta.passed ? 'Isso!' : 'Quase!'} ${batem} de ${total} ${total === 1 ? 'caso bate' : 'casos batem'}.`
   return (
@@ -351,8 +351,8 @@ export function ConstrutorRespostaFaixa({
         <p className={cn('font-bold', resposta.passed ? 'text-[#2b7000]' : 'text-[#5c4400]')}>
           {inventor
             ? resposta.passed
-              ? 'Confira as partes que usam o que você mudou e siga. O teste está no seu diário.'
-              : `${falta?.hint ?? `O caso "${falta?.label ?? ''}" ainda falha.`} Volte à hipótese ou mude outra coisa.`
+              ? 'Compare o resultado com o que você esperava. Confira as partes que usam o que você mudou.'
+              : `${falta?.hint ?? `O caso "${falta?.label ?? ''}" ainda falha.`} Mude uma coisa e teste o mesmo caso.`
             : resposta.passed
               ? 'Compare com a sua previsão e siga para a próxima parte.'
               : `${falta?.hint ?? `Olhe o caso "${falta?.label ?? ''}".`} Mude uma coisa e teste de novo.`}
@@ -370,7 +370,7 @@ export function ConstrutorRespostaFaixa({
           }
         >
           <RotateCcw className="size-5" aria-hidden />
-          {inventor ? 'Voltar à hipótese' : 'Testar de novo'}
+          Testar de novo
         </button>
       )}
     </div>
