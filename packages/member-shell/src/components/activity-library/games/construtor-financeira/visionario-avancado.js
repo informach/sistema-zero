@@ -1,5 +1,5 @@
-import { experiments as experimentsArquiteto } from './arquiteto-avancado-calculos'
 import { M, mil, num } from './arquiteto-intermediario-calculos'
+import { EXPERIMENTOS_RA, METAS_RA } from './realizador-avancado-casos'
 import { EXPERIMENTOS_VA, METAS_VA } from './visionario-avancado-casos'
 import practice from './visionario-avancado-pratica.json'
 
@@ -395,9 +395,12 @@ export function mountAdvanced({
   ART,
 }) {
   const DATA = games.map((g) => [g.title, g.img, null, g.original, g.skill])
-  // O Realizador continua com os testes do Arquiteto; o Visionário usa os dos casos próprios.
-  const experiments = mountAdultAdvanced ? experimentsArquiteto : EXPERIMENTOS_VA
-  const goalsVA = mountAdultAdvanced ? goalsArquiteto : { ...goalsArquiteto, ...METAS_VA }
+  // Cada faixa usa os testes e as metas dos casos próprios dela (revisão de 22/12/2026): o Realizador os de
+  // realizador-avancado-casos.js e o Visionário os de visionario-avancado-casos.js.
+  const experiments = mountAdultAdvanced ? EXPERIMENTOS_RA : EXPERIMENTOS_VA
+  const goalsVA = mountAdultAdvanced
+    ? { ...goalsArquiteto, ...METAS_RA }
+    : { ...goalsArquiteto, ...METAS_VA }
   const forecasts = games.map((g) => g.rounds[1].forecast)
   const vocab = [null, ...games.map((g) => g.words)]
   const evidenceSets = [null, ...games.map((g) => g.sources)]

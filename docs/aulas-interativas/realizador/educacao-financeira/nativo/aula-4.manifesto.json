@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Uma parte de qual total?\n\nRelacionar fração, decimal e porcentagem e identificar a base de cálculo.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a04-p01"
+      "plannedVideo": "Título: Uma parte de qual total?\n\nIdentificar a base de cada porcentagem numa regra em etapas e calcular a participação no total multiplicando as frações de cada etapa.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a04-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Desconto, aumento e nova base\n\nCalcular variações percentuais e verificar a base em mudanças sucessivas.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a04-p02"
+      "plannedVideo": "Título: Desconto, aumento e nova base\n\nAplicar aumentos e descontos percentuais seguidos, cada um sobre o preço que está valendo, e explicar por que as porcentagens não se somam nem se anulam e os fatores se multiplicam.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a04-p02"
     },
     {
       "key": "faca-voce",
@@ -32,8 +32,8 @@
                 "kind": "faisca_game",
                 "prompt": "Aplique cada fração à base correta.",
                 "hints": [
-                  "Um quarto é 25%. Retire essa parte antes de aplicar os 40%.",
-                  "Com 20% separados, ficam 80% para a segunda operação.",
+                  "Os 40% valem sobre qual valor?",
+                  "Com a manutenção nova, que fração do total fica para a segunda divisão?",
                   "Observe a diferença entre a regra de divisão e o dinheiro disponível."
                 ],
                 "config": {
@@ -74,8 +74,8 @@
                   "fim": 1,
                   "previsao": 0,
                   "revisao": 3200,
-                  "variacao": "Confira a conta. Com 20% separados, ficam 80% para a segunda operação.",
-                  "ajuste": "Confira o quadro. Um quarto é 25%. Retire essa parte antes de aplicar os 40%.",
+                  "variacao": "Confira a conta. Com a manutenção nova, que fração do total fica para a segunda divisão?",
+                  "ajuste": "Confira o quadro. Os 40% valem sobre qual valor?",
                   "tente": "Observe a diferença entre a regra de divisão e o dinheiro disponível.",
                   "explanation": "A formação começa com R$ 288, ou 30% da arrecadação. Com a mudança, recebe 40% de 80%, ou 32% do total. A fração aplicada ao restante é a mesma."
                 }
@@ -90,8 +90,8 @@
                 "kind": "faisca_game",
                 "prompt": "Recalcule a base a cada mudança.",
                 "hints": [
-                  "O desconto é uma parte do preço reajustado.",
-                  "Compare o aumento em reais com o preço já reajustado.",
+                  "Cada mudança usa qual preço como base?",
+                  "Quanto o preço subiu em reais? Que parte do preço novo isso representa?",
                   "Descreva a base de cada operação."
                 ],
                 "config": {
@@ -132,8 +132,8 @@
                   "fim": 0,
                   "previsao": 2,
                   "revisao": 3750,
-                  "variacao": "Confira a conta. Compare o aumento em reais com o preço já reajustado.",
-                  "ajuste": "Confira o quadro. O desconto é uma parte do preço reajustado.",
+                  "variacao": "Confira a conta. Quanto o preço subiu em reais? Que parte do preço novo isso representa?",
+                  "ajuste": "Confira o quadro. Cada mudança usa qual preço como base?",
                   "tente": "Descreva a base de cada operação.",
                   "explanation": "O primeiro aumento leva a R$ 250 e o desconto de R$ 50 devolve R$ 200. Com alta de 60%, o preço seria R$ 320. Para retirar R$ 120 dessa base, o desconto é de 37,5%."
                 }
@@ -148,7 +148,7 @@
     {
       "key": "parte-1",
       "title": "Uma parte de qual total?",
-      "objective": "Relacionar fração, decimal e porcentagem e identificar a base de cálculo.",
+      "objective": "Identificar a base de cada porcentagem numa regra em etapas e calcular a participação no total multiplicando as frações de cada etapa.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -162,7 +162,7 @@
     {
       "key": "parte-2",
       "title": "Desconto, aumento e nova base",
-      "objective": "Calcular variações percentuais e verificar a base em mudanças sucessivas.",
+      "objective": "Aplicar aumentos e descontos percentuais seguidos, cada um sobre o preço que está valendo, e explicar por que as porcentagens não se somam nem se anulam e os fatores se multiplicam.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

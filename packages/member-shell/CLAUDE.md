@@ -1,5 +1,22 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Os jogos de finanças do Realizador com casos próprios e escala (22/12/2026)
+
+- `escala-do-dinheiro.js`: `usarEscalaDoJogo` também aplica a tabela do core `realizador-laboratorios.ts`
+  quando o `host.tier` começa com `realizador`; `escalaDaConta()` põe na escala os números das contas sem
+  R$ (a fração do jogo 7 em `arquiteto-calculos.js`) só no Realizador; `comEscala(k, fn, conta = false)`.
+- Básico: a prova da 3ª rodada vem de `realizador-casos.js` (`TESTES_R`, `FONTES_R`, `PRATICA_R`, valores em
+  `comEscala(1)`; os índices são os do `investigation` do gabarito); o Visionário segue com `testsV`/`refsV`.
+  No modo Realizador, o exemplo das fichas desenha o `training`, que é a própria mesa (`arquiteto.js`).
+- Intermediário: `realizador-intermediario-casos.js` (testes, gráficos e `ALVOS_RI`) entra no
+  `experimentVI`/`chartVi` de `visionario-intermediario.js` pela tabela `CASOS_DO_REALIZADOR` (4º e 5º
+  argumentos: `true` = Visionário, `false` = Arquiteto) e no `targetsRI` de `realizador-intermediario-evidencias.js`.
+- Avançado: `realizador-avancado-casos.js` (`EXPERIMENTOS_RA`, `METAS_RA`) na investigação de
+  `visionario-avancado.js` e `arquiteto-intermediario.js`; o gabarito guarda a máscara 3, a meta só vale no player.
+- ⚠️ Os casos próprios usam `comEscala(1, ...)`: os números deles nunca escalam. Testes:
+  `tests/realizador-{basico,intermediario,avancado}-ver-exemplo.test.ts` (as 432 rodadas até a fala final;
+  levam alguns segundos cada, rode com `--timeout`) e `tests/realizador-{basico,intermediario,avancado}-laboratorios.test.ts`.
+
 ## A escala do dinheiro nos laboratórios do Visionário (22/12/2026)
 
 `construtor-financeira/escala-do-dinheiro.js`: o `M` das duas calculadoras (`arquiteto-calculos.js` e

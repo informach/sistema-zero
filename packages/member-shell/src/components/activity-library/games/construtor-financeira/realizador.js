@@ -1,5 +1,6 @@
-import { planRead, practiceR, quizHint, quizVA } from './realizador-pratica.json'
-import { refsV, testsV } from './visionario'
+// A prova da 3ª rodada usa os casos próprios do Realizador (revisão de 22/12/2026), não os do Visionário.
+import { PRATICA_R as practiceR, FONTES_R as refsV, TESTES_R as testsV } from './realizador-casos'
+import { planRead, quizHint, quizVA } from './realizador-pratica.json'
 export const realizadorStyles = `#library #testNotice,#library #quizReply{padding:10px 12px;border-radius:13px;background:#e8effe;color:#164398;line-height:1.3;font-size:16px;font-weight:850}
 #library .good,#library #testNotice.good,#library #quizReply.good{background:#ddf9ee;color:#045d42}
 #library .quizVA{display:grid;gap:10px}

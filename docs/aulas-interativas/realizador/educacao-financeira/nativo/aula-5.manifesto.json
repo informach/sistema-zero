@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O valor inicial como referência\n\nDistinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a05-p01"
+      "plannedVideo": "Título: O valor inicial como referência\n\nDistinguir capital, juros e montante, converter a taxa para a unidade do prazo e calcular juros simples sobre a base fixa, reconhecendo o crescimento linear.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a05-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Quando os juros entram na base\n\nAcompanhar crescimento composto por períodos e explicar a mudança da base.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a05-p02"
+      "plannedVideo": "Título: Quando os juros entram na base\n\nLer numa planilha a fórmula dos juros simples e dos compostos, explicar por que os saldos só se separam depois do primeiro período e arredondar só no resultado final.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a05-p02"
     },
     {
       "key": "faca-voce",
@@ -32,8 +32,8 @@
                 "kind": "faisca_game",
                 "prompt": "Passe a taxa para meses antes de calcular.",
                 "hints": [
-                  "No regime simples, divida a taxa anual por doze. Use o capital original em todos os meses.",
-                  "Calcule sete acréscimos iguais. Acrescente o capital uma vez.",
+                  "A taxa e o prazo estão na mesma unidade? Sobre qual valor os juros de cada mês são calculados?",
+                  "Cada mês acrescenta o mesmo valor. Quantos meses são agora?",
                   "Confira se a base permanece fixa."
                 ],
                 "config": {
@@ -74,8 +74,8 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 85500,
-                  "variacao": "Confira a conta. Calcule sete acréscimos iguais. Acrescente o capital uma vez.",
-                  "ajuste": "Confira o quadro. No regime simples, divida a taxa anual por doze. Use o capital original em todos os meses.",
+                  "variacao": "Confira a conta. Cada mês acrescenta o mesmo valor. Quantos meses são agora?",
+                  "ajuste": "Confira o quadro. A taxa e o prazo estão na mesma unidade? Sobre qual valor os juros de cada mês são calculados?",
                   "tente": "Confira se a base permanece fixa.",
                   "explanation": "A taxa simples é 2% ao mês, ou R$ 15 sobre R$ 750. Em cinco meses os juros são R$ 75. Em sete, chegam a R$ 105, para um total de R$ 855."
                 }
@@ -90,9 +90,9 @@
                 "kind": "faisca_game",
                 "prompt": "Compare as duas colunas no mesmo mês.",
                 "hints": [
-                  "No segundo mês, compare 2% do capital inicial com 2% do saldo do mês anterior.",
+                  "Em cada coluna, sobre qual valor os 2% são calculados?",
                   "Mantenha as casas decimais até subtrair os saldos finais.",
-                  "Procure uma regra que inclua os juros incorporados."
+                  "Teste cada fórmula numa linha de B. Qual reproduz o valor da planilha?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -133,8 +133,8 @@
                   "previsao": 1,
                   "revisao": 97,
                   "variacao": "Confira a conta. Mantenha as casas decimais até subtrair os saldos finais.",
-                  "ajuste": "Confira o quadro. No segundo mês, compare 2% do capital inicial com 2% do saldo do mês anterior.",
-                  "tente": "Procure uma regra que inclua os juros incorporados.",
+                  "ajuste": "Confira o quadro. Em cada coluna, sobre qual valor os 2% são calculados?",
+                  "tente": "Teste cada fórmula numa linha de B. Qual reproduz o valor da planilha?",
                   "explanation": "No primeiro mês, ambas chegam a R$ 816. No segundo, B já supera A em R$ 0,32. No terceiro, B chega a 848,9664 reais e A a R$ 848. A diferença arredondada é R$ 0,97."
                 }
               }
@@ -148,7 +148,7 @@
     {
       "key": "parte-1",
       "title": "O valor inicial como referência",
-      "objective": "Distinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.",
+      "objective": "Distinguir capital, juros e montante, converter a taxa para a unidade do prazo e calcular juros simples sobre a base fixa, reconhecendo o crescimento linear.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -162,7 +162,7 @@
     {
       "key": "parte-2",
       "title": "Quando os juros entram na base",
-      "objective": "Acompanhar crescimento composto por períodos e explicar a mudança da base.",
+      "objective": "Ler numa planilha a fórmula dos juros simples e dos compostos, explicar por que os saldos só se separam depois do primeiro período e arredondar só no resultado final.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

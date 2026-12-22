@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Comparar o que realmente se compra\n\nComparar quantidades equivalentes, preço por unidade e custo completo.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a03-p01"
+      "plannedVideo": "Título: Comparar o que realmente se compra\n\nFixar a mesma quantidade antes de comparar ofertas, calcular o preço por unidade e somar o custo completo da compra, com a entrega ou o deslocamento contados uma vez.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a03-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nRelacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a03-p02"
+      "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nCalcular o aporte que leva a uma meta pelo que falta e pelo número de depósitos, conferir somando e refazer o plano quando um depósito falha, contando só os depósitos que restam.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a03-p02"
     },
     {
       "key": "faca-voce",
@@ -33,8 +33,8 @@
                 "prompt": "Compare exatamente 2 kg e inclua o frete uma vez.",
                 "hints": [
                   "Dois quilos equivalem a 2.000 g. Divida pelo peso de cada pacote.",
-                  "Em A, a entrega já está incluída nos R$ 78.",
-                  "Isole o custo que apareceu na segunda situação."
+                  "Refaça B com o transporte e compare com o total de A, entrega incluída.",
+                  "O que mudou entre a primeira e a segunda comparação?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -74,9 +74,9 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 550,
-                  "variacao": "Confira a conta. Em A, a entrega já está incluída nos R$ 78.",
+                  "variacao": "Confira a conta. Refaça B com o transporte e compare com o total de A, entrega incluída.",
                   "ajuste": "Confira o quadro. Dois quilos equivalem a 2.000 g. Divida pelo peso de cada pacote.",
-                  "tente": "Isole o custo que apareceu na segunda situação.",
+                  "tente": "O que mudou entre a primeira e a segunda comparação?",
                   "explanation": "A entrega leva A de R$ 72 para R$ 78. B custa R$ 76 antes do transporte e R$ 83,50 depois. A diferença final é de R$ 5,50 para a mesma quantidade."
                 }
               }
@@ -90,9 +90,9 @@
                 "kind": "faisca_game",
                 "prompt": "Organize o plano de depósitos iguais.",
                 "hints": [
-                  "Divida o que falta pelos seis depósitos e some dois deles ao saldo inicial.",
-                  "O mês sem depósito não apaga os dois anteriores.",
-                  "Conte quantas vezes R$ 120 cabem no valor que ainda falta."
+                  "Quanto falta para a meta? Em quantos depósitos?",
+                  "Quanto já há depois de dois depósitos? Quantos depósitos ainda restam?",
+                  "O novo plano depende de quê para dar certo?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -136,9 +136,9 @@
                   "fim": 0,
                   "previsao": 1,
                   "revisao": 16000,
-                  "variacao": "Confira a conta. O mês sem depósito não apaga os dois anteriores.",
-                  "ajuste": "Confira o quadro. Divida o que falta pelos seis depósitos e some dois deles ao saldo inicial.",
-                  "tente": "Conte quantas vezes R$ 120 cabem no valor que ainda falta.",
+                  "variacao": "Confira a conta. Quanto já há depois de dois depósitos? Quantos depósitos ainda restam?",
+                  "ajuste": "Confira o quadro. Quanto falta para a meta? Em quantos depósitos?",
+                  "tente": "O novo plano depende de quê para dar certo?",
                   "explanation": "Seis aportes de R$ 110 dariam saldo de R$ 870. Depois de dois de R$ 120, faltam R$ 480. São três aportes de R$ 160 ou quatro de R$ 120, se for possível adiar."
                 }
               }
@@ -152,7 +152,7 @@
     {
       "key": "parte-1",
       "title": "Comparar o que realmente se compra",
-      "objective": "Comparar quantidades equivalentes, preço por unidade e custo completo.",
+      "objective": "Fixar a mesma quantidade antes de comparar ofertas, calcular o preço por unidade e somar o custo completo da compra, com a entrega ou o deslocamento contados uma vez.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -166,7 +166,7 @@
     {
       "key": "parte-2",
       "title": "Quanto falta e em quanto tempo?",
-      "objective": "Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.",
+      "objective": "Calcular o aporte que leva a uma meta pelo que falta e pelo número de depósitos, conferir somando e refazer o plano quando um depósito falha, contando só os depósitos que restam.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

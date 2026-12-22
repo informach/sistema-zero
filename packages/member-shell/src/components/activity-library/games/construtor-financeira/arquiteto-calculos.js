@@ -1,4 +1,4 @@
-import { escalaDoDinheiro } from './escala-do-dinheiro'
+import { escalaDaConta, escalaDoDinheiro } from './escala-do-dinheiro'
 
 export const M = (valor) => {
   const x = valor * escalaDoDinheiro()
@@ -119,7 +119,7 @@ function calculate(n, r, x, y) {
         'Total',
         t,
         M,
-        [['Cálculo', num(x) + ' ÷ ' + t]],
+        [['Cálculo', num(x * escalaDaConta()) + ' ÷ ' + num(t * escalaDaConta())]],
       )
     }
     case 8: {

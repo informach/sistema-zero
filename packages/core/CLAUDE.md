@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/core
 
+## O dinheiro dos laboratórios do Realizador (22/12/2026, Educação financeira)
+
+`activity-games/realizador-laboratorios.ts`: a escala do dinheiro dos laboratórios do Realizador, no molde
+do Visionário, em blocos por nível (`ESCALA_BASICO`, `ESCALA_INTERMEDIARIO`, `ESCALA_AVANCADO` e os
+`SEM_ESCALA_*`, com o motivo: FGC, só percentuais, meses ou peças), `escalaDoLaboratorioDoRealizador` e
+`nivelDoRealizador`. ⚠️ Nunca a mesma escala do Visionário no mesmo jogo (os mesmos reais voltariam); os
+testes conferem. `orientarArquiteto` (`arquiteto-retorno.ts`) passa o retorno do laboratório `fin_realizador`
+pela escala, com `reaisNaEscala` do Visionário. Os casos, textos, exemplos e laboratórios dos
+`realizador*-cenas.json` e gabaritos saem dos registros
+`docs/aulas-interativas/realizador/educacao-financeira/producao-flat2d/*_{basico,intermediario,avancado}_20261222.*`
+(os laboratórios a partir dos retratos `laboratorios_base_<nível>_20261222.json`): NÃO edite à mão. Testes:
+`tests/activity-games-exemplos-realizador-{basico,intermediario,avancado}.test.ts` e, depois do
+`bibliotecas/gerar-jogos.ts`, `tests/activity-games-realizador.test.ts`.
+
 ## O dinheiro dos laboratórios do Visionário (22/12/2026)
 
 `activity-games/visionario-laboratorios.ts`: `ESCALA_DOS_LABORATORIOS` (nível → jogo → k), `SEM_ESCALA`

@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-realizador",
   "lessonSlug": "educacao-financeira-realizador-aula-1",
-  "title": "O dinheiro e as instituições",
+  "title": "Dinheiro, reserva e conta",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Para que existe dinheiro?\n\nExplicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a01-p01"
+      "plannedVideo": "Título: Para que existe dinheiro?\n\nReconhecer o dinheiro como meio de troca, unidade de conta e reserva de valor e separar a reserva antes de testar se uma proposta cabe no orçamento.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a01-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Dinheiro, conta, Pix e instituições\n\nDistinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a01-p02"
+      "plannedVideo": "Título: O que já está na conta hoje?\n\nCalcular o saldo do dia só com o que já aconteceu, separar dele o limite, que é crédito, e a fatura, que ainda vai sair, e reconhecer o Pix como meio que move o dinheiro.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a01-p02"
     },
     {
       "key": "consulta",
@@ -100,9 +100,9 @@
                 "kind": "faisca_game",
                 "prompt": "Marque apenas os lançamentos já realizados.",
                 "hints": [
-                  "O limite é crédito e o vencimento ainda não chegou.",
-                  "Desconte a fatura uma vez. A comparação inicial era hipotética.",
-                  "Identifique quem fornece os recursos se o saldo próprio acabar."
+                  "De cada linha, pergunte: isso já aconteceu hoje? O dinheiro é do titular?",
+                  "Parta do saldo próprio de hoje. O que sai na sexta?",
+                  "Releia o que acontece quando o limite é usado."
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -143,9 +143,9 @@
                   "fim": 0,
                   "previsao": 0,
                   "revisao": 11650,
-                  "variacao": "Confira a conta. Desconte a fatura uma vez. A comparação inicial era hipotética.",
-                  "ajuste": "Confira o quadro. O limite é crédito e o vencimento ainda não chegou.",
-                  "tente": "Identifique quem fornece os recursos se o saldo próprio acabar.",
+                  "variacao": "Confira a conta. Parta do saldo próprio de hoje. O que sai na sexta?",
+                  "ajuste": "Confira o quadro. De cada linha, pergunte: isso já aconteceu hoje? O dinheiro é do titular?",
+                  "tente": "Releia o que acontece quando o limite é usado.",
                   "explanation": "R$ 635 cobririam até R$ 620. Na sexta saem R$ 310 e R$ 208,50. Restam R$ 116,50. Pix é um meio de transferir recursos, e o limite não é renda."
                 }
               }
@@ -159,7 +159,7 @@
     {
       "key": "parte-1",
       "title": "Para que existe dinheiro?",
-      "objective": "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.",
+      "objective": "Reconhecer o dinheiro como meio de troca, unidade de conta e reserva de valor e separar a reserva antes de testar se uma proposta cabe no orçamento.",
       "intent": "explanation",
       "blockKeys": ["video-1", "consulta"],
       "workspaceKey": null,
@@ -172,8 +172,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Dinheiro, conta, Pix e instituições",
-      "objective": "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.",
+      "title": "O que já está na conta hoje?",
+      "objective": "Calcular o saldo do dia só com o que já aconteceu, separar dele o limite, que é crédito, e a fatura, que ainda vai sair, e reconhecer o Pix como meio que move o dinheiro.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

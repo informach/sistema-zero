@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Emprestar e ser sócio são papéis diferentes\n\nReconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a12-p01"
+      "plannedVideo": "Título: Emprestar e ser sócio são papéis diferentes\n\nDistinguir credor e sócio, reconstruir o caixa de uma ação só com o dinheiro que passou de mão, incluir dividendos e custos e calcular o retorno.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a12-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Bolsa, índices e diferentes fundos\n\nDistinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a12-p02"
+      "plannedVideo": "Título: Bolsa, índices e diferentes fundos\n\nDistinguir a bolsa, lugar de negociação, do índice, que resume uma carteira, calcular a variação de uma carteira pelos pesos e reconhecer ETF, FII, Fiagro e BDR pela sua função.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a12-p02"
     },
     {
       "key": "faca-voce",
@@ -33,7 +33,7 @@
                 "prompt": "Reconstrua os fluxos efetivos de caixa.",
                 "hints": [
                   "Uma cotação sem venda não representa dinheiro recebido.",
-                  "O preço de venda continua em R$ 610. Só o dividendo mudou.",
+                  "Só o dividendo mudou. Refaça o caixa e compare com o que foi aplicado.",
                   "Diferencie um resultado observado de uma promessa contratual."
                 ],
                 "config": {
@@ -75,7 +75,7 @@
                   "fim": 0,
                   "previsao": 1,
                   "revisao": 1400,
-                  "variacao": "Confira a conta. O preço de venda continua em R$ 610. Só o dividendo mudou.",
+                  "variacao": "Confira a conta. Só o dividendo mudou. Refaça o caixa e compare com o que foi aplicado.",
                   "ajuste": "Confira o quadro. Uma cotação sem venda não representa dinheiro recebido.",
                   "tente": "Diferencie um resultado observado de uma promessa contratual.",
                   "explanation": "O ganho inicial é R$ 610 mais R$ 48 menos R$ 648, ou R$ 10. Com dividendos de R$ 24, o resultado é negativo em R$ 14. A máxima não entrou em nenhuma venda."
@@ -92,7 +92,7 @@
                 "prompt": "Distinga os instrumentos negociados na bolsa.",
                 "hints": [
                   "Separe o certificado dos três fundos. Nos fundos, observe o objetivo de cada um.",
-                  "Some as contribuições com os sinais corretos.",
+                  "Com os pesos novos, quanto cada ação contribui? Some com os sinais.",
                   "Compare as proporções investidas em cada ativo."
                 ],
                 "config": {
@@ -138,7 +138,7 @@
                   "fim": 1,
                   "previsao": 2,
                   "revisao": 500,
-                  "variacao": "Confira a conta. Some as contribuições com os sinais corretos.",
+                  "variacao": "Confira a conta. Com os pesos novos, quanto cada ação contribui? Some com os sinais.",
                   "ajuste": "Confira o quadro. Separe o certificado dos três fundos. Nos fundos, observe o objetivo de cada um.",
                   "tente": "Compare as proporções investidas em cada ativo.",
                   "explanation": "No primeiro cenário as contribuições são de mais seis e menos seis pontos percentuais. No segundo, oito menos três dão 5%. Um índice segue os pesos previstos em sua metodologia."
@@ -154,7 +154,7 @@
     {
       "key": "parte-1",
       "title": "Emprestar e ser sócio são papéis diferentes",
-      "objective": "Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.",
+      "objective": "Distinguir credor e sócio, reconstruir o caixa de uma ação só com o dinheiro que passou de mão, incluir dividendos e custos e calcular o retorno.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -168,7 +168,7 @@
     {
       "key": "parte-2",
       "title": "Bolsa, índices e diferentes fundos",
-      "objective": "Distinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.",
+      "objective": "Distinguir a bolsa, lugar de negociação, do índice, que resume uma carteira, calcular a variação de uma carteira pelos pesos e reconhecer ETF, FII, Fiagro e BDR pela sua função.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

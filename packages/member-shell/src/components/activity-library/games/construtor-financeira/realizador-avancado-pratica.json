@@ -19,11 +19,11 @@
       ""
     ],
     [
-      "Um kit de R$ 108 inclui dois itens de que você precisa. Separados, custam R$ 95 e R$ 18, sem frete. Até quanto pode custar o frete do kit para empatar?",
-      5,
+      "Um kit de R$ 236 inclui dois itens de que você precisa. Separados, custam R$ 189 e R$ 54, sem frete. Até quanto pode custar o frete do kit para empatar?",
+      7,
       null,
       null,
-      "Os dois itens custam R$ 113. Com R$ 5 de frete, o kit custa o mesmo.",
+      "Os dois itens custam R$ 243. Com R$ 7 de frete, o kit custa o mesmo.",
       "Some os preços avulsos e compare com o preço do kit.",
       "R$"
     ],
@@ -69,7 +69,7 @@
       null,
       null,
       "O preço caiu para R$ 240. Para recuperar R$ 60, o aumento precisa ser de 25% sobre R$ 240.",
-      "Divida a diferença de R$ 60 pelo preço após o desconto.",
+      "A alta de volta parte do preço já com desconto. Compare o que falta com esse preço.",
       "%"
     ],
     [
@@ -154,12 +154,12 @@
       "R$"
     ],
     [
-      "Um saldo de R$ 1.000 rende 105% de uma referência de 8% no período, em uma aproximação linear sem custos. Quanto rende em reais?",
-      84,
+      "Um saldo de R$ 6.000 rende 105% de uma referência de 8% no período, em uma aproximação linear sem custos. Quanto rende em reais?",
+      504,
       null,
       null,
-      "A taxa simulada é 8,4%. O ganho bruto é R$ 84. O saldo final é R$ 1.084.",
-      "Multiplique 8% por 1,05 e aplique ao capital.",
+      "A taxa simulada é 8,4%. O ganho bruto é R$ 504. O saldo final é R$ 6.504.",
+      "Primeiro ache a taxa do contrato sobre a referência. Depois aplique essa taxa ao capital.",
       "R$"
     ],
     [
@@ -190,11 +190,11 @@
       ""
     ],
     [
-      "No mesmo conglomerado, uma pessoa tem dois créditos elegíveis de R$ 140 mil e R$ 130 mil, já com juros. Com limite de R$ 250 mil e margem global suficiente, quanto fica fora da cobertura?",
-      20000,
+      "No mesmo conglomerado, uma pessoa tem dois créditos elegíveis de R$ 155 mil e R$ 120 mil, já com juros. Com limite de R$ 250 mil e margem global suficiente, quanto fica fora da cobertura?",
+      25000,
       null,
       null,
-      "São R$ 270 mil somados. R$ 20 mil ultrapassam o teto desse conglomerado.",
+      "São R$ 275 mil somados. R$ 25 mil ultrapassam o teto desse conglomerado.",
       "Some os saldos antes de aplicar o teto. Responda em reais.",
       "R$"
     ],
@@ -222,7 +222,7 @@
       null,
       null,
       "A razão é 1,05. Você pode comprar 5% mais cestas.",
-      "Divida 1,155 por 1,10. Subtraia 1 e converta em porcentagem.",
+      "Compare o crescimento do saldo com o da cesta em fatores, não por subtração.",
       "%"
     ],
     [
@@ -231,7 +231,7 @@
       null,
       null,
       "R$ 400 passam a R$ 420 no primeiro mês e a R$ 441 no segundo.",
-      "Atualize os R$ 400 duas vezes pelo fator 1,05.",
+      "Leve os R$ 400 de hoje até a data do outro pagamento, um mês de cada vez.",
       "R$"
     ],
     [
@@ -267,7 +267,7 @@
       null,
       null,
       "Noventa por cento de 10% correspondem a 9%, antes de custos e impostos.",
-      "Converta 90% em fator e multiplique pela taxa de referência.",
+      "O percentual do contrato vale sobre a referência, não sobre o capital.",
       "%"
     ],
     [
@@ -366,7 +366,7 @@
       null,
       null,
       "O fator é 1,0201. No segundo mês, os juros incidem também sobre os juros anteriores.",
-      "Multiplique o fator 1,01 por ele mesmo e subtraia 1.",
+      "Nos juros compostos, o segundo mês rende também sobre os juros do primeiro.",
       "%"
     ],
     [
@@ -388,12 +388,12 @@
       "R$"
     ],
     [
-      "R$ 1.000 rendem 10% ao mês durante dois meses. Qual a diferença em reais entre os montantes com juros compostos e simples?",
-      10,
+      "R$ 3.000 rendem 10% ao mês durante dois meses. Qual a diferença em reais entre os montantes com juros compostos e simples?",
+      30,
       null,
       null,
-      "O regime composto resulta em R$ 1.210. O simples, em R$ 1.200. A diferença é R$ 10.",
-      "Compare R$ 1.000 vezes 1,10 ao quadrado com R$ 1.000 mais dois juros de R$ 100.",
+      "O regime composto resulta em R$ 3.630. O simples, em R$ 3.600. A diferença é R$ 30.",
+      "Calcule os dois montantes mês a mês e compare.",
       "R$"
     ],
     [
@@ -429,7 +429,7 @@
       null,
       null,
       "Recuperar R$ 20 sobre R$ 80 exige alta de 25%.",
-      "Imagine que R$ 100 caíram para R$ 80. Use R$ 80 como nova base.",
+      "A alta de volta parte do saldo depois da queda, que é menor que o de antes.",
       "%"
     ]
   ],
@@ -618,34 +618,34 @@
     ],
     [
       {
-        "q": "Um item de R$ 100,00 aumenta 20% e depois recebe 20% de desconto sobre o novo preço. Quanto custa ao final?",
-        "a": 96,
+        "q": "Uma TV de R$ 1.800,00 aumenta 20% e depois recebe 20% de desconto sobre o novo preço. Quanto custa ao final?",
+        "a": 1728,
         "opts": [],
-        "why": "Use os fatores 1.2 e 0.8. As bases das duas mudanças são diferentes.",
+        "why": "Use os fatores 1,2 e 0,8. As bases das duas mudanças são diferentes.",
         "unit": "reais",
         "rubric": []
       },
       {
-        "q": "Um item de R$ 200,00 aumenta 20% e depois recebe 20% de desconto sobre o novo preço. Quanto custa ao final?",
-        "a": 192,
+        "q": "Um conjunto de sofá de R$ 3.600,00 aumenta 20% e depois recebe 20% de desconto sobre o novo preço. Quanto custa ao final?",
+        "a": 3456,
         "opts": [],
-        "why": "Use os fatores 1.2 e 0.8. As bases das duas mudanças são diferentes.",
+        "why": "Use os fatores 1,2 e 0,8. As bases das duas mudanças são diferentes.",
         "unit": "reais",
         "rubric": []
       }
     ],
     [
       {
-        "q": "Um capital chegou a R$ 130,00 após 3 períodos de 10%, em regime simples. Sem outros movimentos, qual era o capital inicial?",
-        "a": 100,
+        "q": "Um capital chegou a R$ 4.550,00 após 3 períodos de 10%, em regime simples. Sem outros movimentos, qual era o capital inicial?",
+        "a": 3500,
         "opts": [],
         "why": "Faça o caminho inverso: divida o montante pelo fator total correspondente ao regime e ao prazo.",
         "unit": "reais",
         "rubric": []
       },
       {
-        "q": "Um capital chegou a R$ 260,00 após 3 períodos de 10%, em regime simples. Sem outros movimentos, qual era o capital inicial?",
-        "a": 200,
+        "q": "Um capital chegou a R$ 9.100,00 após 3 períodos de 10%, em regime simples. Sem outros movimentos, qual era o capital inicial?",
+        "a": 7000,
         "opts": [],
         "why": "Faça o caminho inverso: divida o montante pelo fator total correspondente ao regime e ao prazo.",
         "unit": "reais",
@@ -654,16 +654,16 @@
     ],
     [
       {
-        "q": "Um capital chegou a R$ 133,10 após 3 períodos de 10%, em regime composto. Sem outros movimentos, qual era o capital inicial?",
-        "a": 100,
+        "q": "Um capital chegou a R$ 5.324,00 após 3 períodos de 10%, em regime composto. Sem outros movimentos, qual era o capital inicial?",
+        "a": 4000,
         "opts": [],
         "why": "Faça o caminho inverso: divida o montante pelo fator total correspondente ao regime e ao prazo.",
         "unit": "reais",
         "rubric": []
       },
       {
-        "q": "Um capital chegou a R$ 266,20 após 3 períodos de 10%, em regime composto. Sem outros movimentos, qual era o capital inicial?",
-        "a": 200,
+        "q": "Um capital chegou a R$ 10.648,00 após 3 períodos de 10%, em regime composto. Sem outros movimentos, qual era o capital inicial?",
+        "a": 8000,
         "opts": [],
         "why": "Faça o caminho inverso: divida o montante pelo fator total correspondente ao regime e ao prazo.",
         "unit": "reais",

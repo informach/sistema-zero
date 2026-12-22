@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: A taxa de referência e o Copom\n\nDistinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a07-p01"
+      "plannedVideo": "Título: A taxa de referência e o Copom\n\nLigar a Selic, o Copom, a taxa DI e o IPCA à sua função e distinguir a diferença em pontos percentuais da variação relativa de uma taxa.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a07-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Produção não conta toda a história\n\nExplicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a07-p02"
+      "plannedVideo": "Título: Produção não conta toda a história\n\nSeparar no PIB o efeito dos preços e o do volume por fatores, calcular o PIB por habitante como média e reconhecer o que a média não mostra.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a07-p02"
     },
     {
       "key": "faca-voce",
@@ -33,8 +33,8 @@
                 "prompt": "Relacione cada indicador à sua função.",
                 "hints": [
                   "A variação de uma taxa em pontos percentuais é uma diferença. A relativa usa uma divisão.",
-                  "A taxa inicial deste segundo movimento é 10%, e a diferença é de 1,5 ponto percentual.",
-                  "Distinga uma referência econômica da regra contratual."
+                  "Na queda, a variação é comparada com qual taxa?",
+                  "O que decide a taxa de um contrato já assinado?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -78,9 +78,9 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 1500,
-                  "variacao": "Confira a conta. A taxa inicial deste segundo movimento é 10%, e a diferença é de 1,5 ponto percentual.",
+                  "variacao": "Confira a conta. Na queda, a variação é comparada com qual taxa?",
                   "ajuste": "Confira o quadro. A variação de uma taxa em pontos percentuais é uma diferença. A relativa usa uma divisão.",
-                  "tente": "Distinga uma referência econômica da regra contratual.",
+                  "tente": "O que decide a taxa de um contrato já assinado?",
                   "explanation": "A subida foi de dois pontos percentuais, ou 25% sobre 8%. A queda posterior foi de 1,5 ponto, ou 15% sobre 10%. A transmissão da política monetária depende de vários fatores."
                 }
               }
@@ -94,9 +94,9 @@
                 "kind": "faisca_game",
                 "prompt": "Separe preços e volume antes de comparar por pessoa.",
                 "hints": [
-                  "Divida 462 por 400 e depois pelo fator de preços. Compare o volume com o crescimento da população.",
-                  "População constante significa fator 1.",
-                  "Distinga média de produção de renda individual."
+                  "Quanto do crescimento veio só dos preços? E quanto sobra para cada habitante?",
+                  "Com a população parada, por qual fator você divide?",
+                  "O que uma média diz e o que ela não diz?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -136,9 +136,9 @@
                   "fim": 0,
                   "previsao": 2,
                   "revisao": 500,
-                  "variacao": "Confira a conta. População constante significa fator 1.",
-                  "ajuste": "Confira o quadro. Divida 462 por 400 e depois pelo fator de preços. Compare o volume com o crescimento da população.",
-                  "tente": "Distinga média de produção de renda individual.",
+                  "variacao": "Confira a conta. Com a população parada, por qual fator você divide?",
+                  "ajuste": "Confira o quadro. Quanto do crescimento veio só dos preços? E quanto sobra para cada habitante?",
+                  "tente": "O que uma média diz e o que ela não diz?",
                   "explanation": "O fator nominal é 1,155. Dividindo por 1,10, o fator real é 1,05. Com 5% mais pessoas, a produção real por pessoa fica igual. Com população constante, cresce 5%."
                 }
               }
@@ -152,7 +152,7 @@
     {
       "key": "parte-1",
       "title": "A taxa de referência e o Copom",
-      "objective": "Distinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.",
+      "objective": "Ligar a Selic, o Copom, a taxa DI e o IPCA à sua função e distinguir a diferença em pontos percentuais da variação relativa de uma taxa.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -166,7 +166,7 @@
     {
       "key": "parte-2",
       "title": "Produção não conta toda a história",
-      "objective": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
+      "objective": "Separar no PIB o efeito dos preços e o do volume por fatores, calcular o PIB por habitante como média e reconhecer o que a média não mostra.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

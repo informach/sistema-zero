@@ -4,13 +4,19 @@ import {
   type FinanceConfig,
   type FinanceMove,
 } from './arquiteto-financas'
+import { escalaDoLaboratorioDoRealizador, nivelDoRealizador } from './realizador-laboratorios'
 import { escalaDoLaboratorio, nivelDoVisionario, reaisNaEscala } from './visionario-laboratorios'
 
-// O retorno dos laboratórios do Visionário mostra o dinheiro na escala dele (visionario-laboratorios.ts).
+// O retorno dos laboratórios do Visionário e do Realizador mostra o dinheiro na escala de cada um
+// (visionario-laboratorios.ts e realizador-laboratorios.ts).
 export function orientarArquiteto(c: FinanceConfig, p: FinanceMove, s: FinanceAnswer) {
   const texto = orientarNaEscalaDoArquiteto(c, p, s)
-  if (c.mechanic !== 'fin_visionario' || arquitetoScene(c).kind !== 'lab') return texto
-  return reaisNaEscala(texto, escalaDoLaboratorio(nivelDoVisionario(c.tier), c.game))
+  if (arquitetoScene(c).kind !== 'lab') return texto
+  if (c.mechanic === 'fin_visionario')
+    return reaisNaEscala(texto, escalaDoLaboratorio(nivelDoVisionario(c.tier), c.game))
+  if (c.mechanic === 'fin_realizador')
+    return reaisNaEscala(texto, escalaDoLaboratorioDoRealizador(nivelDoRealizador(c.tier), c.game))
+  return texto
 }
 
 // As jogadas guardam índices. Para calcular o efeito da decisão, leia os valores dos controles.
