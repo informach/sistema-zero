@@ -10,11 +10,7 @@
       "aula": 1,
       "titulo": "Um ursinho em cada cadeira",
       "duracaoEstimadaS": 78,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
@@ -290,22 +286,12 @@
       "aula": 1,
       "titulo": "Contar cada um uma vez",
       "duracaoEstimadaS": 80,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
       "cenario": "sala-tapete",
-      "objetos": [
-        "ursinho",
-        "cadeirinha",
-        "numeral-grande",
-        "peca-colorida",
-        "lugar-tracejado"
-      ],
+      "objetos": ["ursinho", "cadeirinha", "numeral-grande", "peca-colorida", "lugar-tracejado"],
       "planos": [
         {
           "ancora": "Olha o lanche de faz de conta do Dedé!",
@@ -525,18 +511,12 @@
       "aula": 2,
       "titulo": "Chegaram mais patinhos",
       "duracaoEstimadaS": 58,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-praca"
       },
       "cenario": "lagoa-da-praca",
-      "objetos": [
-        "patinho",
-        "numeral-grande"
-      ],
+      "objetos": ["patinho", "numeral-grande"],
       "planos": [
         {
           "ancora": "Oi! Hoje a gente vai passear",
@@ -719,20 +699,12 @@
       "aula": 2,
       "titulo": "Saíram dois patinhos",
       "duracaoEstimadaS": 68,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-praca"
       },
       "cenario": "lagoa-da-praca",
-      "objetos": [
-        "patinho",
-        "ninho",
-        "pedra-do-lago",
-        "carrinho-de-pedras"
-      ],
+      "objetos": ["patinho", "ninho", "pedra-do-lago", "carrinho-de-pedras"],
       "planos": [
         {
           "ancora": "Na lagoa da praça, a Debinha viu três patinhos.",
@@ -900,13 +872,8 @@
       "clipe": "video-3-ideia",
       "aula": 3,
       "titulo": "Quem sobra sem par",
-      "duracaoEstimadaS": 42,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "duracaoEstimadaS": 74,
+      "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa",
         "debinha-crianca": "debinha-casa"
@@ -921,53 +888,65 @@
       ],
       "planos": [
         {
-          "ancora": "O Dedé guardou os carrinhos em duas garagens.",
+          "ancora": "Oi! Hoje o Dedé trouxe uma brincadeira com carrinhos.",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ele guardou os carrinhos em duas garagens.",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Um par, mais um par.",
+          "ancora": "Um daqui, outro de lá.",
           "plano": "detalhe",
           "alvo": "pares",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Quem sobra sem par mostra o lado que tem mais.",
+          "ancora": "Aponte para os carrinhos que ficaram sem par.",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "É como dançar em pares",
+          "ancora": "São esses dois aqui!",
+          "plano": "detalhe",
+          "alvo": "sem-par",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Até dá para formar pares com a nossa turma.",
           "plano": "proximo",
           "alvo": "quadro-analogia",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Aponte para os carrinhos que ficaram sem par.",
+          "ancora": "como esses dois carrinhos da garagem azul.",
           "plano": "conjunto",
-          "alvo": "sem-par",
+          "alvo": "cena",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "O Dedé guardou os carrinhos em duas garagens.",
-          "alvo": "cena",
-          "mecanismo": "aparecer",
-          "detalhe": "Dedé no tapete entre duas garagens: a azul à esquerda com quatro carrinhos, a amarela à direita com dois (a posição também identifica cada uma)."
-        },
-        {
-          "ancora": "O Dedé guardou os carrinhos em duas garagens.",
+          "ancora": "Oi! Hoje o Dedé trouxe uma brincadeira com carrinhos.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé guardou os carrinhos em duas garagens.",
+          "ancora": "Ele guardou os carrinhos em duas garagens.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Ele guardou os carrinhos em duas garagens.",
           "alvo": "dede-crianca",
-          "pose": "sentado"
+          "pose": "repouso"
         },
         {
           "ancora": "Qual garagem tem mais carrinhos?",
@@ -989,92 +968,33 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Um par, mais um par.",
+          "ancora": "Um daqui, outro de lá.",
           "alvo": "pares",
           "mecanismo": "separar-juntar",
-          "detalhe": "Os carrinhos saem em pares, um de cada garagem, e uma linha liga cada par."
+          "detalhe": "indicar um carro de cada garagem e ligar a primeira dupla"
         },
         {
-          "ancora": "Um par, mais um par.",
+          "ancora": "Um daqui, outro de lá.",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
+          "pose": "repouso"
         },
         {
-          "ancora": "dois carrinhos ficaram sem par",
-          "alvo": "sem-par",
-          "mecanismo": "contorno",
-          "detalhe": "Os dois carrinhos da garagem azul sem par ganham contorno."
+          "ancora": "Agora eu ligo mais um da azul",
+          "alvo": "pares",
+          "mecanismo": "separar-juntar",
+          "detalhe": "ligar a segunda dupla mantendo visível o primeiro par"
         },
         {
-          "ancora": "dois carrinhos ficaram sem par",
+          "ancora": "Agora eu ligo mais um da azul",
           "alvo": "helena",
-          "pose": "apontar-e",
-          "expressao": "descoberta"
-        },
-        {
-          "ancora": "dois carrinhos ficaram sem par",
-          "alvo": "dede-crianca",
-          "pose": "surpresa"
-        },
-        {
-          "ancora": "Quem sobra sem par mostra o lado que tem mais.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "É como dançar em pares",
-          "alvo": "quadro-analogia",
-          "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s: Dedé e Debinha dançam de mãos dadas; o Zappy fica ao lado, sem par."
-        },
-        {
-          "ancora": "É como dançar em pares",
-          "alvo": "helena",
-          "pose": "repouso",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "É como dançar em pares",
-          "alvo": "dede-crianca",
-          "pose": "comemorar"
-        },
-        {
-          "ancora": "É como dançar em pares",
-          "alvo": "debinha-crianca",
-          "pose": "comemorar"
-        },
-        {
-          "ancora": "E eu fiquei sem par!",
-          "alvo": "zappy",
-          "mecanismo": "troca-estado",
-          "detalhe": "Dedé e Debinha param; o Zappy fala e bate as asas no ritmo."
-        },
-        {
-          "ancora": "E eu fiquei sem par!",
-          "alvo": "helena",
-          "pose": "repouso",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "E eu fiquei sem par!",
-          "alvo": "zappy",
-          "pose": "falando",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Aponte para os carrinhos que ficaram sem par.",
-          "alvo": "sem-par",
-          "mecanismo": "lugar-vazio",
-          "detalhe": "Volta à cena; os dois sem par pulsam. pausa de 3 s"
+          "pose": "repouso"
         },
         {
           "ancora": "Aponte para os carrinhos que ficaram sem par.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3,
+          "pausaS": 4,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -1086,10 +1006,90 @@
         {
           "ancora": "Aponte para os carrinhos que ficaram sem par.",
           "alvo": "dede-crianca",
-          "pose": "apontar-e"
+          "pose": "repouso"
+        },
+        {
+          "ancora": "São esses dois aqui!",
+          "alvo": "sem-par",
+          "mecanismo": "contorno",
+          "detalhe": "destacar só os dois carros sem par da azul e conservar as linhas das duplas"
+        },
+        {
+          "ancora": "São esses dois aqui!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Até dá para formar pares com a nossa turma.",
+          "alvo": "quadro-analogia",
+          "mecanismo": "analogia",
+          "detalhe": "mostrar o Dedé e a Debinha unidos pela mesma linha dos pares de carrinhos"
+        },
+        {
+          "ancora": "Até dá para formar pares com a nossa turma.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Até dá para formar pares com a nossa turma.",
+          "alvo": "dede-crianca",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Até dá para formar pares com a nossa turma.",
+          "alvo": "debinha-crianca",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "E eu fiquei sem par!",
+          "alvo": "zappy",
+          "mecanismo": "troca-estado",
+          "detalhe": "o Zappy fala ao lado da dupla sem nenhuma linha ligada a ele"
+        },
+        {
+          "ancora": "E eu fiquei sem par!",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "E eu fiquei sem par!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "como esses dois carrinhos da garagem azul.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "como esses dois carrinhos da garagem azul.",
+          "alvo": "dede-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Será que dá pra deixar as duas garagens com o mesmo tanto de carrinhos?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Será que dá pra deixar as duas garagens com o mesmo tanto de carrinhos?",
+          "alvo": "dede-crianca",
+          "pose": "repouso"
         }
       ],
-      "terminaEm": "os dois carrinhos sem par pulsando, à espera do dedo da criança",
+      "terminaEm": "os seis carrinhos nas garagens originais, com dois pares ligados",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
       "direcao": "Traçar os pares de cima para baixo. Deixar separados os carrinhos sem par e não escrever o total.",
       "locutor": "helena"
@@ -1098,11 +1098,8 @@
       "clipe": "video-3-exemplo",
       "aula": 3,
       "titulo": "Passar um deixa igual",
-      "duracaoEstimadaS": 50,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "duracaoEstimadaS": 84,
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
@@ -1119,53 +1116,71 @@
       ],
       "planos": [
         {
-          "ancora": "O Dedé tem quatro carrinhos na garagem azul e dois na amarela. Olha a ideia dele!",
+          "ancora": "Olhe as garagens do Dedé.",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "leva para a outra",
-          "plano": "detalhe",
-          "alvo": "carrinho-que-passa",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Nenhum sobrou, então ficaram iguais.",
-          "plano": "conjunto",
-          "alvo": "cena",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Agora é a sua vez, com morangos.",
+          "ancora": "Eu quero o mesmo tanto nas duas garagens!",
           "plano": "medio-da-professora",
-          "alvo": "palco-do-jogo",
+          "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Um prato tem cinco, o outro tem três.",
+          "ancora": "Será que vai dar certo?",
           "plano": "conjunto",
-          "alvo": "pratos",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Acompanhe o carrinho vermelho.",
+          "plano": "detalhe",
+          "alvo": "carrinho-vermelho",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Uma garagem perde um e a outra ganha um.",
+          "plano": "conjunto",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Três na azul.",
+          "plano": "detalhe",
+          "alvo": "totais",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Todos têm par.",
+          "plano": "conjunto",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é a sua vez.",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Um prato tem cinco morangos.",
+          "plano": "conjunto",
+          "alvo": "cena",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "O Dedé tem quatro carrinhos na garagem azul e dois na amarela. Olha a ideia dele!",
-          "alvo": "cena",
-          "mecanismo": "aparecer",
-          "detalhe": "As garagens de novo: quatro na azul, dois na amarela."
-        },
-        {
-          "ancora": "O Dedé tem quatro carrinhos na garagem azul e dois na amarela. Olha a ideia dele!",
+          "ancora": "Olhe as garagens do Dedé.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé tem quatro carrinhos na garagem azul e dois na amarela. Olha a ideia dele!",
+          "ancora": "Olhe as garagens do Dedé.",
           "alvo": "dede-crianca",
-          "pose": "pensar"
+          "pose": "repouso"
         },
         {
           "ancora": "Eu quero o mesmo tanto nas duas garagens!",
@@ -1180,11 +1195,11 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "O que ele pode fazer?",
+          "ancora": "Será que vai dar certo?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
-          "pausaS": 3,
+          "pausaS": 4,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -1194,94 +1209,94 @@
           }
         },
         {
-          "ancora": "O que ele pode fazer?",
+          "ancora": "Será que vai dar certo?",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "leva para a outra",
-          "alvo": "carrinho-que-passa",
+          "ancora": "Acompanhe o carrinho vermelho.",
+          "alvo": "carrinho-vermelho",
           "mecanismo": "mover",
-          "detalhe": "Um carrinho vai da garagem azul para a amarela; a vaga de onde saiu fica marcada.",
+          "detalhe": "destacar o vermelho e seguir o trajeto da última vaga azul até a terceira amarela",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "leva para a outra",
+          "ancora": "Acompanhe o carrinho vermelho.",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
+          "pose": "repouso"
         },
         {
-          "ancora": "leva para a outra",
-          "alvo": "dede-crianca",
-          "pose": "apontar-d"
-        },
-        {
-          "ancora": "uma garagem perde um e a outra ganha um",
-          "alvo": "setas",
-          "mecanismo": "aparecer",
-          "detalhe": "Seta saindo sobre a azul e seta chegando sobre a amarela, sem números."
-        },
-        {
-          "ancora": "uma garagem perde um e a outra ganha um",
+          "ancora": "Uma garagem perde um e a outra ganha um.",
           "alvo": "helena",
           "pose": "apresentar",
-          "expressao": "descoberta"
-        },
-        {
-          "ancora": "um par, dois pares, três pares.",
-          "alvo": "pares",
-          "mecanismo": "contar",
-          "detalhe": "Três linhas ligam os pares, uma a cada número falado; nenhum sobra.",
-          "manterOrigemVisivel": true
-        },
-        {
-          "ancora": "um par, dois pares, três pares.",
-          "alvo": "helena",
-          "pose": "contar-dedos",
           "expressao": "atencao"
         },
         {
-          "ancora": "Nenhum sobrou, então ficaram iguais.",
+          "ancora": "Quantos carrinhos ficaram em cada garagem?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 4,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Três na azul.",
+          "alvo": "totais",
+          "mecanismo": "contar",
+          "detalhe": "mostrar o total de cada garagem conforme a fala",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Três na azul.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Um par. Dois pares. Três pares!",
+          "alvo": "pares",
+          "mecanismo": "contar",
+          "detalhe": "ligar um carro de cada lado por vez até os três pares",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Um par. Dois pares. Três pares!",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Todos têm par.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Nenhum sobrou, então ficaram iguais.",
+          "ancora": "Todos têm par.",
           "alvo": "dede-crianca",
           "pose": "comemorar"
         },
         {
-          "ancora": "Agora é a sua vez, com morangos.",
-          "alvo": "palco-do-jogo",
-          "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 3."
-        },
-        {
-          "ancora": "Agora é a sua vez, com morangos.",
+          "ancora": "Agora é a sua vez.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Um prato tem cinco, o outro tem três.",
-          "alvo": "pratos",
-          "mecanismo": "aparecer",
-          "detalhe": "Dois pratos de morangos lado a lado, cinco e três, aparecendo quando nomeados."
-        },
-        {
-          "ancora": "Um prato tem cinco, o outro tem três.",
+          "ancora": "Um prato tem cinco morangos.",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
+          "pose": "repouso"
         },
         {
-          "ancora": "Como deixar os dois pratos iguais?",
+          "ancora": "De qual prato você vai tirar um morango para passar para o outro?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
-          "pausaS": 3,
+          "pausaS": 4,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -1301,10 +1316,7 @@
       "aula": 4,
       "titulo": "O pedacinho que volta",
       "duracaoEstimadaS": 47,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
       },
@@ -1501,19 +1513,12 @@
       "aula": 4,
       "titulo": "Um ritmo com o corpo",
       "duracaoEstimadaS": 39,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": [
-        "figura-palma",
-        "figura-toque",
-        "lugar-tracejado"
-      ],
+      "objetos": ["figura-palma", "figura-toque", "lugar-tracejado"],
       "planos": [
         {
           "ancora": "Olha só a Debinha!",
@@ -1622,20 +1627,12 @@
       "aula": 5,
       "titulo": "Contar os lados com o dedo",
       "duracaoEstimadaS": 39,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": [
-        "quadrado-de-papel",
-        "tesoura-sem-ponta",
-        "ponto-de-canto",
-        "numeral-grande"
-      ],
+      "objetos": ["quadrado-de-papel", "tesoura-sem-ponta", "ponto-de-canto", "numeral-grande"],
       "planos": [
         {
           "ancora": "O Dedé recortou um quadrado de papel.",
@@ -1768,11 +1765,7 @@
       "aula": 5,
       "titulo": "Girou e continua quadrado",
       "duracaoEstimadaS": 43,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
@@ -1945,21 +1938,12 @@
       "aula": 6,
       "titulo": "A casa do começo não é passo",
       "duracaoEstimadaS": 46,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "tabuleiro-de-trilha",
-      "objetos": [
-        "tabuleiro-de-trilha",
-        "pino",
-        "dado",
-        "numeral-grande"
-      ],
+      "objetos": ["tabuleiro-de-trilha", "pino", "dado", "numeral-grande"],
       "planos": [
         {
           "ancora": "A Debinha está jogando um jogo de trilha.",
@@ -2123,18 +2107,12 @@
       "aula": 6,
       "titulo": "Pedra por pedra",
       "duracaoEstimadaS": 42,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-jardim"
       },
       "cenario": "palco-do-jogo",
-      "objetos": [
-        "pedra-do-jardim",
-        "mao-de-helena"
-      ],
+      "objetos": ["pedra-do-jardim", "mao-de-helena"],
       "planos": [
         {
           "ancora": "No jardim, tem uma fila de pedras",
@@ -2232,19 +2210,12 @@
       "aula": 7,
       "titulo": "Sem buraco e sem peça em cima",
       "duracaoEstimadaS": 45,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-pijama"
       },
       "cenario": "quarto-do-dede",
-      "objetos": [
-        "peca-de-encaixe",
-        "contorno-tracejado"
-      ],
+      "objetos": ["peca-de-encaixe", "contorno-tracejado"],
       "planos": [
         {
           "ancora": "O Dedé está montando o tapete de encaixe do quarto.",
@@ -2405,10 +2376,7 @@
       "aula": 7,
       "titulo": "Girar para caber",
       "duracaoEstimadaS": 41,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-pijama"
       },
@@ -2570,22 +2538,13 @@
       "aula": 8,
       "titulo": "Começar na mesma linha",
       "duracaoEstimadaS": 44,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-avental",
         "dede-crianca": "dede-avental"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": [
-        "cobrinha-rosa",
-        "cobrinha-azul",
-        "linha-de-partida",
-        "analogia-largada"
-      ],
+      "objetos": ["cobrinha-rosa", "cobrinha-azul", "linha-de-partida", "analogia-largada"],
       "planos": [
         {
           "ancora": "A Debinha e o Dedé fizeram cobrinhas de massinha.",
@@ -2751,11 +2710,7 @@
       "aula": 8,
       "titulo": "Medir com blocos iguais",
       "duracaoEstimadaS": 51,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-avental",
         "dede-crianca": "dede-avental"
@@ -2943,22 +2898,12 @@
       "aula": 9,
       "titulo": "Primeiro o sabão, depois a água",
       "duracaoEstimadaS": 37,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
       "cenario": "pia-do-banheiro",
-      "objetos": [
-        "sabao",
-        "torneira",
-        "toalha",
-        "quadro-de-sequencia",
-        "analogia-maos-pingando"
-      ],
+      "objetos": ["sabao", "torneira", "toalha", "quadro-de-sequencia", "analogia-maos-pingando"],
       "planos": [
         {
           "ancora": "O Dedé vai lanchar e precisa lavar as mãos.",
@@ -3116,10 +3061,7 @@
       "aula": 9,
       "titulo": "Os dias que passaram",
       "duracaoEstimadaS": 48,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-sair"
       },
@@ -3330,22 +3272,13 @@
       "aula": 10,
       "titulo": "Uma pista ajuda a escolher",
       "duracaoEstimadaS": 39,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-casa",
         "dede-crianca": "dede-casa"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": [
-        "dado",
-        "bola-lisa",
-        "livro",
-        "cartao-pista-redondo"
-      ],
+      "objetos": ["dado", "bola-lisa", "livro", "cartao-pista-redondo"],
       "planos": [
         {
           "ancora": "A Debinha está brincando de adivinha com o Dedé.",
@@ -3480,11 +3413,7 @@
       "aula": 10,
       "titulo": "Duas pistas, as duas valem",
       "duracaoEstimadaS": 53,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
       },
@@ -3689,11 +3618,7 @@
       "aula": 11,
       "titulo": "O que está lá dentro",
       "duracaoEstimadaS": 42,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
@@ -3868,10 +3793,7 @@
       "aula": 11,
       "titulo": "Quando só tem um tipo",
       "duracaoEstimadaS": 46,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
@@ -4070,21 +3992,13 @@
       "aula": 12,
       "titulo": "Fila comprida engana",
       "duracaoEstimadaS": 41,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "sala-tapete",
-      "objetos": [
-        "carrinho-de-brinquedo",
-        "boneca",
-        "linha-de-par"
-      ],
+      "objetos": ["carrinho-de-brinquedo", "boneca", "linha-de-par"],
       "planos": [
         {
           "ancora": "O Dedé enfileirou os carrinhos bem separados, numa fila comprida.",
@@ -4249,10 +4163,7 @@
       "aula": 12,
       "titulo": "Mostrar como descobriu",
       "duracaoEstimadaS": 48,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
       },
