@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { AULAS_ARQUITETO } from '../src/activity-games/aulas-arquiteto'
+import { AULAS_ARQUITETO_BASE } from '../src/activity-games/aulas-arquiteto'
 import { AULAS_VISIONARIO } from '../src/activity-games/aulas-visionario'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
@@ -87,7 +87,7 @@ const AULAS: Readonly<
 const baseDe = (aula: number, m: 1 | 2) => {
   const a = AULAS[aula]
   const mBase = aula === 23 ? 3 - m : m
-  const base = a ? AULAS_ARQUITETO[a.arquiteto]?.[mBase - 1] : undefined
+  const base = a ? AULAS_ARQUITETO_BASE[a.arquiteto]?.[mBase - 1] : undefined
   if (!base) throw new Error(`Sem base: ${aula}-${m}`)
   return base
 }

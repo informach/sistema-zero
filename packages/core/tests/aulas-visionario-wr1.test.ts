@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { AULAS_ARQUITETO } from '../src/activity-games/aulas-arquiteto'
+import { AULAS_ARQUITETO_BASE } from '../src/activity-games/aulas-arquiteto'
 import { AULAS_VISIONARIO } from '../src/activity-games/aulas-visionario'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
@@ -873,7 +873,7 @@ describe('aulas do Visionário, grupo wr1 (V01–V07, V11–V13)', () => {
     for (const { aula, m, item } of todos()) {
       const dados = AULAS[aula]
       if (!dados) throw new Error(`Sem aula: ${aula}`)
-      const base = AULAS_ARQUITETO[dados.arquiteto]?.[m - 1]
+      const base = AULAS_ARQUITETO_BASE[dados.arquiteto]?.[m - 1]
       if (!base) throw new Error(`Sem base: ${dados.arquiteto}`)
       expect(item.prompt).toBe(base.prompt)
       expect(item.hints).toEqual(base.hints)

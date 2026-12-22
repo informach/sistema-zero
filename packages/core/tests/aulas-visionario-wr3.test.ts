@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { AULAS_ARQUITETO } from '../src/activity-games/aulas-arquiteto'
+import { AULAS_ARQUITETO_BASE } from '../src/activity-games/aulas-arquiteto'
 import { AULAS_VISIONARIO } from '../src/activity-games/aulas-visionario'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
@@ -75,7 +75,7 @@ const AULAS: Readonly<Record<number, Readonly<{ base: number; mechanic: string }
   32: { base: 29, mechanic: 'aula_inv_maquina' },
 }
 const baseDe = (aula: number, m: number) => {
-  const item = AULAS_ARQUITETO[AULAS[aula]?.base ?? 0]?.[m - 1]
+  const item = AULAS_ARQUITETO_BASE[AULAS[aula]?.base ?? 0]?.[m - 1]
   if (!item) throw new Error(`Sem base: ${aula}-${m}`)
   return item
 }

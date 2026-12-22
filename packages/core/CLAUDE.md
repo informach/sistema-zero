@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/core
 
+## Os jogos de Matemática do Arquiteto com caso próprio (22/12/2026)
+
+`activity-games/aulas-arquiteto.ts` tem DOIS catálogos. `AULAS_ARQUITETO_BASE` são os protótipos de
+18/12 (`qr1`–`qr3`, `q1`, `q2`), de onde o Visionário (`wr1`–`wr4`) e o Realizador (`rr2`, `rr4`)
+partem: nunca mudam com a revisão do Arquiteto. `AULAS_ARQUITETO` (o que o curso usa) =
+`comCasosDoArquiteto(BASE, CASOS_QA1…6, REVER_DO_ARQUITETO)` (`explorador/arquiteto-casos.ts`): o
+caso próprio de cada momento (`qa1-casos.ts` a `qa6-casos.ts`: `prompt`, `hints`, `config` e
+`solution` mesclados campo a campo, `prever`, `revisar`; a fala do cartão certo é a `explanation`) e
+o "No vídeo:" dos vídeos flat 2D (`rever-do-arquiteto.ts`, ESCRITO pelo
+`docs/aulas-interativas/matematica-olimpica/producao/arquiteto_video/rever_no_core.py`, não à mão).
+⚠️ Faixa nova que parte do Arquiteto importa o `_BASE` (ou decide conscientemente partir do caso
+próprio). Conferência: `arquiteto_video/catalogos.ts --comparar registros/catalogos-antes.json` (só
+`arquiteto/` muda) e `registros/repetidos.ts --falhar`. Testes: `tests/aulas-arquiteto-casos-1..6`
+(o curso) e `tests/aulas-arquiteto-q*.test.ts` (os protótipos).
+
 ## As marcas valem para o Molda e o Pensa (19/12/2026)
 
 `parent-controls/guardian-studio-games`: `STUDIO_GAME_MARK_TOOLS` = `studio`, `pinta`, `molda`,

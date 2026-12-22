@@ -504,9 +504,15 @@ test('arquiteto: cada aula tem o "Faça você" do catálogo, no lugar certo, e n
       manifesto.blocks.some((b: { content?: { kind?: string } }) => b.content?.kind === 'quiz'),
     ).toBe(false)
     const chaves = manifesto.sections.map((s: { key: string }) => s.key)
-    // Aulas 1–22: antes do vídeo 7 (o erro comum, que fecha a aula). Aulas 23–38: depois do vídeo 2.
-    if (numero <= 22) expect(chaves.slice(-2)).toEqual(['faca-voce', 'conferir'])
-    else expect(chaves).toEqual(['ideia', 'aplicar', 'faca-voce'])
+    // Flat 2D (22/12/2026). Aulas 1–22: dois vídeos, o Faça você e o vídeo 3 (a revisão com critério,
+    // que fecha a aula); os vídeos 3 a 6 antigos (exemplos resolvidos) saem pelo retireBlockKeys.
+    // Aulas 23–38: dois vídeos e o Faça você.
+    if (numero <= 22) {
+      expect(chaves).toEqual(['ideia', 'ideia-1', 'faca-voce', 'conferir'])
+      expect(manifesto.retireBlockKeys).toEqual(
+        expect.arrayContaining([2, 3, 4, 5].map((k) => `video-${numero}-ideia-${k}`)),
+      )
+    } else expect(chaves).toEqual(['ideia', 'aplicar', 'faca-voce'])
   }
 })
 
