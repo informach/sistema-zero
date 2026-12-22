@@ -6,17 +6,20 @@ Fala completa e Na tela: [roteiro da aula](../aulas/27-conjuntos.roteiro.md). As
 
 ## Clipe video-27-ideia · Praia ou serra
 
-Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-de-aula-9-ano` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
+Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-de-aula-9-ano` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Para escolher o destino da viagem de formatura, a turma votou: quarenta e dois querem praia, trinta querem serra, e doze aceitam os dois.” | conjunto | Sala do 9º ano; no quadro branco, um guarda-sol com 42, uma montanha com 30 e os dois juntos com 12, cada um quando é falado; Dedé e Debinha de uniforme. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | quadro | situar |
-| 2 | “O Dedé somou: setenta e dois votos.” | detalhe | Na área Hipótese do quadro de investigação: 42 + 30 = 72; na área Problema, “turma: 60”. | Dedé `pensar` | quadro | registrar a hipótese |
-| 3 | “De onde vieram os doze votos a mais?” | detalhe | Nada se mexe; o 72 e o 60 pulsam. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | pôr a hipótese à prova |
-| 4 | “A Debinha desenhou dois aros que se cruzam, praia e serra.” | detalhe | Na área Teste, dois aros que se cruzam, com o guarda-sol sobre um e a montanha sobre o outro; doze bolinhas entram no meio. | só a voz da Helena | quadro | testar |
-| 5 | “Os doze do meio estão dentro dos quarenta e dois e também dentro dos trinta.” | detalhe | As bolinhas do meio piscam uma vez dentro de cada aro; as três regiões acendem com 30, 12 e 18; um 60 aparece embaixo. | só a voz da Helena | aros | contar junto |
-| 6 | “Na notação de conjuntos, quem está em A ou em B é o número de A, mais o de B, menos o de quem está em A e em B.” | detalhe | Embaixo dos aros: n(A ∪ B) = n(A) + n(B) − n(A ∩ B), com “∪: ou” e “∩: e, o meio” embaixo dos símbolos; ao lado, 42 + 30 − 12 = 60. | só a voz da Helena | aros | notação com significado |
-| 7 | “Diga em voz alta por que o meio entra uma vez só na conta.” | conjunto | Volta aos aros cheios e à fórmula, parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 2 | “Quarenta e dois mais trinta: setenta e dois votos, fechou.” | medio | Dedé fala, diante do quadro branco; na área Hipótese do quadro de investigação: 42 + 30 = 72; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | quadro | registrar a aposta |
+| 3 | “Só que a turma tem sessenta alunos, e cada um votou uma vez.” | detalhe | Na área Problema, “turma: 60”, ao lado do 72. | Dedé `pensar` | hipótese | pôr a aposta em dúvida |
+| 4 | “De onde vieram os doze votos a mais?” | detalhe | Nada se mexe; o 72 e o 60 pulsam. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | pôr a hipótese à prova |
+| 5 | “A Debinha desenhou dois aros que se cruzam, praia e serra.” | detalhe | Na área Teste, dois aros que se cruzam, com o guarda-sol sobre um e a montanha sobre o outro; doze bolinhas entram no meio. | só a voz da Helena | quadro | testar |
+| 6 | “Os doze do meio estão dentro dos quarenta e dois e também dentro dos trinta.” | detalhe | As bolinhas do meio piscam uma vez dentro de cada aro; as três regiões acendem com 30, 12 e 18; um 60 aparece embaixo. | só a voz da Helena | aros | contar junto |
+| 7 | “Na notação de conjuntos, quem está em A ou em B é o número de A, mais o de B, menos o de quem está em A e em B.” | detalhe | Embaixo dos aros: n(A ∪ B) = n(A) + n(B) − n(A ∩ B), com “∪: ou” e “∩: e, o meio” embaixo dos símbolos; ao lado, 42 + 30 − 12 = 60. | só a voz da Helena | aros | notação com significado |
+| 8 | “Diga em voz alta por que o meio entra uma vez só na conta.” | conjunto | Volta aos aros cheios e à fórmula, parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Quarenta e dois mais trinta: setenta e dois votos, fechou.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** os dois aros com trinta, doze e dezoito nas regiões e a fórmula com o significado de cada símbolo embaixo, parados, enquanto quem assiste explica em voz alta.
 

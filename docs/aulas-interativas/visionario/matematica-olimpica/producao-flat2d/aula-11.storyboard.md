@@ -47,17 +47,20 @@ Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 
 ## Clipe video-11-conferir · Prova ou contraexemplo: cada amigo com pelo menos uma
 
-Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No intervalo, o Dedé vai dividir balas iguais entre três amigos, e cada um precisa ganhar pelo menos uma.” | conjunto | Sala do Ensino Médio; Dedé de uniforme à carteira com um pacote de balas; Debinha ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | carteira | situar |
-| 2 | “Linha um: cada divisão vira uma fila de balas e dois separadores.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. “Cada divisão é uma fila de balas e 2 separadores.” 2. “A fila tem n + 2 posições.” 3. “Escolho 2 posições: (n + 2)(n + 1) ÷ 2.” 4. “Vale sempre, também com pelo menos 1 para cada.” | só a voz da Helena | carteira | mostrar o argumento |
-| 3 | “Procure um número de balas que derruba a linha quatro.” | detalhe | As quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | procurar o contraexemplo |
-| 4 | “Com quatro balas, a conta dá seis vezes cinco dividido por dois, quinze.” | detalhe | Ao lado da linha 4: 6 · 5 ÷ 2 = 15, riscado; embaixo, as três filas ●● | ● | ●, ● | ●● | ● e ● | ● | ●●. | só a voz da Helena | linhas 1 a 3 | mostrar o contraexemplo |
-| 5 | “O argumento usou, sem dizer, que os separadores podem ficar lado a lado ou na ponta, e é isso que deixa um amigo sem bala.” | detalhe | Na fila, dois separadores lado a lado piscam, com o rótulo “amigo sem bala”; a linha 4 ganha contorno. | só a voz da Helena | linhas | nomear a condição |
-| 6 | “O Dedé reescreveu a linha quatro: se cada um precisa de pelo menos uma, dou uma a cada amigo antes e distribuo as n menos três que sobram, com n maior ou igual a três.” | conjunto | Dedé risca a linha 4 e escreve: “Pelo menos 1 para cada: reservo 3 e conto as n − 3 que sobram (n ≥ 3).”; Debinha confere. | Helena `apresentar` (satisfeita); Dedé `apontar-d`; Debinha `repouso` | carteira | corrigir |
-| 7 | “Complete em voz alta: com quatro balas e pelo menos uma para cada, quantas posições tem a fila do que sobra, e quantos jeitos existem?” | medio | A prova corrigida parada, com a fila ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 2 | “Já sei: é a mesma conta das sessões, com fila e separadores.” | conjunto | Dedé fala, abrindo o pacote de balas sobre a carteira; nada mais se mexe. | Dedé `falando`; Helena `escuta` (curiosa); Debinha `sentado` | carteira | o plano do Dedé |
+| 3 | “Ele escreveu a contagem em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. “Cada divisão é uma fila de balas e 2 separadores.” 2. “A fila tem n + 2 posições.” 3. “Escolho 2 posições: (n + 2)(n + 1) ÷ 2.” 4. “Vale sempre, também com pelo menos 1 para cada.” | só a voz da Helena | carteira | mostrar o argumento |
+| 4 | “Procure um número de balas que derruba a linha quatro.” | detalhe | As quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | procurar o contraexemplo |
+| 5 | “Com quatro balas, a conta dá seis vezes cinco dividido por dois, quinze.” | detalhe | Ao lado da linha 4: 6 · 5 ÷ 2 = 15, riscado; embaixo, as três filas ●● | ● | ●, ● | ●● | ● e ● | ● | ●●. | só a voz da Helena | linhas 1 a 3 | mostrar o contraexemplo |
+| 6 | “O argumento usou, sem dizer, que os separadores podem ficar lado a lado ou na ponta, e é isso que deixa um amigo sem bala.” | detalhe | Na fila, dois separadores lado a lado piscam, com o rótulo “amigo sem bala”; a linha 4 ganha contorno. | só a voz da Helena | linhas | nomear a condição |
+| 7 | “O Dedé reescreveu a linha quatro: se cada um precisa de pelo menos uma, dou uma a cada amigo antes e distribuo as n menos três que sobram, com n maior ou igual a três.” | conjunto | Dedé risca a linha 4 e escreve: “Pelo menos 1 para cada: reservo 3 e conto as n − 3 que sobram (n ≥ 3).”; Debinha confere. | Helena `apresentar` (satisfeita); Dedé `apontar-d`; Debinha `repouso` | carteira | corrigir |
+| 8 | “Complete em voz alta: com quatro balas e pelo menos uma para cada, quantas posições tem a fila do que sobra, e quantos jeitos existem?” | medio | A prova corrigida parada, com a fila ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Já sei: é a mesma conta das sessões, com fila e separadores.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a prova do Dedé com a linha quatro reescrita, de reservar uma bala para cada amigo, enquanto quem assiste completa a conta em voz alta.
 

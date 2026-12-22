@@ -6,18 +6,21 @@ Fala completa e Na tela: [roteiro da aula](../aulas/12-proporcao.roteiro.md). As
 
 ## Clipe video-12-ideia · A escala é uma razão
 
-Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `centro-de-visitantes-do-parque` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto`, Dedé Arquiteto `dede-arquiteto`
+Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `centro-de-visitantes-do-parque` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto`, Dedé Arquiteto `dede-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na viagem de formatura do nono ano, a turma vai fazer uma trilha.” | conjunto | Centro de visitantes; Debinha e Dedé de mochila diante do painel com o mapa; no canto, “Escala 1 : 4000”; a trilha até a cachoeira em vermelho, com a régua encostada. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `repouso` | mapa | situar |
-| 2 | “A Debinha fez a conta em três linhas e levou um susto: vinte quilômetros até a cachoeira.” | detalhe | A solução da Debinha em linhas numeradas: 1. “Escala 1 : 4000; trilha de 5 cm.” 2. “5 × 4000 = 20 000.” 3. “Resposta: 20 000 m, ou 20 km.” | só a voz da Helena | mapa | mostrar uma solução |
-| 3 | “Vinte quilômetros a pé num passeio da escola?” | detalhe | Nada se mexe; as três linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar`; Dedé `pensar` | tudo | pôr a hipótese à prova |
-| 4 | “Escala é uma razão: um para quatro mil quer dizer que um centímetro no mapa vale quatro mil centímetros de verdade, na mesma unidade.” | detalhe | Embaixo do mapa, “1 : 4000” e a leitura “1 cm no mapa → 4000 cm de verdade”; a palavra “cm” acende dos dois lados. | só a voz da Helena | solução | notação com significado |
-| 5 | “Então o vinte mil da linha dois está em centímetros, e a linha três esqueceu a unidade.” | detalhe | Na linha 2 aparece “cm” depois de 20 000; a linha 3 ganha contorno e vira “20 000 cm ÷ 100 = 200 m”. | só a voz da Helena | escala | revisar com critério |
-| 6 | “Com letras: d é igual a c vezes n.” | detalhe | d = c × n; embaixo de c, “cm medidos no mapa”; embaixo de n, “número da escala”; embaixo de d, “distância real, em cm”. | só a voz da Helena | solução corrigida | notação com significado |
-| 7 | “Um limite: a distância é proporcional ao segmento, mas o tempo de caminhada pode não ser.” | medio | Helena de frente; ao lado, o perfil da trilha com um trecho plano e uma subida íngreme; “200 m: 3 min” e “2 km: 30 min?” com um ponto de interrogação. | Helena `apresentar` (atencao) | mapa | o limite da ideia |
-| 8 | “Explique em voz alta o que o um e o quatro mil da escala querem dizer, com a unidade.” | conjunto | A solução corrigida e a fórmula paradas. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 2 | “A Debinha fez a conta em três linhas.” | detalhe | A solução da Debinha em linhas numeradas: 1. “Escala 1 : 4000; trilha de 5 cm.” 2. “5 × 4000 = 20 000.” 3. “Resposta: 20 000 m, ou 20 km.” | só a voz da Helena | mapa | mostrar uma solução |
+| 3 | “Vinte quilômetros a pé num passeio da escola, sério?” | detalhe | Debinha fala, de olhos arregalados para o painel; as três linhas paradas. | Debinha `falando`; Helena `repouso` (curiosa); Dedé `repouso` | linhas | a objeção que a cena vai conferir |
+| 4 | “Qual linha merece desconfiança?” | detalhe | Nada se mexe; as três linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar`; Dedé `pensar` | tudo | pôr a hipótese à prova |
+| 5 | “Escala é uma razão: um para quatro mil quer dizer que um centímetro no mapa vale quatro mil centímetros de verdade, na mesma unidade.” | detalhe | Embaixo do mapa, “1 : 4000” e a leitura “1 cm no mapa → 4000 cm de verdade”; a palavra “cm” acende dos dois lados. | só a voz da Helena | solução | notação com significado |
+| 6 | “Então o vinte mil da linha dois está em centímetros, e a linha três esqueceu a unidade.” | detalhe | Na linha 2 aparece “cm” depois de 20 000; a linha 3 ganha contorno e vira “20 000 cm ÷ 100 = 200 m”. | só a voz da Helena | escala | revisar com critério |
+| 7 | “Com letras: d é igual a c vezes n.” | detalhe | d = c × n; embaixo de c, “cm medidos no mapa”; embaixo de n, “número da escala”; embaixo de d, “distância real, em cm”. | só a voz da Helena | solução corrigida | notação com significado |
+| 8 | “Um limite: a distância é proporcional ao segmento, mas o tempo de caminhada pode não ser.” | medio | Helena de frente; ao lado, o perfil da trilha com um trecho plano e uma subida íngreme; “200 m: 3 min” e “2 km: 30 min?” com um ponto de interrogação. | Helena `apresentar` (atencao) | mapa | o limite da ideia |
+| 9 | “Explique em voz alta o que o um e o quatro mil da escala querem dizer, com a unidade.” | conjunto | A solução corrigida e a fórmula paradas. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Vinte quilômetros a pé num passeio da escola, sério?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** a solução em linhas corrigida e a fórmula com o significado de cada letra, paradas, enquanto quem assiste explica a escala com a unidade.
 

@@ -11,11 +11,14 @@ os arquivos gerados. Aqui:
    (“Agora clique em Próxima parte.”, “Para descobrir, clique em Próxima parte.” no clipe que vem antes do jogo,
    “Quando terminar, clique em Concluir aula.” no clipe “Prova ou contraexemplo”, que fecha a aula);
 2. a âncora de cada linha está no trecho, há no mínimo duas pausas por clipe, a última linha é uma pausa e o
-   clipe cabe em MAXIMO_S segundos estimados (uma ideia por clipe);
+   clipe cabe em MAXIMO_S segundos estimados (uma ideia por clipe; mais VOZ_S com as vozes e ABERTURA_S na abertura
+   do curso);
 3. elenco, figurino, cenário, poses, expressões, planos, mecanismos e transições existem no vocabulário e no
-   acervo (`FIGURINOS`, `CENARIOS`); todo clipe tem e cita o Dedé ou a Debinha (versão Visionário); o Zappy
-   segue o contrato (`zappy_no_video.py`: fala com a voz dele, uma frase inteira de até catorze palavras, nunca
-   na pausa) e entra no máximo uma vez por aula, fora do palco do jogo;
+   acervo (`FIGURINOS`, `CENARIOS`); todo clipe tem e cita o Dedé ou a Debinha (versão Visionário); as vozes seguem o
+   contrato (`vozes_no_video.py`, com `zappy_no_video.py`): o Zappy fala com a voz dele, uma frase inteira de até
+   catorze palavras, nunca na pausa nem no palco do jogo, a Helena responde pelo nome, e ele entra no máximo uma
+   vez por aula; o Dedé ou a Debinha dizem uma frase curta com a própria voz em um clipe por aula no máximo, nunca
+   no clipe do Zappy; o primeiro clipe do curso abre com a Helena, o Zappy e “Vamos começar?”;
 4. a fala não tem algarismos (número se escreve por extenso, para a voz), travessão, “criança”, “aperte”,
    “pause o vídeo” nem “vamos investigar”;
 5. nenhum clipe diz a resposta do Faça você (os números de 11 para cima das respostas dos dois momentos,
@@ -39,11 +42,10 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 ROOT = AQUI.parents[4]
 sys.path.insert(0, str(AQUI.parent))
-sys.path.insert(0, str(ROOT / 'docs/propostas/aulas-animadas-2026-12-21'))
 from visionario_video import VISIONARIO_VIDEO, CENARIOS, FIGURINOS, H, chaves, montar  # noqa: E402
-from zappy_no_video import POSES as POSES_DO_ZAPPY, conferir_zappy  # noqa: E402
+from vozes_no_video import ABERTURA_S, VOZ_S, conferir_aula, conferir_clipe, tem_voz  # noqa: E402
 
-POSES = ['repouso', 'apontar-e', 'apontar-d', 'apresentar', 'palma', 'maos-ao-alto', 'escuta', 'pensar', 'contar-dedos', 'surpresa', 'comemorar', 'sentado', 'agachado', 'olhos-fechados']
+POSES = ['repouso', 'apontar-e', 'apontar-d', 'apresentar', 'palma', 'maos-ao-alto', 'escuta', 'pensar', 'contar-dedos', 'surpresa', 'comemorar', 'sentado', 'agachado', 'olhos-fechados', 'falando']
 EXPRESSOES = ['neutra', 'curiosa', 'duvida', 'descoberta', 'atencao', 'satisfeita']
 PLANOS = ['conjunto', 'medio', 'proximo', 'detalhe', 'comparacao', 'superior']
 MECANISMOS = ['aparecer', 'contorno', 'contar', 'mover', 'copiar', 'separar-juntar', 'comparar', 'barra', 'trajeto', 'troca-estado', 'lugar-vazio', 'analogia', 'nenhum']
@@ -51,8 +53,6 @@ TRANSICOES = [None, 'corte', 'fusao', 'deslocamento', 'iris']
 QUEM = {'h': 'helena', 'd': 'dede-visionario', 'b': 'debinha-visionario', 'z': 'zappy'}
 # Teto de um clipe, pela fala (2,4 palavras por segundo) e com as pausas.
 MAXIMO_S = 120
-# A abertura do curso (25 a 30 s) vem antes da história, no primeiro clipe da aula 1.
-ABERTURA_S = 35
 
 FORA_DAS_RESPOSTAS = {'previsao', 'revisao', 'fronteira', 'erros', 'mechanic', 'explanation'}
 
@@ -174,7 +174,7 @@ def conferir(aulas, jogo, com_core=True):
         respostas = sorted(set(respostas_do_momento(m1)) | set(respostas_do_momento(m2)))
         fronteira_antes = False
         antes_do_jogo = ''
-        clipes_com_zappy = 0
+        montados = []
         for i, c in enumerate(clipes):
             nome = f'aula {n}, clipe {i + 1} ({c["titulo"]})'
             try:
@@ -191,10 +191,10 @@ def conferir(aulas, jogo, com_core=True):
             resumo.append((n, i + 1, len(texto.split()), sum(l['pausaS'] or 0 for l in linhas)))
             segundos = round(len(texto.split()) / 2.4) + sum(l['pausaS'] or 0 for l in linhas)
             abertura = n == 1 and i == 0
-            if abertura and ('Vamos começar?' not in fala or 'zappy' not in c['elenco']):
-                erros.append(f'{nome}: o primeiro clipe do curso abre com a Helena, o Zappy e “Vamos começar?” (STORYBOARD-EDISVG.md, A abertura do curso)')
-            if segundos > MAXIMO_S + (ABERTURA_S if abertura else 0):
-                erros.append(f'{nome}: {segundos} s estimados; o máximo por clipe é {MAXIMO_S} s (uma ideia por clipe)')
+            montados.append((c, linhas))
+            teto = MAXIMO_S + (VOZ_S if tem_voz(linhas) else 0) + (ABERTURA_S if abertura else 0)
+            if segundos > teto:
+                erros.append(f'{nome}: {segundos} s estimados; o máximo deste clipe é {teto} s (uma ideia por clipe)')
             # 1. convite
             ultimo = c['segmentos'][-1]
             esperado = convite_esperado(n, i, len(clipes))
@@ -232,34 +232,10 @@ def conferir(aulas, jogo, com_core=True):
                     pose, _, expr = resto.partition('/')
                     if quem not in QUEM or QUEM[quem] not in c['elenco']:
                         erros.append(f'{nome}: {parte} atua sem estar no elenco')
-                    if quem == 'z':
-                        if pose not in POSES_DO_ZAPPY or l['pausaS']:
-                            erros.append(f'{nome}: o Zappy fora da arte oficial ou na pausa ({parte})')
-                        if l['alvo'] == 'palco-do-jogo':
-                            erros.append(f'{nome}: o Zappy no palco do jogo, perto do resultado')
-                    elif pose not in POSES or (expr and expr not in EXPRESSOES):
+                    if quem != 'z' and (pose not in POSES or (expr and expr not in EXPRESSOES)):
                         erros.append(f'{nome}: pose ou expressão fora do vocabulário ({parte})')
-            # 3b. o Zappy, pelo contrato comum (os eventos saem da atuação, como no cenas.json)
-            eventos = []
-            for l in linhas:
-                for parte in l['atuacao'].split():
-                    quem, _, resto = parte.partition(':')
-                    if quem in QUEM:
-                        e = dict(ancora=l['ancora'], alvo=QUEM[quem], pose=resto.partition('/')[0])
-                        if quem == 'h' and l['pausaS']:
-                            e['pausaS'] = l['pausaS']
-                        eventos.append(e)
-            for problema in conferir_zappy(dict(elenco=c['elenco'], eventos=eventos), re.sub(r'\s+', ' ', re.sub(r'\[[^\]]*\]', ' ', fala)).strip()):
-                erros.append(f'{nome}: {problema}')
-            if 'zappy' in c['elenco']:
-                clipes_com_zappy += 1
-            # A Helena não cita nem repete a fala do Zappy: ela responde pelo nome ("Boa pergunta, Zappy!").
-            segs = c['segmentos']
-            for k, sg in enumerate(segs):
-                if sg['linha'] is not None and 'z:falando' in sg['linha']['atuacao']:
-                    seguinte = segs[k + 1]['texto'] if k + 1 < len(segs) else ''
-                    if 'Zappy' not in seguinte:
-                        erros.append(f'{nome}: depois da fala do Zappy, a Helena responde pelo nome (“Boa pergunta, Zappy!”)')
+            # 3b. as vozes do Zappy, do Dedé e da Debinha (contrato comum)
+            erros += conferir_clipe(nome, c, fala, linhas, QUEM, abertura=abertura)
             # 4. linguagem
             sem = re.sub(r'\[[^\]]*\]', ' ', fala)
             if re.search(r'\d', sem):
@@ -285,8 +261,7 @@ def conferir(aulas, jogo, com_core=True):
                     erros.append(f'{nome}: não termina no palco do jogo (linha com alvo palco-do-jogo e fusão)')
         if not fronteira_antes:
             erros.append(f'aula {n}: nenhum clipe antes do jogo põe uma afirmação à prova no quadro de fronteira (alvo quadro-de-fronteira)')
-        if clipes_com_zappy > 1:
-            erros.append(f'aula {n}: o Zappy entra em {clipes_com_zappy} clipes; no máximo um por aula')
+        erros += conferir_aula(n, montados)
         # 7. rever
         fonte = v.get('rever') or ()
         if len(fonte) == 2 and fonte[0] == fonte[1]:

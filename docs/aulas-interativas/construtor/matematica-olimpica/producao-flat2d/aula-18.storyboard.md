@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/18-operacoes.roteiro.md). As
 
 ## Clipe video-18-ideia · A sobra também precisa de lugar
 
-Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `barraca-da-festa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-junina`
+Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `barraca-da-festa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-junina`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,14 +15,17 @@ Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 3 | “Quantas caixinhas ela vai usar?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
 | 4 | “Ela vai enchendo de quatro em quatro: quatro, oito, doze, dezesseis, vinte.” | detalhe | Cinco caixinhas se enchem uma a uma, com o total acumulado aparecendo: 4, 8, 12, 16 e 20. | só a voz da Helena | bandeja | contar junto |
 | 5 | “Mas ainda ficaram três brigadeiros na bandeja.” | detalhe | Três brigadeiros sozinhos na bandeja pulsam. | só a voz da Helena | caixinhas | mostrar a sobra |
-| 6 | “E esses três, ficam de fora?” | detalhe | Nada se mexe; os três continuam na bandeja. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
-| 7 | “Não podem ficar!” | detalhe | Os 3 brigadeiros vão para a sexta caixinha, que fica com um lugar vazio; um 6 grande aparece. | só a voz da Helena | caixinhas cheias | nomear a ideia |
-| 8 | “É como os carrinhos de uma montanha-russa: se sobram duas pessoas na fila, sai mais um carrinho para elas, mesmo meio vazio.” | proximo (corte) | Desenho de 2 a 3 s no mesmo traço: carrinhos de montanha-russa cheios de adultos saindo e, por último, um carrinho com só dois passageiros e um banco vazio. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 9 | “Mostre nos dedos quantas caixinhas ficaram cheias e, depois, quantas ficaram com lugar vazio.” | conjunto (corte) | Volta à barraca: as seis caixinhas em fila; a última pulsa. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 6 | “Se sobraram três brigadeiros, posso comer esses?” | detalhe | O Zappy aparece no canto da barraca, longe da bandeja e das caixinhas, de olho nos brigadeiros, e fala. | Zappy `falando` | caixinhas | errar de um jeito bobo |
+| 7 | “E esses três, ficam de fora?” | detalhe | Nada se mexe; os três continuam na bandeja. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
+| 8 | “Não podem ficar!” | detalhe | Os 3 brigadeiros vão para a sexta caixinha, que fica com um lugar vazio; um 6 grande aparece. | só a voz da Helena | caixinhas cheias | nomear a ideia |
+| 9 | “É como os carrinhos de uma montanha-russa: se sobram duas pessoas na fila, sai mais um carrinho para elas, mesmo meio vazio.” | proximo (corte) | Desenho de 2 a 3 s no mesmo traço: carrinhos de montanha-russa cheios de adultos saindo e, por último, um carrinho com só dois passageiros e um banco vazio. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
+| 10 | “Mostre nos dedos quantas caixinhas ficaram cheias e, depois, quantas ficaram com lugar vazio.” | conjunto (corte) | Volta à barraca: as seis caixinhas em fila; a última pulsa. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Zappy:** “Se sobraram três brigadeiros, posso comer esses?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** as seis caixinhas em fila, a última com um lugar vazio, enquanto quem assiste mostra nos dedos.
 
-**Acervo usado:** `helena`, `debinha-crianca`, cenário `barraca-da-festa`, objetos `brigadeiro`, `caixinha-de-quatro`, `bandeja`, `numeral-grande`, `analogia-montanha-russa`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `debinha-crianca`, `zappy`, cenário `barraca-da-festa`, objetos `brigadeiro`, `caixinha-de-quatro`, `bandeja`, `numeral-grande`, `analogia-montanha-russa`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-18-aplicar · A pergunta decide o que fazer com a sobra
 

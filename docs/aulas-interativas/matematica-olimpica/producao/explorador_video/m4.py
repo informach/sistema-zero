@@ -1,5 +1,5 @@
 """Explorador, módulos 4 e 5: aulas 13 a 18 (pior caso, códigos, sobra, unidades, tempo, a melhor escolha)."""
-from . import C, F, X
+from . import C, F, V, X, Z, Zp
 
 H, D, B = 'helena', 'dede-crianca', 'debinha-crianca'
 
@@ -37,7 +37,8 @@ AULAS = {
      ['gaveta-de-meias', 'meia-azul', 'meia-branca'],
      'as duas jogadas lado a lado, uma com par e outra sem, enquanto quem assiste explica', [
     F('w', 'Agora é o Dedé que tira meias da mesma gaveta, no escuro.', 'conjunto', 'O mesmo quarto à noite; Dedé de pijama diante da gaveta. Helena à esquerda, iluminada.', 'h:apresentar/curiosa d:repouso', 'gaveta', 'situar', 'aparecer', 'cena'),
-    F('t', 'Ele tirou duas, e as duas saíram azuis. Aí ele disse: duas meias já garantem um par!', 'detalhe', 'Duas meias azuis saem da gaveta; o Dedé ergue as duas.', 'd:comemorar', 'gaveta', 'mostrar o engano', 'mover', 'meias'),
+    F('t', 'Ele tirou duas, e as duas saíram azuis.', 'detalhe', 'Duas meias azuis saem da gaveta.', '', 'gaveta', 'mostrar a jogada', 'mover', 'meias'),
+    V('d', 'Duas meias já garantem um par!', 'conjunto', 'Dedé fala, erguendo as duas meias azuis; nada mais se mexe.', '', 'gaveta', 'mostrar o engano'),
     F('c', 'Duas meias garantem?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='cena', pausa=3),
     F('r', 'Dessa vez deu certo, mas não é certeza. Se a segunda saísse branca, ainda não teria par.', 'comparacao', 'Lado a lado, na mesma escala: a jogada do Dedé com duas azuis e outra jogada possível com uma azul e uma branca.', '', 'as duas jogadas', 'explicar o engano', 'comparar', 'jogadas'),
     F('e', 'Ter certeza é dar certo até no caso mais azarado.', 'medio', 'O Dedé faz cara de descoberta.', 'h:apresentar/satisfeita d:surpresa', 'jogadas', 'nomear a ideia', 'nenhum', 'cena'),
@@ -67,6 +68,7 @@ AULAS = {
      ['bilhete-secreto', 'simbolo-sol', 'simbolo-nuvem', 'numeral-grande', 'balanca-do-jogo', 'cubinho'],
      'a balança do jogo reta, com as duas peças iguais e os seis cubinhos de um lado e dezesseis do outro, nada retirado', [
     F('w', 'A Debinha recebeu outro código, com duas pistas.', 'conjunto', 'Debinha no quarto com um bilhete de duas linhas. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'bilhete', 'situar', 'aparecer', 'cena'),
+    V('b', 'Oba, mais um código para eu descobrir!', 'conjunto', 'Debinha fala, segurando o bilhete com as duas mãos; nada mais se mexe.', 'h:escuta/satisfeita', 'bilhete', 'mostrar a vontade dela'),
     F('e', 'Primeira pista: sol mais sol dá oito. Segunda pista: sol mais nuvem dá sete.', 'detalhe', 'As duas pistas aparecem no bilhete, uma de cada vez.', '', 'bilhete', 'apresentar as pistas', 'aparecer', 'pistas'),
     F('c', 'Por qual pista dá para começar?', 'detalhe', 'Nada se mexe.', 'b:pensar', 'tudo', 'prever', alvo='pistas', pausa=3),
     F('e', 'Pela que só tem um tipo de desenho. Dois sóis iguais dão oito, então o sol vale quatro.', 'detalhe', 'A primeira pista ganha contorno; um 4 aparece em cada sol.', '', 'segunda pista', 'escolher por onde começar', 'contorno', 'pista-1'),
@@ -83,13 +85,14 @@ AULAS = {
  15: dict(
   objetivo='Encher grupos iguais e decidir o que fazer com a sobra pelo que a pergunta pede.',
   clipes=[
-   C('A sobra também precisa de lugar', [H, D], 'sala-tapete', {D: 'dede-casa'},
+   C('A sobra também precisa de lugar', [H, D, Zp], 'sala-tapete', {D: 'dede-casa'},
      ['carrinho-de-brinquedo', 'garagem-de-quatro-vagas', 'numeral-grande', 'analogia-carros-do-passeio'],
      'as três garagens, duas cheias e uma com dois carrinhos, enquanto quem assiste mostra nos dedos', [
     F('w', 'O Dedé quer guardar dez carrinhos em garagens de brinquedo, e em cada garagem cabem quatro.', 'conjunto', 'Dedé no tapete com dez carrinhos e garagens de quatro vagas. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'carrinhos', 'situar', 'aparecer', 'cena'),
     F('c', 'Quantas garagens ele precisa para guardar todos?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='cena', pausa=3),
     F('n', 'Uma garagem cheia guarda quatro. Duas guardam oito.', 'detalhe', 'Duas garagens se enchem, quatro carrinhos de cada vez; o 4 e o 8 aparecem.', '', 'carrinhos de fora', 'contar junto', 'contar', 'garagens'),
-    F('e', 'Sobraram dois carrinhos. Eles também precisam ficar guardados.', 'detalhe', 'Os dois carrinhos que sobraram pulsam fora das garagens.', '', 'garagens cheias', 'mostrar a sobra', 'contorno', 'sobra'),
+    Z('Então duas garagens bastam, né?', 'detalhe', 'O Zappy aparece no canto do tapete, longe das garagens e dos carrinhos de fora, e fala.', '', 'garagens', 'tentar o engano comum'),
+    F('e', 'Olha só, Zappy: sobraram dois carrinhos. Eles também precisam ficar guardados.', 'detalhe', 'Os dois carrinhos que sobraram pulsam fora das garagens.', 'z:pensando', 'garagens cheias', 'mostrar a sobra', 'contorno', 'sobra'),
     F('p', 'Então são três garagens: duas cheias e uma com dois carrinhos.', 'detalhe', 'Os dois carrinhos entram numa terceira garagem.', '', 'tudo', 'mostrar o resultado', 'mover', 'sobra'),
     F('e', 'É como um passeio de carro: se sobra uma pessoa, precisa de mais um carro, mesmo que ele vá meio vazio.', 'proximo', 'Desenho de 2 a 3 s: dois carros cheios e um terceiro com uma pessoa só.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
     F('u', 'Mostre nos dedos quantas garagens o Dedé usou.', 'conjunto', 'Volta ao tapete; as três garagens paradas.', 'h:escuta/atencao d:contar-dedos', 'tudo', 'passar a vez', alvo='garagens', pausa=3, transicao='corte'),
@@ -118,19 +121,21 @@ AULAS = {
      'os dois pacotes na balança, com o 1000 e o 800 lado a lado, enquanto quem assiste repete em voz alta', [
     F('w', 'Na feira, o Dedé quer saber qual pacote pesa mais: o de feijão, que tem um quilo, ou o de arroz, que tem oitocentos gramas.', 'conjunto', 'Banca da feira; Dedé segura um pacote em cada mão, com etiquetas grandes: 1 kg e 800 g. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'pacotes', 'situar', 'aparecer', 'cena'),
     F('c', 'Qual pacote pesa mais?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='cena', pausa=3),
-    F('t', 'Oitocentos parece muito mais que um. Mas quilo e grama são unidades diferentes.', 'detalhe', 'As etiquetas lado a lado; o kg e o g ganham contorno.', '', 'números', 'apontar a armadilha', 'contorno', 'unidades'),
+    V('d', 'O arroz, porque oitocentos é muito mais que um!', 'conjunto', 'Dedé fala, erguendo o pacote de arroz; nada mais se mexe.', '', 'pacotes', 'dar a opinião que a cena confere'),
+    F('t', 'Cuidado: quilo e grama são unidades diferentes.', 'detalhe', 'As etiquetas lado a lado; o kg e o g ganham contorno.', '', 'números', 'apontar a armadilha', 'contorno', 'unidades'),
     F('e', 'Um quilo são mil gramas.', 'detalhe', 'A etiqueta de 1 kg vira 1000 g.', '', 'etiqueta do arroz', 'trocar a unidade', 'troca-estado', 'etiqueta-feijao'),
     F('p', 'Agora dá para comparar: mil gramas é mais que oitocentos. O feijão pesa mais.', 'comparacao', 'Os dois pacotes numa balança de ponteiro, um de cada vez, na mesma escala.', '', 'tudo', 'mostrar o resultado', 'comparar', 'pacotes'),
     F('e', 'É como um real e cem centavos: um número pequeno numa unidade grande pode valer muito.', 'proximo', 'Desenho de 2 a 3 s: uma moeda de um real e cem moedinhas de um centavo, com um sinal de igual.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
     F('u', 'Diga em voz alta: um quilo, mil gramas.', 'conjunto', 'Volta à feira; os pacotes parados.', 'h:escuta/atencao d:comemorar', 'tudo', 'passar a vez', alvo='cena', pausa=3, transicao='corte'),
     X('u', 'Agora clique em Próxima parte.'),
    ]),
-   C('Quanto ainda cabe', [H, B], 'praca', {B: 'debinha-jardineira'},
+   C('Quanto ainda cabe', [H, B, Zp], 'praca', {B: 'debinha-jardineira'},
      ['bicicleta-com-cesta', 'fruta', 'balanca-de-ponteiro', 'barra-de-cem', 'caixa-do-jogo'],
      'a caixa do jogo com a linha vermelha do limite e o ponteiro parado antes dela, nenhum peso posto', [
     F('w', 'A cestinha da bicicleta da Debinha aguenta um quilo, e ela já pôs seiscentos gramas de frutas.', 'conjunto', 'Debinha ao lado da bicicleta parada, com frutas na cestinha. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'cestinha', 'situar', 'aparecer', 'cena'),
     F('c', 'Quantos gramas ainda cabem na cestinha?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:pensar', 'tudo', 'prever', alvo='cena', pausa=3),
-    F('e', 'Primeiro, a mesma unidade: um quilo são mil gramas.', 'detalhe', 'A etiqueta da cestinha passa de 1 kg para 1000 g.', '', 'cestinha', 'trocar a unidade', 'troca-estado', 'etiqueta'),
+    Z('Como tira seiscentos gramas de um quilo só?', 'conjunto', 'O Zappy aparece na beira da cestinha, longe das frutas, e fala.', '', 'cestinha', 'fazer a pergunta de quem assiste'),
+    F('e', 'Boa pergunta, Zappy! Primeiro, a mesma unidade: um quilo são mil gramas.', 'detalhe', 'A etiqueta da cestinha passa de 1 kg para 1000 g.', '', 'cestinha', 'trocar a unidade', 'troca-estado', 'etiqueta'),
     F('n', 'Agora, do seiscentos até o mil, de cem em cem: setecentos, oitocentos, novecentos, mil. Quatro de cem.', 'detalhe', 'Uma barra de 1000 dividida em pedaços de 100; seis pedaços já cheios; os quatro que faltam acendem na contagem.', '', 'pedaços cheios', 'completar', 'barra', 'barra-de-mil'),
     F('p', 'Cabem mais quatrocentos gramas.', 'detalhe', 'O 400 aparece sobre os quatro pedaços.', 'b:comemorar', 'tudo', 'mostrar o resultado', 'aparecer', 'resposta'),
     F('e', 'Troque tudo para gramas e complete o que falta até o limite.', 'medio', 'A barra parada.', 'h:apresentar/satisfeita', 'barra', 'nomear a ideia', 'nenhum', 'cena'),
@@ -159,7 +164,9 @@ AULAS = {
    C('A casa de partida não conta', [H, B], 'quarto-da-debinha', {B: 'debinha-casa'},
      ['calendario-de-parede', 'pino', 'arco-de-salto', 'linha-do-tempo-do-jogo'],
      'a linha do tempo do jogo com o começo às 9h45 e a marca das 10h, sem nenhum bloco andado', [
-    F('w', 'A Debinha está contando os dias para o aniversário dela. Hoje é dia cinco, e o aniversário é no dia oito.', 'conjunto', 'Debinha diante do calendário de parede, com o dia 5 marcado e o dia 8 com um bolo desenhado. Helena à esquerda.', 'h:apresentar/curiosa b:apontar-d', 'calendário', 'situar', 'aparecer', 'cena'),
+    F('w', 'A Debinha está contando os dias para o aniversário dela.', 'conjunto', 'Debinha diante do calendário de parede. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'calendário', 'situar', 'aparecer', 'cena'),
+    V('b', 'Oba, o meu aniversário está chegando!', 'conjunto', 'Debinha fala, sorrindo para o calendário; nada mais se mexe.', 'h:escuta/satisfeita', 'calendário', 'mostrar o que ela sente'),
+    F('e', 'Hoje é dia cinco, e o aniversário é no dia oito.', 'conjunto', 'No calendário, o dia 5 fica marcado e o dia 8 ganha um bolo desenhado.', 'b:apontar-d', 'calendário', 'apresentar os dias', 'aparecer', 'calendario'),
     F('c', 'Quantos dias faltam?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:pensar', 'tudo', 'prever', alvo='cena', pausa=3),
     F('n', 'Vamos andar uma casa por dia: seis, sete, oito. Três movimentos.', 'detalhe', 'Um pino sai do dia 5 e pula para o 6, o 7 e o 8; cada pulo ganha um arco com o numeral.', '', 'dias já andados', 'contar junto', 'trajeto', 'pino'),
     F('e', 'A casa de hoje não conta, porque a Debinha já está nela. É como no jogo de tabuleiro: a casa onde o pino está não é um movimento.', 'detalhe', 'O dia 5 fica cinza.', '', 'arcos', 'nomear a ideia', 'troca-estado', 'dia-5'),
@@ -190,7 +197,8 @@ AULAS = {
      ['placa-de-grama', 'cercadinho', 'tabela-de-escolhas', 'quadradinho-do-jogo'],
      'os doze quadradinhos do jogo soltos, sem nenhum retângulo guardado', [
     F('w', 'O Dedé também quer um cercadinho, com oito placas de grama.', 'conjunto', 'Quintal; Dedé com oito placas. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'placas', 'situar', 'aparecer', 'cena'),
-    F('t', 'Ele montou uma fila de oito, contou dezoito pedaços de cerca e já ia parar por aí.', 'superior', 'Vista de cima: a fila de oito com o contorno de 18.', '', 'placas', 'mostrar a pressa', 'contar', 'fila-de-oito'),
+    F('t', 'Ele montou uma fila de oito e contou dezoito pedaços de cerca.', 'superior', 'Vista de cima: a fila de oito com o contorno de 18.', '', 'placas', 'mostrar a conta', 'contar', 'fila-de-oito'),
+    V('d', 'Achei, esse é o meu cercadinho!', 'conjunto', 'Volta ao quintal; Dedé fala, satisfeito, ao lado da fila de oito.', '', 'placas', 'mostrar a pressa'),
     F('c', 'Será que existe outra escolha melhor?', 'superior', 'Nada se mexe.', '', 'tudo', 'prever', alvo='fila-de-oito', pausa=3),
     F('e', 'Ainda falta testar: duas filas de quatro. Em volta, doze pedaços de cerca.', 'superior', 'O retângulo de 2 por 4 aparece ao lado, com o contorno de 12.', '', 'fila de oito', 'testar outra escolha', 'aparecer', 'duas-filas'),
     F('p', 'Doze é menos que dezoito! A escolha que funcionou primeiro não era a melhor.', 'comparacao', 'Os dois retângulos lado a lado, na mesma escala.', '', 'tudo', 'mostrar o resultado', 'comparar', 'retangulos'),

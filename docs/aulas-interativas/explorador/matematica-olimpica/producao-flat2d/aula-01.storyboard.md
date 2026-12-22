@@ -6,23 +6,30 @@ Fala completa e Na tela: [roteiro da aula](../aulas/01-contar-e-comparar.roteiro
 
 ## Clipe video-1-ideia · Dez soltas viram um pacote
 
-Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O Dedé coleciona figurinhas e espalhou todas na mesa da sala.” | conjunto | Dedé sentado à mesa com figurinhas soltas espalhadas e uma caixinha fechada ao lado. Helena em pé à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado` | figurinhas | situar |
-| 2 | “Como dá para contar mais rápido?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
-| 3 | “O Dedé faz montinhos de dez e prende cada um com um elástico.” | detalhe | Dez figurinhas deslizam para um montinho, uma de cada vez, e um elástico vermelho prende o montinho; depois forma-se outro igual. | só a voz da Helena | figurinhas soltas | mostrar a estratégia |
-| 4 | “quando junta dez pacotes, eles cabem numa caixa de cem” | detalhe | Dez pacotes entram na caixinha, que fecha e ganha o numeral 100 grande na tampa. | só a voz da Helena | pacotes | nomear a ideia |
-| 5 | “Quantas figurinhas ele tem?” | conjunto | A caixa, os dois pacotes e as quatro soltas em fila, da esquerda para a direita, parados. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
-| 6 | “Vamos contar começando pelo maior: cem, cento e dez, cento e vinte.” | detalhe | Cada grupo acende quando é contado: a caixa no cem, cada pacote na dezena seguinte e as quatro soltas juntas no fim; o numeral grande muda junto. | só a voz da Helena | grupos já contados | contar junto |
-| 7 | “Escrito com algarismos, fica assim.” | detalhe | O número 124 aparece grande embaixo da fila, e uma linha liga cada algarismo ao seu grupo, uma de cada vez. | só a voz da Helena | algarismos | ligar algarismo e grupo |
-| 8 | “É como dinheiro: uma nota de dez reais vale o mesmo que dez moedas de um real.” | proximo (corte) | Desenho de 2 a 3 s no mesmo traço: uma nota de dez de um lado, dez moedas de um real em fila do outro e um sinal de igual entre elas. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 9 | “Mostre nos dedos quantos pacotes de dez o Dedé tem.” | conjunto (corte) | Volta à coleção; os dois pacotes pulsam. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `contar-dedos` | tudo | passar a vez |
+| 1 | “Oi, eu sou a Helena, e este é o curso Detetives dos números e das formas.” | medio | Fundo claro do curso; Helena de frente, com o título “Detetives dos números e das formas” ao lado dela. | Helena `apresentar` (curiosa) | título | abrir o curso |
+| 2 | “Detetive de números também usa lupa?” | medio | O Zappy entra voando, aceso, pousa ao lado do título, longe da Helena, e fala. | Zappy `falando`; Helena `repouso` (curiosa) | título | apresentar o parceiro de descoberta |
+| 3 | “Usa a lupa da cabeça, Zappy!” | medio | Três desenhos aparecem um de cada vez, quando nomeados: um número grande embaixo de uma lupa; um mapa com um caminho tracejado; pecinhas de formas diferentes, soltas lado a lado. | Helena `apontar-d` (atencao); Zappy `pensando` | título | contar o que vai fazer |
+| 4 | “Primeiro a gente assiste, e depois é você quem brinca.” | medio | Os três desenhos ficam pequenos em fila; ao lado, um vídeo e, depois dele, a tela do Faça você. | Helena `apresentar` (satisfeita); Zappy `saudacao` | título | contar como a aula funciona |
+| 5 | “Vamos começar?” | conjunto (iris) | A abertura sai da tela; entra a sala com a mesa do Dedé. | Helena `apresentar` (curiosa) | nada | passar à história |
+| 6 | “O Dedé coleciona figurinhas e espalhou todas na mesa da sala.” | conjunto | Dedé sentado à mesa com figurinhas soltas espalhadas e uma caixinha fechada ao lado. Helena em pé à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado` | figurinhas | situar |
+| 7 | “Como dá para contar mais rápido?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
+| 8 | “O Dedé faz montinhos de dez e prende cada um com um elástico.” | detalhe | Dez figurinhas deslizam para um montinho, uma de cada vez, e um elástico vermelho prende o montinho; depois forma-se outro igual. | só a voz da Helena | figurinhas soltas | mostrar a estratégia |
+| 9 | “quando junta dez pacotes, eles cabem numa caixa de cem” | detalhe | Dez pacotes entram na caixinha, que fecha e ganha o numeral 100 grande na tampa. | só a voz da Helena | pacotes | nomear a ideia |
+| 10 | “Quantas figurinhas ele tem?” | conjunto | A caixa, os dois pacotes e as quatro soltas em fila, da esquerda para a direita, parados. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
+| 11 | “Vamos contar começando pelo maior: cem, cento e dez, cento e vinte.” | detalhe | Cada grupo acende quando é contado: a caixa no cem, cada pacote na dezena seguinte e as quatro soltas juntas no fim; o numeral grande muda junto. | só a voz da Helena | grupos já contados | contar junto |
+| 12 | “Escrito com algarismos, fica assim.” | detalhe | O número 124 aparece grande embaixo da fila, e uma linha liga cada algarismo ao seu grupo, uma de cada vez. | só a voz da Helena | algarismos | ligar algarismo e grupo |
+| 13 | “É como dinheiro: uma nota de dez reais vale o mesmo que dez moedas de um real.” | proximo (corte) | Desenho de 2 a 3 s no mesmo traço: uma nota de dez de um lado, dez moedas de um real em fila do outro e um sinal de igual entre elas. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
+| 14 | “Mostre nos dedos quantos pacotes de dez o Dedé tem.” | conjunto (corte) | Volta à coleção; os dois pacotes pulsam. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `contar-dedos` | tudo | passar a vez |
+
+**Voz do Zappy:** “Detetive de números também usa lupa?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** os dois pacotes de dez pulsando enquanto quem assiste mostra nos dedos.
 
-**Acervo usado:** `helena`, `dede-crianca`, cenário `sala-mesa`, objetos `figurinha`, `elastico`, `pacote-de-dez`, `caixa-de-cem`, `numeral-grande`, `analogia-nota-e-moedas`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `dede-crianca`, `zappy`, cenário `sala-mesa`, objetos `abertura-do-curso`, `figurinha`, `elastico`, `pacote-de-dez`, `caixa-de-cem`, `numeral-grande`, `analogia-nota-e-moedas`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-1-ideia-1 · A casa da esquerda vale mais
 
@@ -47,17 +54,19 @@ Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-1-conferir · Olho no engano: o que cada número conta
 
-Duração estimada: 49 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-da-festa` · Figurino: Helena `helena-aula`, Dedé criança `dede-festa`
+Duração estimada: 48 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-da-festa` · Figurino: Helena `helena-aula`, Dedé criança `dede-festa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O Dedé está ajudando a arrumar a festa e contou as balas: quatro pacotes de dez e mais três balas soltas.” | conjunto | Mesa de festa com bexigas ao fundo; Dedé ao lado de quatro pacotinhos de dez balas e três balas soltas. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | balas | situar |
-| 2 | “Aí ele pensou: quatro e três são sete.” | conjunto | Um balão de pensamento sobre o Dedé com o número 7. | Dedé `pensar` | tudo | mostrar o engano |
+| 2 | “Quatro e três são sete: sete balas!” | conjunto | Dedé fala, olhando os pacotes; um balão de pensamento com o número 7 aparece sobre ele. | Dedé `falando` | tudo | mostrar o engano |
 | 3 | “O que o Dedé esqueceu?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
 | 4 | “Ele juntou os números sem pensar no que cada um conta.” | detalhe | O 4 se liga aos pacotes e o 3 às balas soltas. | só a voz da Helena | balas | explicar o engano |
 | 5 | “Dez, vinte, trinta, quarenta, e mais três: quarenta e três balas.” | detalhe | Cada pacote acende no número falado, depois as três soltas; o numeral 43 aparece grande. | só a voz da Helena | pacotes já contados | contar junto |
 | 6 | “Então, antes de juntar números, pergunte: esse número conta o quê?” | medio | O balão do 7 some; o Dedé sorri. | Helena `apresentar` (satisfeita); Dedé `comemorar` | o 43 | nomear a ideia |
 | 7 | “Explique em voz alta, como se fosse para o Dedé, por que não são sete balas.” | medio | A cena parada nos pacotes e no 43. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Quatro e três são sete: sete balas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** os quatro pacotes, as três balas soltas e o 43, enquanto quem assiste explica em voz alta.
 

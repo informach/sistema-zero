@@ -6,13 +6,13 @@ Fala completa e Na tela: [roteiro da aula](../aulas/17-geometria-plana.roteiro.m
 
 ## Clipe video-17-ideia · Um triângulo por lado?
 
-Duração estimada: 109 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto · Cenário: `quarto-do-dede-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`
+Duração estimada: 106 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto · Cenário: `quarto-do-dede-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O Dedé está montando no Estúdio uma arena de sete lados para o jogo dele, e quer conferir os ângulos que digitou em cada canto.” | conjunto | Quarto do Dedé; ele sentado à escrivaninha, de frente para o notebook; na tela, a planta de uma arena de 7 lados com um número em cada canto. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado` | notebook | situar |
 | 2 | “Para isso, ele precisa saber quanto os sete ângulos internos somam, sem medir um por um.” | detalhe | O quadro de investigação aparece ao lado do notebook com as três áreas fixas; na área Problema, a arena de 7 lados e “soma dos ângulos internos?”. | só a voz da Helena | notebook | apresentar o problema |
-| 3 | “A hipótese do Dedé: cada lado dá um triângulo, então são sete triângulos de cento e oitenta graus.” | detalhe | Na área Hipótese: “7 lados → 7 triângulos → 7 × 180°?”. | Dedé `pensar` | problema | registrar a hipótese |
+| 3 | “Cada lado dá um triângulo, então são sete de cento e oitenta.” | medio | Dedé fala, sentado de frente para o quadro de investigação; na área Hipótese aparece “7 lados → 7 triângulos → 7 × 180°?”; nada mais se mexe. | Dedé `falando` | problema | registrar a aposta |
 | 4 | “Como pôr essa hipótese à prova antes de usar no jogo?” | detalhe | Nada se mexe; a área Teste, vazia, pulsa. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | levantar um teste |
 | 5 | “Um bom teste é um caso em que a resposta já se sabe: o retângulo.” | comparacao | Na área Teste, um retângulo com os 4 cantos retos marcados; ao lado, na mesma escala: 4 × 90° = 360° e 4 × 180° = 720°, este com um traço vermelho. | só a voz da Helena | hipótese | testar com um caso conhecido |
 | 6 | “A hipótese não resistiu.” | detalhe | Uma diagonal atravessa o retângulo; os dois triângulos se pintam; 2 × 180° = 360° aparece com contorno verde. | Dedé `surpresa` | retângulo | mostrar o contraexemplo |
@@ -20,6 +20,8 @@ Duração estimada: 109 s (pela fala, com as pausas) · Elenco: Helena, Dedé Ar
 | 8 | “Com n lados, saem n menos três diagonais e n menos dois triângulos.” | detalhe | Embaixo da arena, (n − 2) × 180°; sob o n, “lados”; sob o n − 2, “triângulos de um canto”; sob o 180°, “soma de cada triângulo”. | só a voz da Helena | arena | notação com significado |
 | 9 | “Um cuidado: o corte por um canto qualquer vale quando nenhum canto aponta para dentro; senão, uma diagonal pode sair da figura.” | detalhe | Ao lado, uma figura em forma de seta, com um canto para dentro; uma diagonal tracejada sai dela e fica vermelha. | só a voz da Helena | notação | o limite da ideia |
 | 10 | “Explique em voz alta, para o Dedé, o que o n menos dois conta e por que a arena não tem sete triângulos.” | conjunto | Volta à arena com as 4 diagonais e a notação embaixo, parada. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Cada lado dá um triângulo, então são sete de cento e oitenta.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a arena de sete lados com as quatro diagonais de um canto e a notação (n − 2) × 180° embaixo, parada, enquanto quem assiste explica o que o n menos dois conta.
 

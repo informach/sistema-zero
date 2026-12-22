@@ -3,7 +3,7 @@
 A fala e a folha do storyboard nascem juntas, frase a frase: cada segmento `F` é um trecho da fala com a
 direção de voz e a linha da folha (plano, imagem, atuação, o que fica parado, função, mecanismo, alvo e a
 pausa de participação). Assim a âncora do storyboard é sempre um trecho literal da fala. `X` é fala sem
-linha própria (o convite final). `Z` é a fala do Zappy, com a voz dele. O gerador
+linha própria (o convite final). `Z` é a fala do Zappy e `V`, a do Dedé ou da Debinha, cada um com a própria voz. O gerador
 (`gerar_conteudo.py --faixa visionario`) monta a fala e o Na tela; o
 `visionario/matematica-olimpica/producao-flat2d/storyboards.py` monta os storyboards, o `cenas.json` e o README
 do acervo; o `checar.py` desta pasta confere a fonte contra o jogo antes de gerar.
@@ -31,7 +31,9 @@ Cada aula traz também `rever`: o "No vídeo:" dos dois momentos do jogo, que pr
 clipes 1 e 2, sem a resposta. O core (`packages/core/src/activity-games/explorador/rever-do-visionario.ts`)
 tem o mesmo texto, copiado pelo `rever_no_core.py`; o `checar.py` confere os dois.
 
-Helena conduz e fala. Dedé e Debinha, na versão Visionário do acervo, atuam sem voz própria. O Zappy entra só
+Helena conduz e fala. Dedé e Debinha, na versão Visionário do acervo, atuam na cena e, onde a cena pede, dizem
+uma frase curta de adolescente com a própria voz (`V`: uma aposta, uma objeção ou um plano, até catorze palavras,
+no máximo um clipe por aula, nunca no clipe do Zappy nem na pausa). O Zappy entra só
 quando a cena precisa dele (no máximo uma fala por clipe e uma por aula), como parceiro de teste ou contraponto
 com humor breve, com a voz dele: a Helena grava o clipe inteiro com a frase, e a montagem troca pela tomada
 dele (contrato: `docs/propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md`, seção Zappy, e
@@ -60,6 +62,13 @@ PAUSA = 3
 H, D, B, Zp = 'helena', 'dede-visionario', 'debinha-visionario', 'zappy'
 
 
+# O tom de quem fala com a própria voz, quando não é o que a frase sugere (pergunta: [curious]; o resto: alegria):
+# vai para o evento do cenas.json (`tom`, da lista da casa em `zappy_no_video.TONS`) e dá a direção da Helena
+# no mesmo trecho, que ela grava para dar o tempo.
+TAG_DO_TOM = {'[curious]': 'c', '[thoughtful]': 't', '[confident, clear, unhurried voice]': 'n',
+              '[interested, animated voice]': 'i', '[pleased, lively voice]': 'p'}
+
+
 def F(tag, texto, plano, imagem, atuacao, parado, funcao, mecanismo='nenhum', alvo='cena', pausa=None, transicao=None, ancora=None):
     """Um trecho da fala com a sua linha da folha. `atuacao`: 'h:pose/expressao d:pose b:pose z:pose' (vazio = só
     a voz). `pausa`: segundos da vez de quem assiste (põe [short pause] depois do trecho). `ancora`: o trecho
@@ -68,12 +77,30 @@ def F(tag, texto, plano, imagem, atuacao, parado, funcao, mecanismo='nenhum', al
                                                 funcao=funcao, mecanismo=mecanismo, alvo=alvo, pausaS=pausa, transicao=transicao))
 
 
-def Z(texto, plano, imagem, atuacao, parado, funcao, mecanismo='nenhum', transicao=None):
+def Z(texto, plano, imagem, atuacao, parado, funcao, mecanismo='nenhum', transicao=None, tom=None):
     """A fala do Zappy, com a voz dele: uma frase inteira (até 14 palavras), que é a âncora do evento `z:falando`.
-    `atuacao` é a dos outros na mesma linha (o `z:falando` entra sozinho). Nunca tem pausa: a pausa é da Helena."""
-    tag = 'c' if texto.rstrip().endswith('?') else 'i'
-    return F(tag, texto, plano, imagem, ('z:falando ' + atuacao).strip(), parado, funcao, mecanismo=mecanismo, alvo='zappy',
-             transicao=transicao, ancora=texto)
+    `atuacao` é a dos outros na mesma linha (o `z:falando` entra sozinho). Nunca tem pausa: a pausa é da Helena.
+    `tom`: a direção da fala quando não é alegria nem pergunta (por exemplo `[thoughtful]`, `[confident, clear, unhurried voice]`)."""
+    tag = TAG_DO_TOM[tom] if tom else 'c' if texto.rstrip().endswith('?') else 'i'
+    s = F(tag, texto, plano, imagem, ('z:falando ' + atuacao).strip(), parado, funcao, mecanismo=mecanismo, alvo='zappy',
+          transicao=transicao, ancora=texto)
+    if tom:
+        s['linha']['tom'] = tom
+    return s
+
+
+def V(quem, texto, plano, imagem, atuacao, parado, funcao, mecanismo='nenhum', transicao=None, tom=None):
+    """A frase curta do Dedé (`quem='d'`) ou da Debinha (`quem='b'`), com a voz própria: uma frase inteira (até catorze
+    palavras, na versão Visionário), que é a âncora do evento `d:falando` ou `b:falando`. É o que a pessoa quer, sente ou
+    faz, ou uma aposta, uma objeção ou um plano; nunca a resposta. No máximo um clipe por aula, nunca no clipe do Zappy, na abertura do
+    curso nem na pausa; a Helena não repete nem conta o que foi dito. `atuacao` é a dos outros na mesma linha.
+    `tom`: a direção da fala quando não é alegria nem pergunta (`[thoughtful]` na objeção ou no desânimo, `[confident, clear, unhurried voice]` no plano ou na afirmação)."""
+    tag = TAG_DO_TOM[tom] if tom else 'c' if texto.rstrip().endswith('?') else 'i'
+    s = F(tag, texto, plano, imagem, (f'{quem}:falando ' + atuacao).strip(), parado, funcao, mecanismo=mecanismo,
+          alvo={'d': D, 'b': B}[quem], transicao=transicao, ancora=texto)
+    if tom:
+        s['linha']['tom'] = tom
+    return s
 
 
 def X(tag, texto):

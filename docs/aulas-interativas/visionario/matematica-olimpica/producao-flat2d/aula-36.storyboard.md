@@ -6,18 +6,21 @@ Fala completa e Na tela: [roteiro da aula](../aulas/36-medidas-unidades.roteiro.
 
 ## Clipe video-36-ideia · Número vezes unidade
 
-Duração estimada: 114 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na feira de ciências, a Debinha e o Dedé montam uma tabela com a massa de objetos do laboratório, e cada colega mediu numa unidade.” | conjunto | Bancada de projeto; uma balança de precisão e, ao lado, a tabela: tijolo 3,2 kg; pacote de açúcar 900 g; celular 0,18 kg. Dedé com a caneta, Debinha ao notebook. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `sentado` | tabela | situar |
-| 2 | “O Dedé quer pôr a tabela em ordem olhando só os números: três vírgula dois, novecentos, zero vírgula dezoito.” | detalhe | A tabela em close; os números 3,2, 900 e 0,18 ganham contorno; as unidades ficam apagadas. | Dedé `pensar` | unidades | mostrar a conjectura |
-| 3 | “Novecentos é o maior número da tabela.” | detalhe | Nada se mexe; o 900 pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | passar a vez |
-| 4 | “Não é.” | detalhe | As unidades acendem ao lado de cada número; uma seta do tijolo para “3,2 kg = 3 200 g”, maior que o pacote. | Dedé `surpresa` | tabela | explicar o engano |
-| 5 | “A Debinha escreveu a troca com potência de dez.” | detalhe | Embaixo da tabela: 1 kg = 10³ g; x kg = x · 10³ g; sob cada símbolo, a legenda: x = o número da medida; 10³ = mil, a troca de kg para g; x ≥ 0. | Debinha `apontar-d` | tabela | notação com significado |
-| 6 | “Por que vale sempre: a unidade funciona como um fator.” | detalhe | 3,2 kg = 3,2 · 10³ g = 3 200 g; ao lado, riscado em laranja: “3,2000”. | só a voz da Helena | notação | provar |
-| 7 | “No quadro de fronteira, a Debinha testou outra frase: a mesma massa em gramas tem sempre um número maior do que em quilos.” | detalhe | Quadro de fronteira. Afirmação: “Em g, o número é sempre maior que em kg.” Casos: 3,2 kg → 3 200 g (confirma); 2 L (nem testa); 0 kg → 0 g (derruba, com contorno laranja). Condição: “a massa não é zero”. | Debinha `apontar-d`; Dedé `pensar` | tabela | testar a fronteira |
-| 8 | “Explique em voz alta, para o Dedé, por que o pacote de novecentos gramas não é o mais pesado.” | conjunto | Volta à bancada com a tabela e o quadro de fronteira completos, parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 2 | “Na tabela, os números são três vírgula dois, novecentos e zero vírgula dezoito.” | detalhe | A tabela em close; os números 3,2, 900 e 0,18 ganham contorno; as unidades ficam apagadas. | Dedé `pensar` | unidades | mostrar os números |
+| 3 | “Fácil: ponho em ordem pelos números, e o maior é o mais pesado.” | detalhe | Dedé fala, com a caneta sobre a coluna dos números; nada mais se mexe. | Dedé `falando`; Helena `escuta` (curiosa); Debinha `repouso` | tabela | a aposta do Dedé |
+| 4 | “Novecentos é o maior número da tabela.” | detalhe | Nada se mexe; o 900 pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | passar a vez |
+| 5 | “Não é.” | detalhe | As unidades acendem ao lado de cada número; uma seta do tijolo para “3,2 kg = 3 200 g”, maior que o pacote. | Dedé `surpresa` | tabela | explicar o engano |
+| 6 | “A Debinha escreveu a troca com potência de dez.” | detalhe | Embaixo da tabela: 1 kg = 10³ g; x kg = x · 10³ g; sob cada símbolo, a legenda: x = o número da medida; 10³ = mil, a troca de kg para g; x ≥ 0. | Debinha `apontar-d` | tabela | notação com significado |
+| 7 | “Por que vale sempre: a unidade funciona como um fator.” | detalhe | 3,2 kg = 3,2 · 10³ g = 3 200 g; ao lado, riscado em laranja: “3,2000”. | só a voz da Helena | notação | provar |
+| 8 | “No quadro de fronteira, a Debinha testou outra frase: a mesma massa em gramas tem sempre um número maior do que em quilos.” | detalhe | Quadro de fronteira. Afirmação: “Em g, o número é sempre maior que em kg.” Casos: 3,2 kg → 3 200 g (confirma); 2 L (nem testa); 0 kg → 0 g (derruba, com contorno laranja). Condição: “a massa não é zero”. | Debinha `apontar-d`; Dedé `pensar` | tabela | testar a fronteira |
+| 9 | “Explique em voz alta, para o Dedé, por que o pacote de novecentos gramas não é o mais pesado.” | conjunto | Volta à bancada com a tabela e o quadro de fronteira completos, parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Fácil: ponho em ordem pelos números, e o maior é o mais pesado.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o quadro de fronteira completo e a tabela de massas com a troca escrita, parados, enquanto quem assiste explica por que o pacote não é o mais pesado.
 

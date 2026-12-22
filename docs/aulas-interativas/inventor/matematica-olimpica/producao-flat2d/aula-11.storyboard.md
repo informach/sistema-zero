@@ -6,18 +6,21 @@ Fala completa e Na tela: [roteiro da aula](../aulas/11-geometria-plana.roteiro.m
 
 ## Clipe video-11-ideia · Medir ou provar
 
-Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-da-debinha-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-da-debinha-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O time de vôlei da Debinha vai ter um escudo novo, de quatro lados, com os quatro cantos diferentes.” | conjunto | Quarto da Debinha; no notebook, um escudo de quatro lados tortos; Debinha à escrivaninha e Dedé ao lado com um transferidor de plástico. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado`; Dedé `repouso` | notebook | situar |
 | 2 | “Quanto dá a soma dos quatro ângulos do escudo?” | conjunto | Nada se mexe; a área Hipótese do quadro de investigação, ao lado, pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar`; Dedé `pensar` | tudo | levantar uma hipótese |
-| 3 | “O Dedé mediu cada canto com o transferidor e somou: trezentos e sessenta e dois graus.” | detalhe | O transferidor passa pelos quatro cantos do escudo, que ganham 88°, 97°, 71° e 106°; a soma 362° vai para a área Teste. | só a voz da Helena | escudo | testar medindo |
-| 4 | “Para ter certeza, a Debinha traçou uma diagonal, de um canto até o canto oposto, e o escudo virou dois triângulos.” | detalhe | Uma diagonal corta o escudo; um triângulo fica azul e o outro, rosa. | só a voz da Helena | medidas | mostrar outra estratégia |
-| 5 | “A soma dos três ângulos de um triângulo é sempre cento e oitenta graus, meia volta.” | detalhe | Os três cantos do triângulo azul se destacam e se encostam, formando uma linha reta com um arco de meia volta em cima. | só a voz da Helena | triângulo rosa | nomear a ideia |
-| 6 | “Os cantos dos dois triângulos, juntos, formam exatamente os quatro cantos do escudo.” | detalhe | Os cantos dos dois triângulos voltam aos lugares e preenchem os quatro cantos do escudo; embaixo, 2 × 180° = 360°. | só a voz da Helena | escudo | notação com significado |
-| 7 | “A medida do Dedé chegou perto, e a diagonal mostra o valor exato.” | medio | Helena de volta; atrás dela, o quadro com 362° riscado e 360° na área Teste; Dedé faz sinal de positivo. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `repouso` | quadro | separar medida e prova |
-| 8 | “Desenhe no ar um quadrilátero qualquer e mostre a diagonal que o divide em dois triângulos.” | detalhe | O escudo dividido pela diagonal, parado. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+| 3 | “O Dedé mediu cada canto com o transferidor e somou.” | detalhe | O transferidor passa pelos quatro cantos do escudo, que ganham 88°, 97°, 71° e 106°. | só a voz da Helena | escudo | testar medindo |
+| 4 | “Medi canto por canto: deu trezentos e sessenta e dois graus.” | medio | Dedé fala, segurando o transferidor; a soma 362° vai para a área Teste; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | escudo | registrar a medida |
+| 5 | “Para ter certeza, a Debinha traçou uma diagonal, de um canto até o canto oposto, e o escudo virou dois triângulos.” | detalhe | Uma diagonal corta o escudo; um triângulo fica azul e o outro, rosa. | só a voz da Helena | medidas | mostrar outra estratégia |
+| 6 | “A soma dos três ângulos de um triângulo é sempre cento e oitenta graus, meia volta.” | detalhe | Os três cantos do triângulo azul se destacam e se encostam, formando uma linha reta com um arco de meia volta em cima. | só a voz da Helena | triângulo rosa | nomear a ideia |
+| 7 | “Os cantos dos dois triângulos, juntos, formam exatamente os quatro cantos do escudo.” | detalhe | Os cantos dos dois triângulos voltam aos lugares e preenchem os quatro cantos do escudo; embaixo, 2 × 180° = 360°. | só a voz da Helena | escudo | notação com significado |
+| 8 | “A medida do Dedé chegou perto, e a diagonal mostra o valor exato.” | medio | Helena de volta; atrás dela, o quadro com 362° riscado e 360° na área Teste; Dedé faz sinal de positivo. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `repouso` | quadro | separar medida e prova |
+| 9 | “Desenhe no ar um quadrilátero qualquer e mostre a diagonal que o divide em dois triângulos.” | detalhe | O escudo dividido pela diagonal, parado. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+
+**Voz do Dedé:** “Medi canto por canto: deu trezentos e sessenta e dois graus.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o escudo dividido pela diagonal, com os cantos dos dois triângulos formando duas meias voltas e a escrita 2 × 180° = 360°, enquanto quem assiste desenha um quadrilátero no ar.
 

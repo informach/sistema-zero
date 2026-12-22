@@ -50,17 +50,20 @@ Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 ## Clipe video-4-conferir · Prova ou contraexemplo: a corrida que dobra
 
-Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A Debinha usa o app de transporte para ir ao estágio.” | conjunto | Sala do Ensino Médio; Debinha de uniforme com o celular, o app aberto: “4 km · R$ 20”; Dedé ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | carteiras | situar |
-| 2 | “Para a corrida do fim de semana, ela escreveu em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. “O preço cresce com a distância.” 2. “Logo, é proporcional.” 3. “8 km custam o dobro: R$ 40.” | só a voz da Helena | celular | mostrar o argumento em linhas |
-| 3 | “Que informação do app falta para conferir a linha dois?” | detalhe | Nada se mexe; as três linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `repouso` | tudo | procurar o contraexemplo |
-| 4 | “O app cobra seis reais fixos, mais três e cinquenta por quilômetro.” | detalhe | Ao lado da linha 2, a tabela do app: 4 km → 6 + 14 = R$ 20; 8 km → 6 + 28 = R$ 34, com um X no “R$ 40”. | Helena `apresentar` (atencao); Dedé `repouso`; Debinha `pensar` | linhas 1 e 3 | mostrar o contraexemplo |
-| 5 | “Crescer junto não é ser proporcional.” | detalhe | Embaixo: “proporcional: p = k · d”; ao lado, 20/4 = 5 e 34/8 = 4,25, com “a razão mudou”. | só a voz da Helena | linhas | explicar sem julgar e nomear a condição |
-| 6 | “A Debinha reescreveu a linha dois: o preço é seis mais três e cinquenta vezes a distância; só seria proporcional sem a tarifa fixa.” | conjunto | Debinha risca a linha 2 e escreve “p = 6 + 3,5 · d: proporcional só sem a tarifa fixa.”; Dedé confere. | Helena `apresentar` (satisfeita); Dedé `repouso`; Debinha `apontar-d` | carteira | reescrever com a condição |
-| 7 | “Diga em voz alta a condição para que dobrar a distância dobre o preço.” | medio | A prova reescrita parada, com a tabela embaixo. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 2 | “Isso é óbvio: o dobro de quilômetros, o dobro do preço.” | conjunto | Debinha fala, mostrando o celular ao Dedé; nada mais se mexe. | Debinha `falando`; Helena `escuta` (curiosa); Dedé `sentado` | carteiras | a aposta da Debinha |
+| 3 | “Para a corrida do fim de semana, ela escreveu em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. “O preço cresce com a distância.” 2. “Logo, é proporcional.” 3. “8 km custam o dobro: R$ 40.” | só a voz da Helena | celular | mostrar o argumento em linhas |
+| 4 | “Que informação do app falta para conferir a linha dois?” | detalhe | Nada se mexe; as três linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `repouso` | tudo | procurar o contraexemplo |
+| 5 | “O app cobra seis reais fixos, mais três e cinquenta por quilômetro.” | detalhe | Ao lado da linha 2, a tabela do app: 4 km → 6 + 14 = R$ 20; 8 km → 6 + 28 = R$ 34, com um X no “R$ 40”. | Helena `apresentar` (atencao); Dedé `repouso`; Debinha `pensar` | linhas 1 e 3 | mostrar o contraexemplo |
+| 6 | “Crescer junto não é ser proporcional.” | detalhe | Embaixo: “proporcional: p = k · d”; ao lado, 20/4 = 5 e 34/8 = 4,25, com “a razão mudou”. | só a voz da Helena | linhas | explicar sem julgar e nomear a condição |
+| 7 | “A Debinha reescreveu a linha dois: o preço é seis mais três e cinquenta vezes a distância; só seria proporcional sem a tarifa fixa.” | conjunto | Debinha risca a linha 2 e escreve “p = 6 + 3,5 · d: proporcional só sem a tarifa fixa.”; Dedé confere. | Helena `apresentar` (satisfeita); Dedé `repouso`; Debinha `apontar-d` | carteira | reescrever com a condição |
+| 8 | “Diga em voz alta a condição para que dobrar a distância dobre o preço.” | medio | A prova reescrita parada, com a tabela embaixo. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Isso é óbvio: o dobro de quilômetros, o dobro do preço.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** a prova da Debinha com a linha dois reescrita e a tabela 4 km → R$ 20, 8 km → R$ 34, parada, enquanto quem assiste diz a condição para dobrar.
 

@@ -26,19 +26,22 @@ Duração estimada: 79 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-10-ideia-1 · As bordas têm um
 
-Duração estimada: 82 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No jogo de tabuleiro da Debinha, o peão só anda para a direita ou para cima.” | conjunto | Sala; Debinha e Dedé sentados no tapete diante de um tabuleiro quadriculado, com o peão num canto e o castelo uma casa para a direita e três para cima. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado`; Dedé `sentado` | tabuleiro | situar |
 | 2 | “Quantos caminhos diferentes levam o peão ao castelo?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar`; Dedé `pensar` | tudo | prever |
 | 3 | “O Dedé desenhou os caminhos, um de cada cor, até não achar mais nenhum.” | superior | Vista de cima do tabuleiro: quatro caminhos coloridos aparecem um a um. | só a voz da Helena | tabuleiro | mostrar a estratégia 1 |
-| 4 | “A Debinha escreveu números nos pontos.” | superior | Números 1 aparecem em todos os pontos da borda de baixo e da borda da esquerda. | só a voz da Helena | caminhos | mostrar a estratégia 2 |
-| 5 | “Depois, em cada ponto, ela somou as entradas: um mais um, dois; dois mais um, três; três mais um, quatro.” | superior | Os pontos da coluna da direita recebem 2, 3 e 4, um de cada vez, com as setas de entrada acendendo. | só a voz da Helena | bordas | contar junto |
-| 6 | “Quatro caminhos, e a Debinha tem certeza de que nenhum ficou de fora, porque a soma conta todos.” | comparacao | Lado a lado: os quatro caminhos coloridos do Dedé e o 4 da Debinha no castelo. | só a voz da Helena | as duas estratégias | comparar estratégias |
-| 7 | “Agora é a sua vez, com um lápis.” | medio (fusao) | Fusão para o palco do jogo da aula 10; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Um caminho”, “Somar as entradas”, “Chegar à estrela”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “O lápis sai do canto e vai até a estrela: três para a direita e dois para cima, sempre para a direita ou para cima.” | conjunto | Visual do jogo: a malha de pontos com o lápis no canto de baixo e a estrela três pontos para a direita e dois para cima, sem nenhum número. | Helena `apontar-d` (atencao) | malha | apresentar o caso |
-| 9 | “Quantos caminhos diferentes chegam à estrela?” | conjunto | Nenhum número aparece nos pontos. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 4 | “Será que eu esqueci algum caminho?” | conjunto | Volta ao tapete: Dedé fala, coçando a cabeça; os quatro caminhos coloridos parados no tabuleiro. | Dedé `falando`; Debinha `repouso` | caminhos | mostrar o limite da estratégia 1 |
+| 5 | “A Debinha escreveu números nos pontos.” | superior | Números 1 aparecem em todos os pontos da borda de baixo e da borda da esquerda. | só a voz da Helena | caminhos | mostrar a estratégia 2 |
+| 6 | “Depois, em cada ponto, ela somou as entradas: um mais um, dois; dois mais um, três; três mais um, quatro.” | superior | Os pontos da coluna da direita recebem 2, 3 e 4, um de cada vez, com as setas de entrada acendendo. | só a voz da Helena | bordas | contar junto |
+| 7 | “Quatro caminhos, e a Debinha tem certeza de que nenhum ficou de fora, porque a soma conta todos.” | comparacao | Lado a lado: os quatro caminhos coloridos do Dedé e o 4 da Debinha no castelo. | só a voz da Helena | as duas estratégias | comparar estratégias |
+| 8 | “Agora é a sua vez, com um lápis.” | medio (fusao) | Fusão para o palco do jogo da aula 10; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Um caminho”, “Somar as entradas”, “Chegar à estrela”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 9 | “O lápis sai do canto e vai até a estrela: três para a direita e dois para cima, sempre para a direita ou para cima.” | conjunto | Visual do jogo: a malha de pontos com o lápis no canto de baixo e a estrela três pontos para a direita e dois para cima, sem nenhum número. | Helena `apontar-d` (atencao) | malha | apresentar o caso |
+| 10 | “Quantos caminhos diferentes chegam à estrela?” | conjunto | Nenhum número aparece nos pontos. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz do Dedé:** “Será que eu esqueci algum caminho?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a malha de pontos do jogo com o lápis no canto e a estrela três para a direita e dois para cima, sem nenhum número, e o cartão do plano ao lado.
 

@@ -1,5 +1,9 @@
-"""Inventor, módulo 1: aulas 1 a 4 (o valor de cada casa, frações do resto, porcentagens seguidas, escala)."""
-from . import B, C, D, F, H, X
+"""Inventor, módulo 1: aulas 1 a 4 (o valor de cada casa, frações do resto, porcentagens seguidas, escala).
+
+A aula 1 abre o curso (clipe 1: a Helena, o Zappy e “Vamos começar?”). O Zappy entra na aula 1 (abertura) e na
+aula 4, clipe 1 (lê os centímetros como metros). O Dedé ou a Debinha falam no clipe 3 de cada aula (o engano).
+"""
+from . import B, C, D, F, H, V, X, Z, Zp
 
 FIGURINOS = {}
 
@@ -17,9 +21,16 @@ AULAS = {
   rever=('No vídeo: o maior algarismo vai na casa que vale mais.',
          'No vídeo: a dezena vale mais que a unidade, então o segundo maior vai na dezena.'),
   clipes=[
-   C('Uma regra para o adversário', [H, D], 'quarto-do-dede-inventor', {D: 'dede-inventor'},
-     ['notebook', 'carta-de-numero', 'quadro-de-investigacao', 'casa-tracejada', 'numeral-grande', 'barra-de-valor'],
+   C('Uma regra para o adversário', [H, D, Zp], 'quarto-do-dede-inventor', {D: 'dede-inventor'},
+     ['abertura-do-curso', 'notebook', 'carta-de-numero', 'quadro-de-investigacao', 'casa-tracejada', 'numeral-grande', 'barra-de-valor'],
      'o quadro de investigação com a hipótese, o teste 861 e a decomposição, parados, enquanto quem assiste escolhe três cartas e explica a regra', [
+    # A abertura do curso (STORYBOARD-EDISVG.md, "A abertura do curso"): a Helena se apresenta, o Zappy fala uma
+    # frase, as três coisas do curso em desenho, como as aulas funcionam e "Vamos começar?". Nada de resposta.
+    F('w', 'Oi, eu sou a Helena, e este é o curso Estratégias para problemas novos: problemas de olimpíada que você nunca viu, como a primeira fase de um jogo novo.', 'medio', 'Fundo claro do curso; Helena de frente, com o título “Estratégias para problemas novos” ao lado dela.', 'h:apresentar/curiosa', 'título', 'abrir o curso', 'aparecer', 'abertura'),
+    Z('É tipo jogo novo, quando eu pulo o tutorial e vou testando?', 'medio', 'O Zappy entra voando, aceso, e pousa ao lado do título, do outro lado da Helena.', 'h:repouso/curiosa', 'título', 'apresentar o parceiro de teste'),
+    F('p', 'Quase isso, Zappy! Você vai levantar hipóteses, pôr cada uma à prova e explicar por que a estratégia funciona.', 'medio', 'Três desenhos aparecem um de cada vez, quando nomeados: um balão com um ponto de interrogação; um quadro com um teste e um visto; uma seta com a palavra “porquê”.', 'h:apontar-d/atencao z:pensando', 'título', 'contar o que vai fazer', 'aparecer', 'abertura'),
+    F('e', 'Em cada aula, primeiro você assiste; depois, no Faça você, aposta, resolve e explica o porquê.', 'medio', 'Os três desenhos ficam pequenos em fila; ao lado, um vídeo e, depois dele, a tela do Faça você.', 'h:apresentar/satisfeita z:saudacao', 'título', 'contar como a aula funciona', 'aparecer', 'abertura'),
+    F('c', 'Vamos começar?', 'conjunto', 'A abertura sai da tela; entra o quarto do Dedé.', 'h:apresentar/curiosa', 'nada', 'passar à história', 'troca-estado', 'abertura', transicao='iris'),
     F('w', 'O Dedé está programando um jogo de cartas no Estúdio, e o adversário é o computador: com três cartas, ele precisa montar o maior número.', 'conjunto', 'Quarto do Dedé; ele sentado à escrivaninha, de frente para o notebook; na tela, três cartas viradas e a palavra “Adversário”. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'notebook', 'situar', 'aparecer', 'cena'),
     F('e', 'Para isso, o Dedé precisa de uma regra que funcione com quaisquer cartas.', 'detalhe', 'O quadro de investigação aparece ao lado do notebook com as três áreas fixas: Problema, Hipótese e Teste; na área Problema, três cartas com um ponto de interrogação em cada.', '', 'notebook', 'apresentar o problema', 'aparecer', 'quadro-de-investigacao'),
     F('c', 'Que regra você colocaria no programa?', 'conjunto', 'Nada se mexe; a área Hipótese, vazia, pulsa.', 'h:escuta/curiosa d:pensar', 'tudo', 'levantar uma hipótese', 'lugar-vazio', 'hipotese', pausa=3),
@@ -51,7 +62,7 @@ AULAS = {
      ['placar-eletronico', 'cronometro', 'balao-de-pensamento', 'quadro-de-casas-decimais', 'numeral-grande'],
      'os dois tempos alinhados pela vírgula no placar, enquanto quem assiste explica em voz alta', [
     F('w', 'Na educação física, a turma cronometrou uma volta na quadra. A Debinha fez em nove vírgula oito segundos, e o Dedé, em nove vírgula setenta e cinco.', 'conjunto', 'Quadra da escola; Dedé e Debinha de camiseta de time, ofegantes, ao lado da arquibancada; no placar eletrônico, dois tempos: 9,8 s e 9,75 s. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'placar', 'situar', 'aparecer', 'cena'),
-    F('t', 'O Dedé ficou chateado: setenta e cinco é maior que oito, então o tempo dele foi maior, e ele perdeu.', 'conjunto', 'Um balão de pensamento sobre o Dedé com 75 > 8; ele de ombros caídos.', 'd:pensar b:repouso', 'placar', 'mostrar o engano', 'aparecer', 'balao'),
+    V('d', 'Perdi: setenta e cinco é maior que oito, então meu tempo foi maior.', 'conjunto', 'Dedé fala, de ombros caídos; um balão de pensamento sobre ele com 75 > 8; nada mais se mexe.', 'b:repouso', 'placar', 'mostrar o engano', 'aparecer', tom='[thoughtful]'),
     F('c', 'Onde está a falha no raciocínio do Dedé?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:repouso b:pensar', 'tudo', 'localizar a falha', alvo='balao', pausa=3),
     F('r', 'Depois da vírgula, cada casa também vale pela posição. O sete de nove vírgula setenta e cinco está na casa dos décimos, e o cinco, na dos centésimos. Comparar setenta e cinco com oito mistura casas diferentes.', 'detalhe', 'Os dois tempos um embaixo do outro, com as vírgulas alinhadas; sobre as casas, os nomes unidades, décimos e centésimos; o 7 e o 8 ganham contorno.', '', 'tempos', 'explicar o engano', 'contorno', 'casas'),
     F('n', 'Comparando casa por casa, da esquerda para a direita: os dois têm nove inteiros, e nos décimos o Dedé tem sete e a Debinha tem oito. Então o tempo do Dedé é menor.', 'detalhe', 'Uma seta compara os dois 9, iguais, e depois o 7 e o 8; os centésimos ficam apagados.', '', 'centésimos', 'comparar casa por casa', 'comparar', 'decimos'),
@@ -101,7 +112,8 @@ AULAS = {
      ['caixa-de-bombons', 'bombom', 'barra-de-quadradinhos', 'balao-de-pensamento', 'numeral-grande'],
      'a barra de trinta com as três partes de dez marcadas, enquanto quem assiste explica em voz alta', [
     F('w', 'A Debinha ganhou uma caixa com trinta bombons. Deu um terço para o time de vôlei e, depois, metade do que sobrou para a família.', 'conjunto', 'Cozinha; Debinha com a caixa aberta de 30 bombons em cinco fileiras de 6; Dedé apoiado na bancada. Helena à esquerda.', 'h:apresentar/curiosa b:repouso d:repouso', 'caixa', 'situar', 'aparecer', 'cena'),
-    F('t', 'O Dedé fez a conta de cabeça: um terço de trinta são dez, metade de trinta são quinze, então saíram vinte e cinco, e sobraram só cinco.', 'conjunto', 'Um balão de pensamento sobre o Dedé com 10 + 15 = 25 e 30 − 25 = 5.', 'd:pensar b:repouso', 'caixa', 'mostrar o engano', 'aparecer', 'balao'),
+    F('t', 'O Dedé fez a conta de cabeça: um terço de trinta são dez, e metade de trinta são quinze.', 'conjunto', 'Um balão de pensamento sobre o Dedé com 10 + 15 = 25.', 'd:pensar b:repouso', 'caixa', 'mostrar o engano', 'aparecer', 'balao'),
+    V('d', 'Moleza: saíram vinte e cinco, então sobraram só cinco bombons.', 'conjunto', 'Dedé fala, apontando a caixa; no balão, embaixo, 30 − 25 = 5; nada mais se mexe.', 'b:repouso', 'caixa', 'mostrar o engano', 'aparecer', tom='[confident, clear, unhurried voice]'),
     F('c', 'Em que passo o raciocínio do Dedé escorregou?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:repouso b:pensar', 'tudo', 'localizar a falha', alvo='balao', pausa=3),
     F('r', 'No segundo passo. A metade era do que sobrou, e não da caixa inteira. Depois que dez bombons saíram, o novo inteiro passou a ser vinte.', 'detalhe', 'Uma barra de 30 quadradinhos: os 10 primeiros ficam cinza; os 20 restantes ganham contorno grosso.', '', 'balão', 'explicar o engano', 'contorno', 'barra'),
     F('n', 'Metade de vinte são dez para a família, e sobram dez bombons, um terço da caixa.', 'detalhe', 'O trecho de 20 se corta ao meio; 10 ficam cinza, 10 ficam claros; o rótulo 10 aparece nos três pedaços.', '', 'primeira parte', 'contar junto', 'separar-juntar', 'barra'),
@@ -149,7 +161,7 @@ AULAS = {
      ['tenis-de-corrida', 'etiqueta-de-preco', 'barra-de-cem-por-cento', 'coluna-de-dez-por-cento', 'balao-de-pensamento', 'numeral-grande'],
      'a barra de cem com as duas colunas tiradas, de dez e de nove, enquanto quem assiste explica em voz alta', [
     F('w', 'Numa loja de esportes, um tênis de cem reais tinha dez por cento de desconto na etiqueta e mais dez por cento no caixa.', 'conjunto', 'Loja de esportes; Debinha segura um tênis com a etiqueta 100 e dois selos de −10%; Dedé olha a vitrine. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'tênis', 'situar', 'aparecer', 'cena'),
-    F('t', 'A Debinha comemorou: dez mais dez, são vinte por cento de desconto, vinte reais a menos.', 'conjunto', 'Um balão de pensamento sobre a Debinha com 10% + 10% = 20% e − R$ 20.', 'b:comemorar d:pensar', 'tênis', 'mostrar o engano', 'aparecer', 'balao'),
+    V('b', 'Dez mais dez: vinte por cento de desconto, vinte reais a menos!', 'conjunto', 'Debinha fala, comemorando com o tênis na mão; um balão de pensamento sobre ela com 10% + 10% = 20% e − R$ 20; nada mais se mexe.', 'd:pensar', 'tênis', 'mostrar o engano', 'aparecer'),
     F('c', 'O tênis vai mesmo sair vinte reais mais barato?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:repouso d:pensar', 'tudo', 'localizar a falha', alvo='balao', pausa=3),
     F('r', 'Não vai. O primeiro desconto é de dez por cento de cem: dez reais, e o tênis vai para noventa. O segundo desconto já é de dez por cento de noventa: nove reais.', 'detalhe', 'Uma barra de 100 perde uma coluna de 10 e vira 90; a barra de 90 se redivide em 10 colunas de 9 e perde uma.', '', 'balão', 'explicar o engano', 'barra', 'barra'),
     F('n', 'Então o tênis sai por oitenta e um. O desconto total foi de dezenove reais, um pouco menos do que vinte, porque o segundo desconto foi calculado sobre uma base menor.', 'detalhe', 'O 81 aparece no fim da barra; as duas colunas tiradas, 10 e 9, ficam lado a lado, a de 9 um pouco mais curta.', '', 'barra', 'mostrar o resultado', 'comparar', 'colunas-tiradas'),
@@ -165,7 +177,7 @@ AULAS = {
   rever=('No vídeo: o segundo número da escala diz quanto vale cada centímetro. Cem centímetros fazem um metro.',
          'No vídeo: quando o valor de cada centímetro muda, a distância de verdade muda na mesma proporção.'),
   clipes=[
-   C('Um centímetro no mapa', [H, B], 'parque-da-orientacao', {B: 'debinha-inventor-esporte'},
+   C('Um centímetro no mapa', [H, B, Zp], 'parque-da-orientacao', {B: 'debinha-inventor-esporte'},
      ['mapa-da-orientacao', 'regua-de-escola', 'ponto-de-controle', 'numeral-grande', 'quadro-de-investigacao', 'analogia-quadra'],
      'o mapa com a régua sobre o trecho de 4 cm e a conta até 200 metros, parados, enquanto quem assiste mostra um centímetro com os dedos', [
     F('w', 'A Debinha vai correr uma prova de orientação no parque, com mapa e pontos de controle.', 'conjunto', 'Entrada do parque; Debinha de roupa de time diante da placa grande do mapa, com os pontos de controle numerados. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'placa', 'situar', 'aparecer', 'cena'),
@@ -173,7 +185,8 @@ AULAS = {
     F('c', 'Aposte antes de calcular: esse trecho tem mais ou menos que um quilômetro?', 'detalhe', 'Nada se mexe; a área Hipótese do quadro de investigação, ao lado do mapa, pulsa.', '', 'tudo', 'estimar', 'lugar-vazio', 'hipotese', pausa=3),
     F('n', 'Um para cinco mil quer dizer que cada centímetro do mapa vale cinco mil centímetros de verdade: o segundo número da escala diz quanto vale cada centímetro.', 'detalhe', 'Ao lado do mapa, 1 cm no mapa → 5000 cm de verdade, com o 1 e o 5000 ligados por uma seta.', '', 'mapa', 'notação com significado', 'aparecer', 'notacao'),
     F('n', 'São quatro centímetros, então o trecho tem quatro vezes cinco mil: vinte mil centímetros.', 'detalhe', 'Os 4 cm da régua acendem um a um, cada um com 5000 em cima; embaixo, 4 × 5000 = 20000 cm.', '', 'notação', 'contar junto', 'contar', 'regua'),
-    F('n', 'Ninguém mede um parque em centímetros. Cem centímetros fazem um metro, então vinte mil centímetros são duzentos metros.', 'detalhe', '20000 cm se transforma em 200 m; o rótulo “100 cm = 1 m” aparece ao lado.', '', 'conta', 'passar a metros', 'troca-estado', 'metros'),
+    Z('Então a Debinha vai correr vinte quilômetros até o primeiro ponto?', 'detalhe', 'O Zappy aparece no canto do mapa, longe da régua e da conta, e fala.', '', 'conta', 'tentar o engano comum'),
+    F('n', 'Calma, Zappy: são centímetros, e ninguém mede um parque em centímetros. Cem centímetros fazem um metro, então vinte mil centímetros são duzentos metros.', 'detalhe', '20000 cm se transforma em 200 m; o rótulo “100 cm = 1 m” aparece ao lado.', 'z:pensando', 'conta', 'passar a metros', 'troca-estado', 'metros', ancora='Cem centímetros fazem um metro, então vinte mil centímetros são duzentos metros.'),
     F('p', 'Duzentos metros é pouco mais que duas voltas numa quadra de futebol de salão: faz sentido para o primeiro ponto. Conferir a ordem de grandeza evita um resultado absurdo.', 'proximo', 'Desenho de 2 a 3 s no mesmo traço: uma quadra de futebol de salão vista de cima, com uma pessoa dando duas voltas e um pouco mais.', 'h:repouso/satisfeita', 'nada da cena principal', 'conferir a ordem de grandeza', 'analogia', 'quadro-analogia', transicao='corte'),
     F('u', 'Mostre com os dedos o tamanho de um centímetro e diga quantos metros ele vale nesse mapa.', 'detalhe', 'Volta ao mapa com a régua sobre o trecho, parada.', 'h:escuta/atencao', 'tudo', 'passar a vez', 'contorno', 'regua', pausa=3, transicao='corte'),
     X('u', 'Agora clique em Próxima parte.'),
@@ -197,7 +210,8 @@ AULAS = {
      ['planta-do-apartamento', 'regua-de-escola', 'balao-de-pensamento', 'folha-de-contas', 'piscina-desenhada', 'numeral-grande'],
      'a planta com o quarto medido e a conta até quatro metros, enquanto quem assiste explica em voz alta', [
     F('w', 'A Debinha vai mudar os móveis do quarto e pegou a planta do apartamento, na escala um para cinquenta. Na planta, o quarto mede oito centímetros de comprimento.', 'conjunto', 'Quarto da Debinha; ela com a planta do apartamento aberta na escrivaninha e a régua sobre o quarto: 8 cm; no canto, “1 : 50”. Dedé encostado na porta. Helena à esquerda.', 'h:apresentar/curiosa b:sentado d:repouso', 'planta', 'situar', 'aparecer', 'cena'),
-    F('t', 'Ela fez oito vezes cinquenta, quatrocentos, e depois tirou um zero, como faz às vezes: quarenta metros.', 'conjunto', 'Um balão de pensamento sobre a Debinha com 8 × 50 = 400 → 40 m.', 'b:pensar d:repouso', 'planta', 'mostrar o engano', 'aparecer', 'balao'),
+    F('t', 'Ela fez oito vezes cinquenta, quatrocentos, e depois tirou um zero, como faz às vezes.', 'conjunto', 'Um balão de pensamento sobre a Debinha com 8 × 50 = 400 → 40 m.', 'b:pensar d:repouso', 'planta', 'mostrar o engano', 'aparecer', 'balao'),
+    V('b', 'Quarenta metros: dá para pôr a cama em qualquer canto.', 'conjunto', 'Debinha fala, animada, apontando a planta; nada mais se mexe.', 'd:repouso', 'planta', 'mostrar o engano', tom='[confident, clear, unhurried voice]'),
     F('c', 'O que está estranho nesse resultado?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:repouso d:pensar', 'tudo', 'localizar a falha', alvo='balao', pausa=3),
     F('r', 'Quarenta metros é quase o comprimento de uma piscina olímpica: nenhum quarto tem esse tamanho. A ordem de grandeza já avisa que alguma passagem falhou.', 'proximo', 'Desenho de 2 a 3 s no mesmo traço: uma piscina olímpica comprida e, ao lado, um quarto pequeno com uma cama, na mesma escala.', 'h:repouso/atencao', 'nada da cena principal', 'conferir a ordem de grandeza', 'analogia', 'quadro-analogia', transicao='corte'),
     F('n', 'Os quatrocentos estão em centímetros, porque a escala diz que cada centímetro da planta vale cinquenta centímetros do quarto. Tirar um zero divide por dez, mas um metro tem cem centímetros.', 'detalhe', 'A conta 8 × 50 = 400 cm, com o “cm” em destaque; ao lado, “100 cm = 1 m”; o “tirar um zero” aparece riscado.', '', 'planta', 'explicar o engano', 'contorno', 'conta', transicao='corte'),

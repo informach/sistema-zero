@@ -13,13 +13,15 @@ Duração estimada: 110 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 | 1 | “No laboratório de robótica, o drone da Debinha sai do chão e sobe em linha reta: a cada segundo, anda dois para leste, um para norte e dois para cima.” | conjunto | Laboratório de robótica; o drone parado na bancada, os eixos x, y e z desenhados por cima, com a seta (2, 1, 2). Dedé e Debinha diante da gaiola. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `apontar-d` | bancada | situar |
 | 2 | “Em símbolos, P igual a t vezes dois, um, dois.” | detalhe | Embaixo da cena: P = t · (2, 1, 2), com “t: tempo em segundos” e “P: a posição do drone” escritos embaixo de cada símbolo. | só a voz da Helena | drone | notação com significado |
 | 3 | “A gaiola tem um plano de segurança: xis mais ípsilon mais zê igual a quarenta.” | detalhe | Um triângulo transparente corta os três eixos em 40; o drone parado na origem. | só a voz da Helena | drone | apresentar o problema |
-| 4 | “O Dedé arriscou: t igual a quarenta, o número do plano.” | detalhe | Ao lado: “t = 40?”, escrito pelo Dedé. | Dedé `pensar` | eixos | registrar a hipótese |
+| 4 | “É só pegar o número do plano: t igual a quarenta.” | detalhe | Dedé fala, escrevendo ao lado: “t = 40?”; nada mais se mexe. | Dedé `falando`; Helena `escuta` (curiosa); Debinha `repouso` | eixos | a aposta do Dedé |
 | 5 | “Como conferir essa hipótese sem voar o drone?” | detalhe | Nada se mexe; o ponto de interrogação pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | pôr a hipótese à prova |
 | 6 | “Substituir as coordenadas da reta na equação do plano dá uma equação só em t.” | detalhe | Embaixo: x = 2t, y = t, z = 2t; depois 2t + t + 2t = 5t = 40 e t = 8; o “t = 40?” fica riscado. | só a voz da Helena | eixos | resolver por substituição |
 | 7 | “Isso vale para qualquer direção a, b, c que sai da origem: a soma dá t vezes a mais b mais c, e o t é o número do plano dividido por essa soma, desde que ela não seja zero.” | detalhe | A generalização: P = t · (a, b, c) ⇒ x + y + z = t(a + b + c), t = d ÷ (a + b + c), com “a + b + c ≠ 0” embaixo. | só a voz da Helena | conta | generalizar |
 | 8 | “A Debinha levou ao quadro de fronteira uma afirmação: o ponto em que o drone fura o plano sempre tem coordenadas inteiras.” | medio | O quadro de fronteira com as três áreas fixas; na área Afirmação: “O ponto de encontro tem coordenadas inteiras.” | Debinha `apontar-e` | conta | pôr a afirmação à prova |
 | 9 | “Com o plano quarenta, o ponto é dezesseis, oito, dezesseis: confirma.” | detalhe | Na área Casos: plano 40 → (16, 8, 16) com um visto verde; plano 42 → t = 8,4 e (16,8; 8,4; 16,8) com um x vermelho. | só a voz da Helena | afirmação | testar o contraexemplo |
 | 10 | “Que condição deixa a afirmação verdadeira?” | medio | Nada se mexe; a área Condição, vazia, pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | achar a condição |
+
+**Voz do Dedé:** “É só pegar o número do plano: t igual a quarenta.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o quadro de fronteira com o plano quarenta e dois e o ponto de coordenadas com vírgula, parado, enquanto quem assiste diz a condição em voz alta.
 

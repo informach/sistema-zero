@@ -25,36 +25,41 @@ Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-3-ideia-1 · Cada torre tem a sua altura
 
-Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A Debinha fez três torres de bloquinhos na mesa: uma de dois, uma de três e uma de quatro.” | conjunto | Debinha à mesa com as três torres lado a lado, cada uma aparecendo quando é nomeada. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado` | torres | situar |
 | 2 | “Quantos bloquinhos tem nas três torres juntas?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
-| 3 | “Olhando de cima, eu vejo só o topo: três quadradinhos.” | superior | Vista de cima: três quadradinhos iguais. | só a voz da Helena | tudo | mostrar o limite da vista |
-| 4 | “De frente, a altura aparece.” | conjunto | Volta à vista de frente; a torre mais alta ganha contorno e depois as outras. | Debinha `apontar-d` | torres | nomear a ideia |
-| 5 | “Conto cada torre e junto: dois, mais três, cinco, mais quatro, nove.” | detalhe | Cada bloquinho acende na contagem, torre por torre; o 9 aparece grande. | só a voz da Helena | torres já contadas | contar junto |
-| 6 | “Nove bloquinhos!” | conjunto | O 9 ao lado das torres. | Helena `apresentar` (satisfeita); Debinha `comemorar` | tudo | mostrar o resultado |
-| 7 | “Agora é a sua vez, com um bloco de cubinhos.” | medio (fusao) | Fusão para o palco do jogo da aula 3: o bloco de cubinhos, visto de frente. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Quantos cubinhos tem uma camada?” | conjunto | O bloco parado, sem números. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 3 | “Daqui de cima, as três torres parecem iguais!” | superior | Vista de cima: três quadradinhos iguais; o Zappy voa num canto do alto, longe dos quadradinhos, e fala. | Zappy `falando` | tudo | observar de cima |
+| 4 | “Olha só, Zappy: de cima só aparece o topo, e o topo não diz a altura.” | superior | Os três quadradinhos parados; o contorno do topo de cada torre acende. | Zappy `pensando` | tudo | mostrar o limite da vista |
+| 5 | “De frente, a altura aparece.” | conjunto | Volta à vista de frente; a torre mais alta ganha contorno e depois as outras. | Debinha `apontar-d` | torres | nomear a ideia |
+| 6 | “Conto cada torre e junto: dois, mais três, cinco, mais quatro, nove.” | detalhe | Cada bloquinho acende na contagem, torre por torre; o 9 aparece grande. | só a voz da Helena | torres já contadas | contar junto |
+| 7 | “Nove bloquinhos!” | conjunto | O 9 ao lado das torres. | Helena `apresentar` (satisfeita); Debinha `comemorar` | tudo | mostrar o resultado |
+| 8 | “Agora é a sua vez, com um bloco de cubinhos.” | medio (fusao) | Fusão para o palco do jogo da aula 3: o bloco de cubinhos, visto de frente. | Helena `apresentar` (curiosa) | palco | ponte |
+| 9 | “Quantos cubinhos tem uma camada?” | conjunto | O bloco parado, sem números. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz do Zappy:** “Daqui de cima, as três torres parecem iguais!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o bloco de duas camadas do jogo, sem nenhum número sobre ele.
 
-**Acervo usado:** `helena`, `debinha-crianca`, cenário `mesa-da-cozinha`, objetos `torre-de-bloquinhos`, `numeral-grande`, `bloco-de-cubinhos`, `vista-de-cima`, `vista-de-frente`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `debinha-crianca`, `zappy`, cenário `mesa-da-cozinha`, objetos `torre-de-bloquinhos`, `numeral-grande`, `bloco-de-cubinhos`, `vista-de-cima`, `vista-de-frente`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-3-conferir · Olho no engano: o cubinho escondido
 
-Duração estimada: 40 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 39 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O Dedé montou um cubo de bloquinhos: duas camadas, e em cada uma duas filas de dois.” | conjunto | Dedé no tapete com um cubo de 2 por 2 por 2, visto de um canto. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado` | cubo | situar |
-| 2 | “Ele contou o que via e disse: sete bloquinhos.” | conjunto | Os sete bloquinhos visíveis acendem; um balão de pensamento mostra o 7. | Dedé `pensar` | cubo | mostrar o engano |
+| 2 | “Eu contei e deu sete bloquinhos!” | conjunto | Dedé fala; os sete bloquinhos que dá para ver acendem e um balão de pensamento mostra o 7. | Dedé `falando` | cubo | mostrar o engano |
 | 3 | “Será que são sete mesmo?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
 | 4 | “O Dedé contou só o que aparece.” | detalhe | O cubo fica transparente por um instante e o bloquinho escondido pulsa. | só a voz da Helena | os outros bloquinhos | explicar o engano |
 | 5 | “Contando por camadas: quatro em cima e quatro embaixo, oito.” | superior | As duas camadas acendem, uma de cada vez, com 4 e 4; o 8 aparece grande. | só a voz da Helena | camadas | contar junto |
 | 6 | “Então, num bloco, conte por camadas, e não só o que você enxerga.” | medio | O balão do 7 some; o Dedé sorri. | Helena `apresentar` (satisfeita); Dedé `comemorar` | o 8 | nomear a ideia |
 | 7 | “Aponte onde fica o bloquinho escondido.” | conjunto | O cubo de volta, visto do canto; o lugar do escondido pulsa de leve. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Eu contei e deu sete bloquinhos!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o cubo com o cubinho de trás e de baixo pulsando, enquanto quem assiste aponta onde ele está.
 

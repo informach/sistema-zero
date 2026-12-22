@@ -6,19 +6,22 @@ Fala completa e Na tela: [roteiro da aula](../aulas/16-pitagoras.roteiro.md). As
 
 ## Clipe video-16-ideia · O varal de luzes
 
-Duração estimada: 105 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto-esporte`, Dedé Arquiteto `dede-arquiteto-esporte`
+Duração estimada: 107 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto-esporte`, Dedé Arquiteto `dede-arquiteto-esporte`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Para o festival da escola, a turma vai esticar um varal de luzes do alto de um poste de seis metros até uma estaca no chão, a oito metros do pé do poste.” | conjunto | Quadra da escola; um poste de 6 m, a estaca no chão a 8 m do pé do poste e o rolo de fio de luzes; Debinha com a trena, Dedé segurando o rolo. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `repouso` | poste | situar |
-| 2 | “A Debinha calculou o fio em três linhas: seis mais oito, catorze metros.” | detalhe | A solução da Debinha em linhas numeradas: 1. “Poste: 6 m; chão: 8 m.” 2. “Fio = 6 + 8.” 3. “Fio de 14 m.”; ao lado, o triângulo poste, chão e fio, com o ângulo reto marcado. | só a voz da Helena | poste | mostrar uma solução |
-| 3 | “Qual linha não resiste a um teste?” | detalhe | Nada se mexe; as três linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar`; Dedé `pensar` | tudo | pôr a hipótese à prova |
-| 4 | “A linha dois.” | detalhe | O fio ganha o rótulo “hipotenusa” e o ângulo reto, entre o poste e o chão, pisca; a linha 2 ganha contorno. | só a voz da Helena | triângulo | revisar com critério |
-| 5 | “No triângulo retângulo, vale uma relação entre áreas: a ao quadrado mais b ao quadrado é igual a c ao quadrado.” | detalhe | a² + b² = c²; embaixo de a e b, “catetos: formam o ângulo reto”; embaixo de c, “hipotenusa: de frente para o ângulo reto”; os três quadrados aparecem sobre os lados do triângulo. | só a voz da Helena | solução | notação com significado |
-| 6 | “Por que vale?” | comparacao | Lado a lado, dois quadrados iguais de lado 6 + 8; no primeiro, quatro cópias do triângulo nos cantos e o quadrado inclinado livre no meio; no segundo, as mesmas quatro cópias em dois retângulos e os quadrados de 6 × 6 e 8 × 8 livres. | só a voz da Helena | fórmula | mostrar por que vale |
-| 7 | “Então trinta e seis mais sessenta e quatro dá cem, e o fio mede dez metros, porque dez vezes dez dá cem.” | detalhe | 36 + 64 = 100 = 10 × 10; a linha 3 da solução vira “Fio de 10 m”. | só a voz da Helena | arranjos | mostrar o resultado |
-| 8 | “O limite: isso só vale com ângulo reto.” | medio | Helena de frente; ao lado, um triângulo 4, 5, 6 sem ângulo reto e 16 + 25 = 41 ≠ 36 com um x. | Helena `apresentar` (atencao) | quadra | o limite da ideia |
-| 9 | “Aponte no varal qual lado é a hipotenusa e diga por quê.” | conjunto | Os dois arranjos parados ao lado do triângulo do varal. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 2 | “É só somar seis e oito: compro catorze metros de fio.” | conjunto | Debinha fala, esticando a trena do pé do poste até a estaca; nada mais se mexe. | Debinha `falando`; Helena `repouso` (curiosa); Dedé `repouso` | poste | o plano de quem resolve |
+| 3 | “A Debinha registrou o cálculo em três linhas.” | detalhe | A solução da Debinha em linhas numeradas: 1. “Poste: 6 m; chão: 8 m.” 2. “Fio = 6 + 8.” 3. “Fio de 14 m.”; ao lado, o triângulo poste, chão e fio, com o ângulo reto marcado. | só a voz da Helena | poste | mostrar uma solução |
+| 4 | “Qual linha não resiste a um teste?” | detalhe | Nada se mexe; as três linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar`; Dedé `pensar` | tudo | pôr a hipótese à prova |
+| 5 | “A linha dois.” | detalhe | O fio ganha o rótulo “hipotenusa” e o ângulo reto, entre o poste e o chão, pisca; a linha 2 ganha contorno. | só a voz da Helena | triângulo | revisar com critério |
+| 6 | “No triângulo retângulo, vale uma relação entre áreas: a ao quadrado mais b ao quadrado é igual a c ao quadrado.” | detalhe | a² + b² = c²; embaixo de a e b, “catetos: formam o ângulo reto”; embaixo de c, “hipotenusa: de frente para o ângulo reto”; os três quadrados aparecem sobre os lados do triângulo. | só a voz da Helena | solução | notação com significado |
+| 7 | “Por que vale?” | comparacao | Lado a lado, dois quadrados iguais de lado 6 + 8; no primeiro, quatro cópias do triângulo nos cantos e o quadrado inclinado livre no meio; no segundo, as mesmas quatro cópias em dois retângulos e os quadrados de 6 × 6 e 8 × 8 livres. | só a voz da Helena | fórmula | mostrar por que vale |
+| 8 | “Então trinta e seis mais sessenta e quatro dá cem, e o fio mede dez metros, porque dez vezes dez dá cem.” | detalhe | 36 + 64 = 100 = 10 × 10; a linha 3 da solução vira “Fio de 10 m”. | só a voz da Helena | arranjos | mostrar o resultado |
+| 9 | “O limite: isso só vale com ângulo reto.” | medio | Helena de frente; ao lado, um triângulo 4, 5, 6 sem ângulo reto e 16 + 25 = 41 ≠ 36 com um x. | Helena `apresentar` (atencao) | quadra | o limite da ideia |
+| 10 | “Aponte no varal qual lado é a hipotenusa e diga por quê.” | conjunto | Os dois arranjos parados ao lado do triângulo do varal. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “É só somar seis e oito: compro catorze metros de fio.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** os dois arranjos do quadrado grande, lado a lado, com as áreas livres marcadas, parados, enquanto quem assiste aponta a hipotenusa do varal.
 
@@ -45,18 +48,22 @@ Duração estimada: 87 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arq
 
 ## Clipe video-16-conferir · Revisão com critério: o maior lado da tirolesa
 
-Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `trilha-do-parque-estadual` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
+Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto, Zappy · Cenário: `trilha-do-parque-estadual` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na viagem de formatura, a turma vai descer de tirolesa.” | conjunto | Trilha do parque; a tirolesa com o cabo de 13 m e o desnível de 5 m marcado entre as plataformas; Dedé de capacete na plataforma de saída; Debinha ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | tirolesa | situar |
 | 2 | “O Dedé quis saber a distância na horizontal entre as plataformas e escreveu quatro linhas.” | detalhe | A solução do Dedé em linhas numeradas: 1. “Cabo: 13 m; desnível: 5 m.” 2. “13 × 13 = 169 e 5 × 5 = 25.” 3. “Os quadrados dos catetos somam: 169 + 25 = 194.” 4. “Na horizontal: quase 14 m.” | só a voz da Helena | tirolesa | mostrar a solução |
 | 3 | “Em que linha está a falha?” | detalhe | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | localizar a falha |
-| 4 | “Na linha três.” | detalhe | O triângulo da tirolesa com o ângulo reto embaixo da plataforma de saída; o cabo ganha o rótulo “hipotenusa”; “14 > 13” com um x ao lado da linha 3. | só a voz da Helena | linhas 1 e 2 | explicar o engano |
-| 5 | “Então o quadrado do cabo é a soma dos outros dois, e o que falta se acha tirando: cento e sessenta e nove menos vinte e cinco dá cento e quarenta e quatro.” | detalhe | O quadrado sobre o cabo e o quadrado sobre o desnível; o menor sai de dentro do maior: 169 − 25 = 144. | só a voz da Helena | solução | corrigir |
-| 6 | “O Dedé corrigiu: doze vezes doze dá cento e quarenta e quatro, então são doze metros na horizontal, menos que o cabo, como devia ser.” | conjunto | O Dedé troca a linha 3 por “O cabo é a hipotenusa: 169 − 25 = 144” e a linha 4 por “12 × 12 = 144: 12 m”, com “12 < 13” e visto. | Helena `apresentar` (satisfeita); Dedé `apontar-d` (satisfeita); Debinha `repouso` | quadrados | quem errou corrige |
-| 7 | “Refaça em voz alta a conferência que pegou o erro: qual lado tem que ser o maior, e por quê?” | medio | A solução corrigida parada, com o cabo marcado como hipotenusa. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 4 | “Na linha três.” | detalhe | “14 > 13” com um x ao lado da linha 3; a linha 3 ganha contorno. | só a voz da Helena | linhas 1 e 2 | explicar o engano |
+| 5 | “E como saber qual lado é a hipotenusa sem medir nada?” | detalhe | O Zappy aparece perto da plataforma de chegada, longe da solução em linhas, e fala. | Zappy `falando`; Helena `escuta` (curiosa); Dedé `pensar`; Debinha `repouso` | solução | fazer a pergunta de quem assiste |
+| 6 | “Boa pergunta, Zappy.” | detalhe | O triângulo da tirolesa com o ângulo reto embaixo da plataforma de saída, que pisca; o cabo ganha o rótulo “hipotenusa”. | Helena `apresentar` (atencao); Zappy `pensando` | linhas | nomear o critério |
+| 7 | “Então o quadrado do cabo é a soma dos outros dois, e o que falta se acha tirando: cento e sessenta e nove menos vinte e cinco dá cento e quarenta e quatro.” | detalhe | O quadrado sobre o cabo e o quadrado sobre o desnível; o menor sai de dentro do maior: 169 − 25 = 144. | só a voz da Helena | solução | corrigir |
+| 8 | “O Dedé corrigiu: doze vezes doze dá cento e quarenta e quatro, então são doze metros na horizontal, menos que o cabo, como devia ser.” | conjunto | O Dedé troca a linha 3 por “O cabo é a hipotenusa: 169 − 25 = 144” e a linha 4 por “12 × 12 = 144: 12 m”, com “12 < 13” e visto. | Helena `apresentar` (satisfeita); Dedé `apontar-d` (satisfeita); Debinha `repouso` | quadrados | quem errou corrige |
+| 9 | “Refaça em voz alta a conferência que pegou o erro: qual lado tem que ser o maior, e por quê?” | medio | A solução corrigida parada, com o cabo marcado como hipotenusa. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Zappy:** “E como saber qual lado é a hipotenusa sem medir nada?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a solução corrigida do Dedé, com o cabo marcado como hipotenusa, parada, enquanto quem assiste refaz a conferência.
 
-**Acervo usado:** `helena`, `dede-arquiteto`, `debinha-arquiteto`, cenário `trilha-do-parque-estadual`, objetos `tirolesa`, `cabo`, `solucao-em-linhas`, `quadrado-sobre-o-lado`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `dede-arquiteto`, `debinha-arquiteto`, `zappy`, cenário `trilha-do-parque-estadual`, objetos `tirolesa`, `cabo`, `solucao-em-linhas`, `quadrado-sobre-o-lado`. O que falta desenhar está no [README](README.md).

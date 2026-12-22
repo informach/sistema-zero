@@ -6,17 +6,19 @@ Fala completa e Na tela: [roteiro da aula](../aulas/07-estruturas-numericas.rote
 
 ## Clipe video-7-ideia · O primeiro número das duas listas
 
-Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `sala-de-musica` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-banda`, Debinha Inventor `debinha-inventor-banda`
+Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `sala-de-musica` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-banda`, Debinha Inventor `debinha-inventor-banda`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No ensaio da banda da escola, há um trecho em que o prato do Dedé soa a cada seis segundos e o gongo da Debinha, a cada dez.” | conjunto | Sala de música; Dedé atrás da bateria com as baquetas, Debinha ao lado do gongo. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `repouso` | instrumentos | situar |
 | 2 | “Depois de quantos segundos eles voltam a soar juntos?” | detalhe | O quadro de investigação; na área Problema, um prato com “a cada 6 s” e um gongo com “a cada 10 s”. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | apresentar o problema |
-| 3 | “A hipótese do Dedé: seis vezes dez, sessenta segundos.” | detalhe | Na área Hipótese: 6 × 10 = 60? | só a voz da Helena | problema | registrar a hipótese |
+| 3 | “Aposto em seis vezes dez: sessenta segundos.” | conjunto | Dedé fala, atrás da bateria, girando uma baqueta; ao lado, na área Hipótese, aparece 6 × 10 = 60?; nada mais se mexe. | Dedé `falando`; Debinha `pensar` | problema | registrar a hipótese |
 | 4 | “Para testar, a Debinha fez as duas listas.” | detalhe | Na área Teste, duas faixas do tempo na mesma escala, uma sobre a outra: as marcas do prato acendem em 6, 12, 18, 24 e 30; as do gongo, em 10, 20 e 30. | só a voz da Helena | hipótese | testar |
 | 5 | “Os dois aparecem juntos no trinta, antes do sessenta.” | detalhe | A marca 30 acende nas duas faixas, e uma linha vertical une as duas; a hipótese do Dedé ganha um ponto de interrogação. | só a voz da Helena | faixas | nomear a ideia |
 | 6 | “Esse número tem nome: mínimo múltiplo comum.” | detalhe | Embaixo das faixas, MMC(6, 10) = 30; cada palavra ganha um rótulo quando é falada: mínimo, múltiplo, comum. | só a voz da Helena | faixas | notação com significado |
 | 7 | “Bata na mesa com uma mão a cada dois tempos e com a outra a cada três, e descubra em que tempo as duas batem juntas.” | medio | Helena de volta, ao lado do quadro parado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Aposto em seis vezes dez: sessenta segundos.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** as duas faixas do tempo com o trinta aceso nas duas e a notação do mínimo múltiplo comum, paradas, enquanto quem assiste bate na mesa com as duas mãos.
 

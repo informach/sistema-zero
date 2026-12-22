@@ -48,17 +48,20 @@ Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 ## Clipe video-13-conferir · Prova ou contraexemplo: duplas que somam doze
 
-Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Para o treino da olimpíada, o Dedé quer provar: escolhendo seis números quaisquer de um a onze, sempre há dois que somam doze.” | conjunto | Bancada de projeto; Dedé com onze cartões numerados de 1 a 11; Debinha ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | cartões | situar |
-| 2 | “Linha um: formo duplas que somam doze, um e onze, dois e dez, três e nove, quatro e oito, cinco e sete.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. “Duplas de soma 12: 1 e 11, 2 e 10, 3 e 9, 4 e 8, 5 e 7.” 2. “5 duplas: 5 caixas.” 3. “6 números em 5 caixas: 2 na mesma.” 4. “Sempre há 2 que somam 12.” | só a voz da Helena | cartões | mostrar o argumento |
-| 3 | “Procure seis números que derrubam a linha quatro.” | detalhe | As quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | procurar o contraexemplo |
-| 4 | “Um, dois, três, quatro, cinco e seis: nenhum par soma doze.” | detalhe | Os cartões de 1 a 6 acendem; o 6 fica sozinho, fora das cinco caixas de dupla. | só a voz da Helena | linhas | mostrar o contraexemplo |
-| 5 | “A linha dois supôs, sem dizer, que as caixas cobrem todos os números.” | detalhe | Ao lado da linha 2, o rótulo “supôs: todo número numa caixa”; uma sexta caixa aparece com o 6. | só a voz da Helena | linhas | nomear a condição |
-| 6 | “O Dedé reescreveu: são seis caixas, as cinco duplas e o seis sozinho.” | conjunto | Dedé risca as linhas 2 a 4 e escreve: “6 caixas: as 5 duplas e o 6.” e “7 números: no máximo 1 no 6, e 6 em 5 duplas: 2 na mesma.”; Debinha confere. | Helena `apresentar` (satisfeita); Dedé `apontar-d`; Debinha `repouso` | bancada | corrigir |
-| 7 | “Diga em voz alta a condição que as caixas precisam cumprir para o argumento das gavetas valer.” | medio | A prova corrigida parada, com as seis caixas ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 1 | “Para o treino da olimpíada, o Dedé tem onze cartões, numerados de um a onze.” | conjunto | Bancada de projeto; Dedé com onze cartões numerados de 1 a 11; Debinha ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | cartões | situar |
+| 2 | “Meu palpite: com seis números de um a onze, dois sempre somam doze.” | conjunto | Dedé fala, separando seis cartões ao acaso; nada mais se mexe. | Dedé `falando`; Helena `escuta` (curiosa); Debinha `sentado` | cartões | a aposta do Dedé |
+| 3 | “Ele escreveu a prova em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. “Duplas de soma 12: 1 e 11, 2 e 10, 3 e 9, 4 e 8, 5 e 7.” 2. “5 duplas: 5 caixas.” 3. “6 números em 5 caixas: 2 na mesma.” 4. “Sempre há 2 que somam 12.” | só a voz da Helena | cartões | mostrar o argumento |
+| 4 | “Procure seis números que derrubam a linha quatro.” | detalhe | As quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | procurar o contraexemplo |
+| 5 | “Um, dois, três, quatro, cinco e seis: nenhum par soma doze.” | detalhe | Os cartões de 1 a 6 acendem; o 6 fica sozinho, fora das cinco caixas de dupla. | só a voz da Helena | linhas | mostrar o contraexemplo |
+| 6 | “A linha dois supôs, sem dizer, que as caixas cobrem todos os números.” | detalhe | Ao lado da linha 2, o rótulo “supôs: todo número numa caixa”; uma sexta caixa aparece com o 6. | só a voz da Helena | linhas | nomear a condição |
+| 7 | “O Dedé reescreveu: são seis caixas, as cinco duplas e o seis sozinho.” | conjunto | Dedé risca as linhas 2 a 4 e escreve: “6 caixas: as 5 duplas e o 6.” e “7 números: no máximo 1 no 6, e 6 em 5 duplas: 2 na mesma.”; Debinha confere. | Helena `apresentar` (satisfeita); Dedé `apontar-d`; Debinha `repouso` | bancada | corrigir |
+| 8 | “Diga em voz alta a condição que as caixas precisam cumprir para o argumento das gavetas valer.” | medio | A prova corrigida parada, com as seis caixas ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Meu palpite: com seis números de um a onze, dois sempre somam doze.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a prova do Dedé com as seis caixas e os sete números, enquanto quem assiste enuncia a condição das caixas.
 

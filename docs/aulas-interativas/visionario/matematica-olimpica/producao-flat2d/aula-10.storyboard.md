@@ -48,17 +48,20 @@ Duração estimada: 107 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 
 ## Clipe video-10-conferir · Prova ou contraexemplo: o passo sem a base
 
-Duração estimada: 103 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 100 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na gincana, cada rodada vale o dobro do número dela: dois, quatro, seis pontos.” | conjunto | Quarto do Dedé; ele ao notebook com a planilha da gincana: rodadas 1, 2, 3 com 2, 4, 6 pontos e a fórmula n² + n + 1; Debinha ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `repouso` | notebook | situar |
-| 2 | “Ele escreveu a prova em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. Suponha 2 + 4 + … + 2k = k² + k + 1. 2. Somando 2k + 2: k² + 3k + 3. 3. (k + 1)² + (k + 1) + 1 = k² + 3k + 3. 4. Logo, vale para todo n. | só a voz da Helena | planilha | mostrar o argumento |
-| 3 | “Que caso derruba a linha quatro?” | detalhe | As quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | procurar o contraexemplo |
-| 4 | “O primeiro.” | detalhe | Ao lado das linhas: n = 1: soma 2; fórmula 1 + 1 + 1 = 3; o 3 ganha contorno vermelho. | só a voz da Helena | linhas | mostrar o contraexemplo |
-| 5 | “As linhas um a três estão certas: o passo funciona.” | detalhe | A linha 4 ganha contorno; ao lado, “falta a base: n = 1”. | só a voz da Helena | linhas 1 a 3 | nomear a condição |
-| 6 | “O Dedé trocou a fórmula por n ao quadrado mais n, conferiu a base, dois igual a um mais um, refez o passo e escreveu a linha quatro: logo, vale para todo n inteiro positivo.” | conjunto | Dedé risca a fórmula e escreve n² + n; embaixo, “Base: 2 = 1² + 1” e a linha 4 nova: “Logo, vale para todo n inteiro positivo.”; Debinha confere. | Helena `apresentar` (satisfeita); Dedé `apontar-d`; Debinha `repouso` | notebook | corrigir |
-| 7 | “Diga em voz alta as duas partes de uma prova por indução e o que cada uma garante.” | medio | A cena parada na prova corrigida. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 2 | “Meu chute para essa soma: n ao quadrado mais n mais um.” | conjunto | Dedé fala, digitando a fórmula na planilha; nada mais se mexe. | Dedé `falando`; Helena `escuta` (curiosa); Debinha `repouso` | notebook | o chute do Dedé |
+| 3 | “Ele escreveu a prova em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. Suponha 2 + 4 + … + 2k = k² + k + 1. 2. Somando 2k + 2: k² + 3k + 3. 3. (k + 1)² + (k + 1) + 1 = k² + 3k + 3. 4. Logo, vale para todo n. | só a voz da Helena | planilha | mostrar o argumento |
+| 4 | “Que caso derruba a linha quatro?” | detalhe | As quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | procurar o contraexemplo |
+| 5 | “O primeiro.” | detalhe | Ao lado das linhas: n = 1: soma 2; fórmula 1 + 1 + 1 = 3; o 3 ganha contorno vermelho. | só a voz da Helena | linhas | mostrar o contraexemplo |
+| 6 | “As linhas um a três estão certas: o passo funciona.” | detalhe | A linha 4 ganha contorno; ao lado, “falta a base: n = 1”. | só a voz da Helena | linhas 1 a 3 | nomear a condição |
+| 7 | “O Dedé trocou a fórmula por n ao quadrado mais n, conferiu a base, dois igual a um mais um, refez o passo e escreveu a linha quatro: logo, vale para todo n inteiro positivo.” | conjunto | Dedé risca a fórmula e escreve n² + n; embaixo, “Base: 2 = 1² + 1” e a linha 4 nova: “Logo, vale para todo n inteiro positivo.”; Debinha confere. | Helena `apresentar` (satisfeita); Dedé `apontar-d`; Debinha `repouso` | notebook | corrigir |
+| 8 | “Diga em voz alta as duas partes de uma prova por indução e o que cada uma garante.” | medio | A cena parada na prova corrigida. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Meu chute para essa soma: n ao quadrado mais n mais um.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a prova do Dedé com a fórmula corrigida, a base conferida e a linha quatro reescrita, enquanto quem assiste diz as duas partes da indução.
 

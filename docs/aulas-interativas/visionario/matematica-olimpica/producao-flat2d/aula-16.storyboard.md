@@ -6,12 +6,12 @@ Fala completa e Na tela: [roteiro da aula](../aulas/16-pitagoras.roteiro.md). As
 
 ## Clipe video-16-ideia · O mastro da rádio
 
-Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário, Dedé Visionário · Cenário: `patio-da-radio-da-escola` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario-escola`, Dedé Visionário `dede-visionario-escola`
+Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário, Dedé Visionário · Cenário: `patio-da-radio-da-escola` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario-escola`, Dedé Visionário `dede-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O grêmio vai esticar um cabo de vinte e cinco metros do alto do mastro da rádio até uma estaca a sete metros do pé do mastro.” | conjunto | Pátio; o mastro da antena, o cabo de 25 m do alto até a estaca e “7 m” no chão entre o pé do mastro e a estaca; Debinha com a trena, Dedé com o celular. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `repouso` | mastro | situar |
-| 2 | “O Dedé arriscou: vinte e cinco menos sete, dezoito.” | detalhe | O triângulo mastro, chão e cabo, com o ângulo reto no pé do mastro; ao lado, “25 − 7 = 18?”. | Dedé `apontar-d` (duvida) | triângulo | registrar a hipótese |
+| 2 | “Aposto em vinte e cinco menos sete: dezoito metros de mastro.” | detalhe | O triângulo mastro, chão e cabo, com o ângulo reto no pé do mastro; Dedé fala, e ao lado aparece “25 − 7 = 18?”; nada mais se mexe. | Dedé `falando`; Helena `escuta` (curiosa) | triângulo | a aposta do Dedé |
 | 3 | “Qual é o lado mais comprido desse triângulo?” | detalhe | Nada se mexe; os três lados com a mesma cor. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar`; Dedé `pensar` | tudo | pôr a hipótese à prova |
 | 4 | “A hipotenusa fica de frente para o ângulo reto: aqui, o cabo.” | detalhe | O cabo ganha o rótulo “hipotenusa c”, o mastro “cateto a”, o chão “cateto b”; embaixo, a² + b² = c², com “a, b: catetos, formam o ângulo reto” e “c: hipotenusa, de frente para o ângulo reto”. | só a voz da Helena | triângulo | notação com significado |
 | 5 | “Por que vale?” | detalhe | O quadrado de lado a + b com as quatro cópias nos cantos e o quadrado inclinado de lado c livre no meio; ao lado, (a + b)² = a² + 2ab + b² e (a + b)² = c² + 4 · ab/2; embaixo, a² + b² = c². | só a voz da Helena | fórmula | mostrar por que vale |
@@ -20,6 +20,8 @@ Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, Debinha 
 | 8 | “Que par de catetos derruba essa afirmação?” | detalhe | Nada se mexe; a área Casos com uma linha vazia. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar`; Dedé `pensar` | tudo | procurar o contraexemplo |
 | 9 | “Um e um: a soma dos quadrados dá dois, que não é quadrado de inteiro.” | detalhe | Em Casos, “1 e 1 → √2 ✗”; em Condição, “a² + b² é um quadrado perfeito”. | Debinha `repouso` | casos | nomear a condição |
 | 10 | “Aponte a hipotenusa e diga por que o cateto não é a diferença dos lados.” | conjunto | O triângulo do mastro e o quadro de fronteira parados lado a lado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Aposto em vinte e cinco menos sete: dezoito metros de mastro.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o triângulo do mastro com a hipotenusa marcada e o quadro de fronteira com a condição escrita, parados lado a lado, enquanto quem assiste aponta a hipotenusa.
 

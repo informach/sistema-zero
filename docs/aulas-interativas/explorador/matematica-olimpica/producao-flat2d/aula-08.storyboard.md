@@ -47,12 +47,15 @@ Duração estimada: 48 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O Dedé está brincando de feirante, e a tabela da banca dele diz: maçãs, cinco; bananas, três; todas as frutas, oito.” | conjunto | Banca de feira de brincadeira com caixas de frutas e uma tabela de três linhas: maçãs 5, bananas 3, todas 8. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | banca | situar |
-| 2 | “Ele quis saber quantas frutas tinha e somou as três linhas: cinco, mais três, mais oito, dezesseis.” | detalhe | As três linhas acendem juntas; um balão mostra o 16. | só a voz da Helena | tabela | mostrar o engano |
-| 3 | “O que aconteceu?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
-| 4 | “A linha das todas as frutas já junta as maçãs e as bananas.” | detalhe | A linha "todas" se liga com setas às linhas das maçãs e das bananas. | só a voz da Helena | tabela | explicar o engano |
-| 5 | “A banca tem oito frutas, como a própria tabela já dizia.” | conjunto | O balão do 16 some; o Dedé ri. | Helena `apresentar` (satisfeita); Dedé `comemorar` | tabela | mostrar o resultado |
-| 6 | “Antes de somar, leia o nome de cada linha.” | detalhe | Os nomes das linhas ganham contorno. | só a voz da Helena | números | nomear a ideia |
-| 7 | “Explique com as suas palavras por que não são dezesseis frutas.” | conjunto | A cena parada na banca. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 2 | “Ele quis saber quantas frutas tinha e somou as três linhas.” | detalhe | As três linhas acendem juntas. | só a voz da Helena | tabela | mostrar a conta |
+| 3 | “Cinco, mais três, mais oito: dezesseis frutas!” | conjunto | Dedé fala, orgulhoso, atrás da banca; um balão mostra o 16. | Dedé `falando` | tabela | mostrar o engano |
+| 4 | “O que aconteceu?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
+| 5 | “A linha das todas as frutas já junta as maçãs e as bananas.” | detalhe | A linha "todas" se liga com setas às linhas das maçãs e das bananas. | só a voz da Helena | tabela | explicar o engano |
+| 6 | “A banca tem oito frutas, como a própria tabela já dizia.” | conjunto | O balão do 16 some; o Dedé ri. | Helena `apresentar` (satisfeita); Dedé `comemorar` | tabela | mostrar o resultado |
+| 7 | “Antes de somar, leia o nome de cada linha.” | detalhe | Os nomes das linhas ganham contorno. | só a voz da Helena | números | nomear a ideia |
+| 8 | “Explique com as suas palavras por que não são dezesseis frutas.” | conjunto | A cena parada na banca. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Cinco, mais três, mais oito: dezesseis frutas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a tabela da banca com a linha "todas" separada das outras, enquanto quem assiste explica.
 

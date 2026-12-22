@@ -31,15 +31,18 @@ Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No laboratório, o desafio do quadro era uma máquina que soma dois e depois multiplica por quatro.” | conjunto | Bancada do laboratório; no quadro, a máquina com “+ 2” e “× 4” e a saída 36; Debinha e Dedé de frente para ela. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `repouso` | quadro | situar |
-| 2 | “A Debinha desfez rápido, mas na ordem em que a máquina fez: trinta e seis menos dois, trinta e quatro, dividido por quatro, oito e meio.” | comparacao | Na metade esquerda, a folha da Debinha: 36 − 2 = 34 e 34 ÷ 4 = 8,5. | Debinha `pensar` | quadro | mostrar a estratégia 1 |
-| 3 | “O Dedé fez uma tabela testando entradas: seis dá trinta e dois, sete dá trinta e seis.” | comparacao | Na metade direita, na mesma altura, a tabela do Dedé: entrada 6 → 32, entrada 7 → 36, com um visto. | só a voz da Helena | folha da Debinha | mostrar a estratégia 2 |
-| 4 | “Como saber qual está certa?” | comparacao | As duas metades paradas; o 8,5 e o 7 com contorno. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | comparar estratégias |
-| 5 | “Confira voltando pela máquina.” | comparacao | O 8,5 passa pela máquina para a frente e sai 42; o 42 fica com um contorno cinza ao lado do 36. | só a voz da Helena | tabela do Dedé | conferir |
-| 6 | “Ela refez do último para o primeiro: trinta e seis dividido por quatro, nove; nove menos dois, sete.” | comparacao | Na folha da Debinha, 36 ÷ 4 = 9 e 9 − 2 = 7; o 7 acende nas duas metades. | Debinha `surpresa`; Dedé `repouso` | tabela do Dedé | corrigir |
-| 7 | “A tabela do Dedé acha a entrada testando, mas fica longa quando os números crescem.” | conjunto | Volta à bancada; os dois olham o quadro e sorriem. | Helena `apresentar` (satisfeita); Dedé `repouso`; Debinha `repouso` | quadro | comparar estratégias |
-| 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 28; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Desfazer o último”, “Desfazer o primeiro”, “Conferir”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “A máquina dobra e depois soma cinco.” | conjunto | Visual do jogo: a máquina com os dois passos, a saída 17 e a entrada vazia. | Helena `apontar-d` (atencao) | máquina | apresentar o caso |
-| 10 | “Qual era a entrada?” | conjunto | A entrada vazia pulsa; nada se desfaz. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 2 | “Deixa comigo: desfaço na mesma ordem, primeiro o dois, depois o quatro.” | comparacao | Debinha fala, pegando a folha; nada mais se mexe. | Debinha `falando`; Dedé `repouso` | quadro | anunciar o plano |
+| 3 | “Trinta e seis menos dois, trinta e quatro, dividido por quatro, oito e meio.” | comparacao | Na metade esquerda, a folha da Debinha: 36 − 2 = 34 e 34 ÷ 4 = 8,5. | Debinha `pensar` | quadro | mostrar a estratégia 1 |
+| 4 | “O Dedé fez uma tabela testando entradas: seis dá trinta e dois, sete dá trinta e seis.” | comparacao | Na metade direita, na mesma altura, a tabela do Dedé: entrada 6 → 32, entrada 7 → 36, com um visto. | só a voz da Helena | folha da Debinha | mostrar a estratégia 2 |
+| 5 | “Como saber qual está certa?” | comparacao | As duas metades paradas; o 8,5 e o 7 com contorno. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | comparar estratégias |
+| 6 | “Confira voltando pela máquina.” | comparacao | O 8,5 passa pela máquina para a frente e sai 42; o 42 fica com um contorno cinza ao lado do 36. | só a voz da Helena | tabela do Dedé | conferir |
+| 7 | “Ela refez do último para o primeiro: trinta e seis dividido por quatro, nove; nove menos dois, sete.” | comparacao | Na folha da Debinha, 36 ÷ 4 = 9 e 9 − 2 = 7; o 7 acende nas duas metades. | Debinha `surpresa`; Dedé `repouso` | tabela do Dedé | corrigir |
+| 8 | “A tabela do Dedé acha a entrada testando, mas fica longa quando os números crescem.” | conjunto | Volta à bancada; os dois olham o quadro e sorriem. | Helena `apresentar` (satisfeita); Dedé `repouso`; Debinha `repouso` | quadro | comparar estratégias |
+| 9 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 28; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Desfazer o último”, “Desfazer o primeiro”, “Conferir”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 10 | “A máquina dobra e depois soma cinco.” | conjunto | Visual do jogo: a máquina com os dois passos, a saída 17 e a entrada vazia. | Helena `apontar-d` (atencao) | máquina | apresentar o caso |
+| 11 | “Qual era a entrada?” | conjunto | A entrada vazia pulsa; nada se desfaz. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz da Debinha:** “Deixa comigo: desfaço na mesma ordem, primeiro o dois, depois o quatro.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** a máquina do jogo com a saída 17 e a entrada vazia, com o cartão do plano ao lado: a pergunta fica com quem assiste.
 

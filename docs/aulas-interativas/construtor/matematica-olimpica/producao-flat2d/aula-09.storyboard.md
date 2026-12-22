@@ -44,17 +44,20 @@ Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-9-conferir · Olho no engano: contar os itens em vez dos pares
 
-Duração estimada: 55 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `pizzaria` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `pizzaria` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na pizzaria, a pizza brotinho tem um sabor e uma borda.” | conjunto | Pizzaria; Dedé à mesa com o cardápio: quatro sabores desenhados numa linha e três bordas noutra. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado` | cardápio | situar |
 | 2 | “O Dedé somou: quatro mais três, sete.” | conjunto | Um balão de pensamento sobre o Dedé com 4 + 3 = 7. | Dedé `pensar` | cardápio | mostrar o engano |
-| 3 | “São sete mesmo?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso` | tudo | prever |
-| 4 | “Não são.” | detalhe | Os sete itens do cardápio ganham contorno; depois um sabor se liga a uma borda e vira uma pizza. | só a voz da Helena | cardápio | explicar o engano |
-| 5 | “Na tabela, cada sabor faz três pizzas, uma com cada borda: três, seis, nove, doze.” | detalhe | Uma tabela de 4 linhas e 3 colunas se enche linha a linha, com 3, 6, 9 e 12. | só a voz da Helena | tabela | contar junto |
-| 6 | “Então, para contar pares, pense nas casas da tabela, e não nos itens soltos.” | medio | O balão do Dedé some; ele faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `surpresa` | tabela | nomear a ideia |
-| 7 | “Explique em voz alta, como se fosse para o Dedé, por que quatro mais três não conta as pizzas.” | medio | A cena parada na tabela cheia, com o 12. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 3 | “Oba, dá para pedir sete brotinhos diferentes!” | conjunto | Dedé fala, com o cardápio na mão; nada mais se mexe. | Dedé `falando` | cardápio | mostrar o engano |
+| 4 | “São sete mesmo?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso` | tudo | prever |
+| 5 | “Não são.” | detalhe | Os sete itens do cardápio ganham contorno; depois um sabor se liga a uma borda e vira uma pizza. | só a voz da Helena | cardápio | explicar o engano |
+| 6 | “Na tabela, cada sabor faz três pizzas, uma com cada borda: três, seis, nove, doze.” | detalhe | Uma tabela de 4 linhas e 3 colunas se enche linha a linha, com 3, 6, 9 e 12. | só a voz da Helena | tabela | contar junto |
+| 7 | “Então, para contar pares, pense nas casas da tabela, e não nos itens soltos.” | medio | O balão do Dedé some; ele faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `surpresa` | tabela | nomear a ideia |
+| 8 | “Explique em voz alta, como se fosse para o Dedé, por que quatro mais três não conta as pizzas.” | medio | A cena parada na tabela cheia, com o 12. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Oba, dá para pedir sete brotinhos diferentes!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a tabela de quatro sabores por três bordas cheia, com o 12, enquanto quem assiste explica em voz alta.
 

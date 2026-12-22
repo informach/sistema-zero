@@ -10,8 +10,10 @@ Debinha (34), Dedé (35). Não há clipe 3 neste módulo.
 O Zappy entra em duas aulas: na 30 (clipe 2), propõe o caso em que um grupo está dentro do outro; na
 33 (clipe 1), tenta o engano comum de contar as bolas iguais como se fossem diferentes. As outras
 quatro ficam sem ele: a cena já tem quem teste o caso de fronteira.
+O Dedé ou a Debinha dizem uma frase com a própria voz (`V`): a conta do Dedé na aula 30, clipe 1; o plano da
+Debinha na 31, clipe 1; e a calculadora do Dedé na 34, clipe 2.
 """
-from . import B, C, D, F, H, X, Z, Zp  # noqa: F401
+from . import B, C, D, F, H, V, X, Z, Zp  # noqa: F401
 
 FIGURINOS = {}
 CENARIOS = {}
@@ -27,7 +29,8 @@ AULAS = {
      ['planilha-do-gremio', 'dois-aros', 'notacao-uniao', 'quadro-de-fronteira'],
      'os dois aros com dezenove, nove e treze, a notação n de A união B e o quadro de fronteira com a condição, parados, enquanto quem assiste explica de onde sai o menos nove', [
     F('w', 'O grêmio fez uma pesquisa: vinte e oito estudantes vão à oficina de robótica, vinte e dois ao clube de leitura, e nove vão aos dois.', 'conjunto', 'Sala da 2ª série; Dedé e Debinha de uniforme diante do notebook com a planilha do grêmio: robótica 28, leitura 22, os dois 9. Helena à esquerda.', 'h:apresentar/curiosa d:sentado b:sentado', 'carteiras', 'situar', 'aparecer', 'cena'),
-    F('e', 'O Dedé somou e disse cinquenta. A Debinha contou a lista de nomes sem repetir e achou quarenta e um.', 'detalhe', 'Na planilha, 28 + 22 = 50 ao lado da lista de nomes; a contagem da lista para em 41.', 'd:pensar b:apontar-d', 'planilha', 'mostrar os dois resultados', 'contar', 'planilha-do-gremio'),
+    V('d', 'Vinte e oito mais vinte e dois: cinquenta estudantes no total.', 'detalhe', 'Dedé fala, apontando na planilha a soma 28 + 22 = 50; nada mais se mexe.', 'h:escuta/curiosa b:repouso', 'planilha', 'a conta do Dedé', 'aparecer', tom='[confident, clear, unhurried voice]'),
+    F('e', 'A Debinha contou a lista de nomes sem repetir e achou quarenta e um.', 'detalhe', 'Ao lado da soma, a lista de nomes; a contagem da lista para em 41.', 'd:pensar b:apontar-d', 'planilha', 'mostrar os dois resultados', 'contar', 'planilha-do-gremio'),
     F('c', 'De onde vem a diferença de nove?', 'detalhe', 'O 50 e o 41 lado a lado; a diferença 9 pulsa.', 'h:escuta/curiosa d:pensar b:repouso', 'tudo', 'prever', 'lugar-vazio', 'planilha-do-gremio', pausa=3),
     F('n', 'Escreva n de A para quantos estão em A, n de B para quantos estão em B, e A interseção B para quem está nos dois.', 'detalhe', 'Dois aros que se cruzam, A robótica e B leitura; embaixo, n(A), n(B) e A ∩ B, cada símbolo com o nome escrito: “quantos em A”, “quantos em B”, “nos dois”.', '', 'planilha', 'notação com significado', 'aparecer', 'dois-aros'),
     F('p', 'Quem está nos dois grupos aparece no total de A e no total de B, por isso sai uma vez. Quem está só em A aparece uma vez, e quem está só em B também.', 'detalhe', 'O 9 do meio acende duas vezes, uma em cada aro; as regiões só A, 19, e só B, 13, acendem uma vez.', '', 'notação', 'justificar', 'contar', 'dois-aros'),
@@ -64,7 +67,8 @@ AULAS = {
      ['nota-do-lanche', 'barras-de-preco', 'notacao-sistema', 'quadro-de-fronteira'],
      'as duas barras, as duas equações com a subtração e o quadro de fronteira com a condição, parados, enquanto quem assiste diz o que sumiu na subtração', [
     F('w', 'Na festa do grêmio, o Dedé pagou vinte e seis reais por três salgados e um suco. A Debinha pagou catorze por um salgado e um suco.', 'conjunto', 'Bancada de projeto; Dedé e Debinha com duas notas do lanche na mesa: 3 salgados e 1 suco, R$ 26; 1 salgado e 1 suco, R$ 14. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'notas', 'situar', 'aparecer', 'cena'),
-    F('e', 'A Debinha testou pares. Quatro e dez servem na nota dela, mas na do Dedé dariam vinte e dois.', 'detalhe', 'Ao lado das notas, o par (4, 10): na nota da Debinha 4 + 10 = 14 com um visto; na do Dedé, 3 × 4 + 10 = 22 riscado.', 'b:contar-dedos d:pensar', 'notas', 'testar casos', 'troca-estado', 'nota-do-lanche'),
+    V('b', 'Vou testando pares de preços até servir nas duas notas.', 'detalhe', 'Debinha fala, com as duas notas fiscais na mão; nada mais se mexe.', 'h:escuta/curiosa d:repouso', 'notas', 'o plano da Debinha', tom='[confident, clear, unhurried voice]'),
+    F('e', 'Quatro e dez servem na nota dela, mas na do Dedé dariam vinte e dois.', 'detalhe', 'Ao lado das notas, o par (4, 10): na nota da Debinha 4 + 10 = 14 com um visto; na do Dedé, 3 × 4 + 10 = 22 riscado.', 'b:contar-dedos d:pensar', 'notas', 'testar casos', 'troca-estado', 'nota-do-lanche'),
     F('n', 'Escreva x para o preço do salgado e y para o do suco. As notas viram três x mais y igual a vinte e seis, e x mais y igual a catorze.', 'detalhe', 'Embaixo das notas: 3x + y = 26 e x + y = 14; sob o x, “salgado”; sob o y, “suco”.', '', 'notas', 'notação com significado', 'aparecer', 'notacao-sistema'),
     F('p', 'Subtrair uma equação da outra mantém a igualdade e faz sumir o que as duas têm igual. Sobra dois x igual a doze: o salgado custa seis, e o suco, oito.', 'detalhe', 'As duas barras em escala: a 2ª sai de dentro da 1ª; sobra 2x = 12; embaixo, x = 6 e y = 8.', '', 'equações', 'justificar', 'separar-juntar', 'barras-de-preco'),
     F('n', 'A conferência fecha o argumento: dezoito mais oito dá vinte e seis, e seis mais oito, catorze. O mesmo par vale nas duas.', 'detalhe', 'Ao lado das notas, 3 × 6 + 8 = 26 e 6 + 8 = 14, cada um com um visto.', '', 'barras', 'conferir', 'contorno', 'notacao-sistema'),
@@ -182,7 +186,7 @@ AULAS = {
      ['planta-da-horta', 'calculadora', 'quadrados-vizinhos', 'cartao-do-plano', 'malha-do-jogo'],
      'a malha do jogo com um quadradinho só e o alvo de cento e vinte quadradinhos, com o cartão do plano ao lado: a aposta fica com quem assiste', [
     F('w', 'A dupla planeja um canteiro quadrado de cento e cinquenta metros quadrados na horta da escola. Quantos metros inteiros, no máximo, cabem no lado?', 'conjunto', 'Bancada de projeto; Dedé e Debinha com a planta da horta: um canteiro quadrado de 150 m². Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'planta', 'situar', 'aparecer', 'cena'),
-    F('e', 'O Dedé usou a calculadora: doze vírgula dois e alguma coisa, e ficou com o doze.', 'comparacao', 'Na metade esquerda, a calculadora do Dedé com √150 = 12,247… e o 12 contornado.', '', 'planta', 'mostrar a estratégia 1', 'aparecer', 'calculadora'),
+    V('d', 'Na calculadora dá doze vírgula dois e pouco: fico com o doze.', 'comparacao', 'Dedé fala; na metade esquerda, a calculadora dele com √150 = 12,247… e o 12 contornado; nada mais se mexe.', 'h:escuta/curiosa b:repouso', 'planta', 'mostrar a estratégia 1', 'aparecer', tom='[confident, clear, unhurried voice]'),
     F('e', 'A Debinha comparou com os quadrados vizinhos: doze por doze, cento e quarenta e quatro, cabe; treze por treze, cento e sessenta e nove, passa.', 'comparacao', 'Na metade direita, na mesma altura, os quadrados 12 × 12 = 144 e 13 × 13 = 169 em volta do 150.', '', 'calculadora do Dedé', 'mostrar a estratégia 2', 'contorno', 'quadrados-vizinhos'),
     F('c', 'Os dois chegaram a doze. Qual dos caminhos prova que é doze?', 'comparacao', 'As duas metades paradas, lado a lado.', 'h:escuta/curiosa d:repouso b:pensar', 'tudo', 'comparar estratégias', 'comparar', 'duas-estrategias', pausa=3),
     F('p', 'A calculadora dá casas decimais, mas depende do aparelho e não diz por quê. Os quadrados vizinhos provam com uma conta de multiplicar e servem para qualquer número: o menor inteiro é o lado do maior quadrado que cabe.', 'comparacao', 'Embaixo da calculadora, o rótulo “Um valor”; embaixo dos quadrados, “Uma prova”; 144 ≤ 150 < 169 acende.', '', 'as duas estratégias', 'comparar estratégias', 'comparar', 'duas-estrategias'),

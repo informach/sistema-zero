@@ -54,13 +54,16 @@ Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Na aula de Matemática, o Dedé quer provar: quando o perímetro de um retângulo dobra, a área fica quatro vezes maior.” | conjunto | Sala do Ensino Médio; Dedé de uniforme à carteira com uma folha de malha quadriculada; Debinha ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | carteira | situar |
-| 2 | “Linha um: o retângulo dois por três tem perímetro dez e área seis.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. “2 × 3: perímetro 10, área 6.” 2. “4 × 6: perímetro 20, área 24.” 3. “Perímetro × 2, área × 4.” 4. “Vale para todo retângulo com o perímetro dobrado.” | só a voz da Helena | carteira | mostrar o argumento |
-| 3 | “Procure um retângulo de perímetro vinte que derruba a linha quatro.” | detalhe | As quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | procurar o contraexemplo |
-| 4 | “O retângulo um por nove tem perímetro vinte e área nove, nem duas vezes a área seis.” | detalhe | Na malha, o retângulo 1 × 9 ao lado do 4 × 6, com “área 9” e “área 24”. | só a voz da Helena | linhas | mostrar o contraexemplo |
-| 5 | “O argumento usou, sem dizer, que o retângulo novo tem a mesma forma do primeiro, com os dois lados dobrados.” | detalhe | Ao lado da linha 4, o rótulo “supôs: os dois lados × 2”. | só a voz da Helena | linhas | nomear a condição |
-| 6 | “O Dedé reescreveu a linha quatro: se o retângulo novo é semelhante ao primeiro, com razão dois, a área fica quatro vezes maior.” | conjunto | Dedé risca a linha 4 e escreve: “Se for semelhante, com razão 2: área × 4.”; Debinha confere. | Helena `apresentar` (satisfeita); Dedé `apontar-d`; Debinha `repouso` | carteira | corrigir |
-| 7 | “Enuncie em voz alta a condição que faltava, e diga quanto a área multiplica se a razão for três.” | medio | A prova corrigida parada, com os retângulos na malha. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 1 | “Na aula de Matemática, o Dedé testou dois retângulos na malha.” | conjunto | Sala do Ensino Médio; Dedé de uniforme à carteira com uma folha de malha quadriculada; Debinha ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | carteira | situar |
+| 2 | “Dobrei o perímetro e a área quadruplicou: vale para qualquer retângulo.” | conjunto | Dedé fala, mostrando os dois retângulos na folha de malha; nada mais se mexe. | Dedé `falando`; Helena `escuta` (curiosa); Debinha `sentado` | carteira | a aposta do Dedé |
+| 3 | “Ele escreveu em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. “2 × 3: perímetro 10, área 6.” 2. “4 × 6: perímetro 20, área 24.” 3. “Perímetro × 2, área × 4.” 4. “Vale para todo retângulo com o perímetro dobrado.” | só a voz da Helena | carteira | mostrar o argumento |
+| 4 | “Procure um retângulo de perímetro vinte que derruba a linha quatro.” | detalhe | As quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | procurar o contraexemplo |
+| 5 | “O retângulo um por nove tem perímetro vinte e área nove, nem duas vezes a área seis.” | detalhe | Na malha, o retângulo 1 × 9 ao lado do 4 × 6, com “área 9” e “área 24”. | só a voz da Helena | linhas | mostrar o contraexemplo |
+| 6 | “O argumento usou, sem dizer, que o retângulo novo tem a mesma forma do primeiro, com os dois lados dobrados.” | detalhe | Ao lado da linha 4, o rótulo “supôs: os dois lados × 2”. | só a voz da Helena | linhas | nomear a condição |
+| 7 | “O Dedé reescreveu a linha quatro: se o retângulo novo é semelhante ao primeiro, com razão dois, a área fica quatro vezes maior.” | conjunto | Dedé risca a linha 4 e escreve: “Se for semelhante, com razão 2: área × 4.”; Debinha confere. | Helena `apresentar` (satisfeita); Dedé `apontar-d`; Debinha `repouso` | carteira | corrigir |
+| 8 | “Enuncie em voz alta a condição que faltava, e diga quanto a área multiplica se a razão for três.” | medio | A prova corrigida parada, com os retângulos na malha. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Dobrei o perímetro e a área quadruplicou: vale para qualquer retângulo.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a prova do Dedé com a linha quatro reescrita, enquanto quem assiste enuncia a condição que faltava.
 

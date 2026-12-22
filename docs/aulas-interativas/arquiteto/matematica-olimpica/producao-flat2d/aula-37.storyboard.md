@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/37-multiplicar-decompor.rote
 
 ## Clipe video-37-ideia · Os dois pedaços que sumiram
 
-Duração estimada: 97 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quarto-do-dede-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
+Duração estimada: 103 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto, Zappy · Cenário: `quarto-do-dede-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,12 +15,15 @@ Duração estimada: 97 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arq
 | 3 | “Confira por uma estimativa: quarenta e três vezes doze é mais que quarenta vezes doze.” | detalhe | Nada se mexe; ao lado, 40 × 12 = 480 com um sinal de maior. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | conferir uma linha por um critério |
 | 4 | “Quarenta vezes doze já dá quatrocentos e oitenta, então quatrocentos e seis é pouco.” | detalhe | O retângulo do mapa cortado em 40 | 3 e 10 | 2: só os cantos 40 × 10 e 3 × 2 estão pintados; os dois pedaços do meio piscam em laranja; a linha 2 fica riscada. | Dedé `surpresa` | linhas | explicar o engano |
 | 5 | “A Debinha pintou os quatro: quatrocentos, oitenta, trinta e seis.” | detalhe | Área Teste: os quatro pedaços com as áreas 400, 80, 30 e 6, somando 516; embaixo, (a + b)(c + d) = ac + ad + bc + bd, com cada termo ligado ao seu pedaço por uma linha. | Debinha `apontar-d` | retângulo | notação com significado |
-| 6 | “Quando os dois fatores são iguais, os dois pedaços do meio ficam iguais: treze vezes treze é cem, mais trinta, mais trinta, mais nove.” | detalhe | Um quadrado de 10 + 3 por 10 + 3: os pedaços 100, 30, 30 e 9; os dois de 30 ganham a mesma cor; embaixo, (a + b)² = a² + 2ab + b². | só a voz da Helena | retângulo | dizer o limite |
-| 7 | “Explique em voz alta, para o Dedé, de onde vêm os dois pedaços que faltaram.” | conjunto | Volta ao quadro de investigação completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 6 | “E se o mapa fosse quadrado, tipo treze por treze?” | medio | O Zappy aparece no canto do monitor, longe dos quatro pedaços, e fala; Helena e a dupla olham para ele. | Zappy `falando`; Helena `escuta` (curiosa); Dedé `sentado`; Debinha `repouso` | retângulo | propor o caso de fronteira |
+| 7 | “Boa pergunta, Zappy!” | detalhe | Um quadrado de 10 + 3 por 10 + 3: os pedaços 100, 30, 30 e 9; os dois de 30 ganham a mesma cor; embaixo, (a + b)² = a² + 2ab + b². | Zappy `pensando` | retângulo | dizer o limite |
+| 8 | “Explique em voz alta, para o Dedé, de onde vêm os dois pedaços que faltaram.” | conjunto | Volta ao quadro de investigação completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Zappy:** “E se o mapa fosse quadrado, tipo treze por treze?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o quadro de investigação com o retângulo em quatro partes e a fórmula com a legenda, parados, enquanto quem assiste explica de onde vêm os dois pedaços do meio.
 
-**Acervo usado:** `helena`, `dede-arquiteto`, `debinha-arquiteto`, cenário `quarto-do-dede-arquiteto`, objetos `notebook`, `mapa-de-blocos`, `quadro-de-investigacao`, `solucao-em-linhas`, `retangulo-em-quatro-partes`, `formula-com-legenda`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `dede-arquiteto`, `debinha-arquiteto`, `zappy`, cenário `quarto-do-dede-arquiteto`, objetos `notebook`, `mapa-de-blocos`, `quadro-de-investigacao`, `solucao-em-linhas`, `retangulo-em-quatro-partes`, `formula-com-legenda`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-37-aplicar · A conta armada e as quatro áreas
 

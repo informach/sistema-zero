@@ -6,19 +6,22 @@ Fala completa e Na tela: [roteiro da aula](../aulas/30-conjuntos.roteiro.md). As
 
 ## Clipe video-30-ideia · A lista que não fechava com a soma
 
-Duração estimada: 106 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 108 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O grêmio fez uma pesquisa: vinte e oito estudantes vão à oficina de robótica, vinte e dois ao clube de leitura, e nove vão aos dois.” | conjunto | Sala da 2ª série; Dedé e Debinha de uniforme diante do notebook com a planilha do grêmio: robótica 28, leitura 22, os dois 9. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | carteiras | situar |
-| 2 | “O Dedé somou e disse cinquenta.” | detalhe | Na planilha, 28 + 22 = 50 ao lado da lista de nomes; a contagem da lista para em 41. | Dedé `pensar`; Debinha `apontar-d` | planilha | mostrar os dois resultados |
-| 3 | “De onde vem a diferença de nove?” | detalhe | O 50 e o 41 lado a lado; a diferença 9 pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `repouso` | tudo | prever |
-| 4 | “Escreva n de A para quantos estão em A, n de B para quantos estão em B, e A interseção B para quem está nos dois.” | detalhe | Dois aros que se cruzam, A robótica e B leitura; embaixo, n(A), n(B) e A ∩ B, cada símbolo com o nome escrito: “quantos em A”, “quantos em B”, “nos dois”. | só a voz da Helena | planilha | notação com significado |
-| 5 | “Quem está nos dois grupos aparece no total de A e no total de B, por isso sai uma vez.” | detalhe | O 9 do meio acende duas vezes, uma em cada aro; as regiões só A, 19, e só B, 13, acendem uma vez. | só a voz da Helena | notação | justificar |
-| 6 | “Então n de A união B é igual a n de A mais n de B menos n de A interseção B, para quaisquer dois grupos finitos.” | detalhe | Embaixo dos aros: n(A ∪ B) = n(A) + n(B) − n(A ∩ B); 28 + 22 − 9 = 41 com um visto. | só a voz da Helena | aros | generalizar |
-| 7 | “Agora a afirmação no quadro: a fórmula vale com qualquer dado da pesquisa.” | detalhe | Quadro de fronteira: em Afirmação, “A fórmula vale com qualquer dado”; em Casos, o caso dos totais com um visto e o caso 19, 13 e 9 com 19 + 13 − 9 = 23 riscado ao lado de 41. | Helena `apresentar` (atencao); Dedé `repouso`; Debinha `repouso` | aros | pôr a afirmação à prova |
-| 8 | “A condição que a salva: n de A e n de B são os totais de cada grupo, com o meio dentro.” | detalhe | Em Condição: “n(A) e n(B) são os totais, com o meio dentro”; ao lado, 19 + 9 + 13 = 41. | só a voz da Helena | casos | nomear a condição |
-| 9 | “Explique em voz alta, como se fosse para o Dedé, por que o menos nove aparece na conta.” | conjunto | Volta à cena com os aros, a notação e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 2 | “Vinte e oito mais vinte e dois: cinquenta estudantes no total.” | detalhe | Dedé fala, apontando na planilha a soma 28 + 22 = 50; nada mais se mexe. | Dedé `falando`; Helena `escuta` (curiosa); Debinha `repouso` | planilha | a conta do Dedé |
+| 3 | “A Debinha contou a lista de nomes sem repetir e achou quarenta e um.” | detalhe | Ao lado da soma, a lista de nomes; a contagem da lista para em 41. | Dedé `pensar`; Debinha `apontar-d` | planilha | mostrar os dois resultados |
+| 4 | “De onde vem a diferença de nove?” | detalhe | O 50 e o 41 lado a lado; a diferença 9 pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `repouso` | tudo | prever |
+| 5 | “Escreva n de A para quantos estão em A, n de B para quantos estão em B, e A interseção B para quem está nos dois.” | detalhe | Dois aros que se cruzam, A robótica e B leitura; embaixo, n(A), n(B) e A ∩ B, cada símbolo com o nome escrito: “quantos em A”, “quantos em B”, “nos dois”. | só a voz da Helena | planilha | notação com significado |
+| 6 | “Quem está nos dois grupos aparece no total de A e no total de B, por isso sai uma vez.” | detalhe | O 9 do meio acende duas vezes, uma em cada aro; as regiões só A, 19, e só B, 13, acendem uma vez. | só a voz da Helena | notação | justificar |
+| 7 | “Então n de A união B é igual a n de A mais n de B menos n de A interseção B, para quaisquer dois grupos finitos.” | detalhe | Embaixo dos aros: n(A ∪ B) = n(A) + n(B) − n(A ∩ B); 28 + 22 − 9 = 41 com um visto. | só a voz da Helena | aros | generalizar |
+| 8 | “Agora a afirmação no quadro: a fórmula vale com qualquer dado da pesquisa.” | detalhe | Quadro de fronteira: em Afirmação, “A fórmula vale com qualquer dado”; em Casos, o caso dos totais com um visto e o caso 19, 13 e 9 com 19 + 13 − 9 = 23 riscado ao lado de 41. | Helena `apresentar` (atencao); Dedé `repouso`; Debinha `repouso` | aros | pôr a afirmação à prova |
+| 9 | “A condição que a salva: n de A e n de B são os totais de cada grupo, com o meio dentro.” | detalhe | Em Condição: “n(A) e n(B) são os totais, com o meio dentro”; ao lado, 19 + 9 + 13 = 41. | só a voz da Helena | casos | nomear a condição |
+| 10 | “Explique em voz alta, como se fosse para o Dedé, por que o menos nove aparece na conta.” | conjunto | Volta à cena com os aros, a notação e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Vinte e oito mais vinte e dois: cinquenta estudantes no total.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** os dois aros com dezenove, nove e treze, a notação n de A união B e o quadro de fronteira com a condição, parados, enquanto quem assiste explica de onde sai o menos nove.
 

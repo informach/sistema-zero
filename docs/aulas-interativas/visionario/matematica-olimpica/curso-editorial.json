@@ -11,7 +11,7 @@
   "slug": "matematica-olimpica-visionario",
   "estado": "autoria-local",
   "pasta": "docs/aulas-interativas/visionario/matematica-olimpica",
-  "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé e Debinha atuam sem voz própria.",
+  "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé, Debinha e o Zappy dizem frases curtas com a própria voz.",
   "aulas": [
     {
       "id": "contar-e-comparar",
@@ -136,14 +136,18 @@
         {
           "key": "conferir",
           "titulo": "Prova ou contraexemplo: o maior número par",
-          "fala": "[upbeat, welcoming voice] Na eleição do grêmio, cada chapa escolhe o número da cédula. A regra da comissão: três cartões diferentes, e o número tem de ser par. [engaging, energetic, conversational voice] O Dedé quer o maior número possível e escreveu em linhas. Um: a ordem decrescente dá o maior número. Dois: com dois, cinco e oito, sai oitocentos e cinquenta e dois, par. Três: com dois, seis e quatro, sai seiscentos e quarenta e dois, par. Quatro: então a ordem decrescente sempre dá o maior número par. [curious] Procure três cartões que derrubam a linha quatro. [short pause] [reassuring, encouraging voice] Com três, cinco e oito, a ordem decrescente dá oitocentos e cinquenta e três, que é ímpar. O argumento usou, sem dizer, que o menor cartão é par: na ordem decrescente, é ele que fica na unidade. [confident, clear, unhurried voice] Se o menor cartão é ímpar e há algum par, o maior número par põe na unidade o menor cartão par e os outros em ordem decrescente: quinhentos e trinta e oito. [pleased, lively voice] O Dedé reescreveu a linha quatro: se o menor cartão é par, a ordem decrescente dá o maior número par. [upbeat, encouraging voice] Enuncie em voz alta a regra para o maior número ímpar, com a condição que ela precisa. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] Na eleição do grêmio, cada chapa escolhe o número da cédula. A regra da comissão: três cartões diferentes, e o número tem de ser par. [confident, clear, unhurried voice] Quero a cédula com o maior número par: vou de ordem decrescente. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: a ordem decrescente dá o maior número. Dois: com dois, cinco e oito, sai oitocentos e cinquenta e dois, par. Três: com dois, seis e quatro, sai seiscentos e quarenta e dois, par. Quatro: então a ordem decrescente sempre dá o maior número par. [curious] Procure três cartões que derrubam a linha quatro. [short pause] [reassuring, encouraging voice] Com três, cinco e oito, a ordem decrescente dá oitocentos e cinquenta e três, que é ímpar. O argumento usou, sem dizer, que o menor cartão é par: na ordem decrescente, é ele que fica na unidade. [confident, clear, unhurried voice] Se o menor cartão é ímpar e há algum par, o maior número par põe na unidade o menor cartão par e os outros em ordem decrescente: quinhentos e trinta e oito. [pleased, lively voice] O Dedé reescreveu a linha quatro: se o menor cartão é par, a ordem decrescente dá o maior número par. [upbeat, encouraging voice] Enuncie em voz alta a regra para o maior número ímpar, com a condição que ela precisa. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "Na eleição do grêmio, cada chapa escolhe o número da cédula.",
               "bancada de projeto com cartazes da eleição; Dedé com três cartões na mão; Debinha recortando a cédula de exemplo. Helena à esquerda"
             ],
             [
-              "O Dedé quer o maior número possível e escreveu em linhas.",
+              "Quero a cédula com o maior número par: vou de ordem decrescente.",
+              "Dedé fala, abrindo os três cartões em leque; nada mais se mexe"
+            ],
+            [
+              "Ele escreveu em linhas.",
               "prova em linhas numeradas, uma de cada vez: 1. “Decrescente dá o maior.” 2. “2, 5, 8 → 852, par.” 3. “2, 6, 4 → 642, par.” 4. “Logo, decrescente dá sempre o maior par.”"
             ],
             [
@@ -404,11 +408,15 @@
         {
           "key": "conferir",
           "titulo": "Prova ou contraexemplo: o desconto que volta",
-          "fala": "[upbeat, welcoming voice] Na loja online, o tênis que a Debinha quer custa duzentos reais. Hoje tem vinte por cento de desconto; amanhã, o preço sobe vinte por cento. [engaging, energetic, conversational voice] Ela escreveu em linhas. Um: vinte por cento é um quinto. Dois: hoje o preço perde um quinto. Três: amanhã ganha um quinto. Quatro: perde e ganha a mesma fração, então volta ao preço de antes, para qualquer porcentagem. [curious] Calcule os dois preços e procure a linha que falha. [short pause] [reassuring, encouraging voice] Hoje, um quinto de duzentos são quarenta: cento e sessenta. Amanhã, um quinto de cento e sessenta são trinta e dois: cento e noventa e dois. A linha quatro usou, sem dizer, que as duas frações são do mesmo inteiro, e não são. [confident, clear, unhurried voice] Com a porcentagem p, o preço vira um menos p, vezes um mais p, que é um menos p ao quadrado: menor que antes para todo p entre zero e um. [pleased, lively voice] A Debinha reescreveu a linha quatro: o desconto é do preço cheio, e o aumento, do preço com desconto; o preço final é um menos p ao quadrado vezes o de antes. [upbeat, encouraging voice] Explique em voz alta por que o preço final só volta ao de antes quando p é zero. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] Na loja online, o tênis que a Debinha quer custa duzentos reais. Hoje tem vinte por cento de desconto; amanhã, o preço sobe vinte por cento. [confident, clear, unhurried voice] Perde e ganha a mesma porcentagem: aposto que fica elas por elas. [engaging, energetic, conversational voice] Ela escreveu em linhas. Um: vinte por cento é um quinto. Dois: hoje o preço perde um quinto. Três: amanhã ganha um quinto. Quatro: perde e ganha a mesma fração, então volta ao preço de antes, para qualquer porcentagem. [curious] Calcule os dois preços e procure a linha que falha. [short pause] [reassuring, encouraging voice] Hoje, um quinto de duzentos são quarenta: cento e sessenta. Amanhã, um quinto de cento e sessenta são trinta e dois: cento e noventa e dois. A linha quatro usou, sem dizer, que as duas frações são do mesmo inteiro, e não são. [confident, clear, unhurried voice] Com a porcentagem p, o preço vira um menos p, vezes um mais p, que é um menos p ao quadrado: menor que antes para todo p entre zero e um. [pleased, lively voice] A Debinha reescreveu a linha quatro: o desconto é do preço cheio, e o aumento, do preço com desconto; o preço final é um menos p ao quadrado vezes o de antes. [upbeat, encouraging voice] Explique em voz alta por que o preço final só volta ao de antes quando p é zero. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "Na loja online, o tênis que a Debinha quer custa duzentos reais.",
               "quarto da Debinha; ela com o celular, a loja online aberta no notebook: tênis, R$ 200, “−20% hoje”, “+20% amanhã”. Dedé na porta. Helena à esquerda"
+            ],
+            [
+              "Perde e ganha a mesma porcentagem: aposto que fica elas por elas.",
+              "Debinha fala, com o celular na mão, olhando as duas etiquetas; nada mais se mexe"
             ],
             [
               "Ela escreveu em linhas.",
@@ -683,11 +691,15 @@
         {
           "key": "conferir",
           "titulo": "Prova ou contraexemplo: o aniversário que anda um dia",
-          "fala": "[upbeat, welcoming voice] O aniversário do Dedé caiu numa quarta-feira este ano, e ele quer prever o dia da semana dos próximos sem abrir o calendário. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: um ano tem trezentos e sessenta e cinco dias. Dois: trezentos e sessenta e cinco é sete vezes cinquenta e dois, mais um. Três: blocos de sete dias não mudam o dia da semana, e sobra um. Quatro: então, todo ano, o aniversário anda exatamente um dia da semana. [curious] Procure um ano em que a linha quatro falha. [short pause] [reassuring, encouraging voice] Se um vinte e nove de fevereiro fica entre um aniversário e o próximo, são trezentos e sessenta e seis dias: sete vezes cinquenta e dois, mais dois. O aniversário anda dois dias. [confident, clear, unhurried voice] A linha um usou, sem dizer, que o intervalo não passa por um vinte e nove de fevereiro. O argumento vale nesse domínio, e o resto da divisão por sete faz o resto do trabalho. [pleased, lively voice] O Dedé reescreveu a linha um: um ano tem trezentos e sessenta e cinco dias, ou trezentos e sessenta e seis se passar por um vinte e nove de fevereiro. [upbeat, encouraging voice] Enuncie em voz alta a linha quatro corrigida, com a condição. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] O aniversário do Dedé caiu numa quarta-feira este ano. [confident, clear, unhurried voice] Quero prever o dia dos próximos aniversários sem abrir o calendário. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: um ano tem trezentos e sessenta e cinco dias. Dois: trezentos e sessenta e cinco é sete vezes cinquenta e dois, mais um. Três: blocos de sete dias não mudam o dia da semana, e sobra um. Quatro: então, todo ano, o aniversário anda exatamente um dia da semana. [curious] Procure um ano em que a linha quatro falha. [short pause] [reassuring, encouraging voice] Se um vinte e nove de fevereiro fica entre um aniversário e o próximo, são trezentos e sessenta e seis dias: sete vezes cinquenta e dois, mais dois. O aniversário anda dois dias. [confident, clear, unhurried voice] A linha um usou, sem dizer, que o intervalo não passa por um vinte e nove de fevereiro. O argumento vale nesse domínio, e o resto da divisão por sete faz o resto do trabalho. [pleased, lively voice] O Dedé reescreveu a linha um: um ano tem trezentos e sessenta e cinco dias, ou trezentos e sessenta e seis se passar por um vinte e nove de fevereiro. [upbeat, encouraging voice] Enuncie em voz alta a linha quatro corrigida, com a condição. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
-              "O aniversário do Dedé caiu numa quarta-feira este ano, e ele quer prever o dia da semana dos próximos sem abrir o calendário.",
+              "O aniversário do Dedé caiu numa quarta-feira este ano.",
               "sala do Ensino Médio; Dedé de uniforme com o calendário do ano aberto na carteira; Debinha ao lado. Helena à esquerda"
+            ],
+            [
+              "Quero prever o dia dos próximos aniversários sem abrir o calendário.",
+              "Dedé fala, fechando o calendário sobre a carteira; nada mais se mexe"
             ],
             [
               "Ele escreveu em linhas.",
@@ -942,11 +954,15 @@
         {
           "key": "conferir",
           "titulo": "Prova ou contraexemplo: a corrida que dobra",
-          "fala": "[upbeat, welcoming voice] A Debinha usa o app de transporte para ir ao estágio. Uma corrida de quatro quilômetros custou vinte reais. [engaging, energetic, conversational voice] Para a corrida do fim de semana, ela escreveu em linhas. Um: o preço cresce com a distância. Dois: então o preço é proporcional à distância. Três: oito quilômetros, o dobro, custam o dobro, quarenta reais. [curious] Que informação do app falta para conferir a linha dois? [short pause] [reassuring, encouraging voice] O app cobra seis reais fixos, mais três e cinquenta por quilômetro. Quatro quilômetros: seis mais catorze, vinte. Oito: seis mais vinte e oito, trinta e quatro, e não quarenta. [confident, clear, unhurried voice] Crescer junto não é ser proporcional. Proporcional é preço igual a k vezes a distância, com a razão constante; com uma parte fixa, a razão muda a cada corrida. [pleased, lively voice] A Debinha reescreveu a linha dois: o preço é seis mais três e cinquenta vezes a distância; só seria proporcional sem a tarifa fixa. [upbeat, encouraging voice] Diga em voz alta a condição para que dobrar a distância dobre o preço. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] A Debinha usa o app de transporte para ir ao estágio. Uma corrida de quatro quilômetros custou vinte reais. [confident, clear, unhurried voice] Isso é óbvio: o dobro de quilômetros, o dobro do preço. [engaging, energetic, conversational voice] Para a corrida do fim de semana, ela escreveu em linhas. Um: o preço cresce com a distância. Dois: então o preço é proporcional à distância. Três: oito quilômetros, o dobro, custam o dobro, quarenta reais. [curious] Que informação do app falta para conferir a linha dois? [short pause] [reassuring, encouraging voice] O app cobra seis reais fixos, mais três e cinquenta por quilômetro. Quatro quilômetros: seis mais catorze, vinte. Oito: seis mais vinte e oito, trinta e quatro, e não quarenta. [confident, clear, unhurried voice] Crescer junto não é ser proporcional. Proporcional é preço igual a k vezes a distância, com a razão constante; com uma parte fixa, a razão muda a cada corrida. [pleased, lively voice] A Debinha reescreveu a linha dois: o preço é seis mais três e cinquenta vezes a distância; só seria proporcional sem a tarifa fixa. [upbeat, encouraging voice] Diga em voz alta a condição para que dobrar a distância dobre o preço. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "A Debinha usa o app de transporte para ir ao estágio.",
               "sala do Ensino Médio; Debinha de uniforme com o celular, o app aberto: “4 km · R$ 20”; Dedé ao lado. Helena à esquerda"
+            ],
+            [
+              "Isso é óbvio: o dobro de quilômetros, o dobro do preço.",
+              "Debinha fala, mostrando o celular ao Dedé; nada mais se mexe"
             ],
             [
               "Para a corrida do fim de semana, ela escreveu em linhas.",
@@ -1214,11 +1230,15 @@
         {
           "key": "conferir",
           "titulo": "Prova ou contraexemplo: produto, MDC e MMC com três números",
-          "fala": "[upbeat, welcoming voice] No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC, e quis estender para três. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: para dois números, a vezes b é o MDC vezes o MMC. Dois: testei com dois, três e cinco; o produto é trinta, o MDC é um e o MMC é trinta. Três: então, para três números, o produto também é o MDC vezes o MMC. [curious] Procure três números que derrubam a linha três. [short pause] [reassuring, encouraging voice] Dois, quatro e seis: o produto é quarenta e oito, o MDC é dois e o MMC é doze. Dois vezes doze dá vinte e quatro, e não quarenta e oito. [confident, clear, unhurried voice] Com dois números, cada primo entra com o menor expoente no MDC e com o maior no MMC, e os dois somam os expoentes do produto. Com três, o expoente do meio fica de fora. O teste do Dedé usou, sem dizer, números sem nenhum primo em comum. [pleased, lively voice] O Dedé reescreveu a linha três: para três números primos entre si, dois a dois, o produto é o MDC vezes o MMC. [upbeat, encouraging voice] Explique em voz alta, pelos expoentes de cada primo, por que com dois números a igualdade vale sempre. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC. [confident, clear, unhurried voice] Se vale para dois números, tenho certeza que vale para três. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: para dois números, a vezes b é o MDC vezes o MMC. Dois: testei com dois, três e cinco; o produto é trinta, o MDC é um e o MMC é trinta. Três: então, para três números, o produto também é o MDC vezes o MMC. [curious] Procure três números que derrubam a linha três. [short pause] [reassuring, encouraging voice] Dois, quatro e seis: o produto é quarenta e oito, o MDC é dois e o MMC é doze. Dois vezes doze dá vinte e quatro, e não quarenta e oito. [confident, clear, unhurried voice] Com dois números, cada primo entra com o menor expoente no MDC e com o maior no MMC, e os dois somam os expoentes do produto. Com três, o expoente do meio fica de fora. O teste do Dedé usou, sem dizer, números sem nenhum primo em comum. [pleased, lively voice] O Dedé reescreveu a linha três: para três números primos entre si, dois a dois, o produto é o MDC vezes o MMC. [upbeat, encouraging voice] Explique em voz alta, pelos expoentes de cada primo, por que com dois números a igualdade vale sempre. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
-              "No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC, e quis estender para três.",
+              "No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC.",
               "sala do Ensino Médio; Dedé de uniforme com a folha do simulado; Debinha ao lado. Helena à esquerda"
+            ],
+            [
+              "Se vale para dois números, tenho certeza que vale para três.",
+              "Dedé fala, batendo a caneta na folha do simulado; nada mais se mexe"
             ],
             [
               "Ele escreveu em linhas.",
@@ -1677,7 +1697,7 @@
         {
           "key": "ideia-1",
           "titulo": "Onde a tabela termina",
-          "fala": "[upbeat, welcoming voice] O canal do Dedé tem cento e vinte inscritos e ganha cinco por dia. O canal de um colega tem cento e cinquenta e ganha dois por dia. [engaging, energetic, conversational voice] A Debinha fez a tabela da semana, do dia zero ao dia sete. No dia sete, o Dedé tem cento e cinquenta e cinco inscritos, e o colega, cento e sessenta e quatro. [curious] Não empatou até o dia sete, então nunca vai empatar? [engaging, energetic, conversational voice] Boa pergunta, Zappy. O Dedé respondeu com a equação: cento e vinte mais cinco x igual a cento e cinquenta mais dois x. Tirou dois x e cento e vinte dos dois lados: três x igual a trinta, x igual a dez. [curious] Quem tem razão sobre o empate? [short pause] [pleased, lively voice] A distância começa em trinta e cai três por dia: no dia sete ainda faltam nove. O empate existe, no dia dez, fora da semana. A tabela só mostra o empate que cai dentro dela. A tabela da Debinha mostra os valores e a tendência, dia a dia. A equação do Dedé acha o x em qualquer lugar, mas pede taxas diferentes e um x que faça sentido: dia inteiro e não negativo. [upbeat, encouraging voice] Agora é a sua vez, com duas regras. O plano tem três passos: avançar x, achar o empate e conferir pela regra. [engaging, energetic, conversational voice] Em x igual a zero, f dá um e g dá sete. A regra f é dois x mais um, e a g é x mais sete. [curious] Antes de avançar, aposte: quando as saídas empatarem, elas vão passar de dez? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O canal do Dedé tem cento e vinte inscritos e ganha cinco por dia. O canal de um colega tem cento e cinquenta e ganha dois por dia. [engaging, energetic, conversational voice] A Debinha fez a tabela da semana, do dia zero ao dia sete. No dia sete, o Dedé tem cento e cinquenta e cinco inscritos, e o colega, cento e sessenta e quatro. [curious] Não empatou até o dia sete, então nunca vai empatar? [engaging, energetic, conversational voice] Boa pergunta, Zappy. O Dedé resolveu com a equação: cento e vinte mais cinco x igual a cento e cinquenta mais dois x. Tirou dois x e cento e vinte dos dois lados: três x igual a trinta, x igual a dez. [curious] Quem tem razão sobre o empate? [short pause] [pleased, lively voice] A distância começa em trinta e cai três por dia: no dia sete ainda faltam nove. O empate existe, no dia dez, fora da semana. A tabela só mostra o empate que cai dentro dela. A tabela da Debinha mostra os valores e a tendência, dia a dia. A equação do Dedé acha o x em qualquer lugar, mas pede taxas diferentes e um x que faça sentido: dia inteiro e não negativo. [upbeat, encouraging voice] Agora é a sua vez, com duas regras. O plano tem três passos: avançar x, achar o empate e conferir pela regra. [engaging, energetic, conversational voice] Em x igual a zero, f dá um e g dá sete. A regra f é dois x mais um, e a g é x mais sete. [curious] Antes de avançar, aposte: quando as saídas empatarem, elas vão passar de dez? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
               "O canal do Dedé tem cento e vinte inscritos e ganha cinco por dia.",
@@ -1724,11 +1744,15 @@
         {
           "key": "conferir",
           "titulo": "Prova ou contraexemplo: a poupança que sempre ganha",
-          "fala": "[upbeat, welcoming voice] A Debinha e o Dedé juntam dinheiro para a viagem de formatura. O Dedé começou com dois reais e guarda três por semana; a Debinha começou com doze e guarda um por semana. [engaging, energetic, conversational voice] Ela escreveu a prova em linhas. Linha um: as duas poupanças são funções afins de x, o número de semanas. Linha dois: na semana zero e na semana três, ela tem mais que o Dedé. Linha três: a diferença entre as duas é afim, então não troca de sinal entre zero e três. Linha quatro: logo, ela tem mais que ele em qualquer semana. [curious] Que semana derruba a linha quatro? [short pause] [reassuring, encouraging voice] A semana seis, por exemplo: o Dedé tem vinte reais, e a Debinha, dezoito. A linha três está certa, mas fala só do intervalo de zero a três. [thoughtful] A linha quatro levou a conclusão para fora dos pontos testados. A diferença B menos D é dez menos dois x: fica positiva só enquanto x é menor que cinco. [pleased, lively voice] A Debinha reescreveu a linha quatro: ela tem mais que ele enquanto x é menor que cinco. A conclusão vale no intervalo que a prova cobre. [upbeat, encouraging voice] Complete a prova em voz alta: a partir de que semana o Dedé passa a ter mais, e como a fórmula da diferença mostra isso? [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] A Debinha e o Dedé juntam dinheiro para a viagem de formatura. O Dedé começou com dois reais e guarda três por semana; a Debinha começou com doze e guarda um por semana. [confident, clear, unhurried voice] Comecei bem na frente do Dedé: aposto que fico na frente sempre. [engaging, energetic, conversational voice] Ela escreveu a prova em linhas. Linha um: as duas poupanças são funções afins de x, o número de semanas. Linha dois: na semana zero e na semana três, ela tem mais que o Dedé. Linha três: a diferença entre as duas é afim, então não troca de sinal entre zero e três. Linha quatro: logo, ela tem mais que ele em qualquer semana. [curious] Que semana derruba a linha quatro? [short pause] [reassuring, encouraging voice] A semana seis, por exemplo: o Dedé tem vinte reais, e a Debinha, dezoito. A linha três está certa, mas fala só do intervalo de zero a três. [thoughtful] A linha quatro levou a conclusão para fora dos pontos testados. A diferença B menos D é dez menos dois x: fica positiva só enquanto x é menor que cinco. [pleased, lively voice] A Debinha reescreveu a linha quatro: ela tem mais que ele enquanto x é menor que cinco. A conclusão vale no intervalo que a prova cobre. [upbeat, encouraging voice] Complete a prova em voz alta: a partir de que semana o Dedé passa a ter mais, e como a fórmula da diferença mostra isso? [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "A Debinha e o Dedé juntam dinheiro para a viagem de formatura.",
               "sala do Ensino Médio; Debinha de uniforme com a planilha no notebook: D(x) = 3x + 2 e B(x) = x + 12; Dedé ao lado. Helena à esquerda"
+            ],
+            [
+              "Comecei bem na frente do Dedé: aposto que fico na frente sempre.",
+              "Debinha fala, virando o notebook para o Dedé; nada mais se mexe"
             ],
             [
               "Ela escreveu a prova em linhas.",
@@ -1982,11 +2006,15 @@
         {
           "key": "conferir",
           "titulo": "Prova ou contraexemplo: a curva que zera em dois pontos",
-          "fala": "[upbeat, welcoming voice] No jogo que o Dedé publica no Estúdio, uma plataforma segue a curva de um polinômio P, que vale zero em x igual a dois e em x igual a três. [engaging, energetic, conversational voice] Ele escreveu a prova em linhas. Linha um: P de dois é zero, então P de x é x menos dois vezes Q de x. Linha dois: P de três é zero, e três menos dois não é zero, então Q de três é zero. Linha três: Q de x é x menos três vezes R de x. Linha quatro: logo, P de x é x menos dois vezes x menos três. [curious] Que polinômio zera em dois e em três e derruba a linha quatro? [short pause] [reassuring, encouraging voice] Por exemplo, x vezes x menos dois vezes x menos três. Ele zera em dois e em três, tem grau três e não é x menos dois vezes x menos três. [thoughtful] As linhas um a três estão certas. A linha quatro fez R de x igual a um sem dizer. Isso só vale quando P tem grau dois e o coeficiente de x ao quadrado é um. [pleased, lively voice] O Dedé reescreveu a linha quatro: logo, P de x é x menos dois vezes x menos três vezes R de x, para algum polinômio R. Vale para qualquer grau. [upbeat, encouraging voice] Responda em voz alta: se P tem grau dois, zera em dois e em três, e P de zero é doze, quem é R? [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] No jogo que o Dedé publica no Estúdio, uma plataforma segue a curva de um polinômio P, que vale zero em x igual a dois e em x igual a três. [confident, clear, unhurried voice] Zera em dois e em três, então já sei a fórmula da curva. [engaging, energetic, conversational voice] Ele escreveu a prova em linhas. Linha um: P de dois é zero, então P de x é x menos dois vezes Q de x. Linha dois: P de três é zero, e três menos dois não é zero, então Q de três é zero. Linha três: Q de x é x menos três vezes R de x. Linha quatro: logo, P de x é x menos dois vezes x menos três. [curious] Que polinômio zera em dois e em três e derruba a linha quatro? [short pause] [reassuring, encouraging voice] Por exemplo, x vezes x menos dois vezes x menos três. Ele zera em dois e em três, tem grau três e não é x menos dois vezes x menos três. [thoughtful] As linhas um a três estão certas. A linha quatro fez R de x igual a um sem dizer. Isso só vale quando P tem grau dois e o coeficiente de x ao quadrado é um. [pleased, lively voice] O Dedé reescreveu a linha quatro: logo, P de x é x menos dois vezes x menos três vezes R de x, para algum polinômio R. Vale para qualquer grau. [upbeat, encouraging voice] Responda em voz alta: se P tem grau dois, zera em dois e em três, e P de zero é doze, quem é R? [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "No jogo que o Dedé publica no Estúdio, uma plataforma segue a curva de um polinômio P, que vale zero em x igual a dois e em x igual a três.",
               "quarto do Dedé; ele ao notebook com o editor do jogo, a curva da plataforma tocando o eixo em 2 e em 3; Debinha olhando por cima do ombro. Helena à esquerda"
+            ],
+            [
+              "Zera em dois e em três, então já sei a fórmula da curva.",
+              "Dedé fala, apontando os dois pontos em que a curva toca o eixo; nada mais se mexe"
             ],
             [
               "Ele escreveu a prova em linhas.",
@@ -2501,11 +2529,15 @@
         {
           "key": "conferir",
           "titulo": "Prova ou contraexemplo: o passo sem a base",
-          "fala": "[upbeat, welcoming voice] Na gincana, cada rodada vale o dobro do número dela: dois, quatro, seis pontos. O Dedé quer a soma até a rodada n e chutou a fórmula n ao quadrado mais n mais um. [engaging, energetic, conversational voice] Ele escreveu a prova em linhas. Linha um: suponha que até a rodada k a soma é k ao quadrado mais k mais um. Linha dois: somando a rodada k mais um, que vale dois k mais dois, dá k ao quadrado mais três k mais três. Linha três: e k mais um ao quadrado, mais k mais um, mais um, também dá k ao quadrado mais três k mais três. Linha quatro: logo, a fórmula vale para todo n. [curious] Que caso derruba a linha quatro? [short pause] [reassuring, encouraging voice] O primeiro. Com uma rodada, a soma é dois, e a fórmula dá um mais um mais um, três. [thoughtful] As linhas um a três estão certas: o passo funciona. Mas a linha quatro não conferiu a base. Sem o primeiro elo, a corrente não começa, e o passo certo só empurra uma fórmula errada. [pleased, lively voice] O Dedé trocou a fórmula por n ao quadrado mais n, conferiu a base, dois igual a um mais um, refez o passo e escreveu a linha quatro: logo, vale para todo n inteiro positivo. [upbeat, encouraging voice] Diga em voz alta as duas partes de uma prova por indução e o que cada uma garante. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] Na gincana, cada rodada vale o dobro do número dela: dois, quatro, seis pontos. [confident, clear, unhurried voice] Meu chute para essa soma: n ao quadrado mais n mais um. [engaging, energetic, conversational voice] Ele escreveu a prova em linhas. Linha um: suponha que até a rodada k a soma é k ao quadrado mais k mais um. Linha dois: somando a rodada k mais um, que vale dois k mais dois, dá k ao quadrado mais três k mais três. Linha três: e k mais um ao quadrado, mais k mais um, mais um, também dá k ao quadrado mais três k mais três. Linha quatro: logo, a fórmula vale para todo n. [curious] Que caso derruba a linha quatro? [short pause] [reassuring, encouraging voice] O primeiro. Com uma rodada, a soma é dois, e a fórmula dá um mais um mais um, três. [thoughtful] As linhas um a três estão certas: o passo funciona. Mas a linha quatro não conferiu a base. Sem o primeiro elo, a corrente não começa, e o passo certo só empurra uma fórmula errada. [pleased, lively voice] O Dedé trocou a fórmula por n ao quadrado mais n, conferiu a base, dois igual a um mais um, refez o passo e escreveu a linha quatro: logo, vale para todo n inteiro positivo. [upbeat, encouraging voice] Diga em voz alta as duas partes de uma prova por indução e o que cada uma garante. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "Na gincana, cada rodada vale o dobro do número dela: dois, quatro, seis pontos.",
               "quarto do Dedé; ele ao notebook com a planilha da gincana: rodadas 1, 2, 3 com 2, 4, 6 pontos e a fórmula n² + n + 1; Debinha ao lado. Helena à esquerda"
+            ],
+            [
+              "Meu chute para essa soma: n ao quadrado mais n mais um.",
+              "Dedé fala, digitando a fórmula na planilha; nada mais se mexe"
             ],
             [
               "Ele escreveu a prova em linhas.",
@@ -2768,14 +2800,18 @@
         {
           "key": "conferir",
           "titulo": "Prova ou contraexemplo: cada amigo com pelo menos uma",
-          "fala": "[upbeat, welcoming voice] No intervalo, o Dedé vai dividir balas iguais entre três amigos, e cada um precisa ganhar pelo menos uma. Ele escreveu a contagem em linhas. [engaging, energetic, conversational voice] Linha um: cada divisão vira uma fila de balas e dois separadores. Linha dois: com n balas, a fila tem n mais duas posições. Linha três: escolho as posições dos separadores, n mais dois vezes n mais um, dividido por dois. Linha quatro: vale sempre, também com pelo menos uma para cada amigo. [curious] Procure um número de balas que derruba a linha quatro. [short pause] [reassuring, encouraging voice] Com quatro balas, a conta dá seis vezes cinco dividido por dois, quinze. Mas com todo amigo ganhando, só há três jeitos: dois, um e um; um, dois e um; um, um e dois. O argumento usou, sem dizer, que os separadores podem ficar lado a lado ou na ponta, e é isso que deixa um amigo sem bala. A conta da linha três vale quando caixa vazia vale. [pleased, lively voice] O Dedé reescreveu a linha quatro: se cada um precisa de pelo menos uma, dou uma a cada amigo antes e distribuo as n menos três que sobram, com n maior ou igual a três. [upbeat, encouraging voice] Complete em voz alta: com quatro balas e pelo menos uma para cada, quantas posições tem a fila do que sobra, e quantos jeitos existem? [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] No intervalo, o Dedé vai dividir balas iguais entre três amigos, e cada um precisa ganhar pelo menos uma. [confident, clear, unhurried voice] Já sei: é a mesma conta das sessões, com fila e separadores. [engaging, energetic, conversational voice] Ele escreveu a contagem em linhas. Linha um: cada divisão vira uma fila de balas e dois separadores. Linha dois: com n balas, a fila tem n mais duas posições. Linha três: escolho as posições dos separadores, n mais dois vezes n mais um, dividido por dois. Linha quatro: vale sempre, também com pelo menos uma para cada amigo. [curious] Procure um número de balas que derruba a linha quatro. [short pause] [reassuring, encouraging voice] Com quatro balas, a conta dá seis vezes cinco dividido por dois, quinze. Mas com todo amigo ganhando, só há três jeitos: dois, um e um; um, dois e um; um, um e dois. O argumento usou, sem dizer, que os separadores podem ficar lado a lado ou na ponta, e é isso que deixa um amigo sem bala. A conta da linha três vale quando caixa vazia vale. [pleased, lively voice] O Dedé reescreveu a linha quatro: se cada um precisa de pelo menos uma, dou uma a cada amigo antes e distribuo as n menos três que sobram, com n maior ou igual a três. [upbeat, encouraging voice] Complete em voz alta: com quatro balas e pelo menos uma para cada, quantas posições tem a fila do que sobra, e quantos jeitos existem? [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "No intervalo, o Dedé vai dividir balas iguais entre três amigos, e cada um precisa ganhar pelo menos uma.",
               "sala do Ensino Médio; Dedé de uniforme à carteira com um pacote de balas; Debinha ao lado. Helena à esquerda"
             ],
             [
-              "Linha um: cada divisão vira uma fila de balas e dois separadores.",
+              "Já sei: é a mesma conta das sessões, com fila e separadores.",
+              "Dedé fala, abrindo o pacote de balas sobre a carteira; nada mais se mexe"
+            ],
+            [
+              "Ele escreveu a contagem em linhas.",
               "prova em linhas numeradas, uma de cada vez: 1. “Cada divisão é uma fila de balas e 2 separadores.” 2. “A fila tem n + 2 posições.” 3. “Escolho 2 posições: (n + 2)(n + 1) ÷ 2.” 4. “Vale sempre, também com pelo menos 1 para cada.”"
             ],
             [
@@ -3035,14 +3071,18 @@
         {
           "key": "conferir",
           "titulo": "Prova ou contraexemplo: a primeira casa nunca muda",
-          "fala": "[upbeat, welcoming voice] Na bancada de projeto, a Debinha programa um sorteio de senhas: números de três algarismos diferentes, terminados em algarismo par. Ela escreveu a contagem em linhas. [engaging, energetic, conversational voice] Linha um: o último algarismo é par, cinco opções. Linha dois: o primeiro não pode ser zero nem repetir o último, oito opções. Linha três: o do meio não repete os outros dois, oito opções. Linha quatro: cinco vezes oito vezes oito, trezentos e vinte, sempre. [curious] Que último algarismo derruba a linha dois? [short pause] [reassuring, encouraging voice] O zero. Se o número termina em zero, o primeiro só não pode ser zero, e tem nove opções, não oito. A linha dois supôs, sem dizer, que o último nunca é zero. Quando as opções de uma etapa dependem da escolha de outra, a conta se divide em casos. [pleased, lively voice] A Debinha reescreveu em dois casos: terminado em zero, nove vezes oito; terminado em dois, quatro, seis ou oito, quatro vezes oito vezes oito. [upbeat, encouraging voice] Some os dois casos em voz alta e diga por que agora a contagem vale. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] Na bancada de projeto, a Debinha programa um sorteio de senhas: números de três algarismos diferentes, terminados em algarismo par. [confident, clear, unhurried voice] Etapa por etapa, multiplico as opções e pronto, sem caso especial. [engaging, energetic, conversational voice] Ela escreveu a contagem em linhas. Linha um: o último algarismo é par, cinco opções. Linha dois: o primeiro não pode ser zero nem repetir o último, oito opções. Linha três: o do meio não repete os outros dois, oito opções. Linha quatro: cinco vezes oito vezes oito, trezentos e vinte, sempre. [curious] Que último algarismo derruba a linha dois? [short pause] [reassuring, encouraging voice] O zero. Se o número termina em zero, o primeiro só não pode ser zero, e tem nove opções, não oito. A linha dois supôs, sem dizer, que o último nunca é zero. Quando as opções de uma etapa dependem da escolha de outra, a conta se divide em casos. [pleased, lively voice] A Debinha reescreveu em dois casos: terminado em zero, nove vezes oito; terminado em dois, quatro, seis ou oito, quatro vezes oito vezes oito. [upbeat, encouraging voice] Some os dois casos em voz alta e diga por que agora a contagem vale. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "Na bancada de projeto, a Debinha programa um sorteio de senhas: números de três algarismos diferentes, terminados em algarismo par.",
               "bancada de projeto; Debinha diante do notebook com três casas vazias de algarismo; Dedé ao lado. Helena à esquerda"
             ],
             [
-              "Linha um: o último algarismo é par, cinco opções.",
+              "Etapa por etapa, multiplico as opções e pronto, sem caso especial.",
+              "Debinha fala, digitando no notebook; nada mais se mexe"
+            ],
+            [
+              "Ela escreveu a contagem em linhas.",
               "prova em linhas numeradas, uma de cada vez: 1. “Último: par, 5 opções.” 2. “Primeiro: nem 0 nem o último, 8 opções.” 3. “Meio: 8 opções.” 4. “5 · 8 · 8 = 320.”"
             ],
             [
@@ -3302,14 +3342,18 @@
         {
           "key": "conferir",
           "titulo": "Prova ou contraexemplo: duplas que somam doze",
-          "fala": "[upbeat, welcoming voice] Para o treino da olimpíada, o Dedé quer provar: escolhendo seis números quaisquer de um a onze, sempre há dois que somam doze. Ele escreveu a prova em linhas. [engaging, energetic, conversational voice] Linha um: formo duplas que somam doze, um e onze, dois e dez, três e nove, quatro e oito, cinco e sete. Linha dois: são cinco duplas, cinco caixas. Linha três: seis números em cinco caixas, dois caem na mesma dupla. Linha quatro: então sempre há dois que somam doze. [curious] Procure seis números que derrubam a linha quatro. [short pause] [reassuring, encouraging voice] Um, dois, três, quatro, cinco e seis: nenhum par soma doze. O seis não entrou em dupla nenhuma. A linha dois supôs, sem dizer, que as caixas cobrem todos os números. O seis forma uma caixa sozinho: são seis caixas. [pleased, lively voice] O Dedé reescreveu: são seis caixas, as cinco duplas e o seis sozinho. Com sete números, no máximo um fica no seis, e seis caem em cinco duplas: dois na mesma. [upbeat, encouraging voice] Diga em voz alta a condição que as caixas precisam cumprir para o argumento das gavetas valer. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] Para o treino da olimpíada, o Dedé tem onze cartões, numerados de um a onze. [confident, clear, unhurried voice] Meu palpite: com seis números de um a onze, dois sempre somam doze. [engaging, energetic, conversational voice] Ele escreveu a prova em linhas. Linha um: formo duplas que somam doze, um e onze, dois e dez, três e nove, quatro e oito, cinco e sete. Linha dois: são cinco duplas, cinco caixas. Linha três: seis números em cinco caixas, dois caem na mesma dupla. Linha quatro: então sempre há dois que somam doze. [curious] Procure seis números que derrubam a linha quatro. [short pause] [reassuring, encouraging voice] Um, dois, três, quatro, cinco e seis: nenhum par soma doze. O seis não entrou em dupla nenhuma. A linha dois supôs, sem dizer, que as caixas cobrem todos os números. O seis forma uma caixa sozinho: são seis caixas. [pleased, lively voice] O Dedé reescreveu: são seis caixas, as cinco duplas e o seis sozinho. Com sete números, no máximo um fica no seis, e seis caem em cinco duplas: dois na mesma. [upbeat, encouraging voice] Diga em voz alta a condição que as caixas precisam cumprir para o argumento das gavetas valer. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
-              "Para o treino da olimpíada, o Dedé quer provar: escolhendo seis números quaisquer de um a onze, sempre há dois que somam doze.",
+              "Para o treino da olimpíada, o Dedé tem onze cartões, numerados de um a onze.",
               "bancada de projeto; Dedé com onze cartões numerados de 1 a 11; Debinha ao lado. Helena à esquerda"
             ],
             [
-              "Linha um: formo duplas que somam doze, um e onze, dois e dez, três e nove, quatro e oito, cinco e sete.",
+              "Meu palpite: com seis números de um a onze, dois sempre somam doze.",
+              "Dedé fala, separando seis cartões ao acaso; nada mais se mexe"
+            ],
+            [
+              "Ele escreveu a prova em linhas.",
               "prova em linhas numeradas, uma de cada vez: 1. “Duplas de soma 12: 1 e 11, 2 e 10, 3 e 9, 4 e 8, 5 e 7.” 2. “5 duplas: 5 caixas.” 3. “6 números em 5 caixas: 2 na mesma.” 4. “Sempre há 2 que somam 12.”"
             ],
             [
@@ -3573,14 +3617,18 @@
         {
           "key": "conferir",
           "titulo": "Prova ou contraexemplo: todo polígono regular ladrilha?",
-          "fala": "[upbeat, welcoming voice] Na feira de ciências, a Debinha monta um piso de mosaico só com peças regulares iguais. Ela escreveu um argumento em linhas. [engaging, energetic, conversational voice] Linha um: em volta de um ponto do piso cabem trezentos e sessenta graus. Linha dois: cada ângulo do polígono regular de n lados mede n menos dois vezes cento e oitenta, dividido por n. Linha três: junto peças em volta do ponto até fechar. Linha quatro: então todo polígono regular ladrilha o piso. [curious] Qual polígono regular derruba a linha quatro? [short pause] [reassuring, encouraging voice] O pentágono. Cada ângulo dele mede cento e oito graus: três peças dão trezentos e vinte e quatro, e sobra um vão; quatro dão quatrocentos e trinta e dois, e as peças se sobrepõem. A linha três supôs, sem dizer, que as peças fecham a volta exatamente. Isso só acontece quando trezentos e sessenta dividido pelo ângulo dá um número inteiro. [pleased, lively voice] A Debinha reescreveu a linha quatro: o polígono regular ladrilha sozinho quando trezentos e sessenta dividido pelo ângulo é inteiro, o que dá o triângulo, o quadrado e o hexágono. [upbeat, encouraging voice] Explique em voz alta por que o octógono regular também não ladrilha sozinho. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] Na feira de ciências, a Debinha monta um piso de mosaico só com peças regulares iguais. [confident, clear, unhurried voice] Qualquer polígono regular serve: é só ir juntando peças em volta. [engaging, energetic, conversational voice] Ela escreveu um argumento em linhas. Linha um: em volta de um ponto do piso cabem trezentos e sessenta graus. Linha dois: cada ângulo do polígono regular de n lados mede n menos dois vezes cento e oitenta, dividido por n. Linha três: junto peças em volta do ponto até fechar. Linha quatro: então todo polígono regular ladrilha o piso. [curious] Qual polígono regular derruba a linha quatro? [short pause] [reassuring, encouraging voice] O pentágono. Cada ângulo dele mede cento e oito graus: três peças dão trezentos e vinte e quatro, e sobra um vão; quatro dão quatrocentos e trinta e dois, e as peças se sobrepõem. A linha três supôs, sem dizer, que as peças fecham a volta exatamente. Isso só acontece quando trezentos e sessenta dividido pelo ângulo dá um número inteiro. [pleased, lively voice] A Debinha reescreveu a linha quatro: o polígono regular ladrilha sozinho quando trezentos e sessenta dividido pelo ângulo é inteiro, o que dá o triângulo, o quadrado e o hexágono. [upbeat, encouraging voice] Explique em voz alta por que o octógono regular também não ladrilha sozinho. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "Na feira de ciências, a Debinha monta um piso de mosaico só com peças regulares iguais.",
               "feira de ciências; Debinha de uniforme diante de uma mesa com peças de mosaico, triângulos, quadrados, pentágonos e hexágonos regulares; Dedé ao lado. Helena à esquerda"
             ],
             [
-              "Linha um: em volta de um ponto do piso cabem trezentos e sessenta graus.",
+              "Qualquer polígono regular serve: é só ir juntando peças em volta.",
+              "Debinha fala, com um pentágono de mosaico na mão; nada mais se mexe"
+            ],
+            [
+              "Ela escreveu um argumento em linhas.",
               "prova em linhas numeradas, uma de cada vez: 1. “Em volta de um ponto: 360°.” 2. “Ângulo do regular: (n − 2) · 180° ÷ n.” 3. “Junto peças até fechar.” 4. “Todo regular ladrilha.”"
             ],
             [
@@ -3845,14 +3893,18 @@
         {
           "key": "conferir",
           "titulo": "Prova ou contraexemplo: perímetro dobrado, área vezes quatro",
-          "fala": "[upbeat, welcoming voice] Na aula de Matemática, o Dedé quer provar: quando o perímetro de um retângulo dobra, a área fica quatro vezes maior. Ele escreveu em linhas. [engaging, energetic, conversational voice] Linha um: o retângulo dois por três tem perímetro dez e área seis. Linha dois: o retângulo quatro por seis tem perímetro vinte e área vinte e quatro. Linha três: o perímetro dobrou, e a área ficou quatro vezes maior. Linha quatro: então isso vale para todo retângulo com o perímetro dobrado. [curious] Procure um retângulo de perímetro vinte que derruba a linha quatro. [short pause] [reassuring, encouraging voice] O retângulo um por nove tem perímetro vinte e área nove, nem duas vezes a área seis. O argumento usou, sem dizer, que o retângulo novo tem a mesma forma do primeiro, com os dois lados dobrados. O perímetro dobrar não garante isso. [pleased, lively voice] O Dedé reescreveu a linha quatro: se o retângulo novo é semelhante ao primeiro, com razão dois, a área fica quatro vezes maior. [upbeat, encouraging voice] Enuncie em voz alta a condição que faltava, e diga quanto a área multiplica se a razão for três. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] Na aula de Matemática, o Dedé testou dois retângulos na malha. [confident, clear, unhurried voice] Dobrei o perímetro e a área quadruplicou: vale para qualquer retângulo. [engaging, energetic, conversational voice] Ele escreveu em linhas. Linha um: o retângulo dois por três tem perímetro dez e área seis. Linha dois: o retângulo quatro por seis tem perímetro vinte e área vinte e quatro. Linha três: o perímetro dobrou, e a área ficou quatro vezes maior. Linha quatro: então isso vale para todo retângulo com o perímetro dobrado. [curious] Procure um retângulo de perímetro vinte que derruba a linha quatro. [short pause] [reassuring, encouraging voice] O retângulo um por nove tem perímetro vinte e área nove, nem duas vezes a área seis. O argumento usou, sem dizer, que o retângulo novo tem a mesma forma do primeiro, com os dois lados dobrados. O perímetro dobrar não garante isso. [pleased, lively voice] O Dedé reescreveu a linha quatro: se o retângulo novo é semelhante ao primeiro, com razão dois, a área fica quatro vezes maior. [upbeat, encouraging voice] Enuncie em voz alta a condição que faltava, e diga quanto a área multiplica se a razão for três. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
-              "Na aula de Matemática, o Dedé quer provar: quando o perímetro de um retângulo dobra, a área fica quatro vezes maior.",
+              "Na aula de Matemática, o Dedé testou dois retângulos na malha.",
               "sala do Ensino Médio; Dedé de uniforme à carteira com uma folha de malha quadriculada; Debinha ao lado. Helena à esquerda"
             ],
             [
-              "Linha um: o retângulo dois por três tem perímetro dez e área seis.",
+              "Dobrei o perímetro e a área quadruplicou: vale para qualquer retângulo.",
+              "Dedé fala, mostrando os dois retângulos na folha de malha; nada mais se mexe"
+            ],
+            [
+              "Ele escreveu em linhas.",
               "prova em linhas numeradas, uma de cada vez: 1. “2 × 3: perímetro 10, área 6.” 2. “4 × 6: perímetro 20, área 24.” 3. “Perímetro × 2, área × 4.” 4. “Vale para todo retângulo com o perímetro dobrado.”"
             ],
             [
@@ -4022,15 +4074,15 @@
         {
           "key": "ideia",
           "titulo": "O mastro da rádio",
-          "fala": "[upbeat, welcoming voice] O grêmio vai esticar um cabo de vinte e cinco metros do alto do mastro da rádio até uma estaca a sete metros do pé do mastro. A Debinha quer a altura do mastro. [thoughtful] O Dedé arriscou: vinte e cinco menos sete, dezoito. [curious] Qual é o lado mais comprido desse triângulo? [short pause] [confident, clear, unhurried voice] A hipotenusa fica de frente para o ângulo reto: aqui, o cabo. Com a e b para os catetos, o mastro e o chão, e c para a hipotenusa, a ao quadrado mais b ao quadrado é igual a c ao quadrado. [interested, animated voice] Por que vale? Quatro cópias do triângulo num quadrado de lado a mais b deixam livre um quadrado de lado c. Então a mais b ao quadrado é igual a c ao quadrado mais dois a b; abrindo o quadrado da soma, sobra o teorema. [pleased, lively voice] Para achar um cateto, tire os quadrados: seiscentos e vinte e cinco menos quarenta e nove dá quinhentos e setenta e seis, vinte e quatro ao quadrado. O mastro tem vinte e quatro metros. Vale em todo triângulo com ângulo reto, com c de frente para ele. [thoughtful] A Debinha arriscou: catetos inteiros dão hipotenusa inteira, como sete, vinte e quatro e vinte e cinco. [curious] Que par de catetos derruba essa afirmação? [short pause] [reassuring, encouraging voice] Um e um: a soma dos quadrados dá dois, que não é quadrado de inteiro. A afirmação só vale quando a ao quadrado mais b ao quadrado é um quadrado perfeito. [upbeat, encouraging voice] Aponte a hipotenusa e diga por que o cateto não é a diferença dos lados. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O grêmio vai esticar um cabo de vinte e cinco metros do alto do mastro da rádio até uma estaca a sete metros do pé do mastro. A Debinha quer a altura do mastro. [confident, clear, unhurried voice] Aposto em vinte e cinco menos sete: dezoito metros de mastro. [curious] Qual é o lado mais comprido desse triângulo? [short pause] [confident, clear, unhurried voice] A hipotenusa fica de frente para o ângulo reto: aqui, o cabo. Com a e b para os catetos, o mastro e o chão, e c para a hipotenusa, a ao quadrado mais b ao quadrado é igual a c ao quadrado. [interested, animated voice] Por que vale? Quatro cópias do triângulo num quadrado de lado a mais b deixam livre um quadrado de lado c. Então a mais b ao quadrado é igual a c ao quadrado mais dois a b; abrindo o quadrado da soma, sobra o teorema. [pleased, lively voice] Para achar um cateto, tire os quadrados: seiscentos e vinte e cinco menos quarenta e nove dá quinhentos e setenta e seis, vinte e quatro ao quadrado. O mastro tem vinte e quatro metros. Vale em todo triângulo com ângulo reto, com c de frente para ele. [thoughtful] A Debinha arriscou: catetos inteiros dão hipotenusa inteira, como sete, vinte e quatro e vinte e cinco. [curious] Que par de catetos derruba essa afirmação? [short pause] [reassuring, encouraging voice] Um e um: a soma dos quadrados dá dois, que não é quadrado de inteiro. A afirmação só vale quando a ao quadrado mais b ao quadrado é um quadrado perfeito. [upbeat, encouraging voice] Aponte a hipotenusa e diga por que o cateto não é a diferença dos lados. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "O grêmio vai esticar um cabo de vinte e cinco metros do alto do mastro da rádio até uma estaca a sete metros do pé do mastro.",
               "pátio; o mastro da antena, o cabo de 25 m do alto até a estaca e “7 m” no chão entre o pé do mastro e a estaca; Debinha com a trena, Dedé com o celular. Helena à esquerda"
             ],
             [
-              "O Dedé arriscou: vinte e cinco menos sete, dezoito.",
-              "o triângulo mastro, chão e cabo, com o ângulo reto no pé do mastro; ao lado, “25 − 7 = 18?”"
+              "Aposto em vinte e cinco menos sete: dezoito metros de mastro.",
+              "o triângulo mastro, chão e cabo, com o ângulo reto no pé do mastro; Dedé fala, e ao lado aparece “25 − 7 = 18?”; nada mais se mexe"
             ],
             [
               "Qual é o lado mais comprido desse triângulo?",
@@ -4375,11 +4427,19 @@
         {
           "key": "conferir",
           "titulo": "Prova ou contraexemplo: a caixa de som no meio",
-          "fala": "[upbeat, welcoming voice] Na festa do grêmio, a Debinha quer pôr a caixa de som à mesma distância de três tendas. Ela marcou as tendas num plano: A em zero e zero, B em oito e zero, C em zero e seis. [thoughtful] Ela escreveu quatro linhas: o ponto médio de B e C é quatro e três; ele está a cinco de A, de B e de C; a caixa vai nele; logo, em todo triângulo, o ponto médio de um lado está à mesma distância dos três vértices. [curious] Que posição da tenda C derruba a linha quatro? [short pause] [reassuring, encouraging voice] C em dois e seis: o ponto médio de B e C vai para cinco e três. Ao quadrado, a distância até A dá trinta e quatro, e até B dá dezoito. A linha dois só deu certo porque o ângulo em A era reto. [confident, clear, unhurried voice] Com o ângulo reto em A, escolha as coordenadas: A na origem, B em b e zero, C em zero e c. O ponto médio de B e C é b meios e c meios, e a distância dele a cada vértice, ao quadrado, dá b ao quadrado mais c ao quadrado, sobre quatro. Vale em todo triângulo retângulo, para o ponto médio da hipotenusa. [pleased, lively voice] A Debinha reescreveu a linha quatro: em todo triângulo retângulo, o ponto médio da hipotenusa está à mesma distância dos três vértices. [upbeat, encouraging voice] Diga em voz alta a condição que faltava e por que pôr A na origem facilitou a prova. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] Na festa do grêmio, a Debinha cuida do som. [confident, clear, unhurried voice] Quero a caixa de som à mesma distância das três tendas. [thoughtful] Ela marcou as tendas num plano: A em zero e zero, B em oito e zero, C em zero e seis. Ela escreveu quatro linhas: o ponto médio de B e C é quatro e três; ele está a cinco de A, de B e de C; a caixa vai nele; logo, em todo triângulo, o ponto médio de um lado está à mesma distância dos três vértices. [curious] Que posição da tenda C derruba a linha quatro? [short pause] [reassuring, encouraging voice] C em dois e seis: o ponto médio de B e C vai para cinco e três. Ao quadrado, a distância até A dá trinta e quatro, e até B dá dezoito. A linha dois só deu certo porque o ângulo em A era reto. [confident, clear, unhurried voice] Com o ângulo reto em A, escolha as coordenadas: A na origem, B em b e zero, C em zero e c. O ponto médio de B e C é b meios e c meios, e a distância dele a cada vértice, ao quadrado, dá b ao quadrado mais c ao quadrado, sobre quatro. Vale em todo triângulo retângulo, para o ponto médio da hipotenusa. [pleased, lively voice] A Debinha reescreveu a linha quatro: em todo triângulo retângulo, o ponto médio da hipotenusa está à mesma distância dos três vértices. [upbeat, encouraging voice] Diga em voz alta a condição que faltava e por que pôr A na origem facilitou a prova. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
-              "Na festa do grêmio, a Debinha quer pôr a caixa de som à mesma distância de três tendas.",
-              "pátio visto de cima, como um plano cartesiano; as tendas A = (0, 0), B = (8, 0) e C = (0, 6); a caixa de som num tripé; Debinha com o caderno, Dedé ao lado. Helena à esquerda"
+              "Na festa do grêmio, a Debinha cuida do som.",
+              "pátio visto de cima, como um plano cartesiano, com três tendas; a caixa de som num tripé; Debinha com o caderno, Dedé ao lado. Helena à esquerda"
+            ],
+            [
+              "Quero a caixa de som à mesma distância das três tendas.",
+              "Debinha fala, apontando do tripé para as tendas; nada mais se mexe"
+            ],
+            [
+              "Ela marcou as tendas num plano: A em zero e zero, B em oito e zero, C em zero e seis.",
+              "as tendas ganham os rótulos A = (0, 0), B = (8, 0) e C = (0, 6), um de cada vez, quando nomeadas"
             ],
             [
               "Ela escreveu quatro linhas: o ponto médio de B e C é quatro e três; ele está a cinco de A, de B e de C; a caixa vai nele; logo, em todo triângulo, o ponto médio de um lado está à mesma distância dos três vértices.",
@@ -4630,11 +4690,15 @@
         {
           "key": "conferir",
           "titulo": "Prova ou contraexemplo: o pote com o dobro da largura",
-          "fala": "[upbeat, welcoming voice] Na barraca de pipoca do grêmio, o pote pequeno é uma caixa de base dez por oito centímetros e altura doze. O Dedé quer um pote grande que leve o dobro. [thoughtful] Ele escreveu quatro linhas: o pote pequeno leva novecentos e sessenta centímetros cúbicos; com a largura dobrada, leva mil novecentos e vinte; é o dobro; logo, todo pote com o dobro da largura leva o dobro. [curious] Que pote da prateleira derruba a linha quatro? [short pause] [reassuring, encouraging voice] O copo redondo: com a largura dobrada, o raio dobra, e a área do círculo da base fica quatro vezes maior, porque cresce nas duas direções. Com a mesma altura, ele leva quatro vezes mais. A linha dois dobrou a largura e deixou, sem dizer, a profundidade igual. [confident, clear, unhurried voice] O volume de um prisma ou de um cilindro é a área da base vezes a altura. Ele dobra quando a área da base dobra e a altura fica igual, e dobrar só a largura dobra a área se a outra medida da base não muda. [pleased, lively voice] O Dedé reescreveu a linha quatro: se só a largura dobra, com a profundidade e a altura iguais, o pote leva o dobro. [upbeat, encouraging voice] Diga em voz alta a condição que faltava e quanto leva o copo redondo de raio dobrado. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] Na barraca de pipoca do grêmio, o pote pequeno é uma caixa de base dez por oito centímetros e altura doze. [confident, clear, unhurried voice] Meu plano: dobrar a largura do pote e levar o dobro de pipoca. [thoughtful] Ele escreveu quatro linhas: o pote pequeno leva novecentos e sessenta centímetros cúbicos; com a largura dobrada, leva mil novecentos e vinte; é o dobro; logo, todo pote com o dobro da largura leva o dobro. [curious] Que pote da prateleira derruba a linha quatro? [short pause] [reassuring, encouraging voice] O copo redondo: com a largura dobrada, o raio dobra, e a área do círculo da base fica quatro vezes maior, porque cresce nas duas direções. Com a mesma altura, ele leva quatro vezes mais. A linha dois dobrou a largura e deixou, sem dizer, a profundidade igual. [confident, clear, unhurried voice] O volume de um prisma ou de um cilindro é a área da base vezes a altura. Ele dobra quando a área da base dobra e a altura fica igual, e dobrar só a largura dobra a área se a outra medida da base não muda. [pleased, lively voice] O Dedé reescreveu a linha quatro: se só a largura dobra, com a profundidade e a altura iguais, o pote leva o dobro. [upbeat, encouraging voice] Diga em voz alta a condição que faltava e quanto leva o copo redondo de raio dobrado. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "Na barraca de pipoca do grêmio, o pote pequeno é uma caixa de base dez por oito centímetros e altura doze.",
               "barraca de pipoca; a caixa pequena com “10 × 8, altura 12”; na prateleira, caixas e copos redondos de vários tamanhos; Dedé com a régua, Debinha na pipoqueira. Helena à esquerda"
+            ],
+            [
+              "Meu plano: dobrar a largura do pote e levar o dobro de pipoca.",
+              "Dedé fala, medindo a caixa pequena com a régua; nada mais se mexe"
             ],
             [
               "Ele escreveu quatro linhas: o pote pequeno leva novecentos e sessenta centímetros cúbicos; com a largura dobrada, leva mil novecentos e vinte; é o dobro; logo, todo pote com o dobro da largura leva o dobro.",
@@ -4799,11 +4863,15 @@
         {
           "key": "ideia",
           "titulo": "A inclinação das rampas",
-          "fala": "[upbeat, welcoming voice] Na pista de skate do bairro, o Dedé mediu duas rampas. Uma tem treze decímetros de madeira e cinco de altura; a outra, vinte e seis de madeira e dez de altura. A Debinha arriscou: a maior é mais íngreme, porque sobe mais. [curious] Como comparar a inclinação sem olhar só para a altura? [short pause] [confident, clear, unhurried voice] Chame de teta o ângulo da rampa com o chão. O seno de teta é o cateto oposto dividido pela hipotenusa: o oposto é a altura, de frente para teta, e a hipotenusa é a madeira, de frente para o ângulo reto. Na pequena, cinco treze avos; na grande, dez vinte e seis avos, que simplifica para cinco treze avos. [interested, animated voice] Por que o seno depende só do ângulo? Duas rampas com o mesmo teta formam triângulos semelhantes: um é o outro ampliado por um fator k. O oposto e a hipotenusa ficam os dois k vezes maiores, e a divisão não muda. Isso vale para todo ângulo agudo de um triângulo retângulo, e o seno fica entre zero e um. [thoughtful] Agora uma afirmação: quanto maior a rampa, maior o seno do ângulo dela. Uma rampa de vinte e cinco com altura vinte e quatro, comparada à de treze, confirma. [curious] Que rampa desta pista derruba a afirmação? [short pause] [reassuring, encouraging voice] A de vinte e seis: é maior que a de treze e tem o mesmo seno. A afirmação só vale se o ângulo também cresce: o seno mede o ângulo, e não o tamanho. [upbeat, encouraging voice] Diga qual das duas rampas da pista é mais íngreme, e por quê. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] Na pista de skate do bairro, o Dedé mediu duas rampas. Uma tem treze decímetros de madeira e cinco de altura; a outra, vinte e seis de madeira e dez de altura. [confident, clear, unhurried voice] Duvido que a menor seja tão íngreme: a maior sobe muito mais. [curious] Como comparar a inclinação sem olhar só para a altura? [short pause] [confident, clear, unhurried voice] Chame de teta o ângulo da rampa com o chão. O seno de teta é o cateto oposto dividido pela hipotenusa: o oposto é a altura, de frente para teta, e a hipotenusa é a madeira, de frente para o ângulo reto. Na pequena, cinco treze avos; na grande, dez vinte e seis avos, que simplifica para cinco treze avos. [interested, animated voice] Por que o seno depende só do ângulo? Duas rampas com o mesmo teta formam triângulos semelhantes: um é o outro ampliado por um fator k. O oposto e a hipotenusa ficam os dois k vezes maiores, e a divisão não muda. Isso vale para todo ângulo agudo de um triângulo retângulo, e o seno fica entre zero e um. [thoughtful] Agora uma afirmação: quanto maior a rampa, maior o seno do ângulo dela. Uma rampa de vinte e cinco com altura vinte e quatro, comparada à de treze, confirma. [curious] Que rampa desta pista derruba a afirmação? [short pause] [reassuring, encouraging voice] A de vinte e seis: é maior que a de treze e tem o mesmo seno. A afirmação só vale se o ângulo também cresce: o seno mede o ângulo, e não o tamanho. [upbeat, encouraging voice] Diga qual das duas rampas da pista é mais íngreme, e por quê. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "Na pista de skate do bairro, o Dedé mediu duas rampas.",
-              "pista; duas rampas de madeira, uma com “13 dm” na subida e “5 dm” de altura, outra com “26 dm” e “10 dm”; “mais íngreme?” sobre a maior; Dedé com a trena, Debinha com o skate. Helena à esquerda"
+              "pista; duas rampas de madeira, uma com “13 dm” na subida e “5 dm” de altura, outra com “26 dm” e “10 dm”; Dedé com a trena, Debinha com o skate. Helena à esquerda"
+            ],
+            [
+              "Duvido que a menor seja tão íngreme: a maior sobe muito mais.",
+              "Debinha fala, apontando a rampa maior com o skate; sobre ela aparece “mais íngreme?”; nada mais se mexe"
             ],
             [
               "Como comparar a inclinação sem olhar só para a altura?",
@@ -5051,15 +5119,15 @@
         {
           "key": "ideia",
           "titulo": "Dois chutes no simulado",
-          "fala": "[upbeat, welcoming voice] No simulado do Enem, o tempo acabou e o Dedé chutou duas questões de cinco alternativas. [thoughtful] A Debinha arriscou: ou ele acerta alguma, ou não acerta nenhuma, então é meio a meio. [curious] Dois resultados possíveis querem dizer duas chances iguais? [short pause] [confident, clear, unhurried voice] Na tabela, cada linha é a letra marcada na primeira questão, e cada coluna, a da segunda: vinte e cinco casas, todas com a mesma chance quando o chute é ao acaso. Sem acerto, sobram quatro letras erradas em cada questão: dezesseis casas. Só nove têm pelo menos um acerto, menos da metade. P de A é a chance do evento A, e A barra é o contrário dele. Os casos com pelo menos um acerto e os casos sem nenhum acerto dividem a tabela inteira. Então P de A é um menos P de A barra, e com n questões, um menos quatro quintos elevado a n. [thoughtful] Ponha à prova no quadro: a chance de nenhum acerto é sempre o produto das chances de erro. [engaging, energetic, conversational voice] Nas questões do Dedé, confirma: quatro quintos vezes quatro quintos. Mas se as duas questões têm a mesma resposta certa e ele marca a mesma letra nas duas, nenhum acerto tem chance quatro quintos. [pleased, lively voice] A condição que salva: chutes independentes, em que saber um não muda a chance do outro. [upbeat, encouraging voice] Escreva, em forma de conta, a chance de pelo menos um acerto em três chutes independentes. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] No simulado do Enem, o tempo acabou e o Dedé chutou duas questões de cinco alternativas. [confident, clear, unhurried voice] Ou você acerta alguma, ou nenhuma: aposto em meio a meio. [curious] Dois resultados possíveis querem dizer duas chances iguais? [short pause] [confident, clear, unhurried voice] Na tabela, cada linha é a letra marcada na primeira questão, e cada coluna, a da segunda: vinte e cinco casas, todas com a mesma chance quando o chute é ao acaso. Sem acerto, sobram quatro letras erradas em cada questão: dezesseis casas. Só nove têm pelo menos um acerto, menos da metade. P de A é a chance do evento A, e A barra é o contrário dele. Os casos com pelo menos um acerto e os casos sem nenhum acerto dividem a tabela inteira. Então P de A é um menos P de A barra, e com n questões, um menos quatro quintos elevado a n. [thoughtful] Ponha à prova no quadro: a chance de nenhum acerto é sempre o produto das chances de erro. [engaging, energetic, conversational voice] Nas questões do Dedé, confirma: quatro quintos vezes quatro quintos. Mas se as duas questões têm a mesma resposta certa e ele marca a mesma letra nas duas, nenhum acerto tem chance quatro quintos. [pleased, lively voice] A condição que salva: chutes independentes, em que saber um não muda a chance do outro. [upbeat, encouraging voice] Escreva, em forma de conta, a chance de pelo menos um acerto em três chutes independentes. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "No simulado do Enem, o tempo acabou e o Dedé chutou duas questões de cinco alternativas.",
               "sala da 2ª série; Dedé de uniforme diante da folha de respostas com duas questões em branco; o relógio da sala no fim da prova; Debinha na carteira ao lado. Helena à esquerda"
             ],
             [
-              "A Debinha arriscou: ou ele acerta alguma, ou não acerta nenhuma, então é meio a meio.",
-              "no quadro branco, a conjectura da Debinha: “acertar alguma ou nenhuma: 1/2?”"
+              "Ou você acerta alguma, ou nenhuma: aposto em meio a meio.",
+              "Debinha fala, virada para o Dedé; no quadro branco aparece a conjectura dela: “acertar alguma ou nenhuma: 1/2?”; nada mais se mexe"
             ],
             [
               "Dois resultados possíveis querem dizer duas chances iguais?",
@@ -5393,14 +5461,18 @@
         {
           "key": "conferir",
           "titulo": "Prova ou contraexemplo: o livro da biblioteca",
-          "fala": "[upbeat, welcoming voice] A regra da biblioteca da escola: o livro sai se a pessoa tem a carteirinha ou se um professor assina o pedido. O Dedé esqueceu a carteirinha, e a Debinha escreveu um argumento em linhas. [confident, clear, unhurried voice] Linha um: o Dedé não tem a carteirinha. Linha dois: para o livro sair, é preciso a carteirinha. Linha três: logo, o livro do Dedé não sai. Vale sempre. [curious] Procure o caso em que o livro do Dedé sai mesmo assim. [short pause] [reassuring, encouraging voice] Se a professora de física assina o pedido, o livro sai. A linha dois trocou o ou por uma condição só, como se a outra saída não existisse. [confident, clear, unhurried voice] A frase A ou B só é falsa quando as duas são falsas: a negação de A ou B é não A e não B. O argumento da Debinha vale só no caso em que ninguém assinou. [pleased, lively voice] A Debinha reescreveu a linha dois: o livro não sai só se faltam as duas coisas, a carteirinha e a assinatura. [upbeat, encouraging voice] Enuncie em voz alta quando uma frase com ou é falsa. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] A regra da biblioteca da escola: o livro sai se a pessoa tem a carteirinha ou se um professor assina o pedido. O Dedé esqueceu a carteirinha. [confident, clear, unhurried voice] Dedé, sem a carteirinha, seu livro não sai hoje. Ela escreveu um argumento em linhas. Linha um: o Dedé não tem a carteirinha. Linha dois: para o livro sair, é preciso a carteirinha. Linha três: logo, o livro do Dedé não sai. Vale sempre. [curious] Procure o caso em que o livro do Dedé sai mesmo assim. [short pause] [reassuring, encouraging voice] Se a professora de física assina o pedido, o livro sai. A linha dois trocou o ou por uma condição só, como se a outra saída não existisse. [confident, clear, unhurried voice] A frase A ou B só é falsa quando as duas são falsas: a negação de A ou B é não A e não B. O argumento da Debinha vale só no caso em que ninguém assinou. [pleased, lively voice] A Debinha reescreveu a linha dois: o livro não sai só se faltam as duas coisas, a carteirinha e a assinatura. [upbeat, encouraging voice] Enuncie em voz alta quando uma frase com ou é falsa. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "A regra da biblioteca da escola: o livro sai se a pessoa tem a carteirinha ou se um professor assina o pedido.",
               "sala da 2ª série; na porta, o cartaz da biblioteca com a regra; Dedé com o livro na mão e sem carteirinha; Debinha escrevendo no caderno. Helena à esquerda"
             ],
             [
-              "Linha um: o Dedé não tem a carteirinha.",
+              "Dedé, sem a carteirinha, seu livro não sai hoje.",
+              "Debinha fala, levantando os olhos do caderno para o Dedé; nada mais se mexe"
+            ],
+            [
+              "Ela escreveu um argumento em linhas.",
               "a prova em linhas da Debinha: “1. O Dedé não tem a carteirinha.” “2. Para o livro sair, é preciso a carteirinha.” “3. Logo, o livro não sai. Vale sempre.”"
             ],
             [
@@ -5655,14 +5727,18 @@
         {
           "key": "conferir",
           "titulo": "Prova ou contraexemplo: a arte que muda de formato",
-          "fala": "[upbeat, welcoming voice] O Dedé redimensiona uma arte no Pinta: cada passo dobra a largura e corta a altura pela metade, em pixels inteiros. Ele escreveu em linhas o que acontece com a área. [confident, clear, unhurried voice] Linha um: a arte começa com sete por trinta e seis pixels. Linha dois: um passo troca largura vezes altura por dois vezes largura vezes altura sobre dois, a mesma área. Linha três: a área fica duzentos e cinquenta e dois. Linha quatro: dá para repetir o passo para sempre. Vale sempre. [curious] Procure o passo em que a conclusão falha. [short pause] [reassuring, encouraging voice] Sete por trinta e seis, catorze por dezoito, vinte e oito por nove. Agora a altura é nove, e a metade de nove não é um número inteiro de pixels. A conta da linha dois está certa, mas usou, sem dizer, que a altura é par. O passo só existe com a altura par, e o invariante vale enquanto a jogada é permitida. [pleased, lively voice] O Dedé reescreveu a linha quatro: enquanto a altura for par, o passo continua e a área fica a mesma. [upbeat, encouraging voice] Diga em voz alta a condição que a linha quatro precisa ter. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] O Dedé redimensiona uma arte no Pinta: cada passo dobra a largura e corta a altura pela metade, em pixels inteiros. [confident, clear, unhurried voice] A área não muda, então repito esse passo quantas vezes eu quiser. Ele escreveu em linhas o que acontece com a área. Linha um: a arte começa com sete por trinta e seis pixels. Linha dois: um passo troca largura vezes altura por dois vezes largura vezes altura sobre dois, a mesma área. Linha três: a área fica duzentos e cinquenta e dois. Linha quatro: dá para repetir o passo para sempre. Vale sempre. [curious] Procure o passo em que a conclusão falha. [short pause] [reassuring, encouraging voice] Sete por trinta e seis, catorze por dezoito, vinte e oito por nove. Agora a altura é nove, e a metade de nove não é um número inteiro de pixels. A conta da linha dois está certa, mas usou, sem dizer, que a altura é par. O passo só existe com a altura par, e o invariante vale enquanto a jogada é permitida. [pleased, lively voice] O Dedé reescreveu a linha quatro: enquanto a altura for par, o passo continua e a área fica a mesma. [upbeat, encouraging voice] Diga em voz alta a condição que a linha quatro precisa ter. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "O Dedé redimensiona uma arte no Pinta: cada passo dobra a largura e corta a altura pela metade, em pixels inteiros.",
               "quarto do Dedé; no monitor, uma arte do Pinta com as medidas “7 × 36 px”; Dedé escrevendo no quadro branco pequeno; Debinha na cadeira ao lado. Helena à esquerda"
             ],
             [
-              "Linha um: a arte começa com sete por trinta e seis pixels.",
+              "A área não muda, então repito esse passo quantas vezes eu quiser.",
+              "Dedé fala, com a mão no mouse, diante da arte no monitor; nada mais se mexe"
+            ],
+            [
+              "Ele escreveu em linhas o que acontece com a área.",
               "a prova em linhas do Dedé: “1. Começa com 7 × 36 px.” “2. L × A vira (2L) × (A/2): a mesma área.” “3. A área fica 252.” “4. Dá para repetir o passo para sempre. Vale sempre.”"
             ],
             [
@@ -5917,11 +5993,15 @@
         {
           "key": "conferir",
           "titulo": "Prova ou contraexemplo: dois ímpares quaisquer",
-          "fala": "[upbeat, welcoming voice] No treino para a segunda fase da olimpíada, a Debinha escreveu uma prova para a Helena conferir: a soma de dois números ímpares é sempre múltiplo de quatro. [confident, clear, unhurried voice] Linha um: sejam os ímpares dois k mais um e dois k mais três. Linha dois: a soma é quatro k mais quatro. Linha três: quatro k mais quatro é quatro vezes k mais um. Linha quatro: múltiplo de quatro, vale sempre. [curious] Procure dois ímpares que derrubam a conclusão. [short pause] [reassuring, encouraging voice] Um mais cinco dá seis, que não é múltiplo de quatro. A linha um escolheu, sem dizer, dois ímpares seguidos: o segundo é o primeiro mais dois. [confident, clear, unhurried voice] Quem confere uma prova lê cada letra: para dois ímpares quaisquer, as letras precisam ser diferentes, dois k mais um e dois m mais um. A conta da Debinha vale só para ímpares seguidos. [pleased, lively voice] A Debinha reescreveu a linha um com k e m. A soma vira dois vezes k mais m mais um: par, sempre. [upbeat, encouraging voice] Complete a prova em voz alta: com dois ímpares quaisquer, quando a soma é múltiplo de quatro? [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] No treino para a segunda fase da olimpíada, a Debinha me trouxe uma prova para conferir. [confident, clear, unhurried voice] Soma de dois ímpares sempre dá múltiplo de quatro, prova pronta. Linha um: sejam os ímpares dois k mais um e dois k mais três. Linha dois: a soma é quatro k mais quatro. Linha três: quatro k mais quatro é quatro vezes k mais um. Linha quatro: múltiplo de quatro, vale sempre. [curious] Procure dois ímpares que derrubam a conclusão. [short pause] [reassuring, encouraging voice] Um mais cinco dá seis, que não é múltiplo de quatro. A linha um escolheu, sem dizer, dois ímpares seguidos: o segundo é o primeiro mais dois. [confident, clear, unhurried voice] Quem confere uma prova lê cada letra: para dois ímpares quaisquer, as letras precisam ser diferentes, dois k mais um e dois m mais um. A conta da Debinha vale só para ímpares seguidos. [pleased, lively voice] A Debinha reescreveu a linha um com k e m. A soma vira dois vezes k mais m mais um: par, sempre. [upbeat, encouraging voice] Complete a prova em voz alta: com dois ímpares quaisquer, quando a soma é múltiplo de quatro? [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
-              "No treino para a segunda fase da olimpíada, a Debinha escreveu uma prova para a Helena conferir: a soma de dois números ímpares é sempre múltiplo de quatro.",
+              "No treino para a segunda fase da olimpíada, a Debinha me trouxe uma prova para conferir.",
               "sala da 2ª série; Debinha de uniforme com o caderno do treino aberto; Dedé na carteira ao lado. Helena à esquerda, com a caneta de correção"
+            ],
+            [
+              "Soma de dois ímpares sempre dá múltiplo de quatro, prova pronta.",
+              "Debinha fala, entregando o caderno à Helena; nada mais se mexe"
             ],
             [
               "Linha um: sejam os ímpares dois k mais um e dois k mais três.",
@@ -6231,7 +6311,7 @@
         {
           "key": "ideia",
           "titulo": "O drone e o teto de segurança",
-          "fala": "[upbeat, welcoming voice] No laboratório de robótica, o drone da Debinha sai do chão e sobe em linha reta: a cada segundo, anda dois para leste, um para norte e dois para cima. [confident, clear, unhurried voice] Em símbolos, P igual a t vezes dois, um, dois. O t é o tempo em segundos, e P é o ponto onde o drone está. [engaging, energetic, conversational voice] A gaiola tem um plano de segurança: xis mais ípsilon mais zê igual a quarenta. Quando o drone chega nele? [thoughtful] O Dedé arriscou: t igual a quarenta, o número do plano. [curious] Como conferir essa hipótese sem voar o drone? [short pause] [confident, clear, unhurried voice] Substituir as coordenadas da reta na equação do plano dá uma equação só em t. Dois t mais t mais dois t é cinco t, e cinco t igual a quarenta dá t igual a oito. Com quarenta, o drone teria passado muito do plano. [thoughtful] Isso vale para qualquer direção a, b, c que sai da origem: a soma dá t vezes a mais b mais c, e o t é o número do plano dividido por essa soma, desde que ela não seja zero. A Debinha levou ao quadro de fronteira uma afirmação: o ponto em que o drone fura o plano sempre tem coordenadas inteiras. [confident, clear, unhurried voice] Com o plano quarenta, o ponto é dezesseis, oito, dezesseis: confirma. Com o plano quarenta e dois, cinco t igual a quarenta e dois dá t igual a oito vírgula quatro, e o ponto tem vírgula. [curious] Que condição deixa a afirmação verdadeira? [short pause] [upbeat, encouraging voice] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] No laboratório de robótica, o drone da Debinha sai do chão e sobe em linha reta: a cada segundo, anda dois para leste, um para norte e dois para cima. [confident, clear, unhurried voice] Em símbolos, P igual a t vezes dois, um, dois. O t é o tempo em segundos, e P é o ponto onde o drone está. [engaging, energetic, conversational voice] A gaiola tem um plano de segurança: xis mais ípsilon mais zê igual a quarenta. Quando o drone chega nele? [confident, clear, unhurried voice] É só pegar o número do plano: t igual a quarenta. [curious] Como conferir essa hipótese sem voar o drone? [short pause] [confident, clear, unhurried voice] Substituir as coordenadas da reta na equação do plano dá uma equação só em t. Dois t mais t mais dois t é cinco t, e cinco t igual a quarenta dá t igual a oito. Com quarenta, o drone teria passado muito do plano. [thoughtful] Isso vale para qualquer direção a, b, c que sai da origem: a soma dá t vezes a mais b mais c, e o t é o número do plano dividido por essa soma, desde que ela não seja zero. A Debinha levou ao quadro de fronteira uma afirmação: o ponto em que o drone fura o plano sempre tem coordenadas inteiras. [confident, clear, unhurried voice] Com o plano quarenta, o ponto é dezesseis, oito, dezesseis: confirma. Com o plano quarenta e dois, cinco t igual a quarenta e dois dá t igual a oito vírgula quatro, e o ponto tem vírgula. [curious] Que condição deixa a afirmação verdadeira? [short pause] [upbeat, encouraging voice] Agora clique em Próxima parte.",
           "naTela": [
             [
               "No laboratório de robótica, o drone da Debinha sai do chão e sobe em linha reta: a cada segundo, anda dois para leste, um para norte e dois para cima.",
@@ -6246,8 +6326,8 @@
               "um triângulo transparente corta os três eixos em 40; o drone parado na origem"
             ],
             [
-              "O Dedé arriscou: t igual a quarenta, o número do plano.",
-              "ao lado: “t = 40?”, escrito pelo Dedé"
+              "É só pegar o número do plano: t igual a quarenta.",
+              "Dedé fala, escrevendo ao lado: “t = 40?”; nada mais se mexe"
             ],
             [
               "Como conferir essa hipótese sem voar o drone?",
@@ -6487,15 +6567,15 @@
         {
           "key": "ideia",
           "titulo": "Duas baterias e um controle",
-          "fala": "[upbeat, welcoming voice] Na robótica, o Dedé pesou duas baterias iguais junto com o controle do drone, de sessenta gramas: a balança marcou duzentos gramas. [thoughtful] A Debinha arriscou: duzentos dividido por dois, cem gramas por bateria. [curious] Essa hipótese passa no teste? [short pause] [confident, clear, unhurried voice] Cem mais cem mais sessenta dá duzentos e sessenta, e não duzentos. Dividir por dois repartiu também o controle. Em símbolos, dois b mais sessenta é igual a duzentos. O b é o peso de uma bateria, dois b são as duas, e o sessenta é o controle. Tirar o mesmo dos dois lados mantém a balança reta. Sem os sessenta gramas, dois b é igual a cento e quarenta, e dividindo os dois lados por dois, cada bateria pesa setenta. Dividir só vale por um número que não é zero. [thoughtful] O Dedé levou ao quadro de fronteira uma afirmação parecida: multiplicar os dois lados pelo mesmo número nunca muda a solução. [confident, clear, unhurried voice] Vezes dois: quatro b mais cento e vinte igual a quatrocentos ainda dá setenta. Vezes zero: zero igual a zero, e aí qualquer peso serve. [curious] Que condição o número precisa cumprir? [short pause] [upbeat, encouraging voice] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] Na robótica, o Dedé pesou duas baterias iguais junto com o controle do drone, de sessenta gramas: a balança marcou duzentos gramas. [confident, clear, unhurried voice] Duzentos dividido por dois: aposto em cem gramas por bateria. [curious] Essa hipótese passa no teste? [short pause] [confident, clear, unhurried voice] Cem mais cem mais sessenta dá duzentos e sessenta, e não duzentos. Dividir por dois repartiu também o controle. Em símbolos, dois b mais sessenta é igual a duzentos. O b é o peso de uma bateria, dois b são as duas, e o sessenta é o controle. Tirar o mesmo dos dois lados mantém a balança reta. Sem os sessenta gramas, dois b é igual a cento e quarenta, e dividindo os dois lados por dois, cada bateria pesa setenta. Dividir só vale por um número que não é zero. [thoughtful] O Dedé levou ao quadro de fronteira uma afirmação parecida: multiplicar os dois lados pelo mesmo número nunca muda a solução. [confident, clear, unhurried voice] Vezes dois: quatro b mais cento e vinte igual a quatrocentos ainda dá setenta. Vezes zero: zero igual a zero, e aí qualquer peso serve. [curious] Que condição o número precisa cumprir? [short pause] [upbeat, encouraging voice] Agora clique em Próxima parte.",
           "naTela": [
             [
               "Na robótica, o Dedé pesou duas baterias iguais junto com o controle do drone, de sessenta gramas: a balança marcou duzentos gramas.",
               "laboratório; uma balança de pratos: num prato, duas baterias iguais e o controle com “60 g”; no outro, pesos que somam 200 g. Dedé e Debinha diante da balança. Helena à esquerda"
             ],
             [
-              "A Debinha arriscou: duzentos dividido por dois, cem gramas por bateria.",
-              "ao lado: “200 ÷ 2 = 100?”, escrito pela Debinha"
+              "Duzentos dividido por dois: aposto em cem gramas por bateria.",
+              "Debinha fala, escrevendo ao lado: “200 ÷ 2 = 100?”; nada mais se mexe"
             ],
             [
               "Essa hipótese passa no teste?",
@@ -6736,15 +6816,15 @@
         {
           "key": "ideia",
           "titulo": "As rifas da formatura",
-          "fala": "[upbeat, welcoming voice] Para a viagem de formatura, os dois turnos venderam juntos cento e dez rifas, e a manhã vendeu vinte a mais que a tarde. [thoughtful] A Debinha dividiu ao meio: cinquenta e cinco para cada turno. [curious] Cinquenta e cinco e cinquenta e cinco passam nas duas condições? [short pause] [confident, clear, unhurried voice] A soma passa, mas a diferença dá zero, e não vinte. Nas barras, a da manhã é a da tarde mais um pedaço de vinte. Sem o pedaço da diferença, sobram duas barras iguais: cento e dez menos vinte, noventa, e cada uma tem quarenta e cinco. Em símbolos, eme mais tê igual a cento e dez e eme menos tê igual a vinte; eme é a manhã, e tê, a tarde. Somando as duas equações, dois eme é cento e trinta, e eme é sessenta e cinco. A tarde fica com quarenta e cinco. [thoughtful] Isso vale para qualquer soma S e diferença D: eme é S mais D sobre dois, e tê, S menos D sobre dois. O Dedé levou ao quadro de fronteira uma afirmação: se a soma dobra, o maior dobra. [confident, clear, unhurried voice] Com soma duzentos e vinte e diferença quarenta, o maior é cento e trinta, o dobro: confirma. Com soma duzentos e vinte e a diferença ainda vinte, o maior é cento e vinte, e não cento e trinta. [curious] Que condição deixa a afirmação verdadeira? [short pause] [upbeat, encouraging voice] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] Para a viagem de formatura, os dois turnos venderam juntos cento e dez rifas, e a manhã vendeu vinte a mais que a tarde. [confident, clear, unhurried voice] Divido ao meio: cinquenta e cinco rifas para cada turno. [curious] Cinquenta e cinco e cinquenta e cinco passam nas duas condições? [short pause] [confident, clear, unhurried voice] A soma passa, mas a diferença dá zero, e não vinte. Nas barras, a da manhã é a da tarde mais um pedaço de vinte. Sem o pedaço da diferença, sobram duas barras iguais: cento e dez menos vinte, noventa, e cada uma tem quarenta e cinco. Em símbolos, eme mais tê igual a cento e dez e eme menos tê igual a vinte; eme é a manhã, e tê, a tarde. Somando as duas equações, dois eme é cento e trinta, e eme é sessenta e cinco. A tarde fica com quarenta e cinco. [thoughtful] Isso vale para qualquer soma S e diferença D: eme é S mais D sobre dois, e tê, S menos D sobre dois. O Dedé levou ao quadro de fronteira uma afirmação: se a soma dobra, o maior dobra. [confident, clear, unhurried voice] Com soma duzentos e vinte e diferença quarenta, o maior é cento e trinta, o dobro: confirma. Com soma duzentos e vinte e a diferença ainda vinte, o maior é cento e vinte, e não cento e trinta. [curious] Que condição deixa a afirmação verdadeira? [short pause] [upbeat, encouraging voice] Agora clique em Próxima parte.",
           "naTela": [
             [
               "Para a viagem de formatura, os dois turnos venderam juntos cento e dez rifas, e a manhã vendeu vinte a mais que a tarde.",
               "sala do grêmio; o cartaz da viagem com “110 rifas” e “manhã: 20 a mais”; Dedé e Debinha com os blocos de rifa. Helena à esquerda"
             ],
             [
-              "A Debinha dividiu ao meio: cinquenta e cinco para cada turno.",
-              "ao lado: “110 ÷ 2 = 55 e 55?”, escrito pela Debinha"
+              "Divido ao meio: cinquenta e cinco rifas para cada turno.",
+              "Debinha fala, escrevendo ao lado: “110 ÷ 2 = 55 e 55?”; nada mais se mexe"
             ],
             [
               "Cinquenta e cinco e cinquenta e cinco passam nas duas condições?",
@@ -6858,15 +6938,19 @@
         {
           "key": "ideia",
           "titulo": "A lista que não fechava com a soma",
-          "fala": "[upbeat, welcoming voice] O grêmio fez uma pesquisa: vinte e oito estudantes vão à oficina de robótica, vinte e dois ao clube de leitura, e nove vão aos dois. [engaging, energetic, conversational voice] O Dedé somou e disse cinquenta. A Debinha contou a lista de nomes sem repetir e achou quarenta e um. [curious] De onde vem a diferença de nove? [short pause] [confident, clear, unhurried voice] Escreva n de A para quantos estão em A, n de B para quantos estão em B, e A interseção B para quem está nos dois. [pleased, lively voice] Quem está nos dois grupos aparece no total de A e no total de B, por isso sai uma vez. Quem está só em A aparece uma vez, e quem está só em B também. [confident, clear, unhurried voice] Então n de A união B é igual a n de A mais n de B menos n de A interseção B, para quaisquer dois grupos finitos. [thoughtful] Agora a afirmação no quadro: a fórmula vale com qualquer dado da pesquisa. Num caso com os totais, ela confirma. Mas se a planilha já disser só robótica dezenove, só leitura treze e os dois nove, a fórmula dá vinte e três, e a lista tem quarenta e um. [pleased, lively voice] A condição que a salva: n de A e n de B são os totais de cada grupo, com o meio dentro. Com grupos exclusivos, só se soma. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, por que o menos nove aparece na conta. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O grêmio fez uma pesquisa: vinte e oito estudantes vão à oficina de robótica, vinte e dois ao clube de leitura, e nove vão aos dois. [confident, clear, unhurried voice] Vinte e oito mais vinte e dois: cinquenta estudantes no total. [engaging, energetic, conversational voice] A Debinha contou a lista de nomes sem repetir e achou quarenta e um. [curious] De onde vem a diferença de nove? [short pause] [confident, clear, unhurried voice] Escreva n de A para quantos estão em A, n de B para quantos estão em B, e A interseção B para quem está nos dois. [pleased, lively voice] Quem está nos dois grupos aparece no total de A e no total de B, por isso sai uma vez. Quem está só em A aparece uma vez, e quem está só em B também. [confident, clear, unhurried voice] Então n de A união B é igual a n de A mais n de B menos n de A interseção B, para quaisquer dois grupos finitos. [thoughtful] Agora a afirmação no quadro: a fórmula vale com qualquer dado da pesquisa. Num caso com os totais, ela confirma. Mas se a planilha já disser só robótica dezenove, só leitura treze e os dois nove, a fórmula dá vinte e três, e a lista tem quarenta e um. [pleased, lively voice] A condição que a salva: n de A e n de B são os totais de cada grupo, com o meio dentro. Com grupos exclusivos, só se soma. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, por que o menos nove aparece na conta. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "O grêmio fez uma pesquisa: vinte e oito estudantes vão à oficina de robótica, vinte e dois ao clube de leitura, e nove vão aos dois.",
               "sala da 2ª série; Dedé e Debinha de uniforme diante do notebook com a planilha do grêmio: robótica 28, leitura 22, os dois 9. Helena à esquerda"
             ],
             [
-              "O Dedé somou e disse cinquenta.",
-              "na planilha, 28 + 22 = 50 ao lado da lista de nomes; a contagem da lista para em 41"
+              "Vinte e oito mais vinte e dois: cinquenta estudantes no total.",
+              "Dedé fala, apontando na planilha a soma 28 + 22 = 50; nada mais se mexe"
+            ],
+            [
+              "A Debinha contou a lista de nomes sem repetir e achou quarenta e um.",
+              "ao lado da soma, a lista de nomes; a contagem da lista para em 41"
             ],
             [
               "De onde vem a diferença de nove?",
@@ -6988,14 +7072,18 @@
         {
           "key": "ideia",
           "titulo": "O lanche da festa do grêmio",
-          "fala": "[upbeat, welcoming voice] Na festa do grêmio, o Dedé pagou vinte e seis reais por três salgados e um suco. A Debinha pagou catorze por um salgado e um suco. [engaging, energetic, conversational voice] A Debinha testou pares. Quatro e dez servem na nota dela, mas na do Dedé dariam vinte e dois. [confident, clear, unhurried voice] Escreva x para o preço do salgado e y para o do suco. As notas viram três x mais y igual a vinte e seis, e x mais y igual a catorze. [pleased, lively voice] Subtrair uma equação da outra mantém a igualdade e faz sumir o que as duas têm igual. Sobra dois x igual a doze: o salgado custa seis, e o suco, oito. [confident, clear, unhurried voice] A conferência fecha o argumento: dezoito mais oito dá vinte e seis, e seis mais oito, catorze. O mesmo par vale nas duas. [curious] Subtrair uma equação da outra sempre faz sumir uma incógnita? [short pause] [thoughtful] Com as notas da festa, sim: o y estava uma vez em cada uma. Mas com três x mais y igual a vinte e seis e x mais dois y igual a dezessete, sobra dois x menos y igual a nove, e as duas incógnitas continuam. [pleased, lively voice] A condição: uma incógnita precisa aparecer o mesmo número de vezes nas duas equações. Se não aparece, antes se multiplica uma delas. [upbeat, encouraging voice] Diga em voz alta o que sumiu na subtração das notas da festa, e por que a igualdade continua valendo. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] Na festa do grêmio, o Dedé pagou vinte e seis reais por três salgados e um suco. A Debinha pagou catorze por um salgado e um suco. [confident, clear, unhurried voice] Vou testando pares de preços até servir nas duas notas. [engaging, energetic, conversational voice] Quatro e dez servem na nota dela, mas na do Dedé dariam vinte e dois. [confident, clear, unhurried voice] Escreva x para o preço do salgado e y para o do suco. As notas viram três x mais y igual a vinte e seis, e x mais y igual a catorze. [pleased, lively voice] Subtrair uma equação da outra mantém a igualdade e faz sumir o que as duas têm igual. Sobra dois x igual a doze: o salgado custa seis, e o suco, oito. [confident, clear, unhurried voice] A conferência fecha o argumento: dezoito mais oito dá vinte e seis, e seis mais oito, catorze. O mesmo par vale nas duas. [curious] Subtrair uma equação da outra sempre faz sumir uma incógnita? [short pause] [thoughtful] Com as notas da festa, sim: o y estava uma vez em cada uma. Mas com três x mais y igual a vinte e seis e x mais dois y igual a dezessete, sobra dois x menos y igual a nove, e as duas incógnitas continuam. [pleased, lively voice] A condição: uma incógnita precisa aparecer o mesmo número de vezes nas duas equações. Se não aparece, antes se multiplica uma delas. [upbeat, encouraging voice] Diga em voz alta o que sumiu na subtração das notas da festa, e por que a igualdade continua valendo. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "Na festa do grêmio, o Dedé pagou vinte e seis reais por três salgados e um suco.",
               "bancada de projeto; Dedé e Debinha com duas notas do lanche na mesa: 3 salgados e 1 suco, R$ 26; 1 salgado e 1 suco, R$ 14. Helena à esquerda"
             ],
             [
-              "A Debinha testou pares.",
+              "Vou testando pares de preços até servir nas duas notas.",
+              "Debinha fala, com as duas notas fiscais na mão; nada mais se mexe"
+            ],
+            [
+              "Quatro e dez servem na nota dela, mas na do Dedé dariam vinte e dois.",
               "ao lado das notas, o par (4, 10): na nota da Debinha 4 + 10 = 14 com um visto; na do Dedé, 3 × 4 + 10 = 22 riscado"
             ],
             [
@@ -7387,15 +7475,15 @@
         {
           "key": "aplicar",
           "titulo": "A calculadora ou os quadrados vizinhos",
-          "fala": "[upbeat, welcoming voice] A dupla planeja um canteiro quadrado de cento e cinquenta metros quadrados na horta da escola. Quantos metros inteiros, no máximo, cabem no lado? [engaging, energetic, conversational voice] O Dedé usou a calculadora: doze vírgula dois e alguma coisa, e ficou com o doze. A Debinha comparou com os quadrados vizinhos: doze por doze, cento e quarenta e quatro, cabe; treze por treze, cento e sessenta e nove, passa. [curious] Os dois chegaram a doze. Qual dos caminhos prova que é doze? [short pause] [pleased, lively voice] A calculadora dá casas decimais, mas depende do aparelho e não diz por quê. Os quadrados vizinhos provam com uma conta de multiplicar e servem para qualquer número: o menor inteiro é o lado do maior quadrado que cabe. [upbeat, encouraging voice] Agora é a sua vez, com a malha. O plano tem três passos: passar de cento e vinte, o que cabe e os vizinhos. [engaging, energetic, conversational voice] O número é a raiz de cento e vinte. [curious] Antes de crescer, aposte: a raiz de cento e vinte passa de onze? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] A dupla planeja um canteiro quadrado de cento e cinquenta metros quadrados na horta da escola. Quantos metros inteiros, no máximo, cabem no lado? [confident, clear, unhurried voice] Na calculadora dá doze vírgula dois e pouco: fico com o doze. [engaging, energetic, conversational voice] A Debinha comparou com os quadrados vizinhos: doze por doze, cento e quarenta e quatro, cabe; treze por treze, cento e sessenta e nove, passa. [curious] Os dois chegaram a doze. Qual dos caminhos prova que é doze? [short pause] [pleased, lively voice] A calculadora dá casas decimais, mas depende do aparelho e não diz por quê. Os quadrados vizinhos provam com uma conta de multiplicar e servem para qualquer número: o menor inteiro é o lado do maior quadrado que cabe. [upbeat, encouraging voice] Agora é a sua vez, com a malha. O plano tem três passos: passar de cento e vinte, o que cabe e os vizinhos. [engaging, energetic, conversational voice] O número é a raiz de cento e vinte. [curious] Antes de crescer, aposte: a raiz de cento e vinte passa de onze? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
               "A dupla planeja um canteiro quadrado de cento e cinquenta metros quadrados na horta da escola.",
               "bancada de projeto; Dedé e Debinha com a planta da horta: um canteiro quadrado de 150 m². Helena à esquerda"
             ],
             [
-              "O Dedé usou a calculadora: doze vírgula dois e alguma coisa, e ficou com o doze.",
-              "na metade esquerda, a calculadora do Dedé com √150 = 12,247… e o 12 contornado"
+              "Na calculadora dá doze vírgula dois e pouco: fico com o doze.",
+              "Dedé fala; na metade esquerda, a calculadora dele com √150 = 12,247… e o 12 contornado; nada mais se mexe"
             ],
             [
               "A Debinha comparou com os quadrados vizinhos: doze por doze, cento e quarenta e quatro, cabe; treze por treze, cento e sessenta e nove, passa.",
@@ -7581,15 +7669,19 @@
         {
           "key": "ideia",
           "titulo": "Número vezes unidade",
-          "fala": "[upbeat, welcoming voice] Na feira de ciências, a Debinha e o Dedé montam uma tabela com a massa de objetos do laboratório, e cada colega mediu numa unidade. [engaging, energetic, conversational voice] O Dedé quer pôr a tabela em ordem olhando só os números: três vírgula dois, novecentos, zero vírgula dezoito. [curious] Novecentos é o maior número da tabela. O pacote é o objeto mais pesado? [short pause] [reassuring, encouraging voice] Não é. O número sozinho não é a medida: a medida é número vezes unidade. O tijolo tem três vírgula dois quilos, e isso é mais de três mil gramas. [confident, clear, unhurried voice] A Debinha escreveu a troca com potência de dez. Um quilograma é dez elevado a três gramas. Então x quilogramas são x vezes dez elevado a três gramas, para qualquer x maior ou igual a zero. [thoughtful] Por que vale sempre: a unidade funciona como um fator. Trocar o quilograma por dez elevado a três gramas é trocar um fator por outro igual, e o produto não muda. Por isso três vírgula dois quilos são três vírgula dois vezes mil, e não três vírgula dois com três zeros escritos no fim. No quadro de fronteira, a Debinha testou outra frase: a mesma massa em gramas tem sempre um número maior do que em quilos. Três vírgula dois quilos confirma. Uma garrafa de dois litros nem testa, porque litro é capacidade. E zero quilo derruba: zero grama também é zero. A condição que salva é a massa não ser zero. [upbeat, encouraging voice] Explique em voz alta, para o Dedé, por que o pacote de novecentos gramas não é o mais pesado. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] Na feira de ciências, a Debinha e o Dedé montam uma tabela com a massa de objetos do laboratório, e cada colega mediu numa unidade. [engaging, energetic, conversational voice] Na tabela, os números são três vírgula dois, novecentos e zero vírgula dezoito. [confident, clear, unhurried voice] Fácil: ponho em ordem pelos números, e o maior é o mais pesado. [curious] Novecentos é o maior número da tabela. O pacote é o objeto mais pesado? [short pause] [reassuring, encouraging voice] Não é. O número sozinho não é a medida: a medida é número vezes unidade. O tijolo tem três vírgula dois quilos, e isso é mais de três mil gramas. [confident, clear, unhurried voice] A Debinha escreveu a troca com potência de dez. Um quilograma é dez elevado a três gramas. Então x quilogramas são x vezes dez elevado a três gramas, para qualquer x maior ou igual a zero. [thoughtful] Por que vale sempre: a unidade funciona como um fator. Trocar o quilograma por dez elevado a três gramas é trocar um fator por outro igual, e o produto não muda. Por isso três vírgula dois quilos são três vírgula dois vezes mil, e não três vírgula dois com três zeros escritos no fim. No quadro de fronteira, a Debinha testou outra frase: a mesma massa em gramas tem sempre um número maior do que em quilos. Três vírgula dois quilos confirma. Uma garrafa de dois litros nem testa, porque litro é capacidade. E zero quilo derruba: zero grama também é zero. A condição que salva é a massa não ser zero. [upbeat, encouraging voice] Explique em voz alta, para o Dedé, por que o pacote de novecentos gramas não é o mais pesado. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "Na feira de ciências, a Debinha e o Dedé montam uma tabela com a massa de objetos do laboratório, e cada colega mediu numa unidade.",
               "bancada de projeto; uma balança de precisão e, ao lado, a tabela: tijolo 3,2 kg; pacote de açúcar 900 g; celular 0,18 kg. Dedé com a caneta, Debinha ao notebook. Helena à esquerda"
             ],
             [
-              "O Dedé quer pôr a tabela em ordem olhando só os números: três vírgula dois, novecentos, zero vírgula dezoito.",
+              "Na tabela, os números são três vírgula dois, novecentos e zero vírgula dezoito.",
               "a tabela em close; os números 3,2, 900 e 0,18 ganham contorno; as unidades ficam apagadas"
+            ],
+            [
+              "Fácil: ponho em ordem pelos números, e o maior é o mais pesado.",
+              "Dedé fala, com a caneta sobre a coluna dos números; nada mais se mexe"
             ],
             ["Novecentos é o maior número da tabela.", "pausa de 3 s: nada se mexe; o 900 pulsa"],
             [
@@ -7814,15 +7906,19 @@
         {
           "key": "ideia",
           "titulo": "Um canteiro bom não prova nada",
-          "fala": "[upbeat, welcoming voice] O grêmio ganhou dezesseis placas quadradas de grama, de um metro de lado, para um canteiro retangular. A tela da cerca é cara: quanto menor o contorno, melhor. [engaging, energetic, conversational voice] O Dedé montou um canteiro de um por dezesseis, depois um de dois por oito, achou vinte metros de tela e parou: melhorou, então é o melhor. [curious] Achar um canteiro bom prova que não existe um melhor? [short pause] [reassuring, encouraging voice] Não prova. A Debinha listou todos os pares de lados inteiros com produto dezesseis, testando as larguras de um até quatro, a raiz de dezesseis. Passou da raiz, os pares só se repetem invertidos. Como a lista está completa, o quatro por quatro, com dezesseis metros, é o menor. [thoughtful] E há um motivo além da lista. Para lados a e b positivos com a vezes b igual a n, a mais b menos duas vezes a raiz de a b é o quadrado da raiz de a menos a raiz de b, e um quadrado nunca é negativo. Por isso o contorno nunca fica abaixo de quatro vezes a raiz de n, e só chega lá quando a é igual a b. No quadro de fronteira, o Dedé testou: o canteiro de maior área tem também o maior contorno. Dois por dois contra três por três confirma. O quatro por quatro contra o um por nove derruba: área maior, contorno menor. A condição que salva é os dois serem quadrados. [upbeat, encouraging voice] Explique em voz alta por que não é preciso testar larguras maiores que a raiz da área. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O grêmio ganhou dezesseis placas quadradas de grama, de um metro de lado, para um canteiro retangular. A tela da cerca é cara: quanto menor o contorno, melhor. [engaging, energetic, conversational voice] O Dedé montou um canteiro de um por dezesseis, depois um de dois por oito, e achou vinte metros de tela. [confident, clear, unhurried voice] Melhorou, então parei: esse dois por oito é o melhor canteiro. [curious] Achar um canteiro bom prova que não existe um melhor? [short pause] [reassuring, encouraging voice] Não prova. A Debinha listou todos os pares de lados inteiros com produto dezesseis, testando as larguras de um até quatro, a raiz de dezesseis. Passou da raiz, os pares só se repetem invertidos. Como a lista está completa, o quatro por quatro, com dezesseis metros, é o menor. [thoughtful] E há um motivo além da lista. Para lados a e b positivos com a vezes b igual a n, a mais b menos duas vezes a raiz de a b é o quadrado da raiz de a menos a raiz de b, e um quadrado nunca é negativo. Por isso o contorno nunca fica abaixo de quatro vezes a raiz de n, e só chega lá quando a é igual a b. No quadro de fronteira, o Dedé testou: o canteiro de maior área tem também o maior contorno. Dois por dois contra três por três confirma. O quatro por quatro contra o um por nove derruba: área maior, contorno menor. A condição que salva é os dois serem quadrados. [upbeat, encouraging voice] Explique em voz alta por que não é preciso testar larguras maiores que a raiz da área. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "O grêmio ganhou dezesseis placas quadradas de grama, de um metro de lado, para um canteiro retangular.",
               "bancada de projeto; em cima, dezesseis placas quadradas de papel e um rolo de tela; a planta do pátio aberta. Dedé e Debinha de pé. Helena à esquerda"
             ],
             [
-              "O Dedé montou um canteiro de um por dezesseis, depois um de dois por oito, achou vinte metros de tela e parou: melhorou, então é o melhor.",
+              "O Dedé montou um canteiro de um por dezesseis, depois um de dois por oito, e achou vinte metros de tela.",
               "vista de cima: as placas em 1 × 16 (contorno 34) e depois em 2 × 8 (contorno 20), com os números ao lado"
+            ],
+            [
+              "Melhorou, então parei: esse dois por oito é o melhor canteiro.",
+              "Dedé fala, de braços cruzados ao lado das placas em 2 × 8; nada mais se mexe"
             ],
             [
               "Achar um canteiro bom prova que não existe um melhor?",
@@ -8203,11 +8299,15 @@
         {
           "key": "aplicar",
           "titulo": "Os grupos ou só o que sobra",
-          "fala": "[upbeat, welcoming voice] Hoje é quarta-feira, e a Debinha quer saber o dia da semana daqui a mil dias, quando termina o curso técnico do Dedé. [engaging, energetic, conversational voice] A Debinha tirou grupos de sete em etapas: cem grupos de uma vez, depois quatro grupos de dez e dois de um, e sobraram seis dias. [confident, clear, unhurried voice] O Dedé não contou os grupos. Ele partiu mil em setecentos, mais duzentos e oitenta, mais vinte: os dois primeiros já são múltiplos de sete, e vinte deixa seis. Tire o que já é múltiplo de sete e olhe só o que sobra. [curious] Os dois acharam seis, e daqui a mil dias é terça-feira. O que cada método mostra que o outro não mostra? [short pause] [pleased, lively voice] As etapas da Debinha dão o quociente e o resto juntos. O atalho do Dedé dá só o resto, mas é rápido e prova uma regra: somar um múltiplo de sete não muda o resto, porque b vezes q mais r, mais b vezes k, ainda deixa r. [thoughtful] No quadro de fronteira, o Dedé testou: o resto da divisão por oito é igual ao resto da divisão por quatro. Três mil duzentos e cinquenta confirma, com dois e dois. Três mil duzentos e cinquenta e quatro derruba: seis e dois. A condição que salva é o resto por oito ser menor que quatro. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, grupos grandes; depois, grupos menores; e, por fim, o que sobra. [engaging, energetic, conversational voice] No estoque, seis mil e cinquenta e três, em grupos de nove. [curious] Faça a sua aposta: o número de grupos passa de seiscentos? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] Hoje é quarta-feira, e o curso técnico do Dedé termina daqui a mil dias. [curious] Dedé, sua formatura do técnico vai cair em que dia da semana? [engaging, energetic, conversational voice] A Debinha tirou grupos de sete em etapas: cem grupos de uma vez, depois quatro grupos de dez e dois de um, e sobraram seis dias. [confident, clear, unhurried voice] O Dedé não contou os grupos. Ele partiu mil em setecentos, mais duzentos e oitenta, mais vinte: os dois primeiros já são múltiplos de sete, e vinte deixa seis. Tire o que já é múltiplo de sete e olhe só o que sobra. [curious] Os dois acharam seis, e daqui a mil dias é terça-feira. O que cada método mostra que o outro não mostra? [short pause] [pleased, lively voice] As etapas da Debinha dão o quociente e o resto juntos. O atalho do Dedé dá só o resto, mas é rápido e prova uma regra: somar um múltiplo de sete não muda o resto, porque b vezes q mais r, mais b vezes k, ainda deixa r. [thoughtful] No quadro de fronteira, o Dedé testou: o resto da divisão por oito é igual ao resto da divisão por quatro. Três mil duzentos e cinquenta confirma, com dois e dois. Três mil duzentos e cinquenta e quatro derruba: seis e dois. A condição que salva é o resto por oito ser menor que quatro. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, grupos grandes; depois, grupos menores; e, por fim, o que sobra. [engaging, energetic, conversational voice] No estoque, seis mil e cinquenta e três, em grupos de nove. [curious] Faça a sua aposta: o número de grupos passa de seiscentos? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
-              "Hoje é quarta-feira, e a Debinha quer saber o dia da semana daqui a mil dias, quando termina o curso técnico do Dedé.",
+              "Hoje é quarta-feira, e o curso técnico do Dedé termina daqui a mil dias.",
               "sala do Ensino Médio; no mural, o calendário com a quarta-feira de hoje marcada e um cartão “daqui a 1 000 dias”. Helena à esquerda"
+            ],
+            [
+              "Dedé, sua formatura do técnico vai cair em que dia da semana?",
+              "Debinha fala, virada para o Dedé, apontando o cartão no mural; nada mais se mexe"
             ],
             [
               "A Debinha tirou grupos de sete em etapas: cem grupos de uma vez, depois quatro grupos de dez e dois de um, e sobraram seis dias.",
@@ -8286,7 +8386,7 @@
         {
           "key": "ideia",
           "titulo": "A soma antes do primeiro número",
-          "fala": "[upbeat, welcoming voice] O Dedé quer pôr um quadrado mágico como enigma no jogo dele no Estúdio, com os números de vinte e um a vinte e nove, uma vez cada. [engaging, energetic, conversational voice] Ele começou tentando: põe um número, confere uma linha, desfaz. Em dez minutos, nenhuma grade fechou. [curious] Antes de pôr qualquer número, dá para saber quanto cada linha precisa somar? [short pause] [confident, clear, unhurried voice] A Debinha somou todos em pares: vinte e um com vinte e nove, vinte e dois com vinte e oito, quatro pares de cinquenta e o vinte e cinco, duzentos e vinte e cinco. As três linhas usam cada número uma vez, então cada linha soma um terço: setenta e cinco. Em geral, S é igual a T sobre três. [thoughtful] E o centro? Some a linha do meio, a coluna do meio e as duas diagonais: são quatro somas S. Elas usam todos os números uma vez, e o centro mais três vezes. Então quatro S é igual a T mais três vezes o centro, que é três S mais três c. Logo S é igual a três c: o centro é um terço da soma e a média dos nove. No quadro de fronteira, a Debinha testou: com nove números seguidos, a soma mágica é sempre ímpar. De vinte e um a vinte e nove confirma. De vinte e dois a trinta derruba, com setenta e oito. Números de dois em dois nem testam. A condição que salva é o número do meio da lista ser ímpar. [upbeat, encouraging voice] Explique em voz alta, com a linha do meio e as diagonais, por que o centro tem de ser um terço da soma. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O Dedé quer pôr um quadrado mágico como enigma no jogo dele no Estúdio, com os números de vinte e um a vinte e nove, uma vez cada. [engaging, energetic, conversational voice] Ele começou tentando: põe um número, confere uma linha, desfaz. [thoughtful] Dez minutos tentando e nenhuma grade fecha: deve ter um jeito melhor. [curious] Antes de pôr qualquer número, dá para saber quanto cada linha precisa somar? [short pause] [confident, clear, unhurried voice] A Debinha somou todos em pares: vinte e um com vinte e nove, vinte e dois com vinte e oito, quatro pares de cinquenta e o vinte e cinco, duzentos e vinte e cinco. As três linhas usam cada número uma vez, então cada linha soma um terço: setenta e cinco. Em geral, S é igual a T sobre três. [thoughtful] E o centro? Some a linha do meio, a coluna do meio e as duas diagonais: são quatro somas S. Elas usam todos os números uma vez, e o centro mais três vezes. Então quatro S é igual a T mais três vezes o centro, que é três S mais três c. Logo S é igual a três c: o centro é um terço da soma e a média dos nove. No quadro de fronteira, a Debinha testou: com nove números seguidos, a soma mágica é sempre ímpar. De vinte e um a vinte e nove confirma. De vinte e dois a trinta derruba, com setenta e oito. Números de dois em dois nem testam. A condição que salva é o número do meio da lista ser ímpar. [upbeat, encouraging voice] Explique em voz alta, com a linha do meio e as diagonais, por que o centro tem de ser um terço da soma. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "O Dedé quer pôr um quadrado mágico como enigma no jogo dele no Estúdio, com os números de vinte e um a vinte e nove, uma vez cada.",
@@ -8295,6 +8395,10 @@
             [
               "Ele começou tentando: põe um número, confere uma linha, desfaz.",
               "a grade se enche e se esvazia três vezes; o relógio do canto avança 10 minutos"
+            ],
+            [
+              "Dez minutos tentando e nenhuma grade fecha: deve ter um jeito melhor.",
+              "Dedé fala, largando a caneta diante da grade vazia; nada mais se mexe"
             ],
             [
               "Antes de pôr qualquer número, dá para saber quanto cada linha precisa somar?",

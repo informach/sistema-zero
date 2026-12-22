@@ -47,17 +47,20 @@ Duração estimada: 115 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 
 ## Clipe video-8-conferir · Prova ou contraexemplo: a curva que zera em dois pontos
 
-Duração estimada: 107 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 113 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No jogo que o Dedé publica no Estúdio, uma plataforma segue a curva de um polinômio P, que vale zero em x igual a dois e em x igual a três.” | conjunto | Quarto do Dedé; ele ao notebook com o editor do jogo, a curva da plataforma tocando o eixo em 2 e em 3; Debinha olhando por cima do ombro. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `repouso` | notebook | situar |
-| 2 | “Ele escreveu a prova em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. P(2) = 0: P(x) = (x − 2) · Q(x). 2. P(3) = 0 e 3 − 2 ≠ 0: Q(3) = 0. 3. Q(x) = (x − 3) · R(x). 4. Logo, P(x) = (x − 2)(x − 3). | só a voz da Helena | notebook | mostrar o argumento |
-| 3 | “Que polinômio zera em dois e em três e derruba a linha quatro?” | detalhe | As quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | procurar o contraexemplo |
-| 4 | “Por exemplo, x vezes x menos dois vezes x menos três.” | detalhe | Ao lado das linhas: x(x − 2)(x − 3), com P(2) = 0 e P(3) = 0 conferidos e “≠ (x − 2)(x − 3)” em vermelho. | só a voz da Helena | linhas | mostrar o contraexemplo |
-| 5 | “As linhas um a três estão certas.” | detalhe | A linha 4 ganha contorno; ao lado, “R(x) = 1 só se P tem grau 2 e coeficiente líder 1”. | só a voz da Helena | linhas 1 a 3 | nomear a condição |
-| 6 | “O Dedé reescreveu a linha quatro: logo, P de x é x menos dois vezes x menos três vezes R de x, para algum polinômio R.” | conjunto | Dedé risca a linha 4 e escreve “4. Logo, P(x) = (x − 2)(x − 3) · R(x).”; Debinha confere. | Helena `apresentar` (satisfeita); Dedé `apontar-d`; Debinha `repouso` | notebook | corrigir |
-| 7 | “Responda em voz alta: se P tem grau dois, zera em dois e em três, e P de zero é doze, quem é R?” | medio | A cena parada na prova corrigida. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 2 | “Zera em dois e em três, então já sei a fórmula da curva.” | conjunto | Dedé fala, apontando os dois pontos em que a curva toca o eixo; nada mais se mexe. | Dedé `falando`; Helena `escuta` (curiosa); Debinha `repouso` | notebook | a aposta do Dedé |
+| 3 | “Ele escreveu a prova em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. P(2) = 0: P(x) = (x − 2) · Q(x). 2. P(3) = 0 e 3 − 2 ≠ 0: Q(3) = 0. 3. Q(x) = (x − 3) · R(x). 4. Logo, P(x) = (x − 2)(x − 3). | só a voz da Helena | notebook | mostrar o argumento |
+| 4 | “Que polinômio zera em dois e em três e derruba a linha quatro?” | detalhe | As quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | procurar o contraexemplo |
+| 5 | “Por exemplo, x vezes x menos dois vezes x menos três.” | detalhe | Ao lado das linhas: x(x − 2)(x − 3), com P(2) = 0 e P(3) = 0 conferidos e “≠ (x − 2)(x − 3)” em vermelho. | só a voz da Helena | linhas | mostrar o contraexemplo |
+| 6 | “As linhas um a três estão certas.” | detalhe | A linha 4 ganha contorno; ao lado, “R(x) = 1 só se P tem grau 2 e coeficiente líder 1”. | só a voz da Helena | linhas 1 a 3 | nomear a condição |
+| 7 | “O Dedé reescreveu a linha quatro: logo, P de x é x menos dois vezes x menos três vezes R de x, para algum polinômio R.” | conjunto | Dedé risca a linha 4 e escreve “4. Logo, P(x) = (x − 2)(x − 3) · R(x).”; Debinha confere. | Helena `apresentar` (satisfeita); Dedé `apontar-d`; Debinha `repouso` | notebook | corrigir |
+| 8 | “Responda em voz alta: se P tem grau dois, zera em dois e em três, e P de zero é doze, quem é R?” | medio | A cena parada na prova corrigida. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Zera em dois e em três, então já sei a fórmula da curva.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a prova do Dedé com a linha quatro reescrita e o polinômio de grau três ao lado, enquanto quem assiste responde em voz alta.
 

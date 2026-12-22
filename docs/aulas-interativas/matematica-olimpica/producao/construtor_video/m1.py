@@ -1,5 +1,10 @@
-"""Construtor, módulo 1: aulas 1 a 5 (casas do número, duração, ciclos, frações do resto, balança)."""
-from . import B, C, D, F, H, X
+"""Construtor, módulo 1: aulas 1 a 5 (casas do número, duração, ciclos, frações do resto, balança).
+
+Vozes (revisão de 22/12/2026): a aula 1, clipe 1, abre o curso com a Helena e o Zappy. O Zappy entra ainda na
+aula 3, clipe 1 (a pergunta de quem assiste: desenhar todas?) e na aula 4, clipe 2 (“metade de quais?”). No clipe
+3 de cada aula, quem erra diz o engano com a própria voz: Debinha (aula 1) e Dedé (aulas 2 a 5).
+"""
+from . import B, C, D, F, H, V, X, Z, Zp
 
 FIGURINOS = {
     'dede-feira': ('Dedé', 'Camiseta da estrela, avental verde de feirante de brincadeira e boné azul-marinho', '**falta** (o mesmo do Explorador)'),
@@ -16,9 +21,16 @@ AULAS = {
  1: dict(
   objetivo='Dizer quanto vale cada algarismo pela casa em que ele está e formar o maior número com três cartões, explicando por que o maior vai para a centena.',
   clipes=[
-   C('O zero guarda o lugar', [H, D], 'quadra-da-escola', {D: 'dede-escola'},
-     ['ficha-verde', 'ficha-azul', 'ficha-amarela', 'placar-de-tres-casas', 'numeral-grande', 'analogia-cadeira-do-cinema'],
+   C('O zero guarda o lugar', [H, D, Zp], 'quadra-da-escola', {D: 'dede-escola'},
+     ['abertura-do-curso', 'ficha-verde', 'ficha-azul', 'ficha-amarela', 'placar-de-tres-casas', 'numeral-grande', 'analogia-cadeira-do-cinema'],
      'o placar com 406 e a casa das dezenas pulsando, enquanto quem assiste mostra com a mão quantas fichas azuis a equipe ganhou', [
+    # A abertura do curso (STORYBOARD-EDISVG.md, "A abertura do curso"): a Helena se apresenta, o Zappy fala uma
+    # frase, as três coisas do curso em desenho, como as aulas funcionam e "Vamos começar?". Nada de resposta.
+    F('w', 'Oi, eu sou a Helena, e este é o curso Construindo soluções matemáticas: aqui a gente resolve problemas como quem monta um brinquedo de encaixe, peça por peça.', 'medio', 'Fundo claro do curso; Helena de frente, com o título “Construindo soluções matemáticas” ao lado dela; embaixo do título, peças de encaixe se juntam uma a uma.', 'h:apresentar/curiosa', 'título', 'abrir o curso', 'aparecer', 'abertura'),
+    Z('Posso construir junto com vocês, peça por peça?', 'medio', 'O Zappy entra voando, aceso, e pousa em cima das peças de encaixe, ao lado do título.', 'h:repouso/curiosa', 'título', 'apresentar o parceiro'),
+    F('p', 'Pode, Zappy! A gente vai descobrir o número escondido numa balança, contar caminhos sem esquecer nenhum e explicar por que uma resposta está certa.', 'medio', 'Três desenhos aparecem um de cada vez, quando nomeados: uma balança de dois pratos com uma caixinha fechada e um ponto de interrogação; um mapinha de ruas com dois caminhos coloridos; um balão de fala com um visto.', 'h:apontar-d/atencao z:pensando', 'título', 'contar o que vai fazer', 'aparecer', 'abertura'),
+    F('e', 'Primeiro a gente assiste, e depois é você quem brinca no Faça você.', 'medio', 'Os três desenhos ficam pequenos em fila; ao lado, um vídeo e, depois dele, a tela do Faça você.', 'h:apresentar/satisfeita z:saudacao', 'título', 'contar como a aula funciona', 'aparecer', 'abertura'),
+    F('c', 'Vamos começar?', 'conjunto', 'A abertura sai da tela; entra a quadra da escola.', 'h:apresentar/curiosa', 'nada', 'passar à história', 'troca-estado', 'abertura', transicao='iris'),
     F('w', 'Na gincana da escola, cada tarefa vale fichas: a verde vale cem pontos, a azul vale dez e a amarela vale um.', 'conjunto', 'Quadra da escola; Dedé de uniforme segura um pote de fichas. À direita, uma ficha verde, uma azul e uma amarela, grandes, com 100, 10 e 1 embaixo, aparecendo quando nomeadas. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'fichas', 'situar', 'aparecer', 'cena'),
     F('e', 'A equipe do Dedé ganhou quatro fichas verdes, nenhuma azul e seis amarelas.', 'detalhe', 'As fichas caem na mesa em três montes: quatro verdes, um lugar vazio no meio e seis amarelas.', '', 'montes', 'apresentar os dados', 'aparecer', 'montes'),
     F('c', 'O placar da quadra tem três casas: centenas, dezenas e unidades. Que número o Dedé escreve no placar?', 'conjunto', 'O placar eletrônico com três casas vazias e os nomes centena, dezena e unidade embaixo; os montes parados na mesa.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='placar', pausa=3, ancora='Que número o Dedé escreve no placar?'),
@@ -49,7 +61,8 @@ AULAS = {
      ['televisao', 'placar-do-videogame', 'controle-de-videogame', 'balao-de-pensamento', 'placa', 'numeral-grande'],
      'os dois placares, 199 e 405, com as casas alinhadas, enquanto quem assiste explica em voz alta', [
     F('w', 'No videogame, a Debinha fez cento e noventa e nove pontos, e o Dedé fez quatrocentos e cinco.', 'conjunto', 'Sala com o sofá e a televisão; Debinha e Dedé de controle na mão; na tela, dois placares: 199 e 405. Helena à esquerda.', 'h:apresentar/curiosa b:sentado d:sentado', 'placares', 'situar', 'aparecer', 'cena'),
-    F('t', 'A Debinha somou os algarismos de cada número: um mais nove mais nove dá dezenove, e quatro mais zero mais cinco dá nove. Aí ela comemorou: ganhei!', 'conjunto', 'Dois balões de pensamento sobre a Debinha: 1 + 9 + 9 = 19 e 4 + 0 + 5 = 9. Ela levanta os braços.', 'b:comemorar d:surpresa', 'placares', 'mostrar o engano', 'aparecer', 'baloes'),
+    F('t', 'A Debinha somou os algarismos de cada número: um mais nove mais nove dá dezenove, e quatro mais zero mais cinco dá nove.', 'conjunto', 'Dois balões de pensamento sobre a Debinha: 1 + 9 + 9 = 19 e 4 + 0 + 5 = 9.', 'b:pensar d:repouso', 'placares', 'mostrar o engano', 'aparecer', 'baloes'),
+    V('b', 'Dezenove é mais que nove, então eu ganhei!', 'conjunto', 'Debinha fala e levanta os braços, com os dois balões ainda sobre ela; nada mais se mexe.', 'd:surpresa', 'placares', 'mostrar o engano'),
     F('c', 'A Debinha ganhou mesmo?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:repouso d:pensar', 'tudo', 'prever', alvo='cena', pausa=3),
     F('r', 'Não ganhou. Somar os algarismos esquece que cada um vale pela casa em que está. O quatro de quatrocentos e cinco vale quatrocentos, e o um de cento e noventa e nove vale só cem.', 'detalhe', 'Os dois números um embaixo do outro, casas alinhadas; o 4 e o 1 ganham contorno, com quatro placas de cem embaixo do 4 e uma placa embaixo do 1.', '', 'algarismos', 'explicar o engano', 'contorno', 'casa-das-centenas'),
     F('e', 'Por isso, para comparar números, comece pela casa da esquerda: quem tem mais centenas já é o maior, e as outras casas nem precisam entrar na conta.', 'detalhe', 'Uma seta compara as centenas, 4 e 1; as dezenas e as unidades ficam apagadas.', '', 'as outras casas', 'nomear a ideia', 'comparar', 'centenas'),
@@ -96,7 +109,8 @@ AULAS = {
      ['onibus', 'relogio-de-ponteiros', 'balao-de-pensamento', 'conta-armada', 'linha-do-tempo', 'trecho-da-linha'],
      'a linha do tempo da excursão com 90 min no fim, enquanto quem assiste explica em voz alta', [
     F('w', 'O ônibus da excursão da escola sai às nove e cinquenta e chega no museu às onze e vinte.', 'conjunto', 'Pátio da escola com o ônibus; Dedé de uniforme e mochila, com uma folha na mão; dois relógios pequenos no alto: 9h50 e 11h20. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'ônibus', 'situar', 'aparecer', 'cena'),
-    F('t', 'O Dedé fez uma conta de menos com as horas e os minutos, como se fossem números comuns, e disse: a viagem dura uma hora e setenta minutos.', 'conjunto', 'Um balão de pensamento sobre o Dedé com a conta armada 11:20 menos 9:50 e o resultado 1 h 70 min.', 'd:pensar', 'relógios', 'mostrar o engano', 'aparecer', 'balao'),
+    F('t', 'O Dedé fez uma conta de menos com as horas e os minutos, como se fossem números comuns.', 'conjunto', 'Um balão de pensamento sobre o Dedé com a conta armada 11:20 menos 9:50.', 'd:pensar', 'relógios', 'mostrar o engano', 'aparecer', 'balao'),
+    V('d', 'Pronto: a viagem dura uma hora e setenta minutos!', 'conjunto', 'Dedé fala, com a folha na mão; no balão aparece o resultado 1 h 70 min; nada mais se mexe.', '', 'relógios', 'mostrar o engano', 'aparecer'),
     F('c', 'O que está estranho nessa resposta?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:repouso', 'tudo', 'prever', alvo='balao', pausa=3),
     F('r', 'Setenta minutos já passam de uma hora, então essa resposta não pode estar certa. A conta de números comuns troca um grupo por dez do outro, mas no relógio uma hora vale sessenta minutos.', 'detalhe', 'O 70 min do balão ganha contorno; ao lado, um relógio mostra o ponteiro grande fechando uma volta em 60 minutos.', '', 'balão', 'explicar o engano', 'contorno', 'balao'),
     F('n', 'Pela linha do tempo fica fácil: das nove e cinquenta às dez, dez minutos; das dez às onze, sessenta; e mais vinte até as onze e vinte. São noventa minutos, uma hora e meia.', 'detalhe', 'A linha do tempo acende os três trechos, 10, 60 e 20; o 90 min aparece no fim.', '', 'trechos acesos', 'contar junto', 'trajeto', 'linha-do-tempo'),
@@ -110,12 +124,13 @@ AULAS = {
  3: dict(
   objetivo='Achar o que fica numa posição distante de uma sequência pulando blocos inteiros e olhando a sobra, inclusive quando não sobra nada.',
   clipes=[
-   C('Pular de bloco em bloco', [H, B], 'quarto-da-debinha', {B: 'debinha-casa'},
+   C('Pular de bloco em bloco', [H, B, Zp], 'quarto-da-debinha', {B: 'debinha-casa'},
      ['micanga', 'fio-da-pulseira', 'arco-de-grupo', 'reta-numerada', 'numeral-grande', 'analogia-roda-da-semana'],
      'a pulseira com o lugar 20 vazio pulsando, enquanto quem assiste diz a cor em voz alta', [
     F('w', 'A Debinha está fazendo uma pulseira de miçangas, sempre na mesma ordem: azul, verde, amarela e rosa.', 'conjunto', 'Quarto da Debinha; ela sentada à escrivaninha enfiando miçangas num fio; as miçangas aparecem na ordem falada. Helena à esquerda.', 'h:apresentar/curiosa b:sentado', 'fio', 'situar', 'aparecer', 'cena'),
     F('c', 'A pulseira vai ter muitas miçangas. De que cor vai ser a miçanga número dezoito?', 'conjunto', 'O fio esticado com oito miçangas e, lá na frente, um lugar vazio com o numeral 18 pulsando.', 'h:escuta/curiosa b:pensar', 'tudo', 'prever', 'lugar-vazio', 'lugar-18', pausa=3, ancora='De que cor vai ser a miçanga número dezoito?'),
-    F('e', 'Primeiro, ache o bloco que se repete: azul, verde, amarela, rosa. São quatro miçangas.', 'detalhe', 'Um arco envolve as quatro primeiras miçangas.', '', 'miçangas', 'achar o bloco', 'contorno', 'bloco'),
+    Z('Vou ter que desenhar as dezoito miçangas, uma por uma?', 'conjunto', 'O Zappy aparece no canto do quarto, longe do fio e do lugar vazio, e fala.', 'h:escuta/curiosa b:repouso', 'fio', 'fazer a pergunta de quem assiste'),
+    F('e', 'Não precisa, Zappy. Primeiro, ache o bloco que se repete: azul, verde, amarela, rosa. São quatro miçangas.', 'detalhe', 'Um arco envolve as quatro primeiras miçangas.', 'z:pensando', 'miçangas', 'achar o bloco', 'contorno', 'bloco', ancora='Primeiro, ache o bloco que se repete: azul, verde, amarela, rosa.'),
     F('n', 'Agora pule de bloco em bloco, sem desenhar todas: quatro, oito, doze, dezesseis. O dezesseis fecha um bloco, e o bloco seguinte já passaria do dezoito.', 'detalhe', 'Uma reta numerada embaixo do fio; arcos de quatro em quatro acendem no 4, 8, 12 e 16; um arco tracejado até o 20 aparece e some.', '', 'miçangas', 'contar junto', 'contar', 'pulos'),
     F('c', 'Do dezesseis até o dezoito, sobram quantas miçangas?', 'detalhe', 'O trecho do 17 ao 18 pulsa na reta.', '', 'tudo', 'prever', alvo='sobra', pausa=3),
     F('p', 'Sobram duas. E a segunda miçanga de cada bloco é a verde. Então a miçanga dezoito é verde.', 'detalhe', 'Duas miçangas acendem depois do 16, azul e verde; o lugar 18 recebe a verde.', '', 'blocos', 'mostrar o resultado', 'troca-estado', 'lugar-18'),
@@ -142,7 +157,7 @@ AULAS = {
      'a estante com o livro 15 verde no fim do último bloco e o 16 azul tracejado, enquanto quem assiste explica em voz alta', [
     F('w', 'O Dedé está arrumando a estante com livros de capa colorida, sempre nesta ordem: azul, vermelho e verde.', 'conjunto', 'Quarto do Dedé; ele põe livros na prateleira, na ordem falada. Helena à esquerda.', 'h:apresentar/curiosa d:apontar-d', 'estante', 'situar', 'aparecer', 'cena'),
     F('n', 'Ele quer saber a cor do livro número quinze e pulou de três em três: três, seis, nove, doze, quinze. Não sobrou nenhum.', 'detalhe', 'Na reta embaixo da estante, arcos de três acendem até o 15.', '', 'livros', 'contar junto', 'contar', 'pulos'),
-    F('t', 'Aí ele pensou: se não sobrou nenhum, volta para o começo, então o livro quinze é azul.', 'conjunto', 'Um balão de pensamento sobre o Dedé com um livro azul e o numeral 15.', 'd:pensar', 'estante', 'mostrar o engano', 'aparecer', 'balao'),
+    V('d', 'Deu certinho, então volta para o começo: é azul!', 'conjunto', 'Dedé fala, com um livro azul na mão; um balão de pensamento sobre ele com o livro azul e o numeral 15; nada mais se mexe.', '', 'estante', 'mostrar o engano', 'aparecer'),
     F('c', 'O livro quinze é mesmo azul?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:repouso', 'tudo', 'prever', alvo='balao', pausa=3),
     F('r', 'Não é. O quinze fecha o quinto bloco, então ele é o último do bloco, e o último é o verde. O azul seria o livro dezesseis, que começa o bloco seguinte.', 'detalhe', 'O 15 fecha o último arco e recebe o livro verde; o 16 aparece tracejado, com um livro azul.', '', 'arcos', 'explicar o engano', 'contorno', 'livro-15'),
     F('e', 'Então, quando não sobra nada, a posição está no fim de um bloco, e não no começo do próximo.', 'medio', 'O balão do Dedé some; ele faz cara de descoberta.', 'h:apresentar/satisfeita d:surpresa', 'estante', 'nomear a ideia', 'troca-estado', 'balao'),
@@ -167,13 +182,14 @@ AULAS = {
     F('u', 'Com as mãos, mostre o tamanho da metade da barra do Dedé e, depois, o da metade da barra da Debinha.', 'conjunto', 'Volta às duas barras inteiras, paradas, uma sobre a outra.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', 'contorno', 'barras', pausa=3, transicao='corte'),
     X('u', 'Agora clique em Próxima parte.'),
    ]),
-   C('O resto vira o novo inteiro', [H, D, B], 'mesa-da-cozinha', {D: 'dede-cozinha', B: 'debinha-cozinha'},
+   C('O resto vira o novo inteiro', [H, D, B, Zp], 'mesa-da-cozinha', {D: 'dede-cozinha', B: 'debinha-cozinha'},
      ['morango', 'travessa', 'forma-de-bolo', 'liquidificador', 'barra-de-quadradinhos', 'folha-de-contas', 'cartao-do-plano', 'barra-do-jogo'],
      'a barra de 12 peças do jogo inteira, sem nenhum corte, e o cartão do plano ao lado', [
     F('w', 'A Debinha e o Dedé estão fazendo um bolo, e ela tem quinze morangos.', 'conjunto', 'Cozinha; Debinha e Dedé de avental; uma travessa com 15 morangos em três fileiras de 5. Helena à esquerda.', 'h:apresentar/curiosa b:repouso d:repouso', 'travessa', 'situar', 'aparecer', 'cena'),
     F('e', 'Primeiro, ela usa um terço dos morangos no bolo.', 'detalhe', 'Os 15 morangos se separam em três grupos iguais de 5; um grupo vai para a forma do bolo.', '', 'morangos', 'primeiro passo', 'separar-juntar', 'morangos'),
     F('e', 'Depois, ela usa metade do que sobrou para fazer suco.', 'detalhe', 'Os 10 morangos que ficaram na travessa ganham contorno.', '', 'forma do bolo', 'segundo passo', 'contorno', 'resto'),
-    F('c', 'Metade de quê? Dos quinze do começo ou dos que sobraram?', 'detalhe', 'Nada se mexe; o contorno dos 10 continua.', '', 'tudo', 'prever', alvo='resto', pausa=3, ancora='Dos quinze do começo ou dos que sobraram?'),
+    Z('Ué, metade de quais morangos?', 'detalhe', 'O Zappy aparece no canto da cozinha, longe da travessa, e fala.', '', 'travessa', 'fazer a pergunta de quem assiste'),
+    F('c', 'Boa pergunta, Zappy! Dos quinze do começo ou dos que sobraram?', 'detalhe', 'Nada se mexe; o contorno dos 10 continua.', '', 'tudo', 'prever', alvo='resto', pausa=3, ancora='Dos quinze do começo ou dos que sobraram?'),
     F('p', 'Dos que sobraram. Depois do bolo, o inteiro passou a ser dez morangos, e metade de dez são cinco. Então sobram cinco morangos na travessa.', 'detalhe', 'Os 10 se separam em dois grupos de 5; um grupo vai para o liquidificador e 5 ficam na travessa.', '', 'travessa', 'mostrar o resultado', 'separar-juntar', 'resto'),
     F('e', 'A Debinha registrou desenhando uma barra e pintando cada parte. O Dedé registrou com contas: um terço de quinze, cinco; sobram dez; metade de dez, cinco.', 'comparacao', 'Lado a lado: a barra de 15 quadradinhos da Debinha, com 5 pintados de vermelho e 5 de laranja, e a folha do Dedé com as três linhas de conta.', '', 'registros', 'comparar estratégias', 'comparar', 'registros'),
     F('p', 'Os dois registros funcionam, porque os dois marcam qual é o inteiro em cada passo. O resto vira o novo inteiro.', 'conjunto', 'Volta à cozinha: Debinha mostra a barra pintada e Dedé, a folha; os dois sorriem.', 'h:apresentar/satisfeita b:comemorar d:comemorar', 'registros', 'nomear a ideia', 'nenhum', 'cena'),
@@ -186,7 +202,8 @@ AULAS = {
      ['figurinha', 'album', 'balao-de-pensamento', 'numeral-grande'],
      'as quinze figurinhas que sobraram em três grupos de cinco, enquanto quem assiste explica em voz alta', [
     F('w', 'O Dedé ganhou trinta figurinhas novas e colou metade no álbum.', 'conjunto', 'Quarto do Dedé; ele à escrivaninha com o álbum aberto e um monte de figurinhas; Debinha em pé ao lado. Helena à esquerda.', 'h:apresentar/curiosa d:sentado b:repouso', 'álbum', 'situar', 'aparecer', 'cena'),
-    F('t', 'Depois, ele quis dar um terço do que sobrou para a Debinha. Ele pensou: um terço de trinta é dez, e separou dez figurinhas.', 'conjunto', 'Um balão de pensamento sobre o Dedé com 30 e uma seta para 10; dez figurinhas se separam do monte.', 'd:pensar b:repouso', 'álbum', 'mostrar o engano', 'aparecer', 'balao'),
+    F('t', 'Depois, ele quis dar um terço do que sobrou para a Debinha.', 'conjunto', 'Dedé olha o monte de figurinhas que sobrou; Debinha espera ao lado.', 'd:pensar b:repouso', 'álbum', 'o segundo passo', 'nenhum', 'monte'),
+    V('d', 'Um terço de trinta é dez: toma, Debinha!', 'conjunto', 'Dedé fala; um balão de pensamento sobre ele com 30 e uma seta para 10; dez figurinhas se separam do monte.', 'b:repouso', 'álbum', 'mostrar o engano', 'aparecer'),
     F('c', 'O Dedé separou a quantidade certa?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:repouso b:pensar', 'tudo', 'prever', alvo='balao', pausa=3),
     F('r', 'Não separou. Depois de colar metade, sobraram quinze figurinhas, e o terço é desses quinze, não dos trinta do começo.', 'detalhe', 'As 15 figurinhas que sobraram ganham contorno; as 15 coladas ficam cinza no álbum.', '', 'álbum', 'explicar o engano', 'contorno', 'resto'),
     F('n', 'Quinze em três grupos iguais dá cinco em cada. Então ele dá cinco para a Debinha e fica com dez.', 'detalhe', 'As 15 se separam em três grupos de 5; um grupo desliza para o lado da Debinha.', '', 'grupos', 'contar junto', 'separar-juntar', 'grupos'),
@@ -231,7 +248,8 @@ AULAS = {
      'a balança reta com duas abóboras contra catorze pesos, enquanto quem assiste faz a balança com os braços', [
     F('w', 'Na feira, o Dedé está ajudando a pesar abóboras numa balança de dois pratos.', 'conjunto', 'Banca da feira; Dedé de avental de feirante ao lado da balança. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'banca', 'situar', 'aparecer', 'cena'),
     F('e', 'Num prato estão duas abóboras iguais e três pesos de um quilo. No outro, dezessete pesos de um quilo. E a balança está reta.', 'detalhe', 'Prato da esquerda: 2 abóboras e 3 pesos de 1 kg; prato da direita: 17 pesos de 1 kg; o fiel reto.', '', 'balança', 'apresentar os dados', 'aparecer', 'pratos'),
-    F('t', 'O Dedé tirou os três pesos só do prato das abóboras e disse: duas abóboras pesam dezessete quilos.', 'conjunto', 'Os 3 pesos saem da esquerda e a balança inclina para a direita; um balão sobre o Dedé mostra 2 abóboras e 17 kg.', 'd:apontar-d', 'balança', 'mostrar o engano', 'troca-estado', 'balao'),
+    F('t', 'O Dedé tirou os três pesos só do prato das abóboras.', 'conjunto', 'Os 3 pesos saem da esquerda e a balança inclina para a direita.', 'd:apontar-d', 'balança', 'mostrar o engano', 'troca-estado', 'balanca'),
+    V('d', 'Achei: duas abóboras pesam dezessete quilos!', 'conjunto', 'Dedé fala, apontando o prato dos pesos; um balão sobre ele mostra 2 abóboras e 17 kg; nada mais se mexe.', '', 'balança', 'mostrar o engano', 'aparecer'),
     F('c', 'O que o Dedé esqueceu?', 'conjunto', 'Nada se mexe; a balança continua inclinada.', 'h:escuta/curiosa d:repouso', 'tudo', 'prever', alvo='balanca', pausa=3),
     F('r', 'Ele tirou peso de um lado só, e a balança entortou: o que era igual deixou de ser. Para continuar igual, ele precisa tirar três pesos do outro prato também.', 'detalhe', 'Três pesos saem da direita; a balança volta a ficar reta: 2 abóboras contra 14 pesos.', '', 'abóboras', 'explicar o engano', 'separar-juntar', 'balanca'),
     F('n', 'Assim, duas abóboras pesam catorze quilos, e cada uma pesa sete.', 'detalhe', 'Os 14 pesos se separam em dois grupos de 7, um embaixo de cada abóbora.', '', 'balança', 'contar junto', 'separar-juntar', 'grupos'),

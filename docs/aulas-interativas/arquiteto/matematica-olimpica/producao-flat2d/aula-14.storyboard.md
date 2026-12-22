@@ -6,18 +6,21 @@ Fala completa e Na tela: [roteiro da aula](../aulas/14-coordenadas.roteiro.md). 
 
 ## Clipe video-14-ideia · O endereço e a distância
 
-Duração estimada: 97 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quarto-do-dede-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
+Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quarto-do-dede-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No jogo que o Dedé faz no Estúdio, o robô começa em A, na origem da malha, e o baú está em B, com x igual a oito e y igual a seis.” | conjunto | Quarto do Dedé; no notebook, o jogo com uma malha quadriculada, o robô em A = (0, 0) e um baú em B = (8, 6). Debinha sentada ao lado, com o controle. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | notebook | situar |
 | 2 | “O par ordenado oito, seis é um endereço: o primeiro número, x, diz quanto andar na horizontal a partir da origem; o segundo, y, quanto subir.” | detalhe | B = (8, 6); embaixo de 8, “x: quanto anda na horizontal”; embaixo de 6, “y: quanto sobe”; um ponto fantasma em (6, 8) com “outro ponto”. | só a voz da Helena | malha | notação com significado |
-| 3 | “A Debinha testou o robô e escreveu em linhas: ele anda oito e sobe seis, então a distância de A até B é catorze.” | detalhe | A solução da Debinha em linhas numeradas: 1. “A = (0, 0) e B = (8, 6).” 2. “O robô anda 8 e sobe 6.” 3. “Distância AB = 8 + 6 = 14.”; na malha, o caminho em degraus. | só a voz da Helena | malha | mostrar uma solução |
-| 4 | “Catorze é a distância de A até B?” | detalhe | Nada se mexe; o caminho em degraus e a reta tracejada de A a B, lado a lado. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | pôr a hipótese à prova |
-| 5 | “Catorze é o caminho pela malha.” | detalhe | A reta AB acende sobre o caminho em degraus; a linha 3 ganha contorno. | só a voz da Helena | malha | revisar com critério |
-| 6 | “Para medir a reta, construa quadrados sobre os lados: um de oito por oito, com sessenta e quatro quadradinhos, e um de seis por seis, com trinta e seis.” | detalhe | Um quadrado de 8 × 8 cresce sobre o lado horizontal e um de 6 × 6 sobre o vertical, com os números 64 e 36 dentro. | só a voz da Helena | reta AB | construir a representação |
-| 7 | “O quadrado sobre a reta AB cobre exatamente a soma, cem quadradinhos, e dez vezes dez dá cem: AB mede dez.” | detalhe | Um quadrado inclinado cresce sobre AB; os quadradinhos dos dois quadrados menores deslizam para dentro dele e o enchem; “100 = 10 × 10” e “AB = 10”. | só a voz da Helena | quadrados dos lados | nomear a ideia |
-| 8 | “Diga em voz alta a diferença entre o caminho pela malha e a distância em linha reta.” | conjunto | A malha parada com o triângulo, os três quadrados e a reta AB. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 3 | “O robô anda oito e sobe seis, então o baú fica a catorze.” | detalhe | Debinha fala, com o controle na mão; na malha, o robô faz o caminho em degraus até o baú. | Debinha `falando`; Helena `repouso` (curiosa); Dedé `sentado` | malha | a aposta que a cena vai conferir |
+| 4 | “A Debinha registrou o teste em três linhas.” | detalhe | A solução da Debinha em linhas numeradas: 1. “A = (0, 0) e B = (8, 6).” 2. “O robô anda 8 e sobe 6.” 3. “Distância AB = 8 + 6 = 14.”; na malha, o caminho em degraus fica marcado. | só a voz da Helena | malha | mostrar uma solução |
+| 5 | “Catorze é a distância de A até B?” | detalhe | Nada se mexe; o caminho em degraus e a reta tracejada de A a B, lado a lado. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | pôr a hipótese à prova |
+| 6 | “Catorze é o caminho pela malha.” | detalhe | A reta AB acende sobre o caminho em degraus; a linha 3 ganha contorno. | só a voz da Helena | malha | revisar com critério |
+| 7 | “Para medir a reta, construa quadrados sobre os lados: um de oito por oito, com sessenta e quatro quadradinhos, e um de seis por seis, com trinta e seis.” | detalhe | Um quadrado de 8 × 8 cresce sobre o lado horizontal e um de 6 × 6 sobre o vertical, com os números 64 e 36 dentro. | só a voz da Helena | reta AB | construir a representação |
+| 8 | “O quadrado sobre a reta AB cobre exatamente a soma, cem quadradinhos, e dez vezes dez dá cem: AB mede dez.” | detalhe | Um quadrado inclinado cresce sobre AB; os quadradinhos dos dois quadrados menores deslizam para dentro dele e o enchem; “100 = 10 × 10” e “AB = 10”. | só a voz da Helena | quadrados dos lados | nomear a ideia |
+| 9 | “Diga em voz alta a diferença entre o caminho pela malha e a distância em linha reta.” | conjunto | A malha parada com o triângulo, os três quadrados e a reta AB. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “O robô anda oito e sobe seis, então o baú fica a catorze.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** a malha com o triângulo, os três quadrados e a reta AB, parada, enquanto quem assiste explica a diferença entre caminho e distância.
 
@@ -25,7 +28,7 @@ Duração estimada: 97 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arq
 
 ## Clipe video-14-ideia-1 · Refazer as contas ou usar o fator
 
-Duração estimada: 87 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quarto-do-dede-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
+Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto, Zappy · Cenário: `quarto-do-dede-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -33,14 +36,17 @@ Duração estimada: 87 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arq
 | 2 | “O Dedé refez tudo com quadrados: dezesseis vezes dezesseis dá duzentos e cinquenta e seis, doze vezes doze dá cento e quarenta e quatro, e a soma é quatrocentos, vinte vezes vinte.” | comparacao | Na metade esquerda, as contas do Dedé: 256 + 144 = 400 = 20 × 20. | só a voz da Helena | notebook | mostrar a estratégia 1 |
 | 3 | “A Debinha nem fez conta: o triângulo é o de antes ampliado, com os dois lados vezes dois.” | comparacao | Na metade direita, na mesma altura, o triângulo de antes e o ampliado, com “× 2” em cada lado e em AB: 10 × 2 = 20. | só a voz da Helena | contas do Dedé | mostrar a estratégia 2 |
 | 4 | “O que cada jeito mostra que o outro não mostra?” | comparacao | As duas metades paradas, lado a lado. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `repouso` | tudo | comparar estratégias |
-| 5 | “O fator da Debinha vale para qualquer ampliação, desde que os dois lados mudem pelo mesmo número.” | comparacao | Embaixo do fator, “os dois lados × o mesmo número”; nas contas, 400 = 4 × 100 acende; o quadrado sobre AB fica 4 vezes maior, e AB só 2. | só a voz da Helena | as duas estratégias | comparar estratégias |
-| 6 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 14; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Andar até B”, “Os dois lados”, “A reta AB”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 7 | “A está na origem, e B está em vinte, quinze.” | conjunto | Visual do jogo: a malha de 5 quadrados com rótulos de 5 em 5, A em (0, 0), o ponto em A e B marcado em (20, 15). | Helena `apontar-d` (atencao) | malha | apresentar o caso |
-| 8 | “Antes de andar, aposte: a reta AB é menor, igual ou maior que vinte mais quinze?” | conjunto | O ponto parado em A. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 5 | “E se só o lado de baixo dobrar, a reta dobra também?” | comparacao | O Zappy aparece no canto de cima da metade direita, longe dos triângulos, e fala; o lado de baixo do triângulo ampliado pisca. | Zappy `falando`; Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | as duas estratégias | propor o caso de fronteira |
+| 6 | “Boa pergunta, Zappy: aí ela não dobra.” | comparacao | Embaixo do fator, “os dois lados × o mesmo número”; nas contas, 400 = 4 × 100 acende; o quadrado sobre AB fica 4 vezes maior, e AB só 2. | Zappy `pensando` | as duas estratégias | comparar estratégias |
+| 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 14; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Andar até B”, “Os dois lados”, “A reta AB”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 8 | “A está na origem, e B está em vinte, quinze.” | conjunto | Visual do jogo: a malha de 5 quadrados com rótulos de 5 em 5, A em (0, 0), o ponto em A e B marcado em (20, 15). | Helena `apontar-d` (atencao) | malha | apresentar o caso |
+| 9 | “Antes de andar, aposte: a reta AB é menor, igual ou maior que vinte mais quinze?” | conjunto | O ponto parado em A. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz do Zappy:** “E se só o lado de baixo dobrar, a reta dobra também?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a malha do jogo com A na origem e B marcado, o ponto ainda em A, com o cartão do plano ao lado: a aposta fica com quem assiste.
 
-**Acervo usado:** `helena`, `dede-arquiteto`, `debinha-arquiteto`, cenário `quarto-do-dede-arquiteto`, objetos `notebook`, `malha`, `folha-de-contas`, `quadrado-sobre-o-lado`, `cartao-do-plano`, `malha-do-jogo`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `dede-arquiteto`, `debinha-arquiteto`, `zappy`, cenário `quarto-do-dede-arquiteto`, objetos `notebook`, `malha`, `folha-de-contas`, `quadrado-sobre-o-lado`, `cartao-do-plano`, `malha-do-jogo`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-14-conferir · Revisão com critério: o fator da rampa
 

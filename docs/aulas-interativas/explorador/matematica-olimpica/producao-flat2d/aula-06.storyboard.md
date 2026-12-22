@@ -24,35 +24,41 @@ Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-6-ideia-1 · A direita de quem está de frente
 
-Duração estimada: 50 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quintal-festa-junina` · Figurino: Helena `helena-aula`, Debinha criança `debinha-junina`
+Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quintal-festa-junina` · Figurino: Helena `helena-aula`, Debinha criança `debinha-junina`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A Debinha está ensaiando a dança da festa junina, de frente para nós.” | conjunto | Debinha de frente para a câmera, no quintal enfeitado. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | quintal | situar |
 | 2 | “A música diz: levanta a mão direita!” | conjunto | Debinha levanta a mão direita dela, que fica do lado esquerdo da tela. | Debinha `maos-ao-alto`; Helena `apontar-d` (atencao) | Debinha | mostrar o gesto |
-| 3 | “Ela errou?” | conjunto | A mão levantada parada. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `maos-ao-alto` | tudo | prever |
-| 4 | “Não errou, não!” | conjunto | Debinha sorri. | Debinha `comemorar` | tudo | mostrar o resultado |
-| 5 | “Ela está de frente para nós, por isso a direita dela fica do lado contrário da nossa.” | comparacao | Lado a lado: a Debinha de frente e a mesma Debinha de costas, com uma seta na mão direita das duas. | só a voz da Helena | as duas Debinhas | nomear a ideia |
-| 6 | “Para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha.” | medio | A Debinha de costas gira e volta a ficar de frente. | Helena `apresentar` (satisfeita) | seta | como pensar |
-| 7 | “Agora é a sua vez, numa malha.” | medio (fusao) | Fusão para o palco do jogo da aula 6: a malha com a Debinha no canto e a estrela. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Quantos passos ela dá até a estrela?” | conjunto | Nenhum passo dado. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 3 | “Ué, essa mão está do nosso lado esquerdo!” | conjunto | O Zappy aparece no canto oposto ao da Debinha, olha a mão levantada e fala. | Zappy `falando`; Debinha `maos-ao-alto` | Debinha | surpreender-se com o engano comum |
+| 4 | “Será que ela errou?” | conjunto | A mão levantada parada. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `maos-ao-alto` | tudo | prever |
+| 5 | “Não errou, não!” | conjunto | Debinha sorri. | Debinha `comemorar` | tudo | mostrar o resultado |
+| 6 | “Ela está de frente para nós, por isso a direita dela fica do lado contrário da nossa.” | comparacao | Lado a lado: a Debinha de frente e a mesma Debinha de costas, com uma seta na mão direita das duas. | só a voz da Helena | as duas Debinhas | nomear a ideia |
+| 7 | “Para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha.” | medio | A Debinha de costas gira e volta a ficar de frente. | Helena `apresentar` (satisfeita) | seta | como pensar |
+| 8 | “Agora é a sua vez, numa malha.” | medio (fusao) | Fusão para o palco do jogo da aula 6: a malha com a Debinha no canto e a estrela. | Helena `apresentar` (curiosa) | palco | ponte |
+| 9 | “Quantos passos ela dá até a estrela?” | conjunto | Nenhum passo dado. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz do Zappy:** “Ué, essa mão está do nosso lado esquerdo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a malha do jogo com a Debinha no começo e a estrela longe, sem nenhum passo dado.
 
-**Acervo usado:** `helena`, `debinha-crianca`, cenário `quintal-festa-junina`, objetos `seta-direita`, `malha-do-jogo`, `estrela-do-jogo`, `pino-da-debinha`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `debinha-crianca`, `zappy`, cenário `quintal-festa-junina`, objetos `seta-direita`, `malha-do-jogo`, `estrela-do-jogo`, `pino-da-debinha`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-6-conferir · Olho no engano: a direita de quem?
 
-Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `praca` · Figurino: Helena `helena-aula`, Dedé criança `dede-frio`, Debinha criança `debinha-jardineira`
+Duração estimada: 50 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `praca` · Figurino: Helena `helena-aula`, Dedé criança `dede-frio`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na praça, o Dedé está explicando o caminho para a Debinha, que vem andando na direção dele.” | conjunto | Praça com uma árvore e um escorregador; Dedé de costas para a câmera, Debinha de frente para ele. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `apontar-d`; Debinha `repouso` | praça | situar |
-| 2 | “Ele diz: vira para a direita!” | conjunto | A Debinha vira para o lado da árvore; o Dedé fica surpreso. | Dedé `surpresa`; Debinha `repouso` | escorregador | mostrar o engano |
-| 3 | “Por que a Debinha foi para o outro lado?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | prever |
-| 4 | “O Dedé falou a direita dele.” | superior | Vista de cima: os dois frente a frente, com uma seta saindo da direita de cada um, em sentidos contrários. | só a voz da Helena | os dois | explicar o engano |
-| 5 | “Então, quando a direita importa, combine de quem é a direita.” | medio (corte) | Volta à praça; os dois riem. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `comemorar` | praça | nomear a ideia |
-| 6 | “Fique em pé, vire de costas para a tela e levante a sua mão direita.” | medio | A cena parada, com as setas acesas. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+| 2 | “Debinha, vira para a direita!” | conjunto | Dedé fala, com o braço apontado para o escorregador; a Debinha ainda parada. | Dedé `falando`; Debinha `repouso` | escorregador | mostrar o pedido |
+| 3 | “Ele aponta para o escorregador, mas a Debinha vira para o lado da árvore.” | conjunto | A Debinha vira para o lado da árvore; o Dedé fica surpreso. | Dedé `surpresa`; Debinha `repouso` | escorregador | mostrar o engano |
+| 4 | “Por que a Debinha foi para o outro lado?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | prever |
+| 5 | “O Dedé usou a direita dele.” | superior | Vista de cima: os dois frente a frente, com uma seta saindo da direita de cada um, em sentidos contrários. | só a voz da Helena | os dois | explicar o engano |
+| 6 | “Então, quando a direita importa, combine de quem é a direita.” | medio (corte) | Volta à praça; os dois riem. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `comemorar` | praça | nomear a ideia |
+| 7 | “Fique em pé, vire de costas para a tela e levante a sua mão direita.” | medio | A cena parada, com as setas acesas. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+
+**Voz do Dedé:** “Debinha, vira para a direita!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** Dedé e Debinha frente a frente, com a seta da direita de cada um, enquanto quem assiste vira o corpo.
 

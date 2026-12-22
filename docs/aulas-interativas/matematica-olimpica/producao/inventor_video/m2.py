@@ -1,5 +1,9 @@
-"""Inventor, módulo 2: aulas 5 a 8 (o resto da divisão, pares e ímpares, o primeiro encontro de dois ritmos, soma e diferença)."""
-from . import B, C, D, F, H, X
+"""Inventor, módulo 2: aulas 5 a 8 (o resto da divisão, pares e ímpares, o primeiro encontro de dois ritmos, soma e diferença).
+
+Sem o Zappy neste módulo. O Dedé ou a Debinha falam em um clipe por aula: o engano do clipe 3 (aulas 5 e 6) ou a
+aposta do clipe 1 (aulas 7 e 8).
+"""
+from . import B, C, D, F, H, V, X
 
 FIGURINOS = {
 }
@@ -51,7 +55,8 @@ AULAS = {
      ['carrinho-de-tres-lugares', 'balao-de-pensamento', 'bolinha-de-pessoa', 'arco-de-grupo', 'numeral-grande'],
      'as vinte e duas bolinhas em sete grupos de três e uma solta, com a conta ao lado, enquanto quem assiste explica em voz alta', [
     F('w', 'Na excursão ao parque de diversões, cada carrinho da montanha-russa leva três pessoas, e a turma tem vinte e dois alunos.', 'conjunto', 'Plataforma da montanha-russa; Dedé e Debinha na fila, com a turma desenhada como silhuetas atrás; os carrinhos de três lugares parados. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'carrinhos', 'situar', 'aparecer', 'cena'),
-    F('t', 'A Debinha nem fez conta: vinte e dois termina em dois, então vão sobrar duas pessoas para o último carrinho.', 'conjunto', 'Um balão de pensamento sobre a Debinha: 22 termina em 2 → sobram 2.', 'b:pensar d:repouso', 'carrinhos', 'mostrar o engano', 'aparecer', 'balao'),
+    F('t', 'A Debinha nem fez conta.', 'conjunto', 'Um balão de pensamento sobre a Debinha: 22 termina em 2 → sobram 2.', 'b:pensar d:repouso', 'carrinhos', 'mostrar o engano', 'aparecer', 'balao'),
+    V('b', 'Vinte e dois termina em dois: sobram duas pessoas para o último carrinho.', 'conjunto', 'Debinha fala, apontando os carrinhos; nada mais se mexe.', 'd:repouso', 'carrinhos', 'mostrar o engano', tom='[confident, clear, unhurried voice]'),
     F('c', 'Onde está a falha nesse atalho?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:repouso d:pensar', 'tudo', 'localizar a falha', alvo='balao', pausa=3),
     F('r', 'O último algarismo conta o que sobra em grupos de dez, e não de três. Em grupos de três, vinte e dois é igual a três vezes sete, mais um: sete carrinhos cheios, e sobra uma pessoa.', 'detalhe', '22 bolinhas se arrumam em 7 grupos de 3 e 1 solta; embaixo, 22 = 3 × 7 + 1.', '', 'balão', 'explicar o engano', 'separar-juntar', 'grupos'),
     F('n', 'O atalho funciona para grupos de dez, de cinco e de dois, porque esses grupos cabem certinho em dez. Para grupos de três, não cabem.', 'detalhe', 'Uma dezena de bolinhas: separa-se em 2 grupos de 5 e em 5 grupos de 2, sem sobra; em grupos de 3, sobra 1.', '', 'grupos de 22', 'o limite do atalho', 'separar-juntar', 'dezena'),
@@ -98,7 +103,8 @@ AULAS = {
      ['notebook', 'planta-quadriculada', 'placa-de-duas-casas', 'balao-de-pensamento', 'numeral-grande'],
      'a sala de três por três e a de quatro por quatro lado a lado, a segunda toda coberta, enquanto quem assiste explica em voz alta', [
     F('w', 'O Dedé está criando as salas de um jogo, e o chão de cada sala é coberto por placas do tamanho de duas casas.', 'conjunto', 'Quarto do Dedé; no notebook, a planta de uma sala quadriculada e uma placa de duas casas; Debinha sentada ao lado. Helena à esquerda.', 'h:apresentar/curiosa d:sentado b:sentado', 'notebook', 'situar', 'aparecer', 'cena'),
-    F('t', 'Depois do tabuleiro de três por três, ele anotou uma regra para o jogo: sala quadrada não dá para cobrir.', 'conjunto', 'Um balão de pensamento sobre o Dedé: “sala quadrada → não dá”.', 'd:pensar b:repouso', 'notebook', 'mostrar o engano', 'aparecer', 'balao'),
+    F('t', 'Depois do tabuleiro de três por três, o Dedé anotou uma regra para o jogo.', 'conjunto', 'Um balão de pensamento sobre o Dedé: “sala quadrada → não dá”.', 'd:pensar b:repouso', 'notebook', 'mostrar o engano', 'aparecer', 'balao'),
+    V('d', 'Sala quadrada nunca dá para cobrir: o três por três provou.', 'conjunto', 'Dedé fala, digitando a regra no notebook; nada mais se mexe.', 'b:repouso', 'notebook', 'mostrar o engano', tom='[confident, clear, unhurried voice]'),
     F('c', 'Essa regra se sustenta?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:repouso b:pensar', 'tudo', 'localizar a falha', alvo='balao', pausa=3),
     F('r', 'A Debinha desenhou uma sala de quatro por quatro: são dezesseis casas, e oito placas cobrem tudo, duas em cada fileira. Um único caso assim, que derruba a regra, se chama contraexemplo.', 'superior', 'Vista de cima de uma sala de 4 por 4; as placas entram duas por fileira, até cobrir as 16 casas.', '', 'balão', 'mostrar o contraexemplo', 'aparecer', 'sala-quatro'),
     F('n', 'O que impedia no três por três não era ser quadrado, e sim ter nove casas, um número ímpar. O motivo é a conta das casas, e não a forma da sala.', 'comparacao', 'Lado a lado, na mesma escala: a sala de 3 por 3 com 9 casas e uma vazia, e a de 4 por 4 coberta; embaixo, “9: ímpar” e “16: par”.', '', 'as duas salas', 'explicar o engano', 'comparar', 'duas-salas'),
@@ -119,7 +125,7 @@ AULAS = {
      'as duas faixas do tempo com o trinta aceso nas duas e a notação do mínimo múltiplo comum, paradas, enquanto quem assiste bate na mesa com as duas mãos', [
     F('w', 'No ensaio da banda da escola, há um trecho em que o prato do Dedé soa a cada seis segundos e o gongo da Debinha, a cada dez. No começo do trecho, os dois soam juntos.', 'conjunto', 'Sala de música; Dedé atrás da bateria com as baquetas, Debinha ao lado do gongo. Helena à esquerda.', 'h:apresentar/curiosa d:sentado b:repouso', 'instrumentos', 'situar', 'aparecer', 'cena'),
     F('c', 'Depois de quantos segundos eles voltam a soar juntos?', 'detalhe', 'O quadro de investigação; na área Problema, um prato com “a cada 6 s” e um gongo com “a cada 10 s”.', 'h:escuta/curiosa d:pensar b:pensar', 'tudo', 'apresentar o problema', 'aparecer', 'quadro-de-investigacao', pausa=3),
-    F('t', 'A hipótese do Dedé: seis vezes dez, sessenta segundos.', 'detalhe', 'Na área Hipótese: 6 × 10 = 60?', '', 'problema', 'registrar a hipótese', 'aparecer', 'hipotese'),
+    V('d', 'Aposto em seis vezes dez: sessenta segundos.', 'conjunto', 'Dedé fala, atrás da bateria, girando uma baqueta; ao lado, na área Hipótese, aparece 6 × 10 = 60?; nada mais se mexe.', 'b:pensar', 'problema', 'registrar a hipótese', 'aparecer', tom='[confident, clear, unhurried voice]'),
     F('n', 'Para testar, a Debinha fez as duas listas. O prato soa aos seis, doze, dezoito, vinte e quatro e trinta segundos. O gongo, aos dez, vinte e trinta.', 'detalhe', 'Na área Teste, duas faixas do tempo na mesma escala, uma sobre a outra: as marcas do prato acendem em 6, 12, 18, 24 e 30; as do gongo, em 10, 20 e 30.', '', 'hipótese', 'testar', 'contar', 'faixas'),
     F('p', 'Os dois aparecem juntos no trinta, antes do sessenta. O primeiro encontro é o menor número que está nas duas listas.', 'detalhe', 'A marca 30 acende nas duas faixas, e uma linha vertical une as duas; a hipótese do Dedé ganha um ponto de interrogação.', '', 'faixas', 'nomear a ideia', 'contorno', 'faixas'),
     F('n', 'Esse número tem nome: mínimo múltiplo comum. Múltiplo, porque está na lista de cada um; comum, porque está nas duas; e mínimo, porque é o primeiro.', 'detalhe', 'Embaixo das faixas, MMC(6, 10) = 30; cada palavra ganha um rótulo quando é falada: mínimo, múltiplo, comum.', '', 'faixas', 'notação com significado', 'aparecer', 'notacao'),
@@ -163,7 +169,8 @@ AULAS = {
      ['placar-de-pontos', 'quadro-de-investigacao', 'barra-de-pontos', 'pedaco-da-diferenca', 'numeral-grande'],
      'as duas barras iguais de onze e o pedaço de oito de volta na barra do Dedé, paradas, enquanto quem assiste mostra as barras com as mãos', [
     F('w', 'No campeonato de skate do bairro, o Dedé e a Debinha fizeram, juntos, trinta pontos, e o Dedé fez oito pontos a mais que ela.', 'conjunto', 'Pista de skate; Dedé e Debinha de capacete, com o skate na mão, diante do placar de pontos. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'placar', 'situar', 'aparecer', 'cena'),
-    F('t', 'A primeira aposta da Debinha foi quinze para cada um. Mas, assim, a diferença seria zero, e não oito.', 'detalhe', 'No quadro de investigação, área Hipótese: 15 e 15, com a diferença 0 riscada.', '', 'placar', 'registrar a hipótese', 'aparecer', 'hipotese'),
+    V('b', 'Aposto em quinze para cada um, metade e metade.', 'conjunto', 'Debinha fala, com o skate debaixo do braço; na área Hipótese do quadro de investigação aparece 15 e 15; nada mais se mexe.', 'd:repouso', 'placar', 'registrar a hipótese', 'aparecer', tom='[confident, clear, unhurried voice]'),
+    F('t', 'Mas, assim, a diferença seria zero, e não oito.', 'detalhe', 'Na área Hipótese, embaixo de 15 e 15, a diferença 0 aparece riscada.', '', 'placar', 'pôr a hipótese à prova', 'troca-estado', 'hipotese'),
     F('c', 'Como partir trinta em duas partes com oito de diferença?', 'detalhe', 'Nada se mexe; a área Teste fica vazia.', '', 'tudo', 'prever', 'lugar-vazio', 'teste', pausa=3),
     F('n', 'Desenhe duas barras: a do Dedé é igual à da Debinha, mais um pedaço de oito. Juntas, as duas valem trinta.', 'detalhe', 'Na área Teste, duas barras: a de cima, do Dedé, um pouco mais comprida, com o pedaço de 8 em outra cor; uma chave junta as duas com 30.', '', 'hipótese', 'representar', 'barra', 'barras'),
     F('n', 'Tire o pedaço da diferença: sobram vinte e dois, e agora as duas barras são iguais. Repartindo, onze para cada uma.', 'detalhe', 'O pedaço de 8 sai para o lado; as duas barras ficam do mesmo tamanho, com 11 em cada.', '', 'pedaço', 'tirar e repartir', 'separar-juntar', 'barras'),

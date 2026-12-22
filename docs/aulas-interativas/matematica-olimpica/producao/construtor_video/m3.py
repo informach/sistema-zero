@@ -1,5 +1,10 @@
-"""Construtor, módulo 3: aulas 11 a 15 (mediana, regras e contraexemplos, porcentagem com base nova, escala, pior caso)."""
-from . import B, C, D, F, H, X
+"""Construtor, módulo 3: aulas 11 a 15 (mediana, regras e contraexemplos, porcentagem com base nova, escala, pior caso).
+
+Vozes (revisão de 22/12/2026): o Zappy entra na aula 12, clipe 1 (propõe o balão amarelo), na aula 14, clipe 1
+(esquece a escala e acha que chega ao lago num pulinho) e na aula 15, clipe 1 (conta com a sorte). Quem erra no
+clipe 3 diz o engano com a própria voz: Dedé (aulas 11, 12, 14 e 15) e Debinha (aula 13).
+"""
+from . import B, C, D, F, H, V, X, Z, Zp
 
 FIGURINOS = {
     'dede-educacao-fisica': ('Dedé', 'Camiseta branca de educação física da escola com o escudo amarelo, short azul-marinho, meia branca e tênis vermelho', '**falta**'),
@@ -52,7 +57,7 @@ AULAS = {
      ['cesta-de-basquete', 'bola-de-basquete', 'quadro-de-giz', 'balao-de-pensamento', 'barra-de-medida'],
      'as três barras em ordem, 3, 8 e 14, com a do meio acesa, enquanto quem assiste explica em voz alta', [
     F('w', 'No quintal, a Debinha jogou três rodadas de basquete e anotou os pontos no quadro: oito, catorze e três.', 'conjunto', 'Quintal com a cesta baixa; Debinha com a bola; no quadro de giz, 8, 14 e 3, um embaixo do outro. Dedé ao lado. Helena à esquerda.', 'h:apresentar/curiosa b:repouso d:repouso', 'quadro', 'situar', 'aparecer', 'cena'),
-    F('t', 'O Dedé olhou o quadro e disse: a mediana é catorze, porque o catorze está no meio da lista.', 'conjunto', 'Dedé aponta o 14 do quadro; um balão de pensamento sobre ele mostra o 14 circulado.', 'd:apontar-d', 'quadro', 'mostrar o engano', 'aparecer', 'balao'),
+    V('d', 'A mediana é catorze, que está no meio da lista!', 'conjunto', 'Dedé fala, apontando o 14 do quadro; um balão de pensamento sobre ele mostra o 14 circulado; nada mais se mexe.', 'b:repouso', 'quadro', 'mostrar o engano', 'aparecer'),
     F('c', 'O Dedé acertou a mediana?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:repouso b:pensar', 'tudo', 'prever', alvo='balao', pausa=3),
     F('r', 'Não acertou. O catorze está no meio da lista do jeito que ela foi escrita, mas a lista não estava em ordem. Na verdade, o catorze é o maior de todos.', 'detalhe', 'Os três números viram barras na ordem do quadro, 8, 14 e 3; a barra de 14, a mais alta, ganha contorno.', '', 'barras', 'explicar o engano', 'contorno', 'barra-14'),
     F('n', 'Em ordem fica assim: três, oito, catorze. A mediana é oito.', 'detalhe', 'As barras deslizam até ficar em ordem: 3, 8 e 14; a do meio acende.', '', 'pontas', 'pôr em ordem', 'mover', 'barras'),
@@ -66,13 +71,14 @@ AULAS = {
  12: dict(
   objetivo='Tirar uma conclusão certa de uma regra que vale para todos de um tipo e mostrar, com um contraexemplo, que a regra ao contrário não vale.',
   clipes=[
-   C('Uma regra que vale para todos', [H, D], 'salao-de-festa', {D: 'dede-festa'},
+   C('Uma regra que vale para todos', [H, D, Zp], 'salao-de-festa', {D: 'dede-festa'},
      ['balao-vermelho', 'balao-amarelo', 'bala', 'placa-da-regra', 'analogia-escudo-do-uniforme'],
      'o balão vermelho e o balão amarelo lado a lado, fechados, enquanto quem assiste diz o que a regra garante', [
     F('w', 'Na festa de aniversário, a regra da brincadeira é esta: todo balão vermelho tem uma bala dentro.', 'conjunto', 'Salão de festa com balões vermelhos e amarelos presos nas cadeiras; Dedé de roupa de festa ao lado; uma placa com um balão vermelho e uma bala aparece no alto. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'balões', 'situar', 'aparecer', 'cena'),
     F('c', 'O Dedé pegou um balão vermelho, ainda sem estourar. Dá para ter certeza de que tem bala dentro?', 'conjunto', 'Dedé segura um balão vermelho fechado.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='balao-vermelho', pausa=3, ancora='Dá para ter certeza de que tem bala dentro?'),
     F('p', 'Dá, sim. A regra fala de todo balão vermelho, então vale para esse também. Ele estoura e, olha só, a bala está lá.', 'conjunto', 'O balão estoura e uma bala aparece na mão do Dedé, que comemora.', 'h:apresentar/satisfeita d:comemorar', 'balões', 'mostrar o resultado', 'troca-estado', 'balao-vermelho'),
-    F('c', 'E se ele pegar um balão amarelo? Tem bala ou não tem?', 'conjunto', 'Dedé segura um balão amarelo fechado; a placa da regra continua no alto.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='balao-amarelo', pausa=3, ancora='Tem bala ou não tem?'),
+    Z('E se o Dedé pegar um balão amarelo?', 'conjunto', 'O Zappy aparece no alto, ao lado das bandeirinhas, longe da placa, e fala; Dedé troca o vermelho por um balão amarelo fechado.', 'h:escuta/curiosa d:pensar', 'placa', 'propor o caso de fronteira'),
+    F('c', 'Boa pergunta, Zappy! Tem bala ou não tem?', 'conjunto', 'Dedé segura o balão amarelo fechado; a placa da regra continua no alto.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='balao-amarelo', pausa=3, ancora='Tem bala ou não tem?'),
     F('e', 'Aí não dá para saber. A regra só fala dos vermelhos, e sobre os amarelos ela não diz nada: pode ter bala, pode não ter.', 'detalhe', 'A placa da regra ganha contorno só em volta do balão vermelho; ao lado do balão amarelo aparece um ponto de interrogação grande.', '', 'balões', 'mostrar o limite da regra', 'contorno', 'placa-da-regra'),
     F('e', 'Uma regra com todo vale para cada um daquele tipo. É como o escudo do uniforme: se toda camiseta do uniforme tem o escudo, qualquer camiseta do uniforme que você pegar vai ter o escudo.', 'proximo', 'Desenho de 2 a 3 s: uma pilha de camisetas do uniforme, todas com o escudo; uma sai da pilha e o escudo dela acende.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte', ancora='Uma regra com todo vale para cada um daquele tipo.'),
     F('u', 'Diga em voz alta o que a regra garante sobre qualquer balão vermelho da festa.', 'conjunto', 'Volta aos dois balões, o vermelho e o amarelo, fechados e parados.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', 'contorno', 'balao-vermelho', pausa=3, transicao='corte'),
@@ -95,7 +101,8 @@ AULAS = {
      ['quadra-com-portao', 'cadeado', 'nuvem-de-chuva', 'lata-de-tinta', 'balao-de-pensamento'],
      'o portão fechado da quadra com o céu azul e as latas de tinta, enquanto quem assiste explica em voz alta', [
     F('w', 'Na escola do Dedé tem uma regra: todo dia de chuva, a quadra fica fechada.', 'conjunto', 'Pátio da escola; o portão da quadra; uma placa com uma nuvem de chuva e um cadeado. Dedé de uniforme e mochila. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'portão', 'situar', 'aparecer', 'cena'),
-    F('t', 'Hoje o Dedé chegou e viu a quadra fechada. Aí ele pensou: se a quadra está fechada, então está chovendo.', 'conjunto', 'O portão com cadeado; um balão de pensamento sobre o Dedé com uma nuvem de chuva.', 'd:pensar', 'portão', 'mostrar o engano', 'aparecer', 'balao'),
+    F('t', 'Hoje o Dedé chegou e viu a quadra fechada.', 'conjunto', 'O portão com cadeado; Dedé para diante dele.', 'd:pensar', 'portão', 'situar o engano', 'nenhum', 'portao'),
+    V('d', 'A quadra está fechada, então está chovendo!', 'conjunto', 'Dedé fala, olhando o cadeado; um balão de pensamento sobre ele com uma nuvem de chuva; nada mais se mexe.', '', 'portão', 'mostrar o engano', 'aparecer'),
     F('c', 'O Dedé pode ter certeza de que está chovendo?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:repouso', 'tudo', 'prever', alvo='balao', pausa=3),
     F('r', 'Não pode. A regra diz o que acontece quando chove, mas não diz que a quadra só fecha quando chove. Olha o céu: está azul. A quadra está fechada porque estão pintando o chão.', 'conjunto', 'O céu fica azul e sem nuvens; atrás do portão aparecem latas de tinta e o chão da quadra pela metade pintado.', 'd:surpresa', 'portão', 'explicar o engano', 'troca-estado', 'ceu'),
     F('e', 'A pintura é um contraexemplo: quadra fechada sem chuva. Então, quando ler uma regra, não vire ela ao contrário.', 'medio', 'O balão do Dedé some; ele faz cara de descoberta.', 'h:apresentar/satisfeita d:surpresa', 'portão', 'nomear a ideia', 'troca-estado', 'balao'),
@@ -139,7 +146,7 @@ AULAS = {
      ['caixa-de-lapis-de-cor', 'etiqueta-de-preco', 'barra-de-cem-por-cento', 'balao-de-pensamento'],
      'as duas barras, a de oitenta e a de cem, com o preço final de setenta e cinco, enquanto quem assiste explica em voz alta', [
     F('w', 'Na papelaria, uma caixa grande de lápis de cor custava oitenta reais. No mês passado, o preço subiu vinte e cinco por cento. Agora, entrou em promoção com vinte e cinco por cento de desconto.', 'conjunto', 'Balcão da papelaria; Debinha e Dedé olham uma caixa de lápis de cor com a etiqueta de R$ 80, que muda para R$ 100 e depois ganha uma faixa de desconto de 25%. Helena à esquerda.', 'h:apresentar/curiosa b:repouso d:repouso', 'caixa', 'situar', 'aparecer', 'cena'),
-    F('t', 'A Debinha disse: subiu vinte e cinco e desceu vinte e cinco, então voltou para oitenta reais.', 'conjunto', 'Um balão de pensamento sobre a Debinha com a etiqueta de R$ 80.', 'b:pensar d:repouso', 'caixa', 'mostrar o engano', 'aparecer', 'balao'),
+    V('b', 'Subiu vinte e cinco e desceu vinte e cinco: voltou!', 'conjunto', 'Debinha fala, apontando a etiqueta; um balão de pensamento sobre ela com a etiqueta de R$ 80; nada mais se mexe.', 'd:repouso', 'caixa', 'mostrar o engano', 'aparecer'),
     F('c', 'A caixa voltou mesmo a custar oitenta reais?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:repouso d:pensar', 'tudo', 'prever', alvo='balao', pausa=3),
     F('r', 'Não voltou. O aumento foi calculado sobre oitenta: um quarto de oitenta são vinte, e o preço foi para cem. Mas o desconto é sobre o preço novo, que é cem.', 'detalhe', 'A barra de 80 em quatro partes de 20 ganha mais uma parte e vira 100; depois a barra de 100 é redesenhada inteira, com 100% embaixo.', '', 'etiqueta', 'explicar o engano', 'troca-estado', 'barras'),
     F('n', 'Um quarto de cem são vinte e cinco. Cem menos vinte e cinco, setenta e cinco reais. A caixa ficou mais barata do que no começo.', 'detalhe', 'A barra de 100 em quatro partes de 25; uma parte sai e aparece R$ 75.', '', 'barra', 'contar junto', 'separar-juntar', 'barra-de-cem'),
@@ -153,14 +160,15 @@ AULAS = {
  14: dict(
   objetivo='Medir um trecho no mapa a partir do zero da régua, usar a escala para saber quanto ele vale de verdade e passar de centímetros para metros.',
   clipes=[
-   C('Cada centímetro do mapa vale muito mais', [H, D], 'parque-da-cidade', {D: 'dede-passeio'},
+   C('Cada centímetro do mapa vale muito mais', [H, D, Zp], 'parque-da-cidade', {D: 'dede-passeio'},
      ['mapa-das-trilhas', 'regua-de-escola', 'trecho-da-trilha', 'numeral-grande', 'analogia-carrinho-em-miniatura'],
      'a régua com o zero no começo da trilha e os cinco centímetros acesos, enquanto quem assiste mostra com os dedos', [
     F('w', 'O Dedé está na entrada do parque, olhando o mapa das trilhas. Embaixo do mapa está escrito: escala um para trezentos.', 'conjunto', 'Entrada do parque; Dedé de boné e mochila diante da placa com o mapa das trilhas; no canto do mapa, 1 : 300. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'mapa', 'situar', 'aparecer', 'cena'),
     F('e', 'Isso quer dizer que cada centímetro do mapa vale trezentos centímetros de verdade. Cada centímetro do mapa vale muitos centímetros de verdade.', 'proximo', 'Um centímetro do mapa se destaca e, ao lado, uma fita comprida de 300 cm se estende pelo chão do parque.', 'h:apresentar/curiosa', 'mapa', 'nomear a ideia', 'comparar', 'centimetro-do-mapa'),
     F('c', 'O Dedé quer saber quanto mede a trilha até o lago. Por onde ele começa?', 'conjunto', 'No mapa, a trilha até o lago aparece em destaque, ainda sem régua.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='trilha', pausa=3, ancora='Por onde ele começa?'),
     F('n', 'Primeiro ele mede no mapa, com a régua. O zero da régua fica bem no começo da trilha, e ele lê onde a trilha termina: cinco centímetros.', 'detalhe', 'A régua desliza até o zero encostar no começo da trilha; os centímetros acendem um a um até o 5.', '', 'mapa', 'medir no mapa', 'contar', 'regua'),
-    F('n', 'Depois, cada centímetro vale trezentos: trezentos, seiscentos, novecentos, mil e duzentos, mil e quinhentos. A trilha tem mil e quinhentos centímetros de verdade.', 'detalhe', 'Cada centímetro medido ganha uma etiqueta de 300 cm, uma de cada vez, e o total 1500 cm aparece grande.', '', 'régua', 'contar junto', 'contar', 'centimetros'),
+    Z('Então eu chego ao lago com um pulinho só!', 'detalhe', 'O Zappy aparece no canto do mapa, longe da régua e da trilha, e dá um pulinho no ar.', '', 'régua', 'tentar o engano comum'),
+    F('n', 'Calma, Zappy: os cinco centímetros são no mapa. Cada centímetro vale trezentos: trezentos, seiscentos, novecentos, mil e duzentos, mil e quinhentos. A trilha tem mil e quinhentos centímetros de verdade.', 'detalhe', 'Cada centímetro medido ganha uma etiqueta de 300 cm, uma de cada vez, e o total 1500 cm aparece grande.', 'z:pensando', 'régua', 'contar junto', 'contar', 'centimetros', ancora='Cada centímetro vale trezentos: trezentos, seiscentos, novecentos, mil e duzentos, mil e quinhentos.'),
     F('e', 'É como um carrinho em miniatura: cada centímetro do carrinho vale muitos centímetros do carro de verdade, e a escala da caixa diz quantos.', 'proximo', 'Desenho de 2 a 3 s: um carrinho de brinquedo na palma da mão ao lado de um carro de verdade, com a etiqueta 1 : 40 na caixinha.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
     F('u', 'Com os dedos, mostre o tamanho de cinco centímetros, como na régua do mapa.', 'conjunto', 'Volta ao mapa com a régua encostada e os cinco centímetros acesos.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', 'contorno', 'regua', pausa=3, transicao='corte'),
     X('u', 'Agora clique em Próxima parte.'),
@@ -182,7 +190,8 @@ AULAS = {
      ['mapa-do-zoologico', 'regua-de-escola', 'balao-de-pensamento', 'campo-de-futebol-desenhado', 'fita-de-um-metro'],
      'o mapa do zoológico com o caminho de setenta metros e a fita de um metro, enquanto quem assiste explica em voz alta', [
     F('w', 'No zoológico, o mapa tem escala um para mil. O caminho da girafa até o leão mede sete centímetros no mapa, então tem sete mil centímetros de verdade.', 'conjunto', 'Portão do zoológico; Dedé e Debinha diante do painel com o mapa, 1 : 1000 no canto; o caminho da girafa ao leão em destaque com 7 cm. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'mapa', 'situar', 'aparecer', 'cena'),
-    F('t', 'Para passar para metros, o Dedé dividiu por dez e disse: são setecentos metros.', 'conjunto', 'Um balão de pensamento sobre o Dedé com 7000 cm, uma seta e 700 m.', 'd:pensar b:repouso', 'mapa', 'mostrar o engano', 'aparecer', 'balao'),
+    F('t', 'Para passar para metros, o Dedé dividiu por dez.', 'conjunto', 'Um balão de pensamento sobre o Dedé com 7000 cm, uma seta e 700 m.', 'd:pensar b:repouso', 'mapa', 'mostrar o engano', 'aparecer', 'balao'),
+    V('d', 'Nossa, são setecentos metros de caminho!', 'conjunto', 'Dedé fala, apontando o mapa; nada mais se mexe.', 'b:repouso', 'mapa', 'mostrar o engano'),
     F('c', 'Setecentos metros parece certo para um caminho dentro do zoológico?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:repouso b:pensar', 'tudo', 'prever', alvo='balao', pausa=3),
     F('r', 'Parece demais. Setecentos metros seriam uns sete campos de futebol enfileirados. O engano é que um metro tem cem centímetros, e não dez.', 'detalhe', 'Ao lado do balão, sete campos de futebol desenhados em fila; depois uma fita de 1 m com 100 cm marcados ganha contorno.', '', 'balão', 'explicar o engano', 'contorno', 'fita-de-um-metro'),
     F('n', 'Então são sete mil centímetros em grupos de cem: setenta metros.', 'detalhe', 'Os 7000 cm se juntam em grupos de 100 cm e aparece 70 m grande.', '', 'mapa', 'contar junto', 'separar-juntar', 'metros'),
@@ -196,12 +205,13 @@ AULAS = {
  15: dict(
   objetivo='Garantir um resultado montando o pior caso, com o máximo permitido em cada caixa sem passar do limite, e acrescentando mais uma.',
   clipes=[
-   C('Garantir é pensar no pior caso', [H, D], 'quermesse', {D: 'dede-casa'},
+   C('Garantir é pensar no pior caso', [H, D, Zp], 'quermesse', {D: 'dede-casa'},
      ['saco-de-sorteio', 'bolinha-vermelha', 'bolinha-azul', 'numeral-grande', 'analogia-guarda-chuva-na-mochila'],
      'as quatro bolinhas do pior caso, duas vermelhas e duas azuis, fora do saco, enquanto quem assiste mostra nos dedos', [
     F('w', 'Na quermesse da escola, o Dedé tira bolinhas de um saco de pano sem olhar. Dentro tem bolinhas vermelhas e azuis, muitas de cada cor.', 'conjunto', 'Barraca da quermesse; Dedé com a mão dentro de um saco de pano; ao lado, uma bolinha vermelha e uma azul de amostra. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'saco', 'situar', 'aparecer', 'cena'),
     F('c', 'Quantas bolinhas ele precisa tirar para ter certeza de pegar três da mesma cor?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='saco', pausa=3),
-    F('e', 'Com sorte, três bolinhas já bastam. Mas sorte não é certeza. Para garantir, a gente imagina o pior que pode acontecer.', 'detalhe', 'Três bolinhas vermelhas saem do saco e depois voltam para dentro.', '', 'saco', 'separar sorte de certeza', 'troca-estado', 'bolinhas'),
+    Z('Eu tiro três bolinhas e pronto, todas da mesma cor!', 'conjunto', 'O Zappy aparece ao lado da barraca, longe do saco, e fala, animado.', 'h:escuta/curiosa d:repouso', 'saco', 'tentar o engano comum'),
+    F('e', 'Com sorte, Zappy, três bolinhas já bastam. Mas sorte não é certeza. Para garantir, a gente imagina o pior que pode acontecer.', 'detalhe', 'Três bolinhas vermelhas saem do saco e depois voltam para dentro.', '', 'saco', 'separar sorte de certeza', 'troca-estado', 'bolinhas'),
     F('n', 'O pior caso é sair o máximo sem formar três: duas vermelhas e duas azuis. São quatro bolinhas, e ainda não tem três da mesma cor.', 'detalhe', 'Saem do saco duas vermelhas e duas azuis, uma de cada vez, e ficam em duas filas de duas.', '', 'saco', 'montar o pior caso', 'contar', 'pior-caso'),
     F('p', 'A próxima bolinha só pode ser vermelha ou azul, e qualquer uma completa três. Então cinco bolinhas garantem. Para garantir, monte o pior caso e depois ponha mais uma.', 'detalhe', 'Uma quinta bolinha sai do saco com um ponto de interrogação; ela fica vermelha numa versão e azul na outra, e nas duas uma fila chega a três.', '', 'pior caso', 'nomear a ideia', 'aparecer', 'quinta-bolinha'),
     F('e', 'É como pôr o guarda-chuva na mochila num dia de sol: quem quer garantir se prepara para o caso mais difícil.', 'proximo', 'Desenho de 2 a 3 s: uma mochila aberta com um guarda-chuva dentro, sob um céu de sol com uma nuvem pequena.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
@@ -226,7 +236,8 @@ AULAS = {
      ['balde-colorido', 'bolinha-de-pingue-pongue', 'balao-de-pensamento', 'numeral-grande'],
      'os quatro baldes com quatro bolinhas e a bolinha a mais fazendo cinco num deles, enquanto quem assiste explica em voz alta', [
     F('w', 'Na quermesse, as bolinhas de pingue-pongue caem em quatro baldes. Ganha um prêmio quando algum balde fica com cinco bolinhas.', 'conjunto', 'Barraca da quermesse com quatro baldes coloridos em fila; Dedé segura uma cesta de bolinhas; Debinha ao lado. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'baldes', 'situar', 'aparecer', 'cena'),
-    F('t', 'O Dedé pensou: para garantir, cada balde precisa de cinco. Quatro baldes com cinco, vinte bolinhas.', 'conjunto', 'Um balão de pensamento sobre o Dedé com os quatro baldes cheios, cinco em cada, e o número 20.', 'd:pensar b:repouso', 'baldes', 'mostrar o engano', 'aparecer', 'balao'),
+    V('d', 'Para garantir, cada balde precisa de cinco bolinhas!', 'conjunto', 'Dedé fala, olhando os quatro baldes vazios; nada mais se mexe.', 'b:repouso', 'baldes', 'mostrar o engano', tom='[confident, clear, unhurried voice]'),
+    F('t', 'Quatro baldes com cinco, vinte bolinhas.', 'conjunto', 'Um balão de pensamento sobre o Dedé com os quatro baldes cheios, cinco em cada, e o número 20.', 'd:pensar b:repouso', 'baldes', 'mostrar o engano', 'aparecer', 'balao'),
     F('c', 'Precisa mesmo de vinte bolinhas?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:repouso b:pensar', 'tudo', 'prever', alvo='balao', pausa=3),
     F('r', 'Não precisa. O prêmio pede cinco em algum balde, e não em todos. O pior caso é quatro em cada balde, o máximo sem chegar a cinco: dezesseis bolinhas.', 'detalhe', 'Quatro bolinhas caem em cada balde, um de cada vez, e aparece 16; nenhum balde tem cinco.', '', 'baldes', 'explicar o engano', 'contar', 'pior-caso'),
     F('p', 'Mais uma bolinha cai num balde que já tem quatro e faz cinco. Então dezessete bolinhas garantem o prêmio.', 'detalhe', 'Uma bolinha a mais cai num balde, que pulsa com cinco; aparece 17.', '', 'outros baldes', 'contar junto', 'aparecer', 'balde-com-cinco'),

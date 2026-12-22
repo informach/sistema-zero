@@ -46,17 +46,20 @@ Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 ## Clipe video-12-conferir · Prova ou contraexemplo: a primeira casa nunca muda
 
-Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 83 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na bancada de projeto, a Debinha programa um sorteio de senhas: números de três algarismos diferentes, terminados em algarismo par.” | conjunto | Bancada de projeto; Debinha diante do notebook com três casas vazias de algarismo; Dedé ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado`; Dedé `sentado` | bancada | situar |
-| 2 | “Linha um: o último algarismo é par, cinco opções.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. “Último: par, 5 opções.” 2. “Primeiro: nem 0 nem o último, 8 opções.” 3. “Meio: 8 opções.” 4. “5 · 8 · 8 = 320.” | só a voz da Helena | bancada | mostrar o argumento |
-| 3 | “Que último algarismo derruba a linha dois?” | detalhe | As quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | procurar o contraexemplo |
-| 4 | “O zero.” | detalhe | Nas casas, o 0 entra na unidade; na centena, os nove algarismos de 1 a 9 acendem; a linha 2 ganha contorno. | só a voz da Helena | linhas 1, 3 e 4 | mostrar o contraexemplo |
-| 5 | “A linha dois supôs, sem dizer, que o último nunca é zero.” | detalhe | Ao lado da linha 2, o rótulo “supôs: o último não é 0”; embaixo, “a etapa depende de outra: dividir em casos”. | só a voz da Helena | linhas | nomear a condição |
-| 6 | “A Debinha reescreveu em dois casos: terminado em zero, nove vezes oito; terminado em dois, quatro, seis ou oito, quatro vezes oito vezes oito.” | conjunto | Debinha risca as linhas 2 e 4 e escreve dois casos: “termina em 0: 9 · 8” e “termina em 2, 4, 6 ou 8: 4 · 8 · 8”; Dedé confere. | Helena `apresentar` (satisfeita); Debinha `apontar-d`; Dedé `repouso` | bancada | corrigir |
-| 7 | “Some os dois casos em voz alta e diga por que agora a contagem vale.” | medio | A contagem corrigida parada, com os dois casos lado a lado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 2 | “Etapa por etapa, multiplico as opções e pronto, sem caso especial.” | conjunto | Debinha fala, digitando no notebook; nada mais se mexe. | Debinha `falando`; Helena `escuta` (curiosa); Dedé `sentado` | bancada | o plano da Debinha |
+| 3 | “Ela escreveu a contagem em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. “Último: par, 5 opções.” 2. “Primeiro: nem 0 nem o último, 8 opções.” 3. “Meio: 8 opções.” 4. “5 · 8 · 8 = 320.” | só a voz da Helena | bancada | mostrar o argumento |
+| 4 | “Que último algarismo derruba a linha dois?” | detalhe | As quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | procurar o contraexemplo |
+| 5 | “O zero.” | detalhe | Nas casas, o 0 entra na unidade; na centena, os nove algarismos de 1 a 9 acendem; a linha 2 ganha contorno. | só a voz da Helena | linhas 1, 3 e 4 | mostrar o contraexemplo |
+| 6 | “A linha dois supôs, sem dizer, que o último nunca é zero.” | detalhe | Ao lado da linha 2, o rótulo “supôs: o último não é 0”; embaixo, “a etapa depende de outra: dividir em casos”. | só a voz da Helena | linhas | nomear a condição |
+| 7 | “A Debinha reescreveu em dois casos: terminado em zero, nove vezes oito; terminado em dois, quatro, seis ou oito, quatro vezes oito vezes oito.” | conjunto | Debinha risca as linhas 2 e 4 e escreve dois casos: “termina em 0: 9 · 8” e “termina em 2, 4, 6 ou 8: 4 · 8 · 8”; Dedé confere. | Helena `apresentar` (satisfeita); Debinha `apontar-d`; Dedé `repouso` | bancada | corrigir |
+| 8 | “Some os dois casos em voz alta e diga por que agora a contagem vale.” | medio | A contagem corrigida parada, com os dois casos lado a lado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Etapa por etapa, multiplico as opções e pronto, sem caso especial.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** a contagem da Debinha separada em dois casos, enquanto quem assiste soma os dois em voz alta.
 

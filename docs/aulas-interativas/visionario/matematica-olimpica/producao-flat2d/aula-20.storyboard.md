@@ -6,12 +6,12 @@ Fala completa e Na tela: [roteiro da aula](../aulas/20-probabilidade-em.roteiro.
 
 ## Clipe video-20-ideia · Dois chutes no simulado
 
-Duração estimada: 105 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 103 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No simulado do Enem, o tempo acabou e o Dedé chutou duas questões de cinco alternativas.” | conjunto | Sala da 2ª série; Dedé de uniforme diante da folha de respostas com duas questões em branco; o relógio da sala no fim da prova; Debinha na carteira ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | folha de respostas | situar |
-| 2 | “A Debinha arriscou: ou ele acerta alguma, ou não acerta nenhuma, então é meio a meio.” | detalhe | No quadro branco, a conjectura da Debinha: “acertar alguma ou nenhuma: 1/2?”. | Debinha `pensar` | folha | registrar a conjectura |
+| 2 | “Ou você acerta alguma, ou nenhuma: aposto em meio a meio.” | detalhe | Debinha fala, virada para o Dedé; no quadro branco aparece a conjectura dela: “acertar alguma ou nenhuma: 1/2?”; nada mais se mexe. | Debinha `falando`; Helena `escuta` (curiosa); Dedé `repouso` | folha | a aposta da Debinha |
 | 3 | “Dois resultados possíveis querem dizer duas chances iguais?” | detalhe | Nada se mexe; a conjectura parada, com o ponto de interrogação. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | pôr a conjectura à prova |
 | 4 | “Na tabela, cada linha é a letra marcada na primeira questão, e cada coluna, a da segunda: vinte e cinco casas, todas com a mesma chance quando o chute é ao acaso.” | detalhe | Tabela 5 × 5 com as letras A a E nas linhas (1ª questão) e nas colunas (2ª questão); a linha e a coluna da letra certa acesas; embaixo, 5 × 5 = 25. | só a voz da Helena | conjectura | listar os casos |
 | 5 | “Sem acerto, sobram quatro letras erradas em cada questão: dezesseis casas.” | detalhe | As 16 casas sem acerto ficam cinza, num quadrado 4 × 4; as 9 restantes ganham contorno verde; embaixo, 9/25. | só a voz da Helena | tabela | contar pelo contrário |
@@ -20,6 +20,8 @@ Duração estimada: 105 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 | 8 | “Nas questões do Dedé, confirma: quatro quintos vezes quatro quintos.” | medio | Na área Casos: “chutes separados: 4/5 × 4/5” com um visto; “mesma letra, mesma resposta certa: 4/5” com um X vermelho. | Dedé `surpresa` | afirmação | o caso que confirma e o que derruba |
 | 9 | “A condição que salva: chutes independentes, em que saber um não muda a chance do outro.” | medio | Na área Condição: “chutes independentes”, com contorno verde. | Helena `apresentar` (satisfeita) | casos | a condição |
 | 10 | “Escreva, em forma de conta, a chance de pelo menos um acerto em três chutes independentes.” | conjunto | Volta à tabela, à notação e ao quadro de fronteira, parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Ou você acerta alguma, ou nenhuma: aposto em meio a meio.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** a tabela cinco por cinco com as nove casas de acerto contornadas, a notação P(A) = 1 − P(Ā) e o quadro de fronteira completo, parados, enquanto quem assiste escreve a conta para três chutes.
 

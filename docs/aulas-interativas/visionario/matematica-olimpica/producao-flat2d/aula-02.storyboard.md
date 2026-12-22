@@ -48,17 +48,20 @@ Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 ## Clipe video-2-conferir · Prova ou contraexemplo: o desconto que volta
 
-Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-da-debinha-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-da-debinha-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na loja online, o tênis que a Debinha quer custa duzentos reais.” | conjunto | Quarto da Debinha; ela com o celular, a loja online aberta no notebook: tênis, R$ 200, “−20% hoje”, “+20% amanhã”. Dedé na porta. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `sentado` | notebook | situar |
-| 2 | “Ela escreveu em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. “20% = 1/5.” 2. “Hoje perde 1/5.” 3. “Amanhã ganha 1/5.” 4. “Logo, volta ao preço de antes, para qualquer porcentagem.” | só a voz da Helena | notebook | mostrar o argumento em linhas |
-| 3 | “Calcule os dois preços e procure a linha que falha.” | detalhe | Nada se mexe; as quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `repouso` | tudo | procurar o contraexemplo |
-| 4 | “Hoje, um quinto de duzentos são quarenta: cento e sessenta.” | detalhe | Ao lado da linha 4: 200 − 40 = 160 e 160 + 32 = 192, com um X no “volta ao preço”; sob 1/5 da linha 2, “de 200”; sob o da linha 3, “de 160”. | Helena `apresentar` (atencao); Dedé `repouso`; Debinha `pensar` | linhas 1 a 3 | explicar sem julgar e nomear a condição |
-| 5 | “Com a porcentagem p, o preço vira um menos p, vezes um mais p, que é um menos p ao quadrado: menor que antes para todo p entre zero e um.” | detalhe | Embaixo: (1 − p)(1 + p) = 1 − p², com “0 < p < 1” e a seta “sempre menor”. | só a voz da Helena | linhas | mostrar o domínio do argumento |
-| 6 | “A Debinha reescreveu a linha quatro: o desconto é do preço cheio, e o aumento, do preço com desconto; o preço final é um menos p ao quadrado vezes o de antes.” | conjunto | Debinha risca a linha 4 e escreve “O aumento é do preço com desconto: final = (1 − p²) · inicial.”; Dedé confere. | Helena `apresentar` (satisfeita); Dedé `repouso`; Debinha `apontar-d` | notebook | reescrever com a condição |
-| 7 | “Explique em voz alta por que o preço final só volta ao de antes quando p é zero.” | medio | A prova reescrita parada, com a conta 1 − p² embaixo. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 2 | “Perde e ganha a mesma porcentagem: aposto que fica elas por elas.” | conjunto | Debinha fala, com o celular na mão, olhando as duas etiquetas; nada mais se mexe. | Debinha `falando`; Helena `escuta` (curiosa); Dedé `repouso` | notebook | a aposta da Debinha |
+| 3 | “Ela escreveu em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. “20% = 1/5.” 2. “Hoje perde 1/5.” 3. “Amanhã ganha 1/5.” 4. “Logo, volta ao preço de antes, para qualquer porcentagem.” | só a voz da Helena | notebook | mostrar o argumento em linhas |
+| 4 | “Calcule os dois preços e procure a linha que falha.” | detalhe | Nada se mexe; as quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `repouso` | tudo | procurar o contraexemplo |
+| 5 | “Hoje, um quinto de duzentos são quarenta: cento e sessenta.” | detalhe | Ao lado da linha 4: 200 − 40 = 160 e 160 + 32 = 192, com um X no “volta ao preço”; sob 1/5 da linha 2, “de 200”; sob o da linha 3, “de 160”. | Helena `apresentar` (atencao); Dedé `repouso`; Debinha `pensar` | linhas 1 a 3 | explicar sem julgar e nomear a condição |
+| 6 | “Com a porcentagem p, o preço vira um menos p, vezes um mais p, que é um menos p ao quadrado: menor que antes para todo p entre zero e um.” | detalhe | Embaixo: (1 − p)(1 + p) = 1 − p², com “0 < p < 1” e a seta “sempre menor”. | só a voz da Helena | linhas | mostrar o domínio do argumento |
+| 7 | “A Debinha reescreveu a linha quatro: o desconto é do preço cheio, e o aumento, do preço com desconto; o preço final é um menos p ao quadrado vezes o de antes.” | conjunto | Debinha risca a linha 4 e escreve “O aumento é do preço com desconto: final = (1 − p²) · inicial.”; Dedé confere. | Helena `apresentar` (satisfeita); Dedé `repouso`; Debinha `apontar-d` | notebook | reescrever com a condição |
+| 8 | “Explique em voz alta por que o preço final só volta ao de antes quando p é zero.” | medio | A prova reescrita parada, com a conta 1 − p² embaixo. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Perde e ganha a mesma porcentagem: aposto que fica elas por elas.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** a prova da Debinha com a linha quatro reescrita e a conta (1 − p)(1 + p) = 1 − p², parada, enquanto quem assiste explica quando o preço volta.
 

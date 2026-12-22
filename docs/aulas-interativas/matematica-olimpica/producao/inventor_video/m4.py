@@ -1,6 +1,10 @@
 """Inventor, módulo 4: aulas 13 a 16 (o volume do bloco e de um sólido que é parte dele, pares numa tabela com um
-proibido, o pior caso para garantir, a urna que muda depois de cada retirada)."""
-from . import B, C, D, F, H, X
+proibido, o pior caso para garantir, a urna que muda depois de cada retirada).
+
+O Zappy entra na aula 13, clipe 1 (generaliza a metade da rampa), na aula 15, clipe 1 (propõe tirar a sacola
+inteira) e na aula 16, clipe 2 (pergunta por que a segunda chance não é metade). O Dedé ou a Debinha falam no
+clipe 3 de cada aula (o engano)."""
+from . import B, C, D, F, H, V, X, Z, Zp
 
 FIGURINOS = {
     'dede-inventor-acampamento': ('Dedé', 'Jaqueta corta-vento azul-marinho fechada sobre a camiseta, calça de tactel cinza, tênis vermelho e uma lanterna na mão', '**falta**'),
@@ -20,7 +24,7 @@ AULAS = {
   rever=('No vídeo: o volume do bloco é a área da base vezes a altura.',
          'No vídeo: primeiro o volume do bloco inteiro, depois a fração que o sólido ocupa.'),
   clipes=[
-   C('Camadas e uma rampa de areia', [H, D, B], 'feira-de-ciencias', {D: 'dede-inventor-feira', B: 'debinha-inventor-feira'},
+   C('Camadas e uma rampa de areia', [H, D, B, Zp], 'feira-de-ciencias', {D: 'dede-inventor-feira', B: 'debinha-inventor-feira'},
      ['caixa-transparente', 'cubinho', 'rampa-oca', 'balde-de-areia', 'quadro-de-investigacao', 'numeral-grande'],
      'a caixa com uma rampa de areia despejada e a marca da metade, enquanto quem assiste mostra com as mãos o espaço da caixa e o da rampa', [
     F('w', 'Na feira de ciências, o estande do Dedé e da Debinha compara sólidos enchendo cada um de areia.', 'conjunto', 'Ginásio da feira; Dedé e Debinha de jaleco atrás da bancada, com uma caixa transparente, uma rampa oca de acrílico e um balde de areia. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'bancada', 'situar', 'aparecer', 'cena'),
@@ -29,7 +33,8 @@ AULAS = {
     F('e', 'Agora a rampa: ela tem o mesmo fundo e a mesma altura da caixa, mas é cortada na diagonal.', 'detalhe', 'A rampa oca ao lado da caixa, na mesma escala; o fundo dela acende igual ao da caixa e a altura também.', '', 'caixa', 'apresentar o problema', 'contorno', 'rampa'),
     F('c', 'Quantas rampas cheias de areia você acha que enchem a caixa?', 'conjunto', 'Nada se mexe; a área Hipótese do quadro de investigação, atrás da bancada, pulsa.', 'h:escuta/curiosa d:pensar b:pensar', 'tudo', 'levantar uma hipótese', 'lugar-vazio', 'hipotese', pausa=3),
     F('p', 'O teste: a Debinha encheu a rampa de areia e despejou na caixa duas vezes. Na segunda, a caixa ficou cheia. Então a rampa ocupa metade da caixa: dezoito cubinhos.', 'detalhe', 'A areia da rampa cai na caixa até a marca da metade; a segunda leva até a borda; o rótulo 36 ÷ 2 = 18 aparece.', '', 'caixa', 'testar', 'troca-estado', 'caixa'),
-    F('t', 'Mas atenção: a metade vale para essa rampa. Um sólido com outro formato, de mesmo fundo e mesma altura, pode ocupar outra fração, e só o teste diz qual.', 'medio', 'Helena de volta; atrás dela, na bancada, uma pirâmide oca ainda vazia ao lado da caixa.', 'h:apresentar/atencao', 'bancada', 'o limite da hipótese', 'aparecer', 'cena'),
+    Z('Então qualquer sólido com o mesmo fundo e a mesma altura vale metade?', 'medio', 'O Zappy aparece na ponta da bancada, longe da caixa e da areia, e fala.', 'h:escuta/curiosa d:repouso b:repouso', 'caixa', 'tentar o engano comum'),
+    F('t', 'Calma, Zappy: a metade vale para essa rampa. Um sólido com outro formato, de mesmo fundo e mesma altura, pode ocupar outra fração, e só o teste diz qual.', 'medio', 'Helena de volta; atrás dela, na bancada, uma pirâmide oca ainda vazia ao lado da caixa.', 'h:apresentar/atencao z:pensando', 'bancada', 'o limite da hipótese', 'aparecer', 'cena'),
     F('u', 'Com as mãos, mostre o espaço da caixa inteira e, depois, o espaço da rampa.', 'detalhe', 'Volta à caixa com a areia de uma rampa na metade, parada.', 'h:escuta/atencao', 'tudo', 'passar a vez', 'contorno', 'caixa', pausa=3),
     X('u', 'Agora clique em Próxima parte.'),
    ]),
@@ -51,7 +56,8 @@ AULAS = {
      ['forma-de-vela', 'parafina', 'cubinho', 'balao-de-pensamento', 'numeral-grande'],
      'o bloco de nove por seis com a pirâmide dentro e as duas contas, enquanto quem assiste explica em voz alta', [
     F('w', 'A Debinha vai fazer velas numa forma de pirâmide. A base da forma tem nove centímetros quadrados, e a altura é seis centímetros.', 'conjunto', 'Cozinha; Debinha com uma forma de vela em pirâmide e um pote de parafina; Dedé ao lado. Na forma, “base 9” e “altura 6”. Helena à esquerda.', 'h:apresentar/curiosa b:repouso d:repouso', 'forma', 'situar', 'aparecer', 'cena'),
-    F('t', 'Ela lembrou que a pirâmide é um terço do prisma e fez a conta: nove dividido por três, três centímetros cúbicos de parafina.', 'conjunto', 'Um balão de pensamento sobre a Debinha com 9 ÷ 3 = 3.', 'b:pensar d:repouso', 'forma', 'mostrar o engano', 'aparecer', 'balao'),
+    F('t', 'Ela lembrou que a pirâmide é um terço do prisma.', 'conjunto', 'Um balão de pensamento sobre a Debinha com “pirâmide = ⅓ do prisma”.', 'b:pensar d:repouso', 'forma', 'mostrar o engano', 'aparecer', 'balao'),
+    V('b', 'Então é nove dividido por três: três centímetros cúbicos de parafina.', 'conjunto', 'Debinha fala, já abrindo o pote de parafina; no balão aparece 9 ÷ 3 = 3; nada mais se mexe.', 'd:repouso', 'forma', 'mostrar o engano', 'aparecer', tom='[confident, clear, unhurried voice]'),
     F('c', 'O que ficou de fora dessa conta?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:repouso d:pensar', 'tudo', 'localizar a falha', alvo='balao', pausa=3),
     F('r', 'A altura. A pirâmide é um terço do prisma, mas o prisma não é só a base: são seis camadas de nove, cinquenta e quatro centímetros cúbicos.', 'detalhe', 'Um prisma de base 9 envolve a forma; seis camadas de 9 sobem uma de cada vez; embaixo, 9 × 6 = 54.', '', 'balão', 'explicar o engano', 'contar', 'camadas'),
     F('n', 'Um terço de cinquenta e quatro são dezoito. A vela gasta dezoito centímetros cúbicos, seis vezes mais do que a conta dela.', 'detalhe', 'O 54 se divide em três partes de 18; uma acende dentro da pirâmide; ao lado, o 3 do balão, bem pequeno.', '', 'prisma', 'mostrar o resultado', 'separar-juntar', 'prisma'),
@@ -98,7 +104,7 @@ AULAS = {
      ['notebook', 'avatar-do-jogo', 'bone', 'jaqueta', 'balao-de-pensamento', 'tabela-de-pares'],
      'a tabela de três bonés por quatro jaquetas, cheia, enquanto quem assiste explica em voz alta', [
     F('w', 'No jogo do Dedé, o avatar escolhe um boné e uma jaqueta. Ele desenhou três bonés e quatro jaquetas.', 'conjunto', 'Quarto do Dedé; no notebook, um avatar com 3 bonés de um lado e 4 jaquetas do outro; Debinha sentada ao lado. Helena à esquerda.', 'h:apresentar/curiosa d:sentado b:sentado', 'notebook', 'situar', 'aparecer', 'cena'),
-    F('t', 'Ele anunciou no grupo da turma: três mais quatro, sete visuais diferentes para o avatar.', 'conjunto', 'Um balão de pensamento sobre o Dedé com 3 + 4 = 7.', 'd:pensar b:repouso', 'notebook', 'mostrar o engano', 'aparecer', 'balao'),
+    V('d', 'Três bonés mais quatro jaquetas: sete visuais diferentes para o avatar!', 'conjunto', 'Dedé fala, digitando no grupo da turma pelo celular; um balão sobre ele com 3 + 4 = 7; nada mais se mexe.', 'b:repouso', 'notebook', 'mostrar o engano', 'aparecer'),
     F('c', 'O que a conta do Dedé está contando?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:repouso b:pensar', 'tudo', 'localizar a falha', alvo='balao', pausa=3),
     F('r', 'Três mais quatro conta as peças que ele desenhou, e não os visuais. Um visual é um par, um boné com uma jaqueta.', 'detalhe', 'As 7 peças soltas aparecem enfileiradas; depois uma linha liga um boné a uma jaqueta e forma um avatar.', '', 'balão', 'explicar o engano', 'mover', 'pecas'),
     F('n', 'Cada boné vai com as quatro jaquetas: são três linhas de quatro, doze visuais.', 'detalhe', 'Uma tabela de 3 linhas e 4 colunas se enche de avatares, uma linha de cada vez; embaixo, 3 × 4 = 12.', '', 'peças', 'contar junto', 'contar', 'tabela'),
@@ -114,12 +120,13 @@ AULAS = {
   rever=('No vídeo: garantir é vencer o pior caso: espalhe o máximo sem chegar lá e ponha mais uma.',
          'No vídeo: no pior caso, todos os montes ficam com uma a menos do que o pedido.'),
   clipes=[
-   C('Meias no escuro', [H, D], 'acampamento-da-escola', {D: 'dede-inventor-acampamento'},
+   C('Meias no escuro', [H, D, Zp], 'acampamento-da-escola', {D: 'dede-inventor-acampamento'},
      ['sacola-de-meias', 'meia-preta', 'meia-branca', 'lanterna', 'quadro-de-investigacao', 'numeral-grande'],
      'as quatro meias do pior caso, duas pretas e duas brancas, e a quinta pulsando, enquanto quem assiste mostra nos dedos a conta', [
     F('w', 'No acampamento da escola, a lanterna do Dedé apagou. Na sacola, há meias pretas e brancas misturadas, e ele precisa de duas da mesma cor.', 'conjunto', 'Barraca à noite; Dedé de jaqueta corta-vento, com a lanterna apagada na mão, diante de uma sacola de meias. Helena à esquerda.', 'h:apresentar/curiosa d:pensar', 'sacola', 'situar', 'aparecer', 'cena'),
     F('c', 'Quantas meias ele precisa tirar, sem ver, para ter certeza de um par da mesma cor?', 'conjunto', 'Nada se mexe; a área Hipótese do quadro de investigação pulsa.', 'h:escuta/curiosa d:pensar', 'tudo', 'levantar uma hipótese', 'lugar-vazio', 'hipotese', pausa=3),
-    F('t', 'Duas podem dar certo, se ele tiver sorte. Mas pode vir uma preta e uma branca.', 'detalhe', 'Duas meias saem da sacola: uma preta e uma branca, lado a lado.', '', 'sacola', 'testar', 'aparecer', 'meias'),
+    Z('Fácil: e se ele tirar a sacola inteira de uma vez?', 'conjunto', 'O Zappy aparece no alto da barraca, longe da sacola, e fala.', 'h:escuta/curiosa d:pensar', 'sacola', 'propor o caso de fronteira'),
+    F('t', 'Garante, Zappy, mas a graça é achar o menor número que dá certeza. Duas podem dar certo, se ele tiver sorte. Mas pode vir uma preta e uma branca.', 'detalhe', 'Duas meias saem da sacola: uma preta e uma branca, lado a lado.', 'z:pensando', 'sacola', 'testar', 'aparecer', 'meias', ancora='Duas podem dar certo, se ele tiver sorte.'),
     F('n', 'Esse é o pior caso: espalhar o máximo sem chegar lá. A terceira meia vai ser preta ou branca, e as duas cores já estão na mão. Três meias garantem um par.', 'detalhe', 'Uma terceira meia sai, ainda cinza; ela se divide em duas possibilidades, preta e branca, e cada uma forma par com a meia igual.', '', 'as duas meias', 'nomear a ideia', 'troca-estado', 'meias'),
     F('p', 'Garantir é vencer o pior caso: espalhe o máximo sem chegar lá e ponha mais uma.', 'detalhe', 'Na área Teste do quadro, “pior caso + 1”, com o pior caso desenhado como uma meia de cada cor.', '', 'meias', 'notação com significado', 'aparecer', 'teste'),
     F('c', 'E se o Dedé quisesse três meias da mesma cor? Qual é o pior caso agora?', 'detalhe', 'Nada se mexe.', '', 'tudo', 'prever', alvo='meias', pausa=3, ancora='Qual é o pior caso agora?'),
@@ -145,7 +152,8 @@ AULAS = {
      ['saco-de-bolinhas', 'bolinha-laranja', 'bolinha-branca', 'raquete', 'balao-de-pensamento', 'numeral-grande'],
      'os dois montes de duas bolinhas e a quinta pulsando, enquanto quem assiste explica em voz alta', [
     F('w', 'No torneio de pingue-pongue, as bolinhas ficam num saco escuro, laranjas e brancas. Para garantir duas da mesma cor, três bolinhas bastam.', 'conjunto', 'Pátio coberto; Debinha e Dedé de roupa de time junto à mesa, com o saco de bolinhas pendurado na rede. Helena à esquerda.', 'h:apresentar/curiosa b:repouso d:repouso', 'saco', 'situar', 'aparecer', 'cena'),
-    F('t', 'A Debinha criou uma regra: é sempre o número de cores mais um. E usou para garantir três bolinhas da mesma cor: duas cores mais um, três bolinhas.', 'conjunto', 'Um balão de pensamento sobre a Debinha com “cores + 1” e 2 + 1 = 3.', 'b:pensar d:repouso', 'saco', 'mostrar o engano', 'aparecer', 'balao'),
+    V('b', 'Achei a regra: é sempre o número de cores mais um.', 'conjunto', 'Debinha fala, com uma bolinha em cada mão; um balão de pensamento sobre ela com “cores + 1”; nada mais se mexe.', 'd:repouso', 'saco', 'mostrar o engano', 'aparecer', tom='[confident, clear, unhurried voice]'),
+    F('t', 'Ela usou a regra para garantir três bolinhas da mesma cor: duas cores mais um, três bolinhas.', 'conjunto', 'No balão, embaixo de “cores + 1”, aparece 2 + 1 = 3.', 'b:pensar d:repouso', 'saco', 'mostrar o engano', 'aparecer', 'balao'),
     F('c', 'Três bolinhas garantem mesmo três da mesma cor?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:repouso d:pensar', 'tudo', 'localizar a falha', alvo='balao', pausa=3),
     F('r', 'Não garantem: pode vir laranja, branca e laranja, só duas iguais. A regra bateu no primeiro caso porque ele pedia duas; ela não diz o porquê.', 'detalhe', 'Três bolinhas saem do saco: laranja, branca, laranja; as duas laranjas ganham contorno e a contagem para em 2.', '', 'balão', 'explicar o engano', 'aparecer', 'bolinhas'),
     F('n', 'O pior caso para três iguais é duas de cada cor: quatro bolinhas sem conseguir. A quinta garante.', 'detalhe', 'Dois montes, 2 laranjas e 2 brancas; uma quinta bolinha pulsa acima deles.', '', 'montes', 'contar junto', 'separar-juntar', 'montes'),
@@ -174,7 +182,7 @@ AULAS = {
     F('u', 'Diga em voz alta a chance do Dedé se a Debinha tivesse devolvido o papel.', 'detalhe', 'O saco com os papéis e as duas frações, parados.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', 'contorno', 'fracao', pausa=3),
     X('u', 'Agora clique em Próxima parte.'),
    ]),
-   C('Todos os casos ou uma fração da fração', [H, D, B], 'laboratorio-maker', {D: 'dede-inventor', B: 'debinha-inventor'},
+   C('Todos os casos ou uma fração da fração', [H, D, B, Zp], 'laboratorio-maker', {D: 'dede-inventor', B: 'debinha-inventor'},
      ['ficha-dourada', 'ficha-cinza', 'saquinho', 'tabela-de-pares', 'barra-de-chance', 'cartao-do-plano', 'urna-do-jogo'],
      'a urna do jogo com duas peças A e cinco peças B, nenhuma retirada, e o cartão do plano ao lado: a aposta fica com quem assiste', [
     F('w', 'Num saquinho, há quatro fichas: duas douradas e duas cinzas. Tirando duas, sem devolver, qual é a chance de as duas serem douradas?', 'conjunto', 'Laboratório maker; na bancada, um saquinho e 4 fichas, 2 douradas e 2 cinzas; Debinha e Dedé sentados. Helena à esquerda.', 'h:apresentar/curiosa d:sentado b:sentado', 'fichas', 'situar', 'aparecer', 'cena'),
@@ -182,7 +190,8 @@ AULAS = {
     F('e', 'O Dedé foi por etapas: a primeira dourada sai em metade das vezes. Depois, sobram três fichas, e uma é dourada: um terço. Então as duas juntas são um terço da metade.', 'comparacao', 'Na metade direita, na mesma altura, uma barra inteira; metade acende; dessa metade, um terço acende mais forte.', '', 'tabela da Debinha', 'mostrar a estratégia 2', 'barra', 'barra-do-dede'),
     F('c', 'Um terço da metade é a mesma coisa que dois em doze?', 'comparacao', 'As duas metades paradas.', '', 'tudo', 'comparar estratégias', alvo='duas-estrategias', pausa=3),
     F('p', 'É: os dois dão um sexto. A tabela mostra cada caso, e a barra mostra o motivo: a chance das duas juntas é uma fração da chance da primeira.', 'comparacao', 'O 2/12 da tabela vira 1/6; na barra, o pedaço mais forte ganha o rótulo 1/6; os dois rótulos acendem juntos.', '', 'as duas estratégias', 'nomear a ideia', 'comparar', 'duas-estrategias'),
-    F('t', 'E por que o Dedé usou um em três, e não de novo metade? Porque a urna mudou depois da primeira retirada.', 'detalhe', 'A urna de 4 fichas vira uma urna de 3, com 1 dourada.', '', 'barra', 'retomar a ideia', 'troca-estado', 'urna'),
+    Z('Por que na segunda o Dedé usou um terço, e não metade de novo?', 'comparacao', 'O Zappy aparece no canto da barra do Dedé, longe da tabela e dos rótulos, e fala.', 'h:escuta/curiosa d:repouso b:repouso', 'as duas metades', 'fazer a pergunta de quem assiste'),
+    F('t', 'Boa pergunta, Zappy: porque a urna mudou depois da primeira retirada.', 'detalhe', 'A urna de 4 fichas vira uma urna de 3, com 1 dourada.', 'z:pensando', 'barra', 'retomar a ideia', 'troca-estado', 'urna'),
     F('u', 'Agora é a sua vez. O plano tem três passos: a primeira retirada, a segunda retirada e as duas juntas.', 'medio', 'Fusão para o palco do jogo da aula 16; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “A 1ª retirada”, “A 2ª retirada”, “As duas”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
     F('e', 'Na urna há duas peças A e cinco peças B.', 'conjunto', 'Visual do jogo: a urna com 2 peças A e 5 peças B, nenhuma retirada.', 'h:apontar-d/atencao', 'urna', 'apresentar o caso', 'aparecer', 'urna-do-jogo'),
     F('c', 'Antes de tirar, aposte: tirar duas A seguidas é mais ou menos provável do que tirar uma A só?', 'conjunto', 'Nenhuma peça sai.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'urna-do-jogo', pausa=3),
@@ -192,7 +201,8 @@ AULAS = {
      ['pacote-de-figurinhas', 'figurinha-rara', 'figurinha-comum', 'balao-de-pensamento', 'barra-de-chance'],
      'a barra com metade acesa e dois quintos dela mais fortes, enquanto quem assiste explica em voz alta', [
     F('w', 'O Dedé tem seis figurinhas viradas para baixo: três raras e três comuns. Ele vai tirar duas, sem devolver.', 'conjunto', 'Quarto do Dedé; 6 figurinhas viradas na escrivaninha; Dedé de mão estendida; Debinha observando. Helena à esquerda.', 'h:apresentar/curiosa d:sentado b:repouso', 'figurinhas', 'situar', 'aparecer', 'cena'),
-    F('t', 'Ele calculou a chance de tirar duas raras: metade são raras, então é metade vezes metade, um quarto.', 'conjunto', 'Um balão de pensamento sobre o Dedé com ½ × ½ = ¼.', 'd:pensar b:repouso', 'figurinhas', 'mostrar o engano', 'aparecer', 'balao'),
+    F('t', 'Ele quer saber a chance de tirar duas raras.', 'conjunto', 'Dedé olha as seis figurinhas viradas, pensando.', 'd:pensar b:repouso', 'figurinhas', 'apresentar a pergunta', 'nenhum', 'figurinhas'),
+    V('d', 'Moleza: metade são raras, então é metade vezes metade, um quarto.', 'conjunto', 'Dedé fala, com a mão sobre as figurinhas; um balão de pensamento sobre ele com ½ × ½ = ¼; nada mais se mexe.', 'b:repouso', 'figurinhas', 'mostrar o engano', 'aparecer', tom='[confident, clear, unhurried voice]'),
     F('c', 'Em que retirada a conta do Dedé escorregou?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:repouso b:pensar', 'tudo', 'localizar a falha', alvo='balao', pausa=3),
     F('r', 'Na segunda. A primeira rara sai mesmo em metade das vezes. Mas, depois que ela sai, sobram cinco figurinhas, e só duas são raras: dois quintos, que é menos que metade.', 'detalhe', 'Uma figurinha rara sai do grupo; as 5 que sobram acendem, 2 raras e 3 comuns; a fração 2/5 aparece.', '', 'balão', 'explicar o engano', 'contar', 'figurinhas'),
     F('n', 'As duas raras juntas são dois quintos da metade: um quinto, um pouco menos que o um quarto do Dedé.', 'detalhe', 'Uma barra inteira; metade acende; dessa metade, dois quintos acendem mais forte e ganham o rótulo 1/5; ao lado, uma marca de 1/4 um pouco maior.', '', 'figurinhas', 'mostrar o resultado', 'barra', 'barra'),

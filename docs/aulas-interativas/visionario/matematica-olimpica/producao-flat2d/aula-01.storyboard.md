@@ -56,17 +56,20 @@ Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 ## Clipe video-1-conferir · Prova ou contraexemplo: o maior número par
 
-Duração estimada: 90 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na eleição do grêmio, cada chapa escolhe o número da cédula.” | conjunto | Bancada de projeto com cartazes da eleição; Dedé com três cartões na mão; Debinha recortando a cédula de exemplo. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `repouso` | bancada | situar |
-| 2 | “O Dedé quer o maior número possível e escreveu em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. “Decrescente dá o maior.” 2. “2, 5, 8 → 852, par.” 3. “2, 6, 4 → 642, par.” 4. “Logo, decrescente dá sempre o maior par.” | só a voz da Helena | bancada | mostrar o argumento em linhas |
-| 3 | “Procure três cartões que derrubam a linha quatro.” | detalhe | Nada se mexe; as quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | procurar o contraexemplo |
-| 4 | “Com três, cinco e oito, a ordem decrescente dá oitocentos e cinquenta e três, que é ímpar.” | detalhe | Ao lado da linha 4, os cartões 3, 5 e 8 formam 853 com um X; a unidade 3 ganha contorno e o rótulo “o menor cartão”. | Helena `apresentar` (atencao); Dedé `pensar`; Debinha `repouso` | linhas 1 a 3 | explicar sem julgar e nomear a condição |
-| 5 | “Se o menor cartão é ímpar e há algum par, o maior número par põe na unidade o menor cartão par e os outros em ordem decrescente: quinhentos e trinta e oito.” | detalhe | Embaixo, os cartões se reorganizam: 5 e 3 em ordem decrescente na frente, 8 na unidade: 538. | só a voz da Helena | linhas | mostrar o domínio do argumento |
-| 6 | “O Dedé reescreveu a linha quatro: se o menor cartão é par, a ordem decrescente dá o maior número par.” | conjunto | Dedé risca a linha 4 e escreve “Se o menor cartão é par, decrescente dá o maior par.”; Debinha confere por cima do ombro. | Helena `apresentar` (satisfeita); Dedé `apontar-d`; Debinha `repouso` | bancada | reescrever com a condição |
-| 7 | “Enuncie em voz alta a regra para o maior número ímpar, com a condição que ela precisa.” | medio | A prova reescrita parada, com o 538 embaixo. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 2 | “Quero a cédula com o maior número par: vou de ordem decrescente.” | conjunto | Dedé fala, abrindo os três cartões em leque; nada mais se mexe. | Dedé `falando`; Helena `escuta` (curiosa); Debinha `repouso` | bancada | a aposta do Dedé |
+| 3 | “Ele escreveu em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. “Decrescente dá o maior.” 2. “2, 5, 8 → 852, par.” 3. “2, 6, 4 → 642, par.” 4. “Logo, decrescente dá sempre o maior par.” | só a voz da Helena | bancada | mostrar o argumento em linhas |
+| 4 | “Procure três cartões que derrubam a linha quatro.” | detalhe | Nada se mexe; as quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | procurar o contraexemplo |
+| 5 | “Com três, cinco e oito, a ordem decrescente dá oitocentos e cinquenta e três, que é ímpar.” | detalhe | Ao lado da linha 4, os cartões 3, 5 e 8 formam 853 com um X; a unidade 3 ganha contorno e o rótulo “o menor cartão”. | Helena `apresentar` (atencao); Dedé `pensar`; Debinha `repouso` | linhas 1 a 3 | explicar sem julgar e nomear a condição |
+| 6 | “Se o menor cartão é ímpar e há algum par, o maior número par põe na unidade o menor cartão par e os outros em ordem decrescente: quinhentos e trinta e oito.” | detalhe | Embaixo, os cartões se reorganizam: 5 e 3 em ordem decrescente na frente, 8 na unidade: 538. | só a voz da Helena | linhas | mostrar o domínio do argumento |
+| 7 | “O Dedé reescreveu a linha quatro: se o menor cartão é par, a ordem decrescente dá o maior número par.” | conjunto | Dedé risca a linha 4 e escreve “Se o menor cartão é par, decrescente dá o maior par.”; Debinha confere por cima do ombro. | Helena `apresentar` (satisfeita); Dedé `apontar-d`; Debinha `repouso` | bancada | reescrever com a condição |
+| 8 | “Enuncie em voz alta a regra para o maior número ímpar, com a condição que ela precisa.” | medio | A prova reescrita parada, com o 538 embaixo. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Quero a cédula com o maior número par: vou de ordem decrescente.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a prova do Dedé com a linha quatro reescrita, os cartões 3, 5 e 8 e o 538 embaixo, enquanto quem assiste enuncia a regra do maior ímpar.
 

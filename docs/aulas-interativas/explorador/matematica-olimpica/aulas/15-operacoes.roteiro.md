@@ -6,7 +6,7 @@
 
 **Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-15.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
 **Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
@@ -28,12 +28,12 @@
 
 **Clipe:** `video-15-ideia`
 
-**Na tela:** No "O Dedé quer guardar dez carrinhos em garagens de brinquedo, e em cada garagem cabem quatro.", Dedé no tapete com dez carrinhos e garagens de quatro vagas. Helena à esquerda. No "Quantas garagens ele precisa para guardar todos?", pausa de 3 s: nada se mexe. No "Uma garagem cheia guarda quatro.", duas garagens se enchem, quatro carrinhos de cada vez; o 4 e o 8 aparecem. No "Sobraram dois carrinhos.", os dois carrinhos que sobraram pulsam fora das garagens. No "Então são três garagens: duas cheias e uma com dois carrinhos.", os dois carrinhos entram numa terceira garagem. No "É como um passeio de carro: se sobra uma pessoa, precisa de mais um carro, mesmo que ele vá meio vazio.", desenho de 2 a 3 s: dois carros cheios e um terceiro com uma pessoa só. No "Mostre nos dedos quantas garagens o Dedé usou.", pausa de 3 s: volta ao tapete; as três garagens paradas.
+**Na tela:** No "O Dedé quer guardar dez carrinhos em garagens de brinquedo, e em cada garagem cabem quatro.", Dedé no tapete com dez carrinhos e garagens de quatro vagas. Helena à esquerda. No "Quantas garagens ele precisa para guardar todos?", pausa de 3 s: nada se mexe. No "Uma garagem cheia guarda quatro.", duas garagens se enchem, quatro carrinhos de cada vez; o 4 e o 8 aparecem. No "Então duas garagens bastam, né?", o Zappy aparece no canto do tapete, longe das garagens e dos carrinhos de fora, e fala. No "Olha só, Zappy: sobraram dois carrinhos.", os dois carrinhos que sobraram pulsam fora das garagens. No "Então são três garagens: duas cheias e uma com dois carrinhos.", os dois carrinhos entram numa terceira garagem. No "É como um passeio de carro: se sobra uma pessoa, precisa de mais um carro, mesmo que ele vá meio vazio.", desenho de 2 a 3 s: dois carros cheios e um terceiro com uma pessoa só. No "Mostre nos dedos quantas garagens o Dedé usou.", pausa de 3 s: volta ao tapete; as três garagens paradas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé quer guardar dez carrinhos em garagens de brinquedo, e em cada garagem cabem quatro. [curious] Quantas garagens ele precisa para guardar todos? [short pause] [confident, clear, unhurried voice] Uma garagem cheia guarda quatro. Duas guardam oito. [engaging, energetic, conversational voice] Sobraram dois carrinhos. Eles também precisam ficar guardados. [pleased, lively voice] Então são três garagens: duas cheias e uma com dois carrinhos. [engaging, energetic, conversational voice] É como um passeio de carro: se sobra uma pessoa, precisa de mais um carro, mesmo que ele vá meio vazio. [upbeat, encouraging voice] Mostre nos dedos quantas garagens o Dedé usou. [short pause] Agora clique em Próxima parte.
+[upbeat, welcoming voice] O Dedé quer guardar dez carrinhos em garagens de brinquedo, e em cada garagem cabem quatro. [curious] Quantas garagens ele precisa para guardar todos? [short pause] [confident, clear, unhurried voice] Uma garagem cheia guarda quatro. Duas guardam oito. [curious] Então duas garagens bastam, né? [engaging, energetic, conversational voice] Olha só, Zappy: sobraram dois carrinhos. Eles também precisam ficar guardados. [pleased, lively voice] Então são três garagens: duas cheias e uma com dois carrinhos. [engaging, energetic, conversational voice] É como um passeio de carro: se sobra uma pessoa, precisa de mais um carro, mesmo que ele vá meio vazio. [upbeat, encouraging voice] Mostre nos dedos quantas garagens o Dedé usou. [short pause] Agora clique em Próxima parte.
 ```
 
 ## Parte 2 · A pergunta decide a sobra

@@ -6,12 +6,12 @@ Fala completa e Na tela: [roteiro da aula](../aulas/27-codigos.roteiro.md). As �
 
 ## Clipe video-27-ideia · Duas baterias e um controle
 
-Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `laboratorio-de-robotica-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 83 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `laboratorio-de-robotica-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na robótica, o Dedé pesou duas baterias iguais junto com o controle do drone, de sessenta gramas: a balança marcou duzentos gramas.” | conjunto | Laboratório; uma balança de pratos: num prato, duas baterias iguais e o controle com “60 g”; no outro, pesos que somam 200 g. Dedé e Debinha diante da balança. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | balança | situar |
-| 2 | “A Debinha arriscou: duzentos dividido por dois, cem gramas por bateria.” | detalhe | Ao lado: “200 ÷ 2 = 100?”, escrito pela Debinha. | Debinha `pensar` | balança | registrar a hipótese |
+| 2 | “Duzentos dividido por dois: aposto em cem gramas por bateria.” | detalhe | Debinha fala, escrevendo ao lado: “200 ÷ 2 = 100?”; nada mais se mexe. | Debinha `falando`; Helena `escuta` (curiosa); Dedé `repouso` | balança | a aposta da Debinha |
 | 3 | “Essa hipótese passa no teste?” | detalhe | Nada se mexe; o ponto de interrogação pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | pôr a hipótese à prova |
 | 4 | “Cem mais cem mais sessenta dá duzentos e sessenta, e não duzentos.” | detalhe | Embaixo: 100 + 100 + 60 = 260 ≠ 200, com o controle tremendo no prato. | só a voz da Helena | hipótese | testar |
 | 5 | “Em símbolos, dois b mais sessenta é igual a duzentos.” | detalhe | Embaixo da balança: 2b + 60 = 200, com “b: uma bateria”, “2b: as duas” e “60: o controle” escritos embaixo de cada parte. | só a voz da Helena | balança | notação com significado |
@@ -19,6 +19,8 @@ Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 | 7 | “O Dedé levou ao quadro de fronteira uma afirmação parecida: multiplicar os dois lados pelo mesmo número nunca muda a solução.” | medio | O quadro de fronteira com as três áreas fixas; na área Afirmação: “Multiplicar os dois lados pelo mesmo número não muda a solução.” | Dedé `apontar-e` | balança | pôr a afirmação à prova |
 | 8 | “Vezes dois: quatro b mais cento e vinte igual a quatrocentos ainda dá setenta.” | detalhe | Na área Casos: × 2 → 4b + 120 = 400, b = 70, com um visto; × 0 → 0 = 0, “qualquer b”, com um x vermelho. | só a voz da Helena | afirmação | testar o contraexemplo |
 | 9 | “Que condição o número precisa cumprir?” | medio | Nada se mexe; a área Condição, vazia, pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | achar a condição |
+
+**Voz da Debinha:** “Duzentos dividido por dois: aposto em cem gramas por bateria.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** o quadro de fronteira com a equação multiplicada por dois e por zero, parado, enquanto quem assiste diz a condição em voz alta.
 

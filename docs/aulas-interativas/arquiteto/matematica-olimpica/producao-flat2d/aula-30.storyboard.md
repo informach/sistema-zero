@@ -6,18 +6,21 @@ Fala completa e Na tela: [roteiro da aula](../aulas/30-quadrados-magicos.roteiro
 
 ## Clipe video-30-ideia · A soma que cada linha precisa ter
 
-Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
+Duração estimada: 79 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Para a gincana do grêmio, a Debinha quer pôr as dezenas de dez a noventa numa grade de três por três, com a mesma soma em cada linha, coluna e diagonal.” | conjunto | Sala do grêmio; sobre a mesa, uma grade 3 × 3 de papelão e nove cartões: 10, 20, … 90; Dedé e Debinha de uniforme. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | mesa | situar |
-| 2 | “Ela começou pondo às cegas e trocando: depois de dez trocas, uma linha deu certo e as outras não.” | detalhe | Na área Hipótese do quadro de investigação, a grade bagunçada com uma linha verde e as outras vermelhas. | Debinha `pensar` | mesa | registrar a tentativa |
-| 3 | “Dá para saber quanto cada linha precisa somar antes de pôr qualquer número?” | detalhe | Nada se mexe; uma interrogação ao lado de cada linha. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | levantar uma hipótese |
-| 4 | “O Dedé olhou para as linhas: as três juntas usam cada número uma vez.” | detalhe | Na área Teste, a grade vazia; as três linhas acendem uma de cada vez, e os nove cartões caem, cada um numa linha. | só a voz da Helena | quadro | nomear a ideia |
-| 5 | “Dez mais vinte, até noventa, dá quatrocentos e cinquenta.” | detalhe | Embaixo: 10 + 20 + … + 90 = 450 e 450 ÷ 3 = 150. | só a voz da Helena | grade | contar junto |
-| 6 | “Na notação, três éle é igual a ésse: éle é a soma de uma linha, e ésse, a soma de todos os números.” | detalhe | Embaixo da conta: 3L = S, com “L: a soma de uma linha” e “S: a soma de todos” embaixo das letras; depois, L = S ÷ 3. | só a voz da Helena | conta | notação com significado |
-| 7 | “A conta diz quanto cada linha precisa somar, mas não monta a grade.” | detalhe | Uma grade com duas casas de uma linha preenchidas; a casa vazia dessa linha pulsa. | só a voz da Helena | conta | mostrar o limite |
-| 8 | “Explique em voz alta por que dá para repartir a soma total em três partes iguais.” | conjunto | Volta à grade vazia e à conta, paradas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 2 | “Vou pondo e trocando até todas as linhas darem certo.” | medio | Debinha fala, segurando os cartões sobre a grade; nada mais se mexe. | Debinha `falando`; Dedé `repouso` | mesa | registrar o plano |
+| 3 | “Depois de dez trocas, uma linha deu certo, e as outras não.” | detalhe | Na área Hipótese do quadro de investigação, a grade bagunçada com uma linha verde e as outras vermelhas. | Debinha `pensar` | mesa | registrar a tentativa |
+| 4 | “Dá para saber quanto cada linha precisa somar antes de pôr qualquer número?” | detalhe | Nada se mexe; uma interrogação ao lado de cada linha. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | levantar uma hipótese |
+| 5 | “O Dedé olhou para as linhas: as três juntas usam cada número uma vez.” | detalhe | Na área Teste, a grade vazia; as três linhas acendem uma de cada vez, e os nove cartões caem, cada um numa linha. | só a voz da Helena | quadro | nomear a ideia |
+| 6 | “Dez mais vinte, até noventa, dá quatrocentos e cinquenta.” | detalhe | Embaixo: 10 + 20 + … + 90 = 450 e 450 ÷ 3 = 150. | só a voz da Helena | grade | contar junto |
+| 7 | “Na notação, três éle é igual a ésse: éle é a soma de uma linha, e ésse, a soma de todos os números.” | detalhe | Embaixo da conta: 3L = S, com “L: a soma de uma linha” e “S: a soma de todos” embaixo das letras; depois, L = S ÷ 3. | só a voz da Helena | conta | notação com significado |
+| 8 | “A conta diz quanto cada linha precisa somar, mas não monta a grade.” | detalhe | Uma grade com duas casas de uma linha preenchidas; a casa vazia dessa linha pulsa. | só a voz da Helena | conta | mostrar o limite |
+| 9 | “Explique em voz alta por que dá para repartir a soma total em três partes iguais.” | conjunto | Volta à grade vazia e à conta, paradas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Vou pondo e trocando até todas as linhas darem certo.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** a grade vazia com as nove dezenas ao lado e a conta da soma mágica embaixo, parada, enquanto quem assiste explica em voz alta.
 
@@ -25,7 +28,7 @@ Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arq
 
 ## Clipe video-30-aplicar · Todos crescem igual
 
-Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
+Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto, Zappy · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -35,11 +38,14 @@ Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arq
 | 4 | “Antes, a Debinha tinha anotado em linhas: um, cada número cresceu dez.” | detalhe | A anotação da Debinha em três linhas numeradas: “1. Cada número cresceu 10.”, “2. Cada linha cresce 10.”, “3. 150 + 10 = 160.” | só a voz da Helena | contas | revisar uma solução |
 | 5 | “Pelo critério de contar quantos números cada linha tem, qual linha falha?” | detalhe | Nada se mexe; as três linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | achar a linha |
 | 6 | “A linha dois.” | detalhe | A linha 2 fica riscada; numa linha da grade, os três cartões mostram “+10” cada um. | só a voz da Helena | linhas 1 e 3 | explicar o engano |
-| 7 | “O atalho do Dedé tem uma condição: todos os números crescem o mesmo tanto.” | comparacao | As duas metades lado a lado; numa grade de exemplo, só o cartão de 90 cresce, e as linhas que passam por ele ficam vermelhas. | só a voz da Helena | as duas estratégias | mostrar o limite |
-| 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 30; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Somar todos”, “Repartir em 3”, “Completar”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “Os números vão de cinco a treze, e alguns já estão na grade.” | conjunto | Visual do jogo: a grade com as casas dadas e as peças soltas na bandeja, sem nenhum total. | Helena `apontar-d` (atencao) | grade | apresentar o caso |
-| 10 | “Antes de somar, aposte: a soma de cada linha passa de trinta?” | conjunto | Nenhuma peça entra na grade. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 7 | “E se só o noventa crescesse, o atalho ainda funcionava?” | medio | O Zappy pousa no canto da mesa, longe da grade e das contas, e fala; Helena e a dupla olham para ele. | Zappy `falando`; Helena `escuta` (curiosa); Dedé `pensar`; Debinha `repouso` | as duas estratégias | propor o caso de fronteira |
+| 8 | “Boa pergunta, Zappy!” | comparacao | As duas metades lado a lado; numa grade de exemplo, só o cartão de 90 cresce, e as linhas que passam por ele ficam vermelhas. | Zappy `pensando` | as duas estratégias | mostrar o limite |
+| 9 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 30; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Somar todos”, “Repartir em 3”, “Completar”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 10 | “Os números vão de cinco a treze, e alguns já estão na grade.” | conjunto | Visual do jogo: a grade com as casas dadas e as peças soltas na bandeja, sem nenhum total. | Helena `apontar-d` (atencao) | grade | apresentar o caso |
+| 11 | “Antes de somar, aposte: a soma de cada linha passa de trinta?” | conjunto | Nenhuma peça entra na grade. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz do Zappy:** “E se só o noventa crescesse, o atalho ainda funcionava?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a grade do jogo com as casas dadas e as peças soltas ao lado, sem nenhum total, com o cartão do plano: a aposta fica com quem assiste.
 
-**Acervo usado:** `helena`, `dede-arquiteto`, `debinha-arquiteto`, cenário `sala-do-gremio`, objetos `grade-tres-por-tres`, `cartao-de-numero`, `solucao-em-linhas`, `numeral-grande`, `cartao-do-plano`, `grade-do-jogo`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `dede-arquiteto`, `debinha-arquiteto`, `zappy`, cenário `sala-do-gremio`, objetos `grade-tres-por-tres`, `cartao-de-numero`, `solucao-em-linhas`, `numeral-grande`, `cartao-do-plano`, `grade-do-jogo`. O que falta desenhar está no [README](README.md).

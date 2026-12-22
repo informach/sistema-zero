@@ -8,14 +8,15 @@
       "clipe": "video-1-ideia",
       "aula": 1,
       "titulo": "Uma regra para o adversário",
-      "duracaoEstimadaS": 93,
-      "elenco": ["helena", "dede-inventor"],
+      "duracaoEstimadaS": 126,
+      "elenco": ["helena", "dede-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor"
       },
       "cenario": "quarto-do-dede-inventor",
       "objetos": [
+        "abertura-do-curso",
         "notebook",
         "carta-de-numero",
         "quadro-de-investigacao",
@@ -25,9 +26,15 @@
       ],
       "planos": [
         {
-          "ancora": "O Dedé está programando um jogo de cartas no Estúdio, e o adversário é o computador: com três cartas, ele precisa montar o maior número.",
+          "ancora": "Oi, eu sou a Helena, e este é o curso Estratégias para problemas novos: problemas de olimpíada que você nunca viu, como a primeira fase de um jogo novo.",
+          "plano": "medio",
+          "alvo": "abertura"
+        },
+        {
+          "ancora": "Vamos começar?",
           "plano": "conjunto",
-          "alvo": "cena"
+          "alvo": "abertura",
+          "transicao": "iris"
         },
         {
           "ancora": "Para isso, o Dedé precisa de uma regra que funcione com quaisquer cartas.",
@@ -61,6 +68,75 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Oi, eu sou a Helena, e este é o curso Estratégias para problemas novos: problemas de olimpíada que você nunca viu, como a primeira fase de um jogo novo.",
+          "alvo": "abertura",
+          "mecanismo": "aparecer",
+          "detalhe": "Fundo claro do curso; Helena de frente, com o título “Estratégias para problemas novos” ao lado dela."
+        },
+        {
+          "ancora": "Oi, eu sou a Helena, e este é o curso Estratégias para problemas novos: problemas de olimpíada que você nunca viu, como a primeira fase de um jogo novo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "É tipo jogo novo, quando eu pulo o tutorial e vou testando?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "É tipo jogo novo, quando eu pulo o tutorial e vou testando?",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Quase isso, Zappy!",
+          "alvo": "abertura",
+          "mecanismo": "aparecer",
+          "detalhe": "Três desenhos aparecem um de cada vez, quando nomeados: um balão com um ponto de interrogação; um quadro com um teste e um visto; uma seta com a palavra “porquê”."
+        },
+        {
+          "ancora": "Quase isso, Zappy!",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Quase isso, Zappy!",
+          "alvo": "zappy",
+          "pose": "pensando"
+        },
+        {
+          "ancora": "Em cada aula, primeiro você assiste; depois, no Faça você, aposta, resolve e explica o porquê.",
+          "alvo": "abertura",
+          "mecanismo": "aparecer",
+          "detalhe": "Os três desenhos ficam pequenos em fila; ao lado, um vídeo e, depois dele, a tela do Faça você."
+        },
+        {
+          "ancora": "Em cada aula, primeiro você assiste; depois, no Faça você, aposta, resolve e explica o porquê.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Em cada aula, primeiro você assiste; depois, no Faça você, aposta, resolve e explica o porquê.",
+          "alvo": "zappy",
+          "pose": "saudacao"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "abertura",
+          "mecanismo": "troca-estado",
+          "detalhe": "A abertura sai da tela; entra o quarto do Dedé."
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
         {
           "ancora": "O Dedé está programando um jogo de cartas no Estúdio, e o adversário é o computador: com três cartas, ele precisa montar o maior número.",
           "alvo": "cena",
@@ -317,7 +393,7 @@
       "clipe": "video-1-conferir",
       "aula": 1,
       "titulo": "Olho no raciocínio: setenta e cinco contra oito",
-      "duracaoEstimadaS": 84,
+      "duracaoEstimadaS": 81,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -378,18 +454,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O Dedé ficou chateado: setenta e cinco é maior que oito, então o tempo dele foi maior, e ele perdeu.",
-          "alvo": "balao",
-          "mecanismo": "aparecer",
-          "detalhe": "Um balão de pensamento sobre o Dedé com 75 > 8; ele de ombros caídos."
-        },
-        {
-          "ancora": "O Dedé ficou chateado: setenta e cinco é maior que oito, então o tempo dele foi maior, e ele perdeu.",
+          "ancora": "Perdi: setenta e cinco é maior que oito, então meu tempo foi maior.",
           "alvo": "dede-inventor",
-          "pose": "pensar"
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fala, de ombros caídos; um balão de pensamento sobre ele com 75 > 8; nada mais se mexe."
         },
         {
-          "ancora": "O Dedé ficou chateado: setenta e cinco é maior que oito, então o tempo dele foi maior, e ele perdeu.",
+          "ancora": "Perdi: setenta e cinco é maior que oito, então meu tempo foi maior.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Perdi: setenta e cinco é maior que oito, então meu tempo foi maior.",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         },
@@ -740,7 +817,7 @@
       "clipe": "video-2-conferir",
       "aula": 2,
       "titulo": "Olho no raciocínio: o terço de quê?",
-      "duracaoEstimadaS": 70,
+      "duracaoEstimadaS": 71,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -796,18 +873,35 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O Dedé fez a conta de cabeça: um terço de trinta são dez, metade de trinta são quinze, então saíram vinte e cinco, e sobraram só cinco.",
+          "ancora": "O Dedé fez a conta de cabeça: um terço de trinta são dez, e metade de trinta são quinze.",
           "alvo": "balao",
           "mecanismo": "aparecer",
-          "detalhe": "Um balão de pensamento sobre o Dedé com 10 + 15 = 25 e 30 − 25 = 5."
+          "detalhe": "Um balão de pensamento sobre o Dedé com 10 + 15 = 25."
         },
         {
-          "ancora": "O Dedé fez a conta de cabeça: um terço de trinta são dez, metade de trinta são quinze, então saíram vinte e cinco, e sobraram só cinco.",
+          "ancora": "O Dedé fez a conta de cabeça: um terço de trinta são dez, e metade de trinta são quinze.",
           "alvo": "dede-inventor",
           "pose": "pensar"
         },
         {
-          "ancora": "O Dedé fez a conta de cabeça: um terço de trinta são dez, metade de trinta são quinze, então saíram vinte e cinco, e sobraram só cinco.",
+          "ancora": "O Dedé fez a conta de cabeça: um terço de trinta são dez, e metade de trinta são quinze.",
+          "alvo": "debinha-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Moleza: saíram vinte e cinco, então sobraram só cinco bombons.",
+          "alvo": "dede-inventor",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fala, apontando a caixa; no balão, embaixo, 30 − 25 = 5; nada mais se mexe."
+        },
+        {
+          "ancora": "Moleza: saíram vinte e cinco, então sobraram só cinco bombons.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Moleza: saíram vinte e cinco, então sobraram só cinco bombons.",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         },
@@ -1156,7 +1250,7 @@
       "clipe": "video-3-conferir",
       "aula": 3,
       "titulo": "Olho no raciocínio: desconto em cima de desconto",
-      "duracaoEstimadaS": 70,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -1213,18 +1307,18 @@
           "pose": "repouso"
         },
         {
-          "ancora": "A Debinha comemorou: dez mais dez, são vinte por cento de desconto, vinte reais a menos.",
-          "alvo": "balao",
-          "mecanismo": "aparecer",
-          "detalhe": "Um balão de pensamento sobre a Debinha com 10% + 10% = 20% e − R$ 20."
-        },
-        {
-          "ancora": "A Debinha comemorou: dez mais dez, são vinte por cento de desconto, vinte reais a menos.",
+          "ancora": "Dez mais dez: vinte por cento de desconto, vinte reais a menos!",
           "alvo": "debinha-inventor",
-          "pose": "comemorar"
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha fala, comemorando com o tênis na mão; um balão de pensamento sobre ela com 10% + 10% = 20% e − R$ 20; nada mais se mexe."
         },
         {
-          "ancora": "A Debinha comemorou: dez mais dez, são vinte por cento de desconto, vinte reais a menos.",
+          "ancora": "Dez mais dez: vinte por cento de desconto, vinte reais a menos!",
+          "alvo": "debinha-inventor",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Dez mais dez: vinte por cento de desconto, vinte reais a menos!",
           "alvo": "dede-inventor",
           "pose": "pensar"
         },
@@ -1303,8 +1397,8 @@
       "clipe": "video-4-ideia",
       "aula": 4,
       "titulo": "Um centímetro no mapa",
-      "duracaoEstimadaS": 74,
-      "elenco": ["helena", "debinha-inventor"],
+      "duracaoEstimadaS": 80,
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-inventor": "debinha-inventor-esporte"
@@ -1391,10 +1485,20 @@
           "detalhe": "Os 4 cm da régua acendem um a um, cada um com 5000 em cima; embaixo, 4 × 5000 = 20000 cm."
         },
         {
-          "ancora": "Ninguém mede um parque em centímetros.",
+          "ancora": "Então a Debinha vai correr vinte quilômetros até o primeiro ponto?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Cem centímetros fazem um metro, então vinte mil centímetros são duzentos metros.",
           "alvo": "metros",
           "mecanismo": "troca-estado",
           "detalhe": "20000 cm se transforma em 200 m; o rótulo “100 cm = 1 m” aparece ao lado."
+        },
+        {
+          "ancora": "Cem centímetros fazem um metro, então vinte mil centímetros são duzentos metros.",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "Duzentos metros é pouco mais que duas voltas numa quadra de futebol de salão: faz sentido para o primeiro ponto.",
@@ -1595,7 +1699,7 @@
       "clipe": "video-4-conferir",
       "aula": 4,
       "titulo": "Olho no raciocínio: um quarto do tamanho de uma piscina",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 69,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -1664,18 +1768,29 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Ela fez oito vezes cinquenta, quatrocentos, e depois tirou um zero, como faz às vezes: quarenta metros.",
+          "ancora": "Ela fez oito vezes cinquenta, quatrocentos, e depois tirou um zero, como faz às vezes.",
           "alvo": "balao",
           "mecanismo": "aparecer",
           "detalhe": "Um balão de pensamento sobre a Debinha com 8 × 50 = 400 → 40 m."
         },
         {
-          "ancora": "Ela fez oito vezes cinquenta, quatrocentos, e depois tirou um zero, como faz às vezes: quarenta metros.",
+          "ancora": "Ela fez oito vezes cinquenta, quatrocentos, e depois tirou um zero, como faz às vezes.",
           "alvo": "debinha-inventor",
           "pose": "pensar"
         },
         {
-          "ancora": "Ela fez oito vezes cinquenta, quatrocentos, e depois tirou um zero, como faz às vezes: quarenta metros.",
+          "ancora": "Ela fez oito vezes cinquenta, quatrocentos, e depois tirou um zero, como faz às vezes.",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Quarenta metros: dá para pôr a cama em qualquer canto.",
+          "alvo": "debinha-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Quarenta metros: dá para pôr a cama em qualquer canto.",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
@@ -2029,7 +2144,7 @@
       "clipe": "video-5-conferir",
       "aula": 5,
       "titulo": "Olho no raciocínio: o último algarismo",
-      "duracaoEstimadaS": 69,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -2090,18 +2205,29 @@
           "pose": "repouso"
         },
         {
-          "ancora": "A Debinha nem fez conta: vinte e dois termina em dois, então vão sobrar duas pessoas para o último carrinho.",
+          "ancora": "A Debinha nem fez conta.",
           "alvo": "balao",
           "mecanismo": "aparecer",
           "detalhe": "Um balão de pensamento sobre a Debinha: 22 termina em 2 → sobram 2."
         },
         {
-          "ancora": "A Debinha nem fez conta: vinte e dois termina em dois, então vão sobrar duas pessoas para o último carrinho.",
+          "ancora": "A Debinha nem fez conta.",
           "alvo": "debinha-inventor",
           "pose": "pensar"
         },
         {
-          "ancora": "A Debinha nem fez conta: vinte e dois termina em dois, então vão sobrar duas pessoas para o último carrinho.",
+          "ancora": "A Debinha nem fez conta.",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Vinte e dois termina em dois: sobram duas pessoas para o último carrinho.",
+          "alvo": "debinha-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Vinte e dois termina em dois: sobram duas pessoas para o último carrinho.",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
@@ -2463,7 +2589,7 @@
       "clipe": "video-6-conferir",
       "aula": 6,
       "titulo": "Olho no raciocínio: quadrado não é o motivo",
-      "duracaoEstimadaS": 71,
+      "duracaoEstimadaS": 73,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -2529,18 +2655,29 @@
           "pose": "sentado"
         },
         {
-          "ancora": "Depois do tabuleiro de três por três, ele anotou uma regra para o jogo: sala quadrada não dá para cobrir.",
+          "ancora": "Depois do tabuleiro de três por três, o Dedé anotou uma regra para o jogo.",
           "alvo": "balao",
           "mecanismo": "aparecer",
           "detalhe": "Um balão de pensamento sobre o Dedé: “sala quadrada → não dá”."
         },
         {
-          "ancora": "Depois do tabuleiro de três por três, ele anotou uma regra para o jogo: sala quadrada não dá para cobrir.",
+          "ancora": "Depois do tabuleiro de três por três, o Dedé anotou uma regra para o jogo.",
           "alvo": "dede-inventor",
           "pose": "pensar"
         },
         {
-          "ancora": "Depois do tabuleiro de três por três, ele anotou uma regra para o jogo: sala quadrada não dá para cobrir.",
+          "ancora": "Depois do tabuleiro de três por três, o Dedé anotou uma regra para o jogo.",
+          "alvo": "debinha-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Sala quadrada nunca dá para cobrir: o três por três provou.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Sala quadrada nunca dá para cobrir: o três por três provou.",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         },
@@ -2619,7 +2756,7 @@
       "clipe": "video-7-ideia",
       "aula": 7,
       "titulo": "O primeiro número das duas listas",
-      "duracaoEstimadaS": 73,
+      "duracaoEstimadaS": 72,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -2644,6 +2781,16 @@
           "ancora": "Depois de quantos segundos eles voltam a soar juntos?",
           "plano": "detalhe",
           "alvo": "quadro-de-investigacao"
+        },
+        {
+          "ancora": "Aposto em seis vezes dez: sessenta segundos.",
+          "plano": "conjunto",
+          "alvo": "dede-inventor"
+        },
+        {
+          "ancora": "Para testar, a Debinha fez as duas listas.",
+          "plano": "detalhe",
+          "alvo": "faixas"
         },
         {
           "ancora": "Bata na mesa com uma mão a cada dois tempos e com a outra a cada três, e descubra em que tempo as duas batem juntas.",
@@ -2698,10 +2845,21 @@
           "pose": "pensar"
         },
         {
-          "ancora": "A hipótese do Dedé: seis vezes dez, sessenta segundos.",
-          "alvo": "hipotese",
+          "ancora": "Aposto em seis vezes dez: sessenta segundos.",
+          "alvo": "dede-inventor",
           "mecanismo": "aparecer",
-          "detalhe": "Na área Hipótese: 6 × 10 = 60?"
+          "detalhe": "Dedé fala, atrás da bateria, girando uma baqueta; ao lado, na área Hipótese, aparece 6 × 10 = 60?; nada mais se mexe."
+        },
+        {
+          "ancora": "Aposto em seis vezes dez: sessenta segundos.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Aposto em seis vezes dez: sessenta segundos.",
+          "alvo": "debinha-inventor",
+          "pose": "pensar"
         },
         {
           "ancora": "Para testar, a Debinha fez as duas listas.",
@@ -3058,7 +3216,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "A primeira aposta da Debinha foi quinze para cada um.",
+          "ancora": "Mas, assim, a diferença seria zero, e não oito.",
           "plano": "detalhe",
           "alvo": "hipotese"
         },
@@ -3092,10 +3250,27 @@
           "pose": "repouso"
         },
         {
-          "ancora": "A primeira aposta da Debinha foi quinze para cada um.",
-          "alvo": "hipotese",
+          "ancora": "Aposto em quinze para cada um, metade e metade.",
+          "alvo": "debinha-inventor",
           "mecanismo": "aparecer",
-          "detalhe": "No quadro de investigação, área Hipótese: 15 e 15, com a diferença 0 riscada."
+          "detalhe": "Debinha fala, com o skate debaixo do braço; na área Hipótese do quadro de investigação aparece 15 e 15; nada mais se mexe."
+        },
+        {
+          "ancora": "Aposto em quinze para cada um, metade e metade.",
+          "alvo": "debinha-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Aposto em quinze para cada um, metade e metade.",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Mas, assim, a diferença seria zero, e não oito.",
+          "alvo": "hipotese",
+          "mecanismo": "troca-estado",
+          "detalhe": "Na área Hipótese, embaixo de 15 e 15, a diferença 0 aparece riscada."
         },
         {
           "ancora": "Como partir trinta em duas partes com oito de diferença?",
@@ -3427,7 +3602,7 @@
       "clipe": "video-9-ideia",
       "aula": 9,
       "titulo": "A cor do segundo cinquenta",
-      "duracaoEstimadaS": 95,
+      "duracaoEstimadaS": 94,
       "elenco": ["helena", "dede-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -3459,7 +3634,7 @@
           "alvo": "hipotese"
         },
         {
-          "ancora": "O Dedé apostou no azul, porque cinquenta é um número redondo.",
+          "ancora": "Para testar sem esperar cinquenta segundos, ache o bloco que se repete, pule de bloco em bloco e veja quanto sobra.",
           "plano": "detalhe",
           "alvo": "bloco"
         },
@@ -3517,10 +3692,28 @@
           "pose": "pensar"
         },
         {
-          "ancora": "O Dedé apostou no azul, porque cinquenta é um número redondo.",
+          "ancora": "Aposto no azul: cinquenta é um número redondo.",
+          "alvo": "dede-inventor",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fala, virado para a fita; na área Hipótese aparece “azul?”; nada mais se mexe."
+        },
+        {
+          "ancora": "Aposto no azul: cinquenta é um número redondo.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Aposto no azul: cinquenta é um número redondo.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Para testar sem esperar cinquenta segundos, ache o bloco que se repete, pule de bloco em bloco e veja quanto sobra.",
           "alvo": "bloco",
           "mecanismo": "contorno",
-          "detalhe": "Na área Hipótese, “azul?”; embaixo da fita, um arco envolve as quatro primeiras cores."
+          "detalhe": "Embaixo da fita, um arco envolve as quatro primeiras cores."
         },
         {
           "ancora": "O bloco tem quatro cores, então os blocos fecham no quatro, no oito, no doze, e assim por diante.",
@@ -3577,8 +3770,8 @@
       "clipe": "video-9-ideia-1",
       "aula": 9,
       "titulo": "Quando não sobra nada",
-      "duracaoEstimadaS": 92,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 99,
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -3671,6 +3864,27 @@
           "detalhe": "Na metade direita, na mesma altura, a folha de contas da Debinha com 35 = 7 × 5 + 0; o 0 ganha contorno."
         },
         {
+          "ancora": "Não sobrou nada, então vai tocar a música número zero?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Não sobrou nada, então vai tocar a música número zero?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Não sobrou nada, então vai tocar a música número zero?",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Não sobrou nada, então vai tocar a música número zero?",
+          "alvo": "debinha-inventor",
+          "pose": "pensar"
+        },
+        {
           "ancora": "Sobrar zero quer dizer que a música é a primeira do bloco, ou a última?",
           "alvo": "conta-da-debinha",
           "mecanismo": "lugar-vazio",
@@ -3680,6 +3894,7 @@
           "ancora": "Sobrar zero quer dizer que a música é a primeira do bloco, ou a última?",
           "alvo": "helena",
           "pose": "escuta",
+          "expressao": "curiosa",
           "pausaS": 3
         },
         {
@@ -3895,8 +4110,8 @@
       "clipe": "video-10-ideia",
       "aula": 10,
       "titulo": "O voo do drone",
-      "duracaoEstimadaS": 87,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 92,
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-maker",
@@ -3929,7 +4144,7 @@
           "alvo": "quadrados"
         },
         {
-          "ancora": "Isso vale em todo triângulo com um canto reto, e você vai estudar essa relação com calma mais adiante.",
+          "ancora": "Boa pergunta, Zappy!",
           "plano": "medio",
           "alvo": "cena"
         },
@@ -4005,10 +4220,20 @@
           "detalhe": "Sobre cada lado do triângulo nasce um quadrado quadriculado; os quadradinhos se contam, 9 e 16, e depois os 25 do quadrado inclinado."
         },
         {
-          "ancora": "Isso vale em todo triângulo com um canto reto, e você vai estudar essa relação com calma mais adiante.",
+          "ancora": "Isso funciona em qualquer triângulo, ou só nesse do drone?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "Com o dedo no ar, mostre o caminho do robô e o voo do drone, e diga qual é mais curto.",
@@ -4229,18 +4454,35 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Ela pensou: quando o tamanho dobra, a área fica quatro vezes maior, então a vareta também precisa ser quatro vezes maior.",
+          "ancora": "Ela lembrou que, quando o tamanho dobra, a área fica quatro vezes maior.",
           "alvo": "balao",
           "mecanismo": "aparecer",
-          "detalhe": "Um balão de pensamento sobre a Debinha com 50 cm × 4 = 2 m."
+          "detalhe": "Um balão de pensamento sobre a Debinha com “área × 4”."
         },
         {
-          "ancora": "Ela pensou: quando o tamanho dobra, a área fica quatro vezes maior, então a vareta também precisa ser quatro vezes maior.",
+          "ancora": "Ela lembrou que, quando o tamanho dobra, a área fica quatro vezes maior.",
           "alvo": "debinha-inventor",
           "pose": "pensar"
         },
         {
-          "ancora": "Ela pensou: quando o tamanho dobra, a área fica quatro vezes maior, então a vareta também precisa ser quatro vezes maior.",
+          "ancora": "Ela lembrou que, quando o tamanho dobra, a área fica quatro vezes maior.",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Então a vareta também quadruplica: vou comprar uma de dois metros.",
+          "alvo": "debinha-inventor",
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha fala, segurando a vareta velha; no balão aparece 50 cm × 4 = 2 m; nada mais se mexe."
+        },
+        {
+          "ancora": "Então a vareta também quadruplica: vou comprar uma de dois metros.",
+          "alvo": "debinha-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Então a vareta também quadruplica: vou comprar uma de dois metros.",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
@@ -4319,7 +4561,7 @@
       "clipe": "video-11-ideia",
       "aula": 11,
       "titulo": "Medir ou provar",
-      "duracaoEstimadaS": 78,
+      "duracaoEstimadaS": 81,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -4342,9 +4584,19 @@
           "alvo": "cena"
         },
         {
-          "ancora": "O Dedé mediu cada canto com o transferidor e somou: trezentos e sessenta e dois graus.",
+          "ancora": "O Dedé mediu cada canto com o transferidor e somou.",
           "plano": "detalhe",
           "alvo": "medidas"
+        },
+        {
+          "ancora": "Medi canto por canto: deu trezentos e sessenta e dois graus.",
+          "plano": "medio",
+          "alvo": "dede-inventor"
+        },
+        {
+          "ancora": "Para ter certeza, a Debinha traçou uma diagonal, de um canto até o canto oposto, e o escudo virou dois triângulos.",
+          "plano": "detalhe",
+          "alvo": "diagonal"
         },
         {
           "ancora": "A medida do Dedé chegou perto, e a diagonal mostra o valor exato.",
@@ -4404,10 +4656,27 @@
           "pose": "pensar"
         },
         {
-          "ancora": "O Dedé mediu cada canto com o transferidor e somou: trezentos e sessenta e dois graus.",
+          "ancora": "O Dedé mediu cada canto com o transferidor e somou.",
           "alvo": "medidas",
           "mecanismo": "aparecer",
-          "detalhe": "O transferidor passa pelos quatro cantos do escudo, que ganham 88°, 97°, 71° e 106°; a soma 362° vai para a área Teste."
+          "detalhe": "O transferidor passa pelos quatro cantos do escudo, que ganham 88°, 97°, 71° e 106°."
+        },
+        {
+          "ancora": "Medi canto por canto: deu trezentos e sessenta e dois graus.",
+          "alvo": "dede-inventor",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fala, segurando o transferidor; a soma 362° vai para a área Teste; nada mais se mexe."
+        },
+        {
+          "ancora": "Medi canto por canto: deu trezentos e sessenta e dois graus.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Medi canto por canto: deu trezentos e sessenta e dois graus.",
+          "alvo": "debinha-inventor",
+          "pose": "repouso"
         },
         {
           "ancora": "Para ter certeza, a Debinha traçou uma diagonal, de um canto até o canto oposto, e o escudo virou dois triângulos.",
@@ -4757,7 +5026,7 @@
       "clipe": "video-12-ideia",
       "aula": 12,
       "titulo": "Menos palco, mais fita",
-      "duracaoEstimadaS": 86,
+      "duracaoEstimadaS": 85,
       "elenco": ["helena", "dede-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -4782,6 +5051,16 @@
           "ancora": "Só que a escada vai ficar num recorte de duas placas por duas, no meio da frente do palco.",
           "plano": "superior",
           "alvo": "recorte"
+        },
+        {
+          "ancora": "Aposto que sim: menos palco, menos fita.",
+          "plano": "conjunto",
+          "alvo": "dede-inventor"
+        },
+        {
+          "ancora": "E você, o que aposta?",
+          "plano": "superior",
+          "alvo": "hipotese"
         },
         {
           "ancora": "A hipótese do Dedé não resistiu: área e contorno são perguntas diferentes.",
@@ -4819,17 +5098,46 @@
           "detalhe": "Vista de cima do chão do palco, em malha de 8 por 6 placas; um recorte de 2 por 2 no meio da frente fica cinza."
         },
         {
-          "ancora": "E a sua?",
-          "alvo": "hipotese",
-          "mecanismo": "lugar-vazio",
-          "detalhe": "Nada se mexe; a área Hipótese do quadro de investigação mostra “menos fita?”."
+          "ancora": "A fita da borda também vai diminuir?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "E a sua?",
+          "ancora": "Aposto que sim: menos palco, menos fita.",
+          "alvo": "dede-inventor",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fala, com a prancheta na mão; na área Hipótese do quadro de investigação aparece “menos fita?”; nada mais se mexe."
+        },
+        {
+          "ancora": "Aposto que sim: menos palco, menos fita.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Aposto que sim: menos palco, menos fita.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E você, o que aposta?",
+          "alvo": "hipotese",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Nada se mexe; a área Hipótese pulsa."
+        },
+        {
+          "ancora": "E você, o que aposta?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
+        },
+        {
+          "ancora": "E você, o que aposta?",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
         },
         {
           "ancora": "A área diminuiu, sim: a área é a área toda menos o pedaço que saiu.",
@@ -5157,8 +5465,8 @@
       "clipe": "video-13-ideia",
       "aula": 13,
       "titulo": "Camadas e uma rampa de areia",
-      "duracaoEstimadaS": 81,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 87,
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-feira",
@@ -5195,9 +5503,9 @@
           "alvo": "caixa"
         },
         {
-          "ancora": "Mas atenção: a metade vale para essa rampa.",
+          "ancora": "Então qualquer sólido com o mesmo fundo e a mesma altura vale metade?",
           "plano": "medio",
-          "alvo": "cena"
+          "alvo": "zappy"
         },
         {
           "ancora": "Com as mãos, mostre o espaço da caixa inteira e, depois, o espaço da rampa.",
@@ -5276,16 +5584,42 @@
           "detalhe": "A areia da rampa cai na caixa até a marca da metade; a segunda leva até a borda; o rótulo 36 ÷ 2 = 18 aparece."
         },
         {
-          "ancora": "Mas atenção: a metade vale para essa rampa.",
+          "ancora": "Então qualquer sólido com o mesmo fundo e a mesma altura vale metade?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Então qualquer sólido com o mesmo fundo e a mesma altura vale metade?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Então qualquer sólido com o mesmo fundo e a mesma altura vale metade?",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Então qualquer sólido com o mesmo fundo e a mesma altura vale metade?",
+          "alvo": "debinha-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Calma, Zappy: a metade vale para essa rampa.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Helena de volta; atrás dela, na bancada, uma pirâmide oca ainda vazia ao lado da caixa."
         },
         {
-          "ancora": "Mas atenção: a metade vale para essa rampa.",
+          "ancora": "Calma, Zappy: a metade vale para essa rampa.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
+        },
+        {
+          "ancora": "Calma, Zappy: a metade vale para essa rampa.",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "Com as mãos, mostre o espaço da caixa inteira e, depois, o espaço da rampa.",
@@ -5456,7 +5790,7 @@
       "clipe": "video-13-conferir",
       "aula": 13,
       "titulo": "Olho no raciocínio: faltou a altura",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -5506,18 +5840,35 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Ela lembrou que a pirâmide é um terço do prisma e fez a conta: nove dividido por três, três centímetros cúbicos de parafina.",
+          "ancora": "Ela lembrou que a pirâmide é um terço do prisma.",
           "alvo": "balao",
           "mecanismo": "aparecer",
-          "detalhe": "Um balão de pensamento sobre a Debinha com 9 ÷ 3 = 3."
+          "detalhe": "Um balão de pensamento sobre a Debinha com “pirâmide = ⅓ do prisma”."
         },
         {
-          "ancora": "Ela lembrou que a pirâmide é um terço do prisma e fez a conta: nove dividido por três, três centímetros cúbicos de parafina.",
+          "ancora": "Ela lembrou que a pirâmide é um terço do prisma.",
           "alvo": "debinha-inventor",
           "pose": "pensar"
         },
         {
-          "ancora": "Ela lembrou que a pirâmide é um terço do prisma e fez a conta: nove dividido por três, três centímetros cúbicos de parafina.",
+          "ancora": "Ela lembrou que a pirâmide é um terço do prisma.",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Então é nove dividido por três: três centímetros cúbicos de parafina.",
+          "alvo": "debinha-inventor",
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha fala, já abrindo o pote de parafina; no balão aparece 9 ÷ 3 = 3; nada mais se mexe."
+        },
+        {
+          "ancora": "Então é nove dividido por três: três centímetros cúbicos de parafina.",
+          "alvo": "debinha-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Então é nove dividido por três: três centímetros cúbicos de parafina.",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
@@ -5870,7 +6221,7 @@
       "clipe": "video-14-conferir",
       "aula": 14,
       "titulo": "Olho no raciocínio: somar não faz pares",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -5932,18 +6283,18 @@
           "pose": "sentado"
         },
         {
-          "ancora": "Ele anunciou no grupo da turma: três mais quatro, sete visuais diferentes para o avatar.",
-          "alvo": "balao",
-          "mecanismo": "aparecer",
-          "detalhe": "Um balão de pensamento sobre o Dedé com 3 + 4 = 7."
-        },
-        {
-          "ancora": "Ele anunciou no grupo da turma: três mais quatro, sete visuais diferentes para o avatar.",
+          "ancora": "Três bonés mais quatro jaquetas: sete visuais diferentes para o avatar!",
           "alvo": "dede-inventor",
-          "pose": "pensar"
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fala, digitando no grupo da turma pelo celular; um balão sobre ele com 3 + 4 = 7; nada mais se mexe."
         },
         {
-          "ancora": "Ele anunciou no grupo da turma: três mais quatro, sete visuais diferentes para o avatar.",
+          "ancora": "Três bonés mais quatro jaquetas: sete visuais diferentes para o avatar!",
+          "alvo": "dede-inventor",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Três bonés mais quatro jaquetas: sete visuais diferentes para o avatar!",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         },
@@ -6022,8 +6373,8 @@
       "clipe": "video-15-ideia",
       "aula": 15,
       "titulo": "Meias no escuro",
-      "duracaoEstimadaS": 72,
-      "elenco": ["helena", "dede-inventor"],
+      "duracaoEstimadaS": 82,
+      "elenco": ["helena", "dede-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-acampamento"
@@ -6086,10 +6437,31 @@
           "pose": "pensar"
         },
         {
+          "ancora": "Fácil: e se ele tirar a sacola inteira de uma vez?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Fácil: e se ele tirar a sacola inteira de uma vez?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Fácil: e se ele tirar a sacola inteira de uma vez?",
+          "alvo": "dede-inventor",
+          "pose": "pensar"
+        },
+        {
           "ancora": "Duas podem dar certo, se ele tiver sorte.",
           "alvo": "meias",
           "mecanismo": "aparecer",
           "detalhe": "Duas meias saem da sacola: uma preta e uma branca, lado a lado."
+        },
+        {
+          "ancora": "Duas podem dar certo, se ele tiver sorte.",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "Esse é o pior caso: espalhar o máximo sem chegar lá.",
@@ -6334,18 +6706,35 @@
           "pose": "repouso"
         },
         {
-          "ancora": "A Debinha criou uma regra: é sempre o número de cores mais um.",
-          "alvo": "balao",
+          "ancora": "Achei a regra: é sempre o número de cores mais um.",
+          "alvo": "debinha-inventor",
           "mecanismo": "aparecer",
-          "detalhe": "Um balão de pensamento sobre a Debinha com “cores + 1” e 2 + 1 = 3."
+          "detalhe": "Debinha fala, com uma bolinha em cada mão; um balão de pensamento sobre ela com “cores + 1”; nada mais se mexe."
         },
         {
-          "ancora": "A Debinha criou uma regra: é sempre o número de cores mais um.",
+          "ancora": "Achei a regra: é sempre o número de cores mais um.",
+          "alvo": "debinha-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Achei a regra: é sempre o número de cores mais um.",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Ela usou a regra para garantir três bolinhas da mesma cor: duas cores mais um, três bolinhas.",
+          "alvo": "balao",
+          "mecanismo": "aparecer",
+          "detalhe": "No balão, embaixo de “cores + 1”, aparece 2 + 1 = 3."
+        },
+        {
+          "ancora": "Ela usou a regra para garantir três bolinhas da mesma cor: duas cores mais um, três bolinhas.",
           "alvo": "debinha-inventor",
           "pose": "pensar"
         },
         {
-          "ancora": "A Debinha criou uma regra: é sempre o número de cores mais um.",
+          "ancora": "Ela usou a regra para garantir três bolinhas da mesma cor: duas cores mais um, três bolinhas.",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
@@ -6573,8 +6962,8 @@
       "clipe": "video-16-ideia-1",
       "aula": 16,
       "titulo": "Todos os casos ou uma fração da fração",
-      "duracaoEstimadaS": 92,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 93,
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -6602,7 +6991,7 @@
           "alvo": "tabela-da-debinha"
         },
         {
-          "ancora": "E por que o Dedé usou um em três, e não de novo metade?",
+          "ancora": "Boa pergunta, Zappy: porque a urna mudou depois da primeira retirada.",
           "plano": "detalhe",
           "alvo": "urna"
         },
@@ -6666,10 +7055,36 @@
           "detalhe": "O 2/12 da tabela vira 1/6; na barra, o pedaço mais forte ganha o rótulo 1/6; os dois rótulos acendem juntos."
         },
         {
-          "ancora": "E por que o Dedé usou um em três, e não de novo metade?",
+          "ancora": "Por que na segunda o Dedé usou um terço, e não metade de novo?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Por que na segunda o Dedé usou um terço, e não metade de novo?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Por que na segunda o Dedé usou um terço, e não metade de novo?",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Por que na segunda o Dedé usou um terço, e não metade de novo?",
+          "alvo": "debinha-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy: porque a urna mudou depois da primeira retirada.",
           "alvo": "urna",
           "mecanismo": "troca-estado",
           "detalhe": "A urna de 4 fichas vira uma urna de 3, com 1 dourada."
+        },
+        {
+          "ancora": "Boa pergunta, Zappy: porque a urna mudou depois da primeira retirada.",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "Agora é a sua vez.",
@@ -6715,7 +7130,7 @@
       "clipe": "video-16-conferir",
       "aula": 16,
       "titulo": "Olho no raciocínio: metade vezes metade",
-      "duracaoEstimadaS": 63,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -6771,18 +7186,29 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Ele calculou a chance de tirar duas raras: metade são raras, então é metade vezes metade, um quarto.",
-          "alvo": "balao",
-          "mecanismo": "aparecer",
-          "detalhe": "Um balão de pensamento sobre o Dedé com ½ × ½ = ¼."
-        },
-        {
-          "ancora": "Ele calculou a chance de tirar duas raras: metade são raras, então é metade vezes metade, um quarto.",
+          "ancora": "Ele quer saber a chance de tirar duas raras.",
           "alvo": "dede-inventor",
           "pose": "pensar"
         },
         {
-          "ancora": "Ele calculou a chance de tirar duas raras: metade são raras, então é metade vezes metade, um quarto.",
+          "ancora": "Ele quer saber a chance de tirar duas raras.",
+          "alvo": "debinha-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Moleza: metade são raras, então é metade vezes metade, um quarto.",
+          "alvo": "dede-inventor",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fala, com a mão sobre as figurinhas; um balão de pensamento sobre ele com ½ × ½ = ¼; nada mais se mexe."
+        },
+        {
+          "ancora": "Moleza: metade são raras, então é metade vezes metade, um quarto.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Moleza: metade são raras, então é metade vezes metade, um quarto.",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         },
@@ -6861,8 +7287,8 @@
       "clipe": "video-17-ideia",
       "aula": 17,
       "titulo": "O que a placa garante",
-      "duracaoEstimadaS": 91,
-      "elenco": ["helena", "debinha-inventor"],
+      "duracaoEstimadaS": 96,
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-inventor": "debinha-inventor-escola"
@@ -6890,7 +7316,17 @@
           "alvo": "problema"
         },
         {
-          "ancora": "O que a regra diz delas?",
+          "ancora": "E as portas de cadeado azul?",
+          "plano": "conjunto",
+          "alvo": "portas-azuis"
+        },
+        {
+          "ancora": "Então a chave dourada não abre nenhuma porta azul, né?",
+          "plano": "medio",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "o que a regra diz delas?",
           "plano": "conjunto",
           "alvo": "portas-azuis"
         },
@@ -6955,20 +7391,53 @@
           "detalhe": "Embaixo da placa aparece o cadeado vermelho → a chave dourada; a seta pisca uma vez, da esquerda para a direita."
         },
         {
-          "ancora": "O que a regra diz delas?",
+          "ancora": "E as portas de cadeado azul?",
           "alvo": "portas-azuis",
           "mecanismo": "contorno",
-          "detalhe": "As duas portas de cadeado azul ganham contorno; a área Hipótese pulsa."
+          "detalhe": "As duas portas de cadeado azul ganham contorno."
         },
         {
-          "ancora": "O que a regra diz delas?",
+          "ancora": "E as portas de cadeado azul?",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E as portas de cadeado azul?",
+          "alvo": "debinha-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Então a chave dourada não abre nenhuma porta azul, né?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Então a chave dourada não abre nenhuma porta azul, né?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Então a chave dourada não abre nenhuma porta azul, né?",
+          "alvo": "debinha-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "o que a regra diz delas?",
+          "alvo": "portas-azuis",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "As portas azuis com contorno; a área Hipótese pulsa."
+        },
+        {
+          "ancora": "o que a regra diz delas?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "O que a regra diz delas?",
+          "ancora": "o que a regra diz delas?",
           "alvo": "debinha-inventor",
           "pose": "pensar"
         },
@@ -7164,7 +7633,7 @@
       "clipe": "video-17-conferir",
       "aula": 17,
       "titulo": "Olho no raciocínio: a seta ao contrário",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 63,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -7214,20 +7683,36 @@
           "pose": "sentado"
         },
         {
-          "ancora": "Aí o Dedé apareceu de capacete, e a Debinha concluiu: então ele vai ao passeio.",
-          "alvo": "balao",
-          "mecanismo": "aparecer",
-          "detalhe": "Dedé chega de capacete, com o skate debaixo do braço; um balão de pensamento sobre a Debinha: capacete → passeio."
+          "ancora": "Aí o Dedé apareceu de capacete.",
+          "alvo": "cena",
+          "mecanismo": "mover",
+          "detalhe": "Dedé chega de capacete, com o skate debaixo do braço."
         },
         {
-          "ancora": "Aí o Dedé apareceu de capacete, e a Debinha concluiu: então ele vai ao passeio.",
+          "ancora": "Aí o Dedé apareceu de capacete.",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Aí o Dedé apareceu de capacete, e a Debinha concluiu: então ele vai ao passeio.",
+          "ancora": "Aí o Dedé apareceu de capacete.",
           "alvo": "debinha-inventor",
-          "pose": "pensar"
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Olha o Dedé de capacete: então ele vai no passeio de domingo!",
+          "alvo": "debinha-inventor",
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha fala, apontando o capacete do Dedé; um balão de pensamento sobre ela: capacete → passeio; nada mais se mexe."
+        },
+        {
+          "ancora": "Olha o Dedé de capacete: então ele vai no passeio de domingo!",
+          "alvo": "debinha-inventor",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Olha o Dedé de capacete: então ele vai no passeio de domingo!",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
         },
         {
           "ancora": "Onde está a falha nessa conclusão?",
@@ -7304,8 +7789,8 @@
       "clipe": "video-18-ideia",
       "aula": 18,
       "titulo": "O que nenhuma jogada muda",
-      "duracaoEstimadaS": 84,
-      "elenco": ["helena", "dede-inventor"],
+      "duracaoEstimadaS": 89,
+      "elenco": ["helena", "dede-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor"
@@ -7331,9 +7816,9 @@
           "alvo": "hipotese"
         },
         {
-          "ancora": "Mas cinco tentativas não provam nada: talvez a sexta desse certo.",
+          "ancora": "E se ele jogar cem vezes e nunca cair no dez, aí prova?",
           "plano": "medio",
-          "alvo": "cena"
+          "alvo": "zappy"
         },
         {
           "ancora": "Veja o sete como pares de bolinhas: três pares e uma bolinha sozinha.",
@@ -7388,15 +7873,36 @@
           "detalhe": "O peão pula de duas em duas casas; cada casa visitada fica marcada: 9, 11, 9, 7, 5."
         },
         {
-          "ancora": "Mas cinco tentativas não provam nada: talvez a sexta desse certo.",
+          "ancora": "E se ele jogar cem vezes e nunca cair no dez, aí prova?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "E se ele jogar cem vezes e nunca cair no dez, aí prova?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E se ele jogar cem vezes e nunca cair no dez, aí prova?",
+          "alvo": "dede-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "Mas cinco tentativas não provam nada: talvez a sexta desse certo.",
+          "ancora": "Boa pergunta, Zappy!",
           "alvo": "dede-inventor",
           "pose": "pensar"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "Veja o sete como pares de bolinhas: três pares e uma bolinha sozinha.",
@@ -7594,7 +8100,7 @@
       "clipe": "video-18-conferir",
       "aula": 18,
       "titulo": "Olho no raciocínio: o invariante errado",
-      "duracaoEstimadaS": 79,
+      "duracaoEstimadaS": 73,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -7649,18 +8155,19 @@
           "pose": "sentado"
         },
         {
-          "ancora": "O Dedé respondeu rápido: o quatro é par, o jogo conserva a paridade, então fica sempre par e nunca chega ao onze, que é ímpar.",
-          "alvo": "balao",
-          "mecanismo": "aparecer",
-          "detalhe": "Um balão de pensamento sobre o Dedé: 4 par → sempre par → 11 nunca."
-        },
-        {
-          "ancora": "O Dedé respondeu rápido: o quatro é par, o jogo conserva a paridade, então fica sempre par e nunca chega ao onze, que é ímpar.",
+          "ancora": "Fácil: o quatro é par, fica sempre par, e o onze é ímpar.",
           "alvo": "dede-inventor",
-          "pose": "apresentar"
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fala, mostrando o celular; um balão de pensamento sobre ele: 4 par → sempre par → 11 nunca; nada mais se mexe."
         },
         {
-          "ancora": "O Dedé respondeu rápido: o quatro é par, o jogo conserva a paridade, então fica sempre par e nunca chega ao onze, que é ímpar.",
+          "ancora": "Fácil: o quatro é par, fica sempre par, e o onze é ímpar.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Fácil: o quatro é par, fica sempre par, e o onze é ímpar.",
           "alvo": "debinha-inventor",
           "pose": "pensar"
         },
@@ -7739,7 +8246,7 @@
       "clipe": "video-19-ideia",
       "aula": 19,
       "titulo": "Tirar o que você já conhece",
-      "duracaoEstimadaS": 88,
+      "duracaoEstimadaS": 89,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -7813,18 +8320,35 @@
           "pose": "pensar"
         },
         {
-          "ancora": "A primeira ideia do Dedé foi repartir os vinte e cinco em três, e não deu um número inteiro.",
-          "alvo": "pesinhos-soltos",
-          "mecanismo": "contorno",
-          "detalhe": "Um balão de pensamento sobre o Dedé com 25 ÷ 3; os 4 pesinhos soltos piscam no prato."
+          "ancora": "É só repartir os vinte e cinco pesinhos pelas três caixas.",
+          "alvo": "dede-inventor",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fala, apontando os pratos; um balão de pensamento sobre ele com 25 ÷ 3; nada mais se mexe."
         },
         {
-          "ancora": "A primeira ideia do Dedé foi repartir os vinte e cinco em três, e não deu um número inteiro.",
+          "ancora": "É só repartir os vinte e cinco pesinhos pelas três caixas.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "É só repartir os vinte e cinco pesinhos pelas três caixas.",
+          "alvo": "debinha-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Só que vinte e cinco em três não dá um número inteiro.",
+          "alvo": "pesinhos-soltos",
+          "mecanismo": "contorno",
+          "detalhe": "Os 4 pesinhos soltos piscam no prato."
+        },
+        {
+          "ancora": "Só que vinte e cinco em três não dá um número inteiro.",
           "alvo": "dede-inventor",
           "pose": "pensar"
         },
         {
-          "ancora": "A primeira ideia do Dedé foi repartir os vinte e cinco em três, e não deu um número inteiro.",
+          "ancora": "Só que vinte e cinco em três não dá um número inteiro.",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         },
@@ -7882,8 +8406,8 @@
       "clipe": "video-19-aplicar",
       "aula": 19,
       "titulo": "Começar pela pista mais simples",
-      "duracaoEstimadaS": 84,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 91,
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -7909,6 +8433,16 @@
           "ancora": "A Debinha chutou os dois de uma vez: cinco e cinco.",
           "plano": "comparacao",
           "alvo": "tabela-da-debinha"
+        },
+        {
+          "ancora": "Se já passou na segunda pista, precisa mesmo conferir a terceira?",
+          "plano": "medio",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "Precisa, Zappy: o chute da Debinha também passou numa pista só.",
+          "plano": "comparacao",
+          "alvo": "contas-do-dede"
         },
         {
           "ancora": "Agora é a sua vez, com a balança.",
@@ -7973,7 +8507,29 @@
           "ancora": "Na segunda pista, coração mais sol vale dez.",
           "alvo": "contas-do-dede",
           "mecanismo": "aparecer",
-          "detalhe": "Na metade direita, sol = 4; depois a pista 3 acende com 4 + 4 + 6 = 14 e um sinal de certo."
+          "detalhe": "Na metade direita, sol = 4."
+        },
+        {
+          "ancora": "Se já passou na segunda pista, precisa mesmo conferir a terceira?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Se já passou na segunda pista, precisa mesmo conferir a terceira?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Precisa, Zappy: o chute da Debinha também passou numa pista só.",
+          "alvo": "contas-do-dede",
+          "mecanismo": "aparecer",
+          "detalhe": "A pista 3 acende com 4 + 4 + 6 = 14 e um sinal de certo."
+        },
+        {
+          "ancora": "Precisa, Zappy: o chute da Debinha também passou numa pista só.",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "O chute pode até acertar uma pista por sorte.",
@@ -8306,7 +8862,7 @@
       ],
       "planos": [
         {
-          "ancora": "No campeonato interclasse, o sexto ano A e o sexto ano B fizeram juntos dezenove gols, e o A fez cinco gols a mais que o B.",
+          "ancora": "No campeonato interclasse, a Debinha torce pelo sexto ano A.",
           "plano": "conjunto",
           "alvo": "cena"
         },
@@ -8323,24 +8879,24 @@
       ],
       "eventos": [
         {
-          "ancora": "No campeonato interclasse, o sexto ano A e o sexto ano B fizeram juntos dezenove gols, e o A fez cinco gols a mais que o B.",
+          "ancora": "No campeonato interclasse, a Debinha torce pelo sexto ano A.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Quadra da escola; no placar eletrônico, “6º A ? × ? 6º B” e, embaixo, “juntos: 19” e “A: +5”; Dedé e Debinha de camiseta de time na arquibancada. Helena à esquerda."
         },
         {
-          "ancora": "No campeonato interclasse, o sexto ano A e o sexto ano B fizeram juntos dezenove gols, e o A fez cinco gols a mais que o B.",
+          "ancora": "No campeonato interclasse, a Debinha torce pelo sexto ano A.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "No campeonato interclasse, o sexto ano A e o sexto ano B fizeram juntos dezenove gols, e o A fez cinco gols a mais que o B.",
+          "ancora": "No campeonato interclasse, a Debinha torce pelo sexto ano A.",
           "alvo": "dede-inventor",
           "pose": "sentado"
         },
         {
-          "ancora": "No campeonato interclasse, o sexto ano A e o sexto ano B fizeram juntos dezenove gols, e o A fez cinco gols a mais que o B.",
+          "ancora": "No campeonato interclasse, a Debinha torce pelo sexto ano A.",
           "alvo": "debinha-inventor",
           "pose": "sentado"
         },
@@ -8351,10 +8907,21 @@
           "detalhe": "O quadro de investigação ao lado do placar; na área Problema, “soma 19” e “diferença 5”."
         },
         {
-          "ancora": "A Debinha arriscou: metade de dezenove dá nove e meio, então arredonda para dez e nove.",
-          "alvo": "hipotese",
+          "ancora": "Metade de dezenove dá nove e meio; arredondo para dez e nove.",
+          "alvo": "debinha-inventor",
           "mecanismo": "aparecer",
-          "detalhe": "Na área Hipótese: 19 ÷ 2 = 9,5 → 10 e 9."
+          "detalhe": "Debinha fala, da arquibancada; na área Hipótese aparece 19 ÷ 2 = 9,5 → 10 e 9; nada mais se mexe."
+        },
+        {
+          "ancora": "Metade de dezenove dá nove e meio; arredondo para dez e nove.",
+          "alvo": "debinha-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Metade de dezenove dá nove e meio; arredondo para dez e nove.",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
         },
         {
           "ancora": "Essa hipótese passa no teste das duas condições?",
@@ -8559,7 +9126,7 @@
       "clipe": "video-22-ideia",
       "aula": 22,
       "titulo": "Contado duas vezes",
-      "duracaoEstimadaS": 70,
+      "duracaoEstimadaS": 71,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -8582,9 +9149,9 @@
           "alvo": "cena"
         },
         {
-          "ancora": "O Dedé escreveu no relatório: vinte e cinco colegas participam de alguma atividade.",
+          "ancora": "O Dedé já começou o relatório.",
           "plano": "detalhe",
-          "alvo": "hipotese"
+          "alvo": "quadro-de-investigacao"
         },
         {
           "ancora": "Com as duas mãos, faça os dois aros e aponte onde ficam os colegas que foram contados duas vezes.",
@@ -8616,10 +9183,37 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O Dedé escreveu no relatório: vinte e cinco colegas participam de alguma atividade.",
-          "alvo": "hipotese",
+          "ancora": "O Dedé já começou o relatório.",
+          "alvo": "quadro-de-investigacao",
           "mecanismo": "aparecer",
-          "detalhe": "Na área Hipótese do quadro de investigação, ao lado do mural: 17 + 8 = 25."
+          "detalhe": "Dedé escreve na prancheta; o quadro de investigação aparece ao lado do mural."
+        },
+        {
+          "ancora": "O Dedé já começou o relatório.",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O Dedé já começou o relatório.",
+          "alvo": "debinha-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Fechou: dezessete mais oito, vinte e cinco colegas em alguma atividade.",
+          "alvo": "dede-inventor",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fala, batendo a caneta na prancheta; na área Hipótese aparece 17 + 8 = 25; nada mais se mexe."
+        },
+        {
+          "ancora": "Fechou: dezessete mais oito, vinte e cinco colegas em alguma atividade.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Fechou: dezessete mais oito, vinte e cinco colegas em alguma atividade.",
+          "alvo": "debinha-inventor",
+          "pose": "repouso"
         },
         {
           "ancora": "São mesmo vinte e cinco pessoas diferentes?",
@@ -8681,8 +9275,8 @@
       "clipe": "video-22-aplicar",
       "aula": 22,
       "titulo": "Tirar o meio uma vez só",
-      "duracaoEstimadaS": 83,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 88,
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -8708,6 +9302,16 @@
           "ancora": "O Dedé foi pela conta: catorze mais dez, vinte e quatro, menos os sete do meio: dezessete.",
           "plano": "comparacao",
           "alvo": "conta-do-dede"
+        },
+        {
+          "ancora": "Se o meio foi contado duas vezes, eu tiraria duas vezes!",
+          "plano": "medio",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "Boa tentativa, Zappy.",
+          "plano": "comparacao",
+          "alvo": "duas-estrategias"
         },
         {
           "ancora": "Agora é a sua vez, com dois aros.",
@@ -8763,7 +9367,28 @@
           "pausaS": 3
         },
         {
-          "ancora": "Porque a soma dos dois grupos conta o meio duas vezes, então tire o meio uma vez só.",
+          "ancora": "Se o meio foi contado duas vezes, eu tiraria duas vezes!",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Se o meio foi contado duas vezes, eu tiraria duas vezes!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Se o meio foi contado duas vezes, eu tiraria duas vezes!",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Se o meio foi contado duas vezes, eu tiraria duas vezes!",
+          "alvo": "debinha-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Boa tentativa, Zappy.",
           "alvo": "duas-estrategias",
           "mecanismo": "contorno",
           "detalhe": "O meio aparece dentro do 14 e dentro do 10; um dos dois brilhos some; ao lado, a conta 24 − 7 − 7 = 10 aparece riscada, e o meio dos aros fica vazio por um instante."
@@ -8959,9 +9584,9 @@
           "alvo": "cena"
         },
         {
-          "ancora": "O Dedé foi rápido: em cada casa, tirou o número menor do maior e chegou a três mil trezentos e setenta e quatro.",
+          "ancora": "Vou no atalho: em cada casa, tiro o menor do maior.",
           "plano": "comparacao",
-          "alvo": "conta-do-dede"
+          "alvo": "dede-inventor"
         },
         {
           "ancora": "O atalho do Dedé esqueceu que, em três casas, o número de cima era o menor.",
@@ -9004,7 +9629,24 @@
           "pose": "sentado"
         },
         {
-          "ancora": "O Dedé foi rápido: em cada casa, tirou o número menor do maior e chegou a três mil trezentos e setenta e quatro.",
+          "ancora": "Vou no atalho: em cada casa, tiro o menor do maior.",
+          "alvo": "dede-inventor",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fala, já com a conta armada na metade esquerda; nada mais se mexe."
+        },
+        {
+          "ancora": "Vou no atalho: em cada casa, tiro o menor do maior.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Vou no atalho: em cada casa, tiro o menor do maior.",
+          "alvo": "debinha-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Com esse atalho, ele chegou a três mil trezentos e setenta e quatro.",
           "alvo": "conta-do-dede",
           "mecanismo": "aparecer",
           "detalhe": "Na metade esquerda, a conta armada do Dedé, coluna por coluna: 4, 3, 7 e 3; 3374 embaixo."
@@ -9348,8 +9990,8 @@
       "clipe": "video-25-ideia",
       "aula": 25,
       "titulo": "Grupos grandes primeiro",
-      "duracaoEstimadaS": 89,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 92,
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-oficina",
@@ -9372,7 +10014,12 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Separar de quatro em quatro levaria a tarde inteira.",
+          "ancora": "Eu separo de quatro em quatro; só vai levar a tarde inteira!",
+          "plano": "medio",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "Tem jeito mais rápido, Zappy: tire primeiro os grupos grandes e depois os menores.",
           "plano": "detalhe",
           "alvo": "registro"
         },
@@ -9436,10 +10083,36 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Separar de quatro em quatro levaria a tarde inteira.",
+          "ancora": "Eu separo de quatro em quatro; só vai levar a tarde inteira!",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Eu separo de quatro em quatro; só vai levar a tarde inteira!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Eu separo de quatro em quatro; só vai levar a tarde inteira!",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Eu separo de quatro em quatro; só vai levar a tarde inteira!",
+          "alvo": "debinha-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Tem jeito mais rápido, Zappy: tire primeiro os grupos grandes e depois os menores.",
           "alvo": "registro",
           "mecanismo": "aparecer",
           "detalhe": "Um quadro de registro aparece embaixo do pote, com três linhas vazias."
+        },
+        {
+          "ancora": "Tem jeito mais rápido, Zappy: tire primeiro os grupos grandes e depois os menores.",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "Cem kits usam quatrocentos parafusos, e sobram duzentos e oitenta e três.",
@@ -9503,7 +10176,7 @@
       "clipe": "video-25-aplicar",
       "aula": 25,
       "titulo": "Um resto grande demais",
-      "duracaoEstimadaS": 90,
+      "duracaoEstimadaS": 91,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -9574,7 +10247,24 @@
           "ancora": "O Dedé foi de dez em dez caixas: cinquenta caixas usaram quatrocentas e cinquenta garrafinhas, e sobraram oitenta.",
           "alvo": "prancheta-do-dede",
           "mecanismo": "aparecer",
-          "detalhe": "Na metade esquerda, a prancheta do Dedé, uma linha de cada vez: 50 caixas → 450, sobram 80; 7 caixas → 63, sobram 17; o 17 circulado."
+          "detalhe": "Na metade esquerda, a prancheta do Dedé, uma linha de cada vez: 50 caixas → 450, sobram 80; 7 caixas → 63, sobram 17."
+        },
+        {
+          "ancora": "Sobraram dezessete, então anoto aqui: resto dezessete.",
+          "alvo": "dede-inventor",
+          "mecanismo": "contorno",
+          "detalhe": "Dedé fala e circula o 17 na prancheta; nada mais se mexe."
+        },
+        {
+          "ancora": "Sobraram dezessete, então anoto aqui: resto dezessete.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Sobraram dezessete, então anoto aqui: resto dezessete.",
+          "alvo": "debinha-inventor",
+          "pose": "repouso"
         },
         {
           "ancora": "A Debinha também começou com cinquenta caixas e as oitenta que sobraram.",
@@ -9660,7 +10350,7 @@
       "clipe": "video-26-ideia",
       "aula": 26,
       "titulo": "Triângulos a partir de um canto",
-      "duracaoEstimadaS": 76,
+      "duracaoEstimadaS": 74,
       "elenco": ["helena", "dede-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -9730,10 +10420,22 @@
           "detalhe": "Um canto do decágono fica amarelo."
         },
         {
+          "ancora": "Aposto que cada lado faz um triângulo, então são dez.",
+          "alvo": "dede-inventor",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fala, olhando o emblema; na área Hipótese aparece “10 lados → 10 triângulos?”; nada mais se mexe."
+        },
+        {
+          "ancora": "Aposto que cada lado faz um triângulo, então são dez.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
           "ancora": "Você concorda?",
           "alvo": "hipotese",
-          "mecanismo": "aparecer",
-          "detalhe": "Na área Hipótese, “10 lados → 10 triângulos?”; o decágono parado."
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O decágono e a hipótese parados."
         },
         {
           "ancora": "Você concorda?",
@@ -9741,6 +10443,11 @@
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
+        },
+        {
+          "ancora": "Você concorda?",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
         },
         {
           "ancora": "O teste é traçar.",
@@ -9936,7 +10643,7 @@
       "clipe": "video-27-ideia",
       "aula": 27,
       "titulo": "A soma de todos, repartida",
-      "duracaoEstimadaS": 79,
+      "duracaoEstimadaS": 81,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -9963,9 +10670,9 @@
           "alvo": "grade"
         },
         {
-          "ancora": "A Debinha começou testando números às cegas, e cada troca desmanchava outra linha.",
+          "ancora": "Vou chutando números até encaixar, uma hora dá certo.",
           "plano": "conjunto",
-          "alvo": "grade"
+          "alvo": "debinha-inventor"
         },
         {
           "ancora": "Então o Dedé sugeriu olhar só as linhas.",
@@ -10025,18 +10732,29 @@
           "pausaS": 3
         },
         {
-          "ancora": "A Debinha começou testando números às cegas, e cada troca desmanchava outra linha.",
+          "ancora": "Vou chutando números até encaixar, uma hora dá certo.",
+          "alvo": "debinha-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Vou chutando números até encaixar, uma hora dá certo.",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Só que cada troca desmanchava outra linha.",
           "alvo": "grade",
           "mecanismo": "troca-estado",
           "detalhe": "Debinha escreve e apaga números na grade; uma linha fica certa e outra fica errada."
         },
         {
-          "ancora": "A Debinha começou testando números às cegas, e cada troca desmanchava outra linha.",
+          "ancora": "Só que cada troca desmanchava outra linha.",
           "alvo": "debinha-inventor",
           "pose": "pensar"
         },
         {
-          "ancora": "A Debinha começou testando números às cegas, e cada troca desmanchava outra linha.",
+          "ancora": "Só que cada troca desmanchava outra linha.",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
@@ -10418,9 +11136,9 @@
           "alvo": "cena"
         },
         {
-          "ancora": "A Debinha desfez rápido, mas na ordem em que a máquina fez: trinta e seis menos dois, trinta e quatro, dividido por quatro, oito e meio.",
+          "ancora": "Deixa comigo: desfaço na mesma ordem, primeiro o dois, depois o quatro.",
           "plano": "comparacao",
-          "alvo": "contas-da-debinha"
+          "alvo": "debinha-inventor"
         },
         {
           "ancora": "A tabela do Dedé acha a entrada testando, mas fica longa quando os números crescem.",
@@ -10463,13 +11181,24 @@
           "pose": "repouso"
         },
         {
-          "ancora": "A Debinha desfez rápido, mas na ordem em que a máquina fez: trinta e seis menos dois, trinta e quatro, dividido por quatro, oito e meio.",
+          "ancora": "Deixa comigo: desfaço na mesma ordem, primeiro o dois, depois o quatro.",
+          "alvo": "debinha-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Deixa comigo: desfaço na mesma ordem, primeiro o dois, depois o quatro.",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Trinta e seis menos dois, trinta e quatro, dividido por quatro, oito e meio.",
           "alvo": "contas-da-debinha",
           "mecanismo": "aparecer",
           "detalhe": "Na metade esquerda, a folha da Debinha: 36 − 2 = 34 e 34 ÷ 4 = 8,5."
         },
         {
-          "ancora": "A Debinha desfez rápido, mas na ordem em que a máquina fez: trinta e seis menos dois, trinta e quatro, dividido por quatro, oito e meio.",
+          "ancora": "Trinta e seis menos dois, trinta e quatro, dividido por quatro, oito e meio.",
           "alvo": "debinha-inventor",
           "pose": "pensar"
         },
@@ -10567,8 +11296,8 @@
       "clipe": "video-29-ideia",
       "aula": 29,
       "titulo": "A sobra também viaja",
-      "duracaoEstimadaS": 86,
-      "elenco": ["helena", "debinha-inventor"],
+      "duracaoEstimadaS": 90,
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-inventor": "debinha-inventor-escola"
@@ -10603,9 +11332,9 @@
           "alvo": "quinta-van"
         },
         {
-          "ancora": "Mas a pergunta manda.",
+          "ancora": "Então é só arredondar sempre para cima?",
           "plano": "medio",
-          "alvo": "cena"
+          "alvo": "zappy"
         },
         {
           "ancora": "Diga em voz alta uma situação em que a sobra pede mais um grupo e outra em que ela fica de fora.",
@@ -10680,13 +11409,29 @@
           "detalhe": "Uma quinta van chega; as seis bolinhas entram nela, com dois bancos vazios."
         },
         {
-          "ancora": "Mas a pergunta manda.",
+          "ancora": "Então é só arredondar sempre para cima?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Então é só arredondar sempre para cima?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Então é só arredondar sempre para cima?",
+          "alvo": "debinha-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Nem sempre, Zappy: a pergunta manda.",
           "alvo": "cena",
           "mecanismo": "troca-estado",
           "detalhe": "Helena de volta; atrás dela, quatro vans com o selo “lotada” e a quinta sem selo."
         },
         {
-          "ancora": "Mas a pergunta manda.",
+          "ancora": "Nem sempre, Zappy: a pergunta manda.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
@@ -10858,7 +11603,7 @@
       "clipe": "video-30-ideia",
       "aula": 30,
       "titulo": "Quilos e gramas na mesma conta",
-      "duracaoEstimadaS": 82,
+      "duracaoEstimadaS": 78,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -10920,18 +11665,18 @@
           "pose": "sentado"
         },
         {
-          "ancora": "O Dedé olhou os dois números e brincou: quatro mil e duzentos já passou muito de cinco, então não cabe mais nada.",
-          "alvo": "balao",
-          "mecanismo": "aparecer",
-          "detalhe": "Um balão de pensamento sobre o Dedé com 4200 > 5."
-        },
-        {
-          "ancora": "O Dedé olhou os dois números e brincou: quatro mil e duzentos já passou muito de cinco, então não cabe mais nada.",
+          "ancora": "Quatro mil e duzentos já passou muito de cinco, não cabe mais nada!",
           "alvo": "dede-inventor",
-          "pose": "pensar"
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fala da cama, rindo; um balão de pensamento sobre ele com 4200 > 5; nada mais se mexe."
         },
         {
-          "ancora": "O Dedé olhou os dois números e brincou: quatro mil e duzentos já passou muito de cinco, então não cabe mais nada.",
+          "ancora": "Quatro mil e duzentos já passou muito de cinco, não cabe mais nada!",
+          "alvo": "dede-inventor",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Quatro mil e duzentos já passou muito de cinco, não cabe mais nada!",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         },
@@ -11154,8 +11899,8 @@
       "clipe": "video-31-ideia",
       "aula": 31,
       "titulo": "O marco corta o intervalo",
-      "duracaoEstimadaS": 74,
-      "elenco": ["helena", "dede-inventor"],
+      "duracaoEstimadaS": 80,
+      "elenco": ["helena", "dede-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor"
@@ -11179,6 +11924,16 @@
           "ancora": "Desenhe a live como uma linha do tempo, das sete e quarenta até o fim, e finque uma bandeirinha nas oito horas.",
           "plano": "detalhe",
           "alvo": "linha-do-tempo"
+        },
+        {
+          "ancora": "Para que a bandeirinha, se a live nem para às oito?",
+          "plano": "medio",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "plano": "detalhe",
+          "alvo": "pedaco-antes"
         },
         {
           "ancora": "Cinquenta minutos é bem mais que meia hora: o jantar vai esperar, ou a live vai ter de mudar de horário.",
@@ -11234,7 +11989,23 @@
           "detalhe": "Uma linha do tempo horizontal começando em 19h40, com uma bandeirinha vermelha em 20h; o fim da linha ainda sem rótulo."
         },
         {
-          "ancora": "O marco corta o intervalo em dois pedaços, o de antes e o de depois.",
+          "ancora": "Para que a bandeirinha, se a live nem para às oito?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Para que a bandeirinha, se a live nem para às oito?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Para que a bandeirinha, se a live nem para às oito?",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
           "alvo": "pedaco-antes",
           "mecanismo": "trajeto",
           "detalhe": "O trecho de 19h40 até 20h acende com 20 min em cima."
@@ -11440,7 +12211,7 @@
       "clipe": "video-32-ideia",
       "aula": 32,
       "titulo": "Quando a lista está completa",
-      "duracaoEstimadaS": 86,
+      "duracaoEstimadaS": 89,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -11462,7 +12233,12 @@
           "alvo": "cena"
         },
         {
-          "ancora": "O Dedé apostou numa passarela comprida, de uma placa de largura.",
+          "ancora": "Minha aposta: uma passarela comprida, com uma placa só de largura.",
+          "plano": "medio",
+          "alvo": "dede-inventor"
+        },
+        {
+          "ancora": "Assim, as dez placas ficariam numa fila só.",
           "plano": "superior",
           "alvo": "passarela"
         },
@@ -11506,15 +12282,21 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O Dedé apostou numa passarela comprida, de uma placa de largura.",
+          "ancora": "Minha aposta: uma passarela comprida, com uma placa só de largura.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Minha aposta: uma passarela comprida, com uma placa só de largura.",
+          "alvo": "debinha-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Assim, as dez placas ficariam numa fila só.",
           "alvo": "passarela",
           "mecanismo": "mover",
           "detalhe": "Vista de cima: as 10 placas numa fila só, comprida; a área Hipótese do quadro de investigação mostra “a passarela?”."
-        },
-        {
-          "ancora": "O Dedé apostou numa passarela comprida, de uma placa de largura.",
-          "alvo": "dede-inventor",
-          "pose": "apresentar"
         },
         {
           "ancora": "E você, que formato aposta?",

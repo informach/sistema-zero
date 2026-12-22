@@ -6,19 +6,22 @@ Fala completa e Na tela: [roteiro da aula](../aulas/17-codigos.roteiro.md). As �
 
 ## Clipe video-17-ideia · Tirar o que você já conhece
 
-Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-detetive`, Debinha criança `debinha-detetive`
+Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-detetive`, Debinha criança `debinha-detetive`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O Dedé e a Debinha montaram um clube de detetives, e o enigma de hoje é uma balança.” | conjunto | Quarto do Dedé com a placa “Clube dos detetives” na porta; Dedé de capa e lupa, Debinha ao lado; na escrivaninha, uma balança de dois pratos reta. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | quarto | situar |
 | 2 | “Num prato, dois saquinhos iguais e cinco bolinhas de gude soltas.” | detalhe | Prato da esquerda: 2 saquinhos fechados e 5 bolinhas; prato da direita: 19 bolinhas; o fiel reto. | só a voz da Helena | balança | apresentar os dados |
-| 3 | “Quantas bolinhas tem em cada saquinho?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | prever |
-| 4 | “Lembra da balança da feira de ciências?” | detalhe | Cinco bolinhas saem da esquerda e cinco da direita, juntas; a balança continua reta: 2 saquinhos contra 14 bolinhas. | só a voz da Helena | saquinhos | tirar dos dois lados |
-| 5 | “Sobram dois saquinhos contra catorze bolinhas.” | detalhe | As 14 bolinhas se separam em dois grupos de 7, um embaixo de cada saquinho. | só a voz da Helena | saquinhos | repartir |
-| 6 | “Como um bom detetive confere essa resposta?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `repouso` | tudo | prever |
-| 7 | “Volta para a balança do começo: sete, mais sete, mais cinco dá dezenove.” | detalhe | Cada saquinho se abre e mostra 7 bolinhas; com as 5 soltas, são 19 contra 19, e a balança fica reta. | só a voz da Helena | prato da direita | conferir |
-| 8 | “Num código, um desenho igual vale sempre o mesmo número.” | medio | Helena volta; atrás dela, a balança reta e os dois detetives comemorando. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `comemorar` | balança | nomear a ideia |
-| 9 | “Com o dedo no ar, desenhe a balança e mostre de onde saem as cinco bolinhas.” | conjunto | A balança do começo de volta, com os saquinhos fechados, parada. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 3 | “Detetive não abre o saquinho, descobre pela balança!” | conjunto | Dedé fala, erguendo a lupa diante da balança; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | balança | combinar o desafio |
+| 4 | “Quantas bolinhas tem em cada saquinho?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | prever |
+| 5 | “Lembra da balança da feira de ciências?” | detalhe | Cinco bolinhas saem da esquerda e cinco da direita, juntas; a balança continua reta: 2 saquinhos contra 14 bolinhas. | só a voz da Helena | saquinhos | tirar dos dois lados |
+| 6 | “Sobram dois saquinhos contra catorze bolinhas.” | detalhe | As 14 bolinhas se separam em dois grupos de 7, um embaixo de cada saquinho. | só a voz da Helena | saquinhos | repartir |
+| 7 | “Como um bom detetive confere essa resposta?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `repouso` | tudo | prever |
+| 8 | “Volta para a balança do começo: sete, mais sete, mais cinco dá dezenove.” | detalhe | Cada saquinho se abre e mostra 7 bolinhas; com as 5 soltas, são 19 contra 19, e a balança fica reta. | só a voz da Helena | prato da direita | conferir |
+| 9 | “Num código, um desenho igual vale sempre o mesmo número.” | medio | Helena volta; atrás dela, a balança reta e os dois detetives comemorando. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `comemorar` | balança | nomear a ideia |
+| 10 | “Com o dedo no ar, desenhe a balança e mostre de onde saem as cinco bolinhas.” | conjunto | A balança do começo de volta, com os saquinhos fechados, parada. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Detetive não abre o saquinho, descobre pela balança!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a balança reta com os saquinhos abertos e dezenove contra dezenove, enquanto quem assiste desenha a balança no ar.
 

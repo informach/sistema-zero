@@ -44,18 +44,21 @@ Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-5-conferir · Olho no engano: tirar de um lado só
 
-Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `feira` · Figurino: Helena `helena-aula`, Dedé criança `dede-feira`
+Duração estimada: 67 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `feira` · Figurino: Helena `helena-aula`, Dedé criança `dede-feira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na feira, o Dedé está ajudando a pesar abóboras numa balança de dois pratos.” | conjunto | Banca da feira; Dedé de avental de feirante ao lado da balança. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | banca | situar |
 | 2 | “Num prato estão duas abóboras iguais e três pesos de um quilo.” | detalhe | Prato da esquerda: 2 abóboras e 3 pesos de 1 kg; prato da direita: 17 pesos de 1 kg; o fiel reto. | só a voz da Helena | balança | apresentar os dados |
-| 3 | “O Dedé tirou os três pesos só do prato das abóboras e disse: duas abóboras pesam dezessete quilos.” | conjunto | Os 3 pesos saem da esquerda e a balança inclina para a direita; um balão sobre o Dedé mostra 2 abóboras e 17 kg. | Dedé `apontar-d` | balança | mostrar o engano |
-| 4 | “O que o Dedé esqueceu?” | conjunto | Nada se mexe; a balança continua inclinada. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso` | tudo | prever |
-| 5 | “Ele tirou peso de um lado só, e a balança entortou: o que era igual deixou de ser.” | detalhe | Três pesos saem da direita; a balança volta a ficar reta: 2 abóboras contra 14 pesos. | só a voz da Helena | abóboras | explicar o engano |
-| 6 | “Assim, duas abóboras pesam catorze quilos, e cada uma pesa sete.” | detalhe | Os 14 pesos se separam em dois grupos de 7, um embaixo de cada abóbora. | só a voz da Helena | balança | contar junto |
-| 7 | “Então, antes de tirar, olhe para os dois pratos: o que sai de um tem que sair do outro.” | medio | O balão do Dedé some; ele faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `surpresa` | balança | nomear a ideia |
-| 8 | “Com os braços abertos, faça a balança: tire um peso de uma mão só e mostre para que lado ela entorta.” | medio | A cena parada na balança reta. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 3 | “O Dedé tirou os três pesos só do prato das abóboras.” | conjunto | Os 3 pesos saem da esquerda e a balança inclina para a direita. | Dedé `apontar-d` | balança | mostrar o engano |
+| 4 | “Achei: duas abóboras pesam dezessete quilos!” | conjunto | Dedé fala, apontando o prato dos pesos; um balão sobre ele mostra 2 abóboras e 17 kg; nada mais se mexe. | Dedé `falando` | balança | mostrar o engano |
+| 5 | “O que o Dedé esqueceu?” | conjunto | Nada se mexe; a balança continua inclinada. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso` | tudo | prever |
+| 6 | “Ele tirou peso de um lado só, e a balança entortou: o que era igual deixou de ser.” | detalhe | Três pesos saem da direita; a balança volta a ficar reta: 2 abóboras contra 14 pesos. | só a voz da Helena | abóboras | explicar o engano |
+| 7 | “Assim, duas abóboras pesam catorze quilos, e cada uma pesa sete.” | detalhe | Os 14 pesos se separam em dois grupos de 7, um embaixo de cada abóbora. | só a voz da Helena | balança | contar junto |
+| 8 | “Então, antes de tirar, olhe para os dois pratos: o que sai de um tem que sair do outro.” | medio | O balão do Dedé some; ele faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `surpresa` | balança | nomear a ideia |
+| 9 | “Com os braços abertos, faça a balança: tire um peso de uma mão só e mostre para que lado ela entorta.” | medio | A cena parada na balança reta. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Achei: duas abóboras pesam dezessete quilos!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a balança reta com duas abóboras contra catorze pesos, enquanto quem assiste faz a balança com os braços.
 

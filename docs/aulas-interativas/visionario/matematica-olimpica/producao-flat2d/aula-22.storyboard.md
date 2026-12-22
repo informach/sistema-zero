@@ -48,17 +48,20 @@ Duração estimada: 98 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 ## Clipe video-22-conferir · Prova ou contraexemplo: a arte que muda de formato
 
-Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O Dedé redimensiona uma arte no Pinta: cada passo dobra a largura e corta a altura pela metade, em pixels inteiros.” | conjunto | Quarto do Dedé; no monitor, uma arte do Pinta com as medidas “7 × 36 px”; Dedé escrevendo no quadro branco pequeno; Debinha na cadeira ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `apontar-d`; Debinha `sentado` | monitor | situar |
-| 2 | “Linha um: a arte começa com sete por trinta e seis pixels.” | detalhe | A prova em linhas do Dedé: “1. Começa com 7 × 36 px.” “2. L × A vira (2L) × (A/2): a mesma área.” “3. A área fica 252.” “4. Dá para repetir o passo para sempre. Vale sempre.” | só a voz da Helena | monitor | mostrar o argumento |
-| 3 | “Procure o passo em que a conclusão falha.” | detalhe | Nada se mexe; as quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | procurar o contraexemplo |
-| 4 | “Sete por trinta e seis, catorze por dezoito, vinte e oito por nove.” | detalhe | Ao lado da prova, a sequência: 7 × 36, 14 × 18, 28 × 9; no 9, “9 ÷ 2 = 4,5 px?” em laranja; a linha 4 ganha contorno laranja. | só a voz da Helena | prova | mostrar o contraexemplo |
-| 5 | “A conta da linha dois está certa, mas usou, sem dizer, que a altura é par.” | detalhe | Na linha 2, o A/2 ganha a etiqueta “só com A par”. | só a voz da Helena | prova | nomear a condição e o domínio |
-| 6 | “O Dedé reescreveu a linha quatro: enquanto a altura for par, o passo continua e a área fica a mesma.” | detalhe | A linha 4 riscada e, ao lado, “4. Enquanto A for par, o passo continua, com a mesma área.” | Dedé `apresentar`; Debinha `repouso` | prova | reescrever a linha |
-| 7 | “Diga em voz alta a condição que a linha quatro precisa ter.” | medio | A cena parada na prova reescrita e na sequência de tamanhos. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 2 | “A área não muda, então repito esse passo quantas vezes eu quiser.” | conjunto | Dedé fala, com a mão no mouse, diante da arte no monitor; nada mais se mexe. | Dedé `falando`; Helena `escuta` (curiosa); Debinha `sentado` | monitor | o plano do Dedé |
+| 3 | “Ele escreveu em linhas o que acontece com a área.” | detalhe | A prova em linhas do Dedé: “1. Começa com 7 × 36 px.” “2. L × A vira (2L) × (A/2): a mesma área.” “3. A área fica 252.” “4. Dá para repetir o passo para sempre. Vale sempre.” | só a voz da Helena | monitor | mostrar o argumento |
+| 4 | “Procure o passo em que a conclusão falha.” | detalhe | Nada se mexe; as quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | procurar o contraexemplo |
+| 5 | “Sete por trinta e seis, catorze por dezoito, vinte e oito por nove.” | detalhe | Ao lado da prova, a sequência: 7 × 36, 14 × 18, 28 × 9; no 9, “9 ÷ 2 = 4,5 px?” em laranja; a linha 4 ganha contorno laranja. | só a voz da Helena | prova | mostrar o contraexemplo |
+| 6 | “A conta da linha dois está certa, mas usou, sem dizer, que a altura é par.” | detalhe | Na linha 2, o A/2 ganha a etiqueta “só com A par”. | só a voz da Helena | prova | nomear a condição e o domínio |
+| 7 | “O Dedé reescreveu a linha quatro: enquanto a altura for par, o passo continua e a área fica a mesma.” | detalhe | A linha 4 riscada e, ao lado, “4. Enquanto A for par, o passo continua, com a mesma área.” | Dedé `apresentar`; Debinha `repouso` | prova | reescrever a linha |
+| 8 | “Diga em voz alta a condição que a linha quatro precisa ter.” | medio | A cena parada na prova reescrita e na sequência de tamanhos. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “A área não muda, então repito esse passo quantas vezes eu quiser.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a prova do Dedé com a linha quatro reescrita e a sequência de tamanhos até a altura nove, parada enquanto quem assiste diz a condição.
 

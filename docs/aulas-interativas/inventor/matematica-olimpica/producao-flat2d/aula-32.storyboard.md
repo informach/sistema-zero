@@ -6,19 +6,22 @@ Fala completa e Na tela: [roteiro da aula](../aulas/32-extremos.roteiro.md). As 
 
 ## Clipe video-32-ideia · Quando a lista está completa
 
-Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `palco-da-banda` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor-banda`
+Duração estimada: 89 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `palco-da-banda` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor-banda`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A Debinha organiza o palco da banda da escola com dez placas quadradas iguais, e vai passar uma fita de luz em volta.” | conjunto | Pátio da escola; Debinha com o crachá de organização ao lado da pilha de 10 placas e do rolo de fita de LED; Dedé carrega uma caixa de som. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `repouso` | placas | situar |
-| 2 | “O Dedé apostou numa passarela comprida, de uma placa de largura.” | superior | Vista de cima: as 10 placas numa fila só, comprida; a área Hipótese do quadro de investigação mostra “a passarela?”. | Dedé `apresentar` | placas | registrar uma hipótese |
-| 3 | “E você, que formato aposta?” | superior | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | levantar uma hipótese |
-| 4 | “Para testar, a Debinha fez uma lista em ordem pelo número de linhas: uma linha de dez, duas de cinco.” | superior | Os dois retângulos aparecem um de cada vez, na mesma escala, e cada um entra numa linha da tabela: 1 × 10, 2 × 5. | só a voz da Helena | tabela | listar |
-| 5 | “E com cinco linhas de duas?” | superior | Tentativas tracejadas de 3 e 4 linhas mostram placas sobrando e somem; o retângulo de 5 linhas de 2 aparece. **pausa de 3 s** | só a voz da Helena (`escuta`) | tabela | prever |
-| 6 | “É o dois por cinco virado.” | superior | O retângulo de 5 por 2 gira e cai em cima do de 2 por 5; a tabela ganha uma linha de fechamento. | só a voz da Helena | tabela | nomear a ideia |
-| 7 | “O contorno tem dois lados de cada tamanho, então é duas vezes a soma dos lados.” | detalhe | Ao lado da tabela, 2 × (1 + 10) = 22 e 2 × (2 + 5) = 14; o parêntese ganha o rótulo “os dois lados”. | só a voz da Helena | retângulos | notação com significado |
-| 8 | “A passarela do Dedé teve o maior contorno.” | medio | Helena de volta; o Dedé ri e desfaz a passarela; Debinha marca o 2 × 5 na prancheta. | Helena `apresentar` (satisfeita); Dedé `surpresa`; Debinha `comemorar` | tabela | conferir a hipótese |
-| 9 | “Explique em voz alta como a Debinha soube que a lista tinha acabado.” | detalhe | A tabela parada com os dois retângulos e os contornos. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+| 2 | “Minha aposta: uma passarela comprida, com uma placa só de largura.” | medio | Dedé fala, abrindo os braços na direção do pátio; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | placas | apostar numa hipótese |
+| 3 | “Assim, as dez placas ficariam numa fila só.” | superior | Vista de cima: as 10 placas numa fila só, comprida; a área Hipótese do quadro de investigação mostra “a passarela?”. | só a voz da Helena | placas | registrar a hipótese |
+| 4 | “E você, que formato aposta?” | superior | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | levantar uma hipótese |
+| 5 | “Para testar, a Debinha fez uma lista em ordem pelo número de linhas: uma linha de dez, duas de cinco.” | superior | Os dois retângulos aparecem um de cada vez, na mesma escala, e cada um entra numa linha da tabela: 1 × 10, 2 × 5. | só a voz da Helena | tabela | listar |
+| 6 | “E com cinco linhas de duas?” | superior | Tentativas tracejadas de 3 e 4 linhas mostram placas sobrando e somem; o retângulo de 5 linhas de 2 aparece. **pausa de 3 s** | só a voz da Helena (`escuta`) | tabela | prever |
+| 7 | “É o dois por cinco virado.” | superior | O retângulo de 5 por 2 gira e cai em cima do de 2 por 5; a tabela ganha uma linha de fechamento. | só a voz da Helena | tabela | nomear a ideia |
+| 8 | “O contorno tem dois lados de cada tamanho, então é duas vezes a soma dos lados.” | detalhe | Ao lado da tabela, 2 × (1 + 10) = 22 e 2 × (2 + 5) = 14; o parêntese ganha o rótulo “os dois lados”. | só a voz da Helena | retângulos | notação com significado |
+| 9 | “A passarela do Dedé teve o maior contorno.” | medio | Helena de volta; o Dedé ri e desfaz a passarela; Debinha marca o 2 × 5 na prancheta. | Helena `apresentar` (satisfeita); Dedé `surpresa`; Debinha `comemorar` | tabela | conferir a hipótese |
+| 10 | “Explique em voz alta como a Debinha soube que a lista tinha acabado.” | detalhe | A tabela parada com os dois retângulos e os contornos. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+
+**Voz do Dedé:** “Minha aposta: uma passarela comprida, com uma placa só de largura.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a tabela com os dois retângulos de dez placas e os contornos, enquanto quem assiste explica onde a lista para.
 

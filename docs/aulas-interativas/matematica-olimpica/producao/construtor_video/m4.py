@@ -1,8 +1,13 @@
 """Construtor, módulo 4: aulas 16 a 20 (dois aros, códigos, guardar com sobra, trocas, produtos por áreas).
 
 Estas aulas têm dois clipes (`ideia` e `aplicar`); o Faça você vem depois do clipe 2 e fecha a aula.
+
+Vozes (revisão de 22/12/2026): o Zappy entra na aula 18, clipe 1 (quer comer os brigadeiros que sobraram) e na
+aula 19, clipe 2 (tenta trocar na casa vazia). O Dedé ou a Debinha dizem uma frase com a própria voz na aula 16,
+clipe 2 (a soma do Dedé), na aula 17, clipe 1 (o combinado dos detetives), na aula 19, clipe 1 (a Debinha sem
+fichas de um) e na aula 20, clipe 2 (o Dedé que se perde).
 """
-from . import B, C, D, F, H, X
+from . import B, C, D, F, H, V, X, Z, Zp
 
 FIGURINOS = {
     'dede-detetive': ('Dedé', 'Camiseta da estrela, capa bege de detetive aberta e lupa na mão', '**falta** (a mesma do Explorador)'),
@@ -44,7 +49,8 @@ AULAS = {
      'os dois aros vazios do jogo, A e B, com 13, 11 e 3 ao lado e o cartão do plano: a pergunta fica com quem assiste', [
     F('w', 'Na biblioteca da escola, o Dedé fez uma pesquisa: quem leu gibi nas férias e quem leu livro de aventura.', 'conjunto', 'Biblioteca da escola; Dedé de uniforme com uma prancheta, perto de uma estante; Debinha sentada à mesa redonda. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:sentado', 'biblioteca', 'situar', 'aparecer', 'cena'),
     F('e', 'Oito colegas leram gibi, seis leram aventura, e três leram os dois.', 'detalhe', 'Na prancheta: um gibi com 8, um livro com 6 e os dois juntos com 3, cada um quando é falado.', '', 'prancheta', 'apresentar os dados', 'aparecer', 'prancheta'),
-    F('t', 'Primeiro, o Dedé somou oito e seis e escreveu catorze.', 'conjunto', 'Um balão de pensamento sobre o Dedé com 8 + 6 = 14.', 'd:pensar b:repouso', 'prancheta', 'mostrar a estratégia 1', 'aparecer', 'balao'),
+    F('t', 'Primeiro, o Dedé somou os dois grupos.', 'conjunto', 'Um balão de pensamento sobre o Dedé com 8 + 6 = 14.', 'd:pensar b:repouso', 'prancheta', 'mostrar a estratégia 1', 'aparecer', 'balao'),
+    V('d', 'Oito mais seis: catorze colegas leram nas férias!', 'conjunto', 'Dedé fala e escreve 14 na prancheta; nada mais se mexe.', 'b:repouso', 'prancheta', 'mostrar a estratégia 1'),
     F('c', 'Quem o Dedé contou duas vezes?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:repouso b:pensar', 'tudo', 'prever', alvo='balao', pausa=3),
     F('r', 'Os três que leram os dois entraram no oito e também no seis. Por isso, quando você soma os dois grupos, o meio aparece duas vezes, e é preciso tirar uma vez: catorze menos três, onze.', 'detalhe', 'Dois aros: os 3 do meio piscam primeiro dentro do aro do gibi e depois dentro do aro da aventura; um dos dois brilhos some e o 11 aparece.', '', 'aros', 'explicar o engano', 'contorno', 'meio'),
     F('e', 'A Debinha fez de outro jeito: pôs os três no meio e contou só gibi, que são cinco, e só aventura, que são três. Cinco, mais três, mais três: onze também.', 'comparacao', 'Lado a lado: a conta do Dedé, 8 + 6 − 3, e os aros da Debinha com 5, 3 e 3 nas regiões.', '', 'as duas contas', 'mostrar a estratégia 2', 'comparar', 'duas-estrategias'),
@@ -65,6 +71,7 @@ AULAS = {
      'a balança reta com os saquinhos abertos e dezenove contra dezenove, enquanto quem assiste desenha a balança no ar', [
     F('w', 'O Dedé e a Debinha montaram um clube de detetives, e o enigma de hoje é uma balança.', 'conjunto', 'Quarto do Dedé com a placa “Clube dos detetives” na porta; Dedé de capa e lupa, Debinha ao lado; na escrivaninha, uma balança de dois pratos reta. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'quarto', 'situar', 'aparecer', 'cena'),
     F('e', 'Num prato, dois saquinhos iguais e cinco bolinhas de gude soltas. No outro, dezenove bolinhas soltas.', 'detalhe', 'Prato da esquerda: 2 saquinhos fechados e 5 bolinhas; prato da direita: 19 bolinhas; o fiel reto.', '', 'balança', 'apresentar os dados', 'aparecer', 'pratos'),
+    V('d', 'Detetive não abre o saquinho, descobre pela balança!', 'conjunto', 'Dedé fala, erguendo a lupa diante da balança; nada mais se mexe.', 'b:repouso', 'balança', 'combinar o desafio'),
     F('c', 'Quantas bolinhas tem em cada saquinho?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar b:pensar', 'tudo', 'prever', alvo='saquinhos', pausa=3),
     F('e', 'Lembra da balança da feira de ciências? Primeiro, tire o que você já conhece dos dois lados: cinco bolinhas de um prato e cinco do outro.', 'detalhe', 'Cinco bolinhas saem da esquerda e cinco da direita, juntas; a balança continua reta: 2 saquinhos contra 14 bolinhas.', '', 'saquinhos', 'tirar dos dois lados', 'separar-juntar', 'pratos'),
     F('n', 'Sobram dois saquinhos contra catorze bolinhas. Repartindo catorze em dois grupos iguais, dá sete em cada.', 'detalhe', 'As 14 bolinhas se separam em dois grupos de 7, um embaixo de cada saquinho.', '', 'saquinhos', 'repartir', 'separar-juntar', 'grupos'),
@@ -96,7 +103,7 @@ AULAS = {
  18: dict(
   objetivo='Guardar uma quantidade em caixas iguais enchendo caixas inteiras, olhando a sobra e decidindo, pela pergunta, se ela precisa de mais uma caixa.',
   clipes=[
-   C('A sobra também precisa de lugar', [H, B], 'barraca-da-festa', {B: 'debinha-junina'},
+   C('A sobra também precisa de lugar', [H, B, Zp], 'barraca-da-festa', {B: 'debinha-junina'},
      ['brigadeiro', 'caixinha-de-quatro', 'bandeja', 'numeral-grande', 'analogia-montanha-russa'],
      'as seis caixinhas em fila, a última com um lugar vazio, enquanto quem assiste mostra nos dedos', [
     F('w', 'Na festa junina da escola, a Debinha ajuda na barraca de doces e precisa guardar vinte e três brigadeiros em caixinhas.', 'conjunto', 'Barraca de doces enfeitada com bandeirinhas; Debinha de vestido de festa junina atrás do balcão, com uma bandeja de brigadeiros. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'barraca', 'situar', 'aparecer', 'cena'),
@@ -104,7 +111,8 @@ AULAS = {
     F('c', 'Quantas caixinhas ela vai usar?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:pensar', 'tudo', 'prever', alvo='bandeja', pausa=3),
     F('n', 'Ela vai enchendo de quatro em quatro: quatro, oito, doze, dezesseis, vinte. São cinco caixinhas cheias.', 'detalhe', 'Cinco caixinhas se enchem uma a uma, com o total acumulado aparecendo: 4, 8, 12, 16 e 20.', '', 'bandeja', 'contar junto', 'contar', 'caixinhas'),
     F('e', 'Mas ainda ficaram três brigadeiros na bandeja.', 'detalhe', 'Três brigadeiros sozinhos na bandeja pulsam.', '', 'caixinhas', 'mostrar a sobra', 'contorno', 'sobra'),
-    F('c', 'E esses três, ficam de fora?', 'detalhe', 'Nada se mexe; os três continuam na bandeja.', '', 'tudo', 'prever', alvo='sobra', pausa=3),
+    Z('Se sobraram três brigadeiros, posso comer esses?', 'detalhe', 'O Zappy aparece no canto da barraca, longe da bandeja e das caixinhas, de olho nos brigadeiros, e fala.', '', 'caixinhas', 'errar de um jeito bobo'),
+    F('c', 'Nada disso, Zappy! E esses três, ficam de fora?', 'detalhe', 'Nada se mexe; os três continuam na bandeja.', '', 'tudo', 'prever', alvo='sobra', pausa=3, ancora='E esses três, ficam de fora?'),
     F('p', 'Não podem ficar! A sobra também precisa de lugar, então ela usa mais uma caixinha, mesmo que não fique cheia. São seis caixinhas.', 'detalhe', 'Os 3 brigadeiros vão para a sexta caixinha, que fica com um lugar vazio; um 6 grande aparece.', '', 'caixinhas cheias', 'nomear a ideia', 'mover', 'sobra'),
     F('e', 'É como os carrinhos de uma montanha-russa: se sobram duas pessoas na fila, sai mais um carrinho para elas, mesmo meio vazio.', 'proximo', 'Desenho de 2 a 3 s no mesmo traço: carrinhos de montanha-russa cheios de adultos saindo e, por último, um carrinho com só dois passageiros e um banco vazio.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
     F('u', 'Mostre nos dedos quantas caixinhas ficaram cheias e, depois, quantas ficaram com lugar vazio.', 'conjunto', 'Volta à barraca: as seis caixinhas em fila; a última pulsa.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', 'contorno', 'caixinhas', pausa=3, transicao='corte'),
@@ -135,7 +143,9 @@ AULAS = {
      'o quadro de ordens com 2, 2 e 5 e o numeral 225, enquanto quem assiste mostra a troca com as mãos', [
     F('w', 'O Dedé e a Debinha estão jogando um jogo de tabuleiro com fichas: a verde vale cem, a azul vale dez e a amarela vale um.', 'conjunto', 'Sala; Dedé e Debinha sentados no tapete com um tabuleiro e montinhos de fichas verdes, azuis e amarelas, com 100, 10 e 1 ao lado. Helena à esquerda.', 'h:apresentar/curiosa d:sentado b:sentado', 'tabuleiro', 'situar', 'aparecer', 'cena'),
     F('e', 'A Debinha tem três fichas de cem, cinco de dez e duas de um: trezentos e cinquenta e dois. E ela precisa pagar cento e vinte e sete.', 'detalhe', 'Um quadro de três colunas, centenas, dezenas e unidades, com 3 verdes, 5 azuis e 2 amarelas; embaixo, o 127 que ela precisa pagar.', '', 'quadro', 'apresentar os dados', 'aparecer', 'quadro-de-ordens'),
-    F('c', 'Ela começa pelas unidades: precisa pagar sete fichas de um, mas só tem duas. E agora?', 'detalhe', 'A coluna das unidades pulsa, com as 2 amarelas.', '', 'tudo', 'prever', alvo='unidades', pausa=3, ancora='E agora?'),
+    F('e', 'Ela começa pelas unidades: precisa pagar sete fichas de um.', 'detalhe', 'A coluna das unidades ganha contorno, com as 2 amarelas.', '', 'dezenas e centenas', 'mostrar o problema', 'contorno', 'unidades'),
+    V('b', 'Mas eu só tenho duas fichas de um!', 'conjunto', 'Debinha fala, segurando as duas fichas amarelas; nada mais se mexe.', 'd:repouso', 'quadro', 'mostrar o problema', tom='[thoughtful]'),
+    F('c', 'E agora?', 'detalhe', 'A coluna das unidades pulsa, com as 2 amarelas.', '', 'tudo', 'prever', alvo='unidades', pausa=3),
     F('e', 'Ela leva uma ficha de dez ao banco e troca por dez fichas de um. O valor não muda: só fica em fichas menores.', 'detalhe', 'Uma ficha azul sai da coluna das dezenas, vira dez amarelas e cai nas unidades: agora são 4 azuis e 12 amarelas.', '', 'centenas', 'mostrar a troca', 'troca-estado', 'quadro-de-ordens'),
     F('n', 'Agora dá: doze menos sete, cinco. Nas dezenas, quatro menos dois, dois. Nas centenas, três menos um, dois. Ficam duzentos e vinte e cinco.', 'detalhe', 'As fichas pagas saem coluna por coluna, das unidades para a esquerda; ficam 2, 2 e 5, e o numeral 225 aparece.', '', 'colunas já feitas', 'contar junto', 'separar-juntar', 'quadro-de-ordens'),
     F('e', 'Então, quando falta numa casa, troque uma ficha da casa da esquerda por dez fichas menores, e só depois tire.', 'medio', 'Helena volta; atrás dela, o quadro com o 225.', 'h:apresentar/satisfeita', 'quadro', 'nomear a ideia', 'nenhum', 'cena'),
@@ -143,11 +153,13 @@ AULAS = {
     F('u', 'Abra e feche as mãos para mostrar uma ficha de dez virando dez fichas de um.', 'conjunto', 'Uma ficha azul pulsa ao lado de dez amarelas, paradas.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', 'contorno', 'troca', pausa=3),
     X('u', 'Agora clique em Próxima parte.'),
    ]),
-   C('Trocar em cadeia e conferir somando', [H, D, B], 'sala-tapete', {D: 'dede-casa', B: 'debinha-jardineira'},
+   C('Trocar em cadeia e conferir somando', [H, D, B, Zp], 'sala-tapete', {D: 'dede-casa', B: 'debinha-jardineira'},
      ['ficha-verde', 'ficha-azul', 'ficha-amarela', 'quadro-de-ordens', 'conta-armada', 'cartao-do-plano', 'quadro-do-jogo'],
      'o quadro de ordens do jogo com 4006 em fichas e a conta 4006 menos 1756 sem resultado, com o cartão do plano ao lado', [
     F('w', 'Na rodada seguinte, a Debinha tem três fichas de cem e quatro de um, e nenhuma de dez: trezentos e quatro. Ela precisa pagar cento e dezesseis.', 'conjunto', 'O quadro de ordens com 3 verdes, a coluna das dezenas vazia e 4 amarelas; embaixo, o 116 que ela precisa pagar. Dedé e Debinha no tapete; Helena à esquerda.', 'h:apresentar/curiosa d:sentado b:pensar', 'quadro', 'situar', 'aparecer', 'quadro-de-ordens'),
-    F('c', 'Nas unidades, quatro não dá para tirar seis, e a casa das dezenas está vazia. De onde vem a troca?', 'detalhe', 'A coluna das dezenas, vazia, pulsa.', '', 'tudo', 'prever', 'lugar-vazio', 'dezenas', pausa=3, ancora='De onde vem a troca?'),
+    F('e', 'Nas unidades, quatro não dá para tirar seis.', 'detalhe', 'A coluna das unidades, com 4 amarelas, ganha contorno.', '', 'o resto do quadro', 'mostrar o problema', 'contorno', 'unidades'),
+    Z('Então eu troco uma ficha da casa das dezenas!', 'detalhe', 'O Zappy aparece no canto do quadro, longe das colunas, e fala.', '', 'quadro', 'tentar o engano comum'),
+    F('c', 'Olha só, Zappy: a casa das dezenas está vazia. De onde vem a troca?', 'detalhe', 'A coluna das dezenas, vazia, pulsa.', '', 'tudo', 'prever', 'lugar-vazio', 'dezenas', pausa=3, ancora='De onde vem a troca?'),
     F('e', 'Vem da casa das centenas. Uma ficha de cem vira dez de dez, e uma dessas fichas de dez vira dez de um. É uma troca em cadeia, sempre da esquerda para a direita.', 'detalhe', 'Uma verde vira dez azuis; depois uma azul vira dez amarelas; o quadro fica com 2 verdes, 9 azuis e 14 amarelas.', '', 'o resto do quadro', 'mostrar a troca em cadeia', 'troca-estado', 'quadro-de-ordens'),
     F('n', 'Agora tire casa por casa: catorze menos seis, oito; nove menos um, oito; dois menos um, um. Ficam cento e oitenta e oito.', 'detalhe', 'As fichas pagas saem coluna por coluna; ficam 1, 8 e 8, e o numeral 188 aparece.', '', 'colunas já feitas', 'contar junto', 'separar-juntar', 'quadro-de-ordens'),
     F('e', 'O Dedé, o banqueiro, conferiu de outro jeito: somou o que ficou com o que foi pago, e deu trezentos e quatro, exatamente o que ela tinha.', 'comparacao', 'Lado a lado: a conta de menos da Debinha e a conta de mais do Dedé, com 304 nas duas pontas.', '', 'as duas contas', 'comparar estratégias', 'comparar', 'duas-contas'),
@@ -180,7 +192,8 @@ AULAS = {
      ['painel-de-azulejos', 'azulejo', 'linha-de-corte', 'balao-de-pensamento', 'cartao-do-plano', 'retangulo-do-jogo', 'malha-de-quadradinhos'],
      'o retângulo do jogo, de 26 por 15, sobre a malha e sem nenhum corte, com o cartão do plano ao lado', [
     F('w', 'No muro do pátio, o Dedé e a Debinha vão cobrir um painel com azulejos: vinte e três azulejos de largura e catorze de altura.', 'conjunto', 'Muro do pátio com o painel retangular demarcado; Dedé de macacão de pintor e Debinha de avental, com uma pilha de azulejos. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'painel', 'situar', 'aparecer', 'cena'),
-    F('t', 'O Dedé começou a contar fileira por fileira, vinte e três de cada vez, e se perdeu na quinta fileira.', 'conjunto', 'Dedé conta nos dedos diante do painel, com cara de confuso; um balão com números riscados.', 'd:contar-dedos b:repouso', 'painel', 'mostrar a estratégia 1', 'aparecer', 'balao'),
+    F('t', 'O Dedé começou a contar fileira por fileira, vinte e três de cada vez.', 'conjunto', 'Dedé conta nos dedos diante do painel; um balão com números que vão sendo riscados.', 'd:contar-dedos b:repouso', 'painel', 'mostrar a estratégia 1', 'aparecer', 'balao'),
+    V('d', 'Ih, me perdi na quinta fileira!', 'conjunto', 'Dedé fala, coçando a cabeça, com cara de confuso; nada mais se mexe.', 'b:repouso', 'painel', 'mostrar o limite da estratégia 1'),
     F('c', 'Como a Debinha pode deixar essa conta mais fácil?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:repouso b:pensar', 'tudo', 'prever', alvo='painel', pausa=3),
     F('e', 'Ela cortou os dois lados em dezenas e unidades: vinte e três virou vinte mais três, e catorze virou dez mais quatro. O painel ficou com quatro retângulos.', 'detalhe', 'O painel visto de frente, em malha: uma linha vertical corta a largura em 20 e 3 e uma horizontal corta a altura em 10 e 4; quatro retângulos aparecem, cada um numa cor clara diferente.', '', 'medidas', 'mostrar a estratégia 2', 'separar-juntar', 'cortes'),
     F('n', 'Vinte por dez, duzentos. Três por dez, trinta. Vinte por quatro, oitenta. E três por quatro, doze.', 'detalhe', 'Cada retângulo acende com a sua área, um de cada vez: 200, 30, 80 e 12.', '', 'retângulos já contados', 'contar junto', 'contar', 'retangulos'),

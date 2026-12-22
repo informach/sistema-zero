@@ -2,7 +2,7 @@
 
 Estas aulas têm dois clipes (`ideia` e `aplicar`); o Faça você vem depois do clipe 2 e fecha a aula.
 """
-from . import B, C, D, F, H, X
+from . import B, C, D, F, H, V, X, Z, Zp
 
 FIGURINOS = {
 }
@@ -21,7 +21,7 @@ AULAS = {
   rever=('No vídeo: o quociente conta só os grupos cheios, e a sobra também precisa de lugar.',
          'No vídeo: encha os grupos até não caber mais nenhum cheio. Depois, olhe o que sobrou.'),
   clipes=[
-   C('A sobra também viaja', [H, B], 'estacionamento-da-excursao', {B: 'debinha-inventor-escola'},
+   C('A sobra também viaja', [H, B, Zp], 'estacionamento-da-excursao', {B: 'debinha-inventor-escola'},
      ['van', 'prancheta', 'bolinha-de-pessoa', 'quadro-de-investigacao', 'numeral-grande'],
      'as cinco vans vistas de cima, quatro cheias e uma com seis pessoas, enquanto quem assiste dá os dois exemplos em voz alta', [
     F('w', 'A Debinha ajuda a organizar a excursão do sexto ano: são trinta e oito pessoas, e cada van leva oito.', 'conjunto', 'Estacionamento da escola; Debinha de uniforme com a prancheta da lista, diante das vans enfileiradas. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'vans', 'situar', 'aparecer', 'cena'),
@@ -30,7 +30,8 @@ AULAS = {
     F('n', 'Dá para escrever isso numa linha: trinta e oito é igual a quatro vezes oito, mais seis. O trinta e oito é o total, o oito é o tamanho do grupo, o quatro conta os grupos cheios e o seis é a sobra.', 'detalhe', 'Aparece 38 = 4 × 8 + 6, e cada número ganha o rótulo: total, grupos cheios, tamanho do grupo, sobra.', '', 'vans', 'notação com significado', 'aparecer', 'notacao'),
     F('c', 'E as seis pessoas que sobraram ficam na escola?', 'detalhe', 'Nada se mexe; as seis bolinhas da calçada pulsam.', '', 'tudo', 'prever', 'lugar-vazio', 'sobra', pausa=3),
     F('p', 'Claro que não: elas pedem mais uma van, mesmo que vá com lugar vazio. São cinco vans. O quociente conta só os grupos cheios, e a sobra também precisa de lugar.', 'superior', 'Uma quinta van chega; as seis bolinhas entram nela, com dois bancos vazios.', '', 'vans cheias', 'nomear a ideia', 'mover', 'quinta-van'),
-    F('t', 'Mas a pergunta manda. Se alguém perguntasse quantas vans saem lotadas, a resposta seria quatro: a mesma conta, com outra pergunta, dá outra resposta.', 'medio', 'Helena de volta; atrás dela, quatro vans com o selo “lotada” e a quinta sem selo.', 'h:apresentar/atencao', 'vans', 'o limite da ideia', 'troca-estado', 'cena'),
+    Z('Então é só arredondar sempre para cima?', 'medio', 'O Zappy aparece em cima de uma van estacionada, longe da quinta van, e fala; nada mais se mexe.', 'h:escuta/curiosa b:repouso', 'vans', 'propor a regra geral demais'),
+    F('t', 'Nem sempre, Zappy: a pergunta manda. Se alguém perguntasse quantas vans saem lotadas, a resposta seria quatro: a mesma conta, com outra pergunta, dá outra resposta.', 'medio', 'Helena de volta; atrás dela, quatro vans com o selo “lotada” e a quinta sem selo.', 'h:apresentar/atencao', 'vans', 'o limite da ideia', 'troca-estado', 'cena'),
     F('u', 'Diga em voz alta uma situação em que a sobra pede mais um grupo e outra em que ela fica de fora.', 'superior', 'Volta à vista de cima das cinco vans, parada.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', 'contorno', 'vans', pausa=3),
     X('u', 'Agora clique em Próxima parte.'),
    ]),
@@ -60,7 +61,7 @@ AULAS = {
      ['mochila-de-acampamento', 'balanca-de-mao', 'etiqueta-de-limite', 'barra-em-escala', 'numeral-grande', 'quadro-de-investigacao'],
      'a barra de cinco mil gramas com o trecho de oitocentos aceso, enquanto quem assiste explica quantos gramas tem um quilo', [
     F('w', 'A Debinha está arrumando a mochila do acampamento da escola. O limite é de cinco quilos, e a balança de mão já marca quatro mil e duzentos gramas.', 'conjunto', 'Quarto da Debinha; ela segura a mochila pendurada numa balança de mão com o visor 4200 g; na mochila, a etiqueta “máximo 5 kg”; Dedé sentado na cama. Helena à esquerda.', 'h:apresentar/curiosa b:repouso d:sentado', 'mochila', 'situar', 'aparecer', 'cena'),
-    F('t', 'O Dedé olhou os dois números e brincou: quatro mil e duzentos já passou muito de cinco, então não cabe mais nada.', 'conjunto', 'Um balão de pensamento sobre o Dedé com 4200 > 5.', 'd:pensar b:repouso', 'mochila', 'mostrar uma hipótese', 'aparecer', 'balao'),
+    V('d', 'Quatro mil e duzentos já passou muito de cinco, não cabe mais nada!', 'conjunto', 'Dedé fala da cama, rindo; um balão de pensamento sobre ele com 4200 > 5; nada mais se mexe.', 'b:repouso', 'mochila', 'apostar, brincando', 'aparecer'),
     F('c', 'Cabe mais alguma coisa? Mais ou menos que um quilo?', 'conjunto', 'Nada se mexe; a área Hipótese do quadro de investigação pulsa.', 'h:escuta/curiosa d:repouso b:pensar', 'tudo', 'levantar uma hipótese', 'lugar-vazio', 'hipotese', pausa=3, ancora='Mais ou menos que um quilo?'),
     F('n', 'O cinco conta quilos, e o quatro mil e duzentos conta gramas. É como comparar cinco notas com quatro mil e duzentas moedas sem saber quanto vale cada uma.', 'detalhe', 'O 5 ganha o rótulo “kg” e o 4200, o rótulo “g”; os dois rótulos piscam.', '', 'números', 'mostrar as unidades', 'contorno', 'unidades'),
     F('n', 'O quilo, que se escreve com as letras k e g, quer dizer mil gramas. Então o limite é de cinco mil gramas.', 'detalhe', 'Aparece 1 kg = 1000 g e, embaixo, 5 kg = 5000 g; o “k” de “kg” ganha o rótulo “mil”.', '', 'mochila', 'notação com significado', 'aparecer', 'notacao'),
@@ -91,13 +92,14 @@ AULAS = {
   rever=('No vídeo: o marco corta o intervalo em dois pedaços, o de antes e o de depois.',
          'No vídeo: primeiro, quanto falta para o marco. Depois, tire esse pedaço do total.'),
   clipes=[
-   C('O marco corta o intervalo', [H, D], 'quarto-do-dede-inventor', {D: 'dede-inventor'},
+   C('O marco corta o intervalo', [H, D, Zp], 'quarto-do-dede-inventor', {D: 'dede-inventor'},
      ['notebook', 'relogio-digital', 'linha-do-tempo', 'bandeirinha-do-marco', 'numeral-grande', 'quadro-de-investigacao'],
      'a linha do tempo da live cortada nas oito horas, com os dois pedaços de vinte e de cinquenta, enquanto quem assiste mostra o marco com as mãos', [
     F('w', 'O Dedé vai fazer uma live do jogo dele: começa às sete e quarenta da noite e dura setenta minutos. Só que, às oito em ponto, a família senta para jantar.', 'conjunto', 'Quarto do Dedé; ele ajeita o headset diante do notebook, com o botão “Ao vivo” na tela; no relógio digital da parede, 19:40. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'notebook', 'situar', 'aparecer', 'cena'),
     F('c', 'A live passa das oito por mais ou menos de meia hora?', 'conjunto', 'Nada se mexe; a área Hipótese do quadro de investigação pulsa.', 'h:escuta/curiosa d:pensar', 'tudo', 'levantar uma hipótese', 'lugar-vazio', 'hipotese', pausa=3),
     F('n', 'Desenhe a live como uma linha do tempo, das sete e quarenta até o fim, e finque uma bandeirinha nas oito horas.', 'detalhe', 'Uma linha do tempo horizontal começando em 19h40, com uma bandeirinha vermelha em 20h; o fim da linha ainda sem rótulo.', '', 'notebook', 'representar', 'aparecer', 'linha-do-tempo'),
-    F('n', 'O marco corta o intervalo em dois pedaços, o de antes e o de depois. Antes das oito, a live tem vinte minutos, de sete e quarenta até a hora cheia.', 'detalhe', 'O trecho de 19h40 até 20h acende com 20 min em cima.', '', 'trecho seguinte', 'cortar no marco', 'trajeto', 'pedaco-antes'),
+    Z('Para que a bandeirinha, se a live nem para às oito?', 'medio', 'O Zappy aparece no canto do quarto, longe da linha do tempo, e fala; nada mais se mexe.', 'h:escuta/curiosa d:sentado', 'linha do tempo', 'fazer a pergunta de quem assiste'),
+    F('n', 'Boa pergunta, Zappy! O marco corta o intervalo em dois pedaços, o de antes e o de depois. Antes das oito, a live tem vinte minutos, de sete e quarenta até a hora cheia.', 'detalhe', 'O trecho de 19h40 até 20h acende com 20 min em cima.', '', 'trecho seguinte', 'cortar no marco', 'trajeto', 'pedaco-antes'),
     F('n', 'Os dois pedaços juntos dão a live inteira: setenta é igual a vinte mais o pedaço de depois. Então, depois das oito, sobram cinquenta minutos.', 'detalhe', 'Aparece 70 = 20 + ?; o trecho depois da bandeirinha acende e o ponto de interrogação vira 50.', '', 'pedaço de antes', 'notação com significado', 'trajeto', 'pedaco-depois'),
     F('p', 'Cinquenta minutos é bem mais que meia hora: o jantar vai esperar, ou a live vai ter de mudar de horário.', 'medio', 'Helena de volta; o Dedé faz uma careta e olha o relógio.', 'h:apresentar/satisfeita d:surpresa', 'linha', 'conferir a hipótese', 'nenhum', 'cena'),
     F('u', 'Com as mãos, mostre onde fica o marco na linha e qual pedaço passa das oito.', 'detalhe', 'A linha do tempo parada, com a bandeirinha e os dois pedaços, 20 e 50.', 'h:escuta/atencao', 'tudo', 'passar a vez', 'contorno', 'linha-do-tempo', pausa=3),
@@ -130,7 +132,8 @@ AULAS = {
      ['placa-quadrada', 'rolo-de-fita-de-led', 'tabela-de-retangulos', 'quadro-de-investigacao', 'numeral-grande'],
      'a tabela com os dois retângulos de dez placas e os contornos, enquanto quem assiste explica onde a lista para', [
     F('w', 'A Debinha organiza o palco da banda da escola com dez placas quadradas iguais, e vai passar uma fita de luz em volta. A fita é cara, então ela quer o palco com o menor contorno.', 'conjunto', 'Pátio da escola; Debinha com o crachá de organização ao lado da pilha de 10 placas e do rolo de fita de LED; Dedé carrega uma caixa de som. Helena à esquerda.', 'h:apresentar/curiosa b:repouso d:repouso', 'placas', 'situar', 'aparecer', 'cena'),
-    F('t', 'O Dedé apostou numa passarela comprida, de uma placa de largura.', 'superior', 'Vista de cima: as 10 placas numa fila só, comprida; a área Hipótese do quadro de investigação mostra “a passarela?”.', 'd:apresentar', 'placas', 'registrar uma hipótese', 'mover', 'passarela'),
+    V('d', 'Minha aposta: uma passarela comprida, com uma placa só de largura.', 'medio', 'Dedé fala, abrindo os braços na direção do pátio; nada mais se mexe.', 'b:repouso', 'placas', 'apostar numa hipótese', 'nenhum', tom='[confident, clear, unhurried voice]'),
+    F('t', 'Assim, as dez placas ficariam numa fila só.', 'superior', 'Vista de cima: as 10 placas numa fila só, comprida; a área Hipótese do quadro de investigação mostra “a passarela?”.', '', 'placas', 'registrar a hipótese', 'mover', 'passarela'),
     F('c', 'E você, que formato aposta?', 'superior', 'Nada se mexe.', 'h:escuta/curiosa', 'tudo', 'levantar uma hipótese', alvo='hipotese', pausa=3),
     F('n', 'Para testar, a Debinha fez uma lista em ordem pelo número de linhas: uma linha de dez, duas de cinco.', 'superior', 'Os dois retângulos aparecem um de cada vez, na mesma escala, e cada um entra numa linha da tabela: 1 × 10, 2 × 5.', '', 'tabela', 'listar', 'aparecer', 'tabela'),
     F('c', 'Com três ou quatro linhas não dá, porque sobram placas. E com cinco linhas de duas?', 'superior', 'Tentativas tracejadas de 3 e 4 linhas mostram placas sobrando e somem; o retângulo de 5 linhas de 2 aparece.', '', 'tabela', 'prever', alvo='cinco-por-dois', pausa=3, ancora='E com cinco linhas de duas?'),

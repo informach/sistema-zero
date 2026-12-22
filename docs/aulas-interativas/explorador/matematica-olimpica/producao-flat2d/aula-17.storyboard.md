@@ -24,17 +24,21 @@ Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-17-aplicar · A casa de partida não conta
 
-Duração estimada: 49 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A Debinha está contando os dias para o aniversário dela.” | conjunto | Debinha diante do calendário de parede, com o dia 5 marcado e o dia 8 com um bolo desenhado. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `apontar-d` | calendário | situar |
-| 2 | “Quantos dias faltam?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
-| 3 | “Vamos andar uma casa por dia: seis, sete, oito.” | detalhe | Um pino sai do dia 5 e pula para o 6, o 7 e o 8; cada pulo ganha um arco com o numeral. | só a voz da Helena | dias já andados | contar junto |
-| 4 | “A casa de hoje não conta, porque a Debinha já está nela.” | detalhe | O dia 5 fica cinza. | só a voz da Helena | arcos | nomear a ideia |
-| 5 | “Faltam três dias para o aniversário!” | conjunto | A Debinha comemora diante do calendário. | Helena `apresentar` (satisfeita); Debinha `comemorar` | calendário | mostrar o resultado |
-| 6 | “Agora é a sua vez, com um relógio.” | medio (fusao) | Fusão para o palco do jogo da aula 17: a linha do tempo começando às 9h45, com a marca das 10h. | Helena `apresentar` (curiosa) | palco | ponte |
-| 7 | “Quanto tempo do evento passa depois das dez?” | conjunto | Nenhum bloco de 15 minutos andado. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “A Debinha está contando os dias para o aniversário dela.” | conjunto | Debinha diante do calendário de parede. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | calendário | situar |
+| 2 | “Oba, o meu aniversário está chegando!” | conjunto | Debinha fala, sorrindo para o calendário; nada mais se mexe. | Debinha `falando`; Helena `escuta` (satisfeita) | calendário | mostrar o que ela sente |
+| 3 | “Hoje é dia cinco, e o aniversário é no dia oito.” | conjunto | No calendário, o dia 5 fica marcado e o dia 8 ganha um bolo desenhado. | Debinha `apontar-d` | calendário | apresentar os dias |
+| 4 | “Quantos dias faltam?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
+| 5 | “Vamos andar uma casa por dia: seis, sete, oito.” | detalhe | Um pino sai do dia 5 e pula para o 6, o 7 e o 8; cada pulo ganha um arco com o numeral. | só a voz da Helena | dias já andados | contar junto |
+| 6 | “A casa de hoje não conta, porque a Debinha já está nela.” | detalhe | O dia 5 fica cinza. | só a voz da Helena | arcos | nomear a ideia |
+| 7 | “Faltam três dias para o aniversário!” | conjunto | A Debinha comemora diante do calendário. | Helena `apresentar` (satisfeita); Debinha `comemorar` | calendário | mostrar o resultado |
+| 8 | “Agora é a sua vez, com um relógio.” | medio (fusao) | Fusão para o palco do jogo da aula 17: a linha do tempo começando às 9h45, com a marca das 10h. | Helena `apresentar` (curiosa) | palco | ponte |
+| 9 | “Quanto tempo do evento passa depois das dez?” | conjunto | Nenhum bloco de 15 minutos andado. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz da Debinha:** “Oba, o meu aniversário está chegando!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** a linha do tempo do jogo com o começo às 9h45 e a marca das 10h, sem nenhum bloco andado.
 

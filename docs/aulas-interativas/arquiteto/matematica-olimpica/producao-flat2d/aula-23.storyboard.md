@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/23-reais-potencias.roteiro.m
 
 ## Clipe video-23-ideia · O lado do mapa quadrado
 
-Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quarto-do-dede-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
+Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto, Zappy · Cenário: `quarto-do-dede-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,12 +17,15 @@ Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arq
 | 5 | “A Debinha testou: um quadrado com cento e doze e meio de lado teria mais de dez mil blocos.” | detalhe | Na área Teste: 112,5 × 112,5 > 10 000, com um x vermelho ao lado do 225. | só a voz da Helena | hipótese | testar |
 | 6 | “Na malha, o quadrado cresce uma borda de cada vez: um, quatro, nove, dezesseis, até fechar os duzentos e vinte e cinco com quinze blocos de lado.” | detalhe | Uma malha quadriculada ao lado do quadro: o quadrado cresce borda a borda, cada borda nova em L e em amarelo, e a área aparece a cada passo: 1, 4, 9, 16 … 225; a fila de cima, com 15, acende. | só a voz da Helena | quadro | mostrar o modelo |
 | 7 | “Na notação, xis vezes xis, ou xis ao quadrado, é a área A.” | detalhe | Embaixo da malha: x · x = x² = A, com “x: o lado” e “A: a área” escritos embaixo de cada símbolo; depois, x = √A. | só a voz da Helena | malha | notação com significado |
-| 8 | “Só que menos quinze vezes menos quinze também dá duzentos e vinte e cinco.” | detalhe | Ao lado de 15 × 15 = 225 aparece (−15) × (−15) = 225, mais apagado; o 15 ganha o rótulo “raiz principal”. | só a voz da Helena | malha | mostrar o limite |
-| 9 | “Explique em voz alta por que a raiz quadrada é o lado do quadrado, e não a metade da área.” | conjunto | Volta ao quadro de investigação completo, parado, com a malha de 15 por 15 ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 8 | “Menos quinze vezes menos quinze também não dá duzentos e vinte e cinco?” | medio | O Zappy aparece no canto da escrivaninha, longe da malha e da notação, e fala; Helena e a dupla olham para ele. | Zappy `falando`; Helena `escuta` (curiosa); Dedé `sentado`; Debinha `pensar` | malha | propor o caso de fronteira |
+| 9 | “Boa pergunta, Zappy!” | detalhe | Ao lado de 15 × 15 = 225 aparece (−15) × (−15) = 225, mais apagado; o 15 ganha o rótulo “raiz principal”. | Zappy `pensando` | malha | mostrar o limite |
+| 10 | “Explique em voz alta por que a raiz quadrada é o lado do quadrado, e não a metade da área.” | conjunto | Volta ao quadro de investigação completo, parado, com a malha de 15 por 15 ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Zappy:** “Menos quinze vezes menos quinze também não dá duzentos e vinte e cinco?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o quadro de investigação com a hipótese da metade riscada e a malha de quinze por quinze ao lado, parados, enquanto quem assiste explica em voz alta.
 
-**Acervo usado:** `helena`, `dede-arquiteto`, `debinha-arquiteto`, cenário `quarto-do-dede-arquiteto`, objetos `notebook`, `quadro-de-investigacao`, `malha-quadriculada`, `numeral-grande`, `notacao-algebrica`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `dede-arquiteto`, `debinha-arquiteto`, `zappy`, cenário `quarto-do-dede-arquiteto`, objetos `notebook`, `quadro-de-investigacao`, `malha-quadriculada`, `numeral-grande`, `notacao-algebrica`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-23-aplicar · Perto não é exato
 
@@ -31,17 +34,20 @@ Duração estimada: 108 s (pela fala, com as pausas) · Elenco: Helena, Dedé Ar
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O grêmio vai montar no pátio um tabuleiro de xadrez gigante, quadrado, com trezentas e vinte e quatro placas de borracha.” | conjunto | Sala do grêmio; sobre a mesa, uma pilha de placas quadradas e um cartaz “324 placas”; Dedé e Debinha de uniforme. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | placas | situar |
-| 2 | “O Dedé foi pelo mais perto: dezessete vezes dezessete dá duzentos e oitenta e nove, que é perto.” | comparacao | Na metade esquerda do quadro branco, a conta do Dedé: 17 × 17 = 289, com “perto” ao lado. | só a voz da Helena | placas | mostrar a estratégia 1 |
-| 3 | “A Debinha primeiro cercou: dez ao quadrado é cem, e vinte ao quadrado é quatrocentos.” | comparacao | Na metade direita, na mesma altura: 10² = 100 < 324 < 400 = 20², com uma faixa marcada de 10 a 20. | só a voz da Helena | conta do Dedé | mostrar a estratégia 2 |
-| 4 | “Que número entre dez e vinte, vezes ele mesmo, termina em quatro?” | comparacao | As duas metades paradas; o algarismo 4 de 324 pulsa. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | prever |
-| 5 | “Os que terminam em dois ou em oito.” | comparacao | Os finais 2 e 8 acendem na faixa; 18 × 18 = 324 aparece com um visto verde. | só a voz da Helena | conta do Dedé | conferir |
-| 6 | “A solução do Dedé, escrita em linhas: um, a área é trezentos e vinte e quatro.” | detalhe | A solução do Dedé em três linhas numeradas: “1. Área: 324 placas.”, “2. 17 × 17 = 289.”, “3. É perto: o lado é 17.” | só a voz da Helena | quadro | revisar uma solução |
-| 7 | “Qual linha não passa no critério lado vezes lado igual à área?” | detalhe | Nada se mexe; as três linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | achar a linha |
-| 8 | “A linha três.” | detalhe | A linha 3 fica riscada; ao lado, 289 ≠ 324. | só a voz da Helena | linhas 1 e 2 | explicar o engano |
-| 9 | “A conta do Dedé dá um palpite.” | comparacao | As duas metades lado a lado; embaixo da da Debinha, “cercar · final · conferir”. | só a voz da Helena | as duas estratégias | comparar estratégias |
-| 10 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 23; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Montar 144”, “Ler o lado”, “Raiz principal”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 11 | “São cento e quarenta e quatro quadradinhos.” | conjunto | Visual do jogo: a malha vazia com um quadradinho no canto e o alvo 144 em cima. | Helena `apontar-d` (atencao) | malha | apresentar o caso |
-| 12 | “Antes de montar, aposte: o lado tem setenta e dois quadradinhos, bem menos ou bem mais?” | conjunto | Nada cresce na malha. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 2 | “O Dedé foi pelo mais perto: dezessete vezes dezessete dá duzentos e oitenta e nove.” | comparacao | Na metade esquerda do quadro branco, a conta do Dedé: 17 × 17 = 289. | só a voz da Helena | placas | mostrar a estratégia 1 |
+| 3 | “É perto, então o lado deve ser uns dezessete.” | comparacao | Dedé fala, diante da conta dele; “perto” aparece ao lado do 289; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | conta do Dedé | a aposta do Dedé |
+| 4 | “A Debinha primeiro cercou: dez ao quadrado é cem, e vinte ao quadrado é quatrocentos.” | comparacao | Na metade direita, na mesma altura: 10² = 100 < 324 < 400 = 20², com uma faixa marcada de 10 a 20. | só a voz da Helena | conta do Dedé | mostrar a estratégia 2 |
+| 5 | “Que número entre dez e vinte, vezes ele mesmo, termina em quatro?” | comparacao | As duas metades paradas; o algarismo 4 de 324 pulsa. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | prever |
+| 6 | “Os que terminam em dois ou em oito.” | comparacao | Os finais 2 e 8 acendem na faixa; 18 × 18 = 324 aparece com um visto verde. | só a voz da Helena | conta do Dedé | conferir |
+| 7 | “A solução do Dedé, escrita em linhas: um, a área é trezentos e vinte e quatro.” | detalhe | A solução do Dedé em três linhas numeradas: “1. Área: 324 placas.”, “2. 17 × 17 = 289.”, “3. É perto: o lado é 17.” | só a voz da Helena | quadro | revisar uma solução |
+| 8 | “Qual linha não passa no critério lado vezes lado igual à área?” | detalhe | Nada se mexe; as três linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | achar a linha |
+| 9 | “A linha três.” | detalhe | A linha 3 fica riscada; ao lado, 289 ≠ 324. | só a voz da Helena | linhas 1 e 2 | explicar o engano |
+| 10 | “A conta do Dedé dá um palpite.” | comparacao | As duas metades lado a lado; embaixo da da Debinha, “cercar · final · conferir”. | só a voz da Helena | as duas estratégias | comparar estratégias |
+| 11 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 23; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Montar 144”, “Ler o lado”, “Raiz principal”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 12 | “São cento e quarenta e quatro quadradinhos.” | conjunto | Visual do jogo: a malha vazia com um quadradinho no canto e o alvo 144 em cima. | Helena `apontar-d` (atencao) | malha | apresentar o caso |
+| 13 | “Antes de montar, aposte: o lado tem setenta e dois quadradinhos, bem menos ou bem mais?” | conjunto | Nada cresce na malha. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz do Dedé:** “É perto, então o lado deve ser uns dezessete.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a malha vazia do jogo com um quadradinho no canto e o alvo 144, com o cartão do plano ao lado: a aposta fica com quem assiste.
 

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/13-espaco.roteiro.md). As â
 
 ## Clipe video-13-ideia · Camadas e uma rampa de areia
 
-Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `feira-de-ciencias` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-feira`, Debinha Inventor `debinha-inventor-feira`
+Duração estimada: 87 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor, Zappy · Cenário: `feira-de-ciencias` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-feira`, Debinha Inventor `debinha-inventor-feira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,12 +16,15 @@ Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 4 | “Agora a rampa: ela tem o mesmo fundo e a mesma altura da caixa, mas é cortada na diagonal.” | detalhe | A rampa oca ao lado da caixa, na mesma escala; o fundo dela acende igual ao da caixa e a altura também. | só a voz da Helena | caixa | apresentar o problema |
 | 5 | “Quantas rampas cheias de areia você acha que enchem a caixa?” | conjunto | Nada se mexe; a área Hipótese do quadro de investigação, atrás da bancada, pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | levantar uma hipótese |
 | 6 | “O teste: a Debinha encheu a rampa de areia e despejou na caixa duas vezes.” | detalhe | A areia da rampa cai na caixa até a marca da metade; a segunda leva até a borda; o rótulo 36 ÷ 2 = 18 aparece. | só a voz da Helena | caixa | testar |
-| 7 | “Mas atenção: a metade vale para essa rampa.” | medio | Helena de volta; atrás dela, na bancada, uma pirâmide oca ainda vazia ao lado da caixa. | Helena `apresentar` (atencao) | bancada | o limite da hipótese |
-| 8 | “Com as mãos, mostre o espaço da caixa inteira e, depois, o espaço da rampa.” | detalhe | Volta à caixa com a areia de uma rampa na metade, parada. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+| 7 | “Então qualquer sólido com o mesmo fundo e a mesma altura vale metade?” | medio | O Zappy aparece na ponta da bancada, longe da caixa e da areia, e fala. | Zappy `falando`; Helena `escuta` (curiosa); Dedé `repouso`; Debinha `repouso` | caixa | tentar o engano comum |
+| 8 | “Calma, Zappy: a metade vale para essa rampa.” | medio | Helena de volta; atrás dela, na bancada, uma pirâmide oca ainda vazia ao lado da caixa. | Helena `apresentar` (atencao); Zappy `pensando` | bancada | o limite da hipótese |
+| 9 | “Com as mãos, mostre o espaço da caixa inteira e, depois, o espaço da rampa.” | detalhe | Volta à caixa com a areia de uma rampa na metade, parada. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+
+**Voz do Zappy:** “Então qualquer sólido com o mesmo fundo e a mesma altura vale metade?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a caixa com uma rampa de areia despejada e a marca da metade, enquanto quem assiste mostra com as mãos o espaço da caixa e o da rampa.
 
-**Acervo usado:** `helena`, `dede-inventor`, `debinha-inventor`, cenário `feira-de-ciencias`, objetos `caixa-transparente`, `cubinho`, `rampa-oca`, `balde-de-areia`, `quadro-de-investigacao`, `numeral-grande`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `dede-inventor`, `debinha-inventor`, `zappy`, cenário `feira-de-ciencias`, objetos `caixa-transparente`, `cubinho`, `rampa-oca`, `balde-de-areia`, `quadro-de-investigacao`, `numeral-grande`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-13-ideia-1 · Medir ou calcular
 
@@ -45,17 +48,20 @@ Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-13-conferir · Olho no raciocínio: faltou a altura
 
-Duração estimada: 67 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `cozinha-de-casa` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `cozinha-de-casa` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A Debinha vai fazer velas numa forma de pirâmide.” | conjunto | Cozinha; Debinha com uma forma de vela em pirâmide e um pote de parafina; Dedé ao lado. Na forma, “base 9” e “altura 6”. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `repouso` | forma | situar |
-| 2 | “Ela lembrou que a pirâmide é um terço do prisma e fez a conta: nove dividido por três, três centímetros cúbicos de parafina.” | conjunto | Um balão de pensamento sobre a Debinha com 9 ÷ 3 = 3. | Debinha `pensar`; Dedé `repouso` | forma | mostrar o engano |
-| 3 | “O que ficou de fora dessa conta?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | localizar a falha |
-| 4 | “A altura.” | detalhe | Um prisma de base 9 envolve a forma; seis camadas de 9 sobem uma de cada vez; embaixo, 9 × 6 = 54. | só a voz da Helena | balão | explicar o engano |
-| 5 | “Um terço de cinquenta e quatro são dezoito.” | detalhe | O 54 se divide em três partes de 18; uma acende dentro da pirâmide; ao lado, o 3 do balão, bem pequeno. | só a voz da Helena | prisma | mostrar o resultado |
-| 6 | “A fração vem depois: primeiro a área da base vezes a altura, e só então o terço.” | medio | O balão da Debinha some; ela faz cara de descoberta e corrige o pote de parafina; Dedé sorri. | Helena `apresentar` (satisfeita); Debinha `surpresa`; Dedé `repouso` | forma | nomear a ideia |
-| 7 | “Explique em voz alta, como se fosse para a Debinha, por que nove dividido por três não é o volume da vela.” | medio | A cena parada no prisma de seis camadas com a pirâmide dentro. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 2 | “Ela lembrou que a pirâmide é um terço do prisma.” | conjunto | Um balão de pensamento sobre a Debinha com “pirâmide = ⅓ do prisma”. | Debinha `pensar`; Dedé `repouso` | forma | mostrar o engano |
+| 3 | “Então é nove dividido por três: três centímetros cúbicos de parafina.” | conjunto | Debinha fala, já abrindo o pote de parafina; no balão aparece 9 ÷ 3 = 3; nada mais se mexe. | Debinha `falando`; Dedé `repouso` | forma | mostrar o engano |
+| 4 | “O que ficou de fora dessa conta?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | localizar a falha |
+| 5 | “A altura.” | detalhe | Um prisma de base 9 envolve a forma; seis camadas de 9 sobem uma de cada vez; embaixo, 9 × 6 = 54. | só a voz da Helena | balão | explicar o engano |
+| 6 | “Um terço de cinquenta e quatro são dezoito.” | detalhe | O 54 se divide em três partes de 18; uma acende dentro da pirâmide; ao lado, o 3 do balão, bem pequeno. | só a voz da Helena | prisma | mostrar o resultado |
+| 7 | “A fração vem depois: primeiro a área da base vezes a altura, e só então o terço.” | medio | O balão da Debinha some; ela faz cara de descoberta e corrige o pote de parafina; Dedé sorri. | Helena `apresentar` (satisfeita); Debinha `surpresa`; Dedé `repouso` | forma | nomear a ideia |
+| 8 | “Explique em voz alta, como se fosse para a Debinha, por que nove dividido por três não é o volume da vela.” | medio | A cena parada no prisma de seis camadas com a pirâmide dentro. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Então é nove dividido por três: três centímetros cúbicos de parafina.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** o bloco de nove por seis com a pirâmide dentro e as duas contas, enquanto quem assiste explica em voz alta.
 

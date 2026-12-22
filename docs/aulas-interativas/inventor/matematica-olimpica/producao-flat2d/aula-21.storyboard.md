@@ -10,15 +10,17 @@ Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “No campeonato interclasse, o sexto ano A e o sexto ano B fizeram juntos dezenove gols, e o A fez cinco gols a mais que o B.” | conjunto | Quadra da escola; no placar eletrônico, “6º A ? × ? 6º B” e, embaixo, “juntos: 19” e “A: +5”; Dedé e Debinha de camiseta de time na arquibancada. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | placar | situar |
+| 1 | “No campeonato interclasse, a Debinha torce pelo sexto ano A.” | conjunto | Quadra da escola; no placar eletrônico, “6º A ? × ? 6º B” e, embaixo, “juntos: 19” e “A: +5”; Dedé e Debinha de camiseta de time na arquibancada. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | placar | situar |
 | 2 | “São duas condições ao mesmo tempo: a soma é dezenove, e a diferença é cinco.” | detalhe | O quadro de investigação ao lado do placar; na área Problema, “soma 19” e “diferença 5”. | só a voz da Helena | placar | apresentar o problema |
-| 3 | “A Debinha arriscou: metade de dezenove dá nove e meio, então arredonda para dez e nove.” | detalhe | Na área Hipótese: 19 ÷ 2 = 9,5 → 10 e 9. | só a voz da Helena | problema | registrar a hipótese |
+| 3 | “Metade de dezenove dá nove e meio; arredondo para dez e nove.” | detalhe | Debinha fala, da arquibancada; na área Hipótese aparece 19 ÷ 2 = 9,5 → 10 e 9; nada mais se mexe. | Debinha `falando`; Dedé `sentado` | problema | apostar numa hipótese |
 | 4 | “Essa hipótese passa no teste das duas condições?” | detalhe | Nada se mexe; a área Teste, vazia, pulsa. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | pôr a hipótese à prova |
 | 5 | “Dez mais nove dá dezenove, então a soma confere.” | detalhe | Na área Teste: 10 + 9 = 19 com um visto verde; 10 − 9 = 1 com um x vermelho ao lado do 5. | só a voz da Helena | hipótese | testar |
 | 6 | “Lembra das barras da aula oito?” | detalhe | Duas barras na mesma escala: a de cima com um pedaço extra de 5 em outra cor; a de baixo igual à parte clara da de cima; uma chave de 19 abraça as duas. | só a voz da Helena | quadro | retomar a representação |
 | 7 | “Tire a diferença primeiro, e as duas barras ficam iguais: dezenove menos cinco, catorze, sete em cada.” | detalhe | O pedaço de 5 sai para o lado; as barras iguais somam 14 e se separam em 7 e 7; o pedaço volta para a barra de cima, que fica com 12. | só a voz da Helena | chave de 19 | nomear a ideia |
 | 8 | “E agora o teste passa nas duas: doze mais sete dá dezenove, e doze menos sete dá cinco.” | detalhe | Na área Teste: 12 + 7 = 19 e 12 − 7 = 5, os dois com visto verde. | só a voz da Helena | barras | conferir as duas condições |
 | 9 | “Diga em voz alta por que dez e nove pareciam certos e onde eles falharam.” | conjunto | Volta ao quadro de investigação completo, parado, ao lado do placar. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `pensar` | tudo | passar a vez |
+
+**Voz da Debinha:** “Metade de dezenove dá nove e meio; arredondo para dez e nove.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** o quadro de investigação com a hipótese que falhou e o teste de 12 e 7 aprovado nas duas condições, enquanto quem assiste explica em voz alta.
 

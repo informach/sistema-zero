@@ -6,7 +6,7 @@
 
 **Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-13.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
 **Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
@@ -63,10 +63,10 @@ Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento
 
 **Clipe:** `video-13-conferir`
 
-**Na tela:** No "Agora é o Dedé que tira meias da mesma gaveta, no escuro.", o mesmo quarto à noite; Dedé de pijama diante da gaveta. Helena à esquerda, iluminada. No "Ele tirou duas, e as duas saíram azuis.", duas meias azuis saem da gaveta; o Dedé ergue as duas. No "Duas meias garantem?", pausa de 3 s: nada se mexe. No "Dessa vez deu certo, mas não é certeza.", lado a lado, na mesma escala: a jogada do Dedé com duas azuis e outra jogada possível com uma azul e uma branca. No "Ter certeza é dar certo até no caso mais azarado.", o Dedé faz cara de descoberta. No "Explique com as suas palavras a diferença entre pode dar certo e com certeza dá certo.", pausa de 3 s: as duas jogadas paradas.
+**Na tela:** No "Agora é o Dedé que tira meias da mesma gaveta, no escuro.", o mesmo quarto à noite; Dedé de pijama diante da gaveta. Helena à esquerda, iluminada. No "Ele tirou duas, e as duas saíram azuis.", duas meias azuis saem da gaveta. No "Duas meias já garantem um par!", Dedé fala, erguendo as duas meias azuis; nada mais se mexe. No "Duas meias garantem?", pausa de 3 s: nada se mexe. No "Dessa vez deu certo, mas não é certeza.", lado a lado, na mesma escala: a jogada do Dedé com duas azuis e outra jogada possível com uma azul e uma branca. No "Ter certeza é dar certo até no caso mais azarado.", o Dedé faz cara de descoberta. No "Explique com as suas palavras a diferença entre pode dar certo e com certeza dá certo.", pausa de 3 s: as duas jogadas paradas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Agora é o Dedé que tira meias da mesma gaveta, no escuro. [thoughtful] Ele tirou duas, e as duas saíram azuis. Aí ele disse: duas meias já garantem um par! [curious] Duas meias garantem? [short pause] [reassuring, encouraging voice] Dessa vez deu certo, mas não é certeza. Se a segunda saísse branca, ainda não teria par. [engaging, energetic, conversational voice] Ter certeza é dar certo até no caso mais azarado. [upbeat, encouraging voice] Explique com as suas palavras a diferença entre pode dar certo e com certeza dá certo. [short pause] Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Agora é o Dedé que tira meias da mesma gaveta, no escuro. [thoughtful] Ele tirou duas, e as duas saíram azuis. [interested, animated voice] Duas meias já garantem um par! [curious] Duas meias garantem? [short pause] [reassuring, encouraging voice] Dessa vez deu certo, mas não é certeza. Se a segunda saísse branca, ainda não teria par. [engaging, energetic, conversational voice] Ter certeza é dar certo até no caso mais azarado. [upbeat, encouraging voice] Explique com as suas palavras a diferença entre pode dar certo e com certeza dá certo. [short pause] Quando terminar, clique em Concluir aula.
 ```

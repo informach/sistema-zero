@@ -23,18 +23,22 @@ Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arq
 
 ## Clipe video-38-aplicar · O que a calculadora esconde
 
-Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
+Duração estimada: 97 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Os mesmos mil oitocentos e cinquenta parafusos, agora com duas estratégias lado a lado.” | conjunto | Laboratório; a caixa de parafusos no meio da bancada; Debinha com a calculadora, Dedé com o caderno; Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | caixa | situar |
-| 2 | “A Debinha usou a calculadora: trezentos e oito vírgula três, três, três.” | comparacao | Metade esquerda: o visor da calculadora com 308,333…; um balão “resto 33?” riscado; embaixo, 6 × 308 = 1848 e 1850 − 1848 = 2. | Debinha `pensar` | caixa | mostrar a estratégia 1 |
-| 3 | “O Dedé tirou grupos em etapas: trezentos kits, nenhum de dez, oito de um.” | comparacao | Metade direita, mesma altura: o estoque 1850 caindo para 50 depois de 300 kits, a etapa de dez com 0, e para 2 depois de 8 kits; o contador mostra 308. | só a voz da Helena | calculadora | mostrar a estratégia 2 |
-| 4 | “O que cada estratégia mostra que a outra não mostra?” | comparacao | As duas metades paradas, lado a lado. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | comparar estratégias |
-| 5 | “A calculadora dá o quociente rápido, mas esconde o resto: depois da vírgula vêm pedaços de kit, não parafusos.” | comparacao | Embaixo da Debinha, o rótulo “Rápida, esconde o resto”; embaixo do Dedé, “Mostra o resto: 0 ≤ r < 6”; dois cartões de pergunta: “kits completos?” → q; “guardar todos?” → q + 1. | só a voz da Helena | as duas estratégias | comparar estratégias |
-| 6 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 38; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Grupos grandes”, “Grupos menores”, “O que sobra”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 7 | “No estoque há dois mil cento e trinta, e cada grupo tem sete.” | conjunto | Visual do jogo: o estoque 2130 e os três botões, 100 grupos de 7, 10 grupos de 7 e 1 grupo de 7; o contador de grupos em 0. | Helena `apontar-d` (atencao) | estoque | apresentar o caso |
-| 8 | “Faça a sua aposta: quantos algarismos tem o número de grupos?” | conjunto | Nenhum grupo sai do estoque. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 2 | “A Debinha usou a calculadora: trezentos e oito vírgula três, três, três.” | comparacao | Metade esquerda: o visor da calculadora com 308,333…. | só a voz da Helena | caixa | mostrar a estratégia 1 |
+| 3 | “Vírgula três, três, três: então sobram trinta e três parafusos.” | comparacao | Debinha fala, com a calculadora na mão; um balão “resto 33?” aparece sobre o visor; nada mais se mexe. | Debinha `falando`; Dedé `repouso` | visor | a aposta da Debinha |
+| 4 | “Depois ela multiplicou de volta: seis vezes trezentos e oito, mil oitocentos e quarenta e oito, e faltam dois.” | comparacao | O balão “resto 33?” fica riscado; embaixo, 6 × 308 = 1848 e 1850 − 1848 = 2. | Debinha `pensar` | visor | conferir multiplicando de volta |
+| 5 | “O Dedé tirou grupos em etapas: trezentos kits, nenhum de dez, oito de um.” | comparacao | Metade direita, mesma altura: o estoque 1850 caindo para 50 depois de 300 kits, a etapa de dez com 0, e para 2 depois de 8 kits; o contador mostra 308. | só a voz da Helena | calculadora | mostrar a estratégia 2 |
+| 6 | “O que cada estratégia mostra que a outra não mostra?” | comparacao | As duas metades paradas, lado a lado. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | comparar estratégias |
+| 7 | “A calculadora dá o quociente rápido, mas esconde o resto: depois da vírgula vêm pedaços de kit, não parafusos.” | comparacao | Embaixo da Debinha, o rótulo “Rápida, esconde o resto”; embaixo do Dedé, “Mostra o resto: 0 ≤ r < 6”; dois cartões de pergunta: “kits completos?” → q; “guardar todos?” → q + 1. | só a voz da Helena | as duas estratégias | comparar estratégias |
+| 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 38; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Grupos grandes”, “Grupos menores”, “O que sobra”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 9 | “No estoque há dois mil cento e trinta, e cada grupo tem sete.” | conjunto | Visual do jogo: o estoque 2130 e os três botões, 100 grupos de 7, 10 grupos de 7 e 1 grupo de 7; o contador de grupos em 0. | Helena `apontar-d` (atencao) | estoque | apresentar o caso |
+| 10 | “Faça a sua aposta: quantos algarismos tem o número de grupos?” | conjunto | Nenhum grupo sai do estoque. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz da Debinha:** “Vírgula três, três, três: então sobram trinta e três parafusos.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** o estoque de dois mil cento e trinta com os botões de cem, dez e um grupo de sete, e o cartão do plano ao lado: a aposta fica com quem assiste.
 

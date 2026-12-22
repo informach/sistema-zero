@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/29-operacoes.roteiro.md). As
 
 ## Clipe video-29-ideia · A sobra também viaja
 
-Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Debinha Inventor · Cenário: `estacionamento-da-excursao` · Figurino: Helena `helena-aula`, Debinha Inventor `debinha-inventor-escola`
+Duração estimada: 90 s (pela fala, com as pausas) · Elenco: Helena, Debinha Inventor, Zappy · Cenário: `estacionamento-da-excursao` · Figurino: Helena `helena-aula`, Debinha Inventor `debinha-inventor-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,12 +16,15 @@ Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Debinha I
 | 4 | “Dá para escrever isso numa linha: trinta e oito é igual a quatro vezes oito, mais seis.” | detalhe | Aparece 38 = 4 × 8 + 6, e cada número ganha o rótulo: total, grupos cheios, tamanho do grupo, sobra. | só a voz da Helena | vans | notação com significado |
 | 5 | “E as seis pessoas que sobraram ficam na escola?” | detalhe | Nada se mexe; as seis bolinhas da calçada pulsam. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
 | 6 | “Claro que não: elas pedem mais uma van, mesmo que vá com lugar vazio.” | superior | Uma quinta van chega; as seis bolinhas entram nela, com dois bancos vazios. | só a voz da Helena | vans cheias | nomear a ideia |
-| 7 | “Mas a pergunta manda.” | medio | Helena de volta; atrás dela, quatro vans com o selo “lotada” e a quinta sem selo. | Helena `apresentar` (atencao) | vans | o limite da ideia |
-| 8 | “Diga em voz alta uma situação em que a sobra pede mais um grupo e outra em que ela fica de fora.” | superior | Volta à vista de cima das cinco vans, parada. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 7 | “Então é só arredondar sempre para cima?” | medio | O Zappy aparece em cima de uma van estacionada, longe da quinta van, e fala; nada mais se mexe. | Zappy `falando`; Helena `escuta` (curiosa); Debinha `repouso` | vans | propor a regra geral demais |
+| 8 | “Nem sempre, Zappy: a pergunta manda.” | medio | Helena de volta; atrás dela, quatro vans com o selo “lotada” e a quinta sem selo. | Helena `apresentar` (atencao) | vans | o limite da ideia |
+| 9 | “Diga em voz alta uma situação em que a sobra pede mais um grupo e outra em que ela fica de fora.” | superior | Volta à vista de cima das cinco vans, parada. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Zappy:** “Então é só arredondar sempre para cima?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** as cinco vans vistas de cima, quatro cheias e uma com seis pessoas, enquanto quem assiste dá os dois exemplos em voz alta.
 
-**Acervo usado:** `helena`, `debinha-inventor`, cenário `estacionamento-da-excursao`, objetos `van`, `prancheta`, `bolinha-de-pessoa`, `quadro-de-investigacao`, `numeral-grande`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `debinha-inventor`, `zappy`, cenário `estacionamento-da-excursao`, objetos `van`, `prancheta`, `bolinha-de-pessoa`, `quadro-de-investigacao`, `numeral-grande`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-29-aplicar · De seis em seis ou pela tabuada
 

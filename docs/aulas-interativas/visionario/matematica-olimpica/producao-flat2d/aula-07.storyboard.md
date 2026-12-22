@@ -50,17 +50,20 @@ Duração estimada: 114 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 
 ## Clipe video-7-conferir · Prova ou contraexemplo: a poupança que sempre ganha
 
-Duração estimada: 97 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 102 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A Debinha e o Dedé juntam dinheiro para a viagem de formatura.” | conjunto | Sala do Ensino Médio; Debinha de uniforme com a planilha no notebook: D(x) = 3x + 2 e B(x) = x + 12; Dedé ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado`; Dedé `repouso` | carteira | situar |
-| 2 | “Ela escreveu a prova em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. D(x) = 3x + 2 e B(x) = x + 12 são afins. 2. B(0) > D(0) e B(3) > D(3). 3. B − D é afim: não troca de sinal entre 0 e 3. 4. Logo, B(x) > D(x) para todo x. | só a voz da Helena | planilha | mostrar o argumento |
-| 3 | “Que semana derruba a linha quatro?” | detalhe | As quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | procurar o contraexemplo |
-| 4 | “A semana seis, por exemplo: o Dedé tem vinte reais, e a Debinha, dezoito.” | detalhe | Ao lado: D(6) = 20 e B(6) = 18; a linha 3 ganha contorno, com o intervalo de 0 a 3 marcado numa reta numérica. | só a voz da Helena | linhas | mostrar o contraexemplo |
-| 5 | “A linha quatro levou a conclusão para fora dos pontos testados.” | detalhe | B(x) − D(x) = 10 − 2x; na reta numérica, o trecho x < 5 aceso e “x = 5: empate”. | só a voz da Helena | linhas 1 a 3 | nomear a condição |
-| 6 | “A Debinha reescreveu a linha quatro: ela tem mais que ele enquanto x é menor que cinco.” | conjunto | Debinha risca a linha 4 e escreve “4. Logo, B(x) > D(x) para 0 ≤ x < 5.”; Dedé confere na planilha. | Helena `apresentar` (satisfeita); Debinha `apontar-d`; Dedé `repouso` | carteira | corrigir |
-| 7 | “Complete a prova em voz alta: a partir de que semana o Dedé passa a ter mais, e como a fórmula da diferença mostra isso?” | medio | A cena parada na prova corrigida. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 2 | “Comecei bem na frente do Dedé: aposto que fico na frente sempre.” | conjunto | Debinha fala, virando o notebook para o Dedé; nada mais se mexe. | Debinha `falando`; Helena `escuta` (curiosa); Dedé `repouso` | carteira | a aposta da Debinha |
+| 3 | “Ela escreveu a prova em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. D(x) = 3x + 2 e B(x) = x + 12 são afins. 2. B(0) > D(0) e B(3) > D(3). 3. B − D é afim: não troca de sinal entre 0 e 3. 4. Logo, B(x) > D(x) para todo x. | só a voz da Helena | planilha | mostrar o argumento |
+| 4 | “Que semana derruba a linha quatro?” | detalhe | As quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | procurar o contraexemplo |
+| 5 | “A semana seis, por exemplo: o Dedé tem vinte reais, e a Debinha, dezoito.” | detalhe | Ao lado: D(6) = 20 e B(6) = 18; a linha 3 ganha contorno, com o intervalo de 0 a 3 marcado numa reta numérica. | só a voz da Helena | linhas | mostrar o contraexemplo |
+| 6 | “A linha quatro levou a conclusão para fora dos pontos testados.” | detalhe | B(x) − D(x) = 10 − 2x; na reta numérica, o trecho x < 5 aceso e “x = 5: empate”. | só a voz da Helena | linhas 1 a 3 | nomear a condição |
+| 7 | “A Debinha reescreveu a linha quatro: ela tem mais que ele enquanto x é menor que cinco.” | conjunto | Debinha risca a linha 4 e escreve “4. Logo, B(x) > D(x) para 0 ≤ x < 5.”; Dedé confere na planilha. | Helena `apresentar` (satisfeita); Debinha `apontar-d`; Dedé `repouso` | carteira | corrigir |
+| 8 | “Complete a prova em voz alta: a partir de que semana o Dedé passa a ter mais, e como a fórmula da diferença mostra isso?” | medio | A cena parada na prova corrigida. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Comecei bem na frente do Dedé: aposto que fico na frente sempre.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** a prova da Debinha com a linha quatro reescrita e o intervalo marcado na reta numérica, enquanto quem assiste completa a prova em voz alta.
 

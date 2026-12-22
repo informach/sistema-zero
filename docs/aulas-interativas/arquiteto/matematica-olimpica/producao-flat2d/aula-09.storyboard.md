@@ -6,18 +6,21 @@ Fala completa e Na tela: [roteiro da aula](../aulas/09-equacoes.roteiro.md). As 
 
 ## Clipe video-9-ideia · A barra vira equação
 
-Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
+Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na eleição do grêmio, as duas chapas somaram cinquenta e dois votos, e a chapa azul teve dez votos a mais que a rosa.” | conjunto | Sala do grêmio; uma urna aberta e os cartazes das chapas azul e rosa; Dedé e Debinha de uniforme. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | urna | situar |
-| 2 | “O Dedé tentou de cabeça: metade para cada, vinte e seis e vinte e seis, e depois os dez a mais para a azul.” | detalhe | O quadro de investigação aparece ao lado com as três áreas fixas; na área Hipótese, “azul 36, rosa 26?”. | Dedé `apontar-d` | urna | registrar a hipótese |
-| 3 | “Confira no problema: os votos do Dedé fecham as duas condições?” | conjunto | Nada se mexe; a área Hipótese pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | pôr a hipótese à prova |
-| 4 | “A diferença fecha, mas a soma não: trinta e seis mais vinte e seis dá sessenta e dois, e não cinquenta e dois.” | detalhe | Na área Teste, 36 + 26 = 62 com o 62 riscado ao lado do 52. | só a voz da Helena | hipótese | testar |
-| 5 | “Desenhe duas barras.” | detalhe | Duas barras: a rosa com o rótulo y; a azul com y e um pedaço de 10 na ponta; uma chave junta as duas com 52; embaixo, y + (y + 10) = 52, com “y: votos da rosa” sob a letra. | só a voz da Helena | teste | notação com significado |
-| 6 | “Tirando a diferença, sobram duas barras iguais ao menor: dois y é igual a quarenta e dois, y é vinte e um.” | detalhe | O pedaço de 10 sai da barra azul; as duas barras ficam iguais; 2y = 42 e y = 21 aparecem embaixo; o pedaço volta à azul e o 31 aparece. | só a voz da Helena | barras | resolver |
-| 7 | “E agora sim confere: trinta e um mais vinte e um dá cinquenta e dois, e trinta e um menos vinte e um dá dez.” | detalhe | As duas conferências aparecem uma de cada vez, cada uma com um visto: 31 + 21 = 52 e 31 − 21 = 10. | só a voz da Helena | barras | conferir no problema |
-| 8 | “Agora resolva em voz alta, com as barras e com y: dois números somam quarenta, e a diferença é dez.” | conjunto | Volta ao quadro de investigação completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 2 | “Fácil: metade para cada chapa e mais dez para a azul.” | detalhe | Dedé fala, apontando os cartazes das chapas; nada mais se mexe. | Dedé `falando`; Helena `repouso` (curiosa); Debinha `repouso` | urna | o plano de quem resolve |
+| 3 | “De cabeça, a conta dele dá azul trinta e seis e rosa vinte e seis.” | detalhe | O quadro de investigação aparece ao lado com as três áreas fixas; na área Hipótese, “azul 36, rosa 26?”. | só a voz da Helena | urna | registrar a hipótese |
+| 4 | “Confira no problema: os votos do Dedé fecham as duas condições?” | conjunto | Nada se mexe; a área Hipótese pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | pôr a hipótese à prova |
+| 5 | “A diferença fecha, mas a soma não: trinta e seis mais vinte e seis dá sessenta e dois, e não cinquenta e dois.” | detalhe | Na área Teste, 36 + 26 = 62 com o 62 riscado ao lado do 52. | só a voz da Helena | hipótese | testar |
+| 6 | “Desenhe duas barras.” | detalhe | Duas barras: a rosa com o rótulo y; a azul com y e um pedaço de 10 na ponta; uma chave junta as duas com 52; embaixo, y + (y + 10) = 52, com “y: votos da rosa” sob a letra. | só a voz da Helena | teste | notação com significado |
+| 7 | “Tirando a diferença, sobram duas barras iguais ao menor: dois y é igual a quarenta e dois, y é vinte e um.” | detalhe | O pedaço de 10 sai da barra azul; as duas barras ficam iguais; 2y = 42 e y = 21 aparecem embaixo; o pedaço volta à azul e o 31 aparece. | só a voz da Helena | barras | resolver |
+| 8 | “E agora sim confere: trinta e um mais vinte e um dá cinquenta e dois, e trinta e um menos vinte e um dá dez.” | detalhe | As duas conferências aparecem uma de cada vez, cada uma com um visto: 31 + 21 = 52 e 31 − 21 = 10. | só a voz da Helena | barras | conferir no problema |
+| 9 | “Agora resolva em voz alta, com as barras e com y: dois números somam quarenta, e a diferença é dez.” | conjunto | Volta ao quadro de investigação completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Fácil: metade para cada chapa e mais dez para a azul.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o quadro de investigação com as duas barras, a equação e a conferência, parados, enquanto quem assiste resolve o caso de quarenta e dez.
 

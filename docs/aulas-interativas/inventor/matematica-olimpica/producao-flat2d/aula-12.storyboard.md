@@ -6,17 +6,21 @@ Fala completa e Na tela: [roteiro da aula](../aulas/12-medidas.roteiro.md). As �
 
 ## Clipe video-12-ideia · Menos palco, mais fita
 
-Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor · Cenário: `palco-da-escola` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`
+Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor · Cenário: `palco-da-escola` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O grêmio vai reformar o palco da escola: o chão é um retângulo de oito placas por seis, e uma fita de LED vai contornar a borda.” | conjunto | Auditório da escola; Dedé de uniforme com uma prancheta diante do palco; a fita de LED enrolada no canto. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | palco | situar |
 | 2 | “Só que a escada vai ficar num recorte de duas placas por duas, no meio da frente do palco.” | superior | Vista de cima do chão do palco, em malha de 8 por 6 placas; um recorte de 2 por 2 no meio da frente fica cinza. | só a voz da Helena | malha | apresentar o problema |
-| 3 | “E a sua?” | superior | Nada se mexe; a área Hipótese do quadro de investigação mostra “menos fita?”. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | levantar uma hipótese |
-| 4 | “A área diminuiu, sim: a área é a área toda menos o pedaço que saiu.” | superior | A malha inteira acende linha por linha; embaixo, 8 × 6 − 2 × 2 = 48 − 4 = 44, cada parte com um rótulo: área toda, pedaço, o que sobra. | só a voz da Helena | borda | contar a área |
-| 5 | “Agora siga a borda.” | superior | A borda do palco se acende devagar; os dois lados que saem ficam tracejados e os seis lados novos do recorte acendem em outra cor; embaixo, 28 → 32. | só a voz da Helena | malha | testar a hipótese |
-| 6 | “A hipótese do Dedé não resistiu: área e contorno são perguntas diferentes.” | medio | Helena de volta; atrás dela, o quadro de investigação com “menos fita?” riscado; Dedé coça a cabeça e sorri. | Helena `apresentar` (satisfeita); Dedé `surpresa` | quadro | nomear a ideia |
-| 7 | “Com o dedo no ar, percorra a borda do palco com o recorte e conte os lados novos.” | superior | A vista de cima do palco parada, com o recorte e a borda acesa. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+| 3 | “A fita da borda também vai diminuir?” | superior | O recorte cinza parado na malha; a borda ainda apagada. | Helena `apresentar` (curiosa) | malha | levantar uma hipótese |
+| 4 | “Aposto que sim: menos palco, menos fita.” | conjunto | Dedé fala, com a prancheta na mão; na área Hipótese do quadro de investigação aparece “menos fita?”; nada mais se mexe. | Dedé `falando`; Helena `escuta` (curiosa) | malha | registrar a hipótese |
+| 5 | “E você, o que aposta?” | superior | Nada se mexe; a área Hipótese pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso` | tudo | levantar uma hipótese |
+| 6 | “A área diminuiu, sim: a área é a área toda menos o pedaço que saiu.” | superior | A malha inteira acende linha por linha; embaixo, 8 × 6 − 2 × 2 = 48 − 4 = 44, cada parte com um rótulo: área toda, pedaço, o que sobra. | só a voz da Helena | borda | contar a área |
+| 7 | “Agora siga a borda.” | superior | A borda do palco se acende devagar; os dois lados que saem ficam tracejados e os seis lados novos do recorte acendem em outra cor; embaixo, 28 → 32. | só a voz da Helena | malha | testar a hipótese |
+| 8 | “A hipótese do Dedé não resistiu: área e contorno são perguntas diferentes.” | medio | Helena de volta; atrás dela, o quadro de investigação com “menos fita?” riscado; Dedé coça a cabeça e sorri. | Helena `apresentar` (satisfeita); Dedé `surpresa` | quadro | nomear a ideia |
+| 9 | “Com o dedo no ar, percorra a borda do palco com o recorte e conte os lados novos.” | superior | A vista de cima do palco parada, com o recorte e a borda acesa. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+
+**Voz do Dedé:** “Aposto que sim: menos palco, menos fita.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a vista de cima do palco com o recorte da escada, a área 48 − 4 = 44 e a borda com os lados novos acesos, enquanto quem assiste percorre a borda no ar.
 

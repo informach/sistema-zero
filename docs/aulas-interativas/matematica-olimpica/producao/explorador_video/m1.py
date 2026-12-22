@@ -1,5 +1,5 @@
 """Explorador, módulo 1: aulas 1 a 4 (casas do número, saltos e blocos, camadas, barras)."""
-from . import C, F, X
+from . import C, F, V, X, Z, Zp
 
 H, D, B = 'helena', 'dede-crianca', 'debinha-crianca'
 
@@ -8,9 +8,16 @@ AULAS = {
  1: dict(
   objetivo='Juntar de dez em dez e dizer quanto vale cada algarismo pela casa em que ele está.',
   clipes=[
-   C('Dez soltas viram um pacote', [H, D], 'sala-mesa', {D: 'dede-casa'},
-     ['figurinha', 'elastico', 'pacote-de-dez', 'caixa-de-cem', 'numeral-grande', 'analogia-nota-e-moedas'],
+   C('Dez soltas viram um pacote', [H, D, Zp], 'sala-mesa', {D: 'dede-casa'},
+     ['abertura-do-curso', 'figurinha', 'elastico', 'pacote-de-dez', 'caixa-de-cem', 'numeral-grande', 'analogia-nota-e-moedas'],
      'os dois pacotes de dez pulsando enquanto quem assiste mostra nos dedos', [
+    # A abertura do curso (STORYBOARD-EDISVG.md, "A abertura do curso"): a Helena se apresenta, o Zappy fala uma
+    # frase, as três coisas do curso em desenho, como as aulas funcionam e "Vamos começar?". Nada de resposta.
+    F('w', 'Oi, eu sou a Helena, e este é o curso Detetives dos números e das formas. Números e formas estão em tudo: nas figurinhas, nos brinquedos, na feira.', 'medio', 'Fundo claro do curso; Helena de frente, com o título “Detetives dos números e das formas” ao lado dela.', 'h:apresentar/curiosa', 'título', 'abrir o curso', 'aparecer', 'abertura'),
+    Z('Detetive de números também usa lupa?', 'medio', 'O Zappy entra voando, aceso, pousa ao lado do título, longe da Helena, e fala.', 'h:repouso/curiosa', 'título', 'apresentar o parceiro de descoberta'),
+    F('p', 'Usa a lupa da cabeça, Zappy! Você vai descobrir quanto vale cada número, achar caminhos num mapa e montar formas com pecinhas.', 'medio', 'Três desenhos aparecem um de cada vez, quando nomeados: um número grande embaixo de uma lupa; um mapa com um caminho tracejado; pecinhas de formas diferentes, soltas lado a lado.', 'h:apontar-d/atencao z:pensando', 'título', 'contar o que vai fazer', 'aparecer', 'abertura'),
+    F('e', 'Primeiro a gente assiste, e depois é você quem brinca.', 'medio', 'Os três desenhos ficam pequenos em fila; ao lado, um vídeo e, depois dele, a tela do Faça você.', 'h:apresentar/satisfeita z:saudacao', 'título', 'contar como a aula funciona', 'aparecer', 'abertura'),
+    F('c', 'Vamos começar?', 'conjunto', 'A abertura sai da tela; entra a sala com a mesa do Dedé.', 'h:apresentar/curiosa', 'nada', 'passar à história', 'troca-estado', 'abertura', transicao='iris'),
     F('w', 'O Dedé coleciona figurinhas e espalhou todas na mesa da sala.', 'conjunto', 'Dedé sentado à mesa com figurinhas soltas espalhadas e uma caixinha fechada ao lado. Helena em pé à esquerda.', 'h:apresentar/curiosa d:sentado', 'figurinhas', 'situar', 'aparecer', 'cena'),
     F('c', 'Contar uma por uma ia demorar, e é fácil se perder no meio. Como dá para contar mais rápido?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='cena', pausa=3, ancora='Como dá para contar mais rápido?'),
     F('e', 'O Dedé faz montinhos de dez e prende cada um com um elástico.', 'detalhe', 'Dez figurinhas deslizam para um montinho, uma de cada vez, e um elástico vermelho prende o montinho; depois forma-se outro igual.', '', 'figurinhas soltas', 'mostrar a estratégia', 'separar-juntar', 'montinhos'),
@@ -41,7 +48,7 @@ AULAS = {
      ['bala', 'pacote-de-dez', 'balao-de-pensamento', 'numeral-grande'],
      'os quatro pacotes, as três balas soltas e o 43, enquanto quem assiste explica em voz alta', [
     F('w', 'O Dedé está ajudando a arrumar a festa e contou as balas: quatro pacotes de dez e mais três balas soltas.', 'conjunto', 'Mesa de festa com bexigas ao fundo; Dedé ao lado de quatro pacotinhos de dez balas e três balas soltas. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'balas', 'situar', 'aparecer', 'cena'),
-    F('t', 'Aí ele pensou: quatro e três são sete. Sete balas.', 'conjunto', 'Um balão de pensamento sobre o Dedé com o número 7.', 'd:pensar', 'tudo', 'mostrar o engano', 'aparecer', 'balao-7'),
+    V('d', 'Quatro e três são sete: sete balas!', 'conjunto', 'Dedé fala, olhando os pacotes; um balão de pensamento com o número 7 aparece sobre ele.', '', 'tudo', 'mostrar o engano', 'aparecer'),
     F('c', 'O que o Dedé esqueceu?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='cena', pausa=3),
     F('r', 'Ele juntou os números sem pensar no que cada um conta. O quatro conta pacotes de dez, e o três conta balas soltas.', 'detalhe', 'O 4 se liga aos pacotes e o 3 às balas soltas.', '', 'balas', 'explicar o engano', 'contorno', 'pacotes-e-soltas'),
     F('n', 'Dez, vinte, trinta, quarenta, e mais três: quarenta e três balas.', 'detalhe', 'Cada pacote acende no número falado, depois as três soltas; o numeral 43 aparece grande.', '', 'pacotes já contados', 'contar junto', 'contar', 'balas'),
@@ -55,13 +62,14 @@ AULAS = {
  2: dict(
   objetivo='Contar os saltos entre dois números de uma sequência e achar uma figura distante pelo bloco que se repete.',
   clipes=[
-   C('Entre os números ficam os saltos', [H, B], 'escada-do-predio', {B: 'debinha-jardineira'},
+   C('Entre os números ficam os saltos', [H, B, Zp], 'escada-do-predio', {B: 'debinha-jardineira'},
      ['degrau-numerado', 'arco-de-salto', 'numeral-grande', 'analogia-mao-aberta'],
      'a mão aberta desenhada, com os espacinhos entre os dedos acesos, enquanto quem assiste conta na própria mão', [
     F('w', 'A Debinha sobe a escada do prédio de dois em dois degraus.', 'conjunto', 'Escada vista de lado, com os degraus numerados; Debinha no degrau 1. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'escada', 'situar', 'aparecer', 'cena'),
     F('n', 'Ela começa no degrau um, depois pisa no três, no cinco e no sete.', 'detalhe', 'A Debinha pula de degrau em degrau; cada degrau pisado acende com o numeral grande (1, 3, 5, 7) e um arco marca cada pulo.', '', 'degraus não pisados', 'mostrar a sequência', 'trajeto', 'pulos'),
     F('c', 'Do primeiro número até o quarto, quantos pulos ela deu?', 'superior', 'Os quatro números acesos e os arcos apagados.', 'b:pensar', 'tudo', 'prever', alvo='pulos', pausa=3),
-    F('e', 'Muita gente responde quatro. Mas olha só: o um é onde ela já estava, não é pulo.', 'superior', 'O degrau 1 fica cinza.', '', 'números', 'apontar a armadilha', 'troca-estado', 'degrau-1'),
+    Z('Um, três, cinco, sete: quatro pulos!', 'superior', 'O Zappy aparece no canto de cima, longe dos degraus e dos arcos, e fala; os arcos continuam apagados.', '', 'números e arcos', 'tentar o engano comum'),
+    F('e', 'Boa tentativa, Zappy. Mas olha só: o um é onde ela já estava, não é pulo.', 'superior', 'O degrau 1 fica cinza.', 'z:pensando', 'números', 'apontar a armadilha', 'troca-estado', 'degrau-1'),
     F('n', 'Um pulo até o três, outro até o cinco, outro até o sete: três pulos.', 'superior', 'Cada arco acende quando é contado.', '', 'números', 'contar junto', 'contar', 'arcos'),
     F('p', 'Entre quatro números cabem três pulos, sempre um a menos.', 'superior', 'Os três arcos acesos.', '', 'tudo', 'nomear a ideia', 'contorno', 'arcos'),
     F('e', 'É igual aos dedos da mão: são cinco dedos e quatro espacinhos entre eles.', 'proximo', 'Desenho de 2 a 3 s: uma mão aberta com os quatro espacinhos entre os dedos destacados.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
@@ -85,7 +93,7 @@ AULAS = {
      ['conta-estrela', 'conta-bola', 'fio-do-colar', 'arco-de-grupo'],
      'o colar com os blocos de três contas marcados, enquanto quem assiste bate palmas no ritmo', [
     F('w', 'A Debinha fez um colar: estrela, bola, bola, estrela, bola, bola.', 'conjunto', 'Debinha à mesa com o colar estendido; Dedé ao lado. Helena à esquerda.', 'h:apresentar/curiosa b:sentado d:sentado', 'colar', 'situar', 'aparecer', 'cena'),
-    F('t', 'O Dedé olhou e disse: o bloco tem duas contas, porque só tem estrela e bola.', 'conjunto', 'Dedé aponta para o colar com cara de certeza.', 'd:apontar-d', 'colar', 'mostrar o engano', 'nenhum', 'cena'),
+    V('d', 'O bloco tem duas contas: estrela e bola!', 'conjunto', 'Dedé fala, olhando o colar com cara de certeza; nada mais se mexe.', 'b:sentado', 'colar', 'mostrar o engano'),
     F('c', 'O Dedé tem razão?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:pensar d:repouso', 'tudo', 'prever', alvo='cena', pausa=3),
     F('r', 'Tem dois tipos de conta, é verdade. Mas o pedaço que volta tem três: estrela, bola, bola.', 'detalhe', 'Um arco envolve cada grupo de três contas, uma de cada vez.', '', 'contas', 'explicar o engano', 'contorno', 'blocos'),
     F('e', 'Então, para achar o bloco, procure onde a fila recomeça igual, e não quantos tipos de figura aparecem.', 'medio', 'Os arcos parados; Dedé faz cara de descoberta.', 'h:apresentar/satisfeita d:surpresa', 'arcos', 'nomear a ideia', 'nenhum', 'cena'),
@@ -111,12 +119,13 @@ AULAS = {
     F('u', 'Mostre nos dedos quantas camadas o muro tem.', 'conjunto', 'Volta ao muro; a camada de baixo pulsa.', 'h:escuta/atencao d:contar-dedos', 'tudo', 'passar a vez', 'contorno', 'camada-de-baixo', pausa=3),
     X('u', 'Agora clique em Próxima parte.'),
    ]),
-   C('Cada torre tem a sua altura', [H, B], 'mesa-da-cozinha', {B: 'debinha-casa'},
+   C('Cada torre tem a sua altura', [H, B, Zp], 'mesa-da-cozinha', {B: 'debinha-casa'},
      ['torre-de-bloquinhos', 'numeral-grande', 'bloco-de-cubinhos', 'vista-de-cima', 'vista-de-frente'],
      'o bloco de duas camadas do jogo, sem nenhum número sobre ele', [
     F('w', 'A Debinha fez três torres de bloquinhos na mesa: uma de dois, uma de três e uma de quatro.', 'conjunto', 'Debinha à mesa com as três torres lado a lado, cada uma aparecendo quando é nomeada. Helena à esquerda.', 'h:apresentar/curiosa b:sentado', 'torres', 'situar', 'aparecer', 'torres'),
     F('c', 'Quantos bloquinhos tem nas três torres juntas?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:pensar', 'tudo', 'prever', alvo='torres', pausa=3),
-    F('e', 'Olhando de cima, eu vejo só o topo: três quadradinhos. Isso não diz a altura.', 'superior', 'Vista de cima: três quadradinhos iguais.', '', 'tudo', 'mostrar o limite da vista', 'troca-estado', 'vista-de-cima'),
+    Z('Daqui de cima, as três torres parecem iguais!', 'superior', 'Vista de cima: três quadradinhos iguais; o Zappy voa num canto do alto, longe dos quadradinhos, e fala.', '', 'tudo', 'observar de cima', 'troca-estado', tom='[interested, animated voice]'),
+    F('e', 'Olha só, Zappy: de cima só aparece o topo, e o topo não diz a altura.', 'superior', 'Os três quadradinhos parados; o contorno do topo de cada torre acende.', 'z:pensando', 'tudo', 'mostrar o limite da vista', 'contorno', 'vista-de-cima'),
     F('e', 'De frente, a altura aparece. E cada torre tem a sua: não dá para contar todas como se fossem a mais alta.', 'conjunto', 'Volta à vista de frente; a torre mais alta ganha contorno e depois as outras.', 'b:apontar-d', 'torres', 'nomear a ideia', 'contorno', 'torres'),
     F('n', 'Conto cada torre e junto: dois, mais três, cinco, mais quatro, nove.', 'detalhe', 'Cada bloquinho acende na contagem, torre por torre; o 9 aparece grande.', '', 'torres já contadas', 'contar junto', 'contar', 'torres'),
     F('p', 'Nove bloquinhos!', 'conjunto', 'O 9 ao lado das torres.', 'h:apresentar/satisfeita b:comemorar', 'tudo', 'mostrar o resultado', 'nenhum', 'cena'),
@@ -128,7 +137,7 @@ AULAS = {
      ['cubo-de-bloquinhos', 'numeral-grande', 'vista-de-cima'],
      'o cubo com o cubinho de trás e de baixo pulsando, enquanto quem assiste aponta onde ele está', [
     F('w', 'O Dedé montou um cubo de bloquinhos: duas camadas, e em cada uma duas filas de dois.', 'conjunto', 'Dedé no tapete com um cubo de 2 por 2 por 2, visto de um canto. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'cubo', 'situar', 'aparecer', 'cena'),
-    F('t', 'Ele contou o que via e disse: sete bloquinhos.', 'conjunto', 'Os sete bloquinhos visíveis acendem; um balão de pensamento mostra o 7.', 'd:pensar', 'cubo', 'mostrar o engano', 'contar', 'visiveis'),
+    V('d', 'Eu contei e deu sete bloquinhos!', 'conjunto', 'Dedé fala; os sete bloquinhos que dá para ver acendem e um balão de pensamento mostra o 7.', '', 'cubo', 'mostrar o engano', 'contar'),
     F('c', 'Será que são sete mesmo?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='cubo', pausa=3),
     F('r', 'O Dedé contou só o que aparece. Tem um bloquinho lá atrás, embaixo, que fica escondido.', 'detalhe', 'O cubo fica transparente por um instante e o bloquinho escondido pulsa.', '', 'os outros bloquinhos', 'explicar o engano', 'contorno', 'escondido'),
     F('n', 'Contando por camadas: quatro em cima e quatro embaixo, oito.', 'superior', 'As duas camadas acendem, uma de cada vez, com 4 e 4; o 8 aparece grande.', '', 'camadas', 'contar junto', 'contar', 'camadas'),

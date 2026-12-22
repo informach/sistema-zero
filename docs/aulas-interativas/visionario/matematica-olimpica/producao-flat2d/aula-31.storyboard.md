@@ -6,19 +6,22 @@ Fala completa e Na tela: [roteiro da aula](../aulas/31-sistemas.roteiro.md). As 
 
 ## Clipe video-31-ideia · O lanche da festa do grêmio
 
-Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 106 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na festa do grêmio, o Dedé pagou vinte e seis reais por três salgados e um suco.” | conjunto | Bancada de projeto; Dedé e Debinha com duas notas do lanche na mesa: 3 salgados e 1 suco, R$ 26; 1 salgado e 1 suco, R$ 14. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | notas | situar |
-| 2 | “A Debinha testou pares.” | detalhe | Ao lado das notas, o par (4, 10): na nota da Debinha 4 + 10 = 14 com um visto; na do Dedé, 3 × 4 + 10 = 22 riscado. | Debinha `contar-dedos`; Dedé `pensar` | notas | testar casos |
-| 3 | “Escreva x para o preço do salgado e y para o do suco.” | detalhe | Embaixo das notas: 3x + y = 26 e x + y = 14; sob o x, “salgado”; sob o y, “suco”. | só a voz da Helena | notas | notação com significado |
-| 4 | “Subtrair uma equação da outra mantém a igualdade e faz sumir o que as duas têm igual.” | detalhe | As duas barras em escala: a 2ª sai de dentro da 1ª; sobra 2x = 12; embaixo, x = 6 e y = 8. | só a voz da Helena | equações | justificar |
-| 5 | “A conferência fecha o argumento: dezoito mais oito dá vinte e seis, e seis mais oito, catorze.” | detalhe | Ao lado das notas, 3 × 6 + 8 = 26 e 6 + 8 = 14, cada um com um visto. | só a voz da Helena | barras | conferir |
-| 6 | “Subtrair uma equação da outra sempre faz sumir uma incógnita?” | detalhe | Quadro de fronteira: em Afirmação, “Subtrair uma da outra sempre deixa uma incógnita só”; Casos e Condição vazios. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | pôr a afirmação à prova |
-| 7 | “Com as notas da festa, sim: o y estava uma vez em cada uma.” | detalhe | Em Casos, o caso da festa com um visto e o caso 3x + y = 26, x + 2y = 17 com 2x − y = 9 e um x vermelho. | só a voz da Helena | afirmação | mostrar o contraexemplo |
-| 8 | “A condição: uma incógnita precisa aparecer o mesmo número de vezes nas duas equações.” | detalhe | Em Condição: “a mesma quantidade de y nas duas”. | só a voz da Helena | casos | nomear a condição |
-| 9 | “Diga em voz alta o que sumiu na subtração das notas da festa, e por que a igualdade continua valendo.” | conjunto | Volta à bancada com as barras, as equações e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 2 | “Vou testando pares de preços até servir nas duas notas.” | detalhe | Debinha fala, com as duas notas fiscais na mão; nada mais se mexe. | Debinha `falando`; Helena `escuta` (curiosa); Dedé `repouso` | notas | o plano da Debinha |
+| 3 | “Quatro e dez servem na nota dela, mas na do Dedé dariam vinte e dois.” | detalhe | Ao lado das notas, o par (4, 10): na nota da Debinha 4 + 10 = 14 com um visto; na do Dedé, 3 × 4 + 10 = 22 riscado. | Debinha `contar-dedos`; Dedé `pensar` | notas | testar casos |
+| 4 | “Escreva x para o preço do salgado e y para o do suco.” | detalhe | Embaixo das notas: 3x + y = 26 e x + y = 14; sob o x, “salgado”; sob o y, “suco”. | só a voz da Helena | notas | notação com significado |
+| 5 | “Subtrair uma equação da outra mantém a igualdade e faz sumir o que as duas têm igual.” | detalhe | As duas barras em escala: a 2ª sai de dentro da 1ª; sobra 2x = 12; embaixo, x = 6 e y = 8. | só a voz da Helena | equações | justificar |
+| 6 | “A conferência fecha o argumento: dezoito mais oito dá vinte e seis, e seis mais oito, catorze.” | detalhe | Ao lado das notas, 3 × 6 + 8 = 26 e 6 + 8 = 14, cada um com um visto. | só a voz da Helena | barras | conferir |
+| 7 | “Subtrair uma equação da outra sempre faz sumir uma incógnita?” | detalhe | Quadro de fronteira: em Afirmação, “Subtrair uma da outra sempre deixa uma incógnita só”; Casos e Condição vazios. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | pôr a afirmação à prova |
+| 8 | “Com as notas da festa, sim: o y estava uma vez em cada uma.” | detalhe | Em Casos, o caso da festa com um visto e o caso 3x + y = 26, x + 2y = 17 com 2x − y = 9 e um x vermelho. | só a voz da Helena | afirmação | mostrar o contraexemplo |
+| 9 | “A condição: uma incógnita precisa aparecer o mesmo número de vezes nas duas equações.” | detalhe | Em Condição: “a mesma quantidade de y nas duas”. | só a voz da Helena | casos | nomear a condição |
+| 10 | “Diga em voz alta o que sumiu na subtração das notas da festa, e por que a igualdade continua valendo.” | conjunto | Volta à bancada com as barras, as equações e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Vou testando pares de preços até servir nas duas notas.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** as duas barras, as duas equações com a subtração e o quadro de fronteira com a condição, parados, enquanto quem assiste diz o que sumiu na subtração.
 

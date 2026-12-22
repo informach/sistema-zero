@@ -14,11 +14,13 @@ o jogo vem dos manifestos, sem precisar do bun).
    acervo, fala sem algarismos nem travessão, nenhuma resposta do Faça você dita, duas estratégias comparadas,
    o plano do jogo no cartão do plano e o Rever (o mesmo da fonte) citando frases dos vídeos que vêm antes do
    jogo, sem a resposta.
-7. Elenco só Helena, Dedé e Debinha na versão Inventor (o Zappy não entra no vídeo), e Dedé ou Debinha em todo
-   clipe.
+7. Elenco Helena, Dedé e Debinha na versão Inventor e, quando tem função, o Zappy; Dedé ou Debinha em todo clipe; as
+   vozes pelo contrato comum (`zappy_no_video.py`: o Zappy fala com a voz dele, uma frase inteira, nunca na
+   pausa; o Dedé ou a Debinha dizem uma frase curta, nunca no clipe do Zappy, na abertura nem na pausa).
 8. Os manifestos aposentam os vídeos 3 a 6 antigos das aulas 1 a 18 (retireBlockKeys) sem tê-los nos blocos,
    e cada aula tem as seções na ordem certa.
-9. Os storyboards, o cenas.json e o README estão em dia com storyboards.py.
+9. Os storyboards, o cenas.json, o README e as falas do Zappy, do Dedé e da Debinha em `../vozes/` estão em dia
+   com storyboards.py.
 """
 import json
 import re
@@ -31,6 +33,7 @@ sys.path.insert(0, str(PASTA))
 import storyboards  # noqa: E402
 from inventor_video import INVENTOR_VIDEO, aposentados, chaves, montar  # noqa: E402
 from inventor_video import checar  # noqa: E402
+from zappy_no_video import conferir_criancas, conferir_zappy  # noqa: E402
 
 CLIPES = sum(len(chaves(n)) for n in range(1, 33))
 erros = []
@@ -125,10 +128,10 @@ def main():
                 erro(f'{chave}: elenco fora do curso ({e})')
         if not {'dede-inventor', 'debinha-inventor'} & set(c['elenco']):
             erro(f'{chave}: sem Dedé nem Debinha no elenco')
-        if re.search(r'Zappy', fala):
-            erro(f'{chave}: o Zappy não fala nem é citado no vídeo')
+        for problema in conferir_zappy(c, storyboards.sem_tags(fala)) + conferir_criancas(c, storyboards.sem_tags(fala)):
+            erro(f'{chave}: {problema}')
         for e in c['eventos']:
-            if e.get('alvo') in ('dede-inventor', 'debinha-inventor') and e['alvo'] not in c['elenco']:
+            if e.get('alvo') in ('dede-inventor', 'debinha-inventor', 'zappy') and e['alvo'] not in c['elenco']:
                 erro(f'{chave}: {e["alvo"]} atua sem estar no elenco')
 
     # 2b. âncoras do storyboard
@@ -179,7 +182,9 @@ def main():
         print('\n'.join(erros))
         print(f'{len(erros)} problema(s).')
         sys.exit(1)
-    print(json.dumps(dict(clipes=len(clipes), ancoras=sum(len(c['planos']) + len(c['eventos']) for c in cenas['clipes']),
+    print(json.dumps(dict(clipes=len(clipes), comZappy=sum('zappy' in c['elenco'] for c in cenas['clipes']),
+                          comDedeOuDebinha=sum(any(e.get('pose') == 'falando' and e['alvo'] != 'zappy' for e in c['eventos']) for c in cenas['clipes']),
+                          ancoras=sum(len(c['planos']) + len(c['eventos']) for c in cenas['clipes']),
                           pausasDeParticipacao=total_pausas, linhasDeStoryboardComPausa=pausas_no_md,
                           segundosEstimados=sum(c['duracaoEstimadaS'] for c in cenas['clipes'])), ensure_ascii=False))
 

@@ -6,7 +6,7 @@
 
 **Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-17.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
 **Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
@@ -40,12 +40,12 @@
 
 **Clipe:** `video-17-aplicar`
 
-**Na tela:** No "A Debinha está contando os dias para o aniversário dela.", Debinha diante do calendário de parede, com o dia 5 marcado e o dia 8 com um bolo desenhado. Helena à esquerda. No "Quantos dias faltam?", pausa de 3 s: nada se mexe. No "Vamos andar uma casa por dia: seis, sete, oito.", um pino sai do dia 5 e pula para o 6, o 7 e o 8; cada pulo ganha um arco com o numeral. No "A casa de hoje não conta, porque a Debinha já está nela.", o dia 5 fica cinza. No "Faltam três dias para o aniversário!", a Debinha comemora diante do calendário. No "Agora é a sua vez, com um relógio.", fusão para o palco do jogo da aula 17: a linha do tempo começando às 9h45, com a marca das 10h. No "Quanto tempo do evento passa depois das dez?", pausa de 3 s: nenhum bloco de 15 minutos andado.
+**Na tela:** No "A Debinha está contando os dias para o aniversário dela.", Debinha diante do calendário de parede. Helena à esquerda. No "Oba, o meu aniversário está chegando!", Debinha fala, sorrindo para o calendário; nada mais se mexe. No "Hoje é dia cinco, e o aniversário é no dia oito.", no calendário, o dia 5 fica marcado e o dia 8 ganha um bolo desenhado. No "Quantos dias faltam?", pausa de 3 s: nada se mexe. No "Vamos andar uma casa por dia: seis, sete, oito.", um pino sai do dia 5 e pula para o 6, o 7 e o 8; cada pulo ganha um arco com o numeral. No "A casa de hoje não conta, porque a Debinha já está nela.", o dia 5 fica cinza. No "Faltam três dias para o aniversário!", a Debinha comemora diante do calendário. No "Agora é a sua vez, com um relógio.", fusão para o palco do jogo da aula 17: a linha do tempo começando às 9h45, com a marca das 10h. No "Quanto tempo do evento passa depois das dez?", pausa de 3 s: nenhum bloco de 15 minutos andado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] A Debinha está contando os dias para o aniversário dela. Hoje é dia cinco, e o aniversário é no dia oito. [curious] Quantos dias faltam? [short pause] [confident, clear, unhurried voice] Vamos andar uma casa por dia: seis, sete, oito. Três movimentos. [engaging, energetic, conversational voice] A casa de hoje não conta, porque a Debinha já está nela. É como no jogo de tabuleiro: a casa onde o pino está não é um movimento. [pleased, lively voice] Faltam três dias para o aniversário! [upbeat, encouraging voice] Agora é a sua vez, com um relógio. O evento começa às nove e quarenta e cinco e dura noventa minutos. [curious] Quanto tempo do evento passa depois das dez? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
+[upbeat, welcoming voice] A Debinha está contando os dias para o aniversário dela. [interested, animated voice] Oba, o meu aniversário está chegando! [engaging, energetic, conversational voice] Hoje é dia cinco, e o aniversário é no dia oito. [curious] Quantos dias faltam? [short pause] [confident, clear, unhurried voice] Vamos andar uma casa por dia: seis, sete, oito. Três movimentos. [engaging, energetic, conversational voice] A casa de hoje não conta, porque a Debinha já está nela. É como no jogo de tabuleiro: a casa onde o pino está não é um movimento. [pleased, lively voice] Faltam três dias para o aniversário! [upbeat, encouraging voice] Agora é a sua vez, com um relógio. O evento começa às nove e quarenta e cinco e dura noventa minutos. [curious] Quanto tempo do evento passa depois das dez? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
 ## Faça você

@@ -6,17 +6,20 @@ Fala completa e Na tela: [roteiro da aula](../aulas/33-medidas-unidades.roteiro.
 
 ## Clipe video-33-ideia · Dois litros e mil e trezentos
 
-Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `cozinha-de-casa` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
+Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `cozinha-de-casa` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Para o treino, o Dedé enche uma garrafa de dois litros.” | conjunto | Cozinha; na bancada, uma garrafa de 2 L com a marca 1350 mL; ao lado, a jarra medidora. Dedé segura a garrafa, Debinha observa; Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | garrafa | situar |
-| 2 | “O Dedé escreveu a conta em linhas: mil trezentos e cinquenta menos dois dá mil trezentos e quarenta e oito.” | detalhe | Quadro de investigação, área Hipótese: a solução do Dedé em linhas numeradas: 1. A garrafa leva 2 L e já tem 1350 mL. 2. 1350 − 2 = 1348. 3. Cabem mais 1348 mL. | Dedé `pensar` | garrafa | mostrar a solução em linhas |
-| 3 | “Confira pela ordem de grandeza.” | detalhe | Nada se mexe; a linha 3 pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | conferir uma linha por um critério |
-| 4 | “Não cabe: a garrafa ficaria com mais de dois litros.” | detalhe | A garrafa transborda num desenho riscado; a linha 2 ganha contorno laranja, com “L” e “mL” apontados por setas diferentes. | Dedé `surpresa` | linhas | explicar o engano |
-| 5 | “A Debinha trocou tudo para mililitros.” | detalhe | Área Teste: 1 L = 1000 mL; 2 L = 2 × 1000 mL = 2000 mL; 2000 mL − 1350 mL = 650 mL; a unidade escrita depois de cada número. | Debinha `apontar-d` | conversão | notação com significado |
-| 6 | “A ordem de grandeza confere a conta: seiscentos e cinquenta é pouco mais de meio litro, e a garrafa tinha pouco mais de um.” | detalhe | Uma barra da garrafa: 1350 mL embaixo, 650 mL em cima, juntos chegam a 2000 mL; ao lado, três etiquetas separadas: m, kg, L. | só a voz da Helena | barra | dizer o limite |
-| 7 | “Explique em voz alta, para o Dedé, por que a linha dois mistura unidades.” | conjunto | Volta ao quadro de investigação completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 2 | “Moleza: é só fazer mil trezentos e cinquenta menos dois.” | medio | Dedé fala, segurando a garrafa; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | garrafa | registrar a aposta |
+| 3 | “O Dedé escreveu em linhas, e a conta deu mil trezentos e quarenta e oito.” | detalhe | Quadro de investigação, área Hipótese: a solução do Dedé em linhas numeradas: 1. A garrafa leva 2 L e já tem 1350 mL. 2. 1350 − 2 = 1348. 3. Cabem mais 1348 mL. | Dedé `pensar` | garrafa | mostrar a solução em linhas |
+| 4 | “Confira pela ordem de grandeza.” | detalhe | Nada se mexe; a linha 3 pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | conferir uma linha por um critério |
+| 5 | “Não cabe: a garrafa ficaria com mais de dois litros.” | detalhe | A garrafa transborda num desenho riscado; a linha 2 ganha contorno laranja, com “L” e “mL” apontados por setas diferentes. | Dedé `surpresa` | linhas | explicar o engano |
+| 6 | “A Debinha trocou tudo para mililitros.” | detalhe | Área Teste: 1 L = 1000 mL; 2 L = 2 × 1000 mL = 2000 mL; 2000 mL − 1350 mL = 650 mL; a unidade escrita depois de cada número. | Debinha `apontar-d` | conversão | notação com significado |
+| 7 | “A ordem de grandeza confere a conta: seiscentos e cinquenta é pouco mais de meio litro, e a garrafa tinha pouco mais de um.” | detalhe | Uma barra da garrafa: 1350 mL embaixo, 650 mL em cima, juntos chegam a 2000 mL; ao lado, três etiquetas separadas: m, kg, L. | só a voz da Helena | barra | dizer o limite |
+| 8 | “Explique em voz alta, para o Dedé, por que a linha dois mistura unidades.” | conjunto | Volta ao quadro de investigação completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Moleza: é só fazer mil trezentos e cinquenta menos dois.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o quadro de investigação com a conversão e a garrafa até a marca, parados, enquanto quem assiste diz quanto vale um quilo em gramas e por quê.
 

@@ -6,17 +6,20 @@ Fala completa e Na tela: [roteiro da aula](../aulas/42-quadrados-magicos.roteiro
 
 ## Clipe video-42-ideia · A soma antes do primeiro número
 
-Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 122 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O Dedé quer pôr um quadrado mágico como enigma no jogo dele no Estúdio, com os números de vinte e um a vinte e nove, uma vez cada.” | conjunto | Quarto do Dedé; no monitor, uma grade 3 × 3 vazia e as peças 21 a 29 na bandeja. Debinha de pé ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `repouso` | monitor | situar |
 | 2 | “Ele começou tentando: põe um número, confere uma linha, desfaz.” | detalhe | A grade se enche e se esvazia três vezes; o relógio do canto avança 10 minutos. | Dedé `pensar` | grade | mostrar a tentativa |
-| 3 | “Antes de pôr qualquer número, dá para saber quanto cada linha precisa somar?” | detalhe | A grade vazia, parada. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | passar a vez |
-| 4 | “A Debinha somou todos em pares: vinte e um com vinte e nove, vinte e dois com vinte e oito, quatro pares de cinquenta e o vinte e cinco, duzentos e vinte e cinco.” | detalhe | Os pares se ligam por arcos: 21 + 29, 22 + 28, 23 + 27, 24 + 26 e o 25 sozinho; T = 225; S = T ÷ 3 = 75; a legenda: T = soma de todos; S = soma de cada linha. | Debinha `apontar-d` | grade | notação com significado |
-| 5 | “E o centro?” | detalhe | As quatro linhas pelo centro acendem; a prova em linhas: 4S = T + 3c; T = 3S; logo S = 3c, e c = T ÷ 9; para 21 a 29, c = 25. | só a voz da Helena | grade | provar |
-| 6 | “No quadro de fronteira, a Debinha testou: com nove números seguidos, a soma mágica é sempre ímpar.” | detalhe | Quadro de fronteira. Afirmação: “Nove seguidos dão soma mágica ímpar.” Casos: 21 a 29 → 75 (confirma); 22 a 30 → 78 (derruba, com contorno laranja); 2, 4, …, 18 (nem testa). Condição: “o número do meio é ímpar”, porque S = 3c. | Debinha `apontar-d`; Dedé `pensar` | grade | testar a fronteira |
-| 7 | “Explique em voz alta, com a linha do meio e as diagonais, por que o centro tem de ser um terço da soma.” | conjunto | Volta ao quarto com a grade, a prova e o quadro de fronteira, parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 3 | “Dez minutos tentando e nenhuma grade fecha: deve ter um jeito melhor.” | detalhe | Dedé fala, largando a caneta diante da grade vazia; nada mais se mexe. | Dedé `falando`; Helena `escuta` (curiosa); Debinha `repouso` | grade | o que o Dedé sente |
+| 4 | “Antes de pôr qualquer número, dá para saber quanto cada linha precisa somar?” | detalhe | A grade vazia, parada. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | passar a vez |
+| 5 | “A Debinha somou todos em pares: vinte e um com vinte e nove, vinte e dois com vinte e oito, quatro pares de cinquenta e o vinte e cinco, duzentos e vinte e cinco.” | detalhe | Os pares se ligam por arcos: 21 + 29, 22 + 28, 23 + 27, 24 + 26 e o 25 sozinho; T = 225; S = T ÷ 3 = 75; a legenda: T = soma de todos; S = soma de cada linha. | Debinha `apontar-d` | grade | notação com significado |
+| 6 | “E o centro?” | detalhe | As quatro linhas pelo centro acendem; a prova em linhas: 4S = T + 3c; T = 3S; logo S = 3c, e c = T ÷ 9; para 21 a 29, c = 25. | só a voz da Helena | grade | provar |
+| 7 | “No quadro de fronteira, a Debinha testou: com nove números seguidos, a soma mágica é sempre ímpar.” | detalhe | Quadro de fronteira. Afirmação: “Nove seguidos dão soma mágica ímpar.” Casos: 21 a 29 → 75 (confirma); 22 a 30 → 78 (derruba, com contorno laranja); 2, 4, …, 18 (nem testa). Condição: “o número do meio é ímpar”, porque S = 3c. | Debinha `apontar-d`; Dedé `pensar` | grade | testar a fronteira |
+| 8 | “Explique em voz alta, com a linha do meio e as diagonais, por que o centro tem de ser um terço da soma.” | conjunto | Volta ao quarto com a grade, a prova e o quadro de fronteira, parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Dez minutos tentando e nenhuma grade fecha: deve ter um jeito melhor.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a grade com a soma da linha e a prova do centro, e o quadro de fronteira completo, parados, enquanto quem assiste explica por que o centro é um terço da soma.
 

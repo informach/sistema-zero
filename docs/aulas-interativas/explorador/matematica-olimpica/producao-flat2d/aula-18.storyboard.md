@@ -29,13 +29,16 @@ Duração estimada: 48 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O Dedé também quer um cercadinho, com oito placas de grama.” | conjunto | Quintal; Dedé com oito placas. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | placas | situar |
-| 2 | “Ele montou uma fila de oito, contou dezoito pedaços de cerca e já ia parar por aí.” | superior | Vista de cima: a fila de oito com o contorno de 18. | só a voz da Helena | placas | mostrar a pressa |
-| 3 | “Será que existe outra escolha melhor?” | superior | Nada se mexe. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
-| 4 | “Ainda falta testar: duas filas de quatro.” | superior | O retângulo de 2 por 4 aparece ao lado, com o contorno de 12. | só a voz da Helena | fila de oito | testar outra escolha |
-| 5 | “Doze é menos que dezoito!” | comparacao | Os dois retângulos lado a lado, na mesma escala. | só a voz da Helena | tudo | mostrar o resultado |
-| 6 | “Por isso eu guardo cada escolha numa tabela e só paro quando testei todas.” | superior | Uma tabela com cada retângulo testado ao lado do seu contorno: uma fila de oito, 18; duas filas de quatro, 12. | só a voz da Helena | retângulos | nomear a ideia |
-| 7 | “Agora é a sua vez, com doze quadradinhos.” | medio (fusao) | Fusão para o palco do jogo da aula 18: doze quadradinhos soltos e a tabela vazia. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Qual deles tem o menor contorno?” | conjunto | Nenhum retângulo montado. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 2 | “Ele montou uma fila de oito e contou dezoito pedaços de cerca.” | superior | Vista de cima: a fila de oito com o contorno de 18. | só a voz da Helena | placas | mostrar a conta |
+| 3 | “Achei, esse é o meu cercadinho!” | conjunto | Volta ao quintal; Dedé fala, satisfeito, ao lado da fila de oito. | Dedé `falando` | placas | mostrar a pressa |
+| 4 | “Será que existe outra escolha melhor?” | superior | Nada se mexe. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
+| 5 | “Ainda falta testar: duas filas de quatro.” | superior | O retângulo de 2 por 4 aparece ao lado, com o contorno de 12. | só a voz da Helena | fila de oito | testar outra escolha |
+| 6 | “Doze é menos que dezoito!” | comparacao | Os dois retângulos lado a lado, na mesma escala. | só a voz da Helena | tudo | mostrar o resultado |
+| 7 | “Por isso eu guardo cada escolha numa tabela e só paro quando testei todas.” | superior | Uma tabela com cada retângulo testado ao lado do seu contorno: uma fila de oito, 18; duas filas de quatro, 12. | só a voz da Helena | retângulos | nomear a ideia |
+| 8 | “Agora é a sua vez, com doze quadradinhos.” | medio (fusao) | Fusão para o palco do jogo da aula 18: doze quadradinhos soltos e a tabela vazia. | Helena `apresentar` (curiosa) | palco | ponte |
+| 9 | “Qual deles tem o menor contorno?” | conjunto | Nenhum retângulo montado. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz do Dedé:** “Achei, esse é o meu cercadinho!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** os doze quadradinhos do jogo soltos, sem nenhum retângulo guardado.
 

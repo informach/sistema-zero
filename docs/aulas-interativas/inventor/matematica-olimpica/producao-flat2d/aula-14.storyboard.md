@@ -45,17 +45,19 @@ Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-14-conferir · Olho no raciocínio: somar não faz pares
 
-Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No jogo do Dedé, o avatar escolhe um boné e uma jaqueta.” | conjunto | Quarto do Dedé; no notebook, um avatar com 3 bonés de um lado e 4 jaquetas do outro; Debinha sentada ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | notebook | situar |
-| 2 | “Ele anunciou no grupo da turma: três mais quatro, sete visuais diferentes para o avatar.” | conjunto | Um balão de pensamento sobre o Dedé com 3 + 4 = 7. | Dedé `pensar`; Debinha `repouso` | notebook | mostrar o engano |
+| 2 | “Três bonés mais quatro jaquetas: sete visuais diferentes para o avatar!” | conjunto | Dedé fala, digitando no grupo da turma pelo celular; um balão sobre ele com 3 + 4 = 7; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | notebook | mostrar o engano |
 | 3 | “O que a conta do Dedé está contando?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | localizar a falha |
 | 4 | “Três mais quatro conta as peças que ele desenhou, e não os visuais.” | detalhe | As 7 peças soltas aparecem enfileiradas; depois uma linha liga um boné a uma jaqueta e forma um avatar. | só a voz da Helena | balão | explicar o engano |
 | 5 | “Cada boné vai com as quatro jaquetas: são três linhas de quatro, doze visuais.” | detalhe | Uma tabela de 3 linhas e 4 colunas se enche de avatares, uma linha de cada vez; embaixo, 3 × 4 = 12. | só a voz da Helena | peças | contar junto |
 | 6 | “A Debinha gostou: com doze visuais, quase ninguém da turma vai ficar igual.” | conjunto | O balão do Dedé some; ele corrige a mensagem no grupo; Debinha faz sinal de positivo. | Helena `apresentar` (satisfeita); Dedé `surpresa`; Debinha `comemorar` | notebook | mostrar o resultado |
 | 7 | “Explique em voz alta, como se fosse para o Dedé, por que juntar boné com jaqueta é multiplicar, e não somar.” | medio | A cena parada na tabela de avatares. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Três bonés mais quatro jaquetas: sete visuais diferentes para o avatar!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a tabela de três bonés por quatro jaquetas, cheia, enquanto quem assiste explica em voz alta.
 

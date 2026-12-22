@@ -49,13 +49,16 @@ Duração estimada: 82 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “No treino para a segunda fase da olimpíada, a Debinha escreveu uma prova para a Helena conferir: a soma de dois números ímpares é sempre múltiplo de quatro.” | conjunto | Sala da 2ª série; Debinha de uniforme com o caderno do treino aberto; Dedé na carteira ao lado. Helena à esquerda, com a caneta de correção. | Helena `apresentar` (curiosa); Debinha `sentado`; Dedé `sentado` | caderno | situar |
-| 2 | “Linha um: sejam os ímpares dois k mais um e dois k mais três.” | detalhe | A prova em linhas da Debinha: “1. Sejam os ímpares 2k + 1 e 2k + 3.” “2. A soma é 4k + 4.” “3. 4k + 4 = 4(k + 1).” “4. Múltiplo de 4. Vale sempre.” | só a voz da Helena | caderno | mostrar o argumento |
-| 3 | “Procure dois ímpares que derrubam a conclusão.” | detalhe | Nada se mexe; as quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | procurar o contraexemplo |
-| 4 | “Um mais cinco dá seis, que não é múltiplo de quatro.” | detalhe | Ao lado, 1 + 5 = 6, com “6 ÷ 4?” em laranja; a linha 1 ganha um contorno laranja, com “seguidos” sobre o 2k + 3. | só a voz da Helena | prova | explicar o engano |
-| 5 | “Quem confere uma prova lê cada letra: para dois ímpares quaisquer, as letras precisam ser diferentes, dois k mais um e dois m mais um.” | detalhe | Embaixo da prova: “quaisquer: 2k + 1 e 2m + 1”; sob k e m, “inteiros, podem ser diferentes”; ao lado, “seguidos: m = k + 1”. | só a voz da Helena | prova | nomear a condição e o domínio |
-| 6 | “A Debinha reescreveu a linha um com k e m.” | detalhe | A linha 1 riscada e, ao lado, “1. Sejam 2k + 1 e 2m + 1.”; a soma (2k + 1) + (2m + 1) = 2(k + m + 1), com “par” embaixo. | Debinha `apresentar`; Dedé `repouso` | prova | reescrever a linha |
-| 7 | “Complete a prova em voz alta: com dois ímpares quaisquer, quando a soma é múltiplo de quatro?” | medio | A cena parada na prova reescrita. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 1 | “No treino para a segunda fase da olimpíada, a Debinha me trouxe uma prova para conferir.” | conjunto | Sala da 2ª série; Debinha de uniforme com o caderno do treino aberto; Dedé na carteira ao lado. Helena à esquerda, com a caneta de correção. | Helena `apresentar` (curiosa); Debinha `sentado`; Dedé `sentado` | caderno | situar |
+| 2 | “Soma de dois ímpares sempre dá múltiplo de quatro, prova pronta.” | conjunto | Debinha fala, entregando o caderno à Helena; nada mais se mexe. | Debinha `falando`; Helena `escuta` (curiosa); Dedé `sentado` | caderno | a aposta da Debinha |
+| 3 | “Linha um: sejam os ímpares dois k mais um e dois k mais três.” | detalhe | A prova em linhas da Debinha: “1. Sejam os ímpares 2k + 1 e 2k + 3.” “2. A soma é 4k + 4.” “3. 4k + 4 = 4(k + 1).” “4. Múltiplo de 4. Vale sempre.” | só a voz da Helena | caderno | mostrar o argumento |
+| 4 | “Procure dois ímpares que derrubam a conclusão.” | detalhe | Nada se mexe; as quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | procurar o contraexemplo |
+| 5 | “Um mais cinco dá seis, que não é múltiplo de quatro.” | detalhe | Ao lado, 1 + 5 = 6, com “6 ÷ 4?” em laranja; a linha 1 ganha um contorno laranja, com “seguidos” sobre o 2k + 3. | só a voz da Helena | prova | explicar o engano |
+| 6 | “Quem confere uma prova lê cada letra: para dois ímpares quaisquer, as letras precisam ser diferentes, dois k mais um e dois m mais um.” | detalhe | Embaixo da prova: “quaisquer: 2k + 1 e 2m + 1”; sob k e m, “inteiros, podem ser diferentes”; ao lado, “seguidos: m = k + 1”. | só a voz da Helena | prova | nomear a condição e o domínio |
+| 7 | “A Debinha reescreveu a linha um com k e m.” | detalhe | A linha 1 riscada e, ao lado, “1. Sejam 2k + 1 e 2m + 1.”; a soma (2k + 1) + (2m + 1) = 2(k + m + 1), com “par” embaixo. | Debinha `apresentar`; Dedé `repouso` | prova | reescrever a linha |
+| 8 | “Complete a prova em voz alta: com dois ímpares quaisquer, quando a soma é múltiplo de quatro?” | medio | A cena parada na prova reescrita. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Soma de dois ímpares sempre dá múltiplo de quatro, prova pronta.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** a prova da Debinha com a linha um reescrita com k e m, parada enquanto quem assiste completa a prova.
 

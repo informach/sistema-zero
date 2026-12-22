@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/04-proporcao.roteiro.md). As
 
 ## Clipe video-4-ideia · Um centímetro no mapa
 
-Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Debinha Inventor · Cenário: `parque-da-orientacao` · Figurino: Helena `helena-aula`, Debinha Inventor `debinha-inventor-esporte`
+Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Debinha Inventor, Zappy · Cenário: `parque-da-orientacao` · Figurino: Helena `helena-aula`, Debinha Inventor `debinha-inventor-esporte`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,13 +15,16 @@ Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Debinha I
 | 3 | “Aposte antes de calcular: esse trecho tem mais ou menos que um quilômetro?” | detalhe | Nada se mexe; a área Hipótese do quadro de investigação, ao lado do mapa, pulsa. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | estimar |
 | 4 | “Um para cinco mil quer dizer que cada centímetro do mapa vale cinco mil centímetros de verdade: o segundo número da escala diz quanto vale cada centímetro.” | detalhe | Ao lado do mapa, 1 cm no mapa → 5000 cm de verdade, com o 1 e o 5000 ligados por uma seta. | só a voz da Helena | mapa | notação com significado |
 | 5 | “São quatro centímetros, então o trecho tem quatro vezes cinco mil: vinte mil centímetros.” | detalhe | Os 4 cm da régua acendem um a um, cada um com 5000 em cima; embaixo, 4 × 5000 = 20000 cm. | só a voz da Helena | notação | contar junto |
-| 6 | “Ninguém mede um parque em centímetros.” | detalhe | 20000 cm se transforma em 200 m; o rótulo “100 cm = 1 m” aparece ao lado. | só a voz da Helena | conta | passar a metros |
-| 7 | “Duzentos metros é pouco mais que duas voltas numa quadra de futebol de salão: faz sentido para o primeiro ponto.” | proximo (corte) | Desenho de 2 a 3 s no mesmo traço: uma quadra de futebol de salão vista de cima, com uma pessoa dando duas voltas e um pouco mais. | Helena `repouso` (satisfeita) | nada da cena principal | conferir a ordem de grandeza |
-| 8 | “Mostre com os dedos o tamanho de um centímetro e diga quantos metros ele vale nesse mapa.” | detalhe (corte) | Volta ao mapa com a régua sobre o trecho, parada. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+| 6 | “Então a Debinha vai correr vinte quilômetros até o primeiro ponto?” | detalhe | O Zappy aparece no canto do mapa, longe da régua e da conta, e fala. | Zappy `falando` | conta | tentar o engano comum |
+| 7 | “Cem centímetros fazem um metro, então vinte mil centímetros são duzentos metros.” | detalhe | 20000 cm se transforma em 200 m; o rótulo “100 cm = 1 m” aparece ao lado. | Zappy `pensando` | conta | passar a metros |
+| 8 | “Duzentos metros é pouco mais que duas voltas numa quadra de futebol de salão: faz sentido para o primeiro ponto.” | proximo (corte) | Desenho de 2 a 3 s no mesmo traço: uma quadra de futebol de salão vista de cima, com uma pessoa dando duas voltas e um pouco mais. | Helena `repouso` (satisfeita) | nada da cena principal | conferir a ordem de grandeza |
+| 9 | “Mostre com os dedos o tamanho de um centímetro e diga quantos metros ele vale nesse mapa.” | detalhe (corte) | Volta ao mapa com a régua sobre o trecho, parada. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+
+**Voz do Zappy:** “Então a Debinha vai correr vinte quilômetros até o primeiro ponto?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o mapa com a régua sobre o trecho de 4 cm e a conta até 200 metros, parados, enquanto quem assiste mostra um centímetro com os dedos.
 
-**Acervo usado:** `helena`, `debinha-inventor`, cenário `parque-da-orientacao`, objetos `mapa-da-orientacao`, `regua-de-escola`, `ponto-de-controle`, `numeral-grande`, `quadro-de-investigacao`, `analogia-quadra`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `debinha-inventor`, `zappy`, cenário `parque-da-orientacao`, objetos `mapa-da-orientacao`, `regua-de-escola`, `ponto-de-controle`, `numeral-grande`, `quadro-de-investigacao`, `analogia-quadra`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-4-ideia-1 · Quando a escala muda
 
@@ -46,17 +49,20 @@ Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-4-conferir · Olho no raciocínio: um quarto do tamanho de uma piscina
 
-Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-da-debinha-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-da-debinha-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A Debinha vai mudar os móveis do quarto e pegou a planta do apartamento, na escala um para cinquenta.” | conjunto | Quarto da Debinha; ela com a planta do apartamento aberta na escrivaninha e a régua sobre o quarto: 8 cm; no canto, “1 : 50”. Dedé encostado na porta. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado`; Dedé `repouso` | planta | situar |
-| 2 | “Ela fez oito vezes cinquenta, quatrocentos, e depois tirou um zero, como faz às vezes: quarenta metros.” | conjunto | Um balão de pensamento sobre a Debinha com 8 × 50 = 400 → 40 m. | Debinha `pensar`; Dedé `repouso` | planta | mostrar o engano |
-| 3 | “O que está estranho nesse resultado?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | localizar a falha |
-| 4 | “Quarenta metros é quase o comprimento de uma piscina olímpica: nenhum quarto tem esse tamanho.” | proximo (corte) | Desenho de 2 a 3 s no mesmo traço: uma piscina olímpica comprida e, ao lado, um quarto pequeno com uma cama, na mesma escala. | Helena `repouso` (atencao) | nada da cena principal | conferir a ordem de grandeza |
-| 5 | “Os quatrocentos estão em centímetros, porque a escala diz que cada centímetro da planta vale cinquenta centímetros do quarto.” | detalhe (corte) | A conta 8 × 50 = 400 cm, com o “cm” em destaque; ao lado, “100 cm = 1 m”; o “tirar um zero” aparece riscado. | só a voz da Helena | planta | explicar o engano |
-| 6 | “Quatrocentos centímetros são quatro metros: agora, sim, um quarto de verdade.” | conjunto | O balão da Debinha troca 40 m por 4 m; ela olha a planta e sorri; Dedé faz sinal de positivo. | Helena `apresentar` (satisfeita); Debinha `surpresa`; Dedé `comemorar` | planta | mostrar o resultado |
-| 7 | “Explique em voz alta, como se fosse para a Debinha, por que tirar um zero não passa centímetros para metros.” | medio | A cena parada na planta com a conta até 4 m. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 2 | “Ela fez oito vezes cinquenta, quatrocentos, e depois tirou um zero, como faz às vezes.” | conjunto | Um balão de pensamento sobre a Debinha com 8 × 50 = 400 → 40 m. | Debinha `pensar`; Dedé `repouso` | planta | mostrar o engano |
+| 3 | “Quarenta metros: dá para pôr a cama em qualquer canto.” | conjunto | Debinha fala, animada, apontando a planta; nada mais se mexe. | Debinha `falando`; Dedé `repouso` | planta | mostrar o engano |
+| 4 | “O que está estranho nesse resultado?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | localizar a falha |
+| 5 | “Quarenta metros é quase o comprimento de uma piscina olímpica: nenhum quarto tem esse tamanho.” | proximo (corte) | Desenho de 2 a 3 s no mesmo traço: uma piscina olímpica comprida e, ao lado, um quarto pequeno com uma cama, na mesma escala. | Helena `repouso` (atencao) | nada da cena principal | conferir a ordem de grandeza |
+| 6 | “Os quatrocentos estão em centímetros, porque a escala diz que cada centímetro da planta vale cinquenta centímetros do quarto.” | detalhe (corte) | A conta 8 × 50 = 400 cm, com o “cm” em destaque; ao lado, “100 cm = 1 m”; o “tirar um zero” aparece riscado. | só a voz da Helena | planta | explicar o engano |
+| 7 | “Quatrocentos centímetros são quatro metros: agora, sim, um quarto de verdade.” | conjunto | O balão da Debinha troca 40 m por 4 m; ela olha a planta e sorri; Dedé faz sinal de positivo. | Helena `apresentar` (satisfeita); Debinha `surpresa`; Dedé `comemorar` | planta | mostrar o resultado |
+| 8 | “Explique em voz alta, como se fosse para a Debinha, por que tirar um zero não passa centímetros para metros.” | medio | A cena parada na planta com a conta até 4 m. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Quarenta metros: dá para pôr a cama em qualquer canto.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** a planta com o quarto medido e a conta até quatro metros, enquanto quem assiste explica em voz alta.
 

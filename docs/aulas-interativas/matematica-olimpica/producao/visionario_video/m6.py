@@ -8,8 +8,10 @@ clipe 2 e fecha a aula.
 Quem tem o método que generaliza no clipe 2 alterna: Debinha (24, 26 e 28), Dedé (25, 27 e 29). O Zappy entra
 em duas aulas, no clipe 1, para propor o caso de fronteira: na 26 (a pirâmide deitada de lado) e na 28 (um
 número par de medidas). Nas outras, a cena já tem quem teste o caso sem ele.
+O Dedé ou a Debinha dizem uma frase com a própria voz (`V`), a aposta que a cena confere, no clipe 1 das aulas
+25, 27 e 29.
 """
-from . import B, C, D, F, H, X, Z, Zp  # noqa: F401
+from . import B, C, D, F, H, V, X, Z, Zp  # noqa: F401
 
 FIGURINOS = {}
 
@@ -73,7 +75,7 @@ AULAS = {
     F('w', 'No laboratório de robótica, o drone da Debinha sai do chão e sobe em linha reta: a cada segundo, anda dois para leste, um para norte e dois para cima.', 'conjunto', 'Laboratório de robótica; o drone parado na bancada, os eixos x, y e z desenhados por cima, com a seta (2, 1, 2). Dedé e Debinha diante da gaiola. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:apontar-d', 'bancada', 'situar', 'aparecer', 'cena'),
     F('n', 'Em símbolos, P igual a t vezes dois, um, dois. O t é o tempo em segundos, e P é o ponto onde o drone está.', 'detalhe', 'Embaixo da cena: P = t · (2, 1, 2), com “t: tempo em segundos” e “P: a posição do drone” escritos embaixo de cada símbolo.', '', 'drone', 'notação com significado', 'aparecer', 'notacao'),
     F('e', 'A gaiola tem um plano de segurança: xis mais ípsilon mais zê igual a quarenta. Quando o drone chega nele?', 'detalhe', 'Um triângulo transparente corta os três eixos em 40; o drone parado na origem.', '', 'drone', 'apresentar o problema', 'aparecer', 'eixos-tridimensionais'),
-    F('t', 'O Dedé arriscou: t igual a quarenta, o número do plano.', 'detalhe', 'Ao lado: “t = 40?”, escrito pelo Dedé.', 'd:pensar', 'eixos', 'registrar a hipótese', 'aparecer', 'notacao'),
+    V('d', 'É só pegar o número do plano: t igual a quarenta.', 'detalhe', 'Dedé fala, escrevendo ao lado: “t = 40?”; nada mais se mexe.', 'h:escuta/curiosa b:repouso', 'eixos', 'a aposta do Dedé', 'aparecer', tom='[confident, clear, unhurried voice]'),
     F('c', 'Como conferir essa hipótese sem voar o drone?', 'detalhe', 'Nada se mexe; o ponto de interrogação pulsa.', 'h:escuta/curiosa d:pensar b:pensar', 'tudo', 'pôr a hipótese à prova', 'lugar-vazio', 'notacao', pausa=3),
     F('n', 'Substituir as coordenadas da reta na equação do plano dá uma equação só em t. Dois t mais t mais dois t é cinco t, e cinco t igual a quarenta dá t igual a oito. Com quarenta, o drone teria passado muito do plano.', 'detalhe', 'Embaixo: x = 2t, y = t, z = 2t; depois 2t + t + 2t = 5t = 40 e t = 8; o “t = 40?” fica riscado.', '', 'eixos', 'resolver por substituição', 'aparecer', 'notacao'),
     F('t', 'Isso vale para qualquer direção a, b, c que sai da origem: a soma dá t vezes a mais b mais c, e o t é o número do plano dividido por essa soma, desde que ela não seja zero.', 'detalhe', 'A generalização: P = t · (a, b, c) ⇒ x + y + z = t(a + b + c), t = d ÷ (a + b + c), com “a + b + c ≠ 0” embaixo.', '', 'conta', 'generalizar', 'aparecer', 'notacao'),
@@ -144,7 +146,7 @@ AULAS = {
      ['balanca-de-pratos', 'bateria', 'notacao-algebrica', 'quadro-de-fronteira'],
      'o quadro de fronteira com a equação multiplicada por dois e por zero, parado, enquanto quem assiste diz a condição em voz alta', [
     F('w', 'Na robótica, o Dedé pesou duas baterias iguais junto com o controle do drone, de sessenta gramas: a balança marcou duzentos gramas.', 'conjunto', 'Laboratório; uma balança de pratos: num prato, duas baterias iguais e o controle com “60 g”; no outro, pesos que somam 200 g. Dedé e Debinha diante da balança. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'balança', 'situar', 'aparecer', 'cena'),
-    F('t', 'A Debinha arriscou: duzentos dividido por dois, cem gramas por bateria.', 'detalhe', 'Ao lado: “200 ÷ 2 = 100?”, escrito pela Debinha.', 'b:pensar', 'balança', 'registrar a hipótese', 'aparecer', 'notacao'),
+    V('b', 'Duzentos dividido por dois: aposto em cem gramas por bateria.', 'detalhe', 'Debinha fala, escrevendo ao lado: “200 ÷ 2 = 100?”; nada mais se mexe.', 'h:escuta/curiosa d:repouso', 'balança', 'a aposta da Debinha', 'aparecer', tom='[confident, clear, unhurried voice]'),
     F('c', 'Essa hipótese passa no teste?', 'detalhe', 'Nada se mexe; o ponto de interrogação pulsa.', 'h:escuta/curiosa d:pensar b:pensar', 'tudo', 'pôr a hipótese à prova', 'lugar-vazio', 'notacao', pausa=3),
     F('n', 'Cem mais cem mais sessenta dá duzentos e sessenta, e não duzentos. Dividir por dois repartiu também o controle.', 'detalhe', 'Embaixo: 100 + 100 + 60 = 260 ≠ 200, com o controle tremendo no prato.', '', 'hipótese', 'testar', 'aparecer', 'notacao'),
     F('n', 'Em símbolos, dois b mais sessenta é igual a duzentos. O b é o peso de uma bateria, dois b são as duas, e o sessenta é o controle.', 'detalhe', 'Embaixo da balança: 2b + 60 = 200, com “b: uma bateria”, “2b: as duas” e “60: o controle” escritos embaixo de cada parte.', '', 'balança', 'notação com significado', 'aparecer', 'notacao'),
@@ -216,7 +218,7 @@ AULAS = {
      ['bloco-de-rifas', 'modelo-de-barras', 'notacao-algebrica', 'quadro-de-fronteira'],
      'o quadro de fronteira com a soma dobrada e a diferença que ficou, parado, enquanto quem assiste diz a condição em voz alta', [
     F('w', 'Para a viagem de formatura, os dois turnos venderam juntos cento e dez rifas, e a manhã vendeu vinte a mais que a tarde.', 'conjunto', 'Sala do grêmio; o cartaz da viagem com “110 rifas” e “manhã: 20 a mais”; Dedé e Debinha com os blocos de rifa. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'cartaz', 'situar', 'aparecer', 'cena'),
-    F('t', 'A Debinha dividiu ao meio: cinquenta e cinco para cada turno.', 'detalhe', 'Ao lado: “110 ÷ 2 = 55 e 55?”, escrito pela Debinha.', 'b:pensar', 'cartaz', 'registrar a hipótese', 'aparecer', 'notacao'),
+    V('b', 'Divido ao meio: cinquenta e cinco rifas para cada turno.', 'detalhe', 'Debinha fala, escrevendo ao lado: “110 ÷ 2 = 55 e 55?”; nada mais se mexe.', 'h:escuta/curiosa d:repouso', 'cartaz', 'o plano da Debinha', 'aparecer', tom='[confident, clear, unhurried voice]'),
     F('c', 'Cinquenta e cinco e cinquenta e cinco passam nas duas condições?', 'detalhe', 'Nada se mexe; o ponto de interrogação pulsa.', 'h:escuta/curiosa d:pensar b:pensar', 'tudo', 'pôr a hipótese à prova', 'lugar-vazio', 'notacao', pausa=3),
     F('n', 'A soma passa, mas a diferença dá zero, e não vinte. Nas barras, a da manhã é a da tarde mais um pedaço de vinte. Sem o pedaço da diferença, sobram duas barras iguais: cento e dez menos vinte, noventa, e cada uma tem quarenta e cinco.', 'detalhe', 'Duas barras: a da tarde e a da manhã com um pedaço de 20 a mais; o pedaço sai, sobram duas barras iguais; embaixo, 110 − 20 = 90 e 90 ÷ 2 = 45.', '', 'hipótese', 'testar e modelar', 'separar-juntar', 'modelo-de-barras'),
     F('n', 'Em símbolos, eme mais tê igual a cento e dez e eme menos tê igual a vinte; eme é a manhã, e tê, a tarde. Somando as duas equações, dois eme é cento e trinta, e eme é sessenta e cinco. A tarde fica com quarenta e cinco.', 'detalhe', 'Embaixo das barras: m + t = 110 e m − t = 20, com “m: manhã” e “t: tarde” embaixo; a soma das equações: 2m = 130, m = 65, t = 45.', '', 'barras', 'notação e prova', 'aparecer', 'notacao'),

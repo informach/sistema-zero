@@ -48,17 +48,20 @@ Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 ## Clipe video-5-conferir · Prova ou contraexemplo: produto, MDC e MMC com três números
 
-Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC, e quis estender para três.” | conjunto | Sala do Ensino Médio; Dedé de uniforme com a folha do simulado; Debinha ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | carteiras | situar |
-| 2 | “Ele escreveu em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. “a · b = MDC · MMC.” 2. “2, 3, 5: produto 30, MDC 1, MMC 30.” 3. “Logo, para três números, produto = MDC · MMC.” | só a voz da Helena | folha | mostrar o argumento em linhas |
-| 3 | “Procure três números que derrubam a linha três.” | detalhe | Nada se mexe; as três linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | procurar o contraexemplo |
-| 4 | “Dois, quatro e seis: o produto é quarenta e oito, o MDC é dois e o MMC é doze.” | detalhe | Ao lado da linha 3: 2 · 4 · 6 = 48, MDC = 2, MMC = 12 e 2 · 12 = 24 ≠ 48, com um X. | Helena `apresentar` (atencao); Dedé `pensar`; Debinha `repouso` | linhas 1 e 2 | mostrar o contraexemplo |
-| 5 | “Com dois números, cada primo entra com o menor expoente no MDC e com o maior no MMC, e os dois somam os expoentes do produto.” | detalhe | Embaixo, os expoentes do 2 em 2, 4 e 6: 1, 2 e 1; “mín + máx = 1 + 2”, mas o produto soma 1 + 2 + 1; o do meio fica contornado. | só a voz da Helena | linhas | explicar sem julgar e nomear a condição |
-| 6 | “O Dedé reescreveu a linha três: para três números primos entre si, dois a dois, o produto é o MDC vezes o MMC.” | conjunto | Dedé risca a linha 3 e escreve “Se forem primos entre si, dois a dois, produto = MDC · MMC.”; Debinha confere. | Helena `apresentar` (satisfeita); Dedé `apontar-d`; Debinha `repouso` | folha | reescrever com a condição |
-| 7 | “Explique em voz alta, pelos expoentes de cada primo, por que com dois números a igualdade vale sempre.” | medio | A prova reescrita parada, com os expoentes embaixo. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 1 | “No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC.” | conjunto | Sala do Ensino Médio; Dedé de uniforme com a folha do simulado; Debinha ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | carteiras | situar |
+| 2 | “Se vale para dois números, tenho certeza que vale para três.” | conjunto | Dedé fala, batendo a caneta na folha do simulado; nada mais se mexe. | Dedé `falando`; Helena `escuta` (curiosa); Debinha `sentado` | carteiras | a aposta do Dedé |
+| 3 | “Ele escreveu em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. “a · b = MDC · MMC.” 2. “2, 3, 5: produto 30, MDC 1, MMC 30.” 3. “Logo, para três números, produto = MDC · MMC.” | só a voz da Helena | folha | mostrar o argumento em linhas |
+| 4 | “Procure três números que derrubam a linha três.” | detalhe | Nada se mexe; as três linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | procurar o contraexemplo |
+| 5 | “Dois, quatro e seis: o produto é quarenta e oito, o MDC é dois e o MMC é doze.” | detalhe | Ao lado da linha 3: 2 · 4 · 6 = 48, MDC = 2, MMC = 12 e 2 · 12 = 24 ≠ 48, com um X. | Helena `apresentar` (atencao); Dedé `pensar`; Debinha `repouso` | linhas 1 e 2 | mostrar o contraexemplo |
+| 6 | “Com dois números, cada primo entra com o menor expoente no MDC e com o maior no MMC, e os dois somam os expoentes do produto.” | detalhe | Embaixo, os expoentes do 2 em 2, 4 e 6: 1, 2 e 1; “mín + máx = 1 + 2”, mas o produto soma 1 + 2 + 1; o do meio fica contornado. | só a voz da Helena | linhas | explicar sem julgar e nomear a condição |
+| 7 | “O Dedé reescreveu a linha três: para três números primos entre si, dois a dois, o produto é o MDC vezes o MMC.” | conjunto | Dedé risca a linha 3 e escreve “Se forem primos entre si, dois a dois, produto = MDC · MMC.”; Debinha confere. | Helena `apresentar` (satisfeita); Dedé `apontar-d`; Debinha `repouso` | folha | reescrever com a condição |
+| 8 | “Explique em voz alta, pelos expoentes de cada primo, por que com dois números a igualdade vale sempre.” | medio | A prova reescrita parada, com os expoentes embaixo. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Se vale para dois números, tenho certeza que vale para três.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a prova do Dedé com a linha três reescrita e a conta 2 · 12 ≠ 48, parada, enquanto quem assiste explica a igualdade para dois números.
 

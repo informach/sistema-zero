@@ -25,18 +25,20 @@ Duração estimada: 102 s (pela fala, com as pausas) · Elenco: Helena, Debinha 
 
 ## Clipe video-34-aplicar · A calculadora ou os quadrados vizinhos
 
-Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A dupla planeja um canteiro quadrado de cento e cinquenta metros quadrados na horta da escola.” | conjunto | Bancada de projeto; Dedé e Debinha com a planta da horta: um canteiro quadrado de 150 m². Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | planta | situar |
-| 2 | “O Dedé usou a calculadora: doze vírgula dois e alguma coisa, e ficou com o doze.” | comparacao | Na metade esquerda, a calculadora do Dedé com √150 = 12,247… e o 12 contornado. | só a voz da Helena | planta | mostrar a estratégia 1 |
+| 2 | “Na calculadora dá doze vírgula dois e pouco: fico com o doze.” | comparacao | Dedé fala; na metade esquerda, a calculadora dele com √150 = 12,247… e o 12 contornado; nada mais se mexe. | Dedé `falando`; Helena `escuta` (curiosa); Debinha `repouso` | planta | mostrar a estratégia 1 |
 | 3 | “A Debinha comparou com os quadrados vizinhos: doze por doze, cento e quarenta e quatro, cabe; treze por treze, cento e sessenta e nove, passa.” | comparacao | Na metade direita, na mesma altura, os quadrados 12 × 12 = 144 e 13 × 13 = 169 em volta do 150. | só a voz da Helena | calculadora do Dedé | mostrar a estratégia 2 |
 | 4 | “Os dois chegaram a doze.” | comparacao | As duas metades paradas, lado a lado. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | comparar estratégias |
 | 5 | “A calculadora dá casas decimais, mas depende do aparelho e não diz por quê.” | comparacao | Embaixo da calculadora, o rótulo “Um valor”; embaixo dos quadrados, “Uma prova”; 144 ≤ 150 < 169 acende. | só a voz da Helena | as duas estratégias | comparar estratégias |
 | 6 | “Agora é a sua vez, com a malha.” | medio (fusao) | Fusão para o palco do jogo da aula 34; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Passar de 120”, “O que cabe”, “Os vizinhos”. | Helena `apresentar` (curiosa) | palco | ponte |
 | 7 | “O número é a raiz de cento e vinte.” | conjunto | Visual do jogo: a malha com um quadradinho só, o alvo “120 quadradinhos” e os botões de borda. | Helena `apontar-d` (atencao) | malha | apresentar o caso |
 | 8 | “Antes de crescer, aposte: a raiz de cento e vinte passa de onze?” | conjunto | O quadrado não cresce. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz do Dedé:** “Na calculadora dá doze vírgula dois e pouco: fico com o doze.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a malha do jogo com um quadradinho só e o alvo de cento e vinte quadradinhos, com o cartão do plano ao lado: a aposta fica com quem assiste.
 

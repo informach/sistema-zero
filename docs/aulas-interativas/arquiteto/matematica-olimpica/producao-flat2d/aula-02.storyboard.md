@@ -47,17 +47,20 @@ Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Dedé Ar
 
 ## Clipe video-2-conferir · Revisão com critério: de qual inteiro é o quinto?
 
-Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `horta-comunitaria` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
+Duração estimada: 87 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `horta-comunitaria` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A horta comunitária do bairro recebeu setenta mudas de alface.” | conjunto | Horta comunitária; Debinha agachada perto das bandejas de mudas; Dedé com um regador. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `agachado`; Dedé `repouso` | bandejas | situar |
 | 2 | “A Debinha escreveu a solução em linhas.” | detalhe | Solução em linhas numeradas, uma de cada vez: 1. 70 ÷ 2 = 35; restam 35. 2. 70 ÷ 5 = 14. 3. 35 − 14 = 21. Resposta: 21 mudas. | só a voz da Helena | bandejas | mostrar a solução em linhas |
-| 3 | “Qual linha tem a falha?” | detalhe | Nada se mexe; as três linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | localizar a falha |
-| 4 | “A linha dois.” | detalhe | Ao lado das linhas, 35 + 14 + 21 = 70 com um visto apagado; a linha 2 ganha contorno, com o rótulo “de qual inteiro?”. | só a voz da Helena | linhas 1 e 3 | explicar o engano |
-| 5 | “No segundo passo, o inteiro é o resto, trinta e cinco mudas.” | detalhe | Uma barra de 70 quadradinhos: os 35 primeiros cinza; os 35 restantes contornados e cortados em cinco partes de 7; uma parte acende. | só a voz da Helena | linhas | aplicar o critério |
-| 6 | “A Debinha refez a linha dois com o resto: saem sete mudas para a creche, e sobram vinte e oito.” | conjunto | Debinha risca a linha 2 e escreve 35 ÷ 5 = 7; a resposta troca 21 por 28; Dedé confere a bandeja. | Helena `apresentar` (satisfeita); Debinha `apontar-d`; Dedé `repouso` | bandejas | corrigir |
-| 7 | “Refaça em voz alta, como se fosse para a Debinha: se a horta recebesse noventa mudas, quantas sobrariam, e qual é o inteiro em cada passo?” | medio | A cena parada na solução corrigida, com a barra ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 3 | “Somei as três partes e deu setenta, então para mim está certo.” | detalhe | Dedé fala, apontando a soma com o regador na outra mão; as três linhas paradas. | Dedé `falando`; Helena `repouso` (curiosa); Debinha `repouso` | linhas | a objeção que a cena vai conferir |
+| 4 | “Qual linha tem a falha?” | detalhe | Nada se mexe; as três linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | localizar a falha |
+| 5 | “A linha dois.” | detalhe | Ao lado das linhas, 35 + 14 + 21 = 70 com um visto apagado; a linha 2 ganha contorno, com o rótulo “de qual inteiro?”. | só a voz da Helena | linhas 1 e 3 | explicar o engano |
+| 6 | “No segundo passo, o inteiro é o resto, trinta e cinco mudas.” | detalhe | Uma barra de 70 quadradinhos: os 35 primeiros cinza; os 35 restantes contornados e cortados em cinco partes de 7; uma parte acende. | só a voz da Helena | linhas | aplicar o critério |
+| 7 | “A Debinha refez a linha dois com o resto: saem sete mudas para a creche, e sobram vinte e oito.” | conjunto | Debinha risca a linha 2 e escreve 35 ÷ 5 = 7; a resposta troca 21 por 28; Dedé confere a bandeja. | Helena `apresentar` (satisfeita); Debinha `apontar-d`; Dedé `repouso` | bandejas | corrigir |
+| 8 | “Refaça em voz alta, como se fosse para a Debinha: se a horta recebesse noventa mudas, quantas sobrariam, e qual é o inteiro em cada passo?” | medio | A cena parada na solução corrigida, com a barra ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Somei as três partes e deu setenta, então para mim está certo.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a solução da Debinha com a linha dois corrigida e a barra de setenta com as três partes, enquanto quem assiste refaz em voz alta.
 

@@ -27,19 +27,22 @@ Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 
 ## Clipe video-41-aplicar · Os grupos ou só o que sobra
 
-Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Hoje é quarta-feira, e a Debinha quer saber o dia da semana daqui a mil dias, quando termina o curso técnico do Dedé.” | conjunto | Sala do Ensino Médio; no mural, o calendário com a quarta-feira de hoje marcada e um cartão “daqui a 1 000 dias”. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `sentado` | calendário | situar |
-| 2 | “A Debinha tirou grupos de sete em etapas: cem grupos de uma vez, depois quatro grupos de dez e dois de um, e sobraram seis dias.” | comparacao | Metade esquerda: o estoque de 1 000 com as tiradas 700, 280, 14 marcadas e “restam 6”. | só a voz da Helena | calendário | mostrar o método 1 |
-| 3 | “O Dedé não contou os grupos.” | comparacao | Metade direita, o mesmo 1 000 de partida: 1 000 = 700 + 280 + 20; 700 e 280 riscados em verde (múltiplos de 7); 20 = 7 × 2 + 6. | só a voz da Helena | método da Debinha | mostrar o método 2 |
-| 4 | “O que cada método mostra que o outro não mostra?” | comparacao | As duas metades paradas, lado a lado; a terça-feira acende no calendário. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | comparar métodos |
-| 5 | “As etapas da Debinha dão o quociente e o resto juntos.” | comparacao | Embaixo da Debinha, o rótulo “Dá q e r”; embaixo do Dedé, “Só o resto, mais rápido”, e: (bq + r) + bk = b(q + k) + r. | só a voz da Helena | os dois métodos | comparar métodos |
-| 6 | “No quadro de fronteira, o Dedé testou: o resto da divisão por oito é igual ao resto da divisão por quatro.” | detalhe | Quadro de fronteira. Afirmação: “Resto por 8 = resto por 4.” Casos: 3 250 → 2 e 2 (confirma); 3 254 → 6 e 2 (derruba, com contorno laranja); dividir por 3 (nem testa). Condição: “o resto por 8 é menor que 4”. | Dedé `apontar-d`; Debinha `pensar` | quadro | testar a fronteira |
-| 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 41; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Grupos grandes”, “Grupos menores”, “O que sobra”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “No estoque, seis mil e cinquenta e três, em grupos de nove.” | conjunto | Visual do jogo: o estoque com 6 053 e os botões de 100, de 10 e de 1 grupo de 9. | Helena `apontar-d` (atencao) | estoque | apresentar o caso |
-| 9 | “Faça a sua aposta: o número de grupos passa de seiscentos?” | conjunto | Nenhum grupo sai do estoque. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “Hoje é quarta-feira, e o curso técnico do Dedé termina daqui a mil dias.” | conjunto | Sala do Ensino Médio; no mural, o calendário com a quarta-feira de hoje marcada e um cartão “daqui a 1 000 dias”. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `sentado` | calendário | situar |
+| 2 | “Dedé, sua formatura do técnico vai cair em que dia da semana?” | conjunto | Debinha fala, virada para o Dedé, apontando o cartão no mural; nada mais se mexe. | Debinha `falando`; Helena `escuta` (curiosa); Dedé `repouso` | calendário | o que a Debinha quer saber |
+| 3 | “A Debinha tirou grupos de sete em etapas: cem grupos de uma vez, depois quatro grupos de dez e dois de um, e sobraram seis dias.” | comparacao | Metade esquerda: o estoque de 1 000 com as tiradas 700, 280, 14 marcadas e “restam 6”. | só a voz da Helena | calendário | mostrar o método 1 |
+| 4 | “O Dedé não contou os grupos.” | comparacao | Metade direita, o mesmo 1 000 de partida: 1 000 = 700 + 280 + 20; 700 e 280 riscados em verde (múltiplos de 7); 20 = 7 × 2 + 6. | só a voz da Helena | método da Debinha | mostrar o método 2 |
+| 5 | “O que cada método mostra que o outro não mostra?” | comparacao | As duas metades paradas, lado a lado; a terça-feira acende no calendário. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | comparar métodos |
+| 6 | “As etapas da Debinha dão o quociente e o resto juntos.” | comparacao | Embaixo da Debinha, o rótulo “Dá q e r”; embaixo do Dedé, “Só o resto, mais rápido”, e: (bq + r) + bk = b(q + k) + r. | só a voz da Helena | os dois métodos | comparar métodos |
+| 7 | “No quadro de fronteira, o Dedé testou: o resto da divisão por oito é igual ao resto da divisão por quatro.” | detalhe | Quadro de fronteira. Afirmação: “Resto por 8 = resto por 4.” Casos: 3 250 → 2 e 2 (confirma); 3 254 → 6 e 2 (derruba, com contorno laranja); dividir por 3 (nem testa). Condição: “o resto por 8 é menor que 4”. | Dedé `apontar-d`; Debinha `pensar` | quadro | testar a fronteira |
+| 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 41; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Grupos grandes”, “Grupos menores”, “O que sobra”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 9 | “No estoque, seis mil e cinquenta e três, em grupos de nove.” | conjunto | Visual do jogo: o estoque com 6 053 e os botões de 100, de 10 e de 1 grupo de 9. | Helena `apontar-d` (atencao) | estoque | apresentar o caso |
+| 10 | “Faça a sua aposta: o número de grupos passa de seiscentos?” | conjunto | Nenhum grupo sai do estoque. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz da Debinha:** “Dedé, sua formatura do técnico vai cair em que dia da semana?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** o estoque do jogo com os botões de grupos e o cartão do plano ao lado, parados: a aposta fica com quem assiste.
 

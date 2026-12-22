@@ -51,17 +51,20 @@ Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 ## Clipe video-3-conferir · Prova ou contraexemplo: o aniversário que anda um dia
 
-Duração estimada: 90 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O aniversário do Dedé caiu numa quarta-feira este ano, e ele quer prever o dia da semana dos próximos sem abrir o calendário.” | conjunto | Sala do Ensino Médio; Dedé de uniforme com o calendário do ano aberto na carteira; Debinha ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | carteiras | situar |
-| 2 | “Ele escreveu em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. “Um ano tem 365 dias.” 2. “365 = 7 · 52 + 1.” 3. “Blocos de 7 não mudam o dia; sobra 1.” 4. “Logo, todo ano o aniversário anda 1 dia.” | só a voz da Helena | carteira | mostrar o argumento em linhas |
-| 3 | “Procure um ano em que a linha quatro falha.” | detalhe | Nada se mexe; as quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | procurar o contraexemplo |
-| 4 | “Se um vinte e nove de fevereiro fica entre um aniversário e o próximo, são trezentos e sessenta e seis dias: sete vezes cinquenta e dois, mais dois.” | detalhe | Ao lado da linha 1, o 29 de fevereiro acende no calendário; embaixo, 366 = 7 · 52 + 2 e “anda 2 dias”. | Helena `apresentar` (atencao); Dedé `pensar`; Debinha `repouso` | linhas 2 a 4 | mostrar o contraexemplo |
-| 5 | “A linha um usou, sem dizer, que o intervalo não passa por um vinte e nove de fevereiro.” | detalhe | A linha 1 ganha contorno e o rótulo “sem 29 de fevereiro no caminho”. | só a voz da Helena | linhas | explicar sem julgar e nomear a condição |
-| 6 | “O Dedé reescreveu a linha um: um ano tem trezentos e sessenta e cinco dias, ou trezentos e sessenta e seis se passar por um vinte e nove de fevereiro.” | conjunto | Dedé risca a linha 1 e escreve “365 dias, ou 366 se passar por um 29 de fevereiro.”; Debinha confere. | Helena `apresentar` (satisfeita); Dedé `apontar-d`; Debinha `repouso` | carteira | reescrever com a condição |
-| 7 | “Enuncie em voz alta a linha quatro corrigida, com a condição.” | medio | A prova reescrita parada, com as duas contas embaixo. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 1 | “O aniversário do Dedé caiu numa quarta-feira este ano.” | conjunto | Sala do Ensino Médio; Dedé de uniforme com o calendário do ano aberto na carteira; Debinha ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | carteiras | situar |
+| 2 | “Quero prever o dia dos próximos aniversários sem abrir o calendário.” | conjunto | Dedé fala, fechando o calendário sobre a carteira; nada mais se mexe. | Dedé `falando`; Helena `escuta` (curiosa); Debinha `sentado` | carteiras | o plano do Dedé |
+| 3 | “Ele escreveu em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. “Um ano tem 365 dias.” 2. “365 = 7 · 52 + 1.” 3. “Blocos de 7 não mudam o dia; sobra 1.” 4. “Logo, todo ano o aniversário anda 1 dia.” | só a voz da Helena | carteira | mostrar o argumento em linhas |
+| 4 | “Procure um ano em que a linha quatro falha.” | detalhe | Nada se mexe; as quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | procurar o contraexemplo |
+| 5 | “Se um vinte e nove de fevereiro fica entre um aniversário e o próximo, são trezentos e sessenta e seis dias: sete vezes cinquenta e dois, mais dois.” | detalhe | Ao lado da linha 1, o 29 de fevereiro acende no calendário; embaixo, 366 = 7 · 52 + 2 e “anda 2 dias”. | Helena `apresentar` (atencao); Dedé `pensar`; Debinha `repouso` | linhas 2 a 4 | mostrar o contraexemplo |
+| 6 | “A linha um usou, sem dizer, que o intervalo não passa por um vinte e nove de fevereiro.” | detalhe | A linha 1 ganha contorno e o rótulo “sem 29 de fevereiro no caminho”. | só a voz da Helena | linhas | explicar sem julgar e nomear a condição |
+| 7 | “O Dedé reescreveu a linha um: um ano tem trezentos e sessenta e cinco dias, ou trezentos e sessenta e seis se passar por um vinte e nove de fevereiro.” | conjunto | Dedé risca a linha 1 e escreve “365 dias, ou 366 se passar por um 29 de fevereiro.”; Debinha confere. | Helena `apresentar` (satisfeita); Dedé `apontar-d`; Debinha `repouso` | carteira | reescrever com a condição |
+| 8 | “Enuncie em voz alta a linha quatro corrigida, com a condição.” | medio | A prova reescrita parada, com as duas contas embaixo. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Quero prever o dia dos próximos aniversários sem abrir o calendário.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a prova do Dedé com a linha um reescrita e a conta 366 = 7 · 52 + 2, parada, enquanto quem assiste enuncia a linha quatro corrigida.
 

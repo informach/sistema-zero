@@ -6,17 +6,20 @@ Fala completa e Na tela: [roteiro da aula](../aulas/38-extremos.roteiro.md). As 
 
 ## Clipe video-38-ideia · Um canteiro bom não prova nada
 
-Duração estimada: 113 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 115 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O grêmio ganhou dezesseis placas quadradas de grama, de um metro de lado, para um canteiro retangular.” | conjunto | Bancada de projeto; em cima, dezesseis placas quadradas de papel e um rolo de tela; a planta do pátio aberta. Dedé e Debinha de pé. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | placas | situar |
-| 2 | “O Dedé montou um canteiro de um por dezesseis, depois um de dois por oito, achou vinte metros de tela e parou: melhorou, então é o melhor.” | detalhe | Vista de cima: as placas em 1 × 16 (contorno 34) e depois em 2 × 8 (contorno 20), com os números ao lado. | Dedé `apontar-d` | placas | mostrar a conjectura |
-| 3 | “Achar um canteiro bom prova que não existe um melhor?” | detalhe | Nada se mexe; o 2 × 8 pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | passar a vez |
-| 4 | “Não prova.” | detalhe | A lista: 1 × 16 → 34; 2 × 8 → 20; 4 × 4 → 16; a largura 3 riscada (não fecha); uma linha tracejada em √16 = 4 e, depois dela, os pares invertidos apagados. | Debinha `apontar-d` | lista | explicar o engano |
-| 5 | “E há um motivo além da lista.” | detalhe | Embaixo: (√a − √b)² ≥ 0 ⇒ a + b ≥ 2√(ab); P = 2(a + b) ≥ 4√n; a legenda: a, b = lados; n = ab, a área; P = contorno; igual só se a = b. | só a voz da Helena | lista | provar |
-| 6 | “No quadro de fronteira, o Dedé testou: o canteiro de maior área tem também o maior contorno.” | detalhe | Quadro de fronteira. Afirmação: “Mais área, mais contorno.” Casos: 2 × 2 e 3 × 3 (confirma); 4 × 4 (área 16, contorno 16) e 1 × 9 (área 9, contorno 20) (derruba, com contorno laranja); dois canteiros de mesma área (nem testa). Condição: “os dois são quadrados”. | Dedé `pensar`; Debinha `apontar-d` | lista | testar a fronteira |
-| 7 | “Explique em voz alta por que não é preciso testar larguras maiores que a raiz da área.” | conjunto | Volta à bancada com a lista, a desigualdade e o quadro de fronteira, parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 2 | “O Dedé montou um canteiro de um por dezesseis, depois um de dois por oito, e achou vinte metros de tela.” | detalhe | Vista de cima: as placas em 1 × 16 (contorno 34) e depois em 2 × 8 (contorno 20), com os números ao lado. | Dedé `apontar-d` | placas | mostrar as tentativas |
+| 3 | “Melhorou, então parei: esse dois por oito é o melhor canteiro.” | detalhe | Dedé fala, de braços cruzados ao lado das placas em 2 × 8; nada mais se mexe. | Dedé `falando`; Helena `escuta` (curiosa); Debinha `repouso` | placas | a aposta do Dedé |
+| 4 | “Achar um canteiro bom prova que não existe um melhor?” | detalhe | Nada se mexe; o 2 × 8 pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | passar a vez |
+| 5 | “Não prova.” | detalhe | A lista: 1 × 16 → 34; 2 × 8 → 20; 4 × 4 → 16; a largura 3 riscada (não fecha); uma linha tracejada em √16 = 4 e, depois dela, os pares invertidos apagados. | Debinha `apontar-d` | lista | explicar o engano |
+| 6 | “E há um motivo além da lista.” | detalhe | Embaixo: (√a − √b)² ≥ 0 ⇒ a + b ≥ 2√(ab); P = 2(a + b) ≥ 4√n; a legenda: a, b = lados; n = ab, a área; P = contorno; igual só se a = b. | só a voz da Helena | lista | provar |
+| 7 | “No quadro de fronteira, o Dedé testou: o canteiro de maior área tem também o maior contorno.” | detalhe | Quadro de fronteira. Afirmação: “Mais área, mais contorno.” Casos: 2 × 2 e 3 × 3 (confirma); 4 × 4 (área 16, contorno 16) e 1 × 9 (área 9, contorno 20) (derruba, com contorno laranja); dois canteiros de mesma área (nem testa). Condição: “os dois são quadrados”. | Dedé `pensar`; Debinha `apontar-d` | lista | testar a fronteira |
+| 8 | “Explique em voz alta por que não é preciso testar larguras maiores que a raiz da área.” | conjunto | Volta à bancada com a lista, a desigualdade e o quadro de fronteira, parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Melhorou, então parei: esse dois por oito é o melhor canteiro.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a lista completa dos canteiros, a desigualdade com a legenda e o quadro de fronteira, parados, enquanto quem assiste explica por que não é preciso testar larguras maiores.
 

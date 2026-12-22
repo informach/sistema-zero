@@ -47,17 +47,20 @@ Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 
 ## Clipe video-21-conferir · Prova ou contraexemplo: o livro da biblioteca
 
-Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A regra da biblioteca da escola: o livro sai se a pessoa tem a carteirinha ou se um professor assina o pedido.” | conjunto | Sala da 2ª série; na porta, o cartaz da biblioteca com a regra; Dedé com o livro na mão e sem carteirinha; Debinha escrevendo no caderno. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `sentado` | cartaz | situar |
-| 2 | “Linha um: o Dedé não tem a carteirinha.” | detalhe | A prova em linhas da Debinha: “1. O Dedé não tem a carteirinha.” “2. Para o livro sair, é preciso a carteirinha.” “3. Logo, o livro não sai. Vale sempre.” | só a voz da Helena | cartaz | mostrar o argumento |
-| 3 | “Procure o caso em que o livro do Dedé sai mesmo assim.” | detalhe | Nada se mexe; as três linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `repouso` | tudo | procurar o contraexemplo |
-| 4 | “Se a professora de física assina o pedido, o livro sai.” | detalhe | O pedido com a assinatura da professora aparece ao lado; a linha 2 ganha um contorno laranja. | só a voz da Helena | prova | explicar o engano |
-| 5 | “A frase A ou B só é falsa quando as duas são falsas: a negação de A ou B é não A e não B.” | detalhe | Embaixo da prova: ¬(A ∨ B) = ¬A ∧ ¬B; sob A, “tem a carteirinha”; sob B, “um professor assina”; uma tabela pequena com a única linha F F acesa. | só a voz da Helena | prova | nomear a condição e o domínio |
-| 6 | “A Debinha reescreveu a linha dois: o livro não sai só se faltam as duas coisas, a carteirinha e a assinatura.” | detalhe | A linha 2 riscada e, ao lado, “2. O livro não sai só sem carteirinha E sem assinatura.” | Debinha `apresentar`; Dedé `repouso` | prova | reescrever a linha |
-| 7 | “Enuncie em voz alta quando uma frase com ou é falsa.” | medio | A cena parada na prova reescrita e na notação. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 2 | “Dedé, sem a carteirinha, seu livro não sai hoje.” | conjunto | Debinha fala, levantando os olhos do caderno para o Dedé; nada mais se mexe. | Debinha `falando`; Helena `escuta` (curiosa); Dedé `repouso` | cartaz | a aposta da Debinha |
+| 3 | “Ela escreveu um argumento em linhas.” | detalhe | A prova em linhas da Debinha: “1. O Dedé não tem a carteirinha.” “2. Para o livro sair, é preciso a carteirinha.” “3. Logo, o livro não sai. Vale sempre.” | só a voz da Helena | cartaz | mostrar o argumento |
+| 4 | “Procure o caso em que o livro do Dedé sai mesmo assim.” | detalhe | Nada se mexe; as três linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `repouso` | tudo | procurar o contraexemplo |
+| 5 | “Se a professora de física assina o pedido, o livro sai.” | detalhe | O pedido com a assinatura da professora aparece ao lado; a linha 2 ganha um contorno laranja. | só a voz da Helena | prova | explicar o engano |
+| 6 | “A frase A ou B só é falsa quando as duas são falsas: a negação de A ou B é não A e não B.” | detalhe | Embaixo da prova: ¬(A ∨ B) = ¬A ∧ ¬B; sob A, “tem a carteirinha”; sob B, “um professor assina”; uma tabela pequena com a única linha F F acesa. | só a voz da Helena | prova | nomear a condição e o domínio |
+| 7 | “A Debinha reescreveu a linha dois: o livro não sai só se faltam as duas coisas, a carteirinha e a assinatura.” | detalhe | A linha 2 riscada e, ao lado, “2. O livro não sai só sem carteirinha E sem assinatura.” | Debinha `apresentar`; Dedé `repouso` | prova | reescrever a linha |
+| 8 | “Enuncie em voz alta quando uma frase com ou é falsa.” | medio | A cena parada na prova reescrita e na notação. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Dedé, sem a carteirinha, seu livro não sai hoje.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** a prova da Debinha com a linha dois reescrita e a negação de “A ou B”, parada enquanto quem assiste enuncia quando um “ou” é falso.
 

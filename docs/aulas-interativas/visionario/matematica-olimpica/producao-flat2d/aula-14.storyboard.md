@@ -47,17 +47,20 @@ Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 ## Clipe video-14-conferir · Prova ou contraexemplo: todo polígono regular ladrilha?
 
-Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `feira-de-ciencias-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `feira-de-ciencias-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na feira de ciências, a Debinha monta um piso de mosaico só com peças regulares iguais.” | conjunto | Feira de ciências; Debinha de uniforme diante de uma mesa com peças de mosaico, triângulos, quadrados, pentágonos e hexágonos regulares; Dedé ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `repouso` | mesa | situar |
-| 2 | “Linha um: em volta de um ponto do piso cabem trezentos e sessenta graus.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. “Em volta de um ponto: 360°.” 2. “Ângulo do regular: (n − 2) · 180° ÷ n.” 3. “Junto peças até fechar.” 4. “Todo regular ladrilha.” | só a voz da Helena | mesa | mostrar o argumento |
-| 3 | “Qual polígono regular derruba a linha quatro?” | detalhe | As quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | procurar o contraexemplo |
-| 4 | “O pentágono.” | detalhe | Em volta de um ponto, três pentágonos com um vão de 36°; ao lado, quatro pentágonos sobrepostos, em vermelho. | só a voz da Helena | linhas | mostrar o contraexemplo |
-| 5 | “A linha três supôs, sem dizer, que as peças fecham a volta exatamente.” | detalhe | Ao lado da linha 3, o rótulo “supôs: fecha exatamente”; embaixo, “360 ÷ ângulo inteiro”. | só a voz da Helena | linhas | nomear a condição |
-| 6 | “A Debinha reescreveu a linha quatro: o polígono regular ladrilha sozinho quando trezentos e sessenta dividido pelo ângulo é inteiro, o que dá o triângulo, o quadrado e o hexágono.” | conjunto | Debinha risca a linha 4 e escreve: “Ladrilha quando 360 ÷ ângulo é inteiro: triângulo, quadrado e hexágono.”; Dedé confere com as peças. | Helena `apresentar` (satisfeita); Debinha `apontar-d`; Dedé `repouso` | mesa | corrigir |
-| 7 | “Explique em voz alta por que o octógono regular também não ladrilha sozinho.” | medio | O argumento corrigido parado, com as peças ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 2 | “Qualquer polígono regular serve: é só ir juntando peças em volta.” | conjunto | Debinha fala, com um pentágono de mosaico na mão; nada mais se mexe. | Debinha `falando`; Helena `escuta` (curiosa); Dedé `repouso` | mesa | a aposta da Debinha |
+| 3 | “Ela escreveu um argumento em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. “Em volta de um ponto: 360°.” 2. “Ângulo do regular: (n − 2) · 180° ÷ n.” 3. “Junto peças até fechar.” 4. “Todo regular ladrilha.” | só a voz da Helena | mesa | mostrar o argumento |
+| 4 | “Qual polígono regular derruba a linha quatro?” | detalhe | As quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | procurar o contraexemplo |
+| 5 | “O pentágono.” | detalhe | Em volta de um ponto, três pentágonos com um vão de 36°; ao lado, quatro pentágonos sobrepostos, em vermelho. | só a voz da Helena | linhas | mostrar o contraexemplo |
+| 6 | “A linha três supôs, sem dizer, que as peças fecham a volta exatamente.” | detalhe | Ao lado da linha 3, o rótulo “supôs: fecha exatamente”; embaixo, “360 ÷ ângulo inteiro”. | só a voz da Helena | linhas | nomear a condição |
+| 7 | “A Debinha reescreveu a linha quatro: o polígono regular ladrilha sozinho quando trezentos e sessenta dividido pelo ângulo é inteiro, o que dá o triângulo, o quadrado e o hexágono.” | conjunto | Debinha risca a linha 4 e escreve: “Ladrilha quando 360 ÷ ângulo é inteiro: triângulo, quadrado e hexágono.”; Dedé confere com as peças. | Helena `apresentar` (satisfeita); Debinha `apontar-d`; Dedé `repouso` | mesa | corrigir |
+| 8 | “Explique em voz alta por que o octógono regular também não ladrilha sozinho.” | medio | O argumento corrigido parado, com as peças ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Qualquer polígono regular serve: é só ir juntando peças em volta.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** o argumento da Debinha com a linha quatro reescrita, enquanto quem assiste explica o caso do octógono.
 

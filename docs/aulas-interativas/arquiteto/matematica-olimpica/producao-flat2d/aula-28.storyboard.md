@@ -6,18 +6,20 @@ Fala completa e Na tela: [roteiro da aula](../aulas/28-sistemas.roteiro.md). As 
 
 ## Clipe video-28-ideia · Suco e pão de queijo
 
-Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `cantina-da-escola` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
+Duração estimada: 79 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `cantina-da-escola` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na cantina, a Debinha pagou dezenove reais por dois sucos e um pão de queijo.” | conjunto | Cantina; no balcão, a bandeja da Debinha com dois sucos e um pão de queijo e a do Dedé com um suco e um pão de queijo; acima, “R$ 19” e “R$ 12”. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | balcão | situar |
-| 2 | “A Debinha chutou: dezenove dividido por três dá uns seis reais cada coisa.” | detalhe | Na área Hipótese do quadro de investigação: 19 ÷ 3 ≈ 6 por item. | Debinha `pensar` | balcão | registrar a hipótese |
+| 2 | “Dezenove dividido por três: uns seis reais cada coisa.” | medio | Debinha fala, com a bandeja no balcão; na área Hipótese do quadro de investigação: 19 ÷ 3 ≈ 6 por item; nada mais se mexe. | Debinha `falando`; Dedé `repouso` | balcão | registrar o chute |
 | 3 | “Esse chute pode estar certo?” | detalhe | Nada se mexe; a área Teste, vazia, pulsa. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | pôr a hipótese à prova |
 | 4 | “Seis mais seis mais seis dá dezoito, e não dezenove.” | detalhe | Na área Teste: 6 + 6 + 6 = 18 ≠ 19, com um x vermelho; o suco e o pão de queijo aparecem em tamanhos diferentes. | só a voz da Helena | hipótese | testar |
 | 5 | “Em equações: dois esse mais pê é igual a dezenove, e esse mais pê é igual a doze.” | detalhe | As duas compras viram 2s + p = 19 e s + p = 12, com “s: o suco” e “p: o pão de queijo” embaixo das letras. | só a voz da Helena | balcão | notação com significado |
 | 6 | “Repare: a compra da Debinha é a do Dedé com mais um suco.” | detalhe | A bandeja do Dedé desce sobre a da Debinha; o suco e o pão de queijo iguais se apagam e sobra um suco; embaixo, (2s + p) − (s + p) = s = 7. | só a voz da Helena | equações | nomear a ideia |
 | 7 | “Daí o pão de queijo custa doze menos sete, cinco reais.” | detalhe | Na área Teste: p = 12 − 7 = 5; depois 2 · 7 + 5 = 19 e 7 + 5 = 12, os dois com visto verde. | só a voz da Helena | bandejas | conferir as duas relações |
 | 8 | “Explique em voz alta por que tirar uma compra da outra deixa só um suco.” | conjunto | Volta às duas bandejas e ao quadro de investigação completo, parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Dezenove dividido por três: uns seis reais cada coisa.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** as duas compras uma embaixo da outra, com a parte igual apagada e o suco que sobrou, e as equações com cada letra nomeada, enquanto quem assiste explica em voz alta.
 

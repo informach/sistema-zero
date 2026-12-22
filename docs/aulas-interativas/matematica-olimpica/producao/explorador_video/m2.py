@@ -1,5 +1,5 @@
 """Explorador, módulo 2: aulas 5 a 8 (régua e unidades, direita e passos, tabela de pares, gráfico)."""
-from . import C, F, X
+from . import C, F, V, X, Z, Zp
 
 H, D, B = 'helena', 'dede-crianca', 'debinha-crianca'
 
@@ -8,13 +8,14 @@ AULAS = {
  5: dict(
   objetivo='Medir pelos espaços entre o começo e o fim e comparar medidas usando a mesma unidade.',
   clipes=[
-   C('Conte os espaços, não o número do fim', [H, D], 'mesa-da-cozinha', {D: 'dede-casa'},
+   C('Conte os espaços, não o número do fim', [H, D, Zp], 'mesa-da-cozinha', {D: 'dede-casa'},
      ['regua-quebrada', 'lapis', 'tracinho-de-centimetro', 'numeral-grande', 'analogia-elevador'],
      'a régua com os espaços entre o 2 e o 7 marcados, enquanto quem assiste passa o dedo de um tracinho a outro', [
     F('w', 'A régua do Dedé quebrou bem no começo e agora ela começa no dois.', 'conjunto', 'Dedé à mesa com uma régua quebrada que começa no 2 e um lápis. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'régua', 'situar', 'aparecer', 'cena'),
     F('e', 'Ele pôs o lápis em cima: o lápis começa no dois e termina no sete.', 'detalhe', 'O lápis sobre a régua, com a ponta de trás no 2 e a ponta de grafite no 7.', '', 'régua', 'apresentar a medida', 'mover', 'lapis'),
     F('c', 'Quanto mede o lápis?', 'detalhe', 'Nada se mexe.', 'd:pensar', 'tudo', 'prever', alvo='lapis', pausa=3),
-    F('e', 'O Dedé quase disse sete. Mas sete é onde o lápis termina, não o tamanho dele.', 'detalhe', 'O 7 ganha um contorno e depois apaga.', '', 'lápis', 'apontar a armadilha', 'contorno', 'marca-7'),
+    Z('Termina no sete, então mede sete!', 'detalhe', 'O Zappy aparece no canto da mesa, longe do lápis e da régua, e fala.', '', 'régua e lápis', 'tentar o engano comum'),
+    F('e', 'Boa tentativa, Zappy. Mas o sete marca o fim do lápis, não o tamanho dele.', 'detalhe', 'O 7 ganha um contorno e depois apaga.', 'z:pensando', 'lápis', 'apontar a armadilha', 'contorno', 'marca-7'),
     F('n', 'Vamos contar os espaços entre o começo e o fim: um, dois, três, quatro, cinco.', 'detalhe', 'Cada espaço de um centímetro acende sob o lápis, com o numeral grande.', '', 'régua', 'contar junto', 'contar', 'espacos'),
     F('p', 'O lápis mede cinco centímetros.', 'detalhe', 'O 5 aparece grande sobre o lápis.', '', 'tudo', 'mostrar o resultado', 'aparecer', 'medida'),
     F('e', 'É como subir do segundo ao sétimo andar no elevador: você sobe cinco andares, e não sete.', 'proximo', 'Desenho de 2 a 3 s: o painel do elevador com o 2 e o 7 acesos e cinco andares entre eles.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
@@ -39,7 +40,7 @@ AULAS = {
      ['palmo-desenhado', 'numeral-grande'],
      'a mesa com as duas medições lado a lado, enquanto quem assiste mede alguma coisa com o próprio palmo', [
     F('w', 'O Dedé mediu a mesa com palmos e contou seis. A Helena mediu a mesma mesa e contou quatro.', 'conjunto', 'A mesa da cozinha; palmos desenhados sobre a borda, uma fila pequena do Dedé (6) e uma fila grande da Helena (4).', 'h:apresentar/curiosa d:apontar-d', 'mesa', 'situar', 'aparecer', 'cena'),
-    F('t', 'Aí o Dedé disse: a mesa ficou maior quando eu medi!', 'conjunto', 'Dedé com cara de espanto.', 'd:surpresa', 'tudo', 'mostrar o engano', 'nenhum', 'cena'),
+    V('d', 'A mesa ficou maior quando eu medi!', 'conjunto', 'Dedé fala, com cara de espanto, olhando a mesa; nada mais se mexe.', '', 'tudo', 'mostrar o engano'),
     F('c', 'A mesa cresceu?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='cena', pausa=3),
     F('r', 'A mesa é a mesma. A mão do Dedé é menor, por isso cabem mais palmos dele.', 'comparacao', 'As duas filas de palmos lado a lado, na mesma escala, cobrindo a mesma borda.', '', 'mesa', 'explicar o engano', 'comparar', 'palmos'),
     F('e', 'Quando a unidade muda, o número da medida muda junto, mas o tamanho da mesa não.', 'medio', 'A mesa parada; o Dedé sorri.', 'h:apresentar/satisfeita d:comemorar', 'mesa', 'nomear a ideia', 'nenhum', 'cena'),
@@ -64,12 +65,13 @@ AULAS = {
     F('u', 'Faça o caminho com o dedo no ar: três para a direita e dois para cima.', 'superior', 'O caminho tracejado acende de novo, devagar.', 'h:escuta/atencao', 'tudo', 'passar a vez', 'trajeto', 'caminho', pausa=3, transicao='corte'),
     X('u', 'Agora clique em Próxima parte.'),
    ]),
-   C('A direita de quem está de frente', [H, B], 'quintal-festa-junina', {B: 'debinha-junina'},
+   C('A direita de quem está de frente', [H, B, Zp], 'quintal-festa-junina', {B: 'debinha-junina'},
      ['seta-direita', 'malha-do-jogo', 'estrela-do-jogo', 'pino-da-debinha'],
      'a malha do jogo com a Debinha no começo e a estrela longe, sem nenhum passo dado', [
     F('w', 'A Debinha está ensaiando a dança da festa junina, de frente para nós.', 'conjunto', 'Debinha de frente para a câmera, no quintal enfeitado. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'quintal', 'situar', 'aparecer', 'cena'),
     F('e', 'A música diz: levanta a mão direita! E ela levanta esta mão aqui.', 'conjunto', 'Debinha levanta a mão direita dela, que fica do lado esquerdo da tela.', 'b:maos-ao-alto h:apontar-d/atencao', 'Debinha', 'mostrar o gesto', 'nenhum', 'debinha'),
-    F('c', 'Ué, a mão parece estar do nosso lado esquerdo. Ela errou?', 'conjunto', 'A mão levantada parada.', 'h:escuta/curiosa b:maos-ao-alto', 'tudo', 'prever', alvo='debinha', pausa=3, ancora='Ela errou?'),
+    Z('Ué, essa mão está do nosso lado esquerdo!', 'conjunto', 'O Zappy aparece no canto oposto ao da Debinha, olha a mão levantada e fala.', 'b:maos-ao-alto', 'Debinha', 'surpreender-se com o engano comum', tom='[interested, animated voice]'),
+    F('c', 'Olha só, Zappy. Será que ela errou?', 'conjunto', 'A mão levantada parada.', 'h:escuta/curiosa b:maos-ao-alto', 'tudo', 'prever', alvo='debinha', pausa=3, ancora='Será que ela errou?'),
     F('p', 'Não errou, não!', 'conjunto', 'Debinha sorri.', 'b:comemorar', 'tudo', 'mostrar o resultado', 'nenhum', 'debinha'),
     F('e', 'Ela está de frente para nós, por isso a direita dela fica do lado contrário da nossa.', 'comparacao', 'Lado a lado: a Debinha de frente e a mesma Debinha de costas, com uma seta na mão direita das duas.', '', 'as duas Debinhas', 'nomear a ideia', 'comparar', 'debinha-frente-e-costas'),
     F('e', 'Para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha.', 'medio', 'A Debinha de costas gira e volta a ficar de frente.', 'h:apresentar/satisfeita', 'seta', 'como pensar', 'mover', 'debinha'),
@@ -81,9 +83,10 @@ AULAS = {
      ['seta-direita', 'arvore', 'escorregador'],
      'Dedé e Debinha frente a frente, com a seta da direita de cada um, enquanto quem assiste vira o corpo', [
     F('w', 'Na praça, o Dedé está explicando o caminho para a Debinha, que vem andando na direção dele.', 'conjunto', 'Praça com uma árvore e um escorregador; Dedé de costas para a câmera, Debinha de frente para ele. Helena à esquerda.', 'h:apresentar/curiosa d:apontar-d b:repouso', 'praça', 'situar', 'aparecer', 'cena'),
-    F('t', 'Ele diz: vira para a direita! E aponta para o escorregador. Mas a Debinha vira para o lado da árvore.', 'conjunto', 'A Debinha vira para o lado da árvore; o Dedé fica surpreso.', 'd:surpresa b:repouso', 'escorregador', 'mostrar o engano', 'mover', 'debinha'),
+    V('d', 'Debinha, vira para a direita!', 'conjunto', 'Dedé fala, com o braço apontado para o escorregador; a Debinha ainda parada.', 'b:repouso', 'escorregador', 'mostrar o pedido'),
+    F('t', 'Ele aponta para o escorregador, mas a Debinha vira para o lado da árvore.', 'conjunto', 'A Debinha vira para o lado da árvore; o Dedé fica surpreso.', 'd:surpresa b:repouso', 'escorregador', 'mostrar o engano', 'mover', 'debinha'),
     F('c', 'Por que a Debinha foi para o outro lado?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar b:pensar', 'tudo', 'prever', alvo='cena', pausa=3),
-    F('r', 'O Dedé falou a direita dele. A Debinha virou para a direita dela. Como os dois estão de frente um para o outro, essas direitas ficam em lados contrários.', 'superior', 'Vista de cima: os dois frente a frente, com uma seta saindo da direita de cada um, em sentidos contrários.', '', 'os dois', 'explicar o engano', 'aparecer', 'setas'),
+    F('r', 'O Dedé usou a direita dele. A Debinha virou para a direita dela. Como os dois estão de frente um para o outro, essas direitas ficam em lados contrários.', 'superior', 'Vista de cima: os dois frente a frente, com uma seta saindo da direita de cada um, em sentidos contrários.', '', 'os dois', 'explicar o engano', 'aparecer', 'setas'),
     F('e', 'Então, quando a direita importa, combine de quem é a direita.', 'medio', 'Volta à praça; os dois riem.', 'h:apresentar/satisfeita d:comemorar b:comemorar', 'praça', 'nomear a ideia', 'nenhum', 'cena', transicao='corte'),
     F('u', 'Fique em pé, vire de costas para a tela e levante a sua mão direita.', 'medio', 'A cena parada, com as setas acesas.', 'h:escuta/atencao', 'tudo', 'passar a vez', alvo='setas', pausa=3),
     X('u', 'Quando terminar, clique em Concluir aula.'),
@@ -124,7 +127,7 @@ AULAS = {
      ['camiseta', 'bermuda', 'tabela-de-pares', 'numeral-grande'],
      'a tabela de roupas cheia, com o 6, enquanto quem assiste conta as linhas', [
     F('w', 'O Dedé vai viajar e separou três camisetas e duas bermudas.', 'conjunto', 'Quarto do Dedé; três camisetas e duas bermudas em cima da cama. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'cama', 'situar', 'aparecer', 'cena'),
-    F('t', 'Ele disse: três e dois são cinco, então dá para montar cinco roupas diferentes.', 'conjunto', 'Balão de pensamento com o 5.', 'd:pensar', 'tudo', 'mostrar o engano', 'aparecer', 'balao-5'),
+    V('d', 'Oba, dá para montar cinco roupas diferentes!', 'conjunto', 'Dedé fala, olhando as roupas na cama; um balão de pensamento com 3 + 2 = 5 aparece sobre ele.', '', 'tudo', 'mostrar o engano', 'aparecer'),
     F('c', 'Será que são cinco?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='cena', pausa=3),
     F('r', 'Somar conta as peças, e não as roupas montadas. Cada camiseta pode ir com cada bermuda.', 'detalhe', 'A tabela aparece: camisetas nas linhas, bermudas nas colunas.', '', 'peças', 'explicar o engano', 'aparecer', 'tabela'),
     F('n', 'Duas roupas para cada camiseta: dois, quatro, seis.', 'detalhe', 'As linhas se enchem e acendem uma de cada vez; o 6 aparece grande.', '', 'linhas já contadas', 'contar junto', 'contar', 'linhas'),
@@ -166,7 +169,8 @@ AULAS = {
      ['tabela-da-banca', 'caixa-de-fruta', 'numeral-grande'],
      'a tabela da banca com a linha "todas" separada das outras, enquanto quem assiste explica', [
     F('w', 'O Dedé está brincando de feirante, e a tabela da banca dele diz: maçãs, cinco; bananas, três; todas as frutas, oito.', 'conjunto', 'Banca de feira de brincadeira com caixas de frutas e uma tabela de três linhas: maçãs 5, bananas 3, todas 8. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'banca', 'situar', 'aparecer', 'cena'),
-    F('t', 'Ele quis saber quantas frutas tinha e somou as três linhas: cinco, mais três, mais oito, dezesseis.', 'detalhe', 'As três linhas acendem juntas; um balão mostra o 16.', '', 'tabela', 'mostrar o engano', 'contar', 'linhas'),
+    F('t', 'Ele quis saber quantas frutas tinha e somou as três linhas.', 'detalhe', 'As três linhas acendem juntas.', '', 'tabela', 'mostrar a conta', 'contar', 'linhas'),
+    V('d', 'Cinco, mais três, mais oito: dezesseis frutas!', 'conjunto', 'Dedé fala, orgulhoso, atrás da banca; um balão mostra o 16.', '', 'tabela', 'mostrar o engano', 'aparecer'),
     F('c', 'O que aconteceu?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='cena', pausa=3),
     F('r', 'A linha das todas as frutas já junta as maçãs e as bananas. Somando de novo, cada fruta foi contada duas vezes.', 'detalhe', 'A linha "todas" se liga com setas às linhas das maçãs e das bananas.', '', 'tabela', 'explicar o engano', 'contorno', 'linha-todas'),
     F('p', 'A banca tem oito frutas, como a própria tabela já dizia.', 'conjunto', 'O balão do 16 some; o Dedé ri.', 'h:apresentar/satisfeita d:comemorar', 'tabela', 'mostrar o resultado', 'troca-estado', 'balao-16'),

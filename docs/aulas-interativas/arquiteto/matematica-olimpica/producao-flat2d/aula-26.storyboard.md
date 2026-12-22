@@ -6,19 +6,21 @@ Fala completa e Na tela: [roteiro da aula](../aulas/26-inteiros-racionais.roteir
 
 ## Clipe video-26-ideia · Duas condições, duas equações
 
-Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
+Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Para a viagem de formatura do nono ano, a Debinha e o Dedé venderam juntos quarenta rifas, e a Debinha vendeu oito a mais.” | conjunto | Sala do grêmio; dois blocos de rifas na mesa, um rosa e um azul, e um cartaz “juntos: 40 · Debinha: +8”; Dedé e Debinha de uniforme. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | mesa | situar |
 | 2 | “São duas condições ao mesmo tempo: a soma é quarenta, e a diferença é oito.” | detalhe | O quadro de investigação ao lado; na área Problema, “soma 40” e “diferença 8”. | só a voz da Helena | mesa | apresentar o problema |
-| 3 | “O Dedé tirou os oito, sobraram trinta e dois, e a metade é dezesseis.” | detalhe | Na área Hipótese: 40 − 8 = 32, 32 ÷ 2 = 16 e “Debinha: 16”. | Dedé `pensar` | problema | registrar a hipótese |
+| 3 | “Tirando os oito e dividindo por dois, você vendeu dezesseis.” | medio | Dedé fala, virado para a Debinha; na área Hipótese: 40 − 8 = 32, 32 ÷ 2 = 16 e “Debinha: 16”; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | problema | registrar a aposta |
 | 4 | “Essa conclusão passa nas duas condições?” | detalhe | Nada se mexe; a área Teste, vazia, pulsa. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | pôr a hipótese à prova |
 | 5 | “Não: dezesseis é quem vendeu menos.” | detalhe | Duas barras na mesma escala, a rosa com um pedaço de 8 a mais; o pedaço sai, as barras iguais mostram 16 e 16, e o pedaço volta à rosa, que fica com 24. | só a voz da Helena | quadro | testar |
 | 6 | “Em equações: xis mais ípsilon é igual a quarenta, e xis menos ípsilon é igual a oito.” | detalhe | Embaixo das barras: x + y = 40 e x − y = 8, com “x: rifas da Debinha” e “y: rifas do Dedé” embaixo dos símbolos. | só a voz da Helena | barras | notação com significado |
 | 7 | “Somando as duas equações, o ípsilon some: dois xis é igual a quarenta e oito.” | detalhe | As duas equações se somam linha a linha: + y e − y se apagam e fica 2x = 48; ao lado, as duas barras ficam do tamanho da rosa. | só a voz da Helena | equações | ligar as representações |
 | 8 | “Vinte e quatro mais dezesseis dá quarenta, e vinte e quatro menos dezesseis dá oito.” | detalhe | Na área Teste: 24 + 16 = 40 e 24 − 16 = 8, os dois com visto verde. | só a voz da Helena | barras | conferir as duas condições |
 | 9 | “Explique em voz alta onde o dezesseis do Dedé entra na resposta certa.” | conjunto | Volta às barras com o pedaço devolvido e às equações, paradas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Tirando os oito e dividindo por dois, você vendeu dezesseis.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** as duas barras com o pedaço devolvido ao maior e as duas equações embaixo, paradas, enquanto quem assiste explica em voz alta.
 

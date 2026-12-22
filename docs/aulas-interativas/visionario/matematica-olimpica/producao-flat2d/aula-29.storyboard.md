@@ -11,7 +11,7 @@ Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Para a viagem de formatura, os dois turnos venderam juntos cento e dez rifas, e a manhã vendeu vinte a mais que a tarde.” | conjunto | Sala do grêmio; o cartaz da viagem com “110 rifas” e “manhã: 20 a mais”; Dedé e Debinha com os blocos de rifa. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | cartaz | situar |
-| 2 | “A Debinha dividiu ao meio: cinquenta e cinco para cada turno.” | detalhe | Ao lado: “110 ÷ 2 = 55 e 55?”, escrito pela Debinha. | Debinha `pensar` | cartaz | registrar a hipótese |
+| 2 | “Divido ao meio: cinquenta e cinco rifas para cada turno.” | detalhe | Debinha fala, escrevendo ao lado: “110 ÷ 2 = 55 e 55?”; nada mais se mexe. | Debinha `falando`; Helena `escuta` (curiosa); Dedé `repouso` | cartaz | o plano da Debinha |
 | 3 | “Cinquenta e cinco e cinquenta e cinco passam nas duas condições?” | detalhe | Nada se mexe; o ponto de interrogação pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | pôr a hipótese à prova |
 | 4 | “A soma passa, mas a diferença dá zero, e não vinte.” | detalhe | Duas barras: a da tarde e a da manhã com um pedaço de 20 a mais; o pedaço sai, sobram duas barras iguais; embaixo, 110 − 20 = 90 e 90 ÷ 2 = 45. | só a voz da Helena | hipótese | testar e modelar |
 | 5 | “Em símbolos, eme mais tê igual a cento e dez e eme menos tê igual a vinte; eme é a manhã, e tê, a tarde.” | detalhe | Embaixo das barras: m + t = 110 e m − t = 20, com “m: manhã” e “t: tarde” embaixo; a soma das equações: 2m = 130, m = 65, t = 45. | só a voz da Helena | barras | notação e prova |
@@ -19,6 +19,8 @@ Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 | 7 | “O Dedé levou ao quadro de fronteira uma afirmação: se a soma dobra, o maior dobra.” | medio | O quadro de fronteira com as três áreas fixas; na área Afirmação: “Se a soma dobra, o maior dobra.” | Dedé `apontar-e` | conta | pôr a afirmação à prova |
 | 8 | “Com soma duzentos e vinte e diferença quarenta, o maior é cento e trinta, o dobro: confirma.” | detalhe | Na área Casos: S = 220, D = 40 → maior 130, com um visto; S = 220, D = 20 → maior 120, com um x vermelho. | só a voz da Helena | afirmação | testar o contraexemplo |
 | 9 | “Que condição deixa a afirmação verdadeira?” | medio | Nada se mexe; a área Condição, vazia, pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | achar a condição |
+
+**Voz da Debinha:** “Divido ao meio: cinquenta e cinco rifas para cada turno.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** o quadro de fronteira com a soma dobrada e a diferença que ficou, parado, enquanto quem assiste diz a condição em voz alta.
 

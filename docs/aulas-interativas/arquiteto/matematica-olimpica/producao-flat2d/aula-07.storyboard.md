@@ -6,17 +6,19 @@ Fala completa e Na tela: [roteiro da aula](../aulas/07-restos.roteiro.md). As â
 
 ## Clipe video-7-ideia · O resto é menor que o divisor
 
-Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
+Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A equipe de robótica tem cinquenta e três parafusos, e cada kit de montagem leva oito.” | conjunto | Bancada do laboratório; uma caixa aberta de parafusos e saquinhos de kit vazios; Dedé conta os parafusos, Debinha segura uma ficha. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | caixa | situar |
-| 2 | “O Dedé fechou cinco kits e anotou: cinco kits e sobram treze parafusos.” | detalhe | O quadro de investigação aparece ao lado com as três áreas fixas; na área Hipótese, “5 kits, sobram 13”. | Dedé `apontar-d` | caixa | registrar a hipótese |
+| 2 | “Pronto: cinco kits fechados, e sobram treze parafusos.” | detalhe | Dedé fala, apontando os parafusos soltos; o quadro de investigação aparece ao lado com as três áreas fixas e, na área Hipótese, “5 kits, sobram 13”. | Dedé `falando`; Debinha `repouso` | caixa | o que quem resolve fez |
 | 3 | “A conta do Dedé está terminada?” | conjunto | Nada se mexe; os treze parafusos soltos pulsam. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | pôr a hipótese à prova |
 | 4 | “Não está: com treze soltos ainda cabe mais um kit de oito.” | detalhe | Na área Teste, oito dos treze parafusos formam o sexto kit; sobram cinco soltos, com o rótulo “5 < 8”. | só a voz da Helena | hipótese | testar |
 | 5 | “Dá para escrever isso: cinquenta e três é igual a oito vezes seis, mais cinco.” | detalhe | 53 = 8 × 6 + 5 aparece embaixo dos kits; embaixo, n = d × q + r, com “n: o total”, “d: cada grupo”, “q: os grupos” e “r: a sobra, de 0 a d − 1” sob as letras. | só a voz da Helena | kits | notação com significado |
 | 6 | “E é essa condição que deixa o resto único: com cinco kits, a sobra treze também fecha a conta, mas passa do divisor.” | detalhe | Ao lado, 53 = 8 × 5 + 13 aparece riscado, com o 13 em contorno e o rótulo “13 > 8”. | só a voz da Helena | notação | o limite da ideia |
 | 7 | “Agora escreva em voz alta cinquenta dividido por sete na forma n igual a d vezes q mais r, e diga o que cada letra conta.” | conjunto | Volta ao quadro de investigação completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Pronto: cinco kits fechados, e sobram treze parafusos.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o quadro de investigação com os seis kits, os cinco parafusos soltos e a notação n igual a d vezes q mais r, parados, enquanto quem assiste escreve cinquenta dividido por sete.
 

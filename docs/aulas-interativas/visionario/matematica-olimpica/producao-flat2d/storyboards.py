@@ -4,13 +4,14 @@ A fala e a folha nascem juntas, frase a frase, na fonte do curso:
 `docs/aulas-interativas/matematica-olimpica/producao/visionario_video/` (cada segmento `F` é um trecho da fala
 com a sua linha: plano, imagem, atuação, o que fica parado, função, mecanismo, alvo e pausa; os figurinos e os
 cenários têm a descrição em `FIGURINOS` e `CENARIOS`). Este script só lê essa fonte, a fala já gerada
-(`curso-editorial.json`) e o jogo dos manifestos, e escreve os storyboards, o `cenas.json`, o README do acervo e o
-`../vozes/zappy-videos.elevenlabs.txt` (as falas do Zappy, na voz dele, na ordem dos clipes).
+(`curso-editorial.json`) e o jogo dos manifestos, e escreve os storyboards, o `cenas.json`, o README do acervo e as
+falas do Zappy, do Dedé e da Debinha, cada uma na voz de quem fala, em `../vozes/` (`zappy-videos`, `dede-videos` e
+`debinha-videos.elevenlabs.txt`, na ordem dos clipes).
 
     python docs/aulas-interativas/visionario/matematica-olimpica/producao-flat2d/storyboards.py          (escreve)
     python docs/aulas-interativas/visionario/matematica-olimpica/producao-flat2d/storyboards.py --check  (confere)
 
-O `conferir.py` confere âncoras, pausas, falas, o plano, o quadro de fronteira, a prova em linhas, o Zappy e o Rever do jogo.
+O `conferir.py` confere âncoras, pausas, falas, o plano, o quadro de fronteira, a prova em linhas, as vozes e o Rever do jogo.
 """
 import json
 import re
@@ -26,7 +27,8 @@ JOGOS = ROOT / 'packages/member-shell/src/components/activity-library/games/expl
 sys.path.insert(0, str(PRODUCAO))
 sys.path.insert(0, str(ROOT / 'docs/propostas/aulas-animadas-2026-12-21'))
 from visionario_video import CENARIOS, FIGURINOS, MODULOS, VISIONARIO_VIDEO, chaves, montar  # noqa: E402
-from zappy_no_video import linha_da_voz, lote_de_voz  # noqa: E402
+from vozes_no_video import secao_das_vozes  # noqa: E402
+from zappy_no_video import linha_da_voz, lotes  # noqa: E402
 
 PALAVRAS_POR_SEGUNDO = 2.4
 # A aula piloto da montagem (a ordem de produção no README).
@@ -37,7 +39,7 @@ QUEM = {'h': 'Helena', 'd': 'Dedé', 'b': 'Debinha', 'z': 'Zappy'}
 QUEM_ID = {'h': 'helena', 'd': 'dede-visionario', 'b': 'debinha-visionario', 'z': 'zappy'}
 FIGURINO_DA_PROFESSORA = 'helena-aula'
 
-POSES = ['repouso', 'apontar-e', 'apontar-d', 'apresentar', 'palma', 'maos-ao-alto', 'escuta', 'pensar', 'contar-dedos', 'surpresa', 'comemorar', 'sentado', 'agachado', 'olhos-fechados']
+POSES = ['repouso', 'apontar-e', 'apontar-d', 'apresentar', 'palma', 'maos-ao-alto', 'escuta', 'pensar', 'contar-dedos', 'surpresa', 'comemorar', 'sentado', 'agachado', 'olhos-fechados', 'falando']
 FORA_DE_QUADRO = {'detalhe', 'superior', 'comparacao'}
 
 # Situação de cada pose no acervo flat 2D. A Helena é a mesma de todas as faixas; o Dedé e a Debinha Visionário têm
@@ -55,6 +57,7 @@ POSE_NO_ACERVO = {
     'palma': ('**falta**', 'duas mãos se encontrando na frente do peito'),
     'agachado': ('**falta**', 'de cócoras diante do objeto, com o joelho da frente apoiado'),
     'olhos-fechados': ('**falta**', 'olhos fechados, cabeça levemente baixa'),
+    'falando': ('sim', 'as dez bocas do rig articulam a frase; o corpo fica no gesto da frase, e só a boca de quem fala se mexe'),
 }
 POSES_DO_ZAPPY = ['saudacao', 'pensando', 'celebrando', 'dormindo', 'alivio', 'falando']
 
@@ -89,13 +92,6 @@ def atuacao_md(linha):
     return '; '.join(textos)
 
 
-def linhas_do_zappy(clipe):
-    """As linhas da fonte em que o Zappy fala, num clipe do cenas.json."""
-    n, key = clipe['aula'], clipe['clipe'].split('-', 2)[2]
-    fonte = VISIONARIO_VIDEO[n]['clipes'][chaves(n).index(key)]
-    return [l for l in montar(fonte)[1] if 'z:falando' in l['atuacao']]
-
-
 def carregar():
     curso = json.loads((CURSO / 'curso-editorial.json').read_text(encoding='utf-8'))
     aulas = []
@@ -124,6 +120,7 @@ def readme(aulas, clipes, fontes):
     quadro = [c['clipe'].replace('video-', '') for c in clipes if 'quadro-de-fronteira' in c['objetos']]
     prova = [c['clipe'].replace('video-', '') for c in clipes if 'prova-em-linhas' in c['objetos']]
     com_zappy = [c for c in clipes if 'zappy' in c['elenco']]
+    com_criancas = [c for c in clipes if any(e.get('pose') == 'falando' and e['alvo'] != 'zappy' for e in c['eventos'])]
     for c in clipes:
         for quem, fig in c['figurino'].items():
             uso_fig[fig].add(c['aula'])
@@ -140,7 +137,7 @@ def readme(aulas, clipes, fontes):
         '| `storyboards.py` | Escreve os storyboards, o `cenas.json` e este README a partir da fonte (`--check` confere) |',
         '| `conferir.py` | A conferência: clipes, âncoras, pausas, fala = `.elevenlabs.txt` = fonte, Na tela, comparação, plano do jogo, quadro de fronteira, prova em linhas, Zappy, Rever, respostas, vocabulário, acervo, aposentadorias e o jogo dos manifestos igual ao do core |',
         '| `ALINHAMENTO.md` | Cada aula com as habilidades da BNCC do Ensino Médio, o alcance e o que prepara para a OBMEP (nível 3) e o Canguru (níveis J e S) |',
-        '| `../vozes/zappy-videos.elevenlabs.txt` | As falas do Zappy nos vídeos, na voz dele, uma por bloco, na ordem dos clipes |',
+        '| `../vozes/zappy-videos.elevenlabs.txt`, `../vozes/dede-videos.elevenlabs.txt`, `../vozes/debinha-videos.elevenlabs.txt` | As falas do Zappy, do Dedé e da Debinha nos vídeos, cada uma na voz de quem fala, uma por bloco, na ordem dos clipes |',
         '',
         '## A fonte: fala e folha juntas\n',
         'A fala e a folha do storyboard nascem juntas, frase a frase, em [`visionario_video/`](../../../matematica-olimpica/producao/visionario_video/__init__.py) (' + ', '.join(f'`m{m}.py` aulas {r.start} a {r.stop - 1}' for m, r in MODULOS.items()) + '). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. `Z(...)` é a fala do Zappy, com a voz dele. Os figurinos e os cenários têm a descrição na própria fonte (`FIGURINOS`, `CENARIOS`), e cada aula guarda também o `rever` dos dois momentos do jogo. O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos. Para mudar uma frase ou uma cena:\n',
@@ -163,16 +160,14 @@ def readme(aulas, clipes, fontes):
         '- **Clipe 3 (`video-N-conferir`, aulas 1 a 23, depois do Faça você)**: "Prova ou contraexemplo". O argumento do Dedé ou da Debinha, escrito em linhas, conclui que algo vale sempre usando uma condição que não vale sempre; quem assiste procura o caso que derruba a conclusão na pausa, a Helena explica sem julgar, nomeia a condição e o domínio, e o clipe termina num pedido para enunciar a condição ou completar a prova em voz alta. Fecha a aula com "Quando terminar, clique em Concluir aula.". Nas aulas 24 a 42, o Faça você fecha a aula.',
         '- **Pausa de participação**: cada `[short pause]` da fala é uma pausa de 3 s na edição. A imagem fica parada, a Helena fica em `escuta` com a boca em repouso, e nada se revela antes do fim. Na geração do ElevenLabs a tag marca o lugar; o silêncio de 3 s é ajustado na montagem. Entre os clipes, `[long pause]`, com uns 3 s para o corte.',
         '- **Professora**: Helena em todos os clipes, com o figurino `helena-aula`. Entra no começo, sai do quadro nos planos `detalhe`, `superior` e `comparacao` (só a voz conduz) e volta no convite final.',
-        '- **Dedé e Debinha**: na versão Visionário, atuam sem voz própria; quando a Helena conta o que um deles pensou, ele reage com pose e expressão contidas (e, no engano, um balão de pensamento com a conta). A discordância é respeitosa e o humor vem da situação; ninguém é ridicularizado por errar.',
+        f'- **Dedé e Debinha**: na versão Visionário, atuam na cena e, em {len(com_criancas)} clipes (no máximo um por aula; tabela abaixo), dizem uma frase curta de adolescente de 15 a 17 anos com a própria voz, de até catorze palavras: uma aposta, uma objeção ou um plano, nunca a resposta. Nunca falam no clipe em que o Zappy fala, na abertura do curso nem na pausa, e a Helena não repete nem conta o que eles disseram. No resto do tempo, quando a Helena conta o que um deles pensou, ele reage com pose e expressão contidas (e, no engano, um balão de pensamento com a conta). A discordância é respeitosa e o humor vem da situação; ninguém é ridicularizado por errar.',
         f'- **Zappy**: entra só quando a cena precisa dele, em {len(com_zappy)} dos {n_clipes} clipes (no máximo uma vez por aula; tabela abaixo), como parceiro de teste ou contraponto, com humor breve. A fala dele é uma frase curta na voz dele: a Helena grava o clipe inteiro com a frase, e a montagem troca pela tomada do Zappy (`../vozes/zappy-videos.elevenlabs.txt`). Ele nunca dá a resposta, nunca diz se algo está certo, nunca se mexe nem fala na pausa e nunca fica perto do resultado. Arte oficial, sem redesenho. Na página, ele acompanha o Faça você.',
+        '- **Vozes na montagem**: a Helena grava o clipe inteiro, com as frases do Zappy, do Dedé e da Debinha, para dar o tempo; no Estúdio, `dialogos` troca só aquele trecho pela tomada de quem fala, e só a boca de quem fala se mexe. As vozes nunca se sobrepõem. Ouvir um teste da voz do Dedé e da Debinha antes de gravar o curso: se soar como adulto imitando adolescente, a frase volta para a narração da Helena.',
         '- **Texto na cena**: numerais grandes (56 px ou mais), etiquetas de medida, a notação que a fala explica, as linhas numeradas da prova e as linhas do cartão do plano e do quadro de fronteira, de até seis palavras. A fala diz tudo; nenhuma frase escrita é necessária para entender a cena. A câmera fica parada enquanto um número, uma conta ou uma tabela está sendo lida.',
         '',
         '## O quadro de fronteira e a prova em linhas\n',
         f'A bancada de projeto do Laboratório de ideias vira dois componentes. O **quadro de fronteira** tem três áreas fixas, sempre na mesma ordem e posição, com os rótulos **Afirmação**, **Casos** e **Condição**: a afirmação geral entra na primeira área, os casos testados vão para a segunda (o que só confirma ganha um tique, o que derruba a afirmação ganha um contorno e a afirmação é riscada, nunca apagada), e a condição que a salva ocupa a terceira, pulsando vazia durante a pausa. Aparece em {len(quadro)} clipes: {", ".join(quadro)}. A **prova em linhas** é um quadro branco com linhas numeradas, escritas uma de cada vez; a linha que usa uma condição sem dizer ganha contorno, e a correção entra ao lado, sem apagar a original. Aparece em {len(prova)} clipes: {", ".join(prova)}. Nos planos de comparação, os dois métodos ocupam metades fixas do quadro, com a mesma escala e o mesmo estado inicial, e só o lado em discussão se mexe.\n',
-        '## Onde o Zappy entra\n',
-        '| Clipe | A fala dele (voz do Zappy) | Função |', '| --- | --- | --- |',
-        *[f'| `{c["clipe"]}` | “{e["ancora"]}” | {next((l["funcao"] for l in linhas_do_zappy(c)), "")} |' for c in com_zappy for e in c['eventos'] if e.get('alvo') == 'zappy' and e.get('pose') == 'falando'],
-        '',
+        *secao_das_vozes(fontes, chaves, montar),
         '## Elenco e figurino\n',
         'O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2d/edisvg/`) já tem a Helena e o Dedé e a Debinha na versão Visionário (15 a 17 anos), de frente, com rig completo, e o Zappy na arte oficial. Como manda a [identidade dos personagens](../../../matematica-olimpica/IDENTIDADE-E-PERSONAGENS.md), são adolescentes mais velhos, reconhecíveis, com postura e contexto adequados à autonomia do perfil: a identidade é o rosto, o cabelo e os óculos, mais a cor-assinatura (azul e tênis vermelho no Dedé, rosa na Debinha). O figurino é uma camada do rig e muda pela idade, pelo sexo e pela função da cena (jaqueta e blazer, uniforme do Ensino Médio, roupa de trabalho ou de treino); o cabelo e os óculos nunca mudam.\n',
         '| Figurino | Quem | Roupa | Aulas | Situação no acervo |', '| --- | --- | --- | --- | --- |',
@@ -183,7 +178,7 @@ def readme(aulas, clipes, fontes):
         md.append(f'| `{fig}` | {quem} | {roupa} | {aulas_fig} | {estado} |')
     md += ['', '## Poses, expressões e vistas\n', '| Pose | Quem usa (vezes) | Existe? | Como fazer |', '| --- | --- | --- | --- |']
     for pose in POSES:
-        quem = [f'{ELENCO[a].split()[0]} ({poses[(pose, a)]})' for a in ELENCO if poses[(pose, a)]]
+        quem = [f'{ELENCO[a].split()[0]} ({poses[(pose, a)]})' for a in ELENCO if a != 'zappy' and poses[(pose, a)]]
         if quem:
             estado, como = POSE_NO_ACERVO[pose]
             md.append(f'| `{pose}` | {", ".join(quem)} | {estado} | {como} |')
@@ -224,7 +219,7 @@ def readme(aulas, clipes, fontes):
            '1. As poses e os conjuntos de expressão que faltam no Dedé e na Debinha Visionário (as mesmas das outras faixas, no corpo de 15 a 17 anos).',
            f'2. O quadro de fronteira, o cartão do plano e a prova em linhas (três componentes só, com rótulos trocáveis), o `palco-do-jogo` com os {len(aulas)} casos e os cenários mais usados ({", ".join(f"`{c}`" for c in principais)}: {cobertos} dos {n_clipes} clipes).',
            '3. Os figurinos de escola (`dede-visionario-escola`, `debinha-visionario-escola`); depois os de cena.',
-           f'4. Uma aula piloto inteira: a {PILOTO}, para testar a voz, as pausas de 3 s, o quadro de fronteira, a comparação dos dois métodos, a notação, a previsão antes do jogo, a prova ou contraexemplo depois do Faça você, a troca da voz do Zappy e o tempo dos gestos antes das outras {len(aulas) - 1}.']
+           f'4. Uma aula piloto inteira: a {PILOTO}, para testar a voz, as pausas de 3 s, o quadro de fronteira, a comparação dos dois métodos, a notação, a previsão antes do jogo, a prova ou contraexemplo depois do Faça você, a troca das vozes do Zappy, do Dedé e da Debinha e o tempo dos gestos antes das outras {len(aulas) - 1}.']
     return '\n'.join(md) + '\n'
 
 
@@ -271,6 +266,8 @@ def montar_arquivos():
                     eventos.append(dict(ancora=l['ancora'], alvo=l['alvo'], mecanismo=l['mecanismo'], detalhe=l['imagem']))
                 for quem, pose, expr in atores(l['atuacao']):
                     ev = dict(ancora=l['ancora'], alvo=QUEM_ID[quem], pose=pose)
+                    if pose == 'falando' and l.get('tom'):
+                        ev['tom'] = l['tom']
                     if expr:
                         ev['expressao'] = expr
                     if quem == 'h' and l['pausaS']:
@@ -289,7 +286,8 @@ def montar_arquivos():
                  fonteDaFala='curso-editorial.json (de matematica-olimpica/producao/visionario_video/)', clipes=clipes)
     arquivos['cenas.json'] = json.dumps(cenas, ensure_ascii=False, indent=2) + '\n'
     arquivos['README.md'] = readme(aulas, clipes, fontes)
-    arquivos['../vozes/zappy-videos.elevenlabs.txt'] = lote_de_voz(clipes)
+    for arquivo, texto in lotes(clipes).items():
+        arquivos['../vozes/' + arquivo] = texto
     return arquivos
 
 

@@ -10,14 +10,17 @@ Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Na pista de skate do bairro, o Dedé mediu duas rampas.” | conjunto | Pista; duas rampas de madeira, uma com “13 dm” na subida e “5 dm” de altura, outra com “26 dm” e “10 dm”; “mais íngreme?” sobre a maior; Dedé com a trena, Debinha com o skate. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `apontar-d` (duvida) | rampas | situar e registrar a hipótese |
-| 2 | “Como comparar a inclinação sem olhar só para a altura?” | detalhe | Nada se mexe; as duas rampas paradas, lado a lado. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | pôr a hipótese à prova |
-| 3 | “Chame de teta o ângulo da rampa com o chão.” | detalhe | θ no pé de cada rampa; sen θ = oposto / hipotenusa, com “oposto: de frente para θ” e “hipotenusa: de frente para o ângulo reto”; 5/13 e 10/26 = 5/13. | só a voz da Helena | rampas | notação com significado |
-| 4 | “Por que o seno depende só do ângulo?” | detalhe | A rampa pequena se amplia sobre a grande; os lados correspondentes ligados por “× k”; k · oposto / (k · hipotenusa) = oposto / hipotenusa; embaixo, “θ agudo: 0 < sen θ < 1”. | só a voz da Helena | seno | mostrar por que vale |
-| 5 | “Agora uma afirmação: quanto maior a rampa, maior o seno do ângulo dela.” | detalhe | O quadro de fronteira com as três áreas fixas; em Afirmação, “rampa maior → seno maior”; em Casos, “13 e 5: 5/13; 25 e 24: 24/25 ✓”. | Dedé `pensar` (curiosa) | seno | pôr uma afirmação à prova |
-| 6 | “Que rampa desta pista derruba a afirmação?” | detalhe | Nada se mexe; uma linha vazia em Casos. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | procurar o contraexemplo |
-| 7 | “A de vinte e seis: é maior que a de treze e tem o mesmo seno.” | detalhe | Em Casos, “26 e 10: 10/26 = 5/13 ✗”; em Condição, “o ângulo cresce”. | Debinha `pensar` (descoberta); Dedé `repouso` | casos | nomear a condição |
-| 8 | “Diga qual das duas rampas da pista é mais íngreme, e por quê.” | conjunto | As duas rampas com “5/13” e o quadro de fronteira parados lado a lado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 1 | “Na pista de skate do bairro, o Dedé mediu duas rampas.” | conjunto | Pista; duas rampas de madeira, uma com “13 dm” na subida e “5 dm” de altura, outra com “26 dm” e “10 dm”; Dedé com a trena, Debinha com o skate. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | rampas | situar |
+| 2 | “Duvido que a menor seja tão íngreme: a maior sobe muito mais.” | conjunto | Debinha fala, apontando a rampa maior com o skate; sobre ela aparece “mais íngreme?”; nada mais se mexe. | Debinha `falando`; Helena `escuta` (curiosa); Dedé `repouso` | rampas | a aposta da Debinha |
+| 3 | “Como comparar a inclinação sem olhar só para a altura?” | detalhe | Nada se mexe; as duas rampas paradas, lado a lado. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | pôr a hipótese à prova |
+| 4 | “Chame de teta o ângulo da rampa com o chão.” | detalhe | θ no pé de cada rampa; sen θ = oposto / hipotenusa, com “oposto: de frente para θ” e “hipotenusa: de frente para o ângulo reto”; 5/13 e 10/26 = 5/13. | só a voz da Helena | rampas | notação com significado |
+| 5 | “Por que o seno depende só do ângulo?” | detalhe | A rampa pequena se amplia sobre a grande; os lados correspondentes ligados por “× k”; k · oposto / (k · hipotenusa) = oposto / hipotenusa; embaixo, “θ agudo: 0 < sen θ < 1”. | só a voz da Helena | seno | mostrar por que vale |
+| 6 | “Agora uma afirmação: quanto maior a rampa, maior o seno do ângulo dela.” | detalhe | O quadro de fronteira com as três áreas fixas; em Afirmação, “rampa maior → seno maior”; em Casos, “13 e 5: 5/13; 25 e 24: 24/25 ✓”. | Dedé `pensar` (curiosa) | seno | pôr uma afirmação à prova |
+| 7 | “Que rampa desta pista derruba a afirmação?” | detalhe | Nada se mexe; uma linha vazia em Casos. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | procurar o contraexemplo |
+| 8 | “A de vinte e seis: é maior que a de treze e tem o mesmo seno.” | detalhe | Em Casos, “26 e 10: 10/26 = 5/13 ✗”; em Condição, “o ângulo cresce”. | Debinha `pensar` (descoberta); Dedé `repouso` | casos | nomear a condição |
+| 9 | “Diga qual das duas rampas da pista é mais íngreme, e por quê.” | conjunto | As duas rampas com “5/13” e o quadro de fronteira parados lado a lado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Duvido que a menor seja tão íngreme: a maior sobe muito mais.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** as duas rampas com o mesmo seno escrito e o quadro de fronteira com a condição, parados, enquanto quem assiste diz qual rampa é mais íngreme.
 

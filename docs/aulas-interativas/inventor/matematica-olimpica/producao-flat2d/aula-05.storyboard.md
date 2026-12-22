@@ -45,17 +45,20 @@ Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-5-conferir · Olho no raciocínio: o último algarismo
 
-Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `parque-de-diversoes` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `parque-de-diversoes` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na excursão ao parque de diversões, cada carrinho da montanha-russa leva três pessoas, e a turma tem vinte e dois alunos.” | conjunto | Plataforma da montanha-russa; Dedé e Debinha na fila, com a turma desenhada como silhuetas atrás; os carrinhos de três lugares parados. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | carrinhos | situar |
-| 2 | “A Debinha nem fez conta: vinte e dois termina em dois, então vão sobrar duas pessoas para o último carrinho.” | conjunto | Um balão de pensamento sobre a Debinha: 22 termina em 2 → sobram 2. | Debinha `pensar`; Dedé `repouso` | carrinhos | mostrar o engano |
-| 3 | “Onde está a falha nesse atalho?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | localizar a falha |
-| 4 | “O último algarismo conta o que sobra em grupos de dez, e não de três.” | detalhe | 22 bolinhas se arrumam em 7 grupos de 3 e 1 solta; embaixo, 22 = 3 × 7 + 1. | só a voz da Helena | balão | explicar o engano |
-| 5 | “O atalho funciona para grupos de dez, de cinco e de dois, porque esses grupos cabem certinho em dez.” | detalhe | Uma dezena de bolinhas: separa-se em 2 grupos de 5 e em 5 grupos de 2, sem sobra; em grupos de 3, sobra 1. | só a voz da Helena | grupos de 22 | o limite do atalho |
-| 6 | “No fim, a pessoa que sobrou foi no carrinho seguinte, com outra turma.” | conjunto | Debinha ri e aponta o último carrinho, com um lugar ocupado e dois vazios; Dedé acena. | Helena `apresentar` (satisfeita); Debinha `surpresa`; Dedé `comemorar` | carrinhos | mostrar o resultado |
-| 7 | “Explique em voz alta, como se fosse para a Debinha, por que terminar em dois não diz a sobra em grupos de três.” | medio | A cena parada nos grupos de 3 e na conta. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 2 | “A Debinha nem fez conta.” | conjunto | Um balão de pensamento sobre a Debinha: 22 termina em 2 → sobram 2. | Debinha `pensar`; Dedé `repouso` | carrinhos | mostrar o engano |
+| 3 | “Vinte e dois termina em dois: sobram duas pessoas para o último carrinho.” | conjunto | Debinha fala, apontando os carrinhos; nada mais se mexe. | Debinha `falando`; Dedé `repouso` | carrinhos | mostrar o engano |
+| 4 | “Onde está a falha nesse atalho?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | localizar a falha |
+| 5 | “O último algarismo conta o que sobra em grupos de dez, e não de três.” | detalhe | 22 bolinhas se arrumam em 7 grupos de 3 e 1 solta; embaixo, 22 = 3 × 7 + 1. | só a voz da Helena | balão | explicar o engano |
+| 6 | “O atalho funciona para grupos de dez, de cinco e de dois, porque esses grupos cabem certinho em dez.” | detalhe | Uma dezena de bolinhas: separa-se em 2 grupos de 5 e em 5 grupos de 2, sem sobra; em grupos de 3, sobra 1. | só a voz da Helena | grupos de 22 | o limite do atalho |
+| 7 | “No fim, a pessoa que sobrou foi no carrinho seguinte, com outra turma.” | conjunto | Debinha ri e aponta o último carrinho, com um lugar ocupado e dois vazios; Dedé acena. | Helena `apresentar` (satisfeita); Debinha `surpresa`; Dedé `comemorar` | carrinhos | mostrar o resultado |
+| 8 | “Explique em voz alta, como se fosse para a Debinha, por que terminar em dois não diz a sobra em grupos de três.” | medio | A cena parada nos grupos de 3 e na conta. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Vinte e dois termina em dois: sobram duas pessoas para o último carrinho.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** as vinte e duas bolinhas em sete grupos de três e uma solta, com a conta ao lado, enquanto quem assiste explica em voz alta.
 

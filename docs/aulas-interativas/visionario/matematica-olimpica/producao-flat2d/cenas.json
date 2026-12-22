@@ -431,7 +431,7 @@
       "clipe": "video-1-conferir",
       "aula": 1,
       "titulo": "Prova ou contraexemplo: o maior número par",
-      "duracaoEstimadaS": 90,
+      "duracaoEstimadaS": 92,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -447,7 +447,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "O Dedé quer o maior número possível e escreveu em linhas.",
+          "ancora": "Ele escreveu em linhas.",
           "plano": "detalhe",
           "alvo": "prova-em-linhas"
         },
@@ -486,7 +486,24 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O Dedé quer o maior número possível e escreveu em linhas.",
+          "ancora": "Quero a cédula com o maior número par: vou de ordem decrescente.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Quero a cédula com o maior número par: vou de ordem decrescente.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Quero a cédula com o maior número par: vou de ordem decrescente.",
+          "alvo": "debinha-visionario",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Ele escreveu em linhas.",
           "alvo": "prova-em-linhas",
           "mecanismo": "aparecer",
           "detalhe": "Prova em linhas numeradas, uma de cada vez: 1. “Decrescente dá o maior.” 2. “2, 5, 8 → 852, par.” 3. “2, 6, 4 → 642, par.” 4. “Logo, decrescente dá sempre o maior par.”"
@@ -923,7 +940,7 @@
       "clipe": "video-2-conferir",
       "aula": 2,
       "titulo": "Prova ou contraexemplo: o desconto que volta",
-      "duracaoEstimadaS": 91,
+      "duracaoEstimadaS": 96,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -976,6 +993,23 @@
           "ancora": "Na loja online, o tênis que a Debinha quer custa duzentos reais.",
           "alvo": "debinha-visionario",
           "pose": "sentado"
+        },
+        {
+          "ancora": "Perde e ganha a mesma porcentagem: aposto que fica elas por elas.",
+          "alvo": "debinha-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Perde e ganha a mesma porcentagem: aposto que fica elas por elas.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Perde e ganha a mesma porcentagem: aposto que fica elas por elas.",
+          "alvo": "dede-visionario",
+          "pose": "repouso"
         },
         {
           "ancora": "Ela escreveu em linhas.",
@@ -1457,7 +1491,7 @@
       "clipe": "video-3-conferir",
       "aula": 3,
       "titulo": "Prova ou contraexemplo: o aniversário que anda um dia",
-      "duracaoEstimadaS": 90,
+      "duracaoEstimadaS": 88,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -1468,7 +1502,7 @@
       "objetos": ["calendario-do-ano", "prova-em-linhas", "conta-do-resto"],
       "planos": [
         {
-          "ancora": "O aniversário do Dedé caiu numa quarta-feira este ano, e ele quer prever o dia da semana dos próximos sem abrir o calendário.",
+          "ancora": "O aniversário do Dedé caiu numa quarta-feira este ano.",
           "plano": "conjunto",
           "alvo": "cena"
         },
@@ -1490,24 +1524,41 @@
       ],
       "eventos": [
         {
-          "ancora": "O aniversário do Dedé caiu numa quarta-feira este ano, e ele quer prever o dia da semana dos próximos sem abrir o calendário.",
+          "ancora": "O aniversário do Dedé caiu numa quarta-feira este ano.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Sala do Ensino Médio; Dedé de uniforme com o calendário do ano aberto na carteira; Debinha ao lado. Helena à esquerda."
         },
         {
-          "ancora": "O aniversário do Dedé caiu numa quarta-feira este ano, e ele quer prever o dia da semana dos próximos sem abrir o calendário.",
+          "ancora": "O aniversário do Dedé caiu numa quarta-feira este ano.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O aniversário do Dedé caiu numa quarta-feira este ano, e ele quer prever o dia da semana dos próximos sem abrir o calendário.",
+          "ancora": "O aniversário do Dedé caiu numa quarta-feira este ano.",
           "alvo": "dede-visionario",
           "pose": "sentado"
         },
         {
-          "ancora": "O aniversário do Dedé caiu numa quarta-feira este ano, e ele quer prever o dia da semana dos próximos sem abrir o calendário.",
+          "ancora": "O aniversário do Dedé caiu numa quarta-feira este ano.",
+          "alvo": "debinha-visionario",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Quero prever o dia dos próximos aniversários sem abrir o calendário.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Quero prever o dia dos próximos aniversários sem abrir o calendário.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Quero prever o dia dos próximos aniversários sem abrir o calendário.",
           "alvo": "debinha-visionario",
           "pose": "sentado"
         },
@@ -1966,7 +2017,7 @@
       "clipe": "video-4-conferir",
       "aula": 4,
       "titulo": "Prova ou contraexemplo: a corrida que dobra",
-      "duracaoEstimadaS": 76,
+      "duracaoEstimadaS": 81,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -2018,6 +2069,23 @@
         {
           "ancora": "A Debinha usa o app de transporte para ir ao estágio.",
           "alvo": "debinha-visionario",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Isso é óbvio: o dobro de quilômetros, o dobro do preço.",
+          "alvo": "debinha-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Isso é óbvio: o dobro de quilômetros, o dobro do preço.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Isso é óbvio: o dobro de quilômetros, o dobro do preço.",
+          "alvo": "dede-visionario",
           "pose": "sentado"
         },
         {
@@ -2458,7 +2526,7 @@
       "clipe": "video-5-conferir",
       "aula": 5,
       "titulo": "Prova ou contraexemplo: produto, MDC e MMC com três números",
-      "duracaoEstimadaS": 94,
+      "duracaoEstimadaS": 96,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -2469,7 +2537,7 @@
       "objetos": ["simulado-da-olimpiada", "prova-em-linhas", "decomposicao-em-primos"],
       "planos": [
         {
-          "ancora": "No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC, e quis estender para três.",
+          "ancora": "No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC.",
           "plano": "conjunto",
           "alvo": "cena"
         },
@@ -2491,24 +2559,41 @@
       ],
       "eventos": [
         {
-          "ancora": "No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC, e quis estender para três.",
+          "ancora": "No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Sala do Ensino Médio; Dedé de uniforme com a folha do simulado; Debinha ao lado. Helena à esquerda."
         },
         {
-          "ancora": "No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC, e quis estender para três.",
+          "ancora": "No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC, e quis estender para três.",
+          "ancora": "No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC.",
           "alvo": "dede-visionario",
           "pose": "sentado"
         },
         {
-          "ancora": "No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC, e quis estender para três.",
+          "ancora": "No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC.",
+          "alvo": "debinha-visionario",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Se vale para dois números, tenho certeza que vale para três.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Se vale para dois números, tenho certeza que vale para três.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Se vale para dois números, tenho certeza que vale para três.",
           "alvo": "debinha-visionario",
           "pose": "sentado"
         },
@@ -3416,7 +3501,7 @@
       "clipe": "video-7-conferir",
       "aula": 7,
       "titulo": "Prova ou contraexemplo: a poupança que sempre ganha",
-      "duracaoEstimadaS": 97,
+      "duracaoEstimadaS": 102,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -3467,6 +3552,23 @@
         },
         {
           "ancora": "A Debinha e o Dedé juntam dinheiro para a viagem de formatura.",
+          "alvo": "dede-visionario",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Comecei bem na frente do Dedé: aposto que fico na frente sempre.",
+          "alvo": "debinha-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Comecei bem na frente do Dedé: aposto que fico na frente sempre.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Comecei bem na frente do Dedé: aposto que fico na frente sempre.",
           "alvo": "dede-visionario",
           "pose": "repouso"
         },
@@ -3869,7 +3971,7 @@
       "clipe": "video-8-conferir",
       "aula": 8,
       "titulo": "Prova ou contraexemplo: a curva que zera em dois pontos",
-      "duracaoEstimadaS": 107,
+      "duracaoEstimadaS": 113,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -3920,6 +4022,23 @@
         },
         {
           "ancora": "No jogo que o Dedé publica no Estúdio, uma plataforma segue a curva de um polinômio P, que vale zero em x igual a dois e em x igual a três.",
+          "alvo": "debinha-visionario",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Zera em dois e em três, então já sei a fórmula da curva.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Zera em dois e em três, então já sei a fórmula da curva.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Zera em dois e em três, então já sei a fórmula da curva.",
           "alvo": "debinha-visionario",
           "pose": "repouso"
         },
@@ -4812,7 +4931,7 @@
       "clipe": "video-10-conferir",
       "aula": 10,
       "titulo": "Prova ou contraexemplo: o passo sem a base",
-      "duracaoEstimadaS": 103,
+      "duracaoEstimadaS": 100,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -4863,6 +4982,23 @@
         },
         {
           "ancora": "Na gincana, cada rodada vale o dobro do número dela: dois, quatro, seis pontos.",
+          "alvo": "debinha-visionario",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Meu chute para essa soma: n ao quadrado mais n mais um.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Meu chute para essa soma: n ao quadrado mais n mais um.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Meu chute para essa soma: n ao quadrado mais n mais um.",
           "alvo": "debinha-visionario",
           "pose": "repouso"
         },
@@ -5255,7 +5391,7 @@
       "clipe": "video-11-conferir",
       "aula": 11,
       "titulo": "Prova ou contraexemplo: cada amigo com pelo menos uma",
-      "duracaoEstimadaS": 99,
+      "duracaoEstimadaS": 104,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -5271,7 +5407,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Linha um: cada divisão vira uma fila de balas e dois separadores.",
+          "ancora": "Ele escreveu a contagem em linhas.",
           "plano": "detalhe",
           "alvo": "prova-em-linhas"
         },
@@ -5310,7 +5446,24 @@
           "pose": "sentado"
         },
         {
-          "ancora": "Linha um: cada divisão vira uma fila de balas e dois separadores.",
+          "ancora": "Já sei: é a mesma conta das sessões, com fila e separadores.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Já sei: é a mesma conta das sessões, com fila e separadores.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Já sei: é a mesma conta das sessões, com fila e separadores.",
+          "alvo": "debinha-visionario",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Ele escreveu a contagem em linhas.",
           "alvo": "prova-em-linhas",
           "mecanismo": "aparecer",
           "detalhe": "Prova em linhas numeradas, uma de cada vez: 1. “Cada divisão é uma fila de balas e 2 separadores.” 2. “A fila tem n + 2 posições.” 3. “Escolho 2 posições: (n + 2)(n + 1) ÷ 2.” 4. “Vale sempre, também com pelo menos 1 para cada.”"
@@ -5684,7 +5837,7 @@
       "clipe": "video-12-conferir",
       "aula": 12,
       "titulo": "Prova ou contraexemplo: a primeira casa nunca muda",
-      "duracaoEstimadaS": 78,
+      "duracaoEstimadaS": 83,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -5700,7 +5853,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Linha um: o último algarismo é par, cinco opções.",
+          "ancora": "Ela escreveu a contagem em linhas.",
           "plano": "detalhe",
           "alvo": "prova-em-linhas"
         },
@@ -5739,7 +5892,24 @@
           "pose": "sentado"
         },
         {
-          "ancora": "Linha um: o último algarismo é par, cinco opções.",
+          "ancora": "Etapa por etapa, multiplico as opções e pronto, sem caso especial.",
+          "alvo": "debinha-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Etapa por etapa, multiplico as opções e pronto, sem caso especial.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Etapa por etapa, multiplico as opções e pronto, sem caso especial.",
+          "alvo": "dede-visionario",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Ela escreveu a contagem em linhas.",
           "alvo": "prova-em-linhas",
           "mecanismo": "aparecer",
           "detalhe": "Prova em linhas numeradas, uma de cada vez: 1. “Último: par, 5 opções.” 2. “Primeiro: nem 0 nem o último, 8 opções.” 3. “Meio: 8 opções.” 4. “5 · 8 · 8 = 320.”"
@@ -6144,7 +6314,7 @@
       "clipe": "video-13-conferir",
       "aula": 13,
       "titulo": "Prova ou contraexemplo: duplas que somam doze",
-      "duracaoEstimadaS": 81,
+      "duracaoEstimadaS": 84,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -6155,12 +6325,12 @@
       "objetos": ["cartoes-de-um-a-onze", "prova-em-linhas", "duplas-em-caixas"],
       "planos": [
         {
-          "ancora": "Para o treino da olimpíada, o Dedé quer provar: escolhendo seis números quaisquer de um a onze, sempre há dois que somam doze.",
+          "ancora": "Para o treino da olimpíada, o Dedé tem onze cartões, numerados de um a onze.",
           "plano": "conjunto",
           "alvo": "cena"
         },
         {
-          "ancora": "Linha um: formo duplas que somam doze, um e onze, dois e dez, três e nove, quatro e oito, cinco e sete.",
+          "ancora": "Ele escreveu a prova em linhas.",
           "plano": "detalhe",
           "alvo": "prova-em-linhas"
         },
@@ -6177,29 +6347,46 @@
       ],
       "eventos": [
         {
-          "ancora": "Para o treino da olimpíada, o Dedé quer provar: escolhendo seis números quaisquer de um a onze, sempre há dois que somam doze.",
+          "ancora": "Para o treino da olimpíada, o Dedé tem onze cartões, numerados de um a onze.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Bancada de projeto; Dedé com onze cartões numerados de 1 a 11; Debinha ao lado. Helena à esquerda."
         },
         {
-          "ancora": "Para o treino da olimpíada, o Dedé quer provar: escolhendo seis números quaisquer de um a onze, sempre há dois que somam doze.",
+          "ancora": "Para o treino da olimpíada, o Dedé tem onze cartões, numerados de um a onze.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Para o treino da olimpíada, o Dedé quer provar: escolhendo seis números quaisquer de um a onze, sempre há dois que somam doze.",
+          "ancora": "Para o treino da olimpíada, o Dedé tem onze cartões, numerados de um a onze.",
           "alvo": "dede-visionario",
           "pose": "sentado"
         },
         {
-          "ancora": "Para o treino da olimpíada, o Dedé quer provar: escolhendo seis números quaisquer de um a onze, sempre há dois que somam doze.",
+          "ancora": "Para o treino da olimpíada, o Dedé tem onze cartões, numerados de um a onze.",
           "alvo": "debinha-visionario",
           "pose": "sentado"
         },
         {
-          "ancora": "Linha um: formo duplas que somam doze, um e onze, dois e dez, três e nove, quatro e oito, cinco e sete.",
+          "ancora": "Meu palpite: com seis números de um a onze, dois sempre somam doze.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Meu palpite: com seis números de um a onze, dois sempre somam doze.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Meu palpite: com seis números de um a onze, dois sempre somam doze.",
+          "alvo": "debinha-visionario",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Ele escreveu a prova em linhas.",
           "alvo": "prova-em-linhas",
           "mecanismo": "aparecer",
           "detalhe": "Prova em linhas numeradas, uma de cada vez: 1. “Duplas de soma 12: 1 e 11, 2 e 10, 3 e 9, 4 e 8, 5 e 7.” 2. “5 duplas: 5 caixas.” 3. “6 números em 5 caixas: 2 na mesma.” 4. “Sempre há 2 que somam 12.”"
@@ -6579,7 +6766,7 @@
       "clipe": "video-14-conferir",
       "aula": 14,
       "titulo": "Prova ou contraexemplo: todo polígono regular ladrilha?",
-      "duracaoEstimadaS": 86,
+      "duracaoEstimadaS": 91,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -6595,7 +6782,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Linha um: em volta de um ponto do piso cabem trezentos e sessenta graus.",
+          "ancora": "Ela escreveu um argumento em linhas.",
           "plano": "detalhe",
           "alvo": "prova-em-linhas"
         },
@@ -6634,7 +6821,24 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Linha um: em volta de um ponto do piso cabem trezentos e sessenta graus.",
+          "ancora": "Qualquer polígono regular serve: é só ir juntando peças em volta.",
+          "alvo": "debinha-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Qualquer polígono regular serve: é só ir juntando peças em volta.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Qualquer polígono regular serve: é só ir juntando peças em volta.",
+          "alvo": "dede-visionario",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Ela escreveu um argumento em linhas.",
           "alvo": "prova-em-linhas",
           "mecanismo": "aparecer",
           "detalhe": "Prova em linhas numeradas, uma de cada vez: 1. “Em volta de um ponto: 360°.” 2. “Ângulo do regular: (n − 2) · 180° ÷ n.” 3. “Junto peças até fechar.” 4. “Todo regular ladrilha.”"
@@ -7074,12 +7278,12 @@
       "objetos": ["retangulos-na-malha", "prova-em-linhas"],
       "planos": [
         {
-          "ancora": "Na aula de Matemática, o Dedé quer provar: quando o perímetro de um retângulo dobra, a área fica quatro vezes maior.",
+          "ancora": "Na aula de Matemática, o Dedé testou dois retângulos na malha.",
           "plano": "conjunto",
           "alvo": "cena"
         },
         {
-          "ancora": "Linha um: o retângulo dois por três tem perímetro dez e área seis.",
+          "ancora": "Ele escreveu em linhas.",
           "plano": "detalhe",
           "alvo": "prova-em-linhas"
         },
@@ -7096,29 +7300,46 @@
       ],
       "eventos": [
         {
-          "ancora": "Na aula de Matemática, o Dedé quer provar: quando o perímetro de um retângulo dobra, a área fica quatro vezes maior.",
+          "ancora": "Na aula de Matemática, o Dedé testou dois retângulos na malha.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Sala do Ensino Médio; Dedé de uniforme à carteira com uma folha de malha quadriculada; Debinha ao lado. Helena à esquerda."
         },
         {
-          "ancora": "Na aula de Matemática, o Dedé quer provar: quando o perímetro de um retângulo dobra, a área fica quatro vezes maior.",
+          "ancora": "Na aula de Matemática, o Dedé testou dois retângulos na malha.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Na aula de Matemática, o Dedé quer provar: quando o perímetro de um retângulo dobra, a área fica quatro vezes maior.",
+          "ancora": "Na aula de Matemática, o Dedé testou dois retângulos na malha.",
           "alvo": "dede-visionario",
           "pose": "sentado"
         },
         {
-          "ancora": "Na aula de Matemática, o Dedé quer provar: quando o perímetro de um retângulo dobra, a área fica quatro vezes maior.",
+          "ancora": "Na aula de Matemática, o Dedé testou dois retângulos na malha.",
           "alvo": "debinha-visionario",
           "pose": "sentado"
         },
         {
-          "ancora": "Linha um: o retângulo dois por três tem perímetro dez e área seis.",
+          "ancora": "Dobrei o perímetro e a área quadruplicou: vale para qualquer retângulo.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Dobrei o perímetro e a área quadruplicou: vale para qualquer retângulo.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Dobrei o perímetro e a área quadruplicou: vale para qualquer retângulo.",
+          "alvo": "debinha-visionario",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Ele escreveu em linhas.",
           "alvo": "prova-em-linhas",
           "mecanismo": "aparecer",
           "detalhe": "Prova em linhas numeradas, uma de cada vez: 1. “2 × 3: perímetro 10, área 6.” 2. “4 × 6: perímetro 20, área 24.” 3. “Perímetro × 2, área × 4.” 4. “Vale para todo retângulo com o perímetro dobrado.”"
@@ -7198,7 +7419,7 @@
       "clipe": "video-16-ideia",
       "aula": 16,
       "titulo": "O mastro da rádio",
-      "duracaoEstimadaS": 117,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena", "debinha-visionario", "dede-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -7220,9 +7441,9 @@
           "alvo": "cena"
         },
         {
-          "ancora": "O Dedé arriscou: vinte e cinco menos sete, dezoito.",
+          "ancora": "Aposto em vinte e cinco menos sete: dezoito metros de mastro.",
           "plano": "detalhe",
-          "alvo": "triangulo-do-mastro"
+          "alvo": "dede-visionario"
         },
         {
           "ancora": "Aponte a hipotenusa e diga por que o cateto não é a diferença dos lados.",
@@ -7254,16 +7475,22 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O Dedé arriscou: vinte e cinco menos sete, dezoito.",
-          "alvo": "triangulo-do-mastro",
+          "ancora": "Aposto em vinte e cinco menos sete: dezoito metros de mastro.",
+          "alvo": "dede-visionario",
           "mecanismo": "aparecer",
-          "detalhe": "O triângulo mastro, chão e cabo, com o ângulo reto no pé do mastro; ao lado, “25 − 7 = 18?”."
+          "detalhe": "O triângulo mastro, chão e cabo, com o ângulo reto no pé do mastro; Dedé fala, e ao lado aparece “25 − 7 = 18?”; nada mais se mexe."
         },
         {
-          "ancora": "O Dedé arriscou: vinte e cinco menos sete, dezoito.",
+          "ancora": "Aposto em vinte e cinco menos sete: dezoito metros de mastro.",
           "alvo": "dede-visionario",
-          "pose": "apontar-d",
-          "expressao": "duvida"
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Aposto em vinte e cinco menos sete: dezoito metros de mastro.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
         },
         {
           "ancora": "Qual é o lado mais comprido desse triângulo?",
@@ -8049,8 +8276,13 @@
       "objetos": ["tendas", "caixa-de-som", "eixos", "prova-em-linhas"],
       "planos": [
         {
-          "ancora": "Na festa do grêmio, a Debinha quer pôr a caixa de som à mesma distância de três tendas.",
+          "ancora": "Na festa do grêmio, a Debinha cuida do som.",
           "plano": "conjunto",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Ela marcou as tendas num plano: A em zero e zero, B em oito e zero, C em zero e seis.",
+          "plano": "superior",
           "alvo": "cena"
         },
         {
@@ -8071,26 +8303,49 @@
       ],
       "eventos": [
         {
-          "ancora": "Na festa do grêmio, a Debinha quer pôr a caixa de som à mesma distância de três tendas.",
+          "ancora": "Na festa do grêmio, a Debinha cuida do som.",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Pátio visto de cima, como um plano cartesiano; as tendas A = (0, 0), B = (8, 0) e C = (0, 6); a caixa de som num tripé; Debinha com o caderno, Dedé ao lado. Helena à esquerda."
+          "detalhe": "Pátio visto de cima, como um plano cartesiano, com três tendas; a caixa de som num tripé; Debinha com o caderno, Dedé ao lado. Helena à esquerda."
         },
         {
-          "ancora": "Na festa do grêmio, a Debinha quer pôr a caixa de som à mesma distância de três tendas.",
+          "ancora": "Na festa do grêmio, a Debinha cuida do som.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Na festa do grêmio, a Debinha quer pôr a caixa de som à mesma distância de três tendas.",
+          "ancora": "Na festa do grêmio, a Debinha cuida do som.",
           "alvo": "debinha-visionario",
           "pose": "repouso"
         },
         {
-          "ancora": "Na festa do grêmio, a Debinha quer pôr a caixa de som à mesma distância de três tendas.",
+          "ancora": "Na festa do grêmio, a Debinha cuida do som.",
           "alvo": "dede-visionario",
           "pose": "repouso"
+        },
+        {
+          "ancora": "Quero a caixa de som à mesma distância das três tendas.",
+          "alvo": "debinha-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Quero a caixa de som à mesma distância das três tendas.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Quero a caixa de som à mesma distância das três tendas.",
+          "alvo": "dede-visionario",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Ela marcou as tendas num plano: A em zero e zero, B em oito e zero, C em zero e seis.",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "As tendas ganham os rótulos A = (0, 0), B = (8, 0) e C = (0, 6), um de cada vez, quando nomeadas."
         },
         {
           "ancora": "Ela escreveu quatro linhas: o ponto médio de B e C é quatro e três; ele está a cinco de A, de B e de C; a caixa vai nele; logo, em todo triângulo, o ponto médio de um lado está à mesma distância dos três vértices.",
@@ -8554,7 +8809,7 @@
       "clipe": "video-18-conferir",
       "aula": 18,
       "titulo": "Prova ou contraexemplo: o pote com o dobro da largura",
-      "duracaoEstimadaS": 96,
+      "duracaoEstimadaS": 97,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -8605,6 +8860,23 @@
         },
         {
           "ancora": "Na barraca de pipoca do grêmio, o pote pequeno é uma caixa de base dez por oito centímetros e altura doze.",
+          "alvo": "debinha-visionario",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Meu plano: dobrar a largura do pote e levar o dobro de pipoca.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Meu plano: dobrar a largura do pote e levar o dobro de pipoca.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Meu plano: dobrar a largura do pote e levar o dobro de pipoca.",
           "alvo": "debinha-visionario",
           "pose": "repouso"
         },
@@ -8745,7 +9017,7 @@
           "ancora": "Na pista de skate do bairro, o Dedé mediu duas rampas.",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Pista; duas rampas de madeira, uma com “13 dm” na subida e “5 dm” de altura, outra com “26 dm” e “10 dm”; “mais íngreme?” sobre a maior; Dedé com a trena, Debinha com o skate. Helena à esquerda."
+          "detalhe": "Pista; duas rampas de madeira, uma com “13 dm” na subida e “5 dm” de altura, outra com “26 dm” e “10 dm”; Dedé com a trena, Debinha com o skate. Helena à esquerda."
         },
         {
           "ancora": "Na pista de skate do bairro, o Dedé mediu duas rampas.",
@@ -8761,8 +9033,30 @@
         {
           "ancora": "Na pista de skate do bairro, o Dedé mediu duas rampas.",
           "alvo": "debinha-visionario",
-          "pose": "apontar-d",
-          "expressao": "duvida"
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Duvido que a menor seja tão íngreme: a maior sobe muito mais.",
+          "alvo": "debinha-visionario",
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha fala, apontando a rampa maior com o skate; sobre ela aparece “mais íngreme?”; nada mais se mexe."
+        },
+        {
+          "ancora": "Duvido que a menor seja tão íngreme: a maior sobe muito mais.",
+          "alvo": "debinha-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Duvido que a menor seja tão íngreme: a maior sobe muito mais.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Duvido que a menor seja tão íngreme: a maior sobe muito mais.",
+          "alvo": "dede-visionario",
+          "pose": "repouso"
         },
         {
           "ancora": "Como comparar a inclinação sem olhar só para a altura?",
@@ -9193,7 +9487,7 @@
       "clipe": "video-20-ideia",
       "aula": 20,
       "titulo": "Dois chutes no simulado",
-      "duracaoEstimadaS": 105,
+      "duracaoEstimadaS": 103,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -9209,9 +9503,9 @@
           "alvo": "cena"
         },
         {
-          "ancora": "A Debinha arriscou: ou ele acerta alguma, ou não acerta nenhuma, então é meio a meio.",
+          "ancora": "Ou você acerta alguma, ou nenhuma: aposto em meio a meio.",
           "plano": "detalhe",
-          "alvo": "conjectura"
+          "alvo": "debinha-visionario"
         },
         {
           "ancora": "Ponha à prova no quadro: a chance de nenhum acerto é sempre o produto das chances de erro.",
@@ -9248,15 +9542,27 @@
           "pose": "sentado"
         },
         {
-          "ancora": "A Debinha arriscou: ou ele acerta alguma, ou não acerta nenhuma, então é meio a meio.",
-          "alvo": "conjectura",
+          "ancora": "Ou você acerta alguma, ou nenhuma: aposto em meio a meio.",
+          "alvo": "debinha-visionario",
           "mecanismo": "aparecer",
-          "detalhe": "No quadro branco, a conjectura da Debinha: “acertar alguma ou nenhuma: 1/2?”."
+          "detalhe": "Debinha fala, virada para o Dedé; no quadro branco aparece a conjectura dela: “acertar alguma ou nenhuma: 1/2?”; nada mais se mexe."
         },
         {
-          "ancora": "A Debinha arriscou: ou ele acerta alguma, ou não acerta nenhuma, então é meio a meio.",
+          "ancora": "Ou você acerta alguma, ou nenhuma: aposto em meio a meio.",
           "alvo": "debinha-visionario",
-          "pose": "pensar"
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Ou você acerta alguma, ou nenhuma: aposto em meio a meio.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Ou você acerta alguma, ou nenhuma: aposto em meio a meio.",
+          "alvo": "dede-visionario",
+          "pose": "repouso"
         },
         {
           "ancora": "Dois resultados possíveis querem dizer duas chances iguais?",
@@ -9975,7 +10281,7 @@
       "clipe": "video-21-conferir",
       "aula": 21,
       "titulo": "Prova ou contraexemplo: o livro da biblioteca",
-      "duracaoEstimadaS": 81,
+      "duracaoEstimadaS": 84,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -9991,7 +10297,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Linha um: o Dedé não tem a carteirinha.",
+          "ancora": "Ela escreveu um argumento em linhas.",
           "plano": "detalhe",
           "alvo": "prova-em-linhas"
         },
@@ -10025,7 +10331,24 @@
           "pose": "sentado"
         },
         {
-          "ancora": "Linha um: o Dedé não tem a carteirinha.",
+          "ancora": "Dedé, sem a carteirinha, seu livro não sai hoje.",
+          "alvo": "debinha-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Dedé, sem a carteirinha, seu livro não sai hoje.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Dedé, sem a carteirinha, seu livro não sai hoje.",
+          "alvo": "dede-visionario",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Ela escreveu um argumento em linhas.",
           "alvo": "prova-em-linhas",
           "mecanismo": "aparecer",
           "detalhe": "A prova em linhas da Debinha: “1. O Dedé não tem a carteirinha.” “2. Para o livro sair, é preciso a carteirinha.” “3. Logo, o livro não sai. Vale sempre.”"
@@ -10444,7 +10767,7 @@
       "clipe": "video-22-conferir",
       "aula": 22,
       "titulo": "Prova ou contraexemplo: a arte que muda de formato",
-      "duracaoEstimadaS": 86,
+      "duracaoEstimadaS": 91,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -10460,7 +10783,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Linha um: a arte começa com sete por trinta e seis pixels.",
+          "ancora": "Ele escreveu em linhas o que acontece com a área.",
           "plano": "detalhe",
           "alvo": "prova-em-linhas"
         },
@@ -10494,7 +10817,24 @@
           "pose": "sentado"
         },
         {
-          "ancora": "Linha um: a arte começa com sete por trinta e seis pixels.",
+          "ancora": "A área não muda, então repito esse passo quantas vezes eu quiser.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "A área não muda, então repito esse passo quantas vezes eu quiser.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "A área não muda, então repito esse passo quantas vezes eu quiser.",
+          "alvo": "debinha-visionario",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Ele escreveu em linhas o que acontece com a área.",
           "alvo": "prova-em-linhas",
           "mecanismo": "aparecer",
           "detalhe": "A prova em linhas do Dedé: “1. Começa com 7 × 36 px.” “2. L × A vira (2L) × (A/2): a mesma área.” “3. A área fica 252.” “4. Dá para repetir o passo para sempre. Vale sempre.”"
@@ -10908,7 +11248,7 @@
       "objetos": ["caderno-da-olimpiada", "prova-em-linhas", "notacao"],
       "planos": [
         {
-          "ancora": "No treino para a segunda fase da olimpíada, a Debinha escreveu uma prova para a Helena conferir: a soma de dois números ímpares é sempre múltiplo de quatro.",
+          "ancora": "No treino para a segunda fase da olimpíada, a Debinha me trouxe uma prova para conferir.",
           "plano": "conjunto",
           "alvo": "cena"
         },
@@ -10925,24 +11265,41 @@
       ],
       "eventos": [
         {
-          "ancora": "No treino para a segunda fase da olimpíada, a Debinha escreveu uma prova para a Helena conferir: a soma de dois números ímpares é sempre múltiplo de quatro.",
+          "ancora": "No treino para a segunda fase da olimpíada, a Debinha me trouxe uma prova para conferir.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Sala da 2ª série; Debinha de uniforme com o caderno do treino aberto; Dedé na carteira ao lado. Helena à esquerda, com a caneta de correção."
         },
         {
-          "ancora": "No treino para a segunda fase da olimpíada, a Debinha escreveu uma prova para a Helena conferir: a soma de dois números ímpares é sempre múltiplo de quatro.",
+          "ancora": "No treino para a segunda fase da olimpíada, a Debinha me trouxe uma prova para conferir.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "No treino para a segunda fase da olimpíada, a Debinha escreveu uma prova para a Helena conferir: a soma de dois números ímpares é sempre múltiplo de quatro.",
+          "ancora": "No treino para a segunda fase da olimpíada, a Debinha me trouxe uma prova para conferir.",
           "alvo": "debinha-visionario",
           "pose": "sentado"
         },
         {
-          "ancora": "No treino para a segunda fase da olimpíada, a Debinha escreveu uma prova para a Helena conferir: a soma de dois números ímpares é sempre múltiplo de quatro.",
+          "ancora": "No treino para a segunda fase da olimpíada, a Debinha me trouxe uma prova para conferir.",
+          "alvo": "dede-visionario",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Soma de dois ímpares sempre dá múltiplo de quatro, prova pronta.",
+          "alvo": "debinha-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Soma de dois ímpares sempre dá múltiplo de quatro, prova pronta.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Soma de dois ímpares sempre dá múltiplo de quatro, prova pronta.",
           "alvo": "dede-visionario",
           "pose": "sentado"
         },
@@ -11455,15 +11812,27 @@
           "detalhe": "Um triângulo transparente corta os três eixos em 40; o drone parado na origem."
         },
         {
-          "ancora": "O Dedé arriscou: t igual a quarenta, o número do plano.",
-          "alvo": "notacao",
+          "ancora": "É só pegar o número do plano: t igual a quarenta.",
+          "alvo": "dede-visionario",
           "mecanismo": "aparecer",
-          "detalhe": "Ao lado: “t = 40?”, escrito pelo Dedé."
+          "detalhe": "Dedé fala, escrevendo ao lado: “t = 40?”; nada mais se mexe."
         },
         {
-          "ancora": "O Dedé arriscou: t igual a quarenta, o número do plano.",
+          "ancora": "É só pegar o número do plano: t igual a quarenta.",
           "alvo": "dede-visionario",
-          "pose": "pensar"
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "É só pegar o número do plano: t igual a quarenta.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "É só pegar o número do plano: t igual a quarenta.",
+          "alvo": "debinha-visionario",
+          "pose": "repouso"
         },
         {
           "ancora": "Como conferir essa hipótese sem voar o drone?",
@@ -12014,7 +12383,7 @@
       "clipe": "video-27-ideia",
       "aula": 27,
       "titulo": "Duas baterias e um controle",
-      "duracaoEstimadaS": 84,
+      "duracaoEstimadaS": 83,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -12030,9 +12399,9 @@
           "alvo": "cena"
         },
         {
-          "ancora": "A Debinha arriscou: duzentos dividido por dois, cem gramas por bateria.",
+          "ancora": "Duzentos dividido por dois: aposto em cem gramas por bateria.",
           "plano": "detalhe",
-          "alvo": "notacao"
+          "alvo": "debinha-visionario"
         },
         {
           "ancora": "O Dedé levou ao quadro de fronteira uma afirmação parecida: multiplicar os dois lados pelo mesmo número nunca muda a solução.",
@@ -12074,15 +12443,27 @@
           "pose": "repouso"
         },
         {
-          "ancora": "A Debinha arriscou: duzentos dividido por dois, cem gramas por bateria.",
-          "alvo": "notacao",
+          "ancora": "Duzentos dividido por dois: aposto em cem gramas por bateria.",
+          "alvo": "debinha-visionario",
           "mecanismo": "aparecer",
-          "detalhe": "Ao lado: “200 ÷ 2 = 100?”, escrito pela Debinha."
+          "detalhe": "Debinha fala, escrevendo ao lado: “200 ÷ 2 = 100?”; nada mais se mexe."
         },
         {
-          "ancora": "A Debinha arriscou: duzentos dividido por dois, cem gramas por bateria.",
+          "ancora": "Duzentos dividido por dois: aposto em cem gramas por bateria.",
           "alvo": "debinha-visionario",
-          "pose": "pensar"
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Duzentos dividido por dois: aposto em cem gramas por bateria.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Duzentos dividido por dois: aposto em cem gramas por bateria.",
+          "alvo": "dede-visionario",
+          "pose": "repouso"
         },
         {
           "ancora": "Essa hipótese passa no teste?",
@@ -12655,9 +13036,9 @@
           "alvo": "cena"
         },
         {
-          "ancora": "A Debinha dividiu ao meio: cinquenta e cinco para cada turno.",
+          "ancora": "Divido ao meio: cinquenta e cinco rifas para cada turno.",
           "plano": "detalhe",
-          "alvo": "notacao"
+          "alvo": "debinha-visionario"
         },
         {
           "ancora": "O Dedé levou ao quadro de fronteira uma afirmação: se a soma dobra, o maior dobra.",
@@ -12699,15 +13080,27 @@
           "pose": "repouso"
         },
         {
-          "ancora": "A Debinha dividiu ao meio: cinquenta e cinco para cada turno.",
-          "alvo": "notacao",
+          "ancora": "Divido ao meio: cinquenta e cinco rifas para cada turno.",
+          "alvo": "debinha-visionario",
           "mecanismo": "aparecer",
-          "detalhe": "Ao lado: “110 ÷ 2 = 55 e 55?”, escrito pela Debinha."
+          "detalhe": "Debinha fala, escrevendo ao lado: “110 ÷ 2 = 55 e 55?”; nada mais se mexe."
         },
         {
-          "ancora": "A Debinha dividiu ao meio: cinquenta e cinco para cada turno.",
+          "ancora": "Divido ao meio: cinquenta e cinco rifas para cada turno.",
           "alvo": "debinha-visionario",
-          "pose": "pensar"
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Divido ao meio: cinquenta e cinco rifas para cada turno.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Divido ao meio: cinquenta e cinco rifas para cada turno.",
+          "alvo": "dede-visionario",
+          "pose": "repouso"
         },
         {
           "ancora": "Cinquenta e cinco e cinquenta e cinco passam nas duas condições?",
@@ -12937,7 +13330,7 @@
       "clipe": "video-30-ideia",
       "aula": 30,
       "titulo": "A lista que não fechava com a soma",
-      "duracaoEstimadaS": 106,
+      "duracaoEstimadaS": 108,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -12953,9 +13346,9 @@
           "alvo": "cena"
         },
         {
-          "ancora": "O Dedé somou e disse cinquenta.",
+          "ancora": "Vinte e oito mais vinte e dois: cinquenta estudantes no total.",
           "plano": "detalhe",
-          "alvo": "planilha-do-gremio"
+          "alvo": "dede-visionario"
         },
         {
           "ancora": "Explique em voz alta, como se fosse para o Dedé, por que o menos nove aparece na conta.",
@@ -12987,18 +13380,41 @@
           "pose": "sentado"
         },
         {
-          "ancora": "O Dedé somou e disse cinquenta.",
-          "alvo": "planilha-do-gremio",
-          "mecanismo": "contar",
-          "detalhe": "Na planilha, 28 + 22 = 50 ao lado da lista de nomes; a contagem da lista para em 41."
+          "ancora": "Vinte e oito mais vinte e dois: cinquenta estudantes no total.",
+          "alvo": "dede-visionario",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fala, apontando na planilha a soma 28 + 22 = 50; nada mais se mexe."
         },
         {
-          "ancora": "O Dedé somou e disse cinquenta.",
+          "ancora": "Vinte e oito mais vinte e dois: cinquenta estudantes no total.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Vinte e oito mais vinte e dois: cinquenta estudantes no total.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Vinte e oito mais vinte e dois: cinquenta estudantes no total.",
+          "alvo": "debinha-visionario",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "A Debinha contou a lista de nomes sem repetir e achou quarenta e um.",
+          "alvo": "planilha-do-gremio",
+          "mecanismo": "contar",
+          "detalhe": "Ao lado da soma, a lista de nomes; a contagem da lista para em 41."
+        },
+        {
+          "ancora": "A Debinha contou a lista de nomes sem repetir e achou quarenta e um.",
           "alvo": "dede-visionario",
           "pose": "pensar"
         },
         {
-          "ancora": "O Dedé somou e disse cinquenta.",
+          "ancora": "A Debinha contou a lista de nomes sem repetir e achou quarenta e um.",
           "alvo": "debinha-visionario",
           "pose": "apontar-d"
         },
@@ -13296,7 +13712,7 @@
       "clipe": "video-31-ideia",
       "aula": 31,
       "titulo": "O lanche da festa do grêmio",
-      "duracaoEstimadaS": 104,
+      "duracaoEstimadaS": 106,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -13312,9 +13728,9 @@
           "alvo": "cena"
         },
         {
-          "ancora": "A Debinha testou pares.",
+          "ancora": "Vou testando pares de preços até servir nas duas notas.",
           "plano": "detalhe",
-          "alvo": "nota-do-lanche"
+          "alvo": "debinha-visionario"
         },
         {
           "ancora": "Diga em voz alta o que sumiu na subtração das notas da festa, e por que a igualdade continua valendo.",
@@ -13346,18 +13762,35 @@
           "pose": "repouso"
         },
         {
-          "ancora": "A Debinha testou pares.",
+          "ancora": "Vou testando pares de preços até servir nas duas notas.",
+          "alvo": "debinha-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Vou testando pares de preços até servir nas duas notas.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Vou testando pares de preços até servir nas duas notas.",
+          "alvo": "dede-visionario",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Quatro e dez servem na nota dela, mas na do Dedé dariam vinte e dois.",
           "alvo": "nota-do-lanche",
           "mecanismo": "troca-estado",
           "detalhe": "Ao lado das notas, o par (4, 10): na nota da Debinha 4 + 10 = 14 com um visto; na do Dedé, 3 × 4 + 10 = 22 riscado."
         },
         {
-          "ancora": "A Debinha testou pares.",
+          "ancora": "Quatro e dez servem na nota dela, mas na do Dedé dariam vinte e dois.",
           "alvo": "debinha-visionario",
           "pose": "contar-dedos"
         },
         {
-          "ancora": "A Debinha testou pares.",
+          "ancora": "Quatro e dez servem na nota dela, mas na do Dedé dariam vinte e dois.",
           "alvo": "dede-visionario",
           "pose": "pensar"
         },
@@ -14316,7 +14749,7 @@
       "clipe": "video-34-aplicar",
       "aula": 34,
       "titulo": "A calculadora ou os quadrados vizinhos",
-      "duracaoEstimadaS": 76,
+      "duracaoEstimadaS": 74,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -14338,9 +14771,9 @@
           "alvo": "cena"
         },
         {
-          "ancora": "O Dedé usou a calculadora: doze vírgula dois e alguma coisa, e ficou com o doze.",
+          "ancora": "Na calculadora dá doze vírgula dois e pouco: fico com o doze.",
           "plano": "comparacao",
-          "alvo": "calculadora"
+          "alvo": "dede-visionario"
         },
         {
           "ancora": "Agora é a sua vez, com a malha.",
@@ -14378,10 +14811,27 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O Dedé usou a calculadora: doze vírgula dois e alguma coisa, e ficou com o doze.",
-          "alvo": "calculadora",
+          "ancora": "Na calculadora dá doze vírgula dois e pouco: fico com o doze.",
+          "alvo": "dede-visionario",
           "mecanismo": "aparecer",
-          "detalhe": "Na metade esquerda, a calculadora do Dedé com √150 = 12,247… e o 12 contornado."
+          "detalhe": "Dedé fala; na metade esquerda, a calculadora dele com √150 = 12,247… e o 12 contornado; nada mais se mexe."
+        },
+        {
+          "ancora": "Na calculadora dá doze vírgula dois e pouco: fico com o doze.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Na calculadora dá doze vírgula dois e pouco: fico com o doze.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Na calculadora dá doze vírgula dois e pouco: fico com o doze.",
+          "alvo": "debinha-visionario",
+          "pose": "repouso"
         },
         {
           "ancora": "A Debinha comparou com os quadrados vizinhos: doze por doze, cento e quarenta e quatro, cabe; treze por treze, cento e sessenta e nove, passa.",
@@ -14766,7 +15216,7 @@
       "clipe": "video-36-ideia",
       "aula": 36,
       "titulo": "Número vezes unidade",
-      "duracaoEstimadaS": 114,
+      "duracaoEstimadaS": 117,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -14787,7 +15237,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "O Dedé quer pôr a tabela em ordem olhando só os números: três vírgula dois, novecentos, zero vírgula dezoito.",
+          "ancora": "Na tabela, os números são três vírgula dois, novecentos e zero vírgula dezoito.",
           "plano": "detalhe",
           "alvo": "tabela-de-massas"
         },
@@ -14821,15 +15271,32 @@
           "pose": "sentado"
         },
         {
-          "ancora": "O Dedé quer pôr a tabela em ordem olhando só os números: três vírgula dois, novecentos, zero vírgula dezoito.",
+          "ancora": "Na tabela, os números são três vírgula dois, novecentos e zero vírgula dezoito.",
           "alvo": "tabela-de-massas",
           "mecanismo": "contorno",
           "detalhe": "A tabela em close; os números 3,2, 900 e 0,18 ganham contorno; as unidades ficam apagadas."
         },
         {
-          "ancora": "O Dedé quer pôr a tabela em ordem olhando só os números: três vírgula dois, novecentos, zero vírgula dezoito.",
+          "ancora": "Na tabela, os números são três vírgula dois, novecentos e zero vírgula dezoito.",
           "alvo": "dede-visionario",
           "pose": "pensar"
+        },
+        {
+          "ancora": "Fácil: ponho em ordem pelos números, e o maior é o mais pesado.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Fácil: ponho em ordem pelos números, e o maior é o mais pesado.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Fácil: ponho em ordem pelos números, e o maior é o mais pesado.",
+          "alvo": "debinha-visionario",
+          "pose": "repouso"
         },
         {
           "ancora": "Novecentos é o maior número da tabela.",
@@ -15371,7 +15838,7 @@
       "clipe": "video-38-ideia",
       "aula": 38,
       "titulo": "Um canteiro bom não prova nada",
-      "duracaoEstimadaS": 113,
+      "duracaoEstimadaS": 115,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -15393,7 +15860,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "O Dedé montou um canteiro de um por dezesseis, depois um de dois por oito, achou vinte metros de tela e parou: melhorou, então é o melhor.",
+          "ancora": "O Dedé montou um canteiro de um por dezesseis, depois um de dois por oito, e achou vinte metros de tela.",
           "plano": "detalhe",
           "alvo": "lista-de-retangulos"
         },
@@ -15427,15 +15894,32 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O Dedé montou um canteiro de um por dezesseis, depois um de dois por oito, achou vinte metros de tela e parou: melhorou, então é o melhor.",
+          "ancora": "O Dedé montou um canteiro de um por dezesseis, depois um de dois por oito, e achou vinte metros de tela.",
           "alvo": "lista-de-retangulos",
           "mecanismo": "mover",
           "detalhe": "Vista de cima: as placas em 1 × 16 (contorno 34) e depois em 2 × 8 (contorno 20), com os números ao lado."
         },
         {
-          "ancora": "O Dedé montou um canteiro de um por dezesseis, depois um de dois por oito, achou vinte metros de tela e parou: melhorou, então é o melhor.",
+          "ancora": "O Dedé montou um canteiro de um por dezesseis, depois um de dois por oito, e achou vinte metros de tela.",
           "alvo": "dede-visionario",
           "pose": "apontar-d"
+        },
+        {
+          "ancora": "Melhorou, então parei: esse dois por oito é o melhor canteiro.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Melhorou, então parei: esse dois por oito é o melhor canteiro.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Melhorou, então parei: esse dois por oito é o melhor canteiro.",
+          "alvo": "debinha-visionario",
+          "pose": "repouso"
         },
         {
           "ancora": "Achar um canteiro bom prova que não existe um melhor?",
@@ -16461,7 +16945,7 @@
       "clipe": "video-41-aplicar",
       "aula": 41,
       "titulo": "Os grupos ou só o que sobra",
-      "duracaoEstimadaS": 117,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -16478,7 +16962,7 @@
       ],
       "planos": [
         {
-          "ancora": "Hoje é quarta-feira, e a Debinha quer saber o dia da semana daqui a mil dias, quando termina o curso técnico do Dedé.",
+          "ancora": "Hoje é quarta-feira, e o curso técnico do Dedé termina daqui a mil dias.",
           "plano": "conjunto",
           "alvo": "cena"
         },
@@ -16506,26 +16990,42 @@
       ],
       "eventos": [
         {
-          "ancora": "Hoje é quarta-feira, e a Debinha quer saber o dia da semana daqui a mil dias, quando termina o curso técnico do Dedé.",
+          "ancora": "Hoje é quarta-feira, e o curso técnico do Dedé termina daqui a mil dias.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Sala do Ensino Médio; no mural, o calendário com a quarta-feira de hoje marcada e um cartão “daqui a 1 000 dias”. Helena à esquerda."
         },
         {
-          "ancora": "Hoje é quarta-feira, e a Debinha quer saber o dia da semana daqui a mil dias, quando termina o curso técnico do Dedé.",
+          "ancora": "Hoje é quarta-feira, e o curso técnico do Dedé termina daqui a mil dias.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Hoje é quarta-feira, e a Debinha quer saber o dia da semana daqui a mil dias, quando termina o curso técnico do Dedé.",
+          "ancora": "Hoje é quarta-feira, e o curso técnico do Dedé termina daqui a mil dias.",
           "alvo": "dede-visionario",
           "pose": "repouso"
         },
         {
-          "ancora": "Hoje é quarta-feira, e a Debinha quer saber o dia da semana daqui a mil dias, quando termina o curso técnico do Dedé.",
+          "ancora": "Hoje é quarta-feira, e o curso técnico do Dedé termina daqui a mil dias.",
           "alvo": "debinha-visionario",
           "pose": "sentado"
+        },
+        {
+          "ancora": "Dedé, sua formatura do técnico vai cair em que dia da semana?",
+          "alvo": "debinha-visionario",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Dedé, sua formatura do técnico vai cair em que dia da semana?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Dedé, sua formatura do técnico vai cair em que dia da semana?",
+          "alvo": "dede-visionario",
+          "pose": "repouso"
         },
         {
           "ancora": "A Debinha tirou grupos de sete em etapas: cem grupos de uma vez, depois quatro grupos de dez e dois de um, e sobraram seis dias.",
@@ -16622,7 +17122,7 @@
       "clipe": "video-42-ideia",
       "aula": 42,
       "titulo": "A soma antes do primeiro número",
-      "duracaoEstimadaS": 120,
+      "duracaoEstimadaS": 122,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -16681,6 +17181,23 @@
           "ancora": "Ele começou tentando: põe um número, confere uma linha, desfaz.",
           "alvo": "dede-visionario",
           "pose": "pensar"
+        },
+        {
+          "ancora": "Dez minutos tentando e nenhuma grade fecha: deve ter um jeito melhor.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Dez minutos tentando e nenhuma grade fecha: deve ter um jeito melhor.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Dez minutos tentando e nenhuma grade fecha: deve ter um jeito melhor.",
+          "alvo": "debinha-visionario",
+          "pose": "repouso"
         },
         {
           "ancora": "Antes de pôr qualquer número, dá para saber quanto cada linha precisa somar?",
