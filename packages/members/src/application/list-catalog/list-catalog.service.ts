@@ -1,5 +1,6 @@
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseAudience } from '../../domain/course/course'
+import type { CourseSession } from '../../domain/course/course-distribution'
 import {
   independentCourseAccessReason,
   parentsCourseAccessReason,
@@ -13,6 +14,11 @@ import type { CourseRepository } from '../../domain/ports/course-repository.port
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 import type { GamificationRepository } from '../../domain/ports/gamification-repository.port'
 import { assertKidsProfileOfAccount } from '../access/kids-profile-ownership'
+import {
+  familyAdultSession,
+  familyDigitalCourse,
+  type ParentSchoolAccess,
+} from '../access/parent-school'
 import type { KidsProfileRegistry } from '../gamification/get-gamification.service'
 import { type CatalogCourseView, toCatalogCourseView } from '../mappers/views'
 
@@ -33,6 +39,7 @@ export class ListCatalogService {
     private readonly gamification: Pick<GamificationRepository, 'listCourseMilestones'>,
     private readonly clock: () => Date,
     private readonly kidsRegistry: KidsProfileRegistry,
+    private readonly family?: ParentSchoolAccess,
   ) {}
 
   async execute(
@@ -41,6 +48,7 @@ export class ListCatalogService {
     audience: CourseAudience = 'adult',
     accountId?: string,
     learner: CourseLearner = 'child',
+    session?: CourseSession,
   ): Promise<CatalogCourseView[]> {
     // Curso para pais (14/11/2026): só Kids; quem pede é a conta do responsável.
     if (learner === 'parents' && audience !== 'kids') return []
@@ -70,6 +78,10 @@ export class ListCatalogService {
     // Equipe interna (`privileged`) destrava as duas — chave-mestra virtual.
     const masterType = audience === 'adult' ? 'all_courses' : 'all_kids_courses'
     const hasMaster = privileged || active.some((e) => e.accessType === masterType)
+    const family =
+      !hasMaster && audience === 'adult' && userId === accountId && familyAdultSession(session)
+        ? await this.family?.(userId)
+        : null
     const owned = new Set<string>()
     for (const e of active) {
       if (e.accessType === 'course' && e.courseRef) owned.add(e.courseRef)
@@ -95,9 +107,11 @@ export class ListCatalogService {
       const directAccess = (shared ? adultJourneyCopySlugs(course.slug, reading) : [course.slug])
         .map((slug) => independentCourseAccessReason(slug, active, this.clock()))
         .find(Boolean)
-      const hasAccess = shared
-        ? privileged || adultSharedJourneyEntitlement(course.slug, active, reading) !== null
-        : hasMaster || owned.has(course.slug)
+      const hasAccess =
+        (family && family.validUntil > this.clock().getTime() && familyDigitalCourse(course)) ||
+        (shared
+          ? privileged || adultSharedJourneyEntitlement(course.slug, active, reading) !== null
+          : hasMaster || owned.has(course.slug))
       // Trilhas por faixa (T7): nenhum curso é travado pela posição na Jornada.
       return {
         ...toCatalogCourseView(course, hasAccess, milestones.get(course.id)),

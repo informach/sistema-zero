@@ -16,6 +16,7 @@ import type { ProfileScopedAccessService } from '../access-check/profile-scoped-
 import type { KidsProfileRegistry } from '../gamification/get-gamification.service'
 import type { CourseAccessReason } from '../mappers/views'
 import { assertKidsProfileOfAccount, kidsProfileOfAccount } from './kids-profile-ownership'
+import { familyAdultSession, familyDigitalCourse } from './parent-school'
 
 /** O curso específico do Escola (as trilhas da formação, destino `escola`). */
 function isSchoolCourse(course: Pick<Course, 'origin' | 'destination'>): boolean {
@@ -155,6 +156,8 @@ export class CheckAccessService {
     // canônico da Jornada, pedido pelo adulto, segue a régua do adulto.
     if (session && !courseServesSession(course, session)) throw new AccessDeniedError()
     if (isSchoolCourse(course)) return this.assertSchoolCourse(userId, course, session)
+    if (familyAdultSession(session) && learnerId !== undefined && learnerId !== userId)
+      throw new AccessDeniedError()
     if (session?.subjectKind === 'adult_account' && course.origin === 'shared_journey')
       return this.assertSharedJourneyAdult(userId, course, session)
     // Curso para pais (14/11/2026) é da CONTA do responsável (sessão sem perfil): o perfil de
@@ -178,25 +181,12 @@ export class CheckAccessService {
     )
     if (
       !entitlement &&
-      parentsCourse &&
       course.status === 'published' &&
-      course.modality === 'recorded'
+      course.modality === 'recorded' &&
+      (parentsCourse || (familyAdultSession(session) && familyDigitalCourse(course)))
     ) {
-      const family = await this.parentSchool?.(userId)
-      const now = this.clock()
-      if (family && family.validUntil > now.getTime())
-        return {
-          course,
-          accessReason: 'parents',
-          familyProofUntil: family.validUntil,
-          entitlement: EntitlementAggregate.virtualCourse(
-            userId,
-            course.slug,
-            now,
-            new Date(family.endsAt),
-            'parent-school',
-          ),
-        }
+      const family = await this.familyCourse(userId, course, parentsCourse)
+      if (family) return family
     }
     if (!entitlement)
       return this.requireRecordedCohortSeat(userId, course, learnerId ?? userId, scope)
@@ -219,6 +209,28 @@ export class CheckAccessService {
     }
     // Trilhas por faixa (T7): a posição na Jornada não trava mais o curso.
     return { course, entitlement, accessReason: directAccess ?? 'journey' }
+  }
+
+  private async familyCourse(
+    userId: string,
+    course: Course,
+    parents: boolean,
+  ): Promise<CourseAccess | null> {
+    const family = await this.parentSchool?.(userId)
+    const now = this.clock()
+    if (!family || family.validUntil <= now.getTime() || family.endsAt <= now.getTime()) return null
+    return {
+      course,
+      accessReason: parents ? 'parents' : 'journey',
+      familyProofUntil: family.validUntil,
+      entitlement: EntitlementAggregate.virtualCourse(
+        userId,
+        course.slug,
+        now,
+        new Date(family.endsAt),
+        parents ? 'parent-school' : 'family-course',
+      ),
+    }
   }
 
   /**
@@ -282,6 +294,15 @@ export class CheckAccessService {
         entitlement = EntitlementAggregate.virtualSchoolStaff(userId, now)
         via = copy
       }
+    }
+    if (
+      !entitlement &&
+      familyAdultSession(session) &&
+      familyDigitalCourse(course) &&
+      (copies.length > 0 || converted)
+    ) {
+      const family = await this.familyCourse(userId, course, false)
+      if (family) return family
     }
     if (!entitlement) throw new AccessDeniedError()
     const directAccess = via ? independentCourseAccessReason(via.slug, active, now) : null

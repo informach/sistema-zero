@@ -1020,6 +1020,7 @@ export async function createApplication(env: Env): Promise<Application> {
     gamificationRepo,
     clock,
     kidsRegistry,
+    parentSchool,
   )
   const getMyCourse = new GetMyCourseService(
     checkAccess,
