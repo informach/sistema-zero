@@ -6,7 +6,10 @@ import { defineConfig, devices } from '@playwright/test'
  * pessoa da equipe, jogam a mesma sala pela borda e pelo serviço de salas reais. O servidor compila
  * as regras com o analisador Python confiável (`STUDIO_MULTIPLAYER_PYTHON`, CPython 3.14.2).
  * Três servidores: as provas Python (a distribuição e o quadro protegido), a sala do ensaio
- * (`multiplayer/tests/e2e/online-stack.ts`) e a bancada (montada pelo spec).
+ * (`multiplayer/tests/e2e/online-stack.ts`) e a bancada (montada pelo spec). As provas servem a
+ * release de QA que declara o Multiplayer (`e2e-runtime/fixtures/multiplayer-python-authoring/
+ * release.ts`, pelas variáveis `PYTHON_PROBE_*` que o job põe); sem ela, a tela recusa com
+ * `python-runtime`, como o produto recusaria.
  */
 const probePort = process.env.PYTHON_PROBE_PORT ?? '5298'
 const benchPort = process.env.MULTIPLAYER_PYTHON_ONLINE_PORT ?? '5308'

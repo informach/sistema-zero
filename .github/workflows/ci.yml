@@ -1715,6 +1715,23 @@ jobs:
         with:
           python-version: '3.14.2'
 
+      # A release de QA que declara o Multiplayer (só aprovação de qualificação, nunca o catálogo do
+      # produto), a mesma do laboratório do Turtle; o servidor de provas confere o SHA explícito.
+      - name: Release de QA do Python com o Multiplayer
+        working-directory: packages/studio
+        run: |
+          out=$(bun --no-env-file e2e-runtime/fixtures/multiplayer-python-authoring/release.ts | tail -n 1)
+          node -e '
+            const r = JSON.parse(process.argv[1]); const path = require("node:path")
+            const lines = [
+              "PYTHON_PROBE_DISTRIBUTION_DIRECTORY=" + path.resolve(r.directory),
+              "PYTHON_PROBE_DISTRIBUTION_SHA256=" + r.hash,
+              "PYTHON_PROBE_RELEASE_FILE=" + path.resolve(r.release),
+              "PYTHON_PROBE_RELEASE_MANIFEST_SHA256=" + r.releaseHash,
+            ]
+            require("node:fs").appendFileSync(process.env.GITHUB_ENV, lines.join("\n") + "\n")
+          ' "$out"
+
       - name: Sala online do Turtle com duas pessoas e o Python de verdade
         working-directory: packages/studio
         env:
