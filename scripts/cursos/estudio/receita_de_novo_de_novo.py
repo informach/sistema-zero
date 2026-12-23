@@ -1,4 +1,4 @@
-"""De novo, de novo! · as quatro partes. Rode com python -B scripts/cursos/estudio/receita_de_novo_de_novo.py.
+"""De novo, de novo! · as cinco partes, em duas aulas (1 a 3, 4 e 5). Rode com python -B scripts/cursos/estudio/receita_de_novo_de_novo.py.
 
 O Repetir cresce, muda de número e abraça os blocos como no editor. A mão toca ou leva com o dedo, um destaque por vez.
 """
@@ -100,7 +100,36 @@ def rodar(c, verde, n, depois=.3):
     c.parte('selo-rodando', f'{AULA}-selo-rodando', de=verde)
     pulos = [mais(verde, depois + .6 * i) for i in range(n)]
     sapo(c, *pulos, conta=pulos)
-    return [(verde, c.p(*VERDE), True), (mais(verde, .62), c.p(690, 640), False)], mais(pulos[-1], .52)
+    return [(verde, c.p(*VERDE), True), (mais(verde, .62), c.p(*DESCANSO), False)], mais(pulos[-1], .52)
+
+
+# Fora do quadro do palco: nem a pontinha do dedo fica à vista enquanto o sapo dança.
+DESCANSO = (700, 730)
+FANTASMA = (154, 112)
+DEDO_NA_BANDEIRA = (252, 172)
+
+
+def comecar(c, toca, pulsos=()):
+    """A mesa vazia: a bandeira tracejada pisca, o toque põe o Começar. Devolve o ponto do toque."""
+    c.peca('fantasma', 'fantasma-sapo', *c.p(*FANTASMA), c.e, ate=toca, seca=True, **({'pulsar': list(pulsos)} if pulsos else {}))
+    bloco(c, 'comecar', de=toca)
+    c.k.som(toca, 'madeira', .5)
+    return c.p(*DEDO_NA_BANDEIRA)
+
+
+def sinos(c, *toques):
+    """O som e o sinal que o jogo mostra em cima do sapo."""
+    for i, em in enumerate(toques, 1):
+        c.k.som(em, 'sino-do-jogo', 1)
+        c.peca(f'sai-nota-{i}', 'sinal-da-nota', *c.p(SAPO[0] - 35, SAPO[1] - 60), c.e, de=em, ate=mais(em, .42 if len(toques) > 1 else .9), seca=True)
+
+
+def pula_e_toca(c, voltas, bloco_do_sino='sinodentro'):
+    """Em cada volta, o sapo pula e o sino toca. Na mesa, acende o bloco que está acontecendo."""
+    for i, em in enumerate(voltas):
+        no_bloco(c, f'pulo-{i}', 'pular', em, mais(em, .48))
+        no_bloco(c, f'toca-{i}', bloco_do_sino, mais(em, .5), mais(em, .8))
+    sinos(c, *[mais(em, .5) for em in voltas])
 
 
 def verificar(c, ver):
@@ -123,20 +152,6 @@ def guiar(c, comeca, palco, ver, clique, paradas):
 
 def quarto(**zappy):
     return ClipeJogo('faisca-fin-quarto', [dict(id='helena', x=330, y=70, escala=1.16), *([dict(id='zappy', x=1775, y=470, escala=.56, **zappy)] if zappy else [])])
-
-
-def volta_no_repetir(c, t, voltas, segundos, y1=333):
-    """O pontinho corre por dentro do Repetir e não passa para o bloco de baixo."""
-    cantos = [(161, 246), (425, 246), (425, y1), (161, y1)]
-    p = [c.p(x - 13, y - 13) for x, y in cantos]
-    lados = [.36, .14, .36, .14]
-    mover, em = [], .05
-    for _ in range(voltas):
-        for i, q in enumerate([p[1], p[2], p[3], p[0]]):
-            d = segundos * lados[i]
-            mover.append(dict(em=mais(t, em), x=round(q[0], 2), y=round(q[1], 2), duracao=round(d - .004, 4), arco=0))
-            em += d
-    c.peca('sai-ponto', 'ponto', *p[0], c.e, de=t, ate=mais(t, em + .05), seca=True, mover=mover)
 
 
 # ── Parte 1 · Faz de novo ──────────────────────────────────────────────────────────────────
@@ -207,10 +222,10 @@ def p02():
     k = quarto()
     k.r['situacoes'] = [dict(acao='o que está dentro do Repetir acontece de novo', ilustracao='bloco-pular-3'), dict(acao='o número diz quantas vezes', ilustracao='bloco-dois-3')]
 
-    a = T('ele mora na gaveta', -.1)
+    a = T('a mesa está vazia', -.12)
     c = k.cena(None, a, elenco=['helena']).montar(AULA, AO_LADO, 'lagoa')
     lisa(c)
-    bloco(c, 'comecar')
+    c.peca('fantasma', 'fantasma-sapo', *c.p(*FANTASMA), c.e, seca=True)
     sapo(c)
     roda(c, 'sapo', (SAPO[0], SAPO[1] - 4), .8, T('o sapo quer', .3), T('tem um bloco', -.1))
     c.plano('conjunto', 'helena')
@@ -221,13 +236,15 @@ def p02():
     c = k.cena(a, b).montar(AULA, CHEIA, 'lagoa')
     lisa(c)
     sapo(c)
-    bloco(c, 'comecar')
-    abre1, pega1 = T('que dão a volta', .42), T('toco nele e', .14)
-    abre2, pega2, solta = T('na gaveta azul levo', .36), T('levo com o dedo', .1), T('levo com o dedo', 1.72)
+    toca = T('que pisca e', .72)
+    p0 = comecar(c, toca, [T('primeiro eu toco', .05), T('na bandeira que pisca e', .02)])
+    c.mao(T('primeiro eu toco', 0), (toca, p0, True), sai=mais(toca, .4), fora=(1300, 1110), id='mao-bandeira')
+    abre1, pega1 = T('que dão a volta', .5), T('toco nele e', .14)
+    abre2, pega2, solta = T('na gaveta azul levo', .36), T('levo com o dedo', .1), T('levo com o dedo', 1.85)
     p1 = abrir(c, 'repetir', T('gaveta laranja a das', 0), abre1, mais(pega1, .05))
-    contorno(c, 'na-gaveta-repetir', 'repetir-vazio', *NA_GAVETA, T('é o repetir eu', .02), pega1)
+    contorno(c, 'na-gaveta-repetir', 'repetir-vazio', *NA_GAVETA, T('este é o repetir', .02), pega1)
     t1 = sair(c, 'vazio', pega1, ate=mais(solta, .02))
-    no_bloco(c, 'encaixou', 'vazio', T('embaixo do começar', .02), T('olha o repetir com', -.1))
+    no_bloco(c, 'encaixou', 'vazio', T('embaixo do começar olha', .02), T('olha o repetir com', -.1))
     c.peca('vaga', 'espaco', *c.p(174, 248), c.e, de=T('tem um espaço', .16), ate=T('levo com o dedo', -.05), seca=True)
     p2 = abrir(c, 'mover', T('eu pego o pular', .05), abre2, mais(pega2, .12))
     contorno(c, 'na-gaveta-pular', 'pular', *NA_GAVETA, mais(abre2, .08), pega2)
@@ -235,12 +252,13 @@ def p02():
     c.peca('vaga-de-novo', 'espaco', *c.p(174, 248), c.e, de=mais(pega2, .12), ate=solta, seca=True)
     bloco(c, 'dois', 'dentro', de=mais(solta, .02))
     bloco(c, 'pular', de=mais(solta, .02))
-    c.mao(T('gaveta laranja a das', .1), (abre1, p1, True), (T('é o repetir eu', .5), (t1[0] + 150, t1[1] + 100), False), (pega1, t1, True),
+    c.mao(T('gaveta laranja a das', .1), (abre1, p1, True), (T('este é o repetir', .5), (t1[0] + 150, t1[1] + 100), False), (pega1, t1, True),
           sai=mais(pega1, .4), fora=(1300, 1110))
     c.mao(T('eu pego o pular', -.02), (abre2, p2, True), *leva, sai=mais(solta, .22), fora=(1300, 1110), id='mao-leva')
     perto = quadro(k, *c.p(400, 330), 1130)
-    c.plano('conjunto', 'moldura', ate=T('ele mora na gaveta', .1))
-    c.plano('proximo', 'bloco-comecar', *perto, de=T('ele mora na gaveta', .62), ate=T('olha o repetir com', -.08), entra=.52)
+    c.plano('conjunto', 'moldura', ate=T('primeiro eu toco', .1))
+    c.plano('proximo', 'fantasma', *perto, de=T('primeiro eu toco', .62), ate=toca, entra=.52, sai=0)
+    c.plano('proximo', 'bloco-comecar', *perto, de=toca, ate=T('olha o repetir com', -.08))
     c.plano('detalhe', 'bloco-comecar', *quadro(k, *c.p(380, 270), 780), de=T('olha o repetir com', .44), ate=T('eu pego o pular', -.36), entra=.52)
     c.plano('proximo', 'bloco-comecar', *perto, de=T('eu pego o pular', .1), entra=.46)
 
@@ -248,7 +266,9 @@ def p02():
     d = T('agora é a sua vez', -.1)
     c = k.cena(b, d).montar(AULA, CHEIA, 'lagoa')
     lisa(c)
-    sapo(c)
+    verde = T('dois o repetir faz', 1.16)
+    pulos = [T('faz o pular duas', .02), T('faz o pular duas', .62)]
+    sapo(c, *pulos, conta=pulos)
     bloco(c, 'comecar')
     pega = T('tocar no pular ele', .5)
     cheio = mais(pega, .48)
@@ -261,24 +281,26 @@ def p02():
     fim = T('e este número', -.06)
     for i, (de, ate) in enumerate([(T('o que está dentro', .06), T('dentro acontece de', .36)), (T('acontece de novo', .3), fim)], 1):
         no_bloco(c, f'dentro-{i}', 'pular', de, ate)
-    contorno(c, 'numero', 'campo', *NUMERO, T('e este número', .2), T('dois o repetir faz', .24))
-    for i, em in enumerate((T('dois o repetir faz', .24), T('dois o repetir faz', .56))):
-        c.peca(f'contorno-bolinha-{i + 1}', 'bolinha', *c.p(337 + 13 * i, 227), round(.5 * c.e, 4), de=em, ate=T('faz o pular duas', -.02), seca=True)
-    for i, (de, ate) in enumerate([(T('faz o pular duas', .1), T('duas vezes agora', -.04)), (T('duas vezes agora', .14), None)], 1):
-        no_bloco(c, f'vez-{i}', 'pular', de, ate)
+    contorno(c, 'numero', 'campo', *NUMERO, T('e este número', .2), T('dois o repetir faz', .3))
+    # A resposta vem do palco: dois pulos, com o Pular aceso em cada um.
+    roda(c, 'verde', VERDE, .64, T('dois o repetir faz', .34), mais(verde, .18))
+    c.parte('selo-rodando', f'{AULA}-selo-rodando', de=verde)
+    for i, em in enumerate(pulos, 1):
+        no_bloco(c, f'vez-{i}', 'pular', em, mais(em, .48))
+    c.mao(T('dois o repetir faz', .45), (verde, c.p(*VERDE), True), sai=mais(verde, .3), fora=(1500, 1110), id='mao-comeca')
     c.plano('proximo', 'bloco-comecar', *quadro(k, *c.p(400, 330), 1130), ate=T('e este número', -.1))
     detalhe = quadro(k, *c.p(380, 270), 780)
     c.plano('detalhe', 'bloco-comecar', *detalhe, de=T('e este número', .42), ate=T('então quantos pulos', -.084), entra=.52)
-    c.plano('conjunto', 'moldura', de=T('então quantos pulos', .44), ate=T('dois o repetir faz', 0), entra=.52)
-    c.plano('detalhe', 'bloco-comecar', *detalhe, de=T('dois o repetir faz', 0))
+    c.plano('conjunto', 'moldura', de=T('então quantos pulos', .44), entra=.52)
 
-    c = k.cena(d, None, elenco=['helena']).montar(AULA, GUIA, 'lagoa', parte=2)
+    c = k.cena(d, None, elenco=['helena']).montar(AULA, GUIA, 'lagoa', parte='dois')
     lisa(c)
     abre1, pega1 = T('ponha o repetir', -.1), T('o repetir e dentro', .3)
     abre2, pega2 = T('dentro dele o', .22, 2), T('o pular toque', .26)
-    verde, ver = T('na bandeira verde e', .5), T('toque em verificar projeto', -.02)
+    verde, ver = T('na bandeira verde em', .5), T('toque em verificar projeto', -.02)
     cheio = mais(pega2, .48)
-    bloco(c, 'comecar')
+    toca = T('que pisca na mesa', .5)
+    p0 = comecar(c, toca, [T('agora é a sua vez', .9)])
     p1 = abrir(c, 'repetir', mais(abre1, -.62), abre1, mais(pega1, .05))
     contorno(c, 'na-gaveta-repetir', 'repetir-vazio', *NA_GAVETA, mais(abre1, .06), pega1)
     t1 = sair(c, 'vazio', pega1, ate=cheio)
@@ -289,7 +311,7 @@ def p02():
     jogo, _ = rodar(c, verde, 2)
     clique, botao = verificar(c, ver)
     guiar(c, T('agora é a sua vez', .1), mais(verde, -.3), ver, clique,
-          [(abre1, p1, True), (pega1, t1, True), (abre2, p2, True), (pega2, t2, True), *jogo, (clique, botao, True)])
+          [(toca, p0, True), (abre1, p1, True), (pega1, t1, True), (abre2, p2, True), (pega2, t2, True), *jogo, (clique, botao, True)])
     k.fechar(ID + '2')
 
 
@@ -387,102 +409,152 @@ def p03():
     k.fechar(ID + '3')
 
 
-# ── Parte 4 · A música da dança ────────────────────────────────────────────────────────────
+# ── Parte 4 · O sino no fim ────────────────────────────────────────────────────────────────
 def p04():
-    k = quarto(de=T('e se o sino ficar', -.55), ate=T('eu seguro o sino', -.1))
-    k.r['dialogos'] = [dict(ator='zappy', fala='E se o sino ficar lá dentro?', tomada='fala-zappy-de-novo-1')]
-    k.r['situacoes'] = [dict(acao='o sino fora do Repetir toca uma vez só', ilustracao='bloco-sino-1'), dict(acao='o sino dentro do Repetir toca em cada volta', ilustracao='bloco-sinodentro-1')]
+    k = quarto()
+    k.r['situacoes'] = [dict(acao='o botão vermelho para o jogo que não tem fim', ilustracao='bloco-sempre-2'), dict(acao='o sino fora do Repetir toca uma vez só, no fim', ilustracao='bloco-sino-2')]
 
-    a, b = T('toda dança fica', -.12), T('na gaveta rosa este', -.12)
-    # Uma tela só: o sino do lado de fora, a ideia do Zappy, o sino do lado de dentro e o segredo do sem parar.
-    f = T('e a sua dança vai', -.1)
-    segredo = T('só um segredo', -.12)
-    c = k.cena(None, f, elenco=['zappy']).montar(AULA, CHEIA, 'lagoa')
+    # O jogo da outra aula, do jeito que ficou: o sapo pula sem parar.
+    a = T('se o seu sapo', -.12)
+    c = k.cena(None, a, elenco=['helena']).montar(AULA, AO_LADO, 'lagoa', rodando=True)
     lisa(c)
-    # O sem parar da parte passada: só o botão vermelho faz o sapo descansar.
-    para = T('do quadradinho e ele', .5)
-    bloco(c, 'sempre', 'sempre-antes', ate=b)
+    for nome in ('comecar', 'sempre', 'pular'):
+        bloco(c, nome)
+    sapo(c, *[T('oi lembra do', round(.05 + .56 * i, 3)) for i in range(4)], *[T('toda dança fica', round(-.24 + .56 * i, 3)) for i in range(4)], *[T('vamos pôr um', round(-.12 + .56 * i, 3)) for i in range(2)])
+    bate = T('pôr um sino', .36)
+    c.peca('sai-sino-grande', 'sino', *c.p(452, 330), round(.86 * c.e, 4), de=T('vamos pôr um', .02), seca=True, oscilar=dict(em=bate, ciclos=1, periodo=.42, graus=11))
+    k.som(bate, 'sino-do-jogo', .9)
+    c.plano('conjunto', 'helena')
+    k.gesto('helena', T('oi lembra do', .1), 'apresentar', 1.5)
+    k.gesto('helena', T('vamos pôr um', .1), 'apontar-d', 1, 'sai-sino-grande-1')
+
+    f = T('agora é a sua vez', -.1)
+    c = k.cena(a, f).montar(AULA, CHEIA, 'lagoa')
+    lisa(c)
+    bloco(c, 'comecar')
+    bloco(c, 'pular')
+    # Só o botão vermelho faz o sapo descansar.
+    para = T('do quadradinho ele', .72)
     c.parte('selo-antes', f'{AULA}-selo-rodando', ate=para)
-    antes = [*[T('se o seu sapo', round(.05 + .56 * i, 3)) for i in range(5)], *[T('toque no botão', round(-.1 + .56 * i, 3)) for i in range(3)]]
+    antes = [*[T('se o seu sapo', round(.05 + .56 * i, 3)) for i in range(5)], *[T('toque no botão', round(-.2 + .56 * i, 3)) for i in range(4)]]
     roda(c, 'vermelho', VERMELHO, .64, T('no botão vermelho', .1), mais(para, .2))
     c.mao(T('toque no botão', -.2), (para, c.p(*VERMELHO), True), sai=mais(para, .45), fora=(1500, 1110), id='mao-para')
-    toque_do_sino = T('um sino na', .1)
-    c.peca('sai-sino-grande', 'sino', *c.p(800, 262), round(.62 * c.e, 4), de=T('vamos pôr um sino', .02), ate=b, seca=True, oscilar=dict(em=toque_do_sino, ciclos=1, periodo=.42, graus=11))
-    k.som(toque_do_sino, 'sino-do-jogo', .9)
-    abre, pega = T('gaveta rosa este', .5), T('toco nele e ele', .14)
-    pega2, solta = T('levo com o dedo', -.25), T('levo com o dedo', 1.72)
-    bloco(c, 'comecar')
-    bloco(c, 'tres', de=b, ate=solta)
-    bloco(c, 'pular')
-    p = abrir(c, 'som', T('na gaveta rosa', -.02), abre, mais(pega, .05))
-    contorno(c, 'na-gaveta-sino', 'nota', *NA_GAVETA, T('este bloco tem um', .06), pega)
-    t = sair(c, 'sino', pega, ate=pega2)
-    no_bloco(c, 'encaixou', 'sino', T('depois do repetir olha', .02), T('o sapo dá três', -.2))
-    # Do lado de fora: três pulos e um sino.
-    verde = T('o sapo dá três', -.08)
-    fora = [T('o sapo dá três', round(.12 + .56 * i, 3)) for i in range(3)]
-    toca = T('o sino toca uma', .16)
-    no_bloco(c, 'tres-vezes', 'tres', mais(fora[0], -.02), mais(toca, -.18))
-    no_bloco(c, 'uma-vez', 'sino', mais(toca, -.16), T('que ideia zappy', -.1))
-    k.som(toca, 'sino-do-jogo', 1)
+    # O número dá um fim para a dança.
+    abre, muda = T('número do repetir e', .5), T('escolha o três', .62)
+    bloco(c, 'sempre', ate=muda)
+    bloco(c, 'tres', de=muda)
+    contorno(c, 'numero', 'campo', *NUMERO, T('depois toque no', .3), abre)
+    c.peca('gaveta-vezes', f'{AULA}-escolha-vezes', *c.p(*MENU), c.e, de=abre, ate=mais(muda, .06), seca=True)
+    contorno(c, 'tres', 'opcao', OPCAO['tres'], MENU[1] + 14, T('e escolha o', 0), mais(muda, .06))
+    contorno(c, 'tem-fim', 'campo', *NUMERO, T('assim a dança', 0), T('tem um fim', .55))
+    c.mao(T('depois toque no', .1), (abre, c.p(NUMERO[0] + 52, NUMERO[1] + 40), True), (muda, c.p(OPCAO['tres'] + 56, MENU[1] + 76), True), sai=mais(muda, .35), fora=(1300, 1110), id='mao-numero')
+    # O sino, do lado de fora.
+    abre, pega = T('gaveta rosa este', .66), T('toco nele e', .14)
+    p = abrir(c, 'som', T('na gaveta rosa', .05), abre, mais(pega, .05))
+    contorno(c, 'na-gaveta-sino', 'nota', *NA_GAVETA, T('este bloco tem', .06), pega)
+    t = sair(c, 'sino', pega)
+    no_bloco(c, 'encaixou', 'sino', T('embaixo do repetir olha', .02), T('olha onde ele', -.35))
+    no_bloco(c, 'la-fora', 'sino', T('olha onde ele', .1), T('quando será que', -.12))
+    c.mao(T('na gaveta rosa', .1), (abre, p, True), (T('este bloco tem', .5), (t[0] + 150, t[1] + 100), False), (pega, t, True), sai=mais(pega, .4), fora=(1300, 1110))
+    # A resposta vem do palco: três pulos e, só depois, o sino.
+    verde, toca = T('olha o palco', .65), T('e o sino ele', .16)
+    roda(c, 'verde', VERDE, .64, T('olha o palco', .02), mais(verde, .18))
     c.parte('selo-rodando', f'{AULA}-selo-rodando', de=verde, ate=mais(toca, .5))
-    c.mao(T('na gaveta rosa', .02), (abre, p, True), (T('este bloco tem um', .5), (t[0] + 150, t[1] + 100), False), (pega, t, True),
-          sai=mais(pega, .4), fora=(1300, 1110))
-    c.mao(T('o sapo dá três', -.95), (verde, c.p(*VERDE), True), sai=mais(verde, .3), fora=(1500, 1110), id='mao-comeca')
-    # Do lado de dentro: cada pulo vem com um sino.
-    no_bloco(c, 'segura', 'sino', T('eu seguro o sino', .1), pega2)
-    leva = levar(c, 'sinodentro', BLOCOS['sino'][0], pega2, solta, dedo=(60, 46))
-    bloco(c, 'cheio', de=solta, ate=segredo)
-    bloco(c, 'sinodentro', de=solta, ate=segredo)
-    verde2 = T('agora são três', .1)
-    voltas = [T('agora são três', round(.3 + .82 * i, 3)) for i in range(3)]
-    for i, em in enumerate(voltas):
-        k.som(mais(em, .5), 'sino-do-jogo', 1)
+    pulos = [T('um pulo dois', .28), T('dois pulos três', .16), T('três pulos e', .08)]
+    sapo(c, *antes, *pulos, conta=pulos)
+    for i, em in enumerate(pulos):
         no_bloco(c, f'pulo-{i}', 'pular', em, mais(em, .48))
-        no_bloco(c, f'toca-{i}', 'sinodentro', mais(em, .5), mais(em, .8))
-    c.parte('selo-dentro', f'{AULA}-selo-rodando', de=verde2, ate=mais(voltas[2], .84))
-    # Sem parar: o pontinho dá voltas no Repetir e o bloco de baixo fica esperando.
-    bloco(c, 'sempre', de=segredo)
-    bloco(c, 'sino', 'sino-embaixo', de=segredo)
-    giros = [T('se o sapo pula sem', round(.1 + .58 * i, 3)) for i in range(6)]
-    c.parte('selo-de-novo', f'{AULA}-selo-rodando', de=giros[0], ate=T('para ouvir o sino', -.1))
-    sapo(c, *antes, *fora, *voltas, *giros, conta=fora)
-    volta_no_repetir(c, T('se o sapo pula sem', .1), 4, .84)
-    no_bloco(c, 'no-fim', 'sino', T('ouvir o sino no', .05), T('escolha um número', -.05))
-    contorno(c, 'numero', 'campo', *NUMERO, T('escolha um número', 0))
-    c.mao(T('eu seguro o sino', -.15), *leva, (verde2, c.p(*VERDE), True, .62), sai=mais(verde2, .3), fora=(1500, 1110), id='mao-leva')
-    perto = quadro(k, *c.p(400, 330), 1130)
-    palco = quadro(k, *c.p(1000, 340), 960)
-    c.plano('conjunto', 'moldura', ate=T('sem parar toque', -.3))
-    c.plano('proximo', 'palco', *palco, de=T('sem parar toque', .2), ate=b, entra=.5)
-    c.plano('conjunto', 'moldura', de=b, ate=T('na gaveta rosa', .1))
-    c.plano('proximo', 'bloco-comecar', *perto, de=T('na gaveta rosa', .54), ate=T('o sapo dá três', -.75), entra=.44)
-    c.plano('conjunto', 'moldura', de=T('o sapo dá três', -.25), ate=T('eu seguro o sino', -.12), entra=.5)
-    c.plano('proximo', 'bloco-comecar', *perto, de=T('eu seguro o sino', .36), ate=mais(solta, .12), entra=.48)
-    c.plano('conjunto', 'moldura', de=mais(solta, .6), ate=T('para ouvir o sino', -.2), entra=.48)
-    c.plano('proximo', 'bloco-comecar', *perto, de=T('para ouvir o sino', .26), entra=.46)
+    sinos(c, toca)
+    no_bloco(c, 'uma-vez', 'sino', toca, T('no fim agora', .5))
+    c.mao(T('olha o palco', .02), (verde, c.p(*VERDE), True), sai=mais(verde, .3), fora=(1500, 1110), id='mao-comeca')
+    perto, palco = quadro(k, *c.p(400, 330), 1130), quadro(k, *c.p(1000, 340), 960)
+    c.plano('conjunto', 'moldura', ate=T('sem parar toque', .4))
+    c.plano('proximo', 'palco', *palco, de=T('sem parar toque', .9), ate=T('depois toque no', -.3), entra=.5)
+    c.plano('proximo', 'bloco-comecar', *perto, de=T('depois toque no', .2), ate=T('quando será que', -.3), entra=.5)
+    c.plano('conjunto', 'moldura', de=T('quando será que', .2), ate=T('olha o palco', .7), entra=.5)
+    c.plano('proximo', 'palco', *palco, de=T('olha o palco', 1.2), ate=T('três pulos e', .6), entra=.5)
+    c.plano('conjunto', 'moldura', de=T('três pulos e', 1.05), entra=.45)
 
-    g = T('agora é a sua vez', .02)
-    c = k.cena(f, g)
-    lisa(c)
-    for nome, x, de, ate in (('dentro', 380, T('sino dentro ou', .3), T('ou no fim', 0)), ('fim', 1056, T('ou no fim', 0), T('fim agora', .2))):
-        c.peca('cartao-' + nome, 'cartao-montagem', x, 232, 1)
-        c.peca('bloco-' + nome, f'{AULA}-montagem-{nome}', x + 34, 290, 1.5)
-        c.peca('contorno-' + nome, 'contorno-montagem', x - 7, 225, 1, de=de, ate=ate, seca=True)
-    c.plano('comparacao', 'cartao-dentro')
-
-    c = k.cena(g, None, antes=T('e a sua dança', 0), elenco=['helena']).montar(AULA, GUIA, 'lagoa', parte='um-envio')
+    c = k.cena(f, None, elenco=['helena']).montar(AULA, GUIA, 'lagoa', parte='dois')
     lisa(c)
     for nome in ('comecar', 'tres', 'pular'):
         bloco(c, nome)
-    k.gesto('helena', T('agora é a sua vez', .3), 'apresentar', 1.2)
-    abre, pega = T('experimente o sino', -.12), T('o sino toque na', .3)
-    verde = T('na bandeira verde e', .5)
-    p = abrir(c, 'som', T('se quiser experimente', .02), abre, mais(pega, .05))
+    abre, pega = T('ponha o sino', -.12), T('sino embaixo do', .5)
+    verde, ver = T('na bandeira verde e', .5), T('toque em verificar projeto', -.02)
+    p = abrir(c, 'som', mais(abre, -.62), abre, mais(pega, .05))
     contorno(c, 'na-gaveta-sino', 'nota', *NA_GAVETA, mais(abre, .06), pega)
     t = sair(c, 'sino', pega)
     jogo, acaba = rodar(c, verde, 3, depois=.2)
-    k.som(mais(acaba, .1), 'sino-do-jogo', 1)
+    sinos(c, mais(acaba, .1))
+    clique, botao = verificar(c, ver)
+    guiar(c, T('agora é a sua vez', .1), mais(verde, -.3), ver, clique, [(abre, p, True), (pega, t, True), *jogo, (clique, botao, True)])
+    k.fechar(ID + '4')
+
+
+# ── Parte 5 · A música da dança ────────────────────────────────────────────────────────────
+def p05():
+    k = quarto(de=T('e se o sino ficar', -.55), ate=T('eu seguro o sino', -.1))
+    k.r['dialogos'] = [dict(ator='zappy', fala='E se o sino ficar lá dentro?', tomada='fala-zappy-de-novo-1')]
+    k.r['situacoes'] = [dict(acao='o sino dentro do Repetir toca em cada volta', ilustracao='bloco-sinodentro-1'), dict(acao='dentro acontece de novo; fora, uma vez só', ilustracao='bloco-dentro-2')]
+
+    a = T('o que está dentro', -.1)
+    c = k.cena(None, a, elenco=['zappy']).montar(AULA, CHEIA, 'lagoa')
+    lisa(c)
+    pega, solta = T('levo com o dedo', -.25), T('levo com o dedo', 1.9)
+    bloco(c, 'comecar')
+    bloco(c, 'pular')
+    bloco(c, 'tres', ate=solta)
+    bloco(c, 'sino', ate=pega)
+    no_bloco(c, 'la-fora', 'sino', T('o sino tocou', .1), T('no fim da', .9))
+    no_bloco(c, 'segura', 'sino', T('eu seguro o sino', .1), pega)
+    leva = levar(c, 'sinodentro', BLOCOS['sino'][0], pega, solta, dedo=(60, 46))
+    bloco(c, 'cheio', de=solta)
+    bloco(c, 'sinodentro', de=solta)
+    no_bloco(c, 'la-dentro', 'sinodentro', T('embaixo do pular', 0), T('quantas vezes ele', -.12))
+    verde = T('olha o palco', .65)
+    voltas = [T('pula e toca', .03, i) for i in (1, 2, 3)]
+    roda(c, 'verde', VERDE, .64, T('olha o palco', .02), mais(verde, .18))
+    c.parte('selo-rodando', f'{AULA}-selo-rodando', de=verde, ate=mais(voltas[2], .95))
+    sapo(c, *voltas)
+    pula_e_toca(c, voltas)
+    no_bloco(c, 'tres-pulos', 'pular', T('três pulos e', .25), T('três sinos o', -.03))
+    no_bloco(c, 'tres-sinos', 'sinodentro', T('três sinos o', 0))
+    c.mao(T('eu seguro o sino', -.15), *leva, sai=mais(solta, .3), fora=(1300, 1110), id='mao-leva')
+    c.mao(T('olha o palco', .02), (verde, c.p(*VERDE), True), sai=mais(verde, .3), fora=(1500, 1110))
+    c.plano('conjunto', 'moldura', ate=T('eu seguro o sino', -.12))
+    c.plano('proximo', 'bloco-comecar', *quadro(k, *c.p(400, 330), 1130), de=T('eu seguro o sino', .36), ate=T('quantas vezes ele', -.35), entra=.48)
+    c.plano('conjunto', 'moldura', de=T('quantas vezes ele', .15), entra=.5)
+
+    b = T('agora é a sua vez', .02)
+    c = k.cena(a, b)
+    lisa(c)
+    acende = dict(dentro=[(T('o que está dentro', .25), T('o que está fora', 0)), (T('sino dentro ou', .3), T('ou fora agora', 0))],
+                  fim=[(T('o que está fora', 0), T('uma vez só', .6)), (T('ou fora agora', 0), T('fora agora', .5))])
+    for nome, x in (('dentro', 380), ('fim', 1056)):
+        c.peca('cartao-' + nome, 'cartao-montagem', x, 232, 1)
+        c.peca('bloco-' + nome, f'{AULA}-montagem-{nome}', x + 34, 290, 1.5)
+        for i, (de, ate) in enumerate(acende[nome]):
+            c.peca(f'contorno-{nome}-{i}', 'contorno-montagem', x - 7, 225, 1, de=de, ate=ate, seca=True)
+    c.plano('comparacao', 'cartao-dentro')
+
+    c = k.cena(b, None, antes=T('e a sua dança', 0), elenco=['helena']).montar(AULA, GUIA, 'lagoa', parte='dois-envio')
+    lisa(c)
+    k.gesto('helena', T('agora é a sua vez', .3), 'apresentar', 1.2)
+    pega, solta = T('leve o sino', .12), T('leve o sino', 2.55)
+    bloco(c, 'comecar')
+    bloco(c, 'pular')
+    bloco(c, 'tres', ate=solta)
+    bloco(c, 'sino', ate=pega)
+    no_bloco(c, 'segura', 'sino', T('agora é a sua vez', .8), pega)
+    leva = levar(c, 'sinodentro', BLOCOS['sino'][0], pega, solta, dedo=(60, 46))
+    bloco(c, 'cheio', de=solta)
+    bloco(c, 'sinodentro', de=solta)
+    verde = T('na bandeira verde e', .5)
+    voltas = [mais(verde, round(.22 + .84 * i, 3)) for i in range(3)]
+    roda(c, 'verde', VERDE, .64, mais(verde, -.7), mais(verde, .18))
+    c.parte('selo-rodando', f'{AULA}-selo-rodando', de=verde)
+    sapo(c, *voltas)
+    pula_e_toca(c, voltas)
     envia, confirma = T('toque em enviar meu', -.05), T('se quiser conte', -.12)
     fim = T('toque em enviar', .62, 2)
     enviar = c.foco('enviar', ENVIAR, envia, confirma)
@@ -491,19 +563,19 @@ def p04():
     c.peca('verificar-pergunta', 'contorno-pergunta', *c.p(384 + 12 - 7, 194 + 137 - 7), c.e, de=T('conte como foi', .02), ate=T('depois toque em enviar', -.05), seca=True)
     x, y, w, z = CONFIRMAR
     c.peca('verificar-foco', 'foco-confirmar', *c.p(x - 14, y - 14), c.e, de=T('depois toque em enviar', .05), seca=True)
-    c.mao(T('agora é a sua vez', .3), (abre, p, True), (pega, t, True), *jogo,
+    c.mao(T('agora é a sua vez', .3), *leva, (verde, c.p(*VERDE), True), (mais(verde, .62), c.p(*DESCANSO), False),
           (mais(confirma, -.1), enviar, True), (mais(confirma, .6), c.p(960, 690), False),
           (fim, c.p(x + w * .76, y + z * .72), True), sai=mais(fim, .3), fora=(1410, 1110))
-    palco = mais(verde, -.12)
+    palco = mais(verde, -.3)
     c.plano('conjunto', 'helena', ate=mais(palco, -.5))
     c.plano('proximo', 'palco', *perto_do_palco(c), de=palco, ate=mais(envia, -.63), entra=.5)
     c.plano('proximo', 'contorno-enviar', *quadro(k, *c.p(1058, 74), 640), de=envia, ate=confirma, entra=.63)
     c.plano('proximo', 'verificar-janela', *quadro(k, *c.p(640, 414), 808), de=confirma)
-    k.fechar(ID + '4')
+    k.fechar(ID + '5')
 
 
 if __name__ == '__main__':
     gerar()
     gerar_barras()
-    for parte in sys.argv[1:] or '1234':
-        (p01, p02, p03, p04)[int(parte) - 1]()
+    for parte in sys.argv[1:] or '12345':
+        (p01, p02, p03, p04, p05)[int(parte) - 1]()

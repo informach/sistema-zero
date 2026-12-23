@@ -210,7 +210,7 @@
 
 [interested, animated voice] O sapo quer pular e pular de novo. Tem um bloco que faz isso!
 
-[confident, clear, unhurried voice] Ele mora na gaveta laranja, a das setinhas que dão a volta. É o Repetir. Eu toco nele, e ele encaixa embaixo do Começar.
+[confident, clear, unhurried voice] A mesa está vazia. Primeiro, eu toco na bandeira que pisca, e o Começar entra. Agora, a gaveta laranja, a das setinhas que dão a volta. Este é o Repetir. Eu toco nele, e ele encaixa embaixo do Começar.
 
 [curious] Olha o Repetir com atenção. Tem um espaço vazio dentro dele. O que será que vai ali?
 
@@ -222,7 +222,7 @@
 
 [pleased, lively voice] Dois! O Repetir faz o Pular duas vezes.
 
-[upbeat, encouraging voice] Agora é a sua vez! Ponha o Repetir e, dentro dele, o Pular. Toque na bandeira verde e conte. Funcionou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Toque na bandeira que pisca na mesa. Ponha o Repetir e, dentro dele, o Pular. Toque na bandeira verde, em cima do jogo, e conte. Funcionou? Toque em Verificar projeto.
 
 [long pause]
 
@@ -240,21 +240,33 @@
 
 [long pause]
 
-[interested, animated voice] Se o seu sapo estiver pulando sem parar, toque no botão vermelho, do quadradinho, e ele para.
+[upbeat, welcoming voice] Oi! Lembra do sapo que dança? Toda dança fica melhor com música. Vamos pôr um sino!
 
-[engaging, energetic, conversational voice] Toda dança fica melhor com música. Vamos pôr um sino!
+[confident, clear, unhurried voice] Se o seu sapo estiver pulando sem parar, toque no botão vermelho, do quadradinho. Ele para. Depois, toque no número do Repetir e escolha o três. Assim a dança tem um fim.
 
-[confident, clear, unhurried voice] Na gaveta rosa, este bloco tem um sino. Eu toco nele, e ele encaixa depois do Repetir.
+[interested, animated voice] Na gaveta rosa, este bloco tem um sino. Eu toco nele, e ele encaixa embaixo do Repetir. Olha onde ele ficou: do lado de fora!
 
-[thoughtful] Olha onde ele ficou: do lado de fora. O sapo dá três pulos e, no fim, o sino toca uma vez só.
+[curious] Quando será que o sino vai tocar?
 
-[curious] E se o sino ficar lá dentro? [short pause] Que ideia, Zappy! Eu seguro o sino, levo com o dedo e solto embaixo do Pular. Agora são três pulos e três sinos.
+[pleased, lively voice] Olha o palco! Um pulo, dois pulos, três pulos… e o sino! Ele tocou uma vez só, no fim.
 
-[interested, animated voice] Só um segredo: se o sapo pula sem parar, o final nunca chega. Para ouvir o sino no fim, escolha um número.
+[upbeat, encouraging voice] Agora é a sua vez! Ponha o sino embaixo do Repetir. Toque na bandeira verde e escute. O sino tocou no fim? Toque em Verificar projeto.
 
-[curious] E a sua dança, vai ter o sino dentro ou no fim?
+[long pause]
 
-[upbeat, encouraging voice] Agora é a sua vez! Se quiser, experimente o sino. Toque na bandeira verde e escute. Quando ficar do seu jeito, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
+[pleased, lively voice] O sino tocou no fim da dança. [short pause] E se o sino ficar lá dentro? [short pause] Que ideia, Zappy!
+
+[confident, clear, unhurried voice] Eu seguro o sino, levo com o dedo e solto dentro do Repetir, embaixo do Pular.
+
+[curious] Quantas vezes ele vai tocar agora?
+
+[pleased, lively voice] Olha o palco! Pula e toca, pula e toca, pula e toca! Três pulos e três sinos.
+
+[thoughtful] O que está dentro do Repetir acontece de novo. O que está fora acontece uma vez só.
+
+[curious] E a sua dança, vai ter o sino dentro ou fora?
+
+[upbeat, encouraging voice] Agora é a sua vez! Leve o sino com o dedo e solte onde você quiser. Toque na bandeira verde e escute. Quando ficar do seu jeito, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
 
 [long pause]
 

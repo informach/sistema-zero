@@ -14,12 +14,23 @@ import { evaluateStudioProjectStructure } from '../../../packages/studio/src/blo
 
 /** O que a fala promete e os objetivos da parte não olham. */
 const PROMESSAS: Record<string, [parte: number, oQue: string, codigo: RegExp][]> = {
-  'de-novo-de-novo': [[4, 'O sino levado com o dedo entra no Repetir.', /pular\(\);\s*eu\.nota\(/]],
+  'de-novo-de-novo': [
+    [4, 'O sino tocado na gaveta fica do lado de fora do Repetir.', /\}\);\s*eu\.nota\(/],
+    [5, 'O sino levado com o dedo entra no Repetir.', /pular\(\);\s*eu\.nota\(/],
+  ],
   'toca-que-eu-pulo': [[4, 'A carinha entra no grupo do toque.', /som\([^)]*\);\s*eu\.cara\(/]],
   'acende-e-apaga': [
-    [4, 'A carinha vai para o grupo do Ao acender.', /"acender"[\s\S]*pular\(\);\s*eu\.cara\(/],
+    [5, 'A carinha vai para o grupo do Ao acender.', /"acender"[\s\S]*pular\(\);\s*eu\.cara\(/],
   ],
-  'pega-tres-estrelas': [[4, 'O jogo muda para a praia.', /inicio: "pronta:praia"/]],
+  'pega-tres-estrelas': [
+    [
+      3,
+      'O Pular entra no Repetir, embaixo do Andar.',
+      /andar\("direita", 1\);\s*eu\.pular\(\);\s*\}/,
+    ],
+    [8, 'O jogo muda para a praia.', /inicio: "pronta:praia"/],
+  ],
+  'meu-jogo-na-mesa-3d': [[2, 'Um Andar só, com duas casas.', /andar\("direita", 2\);\s*\}/]],
 }
 
 const pasta = '.cache/estudio-aulas/passos-cena-viva'

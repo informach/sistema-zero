@@ -19,6 +19,8 @@ function receita(parte: number): Receita {
 }
 // [x, y, largura, altura] de cada controle no editor de 1280 × 800.
 const CONTROLES = {
+  bandeiraQuePisca: [154, 112, 196, 84],
+  sinoLaFora: [153, 352, 205, 70],
   gavetaAzul: [22, 219, 86, 86],
   gavetaRosa: [22, 323, 86, 86],
   gavetaLaranja: [22, 427, 86, 86],
@@ -33,8 +35,9 @@ const CONTROLES = {
 const VEZ_DA_CRIANCA: [number, string, (keyof typeof CONTROLES)[]][] = [
   [
     2,
-    'estudio-p2',
+    'estudio-dois',
     [
+      'bandeiraQuePisca',
       'gavetaLaranja',
       'primeiroDaGaveta',
       'gavetaAzul',
@@ -44,7 +47,8 @@ const VEZ_DA_CRIANCA: [number, string, (keyof typeof CONTROLES)[]][] = [
     ],
   ],
   [3, 'estudio-dois', ['numero', 'tres', 'bandeira', 'verificar']],
-  [4, 'estudio-um-envio', ['gavetaRosa', 'primeiroDaGaveta', 'bandeira', 'enviar', 'confirmar']],
+  [4, 'estudio-dois', ['gavetaRosa', 'primeiroDaGaveta', 'bandeira', 'verificar']],
+  [5, 'estudio-dois-envio', ['sinoLaFora', 'bandeira', 'enviar', 'confirmar']],
 ]
 
 describe('De novo, de novo! · da narração até o toque no player', () => {
@@ -66,14 +70,25 @@ describe('De novo, de novo! · da narração até o toque no player', () => {
     })
 
   test('o sino toca uma vez do lado de fora e três do lado de dentro', () => {
-    const sinos = receita(4).som.efeitos.filter((s) => s.efeito === 'sino-do-jogo')
-    const nesta = (fala: string) => sinos.filter((s) => s.em.fala === fala).length
-    expect(nesta('o sino toca uma')).toBe(1)
-    expect(nesta('agora são três')).toBe(3)
+    const vezes = (parte: number, fala: string) =>
+      receita(parte).som.efeitos.filter((s) => s.efeito === 'sino-do-jogo' && s.em.fala === fala)
+        .length
+    expect(vezes(4, 'e o sino ele')).toBe(1)
+    expect(vezes(5, 'pula e toca')).toBe(3)
+    // O jogo da vez da criança faz o mesmo que o da explicação.
+    expect(vezes(4, 'na bandeira verde e')).toBe(1)
+    expect(vezes(5, 'na bandeira verde e')).toBe(3)
+  })
+
+  test('a mesa começa vazia: o Começar só entra depois do toque na bandeira que pisca', () => {
+    const { pecas } = receita(2)
+    const antes = pecas.filter((p) => p.id === 'fantasma-1' || p.id === 'bloco-comecar-1')
+    expect(antes.map((p) => p.id)).toEqual(['fantasma-1'])
+    for (const cena of [2, 4]) expect(pecas.some((p) => p.id === `fantasma-${cena}`)).toBe(true)
   })
 
   test('a câmera não abre por um instante entre dois planos', () => {
-    for (const parte of [1, 2, 3, 4]) {
+    for (const parte of [1, 2, 3, 4, 5]) {
       const { camera } = receita(parte)
       for (const [i, atual] of camera.entries()) {
         const anterior = camera[i - 1]

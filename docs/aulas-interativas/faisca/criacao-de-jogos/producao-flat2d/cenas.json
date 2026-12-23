@@ -2156,7 +2156,7 @@
       "clipe": "criacao-de-jogos-faisca-a04-p02",
       "aula": 4,
       "titulo": "Dentro do Repetir",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 75,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -2178,8 +2178,13 @@
           "alvo": "palco"
         },
         {
-          "ancora": "Ele mora na gaveta laranja,",
+          "ancora": "eu toco na bandeira que pisca,",
           "plano": "conjunto",
+          "alvo": "mesa-de-montar"
+        },
+        {
+          "ancora": "a gaveta laranja,",
+          "plano": "proximo",
           "alvo": "gaveta-repetir"
         },
         {
@@ -2214,8 +2219,8 @@
         },
         {
           "ancora": "Dois!",
-          "plano": "detalhe",
-          "alvo": "bloco-repetir"
+          "plano": "conjunto",
+          "alvo": "palco"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -2223,12 +2228,17 @@
           "alvo": "estudio"
         },
         {
+          "ancora": "Toque na bandeira que pisca na mesa.",
+          "plano": "conjunto",
+          "alvo": "mesa-de-montar"
+        },
+        {
           "ancora": "Ponha o Repetir e, dentro dele, o Pular.",
           "plano": "conjunto",
           "alvo": "mesa-de-montar"
         },
         {
-          "ancora": "Toque na bandeira verde e conte.",
+          "ancora": "Toque na bandeira verde, em cima do jogo,",
           "plano": "conjunto",
           "alvo": "palco"
         },
@@ -2245,10 +2255,16 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Ele mora na gaveta laranja,",
+          "ancora": "eu toco na bandeira que pisca,",
+          "alvo": "fantasma-comecar",
+          "mecanismo": "mover",
+          "detalhe": "O Estúdio, com a mesa vazia. A mão toca na bandeira tracejada, e o Começar do sapo entra na mesa."
+        },
+        {
+          "ancora": "a gaveta laranja,",
           "alvo": "gaveta-repetir",
           "mecanismo": "aparecer",
-          "detalhe": "O Estúdio, com o Começar na mesa. A mão toca na gaveta laranja, e o Repetir aparece."
+          "detalhe": "A mão toca na gaveta laranja, e o Repetir aparece."
         },
         {
           "ancora": "ele encaixa embaixo do Começar.",
@@ -2300,9 +2316,9 @@
         },
         {
           "ancora": "Dois!",
-          "alvo": "numero-do-repetir",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "Só depois da pausa, as duas bolinhas do número acendem, uma por vez. O sapo continua parado."
+          "alvo": "sapo",
+          "mecanismo": "mover",
+          "detalhe": "Só depois da pausa, a mão toca na bandeira verde. O sapo pula duas vezes, com os números 1 e 2 ao lado, e o Pular acende em cada pulo."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -2313,7 +2329,13 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "mesa-de-montar",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A mesa volta a ter só o Começar, como no jogo da criança. A Helena volta ao lado do Estúdio."
+          "detalhe": "A mesa volta a ficar vazia, como no jogo da criança. A Helena volta ao lado do Estúdio."
+        },
+        {
+          "ancora": "Toque na bandeira que pisca na mesa.",
+          "alvo": "fantasma-comecar",
+          "mecanismo": "mover",
+          "detalhe": "A mão toca na bandeira tracejada, e o Começar entra na mesa."
         },
         {
           "ancora": "Ponha o Repetir e, dentro dele, o Pular.",
@@ -2322,7 +2344,7 @@
           "detalhe": "A mão toca a gaveta laranja e o Repetir, que encaixa embaixo do Começar. Depois, toca a gaveta azul e o Pular, que entra sozinho no Repetir."
         },
         {
-          "ancora": "Toque na bandeira verde e conte.",
+          "ancora": "Toque na bandeira verde, em cima do jogo,",
           "alvo": "bandeira-verde",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca a bandeira verde, em cima do jogo. O sapo dá dois pulos, contados um a um."
@@ -2494,8 +2516,191 @@
     {
       "clipe": "criacao-de-jogos-faisca-a04-p04",
       "aula": 4,
+      "titulo": "O sino no fim",
+      "duracaoEstimadaS": 56,
+      "elenco": ["helena"],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "gaveta-som",
+        "bloco-comecar",
+        "bloco-repetir",
+        "bloco-pular",
+        "bloco-sino",
+        "menu-de-vezes",
+        "mao-crianca",
+        "palco-lagoa",
+        "sapo",
+        "botao-verificar",
+        "bandeira-verde"
+      ],
+      "planos": [
+        {
+          "ancora": "Lembra do sapo que dança?",
+          "plano": "conjunto",
+          "alvo": "palco"
+        },
+        {
+          "ancora": "Vamos pôr um sino!",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "toque no botão vermelho, do quadradinho.",
+          "plano": "proximo",
+          "alvo": "palco"
+        },
+        {
+          "ancora": "toque no número do Repetir e escolha o três.",
+          "plano": "detalhe",
+          "alvo": "bloco-repetir"
+        },
+        {
+          "ancora": "Na gaveta rosa, este bloco tem um sino.",
+          "plano": "proximo",
+          "alvo": "gaveta-som"
+        },
+        {
+          "ancora": "ele encaixa embaixo do Repetir.",
+          "plano": "proximo",
+          "alvo": "bloco-repetir"
+        },
+        {
+          "ancora": "Quando será que o sino vai tocar?",
+          "plano": "conjunto",
+          "alvo": "estudio"
+        },
+        {
+          "ancora": "Um pulo, dois pulos, três pulos…",
+          "plano": "proximo",
+          "alvo": "palco"
+        },
+        {
+          "ancora": "e o sino!",
+          "plano": "conjunto",
+          "alvo": "bloco-repetir"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "conjunto",
+          "alvo": "estudio"
+        },
+        {
+          "ancora": "Ponha o sino embaixo do Repetir.",
+          "plano": "conjunto",
+          "alvo": "mesa-de-montar"
+        },
+        {
+          "ancora": "Toque na bandeira verde e escute.",
+          "plano": "proximo",
+          "alvo": "palco"
+        },
+        {
+          "ancora": "Toque em Verificar projeto.",
+          "plano": "proximo",
+          "alvo": "botao-verificar"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Lembra do sapo que dança?",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Lembra do sapo que dança?",
+          "alvo": "sapo",
+          "mecanismo": "mover",
+          "detalhe": "A Helena ao lado do Estúdio. O jogo da outra aula continua na mesa: Começar, Repetir com o oito deitado e o Pular dentro. O sapo pula."
+        },
+        {
+          "ancora": "Vamos pôr um sino!",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Vamos pôr um sino!",
+          "alvo": "bloco-sino",
+          "mecanismo": "aparecer",
+          "detalhe": "Um sino grande aparece ao lado da Helena, balança e toca uma vez."
+        },
+        {
+          "ancora": "toque no botão vermelho, do quadradinho.",
+          "alvo": "sapo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A mão toca no botão vermelho, ao lado da bandeira verde. O sapo para."
+        },
+        {
+          "ancora": "toque no número do Repetir e escolha o três.",
+          "alvo": "menu-de-vezes",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A mão toca no número, o menu abre, e ela toca no 3. O oito deitado vira 3."
+        },
+        {
+          "ancora": "Na gaveta rosa, este bloco tem um sino.",
+          "alvo": "gaveta-som",
+          "mecanismo": "aparecer",
+          "detalhe": "A mão toca na gaveta rosa; o bloco do sino aparece com um contorno."
+        },
+        {
+          "ancora": "ele encaixa embaixo do Repetir.",
+          "alvo": "bloco-sino",
+          "mecanismo": "mover",
+          "detalhe": "A mão toca; o bloco do sino encaixa embaixo do Repetir. A mão sai, e o contorno mostra o bloco do lado de fora."
+        },
+        {
+          "ancora": "Quando será que o sino vai tocar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Um pulo, dois pulos, três pulos…",
+          "alvo": "sapo",
+          "mecanismo": "contar",
+          "detalhe": "A mão toca na bandeira verde. No palco, o sapo pula três vezes, com o número ao lado de cada pulo."
+        },
+        {
+          "ancora": "e o sino!",
+          "alvo": "bloco-sino",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O sapo descansa. O sino toca uma vez, e o contorno acende no bloco do lado de fora."
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "alvo": "bloco-sino",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A mesa volta ao Repetir com o Pular dentro, sem o sino, como no jogo da criança. A Helena volta."
+        },
+        {
+          "ancora": "Ponha o sino embaixo do Repetir.",
+          "alvo": "bloco-sino",
+          "mecanismo": "mover",
+          "detalhe": "A mão toca a gaveta rosa e o bloco do sino, que encaixa embaixo do Repetir."
+        },
+        {
+          "ancora": "Toque na bandeira verde e escute.",
+          "alvo": "bandeira-verde",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca a bandeira verde, em cima do jogo. O sapo dá três pulos e, no fim, o sino toca."
+        },
+        {
+          "ancora": "Toque em Verificar projeto.",
+          "alvo": "botao-verificar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão."
+        }
+      ],
+      "terminaEm": "a faixa Objetivos do projeto, embaixo do editor, com Verificar projeto em destaque à direita"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a04-p05",
+      "aula": 4,
       "titulo": "A música da dança",
-      "duracaoEstimadaS": 74,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "zappy"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -2512,51 +2717,36 @@
       ],
       "planos": [
         {
-          "ancora": "toque no botão vermelho, do quadradinho,",
-          "plano": "proximo",
-          "alvo": "palco"
-        },
-        {
-          "ancora": "Vamos pôr um sino!",
-          "plano": "proximo",
-          "alvo": "palco"
-        },
-        {
-          "ancora": "Na gaveta rosa, este bloco tem um sino.",
+          "ancora": "O sino tocou no fim da dança.",
           "plano": "conjunto",
-          "alvo": "gaveta-som"
-        },
-        {
-          "ancora": "ele encaixa depois do Repetir.",
-          "plano": "proximo",
           "alvo": "bloco-repetir"
-        },
-        {
-          "ancora": "o sino toca uma vez só.",
-          "plano": "detalhe",
-          "alvo": "fila-de-blocos"
         },
         {
           "ancora": "E se o sino ficar lá dentro?",
           "plano": "conjunto"
         },
         {
-          "ancora": "levo com o dedo e solto embaixo do Pular.",
+          "ancora": "levo com o dedo e solto dentro do Repetir,",
           "plano": "proximo",
           "alvo": "bloco-repetir"
         },
         {
-          "ancora": "Agora são três pulos e três sinos.",
-          "plano": "proximo",
+          "ancora": "Quantas vezes ele vai tocar agora?",
+          "plano": "conjunto",
+          "alvo": "estudio"
+        },
+        {
+          "ancora": "Pula e toca, pula e toca, pula e toca!",
+          "plano": "conjunto",
           "alvo": "palco"
         },
         {
-          "ancora": "o final nunca chega.",
-          "plano": "detalhe",
-          "alvo": "bloco-repetir"
+          "ancora": "O que está dentro do Repetir acontece de novo.",
+          "plano": "comparacao",
+          "alvo": "fila-de-blocos"
         },
         {
-          "ancora": "vai ter o sino dentro ou no fim?",
+          "ancora": "vai ter o sino dentro ou fora?",
           "plano": "comparacao",
           "alvo": "fila-de-blocos"
         },
@@ -2566,13 +2756,13 @@
           "alvo": "estudio"
         },
         {
-          "ancora": "Se quiser, experimente o sino.",
+          "ancora": "Leve o sino com o dedo e solte onde você quiser.",
           "plano": "conjunto",
           "alvo": "mesa-de-montar"
         },
         {
           "ancora": "Toque na bandeira verde e escute.",
-          "plano": "conjunto",
+          "plano": "proximo",
           "alvo": "palco"
         },
         {
@@ -2593,34 +2783,10 @@
       ],
       "eventos": [
         {
-          "ancora": "toque no botão vermelho, do quadradinho,",
-          "alvo": "sapo",
-          "mecanismo": "mover",
-          "detalhe": "O sapo pula sem parar. A mão toca no botão vermelho, ao lado da bandeira verde, e ele para."
-        },
-        {
-          "ancora": "Vamos pôr um sino!",
-          "alvo": "bloco-sino",
-          "mecanismo": "aparecer",
-          "detalhe": "Um sino grande aparece ao lado do sapo, balança e toca uma vez. O jogo está parado."
-        },
-        {
-          "ancora": "Na gaveta rosa, este bloco tem um sino.",
-          "alvo": "gaveta-som",
-          "mecanismo": "aparecer",
-          "detalhe": "A mão toca na gaveta rosa; o bloco do sino aparece."
-        },
-        {
-          "ancora": "ele encaixa depois do Repetir.",
-          "alvo": "bloco-sino",
-          "mecanismo": "mover",
-          "detalhe": "A mão toca; o bloco do sino encaixa embaixo do Repetir, do lado de fora."
-        },
-        {
-          "ancora": "o sino toca uma vez só.",
+          "ancora": "O sino tocou no fim da dança.",
           "alvo": "bloco-sino",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O Repetir está no 3. O contorno passa em volta dele e, depois, em volta do sino. No palco: três pulos e um sino."
+          "detalhe": "O Estúdio com o sino embaixo do Repetir. O contorno mostra o bloco do sino."
         },
         {
           "ancora": "E se o sino ficar lá dentro?",
@@ -2628,39 +2794,40 @@
           "pose": "falando"
         },
         {
-          "ancora": "levo com o dedo e solto embaixo do Pular.",
-          "alvo": "zappy",
-          "pose": "celebrando"
-        },
-        {
-          "ancora": "levo com o dedo e solto embaixo do Pular.",
+          "ancora": "levo com o dedo e solto dentro do Repetir,",
           "alvo": "bloco-sino",
           "mecanismo": "mover",
-          "detalhe": "A mão segura o sino, leva devagar para dentro do Repetir e solta embaixo do Pular."
+          "detalhe": "A mão segura o sino, leva devagar para dentro do Repetir e solta embaixo do Pular. O Repetir cresce para abraçar os dois."
         },
         {
-          "ancora": "Agora são três pulos e três sinos.",
-          "alvo": "sapo",
-          "mecanismo": "contar",
-          "detalhe": "No palco, cada pulo vem com um sino: três de cada."
-        },
-        {
-          "ancora": "o final nunca chega.",
-          "alvo": "simbolo-sempre",
-          "mecanismo": "trajeto",
-          "detalhe": "Com o oito deitado, o pontinho dá voltas no Repetir e não passa para o bloco de baixo."
-        },
-        {
-          "ancora": "vai ter o sino dentro ou no fim?",
+          "ancora": "Quantas vezes ele vai tocar agora?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
         },
         {
-          "ancora": "vai ter o sino dentro ou no fim?",
+          "ancora": "Pula e toca, pula e toca, pula e toca!",
+          "alvo": "sapo",
+          "mecanismo": "contar",
+          "detalhe": "A mão toca na bandeira verde. No palco, cada pulo vem com um sino: três de cada. Na mesa, o bloco que está acontecendo acende."
+        },
+        {
+          "ancora": "O que está dentro do Repetir acontece de novo.",
           "alvo": "duas-montagens",
           "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "As duas montagens lado a lado, uma com o sino dentro e a outra com ele no fim. Pausa de 3 s."
+          "detalhe": "As duas montagens lado a lado: numa, o sino está dentro; na outra, está fora. Cada uma acende na sua frase."
+        },
+        {
+          "ancora": "vai ter o sino dentro ou fora?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "vai ter o sino dentro ou fora?",
+          "alvo": "duas-montagens",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Cada montagem acende quando é falada e apaga. Nenhuma fica escolhida. Pausa de 3 s."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -2671,19 +2838,19 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "bloco-sino",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A mesa volta ao Repetir com o Pular dentro, sem o sino, como no jogo da criança. A Helena volta."
+          "detalhe": "A mesa volta ao sino do lado de fora, como no jogo da criança. A Helena volta."
         },
         {
-          "ancora": "Se quiser, experimente o sino.",
+          "ancora": "Leve o sino com o dedo e solte onde você quiser.",
           "alvo": "bloco-sino",
           "mecanismo": "mover",
-          "detalhe": "A mão toca a gaveta rosa e o bloco do sino, que encaixa depois do Repetir."
+          "detalhe": "A mão leva o sino para dentro do Repetir, como exemplo, e solta."
         },
         {
           "ancora": "Toque na bandeira verde e escute.",
           "alvo": "bandeira-verde",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca a bandeira verde, em cima do jogo. O sapo dá três pulos e, no fim, o sino toca."
+          "detalhe": "A mão toca a bandeira verde, em cima do jogo. Cada pulo do sapo vem com um sino."
         },
         {
           "ancora": "toque em Enviar meu projeto.",
@@ -2704,7 +2871,7 @@
           "detalhe": "Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia."
         }
       ],
-      "terminaEm": "a janela de confirmação sobre o Estúdio, com o botão Enviar em destaque"
+      "terminaEm": "a janela Enviar o seu projeto?, com o Enviar em destaque"
     },
     {
       "clipe": "criacao-de-jogos-faisca-a05-p01",

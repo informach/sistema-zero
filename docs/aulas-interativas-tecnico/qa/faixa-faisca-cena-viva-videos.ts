@@ -1971,7 +1971,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ],
         fala: `[interested, animated voice] O sapo quer pular e pular de novo. Tem um bloco que faz isso!
 
-[confident, clear, unhurried voice] Ele mora na gaveta laranja, a das setinhas que dão a volta. É o Repetir. Eu toco nele, e ele encaixa embaixo do Começar.
+[confident, clear, unhurried voice] A mesa está vazia. Primeiro, eu toco na bandeira que pisca, e o Começar entra. Agora, a gaveta laranja, a das setinhas que dão a volta. Este é o Repetir. Eu toco nele, e ele encaixa embaixo do Começar.
 
 [curious] Olha o Repetir com atenção. Tem um espaço vazio dentro dele. O que será que vai ali?
 
@@ -1983,7 +1983,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [pleased, lively voice] Dois! O Repetir faz o Pular duas vezes.
 
-[upbeat, encouraging voice] Agora é a sua vez! Ponha o Repetir e, dentro dele, o Pular. Toque na bandeira verde e conte. Funcionou? Toque em Verificar projeto.`,
+[upbeat, encouraging voice] Agora é a sua vez! Toque na bandeira que pisca na mesa. Ponha o Repetir e, dentro dele, o Pular. Toque na bandeira verde, em cima do jogo, e conte. Funcionou? Toque em Verificar projeto.`,
         linhas: [
           l(
             'O sapo quer pular e pular de novo.',
@@ -1996,9 +1996,19 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'palco',
           ),
           l(
-            'Ele mora na gaveta laranja,',
+            'eu toco na bandeira que pisca,',
             'conjunto',
-            'O Estúdio, com o Começar na mesa. A mão toca na gaveta laranja, e o Repetir aparece.',
+            'O Estúdio, com a mesa vazia. A mão toca na bandeira tracejada, e o Começar do sapo entra na mesa.',
+            [],
+            'mesa vazia',
+            'montar desde o primeiro bloco',
+            ['fantasma-comecar', 'mover'],
+            'mesa-de-montar',
+          ),
+          l(
+            'a gaveta laranja,',
+            'próximo',
+            'A mão toca na gaveta laranja, e o Repetir aparece.',
             [],
             'bloco Começar',
             'onde procurar',
@@ -2067,23 +2077,33 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           ),
           l(
             'Dois!',
-            'detalhe',
-            'Só depois da pausa, as duas bolinhas do número acendem, uma por vez. O sapo continua parado.',
+            'conjunto',
+            'Só depois da pausa, a mão toca na bandeira verde. O sapo pula duas vezes, com os números 1 e 2 ao lado, e o Pular acende em cada pulo.',
             [],
-            'sapo',
-            'confirmar a resposta',
-            ['numero-do-repetir', 'contorno-progressivo'],
-            'bloco-repetir',
+            'mesa',
+            'a resposta vem do palco',
+            ['sapo', 'mover'],
+            'palco',
           ),
           l(
             'Agora é a sua vez!',
             'conjunto',
-            'A mesa volta a ter só o Começar, como no jogo da criança. A Helena volta ao lado do Estúdio.',
+            'A mesa volta a ficar vazia, como no jogo da criança. A Helena volta ao lado do Estúdio.',
             [h('apresentar')],
             'palco',
             'passar a vez',
             ['mesa-de-montar', 'troca-de-estado'],
             'estudio',
+          ),
+          l(
+            'Toque na bandeira que pisca na mesa.',
+            'conjunto',
+            'A mão toca na bandeira tracejada, e o Começar entra na mesa.',
+            [],
+            'palco',
+            'o primeiro bloco, com um toque',
+            ['fantasma-comecar', 'mover'],
+            'mesa-de-montar',
           ),
           l(
             'Ponha o Repetir e, dentro dele, o Pular.',
@@ -2096,7 +2116,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'mesa-de-montar',
           ),
           l(
-            'Toque na bandeira verde e conte.',
+            'Toque na bandeira verde, em cima do jogo,',
             'conjunto',
             'A mão toca a bandeira verde, em cima do jogo. O sapo dá dois pulos, contados um a um.',
             [],
@@ -2233,6 +2253,159 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           'a faixa Objetivos do projeto, embaixo do editor, com Verificar projeto em destaque à direita',
       },
       {
+        titulo: 'O sino no fim',
+        elenco: [HELENA],
+        cenario: ESTUDIO,
+        objetos: [
+          'gaveta-som',
+          'bloco-comecar',
+          'bloco-repetir',
+          'bloco-pular',
+          'bloco-sino',
+          'menu-de-vezes',
+          'mao-crianca',
+          'palco-lagoa',
+          'sapo',
+          'botao-verificar',
+          'bandeira-verde',
+        ],
+        fala: `[upbeat, welcoming voice] Oi! Lembra do sapo que dança? Toda dança fica melhor com música. Vamos pôr um sino!
+
+[confident, clear, unhurried voice] Se o seu sapo estiver pulando sem parar, toque no botão vermelho, do quadradinho. Ele para. Depois, toque no número do Repetir e escolha o três. Assim a dança tem um fim.
+
+[interested, animated voice] Na gaveta rosa, este bloco tem um sino. Eu toco nele, e ele encaixa embaixo do Repetir. Olha onde ele ficou: do lado de fora!
+
+[curious] Quando será que o sino vai tocar?
+
+[pleased, lively voice] Olha o palco! Um pulo, dois pulos, três pulos… e o sino! Ele tocou uma vez só, no fim.
+
+[upbeat, encouraging voice] Agora é a sua vez! Ponha o sino embaixo do Repetir. Toque na bandeira verde e escute. O sino tocou no fim? Toque em Verificar projeto.`,
+        linhas: [
+          l(
+            'Lembra do sapo que dança?',
+            'conjunto',
+            'A Helena ao lado do Estúdio. O jogo da outra aula continua na mesa: Começar, Repetir com o oito deitado e o Pular dentro. O sapo pula.',
+            [h('apresentar')],
+            'blocos',
+            'retomar o jogo da outra aula',
+            ['sapo', 'mover'],
+            'palco',
+          ),
+          l(
+            'Vamos pôr um sino!',
+            'conjunto',
+            'Um sino grande aparece ao lado da Helena, balança e toca uma vez.',
+            [h('apontar-d')],
+            'Helena',
+            'ouvir o som antes de procurar o bloco',
+            ['bloco-sino', 'aparecer'],
+          ),
+          l(
+            'toque no botão vermelho, do quadradinho.',
+            'próximo',
+            'A mão toca no botão vermelho, ao lado da bandeira verde. O sapo para.',
+            [],
+            'mesa de montar',
+            'parar antes de mudar o jogo',
+            ['sapo', 'troca-de-estado'],
+            'palco',
+          ),
+          l(
+            'toque no número do Repetir e escolha o três.',
+            'detalhe',
+            'A mão toca no número, o menu abre, e ela toca no 3. O oito deitado vira 3.',
+            [],
+            'blocos',
+            'com um número, a dança tem fim',
+            ['menu-de-vezes', 'troca-de-estado'],
+            'bloco-repetir',
+          ),
+          l(
+            'Na gaveta rosa, este bloco tem um sino.',
+            'próximo',
+            'A mão toca na gaveta rosa; o bloco do sino aparece com um contorno.',
+            [],
+            'blocos',
+            'onde procurar',
+            ['gaveta-som', 'aparecer'],
+            'gaveta-som',
+          ),
+          l(
+            'ele encaixa embaixo do Repetir.',
+            'próximo',
+            'A mão toca; o bloco do sino encaixa embaixo do Repetir. A mão sai, e o contorno mostra o bloco do lado de fora.',
+            [],
+            'Repetir e Pular',
+            'encaixe',
+            ['bloco-sino', 'mover'],
+            'bloco-repetir',
+          ),
+          l(
+            'Quando será que o sino vai tocar?',
+            'conjunto',
+            'A tela inteira, sem destaque e com o jogo parado. **Pausa de 3 s.**',
+            [h('escuta', 3)],
+            'tudo',
+            'prever',
+            undefined,
+            'estudio',
+          ),
+          l(
+            'Um pulo, dois pulos, três pulos…',
+            'próximo',
+            'A mão toca na bandeira verde. No palco, o sapo pula três vezes, com o número ao lado de cada pulo.',
+            [],
+            'lagoa',
+            'ver no palco o que a fala conta',
+            ['sapo', 'contar'],
+            'palco',
+          ),
+          l(
+            'e o sino!',
+            'conjunto',
+            'O sapo descansa. O sino toca uma vez, e o contorno acende no bloco do lado de fora.',
+            [],
+            'palco',
+            'ligar o som ao bloco',
+            ['bloco-sino', 'contorno-progressivo'],
+            'bloco-repetir',
+          ),
+          l(
+            'Agora é a sua vez!',
+            'conjunto',
+            'A mesa volta ao Repetir com o Pular dentro, sem o sino, como no jogo da criança. A Helena volta.',
+            [h('apresentar')],
+            'palco',
+            'passar a vez',
+            ['bloco-sino', 'troca-de-estado'],
+            'estudio',
+          ),
+          l(
+            'Ponha o sino embaixo do Repetir.',
+            'conjunto',
+            'A mão toca a gaveta rosa e o bloco do sino, que encaixa embaixo do Repetir.',
+            [],
+            'palco',
+            'onde fica o sino',
+            ['bloco-sino', 'mover'],
+            'mesa-de-montar',
+          ),
+          l(
+            'Toque na bandeira verde e escute.',
+            'próximo',
+            'A mão toca a bandeira verde, em cima do jogo. O sapo dá três pulos e, no fim, o sino toca.',
+            [],
+            'mesa',
+            'como o jogo começa',
+            ['bandeira-verde', 'contorno-progressivo'],
+            'palco',
+          ),
+          VERIFICAR,
+        ],
+        terminaEm:
+          'a faixa Objetivos do projeto, embaixo do editor, com Verificar projeto em destaque à direita',
+      },
+      {
         titulo: 'A música da dança',
         elenco: [HELENA, ZAPPY],
         cenario: ESTUDIO,
@@ -2248,71 +2421,29 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           'botao-enviar',
           'bandeira-verde',
         ],
-        fala: `[interested, animated voice] Se o seu sapo estiver pulando sem parar, toque no botão vermelho, do quadradinho, e ele para.
+        fala: `[pleased, lively voice] O sino tocou no fim da dança. [short pause] E se o sino ficar lá dentro? [short pause] Que ideia, Zappy!
 
-[engaging, energetic, conversational voice] Toda dança fica melhor com música. Vamos pôr um sino!
+[confident, clear, unhurried voice] Eu seguro o sino, levo com o dedo e solto dentro do Repetir, embaixo do Pular.
 
-[confident, clear, unhurried voice] Na gaveta rosa, este bloco tem um sino. Eu toco nele, e ele encaixa depois do Repetir.
+[curious] Quantas vezes ele vai tocar agora?
 
-[thoughtful] Olha onde ele ficou: do lado de fora. O sapo dá três pulos e, no fim, o sino toca uma vez só.
+[pleased, lively voice] Olha o palco! Pula e toca, pula e toca, pula e toca! Três pulos e três sinos.
 
-[curious] E se o sino ficar lá dentro? [short pause] Que ideia, Zappy! Eu seguro o sino, levo com o dedo e solto embaixo do Pular. Agora são três pulos e três sinos.
+[thoughtful] O que está dentro do Repetir acontece de novo. O que está fora acontece uma vez só.
 
-[interested, animated voice] Só um segredo: se o sapo pula sem parar, o final nunca chega. Para ouvir o sino no fim, escolha um número.
+[curious] E a sua dança, vai ter o sino dentro ou fora?
 
-[curious] E a sua dança, vai ter o sino dentro ou no fim?
-
-[upbeat, encouraging voice] Agora é a sua vez! Se quiser, experimente o sino. Toque na bandeira verde e escute. Quando ficar do seu jeito, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.`,
+[upbeat, encouraging voice] Agora é a sua vez! Leve o sino com o dedo e solte onde você quiser. Toque na bandeira verde e escute. Quando ficar do seu jeito, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.`,
         linhas: [
           l(
-            'toque no botão vermelho, do quadradinho,',
-            'próximo',
-            'O sapo pula sem parar. A mão toca no botão vermelho, ao lado da bandeira verde, e ele para.',
-            [],
-            'mesa de montar',
-            'parar antes de mudar o jogo',
-            ['sapo', 'mover'],
-            'palco',
-          ),
-          l(
-            'Vamos pôr um sino!',
-            'próximo',
-            'Um sino grande aparece ao lado do sapo, balança e toca uma vez. O jogo está parado.',
-            [],
-            'sapo',
-            'ouvir o som antes de procurar o bloco',
-            ['bloco-sino', 'aparecer'],
-            'palco',
-          ),
-          l(
-            'Na gaveta rosa, este bloco tem um sino.',
+            'O sino tocou no fim da dança.',
             'conjunto',
-            'A mão toca na gaveta rosa; o bloco do sino aparece.',
+            'O Estúdio com o sino embaixo do Repetir. O contorno mostra o bloco do sino.',
             [],
-            'blocos',
-            'onde procurar',
-            ['gaveta-som', 'aparecer'],
-            'gaveta-som',
-          ),
-          l(
-            'ele encaixa depois do Repetir.',
-            'próximo',
-            'A mão toca; o bloco do sino encaixa embaixo do Repetir, do lado de fora.',
-            [],
-            'Repetir e Pular',
-            'encaixe',
-            ['bloco-sino', 'mover'],
-            'bloco-repetir',
-          ),
-          l(
-            'o sino toca uma vez só.',
-            'detalhe',
-            'O Repetir está no 3. O contorno passa em volta dele e, depois, em volta do sino. No palco: três pulos e um sino.',
-            [],
-            'blocos',
-            'dentro e fora',
+            'palco',
+            'retomar',
             ['bloco-sino', 'contorno-progressivo'],
-            'fila-de-blocos',
+            'bloco-repetir',
           ),
           l(
             'E se o sino ficar lá dentro?',
@@ -2323,49 +2454,59 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'uma ideia para experimentar',
           ),
           l(
-            'levo com o dedo e solto embaixo do Pular.',
+            'levo com o dedo e solto dentro do Repetir,',
             'próximo',
-            'A mão segura o sino, leva devagar para dentro do Repetir e solta embaixo do Pular.',
-            [[ZAPPY, 'celebrando']],
+            'A mão segura o sino, leva devagar para dentro do Repetir e solta embaixo do Pular. O Repetir cresce para abraçar os dois.',
+            [],
             'Começar',
-            'comparar os dois lugares',
+            'arrastar com o destino à vista',
             ['bloco-sino', 'mover'],
             'bloco-repetir',
           ),
           l(
-            'Agora são três pulos e três sinos.',
-            'próximo',
-            'No palco, cada pulo vem com um sino: três de cada.',
+            'Quantas vezes ele vai tocar agora?',
+            'conjunto',
+            'A tela inteira, sem destaque e com o jogo parado. **Pausa de 3 s.**',
+            [h('escuta', 3)],
+            'tudo',
+            'prever',
+            undefined,
+            'estudio',
+          ),
+          l(
+            'Pula e toca, pula e toca, pula e toca!',
+            'conjunto',
+            'A mão toca na bandeira verde. No palco, cada pulo vem com um sino: três de cada. Na mesa, o bloco que está acontecendo acende.',
             [],
-            'blocos',
-            'ouvir a diferença',
+            'os outros blocos',
+            'ver e ouvir a diferença',
             ['sapo', 'contar'],
             'palco',
           ),
           l(
-            'o final nunca chega.',
-            'detalhe',
-            'Com o oito deitado, o pontinho dá voltas no Repetir e não passa para o bloco de baixo.',
+            'O que está dentro do Repetir acontece de novo.',
+            'comparação',
+            'As duas montagens lado a lado: numa, o sino está dentro; na outra, está fora. Cada uma acende na sua frase.',
             [],
-            'bloco do sino',
-            'explicar sem erro',
-            ['simbolo-sempre', 'trajeto'],
-            'bloco-repetir',
+            'tudo',
+            'síntese',
+            ['duas-montagens', 'comparar-lado-a-lado'],
+            'fila-de-blocos',
           ),
           l(
-            'vai ter o sino dentro ou no fim?',
+            'vai ter o sino dentro ou fora?',
             'comparação',
-            'As duas montagens lado a lado, uma com o sino dentro e a outra com ele no fim. **Pausa de 3 s.**',
+            'Cada montagem acende quando é falada e apaga. Nenhuma fica escolhida. **Pausa de 3 s.**',
             [h('escuta', 3)],
-            'tudo',
+            'as duas montagens',
             'escolher',
-            ['duas-montagens', 'comparar-lado-a-lado'],
+            ['duas-montagens', 'contorno-progressivo'],
             'fila-de-blocos',
           ),
           l(
             'Agora é a sua vez!',
             'conjunto',
-            'A mesa volta ao Repetir com o Pular dentro, sem o sino, como no jogo da criança. A Helena volta.',
+            'A mesa volta ao sino do lado de fora, como no jogo da criança. A Helena volta.',
             [h('apresentar')],
             'palco',
             'passar a vez',
@@ -2373,19 +2514,19 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'estudio',
           ),
           l(
-            'Se quiser, experimente o sino.',
+            'Leve o sino com o dedo e solte onde você quiser.',
             'conjunto',
-            'A mão toca a gaveta rosa e o bloco do sino, que encaixa depois do Repetir.',
+            'A mão leva o sino para dentro do Repetir, como exemplo, e solta.',
             [],
             'palco',
-            'onde fica o sino',
+            'como mudar o bloco de lugar',
             ['bloco-sino', 'mover'],
             'mesa-de-montar',
           ),
           l(
             'Toque na bandeira verde e escute.',
-            'conjunto',
-            'A mão toca a bandeira verde, em cima do jogo. O sapo dá três pulos e, no fim, o sino toca.',
+            'próximo',
+            'A mão toca a bandeira verde, em cima do jogo. Cada pulo do sapo vem com um sino.',
             [],
             'mesa',
             'como o jogo começa',
@@ -2394,7 +2535,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           ),
           ...ENVIO,
         ],
-        terminaEm: 'a janela de confirmação sobre o Estúdio, com o botão Enviar em destaque',
+        terminaEm: 'a janela Enviar o seu projeto?, com o Enviar em destaque',
       },
     ],
   },
@@ -4059,7 +4200,7 @@ export const CLIPES: readonly ClipeDaAula[] = AULAS.flatMap(({ slug, clipes }, i
 
 export function clipesDoCurso(slug: string): ClipeDaAula[] {
   const clipes = CLIPES.filter((clipe) => clipe.slug === slug)
-  if (clipes.length !== 4) throw new Error(`${slug}: esperava 4 vídeos, achei ${clipes.length}`)
+  if (!clipes.length) throw new Error(slug)
   return clipes
 }
 

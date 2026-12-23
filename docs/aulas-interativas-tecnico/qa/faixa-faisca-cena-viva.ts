@@ -126,7 +126,6 @@ const encostar = (quem: string, em: string, corpo: string[]) =>
   roteiro('encostar', `pronta:${quem}`, [`pronta:${em}`], corpo)
 
 const COMECAR = 'sz_frame_cv_comecar'
-const TOCAR = 'sz_frame_cv_tocar'
 const GATO = 'pronta:gato'
 const ESTRELA = 'pronta:estrela'
 const LAMPADA = 'pronta:lampada'
@@ -255,14 +254,22 @@ const CAMINHO = {
 }
 
 // ── De novo, de novo! ────────────────────────────────────────────────────────────────────────
-const sapo = (corpo: string[]) =>
-  cena('2d', 'pronta:lagoa', [ator('sapo', 3, 2)], [comecar('sapo', corpo)])
+/** Sem corpo, a mesa vem vazia: o Começar também é da criança. */
+const sapo = (corpo?: string[]) =>
+  cena('2d', 'pronta:lagoa', [ator('sapo', 3, 2)], corpo ? [comecar('sapo', corpo)] : [])
 const repetir = (vezes: string, dentro: string[]) => [
   `eu.repetir(${vezes}, function () {`,
   ...dentro.map((linha) => `  ${linha}`),
   '});',
 ]
+const SAPO = 'pronta:sapo'
 const DE_NOVO = {
+  pula: naBandeira(
+    'pula-quando-comeca',
+    'O sapo pula quando o jogo começa.',
+    'Toque na bandeira que pisca na mesa. O Repetir fica embaixo dela, com o Pular dentro.',
+    { does: 'jump', who: SAPO, when: 'comecar' },
+  ),
   repetir: bloco(
     'pular-de-novo',
     'O pulo está dentro do Repetir.',
@@ -287,31 +294,37 @@ const DE_NOVO = {
       inputBlocks: { FAZER: { blockType: 'sz_cv_pular' } },
     },
   ),
+  // Dentro ou fora do Repetir vale: o lugar do sino é escolha da criança. Com o "sempre", o sino de
+  // fora nunca toca, e a pista leva de volta ao número.
+  sino: naBandeira(
+    'sino-na-danca',
+    'O sapo pula e o sino toca.',
+    'Na gaveta rosa, toque no sino. O sapo não para? Toque no número do Repetir e escolha o três.',
+    { does: 'jump', who: SAPO, when: 'comecar' },
+    { does: 'note', who: SAPO, when: 'comecar' },
+  ),
 }
 
 // ── Acende e apaga ───────────────────────────────────────────────────────────────────────────
-const noite = (roteiros: string[]) =>
-  cena(
-    '2d',
-    'pronta:noite',
-    [ator('lampada', 4, 1), ator('gato', 1, 2)],
-    [comecar('lampada', ['eu.luz("apagar");']), ...roteiros],
-  )
+/** A noite começa clara e sem nenhum bloco: quem apaga e quem acende é a criança. */
+const noite = (...roteiros: string[]) =>
+  cena('2d', 'pronta:noite', [ator('lampada', 4, 1), ator('gato', 1, 2)], roteiros)
+const lampadaApaga = comecar('lampada', ['eu.luz("apagar");'])
 const lampadaAcende = tocar('lampada', ['eu.luz("acender");'])
-const noClaro = (corpo: string[]) => roteiro('acender', 'pronta:gato', [], corpo)
+const noClaro = (...corpo: string[]) => roteiro('acender', 'pronta:gato', [], corpo)
 const ACENDE = {
-  bloco: bloco(
-    'acender-na-maozinha',
-    'O toque tem o bloco da lâmpada acesa.',
-    'Ponha a mãozinha, da gaveta amarela. A lâmpada acesa, da gaveta roxa, fica embaixo dela.',
-    { blockType: 'sz_cv_luz', withinBlock: TOCAR, fields: { LUZ: 'acender' } },
+  escuro: naBandeira(
+    'comeca-no-escuro',
+    'O jogo começa no escuro.',
+    'Ponha a lâmpada da gaveta roxa embaixo da bandeira. Toque no desenho dela e escolha a apagada.',
+    { does: 'light-off', who: LAMPADA, when: 'comecar' },
   ),
   luz: noToque(
     'acender-ao-tocar',
     LAMPADA,
     'O toque na lâmpada acende a luz.',
-    'Olhe a figura na mãozinha. Para acender, escolha a lâmpada.',
-    { does: 'light-on' },
+    'Ponha a mãozinha, da gaveta amarela. A lâmpada acesa, da gaveta roxa, fica embaixo dela.',
+    { does: 'light-on', when: 'tocar' },
   ),
   pulo: noToque(
     'pular-no-claro',
@@ -321,76 +334,108 @@ const ACENDE = {
     { does: 'light-on' },
     { does: 'jump', who: GATO, when: 'acender' },
   ),
+  carinha: noToque(
+    'carinha-no-claro',
+    LAMPADA,
+    'O gato muda de carinha quando a luz acende.',
+    'Toque no bloco Pular. Depois, abra a gaveta roxa e toque na carinha.',
+    { does: 'light-on' },
+    { does: 'face', who: GATO, when: 'acender' },
+  ),
 }
 
 // ── Pega três estrelas! ──────────────────────────────────────────────────────────────────────
 /**
  * O jogo das três estrelas com a arte pronta (há uma estrela só, e arte nova vem só do Pinta): a
- * estrela pega anda duas casas adiante, e o gato a alcança de novo, três vezes. O contato e o fim
- * já vêm prontos, porque o Guia pede contato em modelo preparado, sem várias regras juntas; a
- * criança põe o que acontece no contato (conferido no motor: `cena-viva/__tests__/runtime.test.ts`).
+ * estrela encostada anda uma casa, e o gato a alcança de novo, três vezes. São três aulas, uma regra
+ * por vez: o gato corre, a estrela conta, o jogo acaba (conferido no motor:
+ * `cena-viva/__tests__/runtime.test.ts`).
  */
-const tresEstrelas = (noContato: string[], inicio = 'pronta:floresta') =>
-  cena(
-    '2d',
-    inicio,
-    [ator('gato', 0, 1), ator('estrela', 1, 1)],
-    [
-      encostar('estrela', 'gato', ['eu.andar("direita", 1);', ...noContato]),
-      comecar('gato', repetir('3', ['eu.andar("direita", 1);', 'eu.pular();'])),
-      roteiro('juntar', 'pronta:gato', ['3'], ['eu.cara("feliz");', 'eu.fim();']),
-    ],
-  )
-const encosta: CenaResultStep = { does: 'meet', who: GATO, near: ESTRELA, times: 3 }
+const tresEstrelas = (roteiros: string[] = [], inicio = 'pronta:floresta') =>
+  cena('2d', inicio, [ator('gato', 0, 1), ator('estrela', 1, 1)], roteiros)
+const umaCasa = 'eu.andar("direita", 1);'
+const gatoCorre = (vezes: string, ...dentro: string[]) =>
+  comecar('gato', repetir(vezes, [umaCasa, ...dentro]))
+const gatoAndaEPula = gatoCorre('3', 'eu.pular();')
+const estrelaPega = (...ganha: string[]) => encostar('estrela', 'gato', [umaCasa, ...ganha])
+const comTres = roteiro('juntar', 'pronta:gato', ['3'], ['eu.fim();'])
 const PEGA = {
-  encontros: naBandeira(
+  anda: naBandeira(
+    'andar-de-novo',
+    'O gato anda, e anda de novo.',
+    'Toque na bandeira que pisca. Ponha o Repetir, da gaveta laranja, e o Andar dentro dele.',
+    { does: 'walk', who: GATO, when: 'comecar', times: 2 },
+  ),
+  dentro: bloco(
+    'andar-dentro-do-repetir',
+    'O Andar está dentro do Repetir.',
+    'Solte o Andar dentro do Repetir, da gaveta laranja.',
+    { blockType: 'sz_cv_andar', withinBlock: 'sz_cv_repetir' },
+  ),
+  andaEPula: naBandeira(
+    'andar-e-pular-tres-vezes',
+    'O gato anda e pula, três vezes.',
+    'Ponha o Pular embaixo do Andar, dentro do Repetir. Toque no número e escolha o três.',
+    ...[1, 2, 3].flatMap((): CenaResultStep[] => [
+      { does: 'walk', who: GATO, when: 'comecar' },
+      { does: 'jump', who: GATO, when: 'comecar' },
+    ]),
+  ),
+  foge: naBandeira(
     'encostar-tres-vezes',
-    'O gato encosta na estrela três vezes.',
-    'O gato precisa andar e pular. Ponha o Andar de volta antes do Pular, dentro do Repetir.',
-    encosta,
+    'A estrela anda quando o gato encosta, três vezes.',
+    'Toque na estrela, embaixo do palco. Ponha o Encostar e, embaixo dele, o Andar.',
+    { does: 'meet', who: GATO, near: ESTRELA, times: 3 },
   ),
   estrela: naBandeira(
     'ganhar-ao-encostar',
     'Encostou, ganhou uma estrela.',
-    'Toque no bloco Encostar. Depois, abra a gaveta verde e toque na estrela.',
+    'Toque no Andar da estrela. Depois, abra a gaveta verde e toque na estrela.',
     { does: 'star', when: 'encostar', times: 3 },
-  ),
-  festa: naBandeira(
-    'festa-com-tres',
-    'Encostou, ganhou! Com três estrelas, tem festa.',
-    'As três estrelas vieram, mas faltou a festa. Ponha o Fim embaixo do bloco Juntar.',
-    { does: 'star', when: 'encostar', times: 3 },
-    { does: 'finish', when: 'juntar' },
   ),
   som: naBandeira(
     'som-ao-encostar',
     'Cada estrela faz um som.',
-    'Toque no bloco Encostar. Depois, abra a gaveta rosa e toque no bloco do som.',
+    'Toque no bloco Ganhar estrela. Depois, abra a gaveta rosa e toque no Som.',
     { does: 'sound', when: 'encostar', times: 3 },
+  ),
+  festa: naBandeira(
+    'festa-com-tres',
+    'Com três estrelas, tem festa.',
+    'Ponha o Juntar, da gaveta amarela. O Fim, da gaveta verde, fica embaixo dele.',
+    { does: 'star', when: 'encostar', times: 3 },
+    { does: 'finish', when: 'juntar' },
   ),
 }
 
 // ── Meu jogo na mesa 3D ──────────────────────────────────────────────────────────────────────
-const mesa = (roteiros: string[], gato = ator('gato', 1, 1), estrela = ator('estrela', 3, 1)) =>
-  cena(
-    '3d',
-    'pronta:floresta',
-    [gato, estrela],
-    [encostar('gato', 'estrela', ['eu.estrela();', 'eu.som("sino");']), ...roteiros],
-  )
+const mesa = (
+  roteiros: string[] = [],
+  gato = ator('gato', 1, 1),
+  estrela = ator('estrela', 3, 1),
+) => cena('3d', 'pronta:floresta', [gato, estrela], roteiros)
+const ateAEstrela = comecar('gato', ['eu.andar("direita", 2);'])
+const chegouGanhou = encostar('gato', 'estrela', ['eu.estrela();', 'eu.som("sino");'])
 const MESA = {
-  andar: naBandeira(
-    'andar-na-mesa',
-    'O gato anda na mesa quando o jogo começa.',
-    'Ponha a bandeira, da gaveta amarela. O Andar, da gaveta azul, fica embaixo dela.',
+  chegar: naBandeira(
+    'chegar-na-mesa',
+    'O gato chega à estrela.',
+    'O gato andou. A estrela ficou onde? Toque no número do Andar e escolha quantas casas.',
     { does: 'walk', who: GATO, when: 'comecar' },
+    { does: 'meet', who: GATO, near: ESTRELA },
   ),
   estrela: naBandeira(
     'ganhar-na-mesa',
     'O gato chegou à estrela e ganhou!',
-    'O gato andou. A estrela ficou onde? Aponte o caminho até ela.',
+    'Ponha o Encostar, da gaveta amarela. A estrela, da gaveta verde, fica embaixo dele.',
     { does: 'meet', who: GATO, near: ESTRELA },
     { does: 'star', when: 'encostar' },
+  ),
+  som: naBandeira(
+    'som-na-mesa',
+    'A chegada faz um som.',
+    'Toque no bloco Ganhar estrela. Depois, abra a gaveta rosa e toque no Som.',
+    { does: 'sound', when: 'encostar' },
   ),
   pular: noToque(
     'pular-na-mesa',
@@ -400,6 +445,7 @@ const MESA = {
     { does: 'jump', who: GATO, when: 'tocar' },
   ),
 }
+
 const doisPassos = ['eu.andar("direita", 1);', 'eu.andar("direita", 1);']
 
 export const CURSOS: readonly CursoCenaViva[] = [
@@ -571,9 +617,10 @@ export const CURSOS: readonly CursoCenaViva[] = [
     titulo: 'De novo, de novo!',
     descricaoCurta: 'Um sapo que pula de novo, e de novo.',
     descricaoLonga:
-      'Com um bloco só, o sapo pula de novo quantas vezes você quiser. No fim, a dança dele ganha um sino.',
-    oQueFaz: 'Faz o sapo repetir o pulo e escolhe quantas vezes',
-    ideia: 'Repetição: o que está dentro do bloco acontece de novo.',
+      'Com um bloco só, o sapo pula de novo quantas vezes você quiser. Depois, a dança ganha um sino: uma vez no fim ou junto de cada pulo.',
+    oQueFaz: 'Faz o sapo repetir o pulo, escolhe quantas vezes e põe um sino na dança',
+    ideia:
+      'Repetição: o que está dentro do bloco acontece de novo. O que está fora acontece uma vez só.',
     blocosNovos: 'Repetir, Tocar (nota)',
     referencia: 'EI03CO01',
     // Guia: "Perceber padrões" (EI03CO01). Emoções e desafios: "Perceber que uma tentativa pode ser
@@ -584,7 +631,9 @@ export const CURSOS: readonly CursoCenaViva[] = [
     foraDaTela: 'Inventem uma dança de um gesto só. A criança diz quantas vezes todos fazem.',
     palco: '2d',
     idBase: 'cea00005',
-    inicio: sapo([]),
+    exemplosDesde: 21,
+    continuacao: { desde: 2, primeira: 'O sapo pula de novo', segunda: 'A música da dança' },
+    inicio: sapo(),
     jogo: sapo(repetir('3', ['eu.pular();'])),
     jogoPronto: {
       titulo: 'O sapo que pula de novo',
@@ -594,10 +643,10 @@ export const CURSOS: readonly CursoCenaViva[] = [
     passos: [
       {
         titulo: 'Dentro do Repetir',
-        objetivo: 'Pôr o Pular dentro do Repetir.',
-        ponte: `Ponha o Repetir e, dentro dele, o Pular. Toque na bandeira verde e conte. ${VERIFICAR}`,
+        objetivo: 'Montar o Começar e o Repetir, com o Pular dentro.',
+        ponte: `Toque na bandeira que pisca. Ponha o Repetir e, dentro dele, o Pular. Toque na bandeira verde e conte. ${VERIFICAR}`,
         depois: sapo(repetir('2', ['eu.pular();'])),
-        objetivos: [DE_NOVO.repetir],
+        objetivos: [DE_NOVO.pula, DE_NOVO.repetir],
       },
       {
         titulo: 'Mais vezes',
@@ -607,11 +656,19 @@ export const CURSOS: readonly CursoCenaViva[] = [
         objetivos: [DE_NOVO.aindaPula, DE_NOVO.vezes],
       },
       {
+        titulo: 'O sino no fim',
+        objetivo: 'Pôr um sino embaixo do Repetir e ouvir quando ele toca.',
+        ponte:
+          'O sapo não para? Toque no botão vermelho e troque o número do Repetir pelo três. Ponha o sino da gaveta rosa. Toque na bandeira verde e escute. O sino tocou? Toque em Verificar projeto.',
+        depois: sapo([...repetir('3', ['eu.pular();']), 'eu.nota("do");']),
+        objetivos: [DE_NOVO.aindaPula, DE_NOVO.sino],
+      },
+      {
         titulo: 'A música da dança',
-        objetivo: 'Escolher quantas vezes repetir, pôr um sino e enviar o jogo.',
-        ponte: `O sapo não para? Toque no botão vermelho. Se quiser, mude o número e ponha um sino na dança. ${ENVIAR}`,
-        depois: sapo([...repetir('3', ['eu.pular();']), 'eu.nota("sol");']),
-        objetivos: [DE_NOVO.aindaPula],
+        objetivo: 'Escolher o lugar do sino, dentro ou fora do Repetir, e enviar o jogo.',
+        ponte: `Leve o sino com o dedo e solte dentro ou fora do Repetir. Toque na bandeira verde e escute. ${ENVIAR}`,
+        depois: sapo(repetir('3', ['eu.pular();', 'eu.nota("do");'])),
+        objetivos: [DE_NOVO.aindaPula, DE_NOVO.sino],
       },
     ],
   },
@@ -621,8 +678,8 @@ export const CURSOS: readonly CursoCenaViva[] = [
     titulo: 'Acende e apaga',
     descricaoCurta: 'No escuro, uma lâmpada. Quem acorda quando ela acende?',
     descricaoLonga:
-      'O jogo começa no escuro. Você faz a lâmpada acender com um toque e escolhe o que o gato faz quando a luz chega.',
-    oQueFaz: 'Acende a lâmpada com um toque e faz o gato responder à luz',
+      'Você apaga a luz quando o jogo começa e faz a lâmpada acender com um toque. Depois, o gato acorda no claro: pula e muda de carinha.',
+    oQueFaz: 'Apaga e acende a lâmpada e faz o gato responder à luz',
     ideia: 'Dois estados: a luz está apagada ou está acesa.',
     blocosNovos: 'Acender, Ao acender',
     referencia: 'EI03CO06, EI03CO07',
@@ -635,8 +692,10 @@ export const CURSOS: readonly CursoCenaViva[] = [
     foraDaTela: 'Com a luz do quarto, façam uma coisa no claro e outra no escuro.',
     palco: '2d',
     idBase: 'cea00006',
-    inicio: noite([]),
-    jogo: noite([lampadaAcende, noClaro(['eu.pular();'])]),
+    exemplosDesde: 21,
+    continuacao: { desde: 2, primeira: 'A luz da lâmpada', segunda: 'O gato acorda no claro' },
+    inicio: noite(),
+    jogo: noite(lampadaApaga, lampadaAcende, noClaro('eu.pular();')),
     jogoPronto: {
       titulo: 'A lâmpada e o gato',
       instrucoes: 'Toque na bandeira verde. Depois, toque na lâmpada e olhe o gato.',
@@ -644,25 +703,32 @@ export const CURSOS: readonly CursoCenaViva[] = [
     ponteAbertura: 'Sua vez! Toque na bandeira verde. Depois, toque na lâmpada.',
     passos: [
       {
-        titulo: 'A lâmpada acende',
-        objetivo: 'Ligar o toque na lâmpada à luz.',
-        ponte: `Ponha a mãozinha e, embaixo dela, a lâmpada acesa. Toque na bandeira verde e, depois, na lâmpada do palco. ${VERIFICAR}`,
-        depois: noite([lampadaAcende]),
-        objetivos: [ACENDE.bloco, ACENDE.luz],
+        titulo: 'Começa no escuro',
+        objetivo: 'Montar o Começar e pôr embaixo dele a lâmpada apagada.',
+        ponte: `Toque na bandeira que pisca. Na gaveta roxa, toque na lâmpada. Toque no desenho dela e escolha a apagada. Toque na bandeira verde. ${VERIFICAR}`,
+        depois: noite(lampadaApaga),
+        objetivos: [ACENDE.escuro],
+      },
+      {
+        titulo: 'O toque acende',
+        objetivo: 'Ligar o toque na lâmpada à luz acesa.',
+        ponte: `Ponha a mãozinha, da gaveta amarela, e a lâmpada, da gaveta roxa. Toque na bandeira verde e, depois, na lâmpada do palco. ${VERIFICAR}`,
+        depois: noite(lampadaApaga, lampadaAcende),
+        objetivos: [ACENDE.escuro, ACENDE.luz],
       },
       {
         titulo: 'O gato espera a luz',
-        objetivo: 'Fazer o gato pular quando a luz acende.',
-        ponte: `Toque no gato, embaixo do palco. Ponha o Ao acender e o Pular. Depois, toque na bandeira verde e acenda a luz. ${VERIFICAR}`,
-        depois: noite([lampadaAcende, noClaro(['eu.pular();'])]),
-        objetivos: [ACENDE.bloco, ACENDE.luz, ACENDE.pulo],
+        objetivo: 'Escolher o gato e fazer ele pular quando a luz acende.',
+        ponte: `Toque no gato, embaixo do palco. Ponha o Ao acender e o Pular. Toque na bandeira verde e acenda a luz. ${VERIFICAR}`,
+        depois: noite(lampadaApaga, lampadaAcende, noClaro('eu.pular();')),
+        objetivos: [ACENDE.luz, ACENDE.pulo],
       },
       {
-        titulo: 'No claro, do seu jeito',
-        objetivo: 'Escolher mais uma coisa que o gato faz no claro e enviar o jogo.',
-        ponte: `Se quiser, toque no bloco Ao acender e ponha mais uma coisa para o gato fazer. ${ENVIAR}`,
-        depois: noite([lampadaAcende, noClaro(['eu.pular();', 'eu.cara("feliz");'])]),
-        objetivos: [ACENDE.bloco, ACENDE.luz, ACENDE.pulo],
+        titulo: 'A carinha no claro',
+        objetivo: 'Escolher a carinha do gato no claro e enviar o jogo.',
+        ponte: `Na gaveta roxa, toque na carinha. Se quiser, escolha outra. Toque na bandeira verde e acenda a luz. ${ENVIAR}`,
+        depois: noite(lampadaApaga, lampadaAcende, noClaro('eu.pular();', 'eu.cara("feliz");')),
+        objetivos: [ACENDE.luz, ACENDE.pulo, ACENDE.carinha],
       },
     ],
   },
@@ -672,10 +738,10 @@ export const CURSOS: readonly CursoCenaViva[] = [
     titulo: 'Pega três estrelas!',
     descricaoCurta: 'Encostou, ganhou! Com três estrelas, tem festa.',
     descricaoLonga:
-      'Este jogo tem um combinado: cada vez que o gato encosta na estrela, você ganha uma. Com três, ele faz festa. Você monta o ponto, põe um som e escolhe o lugar do jogo.',
+      'Este jogo tem um combinado: cada vez que o gato encosta na estrela, você ganha uma. Com três, tem festa. Você monta tudo, um pedaço em cada aula: o gato corre, a estrela conta e o jogo acaba.',
     oQueFaz: 'Faz o gato ganhar três estrelas e comemorar',
     ideia: 'O combinado do jogo: encostou, ganhou. Juntou três, acabou.',
-    blocosNovos: 'Ganhar estrela (Encostar, Juntar e Fim já vêm prontos)',
+    blocosNovos: 'Ganhar estrela, Juntar, Fim',
     referencia: 'EI03CO04; Matemática: contagem',
     // Guia: "Dar instruções ao personagem" (EI03CO04); Matemática, contagem: EI03ET07 (relacionar
     // números às quantidades). Relações: "Participar de uma combinação simples antes de começar"
@@ -686,8 +752,15 @@ export const CURSOS: readonly CursoCenaViva[] = [
     foraDaTela: 'Escondam três objetos. Achou, guarda na caixa. Com três, tem festa!',
     palco: '2d',
     idBase: 'cea00007',
-    inicio: tresEstrelas([]),
-    jogo: tresEstrelas(['eu.estrela();', 'eu.som("sino");']),
+    exemplosDesde: 21,
+    continuacao: {
+      desde: 2,
+      primeira: 'O gato corre e pula',
+      segunda: 'Encostou, ganhou',
+      terceira: { desde: 5, titulo: 'A festa das três estrelas' },
+    },
+    inicio: tresEstrelas(),
+    jogo: tresEstrelas([gatoAndaEPula, estrelaPega('eu.estrela();', 'eu.som("sino");'), comTres]),
     jogoPronto: {
       titulo: 'Três estrelas e festa',
       instrucoes: 'Toque na bandeira verde e conte as estrelas que o gato ganha.',
@@ -695,25 +768,60 @@ export const CURSOS: readonly CursoCenaViva[] = [
     ponteAbertura: 'Sua vez! Toque na bandeira verde e conte as estrelas do gato.',
     passos: [
       {
+        titulo: 'Anda de novo',
+        objetivo: 'Montar o Começar e o Repetir, com o Andar dentro.',
+        ponte: `Toque na bandeira que pisca. Ponha o Repetir e, dentro dele, o Andar. Toque na bandeira verde e conte as casas. ${VERIFICAR}`,
+        depois: tresEstrelas([gatoCorre('2')]),
+        objetivos: [PEGA.anda, PEGA.dentro],
+      },
+      {
+        titulo: 'Anda e pula',
+        objetivo: 'Pôr o Pular embaixo do Andar e repetir três vezes.',
+        ponte: `Ponha o Pular embaixo do Andar. Toque no número do Repetir e escolha o três. Toque na bandeira verde. ${VERIFICAR}`,
+        depois: tresEstrelas([gatoAndaEPula]),
+        objetivos: [PEGA.andaEPula],
+      },
+      {
+        titulo: 'A estrela foge',
+        objetivo: 'Escolher a estrela e fazer ela andar quando o gato encosta.',
+        ponte: `Toque na estrela, embaixo do palco. Ponha o Encostar e, embaixo dele, o Andar. Toque na bandeira verde. ${VERIFICAR}`,
+        depois: tresEstrelas([gatoAndaEPula, estrelaPega()]),
+        objetivos: [PEGA.andaEPula, PEGA.foge],
+      },
+      {
         titulo: 'Encostou, ganhou',
-        objetivo: 'Pôr o Ganhar estrela no bloco Encostar.',
-        ponte: `Toque no bloco Encostar. Depois, ponha a estrela da gaveta verde. Toque na bandeira verde e conte. ${VERIFICAR}`,
-        depois: tresEstrelas(['eu.estrela();']),
-        objetivos: [PEGA.encontros, PEGA.estrela, PEGA.festa],
+        objetivo: 'Pôr o Ganhar estrela no grupo do Encostar.',
+        ponte: `Na gaveta verde, toque na estrela. Ela fica no grupo do Encostar. Toque na bandeira verde e conte. ${VERIFICAR}`,
+        depois: tresEstrelas([gatoAndaEPula, estrelaPega('eu.estrela();')]),
+        objetivos: [PEGA.foge, PEGA.estrela],
       },
       {
         titulo: 'Um som para cada estrela',
-        objetivo: 'Pôr um som no bloco Encostar.',
-        ponte: `Toque no bloco Encostar. Depois, ponha o Som da gaveta rosa. Toque na bandeira verde e escute. ${VERIFICAR}`,
-        depois: tresEstrelas(['eu.estrela();', 'eu.som("palma");']),
-        objetivos: [PEGA.encontros, PEGA.estrela, PEGA.festa, PEGA.som],
+        objetivo: 'Pôr um som no grupo do Encostar.',
+        ponte: `Na gaveta rosa, toque no Som. Ele fica no grupo do Encostar. Toque na bandeira verde e escute. ${VERIFICAR}`,
+        depois: tresEstrelas([gatoAndaEPula, estrelaPega('eu.estrela();', 'eu.som("palma");')]),
+        objetivos: [PEGA.estrela, PEGA.som],
+      },
+      {
+        titulo: 'Três estrelas, festa!',
+        objetivo: 'Fazer o jogo acabar em festa quando junta três estrelas.',
+        ponte: `Na gaveta amarela, toque no Juntar. Na gaveta verde, toque no Fim. Toque na bandeira verde e espere a festa. ${VERIFICAR}`,
+        depois: tresEstrelas([
+          gatoAndaEPula,
+          estrelaPega('eu.estrela();', 'eu.som("palma");'),
+          comTres,
+        ]),
+        objetivos: [PEGA.estrela, PEGA.som, PEGA.festa],
       },
       {
         titulo: 'O lugar do seu jogo',
         objetivo: 'Escolher outro lugar, conferir que o combinado continua e enviar o jogo.',
         ponte: `Escolha o lugar do seu jogo, embaixo do palco, e jogue de novo. ${ENVIAR}`,
-        depois: tresEstrelas(['eu.estrela();', 'eu.som("palma");'], 'pronta:praia'),
-        objetivos: [PEGA.encontros, PEGA.estrela, PEGA.festa, PEGA.som],
+        depois: tresEstrelas(
+          [gatoAndaEPula, estrelaPega('eu.estrela();', 'eu.som("palma");'), comTres],
+          'pronta:praia',
+        ),
+        objetivos: [PEGA.estrela, PEGA.som, PEGA.festa],
       },
     ],
   },
@@ -737,9 +845,11 @@ export const CURSOS: readonly CursoCenaViva[] = [
     foraDaTela: 'Ponham três brinquedos na mesa e digam qual está perto e qual está longe.',
     palco: '3d',
     idBase: 'cea00008',
-    inicio: mesa([]),
+    exemplosDesde: 21,
+    continuacao: { desde: 2, primeira: 'O gato ganha a estrela', segunda: 'O jogo do seu jeito' },
+    inicio: mesa(),
     jogo: mesa(
-      [comecar('gato', ['eu.andar("direita", 1);']), tocar('gato', ['eu.pular();'])],
+      [comecar('gato', [umaCasa]), chegouGanhou, tocar('gato', ['eu.pular();'])],
       ator('gato', 2, 2),
       ator('estrela', 3, 2),
     ),
@@ -752,28 +862,35 @@ export const CURSOS: readonly CursoCenaViva[] = [
     passos: [
       {
         titulo: 'O gato chega à estrela',
-        objetivo: 'Pôr o Começar e os blocos Andar para o gato chegar à estrela.',
-        ponte:
-          'Ponha a bandeira e, embaixo dela, o Andar. Toque na bandeira verde. O gato ganhou a estrela? Toque em Verificar projeto.',
-        depois: mesa([comecar('gato', doisPassos)]),
-        objetivos: [MESA.andar, MESA.estrela],
+        objetivo: 'Montar o Começar e um Andar de duas casas até a estrela.',
+        ponte: `Toque na bandeira que pisca. Na gaveta azul, toque no Andar. Troque o um pelo dois. Toque na bandeira verde. ${VERIFICAR}`,
+        depois: mesa([ateAEstrela]),
+        objetivos: [MESA.chegar],
+      },
+      {
+        titulo: 'Encostou, ganhou',
+        objetivo: 'Fazer o gato ganhar a estrela, com um som, quando encosta nela.',
+        ponte: `Ponha o Encostar, da gaveta amarela. Embaixo dele, a estrela, da gaveta verde, e o Som, da gaveta rosa. Toque na bandeira verde. ${VERIFICAR}`,
+        depois: mesa([ateAEstrela, chegouGanhou]),
+        objetivos: [MESA.chegar, MESA.estrela, MESA.som],
       },
       {
         titulo: 'O pulo na mesa',
         objetivo: 'Ligar o toque no gato ao pulo.',
         ponte: `Ponha a mãozinha e, embaixo dela, o Pular. Toque na bandeira verde e, depois, no gato. ${VERIFICAR}`,
-        depois: mesa([comecar('gato', doisPassos), tocar('gato', ['eu.pular();'])]),
-        objetivos: [MESA.andar, MESA.estrela, MESA.pular],
+        depois: mesa([ateAEstrela, chegouGanhou, tocar('gato', ['eu.pular();'])]),
+        objetivos: [MESA.estrela, MESA.pular],
       },
       {
         titulo: 'O jogo é seu',
         objetivo: 'Mudar uma coisa no jogo e enviar.',
         ponte: `Se quiser, mude uma coisa no seu jogo e veja como ficou. ${ENVIAR}`,
         depois: mesa([
-          comecar('gato', doisPassos),
-          tocar('gato', [...repetir('2', ['eu.pular();']), 'eu.cara("feliz");']),
+          ateAEstrela,
+          chegouGanhou,
+          tocar('gato', ['eu.pular();', 'eu.cara("feliz");']),
         ]),
-        objetivos: [MESA.andar, MESA.estrela, MESA.pular],
+        objetivos: [MESA.estrela, MESA.pular],
       },
     ],
   },

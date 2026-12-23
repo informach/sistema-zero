@@ -57,8 +57,26 @@ def passo_do_dede():
     grava('contorno-cartao-do-passo', f'<rect {c} stroke="#ffffff" stroke-width="13"/><rect {c} stroke="{AMARELO}" stroke-width="8"/>', w + 14, h + 4)
 
 
+def fantasma_do_sapo():
+    """A bandeira tracejada que pisca na mesa vazia. É a do Oi, Gato!, com o sapo no lugar do gato."""
+    d = dentro('faisca-cv-oi-gato-fantasma')
+    gato = d.index('<circle cx="0" cy="6" r="30"')
+    corpo = re.search(r'<g transform="translate\(55 54\)[^>]*>(.*)</g>', dentro('faisca-cv-ator-sapo')).group(1)
+    grava('fantasma-sapo', f'{d[:gato]}<g transform="translate(269 154) scale(.75)">{corpo}</g></g>', 196, 84)
+
+
+def sinal_da_nota():
+    """O que o jogo mostra quando o personagem toca um som: o anel amarelo e o balãozinho com a nota."""
+    nota = '<path d="M9 18V5l12-2v13" stroke-linejoin="round"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'
+    grava('sinal-da-nota', '<circle cx="35" cy="60" r="29" fill="none" stroke="#ffd24d" stroke-width="7" opacity=".4"/><circle cx="35" cy="60" r="27" fill="none" stroke="#ffcf40" stroke-width="3"/>'
+          f'<path d="M30.5 28H39.5L35 35Z" fill="{TINTA}"/><circle cx="35" cy="18" r="13" fill="{TINTA}"/>'
+          f'<g transform="translate(27.5 10.5) scale(.62)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round">{nota}</g>', 70, 92)
+
+
 def gerar():
     passo_do_dede()
+    fantasma_do_sapo()
+    sinal_da_nota()
     jogo = dentro('faisca-cv-jogo-pronto')
     praia = dentro('faisca-cv-cenario-praia')
     if jogo.count(praia) != 1:
@@ -72,7 +90,6 @@ def gerar():
         c = f'x="7" y="7" width="{w}" height="{h}" rx="{r}" fill="none"'
         grava(f'contorno-{nome}', f'<rect {c} stroke="#ffffff" stroke-width="13"/><rect {c} stroke="{AMARELO}" stroke-width="7"/>', w + 14, h + 14)
     grava('espaco', f'<rect x="4" y="4" width="196" height="36" rx="10" fill="#dbe8ff" stroke="{AZUL}" stroke-width="5" stroke-dasharray="14 9"/>', 204, 44)
-    grava('bolinha', f'<circle cx="14" cy="14" r="12.5" fill="#ffffff"/><circle cx="14" cy="14" r="10" fill="{AMARELO}"/><circle cx="14" cy="14" r="6.4" fill="#e2711d"/>', 28, 28)
     grava('ponto', f'<circle cx="13" cy="13" r="12" fill="#ffffff"/><circle cx="13" cy="13" r="9" fill="{AZUL}"/>', 26, 26)
     for i in (1, 2, 3):
         d, w, *_ = curvas(str(i), 'Baloo', 800, tam=96)
