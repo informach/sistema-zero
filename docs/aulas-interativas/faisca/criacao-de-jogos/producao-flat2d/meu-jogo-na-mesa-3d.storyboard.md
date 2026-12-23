@@ -6,7 +6,7 @@ Fala: [roteiro](../roteiros/meu-jogo-na-mesa-3d.md). Voz da Helena: [helena-vide
 
 ## Clipe criacao-de-jogos-faisca-a07-p01 · Perto, longe e em cima
 
-Duração estimada: 61 s (pela fala) · Elenco: Helena · Cenário: `mesa-de-brinquedos`
+Duração estimada: 64 s (pela fala) · Elenco: Helena · Cenário: `mesa-de-brinquedos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,9 +19,9 @@ Duração estimada: 61 s (pela fala) · Elenco: Helena · Cenário: `mesa-de-bri
 | 7 | “bem perto... e bem longe!” | médio da professora | A Helena faz com a criança: junta as mãos na frente do corpo para o perto e abre bem os braços para o longe. **Pausa de 4 s na fala.** | Helena `escuta` | fundo | sentir perto e longe no corpo |
 | 8 | “É o mesmo gato, a mesma estrela e os mesmos blocos.” | próximo | Corte para o palco da mesa 3D, com a câmera do jogo: o gato e a estrela nas casas. Em “os mesmos blocos”, o Começar e o Andar aparecem no canto. | só a voz da Helena | gato e estrela | reconhecer no palco novo |
 | 9 | “ele está longe da estrela.” | próximo | O gato e, depois, a estrela ganham um contorno. Ela fica três casas à frente dele. | só a voz da Helena | palco | ligar longe ao jogo |
-| 10 | “Toque na bandeira verde e, depois,” | próximo | A bandeira verde, em cima do jogo, ganha um contorno. A mão aponta para ela sem apertar: quem começa o jogo é a criança. | só a voz da Helena | gato | como o jogo começa |
-| 11 | “toque no gato.” | próximo | O contorno sai da bandeira e passa para o gato, na mesa 3D. | só a voz da Helena | bandeira | o segundo toque |
-| 12 | “Será que ele chega perto dela?” | próximo | O gato continua parado. **Pausa de 2 s.** | Helena `escuta` | palco | prever |
+| 10 | “Toque na bandeira verde” | próximo | O jogo pronto roda inteiro. A mão toca na bandeira verde. O gato anda três casas, com as patinhas se mexendo, e chega ao lado da estrela. A estrela voa para o placar e a palma toca. **Pausa de 3 s na fala.** | Helena `escuta` | gato | ver o jogo acontecer |
+| 11 | “e, depois, toque no gato.” | próximo | A mão toca no gato, que está ao lado da estrela, e ele pula. **Pausa de 1,4 s na fala.** | Helena `escuta` | palco | o segundo toque |
+| 12 | “Agora é a sua vez de brincar!” | conjunto | A Helena ao lado do jogo, que voltou ao começo. A bandeira verde ganha um contorno. | Helena `apresentar` | palco | convidar |
 
 **Termina em:** gato e estrela parados na mesa 3D e bandeira verde pulsando.
 

@@ -60,7 +60,7 @@ const alvo = {
   pular: [189, 692],
   palma: [320, 482],
   sino: [320, 585],
-  gato: [1041, 385],
+  gato: [1018, 384],
   iniciar: [765, 199],
   verificar: [1233, 852],
   enviar: [1236, -20],
@@ -121,10 +121,37 @@ describe('Meu jogo na mesa 3D', () => {
       expect(soltas.map((p) => p.id)).toEqual([])
     }
   })
-  test('a parte 1 aponta os dois controles sem apertar: quem começa o jogo é a criança', () => {
+  test('a parte 1 mostra o jogo pronto rodando inteiro e devolve o começo para a criança', () => {
     const r = ler(1)
-    expect(r.pecas.some((p) => p.id.startsWith('toque'))).toBe(false)
-    expect(r.pecas.find((p) => p.id.startsWith('mao'))!.mover!.length).toBe(3)
+    const [verde, gato] = r.pecas
+      .filter((p) => p.id.startsWith('toque'))
+      .map((p) => p.de!)
+      .sort((a, b) => a - b)
+    const efeitos = (nome: string) =>
+      r.som.efeitos.filter((s) => s.efeito === nome).map((s) => s.em)
+    // A bandeira, três passos, a estrela no placar e a palma. Só depois, o toque no gato e o pulo.
+    const passos = efeitos('passo').filter((em) => em > verde! && em < gato!)
+    expect(passos).toHaveLength(3)
+    const [palma] = efeitos('palma-do-jogo')
+    expect(palma).toBeGreaterThan(passos[2]!)
+    expect(palma).toBeLessThan(gato!)
+    const ponto = r.pecas.find((p) => p.id.startsWith('ator-ponto'))!
+    const vez = r.camera.at(-1)!.de!
+    expect(r.pecas.some((p) => p.arte.endsWith('gato-pula-1') && p.de! > gato!)).toBe(true)
+    expect(visivel(r, ponto, gato!)).toBe(true)
+    expect(visivel(r, ponto, vez + 0.1)).toBe(false)
+  })
+  test('o gato anda e pula com as poses do modelo da mesa e para ao lado da estrela', () => {
+    for (const n of [1, 2, 3, 4, 5]) {
+      const { pecas } = ler(n)
+      const artes = new Set(pecas.map((p) => p.arte.replace('faisca-cv-mesa-', '')))
+      for (const pose of ['gato', 'gato-anda-1', 'gato-anda-2', 'gato-anda-3', 'estrela'])
+        expect(artes.has(pose), `parte ${n}: ${pose}`).toBe(true)
+      expect(artes.has('gato-pula-1')).toBe([1, 4, 5].includes(n))
+      expect(artes.has('gato-feliz')).toBe(n === 5)
+      // A estrela só sai do meio da casa quando o gato chega.
+      expect(pecas.some((p) => p.arte.endsWith('mesa-estrela') && p.mover!.length > 6)).toBe(true)
+    }
   })
   test('o placar e o selo voltam ao começo quando a mesa volta para montar', () => {
     for (const n of [2, 3, 4]) {

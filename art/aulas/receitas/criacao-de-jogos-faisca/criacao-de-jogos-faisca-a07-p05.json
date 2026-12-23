@@ -45,34 +45,34 @@
         "volume": 0.43
       },
       {
-        "em": 23.09,
+        "em": 22.64,
         "efeito": "passo",
         "volume": 0.5
       },
       {
-        "em": 23.49,
+        "em": 22.99,
         "efeito": "passo",
         "volume": 0.5
       },
       {
-        "em": 24.07,
+        "em": 23.54,
         "efeito": "sinal",
         "volume": 0.4
       },
       {
-        "em": 24.1,
+        "em": 23.45,
         "efeito": "palma-do-jogo",
         "volume": 0.69
       },
       {
-        "em": 25.43,
+        "em": 24.8,
         "efeito": "passo",
         "volume": 0.5
       },
       {
-        "em": 25.5,
+        "em": 24.87,
         "efeito": "sinal",
-        "volume": 0.3
+        "volume": 0.69
       },
       {
         "em": 15.7,
@@ -90,12 +90,12 @@
         "volume": 0.55
       },
       {
-        "em": 22.7,
+        "em": 22.4,
         "efeito": "clique",
         "volume": 0.55
       },
       {
-        "em": 24.85,
+        "em": 24.25,
         "efeito": "clique",
         "volume": 0.55
       },
@@ -267,7 +267,7 @@
       "y": 204.86,
       "escala": 0.86,
       "entrada": "fixa",
-      "de": 22.7,
+      "de": 22.4,
       "ate": 26.22,
       "frente": true,
       "seca": true
@@ -366,290 +366,12 @@
     {
       "id": "ator-sombra2-1",
       "arte": "faisca-cv-mesa-sombra-pulo",
-      "x": 1549.56,
+      "x": 1529.78,
       "y": 462.47,
       "escala": 0.86,
       "entrada": "fixa",
       "de": 8.45,
       "ate": 8.97,
-      "frente": true,
-      "seca": true
-    },
-    {
-      "id": "ator-gato-1",
-      "arte": "faisca-cv-mesa-gato",
-      "x": 1465.51,
-      "y": 380.25,
-      "escala": 0.50654,
-      "entrada": "fixa",
-      "ate": 3.25,
-      "frente": true,
-      "seca": true,
-      "mover": []
-    },
-    {
-      "id": "ator-gato1-1",
-      "arte": "faisca-cv-mesa-gato",
-      "x": 1465.51,
-      "y": 380.25,
-      "escala": 0.50654,
-      "entrada": "fixa",
-      "de": 3.25,
-      "ate": 8.45,
-      "frente": true,
-      "seca": true,
-      "mover": [
-        {
-          "em": 3.61,
-          "x": 1500.91,
-          "y": 397.45,
-          "duracao": 0.34,
-          "arco": 0
-        },
-        {
-          "em": 4.06,
-          "x": 1536.32,
-          "y": 414.65,
-          "duracao": 0.34,
-          "arco": 0
-        }
-      ]
-    },
-    {
-      "id": "ator-gato3-1",
-      "arte": "faisca-cv-mesa-gato",
-      "x": 1536.32,
-      "y": 414.65,
-      "escala": 0.50654,
-      "entrada": "fixa",
-      "de": 8.97,
-      "ate": 9.7,
-      "frente": true,
-      "seca": true,
-      "mover": []
-    },
-    {
-      "id": "ator-estrela-1",
-      "arte": "faisca-cv-mesa-estrela",
-      "x": 1536.32,
-      "y": 414.65,
-      "escala": 0.50654,
-      "entrada": "fixa",
-      "ate": 9.7,
-      "frente": true
-    },
-    {
-      "id": "ator-gato2-1",
-      "arte": "faisca-cv-mesa-gato",
-      "x": 1536.32,
-      "y": 414.65,
-      "escala": 0.50654,
-      "entrada": "fixa",
-      "de": 8.45,
-      "ate": 8.97,
-      "frente": true,
-      "seca": true,
-      "mover": [
-        {
-          "em": 8.45,
-          "x": 1536.32,
-          "y": 396.96,
-          "duracao": 0.0642,
-          "arco": 0
-        },
-        {
-          "em": 8.515,
-          "x": 1536.32,
-          "y": 384.33,
-          "duracao": 0.0642,
-          "arco": 0
-        },
-        {
-          "em": 8.58,
-          "x": 1536.32,
-          "y": 376.75,
-          "duracao": 0.0642,
-          "arco": 0
-        },
-        {
-          "em": 8.645,
-          "x": 1536.32,
-          "y": 374.23,
-          "duracao": 0.0642,
-          "arco": 0
-        },
-        {
-          "em": 8.71,
-          "x": 1536.32,
-          "y": 376.75,
-          "duracao": 0.0642,
-          "arco": 0
-        },
-        {
-          "em": 8.775,
-          "x": 1536.32,
-          "y": 384.33,
-          "duracao": 0.0642,
-          "arco": 0
-        },
-        {
-          "em": 8.84,
-          "x": 1536.32,
-          "y": 396.96,
-          "duracao": 0.0642,
-          "arco": 0
-        },
-        {
-          "em": 8.905,
-          "x": 1536.32,
-          "y": 414.65,
-          "duracao": 0.0642,
-          "arco": 0
-        }
-      ]
-    },
-    {
-      "id": "ator-agindo0-1",
-      "arte": "faisca-cv-mesa-agindo-andar",
-      "x": 1450.37,
-      "y": 339.49,
-      "escala": 0.86,
-      "entrada": "fixa",
-      "de": 3.59,
-      "ate": 4.74,
-      "frente": true,
-      "seca": true,
-      "mover": [
-        {
-          "em": 3.61,
-          "x": 1485.77,
-          "y": 356.69,
-          "duracao": 0.34,
-          "arco": 0
-        },
-        {
-          "em": 4.06,
-          "x": 1521.18,
-          "y": 373.89,
-          "duracao": 0.34,
-          "arco": 0
-        }
-      ]
-    },
-    {
-      "id": "ator-agindo1-1",
-      "arte": "faisca-cv-mesa-agindo-palma",
-      "x": 1521.18,
-      "y": 373.89,
-      "escala": 0.86,
-      "entrada": "fixa",
-      "de": 6.45,
-      "ate": 7.17,
-      "frente": true,
-      "seca": true,
-      "mover": []
-    },
-    {
-      "id": "ator-agindo2-1",
-      "arte": "faisca-cv-mesa-agindo-pular",
-      "x": 1521.18,
-      "y": 373.89,
-      "escala": 0.86,
-      "entrada": "fixa",
-      "de": 8.45,
-      "ate": 9.17,
-      "frente": true,
-      "seca": true,
-      "mover": [
-        {
-          "em": 8.45,
-          "x": 1521.18,
-          "y": 356.21,
-          "duracao": 0.0642,
-          "arco": 0
-        },
-        {
-          "em": 8.515,
-          "x": 1521.18,
-          "y": 343.58,
-          "duracao": 0.0642,
-          "arco": 0
-        },
-        {
-          "em": 8.58,
-          "x": 1521.18,
-          "y": 336.0,
-          "duracao": 0.0642,
-          "arco": 0
-        },
-        {
-          "em": 8.645,
-          "x": 1521.18,
-          "y": 333.47,
-          "duracao": 0.0642,
-          "arco": 0
-        },
-        {
-          "em": 8.71,
-          "x": 1521.18,
-          "y": 336.0,
-          "duracao": 0.0642,
-          "arco": 0
-        },
-        {
-          "em": 8.775,
-          "x": 1521.18,
-          "y": 343.58,
-          "duracao": 0.0642,
-          "arco": 0
-        },
-        {
-          "em": 8.84,
-          "x": 1521.18,
-          "y": 356.21,
-          "duracao": 0.0642,
-          "arco": 0
-        },
-        {
-          "em": 8.905,
-          "x": 1521.18,
-          "y": 373.89,
-          "duracao": 0.0642,
-          "arco": 0
-        }
-      ]
-    },
-    {
-      "id": "ator-ganha28-1",
-      "arte": "faisca-cv-tres-ponto",
-      "x": 1534.3,
-      "y": 389.76,
-      "escala": 1.29,
-      "entrada": "fixa",
-      "de": 5.85,
-      "ate": 6.37,
-      "frente": true,
-      "seca": true,
-      "mover": [
-        {
-          "em": 5.91,
-          "x": 1633.2,
-          "y": 270.22,
-          "duracao": 0.45,
-          "arco": 0,
-          "proporcao": 0.6111
-        }
-      ]
-    },
-    {
-      "id": "ator-ponto29-1",
-      "arte": "faisca-cv-tres-ponto",
-      "x": 1633.2,
-      "y": 270.22,
-      "escala": 0.7884,
-      "entrada": "fixa",
-      "de": 6.35,
-      "ate": 9.7,
       "frente": true,
       "seca": true
     },
@@ -660,8 +382,8 @@
       "y": 434.63,
       "escala": 0.86,
       "entrada": "fixa",
-      "de": 22.85,
-      "ate": 23.25,
+      "de": 22.4,
+      "ate": 22.75,
       "frente": true,
       "seca": true
     },
@@ -672,7 +394,7 @@
       "y": 434.63,
       "escala": 0.86,
       "entrada": "fixa",
-      "de": 23.25,
+      "de": 22.75,
       "ate": 26.22,
       "frente": true,
       "seca": true
@@ -684,7 +406,7 @@
       "y": 451.83,
       "escala": 0.86,
       "entrada": "fixa",
-      "de": 23.25,
+      "de": 22.75,
       "ate": 26.22,
       "frente": true,
       "seca": true
@@ -692,315 +414,14 @@
     {
       "id": "ator-sombra2-3",
       "arte": "faisca-cv-mesa-sombra-pulo",
-      "x": 1549.56,
+      "x": 1529.78,
       "y": 462.47,
       "escala": 0.86,
       "entrada": "fixa",
-      "de": 25.0,
-      "ate": 25.46,
+      "de": 24.37,
+      "ate": 24.83,
       "frente": true,
       "seca": true
-    },
-    {
-      "id": "ator-gato-3",
-      "arte": "faisca-cv-mesa-gato",
-      "x": 1465.51,
-      "y": 380.25,
-      "escala": 0.50654,
-      "entrada": "fixa",
-      "de": 11.55,
-      "ate": 22.7,
-      "frente": true,
-      "seca": true,
-      "mover": []
-    },
-    {
-      "id": "ator-gato1-3",
-      "arte": "faisca-cv-mesa-gato",
-      "x": 1465.51,
-      "y": 380.25,
-      "escala": 0.50654,
-      "entrada": "fixa",
-      "de": 22.7,
-      "ate": 25.0,
-      "frente": true,
-      "seca": true,
-      "mover": [
-        {
-          "em": 22.81,
-          "x": 1500.91,
-          "y": 397.45,
-          "duracao": 0.34,
-          "arco": 0
-        },
-        {
-          "em": 23.21,
-          "x": 1536.32,
-          "y": 414.65,
-          "duracao": 0.34,
-          "arco": 0
-        }
-      ]
-    },
-    {
-      "id": "ator-gato3-3",
-      "arte": "faisca-cv-mesa-gato",
-      "x": 1536.32,
-      "y": 414.65,
-      "escala": 0.50654,
-      "entrada": "fixa",
-      "de": 25.46,
-      "ate": 26.22,
-      "frente": true,
-      "seca": true,
-      "mover": []
-    },
-    {
-      "id": "ator-estrela-3",
-      "arte": "faisca-cv-mesa-estrela",
-      "x": 1536.32,
-      "y": 414.65,
-      "escala": 0.50654,
-      "entrada": "fixa",
-      "de": 11.55,
-      "ate": 26.22,
-      "frente": true
-    },
-    {
-      "id": "ator-gato2-3",
-      "arte": "faisca-cv-mesa-gato",
-      "x": 1536.32,
-      "y": 414.65,
-      "escala": 0.50654,
-      "entrada": "fixa",
-      "de": 25.0,
-      "ate": 25.46,
-      "frente": true,
-      "seca": true,
-      "mover": [
-        {
-          "em": 25.0,
-          "x": 1536.32,
-          "y": 394.85,
-          "duracao": 0.0649,
-          "arco": 0
-        },
-        {
-          "em": 25.0657,
-          "x": 1536.32,
-          "y": 381.65,
-          "duracao": 0.0649,
-          "arco": 0
-        },
-        {
-          "em": 25.1314,
-          "x": 1536.32,
-          "y": 375.05,
-          "duracao": 0.0649,
-          "arco": 0
-        },
-        {
-          "em": 25.1971,
-          "x": 1536.32,
-          "y": 375.05,
-          "duracao": 0.0649,
-          "arco": 0
-        },
-        {
-          "em": 25.2629,
-          "x": 1536.32,
-          "y": 381.65,
-          "duracao": 0.0649,
-          "arco": 0
-        },
-        {
-          "em": 25.3286,
-          "x": 1536.32,
-          "y": 394.85,
-          "duracao": 0.0649,
-          "arco": 0
-        },
-        {
-          "em": 25.3943,
-          "x": 1536.32,
-          "y": 414.65,
-          "duracao": 0.0649,
-          "arco": 0
-        }
-      ]
-    },
-    {
-      "id": "ator-agindo0-3",
-      "arte": "faisca-cv-mesa-agindo-andar",
-      "x": 1450.37,
-      "y": 339.49,
-      "escala": 0.86,
-      "entrada": "fixa",
-      "de": 22.79,
-      "ate": 23.89,
-      "frente": true,
-      "seca": true,
-      "mover": [
-        {
-          "em": 22.81,
-          "x": 1485.77,
-          "y": 356.69,
-          "duracao": 0.34,
-          "arco": 0
-        },
-        {
-          "em": 23.21,
-          "x": 1521.18,
-          "y": 373.89,
-          "duracao": 0.34,
-          "arco": 0
-        }
-      ]
-    },
-    {
-      "id": "ator-agindo1-3",
-      "arte": "faisca-cv-mesa-agindo-palma",
-      "x": 1521.18,
-      "y": 373.89,
-      "escala": 0.86,
-      "entrada": "fixa",
-      "de": 24.1,
-      "ate": 24.82,
-      "frente": true,
-      "seca": true,
-      "mover": []
-    },
-    {
-      "id": "ator-agindo2-3",
-      "arte": "faisca-cv-mesa-agindo-pular",
-      "x": 1521.18,
-      "y": 373.89,
-      "escala": 0.86,
-      "entrada": "fixa",
-      "de": 25.0,
-      "ate": 25.66,
-      "frente": true,
-      "seca": true,
-      "mover": [
-        {
-          "em": 25.0,
-          "x": 1521.18,
-          "y": 354.1,
-          "duracao": 0.0649,
-          "arco": 0
-        },
-        {
-          "em": 25.0657,
-          "x": 1521.18,
-          "y": 340.9,
-          "duracao": 0.0649,
-          "arco": 0
-        },
-        {
-          "em": 25.1314,
-          "x": 1521.18,
-          "y": 334.3,
-          "duracao": 0.0649,
-          "arco": 0
-        },
-        {
-          "em": 25.1971,
-          "x": 1521.18,
-          "y": 334.3,
-          "duracao": 0.0649,
-          "arco": 0
-        },
-        {
-          "em": 25.2629,
-          "x": 1521.18,
-          "y": 340.9,
-          "duracao": 0.0649,
-          "arco": 0
-        },
-        {
-          "em": 25.3286,
-          "x": 1521.18,
-          "y": 354.1,
-          "duracao": 0.0649,
-          "arco": 0
-        },
-        {
-          "em": 25.3943,
-          "x": 1521.18,
-          "y": 373.89,
-          "duracao": 0.0649,
-          "arco": 0
-        }
-      ]
-    },
-    {
-      "id": "ator-ganha31-3",
-      "arte": "faisca-cv-tres-ponto",
-      "x": 1534.3,
-      "y": 389.76,
-      "escala": 1.29,
-      "entrada": "fixa",
-      "de": 23.65,
-      "ate": 24.17,
-      "frente": true,
-      "seca": true,
-      "mover": [
-        {
-          "em": 23.71,
-          "x": 1633.2,
-          "y": 270.22,
-          "duracao": 0.45,
-          "arco": 0,
-          "proporcao": 0.6111
-        }
-      ]
-    },
-    {
-      "id": "ator-ponto32-3",
-      "arte": "faisca-cv-tres-ponto",
-      "x": 1633.2,
-      "y": 270.22,
-      "escala": 0.7884,
-      "entrada": "fixa",
-      "de": 24.15,
-      "ate": 26.22,
-      "frente": true,
-      "seca": true
-    },
-    {
-      "id": "ator-sorriso-3",
-      "arte": "faisca-cv-mesa-sorriso",
-      "x": 1568.48,
-      "y": 415.17,
-      "escala": 0.86,
-      "entrada": "crescer",
-      "de": 25.5,
-      "ate": 26.22,
-      "frente": true
-    },
-    {
-      "id": "ator-gato-5",
-      "arte": "faisca-cv-mesa-gato",
-      "x": 1465.51,
-      "y": 380.25,
-      "escala": 0.50654,
-      "entrada": "fixa",
-      "de": 29.267,
-      "ate": 34.267,
-      "frente": true,
-      "seca": true,
-      "mover": []
-    },
-    {
-      "id": "ator-estrela-5",
-      "arte": "faisca-cv-mesa-estrela",
-      "x": 1536.32,
-      "y": 414.65,
-      "escala": 0.50654,
-      "entrada": "fixa",
-      "de": 29.267,
-      "ate": 34.267,
-      "frente": true
     },
     {
       "id": "ator-passo0-7",
@@ -1039,69 +460,1931 @@
       "seca": true
     },
     {
-      "id": "ator-gato-7",
+      "id": "ator-gato-1",
       "arte": "faisca-cv-mesa-gato",
-      "x": 1465.51,
-      "y": 380.25,
-      "escala": 0.50654,
+      "x": 1453.33,
+      "y": 372.22,
+      "escala": 0.33368,
       "entrada": "fixa",
-      "de": 43.037,
-      "ate": 45.017,
-      "frente": true,
-      "seca": true,
-      "mover": []
-    },
-    {
-      "id": "ator-gato1-7",
-      "arte": "faisca-cv-mesa-gato",
-      "x": 1465.51,
-      "y": 380.25,
-      "escala": 0.50654,
-      "entrada": "fixa",
-      "de": 45.017,
-      "ate": 48.067,
       "frente": true,
       "seca": true,
       "mover": [
         {
-          "em": 45.127,
-          "x": 1500.91,
-          "y": 397.45,
-          "duracao": 0.34,
+          "em": 3.2333,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 3.5667,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 3.9,
+          "x": 1488.73,
+          "y": 389.42,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 4.0333,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 4.3667,
+          "x": 1504.36,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 8.4,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 9.0333,
+          "x": 1504.36,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 9.6667,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 11.5,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 22.3333,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 22.6667,
+          "x": 1488.73,
+          "y": 389.42,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 22.7,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 23.0333,
+          "x": 1504.36,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 24.3333,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 29.2333,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 34.2333,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 43.0,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 45.0,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 45.1,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 45.4333,
+          "x": 1488.73,
+          "y": 389.42,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 45.5,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 45.8333,
+          "x": 1504.36,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 48.0333,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 59.2333,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        }
+      ]
+    },
+    {
+      "id": "ator-gato-anda-1-1",
+      "arte": "faisca-cv-mesa-gato-anda-1",
+      "x": 1453.33,
+      "y": 372.22,
+      "escala": 0.33368,
+      "entrada": "fixa",
+      "de": 3.6,
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 3.6,
+          "x": 1456.87,
+          "y": 373.94,
+          "duracao": 0.033,
           "arco": 0
         },
         {
-          "em": 45.527,
-          "x": 1536.32,
-          "y": 414.65,
-          "duracao": 0.34,
+          "em": 3.6333,
+          "x": 1460.41,
+          "y": 375.66,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 3.6667,
+          "x": 1463.95,
+          "y": 377.38,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 3.7,
+          "x": 1467.49,
+          "y": 379.1,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 3.7333,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 22.3333,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 22.3667,
+          "x": 1456.87,
+          "y": 373.94,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.4,
+          "x": 1460.41,
+          "y": 375.66,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.4333,
+          "x": 1463.95,
+          "y": 377.38,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.4667,
+          "x": 1467.49,
+          "y": 379.1,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.5,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 45.1,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 45.1333,
+          "x": 1456.87,
+          "y": 373.94,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.1667,
+          "x": 1460.41,
+          "y": 375.66,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.2,
+          "x": 1463.95,
+          "y": 377.38,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.2333,
+          "x": 1467.49,
+          "y": 379.1,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.2667,
+          "x": 1453.33,
+          "y": 372.22,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        }
+      ]
+    },
+    {
+      "id": "ator-gato-anda-2-1",
+      "arte": "faisca-cv-mesa-gato-anda-2",
+      "x": 1471.03,
+      "y": 380.82,
+      "escala": 0.33368,
+      "entrada": "fixa",
+      "de": 3.7667,
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 3.7667,
+          "x": 1474.57,
+          "y": 382.54,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 3.8,
+          "x": 1478.11,
+          "y": 384.26,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 3.8333,
+          "x": 1481.65,
+          "y": 385.98,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 3.8667,
+          "x": 1485.19,
+          "y": 387.7,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 3.9,
+          "x": 1471.03,
+          "y": 380.82,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 4.2,
+          "x": 1496.55,
+          "y": 398.02,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 4.2333,
+          "x": 1498.11,
+          "y": 399.74,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.2667,
+          "x": 1499.67,
+          "y": 401.46,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.3,
+          "x": 1501.23,
+          "y": 403.18,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.3333,
+          "x": 1502.8,
+          "y": 404.9,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.3667,
+          "x": 1471.03,
+          "y": 380.82,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 22.5,
+          "x": 1471.03,
+          "y": 380.82,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 22.5333,
+          "x": 1474.57,
+          "y": 382.54,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.5667,
+          "x": 1478.11,
+          "y": 384.26,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.6,
+          "x": 1481.65,
+          "y": 385.98,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.6333,
+          "x": 1485.19,
+          "y": 387.7,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.6667,
+          "x": 1471.03,
+          "y": 380.82,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 22.8667,
+          "x": 1496.55,
+          "y": 398.02,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 22.9,
+          "x": 1498.11,
+          "y": 399.74,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.9333,
+          "x": 1499.67,
+          "y": 401.46,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.9667,
+          "x": 1501.23,
+          "y": 403.18,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 23.0,
+          "x": 1502.8,
+          "y": 404.9,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 23.0333,
+          "x": 1471.03,
+          "y": 380.82,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 45.2667,
+          "x": 1471.03,
+          "y": 380.82,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 45.3,
+          "x": 1474.57,
+          "y": 382.54,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.3333,
+          "x": 1478.11,
+          "y": 384.26,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.3667,
+          "x": 1481.65,
+          "y": 385.98,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.4,
+          "x": 1485.19,
+          "y": 387.7,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.4333,
+          "x": 1471.03,
+          "y": 380.82,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 45.6667,
+          "x": 1496.55,
+          "y": 398.02,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 45.7,
+          "x": 1498.11,
+          "y": 399.74,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.7333,
+          "x": 1499.67,
+          "y": 401.46,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.7667,
+          "x": 1501.23,
+          "y": 403.18,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.8,
+          "x": 1502.8,
+          "y": 404.9,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.8333,
+          "x": 1471.03,
+          "y": 380.82,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        }
+      ]
+    },
+    {
+      "id": "ator-gato-anda-3-1",
+      "arte": "faisca-cv-mesa-gato-anda-3",
+      "x": 1488.73,
+      "y": 389.42,
+      "escala": 0.33368,
+      "entrada": "fixa",
+      "de": 4.0667,
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 4.0667,
+          "x": 1490.3,
+          "y": 391.14,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.1,
+          "x": 1491.86,
+          "y": 392.86,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.1333,
+          "x": 1493.42,
+          "y": 394.58,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.1667,
+          "x": 1494.98,
+          "y": 396.3,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.2,
+          "x": 1488.73,
+          "y": 389.42,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 22.7,
+          "x": 1488.73,
+          "y": 389.42,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 22.7333,
+          "x": 1490.3,
+          "y": 391.14,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.7667,
+          "x": 1491.86,
+          "y": 392.86,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.8,
+          "x": 1493.42,
+          "y": 394.58,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.8333,
+          "x": 1494.98,
+          "y": 396.3,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.8667,
+          "x": 1488.73,
+          "y": 389.42,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 45.5,
+          "x": 1488.73,
+          "y": 389.42,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 45.5333,
+          "x": 1490.3,
+          "y": 391.14,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.5667,
+          "x": 1491.86,
+          "y": 392.86,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.6,
+          "x": 1493.42,
+          "y": 394.58,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.6333,
+          "x": 1494.98,
+          "y": 396.3,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.6667,
+          "x": 1488.73,
+          "y": 389.42,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        }
+      ]
+    },
+    {
+      "id": "ator-estrela-1",
+      "arte": "faisca-cv-mesa-estrela",
+      "x": 1524.14,
+      "y": 406.62,
+      "escala": 0.33368,
+      "entrada": "fixa",
+      "frente": true,
+      "mover": [
+        {
+          "em": 4.1667,
+          "x": 1526.96,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.2,
+          "x": 1529.79,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.2333,
+          "x": 1532.62,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.2667,
+          "x": 1535.44,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.3,
+          "x": 1538.27,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.3333,
+          "x": 1541.09,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.3667,
+          "x": 1543.92,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 9.6667,
+          "x": 1524.14,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 11.5,
+          "x": 1524.14,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 22.8333,
+          "x": 1526.96,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.8667,
+          "x": 1529.79,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.9,
+          "x": 1532.62,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.9333,
+          "x": 1535.44,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.9667,
+          "x": 1538.27,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 23.0,
+          "x": 1541.09,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 23.0333,
+          "x": 1543.92,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 26.2,
+          "x": 1524.14,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 29.2333,
+          "x": 1524.14,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 34.2333,
+          "x": 1524.14,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 43.0,
+          "x": 1524.14,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 45.6333,
+          "x": 1526.96,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.6667,
+          "x": 1529.79,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.7,
+          "x": 1532.62,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.7333,
+          "x": 1535.44,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.7667,
+          "x": 1538.27,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.8,
+          "x": 1541.09,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.8333,
+          "x": 1543.92,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 48.0333,
+          "x": 1524.14,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 59.2333,
+          "x": 1524.14,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        }
+      ]
+    },
+    {
+      "id": "ator-gato-pula-1-1",
+      "arte": "faisca-cv-mesa-gato-pula-1",
+      "x": 1504.36,
+      "y": 406.62,
+      "escala": 0.33368,
+      "entrada": "fixa",
+      "de": 8.4333,
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 8.4333,
+          "x": 1504.36,
+          "y": 397.15,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.4667,
+          "x": 1504.36,
+          "y": 388.94,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.5,
+          "x": 1504.36,
+          "y": 381.99,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.5333,
+          "x": 1504.36,
+          "y": 376.31,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.5667,
+          "x": 1504.36,
+          "y": 371.89,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.6,
+          "x": 1504.36,
+          "y": 368.73,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.6333,
+          "x": 1504.36,
+          "y": 366.83,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.6667,
+          "x": 1504.36,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 24.3333,
+          "x": 1504.36,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 24.3667,
+          "x": 1504.36,
+          "y": 395.9,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.4,
+          "x": 1504.36,
+          "y": 386.82,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.4333,
+          "x": 1504.36,
+          "y": 379.4,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.4667,
+          "x": 1504.36,
+          "y": 373.63,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.5,
+          "x": 1504.36,
+          "y": 369.5,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.5333,
+          "x": 1504.36,
+          "y": 367.03,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.5667,
+          "x": 1504.36,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        }
+      ]
+    },
+    {
+      "id": "ator-gato-pula-2-1",
+      "arte": "faisca-cv-mesa-gato-pula-2",
+      "x": 1504.36,
+      "y": 366.2,
+      "escala": 0.33368,
+      "entrada": "fixa",
+      "de": 8.7,
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 8.7,
+          "x": 1504.36,
+          "y": 366.83,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.7333,
+          "x": 1504.36,
+          "y": 368.73,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.7667,
+          "x": 1504.36,
+          "y": 371.89,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.8,
+          "x": 1504.36,
+          "y": 376.31,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.8333,
+          "x": 1504.36,
+          "y": 381.99,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.8667,
+          "x": 1504.36,
+          "y": 388.94,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.9,
+          "x": 1504.36,
+          "y": 397.15,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.9333,
+          "x": 1504.36,
+          "y": 366.2,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 24.5667,
+          "x": 1504.36,
+          "y": 366.2,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 24.6,
+          "x": 1504.36,
+          "y": 367.03,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.6333,
+          "x": 1504.36,
+          "y": 369.5,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.6667,
+          "x": 1504.36,
+          "y": 373.63,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.7,
+          "x": 1504.36,
+          "y": 379.4,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.7333,
+          "x": 1504.36,
+          "y": 386.82,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.7667,
+          "x": 1504.36,
+          "y": 395.9,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.8,
+          "x": 1504.36,
+          "y": 366.2,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        }
+      ]
+    },
+    {
+      "id": "ator-gato-pula-3-1",
+      "arte": "faisca-cv-mesa-gato-pula-3",
+      "x": 1504.36,
+      "y": 406.62,
+      "escala": 0.33368,
+      "entrada": "fixa",
+      "de": 8.9667,
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 9.0333,
+          "x": 1504.36,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        },
+        {
+          "em": 24.8,
+          "x": 1504.36,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": 24.8333,
+          "x": 1504.36,
+          "y": 406.62,
+          "duracao": 0.033,
+          "arco": 0,
+          "proporcao": 0.001
+        }
+      ]
+    },
+    {
+      "id": "ator-agindo0-1",
+      "arte": "faisca-cv-mesa-agindo-andar",
+      "x": 1450.37,
+      "y": 339.49,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": 3.6,
+      "ate": 4.7333,
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 3.6,
+          "x": 1453.91,
+          "y": 341.21,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 3.6333,
+          "x": 1457.45,
+          "y": 342.93,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 3.6667,
+          "x": 1460.99,
+          "y": 344.65,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 3.7,
+          "x": 1464.53,
+          "y": 346.37,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 3.7333,
+          "x": 1468.07,
+          "y": 348.09,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 3.7667,
+          "x": 1471.61,
+          "y": 349.81,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 3.8,
+          "x": 1475.15,
+          "y": 351.53,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 3.8333,
+          "x": 1478.69,
+          "y": 353.25,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 3.8667,
+          "x": 1482.23,
+          "y": 354.97,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 3.9,
+          "x": 1485.77,
+          "y": 356.69,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.0667,
+          "x": 1487.34,
+          "y": 358.41,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.1,
+          "x": 1488.9,
+          "y": 360.13,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.1333,
+          "x": 1490.46,
+          "y": 361.85,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.1667,
+          "x": 1492.02,
+          "y": 363.57,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.2,
+          "x": 1493.59,
+          "y": 365.29,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.2333,
+          "x": 1495.15,
+          "y": 367.01,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.2667,
+          "x": 1496.71,
+          "y": 368.73,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.3,
+          "x": 1498.28,
+          "y": 370.45,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.3333,
+          "x": 1499.84,
+          "y": 372.17,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 4.3667,
+          "x": 1501.4,
+          "y": 373.89,
+          "duracao": 0.033,
           "arco": 0
         }
       ]
     },
     {
-      "id": "ator-gato2-7",
-      "arte": "faisca-cv-mesa-gato",
-      "x": 1465.51,
-      "y": 380.25,
-      "escala": 0.50654,
+      "id": "ator-agindo1-1",
+      "arte": "faisca-cv-mesa-agindo-palma",
+      "x": 1501.4,
+      "y": 373.89,
+      "escala": 0.86,
       "entrada": "fixa",
-      "de": 48.067,
-      "ate": 59.267,
+      "de": 6.4667,
+      "ate": 7.1667,
       "frente": true,
       "seca": true,
       "mover": []
     },
     {
-      "id": "ator-estrela-7",
-      "arte": "faisca-cv-mesa-estrela",
-      "x": 1536.32,
-      "y": 414.65,
-      "escala": 0.50654,
+      "id": "ator-agindo2-1",
+      "arte": "faisca-cv-mesa-agindo-pular",
+      "x": 1501.4,
+      "y": 373.89,
+      "escala": 0.86,
       "entrada": "fixa",
-      "de": 43.037,
-      "ate": 59.267,
-      "frente": true
+      "de": 8.4333,
+      "ate": 9.1667,
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 8.4333,
+          "x": 1501.4,
+          "y": 364.42,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.4667,
+          "x": 1501.4,
+          "y": 356.21,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.5,
+          "x": 1501.4,
+          "y": 349.26,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.5333,
+          "x": 1501.4,
+          "y": 343.58,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.5667,
+          "x": 1501.4,
+          "y": 339.16,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.6,
+          "x": 1501.4,
+          "y": 336.0,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.6333,
+          "x": 1501.4,
+          "y": 334.1,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.6667,
+          "x": 1501.4,
+          "y": 333.47,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.7,
+          "x": 1501.4,
+          "y": 334.1,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.7333,
+          "x": 1501.4,
+          "y": 336.0,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.7667,
+          "x": 1501.4,
+          "y": 339.16,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.8,
+          "x": 1501.4,
+          "y": 343.58,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.8333,
+          "x": 1501.4,
+          "y": 349.26,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.8667,
+          "x": 1501.4,
+          "y": 356.21,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.9,
+          "x": 1501.4,
+          "y": 364.42,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 8.9333,
+          "x": 1501.4,
+          "y": 373.89,
+          "duracao": 0.033,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "ator-ganha31-1",
+      "arte": "faisca-cv-tres-ponto",
+      "x": 1534.3,
+      "y": 389.76,
+      "escala": 1.29,
+      "entrada": "fixa",
+      "de": 5.85,
+      "ate": 6.37,
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 5.91,
+          "x": 1633.2,
+          "y": 270.22,
+          "duracao": 0.45,
+          "arco": 0,
+          "proporcao": 0.6111
+        }
+      ]
+    },
+    {
+      "id": "ator-ponto32-1",
+      "arte": "faisca-cv-tres-ponto",
+      "x": 1633.2,
+      "y": 270.22,
+      "escala": 0.7884,
+      "entrada": "fixa",
+      "de": 6.35,
+      "ate": 9.7,
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "ator-gato-feliz-3",
+      "arte": "faisca-cv-mesa-gato-feliz",
+      "x": 1504.36,
+      "y": 406.62,
+      "escala": 0.33368,
+      "entrada": "fixa",
+      "de": 24.8667,
+      "ate": 26.22,
+      "frente": true,
+      "seca": true,
+      "mover": []
+    },
+    {
+      "id": "ator-agindo0-3",
+      "arte": "faisca-cv-mesa-agindo-andar",
+      "x": 1450.37,
+      "y": 339.49,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": 22.3333,
+      "ate": 23.4,
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 22.3667,
+          "x": 1453.91,
+          "y": 341.21,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.4,
+          "x": 1457.45,
+          "y": 342.93,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.4333,
+          "x": 1460.99,
+          "y": 344.65,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.4667,
+          "x": 1464.53,
+          "y": 346.37,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.5,
+          "x": 1468.07,
+          "y": 348.09,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.5333,
+          "x": 1471.61,
+          "y": 349.81,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.5667,
+          "x": 1475.15,
+          "y": 351.53,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.6,
+          "x": 1478.69,
+          "y": 353.25,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.6333,
+          "x": 1482.23,
+          "y": 354.97,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.6667,
+          "x": 1485.77,
+          "y": 356.69,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.7333,
+          "x": 1487.34,
+          "y": 358.41,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.7667,
+          "x": 1488.9,
+          "y": 360.13,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.8,
+          "x": 1490.46,
+          "y": 361.85,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.8333,
+          "x": 1492.02,
+          "y": 363.57,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.8667,
+          "x": 1493.59,
+          "y": 365.29,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.9,
+          "x": 1495.15,
+          "y": 367.01,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.9333,
+          "x": 1496.71,
+          "y": 368.73,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 22.9667,
+          "x": 1498.28,
+          "y": 370.45,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 23.0,
+          "x": 1499.84,
+          "y": 372.17,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 23.0333,
+          "x": 1501.4,
+          "y": 373.89,
+          "duracao": 0.033,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "ator-agindo1-3",
+      "arte": "faisca-cv-mesa-agindo-palma",
+      "x": 1501.4,
+      "y": 373.89,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": 23.4667,
+      "ate": 24.1667,
+      "frente": true,
+      "seca": true,
+      "mover": []
+    },
+    {
+      "id": "ator-agindo2-3",
+      "arte": "faisca-cv-mesa-agindo-pular",
+      "x": 1501.4,
+      "y": 373.89,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": 24.3667,
+      "ate": 25.0333,
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 24.3667,
+          "x": 1501.4,
+          "y": 363.17,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.4,
+          "x": 1501.4,
+          "y": 354.1,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.4333,
+          "x": 1501.4,
+          "y": 346.67,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.4667,
+          "x": 1501.4,
+          "y": 340.9,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.5,
+          "x": 1501.4,
+          "y": 336.77,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.5333,
+          "x": 1501.4,
+          "y": 334.3,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.5667,
+          "x": 1501.4,
+          "y": 333.47,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.6,
+          "x": 1501.4,
+          "y": 334.3,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.6333,
+          "x": 1501.4,
+          "y": 336.77,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.6667,
+          "x": 1501.4,
+          "y": 340.9,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.7,
+          "x": 1501.4,
+          "y": 346.67,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.7333,
+          "x": 1501.4,
+          "y": 354.1,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.7667,
+          "x": 1501.4,
+          "y": 363.17,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 24.8,
+          "x": 1501.4,
+          "y": 373.89,
+          "duracao": 0.033,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "ator-agindo3-3",
+      "arte": "faisca-cv-mesa-agindo-cara",
+      "x": 1501.4,
+      "y": 373.89,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": 24.8667,
+      "ate": 25.6,
+      "frente": true,
+      "seca": true,
+      "mover": []
+    },
+    {
+      "id": "ator-ganha36-3",
+      "arte": "faisca-cv-tres-ponto",
+      "x": 1534.3,
+      "y": 389.76,
+      "escala": 1.29,
+      "entrada": "fixa",
+      "de": 23.12,
+      "ate": 23.64,
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 23.18,
+          "x": 1633.2,
+          "y": 270.22,
+          "duracao": 0.45,
+          "arco": 0,
+          "proporcao": 0.6111
+        }
+      ]
+    },
+    {
+      "id": "ator-ponto37-3",
+      "arte": "faisca-cv-tres-ponto",
+      "x": 1633.2,
+      "y": 270.22,
+      "escala": 0.7884,
+      "entrada": "fixa",
+      "de": 23.62,
+      "ate": 26.22,
+      "frente": true,
+      "seca": true
     },
     {
       "id": "ator-agindo0-7",
@@ -1110,23 +2393,149 @@
       "y": 339.49,
       "escala": 0.86,
       "entrada": "fixa",
-      "de": 45.107,
-      "ate": 46.207,
+      "de": 45.1,
+      "ate": 46.2,
       "frente": true,
       "seca": true,
       "mover": [
         {
-          "em": 45.127,
-          "x": 1485.77,
-          "y": 356.69,
-          "duracao": 0.34,
+          "em": 45.1333,
+          "x": 1453.91,
+          "y": 341.21,
+          "duracao": 0.033,
           "arco": 0
         },
         {
-          "em": 45.527,
-          "x": 1521.18,
+          "em": 45.1667,
+          "x": 1457.45,
+          "y": 342.93,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.2,
+          "x": 1460.99,
+          "y": 344.65,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.2333,
+          "x": 1464.53,
+          "y": 346.37,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.2667,
+          "x": 1468.07,
+          "y": 348.09,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.3,
+          "x": 1471.61,
+          "y": 349.81,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.3333,
+          "x": 1475.15,
+          "y": 351.53,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.3667,
+          "x": 1478.69,
+          "y": 353.25,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.4,
+          "x": 1482.23,
+          "y": 354.97,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.4333,
+          "x": 1485.77,
+          "y": 356.69,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.5333,
+          "x": 1487.34,
+          "y": 358.41,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.5667,
+          "x": 1488.9,
+          "y": 360.13,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.6,
+          "x": 1490.46,
+          "y": 361.85,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.6333,
+          "x": 1492.02,
+          "y": 363.57,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.6667,
+          "x": 1493.59,
+          "y": 365.29,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.7,
+          "x": 1495.15,
+          "y": 367.01,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.7333,
+          "x": 1496.71,
+          "y": 368.73,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.7667,
+          "x": 1498.28,
+          "y": 370.45,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.8,
+          "x": 1499.84,
+          "y": 372.17,
+          "duracao": 0.033,
+          "arco": 0
+        },
+        {
+          "em": 45.8333,
+          "x": 1501.4,
           "y": 373.89,
-          "duracao": 0.34,
+          "duracao": 0.033,
           "arco": 0
         }
       ]
@@ -1134,18 +2543,18 @@
     {
       "id": "ator-agindo1-7",
       "arte": "faisca-cv-mesa-agindo-sino",
-      "x": 1521.18,
+      "x": 1501.4,
       "y": 373.89,
       "escala": 0.86,
       "entrada": "fixa",
-      "de": 46.767,
-      "ate": 47.487,
+      "de": 46.7667,
+      "ate": 47.5,
       "frente": true,
       "seca": true,
       "mover": []
     },
     {
-      "id": "ator-ganha17-7",
+      "id": "ator-ganha18-7",
       "arte": "faisca-cv-tres-ponto",
       "x": 1534.3,
       "y": 389.76,
@@ -1167,7 +2576,7 @@
       ]
     },
     {
-      "id": "ator-ponto18-7",
+      "id": "ator-ponto19-7",
       "arte": "faisca-cv-tres-ponto",
       "x": 1633.2,
       "y": 270.22,
@@ -1467,8 +2876,8 @@
     {
       "id": "contorno-dedo14-1",
       "arte": "faisca-cv-contorno-redondo",
-      "x": 1534.3,
-      "y": 414.7,
+      "x": 1514.52,
+      "y": 413.84,
       "escala": 0.516,
       "entrada": "fixa",
       "de": 7.85,
@@ -1567,20 +2976,20 @@
       "y": 255.08,
       "escala": 0.5676,
       "entrada": "fixa",
-      "de": 22.1,
-      "ate": 22.85,
+      "de": 21.8,
+      "ate": 22.55,
       "frente": true,
       "seca": true
     },
     {
       "id": "contorno-dedo17-3",
       "arte": "faisca-cv-contorno-redondo",
-      "x": 1534.3,
-      "y": 414.7,
+      "x": 1514.52,
+      "y": 413.84,
       "escala": 0.516,
       "entrada": "fixa",
-      "de": 24.45,
-      "ate": 24.97,
+      "de": 23.85,
+      "ate": 24.37,
       "frente": true,
       "seca": true
     },
@@ -1726,7 +3135,7 @@
       "seca": true
     },
     {
-      "id": "toque30-1",
+      "id": "toque33-1",
       "arte": "faisca-cv-toque",
       "x": 1285.9,
       "y": 247.14,
@@ -1738,10 +3147,10 @@
       "seca": true
     },
     {
-      "id": "toque31-1",
+      "id": "toque34-1",
       "arte": "faisca-cv-toque",
-      "x": 1523.26,
-      "y": 407.1,
+      "x": 1503.48,
+      "y": 406.24,
       "escala": 0.7,
       "entrada": "fixa",
       "de": 8.25,
@@ -1750,7 +3159,7 @@
       "seca": true
     },
     {
-      "id": "toque34-3",
+      "id": "toque38-3",
       "arte": "faisca-cv-toque",
       "x": 790.54,
       "y": 671.12,
@@ -1762,7 +3171,7 @@
       "seca": true
     },
     {
-      "id": "toque35-3",
+      "id": "toque39-3",
       "arte": "faisca-cv-toque",
       "x": 683.9,
       "y": 390.76,
@@ -1774,7 +3183,7 @@
       "seca": true
     },
     {
-      "id": "toque36-3",
+      "id": "toque40-3",
       "arte": "faisca-cv-toque",
       "x": 782.8,
       "y": 188.66,
@@ -1786,26 +3195,26 @@
       "seca": true
     },
     {
-      "id": "toque37-3",
+      "id": "toque41-3",
       "arte": "faisca-cv-toque",
       "x": 1285.9,
       "y": 247.14,
       "escala": 0.7,
       "entrada": "fixa",
-      "de": 22.7,
-      "ate": 23.0,
+      "de": 22.4,
+      "ate": 22.7,
       "frente": true,
       "seca": true
     },
     {
-      "id": "toque38-3",
+      "id": "toque42-3",
       "arte": "faisca-cv-toque",
-      "x": 1523.26,
-      "y": 407.1,
+      "x": 1503.48,
+      "y": 406.24,
       "escala": 0.7,
       "entrada": "fixa",
-      "de": 24.85,
-      "ate": 25.15,
+      "de": 24.25,
+      "ate": 24.55,
       "frente": true,
       "seca": true
     },
@@ -1846,7 +3255,7 @@
       "seca": true
     },
     {
-      "id": "toque20-7",
+      "id": "toque21-7",
       "arte": "faisca-cv-toque",
       "x": 1285.9,
       "y": 247.14,
@@ -1858,7 +3267,7 @@
       "seca": true
     },
     {
-      "id": "toque21-7",
+      "id": "toque22-7",
       "arte": "faisca-cv-toque",
       "x": 1690.96,
       "y": 58.8,
@@ -1870,7 +3279,7 @@
       "seca": true
     },
     {
-      "id": "toque22-7",
+      "id": "toque23-7",
       "arte": "faisca-cv-toque",
       "x": 1363.3,
       "y": 597.16,
@@ -1908,8 +3317,8 @@
         },
         {
           "em": 7.7,
-          "x": 1526.82,
-          "y": 434.22,
+          "x": 1507.04,
+          "y": 433.36,
           "duracao": 0.5,
           "arco": 0
         },
@@ -1963,28 +3372,28 @@
           "arco": 0
         },
         {
-          "em": 22.15,
+          "em": 21.85,
           "x": 1289.46,
           "y": 274.26,
           "duracao": 0.5,
           "arco": 0
         },
         {
-          "em": 22.8,
+          "em": 22.5,
           "x": 1224.96,
           "y": 1083.52,
           "duracao": 0.5,
           "arco": 0
         },
         {
-          "em": 24.3,
-          "x": 1526.82,
-          "y": 434.22,
+          "em": 23.7,
+          "x": 1507.04,
+          "y": 433.36,
           "duracao": 0.5,
           "arco": 0
         },
         {
-          "em": 25.35,
+          "em": 24.7,
           "x": 926.56,
           "y": 1095.12,
           "duracao": 0.5,
@@ -2255,18 +3664,13 @@
             "ator-passo0b-1",
             "ator-passo1-1",
             "ator-sombra2-1",
-            "ator-gato-1",
-            "ator-gato1-1",
-            "ator-gato3-1",
-            "ator-estrela-1",
-            "ator-gato2-1",
             "ator-agindo0-1",
             "ator-agindo1-1",
             "ator-agindo2-1",
-            "ator-ganha28-1",
-            "ator-ponto29-1",
-            "toque30-1",
-            "toque31-1",
+            "ator-ganha31-1",
+            "ator-ponto32-1",
+            "toque33-1",
+            "toque34-1",
             "mao-1",
             "contorno-comecar-1",
             "contorno-encostar-1",
@@ -2287,22 +3691,18 @@
             "ator-passo0b-3",
             "ator-passo1-3",
             "ator-sombra2-3",
-            "ator-gato-3",
-            "ator-gato1-3",
-            "ator-gato3-3",
-            "ator-estrela-3",
-            "ator-gato2-3",
+            "ator-gato-feliz-3",
             "ator-agindo0-3",
             "ator-agindo1-3",
             "ator-agindo2-3",
-            "ator-ganha31-3",
-            "ator-ponto32-3",
-            "ator-sorriso-3",
-            "toque34-3",
-            "toque35-3",
-            "toque36-3",
-            "toque37-3",
+            "ator-agindo3-3",
+            "ator-ganha36-3",
+            "ator-ponto37-3",
             "toque38-3",
+            "toque39-3",
+            "toque40-3",
+            "toque41-3",
+            "toque42-3",
             "mao-3",
             "dede-crianca",
             "debinha-crianca",
@@ -2330,6 +3730,20 @@
             "bloco-som-1",
             "bloco-tocar-1",
             "bloco-pular-1"
+          ],
+          "ocultar": true,
+          "firme": true
+        },
+        {
+          "ids": [
+            "ator-gato-1",
+            "ator-gato-anda-1-1",
+            "ator-gato-anda-2-1",
+            "ator-gato-anda-3-1",
+            "ator-estrela-1",
+            "ator-gato-pula-1-1",
+            "ator-gato-pula-2-1",
+            "ator-gato-pula-3-1"
           ],
           "ocultar": true,
           "firme": true
@@ -2478,11 +3892,11 @@
         }
       ],
       "de": 21.9,
-      "ate": 24.45
+      "ate": 23.85
     },
     {
       "plano": "proximo",
-      "alvo": "ator-estrela-3",
+      "alvo": "ator-estrela-1",
       "zoom": 3.556,
       "centroX": 1538.6,
       "centroY": 436.2,
@@ -2505,7 +3919,7 @@
           "firme": true
         }
       ],
-      "de": 24.45,
+      "de": 23.85,
       "ate": 25.92
     },
     {
@@ -2535,26 +3949,20 @@
             "ator-passo0b-3",
             "ator-passo1-3",
             "ator-sombra2-3",
-            "ator-gato-3",
-            "ator-gato1-3",
-            "ator-gato3-3",
-            "ator-estrela-3",
-            "ator-gato2-3",
+            "ator-gato-feliz-3",
             "ator-agindo0-3",
             "ator-agindo1-3",
             "ator-agindo2-3",
-            "ator-ganha31-3",
-            "ator-ponto32-3",
-            "ator-sorriso-3",
-            "toque34-3",
-            "toque35-3",
-            "toque36-3",
-            "toque37-3",
+            "ator-agindo3-3",
+            "ator-ganha36-3",
+            "ator-ponto37-3",
             "toque38-3",
+            "toque39-3",
+            "toque40-3",
+            "toque41-3",
+            "toque42-3",
             "mao-3",
             "selo-5",
-            "ator-gato-5",
-            "ator-estrela-5",
             "contorno-palma-5",
             "gaveta-menu-sons-5",
             "contorno-sino-5",
@@ -2597,6 +4005,20 @@
             "bloco-som-1",
             "bloco-tocar-1",
             "bloco-pular-1"
+          ],
+          "ocultar": true,
+          "firme": true
+        },
+        {
+          "ids": [
+            "ator-gato-1",
+            "ator-gato-anda-1-1",
+            "ator-gato-anda-2-1",
+            "ator-gato-anda-3-1",
+            "ator-estrela-1",
+            "ator-gato-pula-1-1",
+            "ator-gato-pula-2-1",
+            "ator-gato-pula-3-1"
           ],
           "ocultar": true,
           "firme": true
@@ -2693,8 +4115,6 @@
         {
           "ids": [
             "selo-5",
-            "ator-gato-5",
-            "ator-estrela-5",
             "contorno-palma-5",
             "gaveta-menu-sons-5",
             "contorno-sino-5",
@@ -2712,18 +4132,14 @@
             "ator-passo0-7",
             "ator-passo0b-7",
             "ator-passo1-7",
-            "ator-gato-7",
-            "ator-gato1-7",
-            "ator-gato2-7",
-            "ator-estrela-7",
             "ator-agindo0-7",
             "ator-agindo1-7",
-            "ator-ganha17-7",
-            "ator-ponto18-7",
+            "ator-ganha18-7",
+            "ator-ponto19-7",
             "contorno-enviar-7",
-            "toque20-7",
             "toque21-7",
             "toque22-7",
+            "toque23-7",
             "mao-7",
             "verificar-sombra-7",
             "verificar-janela-7",
@@ -2755,6 +4171,20 @@
             "bloco-som-1",
             "bloco-tocar-1",
             "bloco-pular-1"
+          ],
+          "ocultar": true,
+          "firme": true
+        },
+        {
+          "ids": [
+            "ator-gato-1",
+            "ator-gato-anda-1-1",
+            "ator-gato-anda-2-1",
+            "ator-gato-anda-3-1",
+            "ator-estrela-1",
+            "ator-gato-pula-1-1",
+            "ator-gato-pula-2-1",
+            "ator-gato-pula-3-1"
           ],
           "ocultar": true,
           "firme": true
@@ -2877,6 +4307,20 @@
           "firme": true
         },
         {
+          "ids": [
+            "ator-gato-1",
+            "ator-gato-anda-1-1",
+            "ator-gato-anda-2-1",
+            "ator-gato-anda-3-1",
+            "ator-estrela-1",
+            "ator-gato-pula-1-1",
+            "ator-gato-pula-2-1",
+            "ator-gato-pula-3-1"
+          ],
+          "ocultar": true,
+          "firme": true
+        },
+        {
           "ids": ["bloco-comecar-cortado-3", "bloco-cara-3"],
           "ocultar": true,
           "firme": true
@@ -2894,18 +4338,14 @@
             "ator-passo0-7",
             "ator-passo0b-7",
             "ator-passo1-7",
-            "ator-gato-7",
-            "ator-gato1-7",
-            "ator-gato2-7",
-            "ator-estrela-7",
             "ator-agindo0-7",
             "ator-agindo1-7",
-            "ator-ganha17-7",
-            "ator-ponto18-7",
+            "ator-ganha18-7",
+            "ator-ponto19-7",
             "contorno-enviar-7",
-            "toque20-7",
             "toque21-7",
             "toque22-7",
+            "toque23-7",
             "mao-7",
             "verificar-sombra-7",
             "verificar-janela-7",
@@ -3024,18 +4464,14 @@
             "ator-passo0-7",
             "ator-passo0b-7",
             "ator-passo1-7",
-            "ator-gato-7",
-            "ator-gato1-7",
-            "ator-gato2-7",
-            "ator-estrela-7",
             "ator-agindo0-7",
             "ator-agindo1-7",
-            "ator-ganha17-7",
-            "ator-ponto18-7",
+            "ator-ganha18-7",
+            "ator-ponto19-7",
             "contorno-enviar-7",
-            "toque20-7",
             "toque21-7",
             "toque22-7",
+            "toque23-7",
             "mao-7",
             "verificar-sombra-7",
             "verificar-janela-7",
@@ -3082,6 +4518,20 @@
             "bloco-som-1",
             "bloco-tocar-1",
             "bloco-pular-1"
+          ],
+          "ocultar": true,
+          "firme": true
+        },
+        {
+          "ids": [
+            "ator-gato-1",
+            "ator-gato-anda-1-1",
+            "ator-gato-anda-2-1",
+            "ator-gato-anda-3-1",
+            "ator-estrela-1",
+            "ator-gato-pula-1-1",
+            "ator-gato-pula-2-1",
+            "ator-gato-pula-3-1"
           ],
           "ocultar": true,
           "firme": true
