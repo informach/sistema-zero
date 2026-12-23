@@ -161,15 +161,16 @@ async function getAs(
 }
 
 dbTest(
-  'MP-45 de ponta a ponta: convite, pedido, aprovação, lugar, partida e reação; e o pedido cancelado',
+  'MP-45 de ponta a ponta: convite, pedido cancelado e refeito, aprovação, lugar, partida e reação',
   async () => {
     const harness = await rooms()
-    const opener = new Player(harness)
+    // Quem é chamado é da família da sala (a conta da sala é a dele); quem abre é outra pessoa.
+    const guest = new Player(harness)
     const { host, roomId, generation } = await openRoom(
       harness,
       race2d,
-      opener,
-      opener.actor.accountId,
+      new Player(harness),
+      guest.actor.subjectId,
     )
     await host.join(roomId, generation)
     const issued = await post<{ invitation: { code: string } }>(
@@ -180,17 +181,29 @@ dbTest(
     )
     expect(issued.status).toBe(201)
     const code = issued.body.invitation.code
-    // Quem é chamado (da mesma conta da sala, como a criança da família) pede pelo convite.
-    const guest = new Player(harness)
-    const family = { 'x-auth-account-id': host.actor.accountId }
-    const asked = await post<{ request: { id: string; status: string } }>(
+    const ask = () =>
+      post<{ request: { id: string; status: string } }>(
+        harness,
+        '/v1/invitations/request',
+        guest.actor,
+        { code },
+      )
+    // Pede e desiste: o pedido cancelado some da lista de quem abriu.
+    const first = await ask()
+    expect(first.body.request.status).toBe('pending')
+    const cancelled = await post<{ request: { status: string } }>(
       harness,
-      '/v1/invitations/request',
+      `/v1/admissions/${first.body.request.id}/cancel`,
       guest.actor,
-      { code },
-      family,
+      {},
     )
-    expect(asked.body.request.status).toBe('pending')
+    expect(cancelled.body.request.status).toBe('cancelled')
+    expect((await getAs(harness, `/v1/rooms/${roomId}/admissions`, host.actor)).body).toEqual({
+      requests: [],
+    })
+    // Pede de novo (um pedido novo) e quem abriu aprova.
+    const asked = await ask()
+    expect(asked.body.request.id).not.toBe(first.body.request.id)
     const decided = await post(
       harness,
       `/v1/rooms/${roomId}/admissions/${asked.body.request.id}/approve`,
@@ -203,8 +216,8 @@ dbTest(
       request: { status: 'approved', room: { roomId, generation } },
     })
     await guest.join(roomId, generation)
-    // Os lugares para quem tem lugar (da família da sala): quem abriu e você; sem lugar, nada.
-    const roster = await getAs(harness, `/v1/rooms/${roomId}/roster`, guest.actor, family)
+    // Os lugares para quem tem lugar: quem abriu e você; sem lugar, nada.
+    const roster = await getAs(harness, `/v1/rooms/${roomId}/roster`, guest.actor)
     expect(roster.status).toBe(200)
     expect(
       (roster.body.players as { host: boolean; you: boolean }[]).map((p) => [p.host, p.you]),
@@ -219,25 +232,6 @@ dbTest(
     guest.send(ROOM_CLIENT_MESSAGES.react, { reaction: 'valeu' })
     await until(() => host.reactions.length === 1, 'a reação de quem entrou')
     expect(host.reactions[0]).toEqual({ slot: guest.slot, reaction: 'valeu' })
-    // Outra pessoa pede e desiste: o pedido cancelado some da lista de quem abriu.
-    const late = new Player(harness)
-    const other = await post<{ request: { id: string } }>(
-      harness,
-      '/v1/invitations/request',
-      late.actor,
-      { code },
-      family,
-    )
-    const cancelled = await post<{ request: { status: string } }>(
-      harness,
-      `/v1/admissions/${other.body.request.id}/cancel`,
-      late.actor,
-      {},
-    )
-    expect(cancelled.body.request.status).toBe('cancelled')
-    expect((await getAs(harness, `/v1/rooms/${roomId}/admissions`, host.actor)).body).toEqual({
-      requests: [],
-    })
   },
   60_000,
 )
