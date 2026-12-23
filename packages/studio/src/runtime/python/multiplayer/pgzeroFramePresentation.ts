@@ -1,9 +1,9 @@
 /**
- * Transient Pygame Zero and pygame-ce presentation only (the MP-40 layer, shared by both canvas
- * engines): the appearance of each rule definition and the controls, written by the editor
- * (`labPgzeroPresentation`, `labPygamePresentation`) and read again here with the
- * already-validated rules before any presentation batch exists. It never opens a bridge or grants
- * room admission, and nothing here reaches the project document.
+ * Transient Pygame Zero, pygame-ce and Raylib presentation only (the MP-40 layer, shared by the
+ * canvas engines): the appearance of each rule definition and the controls, written by the editor
+ * (`labPgzeroPresentation`, `labPygamePresentation`, `labRaylibPresentation`) and read again here
+ * with the already-validated rules before any presentation batch exists. It never opens a bridge or
+ * grants room admission, and nothing here reaches the project document.
  */
 import {
   type EntityDefinition,
@@ -59,6 +59,7 @@ const appearance = z.discriminatedUnion('role', [
       label: label.optional(),
       image: image.optional(),
       hiddenField: field.optional(),
+      scenery: z.literal(true).optional(),
     })
     .strict()
     .readonly(),
@@ -83,7 +84,8 @@ export const PgzeroFramePresentationSchema = z
           .object({
             action: id,
             arity: z.number().int().min(2).max(limits.maxActionValues),
-            axes: z.literal(2),
+            // Raylib 3D: a movement of three axes (x, y, z) is allowed there only.
+            axes: z.union([z.literal(2), z.literal(3)]),
           })
           .strict()
           .readonly()
@@ -142,12 +144,35 @@ export function readPygameFramePresentation(
   return readCanvasFramePresentation(raw, rules, 'python-pygame')
 }
 
+/**
+ * Raylib 2D (MP-42): the same layer and controls as pygame-ce, over the Raylib WebGL screen. The
+ * game draws the bound struct itself, so an appearance with `image` is refused here too.
+ */
+export function readRaylib2dFramePresentation(
+  raw: unknown,
+  rules: RulesArtifact,
+): PgzeroFramePresentation {
+  return readCanvasFramePresentation(raw, rules, 'python-raylib-2d')
+}
+
+/**
+ * Raylib 3D (MP-43): the same layer, projected with the game's 3D camera; 3D rules only, the
+ * movement may have two or three axes, and no appearance image.
+ */
+export function readRaylib3dFramePresentation(
+  raw: unknown,
+  rules: RulesArtifact,
+): PgzeroFramePresentation {
+  return readCanvasFramePresentation(raw, rules, 'python-raylib-3d')
+}
+
 function readCanvasFramePresentation(
   raw: unknown,
   rules: RulesArtifact,
-  engine: 'python-pgzero' | 'python-pygame',
+  engine: 'python-pgzero' | 'python-pygame' | 'python-raylib-2d' | 'python-raylib-3d',
 ): PgzeroFramePresentation {
-  if (typeof raw !== 'string' || raw.length > limits.maxRulesBytes || rules.dimension !== '2d')
+  const dimension = engine === 'python-raylib-3d' ? '3d' : '2d'
+  if (typeof raw !== 'string' || raw.length > limits.maxRulesBytes || rules.dimension !== dimension)
     invalid()
   let input: unknown
   try {
@@ -169,8 +194,10 @@ function readCanvasFramePresentation(
   for (let index = 0; index < data.appearance.length; index++) {
     const item = data.appearance[index],
       definition = rules.entities[index]
-    if (!item || !definition || !shapes[index]) invalid()
-    if (engine === 'python-pygame' && item.image !== undefined) invalid()
+    // The scenery the game draws itself is never painted by the layer: it needs no shape there.
+    if (!item || !definition || (!shapes[index] && !(item.role === 'item' && item.scenery)))
+      invalid()
+    if (engine !== 'python-pgzero' && item.image !== undefined) invalid()
     if (item.role === 'player') {
       if (definition.owner !== 'player') invalid()
     } else if (
@@ -183,11 +210,13 @@ function readCanvasFramePresentation(
   if (movement) {
     const action = rules.actions.find((action) => action.id === movement.action)
     if (
+      (movement.axes === 3 && dimension !== '3d') ||
+      movement.arity < movement.axes ||
       action?.trigger !== 'input' ||
       multiplayerActionChannel(action) !== 'movement' ||
       action.arguments.length !== movement.arity ||
       !action.arguments.every((argument, index) =>
-        index < 2
+        index < movement.axes
           ? argument.valueType.kind === 'number' &&
             argument.valueType.minimum === -1 &&
             argument.valueType.maximum === 1
