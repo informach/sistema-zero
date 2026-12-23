@@ -97,6 +97,8 @@ dbTest(
     const other = new Player(harness)
     await owner.join(roomId, generation)
     await child.join(roomId, generation)
+    // A vez passa a quem entrou antes (desempate pelo id): a criança entra 1 s antes do outro.
+    harness.rig.clock.set(new Date(harness.rig.clock.now().getTime() + 1_000).toISOString())
     await other.join(roomId, generation)
     // Quem abriu sai: a vez passa à criança (a que está conectada há mais tempo).
     await owner.room!.leave(true)
@@ -130,6 +132,8 @@ dbTest(
     const other = new Player(harness)
     await owner.join(roomId, generation)
     await child.join(roomId, generation)
+    // A vez passa a quem entrou antes (desempate pelo id): a criança entra 1 s antes do outro.
+    harness.rig.clock.set(new Date(harness.rig.clock.now().getTime() + 1_000).toISOString())
     await other.join(roomId, generation)
     await owner.room!.leave(true)
     await untilAsync(
