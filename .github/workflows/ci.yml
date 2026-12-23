@@ -1021,6 +1021,12 @@ jobs:
           python -I -B packages/studio/scripts/python/test-pinta-module.py
           python -I -B packages/studio/scripts/python/test-pinta-module.py --sem-pygame
           python -I -B packages/pinta/scripts/homologacao/test-pydew-pinta.py
+      # MP-41: o Sprite da criança na partida, com o pygame-ce real (referências nativas, controlador
+      # e a instalação no interpretador, com a ponte _szpygame de verdade e o SDL sem janela).
+      - name: Multiplayer do pygame-ce com o pygame-ce real
+        run: |
+          python -I -B -X utf8 packages/studio/src/runtime/python/multiplayer/__tests__/pygame_native_test.py
+          python -I -B -X utf8 packages/studio/src/runtime/python/multiplayer/__tests__/pygame_installer_test.py
       - name: Conferir o PNG de cenário e o projeto Pygame portátil do Pinta com pygame-ce real
         env:
           PYTHON: python
