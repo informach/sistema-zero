@@ -6,7 +6,7 @@ Fala: [roteiro](../roteiros/o-caminho-da-estrela.md). Voz da Helena: [helena-vid
 
 ## Clipe criacao-de-jogos-faisca-a03-p01 · Um passo de cada vez
 
-Duração estimada: 44 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `quintal-quadrados`
+Duração estimada: 42 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `quintal-quadrados`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Duração estimada: 44 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 | 6 | “Foi um quadrado de cada vez,” | superior | Os três quadrados do rastro acendem, um por um. | só a voz da Helena | Debinha e bola | síntese |
 | 7 | “o gato vai até a estrela do mesmo jeito.” | próximo | Corte para o palco: a floresta com as casas marcadas, o gato e a estrela. | só a voz da Helena | gato e estrela | levar a ideia para o jogo |
 | 8 | “Toque na bandeira verde” | próximo | A bandeira verde, em cima do jogo, ganha um contorno e pulsa. | só a voz da Helena | gato | como o jogo começa |
-| 9 | “siga o caminho dele com o dedo.” | próximo | O contorno passa para o gato, no começo do caminho. Ele não anda. **Pausa de 2 s.** | Helena `escuta` | estrela | o que observar |
+| 9 | “siga o caminho dele com o dedo.” | próximo | O contorno passa para o gato, no começo do caminho. Ele fica parado até a troca de parte. | Helena `escuta` | estrela | o que observar |
 
 **Voz da Debinha:** “Eu vou até lá pisando nos quadrados!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
@@ -87,11 +87,11 @@ Duração estimada: 54 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 | 4 | “Para o lado… e para o lado.” | superior | Ela anda os dois quadrados, um em cada fala, e chega à bola. | Debinha criança `comemorar` | rastro azul | confirmar |
 | 5 | “os dois chegam na bola.” | comparação | Os dois rastros ficam à vista, com pontilhados diferentes, por 2 s. | Helena `apresentar` | tudo | síntese |
 | 6 | “dá para tentar outro caminho só trocando as setas.” | conjunto | O Estúdio com os três Andar da criança. As três setas pulsam, uma por vez. | só a voz da Helena | palco | levar para o jogo |
-| 7 | “Eu toco em uma setinha e escolho outra.” | detalhe | A mão toca na seta do primeiro bloco; o menu abre e fica aberto, sem escolha. | só a voz da Helena | os outros blocos | lembrar o gesto sem entregar o caminho |
-| 8 | “Agora é a sua vez!” | conjunto | O menu fecha sem escolha. A mesa tem os três Andar da criança. A Helena volta. | Helena `apresentar` | palco | passar a vez |
-| 9 | “mude as setas e” | detalhe | A mão toca a setinha do primeiro Andar: o menu abre e fecha. Depois faz o mesmo na do último. Nada fica escolhido. | só a voz da Helena | palco | onde se muda o caminho |
-| 10 | “toque na bandeira verde. Se ele não chegar,” | conjunto | A mão toca a bandeira verde, em cima do jogo. O gato anda uma casa para o lado e para. | só a voz da Helena | mesa | testar o caminho |
-| 11 | “olhe onde parou e mude mais uma.” | conjunto | Um contorno marca a casa onde o gato parou. Depois, a mão aponta a setinha do bloco seguinte. | só a voz da Helena | estrela | tentar de novo com calma |
+| 7 | “Eu toco em uma setinha e escolho outra.” | detalhe | A mão toca na seta do primeiro bloco e escolhe a seta para cima. | só a voz da Helena | os outros blocos | lembrar o gesto sem entregar o caminho |
+| 8 | “Agora é a sua vez!” | conjunto | O menu fecha. Os três blocos ficam à vista. | Helena `apresentar` | palco | passar a vez |
+| 9 | “mude as setas e” | detalhe | A mão sai da frente. As setas mostram a tentativa para cima, para a direita e para cima. | só a voz da Helena | palco | onde se muda o caminho |
+| 10 | “toque na bandeira verde. Se ele não chegar,” | conjunto | A mão toca a bandeira verde, em cima do jogo. O gato sobe, anda para a direita e sobe de novo. Ele para acima e à esquerda da estrela. | só a voz da Helena | mesa | testar o caminho |
+| 11 | “olhe onde parou e mude mais uma.” | conjunto | Um contorno marca a casa onde o gato parou. A mão troca a última seta pela da direita e toca de novo na bandeira verde. O gato sobe e anda duas casas para a direita. | só a voz da Helena | estrela | tentar de novo com calma |
 | 12 | “Quando ouvir o sino,” | próximo | O gato na casa da estrela, feliz, e o sino tocando. | só a voz da Helena | mesa | como saber que ele chegou |
 | 13 | “toque em Enviar meu projeto.” | próximo | A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. | só a voz da Helena | Estúdio | como terminar a aula |
 | 14 | “conte como foi montar o seu jogo.” | próximo | A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque. | só a voz da Helena | Estúdio, atrás da janela | contar só se quiser |
