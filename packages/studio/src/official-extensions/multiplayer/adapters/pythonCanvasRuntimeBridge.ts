@@ -1,11 +1,14 @@
 /**
- * Ponte de apresentação comum aos motores de canvas Python (Pygame Zero, MP-40; pygame-ce, MP-41).
+ * Ponte de apresentação comum aos motores de canvas Python (Pygame Zero, MP-40; pygame-ce, MP-41;
+ * Raylib 2D, MP-42; Raylib 3D, MP-43).
  *
  * O motor é parâmetro (`createPythonCanvasRuntimeBridge(engineId, options)`): vai no descritor, no
- * handle e nos erros, e o handle de um motor nunca vale no outro. Os dois motores usam o mesmo
- * renderizador (`pgzero/renderer.ts`; o pygame-ce manda a tela inteira em pixels), então a camada
- * e o protocolo dos lotes são os mesmos. No pygame-ce a camada nunca recebe as imagens do jogo: a
- * aparência dele não aceita `image` (a nave é o formato do collider, com a cor e o nome da vaga).
+ * handle e nos erros, e o handle de um motor nunca vale no outro. A camada e o protocolo dos lotes
+ * (`pgzero/hostPresentation.ts`) são os mesmos: o Pygame Zero e o pygame-ce no renderizador do
+ * Pygame Zero, o Raylib numa superfície por cima do WebGL dele. No pygame-ce e no Raylib a camada
+ * nunca recebe as imagens do jogo: a aparência não aceita `image` (a nave é o formato do collider,
+ * com a cor e o nome da vaga). No Raylib 3D o ator vai com as três coordenadas do mundo (a camada
+ * projeta com a câmera do jogo), o tamanho em unidades e a direção em três eixos.
  *
  * Desenha a partida compartilhada na camada de quem hospeda do renderizador, só por lotes validados
  * (`pgzero/presentationProtocol.ts`): no navegador pela porta da sessão
@@ -34,6 +37,7 @@ import {
   isPgzeroPresentationImage,
   isPgzeroPresentationText,
   PGZERO_PRESENTATION_LIMITS,
+  PGZERO_PRESENTATION_MIN_WORLD_SIZE,
   PGZERO_PRESENTATION_VERSION,
   type PgzeroPresentationBatch,
   type PgzeroPresentationInput,
@@ -52,7 +56,7 @@ import {
   type Unsubscribe,
   validatePresentation,
 } from '../adapter-runtime-contract'
-import type { SimulatorControls } from '../simulator/rulesControls'
+import { movementValues, type SimulatorControls } from '../simulator/rulesControls'
 
 /** O lado do renderizador que a ponte usa: a porta da sessão ou o renderizador direto. */
 export interface PythonCanvasPresentationTarget {
@@ -82,6 +86,11 @@ export type PythonCanvasAppearance =
       readonly image?: string
       /** Campo verdadeiro que esconde o item (ex.: estrela já pega). */
       readonly hiddenField?: string
+      /**
+       * Cenário que o próprio jogo desenha (chão, paredes, rampas do Raylib 3D): a entidade
+       * continua na partida, mas a camada não pinta nada por cima dela.
+       */
+      readonly scenery?: true
     }
 
 export interface PythonCanvasBridgeOptions {
@@ -120,7 +129,11 @@ export interface PythonCanvasBridgeOptions {
 
 /** O lado do anfitrião: a prévia/harness para, reinicia, limpa ou descarta a execução. */
 /** Os motores de canvas Python que a ponte apresenta. */
-export type PythonCanvasEngineId = 'python-pgzero' | 'python-pygame'
+export type PythonCanvasEngineId =
+  | 'python-pgzero'
+  | 'python-pygame'
+  | 'python-raylib-2d'
+  | 'python-raylib-3d'
 export interface PythonCanvasRuntimeHost<E extends PythonCanvasEngineId = PythonCanvasEngineId>
   extends EngineRuntimeBridge<E> {
   validateState(state: ParticipantState): void
@@ -192,6 +205,11 @@ const SEEN_EFFECTS = 1024
 let layers = 0
 /** Um item por ator na tela, com folga para as remoções; passou disso, recomeça a camada. */
 const OUTBOX_LIMIT = 2 * PGZERO_PRESENTATION_LIMITS.actors + 8
+const SCENERY_SHAPE: PythonCanvasShape = Object.freeze({
+  shape: 'box',
+  halfWidth: 0.5,
+  halfHeight: 0.5,
+})
 const COLOR = /^#[0-9a-f]{6}$/i
 
 /** Coordenada dentro do que o protocolo aceita (um lote inválido seria recusado inteiro). */
@@ -202,8 +220,11 @@ const clampCoordinate = (value: number) =>
         Math.min(PGZERO_PRESENTATION_LIMITS.coordinate, value),
       ) + 0
     : 0
-const clampSize = (value: number) =>
-  Math.max(1, Math.min(PGZERO_PRESENTATION_LIMITS.size, Number.isFinite(value) ? value : 1))
+const clampSize = (value: number, minimum = 1) =>
+  Math.max(
+    minimum,
+    Math.min(PGZERO_PRESENTATION_LIMITS.size, Number.isFinite(value) ? value : minimum),
+  )
 
 const record = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -260,19 +281,34 @@ function operationKey(operation: PgzeroPresentationOperation) {
 const ENGINE_NAMES: Readonly<Record<PythonCanvasEngineId, string>> = {
   'python-pgzero': 'Pygame Zero',
   'python-pygame': 'pygame-ce',
+  'python-raylib-2d': 'Raylib 2D',
+  'python-raylib-3d': 'Raylib 3D',
 }
+/** Os motores que desenham o próprio personagem nos pixels: a camada não recebe imagem deles. */
+const PIXEL_ENGINES: readonly PythonCanvasEngineId[] = [
+  'python-pygame',
+  'python-raylib-2d',
+  'python-raylib-3d',
+]
 
 export function createPythonCanvasRuntimeBridge<E extends PythonCanvasEngineId>(
   engineId: E,
   options: PythonCanvasBridgeOptions,
 ): PythonCanvasRuntimeHost<E> {
   const { target, descriptor, controls, palette } = options
-  const engineName = ENGINE_NAMES[engineId]
+  const engineName = Object.hasOwn(ENGINE_NAMES, engineId) ? ENGINE_NAMES[engineId] : undefined
   if (!engineName) throw new PresentationError('ENGINE_MISMATCH', 'Motor de canvas desconhecido.')
-  if (descriptor.engineId !== engineId || descriptor.dimension !== '2d')
+  /** Raylib 3D: o mundo do jogo, projetado pela câmera dele (as outras são telas 2D). */
+  const world = engineId === 'python-raylib-3d'
+  const dimension = world ? '3d' : '2d'
+  if (
+    descriptor.engineId !== engineId ||
+    descriptor.dimension !== dimension ||
+    controls.dimension !== dimension
+  )
     throw new PresentationError(
       'ENGINE_MISMATCH',
-      `A ponte do ${engineName} só apresenta regras 2D do ${engineName}.`,
+      `A ponte do ${engineName} só apresenta regras ${dimension.toUpperCase()} do ${engineName}.`,
     )
   if (!palette.length || !palette.every((color) => COLOR.test(color)))
     throw new PresentationError('PRESENTATION_INVALID', 'A paleta precisa de cores #rrggbb.')
@@ -281,9 +317,9 @@ export function createPythonCanvasRuntimeBridge<E extends PythonCanvasEngineId>(
   const invalid = (message: string) => new PresentationError('PRESENTATION_INVALID', message)
   for (const appearance of options.appearance) {
     if (!appearance) continue
-    // O pygame-ce manda a tela em pixels: a camada nunca recebe as imagens do jogo dele.
-    if (appearance.image !== undefined && engineId === 'python-pygame')
-      throw invalid('No pygame-ce a aparência da partida não usa imagem: ela segue o collider.')
+    // O pygame-ce e o Raylib desenham o personagem nos pixels: a camada nunca recebe as imagens.
+    if (appearance.image !== undefined && PIXEL_ENGINES.includes(engineId))
+      throw invalid(`No ${engineName} a aparência da partida não usa imagem: ela segue o collider.`)
     if (appearance.image !== undefined && !isPgzeroPresentationImage(appearance.image))
       throw invalid('Imagem da aparência fora do projeto ou do formato aceito.')
     if (appearance.role !== 'item') continue
@@ -407,6 +443,15 @@ export function createPythonCanvasRuntimeBridge<E extends PythonCanvasEngineId>(
       y: clampCoordinate(vertical * view.position[1] * scale),
     }
   }
+  /** Raylib 3D: o ponto do mundo do jogo (unidades, y para cima), que a camada projeta. */
+  function worldPoint(view: AuthorizedEntityView) {
+    const scale = descriptor.unitsPerKernelUnit
+    return {
+      x: clampCoordinate(view.position[0] * scale),
+      y: clampCoordinate(view.position[1] * scale),
+      z: clampCoordinate(view.position[2] * scale),
+    }
+  }
 
   function ownPlayer() {
     for (const replica of replicas.values())
@@ -426,7 +471,15 @@ export function createPythonCanvasRuntimeBridge<E extends PythonCanvasEngineId>(
     if (!stopped && controlling()) {
       const own = controlLease?.replica ?? ownPlayer()
       const follows = following()
-      if (pointer && own) {
+      if (pointer && world) {
+        // No mundo 3D o toque é um controle: a direção sai do centro da tela até o dedo (para
+        // cima é para a frente), sem depender de onde a câmera do jogo põe o próprio ator.
+        const length = Math.hypot(pointer.x, pointer.y)
+        if (length > POINTER_DEAD_ZONE) {
+          x = Math.round((pointer.x / length) * 100) / 100
+          y = Math.round((-pointer.y / length) * 100) / 100
+        }
+      } else if (pointer && own) {
         // O toque é na tela (y para baixo, câmera desta tela); a direção vai ao kernel (y para cima).
         const zoom = follows ? 2 : 1
         const center = follows ? canvasPoint((cameraLease?.replica ?? own).view) : { x: 0, y: 0 }
@@ -453,7 +506,8 @@ export function createPythonCanvasRuntimeBridge<E extends PythonCanvasEngineId>(
       movement,
       x,
       y,
-      values: Array.from({ length: movement.arity }, (_, i) => (i === 0 ? x : i === 1 ? y : 0)),
+      // 2D: [x, y]; 3D: [x, 0, -y] (para cima na tela é para a frente, −z) ou [x, −y].
+      values: movementValues({ dimension, movement }, { x, y }).map((value) => value + 0),
     }
   }
 
@@ -503,7 +557,7 @@ export function createPythonCanvasRuntimeBridge<E extends PythonCanvasEngineId>(
       lastMove = '0,0'
       emitInput(
         movement.action,
-        Array.from({ length: movement.arity }, () => 0),
+        movementValues({ dimension, movement }, { x: 0, y: 0 }).map(() => 0),
       )
     }
   }
@@ -582,7 +636,10 @@ export function createPythonCanvasRuntimeBridge<E extends PythonCanvasEngineId>(
     const appearance = options.appearance[kind]
     if (!appearance)
       throw new PresentationError('PRESENTATION_INVALID', 'Definição sem aparência aprovada.')
-    const shape = options.shapes[kind]
+    const shape =
+      options.shapes[kind] ??
+      // O cenário que o jogo desenha não aparece na camada: o tamanho dele não importa aqui.
+      (appearance.role === 'item' && appearance.scenery ? SCENERY_SHAPE : null)
     if (!shape)
       throw new PresentationError(
         'PRESENTATION_INVALID',
@@ -597,21 +654,23 @@ export function createPythonCanvasRuntimeBridge<E extends PythonCanvasEngineId>(
   ): Extract<PgzeroPresentationOperation, { op: 'actor' }> {
     const { appearance, shape } = appearanceOf(replica.kind)
     const { view } = replica
-    const { x, y } = canvasPoint(view)
     const scale = descriptor.unitsPerKernelUnit
     const [, , qz, qw] = view.rotation
     // De −180 a 180 graus: o mesmo giro sempre com o mesmo número (a animação vai pelo mais curto).
     const degrees = (2 * Math.atan2(qz, qw) * 180) / Math.PI
+    // No mundo 3D a camada mostra um marcador de frente para a câmera: o giro é do jogo.
     const angle =
-      qz === 0 ? 0 : Math.round((((((degrees + 180) % 360) + 360) % 360) - 180) * 100) / 100 + 0
+      world || qz === 0
+        ? 0
+        : Math.round((((((degrees + 180) % 360) + 360) % 360) - 180) * 100) / 100 + 0
+    const minimum = world ? PGZERO_PRESENTATION_MIN_WORLD_SIZE : 1
     const common = {
       op: 'actor' as const,
       id: replica.handle.localId,
       shape: shape.shape,
-      x,
-      y,
-      w: clampSize(2 * shape.halfWidth * scale),
-      h: clampSize(2 * shape.halfHeight * scale),
+      ...(world ? worldPoint(view) : canvasPoint(view)),
+      w: clampSize(2 * shape.halfWidth * scale, minimum),
+      h: clampSize(2 * shape.halfHeight * scale, minimum),
       angle,
       move,
     }
@@ -634,7 +693,9 @@ export function createPythonCanvasRuntimeBridge<E extends PythonCanvasEngineId>(
       pattern: appearance.pattern ?? 'solid',
       ring: null,
       label: appearance.label ?? null,
-      visible: !(appearance.hiddenField && view.presentation[appearance.hiddenField] === true),
+      visible:
+        appearance.scenery !== true &&
+        !(appearance.hiddenField && view.presentation[appearance.hiddenField] === true),
       image: appearance.image ?? null,
     }
   }
@@ -836,7 +897,11 @@ export function createPythonCanvasRuntimeBridge<E extends PythonCanvasEngineId>(
   function place(replica: Replica, view: AuthorizedEntityView, fresh: boolean) {
     commitHud()
     const before = replica.view.position
-    const jump = Math.hypot(view.position[0] - before[0], view.position[1] - before[1])
+    const jump = Math.hypot(
+      view.position[0] - before[0],
+      view.position[1] - before[1],
+      view.position[2] - before[2],
+    )
     if (view.ownerSlot !== replica.view.ownerSlot) releaseNative(replica)
     replica.view = view
     if (view.presentation.owned !== true || view.ownerSlot === null) releaseNative(replica)

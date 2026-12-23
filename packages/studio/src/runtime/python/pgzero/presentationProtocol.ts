@@ -6,7 +6,9 @@
  * local e a operação o cria ou substitui por inteiro, então aplicar o mesmo lote duas vezes não
  * duplica nada. O lote carrega a camada (`layer`): uma camada maior começa do zero, uma menor é de
  * uma ponte antiga e é ignorada. As coordenadas já vêm em pixels do jogo, com a origem no centro da
- * tela e o y para baixo, convertidas pela ponte a partir do estado do kernel.
+ * tela e o y para baixo, convertidas pela ponte a partir do estado do kernel. A mesma camada serve
+ * ao pygame-ce e ao Raylib 2D (MP-41 e MP-42); no Raylib 3D (MP-43) o ator traz também `z` e as
+ * coordenadas são as do mundo do jogo (unidades, y para cima), que a tela projeta com a câmera dele.
  *
  * O tamanho de cada ator vem do collider declarado nas regras, nunca de uma imagem: a imagem é só
  * aparência, usada quando o jogo da criança já a carregou, e muda nada de posição ou regra.
@@ -36,6 +38,9 @@ export const PGZERO_PRESENTATION_LIMITS = Object.freeze({
   id: 2 ** 31 - 1,
 })
 
+/** O menor lado de um ator no mundo 3D do Raylib (unidades do mundo). */
+export const PGZERO_PRESENTATION_MIN_WORLD_SIZE = 0.01
+
 export type PgzeroPresentationShape = 'box' | 'circle'
 /** Um padrão por vaga: a cor nunca é o único jeito de reconhecer quem é quem. */
 export type PgzeroPresentationPattern = 'solid' | 'stripes' | 'dots' | 'checks'
@@ -49,7 +54,12 @@ export type PgzeroPresentationOperation =
       readonly shape: PgzeroPresentationShape
       readonly x: number
       readonly y: number
-      /** Largura e altura do collider (no círculo, as duas são o diâmetro). */
+      /** Só no Raylib 3D: a terceira coordenada do mundo (a camada projeta com a câmera do jogo). */
+      readonly z?: number
+      /**
+       * Largura e altura do collider (no círculo, as duas são o diâmetro): pixels do jogo; no Raylib
+       * 3D, unidades do mundo (a partir de `PGZERO_PRESENTATION_MIN_WORLD_SIZE`).
+       */
       readonly w: number
       readonly h: number
       /** Graus no sentido anti-horário da tela, como `Actor.angle`. */
@@ -183,6 +193,7 @@ function operation(raw: unknown): PgzeroPresentationOperation {
         'shape',
         'x',
         'y',
+        'z',
         'w',
         'h',
         'angle',
@@ -195,14 +206,17 @@ function operation(raw: unknown): PgzeroPresentationOperation {
         'move',
       ])
       if (typeof raw.visible !== 'boolean') fail('Visibilidade de apresentação inválida.')
+      // No mundo 3D o tamanho é em unidades (meia unidade é um tamanho comum); na tela, em pixels.
+      const minimum = raw.z === undefined ? 1 : PGZERO_PRESENTATION_MIN_WORLD_SIZE
       return {
         op: 'actor',
         id: id(raw.id),
         shape: oneOf(raw.shape, SHAPES, 'Formato'),
         x: coordinate(raw.x),
         y: coordinate(raw.y),
-        w: bounded(raw.w, 1, PGZERO_PRESENTATION_LIMITS.size, 'Largura'),
-        h: bounded(raw.h, 1, PGZERO_PRESENTATION_LIMITS.size, 'Altura'),
+        ...(raw.z === undefined ? {} : { z: coordinate(raw.z) }),
+        w: bounded(raw.w, minimum, PGZERO_PRESENTATION_LIMITS.size, 'Largura'),
+        h: bounded(raw.h, minimum, PGZERO_PRESENTATION_LIMITS.size, 'Altura'),
         angle: bounded(raw.angle, -36_000, 36_000, 'Ângulo'),
         color: color(raw.color),
         pattern: oneOf(raw.pattern, PATTERNS, 'Padrão'),
