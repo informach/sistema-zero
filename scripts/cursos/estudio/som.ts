@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 export const lengths = {
   palma: 0.26,
+  // O bloco Som do jogo: o mesmo som, sem ninguém batendo palma na tela.
+  'palma-do-jogo': 0.26,
   abelha: 0.78,
   jardim: 1.48,
   noite: 1.6,
@@ -47,7 +49,7 @@ export function samples(event: Sound) {
       u = i / size,
       n = noise()
     let a = 0
-    if (efeito === 'palma') {
+    if (efeito === 'palma' || efeito === 'palma-do-jogo') {
       // Dois impacts próximos da palma e dos dedos, mais duas reflexões curtas.
       low += 0.12 * (n - low)
       mid += 0.66 * (n - mid)
@@ -164,6 +166,7 @@ export function samples(event: Sound) {
   const gain =
     ({
       palma: 0.24,
+      'palma-do-jogo': 0.24,
       abelha: 0.039,
       jardim: 0.013,
       noite: 0.009,

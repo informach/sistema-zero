@@ -670,7 +670,7 @@
       "clipe": "criacao-de-jogos-faisca-a02-p01",
       "aula": 2,
       "titulo": "Estátua!",
-      "duracaoEstimadaS": 42,
+      "duracaoEstimadaS": 40,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "quintal",
       "objetos": ["palco-praia", "gato", "bandeira-verde"],
@@ -735,14 +735,9 @@
         },
         {
           "ancora": "Ele só pode pular quando a Debinha toca no ombro dele.",
-          "alvo": "helena",
-          "pose": "apontar-d"
-        },
-        {
-          "ancora": "Ele só pode pular quando a Debinha toca no ombro dele.",
           "alvo": "ombro",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O ombro do Dedé ganha um contorno claro."
+          "detalhe": "A câmera chega nos dois. O ombro do Dedé ganha um contorno claro."
         },
         {
           "ancora": "toca… e ele pula!",
@@ -797,8 +792,7 @@
         {
           "ancora": "O que será que ele faz?",
           "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2
+          "pose": "escuta"
         }
       ],
       "terminaEm": "gato parado na praia, esperando o toque"
@@ -938,7 +932,7 @@
           "ancora": "o gato já está nele.",
           "alvo": "gato-no-bloco",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O gatinho dentro do bloco e o gato do palco pulsam juntos."
+          "detalhe": "O gato do palco ganha um contorno e, em “nele”, o contorno passa para o gatinho dentro do bloco."
         },
         {
           "ancora": "Ele encaixa embaixo da mãozinha.",
@@ -1108,7 +1102,7 @@
           "ancora": "ele encaixa embaixo do Pular.",
           "alvo": "bloco-som",
           "mecanismo": "mover",
-          "detalhe": "O espaço embaixo do Pular pulsa. A mão toca no Som, e ele encaixa ali."
+          "detalhe": "A mão toca no Som. Ele encaixa embaixo do Pular e ganha um contorno."
         },
         {
           "ancora": "agora são duas coisas.",
@@ -1277,13 +1271,13 @@
           "ancora": "Tem feliz, triste, brava e surpresa.",
           "alvo": "menu-de-carinhas",
           "mecanismo": "contar",
-          "detalhe": "O menu das carinhas; cada uma acende quando é falada. Nenhuma fica escolhida."
+          "detalhe": "O bloco da Carinha já está na mesa, com o menu aberto. Cada carinha ganha um contorno quando é falada. Nenhuma fica escolhida."
         },
         {
           "ancora": "aparecem outros sons: o sino e o bicho.",
           "alvo": "menu-de-sons",
           "mecanismo": "aparecer",
-          "detalhe": "O menu dos sons; a palma, o sino e o bicho, com o desenho de cada um. Nenhum som toca."
+          "detalhe": "A mão toca na palma do Som e o menu abre. O sino e o bicho ganham um contorno, um por vez. Nenhum som toca."
         },
         {
           "ancora": "Posso escolher qualquer um?",
@@ -1295,11 +1289,6 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
-        },
-        {
-          "ancora": "como vai ficar quando você tocar nele?",
-          "alvo": "zappy",
-          "pose": "pensando"
         },
         {
           "ancora": "Agora é a sua vez!",
