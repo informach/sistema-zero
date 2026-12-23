@@ -10,7 +10,7 @@ Curso em vídeo com apostila ilustrada opcional. Os roteiros são arquivos da eq
 
 6 aulas e 12 partes, com fala integral para gravação.
 
-Apresentação dos vídeos: Helena, em flat 2D; storyboards em [producao-flat2d](producao-flat2d/README.md); [aula 1](producao-flat2d/README.md#aula-1--o-dinheiro-nas-trocas), [aula 2](producao-flat2d/README.md#aula-2--escolhas-que-cabem) e [aula 3](producao-flat2d/README.md#aula-3--olhar-preços-e-esperar) gravadas e disponíveis para revisão. Nas atividades nativas, Zappy usa o controle Ouvir da plataforma. Os protótipos locais usam a voz do navegador. Os lotes editoriais de ElevenLabs não indicam MP3 já produzidos e escutados. Consulte o [estado da revisão e da integração](../../educacao-financeira/revisao/REVISAO-COMPLETA.md).
+Apresentação dos vídeos: Helena, em flat 2D; storyboards em [producao-flat2d](producao-flat2d/README.md); [aula 1](producao-flat2d/README.md#aula-1--o-dinheiro-nas-trocas), [aula 2](producao-flat2d/README.md#aula-2--escolhas-que-cabem), [aula 3](producao-flat2d/README.md#aula-3--olhar-preços-e-esperar) e [aula 5](producao-flat2d/README.md#aula-5--conhecer-um-combinado) gravadas e disponíveis para revisão. Nas atividades nativas, Zappy usa o controle Ouvir da plataforma. Os protótipos locais usam a voz do navegador. Os lotes editoriais de ElevenLabs não indicam MP3 já produzidos e escutados. Consulte o [estado da revisão e da integração](../../educacao-financeira/revisao/REVISAO-COMPLETA.md).
 
 ## Prática nas seis aulas
 

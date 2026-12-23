@@ -10,6 +10,10 @@ import sharp from 'sharp'
 
 const raiz = resolve(import.meta.dir, '../../..')
 const ARTES: { svg: string; nome: string; altura: number; rosto?: string; costas?: true }[] = [
+  // Educação Financeira 5. Os cartões usam o mesmo prédio e a mesma caixa do vídeo.
+  { svg: 'art/aulas/estudio/faisca-fin-governo.svg', nome: 'fin-governo', altura: 300 },
+  { svg: 'art/aulas/estudio/faisca-fin-guardar.svg', nome: 'fin-guardar', altura: 300 },
+  { svg: 'art/aulas/estudio/faisca-fin-vazia.svg', nome: 'fin-vazia', altura: 250 },
   // Educação Financeira 2 da Faísca. O jogo reusa o desenho e o gol da animação.
   { svg: 'art/aulas/estudio/faisca-fin-casa.svg', nome: 'fin-casa', altura: 360 },
   { svg: 'art/aulas/estudio/faisca-fin-gol.svg', nome: 'fin-gol', altura: 360 },

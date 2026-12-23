@@ -1426,247 +1426,259 @@
     {
       "clipe": "olitef-faisca-fundamentos-a05-p01",
       "aula": 5,
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 87,
       "elenco": ["helena", "debinha-crianca", "dede-crianca", "zappy"],
       "cenario": "barraca-suco",
-      "objetos": ["ficha", "copo-suco", "calendario-sois", "meme-laco-presente"],
+      "objetos": ["ficha", "suco", "carteira", "calendario", "presente"],
       "planos": [
         {
-          "ancora": "Dedé quer comprar um suco",
-          "plano": "conjunto"
+          "ancora": "Oi! Hoje eu vou brincar",
+          "plano": "médio"
         },
         {
-          "ancora": "Antes de entregar, Debinha pergunta quando ele vai devolver",
-          "plano": "próximo",
-          "alvo": "Debinha"
+          "ancora": "Olha o suco de laranja",
+          "plano": "detalhe"
         },
         {
-          "ancora": "os dois combinam que a ficha volta amanhã",
-          "plano": "conjunto"
-        },
-        {
-          "ancora": "Com Dedé!",
-          "plano": "detalhe",
-          "alvo": "mão de Dedé"
-        },
-        {
-          "ancora": "Então ela é dele para sempre?",
-          "plano": "conjunto"
-        },
-        {
-          "ancora": "emprestar não é dar de presente",
+          "ancora": "A Debinha tem uma",
           "plano": "comparação"
         },
         {
-          "ancora": "Agora o sol se põe e nasce de novo",
+          "ancora": "Amanhã é dia",
           "plano": "conjunto"
+        },
+        {
+          "ancora": "Debinha, você me empresta uma ficha até amanhã?",
+          "plano": "próximo"
+        },
+        {
+          "ancora": "A Debinha topou",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "A ficha saiu da Debinha",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Foi o Dedé!",
+          "plano": "próximo"
+        },
+        {
+          "ancora": "E aí, Zappy?",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "O Dedé paga o suco",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Anoiteceu",
+          "plano": "detalhe"
+        },
+        {
+          "ancora": "E aqui está a ficha",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Aponte pra essa pessoa.",
+          "plano": "comparação"
         }
       ],
       "eventos": [
         {
-          "ancora": "Dedé quer comprar um suco",
-          "alvo": "cena",
+          "ancora": "Olha o suco de laranja",
+          "alvo": "suco",
           "mecanismo": "aparecer",
-          "detalhe": "Dedé diante da barraca de suco, com os bolsos vazios virados para fora; Debinha ao lado com uma ficha."
+          "detalhe": "Copo com canudo, laranja e placa de uma ficha."
         },
         {
-          "ancora": "Dedé quer comprar um suco",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "A Debinha tem uma",
+          "alvo": "carteira",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Debinha à esquerda tem uma ficha. A carteira do Dedé está vazia."
         },
         {
-          "ancora": "Então ele pede uma ficha emprestada para Debinha",
+          "ancora": "Amanhã é dia",
+          "alvo": "calendario",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena mostra o calendário com o sol de amanhã."
+        },
+        {
+          "ancora": "Debinha, você me empresta uma ficha até amanhã?",
           "alvo": "dede-crianca",
           "mecanismo": "aparecer",
-          "detalhe": "Dedé estende a mão aberta para Debinha."
+          "detalhe": "Aproximar o Dedé no pedido."
         },
         {
-          "ancora": "Antes de entregar, Debinha pergunta quando ele vai devolver",
-          "alvo": "calendario-sois",
-          "mecanismo": "aparecer",
-          "detalhe": "Balão de pensamento sobre Debinha com um calendário desenhado."
-        },
-        {
-          "ancora": "os dois combinam que a ficha volta amanhã",
-          "alvo": "calendario-sois",
-          "mecanismo": "aparecer",
-          "detalhe": "Os dois apertam as mãos; um sol aparece no calendário no alto do quadro."
-        },
-        {
-          "ancora": "Hoje, Debinha entrega a ficha",
-          "alvo": "ficha",
-          "mecanismo": "mover",
-          "detalhe": "A ficha vai da mão de Debinha até a mão de Dedé."
-        },
-        {
-          "ancora": "Com quem a ficha ficou agora?",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 3
-        },
-        {
-          "ancora": "Com Dedé!",
-          "alvo": "ficha",
-          "mecanismo": "contorno progressivo",
-          "detalhe": "Contorno na ficha na mão de Dedé."
-        },
-        {
-          "ancora": "Então ela é dele para sempre?",
-          "alvo": "ficha",
-          "mecanismo": "aparecer",
-          "detalhe": "O Zappy aparece atrás da barraca, longe da ficha."
-        },
-        {
-          "ancora": "Então ela é dele para sempre?",
-          "alvo": "zappy",
+          "ancora": "Debinha, você me empresta uma ficha até amanhã?",
+          "alvo": "dede-crianca",
           "pose": "falando"
         },
         {
-          "ancora": "Então ela é dele para sempre?",
-          "alvo": "helena",
-          "pose": "repouso"
-        },
-        {
-          "ancora": "emprestar não é dar de presente",
-          "alvo": "meme-laco-presente",
-          "mecanismo": "troca de estado",
-          "detalhe": "Meme vetorial de 2 s: um laço de presente aparece sobre a ficha e é riscado com um X desenhado."
-        },
-        {
-          "ancora": "emprestar não é dar de presente",
-          "alvo": "helena",
-          "pose": "apresentar"
-        },
-        {
-          "ancora": "Agora o sol se põe e nasce de novo",
-          "alvo": "calendario-sois",
-          "mecanismo": "troca de estado",
-          "detalhe": "O céu escurece e clareia; um segundo sol aparece no calendário."
-        },
-        {
-          "ancora": "O que você acha: a ficha fica com Dedé ou volta para Debinha?",
-          "alvo": "ficha",
+          "ancora": "A Debinha topou",
+          "alvo": "calendario",
           "mecanismo": "aparecer",
-          "detalhe": "Imagem parada, a ficha na mão de Dedé."
+          "detalhe": "Confirmar o acordo no calendário."
         },
         {
-          "ancora": "O que você acha: a ficha fica com Dedé ou volta para Debinha?",
-          "alvo": "helena",
-          "pose": "pensar"
+          "ancora": "A ficha saiu da Debinha",
+          "alvo": "ficha",
+          "mecanismo": "mover",
+          "detalhe": "A ficha atravessa até o Dedé."
         },
         {
-          "ancora": "Mostre com o dedo para onde ela vai",
+          "ancora": "Aponte pra quem recebeu.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
+        },
+        {
+          "ancora": "Foi o Dedé!",
+          "alvo": "carteira",
+          "mecanismo": "aparecer",
+          "detalhe": "Destacar a carteira do Dedé."
+        },
+        {
+          "ancora": "E aí, Zappy?",
+          "alvo": "presente",
+          "mecanismo": "aparecer",
+          "detalhe": "Zappy olha o presente. Trocar o laço pelo dia combinado."
+        },
+        {
+          "ancora": "E aí, Zappy?",
+          "alvo": "zappy",
+          "pose": "pensando"
+        },
+        {
+          "ancora": "O Dedé paga o suco",
+          "alvo": "ficha",
+          "mecanismo": "mover",
+          "detalhe": "Levar a ficha até a loja e entregar o suco ao Dedé."
+        },
+        {
+          "ancora": "Anoiteceu",
+          "alvo": "calendario",
+          "mecanismo": "troca de estado",
+          "detalhe": "Passar da lua ao sol de amanhã."
+        },
+        {
+          "ancora": "E aqui está a ficha",
+          "alvo": "ficha",
+          "mecanismo": "mover",
+          "detalhe": "A ficha de Helena vai para Dedé."
+        },
+        {
+          "ancora": "Aponte pra essa pessoa.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Pra Debinha! Olha a ficha voltando",
+          "alvo": "ficha",
+          "mecanismo": "mover",
+          "detalhe": "A ficha volta para Debinha."
         }
       ],
-      "terminaEm": "Ficha na mão de Dedé no dia combinado, Debinha ao lado e nenhuma seta; a ficha não se move."
+      "terminaEm": "Debinha com uma ficha, Dedé com a carteira vazia."
     },
     {
       "clipe": "olitef-faisca-fundamentos-a05-p02",
       "aula": 5,
-      "duracaoEstimadaS": 58,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 97,
+      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "cenario": "praca-governo",
-      "objetos": ["caixa-guardar", "predio-governo", "parquinho", "ficha", "seta"],
+      "objetos": ["caixa", "governo", "escorregador", "ficha", "seta"],
       "planos": [
         {
-          "ancora": "O Dedé pegou uma ficha emprestada",
+          "ancora": "Lembra do suco?",
           "plano": "conjunto"
         },
         {
-          "ancora": "Já a caixa de guardar",
+          "ancora": "E se a Debinha colocar uma ficha na caixa?",
+          "plano": "detalhe"
+        },
+        {
+          "ancora": "Agora vamos brincar de cidade",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "o escorregador da praça quebrou",
+          "plano": "detalhe"
+        },
+        {
+          "ancora": "esse prédio azul representa o governo",
           "plano": "médio"
         },
         {
-          "ancora": "Ela só guarda as fichas",
-          "plano": "detalhe",
-          "alvo": "caixa"
-        },
-        {
-          "ancora": "Emprestar é diferente",
-          "plano": "comparação"
-        },
-        {
-          "ancora": "Agora olha este prédio",
-          "plano": "conjunto"
-        },
-        {
-          "ancora": "O governo quer consertar o parquinho da praça",
-          "plano": "detalhe",
-          "alvo": "parquinho"
-        },
-        {
           "ancora": "Eu empresto duas fichas!",
+          "plano": "próximo"
+        },
+        {
+          "ancora": "Siga a seta com o dedo",
           "plano": "conjunto"
         },
         {
-          "ancora": "quem recebeu as fichas emprestadas",
+          "ancora": "Chegaram ao prédio azul!",
+          "plano": "detalhe"
+        },
+        {
+          "ancora": "Mostre com o dedo.",
           "plano": "comparação"
+        },
+        {
+          "ancora": "O governo! Ele recebeu",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Agora é a sua vez",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Quando aparecer a cidade",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Vamos começar com a Debinha e o Dedé?",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
         {
-          "ancora": "O Dedé pegou uma ficha emprestada",
-          "alvo": "retomada",
+          "ancora": "Lembra do suco?",
+          "alvo": "ficha",
+          "mecanismo": "mover",
+          "detalhe": "Retomar a compra e a devolução."
+        },
+        {
+          "ancora": "E se a Debinha colocar uma ficha na caixa?",
+          "alvo": "caixa",
+          "mecanismo": "mover",
+          "detalhe": "Colocar uma ficha na caixa. Ela permanece guardada."
+        },
+        {
+          "ancora": "Agora vamos brincar de cidade",
+          "alvo": "escorregador",
           "mecanismo": "aparecer",
-          "detalhe": "Retomar a ficha emprestada e a seta de volta."
+          "detalhe": "Mostrar a praça e a interdição do brinquedo."
         },
         {
-          "ancora": "O Dedé pegou uma ficha emprestada",
-          "alvo": "helena",
-          "pose": "apresentar"
-        },
-        {
-          "ancora": "Já a caixa de guardar",
-          "alvo": "caixa-guardar",
+          "ancora": "o escorregador da praça quebrou",
+          "alvo": "escorregador",
           "mecanismo": "aparecer",
-          "detalhe": "Helena ao lado da caixa da aula anterior, parada num canto."
+          "detalhe": "Destacar a pista danificada e os cones."
         },
         {
-          "ancora": "Já a caixa de guardar",
-          "alvo": "helena",
-          "pose": "apontar-d"
-        },
-        {
-          "ancora": "Ela só guarda as fichas",
-          "alvo": "caixa-guardar",
+          "ancora": "esse prédio azul representa o governo",
+          "alvo": "governo",
           "mecanismo": "aparecer",
-          "detalhe": "A caixa parada; nenhuma ação acontece."
-        },
-        {
-          "ancora": "Ela só guarda as fichas",
-          "alvo": "helena",
-          "pose": "repouso"
-        },
-        {
-          "ancora": "Emprestar é diferente",
-          "alvo": "helena",
-          "pose": "apresentar"
-        },
-        {
-          "ancora": "Agora olha este prédio",
-          "alvo": "predio-governo",
-          "mecanismo": "aparecer",
-          "detalhe": "Corte para a praça: prédio do governo com escadaria e colunas, uma escola e uma rua ao fundo e o parquinho com o escorregador quebrado ao lado."
-        },
-        {
-          "ancora": "Agora olha este prédio",
-          "alvo": "helena",
-          "pose": "apontar-d"
-        },
-        {
-          "ancora": "O governo quer consertar o parquinho da praça",
-          "alvo": "parquinho",
-          "mecanismo": "aparecer",
-          "detalhe": "O escorregador quebrado em detalhe, com cones de obra."
+          "detalhe": "Helena aponta para o prédio azul com colunas."
         },
         {
           "ancora": "Eu empresto duas fichas!",
-          "alvo": "seta",
-          "mecanismo": "contorno progressivo",
-          "detalhe": "Debinha fala, com duas fichas na mão; uma seta é desenhada da mão dela até a porta do prédio."
+          "alvo": "debinha-crianca",
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha com duas fichas."
         },
         {
           "ancora": "Eu empresto duas fichas!",
@@ -1676,46 +1688,41 @@
         {
           "ancora": "Siga a seta com o dedo",
           "alvo": "ficha",
-          "mecanismo": "trajeto",
-          "detalhe": "As duas fichas percorrem a seta devagar até a porta do prédio."
+          "mecanismo": "mover",
+          "detalhe": "As fichas acompanham a seta até o prédio."
         },
         {
-          "ancora": "Onde as fichas chegaram?",
+          "ancora": "Aponte pra onde elas foram.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
         },
         {
-          "ancora": "quem recebeu as fichas emprestadas",
-          "alvo": "predio-governo",
+          "ancora": "Chegaram ao prédio azul!",
+          "alvo": "governo",
+          "mecanismo": "aparecer",
+          "detalhe": "Confirmar as duas fichas junto ao prédio."
+        },
+        {
+          "ancora": "Mostre com o dedo.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "O governo! Ele recebeu",
+          "alvo": "escorregador",
+          "mecanismo": "troca de estado",
+          "detalhe": "Marcar o combinado e revelar o brinquedo consertado."
+        },
+        {
+          "ancora": "Quando aparecer a cidade",
+          "alvo": "governo",
           "mecanismo": "comparar lado a lado",
-          "detalhe": "A caixa à esquerda e o prédio à direita, lado a lado; a seta à vista e as fichas paradas na porta do prédio. Pausa de 2 s."
-        },
-        {
-          "ancora": "quem recebeu as fichas emprestadas",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2
-        },
-        {
-          "ancora": "E quem combinou devolver?",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 3
-        },
-        {
-          "ancora": "Pense na seta",
-          "alvo": "seta",
-          "mecanismo": "lugar vazio pulsando",
-          "detalhe": "A seta pulsa uma vez; nada mais muda."
-        },
-        {
-          "ancora": "Pense na seta",
-          "alvo": "helena",
-          "pose": "escuta"
+          "detalhe": "Mostrar caixa e prédio, depois prédio e Debinha. Não marcar a resposta."
         }
       ],
-      "terminaEm": "Caixa e prédio lado a lado, a seta à vista e as duas fichas paradas na porta do prédio, sem símbolo de combinado."
+      "terminaEm": "Debinha à esquerda com a ficha e Dedé à direita, sem resposta marcada."
     },
     {
       "clipe": "olitef-faisca-fundamentos-a06-p01",

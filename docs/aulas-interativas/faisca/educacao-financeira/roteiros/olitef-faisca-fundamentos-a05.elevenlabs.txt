@@ -1,13 +1,53 @@
-[warmly] Dedé quer comprar um suco, mas está sem fichas. Então ele pede uma ficha emprestada para Debinha. Antes de entregar, Debinha pergunta quando ele vai devolver, e os dois combinam que a ficha volta amanhã.
+[upbeat, welcoming voice] Oi! Hoje eu vou brincar de lojinha com o Dedé e a Debinha.
 
-[engaging, energetic, conversational voice] Hoje, Debinha entrega a ficha. Com quem a ficha ficou agora? Aponte. Com Dedé! Então ela é dele para sempre? Não, Zappy, porque emprestar não é dar de presente. Quem empresta combina quando a ficha volta.
+[interested, animated voice] Olha o suco de laranja! Custa uma ficha. A Debinha tem uma. O Dedé quer um suco, mas a carteira dele está vazia.
 
-[curious] Agora o sol se põe e nasce de novo, e chegou o dia combinado. O que você acha: a ficha fica com Dedé ou volta para Debinha? Mostre com o dedo para onde ela vai.
+[engaging, energetic, conversational voice] Amanhã é dia de eu dar uma ficha pro Dedé. Só que ele quer o suco hoje! Escuta só!
+
+[curious] Debinha, você me empresta uma ficha até amanhã?
+
+[pleased, lively voice] A Debinha topou! Os dois combinaram que amanhã o Dedé vai devolver uma ficha.
+
+[curious] Acompanhe com o dedo. A ficha saiu da Debinha. Quem recebeu a ficha? Aponte pra quem recebeu.
+
+[pleased, lively voice] Foi o Dedé!
+
+[curious] E aí, Zappy? Será que foi um presente?
+
+[warmly] Não! Se fosse um presente, ele podia ficar com ela. Mas foi um empréstimo. Ele combinou devolver uma ficha.
+
+[engaging, energetic, conversational voice] O Dedé paga o suco. Pra onde foi a ficha? Foi pra lojinha! E o suco foi pro Dedé.
+
+[interested, animated voice] Anoiteceu. O sol nasceu de novo. Chegou o dia combinado! E aqui está a ficha que eu prometi pro Dedé.
+
+[curious] Agora, pra quem ele vai devolver uma ficha? Aponte pra essa pessoa.
+
+[pleased, lively voice] Pra Debinha! Olha a ficha voltando. O Dedé cumpriu o combinado!
 
 [long pause]
 
-[thoughtful] O Dedé pegou uma ficha emprestada e combinou devolver. Já a caixa de guardar não faz combinados. Ela só guarda as fichas. Emprestar é diferente, porque quem recebe as fichas combina devolver. Agora olha este prédio: é o governo, que cuida das praças, das ruas e das escolas da cidade.
+[warmly] Lembra do suco? A Debinha emprestou uma ficha pro Dedé. Ele usou a ficha pra comprar o suco. No dia seguinte, ele devolveu uma ficha pra Debinha.
 
-[engaging, energetic, conversational voice] O governo quer consertar o parquinho da praça e pede fichas emprestadas para as pessoas da cidade. Eu empresto duas fichas! Siga a seta com o dedo, desde a mão de Debinha. Onde as fichas chegaram?
+[curious] E se a Debinha colocar uma ficha na caixa? Será que a caixa pegou emprestado?
 
-[curious] Então, nessa história, quem recebeu as fichas emprestadas: a caixa ou o governo? E quem combinou devolver? Pense na seta, porque daqui a pouco é a sua vez de mostrar.
+[pleased, lively voice] Não! A caixa só guarda. Quem pega emprestado combina devolver.
+
+[engaging, energetic, conversational voice] Agora vamos brincar de cidade! Ih, o escorregador da praça quebrou. Quem vai cuidar do conserto?
+
+[interested, animated voice] Na nossa brincadeira, esse prédio azul representa o governo. O governo cuida da praça. Pra consertar o escorregador, ele pede duas fichas emprestadas e combina devolver amanhã.
+
+[excited] Eu empresto duas fichas!
+
+[curious] Siga a seta com o dedo. As fichas saem da Debinha. Onde elas chegaram? Aponte pra onde elas foram.
+
+[pleased, lively voice] Chegaram ao prédio azul! Foi o governo que recebeu as fichas emprestadas.
+
+[curious] E agora, quem combinou devolver? O governo ou a Debinha? Mostre com o dedo.
+
+[pleased, lively voice] O governo! Ele recebeu as fichas. Então é ele que combinou devolver. E olha o escorregador consertado!
+
+[upbeat, encouraging voice] Agora é a sua vez. Primeiro, toque em quem recebe a ficha emprestada. Depois, toque em quem recebe a ficha de volta.
+
+[confident, clear, unhurried voice] Quando aparecer a cidade, siga a seta. Toque em quem recebeu as duas fichas. Depois, em quem combinou devolver.
+
+[warmly] Vamos começar com a Debinha e o Dedé?

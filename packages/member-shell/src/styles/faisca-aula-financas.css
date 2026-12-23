@@ -359,6 +359,25 @@
     width: 100%;
     height: auto;
   }
+  .ef-carteira {
+    position: relative;
+    width: clamp(73px, 18cqw, 108px);
+    display: block;
+  }
+  .ef-carteira > img:first-child {
+    width: 100%;
+    display: block;
+  }
+  .ef-carteira .ef-ficha {
+    position: absolute;
+    width: 17%;
+    top: 71.5%;
+    left: 50%;
+    translate: -50% -50%;
+  }
+  .ef-scene[data-cena="governo"] .ef-summary .ef-ficha {
+    width: clamp(23px, 6cqw, 37px);
+  }
   .ef-scene[data-cena="devolver"] .ef-choice {
     justify-content: flex-start;
     min-height: 210px;

@@ -32,11 +32,7 @@ function Pessoa({ dede = false, rosto = false }: { dede?: boolean; rosto?: boole
     />
   )
 }
-function Icone({
-  tipo,
-}: {
-  tipo: 'lapis' | 'picole' | 'loja' | 'cartao' | 'predio' | 'caixa' | 'celular'
-}) {
+function Icone({ tipo }: { tipo: 'lapis' | 'picole' | 'loja' | 'cartao' | 'caixa' | 'celular' }) {
   return (
     <svg
       viewBox="0 0 120 110"
@@ -88,18 +84,6 @@ function Icone({
           <path d="m41 34 7 13 15 2-11 10 3 15-14-7-13 7 3-15-11-10 15-2z" fill="#ffcf42" />
           <path d="M73 43h23M73 55h17M73 67h11" strokeWidth="6" stroke="white" />
         </g>
-      )}
-      {tipo === 'predio' && (
-        <>
-          <path d="M18 37h84v52H18Z" fill="#92d5f6" />
-          {[22, 44, 66, 88].map((x) => (
-            <rect key={x} x={x} y="36" width="10" height="52" fill="#fff" />
-          ))}
-          <path d="M60 8 8 34v5h104v-5Z" fill="#5e9bff" />
-          <circle cx="60" cy="27" r="5" fill="#ffd861" />
-          <path d="M12 86h96v10H12z" fill="#fff" />
-          <path d="M5 98h110" />
-        </>
       )}
       {tipo === 'caixa' && (
         <>
@@ -422,6 +406,19 @@ function Transferir({
   )
 }
 
+function CarteiraEmprestimo({ comFicha }: { comFicha: boolean }) {
+  return (
+    <span
+      className="ef-carteira"
+      role="img"
+      aria-label={comFicha ? 'Carteira com uma ficha' : 'Carteira vazia'}
+    >
+      <img src="/ilustra/fin-vazia.webp" alt="" draggable={false} />
+      {comFicha && <Arte nome="ficha" />}
+    </span>
+  )
+}
+
 function Comparar({
   cena,
   segunda,
@@ -453,7 +450,14 @@ function Comparar({
       nome,
       <Barraca qual={nome === 'Sol' ? 'sol' : 'lua'} preco={preco} virou={segunda} />,
     )
-  const seta = (volta: boolean) => (volta ? <ArrowLeft size={40} /> : <ArrowRight size={40} />)
+  const governo = (
+    <img
+      className="ef-picture"
+      src="/ilustra/fin-governo.webp"
+      draggable={false}
+      alt="Prédio azul do governo"
+    />
+  )
   switch (cena) {
     case 'desenho':
       return (
@@ -511,9 +515,15 @@ function Comparar({
       return (
         <>
           <div className="ef-summary">
-            {segunda ? 'Devolver' : 'Emprestar'}
-            {seta(segunda)}
-            <Fichas n={1} />
+            {segunda ? (
+              <>
+                <ArrowLeft size={40} /> Devolver
+              </>
+            ) : (
+              <>
+                Emprestar <ArrowRight size={40} />
+              </>
+            )}
           </div>
           {dupla(
             escolha(
@@ -521,7 +531,7 @@ function Comparar({
               'Debinha',
               <>
                 {pessoa}
-                {(!segunda || feito) && <Fichas n={1} />}
+                <CarteiraEmprestimo comFicha={!segunda || feito} />
               </>,
             ),
             escolha(
@@ -529,24 +539,41 @@ function Comparar({
               'Dedé',
               <>
                 <Pessoa dede />
-                {segunda && !feito && <Fichas n={1} />}
+                <CarteiraEmprestimo comFicha={segunda && !feito} />
               </>,
             ),
           )}
         </>
       )
     case 'governo':
+      // A segunda pergunta ainda é sobre quem recebeu. A volta só ocorre depois.
       return (
         <>
-          <div className="ef-summary">
-            {segunda ? <Icone tipo="predio" /> : rosto}
-            {segunda ? <Check aria-label="Combinado" /> : <Fichas n={2} />}
-            {seta(false)}
-            {segunda ? rosto : <Icone tipo="predio" />}
+          <div
+            className="ef-summary"
+            role="img"
+            aria-label="Debinha envia duas fichas para o prédio azul do governo"
+          >
+            {rosto}
+            <Fichas n={2} doVideo />
+            <ArrowRight size={40} />
+            {governo}
           </div>
           {segunda
-            ? dupla(escolha(1, 'Governo', <Icone tipo="predio" />), escolha(2, 'Debinha', pessoa))
-            : dupla(escolha(1, 'Caixa', caixa), escolha(2, 'Governo', <Icone tipo="predio" />))}
+            ? dupla(escolha(1, 'Governo', governo), escolha(2, 'Debinha', pessoa))
+            : dupla(
+                escolha(
+                  1,
+                  'Caixa',
+                  <img
+                    className="ef-picture"
+                    src="/ilustra/fin-guardar.webp"
+                    alt=""
+                    draggable={false}
+                  />,
+                ),
+                escolha(2, 'Governo', governo),
+              )}
         </>
       )
     case 'valor':

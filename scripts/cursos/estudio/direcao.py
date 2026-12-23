@@ -28,8 +28,8 @@ infantil={
 'Ver a trilha inteira de cima. Contar os quatro lugares vazios, depois da pausa, e deixar as fichas novas fora da trilha para a criança guardar.',
 'Segurar a ficha nova acima da caixa. Preservar as duas anteriores à vista até a criança indicar o que fazer.',
 'Acender um sol por dia, com o cadeado imóvel. Terminar sem abrir a caixa por antecipação.',
-'Transportar a ficha com a mão do Dedé. Parar antes da entrega, com o dia combinado visível.',
-'Manter prédio e caixa em lados fixos. Animar uma única seta de cada vez e aguardar a comparação.',
+'Mostrar o pagamento do suco, a nova ficha que vem da Helena no dia seguinte e a devolução depois da pausa.',
+'A seta indica quem recebeu. Repetir os pares na ordem do jogo e voltar aos irmãos no convite final.',
 'Abrir a bifurcação inteira no mesmo plano. Variar o céu e manter o personagem no ponto de decisão.',
 'Enquadrar as duas crianças e seus cartões em igualdade. Esperar cada escolha sem concluir a troca.'],
 'matematica-olimpica':[

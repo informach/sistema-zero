@@ -114,8 +114,9 @@ Todas as correções abaixo já estão na fonte e nos derivados regenerados. Os 
 
 ### Aula 5 · Conhecer um combinado
 
-- **Clipe 1, Conhecer o combinado.** "Numa situação de verdade, um adulto ajuda a conferir o combinado" era um aviso para o adulto dentro da fala da criança. Agora a fala mostra o pedido (Dedé sem fichas para o suco), o combinado com aperto de mãos e o dia que passa; a ficha não virou dele porque emprestar não é dar, e a pergunta "fica com Dedé ou volta para Debinha?" fica com a criança.
-- **Clipe 2, Quem recebeu o empréstimo?** Ver o achado 3. A criança segue a seta, diz onde as fichas chegaram e responde, sem resposta na tela, quem recebeu e quem combinou devolver.
+- **Conhecer o combinado.** Helena avisa que dará uma ficha ao Dedé no dia seguinte. Ele quer suco hoje e pede uma ficha emprestada à Debinha. A primeira pausa permite apontar quem recebeu. Mostrar a ficha indo para a loja e o suco indo para o Dedé. Quando amanhece, Helena cumpre sua promessa. A criança aponta para quem a nova ficha deve ir e só então vê a devolução.
+- **Quem recebeu o empréstimo?** Recapitular o suco e distinguir guardar de emprestar. Na cidade de brincadeira, o prédio azul representa o governo. A criança segue duas fichas até o prédio, identifica quem recebeu e prevê quem combinou devolver. O brinquedo aparece consertado. A história termina antes da devolução das duas fichas.
+- **Faça você.** A carteira mostra quem está com a ficha. Na cidade, a primeira escolha é entre caixa e governo. Na segunda, entre governo e Debinha. Preservar a seta original do empréstimo nas duas perguntas, pois inverter a seta faria a criança seguir até quem emprestou. O teste de navegador cobre respostas incorretas, novas tentativas e conclusão nos dois momentos.
 
 ### Aula 6 · Conhecer uma participação
 
@@ -143,7 +144,7 @@ A escuta da voz gerada (as direções são ponto de partida de ensaio), a duraç
 
 A BNCC não tem Educação financeira como matéria. O que cada aula cobre, e até onde, está em [ALINHAMENTO.md](../../ALINHAMENTO.md). A OLITEF ainda não recebe esta idade: cada storyboard mostra a linha da matriz do curso como preparação de base.
 
-O Zappy entrou em um clipe de cada aula. Na 2.1 ele tenta desenhar com a bola; nas outras cinco, faz a pergunta que a criança faria.
+O Zappy entrou em um clipe de cada aula. Na 2.1 ele tenta desenhar com a bola; na 5.1 observa o presente e deixa o pedido de empréstimo para o Dedé. Nas demais, faz a pergunta que a criança faria.
 
 **Fica para depois.** Os títulos "O lugar da negociação" e "Conhecer uma participação" soam adultos para a faixa. Eles também estão na apostila, nas bibliotecas e nos roteiros de áudio já gerados, então a troca precisa ser feita em todos de uma vez, pelo workflow completo do curso.
 
