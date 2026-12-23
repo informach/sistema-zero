@@ -20,8 +20,8 @@ infantil={
 'Manter a flor azul do Dedé sobre a mesa. Esperar a decisão antes de guardar a folha na pasta. A Debinha só aparece na outra cena.',
 'Mostrar o pedido de foto sem controles. A Debinha chama a Helena antes do descanso. Desligar o tablet e mostrar as duas opções de pausa.'],
 'educacao-financeira':[
-'Deslocar cada ficha da carteira até o balcão sem duplicá-la. Repor o conjunto original antes da vez da criança.',
-'Fixar o saldo na mesma posição antes e depois do toque. Esperar a leitura das bolinhas sem depender dos algarismos.',
+'Deslocar cada ficha da carteira até o balcão sem duplicá-la. Conferir as duas restantes e perguntar sobre o celular.',
+'Conferir as bolinhas que ficaram. Voltar ao lápis com cinco fichas e três lugares vazios para a primeira ação do jogo.',
 'Exibir bola e lápis na mesma escala visual. Evitar brilho, gesto ou som que favoreça uma escolha.',
 'Fixar a fotografia como memória do estado anterior. Alterar só a carteira real e aproximar as duas para comparar.',
 'Girar as placas ao mesmo tempo. Preservar o produto em cada lado para que a diferença seja de preço.',

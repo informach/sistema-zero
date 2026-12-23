@@ -5,22 +5,23 @@
   "atores": [
     {
       "id": "helena",
-      "x": 204,
-      "y": 144,
-      "escala": 1.12
+      "x": 265,
+      "y": 122,
+      "escala": 1.18
     },
     {
       "id": "debinha-crianca",
-      "x": 1690,
-      "y": 295,
-      "escala": 0.94,
-      "de": "Debinha quer"
+      "x": 1670,
+      "y": 215,
+      "escala": 1.15,
+      "de": "Debinha quer",
+      "ate": "E será que"
     },
     {
       "id": "zappy",
-      "x": 1635,
-      "y": 128,
-      "escala": 0.78,
+      "x": 1390,
+      "y": 170,
+      "escala": 0.96,
       "de": "Comigo está",
       "ate": "Vamos começar"
     }
@@ -34,249 +35,369 @@
   ],
   "som": {
     "ambiente": "nenhum",
-    "palma": 1,
-    "abelha": 0,
-    "volume": 0.7
+    "volume": 0.7,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "mais uma",
+          "offset": 0.59,
+          "vez": 2
+        },
+        "efeito": "madeira",
+        "volume": 0.17
+      },
+      {
+        "em": {
+          "fala": "mais uma",
+          "offset": 0.59,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.17
+      },
+      {
+        "em": {
+          "fala": "entrega uma ficha",
+          "offset": 0.59,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.17
+      },
+      {
+        "em": "a loja entrega",
+        "efeito": "sinal",
+        "volume": 0.105
+      },
+      {
+        "em": "guardar para depois",
+        "efeito": "caixinha",
+        "volume": 0.11
+      }
+    ]
   },
   "pecas": [
     {
-      "id": "curso-moeda",
+      "id": "brilho",
       "arte": "faisca-ficha",
-      "x": 783,
-      "y": 292,
-      "escala": 1.65,
-      "de": "Para que serve o dinheiro?",
-      "ate": "Aqui, você vai pagar"
+      "x": 793,
+      "y": 262,
+      "escala": 1.74,
+      "de": "Para que serve",
+      "ate": "você vai pagar",
+      "frente": false
     },
     {
-      "id": "curso-pagar",
+      "id": "quadro-pagar",
       "arte": "faisca-quadro-pagar",
-      "x": 455,
-      "y": 313,
-      "escala": 1,
+      "x": 540,
+      "y": 332,
+      "escala": 1.22,
       "de": "você vai pagar",
       "ate": "Vamos começar",
-      "entradaX": 495
+      "frente": false
     },
     {
-      "id": "curso-escolher",
+      "id": "quadro-escolher",
       "arte": "faisca-quadro-escolher",
-      "x": 790,
-      "y": 313,
-      "escala": 1,
+      "x": 946,
+      "y": 332,
+      "escala": 1.22,
       "de": "escolher o que",
       "ate": "Vamos começar",
-      "entradaX": 830
+      "frente": false
     },
     {
-      "id": "curso-guardar",
+      "id": "quadro-guardar",
       "arte": "faisca-quadro-guardar",
-      "x": 1125,
-      "y": 313,
-      "escala": 1,
+      "x": 1352,
+      "y": 332,
+      "escala": 1.22,
       "de": "guardar para depois",
       "ate": "Vamos começar",
-      "entradaX": 1165
+      "frente": false
     },
     {
-      "id": "curso-toque",
+      "id": "dedo",
       "arte": "faisca-toque",
-      "x": 1271,
-      "y": 498,
-      "escala": 0.84,
+      "x": 560,
+      "y": 538,
+      "escala": 0.94,
       "de": "depois é você",
       "ate": "Vamos começar",
+      "frente": false,
       "mover": [
         {
           "em": {
             "fala": "depois é você",
-            "offset": 0.4,
+            "offset": 0.22,
             "vez": 1
           },
-          "x": 1257,
-          "y": 447,
-          "arco": 0,
-          "duracao": 0.3
+          "x": 560,
+          "y": 484,
+          "duracao": 0.41,
+          "arco": 0
         }
       ]
     },
     {
-      "id": "preco",
-      "arte": "faisca-moeda",
-      "x": 698,
-      "y": 226,
-      "escala": 1.28,
-      "de": "Sabe a moeda",
-      "ate": "Olha a carteira"
+      "id": "lapis-novo",
+      "arte": "faisca-lapis",
+      "x": 565,
+      "y": 225,
+      "escala": 2,
+      "de": "Debinha quer",
+      "ate": "Sabe a moeda",
+      "frente": false
     },
     {
-      "id": "troca",
+      "id": "real",
+      "arte": "faisca-moeda",
+      "x": 477,
+      "y": 229,
+      "escala": 2.04,
+      "de": "Sabe a moeda",
+      "ate": "Olha a carteira",
+      "frente": false
+    },
+    {
+      "id": "estrela",
       "arte": "faisca-ficha",
-      "x": 996,
-      "y": 226,
-      "escala": 1.28,
+      "x": 1024,
+      "y": 229,
+      "escala": 2.04,
       "de": "cada ficha",
-      "ate": "Olha a carteira"
+      "ate": "Olha a carteira",
+      "frente": false
+    },
+    {
+      "id": "origem",
+      "arte": "faisca-fin-carteira",
+      "x": 365,
+      "y": 223,
+      "escala": 1,
+      "de": "Olha a carteira",
+      "ate": "E será que",
+      "frente": false
+    },
+    {
+      "id": "balcao",
+      "arte": "faisca-fin-loja",
+      "x": 1035,
+      "y": 223,
+      "escala": 1,
+      "de": "O lápis custa",
+      "ate": "E será que",
+      "frente": false
+    },
+    {
+      "id": "loja-paga",
+      "arte": "faisca-fin-venda",
+      "x": 1235,
+      "y": 242,
+      "escala": 1,
+      "de": {
+        "fala": "a loja entrega",
+        "offset": 0.55,
+        "vez": 1
+      },
+      "ate": "E será que",
+      "frente": false
     },
     {
       "id": "produto",
       "arte": "faisca-lapis",
-      "x": 937,
-      "y": 417,
-      "escala": 1.18,
-      "de": "Debinha quer",
+      "x": 1231,
+      "y": 228,
+      "escala": 1.14,
+      "de": "O lápis custa",
+      "ate": "E será que",
+      "frente": false,
       "mover": [
         {
           "em": "a loja entrega",
-          "x": 1268,
-          "y": 362,
-          "arco": 65,
-          "duracao": 1
-        },
-        {
-          "em": "Agora é a sua vez",
-          "x": 937,
-          "y": 417,
-          "arco": 48,
-          "duracao": 0.8
+          "x": 756,
+          "y": 240,
+          "duracao": 0.86,
+          "arco": 107
         }
       ]
     },
     {
-      "id": "origem",
-      "arte": "faisca-reais",
-      "x": 599,
-      "y": 202,
-      "escala": 1,
-      "de": "Olha a carteira"
-    },
-    {
       "id": "lugar-0",
-      "arte": "vazio",
-      "x": 641,
-      "y": 675,
-      "escala": 0.82,
-      "de": "O lápis custa"
+      "arte": "faisca-fin-lugar",
+      "x": 1164,
+      "y": 460,
+      "escala": 1,
+      "de": "O lápis custa",
+      "ate": "E será que",
+      "frente": false
     },
     {
       "id": "lugar-1",
-      "arte": "vazio",
-      "x": 901,
-      "y": 675,
-      "escala": 0.82,
-      "de": "O lápis custa"
+      "arte": "faisca-fin-lugar",
+      "x": 1290,
+      "y": 460,
+      "escala": 1,
+      "de": "O lápis custa",
+      "ate": "E será que",
+      "frente": false
     },
     {
       "id": "lugar-2",
-      "arte": "vazio",
-      "x": 1161,
-      "y": 675,
-      "escala": 0.82,
-      "de": "O lápis custa"
+      "arte": "faisca-fin-lugar",
+      "x": 1416,
+      "y": 460,
+      "escala": 1,
+      "de": "O lápis custa",
+      "ate": "E será que",
+      "frente": false
     },
     {
       "id": "valor-0",
       "arte": "faisca-ficha",
-      "x": 638,
-      "y": 235,
-      "escala": 0.51,
+      "x": 389,
+      "y": 455,
+      "escala": 0.6,
       "de": "Olha a carteira",
-      "pulsar": [],
+      "ate": "E será que",
+      "frente": false,
       "mover": [
         {
           "em": {
-            "fala": "Uma, duas, três",
-            "offset": -0.12,
+            "fala": "uma duas três quatro",
+            "offset": 0,
             "vez": 1
           },
-          "x": 638,
-          "y": 235,
-          "arco": 24,
-          "duracao": 0.4
-        },
-        {
-          "em": "entrega uma ficha",
-          "x": 655,
-          "y": 688,
-          "arco": 40,
-          "duracao": 0.63
+          "x": 389,
+          "y": 433,
+          "duracao": 0.12,
+          "arco": 0
         },
         {
           "em": {
-            "fala": "Agora é a sua vez",
-            "offset": 0.0,
+            "fala": "uma duas três quatro",
+            "offset": 0.12,
             "vez": 1
           },
-          "x": 638,
-          "y": 235,
-          "arco": 25,
-          "duracao": 0.75
+          "x": 389,
+          "y": 455,
+          "duracao": 0.18,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma duas",
+            "offset": 0.18,
+            "vez": 2
+          },
+          "x": 389,
+          "y": 430,
+          "duracao": 0.13,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma duas",
+            "offset": 0.31,
+            "vez": 2
+          },
+          "x": 389,
+          "y": 455,
+          "duracao": 0.19,
+          "arco": 0
         }
-      ]
+      ],
+      "silenciosa": true
     },
     {
       "id": "valor-1",
       "arte": "faisca-ficha",
-      "x": 773,
-      "y": 235,
-      "escala": 0.51,
+      "x": 504,
+      "y": 455,
+      "escala": 0.6,
       "de": "Olha a carteira",
-      "pulsar": [],
+      "ate": "E será que",
+      "frente": false,
       "mover": [
         {
           "em": {
-            "fala": "duas, três, quatro",
-            "offset": -0.12,
-            "vez": 1
-          },
-          "x": 773,
-          "y": 235,
-          "arco": 24,
-          "duracao": 0.4
-        },
-        {
-          "em": {
-            "fala": "mais uma",
+            "fala": "duas três quatro",
             "offset": 0,
             "vez": 1
           },
-          "x": 915,
-          "y": 688,
-          "arco": 40,
-          "duracao": 0.63
+          "x": 504,
+          "y": 433,
+          "duracao": 0.12,
+          "arco": 0
         },
         {
           "em": {
-            "fala": "Agora é a sua vez",
-            "offset": 0.1,
+            "fala": "duas três quatro",
+            "offset": 0.12,
             "vez": 1
           },
-          "x": 773,
-          "y": 235,
-          "arco": 25,
-          "duracao": 0.75
+          "x": 504,
+          "y": 455,
+          "duracao": 0.18,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "duas as outras",
+            "offset": 0.18,
+            "vez": 1
+          },
+          "x": 504,
+          "y": 430,
+          "duracao": 0.13,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "duas as outras",
+            "offset": 0.31,
+            "vez": 1
+          },
+          "x": 504,
+          "y": 455,
+          "duracao": 0.19,
+          "arco": 0
         }
-      ]
+      ],
+      "silenciosa": true
     },
     {
       "id": "valor-2",
       "arte": "faisca-ficha",
-      "x": 908,
-      "y": 235,
-      "escala": 0.51,
+      "x": 619,
+      "y": 455,
+      "escala": 0.6,
       "de": "Olha a carteira",
-      "pulsar": [],
+      "ate": "E será que",
+      "frente": false,
       "mover": [
         {
           "em": {
-            "fala": "três, quatro",
-            "offset": -0.12,
+            "fala": "três quatro cinco",
+            "offset": 0,
             "vez": 1
           },
-          "x": 908,
-          "y": 235,
-          "arco": 24,
-          "duracao": 0.4
+          "x": 619,
+          "y": 433,
+          "duracao": 0.12,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três quatro cinco",
+            "offset": 0.12,
+            "vez": 1
+          },
+          "x": 619,
+          "y": 455,
+          "duracao": 0.18,
+          "arco": 0
         },
         {
           "em": {
@@ -284,96 +405,180 @@
             "offset": 0,
             "vez": 2
           },
-          "x": 1175,
-          "y": 688,
-          "arco": 40,
-          "duracao": 0.63
-        },
-        {
-          "em": {
-            "fala": "Agora é a sua vez",
-            "offset": 0.2,
-            "vez": 1
-          },
-          "x": 908,
-          "y": 235,
-          "arco": 25,
-          "duracao": 0.75
+          "x": 1411,
+          "y": 455,
+          "duracao": 0.58,
+          "arco": 112
         }
-      ]
+      ],
+      "silenciosa": true
     },
     {
       "id": "valor-3",
       "arte": "faisca-ficha",
-      "x": 1043,
-      "y": 235,
-      "escala": 0.51,
+      "x": 734,
+      "y": 455,
+      "escala": 0.6,
       "de": "Olha a carteira",
-      "pulsar": [
-        "quatro, cinco",
+      "ate": "E será que",
+      "frente": false,
+      "mover": [
         {
-          "fala": "Uma, duas",
-          "offset": 0.1,
-          "vez": 2
+          "em": {
+            "fala": "quatro cinco",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 734,
+          "y": 433,
+          "duracao": 0.12,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quatro cinco",
+            "offset": 0.12,
+            "vez": 1
+          },
+          "x": 734,
+          "y": 455,
+          "duracao": 0.18,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "mais uma",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 1285,
+          "y": 455,
+          "duracao": 0.58,
+          "arco": 112
         }
       ],
-      "mover": []
+      "silenciosa": true
     },
     {
       "id": "valor-4",
       "arte": "faisca-ficha",
-      "x": 1178,
-      "y": 235,
-      "escala": 0.51,
+      "x": 849,
+      "y": 455,
+      "escala": 0.6,
       "de": "Olha a carteira",
-      "pulsar": [
-        "cinco fichas",
+      "ate": "E será que",
+      "frente": false,
+      "mover": [
         {
-          "fala": "Uma, duas",
-          "offset": 0.56,
-          "vez": 2
+          "em": {
+            "fala": "cinco",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 849,
+          "y": 433,
+          "duracao": 0.12,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "cinco",
+            "offset": 0.12,
+            "vez": 1
+          },
+          "x": 849,
+          "y": 455,
+          "duracao": 0.18,
+          "arco": 0
+        },
+        {
+          "em": "entrega uma ficha",
+          "x": 1159,
+          "y": 455,
+          "duracao": 0.58,
+          "arco": 112
         }
       ],
-      "mover": []
+      "silenciosa": true
+    },
+    {
+      "id": "telefone",
+      "arte": "faisca-celular",
+      "x": 1035,
+      "y": 166,
+      "escala": 2.69,
+      "de": "E será que",
+      "frente": false
     }
   ],
   "gestos": [
     {
       "ator": "helena",
-      "em": 0.35,
+      "em": 0.28,
       "pose": "aceno",
-      "segundos": 1.1
-    },
-    {
-      "ator": "helena",
-      "em": "Comigo está",
-      "pose": "apresentar",
-      "segundos": 2
-    },
-    {
-      "ator": "helena",
-      "em": "Boa pergunta",
-      "pose": "apontar-d",
-      "alvo": "curso-moeda",
-      "segundos": 1.4
+      "segundos": 2.1
     },
     {
       "ator": "helena",
       "em": {
-        "fala": "Olha a carteira",
-        "offset": 0.38,
+        "fala": "Comigo está",
+        "offset": 0.4,
         "vez": 1
       },
       "pose": "apontar-d",
-      "alvo": "origem",
-      "segundos": 2.4
+      "segundos": 1.8,
+      "alvo": "zappy"
+    },
+    {
+      "ator": "helena",
+      "em": "Boa pergunta",
+      "pose": "pensar",
+      "segundos": 1.12
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "você vai pagar",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "pose": "apontar-d",
+      "segundos": 1.9,
+      "alvo": "quadro-pagar"
+    },
+    {
+      "ator": "helena",
+      "em": "Vamos começar",
+      "pose": "apresentar",
+      "segundos": 1.33
     },
     {
       "ator": "debinha-crianca",
-      "em": "Então Debinha",
+      "em": {
+        "fala": "Debinha quer",
+        "offset": 0.36,
+        "vez": 1
+      },
       "pose": "apontar-e",
-      "alvo": "produto",
-      "segundos": 2
+      "segundos": 1.58,
+      "alvo": "lapis-novo"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "O lápis custa",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "pose": "olhar",
+      "segundos": 1.8,
+      "alvo": "produto"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Isso é uma troca",
+      "pose": "comemorar",
+      "segundos": 1.15
     },
     {
       "ator": "helena",
@@ -382,33 +587,435 @@
     },
     {
       "ator": "helena",
-      "em": "As outras três",
-      "pose": "apontar-d",
-      "alvo": "lugar-1",
-      "segundos": 2.2
-    }
-  ],
-  "situacoes": [
-    {
-      "acao": "Mostrar o que saiu e o que ficou depois de pagar",
-      "ilustracao": "valor-0"
-    },
-    {
-      "acao": "Identificar o que se compra",
-      "ilustracao": "produto"
+      "em": {
+        "fala": "E será que",
+        "offset": 0.34,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 2
     }
   ],
   "camera": [
     {
-      "de": "E na carteira",
-      "ate": {
-        "fala": "Aponte com o dedo",
-        "offset": 0.15,
-        "vez": 1
-      },
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 2.28,
+      "centroX": 960,
+      "centroY": 310,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 695,
+          "dy": -62,
+          "escala": 1
+        }
+      ],
+      "ate": "Comigo está"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1.62,
+      "centroX": 960,
+      "centroY": 384,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Comigo está",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 330,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["zappy"],
+          "dx": -125,
+          "dy": -34,
+          "escala": 1
+        }
+      ],
+      "ate": "Para que serve"
+    },
+    {
+      "plano": "proximo",
+      "alvo": "zappy",
+      "zoom": 1.74,
+      "centroX": 960,
+      "centroY": 395,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Para que serve",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 335,
+          "dy": 19,
+          "escala": 1
+        },
+        {
+          "ids": ["zappy"],
+          "dx": -82,
+          "dy": -20,
+          "escala": 1
+        }
+      ],
+      "ate": "Boa pergunta"
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 1.56,
+      "centroX": 960,
+      "centroY": 390,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Boa pergunta",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 301,
+          "dy": -16,
+          "escala": 1
+        },
+        {
+          "ids": ["zappy"],
+          "dx": -85,
+          "dy": -15,
+          "escala": 1
+        }
+      ],
+      "ate": "você vai pagar"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1.07,
+      "centroX": 940,
+      "centroY": 506,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "você vai pagar",
+      "compor": [
+        {
+          "ids": ["zappy"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -5,
+          "dy": -37,
+          "escala": 1.18
+        }
+      ],
+      "ate": "depois é você"
+    },
+    {
+      "plano": "proximo",
+      "alvo": "quadro-pagar",
+      "zoom": 1.42,
+      "centroX": 1125,
+      "centroY": 466,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "depois é você",
+      "compor": [
+        {
+          "ids": ["helena", "zappy"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Vamos começar"
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 2.1,
+      "centroX": 960,
+      "centroY": 321,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Vamos começar",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 695,
+          "dy": -52,
+          "escala": 1
+        }
+      ],
+      "ate": "Debinha quer"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "debinha-crianca",
+      "zoom": 1.55,
+      "centroX": 960,
+      "centroY": 421,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Debinha quer",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": -439,
+          "dy": -111,
+          "escala": 1
+        }
+      ],
+      "ate": "Sabe a moeda"
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "real",
+      "zoom": 1.53,
+      "centroX": 960,
+      "centroY": 446,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Sabe a moeda",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Olha a carteira"
+    },
+    {
+      "plano": "proximo",
       "alvo": "origem",
-      "zoom": 1.055,
-      "centroX": 960
+      "zoom": 1.6,
+      "centroX": 905,
+      "centroY": 448,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Olha a carteira",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": -421,
+          "dy": -81,
+          "escala": 1
+        }
+      ],
+      "ate": "Vamos contar juntos"
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "origem",
+      "zoom": 2.04,
+      "centroX": 915,
+      "centroY": 449,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Vamos contar juntos",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["origem", "valor-0", "valor-1", "valor-2", "valor-3", "valor-4"],
+          "dx": 240,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "ate": "O lápis custa"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "balcao",
+      "zoom": 1.06,
+      "centroX": 960,
+      "centroY": 516,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "O lápis custa",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": -35,
+          "dy": -80,
+          "escala": 1
+        },
+        {
+          "ids": [
+            "balcao",
+            "produto",
+            "loja-paga",
+            "lugar-0",
+            "lugar-1",
+            "lugar-2",
+            "origem",
+            "valor-0",
+            "valor-1",
+            "valor-2",
+            "valor-3",
+            "valor-4"
+          ],
+          "dx": -195,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "ate": "Olhe os três"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "origem",
+      "zoom": 1.32,
+      "centroX": 982,
+      "centroY": 453,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Olhe os três",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Isso é uma troca"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "debinha-crianca",
+      "zoom": 1.03,
+      "centroX": 972,
+      "centroY": 525,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Isso é uma troca",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": -49,
+          "dy": -63,
+          "escala": 1
+        },
+        {
+          "ids": [
+            "balcao",
+            "produto",
+            "loja-paga",
+            "lugar-0",
+            "lugar-1",
+            "lugar-2",
+            "origem",
+            "valor-0",
+            "valor-1",
+            "valor-2",
+            "valor-3",
+            "valor-4"
+          ],
+          "dx": -198,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "ate": "E na carteira"
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "origem",
+      "zoom": 1.28,
+      "centroX": 974,
+      "centroY": 459,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "E na carteira",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "As outras três"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "balcao",
+      "zoom": 1.07,
+      "centroX": 958,
+      "centroY": 513,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "As outras três",
+      "compor": [
+        {
+          "ids": ["debinha-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": [
+            "balcao",
+            "produto",
+            "loja-paga",
+            "lugar-0",
+            "lugar-1",
+            "lugar-2",
+            "origem",
+            "valor-0",
+            "valor-1",
+            "valor-2",
+            "valor-3",
+            "valor-4"
+          ],
+          "dx": 114,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "ate": "E será que"
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 1.5,
+      "centroX": 960,
+      "centroY": 420,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "E será que",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 370,
+          "dy": -28,
+          "escala": 1
+        }
+      ]
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Mostrar as cinco unidades disponíveis e o que sai ao pagar",
+      "ilustracao": "origem"
+    },
+    {
+      "acao": "Mostrar a compra mudando de lado depois do pagamento",
+      "ilustracao": "produto"
     }
   ]
 }

@@ -91,9 +91,9 @@ Todas as correções abaixo já estão na fonte e nos derivados regenerados. Os 
 
 ### Aula 1 · O dinheiro nas trocas
 
-- **Clipe 1, Dinheiro nas trocas.** Faltava o motivo da compra e a palavra troca aparecia só no título. Agora Debinha quer um lápis para desenhar, conta as cinco fichas junto com a criança, paga uma por vez e recebe o lápis ("Isso é uma troca: Debinha deu fichas e recebeu o lápis"). A pergunta das fichas que ficaram tem pausa de 3 s antes da contagem, e o clipe termina devolvendo a cena ao começo para a criança pagar.
-- **Clipe 2, Pagar pelo celular.** "O celular não fez dinheiro novo" era uma ideia solta, e o fim entregava o resultado. Agora a situação vem do dia a dia (o adulto que paga na maquininha, "parece mágica, mas não é"), a bolinha sai da tela e chega à loja, e o clipe para em "E na tela, quantas bolinhas ficaram?", com 4 s para contar e sem resposta.
-- **Faça você.** As falas da cena `celular` passaram de marcas para bolinhas e falam do picolé de duas fichas; "O lápis é seu!" virou "Pronto, o lápis é de Debinha!", para não trocar de personagem no meio da história.
+- **Dinheiro nas trocas**. A Debinha quer desenhar. Ela entrega três das cinco fichas à loja e recebe um lápis. Depois de três segundos para apontar, a Helena confere as duas que ficaram. O Zappy pergunta para que serve o dinheiro. No fim, a Helena pergunta sobre o celular. Assim, a criança não sai à procura de uma atividade antes da hora.
+- **Pagar pelo celular**. O lápis e as três fichas retomam a história. A compra do picolé começa uma nova brincadeira com cinco bolinhas. Duas passam à loja. Após quatro segundos, a Helena conta as três restantes. No convite final, a primeira tela do jogo retorna. A criança tem três segundos para pensar. A confirmação e os cartões aparecem na ordem em que serão usados.
+- **Faça você**. O primeiro pagamento usa fichas e o segundo, bolinhas. Cada compra mostra o produto na loja e depois ao lado de quem pagou. A criança pode mover uma unidade por vez, devolver o excesso, confirmar e escolher o cartão correspondente à sobra. Verificamos demonstração, toque, arraste, falta, excesso, nova tentativa e conclusão das duas compras com o manifesto da aula.
 
 ### Aula 2 · Escolhas que cabem
 

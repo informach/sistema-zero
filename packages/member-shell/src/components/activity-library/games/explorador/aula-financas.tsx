@@ -33,7 +33,7 @@ function Pessoa({ dede = false, rosto = false }: { dede?: boolean; rosto?: boole
 function Icone({
   tipo,
 }: {
-  tipo: 'lapis' | 'loja' | 'cartao' | 'predio' | 'caixa' | 'papel' | 'celular'
+  tipo: 'lapis' | 'picole' | 'loja' | 'cartao' | 'predio' | 'caixa' | 'papel' | 'celular'
 }) {
   return (
     <svg
@@ -54,6 +54,15 @@ function Icone({
           <path d="M55 94h10l-5 8Z" fill="#142747" />
           <path d="M44 21h32v10H44z" fill="#aad9ee" />
           <path d="M55 36v34" stroke="#fff5a3" />
+        </g>
+      )}
+      {tipo === 'picole' && (
+        <g>
+          <rect x="53" y="65" width="14" height="40" rx="7" fill="#dc9352" />
+          <rect x="28" y="5" width="64" height="77" rx="24" fill="#ef5a87" />
+          <path d="M40 42V28q0-8 7-10" stroke="#ffb2ca" strokeWidth="7" />
+          <path d="M79 29v16" stroke="#c03664" strokeWidth="6" />
+          <path d="M48 57v1m24-1v1M55 64q5 7 10 0" />
         </g>
       )}
       {tipo === 'loja' && (
@@ -217,6 +226,7 @@ function Transferir({
             )}
             {fonte}
             {segunda && cena === 'loja' && <Icone tipo="lapis" />}
+            {segunda && cena === 'celular' && <Icone tipo="picole" />}
           </div>
           <div
             className="ef-slots"
@@ -231,6 +241,8 @@ function Transferir({
           <div className="ef-label">
             {cena === 'loja' && !segunda ? (
               <Icone tipo="lapis" />
+            ) : cena === 'celular' && !segunda ? (
+              <Icone tipo="picole" />
             ) : cena === 'guardar' ? (
               <Icone tipo="caixa" />
             ) : cena === 'caminho' ? (
