@@ -72,7 +72,7 @@
                 "kind": "faisca_game",
                 "prompt": "Use a legenda para separar os cartões.",
                 "hints": [
-                  "Veja o que a legenda diz da ação.",
+                  "Leia na legenda quais cartões o escudo cobre.",
                   "Pense em dois produtos diferentes na mesma vitrine."
                 ],
                 "config": {
@@ -80,26 +80,26 @@
                   "cena": 22,
                   "depois": "Basta ver o nome de um banco para saber se há proteção?",
                   "leituras": [
-                    "Nesta história, o CDB e o depósito cooperativo seguem as regras de proteção. A ação fica de fora. Cartões. CDB coberto, Ação, Depósito cooperativo coberto. Grupos. Com proteção, Fora da regra.",
-                    "Sim, cobre tudo ou É preciso conferir as regras."
+                    "Nesta história, o escudo vale para o CDB e para o depósito na cooperativa. A ação fica de fora. Cartões. CDB, Ação, Depósito na cooperativa. Grupos. Com o escudo, Sem o escudo.",
+                    "Sim, basta o nome ou Não, é preciso ver as regras."
                   ],
                   "figura": "shield",
-                  "consulta": "Nesta história, o CDB e o depósito cooperativo seguem as regras de proteção. A ação fica de fora.",
+                  "consulta": "Nesta história, o escudo vale para o CDB e para o depósito na cooperativa. A ação fica de fora.",
                   "painel": {
                     "tipo": "pares",
-                    "itens": ["CDB coberto", "Ação", "Depósito cooperativo coberto"],
-                    "destinos": ["Com proteção", "Fora da regra"]
+                    "itens": ["CDB", "Ação", "Depósito na cooperativa"],
+                    "destinos": ["Com o escudo", "Sem o escudo"]
                   },
-                  "respostas": ["Sim, cobre tudo", "É preciso conferir as regras"]
+                  "respostas": ["Sim, basta o nome", "Não, é preciso ver as regras"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 22,
                   "inicio": [0, 1, 0],
                   "fim": 1,
-                  "ajuste": "A proteção depende do produto. A ação representa uma parte da empresa.",
-                  "tente": "Nem tudo vendido por um banco tem a mesma proteção.",
-                  "explanation": "É preciso conferir a instituição, o produto, os limites e as condições. A proteção não cobre a queda do preço de uma ação."
+                  "ajuste": "Leia a legenda de novo. Ela diz quais cartões ficam com o escudo.",
+                  "tente": "Nem tudo o que um banco vende tem a mesma proteção.",
+                  "explanation": "É preciso conferir as regras: qual produto é e até que valor. O escudo não cobre a ação, que é um pedacinho de uma empresa."
                 }
               }
             }

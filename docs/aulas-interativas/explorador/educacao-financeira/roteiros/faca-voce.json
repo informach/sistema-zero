@@ -657,15 +657,15 @@
         "rever": "Um título do Tesouro pode ter um objetivo, como o Educa Mais, para os estudos. Toque num cartão e depois no grupo.",
         "config": {
           "leituras": [
-            "No Tesouro, Educa+ prevê renda para estudos por 5 anos. RendA+ prevê renda por 20 anos. Cartões. Estudos por 5 anos, Renda por 20 anos. Grupos. RendA+, Educa+.",
+            "No Tesouro, o Educa Mais prevê renda para estudos por 5 anos. O Renda Mais prevê renda por 20 anos. Cartões. Estudos por 5 anos, Renda por 20 anos. Grupos. Renda Mais, Educa Mais.",
             "A escola ou A família ou O governo federal."
           ],
           "figura": "treasury",
-          "consulta": "No Tesouro, Educa+ prevê renda para estudos por 5 anos. RendA+ prevê renda por 20 anos.",
+          "consulta": "No Tesouro, o Educa Mais prevê renda para estudos por 5 anos. O Renda Mais prevê renda por 20 anos.",
           "painel": {
             "tipo": "pares",
             "itens": ["Estudos por 5 anos", "Renda por 20 anos"],
-            "destinos": ["RendA+", "Educa+"]
+            "destinos": ["Renda Mais", "Educa Mais"]
           },
           "respostas": ["A escola", "A família", "O governo federal"]
         },
@@ -711,30 +711,30 @@
         "cena": 22,
         "prompt": "Use a legenda para separar os cartões.",
         "hints": [
-          "Veja o que a legenda diz da ação.",
+          "Leia na legenda quais cartões o escudo cobre.",
           "Pense em dois produtos diferentes na mesma vitrine."
         ],
         "rever": "O FGC é um escudo com regras escritas: vale para alguns produtos, até um limite. Toque num cartão e depois no grupo.",
         "config": {
           "leituras": [
-            "Nesta história, o CDB e o depósito cooperativo seguem as regras de proteção. A ação fica de fora. Cartões. CDB coberto, Ação, Depósito cooperativo coberto. Grupos. Com proteção, Fora da regra.",
-            "Sim, cobre tudo ou É preciso conferir as regras."
+            "Nesta história, o escudo vale para o CDB e para o depósito na cooperativa. A ação fica de fora. Cartões. CDB, Ação, Depósito na cooperativa. Grupos. Com o escudo, Sem o escudo.",
+            "Sim, basta o nome ou Não, é preciso ver as regras."
           ],
           "figura": "shield",
-          "consulta": "Nesta história, o CDB e o depósito cooperativo seguem as regras de proteção. A ação fica de fora.",
+          "consulta": "Nesta história, o escudo vale para o CDB e para o depósito na cooperativa. A ação fica de fora.",
           "painel": {
             "tipo": "pares",
-            "itens": ["CDB coberto", "Ação", "Depósito cooperativo coberto"],
-            "destinos": ["Com proteção", "Fora da regra"]
+            "itens": ["CDB", "Ação", "Depósito na cooperativa"],
+            "destinos": ["Com o escudo", "Sem o escudo"]
           },
-          "respostas": ["Sim, cobre tudo", "É preciso conferir as regras"]
+          "respostas": ["Sim, basta o nome", "Não, é preciso ver as regras"]
         },
         "inicio": [0, 1, 0],
-        "ajuste": "A proteção depende do produto. A ação representa uma parte da empresa.",
+        "ajuste": "Leia a legenda de novo. Ela diz quais cartões ficam com o escudo.",
         "depois": "Basta ver o nome de um banco para saber se há proteção?",
         "fim": 1,
-        "tente": "Nem tudo vendido por um banco tem a mesma proteção.",
-        "explanation": "É preciso conferir a instituição, o produto, os limites e as condições. A proteção não cobre a queda do preço de uma ação."
+        "tente": "Nem tudo o que um banco vende tem a mesma proteção.",
+        "explanation": "É preciso conferir as regras: qual produto é e até que valor. O escudo não cobre a ação, que é um pedacinho de uma empresa."
       }
     ]
   },
