@@ -33,6 +33,7 @@ import {
   sectionObjectiveReferenceProjects,
 } from '@/lib/objective-projects'
 import type { StudioAuthoringRuntimeScope } from '../studio/use-studio-authoring-runtime'
+import { CenaVivaResultRuleEditor, describeCenaVivaResult } from './cena-viva-result-rule-editor'
 import { ExecutionRuleEditor } from './execution-rule-editor'
 import { describeGameCausality, GameCausalityRuleEditor } from './game-causality-rule-editor'
 import { ObjectiveTools } from './objective-tools'
@@ -49,6 +50,8 @@ function newRule(type: string, isPro: boolean, isKit: boolean): SectionObjective
       return { type, dimension: '2d', object: 'regador', initial: [0, 0] }
     case 'gameCausality':
       return { type, actor: 'personagem', step: 'encounter' }
+    case 'cenaVivaResult':
+      return { type, start: [{ does: 'walk', who: 'pronta:gato' }] }
     case 'behavior':
     case 'functionReturns':
     case 'script':
@@ -494,11 +497,13 @@ export function SectionCompletionEditor({
                         ? `Guardar a coleta de ${check.rule.item} e consultar na decisão de ${check.rule.destination}`
                         : check.rule.type === 'gameCausality'
                           ? describeGameCausality(check.rule)
-                          : check.rule.type === 'usesBlock'
-                            ? `Conferir bloco ${check.rule.blockType || '(escolher bloco)'}`
-                            : check.rule.type === 'usesLoop'
-                              ? 'Usar repetição'
-                              : `${({ declaresVariable: 'Criar variável', definesFunction: 'Definir função', callsFunction: 'Chamar função' } as const)[check.rule.type]}: ${check.rule.name || '(definir nome)'}`}
+                          : check.rule.type === 'cenaVivaResult'
+                            ? describeCenaVivaResult(check.rule)
+                            : check.rule.type === 'usesBlock'
+                              ? `Conferir bloco ${check.rule.blockType || '(escolher bloco)'}`
+                              : check.rule.type === 'usesLoop'
+                                ? 'Usar repetição'
+                                : `${({ declaresVariable: 'Criar variável', definesFunction: 'Definir função', callsFunction: 'Chamar função' } as const)[check.rule.type]}: ${check.rule.name || '(definir nome)'}`}
                 </p>
               </div>
               <Button
@@ -598,6 +603,9 @@ export function SectionCompletionEditor({
                 <option value="gameCausality" disabled={isPro}>
                   Encontro, memória e decisão que rodam
                 </option>
+                <option value="cenaVivaResult" disabled={isPro}>
+                  O que acontece na Cena Viva
+                </option>
                 <option value="declaresVariable">Criar variável</option>
                 <option value="definesFunction">Definir função</option>
                 <option value="callsFunction">Chamar função</option>
@@ -647,6 +655,12 @@ export function SectionCompletionEditor({
               )}
               {check.rule.type === 'gameCausality' && (
                 <GameCausalityRuleEditor
+                  rule={check.rule}
+                  onChange={(rule) => patchCheck(check.id, (c) => ({ ...c, rule }))}
+                />
+              )}
+              {check.rule.type === 'cenaVivaResult' && (
+                <CenaVivaResultRuleEditor
                   rule={check.rule}
                   onChange={(rule) => patchCheck(check.id, (c) => ({ ...c, rule }))}
                 />

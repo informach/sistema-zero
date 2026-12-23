@@ -13,7 +13,14 @@ import {
  */
 export type CodeIdeaRule = Exclude<
   SectionStructureRule,
-  { type: 'usesBlock' | 'collectionMemory' | 'changedGamePosition' | 'gameCausality' }
+  {
+    type:
+      | 'usesBlock'
+      | 'collectionMemory'
+      | 'changedGamePosition'
+      | 'gameCausality'
+      | 'cenaVivaResult'
+  }
 >
 
 /** Quantas vezes cada ideia aparece. Contar (e não só saber se tem) é o que deixa comparar com o

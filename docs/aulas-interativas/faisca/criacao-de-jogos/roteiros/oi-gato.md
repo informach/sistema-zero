@@ -32,21 +32,25 @@ criacao-de-jogos-faisca-a01-p01
 
 criacao-de-jogos-faisca-a01-p02
 
-[curious] O gato está parado na praia. Por que ele não anda? [short pause] Porque ninguém contou para ele o que fazer!
+[pleased, lively voice] Lembra do gato que andou e depois pulou? Aquele jogo já estava pronto. Agora vamos montar o nosso!
 
-[interested, animated voice] É para isso que servem os blocos. Este é o lugar de montar.
+[curious] Olha a mesa vazia. Como a gente faz o gato andar?
 
-[confident, clear, unhurried voice] Olha a bandeira piscando aqui. Eu toco nela, e aparece o bloco Começar.
+[interested, animated voice] Com os blocos! Cada bloco conta para o gato uma coisa para fazer.
+
+[confident, clear, unhurried voice] Olha a bandeira piscando na mesa. Eu toco nela, e aparece o bloco Começar.
 
 [confident, clear, unhurried voice] Agora eu toco na gaveta azul. Ela abre. Este bloco, com as pegadas, é o Andar. Eu toco nele… e ele encaixa sozinho!
 
-[curious] O gato já sabe o que fazer. O que vai acontecer quando a gente tocar na bandeira verde?
+[interested, animated voice] O gato já sabe o que fazer. E esta outra bandeira, a verde, faz o jogo começar.
 
-[upbeat, encouraging voice] Agora é a sua vez! Toque na bandeira que pisca e depois ponha o Andar. Se o gato andar, toque em Verificar projeto.
+[curious] O que vai acontecer quando a gente tocar nela?
 
-**Na tela.** No "O gato está parado na praia.", o palco do Estúdio, com o gato parado. A Helena está ao lado, de corpo inteiro. No "Por que ele não anda?", um ponto de interrogação aparece em cima do gato e some. **Pausa de 2 s.** No "Este é o lugar de montar.", a câmera abre: o Estúdio inteiro aparece, com as gavetas, a mesa vazia e o palco. A Helena sai do quadro e a voz continua. No "Olha a bandeira piscando aqui.", a bandeira tracejada pisca na mesa vazia. A mão de criança chega e para em cima dela. No "aparece o bloco Começar.", a mão toca; o bloco amarelo Começar aparece no lugar da bandeira, com o gato dentro. No "Agora eu toco na gaveta azul.", a mão vai até a gaveta azul e toca; a gaveta abre com o Andar e o Pular. No "com as pegadas, é o Andar.", o bloco das pegadas ganha um contorno claro. A mão para ao lado dele. No "e ele encaixa sozinho!", a mão toca; o Andar sai da gaveta e encaixa embaixo do Começar, com um toque curto. A gaveta fecha. No "O que vai acontecer quando a gente tocar na bandeira verde?", os dois blocos à esquerda e o gato parado à direita. Só a bandeira verde do palco pulsa. **Pausa de 3 s.** O gato não anda. No "Agora é a sua vez!", a Helena volta ao lado do Estúdio. A mesa fica vazia de novo, com a bandeira tracejada piscando. No "toque em Verificar projeto.", o botão Verificar projeto, igual ao da aula, aparece embaixo do Estúdio e pulsa uma vez.
+[upbeat, encouraging voice] Agora é a sua vez! Toque na bandeira que pisca na mesa. Abra a gaveta azul e toque nas pegadas. Agora toque na bandeira verde, em cima do jogo. O gato andou? Toque em Verificar projeto.
 
-**Recado do Zappy na página.** Toque na bandeira que está piscando. Depois, ponha o Andar. Funcionou? Toque em Verificar projeto.
+**Na tela.** No "Lembra do gato que andou e depois pulou?", o palco do jogo pronto, em cheio: o gato anda duas casas e pula, como na parte 1. No "Aquele jogo já estava pronto.", a Helena ao lado do palco. O gato fica parado onde chegou. No "Agora vamos montar o nosso!", corte para o Estúdio novo: a mesa vazia e o gato na primeira casa. A Helena sai do quadro e a voz continua. No "Olha a mesa vazia.", só a mesa vazia ganha um contorno. No "Como a gente faz o gato andar?", um ponto de interrogação aparece em cima do gato e some. **Pausa de 2 s.** No "Cada bloco conta para o gato uma coisa para fazer.", a câmera volta à mesa e às gavetas. Nada fica em destaque. No "Olha a bandeira piscando na mesa.", a bandeira tracejada pisca na mesa vazia. A mão de criança chega e para em cima dela. No "aparece o bloco Começar.", a mão toca; o bloco amarelo Começar aparece no lugar da bandeira, com o gato dentro. No "Agora eu toco na gaveta azul.", a mão vai até a gaveta azul e toca; a gaveta abre com o Andar e o Pular. No "com as pegadas, é o Andar.", o bloco das pegadas ganha um contorno claro. A mão para ao lado dele. No "e ele encaixa sozinho!", a mão toca; o Andar sai da gaveta e encaixa embaixo do Começar, com um toque curto. A gaveta fecha. No "esta outra bandeira, a verde,", os dois blocos à esquerda e o gato parado. Só a bandeira verde, em cima do palco, ganha o anel. No "O que vai acontecer quando a gente tocar nela?", os blocos e a bandeira verde continuam à vista. **Pausa de 3 s.** O gato não anda. No "Agora é a sua vez!", a Helena volta ao lado do Estúdio. A mesa fica vazia de novo, com a bandeira tracejada piscando. No "Toque na bandeira que pisca na mesa.", só a bandeira tracejada pisca. Um alvo por vez: ela, a gaveta azul e a bandeira verde, na ordem da fala. No "Agora toque na bandeira verde, em cima do jogo.", o anel passa para a bandeira verde. O gato continua parado. No "Toque em Verificar projeto.", o botão Verificar projeto, igual ao da aula, aparece embaixo do Estúdio e pulsa uma vez.
+
+**Recado do Zappy na página.** Toque na bandeira que pisca. Na gaveta azul, toque nas pegadas. Toque na bandeira verde. Andou? Toque em Verificar projeto.
 
 **Na aula.** Pôr o Andar embaixo da bandeira e ver o gato andar.
 
@@ -74,7 +78,7 @@ criacao-de-jogos-faisca-a01-p03
 
 **Na aula.** Pôr o Pular depois do Andar.
 
-**O que o Estúdio confere.** O gato também pula.
+**O que o Estúdio confere.** O gato anda quando o jogo começa. O gato também pula. O gato anda e, depois, pula.
 
 ## O gato do seu jeito
 
@@ -84,7 +88,7 @@ criacao-de-jogos-faisca-a01-p04
 
 [confident, clear, unhurried voice] Olha este número, no bloco Andar. Ele diz quantas casas o gato anda. Eu toco no número e escolho outro.
 
-[engaging, energetic, conversational voice] Escolhi o dois. Conta comigo: uma casa… duas casas!
+[engaging, energetic, conversational voice] Escolhi o dois. Conta comigo: uma casa… duas casas! E o pulo!
 
 [curious] E o seu gato, quantas casas vai andar? Mostra nos dedos!
 
@@ -92,13 +96,13 @@ criacao-de-jogos-faisca-a01-p04
 
 [pleased, lively voice] Quando ficar do seu jeito, toque em Enviar meu projeto. Vai aparecer uma pergunta, e aí você toca em Enviar.
 
-**Na tela.** No "O gato anda e pula, e foi você quem montou!", o Estúdio com os três blocos. O gato anda uma casa e pula. No "Olha este número, no bloco Andar.", o 1 com o quadradinho, no bloco Andar, ganha um contorno claro. No "Eu toco no número e escolho outro.", a mão toca no número; o menu abre com 1 a 5, cada um com os seus quadradinhos. A mão toca no 2. No "uma casa… duas casas!", o gato anda; cada casa do palco acende quando é contada. Ele para na segunda. No "Mostra nos dedos!", a Helena mostra a mão aberta e espera. **Pausa de 3 s.** No "Mudou de ideia? Pode trocar de novo.", o menu dos números abre e fica aberto, sem nenhum escolhido. No "toque em Enviar meu projeto.", o botão Enviar meu projeto aparece embaixo do Estúdio e pulsa. Depois, a janela com o botão Enviar.
+**Na tela.** No "O gato anda e pula, e foi você quem montou!", o Estúdio com os três blocos. O gato anda uma casa e pula. No "Olha este número, no bloco Andar.", o 1 com o quadradinho, no bloco Andar, ganha um contorno claro. No "Eu toco no número e escolho outro.", a mão toca no número; o menu abre com 1 a 5, cada um com os seus quadradinhos. A mão toca no 2. No "uma casa… duas casas!", o gato anda; cada casa do palco acende quando é contada. Na segunda ele para e completa o pulo. No "Mostra nos dedos!", a Helena mostra a mão aberta e espera. **Pausa de 3 s.** No "Mudou de ideia? Pode trocar de novo.", o menu dos números abre e fica aberto, sem nenhum escolhido. No "toque em Enviar meu projeto.", o botão Enviar meu projeto aparece embaixo do Estúdio e pulsa. Depois, a janela com o botão Enviar.
 
 **Recado do Zappy na página.** Toque no número do Andar e escolha quantas casas. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
 
 **Na aula.** Escolher quantas casas o gato anda e enviar o jogo.
 
-**O que o Estúdio confere.** O gato anda quando o jogo começa. O gato também pula.
+**O que o Estúdio confere.** O gato anda quando o jogo começa. O gato também pula. O gato anda e, depois, pula.
 
 ## Para observar
 

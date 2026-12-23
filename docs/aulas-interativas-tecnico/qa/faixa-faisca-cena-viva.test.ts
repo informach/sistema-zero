@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { isLearningManifest } from '../../../packages/core/src/learning'
+import { isLearningManifest, playCenaViva } from '../../../packages/core/src/learning'
 import {
   LEARNING_IMPORT_BODY_MAX_BYTES,
   learningImportBodyBytes,
@@ -18,6 +18,7 @@ import {
   ARQUIVO_DA_TRILHA,
   CURSOS,
   manifestoDoCurso,
+  projetoCenaViva,
   trilhaDaFaixa,
 } from './faixa-faisca-cena-viva'
 import { arquivosDeProducao } from './faixa-faisca-cena-viva-producao'
@@ -50,8 +51,8 @@ describe.each(CURSOS.map((curso) => [curso.slug, curso] as const))('%s', (_slug,
       // O ciclo de vida da extensão: sem ele, o Rodar do palco não roda o projeto de novo.
       expect(projeto.files['script.js']).toContain('SZCenaViva.runProject(')
     }
-    for (const objetivo of curso.passos.flatMap((passo) => passo.objetivos))
-      expect(paleta, objetivo.rule.blockType).toContain(objetivo.rule.blockType)
+    for (const { rule } of curso.passos.flatMap((passo) => passo.objetivos))
+      if (rule.type === 'usesBlock') expect(paleta, rule.blockType).toContain(rule.blockType)
   })
 
   test('cada parte pede uma coisa nova, e o gabarito dela cumpre', () => {
@@ -63,10 +64,13 @@ describe.each(CURSOS.map((curso) => [curso.slug, curso] as const))('%s', (_slug,
         antes: evaluateStudioProjectStructure(objetivo.rule, etapas[i]!),
         depois: evaluateStudioProjectStructure(objetivo.rule, etapas[i + 1]!),
       }))
-      // A última parte é de escolha livre: confere que o que já funcionava continua funcionando.
-      expect(conferidas).toEqual(
-        passo.objetivos.map(({ id }) => ({ id, problemas: [], antes: i === 2, depois: true })),
+      expect(conferidas.map(({ id, problemas, depois }) => ({ id, problemas, depois }))).toEqual(
+        passo.objetivos.map(({ id }) => ({ id, problemas: [], depois: true })),
       )
+      // O que a parte ensina (o último objetivo) ainda falta na entrada. A última parte é de
+      // escolha livre: confere que o que já funcionava continua funcionando.
+      expect(conferidas.at(-1)?.antes).toBe(i === 2)
+      if (i === 2) expect(conferidas.every(({ antes }) => antes)).toBe(true)
     }
   })
 
@@ -94,6 +98,149 @@ describe.each(CURSOS.map((curso) => [curso.slug, curso] as const))('%s', (_slug,
         nome,
         igual: true,
       })
+  })
+})
+
+/**
+ * A revisão de 23/12/2026: projetos com os blocos certos e o jogo errado passavam na conferência
+ * nos sete cursos. Cada um tem de ser recusado com a pista do erro dele, e os jeitos diferentes de
+ * acertar têm de passar.
+ */
+describe('a conferência olha o que acontece no jogo', () => {
+  const doCurso = (slug: string) => CURSOS.find((curso) => curso.slug === slug)!
+  /** O primeiro objetivo que falta (é a pista que a criança lê), ou `null` quando está cumprido. */
+  const falta = (slug: string, parte: 2 | 3 | 4, source: string) =>
+    doCurso(slug).passos[parte - 2]!.objetivos.find(
+      ({ rule }) => !evaluateStudioProjectStructure(rule, projetoCenaViva('prova', slug, source)),
+    )?.id ?? null
+  const gabarito = (slug: string, parte: 2 | 3 | 4) => doCurso(slug).passos[parte - 2]!.depois
+  const trocar = (source: string, de: string | RegExp, por: string) => {
+    if (typeof de === 'string' ? !source.includes(de) : !de.test(source))
+      throw new Error(`não achei no projeto: ${de}`)
+    return source.replace(de, por)
+  }
+  const ANDAR = 'eu.andar("direita", 1);'
+  const ANDA_E_PULA = /eu\.andar\("direita", 1\);(\s+)eu\.pular\(\);/
+
+  test('Oi, Gato!: pular antes de andar não vale', () => {
+    const trocado = trocar(gabarito('oi-gato', 3), ANDA_E_PULA, `eu.pular();$1${ANDAR}`)
+    expect(falta('oi-gato', 3, trocado)).toBe('andar-e-depois-pular')
+    expect(falta('oi-gato', 4, trocado)).toBe('andar-e-depois-pular')
+    expect(falta('oi-gato', 3, gabarito('oi-gato', 2))).toBe('pular')
+  })
+
+  test('Oi, Gato!: cada número de casas leva o gato a um lugar diferente', () => {
+    const chegadas = [1, 2, 3, 4, 5].map((casas) => {
+      const source = trocar(gabarito('oi-gato', 3), ANDAR, `eu.andar("direita", ${casas});`)
+      expect(falta('oi-gato', 4, source)).toBeNull()
+      const partida = playCenaViva(projetoCenaViva('prova', 'Oi, Gato!', source))!.start()
+      expect(partida.deeds.at(-1)?.does).toBe('jump')
+      return partida.actors[0]?.column
+    })
+    expect(chegadas).toEqual([1, 2, 3, 4, 5])
+  })
+
+  test('Toca que eu pulo: o som sozinho não vale; a ordem dos dois é livre', () => {
+    const pronto = gabarito('toca-que-eu-pulo', 3)
+    expect(falta('toca-que-eu-pulo', 3, trocar(pronto, 'eu.pular();', ''))).toBe(
+      'ainda-pula-ao-tocar',
+    )
+    const invertido = trocar(
+      pronto,
+      /eu\.pular\(\);(\s+)eu\.som\("palma"\);/,
+      'eu.som("sino");$1eu.pular();',
+    )
+    expect(falta('toca-que-eu-pulo', 3, invertido)).toBeNull()
+  })
+
+  test('O caminho da estrela: parar no meio não vale; todo caminho que chega vale', () => {
+    const passos = (...linhas: string[]) =>
+      trocar(gabarito('o-caminho-da-estrela', 2), `${ANDAR}\n        ${ANDAR}`, linhas.join('\n'))
+    const CIMA = 'eu.andar("cima", 1);'
+    expect(falta('o-caminho-da-estrela', 2, passos(ANDAR))).toBe('embaixo-da-estrela')
+    for (const parte of [3, 4] as const) {
+      expect(falta('o-caminho-da-estrela', parte, passos(ANDAR, CIMA))).toBe('chegou-na-estrela')
+      for (const caminho of [
+        [ANDAR, CIMA, ANDAR],
+        [CIMA, 'eu.andar("direita", 2);'],
+        ['eu.andar("direita", 2);', CIMA],
+        ['eu.andar("direita", 3);', 'eu.andar("esquerda", 1);', CIMA],
+      ])
+        expect({
+          caminho,
+          falta: falta('o-caminho-da-estrela', parte, passos(...caminho)),
+        }).toEqual({
+          caminho,
+          falta: null,
+        })
+    }
+    // Quem já descobriu o caminho inteiro na parte 2 não volta atrás.
+    expect(falta('o-caminho-da-estrela', 2, passos(ANDAR, ANDAR, CIMA))).toBeNull()
+    expect(falta('o-caminho-da-estrela', 2, passos('eu.andar("direita", 2);'))).toBeNull()
+    const semSino = trocar(gabarito('o-caminho-da-estrela', 3), 'eu.som("sino");', '')
+    expect(falta('o-caminho-da-estrela', 3, semSino)).toBe('sino-na-chegada')
+  })
+
+  test('De novo, de novo!: o número vale no Repetir que tem o pulo', () => {
+    const pronto = gabarito('de-novo-de-novo', 3)
+    expect(falta('de-novo-de-novo', 3, trocar(pronto, 'eu.pular();', 'eu.nota("sol");'))).toBe(
+      'pulo-continua-dentro',
+    )
+    const doisRepetir = trocar(
+      gabarito('de-novo-de-novo', 2),
+      'eu.repetir(2,',
+      'eu.repetir(4, function () { eu.nota("sol"); }); eu.repetir(2,',
+    )
+    expect(falta('de-novo-de-novo', 3, doisRepetir)).toBe('mais-vezes')
+    for (const vezes of ['3', '4', '"sempre"'])
+      expect(
+        falta('de-novo-de-novo', 3, trocar(pronto, 'eu.repetir(4,', `eu.repetir(${vezes},`)),
+      ).toBeNull()
+  })
+
+  test('Acende e apaga: quem recebe o toque é a lâmpada', () => {
+    for (const parte of [2, 3, 4] as const) {
+      const noGato = trocar(
+        gabarito('acende-e-apaga', parte),
+        /quando: "tocar",(\s+)quem: "pronta:lampada"/,
+        'quando: "tocar",$1quem: "pronta:gato"',
+      )
+      expect(falta('acende-e-apaga', parte, noGato)).toBe('acender-ao-tocar')
+    }
+  })
+
+  test('Pega três estrelas!: sem andar, o gato não ganha nada', () => {
+    for (const parte of [3, 4] as const) {
+      const pronto = gabarito('pega-tres-estrelas', parte)
+      expect(falta('pega-tres-estrelas', parte, trocar(pronto, ANDA_E_PULA, 'eu.pular();'))).toBe(
+        'encostar-tres-vezes',
+      )
+      expect(falta('pega-tres-estrelas', parte, trocar(pronto, 'eu.fim();', ''))).toBe(
+        'festa-com-tres',
+      )
+      const somAntes = trocar(
+        pronto,
+        /eu\.estrela\(\);(\s+)eu\.som\("palma"\);/,
+        'eu.som("sino");$1eu.estrela();',
+      )
+      expect(falta('pega-tres-estrelas', parte, somAntes)).toBeNull()
+    }
+  })
+
+  test('Meu jogo na mesa 3D: o gato tem de chegar à estrela', () => {
+    const DOIS = new RegExp(
+      `${/eu\.andar\("direita", 1\);/.source}\\s+eu\\.andar\\("direita", 1\\);`,
+    )
+    for (const parte of [2, 3, 4] as const) {
+      const pronto = gabarito('meu-jogo-na-mesa-3d', parte)
+      for (const curto of [ANDAR, 'eu.andar("baixo", 2);'])
+        expect(falta('meu-jogo-na-mesa-3d', parte, trocar(pronto, DOIS, curto))).toBe(
+          'ganhar-na-mesa',
+        )
+      expect(
+        falta('meu-jogo-na-mesa-3d', parte, trocar(pronto, DOIS, 'eu.andar("direita", 2);')),
+      ).toBeNull()
+    }
   })
 })
 

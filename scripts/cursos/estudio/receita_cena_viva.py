@@ -225,18 +225,26 @@ def a01_p02():
     k = ClipeJogo('faisca-fin-quarto', [dict(id='helena', x=330, y=70, escala=1.16)])
     k.r['situacoes'] = [dict(acao='o gato anda quando o Andar está embaixo do Começar', ilustracao='bloco-andar-2')]
 
-    a = T('é para isso que servem', -.1)
+    # O jogo pronto, como na parte 1: o gato anda duas casas e pula. Depois dele, a mesa nova.
+    a = T('agora vamos montar o', -.05)
     c = k.cena(None, a, elenco=['helena'])
-    c.peca('palco-grande', 'cenario-praia', 640, 190, .98)
-    gx, gy = 640 + .98 * (CASA[0] * 1.5 - 55), 190 + .98 * (CASA[1] * 2.5 - 54)
-    c.peca('grande-gato', 'ator-gato', gx, gy, .98)
-    c.peca('pergunta', 'interrogacao', gx + 4, gy - 128, .68, de=T('por que ele não', .05), ate=T('porque ninguém contou', .4), entrada='crescer')
+    lisa(c)
+    e, px, py = .98, 640, 190
+    casa = lambda col: (px + e * (CASA[0] * (col + .5) - 55), py + e * (CASA[1] * 2.5 - 54))
+    c.peca('palco-grande', 'cenario-praia', px, py, e)
+    anda, pula = T('do gato que andou', .4), T('e depois pulou', .3)
+    passos = [dict(em=mais(anda, .5 * i), x=round(casa(2 + i)[0], 2), y=round(casa(2 + i)[1], 2), duracao=.45, arco=0) for i in range(2)]
+    c.peca('grande-gato', 'ator-gato', *casa(1), e, mover=[*passos, *salto(*casa(3), *casa(3), 95, pula, .6)])
+    k.som(anda, 'passo', .5)
     c.plano('conjunto', 'palco-grande')
-    k.gesto('helena', T('o gato está parado', .1), 'apresentar', 1)
+    k.gesto('helena', T('aquele jogo já estava', .1), 'apresentar', 1.1)
 
     b = T('agora é a sua vez', .02)
     c = k.cena(a, b).montar(aula, CHEIA, 'praia')
-    c.ator('gato', 1, 2)
+    lisa(c)
+    c.ator('gato', 0, 2)
+    x0, y0 = c.casa(0, 2)
+    c.peca('pergunta', 'interrogacao', x0 + 6, y0 - 66, .4, de=T('como a gente faz o', .05), ate=T('com os blocos', .4), entrada='crescer')
     toca = T('aparece o bloco começar', .15)
     c.parte('fantasma', f'{aula}-fantasma', ate=toca, pulsar=[T('olha a bandeira piscando', .1), T('olha a bandeira piscando', .9)])
     c.parte('bloco-comecar', f'{aula}-bloco-00-comecar', de=toca)
@@ -270,12 +278,19 @@ def a01_p02():
     c.plano('proximo', 'bloco-comecar', perto, cx, cy, de=toca, ate=volta, sai=.6)
     c.plano('conjunto', 'base', de=mais(volta, .6))
     bandeira = c.p(765, 199)
-    c.peca('contorno-bandeira', 'contorno-redondo', bandeira[0] - 60 * .6, bandeira[1] - 60 * .6, .6, de=T('tocar na bandeira verde', .1), seca=True)
+    c.peca('contorno-bandeira', 'contorno-redondo', bandeira[0] - 60 * .6, bandeira[1] - 60 * .6, .6, de=T('esta outra bandeira a', .3), seca=True)
 
-    c = k.cena(b, None, antes=T('tocar na bandeira verde', .3), elenco=['helena']).montar(aula, AO_LADO, 'praia')
-    c.ator('gato', 1, 2)
+    c = k.cena(b, None, antes=T('quando a gente tocar', .6), elenco=['helena']).montar(aula, AO_LADO, 'praia')
+    lisa(c)
+    c.ator('gato', 0, 2)
     c.parte('fantasma', f'{aula}-fantasma', pulsar=[T('toque na bandeira que', .1), T('toque na bandeira que', .9)])
+    # Um alvo por vez, na ordem dos toques: a mesa, a gaveta azul e a bandeira verde.
+    bx, by, bw, bh = c.m[gaveta + '-botao']
+    verde = T('agora toque na bandeira', .35)
+    c.peca('aberta-fim', 'gaveta-escolhida', *c.p(bx - 6, by - 6), c.e, de=T('abra a gaveta azul', .1), ate=mais(verde, -.3), seca=True)
     v = T('toque em verificar projeto', -.1)
+    bandeira = c.p(765, 199)
+    c.peca('contorno-verde', 'contorno-redondo', bandeira[0] - 60 * .56, bandeira[1] - 60 * .56, .56, de=verde, ate=v, seca=True)
     c.peca('verificar', 'botao-verificar', 1060, 860, 1, de=v, entrada='crescer')
     c.plano('conjunto', 'helena')
     k.gesto('helena', T('agora é a sua vez', .3), 'apresentar', 1.4)
@@ -295,9 +310,10 @@ def a01_p03():
 
     a = T('faz comigo um passinho', -.1)
     c = k.cena(None, a, elenco=['helena']).montar(aula, AO_LADO, 'praia', rodando=True)
+    lisa(c)
     fila(c)
-    x, y = c.casa(2, 2)
-    c.ator('gato', 1, 2, mover=[dict(em=T('o seu gato já anda', .35), x=round(x, 2), y=round(y, 2), duracao=.9, arco=0)])
+    x, y = c.casa(1, 2)
+    c.ator('gato', 0, 2, mover=[dict(em=T('o seu gato já anda', .35), x=round(x, 2), y=round(y, 2), duracao=.9, arco=0)])
     k.som(T('o seu gato já anda', .35), 'passo', .5)
     c.plano('conjunto', 'helena')
 
@@ -309,8 +325,9 @@ def a01_p03():
 
     d = T('agora é a sua vez', .02)
     c = k.cena(b, d, antes=T('e depois um pulo', .6)).montar(aula, CHEIA, 'praia')
+    lisa(c)
     fila(c)
-    c.ator('gato', 2, 2)
+    c.ator('gato', 1, 2)
     abre, pega = T('gaveta azul é este', .35), T('ele encaixa embaixo', -.2)
     fecha, gaveta = mais(pega, .12), f'{aula}-gaveta-mover'
     c.parte('gaveta', gaveta, de=abre, ate=fecha)
@@ -335,8 +352,9 @@ def a01_p03():
     c.plano('proximo', 'bloco-andar', perto, cx, cy)
 
     c = k.cena(d, None, antes=T('faz por último', .4), elenco=['helena']).montar(aula, AO_LADO, 'praia')
+    lisa(c)
     fila(c)
-    c.ator('gato', 1, 2)
+    c.ator('gato', 0, 2)
     v = T('toque em verificar projeto', -.1)
     c.peca('verificar', 'botao-verificar', 1060, 860, 1, de=v, entrada='crescer')
     c.plano('conjunto', 'helena')

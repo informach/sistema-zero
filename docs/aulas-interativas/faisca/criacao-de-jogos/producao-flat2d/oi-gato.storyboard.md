@@ -31,23 +31,29 @@ Duração estimada: 59 s (pela fala) · Elenco: Helena, Zappy · Cenário: `quar
 
 ## Clipe criacao-de-jogos-faisca-a01-p02 · O gato anda
 
-Duração estimada: 52 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 64 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O gato está parado na praia.” | próximo | O palco do Estúdio, com o gato parado. A Helena está ao lado, de corpo inteiro. | Helena `apontar-d` | gato | situar |
-| 2 | “Por que ele não anda?” | próximo | Um ponto de interrogação aparece em cima do gato e some. **Pausa de 2 s.** | Helena `escuta` | gato e praia | abrir a questão |
-| 3 | “Este é o lugar de montar.” | conjunto | A câmera abre: o Estúdio inteiro aparece, com as gavetas, a mesa vazia e o palco. A Helena sai do quadro e a voz continua. | Helena `apresentar` | gavetas e palco | localizar |
-| 4 | “Olha a bandeira piscando aqui.” | próximo | A bandeira tracejada pisca na mesa vazia. A mão de criança chega e para em cima dela. | só a voz da Helena | gavetas | destino antes do gesto |
-| 5 | “aparece o bloco Começar.” | próximo | A mão toca; o bloco amarelo Começar aparece no lugar da bandeira, com o gato dentro. | só a voz da Helena | mão | primeiro gesto |
-| 6 | “Agora eu toco na gaveta azul.” | conjunto | A mão vai até a gaveta azul e toca; a gaveta abre com o Andar e o Pular. | só a voz da Helena | bloco Começar | onde procurar |
-| 7 | “com as pegadas, é o Andar.” | próximo | O bloco das pegadas ganha um contorno claro. A mão para ao lado dele. | só a voz da Helena | gaveta aberta | reconhecer pela figura |
-| 8 | “e ele encaixa sozinho!” | próximo | A mão toca; o Andar sai da gaveta e encaixa embaixo do Começar, com um toque curto. A gaveta fecha. | só a voz da Helena | bloco Começar | encaixe |
-| 9 | “O que vai acontecer quando a gente tocar na bandeira verde?” | conjunto | Os dois blocos à esquerda e o gato parado à direita. Só a bandeira verde do palco pulsa. **Pausa de 3 s.** O gato não anda. | Helena `escuta` | blocos e gato | prever |
-| 10 | “Agora é a sua vez!” | conjunto | A Helena volta ao lado do Estúdio. A mesa fica vazia de novo, com a bandeira tracejada piscando. | Helena `apresentar` | palco | passar a vez |
-| 11 | “toque em Verificar projeto.” | próximo | O botão Verificar projeto, igual ao da aula, aparece embaixo do Estúdio e pulsa uma vez. | Helena `apontar-d` | Estúdio | como terminar a parte |
+| 1 | “Lembra do gato que andou e depois pulou?” | próximo | O palco do jogo pronto, em cheio: o gato anda duas casas e pula, como na parte 1. | só a voz da Helena | praia | retomar o que ela viu |
+| 2 | “Aquele jogo já estava pronto.” | conjunto | A Helena ao lado do palco. O gato fica parado onde chegou. | Helena `apresentar` | palco | separar os dois jogos |
+| 3 | “Agora vamos montar o nosso!” | conjunto | Corte para o Estúdio novo: a mesa vazia e o gato na primeira casa. A Helena sai do quadro e a voz continua. | só a voz da Helena | gavetas e palco | mostrar que é outro jogo |
+| 4 | “Olha a mesa vazia.” | conjunto | Só a mesa vazia ganha um contorno. | só a voz da Helena | gavetas e palco | localizar |
+| 5 | “Como a gente faz o gato andar?” | próximo | Um ponto de interrogação aparece em cima do gato e some. **Pausa de 2 s.** | Helena `escuta` | gato e praia | abrir a questão |
+| 6 | “Cada bloco conta para o gato uma coisa para fazer.” | conjunto | A câmera volta à mesa e às gavetas. Nada fica em destaque. | só a voz da Helena | gavetas e palco | para que serve o bloco |
+| 7 | “Olha a bandeira piscando na mesa.” | próximo | A bandeira tracejada pisca na mesa vazia. A mão de criança chega e para em cima dela. | só a voz da Helena | gavetas | destino antes do gesto |
+| 8 | “aparece o bloco Começar.” | próximo | A mão toca; o bloco amarelo Começar aparece no lugar da bandeira, com o gato dentro. | só a voz da Helena | mão | primeiro gesto |
+| 9 | “Agora eu toco na gaveta azul.” | conjunto | A mão vai até a gaveta azul e toca; a gaveta abre com o Andar e o Pular. | só a voz da Helena | bloco Começar | onde procurar |
+| 10 | “com as pegadas, é o Andar.” | próximo | O bloco das pegadas ganha um contorno claro. A mão para ao lado dele. | só a voz da Helena | gaveta aberta | reconhecer pela figura |
+| 11 | “e ele encaixa sozinho!” | próximo | A mão toca; o Andar sai da gaveta e encaixa embaixo do Começar, com um toque curto. A gaveta fecha. | só a voz da Helena | bloco Começar | encaixe |
+| 12 | “esta outra bandeira, a verde,” | conjunto | Os dois blocos à esquerda e o gato parado. Só a bandeira verde, em cima do palco, ganha o anel. | só a voz da Helena | blocos e gato | separar as duas bandeiras |
+| 13 | “O que vai acontecer quando a gente tocar nela?” | conjunto | Os blocos e a bandeira verde continuam à vista. **Pausa de 3 s.** O gato não anda. | Helena `escuta` | blocos e gato | prever |
+| 14 | “Agora é a sua vez!” | conjunto | A Helena volta ao lado do Estúdio. A mesa fica vazia de novo, com a bandeira tracejada piscando. | Helena `apresentar` | palco | passar a vez |
+| 15 | “Toque na bandeira que pisca na mesa.” | conjunto | Só a bandeira tracejada pisca. Um alvo por vez: ela, a gaveta azul e a bandeira verde, na ordem da fala. | só a voz da Helena | Helena e palco | os toques na ordem |
+| 16 | “Agora toque na bandeira verde, em cima do jogo.” | conjunto | O anel passa para a bandeira verde. O gato continua parado. | só a voz da Helena | mesa e gato | como o jogo começa |
+| 17 | “Toque em Verificar projeto.” | próximo | O botão Verificar projeto, igual ao da aula, aparece embaixo do Estúdio e pulsa uma vez. | Helena `apontar-d` | Estúdio | como terminar a parte |
 
-**Termina em:** mesa vazia com a bandeira tracejada piscando, gato parado e botão Verificar projeto à vista.
+**Termina em:** mesa vazia com a bandeira tracejada, gato parado na primeira casa e botão Verificar projeto à vista.
 
 **Acervo usado:** `gaveta-quando`, `gaveta-mover`, `fantasma-comecar`, `bloco-comecar`, `bloco-andar`, `mao-crianca`, `palco-praia`, `gato`, `bandeira-verde`, `botao-verificar`.
 
@@ -72,14 +78,14 @@ Duração estimada: 47 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-faisca-a01-p04 · O gato do seu jeito
 
-Duração estimada: 45 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 46 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O gato anda e pula, e foi você quem montou!” | conjunto | O Estúdio com os três blocos. O gato anda uma casa e pula. | Helena `comemorar` | blocos | reconhecer a autoria |
 | 2 | “Olha este número, no bloco Andar.” | detalhe | O 1 com o quadradinho, no bloco Andar, ganha um contorno claro. | só a voz da Helena | os outros blocos | olhar o que importa |
 | 3 | “Eu toco no número e escolho outro.” | detalhe | A mão toca no número; o menu abre com 1 a 5, cada um com os seus quadradinhos. A mão toca no 2. | só a voz da Helena | fila de blocos | um gesto |
-| 4 | “uma casa… duas casas!” | próximo | O gato anda; cada casa do palco acende quando é contada. Ele para na segunda. | só a voz da Helena | blocos | número e quantidade |
+| 4 | “uma casa… duas casas!” | próximo | O gato anda; cada casa do palco acende quando é contada. Na segunda ele para e completa o pulo. | só a voz da Helena | blocos | número e quantidade |
 | 5 | “Mostra nos dedos!” | médio da professora | A Helena mostra a mão aberta e espera. **Pausa de 3 s.** | Helena `escuta` | Estúdio | escolher |
 | 6 | “Mudou de ideia? Pode trocar de novo.” | conjunto | O menu dos números abre e fica aberto, sem nenhum escolhido. | Helena `apresentar` | palco | dar segurança para mudar |
 | 7 | “toque em Enviar meu projeto.” | próximo | O botão Enviar meu projeto aparece embaixo do Estúdio e pulsa. Depois, a janela com o botão Enviar. | Helena `apontar-d` | Estúdio | como terminar a aula |

@@ -165,14 +165,14 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: O gato anda\n\nO gato está parado na praia. Por que ele não anda? Porque ninguém contou para ele o que fazer! É para isso que servem os blocos. Este é o lugar de montar. Olha a bandeira piscando aqui. Eu toco nela, e aparece o bloco Começar. Agora eu toco na gaveta azul. Ela abre. Este bloco, com as pegadas, é o Andar. Eu toco nele… e ele encaixa sozinho! O gato já sabe o que fazer. O que vai acontecer quando a gente tocar na bandeira verde? Agora é a sua vez! Toque na bandeira que pisca e depois ponha o Andar. Se o gato andar, toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a01-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/oi-gato.storyboard.md."
+      "plannedVideo": "Título: O gato anda\n\nLembra do gato que andou e depois pulou? Aquele jogo já estava pronto. Agora vamos montar o nosso! Olha a mesa vazia. Como a gente faz o gato andar? Com os blocos! Cada bloco conta para o gato uma coisa para fazer. Olha a bandeira piscando na mesa. Eu toco nela, e aparece o bloco Começar. Agora eu toco na gaveta azul. Ela abre. Este bloco, com as pegadas, é o Andar. Eu toco nele… e ele encaixa sozinho! O gato já sabe o que fazer. E esta outra bandeira, a verde, faz o jogo começar. O que vai acontecer quando a gente tocar nela? Agora é a sua vez! Toque na bandeira que pisca na mesa. Abra a gaveta azul e toque nas pegadas. Agora toque na bandeira verde, em cima do jogo. O gato andou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a01-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/oi-gato.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque na bandeira que está piscando. Depois, ponha o Andar. Funcionou? Toque em Verificar projeto."
+        "text": "Toque na bandeira que pisca. Na gaveta azul, toque nas pegadas. Toque na bandeira verde. Andou? Toque em Verificar projeto."
       }
     },
     {
@@ -189,7 +189,7 @@
     },
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: O gato do seu jeito\n\nO gato anda e pula, e foi você quem montou! Agora ele vai ficar do seu jeito. Olha este número, no bloco Andar. Ele diz quantas casas o gato anda. Eu toco no número e escolho outro. Escolhi o dois. Conta comigo: uma casa… duas casas! E o seu gato, quantas casas vai andar? Mostra nos dedos! Agora é a sua vez! Escolha o número e toque na bandeira verde. Mudou de ideia? Pode trocar de novo. Quando ficar do seu jeito, toque em Enviar meu projeto. Vai aparecer uma pergunta, e aí você toca em Enviar.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a01-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/oi-gato.storyboard.md."
+      "plannedVideo": "Título: O gato do seu jeito\n\nO gato anda e pula, e foi você quem montou! Agora ele vai ficar do seu jeito. Olha este número, no bloco Andar. Ele diz quantas casas o gato anda. Eu toco no número e escolho outro. Escolhi o dois. Conta comigo: uma casa… duas casas! E o pulo! E o seu gato, quantas casas vai andar? Mostra nos dedos! Agora é a sua vez! Escolha o número e toque na bandeira verde. Mudou de ideia? Pode trocar de novo. Quando ficar do seu jeito, toque em Enviar meu projeto. Vai aparecer uma pergunta, e aí você toca em Enviar.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a01-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/oi-gato.storyboard.md."
     },
     {
       "key": "ponte-parte-4",
@@ -220,7 +220,7 @@
           "files": {
             "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Oi, Gato!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
             "style.css": "",
-            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 0, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
           },
           "extraFiles": [],
           "assets": [],
@@ -238,7 +238,7 @@
                     "elenco": [
                       {
                         "quem": "pronta:gato",
-                        "coluna": 1,
+                        "coluna": 0,
                         "linha": 2
                       }
                     ]
@@ -262,7 +262,7 @@
               "casas": [
                 {
                   "quem": "pronta:gato",
-                  "coluna": 1,
+                  "coluna": 0,
                   "linha": 2
                 }
               ]
@@ -284,7 +284,7 @@
         "projectExamples": {
           "version": 1,
           "examples": {
-            "cea00002-0000-4000-8000-000000000011": {
+            "cea00002-0000-4000-8000-000000000021": {
               "formatVersion": 2,
               "projectTools": [],
               "id": "oi-gato-inicio",
@@ -295,7 +295,7 @@
               "files": {
                 "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Oi, Gato!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
                 "style.css": "",
-                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 0, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
               },
               "extraFiles": [],
               "assets": [],
@@ -313,7 +313,7 @@
                         "elenco": [
                           {
                             "quem": "pronta:gato",
-                            "coluna": 1,
+                            "coluna": 0,
                             "linha": 2
                           }
                         ]
@@ -337,7 +337,7 @@
                   "casas": [
                     {
                       "quem": "pronta:gato",
-                      "coluna": 1,
+                      "coluna": 0,
                       "linha": 2
                     }
                   ]
@@ -356,7 +356,7 @@
                 }
               ]
             },
-            "cea00002-0000-4000-8000-000000000012": {
+            "cea00002-0000-4000-8000-000000000022": {
               "formatVersion": 2,
               "projectTools": ["sz_cv_andar", "sz_frame_cv_comecar"],
               "id": "oi-gato-etapa-1",
@@ -367,7 +367,7 @@
               "files": {
                 "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Oi, Gato!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
                 "style.css": "",
-                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 1);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 0, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 1);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
               },
               "extraFiles": [],
               "assets": [],
@@ -385,7 +385,7 @@
                         "elenco": [
                           {
                             "quem": "pronta:gato",
-                            "coluna": 1,
+                            "coluna": 0,
                             "linha": 2
                           }
                         ]
@@ -422,7 +422,7 @@
                   "casas": [
                     {
                       "quem": "pronta:gato",
-                      "coluna": 1,
+                      "coluna": 0,
                       "linha": 2
                     }
                   ]
@@ -459,7 +459,7 @@
                 }
               ]
             },
-            "cea00002-0000-4000-8000-000000000013": {
+            "cea00002-0000-4000-8000-000000000023": {
               "formatVersion": 2,
               "projectTools": ["sz_cv_andar", "sz_cv_pular", "sz_frame_cv_comecar"],
               "id": "oi-gato-etapa-2",
@@ -470,7 +470,7 @@
               "files": {
                 "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Oi, Gato!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
                 "style.css": "",
-                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 1);\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 0, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 1);\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
               },
               "extraFiles": [],
               "assets": [],
@@ -488,7 +488,7 @@
                         "elenco": [
                           {
                             "quem": "pronta:gato",
-                            "coluna": 1,
+                            "coluna": 0,
                             "linha": 2
                           }
                         ]
@@ -530,7 +530,7 @@
                   "casas": [
                     {
                       "quem": "pronta:gato",
-                      "coluna": 1,
+                      "coluna": 0,
                       "linha": 2
                     }
                   ]
@@ -573,7 +573,7 @@
                 }
               ]
             },
-            "cea00002-0000-4000-8000-000000000014": {
+            "cea00002-0000-4000-8000-000000000024": {
               "formatVersion": 2,
               "projectTools": ["sz_cv_andar", "sz_cv_pular", "sz_frame_cv_comecar"],
               "id": "oi-gato-etapa-3",
@@ -584,7 +584,7 @@
               "files": {
                 "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Oi, Gato!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
                 "style.css": "",
-                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 3);\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 0, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 3);\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
               },
               "extraFiles": [],
               "assets": [],
@@ -602,7 +602,7 @@
                         "elenco": [
                           {
                             "quem": "pronta:gato",
-                            "coluna": 1,
+                            "coluna": 0,
                             "linha": 2
                           }
                         ]
@@ -644,7 +644,7 @@
                   "casas": [
                     {
                       "quem": "pronta:gato",
-                      "coluna": 1,
+                      "coluna": 0,
                       "linha": 2
                     }
                   ]
@@ -690,16 +690,16 @@
           },
           "sections": {
             "primeiro-passo": {
-              "entryExampleId": "cea00002-0000-4000-8000-000000000011",
-              "solutionExampleId": "cea00002-0000-4000-8000-000000000012"
+              "entryExampleId": "cea00002-0000-4000-8000-000000000021",
+              "solutionExampleId": "cea00002-0000-4000-8000-000000000022"
             },
             "segundo-passo": {
-              "entryExampleId": "cea00002-0000-4000-8000-000000000012",
-              "solutionExampleId": "cea00002-0000-4000-8000-000000000013"
+              "entryExampleId": "cea00002-0000-4000-8000-000000000022",
+              "solutionExampleId": "cea00002-0000-4000-8000-000000000023"
             },
             "do-seu-jeito": {
-              "entryExampleId": "cea00002-0000-4000-8000-000000000013",
-              "solutionExampleId": "cea00002-0000-4000-8000-000000000014"
+              "entryExampleId": "cea00002-0000-4000-8000-000000000023",
+              "solutionExampleId": "cea00002-0000-4000-8000-000000000024"
             }
           }
         }
@@ -739,9 +739,14 @@
             "label": "O gato anda quando o jogo começa.",
             "hint": "Abra a gaveta azul e toque no bloco das pegadas. Ele fica embaixo da bandeira.",
             "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_andar",
-              "withinBlock": "sz_frame_cv_comecar"
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "walk",
+                  "who": "pronta:gato",
+                  "when": "comecar"
+                }
+              ]
             }
           }
         ]
@@ -761,13 +766,53 @@
         "blockIds": ["video-parte-3"],
         "projectChecks": [
           {
+            "id": "andar-de-novo",
+            "label": "O gato anda quando o jogo começa.",
+            "hint": "Abra a gaveta azul e toque no bloco das pegadas. Ele fica embaixo da bandeira.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "walk",
+                  "who": "pronta:gato",
+                  "when": "comecar"
+                }
+              ]
+            }
+          },
+          {
             "id": "pular",
             "label": "O gato também pula.",
             "hint": "Abra a gaveta azul e toque no Pular. Ele fica embaixo do Andar.",
             "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_pular",
-              "withinBlock": "sz_frame_cv_comecar"
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "jump",
+                  "who": "pronta:gato",
+                  "when": "comecar"
+                }
+              ]
+            }
+          },
+          {
+            "id": "andar-e-depois-pular",
+            "label": "O gato anda e, depois, pula.",
+            "hint": "Ele pulou primeiro. Ponha o Pular embaixo do Andar.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "walk",
+                  "who": "pronta:gato",
+                  "when": "comecar"
+                },
+                {
+                  "does": "jump",
+                  "who": "pronta:gato",
+                  "when": "comecar"
+                }
+              ]
             }
           }
         ]
@@ -791,9 +836,14 @@
             "label": "O gato anda quando o jogo começa.",
             "hint": "Abra a gaveta azul e toque no bloco das pegadas. Ele fica embaixo da bandeira.",
             "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_andar",
-              "withinBlock": "sz_frame_cv_comecar"
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "walk",
+                  "who": "pronta:gato",
+                  "when": "comecar"
+                }
+              ]
             }
           },
           {
@@ -801,9 +851,34 @@
             "label": "O gato também pula.",
             "hint": "Abra a gaveta azul e toque no Pular. Ele fica embaixo do Andar.",
             "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_pular",
-              "withinBlock": "sz_frame_cv_comecar"
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "jump",
+                  "who": "pronta:gato",
+                  "when": "comecar"
+                }
+              ]
+            }
+          },
+          {
+            "id": "andar-e-depois-pular-no-fim",
+            "label": "O gato anda e, depois, pula.",
+            "hint": "Ele pulou primeiro. Ponha o Pular embaixo do Andar.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "walk",
+                  "who": "pronta:gato",
+                  "when": "comecar"
+                },
+                {
+                  "does": "jump",
+                  "who": "pronta:gato",
+                  "when": "comecar"
+                }
+              ]
             }
           }
         ],

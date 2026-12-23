@@ -36,6 +36,8 @@ criacao-de-jogos-faisca-a06-p02
 
 [thoughtful] Continuam vazios. O jogo ainda não sabe guardar as estrelas.
 
+[interested, animated voice] É a mesma estrela. Cada vez que o gato encosta nela, você ganha mais uma lá em cima.
+
 [confident, clear, unhurried voice] Este bloco já está pronto. É o Encostar: ele percebe quando o gato chega na estrela. Eu toco nele primeiro.
 
 [confident, clear, unhurried voice] Agora, na gaveta verde, eu toco em Ganhar estrela. Ele encaixa no fim da fila do Encostar.
@@ -44,13 +46,13 @@ criacao-de-jogos-faisca-a06-p02
 
 [upbeat, encouraging voice] Agora é a sua vez! Toque no Encostar e ponha a estrela. Depois, toque na bandeira verde e conte. Funcionou? Toque em Verificar projeto.
 
-**Na tela.** No "o gato anda, encosta na estrela, e ela foge para a frente.", o palco: o gato anda e alcança a estrela; ela foge uma casa, e o gato dá um pulinho. Acontece de novo. No "encheram?", os três lugares do placar, vazios. **Pausa de 2 s.** No "Este bloco já está pronto.", o Estúdio. Entre os grupos prontos, só o do Encostar ganha um contorno; os outros ficam apagados. No "Eu toco nele primeiro.", a mão toca no Encostar; o espaço no fim do grupo pulsa. No "Ele encaixa no fim da fila do Encostar.", a gaveta verde abre, a mão toca em Ganhar estrela e o bloco encaixa. No "O que vai mudar lá em cima quando o gato encostar?", blocos prontos, gato no começo e placar vazio. **Pausa de 3 s.** No "Agora é a sua vez!", o bloco Ganhar estrela some da mesa. A Helena volta.
+**Na tela.** No "o gato anda, encosta na estrela, e ela foge para a frente.", o palco: o gato anda e alcança a estrela; ela foge uma casa, e o gato dá um pulinho. Acontece de novo. No "encheram?", os três lugares do placar, vazios. **Pausa de 2 s.** No "você ganha mais uma lá em cima.", a câmera aproxima dos três lugares do placar. Os três pulsam, um depois do outro, e continuam vazios. No "Este bloco já está pronto.", o Estúdio. Entre os grupos prontos, só o do Encostar ganha um contorno; os outros ficam apagados. No "Eu toco nele primeiro.", a mão toca no Encostar; o espaço no fim do grupo pulsa. No "Ele encaixa no fim da fila do Encostar.", a gaveta verde abre, a mão toca em Ganhar estrela e o bloco encaixa. No "O que vai mudar lá em cima quando o gato encostar?", blocos prontos, gato no começo e placar vazio. **Pausa de 3 s.** No "Agora é a sua vez!", o bloco Ganhar estrela some da mesa. A Helena volta.
 
-**Recado do Zappy na página.** Toque no bloco Encostar. Depois, ponha a estrela da gaveta verde. Funcionou? Toque em Verificar projeto.
+**Recado do Zappy na página.** Toque no bloco Encostar. Depois, ponha a estrela da gaveta verde. Toque na bandeira verde e conte. Funcionou? Toque em Verificar projeto.
 
 **Na aula.** Pôr o Ganhar estrela no bloco Encostar.
 
-**O que o Estúdio confere.** Encostou, ganhou uma estrela.
+**O que o Estúdio confere.** O gato encosta na estrela três vezes. Encostou, ganhou uma estrela. Encostou, ganhou! Com três estrelas, tem festa.
 
 ## Um som para cada estrela
 
@@ -70,13 +72,13 @@ criacao-de-jogos-faisca-a06-p03
 
 [upbeat, encouraging voice] Agora é a sua vez! Toque no Encostar, ponha o Som e jogue de novo. Funcionou? Toque em Verificar projeto.
 
-**Na tela.** No "Uma, duas, três estrelas… e festa!", o palco: os três lugares do placar enchem, um em cada número, e o gato comemora. No "Agora fecha os olhos e escuta.", a Helena fecha os olhos e bate três palmas, com o mesmo intervalo. A imagem não mostra número. No "Quantas palmas eu bati?", a Helena espera, com as mãos juntas. **Pausa de 3 s.** No "Foram três!", a Helena mostra três dedos. No "Eu toco no Encostar.", o Estúdio. A mão toca no Encostar; o espaço no fim do grupo pulsa. No "eu toco no Som.", a gaveta rosa abre, a mão toca no Som e ele encaixa embaixo do Ganhar estrela. No "acontece tudo o que está ali.", os blocos do grupo acendem de cima para baixo, um por vez. No "Quantas vezes o som vai tocar no jogo inteiro?", blocos prontos e placar vazio. Nenhum som. **Pausa de 3 s.** No "Agora é a sua vez!", o Som some da mesa. A Helena volta.
+**Na tela.** No "Uma, duas, três estrelas… e festa!", o palco: os três lugares do placar enchem, um em cada número, e o gato comemora. No "Agora fecha os olhos e escuta.", a Helena fecha os olhos e bate três palmas de verdade, com o mesmo intervalo. A imagem não mostra número. **Pausa de 3 s** para as palmas. No "Quantas palmas eu bati?", a Helena espera, com as mãos juntas. **Pausa de 3 s.** No "Foram três!", a Helena mostra três dedos. No "Eu toco no Encostar.", o Estúdio. A mão toca no Encostar; o espaço no fim do grupo pulsa. No "eu toco no Som.", a gaveta rosa abre, a mão toca no Som e ele encaixa embaixo do Ganhar estrela. No "acontece tudo o que está ali.", os blocos do grupo acendem de cima para baixo, um por vez. No "Quantas vezes o som vai tocar no jogo inteiro?", blocos prontos e placar vazio. Nenhum som. **Pausa de 3 s.** No "Agora é a sua vez!", o Som some da mesa. A Helena volta.
 
-**Recado do Zappy na página.** Toque no bloco Encostar. Depois, ponha o Som da gaveta rosa. Funcionou? Toque em Verificar projeto.
+**Recado do Zappy na página.** Toque no bloco Encostar. Depois, ponha o Som da gaveta rosa. Toque na bandeira verde e escute. Funcionou? Toque em Verificar projeto.
 
 **Na aula.** Pôr um som no bloco Encostar.
 
-**O que o Estúdio confere.** Cada estrela faz um som.
+**O que o Estúdio confere.** O gato encosta na estrela três vezes. Encostou, ganhou uma estrela. Encostou, ganhou! Com três estrelas, tem festa. Cada estrela faz um som.
 
 ## O lugar do seu jogo
 
@@ -100,7 +102,7 @@ criacao-de-jogos-faisca-a06-p04
 
 **Na aula.** Escolher outro lugar, conferir que o combinado continua e enviar o jogo.
 
-**O que o Estúdio confere.** Encostou, ganhou uma estrela. Cada estrela faz um som.
+**O que o Estúdio confere.** O gato encosta na estrela três vezes. Encostou, ganhou uma estrela. Encostou, ganhou! Com três estrelas, tem festa. Cada estrela faz um som.
 
 ## Para observar
 

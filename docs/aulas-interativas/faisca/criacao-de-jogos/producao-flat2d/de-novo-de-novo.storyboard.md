@@ -63,19 +63,21 @@ Duração estimada: 40 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-faisca-a04-p04 · A música da dança
 
-Duração estimada: 56 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estudio-cena-viva`
+Duração estimada: 70 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Vamos pôr um sino?” | médio da professora | A Helena faz o gesto de balançar um sininho. | Helena `apresentar` | Estúdio | convite |
-| 2 | “Na gaveta rosa, este bloco tem um sino.” | conjunto | A mão toca na gaveta rosa; o bloco do sino aparece. | só a voz da Helena | blocos | onde procurar |
-| 3 | “ele encaixa depois do Repetir.” | próximo | A mão toca; o bloco do sino encaixa embaixo do Repetir, do lado de fora. | só a voz da Helena | Repetir e Pular | encaixe |
-| 4 | “do lado de fora.” | detalhe | O contorno passa em volta do Repetir e, depois, em volta do sino. | só a voz da Helena | blocos | dentro e fora |
-| 5 | “E se o sino ficar lá dentro?” | conjunto | O Zappy entra pelo lado do palco, longe dos blocos, e pergunta. | Zappy fala | blocos | uma ideia para experimentar |
-| 6 | “ele repete junto com o pulo.” | próximo | A mão arrasta o sino para dentro do Repetir, embaixo do Pular. Nada toca. | Zappy `celebrando` | Começar | comparar os dois lugares |
-| 7 | “o final nunca chega.” | detalhe | Com o oito deitado, o pontinho dá voltas no Repetir e não passa para o bloco de baixo. | só a voz da Helena | bloco do sino | explicar sem erro |
-| 8 | “vai ter o sino dentro ou no fim?” | comparação | As duas montagens lado a lado, uma com o sino dentro e a outra com ele no fim. **Pausa de 3 s.** | Helena `escuta` | tudo | escolher |
-| 9 | “Agora é a sua vez!” | conjunto | A mesa volta ao Repetir com o Pular dentro, sem o sino. | Helena `apresentar` | palco | passar a vez |
+| 1 | “Toque no botão vermelho, do quadradinho,” | próximo | O sapo pula sem parar. A mão toca no botão vermelho, ao lado da bandeira verde, e ele para. | só a voz da Helena | mesa de montar | parar antes de mudar o jogo |
+| 2 | “Vamos pôr um sino?” | médio da professora | A Helena faz o gesto de balançar um sininho. | Helena `apresentar` | Estúdio | convite |
+| 3 | “Na gaveta rosa, este bloco tem um sino.” | conjunto | A mão toca na gaveta rosa; o bloco do sino aparece. | só a voz da Helena | blocos | onde procurar |
+| 4 | “ele encaixa depois do Repetir.” | próximo | A mão toca; o bloco do sino encaixa embaixo do Repetir, do lado de fora. | só a voz da Helena | Repetir e Pular | encaixe |
+| 5 | “o sino toca uma vez só.” | detalhe | O Repetir está no 3. O contorno passa em volta dele e, depois, em volta do sino. No palco: três pulos e um sino. | só a voz da Helena | blocos | dentro e fora |
+| 6 | “E se o sino ficar lá dentro?” | conjunto | O Zappy entra pelo lado do palco, longe dos blocos, e pergunta. | Zappy fala | blocos | uma ideia para experimentar |
+| 7 | “levo com o dedo e solto embaixo do Pular.” | próximo | A mão segura o sino, leva devagar para dentro do Repetir e solta embaixo do Pular. | Zappy `celebrando` | Começar | comparar os dois lugares |
+| 8 | “Agora são três pulos e três sinos.” | próximo | No palco, cada pulo vem com um sino: três de cada. | só a voz da Helena | blocos | ouvir a diferença |
+| 9 | “o final nunca chega.” | detalhe | Com o oito deitado, o pontinho dá voltas no Repetir e não passa para o bloco de baixo. | só a voz da Helena | bloco do sino | explicar sem erro |
+| 10 | “vai ter o sino dentro ou no fim?” | comparação | As duas montagens lado a lado, uma com o sino dentro e a outra com ele no fim. **Pausa de 3 s.** | Helena `escuta` | tudo | escolher |
+| 11 | “Agora é a sua vez!” | conjunto | A mesa volta ao Repetir com o Pular dentro, sem o sino. | Helena `apresentar` | palco | passar a vez |
 
 **Voz do Zappy:** “E se o sino ficar lá dentro?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

@@ -16,17 +16,21 @@
 
 [long pause]
 
-[curious] O gato está parado na praia. Por que ele não anda? [short pause] Porque ninguém contou para ele o que fazer!
+[pleased, lively voice] Lembra do gato que andou e depois pulou? Aquele jogo já estava pronto. Agora vamos montar o nosso!
 
-[interested, animated voice] É para isso que servem os blocos. Este é o lugar de montar.
+[curious] Olha a mesa vazia. Como a gente faz o gato andar?
 
-[confident, clear, unhurried voice] Olha a bandeira piscando aqui. Eu toco nela, e aparece o bloco Começar.
+[interested, animated voice] Com os blocos! Cada bloco conta para o gato uma coisa para fazer.
+
+[confident, clear, unhurried voice] Olha a bandeira piscando na mesa. Eu toco nela, e aparece o bloco Começar.
 
 [confident, clear, unhurried voice] Agora eu toco na gaveta azul. Ela abre. Este bloco, com as pegadas, é o Andar. Eu toco nele… e ele encaixa sozinho!
 
-[curious] O gato já sabe o que fazer. O que vai acontecer quando a gente tocar na bandeira verde?
+[interested, animated voice] O gato já sabe o que fazer. E esta outra bandeira, a verde, faz o jogo começar.
 
-[upbeat, encouraging voice] Agora é a sua vez! Toque na bandeira que pisca e depois ponha o Andar. Se o gato andar, toque em Verificar projeto.
+[curious] O que vai acontecer quando a gente tocar nela?
+
+[upbeat, encouraging voice] Agora é a sua vez! Toque na bandeira que pisca na mesa. Abra a gaveta azul e toque nas pegadas. Agora toque na bandeira verde, em cima do jogo. O gato andou? Toque em Verificar projeto.
 
 [long pause]
 
@@ -48,7 +52,7 @@
 
 [confident, clear, unhurried voice] Olha este número, no bloco Andar. Ele diz quantas casas o gato anda. Eu toco no número e escolho outro.
 
-[engaging, energetic, conversational voice] Escolhi o dois. Conta comigo: uma casa… duas casas!
+[engaging, energetic, conversational voice] Escolhi o dois. Conta comigo: uma casa… duas casas! E o pulo!
 
 [curious] E o seu gato, quantas casas vai andar? Mostra nos dedos!
 
@@ -74,7 +78,9 @@
 
 [long pause]
 
-[curious] Eu toco no gato, e nada. Toco de novo… nada! O que está faltando?
+[pleased, lively voice] O gato que pulava com o toque já veio pronto. Agora vamos montar o nosso! Olha a mesa vazia.
+
+[curious] Eu toco na bandeira verde e, depois, no gato… e nada! O que está faltando?
 
 [interested, animated voice] Falta um bloco que espera o toque. Ele fica na gaveta amarela, a da bandeira, e tem uma mãozinha. O nome dele é Ao tocar.
 
@@ -98,7 +104,7 @@
 
 [curious] Que duas coisas o gato vai fazer quando você tocar nele?
 
-[upbeat, encouraging voice] Agora é a sua vez! Ponha o Som embaixo do Pular. Depois, toque na bandeira verde e no gato. Funcionou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Ponha o Som embaixo do Pular. Toque na bandeira verde e, depois, no gato. Funcionou? Toque em Verificar projeto.
 
 [long pause]
 
@@ -114,7 +120,7 @@
 
 [curious] E o seu gato, como vai ficar quando você tocar nele?
 
-[upbeat, encouraging voice] Agora é a sua vez! Escolha um som ou uma carinha, toque na bandeira verde e toque no gato. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
+[upbeat, encouraging voice] Agora é a sua vez! Se quiser, experimente outro som ou uma carinha. Toque na bandeira verde e, depois, no gato. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
 
 [long pause]
 
@@ -142,7 +148,7 @@
 
 [curious] Olha onde ele está. Já chegou embaixo da estrela?
 
-[thoughtful] Ainda não! Falta mais um pouquinho. Tudo bem: agora eu sei onde ele parou.
+[thoughtful] Ainda não! Falta mais um pouquinho. Tudo bem: agora eu sei onde ele parou. Quando eu tocar na bandeira de novo, ele volta para o começo e tenta outra vez.
 
 [upbeat, encouraging voice] Agora é a sua vez! Ponha um Andar e toque na bandeira verde. Se faltar, ponha mais um. Quando o gato parar embaixo da estrela, toque em Verificar projeto.
 
@@ -158,9 +164,9 @@
 
 [interested, animated voice] Repare: eu mudei só um bloco. Os outros continuam iguais.
 
-[curious] Será que agora ele chega? Escuta com atenção: quando ele encosta na estrela, toca um sino.
+[curious] Será que agora ele chega? Olha a cara dele e escuta: quando ele chega na estrela, fica feliz e toca um sino.
 
-[upbeat, encouraging voice] Agora é a sua vez! Ponha mais um Andar e mude a setinha dele. Depois, toque na bandeira verde. Ouviu o sino? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Ponha mais um Andar e mude a setinha dele. Depois, toque na bandeira verde. O gato chegou e ficou feliz? Toque em Verificar projeto.
 
 [long pause]
 
@@ -174,7 +180,7 @@
 
 [confident, clear, unhurried voice] No seu jogo, dá para tentar outro caminho só trocando as setas. Eu toco em uma setinha e escolho outra.
 
-[upbeat, encouraging voice] Agora é a sua vez! Mude as setas e toque na bandeira verde. O gato não chegou? Olhe onde ele parou e mude mais uma. Quando ouvir o sino, toque em Enviar meu projeto e, depois, em Enviar.
+[upbeat, encouraging voice] Agora é a sua vez! Se quiser, experimente outro caminho: mude as setas e toque na bandeira verde. O gato não chegou? Olhe onde ele parou e mude mais uma. Quando ouvir o sino, toque em Enviar meu projeto e, depois, em Enviar.
 
 [long pause]
 
@@ -224,19 +230,21 @@
 
 [long pause]
 
+[interested, animated voice] O seu sapo está pulando sem parar? Toque no botão vermelho, do quadradinho, e ele para.
+
 [engaging, energetic, conversational voice] Toda dança fica melhor com música. Vamos pôr um sino?
 
 [confident, clear, unhurried voice] Na gaveta rosa, este bloco tem um sino. Eu toco nele, e ele encaixa depois do Repetir.
 
-[thoughtful] Olha onde ele ficou: do lado de fora. Então ele toca uma vez só, quando os pulos acabam.
+[thoughtful] Olha onde ele ficou: do lado de fora. O sapo dá três pulos e, no fim, o sino toca uma vez só.
 
-[curious] E se o sino ficar lá dentro? [short pause] Que ideia, Zappy! Lá dentro, ele repete junto com o pulo.
+[curious] E se o sino ficar lá dentro? [short pause] Que ideia, Zappy! Eu seguro o sino, levo com o dedo e solto embaixo do Pular. Agora são três pulos e três sinos.
 
 [interested, animated voice] Só um segredo: se o sapo pula sem parar, o final nunca chega. Para ouvir o sino no fim, escolha um número.
 
 [curious] E a sua dança, vai ter o sino dentro ou no fim?
 
-[upbeat, encouraging voice] Agora é a sua vez! Ponha o sino e toque na bandeira verde. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
+[upbeat, encouraging voice] Agora é a sua vez! Se quiser, experimente o sino. Toque na bandeira verde e escute. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
 
 [long pause]
 
@@ -280,7 +288,7 @@
 
 [curious] E se a luz ficar apagada, o gato pula?
 
-[upbeat, encouraging voice] Agora é a sua vez! Toque no gato, ponha o Ao acender e, embaixo dele, o Pular. Depois, toque na bandeira verde e acenda a luz. Funcionou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Toque no gato, embaixo do palco. Ponha o Ao acender e, embaixo dele, o Pular. Depois, toque na bandeira verde: fica escuro outra vez. Agora toque na lâmpada do palco. O gato pulou? Toque em Verificar projeto.
 
 [long pause]
 
@@ -294,7 +302,7 @@
 
 [curious] O que o seu gato vai fazer quando a luz chegar?
 
-[upbeat, encouraging voice] Agora é a sua vez! Escolha mais uma coisa, toque na bandeira verde e acenda a luz. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
+[upbeat, encouraging voice] Agora é a sua vez! Se quiser, experimente mais uma coisa. Toque na bandeira verde e acenda a luz. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
 
 [long pause]
 
@@ -319,6 +327,8 @@
 [curious] E os três lugares aqui de cima, encheram?
 
 [thoughtful] Continuam vazios. O jogo ainda não sabe guardar as estrelas.
+
+[interested, animated voice] É a mesma estrela. Cada vez que o gato encosta nela, você ganha mais uma lá em cima.
 
 [confident, clear, unhurried voice] Este bloco já está pronto. É o Encostar: ele percebe quando o gato chega na estrela. Eu toco nele primeiro.
 
@@ -380,7 +390,7 @@
 
 [confident, clear, unhurried voice] É o Começar, da gaveta amarela, o da bandeira. Eu toco nele, e ele vai para a mesa de montar. Embaixo dele vai o Andar, da gaveta azul.
 
-[curious] Conta as casas entre o gato e a estrela. De quantos Andar o gato precisa?
+[curious] Comece no gato. Conte cada casa em que ele vai pisar, até a da estrela. De quantos Andar ele precisa?
 
 [reassuring, encouraging voice] Se errar a conta, não tem problema: toque na bandeira verde, olhe onde ele parou e ponha mais um.
 
@@ -402,7 +412,7 @@
 
 [pleased, lively voice] Olha tudo o que o seu jogo já faz! Quando começa, o gato anda. Quando encosta, ele ganha a estrela. Quando você toca, ele pula.
 
-[engaging, energetic, conversational voice] E tudo isso foi você quem montou. Agora, quem decide o resto é você!
+[engaging, energetic, conversational voice] Você fez o gato andar até a estrela e pular com o seu toque! Agora, quem decide o resto é você!
 
 [interested, animated voice] Dá para trocar o som, pôr uma carinha ou fazer o gato pular de novo.
 

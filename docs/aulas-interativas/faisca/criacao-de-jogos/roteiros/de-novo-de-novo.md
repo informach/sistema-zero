@@ -70,37 +70,39 @@ criacao-de-jogos-faisca-a04-p03
 
 **Na tela.** No "Pulou, e pulou de novo!", o Estúdio com Repetir 2 e Pular. O sapo dá dois pulos. No "Que fila comprida!", só como ideia, num balão: uma fila de muitos blocos Pular que cresce até sair do quadro. O balão some. No "Eu toco no número do Repetir,", a mão toca no número; o menu abre com 2, 3, 4 e o oito deitado. No "Ele quer dizer sem parar!", o oito deitado acende, e um pontinho corre por ele, dando voltas. No "três, quatro ou sem parar?", cada opção acende quando é falada e apaga. Nenhuma fica escolhida. **Pausa de 3 s.** No "Agora é a sua vez!", o menu fecha e o número continua no 2. A Helena volta.
 
-**Recado do Zappy na página.** Toque no número do Repetir e escolha outro. Funcionou? Toque em Verificar projeto.
+**Recado do Zappy na página.** Toque no número do Repetir e escolha outro. Toque na bandeira verde. Funcionou? Toque em Verificar projeto.
 
 **Na aula.** Mudar quantas vezes o sapo pula.
 
-**O que o Estúdio confere.** O sapo repete mais de duas vezes.
+**O que o Estúdio confere.** O pulo continua dentro do Repetir. O sapo pula mais de duas vezes.
 
 ## A música da dança
 
 criacao-de-jogos-faisca-a04-p04
 
+[interested, animated voice] O seu sapo está pulando sem parar? Toque no botão vermelho, do quadradinho, e ele para.
+
 [engaging, energetic, conversational voice] Toda dança fica melhor com música. Vamos pôr um sino?
 
 [confident, clear, unhurried voice] Na gaveta rosa, este bloco tem um sino. Eu toco nele, e ele encaixa depois do Repetir.
 
-[thoughtful] Olha onde ele ficou: do lado de fora. Então ele toca uma vez só, quando os pulos acabam.
+[thoughtful] Olha onde ele ficou: do lado de fora. O sapo dá três pulos e, no fim, o sino toca uma vez só.
 
-[curious] E se o sino ficar lá dentro? [short pause] Que ideia, Zappy! Lá dentro, ele repete junto com o pulo.
+[curious] E se o sino ficar lá dentro? [short pause] Que ideia, Zappy! Eu seguro o sino, levo com o dedo e solto embaixo do Pular. Agora são três pulos e três sinos.
 
 [interested, animated voice] Só um segredo: se o sapo pula sem parar, o final nunca chega. Para ouvir o sino no fim, escolha um número.
 
 [curious] E a sua dança, vai ter o sino dentro ou no fim?
 
-[upbeat, encouraging voice] Agora é a sua vez! Ponha o sino e toque na bandeira verde. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
+[upbeat, encouraging voice] Agora é a sua vez! Se quiser, experimente o sino. Toque na bandeira verde e escute. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
 
-**Na tela.** No "Vamos pôr um sino?", a Helena faz o gesto de balançar um sininho. No "Na gaveta rosa, este bloco tem um sino.", a mão toca na gaveta rosa; o bloco do sino aparece. No "ele encaixa depois do Repetir.", a mão toca; o bloco do sino encaixa embaixo do Repetir, do lado de fora. No "do lado de fora.", o contorno passa em volta do Repetir e, depois, em volta do sino. No "E se o sino ficar lá dentro?", o Zappy entra pelo lado do palco, longe dos blocos, e pergunta. No "ele repete junto com o pulo.", a mão arrasta o sino para dentro do Repetir, embaixo do Pular. Nada toca. No "o final nunca chega.", com o oito deitado, o pontinho dá voltas no Repetir e não passa para o bloco de baixo. No "vai ter o sino dentro ou no fim?", as duas montagens lado a lado, uma com o sino dentro e a outra com ele no fim. **Pausa de 3 s.** No "Agora é a sua vez!", a mesa volta ao Repetir com o Pular dentro, sem o sino.
+**Na tela.** No "Toque no botão vermelho, do quadradinho,", o sapo pula sem parar. A mão toca no botão vermelho, ao lado da bandeira verde, e ele para. No "Vamos pôr um sino?", a Helena faz o gesto de balançar um sininho. No "Na gaveta rosa, este bloco tem um sino.", a mão toca na gaveta rosa; o bloco do sino aparece. No "ele encaixa depois do Repetir.", a mão toca; o bloco do sino encaixa embaixo do Repetir, do lado de fora. No "o sino toca uma vez só.", o Repetir está no 3. O contorno passa em volta dele e, depois, em volta do sino. No palco: três pulos e um sino. No "E se o sino ficar lá dentro?", o Zappy entra pelo lado do palco, longe dos blocos, e pergunta. No "levo com o dedo e solto embaixo do Pular.", a mão segura o sino, leva devagar para dentro do Repetir e solta embaixo do Pular. No "Agora são três pulos e três sinos.", no palco, cada pulo vem com um sino: três de cada. No "o final nunca chega.", com o oito deitado, o pontinho dá voltas no Repetir e não passa para o bloco de baixo. No "vai ter o sino dentro ou no fim?", as duas montagens lado a lado, uma com o sino dentro e a outra com ele no fim. **Pausa de 3 s.** No "Agora é a sua vez!", a mesa volta ao Repetir com o Pular dentro, sem o sino.
 
-**Recado do Zappy na página.** Escolha quantas vezes ele pula e ponha um sino na dança. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
+**Recado do Zappy na página.** O sapo não para? Toque no botão vermelho. Se quiser, mude o número e ponha um sino na dança. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
 
 **Na aula.** Escolher quantas vezes repetir, pôr um sino e enviar o jogo.
 
-**O que o Estúdio confere.** O pulo está dentro do Repetir.
+**O que o Estúdio confere.** O pulo continua dentro do Repetir.
 
 ## Para observar
 

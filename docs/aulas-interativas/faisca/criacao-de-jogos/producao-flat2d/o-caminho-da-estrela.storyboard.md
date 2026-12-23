@@ -27,7 +27,7 @@ Duração estimada: 46 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 
 ## Clipe criacao-de-jogos-faisca-a03-p02 · Uma casa de cada vez
 
-Duração estimada: 48 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 55 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,7 +38,8 @@ Duração estimada: 48 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 5 | “Uma casa… e parou.” | próximo | A mão toca na bandeira verde. O gato anda uma casa e para. O rastro fica à vista. | só a voz da Helena | estrela | testar |
 | 6 | “Já chegou embaixo da estrela?” | próximo | O gato, a casa vazia ao lado e a estrela em cima dela. **Pausa de 3 s.** | Helena `escuta` | tudo | comparar com o que queria |
 | 7 | “Tudo bem: agora eu sei onde ele parou.” | próximo | Um contorno marca a casa onde o gato parou. | Helena `apresentar` | gato e estrela | tratar a falta como informação |
-| 8 | “Agora é a sua vez!” | conjunto | O gato volta ao começo e o Andar some da mesa. A Helena volta ao lado do Estúdio. | Helena `apresentar` | estrela | passar a vez |
+| 8 | “ele volta para o começo e tenta outra vez.” | próximo | A bandeira verde acende e o gato aparece na casa do começo. A cena para aí, antes de ele tentar. | só a voz da Helena | estrela | a tentativa recomeça sempre igual |
+| 9 | “Agora é a sua vez!” | conjunto | O gato volta ao começo e o Andar some da mesa. A Helena volta ao lado do Estúdio. | Helena `apresentar` | estrela | passar a vez |
 
 **Termina em:** Começar na mesa com o espaço embaixo pulsando; gato no começo e estrela à vista.
 
@@ -46,7 +47,7 @@ Duração estimada: 48 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-faisca-a03-p03 · A seta que sobe
 
-Duração estimada: 51 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 54 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -65,7 +66,7 @@ Duração estimada: 51 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-faisca-a03-p04 · Outro caminho
 
-Duração estimada: 50 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `quintal-quadrados`
+Duração estimada: 52 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `quintal-quadrados`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
