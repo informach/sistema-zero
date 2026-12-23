@@ -3,6 +3,7 @@ import {
   AdminReportsQuerySchema,
   AdminRoomCloseInputSchema,
   AdminRoomsQuerySchema,
+  AdminUsageQuerySchema,
 } from '@sistemazero/core/multiplayer/admin-rooms'
 import type { AdminRoomsService } from '../../application/admin/admin-rooms.service'
 import type { GuardianRoomsService } from '../../application/supervision/guardian-rooms.service'
@@ -23,8 +24,17 @@ const GUARDIAN_ROOM_ACTION_ROUTE =
 const ADMIN_ROOM_CLOSE_ROUTE = /^\/v1\/admin\/rooms\/([0-9a-f-]{36})\/close$/i
 const ADMIN_REPORT_DECISION_ROUTE = /^\/v1\/admin\/reports\/([0-9a-f-]{36})\/decision$/i
 /** As consultas que as listas aceitam; qualquer outra chave é recusada. */
-const ROOMS_QUERY_KEYS = new Set(['state', 'engine', 'code', 'cursor', 'limit'])
-const REPORTS_QUERY_KEYS = new Set(['status', 'reason', 'code', 'cursor', 'limit'])
+const ROOMS_QUERY_KEYS = new Set(['state', 'engine', 'code', 'title', 'people', 'cursor', 'limit'])
+const REPORTS_QUERY_KEYS = new Set([
+  'status',
+  'reason',
+  'code',
+  'title',
+  'people',
+  'cursor',
+  'limit',
+])
+const USAGE_QUERY_KEYS = new Set(['excludeAccountIds'])
 
 /**
  * As rotas desta API que o roteador do Colyseus repassa (somadas às de `ROOMS_HTTP_ROUTES` em
@@ -42,6 +52,16 @@ export const SUPERVISION_HTTP_ROUTES: readonly (readonly [string, 'GET' | 'POST'
     ['/v1/admin/reports/:reportId/decision', 'POST'],
     ['/v1/admin/usage', 'GET'],
   ] as const)
+
+/** As chaves de busca conhecidas, cada uma uma vez só; outra chave é recusada. */
+function queryOf(url: URL, keys: ReadonlySet<string>): Record<string, string> {
+  const raw: Record<string, string> = {}
+  for (const [key, value] of url.searchParams) {
+    if (!keys.has(key) || key in raw) throw new RoomRefusal('RULES_INVALID')
+    raw[key] = value
+  }
+  return raw
+}
 
 export interface SupervisionApiDeps {
   internalToken: string | undefined
@@ -94,14 +114,13 @@ export function createSupervisionApi(deps: SupervisionApiDeps) {
       const actor = actorFromGateway(request.headers)
       const service = deps.adminRooms
       if (!service) throw new RoomRefusal('SERVICE_UNAVAILABLE')
-      if (usage) return json(200, await service.usage(actor))
+      if (usage) {
+        const query = AdminUsageQuerySchema.safeParse(queryOf(url, USAGE_QUERY_KEYS))
+        if (!query.success) throw new RoomRefusal('RULES_INVALID')
+        return json(200, await service.usage(actor, query.data))
+      }
       if (list) {
-        const keys = list === 'rooms' ? ROOMS_QUERY_KEYS : REPORTS_QUERY_KEYS
-        const raw: Record<string, string> = {}
-        for (const [key, value] of url.searchParams) {
-          if (!keys.has(key) || key in raw) throw new RoomRefusal('RULES_INVALID')
-          raw[key] = value
-        }
+        const raw = queryOf(url, list === 'rooms' ? ROOMS_QUERY_KEYS : REPORTS_QUERY_KEYS)
         if (list === 'rooms') {
           const query = AdminRoomsQuerySchema.safeParse(raw)
           if (!query.success) throw new RoomRefusal('RULES_INVALID')

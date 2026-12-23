@@ -12,6 +12,7 @@ import {
   type AdminRoomsPage,
   type AdminRoomsQuery,
   type AdminUsage,
+  type AdminUsageQuery,
 } from '@sistemazero/core/multiplayer/admin-rooms'
 import { and, asc, desc, eq, inArray, type SQL, sql } from 'drizzle-orm'
 import { z } from 'zod'
@@ -81,7 +82,8 @@ export class AdminRoomsService {
     if (query.state !== 'all') filters.push(inArray(rooms.status, [...STATE_STATUSES[query.state]]))
     if (query.engine !== 'all')
       filters.push(sql`${rooms.manifest}->'engine'->>'engineId' = ${query.engine}`)
-    if (query.code) filters.push(sql`${rooms.id}::text like ${`${query.code}%`}`)
+    const search = roomSearch(query)
+    if (search) filters.push(search)
     const [counted] = await this.deps.db
       .select({ total: sql<number>`count(*)::int` })
       .from(rooms)
@@ -111,6 +113,7 @@ export class AdminRoomsService {
           code: room.id.slice(0, 8),
           engineId: room.manifest.engine.engineId,
           projectId: room.projectId,
+          title: room.title,
           author: {
             profileId: room.authorProfileId,
             accountId: room.authorAccountId,
@@ -167,7 +170,8 @@ export class AdminRoomsService {
     const filters: SQL[] = []
     if (query.status !== 'all') filters.push(eq(reports.status, query.status))
     if (query.reason !== 'all') filters.push(eq(reports.reason, query.reason))
-    if (query.code) filters.push(sql`${reports.roomId}::text like ${`${query.code}%`}`)
+    const search = reportSearch(query)
+    if (search) filters.push(search)
     const after = cursorOf(query.cursor)
     if (after)
       filters.push(
@@ -244,12 +248,26 @@ export class AdminRoomsService {
   }
 
   /** Números do próprio serviço de salas, sem dado de criança. "Hoje" é o dia de São Paulo. */
-  async usage(actor: MultiplayerActor): Promise<AdminUsage> {
+  async usage(actor: MultiplayerActor, query: AdminUsageQuery = {}): Promise<AdminUsage> {
     this.assertTeam(actor, 'read')
+    // As contas de teste (a lista do Admin) ficam fora: as salas que elas abriram e quem jogou nelas.
+    const excluded = [...new Set(query.excludeAccountIds ?? [])]
+    const notTest = excluded.length
+      ? sql`and author_account_id not in (${sql.join(
+          excluded.map((id) => sql`${id}::uuid`),
+          sql`, `,
+        )})`
+      : sql``
+    const notTestRoom = excluded.length
+      ? sql`${rooms.authorAccountId} not in (${sql.join(
+          excluded.map((id) => sql`${id}::uuid`),
+          sql`, `,
+        )})`
+      : sql`true`
     const now = this.deps.clock()
     const at = now.toISOString()
     const dayStart = sql`(date_trunc('day', ${at}::timestamptz at time zone ${FUSO}) at time zone ${FUSO})`
-    const open = this.openNow(now)
+    const open = sql`(${this.openNow(now)} and ${notTestRoom})`
     const [[openRooms], [playersNow], [hours], peakRows, byEngine] = await Promise.all([
       this.deps.db.select({ count: sql<number>`count(*)::int` }).from(rooms).where(open),
       this.deps.db
@@ -265,7 +283,7 @@ export class AdminRoomsService {
           coalesce(sum(extract(epoch from (least(coalesce(closed_at, ${at}::timestamptz), ${at}::timestamptz) - greatest(created_at, ${dayStart})))) filter (where created_at < ${at}::timestamptz and coalesce(closed_at, ${at}::timestamptz) > ${dayStart}), 0) / 3600.0 as today,
           coalesce(sum(extract(epoch from (least(coalesce(closed_at, ${dayStart}), ${dayStart}) - greatest(created_at, ${dayStart} - interval '1 day')))) filter (where created_at < ${dayStart} and coalesce(closed_at, ${at}::timestamptz) > ${dayStart} - interval '1 day'), 0) / 3600.0 as yesterday
         from multiplayer.rooms
-        where created_at < ${at}::timestamptz
+        where created_at < ${at}::timestamptz ${notTest}
           and coalesce(closed_at, ${at}::timestamptz) > ${dayStart} - interval '1 day'
       `),
       this.deps.db.execute<{ at: string | Date; rooms: number | string }>(sql`
@@ -273,7 +291,7 @@ export class AdminRoomsService {
           select greatest(created_at, ${dayStart}) as a,
                  least(coalesce(closed_at, ${at}::timestamptz), ${at}::timestamptz) as b
           from multiplayer.rooms
-          where created_at < ${at}::timestamptz
+          where created_at < ${at}::timestamptz ${notTest}
             and coalesce(closed_at, ${at}::timestamptz) > ${dayStart}
         ),
         edges as (
@@ -291,7 +309,7 @@ export class AdminRoomsService {
         select manifest->'engine'->>'engineId' as engine,
                sum(extract(epoch from (least(coalesce(closed_at, ${at}::timestamptz), ${at}::timestamptz) - greatest(created_at, ${at}::timestamptz - interval '7 days')))) / 3600.0 as hours
         from multiplayer.rooms
-        where created_at < ${at}::timestamptz
+        where created_at < ${at}::timestamptz ${notTest}
           and coalesce(closed_at, ${at}::timestamptz) > ${at}::timestamptz - interval '7 days'
         group by 1
         order by 2 desc
@@ -313,6 +331,7 @@ export class AdminRoomsService {
         return engine.success ? [{ engineId: engine.data, hours: tenths(row.hours) }] : []
       }),
       generatedAt: at,
+      excludedAccounts: excluded.length,
     }
   }
 
@@ -401,6 +420,7 @@ export class AdminRoomsService {
               code: room.id.slice(0, 8),
               engineId: room.manifest.engine.engineId,
               projectId: room.projectId,
+              title: room.title,
               author: {
                 profileId: room.authorProfileId,
                 accountId: room.authorAccountId,
@@ -603,4 +623,48 @@ function cursorOf(raw: string | undefined): { at: string; id: string } | null {
 function tenths(value: number | string | null | undefined): number {
   const number = Number(value ?? 0)
   return Number.isFinite(number) && number > 0 ? Math.round(number * 10) / 10 : 0
+}
+
+/** `%` e `_` da busca valem como letra, não como curinga. */
+function likeOf(text: string): string {
+  return `%${text.replace(/[\\%_]/g, (char) => `\\${char}`)}%`
+}
+
+/**
+ * A busca da lista de salas (MP-48): o começo do código, um pedaço do nome do jogo e as pessoas
+ * achadas pelo nome no Auth (o autor, pela conta ou pelo perfil). Basta casar um.
+ */
+function roomSearch(query: Pick<AdminRoomsQuery, 'code' | 'title' | 'people'>): SQL | null {
+  const any: SQL[] = []
+  if (query.code) any.push(sql`${rooms.id}::text like ${`${query.code}%`}`)
+  if (query.title) any.push(sql`${rooms.title} ilike ${likeOf(query.title)}`)
+  if (query.people?.length)
+    any.push(
+      sql`(${inArray(rooms.authorAccountId, query.people)} or ${inArray(rooms.authorProfileId, query.people)})`,
+    )
+  return any.length ? sql`(${sql.join(any, sql` or `)})` : null
+}
+
+/**
+ * A busca das denúncias: pela sala (código e nome do jogo) e pelas pessoas (quem denunciou, quem
+ * abriu a sala e quem esteve nela).
+ */
+function reportSearch(query: Pick<AdminReportsQuery, 'code' | 'title' | 'people'>): SQL | null {
+  const any: SQL[] = []
+  if (query.code) any.push(sql`${reports.roomId}::text like ${`${query.code}%`}`)
+  if (query.title)
+    any.push(
+      sql`exists (select 1 from ${rooms} where ${rooms.id} = ${reports.roomId} and ${rooms.title} ilike ${likeOf(query.title)})`,
+    )
+  if (query.people?.length) {
+    const people = query.people
+    any.push(inArray(reports.reporterProfileId, people))
+    any.push(
+      sql`exists (select 1 from ${rooms} where ${rooms.id} = ${reports.roomId} and (${inArray(rooms.authorAccountId, people)} or ${inArray(rooms.authorProfileId, people)}))`,
+    )
+    any.push(
+      sql`exists (select 1 from ${roomParticipants} where ${roomParticipants.roomId} = ${reports.roomId} and (${inArray(roomParticipants.profileId, people)} or ${inArray(roomParticipants.sessionAccountId, people)}))`,
+    )
+  }
+  return any.length ? sql`(${sql.join(any, sql` or `)})` : null
 }

@@ -251,3 +251,79 @@ dbTest('uso: salas e pessoas agora, horas de hoje e por motor, sem dado de pesso
   expect(usage.hoursByEngine.every((row) => row.hours >= 0)).toBe(true)
   expect(JSON.stringify(usage)).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-/)
 })
+
+dbTest(
+  'busca no servidor: pessoas, nome do jogo (com % literal) e código, em todas as páginas',
+  async () => {
+    const { rig, admin, openRoom } = await setup()
+    const ana = teamActor()
+    const first = await openRoom(ana)
+    rig.clock.set(new Date(rig.clock.now().getTime() + 1_000).toISOString())
+    const second = await openRoom(teamActor())
+    rig.clock.set(new Date(rig.clock.now().getTime() + 1_000).toISOString())
+    const third = await openRoom(teamActor())
+    await rig.db
+      .sql`update multiplayer.rooms set title='Coleta 100% na floresta' where id=${first.roomId}`
+    await rig.db.sql`update multiplayer.rooms set title='Corrida' where id=${third.roomId}`
+    // Pela pessoa achada no Auth (a conta de quem abriu): só a sala dela, mesmo na página 2.
+    const byPerson = await admin.listRooms(reader(), { ...allRooms, people: [ana.accountId] })
+    expect(byPerson.rooms.map((room) => room.roomId)).toEqual([first.roomId])
+    expect(byPerson.rooms[0]?.title).toBe('Coleta 100% na floresta')
+    // Nome do jogo: o `%` vale como letra.
+    const byTitle = await admin.listRooms(reader(), { ...allRooms, title: '100%' })
+    expect(byTitle.rooms.map((room) => room.roomId)).toEqual([first.roomId])
+    expect((await admin.listRooms(reader(), { ...allRooms, title: '%' })).total).toBe(1)
+    // OU entre os critérios, com páginas pelo cursor.
+    const either = { ...allRooms, title: 'corrida', people: [ana.accountId], limit: 1 }
+    const page1 = await admin.listRooms(reader(), either)
+    expect(page1.total).toBe(2)
+    const page2 = await admin.listRooms(reader(), {
+      ...either,
+      cursor: page1.nextCursor ?? undefined,
+    })
+    expect([...page1.rooms, ...page2.rooms].map((room) => room.roomId)).toEqual([
+      third.roomId,
+      first.roomId,
+    ])
+    expect(page2.nextCursor).toBeNull()
+    expect(
+      (await admin.listRooms(reader(), { ...allRooms, code: second.roomId.slice(0, 6) })).rooms.map(
+        (room) => room.roomId,
+      ),
+    ).toEqual([second.roomId])
+  },
+)
+
+dbTest('denúncias pela pessoa que denunciou ou pelo nome do jogo', async () => {
+  const { rig, admin, invitations, openRoom } = await setup()
+  const host = teamActor()
+  const room = await openRoom(host)
+  await rig.db.sql`update multiplayer.rooms set title='Labirinto' where id=${room.roomId}`
+  await invitations.report(host, room.roomId, 'other')
+  const other = await openRoom(teamActor())
+  expect(other.roomId).not.toBe(room.roomId)
+  expect(
+    (await admin.listReports(reader(), { ...openReports, people: [host.subjectId] })).reports,
+  ).toHaveLength(1)
+  expect(
+    (await admin.listReports(reader(), { ...openReports, title: 'labir' })).reports,
+  ).toHaveLength(1)
+  expect(
+    (await admin.listReports(reader(), { ...openReports, people: [teamActor().accountId] }))
+      .reports,
+  ).toHaveLength(0)
+})
+
+dbTest('uso sem as contas de teste: as salas delas não contam', async () => {
+  const { admin, openRoom } = await setup()
+  const qa = teamActor()
+  await openRoom(qa)
+  await openRoom(teamActor())
+  const all = await admin.usage(reader())
+  const real = await admin.usage(reader(), { excludeAccountIds: [qa.accountId] })
+  expect(all.openRooms).toBe(2)
+  expect(real.openRooms).toBe(1)
+  expect(real.playersNow).toBe(all.playersNow - 1)
+  expect(real.excludedAccounts).toBe(1)
+  expect(real.roomHoursToday).toBeLessThanOrEqual(all.roomHoursToday)
+})

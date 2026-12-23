@@ -193,8 +193,8 @@ describe('rotas do Admin (MP-48)', () => {
         calls.push({ op: 'decideReport', args: [reportId, input] })
         throw new RoomRefusal('INVITE_INVALID')
       },
-      async usage() {
-        calls.push({ op: 'usage', args: [] })
+      async usage(_actor, query) {
+        calls.push({ op: 'usage', args: query && Object.keys(query).length ? [query] : [] })
         throw new RoomRefusal('SPACE_FORBIDDEN')
       },
     }
@@ -286,6 +286,44 @@ describe('rotas do Admin (MP-48)', () => {
       { op: 'closeRoom', args: [ROOM, 'Denúncia confirmada.'] },
       { op: 'decideReport', args: [REPORT, { decision: 'resolve', reason: 'Tudo certo.' }] },
       { op: 'usage', args: [] },
+    ])
+  })
+
+  test('busca por pessoas e nome do jogo, e o uso sem as contas de teste', async () => {
+    const { calls, adminRooms } = fakeAdmin()
+    const handle = createSupervisionApi({ internalToken: TOKEN, adminRooms })
+    const people = `${ADULT},${ROOM}`
+    expect(
+      (
+        await handle(
+          new Request(at(`/v1/admin/reports?title=Coleta&people=${people}`), { headers: staff() }),
+        )
+      )?.status,
+    ).toBe(200)
+    expect(
+      (await handle(new Request(at('/v1/admin/rooms?people=nao-e-id'), { headers: staff() })))
+        ?.status,
+    ).toBe(422)
+    await handle(
+      new Request(at(`/v1/admin/usage?excludeAccountIds=${ADULT}`), { headers: staff() }),
+    )
+    expect(
+      (await handle(new Request(at('/v1/admin/usage?outra=1'), { headers: staff() })))?.status,
+    ).toBe(422)
+    expect(calls).toEqual([
+      {
+        op: 'listReports',
+        args: [
+          {
+            status: 'open',
+            reason: 'all',
+            title: 'Coleta',
+            people: [ADULT, ROOM],
+            limit: 20,
+          },
+        ],
+      },
+      { op: 'usage', args: [{ excludeAccountIds: [ADULT] }] },
     ])
   })
 })

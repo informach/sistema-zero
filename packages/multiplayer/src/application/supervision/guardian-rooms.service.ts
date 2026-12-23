@@ -117,6 +117,7 @@ export class GuardianRoomsService {
           roomId: room.id,
           generation: room.generation,
           projectId: room.projectId,
+          title: room.title,
           engineId: room.manifest.engine.engineId,
           openedAt: room.createdAt.toISOString(),
           players: players.get(room.id) ?? 0,
@@ -169,8 +170,8 @@ export class GuardianRoomsService {
 
   /**
    * Tira a criança da sala de outra pessoa: o lugar sai, os pedidos dela naquela sala deixam de
-   * valer e ela fica bloqueada ali. Na sala que é dela, o caminho é encerrar; se ela recebeu a vez
-   * de anfitriã na sala de outra pessoa, a saída é pela própria sala (recusado aqui).
+   * valer e ela fica bloqueada ali. Na sala que é dela, o caminho é encerrar. Se ela recebeu a vez
+   * de anfitriã, a sala aberta passa a vez a quem está conectado (`AuthoritativeRoom.remove`).
    */
   async remove(
     actor: MultiplayerActor,
@@ -189,12 +190,12 @@ export class GuardianRoomsService {
       .limit(1)
     // Nunca esteve na sala: o mesmo que nada existir.
     if (!seat) return refuse('INVITE_INVALID')
-    if (known.authorProfileId === profileId || known.hostProfileId === profileId)
-      return refuse('RULES_INVALID')
+    // Na sala que é dela, o caminho é encerrar. Com a vez de anfitriã na sala de outra pessoa, ela
+    // sai como quem hospeda sai: a sala aberta passa a vez a quem está conectado (o aviso abaixo).
+    if (known.authorProfileId === profileId) return refuse('RULES_INVALID')
     const owner = await this.locate(roomId)
     const changed = await this.inRoom(known, async (context, room) => {
-      if (room.authorProfileId === profileId || room.hostProfileId === profileId)
-        return refuse('RULES_INVALID')
+      if (room.authorProfileId === profileId) return refuse('RULES_INVALID')
       // Sala fechada não muda (gatilho da 0002): ela já saiu de lá.
       if (room.status === 'closed') return false
       const now = this.deps.clock()

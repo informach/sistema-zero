@@ -25,6 +25,11 @@ export interface ResolvedRoomOrigin {
   readonly manifest: MultiplayerManifest
   /** O espaço reservado para a sala; sem ele, a origem não guarda nada no processo. */
   readonly hold?: RoomOriginHold
+  /**
+   * O nome do jogo como o projeto conferido o traz (MP-48: o Admin e o Família mostram o nome da
+   * sala). Só exibição: nada decide por ele. Ausente na publicação (o nome mora no Mural).
+   */
+  readonly title?: string | null
 }
 
 export type RoomOriginResolution =
