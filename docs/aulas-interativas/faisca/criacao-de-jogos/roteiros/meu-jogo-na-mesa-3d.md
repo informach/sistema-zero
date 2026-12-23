@@ -38,9 +38,9 @@ criacao-de-jogos-faisca-a07-p02
 
 [reassuring, encouraging voice] Se errar a conta, não tem problema: toque na bandeira verde, olhe onde ele parou e ponha mais um.
 
-[upbeat, encouraging voice] Agora é com você! Ponha o Começar e leve o gato até a estrela. Funcionou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Ponha o Começar e leve o gato até a estrela. Funcionou? Toque em Verificar projeto.
 
-**Na tela.** No "Este pedaço do jogo já está pronto:", o Estúdio com o palco da mesa 3D. O grupo do Encostar ganha um contorno. No "Lembra do primeiro bloco?", a Helena olha para a câmera, com o Estúdio ao fundo. **Pausa de 2 s.** No "ele vai para a mesa de montar.", a gaveta amarela abre, a mão toca no Começar e ele vai para o espaço livre, ao lado do grupo pronto. No "Embaixo dele vai o Andar,", a gaveta azul abre, a mão toca no Andar e ele encaixa embaixo do Começar. Só um. No "De quantos Andar o gato precisa?", o palco 3D: as casas entre o gato e a estrela ficam visíveis, sem número. **Pausa de 4 s.** No "olhe onde ele parou e ponha mais um.", a Helena fala com calma, perto da câmera. No "Agora é com você!", o Começar e o Andar somem da mesa; fica o grupo pronto.
+**Na tela.** No "Este pedaço do jogo já está pronto:", o Estúdio com o palco da mesa 3D. O grupo do Encostar ganha um contorno. No "Lembra do primeiro bloco?", a Helena olha para a câmera, com o Estúdio ao fundo. **Pausa de 2 s.** No "ele vai para a mesa de montar.", a gaveta amarela abre, a mão toca no Começar e ele vai para o espaço livre, ao lado do grupo pronto. No "Embaixo dele vai o Andar,", a gaveta azul abre, a mão toca no Andar e ele encaixa embaixo do Começar. Só um. No "De quantos Andar o gato precisa?", o palco 3D: as casas entre o gato e a estrela ficam visíveis, sem número. **Pausa de 4 s.** No "olhe onde ele parou e ponha mais um.", a Helena fala com calma, perto da câmera. No "Agora é a sua vez!", o Começar e o Andar somem da mesa; fica o grupo pronto.
 
 **Recado do Zappy na página.** Ponha a bandeira e, embaixo dela, o Andar. Quantos ele precisa? Funcionou? Toque em Verificar projeto.
 
@@ -60,9 +60,9 @@ criacao-de-jogos-faisca-a07-p03
 
 [curious] Quando o gato pula, ele sai de cima da mesa. Para onde ele vai? Aponta!
 
-[upbeat, encouraging voice] Agora é com você! Ponha a mãozinha e, embaixo dela, o Pular. Toque na bandeira verde e, depois, no gato. Funcionou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Ponha a mãozinha e, embaixo dela, o Pular. Toque na bandeira verde e, depois, no gato. Funcionou? Toque em Verificar projeto.
 
-**Na tela.** No "O gato chegou na estrela!", o palco 3D: o gato na casa da estrela, e uma estrela acesa no placar. No "Na mesa, ele também sabe pular?", o Zappy chega ao lado da Helena, longe do palco, e pergunta. No "o bloco da mãozinha: Ao tocar.", a gaveta amarela abre, a mão toca no Ao tocar e ele vai para a mesa de montar. No "embaixo dele, o Pular, da gaveta azul.", a gaveta azul abre, a mão toca no Pular e ele encaixa. No "Para onde ele vai? Aponta!", o gato parado na mesa 3D. Nenhuma seta. **Pausa de 3 s.** No "Agora é com você!", o grupo do Ao tocar some da mesa. A Helena volta.
+**Na tela.** No "O gato chegou na estrela!", o palco 3D: o gato na casa da estrela, e uma estrela acesa no placar. No "Na mesa, ele também sabe pular?", o Zappy chega ao lado da Helena, longe do palco, e pergunta. No "o bloco da mãozinha: Ao tocar.", a gaveta amarela abre, a mão toca no Ao tocar e ele vai para a mesa de montar. No "embaixo dele, o Pular, da gaveta azul.", a gaveta azul abre, a mão toca no Pular e ele encaixa. No "Para onde ele vai? Aponta!", o gato parado na mesa 3D. Nenhuma seta. **Pausa de 3 s.** No "Agora é a sua vez!", o grupo do Ao tocar some da mesa. A Helena volta.
 
 **Recado do Zappy na página.** Ponha a mãozinha e, embaixo dela, o Pular. Depois, toque no gato. Funcionou? Toque em Verificar projeto.
 
@@ -84,7 +84,7 @@ criacao-de-jogos-faisca-a07-p04
 
 [reassuring, encouraging voice] Mude uma coisa de cada vez e veja como ficou. Gostou? Deixa assim. Não gostou? Muda de novo!
 
-[upbeat, encouraging voice] Agora é com você! Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
+[upbeat, encouraging voice] Agora é a sua vez! Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
 
 [pleased, lively voice] E sabe de uma coisa? Você já fez sete jogos!
 

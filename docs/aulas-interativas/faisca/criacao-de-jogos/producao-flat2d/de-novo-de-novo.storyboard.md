@@ -26,7 +26,7 @@ Duração estimada: 41 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 
 ## Clipe criacao-de-jogos-faisca-a04-p02 · Dentro do Repetir
 
-Duração estimada: 61 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 62 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ Duração estimada: 61 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 6 | “Se você só tocar no Pular, ele também entra.” | próximo | De novo, mais rápido: o Pular está na gaveta, a mão só toca nele e ele vai para dentro. | só a voz da Helena | Repetir | outro gesto para quem prefere tocar |
 | 7 | “O que está dentro acontece de novo.” | detalhe | O Pular, dentro do Repetir, acende e apaga duas vezes. No palco, nada se mexe. | só a voz da Helena | número | síntese |
 | 8 | “quantos pulos o sapo vai dar?” | detalhe | O número com as duas bolinhas ganha um contorno. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
-| 9 | “Agora é com você!” | conjunto | A mesa volta a ter só o Começar. A Helena volta ao lado do Estúdio. | Helena `apresentar` | palco | passar a vez |
+| 9 | “Agora é a sua vez!” | conjunto | A mesa volta a ter só o Começar. A Helena volta ao lado do Estúdio. | Helena `apresentar` | palco | passar a vez |
 
 **Termina em:** Começar na mesa, gaveta laranja pulsando de leve e sapo parado.
 
@@ -55,7 +55,7 @@ Duração estimada: 40 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 3 | “Eu toco no número do Repetir,” | detalhe | A mão toca no número; o menu abre com 2, 3, 4 e o oito deitado. | só a voz da Helena | blocos | um gesto |
 | 4 | “Ele quer dizer sem parar!” | detalhe | O oito deitado acende, e um pontinho corre por ele, dando voltas. | só a voz da Helena | os outros números | conhecer o símbolo |
 | 5 | “três, quatro ou sem parar?” | detalhe | Cada opção acende quando é falada e apaga. Nenhuma fica escolhida. **Pausa de 3 s.** | Helena `escuta` | menu | escolher |
-| 6 | “Agora é com você!” | conjunto | O menu fecha e o número continua no 2. A Helena volta. | Helena `apresentar` | palco | passar a vez |
+| 6 | “Agora é a sua vez!” | conjunto | O menu fecha e o número continua no 2. A Helena volta. | Helena `apresentar` | palco | passar a vez |
 
 **Termina em:** Repetir ainda com o 2, número pulsando de leve e sapo parado.
 
@@ -63,7 +63,7 @@ Duração estimada: 40 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-faisca-a04-p04 · A música da dança
 
-Duração estimada: 55 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estudio-cena-viva`
+Duração estimada: 56 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -75,7 +75,7 @@ Duração estimada: 55 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estu
 | 6 | “ele repete junto com o pulo.” | próximo | A mão arrasta o sino para dentro do Repetir, embaixo do Pular. Nada toca. | Zappy `celebrando` | Começar | comparar os dois lugares |
 | 7 | “o final nunca chega.” | detalhe | Com o oito deitado, o pontinho dá voltas no Repetir e não passa para o bloco de baixo. | só a voz da Helena | bloco do sino | explicar sem erro |
 | 8 | “vai ter o sino dentro ou no fim?” | comparação | As duas montagens lado a lado, uma com o sino dentro e a outra com ele no fim. **Pausa de 3 s.** | Helena `escuta` | tudo | escolher |
-| 9 | “Agora é com você!” | conjunto | A mesa volta ao Repetir com o Pular dentro, sem o sino. | Helena `apresentar` | palco | passar a vez |
+| 9 | “Agora é a sua vez!” | conjunto | A mesa volta ao Repetir com o Pular dentro, sem o sino. | Helena `apresentar` | palco | passar a vez |
 
 **Voz do Zappy:** “E se o sino ficar lá dentro?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

@@ -259,6 +259,8 @@ def main():
                 da_tela(f'{slug}-{simples(nome)}', c, m)
     do_palco()
     da_cena()
+    import arte_oi_gato
+    arte_oi_gato.gerar()
     MEDIDAS.write_text(json.dumps(medidas, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
     print(len(list(SAIDA.glob('faisca-cv-*.svg'))), 'peças')
 

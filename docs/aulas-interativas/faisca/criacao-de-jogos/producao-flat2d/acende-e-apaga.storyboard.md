@@ -36,7 +36,7 @@ Duração estimada: 49 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 4 | “Ele já vem com a lâmpada.” | próximo | O Ao tocar vai para a mesa, com a lâmpada dentro dele. | só a voz da Helena | blocos prontos | encaixe |
 | 5 | “Ela encaixa embaixo da mãozinha.” | próximo | A gaveta roxa abre, a mão toca no bloco da lâmpada acesa e ele encaixa. | só a voz da Helena | blocos prontos | encaixe |
 | 6 | “O que precisa acontecer para a luz acender?” | conjunto | Blocos montados e palco escuro. **Pausa de 3 s.** Nada acende. | Helena `escuta` | tudo | prever |
-| 7 | “Agora é com você!” | conjunto | Os dois blocos novos somem; ficam os prontos. A Helena volta. | Helena `apresentar` | palco | passar a vez |
+| 7 | “Agora é a sua vez!” | conjunto | Os dois blocos novos somem; ficam os prontos. A Helena volta. | Helena `apresentar` | palco | passar a vez |
 
 **Termina em:** Começar e Apagar na mesa, lâmpada marcada na fileira e palco escuro.
 
@@ -54,7 +54,7 @@ Duração estimada: 50 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 4 | “eu ponho o Pular.” | próximo | O Ao acender vai para a mesa, com o gato dentro. Depois, o Pular encaixa embaixo dele. | só a voz da Helena | os outros blocos | encaixe |
 | 5 | “O gato espera a luz.” | detalhe | O grupo da lâmpada acende e apaga; depois, o grupo do gato. | só a voz da Helena | palco | quem espera o quê |
 | 6 | “E se a luz ficar apagada, o gato pula?” | próximo | O palco volta ao escuro. O gato parado. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
-| 7 | “Agora é com você!” | conjunto | O grupo do gato some da mesa. A Helena volta. | Helena `apresentar` | palco | passar a vez |
+| 7 | “Agora é a sua vez!” | conjunto | O grupo do gato some da mesa. A Helena volta. | Helena `apresentar` | palco | passar a vez |
 
 **Termina em:** grupo da lâmpada na mesa, gato pulsando na fileira e palco escuro.
 
@@ -72,7 +72,7 @@ Duração estimada: 52 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estu
 | 4 | “eu toco no bloco Ao acender.” | próximo | A mão toca no Ao acender; o espaço no fim do grupo pulsa. | só a voz da Helena | grupo da lâmpada | destino antes da peça |
 | 5 | “eu abro uma gaveta e escolho.” | conjunto | As gavetas azul e roxa abrem, uma de cada vez. A mão fica entre elas, sem escolher. | só a voz da Helena | blocos | mostrar que há escolha |
 | 6 | “O que o seu gato vai fazer quando a luz chegar?” | conjunto | Palco escuro e gato parado. **Pausa de 3 s.** | Helena `escuta` | tudo | escolher |
-| 7 | “Agora é com você!” | conjunto | A Helena volta; as gavetas azul e roxa pulsam de leve. | Helena `apresentar` | palco | passar a vez |
+| 7 | “Agora é a sua vez!” | conjunto | A Helena volta; as gavetas azul e roxa pulsam de leve. | Helena `apresentar` | palco | passar a vez |
 
 **Voz do Zappy:** “Eu também acendo, olha só!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

@@ -470,7 +470,7 @@ export const cenaEngineSource = `
   function mountStage() {
     call('mount', {
       palco: S.def && S.def.palco === '3d' ? '3d' : '2d', cols: COLS, rows: ROWS,
-      scene: S.scene, light: S.light, stars: S.stars, parado: S.waiting === true,
+      scene: S.scene, light: S.light, stars: S.stars, parado: S.waiting === true, bandeira: S.flag === true,
       initialStars: S.initialStars, counterControls: S.counterControls, condition: S.condition, notice: S.notice, signal: S.signal,
       inicio: S.def && isName(S.def.inicio) ? S.def.inicio : S.scene,
       escolhido: S.def && isName(S.def.escolhido) ? S.def.escolhido : '',
@@ -500,9 +500,11 @@ export const cenaEngineSource = `
     S.started = true;
     // O documento que nasceu de arrumar o palco abre PARADO (a dica do Estúdio vale uma vez):
     // nada acontece até o Rodar.
-    if (window.__szCenaVivaParado === true) {
+    var hold = window.__szCenaVivaParado;
+    if (hold) {
       try { delete window.__szCenaVivaParado; } catch (e) { window.__szCenaVivaParado = false; }
       S.waiting = true;
+      S.flag = hold === 'bandeira';
       mountStage();
       return;
     }

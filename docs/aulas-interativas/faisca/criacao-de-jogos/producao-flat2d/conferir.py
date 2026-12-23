@@ -95,7 +95,7 @@ for c in clipes:
     if not pausas or any(e['alvo'] != 'helena' or e['pose'] != 'escuta' for e in pausas):
         falha(f'{cid}: a pausa de participação precisa existir e ser da Helena em escuta')
     if not cid.endswith('p01'):
-        if not re.search(r'Agora é com você!', fala):
+        if not re.search(r'Agora é a sua vez!', fala):
             falha(f'{cid}: o vídeo de montagem não passa a vez')
         # Depois da última pergunta, o vídeo não mostra o personagem fazendo o que a criança vai descobrir.
         ultima = max(fala.index(e['ancora']) for e in pausas if fala.count(e['ancora']) == 1)

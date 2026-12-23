@@ -14,15 +14,15 @@ criacao-de-jogos-faisca-a01-p01
 
 [upbeat, encouraging voice] Vamos começar?
 
-[curious] Olha o meu pé. O que eu coloco primeiro: a meia ou o sapato?
+[curious] Olha o meu pé. O que eu coloco primeiro: a meia ou o tênis?
 
-[engaging, energetic, conversational voice] Primeiro a meia, depois o sapato. Se eu trocar, olha que confusão!
+[engaging, energetic, conversational voice] Primeiro a meia, depois o tênis. Se eu trocar, olha que confusão!
 
 [interested, animated voice] No jogo também é assim: uma coisa vem primeiro, e a outra vem depois. Esta é a bandeira verde. Quando você toca nela, o jogo começa.
 
-[curious] Toque na bandeira e olhe bem o gato. O que ele faz primeiro?
+[upbeat, encouraging voice] Agora é a sua vez! Toque na bandeira e olhe bem o gato. [curious] O que ele faz primeiro?
 
-**Na tela.** No "Oi! Eu sou a Helena,", helena no centro, da cintura para cima, acena; quarto claro ao fundo. No "Este é o Zappy, o vaga-lume.", o Zappy entra voando, aceso, e para ao lado da Helena. No "Eu também quero fazer um jogo!", o Zappy fala e dá uma voltinha no ar. No "você vai fazer um gato pular,", três cartões entram, um em cada frase: o gato no ar, a lâmpada acesa e a estrela. No "depois é você quem brinca.", uma mão de criança toca no cartão do gato, e o gato dá um pulo. No "Olha o meu pé.", os cartões saem. O pé da Helena, descalço, no centro; a meia e o sapato ao lado, separados. No "a meia ou o sapato?", a meia e depois o sapato pulsam quando são falados. Nada se veste. **Pausa de 3 s.** No "Primeiro a meia, depois o sapato.", a meia veste o pé; quando ela para, o sapato entra. No "olha que confusão!", outro pé: o sapato já calçado e a meia esticada por cima dele, com o bico torto. O quadro fica parado 2 s. No "Esta é a bandeira verde.", entra o palco do jogo com o gato na praia. A bandeira verde, em cima do palco, pulsa. No "O que ele faz primeiro?", o gato continua parado; só a bandeira pulsa de leve. **Pausa de 2 s.**
+**Na tela.** No "Oi! Eu sou a Helena,", helena no centro, da cintura para cima, acena; quarto claro ao fundo. No "Este é o Zappy, o vaga-lume.", o Zappy entra voando, aceso, e para ao lado da Helena. No "Eu também quero fazer um jogo!", o Zappy fala, batendo as asas; a Helena olha para ele. No "você vai fazer um gato pular,", três cartões entram, um em cada frase: o gato no ar, a lâmpada acesa e a estrela. No "depois é você quem brinca.", uma mão de criança toca no cartão do gato, e o gato dá um pulo. No "Olha o meu pé.", os cartões saem. O pé da Helena, descalço, no centro; a meia e o tênis ao lado, separados. No "a meia ou o tênis?", a meia e depois o tênis pulsam quando são falados. Nada se veste. **Pausa de 3 s.** No "Primeiro a meia, depois o tênis.", a meia veste o pé; quando ela para, o tênis entra. No "olha que confusão!", o pé descalço outra vez. Agora o tênis entra primeiro, e a meia só cabe esticada por cima dele, com o bico torto. No "Esta é a bandeira verde.", o jogo pronto já está ao lado da Helena, igual ao que fica embaixo do vídeo. A câmera aproxima, e a bandeira verde ganha um anel. No "O que ele faz primeiro?", o gato continua parado, com o anel na bandeira. **Pausa de 2 s.** Nada se mexe.
 
 **Recado do Zappy na página.** Sua vez! Toque na bandeira verde. O que o gato faz primeiro?
 
@@ -42,9 +42,9 @@ criacao-de-jogos-faisca-a01-p02
 
 [curious] O gato já sabe o que fazer. O que vai acontecer quando a gente tocar na bandeira verde?
 
-[upbeat, encouraging voice] Agora é com você! Toque na bandeira que pisca e depois ponha o Andar. Se o gato andar, toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Toque na bandeira que pisca e depois ponha o Andar. Se o gato andar, toque em Verificar projeto.
 
-**Na tela.** No "O gato está parado na praia.", o palco do Estúdio, com o gato parado. A Helena está ao lado, de corpo inteiro. No "Por que ele não anda?", um ponto de interrogação aparece em cima do gato e some. **Pausa de 2 s.** No "Este é o lugar de montar.", a câmera abre: o Estúdio inteiro aparece, com as gavetas, a mesa vazia e o palco. A Helena sai do quadro e a voz continua. No "Olha a bandeira piscando aqui.", a bandeira tracejada pisca na mesa vazia. A mão de criança chega e para em cima dela. No "aparece o bloco Começar.", a mão toca; o bloco amarelo Começar aparece no lugar da bandeira, com o gato dentro. No "Agora eu toco na gaveta azul.", a mão vai até a gaveta azul e toca; a gaveta abre com o Andar e o Pular. No "com as pegadas, é o Andar.", o bloco das pegadas ganha um contorno claro. A mão para ao lado dele. No "e ele encaixa sozinho!", a mão toca; o Andar sai da gaveta e encaixa embaixo do Começar, com um toque curto. A gaveta fecha. No "O que vai acontecer quando a gente tocar na bandeira verde?", os dois blocos à esquerda e o gato parado à direita. Só a bandeira verde do palco pulsa. **Pausa de 3 s.** O gato não anda. No "Agora é com você!", a Helena volta ao lado do Estúdio. A mesa fica vazia de novo, com a bandeira tracejada piscando. No "toque em Verificar projeto.", o botão Verificar projeto, igual ao da aula, aparece embaixo do Estúdio e pulsa uma vez.
+**Na tela.** No "O gato está parado na praia.", o palco do Estúdio, com o gato parado. A Helena está ao lado, de corpo inteiro. No "Por que ele não anda?", um ponto de interrogação aparece em cima do gato e some. **Pausa de 2 s.** No "Este é o lugar de montar.", a câmera abre: o Estúdio inteiro aparece, com as gavetas, a mesa vazia e o palco. A Helena sai do quadro e a voz continua. No "Olha a bandeira piscando aqui.", a bandeira tracejada pisca na mesa vazia. A mão de criança chega e para em cima dela. No "aparece o bloco Começar.", a mão toca; o bloco amarelo Começar aparece no lugar da bandeira, com o gato dentro. No "Agora eu toco na gaveta azul.", a mão vai até a gaveta azul e toca; a gaveta abre com o Andar e o Pular. No "com as pegadas, é o Andar.", o bloco das pegadas ganha um contorno claro. A mão para ao lado dele. No "e ele encaixa sozinho!", a mão toca; o Andar sai da gaveta e encaixa embaixo do Começar, com um toque curto. A gaveta fecha. No "O que vai acontecer quando a gente tocar na bandeira verde?", os dois blocos à esquerda e o gato parado à direita. Só a bandeira verde do palco pulsa. **Pausa de 3 s.** O gato não anda. No "Agora é a sua vez!", a Helena volta ao lado do Estúdio. A mesa fica vazia de novo, com a bandeira tracejada piscando. No "toque em Verificar projeto.", o botão Verificar projeto, igual ao da aula, aparece embaixo do Estúdio e pulsa uma vez.
 
 **Recado do Zappy na página.** Toque na bandeira que está piscando. Depois, ponha o Andar. Funcionou? Toque em Verificar projeto.
 
@@ -66,9 +66,9 @@ criacao-de-jogos-faisca-a01-p03
 
 [curious] Então, o que o gato faz por último? Aponta para o bloco!
 
-[upbeat, encouraging voice] Agora é com você! Ponha o Pular embaixo do Andar e toque na bandeira verde. Funcionou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Ponha o Pular embaixo do Andar e toque na bandeira verde. Funcionou? Toque em Verificar projeto.
 
-**Na tela.** No "O seu gato já anda!", o Estúdio com Começar e Andar. No palco, o gato anda uma casa e para. A Helena está ao lado. No "um passinho… e, depois, um pulo!", a Helena dá um passo para o lado e pula. Depois para e olha. **Pausa de 4 s** para a criança fazer. No "O bloco do pulo também mora na gaveta azul.", a mão toca na gaveta azul, que abre com o Andar e o Pular. No "com a setinha para cima.", o Pular ganha um contorno claro. O espaço embaixo do Andar pulsa: é para lá que ele vai. No "ele encaixa embaixo do Andar.", a mão toca; o Pular sai da gaveta e encaixa embaixo do Andar. No "O de cima acontece primeiro.", o Andar acende. Quando a fala muda, ele apaga e o Pular acende. No "o que o gato faz por último?", os blocos ficam sem destaque. **Pausa de 3 s.** No "Agora é com você!", a Helena volta. O Pular some da mesa: ficam o Começar e o Andar, como no jogo da criança.
+**Na tela.** No "O seu gato já anda!", o Estúdio com Começar e Andar. No palco, o gato anda uma casa e para. A Helena está ao lado. No "um passinho… e, depois, um pulo!", a Helena dá um passo para o lado e pula. Depois para e olha. **Pausa de 4 s** para a criança fazer. No "O bloco do pulo também mora na gaveta azul.", a mão toca na gaveta azul, que abre com o Andar e o Pular. No "com a setinha para cima.", o Pular ganha um contorno claro. O espaço embaixo do Andar pulsa: é para lá que ele vai. No "ele encaixa embaixo do Andar.", a mão toca; o Pular sai da gaveta e encaixa embaixo do Andar. No "O de cima acontece primeiro.", o Andar acende. Quando a fala muda, ele apaga e o Pular acende. No "o que o gato faz por último?", os blocos ficam sem destaque. **Pausa de 3 s.** No "Agora é a sua vez!", a Helena volta. O Pular some da mesa: ficam o Começar e o Andar, como no jogo da criança.
 
 **Recado do Zappy na página.** Agora ponha o Pular embaixo do Andar e toque na bandeira verde. Funcionou? Toque em Verificar projeto.
 
@@ -88,7 +88,7 @@ criacao-de-jogos-faisca-a01-p04
 
 [curious] E o seu gato, quantas casas vai andar? Mostra nos dedos!
 
-[upbeat, encouraging voice] Agora é com você! Escolha o número e toque na bandeira verde. Mudou de ideia? Pode trocar de novo.
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o número e toque na bandeira verde. Mudou de ideia? Pode trocar de novo.
 
 [pleased, lively voice] Quando ficar do seu jeito, toque em Enviar meu projeto. Vai aparecer uma pergunta, e aí você toca em Enviar.
 

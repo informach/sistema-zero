@@ -40,9 +40,9 @@ criacao-de-jogos-faisca-a02-p02
 
 [curious] Pronto! O gato vai pular agora ou vai esperar?
 
-[upbeat, encouraging voice] Agora é com você! Ponha a mãozinha e, embaixo dela, o Pular. Toque na bandeira verde e, depois, toque no gato. Funcionou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Ponha a mãozinha e, embaixo dela, o Pular. Toque na bandeira verde e, depois, toque no gato. Funcionou? Toque em Verificar projeto.
 
-**Na tela.** No "Eu toco no gato, e nada.", a mão de criança toca no gato do palco. Ele continua parado. A mão toca de novo, e nada. No "O que está faltando?", a câmera abre: a mesa de montar está vazia. **Pausa de 2 s.** No "Ele fica na gaveta amarela, a da bandeira, e tem uma mãozinha.", a mão toca na gaveta amarela; ela abre e o bloco da mãozinha ganha um contorno. No "ele vai para a mesa.", a mão toca; o Ao tocar vai para a mesa. No "o gato já está nele.", o gatinho dentro do bloco e o gato do palco pulsam juntos. No "Ele encaixa embaixo da mãozinha.", a gaveta azul abre, a mão toca no Pular e ele encaixa embaixo do Ao tocar. No "O gato vai pular agora ou vai esperar?", blocos montados e gato parado. Nada se mexe. **Pausa de 3 s.** No "Agora é com você!", a Helena volta ao lado do Estúdio; a mesa fica vazia, como no jogo da criança.
+**Na tela.** No "Eu toco no gato, e nada.", a mão de criança toca no gato do palco. Ele continua parado. A mão toca de novo, e nada. No "O que está faltando?", a câmera abre: a mesa de montar está vazia. **Pausa de 2 s.** No "Ele fica na gaveta amarela, a da bandeira, e tem uma mãozinha.", a mão toca na gaveta amarela; ela abre e o bloco da mãozinha ganha um contorno. No "ele vai para a mesa.", a mão toca; o Ao tocar vai para a mesa. No "o gato já está nele.", o gatinho dentro do bloco e o gato do palco pulsam juntos. No "Ele encaixa embaixo da mãozinha.", a gaveta azul abre, a mão toca no Pular e ele encaixa embaixo do Ao tocar. No "O gato vai pular agora ou vai esperar?", blocos montados e gato parado. Nada se mexe. **Pausa de 3 s.** No "Agora é a sua vez!", a Helena volta ao lado do Estúdio; a mesa fica vazia, como no jogo da criança.
 
 **Recado do Zappy na página.** Ponha a mãozinha e, embaixo dela, o Pular. Depois, toque no gato. Funcionou? Toque em Verificar projeto.
 
@@ -64,9 +64,9 @@ criacao-de-jogos-faisca-a02-p03
 
 [curious] Que duas coisas o gato vai fazer quando você tocar nele?
 
-[upbeat, encouraging voice] Agora é com você! Ponha o Som embaixo do Pular. Depois, toque na bandeira verde e no gato. Funcionou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Ponha o Som embaixo do Pular. Depois, toque na bandeira verde e no gato. Funcionou? Toque em Verificar projeto.
 
-**Na tela.** No "Tocou, pulou!", o Estúdio com Ao tocar e Pular. A mão toca no gato, e ele pula. No "uma… duas!", a Helena bate palma duas vezes, no ritmo da fala, e para. **Pausa de 3 s** para a criança bater. No "Os sons moram na gaveta rosa,", a mão toca na gaveta rosa, e ela abre. No "ele encaixa embaixo do Pular.", o espaço embaixo do Pular pulsa. A mão toca no Som, e ele encaixa ali. No "agora são duas coisas.", o Pular acende e fica aceso; depois o Som acende. Contados um a um. No "Que duas coisas o gato vai fazer quando você tocar nele?", os destaques apagam e o gato espera. **Pausa de 3 s.** Nenhum som toca. No "Agora é com você!", a Helena volta. O Som some da mesa: ficam o Ao tocar e o Pular.
+**Na tela.** No "Tocou, pulou!", o Estúdio com Ao tocar e Pular. A mão toca no gato, e ele pula. No "uma… duas!", a Helena bate palma duas vezes, no ritmo da fala, e para. **Pausa de 3 s** para a criança bater. No "Os sons moram na gaveta rosa,", a mão toca na gaveta rosa, e ela abre. No "ele encaixa embaixo do Pular.", o espaço embaixo do Pular pulsa. A mão toca no Som, e ele encaixa ali. No "agora são duas coisas.", o Pular acende e fica aceso; depois o Som acende. Contados um a um. No "Que duas coisas o gato vai fazer quando você tocar nele?", os destaques apagam e o gato espera. **Pausa de 3 s.** Nenhum som toca. No "Agora é a sua vez!", a Helena volta. O Som some da mesa: ficam o Ao tocar e o Pular.
 
 **Recado do Zappy na página.** Agora ponha o Som embaixo do Pular. Depois, toque no gato. Funcionou? Toque em Verificar projeto.
 
@@ -90,9 +90,9 @@ criacao-de-jogos-faisca-a02-p04
 
 [curious] E o seu gato, como vai ficar quando você tocar nele?
 
-[upbeat, encouraging voice] Agora é com você! Escolha um som ou uma carinha, toque na bandeira verde e toque no gato. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
+[upbeat, encouraging voice] Agora é a sua vez! Escolha um som ou uma carinha, toque na bandeira verde e toque no gato. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
 
-**Na tela.** No "Que cara você faz? Mostra para mim!", a Helena se aproxima da câmera e espera. **Pausa de 4 s.** No "Eu faço assim: surpresa!", a Helena abre os olhos e a boca. No "As carinhas moram na gaveta roxa.", o Estúdio entra. A mão toca na gaveta roxa, e o bloco da Carinha aparece. No "Tem feliz, triste, brava e surpresa.", o menu das carinhas; cada uma acende quando é falada. Nenhuma fica escolhida. No "aparecem outros sons: o sino e o bicho.", o menu dos sons; a palma, o sino e o bicho, com o desenho de cada um. Nenhum som toca. No "Posso escolher qualquer um?", o Zappy chega voando perto da Helena, longe dos menus, e pergunta. No "como vai ficar quando você tocar nele?", o gato parado no palco, sem carinha nova. **Pausa de 3 s.** No "Agora é com você!", as gavetas rosa e roxa pulsam, uma de cada vez.
+**Na tela.** No "Que cara você faz? Mostra para mim!", a Helena se aproxima da câmera e espera. **Pausa de 4 s.** No "Eu faço assim: surpresa!", a Helena abre os olhos e a boca. No "As carinhas moram na gaveta roxa.", o Estúdio entra. A mão toca na gaveta roxa, e o bloco da Carinha aparece. No "Tem feliz, triste, brava e surpresa.", o menu das carinhas; cada uma acende quando é falada. Nenhuma fica escolhida. No "aparecem outros sons: o sino e o bicho.", o menu dos sons; a palma, o sino e o bicho, com o desenho de cada um. Nenhum som toca. No "Posso escolher qualquer um?", o Zappy chega voando perto da Helena, longe dos menus, e pergunta. No "como vai ficar quando você tocar nele?", o gato parado no palco, sem carinha nova. **Pausa de 3 s.** No "Agora é a sua vez!", as gavetas rosa e roxa pulsam, uma de cada vez.
 
 **Recado do Zappy na página.** Escolha outro som ou ponha uma carinha no gato. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
 

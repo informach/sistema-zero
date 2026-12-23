@@ -30,6 +30,18 @@ node scripts/cursos/estudio/captura-cena-viva.mjs .cache/estudio-aulas/cena-viva
 python scripts/cursos/estudio/arte_cena_viva.py
 ```
 
+## Vídeos prontos
+
+### Oi, Gato! · parte 1 · Primeiro e depois (a01-p01)
+
+[Abrir o pacote editável no acervo privado](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p01-2026-12-23T14-58-54-302Z-16579d.zip) · [Notas de câmera](aula-01.camera.json) · [Receita](../../../../../art/aulas/receitas/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p01.json)
+
+São 51 segundos em 1920 × 1080 a 30 fps, com a Helena e uma frase do Zappy. Preserve as duas pausas de resposta: 3 s em 00:25,8 e 2 s em 00:49,0, no fim. O vídeo termina com o gato parado e o anel na bandeira. O que o gato faz primeiro fica para a criança descobrir no jogo.
+
+A arte própria sai de [`arte_oi_gato.py`](../../../../../scripts/cursos/estudio/arte_oi_gato.py): os três cartões, a meia por cima do tênis, a parede lisa do quarto e o jogo pronto, igual ao que a aula mostra. O pé, a meia e o tênis são os da Computação.
+
+O jogo da atividade fica parado até a criança tocar na bandeira verde, nos sete cursos. Antes, ele começava sozinho e entregava a resposta. O [teste da aula](../../../../../packages/community-kids/e2e-scenes/project-play.spec.ts) confere os sete; para ver um deles, abra `/project-play?oi-gato` na prévia local do Kids.
+
 ## Ensaio antes da voz
 
 O ensaio monta o clipe com o tempo estimado da fala. O filme dele é mudo e serve para conferir desenho, gesto e câmera antes de gastar uma gravação.
@@ -40,7 +52,7 @@ bun scripts/cursos/estudio/producao.ts ensaio criacao-de-jogos-faisca/criacao-de
 bun scripts/cursos/estudio/producao.ts filme-mudo criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p02 1
 ```
 
-Dois clipes do Oi, Gato! já têm receita e ensaio: **O gato anda** (a01-p02) e **E depois, pula** (a01-p03). Eles são o modelo dos outros dezoito clipes que se passam no Estúdio.
+Mais dois clipes do Oi, Gato! já têm receita e ensaio: **O gato anda** (a01-p02) e **E depois, pula** (a01-p03). Eles são o modelo dos outros dezoito clipes que se passam no Estúdio.
 
 ## Regras dos vídeos de montagem
 
@@ -60,10 +72,10 @@ Dois clipes do Oi, Gato! já têm receita e ensaio: **O gato anda** (a01-p02) e 
 | `quintal` | `faisca-voo-jardim` |
 | `sala-de-dancar` | `faisca-toque-sala` |
 | `mesa-de-brinquedos`, `mesa` | `faisca-mat-sala`, `faisca-mat-trilha-mesa` |
-| `pe`, `meia`, `sapato` | `faisca-ordem-meia-no-pe`, `faisca-ordem-meia`, `faisca-ordem-tenis` |
+| `pe`, `meia`, `tenis` | `faisca-ordem-pe`, `faisca-ordem-meia`, `faisca-ordem-tenis` |
 | `lampada`, `bola`, `livro`, `copo`, `ursinho`, `tablet` | `faisca-lampada`, `faisca-bola`, `faisca-livro`, `faisca-ordem-copo`, `urso-mel`, `faisca-tablet` |
 
-Peças para desenhar junto do clipe que as usa: a meia por cima do sapato e os três cartões do que ela vai fazer (a01-p01), os quadrados no chão do quintal e a linha do trajeto (a03-p01 e a03-p04), o interruptor, a lâmpada do teto e o chinelo (a05-p01), a estrela de papel e a caixa com três lugares (a06-p01) e os cartões dos jogos (a07-p04).
+Peças para desenhar junto do clipe que as usa: os quadrados no chão do quintal e a linha do trajeto (a03-p01 e a03-p04), o interruptor, a lâmpada do teto e o chinelo (a05-p01), a estrela de papel e a caixa com três lugares (a06-p01) e os cartões dos jogos (a07-p04).
 
 ## "Conheça a aula"
 

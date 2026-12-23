@@ -159,11 +159,13 @@ describe('motor da Cena Viva', () => {
     //   duas vistas). Mesmo teto.
     // - 69.984: os personagens prontos olham para o lado (16/12/2026, "olhos para o lado": a arte
     //   cresceu) e a arte entra no motor pelo endereço curto (`cenaRuntimeArtUrl`). Mesmo teto.
+    // - 73.508: na aula, o jogo pronto espera a bandeira (23/12/2026): ela pulsa e ninguém fica
+    //   escolhido. Teto de 74.300 (1,1%).
     const base = buildGameTwoDRuntime(composeGameTwoDEngineSource('', cenaAudio))
     expect(gameTwoDRuntime).not.toContain('cena-clap')
     expect(cenaVivaRuntime.startsWith(base)).toBe(true)
     const layer = cenaVivaRuntime.length - gameTwoDRuntime.length
-    expect(layer).toBeLessThanOrEqual(73_150)
+    expect(layer).toBeLessThanOrEqual(74_300)
     expect(layer).toBeGreaterThanOrEqual(19_000)
   })
 

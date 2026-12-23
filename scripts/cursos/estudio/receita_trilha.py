@@ -45,8 +45,8 @@ class Clipe:
     def som(self, em, efeito, volume):
         self.r['som']['efeitos'].append(dict(em=em, efeito=efeito, volume=volume))
 
-    def gesto(self, ator, em, pose, segundos=None):
-        self.r['gestos'].append(dict(ator=ator, em=em, pose=pose, **({'segundos': segundos} if segundos else {})))
+    def gesto(self, ator, em, pose, segundos=None, alvo=None):
+        self.r['gestos'].append(dict(ator=ator, em=em, pose=pose, **({'segundos': segundos} if segundos else {}), **({'alvo': alvo} if alvo else {})))
 
     def fechar(self, nome):
         for i, c in enumerate(self.cenas):

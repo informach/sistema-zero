@@ -20,7 +20,7 @@ type Win = Window & {
   SZGame2D?: unknown
   __SZProjectLifecycle?: unknown
   __szCenaVivaReport?: (info: Record<string, unknown>) => void
-  __szCenaVivaParado?: boolean
+  __szCenaVivaParado?: boolean | 'bandeira'
 }
 const win = window as unknown as Win
 
@@ -103,6 +103,28 @@ describe('palco 2D da Cena Viva', () => {
     await wait(600)
     expect(api.estado().estrelas).toBe(1)
     expect(api.estado().personagens[0]?.coluna).toBe(2)
+  })
+
+  test('na aula, à espera da bandeira: ela pulsa e o dedo no gato não o arrasta', async () => {
+    const pulsos: Array<number | undefined> = []
+    const original = Element.prototype.animate
+    Element.prototype.animate = (_frames, options) => {
+      pulsos.push((options as KeyframeAnimationOptions).iterations)
+      return { cancel: () => pulsos.push(-1) } as unknown as Animation
+    }
+    try {
+      win.__szCenaVivaParado = 'bandeira'
+      const api = boot()
+      await wait(600)
+      expect(api.estado().estrelas).toBe(0)
+      expect(pulsos).toEqual([Number.POSITIVE_INFINITY])
+      byLabel('Rodar')?.click()
+      expect(pulsos.slice(0, 2)).toEqual([Number.POSITIVE_INFINITY, -1])
+      await wait(600)
+      expect(api.estado().personagens[0]?.coluna).toBe(2)
+    } finally {
+      Element.prototype.animate = original
+    }
   })
 
   test('Parar congela a cena', async () => {

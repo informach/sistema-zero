@@ -34,7 +34,7 @@ Duração estimada: 53 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 4 | “Embaixo dele vai o Andar,” | próximo | A gaveta azul abre, a mão toca no Andar e ele encaixa embaixo do Começar. Só um. | só a voz da Helena | grupo pronto | encaixe |
 | 5 | “De quantos Andar o gato precisa?” | próximo | O palco 3D: as casas entre o gato e a estrela ficam visíveis, sem número. **Pausa de 4 s.** | Helena `escuta` | tudo | contar |
 | 6 | “olhe onde ele parou e ponha mais um.” | médio da professora | A Helena fala com calma, perto da câmera. | Helena `apresentar` | Estúdio | dar segurança para tentar |
-| 7 | “Agora é com você!” | conjunto | O Começar e o Andar somem da mesa; fica o grupo pronto. | Helena `apresentar` | palco | passar a vez |
+| 7 | “Agora é a sua vez!” | conjunto | O Começar e o Andar somem da mesa; fica o grupo pronto. | Helena `apresentar` | palco | passar a vez |
 
 **Termina em:** grupo do Encostar na mesa, espaço livre ao lado e gato longe da estrela.
 
@@ -51,7 +51,7 @@ Duração estimada: 40 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estu
 | 3 | “o bloco da mãozinha: Ao tocar.” | conjunto | A gaveta amarela abre, a mão toca no Ao tocar e ele vai para a mesa de montar. | só a voz da Helena | os outros grupos | encaixe |
 | 4 | “embaixo dele, o Pular, da gaveta azul.” | próximo | A gaveta azul abre, a mão toca no Pular e ele encaixa. | só a voz da Helena | os outros grupos | encaixe |
 | 5 | “Para onde ele vai? Aponta!” | próximo | O gato parado na mesa 3D. Nenhuma seta. **Pausa de 3 s.** | Helena `escuta`; Zappy `pensando` | tudo | posição no espaço |
-| 6 | “Agora é com você!” | conjunto | O grupo do Ao tocar some da mesa. A Helena volta. | Helena `apresentar` | palco | passar a vez |
+| 6 | “Agora é a sua vez!” | conjunto | O grupo do Ao tocar some da mesa. A Helena volta. | Helena `apresentar` | palco | passar a vez |
 
 **Voz do Zappy:** “Na mesa, ele também sabe pular?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

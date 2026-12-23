@@ -9,8 +9,11 @@
       "clipe": "criacao-de-jogos-faisca-a01-p01",
       "aula": 1,
       "titulo": "Primeiro e depois",
-      "duracaoEstimadaS": 56,
-      "elenco": ["helena", "zappy"],
+      "duracaoEstimadaS": 58,
+      "elenco": [
+        "helena",
+        "zappy"
+      ],
       "cenario": "quarto-claro",
       "objetos": [
         "tablet",
@@ -20,7 +23,7 @@
         "estrela",
         "pe",
         "meia",
-        "sapato",
+        "tenis",
         "bandeira-verde"
       ],
       "planos": [
@@ -57,13 +60,13 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "a meia ou o sapato?",
+          "ancora": "a meia ou o tênis?",
           "plano": "detalhe",
           "alvo": "pe",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Primeiro a meia, depois o sapato.",
+          "ancora": "Primeiro a meia, depois o tênis.",
           "plano": "detalhe",
           "alvo": "pe",
           "transicao": "continuidade"
@@ -146,10 +149,10 @@
           "ancora": "Olha o meu pé.",
           "alvo": "pe",
           "mecanismo": "aparecer",
-          "detalhe": "Os cartões saem. O pé da Helena, descalço, no centro; a meia e o sapato ao lado, separados."
+          "detalhe": "Os cartões saem. O pé da Helena, descalço, no centro; a meia e o tênis ao lado, separados."
         },
         {
-          "ancora": "a meia ou o sapato?",
+          "ancora": "a meia ou o tênis?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3,
@@ -162,21 +165,21 @@
           }
         },
         {
-          "ancora": "a meia ou o sapato?",
-          "alvo": "meia-e-sapato",
+          "ancora": "a meia ou o tênis?",
+          "alvo": "meia-e-tenis",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A meia e depois o sapato pulsam quando são falados. Nada se veste. Pausa de 3 s."
+          "detalhe": "A meia e depois o tênis pulsam quando são falados. Nada se veste. Pausa de 3 s."
         },
         {
-          "ancora": "Primeiro a meia, depois o sapato.",
+          "ancora": "Primeiro a meia, depois o tênis.",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Primeiro a meia, depois o sapato.",
-          "alvo": "meia-e-sapato",
+          "ancora": "Primeiro a meia, depois o tênis.",
+          "alvo": "meia-e-tenis",
           "mecanismo": "mover",
-          "detalhe": "A meia veste o pé; quando ela para, o sapato entra.",
+          "detalhe": "A meia veste o pé; quando ela para, o tênis entra.",
           "manterOrigemVisivel": true
         },
         {
@@ -188,7 +191,7 @@
           "ancora": "olha que confusão!",
           "alvo": "pe-trocado",
           "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "Outro pé: o sapato já calçado e a meia esticada por cima dele, com o bico torto. O quadro fica parado 2 s."
+          "detalhe": "O pé descalço outra vez. Agora o tênis entra primeiro, e a meia só cabe esticada por cima dele, com o bico torto."
         },
         {
           "ancora": "Esta é a bandeira verde.",
@@ -199,7 +202,7 @@
           "ancora": "Esta é a bandeira verde.",
           "alvo": "bandeira-verde",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Entra o palco do jogo com o gato na praia. A bandeira verde, em cima do palco, pulsa."
+          "detalhe": "O jogo pronto já está ao lado da Helena, igual ao que fica embaixo do vídeo. A câmera aproxima, e a bandeira verde ganha um anel."
         },
         {
           "ancora": "O que ele faz primeiro?",
@@ -215,17 +218,19 @@
           }
         }
       ],
-      "terminaEm": "gato parado na praia e bandeira verde pulsando; Helena em escuta, olhando para a câmera",
+      "terminaEm": "gato parado na praia e anel na bandeira verde; Helena em escuta, olhando para a câmera",
       "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
-      "direcao": "gato parado na praia e bandeira verde pulsando; Helena em escuta, olhando para a câmera",
+      "direcao": "gato parado na praia e anel na bandeira verde; Helena em escuta, olhando para a câmera",
       "locutor": "helena"
     },
     {
       "clipe": "criacao-de-jogos-faisca-a01-p02",
       "aula": 1,
       "titulo": "O gato anda",
-      "duracaoEstimadaS": 51,
-      "elenco": ["helena"],
+      "duracaoEstimadaS": 52,
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-quando",
@@ -295,7 +300,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
@@ -394,12 +399,12 @@
           "detalhe": "Os dois blocos à esquerda e o gato parado à direita. Só a bandeira verde do palco pulsa. Pausa de 3 s. O gato não anda."
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "mesa-de-montar",
           "mecanismo": "troca-de-estado",
           "detalhe": "A Helena volta ao lado do Estúdio. A mesa fica vazia de novo, com a bandeira tracejada piscando."
@@ -426,7 +431,9 @@
       "aula": 1,
       "titulo": "E depois, pula",
       "duracaoEstimadaS": 47,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-mover",
@@ -482,7 +489,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "plano": "conjunto",
           "alvo": "estudio",
           "transicao": "continuidade"
@@ -559,12 +566,12 @@
           }
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "bloco-pular",
           "mecanismo": "troca-de-estado",
           "detalhe": "A Helena volta. O Pular some da mesa: ficam o Começar e o Andar, como no jogo da criança."
@@ -579,8 +586,10 @@
       "clipe": "criacao-de-jogos-faisca-a01-p04",
       "aula": 1,
       "titulo": "O gato do seu jeito",
-      "duracaoEstimadaS": 44,
-      "elenco": ["helena"],
+      "duracaoEstimadaS": 45,
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "bloco-comecar",
@@ -715,9 +724,17 @@
       "aula": 2,
       "titulo": "Estátua!",
       "duracaoEstimadaS": 43,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "cenario": "quintal",
-      "objetos": ["palco-praia", "gato", "bandeira-verde"],
+      "objetos": [
+        "palco-praia",
+        "gato",
+        "bandeira-verde"
+      ],
       "planos": [
         {
           "ancora": "Oi! O Dedé e a Debinha estão brincando de estátua.",
@@ -862,7 +879,9 @@
       "aula": 2,
       "titulo": "Tocou, pulou",
       "duracaoEstimadaS": 52,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-quando",
@@ -918,7 +937,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "plano": "conjunto",
           "alvo": "estudio",
           "transicao": "continuidade"
@@ -990,12 +1009,12 @@
           }
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "mesa-de-montar",
           "mecanismo": "troca-de-estado",
           "detalhe": "A Helena volta ao lado do Estúdio; a mesa fica vazia, como no jogo da criança."
@@ -1010,8 +1029,10 @@
       "clipe": "criacao-de-jogos-faisca-a02-p03",
       "aula": 2,
       "titulo": "Tocou, fez um som",
-      "duracaoEstimadaS": 44,
-      "elenco": ["helena"],
+      "duracaoEstimadaS": 45,
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-som",
@@ -1059,7 +1080,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "plano": "conjunto",
           "alvo": "estudio",
           "transicao": "continuidade"
@@ -1130,12 +1151,12 @@
           }
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "bloco-som",
           "mecanismo": "troca-de-estado",
           "detalhe": "A Helena volta. O Som some da mesa: ficam o Ao tocar e o Pular."
@@ -1151,7 +1172,10 @@
       "aula": 2,
       "titulo": "A resposta é sua",
       "duracaoEstimadaS": 56,
-      "elenco": ["helena", "zappy"],
+      "elenco": [
+        "helena",
+        "zappy"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-jeito",
@@ -1205,7 +1229,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "plano": "conjunto",
           "alvo": "estudio",
           "transicao": "continuidade"
@@ -1273,12 +1297,12 @@
           "pose": "pensando"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "gavetas",
           "mecanismo": "contorno-progressivo",
           "detalhe": "As gavetas rosa e roxa pulsam, uma de cada vez."
@@ -1294,7 +1318,10 @@
       "aula": 3,
       "titulo": "Um passo de cada vez",
       "duracaoEstimadaS": 46,
-      "elenco": ["helena", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "cenario": "quintal-quadrados",
       "objetos": [
         "chao-de-quadrados",
@@ -1444,7 +1471,9 @@
       "aula": 3,
       "titulo": "Uma casa de cada vez",
       "duracaoEstimadaS": 48,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-mover",
@@ -1501,7 +1530,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "plano": "conjunto",
           "alvo": "estudio",
           "transicao": "continuidade"
@@ -1571,12 +1600,12 @@
           "detalhe": "Um contorno marca a casa onde o gato parou."
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "mesa-de-montar",
           "mecanismo": "troca-de-estado",
           "detalhe": "O gato volta ao começo e o Andar some da mesa. A Helena volta ao lado do Estúdio."
@@ -1591,8 +1620,10 @@
       "clipe": "criacao-de-jogos-faisca-a03-p03",
       "aula": 3,
       "titulo": "A seta que sobe",
-      "duracaoEstimadaS": 50,
-      "elenco": ["helena"],
+      "duracaoEstimadaS": 51,
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-mover",
@@ -1648,7 +1679,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "plano": "conjunto",
           "alvo": "estudio",
           "transicao": "continuidade"
@@ -1712,12 +1743,12 @@
           }
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "bloco-andar",
           "mecanismo": "troca-de-estado",
           "detalhe": "O último Andar some da mesa: ficam os dois de antes. A Helena volta."
@@ -1733,7 +1764,10 @@
       "aula": 3,
       "titulo": "Outro caminho",
       "duracaoEstimadaS": 50,
-      "elenco": ["helena", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "cenario": "quintal-quadrados",
       "objetos": [
         "chao-de-quadrados",
@@ -1872,9 +1906,16 @@
       "aula": 4,
       "titulo": "Faz de novo",
       "duracaoEstimadaS": 41,
-      "elenco": ["helena", "dede-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "cenario": "sala-de-dancar",
-      "objetos": ["palco-lagoa", "sapo", "bandeira-verde"],
+      "objetos": [
+        "palco-lagoa",
+        "sapo",
+        "bandeira-verde"
+      ],
       "planos": [
         {
           "ancora": "Oi! Levanta daí,",
@@ -1999,8 +2040,10 @@
       "clipe": "criacao-de-jogos-faisca-a04-p02",
       "aula": 4,
       "titulo": "Dentro do Repetir",
-      "duracaoEstimadaS": 61,
-      "elenco": ["helena"],
+      "duracaoEstimadaS": 62,
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-repetir",
@@ -2062,7 +2105,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "plano": "conjunto",
           "alvo": "estudio",
           "transicao": "continuidade"
@@ -2147,12 +2190,12 @@
           "detalhe": "O número com as duas bolinhas ganha um contorno. Pausa de 3 s."
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "mesa-de-montar",
           "mecanismo": "troca-de-estado",
           "detalhe": "A mesa volta a ter só o Começar. A Helena volta ao lado do Estúdio."
@@ -2168,7 +2211,9 @@
       "aula": 4,
       "titulo": "Mais vezes",
       "duracaoEstimadaS": 40,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "bloco-comecar",
@@ -2211,7 +2256,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "plano": "conjunto",
           "alvo": "estudio",
           "transicao": "continuidade"
@@ -2276,12 +2321,12 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "menu-de-vezes",
           "mecanismo": "troca-de-estado",
           "detalhe": "O menu fecha e o número continua no 2. A Helena volta."
@@ -2296,8 +2341,11 @@
       "clipe": "criacao-de-jogos-faisca-a04-p04",
       "aula": 4,
       "titulo": "A música da dança",
-      "duracaoEstimadaS": 55,
-      "elenco": ["helena", "zappy"],
+      "duracaoEstimadaS": 56,
+      "elenco": [
+        "helena",
+        "zappy"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-som",
@@ -2358,7 +2406,7 @@
           "transicao": "corte"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "plano": "conjunto",
           "alvo": "estudio",
           "transicao": "continuidade"
@@ -2433,12 +2481,12 @@
           "detalhe": "As duas montagens lado a lado, uma com o sino dentro e a outra com ele no fim. Pausa de 3 s."
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "bloco-sino",
           "mecanismo": "troca-de-estado",
           "detalhe": "A mesa volta ao Repetir com o Pular dentro, sem o sino."
@@ -2454,7 +2502,10 @@
       "aula": 5,
       "titulo": "No escuro e no claro",
       "duracaoEstimadaS": 47,
-      "elenco": ["helena", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "cenario": "quarto-escuro",
       "objetos": [
         "interruptor",
@@ -2598,7 +2649,9 @@
       "aula": 5,
       "titulo": "A lâmpada acende",
       "duracaoEstimadaS": 49,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-quando",
@@ -2650,7 +2703,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "plano": "conjunto",
           "alvo": "estudio",
           "transicao": "continuidade"
@@ -2708,12 +2761,12 @@
           }
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "mesa-de-montar",
           "mecanismo": "troca-de-estado",
           "detalhe": "Os dois blocos novos somem; ficam os prontos. A Helena volta."
@@ -2729,7 +2782,9 @@
       "aula": 5,
       "titulo": "O gato espera a luz",
       "duracaoEstimadaS": 50,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "fileira-de-personagens",
@@ -2782,7 +2837,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "plano": "conjunto",
           "alvo": "estudio",
           "transicao": "continuidade"
@@ -2841,12 +2896,12 @@
           "detalhe": "O palco volta ao escuro. O gato parado. Pausa de 3 s."
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "mesa-de-montar",
           "mecanismo": "troca-de-estado",
           "detalhe": "O grupo do gato some da mesa. A Helena volta."
@@ -2862,7 +2917,10 @@
       "aula": 5,
       "titulo": "No claro, do seu jeito",
       "duracaoEstimadaS": 52,
-      "elenco": ["helena", "zappy"],
+      "elenco": [
+        "helena",
+        "zappy"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-jeito",
@@ -2912,7 +2970,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "plano": "conjunto",
           "alvo": "estudio",
           "transicao": "continuidade"
@@ -2985,12 +3043,12 @@
           }
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "gavetas",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A Helena volta; as gavetas azul e roxa pulsam de leve."
@@ -3006,7 +3064,11 @@
       "aula": 6,
       "titulo": "O combinado do jogo",
       "duracaoEstimadaS": 40,
-      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "dede-crianca"
+      ],
       "cenario": "quintal",
       "objetos": [
         "estrela-de-papel",
@@ -3164,7 +3226,9 @@
       "aula": 6,
       "titulo": "Encostou, ganhou",
       "duracaoEstimadaS": 52,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-cena",
@@ -3214,7 +3278,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "plano": "conjunto",
           "alvo": "estudio",
           "transicao": "continuidade"
@@ -3279,12 +3343,12 @@
           }
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "bloco-estrela",
           "mecanismo": "troca-de-estado",
           "detalhe": "O bloco Ganhar estrela some da mesa. A Helena volta."
@@ -3300,7 +3364,9 @@
       "aula": 6,
       "titulo": "Um som para cada estrela",
       "duracaoEstimadaS": 47,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-som",
@@ -3361,7 +3427,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "plano": "conjunto",
           "alvo": "estudio",
           "transicao": "continuidade"
@@ -3437,12 +3503,12 @@
           }
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "bloco-som",
           "mecanismo": "troca-de-estado",
           "detalhe": "O Som some da mesa. A Helena volta."
@@ -3458,7 +3524,10 @@
       "aula": 6,
       "titulo": "O lugar do seu jogo",
       "duracaoEstimadaS": 46,
-      "elenco": ["helena", "zappy"],
+      "elenco": [
+        "helena",
+        "zappy"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "fileira-de-cenarios",
@@ -3501,7 +3570,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "plano": "conjunto",
           "alvo": "estudio",
           "transicao": "continuidade"
@@ -3555,12 +3624,12 @@
           "pose": "pensando"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "fileira-de-cenarios",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O palco volta à floresta; a fileira de cenários pulsa."
@@ -3581,7 +3650,9 @@
       "aula": 7,
       "titulo": "Perto, longe e em cima",
       "duracaoEstimadaS": 50,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "mesa-de-brinquedos",
       "objetos": [
         "mesa",
@@ -3722,7 +3793,9 @@
       "aula": 7,
       "titulo": "O gato chega à estrela",
       "duracaoEstimadaS": 53,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-quando",
@@ -3771,7 +3844,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "plano": "conjunto",
           "alvo": "estudio",
           "transicao": "continuidade"
@@ -3835,12 +3908,12 @@
           "pose": "apresentar"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "mesa-de-montar",
           "mecanismo": "troca-de-estado",
           "detalhe": "O Começar e o Andar somem da mesa; fica o grupo pronto."
@@ -3856,7 +3929,10 @@
       "aula": 7,
       "titulo": "O pulo na mesa",
       "duracaoEstimadaS": 40,
-      "elenco": ["helena", "zappy"],
+      "elenco": [
+        "helena",
+        "zappy"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-quando",
@@ -3898,7 +3974,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "plano": "conjunto",
           "alvo": "estudio",
           "transicao": "continuidade"
@@ -3948,12 +4024,12 @@
           "pose": "pensando"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Agora é com você!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "mesa-de-montar",
           "mecanismo": "troca-de-estado",
           "detalhe": "O grupo do Ao tocar some da mesa. A Helena volta."
@@ -3969,7 +4045,9 @@
       "aula": 7,
       "titulo": "O jogo é seu",
       "duracaoEstimadaS": 54,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "grupo-comecar",

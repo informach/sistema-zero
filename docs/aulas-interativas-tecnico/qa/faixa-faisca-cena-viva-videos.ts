@@ -90,7 +90,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           'estrela',
           'pe',
           'meia',
-          'sapato',
+          'tenis',
           'bandeira-verde',
         ],
         fala: `[upbeat, welcoming voice] Oi! Eu sou a Helena, e aqui a gente faz jogos de verdade.
@@ -101,13 +101,13 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [upbeat, encouraging voice] Vamos começar?
 
-[curious] Olha o meu pé. O que eu coloco primeiro: a meia ou o sapato?
+[curious] Olha o meu pé. O que eu coloco primeiro: a meia ou o tênis?
 
-[engaging, energetic, conversational voice] Primeiro a meia, depois o sapato. Se eu trocar, olha que confusão!
+[engaging, energetic, conversational voice] Primeiro a meia, depois o tênis. Se eu trocar, olha que confusão!
 
 [interested, animated voice] No jogo também é assim: uma coisa vem primeiro, e a outra vem depois. Esta é a bandeira verde. Quando você toca nela, o jogo começa.
 
-[curious] Toque na bandeira e olhe bem o gato. O que ele faz primeiro?`,
+[upbeat, encouraging voice] Agora é a sua vez! Toque na bandeira e olhe bem o gato. [curious] O que ele faz primeiro?`,
         linhas: [
           l(
             'Oi! Eu sou a Helena,',
@@ -129,7 +129,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Eu também quero fazer um jogo!',
             'conjunto',
-            'O Zappy fala e dá uma voltinha no ar.',
+            'O Zappy fala, batendo as asas; a Helena olha para ele.',
             [[ZAPPY, 'falando']],
             'Helena e quarto',
             'convite',
@@ -156,7 +156,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Olha o meu pé.',
             'detalhe',
-            'Os cartões saem. O pé da Helena, descalço, no centro; a meia e o sapato ao lado, separados.',
+            'Os cartões saem. O pé da Helena, descalço, no centro; a meia e o tênis ao lado, separados.',
             [h('apontar-d')],
             'pé',
             'situar',
@@ -164,29 +164,29 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'pe',
           ),
           l(
-            'a meia ou o sapato?',
+            'a meia ou o tênis?',
             'detalhe',
-            'A meia e depois o sapato pulsam quando são falados. Nada se veste. **Pausa de 3 s.**',
+            'A meia e depois o tênis pulsam quando são falados. Nada se veste. **Pausa de 3 s.**',
             [h('escuta', 3)],
-            'pé, meia e sapato',
+            'pé, meia e tênis',
             'prever',
-            ['meia-e-sapato', 'contorno-progressivo'],
+            ['meia-e-tenis', 'contorno-progressivo'],
             'pe',
           ),
           l(
-            'Primeiro a meia, depois o sapato.',
+            'Primeiro a meia, depois o tênis.',
             'detalhe',
-            'A meia veste o pé; quando ela para, o sapato entra.',
+            'A meia veste o pé; quando ela para, o tênis entra.',
             [h('apresentar')],
             'fundo',
             'observar a ordem',
-            ['meia-e-sapato', 'mover'],
+            ['meia-e-tenis', 'mover'],
             'pe',
           ),
           l(
             'olha que confusão!',
             'detalhe',
-            'Outro pé: o sapato já calçado e a meia esticada por cima dele, com o bico torto. O quadro fica parado 2 s.',
+            'O pé descalço outra vez. Agora o tênis entra primeiro, e a meia só cabe esticada por cima dele, com o bico torto.',
             [h('surpresa')],
             'tudo',
             'humor breve que mostra por que a ordem importa',
@@ -196,7 +196,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Esta é a bandeira verde.',
             'próximo',
-            'Entra o palco do jogo com o gato na praia. A bandeira verde, em cima do palco, pulsa.',
+            'O jogo pronto já está ao lado da Helena, igual ao que fica embaixo do vídeo. A câmera aproxima, e a bandeira verde ganha um anel.',
             [h('apontar-d')],
             'gato e praia',
             'mostrar onde se toca',
@@ -206,14 +206,14 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'O que ele faz primeiro?',
             'conjunto',
-            'O gato continua parado; só a bandeira pulsa de leve. **Pausa de 2 s.**',
+            'O gato continua parado, com o anel na bandeira. **Pausa de 2 s.** Nada se mexe.',
             [h('escuta', 2)],
             'gato',
             'passar a vez',
           ),
         ],
         terminaEm:
-          'gato parado na praia e bandeira verde pulsando; Helena em escuta, olhando para a câmera',
+          'gato parado na praia e anel na bandeira verde; Helena em escuta, olhando para a câmera',
       },
       {
         titulo: 'O gato anda',
@@ -241,7 +241,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [curious] O gato já sabe o que fazer. O que vai acontecer quando a gente tocar na bandeira verde?
 
-[upbeat, encouraging voice] Agora é com você! Toque na bandeira que pisca e depois ponha o Andar. Se o gato andar, toque em Verificar projeto.`,
+[upbeat, encouraging voice] Agora é a sua vez! Toque na bandeira que pisca e depois ponha o Andar. Se o gato andar, toque em Verificar projeto.`,
         linhas: [
           l(
             'O gato está parado na praia.',
@@ -334,7 +334,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'estudio',
           ),
           l(
-            'Agora é com você!',
+            'Agora é a sua vez!',
             'conjunto',
             'A Helena volta ao lado do Estúdio. A mesa fica vazia de novo, com a bandeira tracejada piscando.',
             [h('apresentar')],
@@ -381,7 +381,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [curious] Então, o que o gato faz por último? Aponta para o bloco!
 
-[upbeat, encouraging voice] Agora é com você! Ponha o Pular embaixo do Andar e toque na bandeira verde. Funcionou? Toque em Verificar projeto.`,
+[upbeat, encouraging voice] Agora é a sua vez! Ponha o Pular embaixo do Andar e toque na bandeira verde. Funcionou? Toque em Verificar projeto.`,
         linhas: [
           l(
             'O seu gato já anda!',
@@ -452,7 +452,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'fila-de-blocos',
           ),
           l(
-            'Agora é com você!',
+            'Agora é a sua vez!',
             'conjunto',
             'A Helena volta. O Pular some da mesa: ficam o Começar e o Andar, como no jogo da criança.',
             [h('apresentar')],
@@ -488,7 +488,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [curious] E o seu gato, quantas casas vai andar? Mostra nos dedos!
 
-[upbeat, encouraging voice] Agora é com você! Escolha o número e toque na bandeira verde. Mudou de ideia? Pode trocar de novo.
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o número e toque na bandeira verde. Mudou de ideia? Pode trocar de novo.
 
 [pleased, lively voice] Quando ficar do seu jeito, toque em Enviar meu projeto. Vai aparecer uma pergunta, e aí você toca em Enviar.`,
         linhas: [
@@ -690,7 +690,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [curious] Pronto! O gato vai pular agora ou vai esperar?
 
-[upbeat, encouraging voice] Agora é com você! Ponha a mãozinha e, embaixo dela, o Pular. Toque na bandeira verde e, depois, toque no gato. Funcionou? Toque em Verificar projeto.`,
+[upbeat, encouraging voice] Agora é a sua vez! Ponha a mãozinha e, embaixo dela, o Pular. Toque na bandeira verde e, depois, toque no gato. Funcionou? Toque em Verificar projeto.`,
         linhas: [
           l(
             'Eu toco no gato, e nada.',
@@ -763,7 +763,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'estudio',
           ),
           l(
-            'Agora é com você!',
+            'Agora é a sua vez!',
             'conjunto',
             'A Helena volta ao lado do Estúdio; a mesa fica vazia, como no jogo da criança.',
             [h('apresentar')],
@@ -798,7 +798,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [curious] Que duas coisas o gato vai fazer quando você tocar nele?
 
-[upbeat, encouraging voice] Agora é com você! Ponha o Som embaixo do Pular. Depois, toque na bandeira verde e no gato. Funcionou? Toque em Verificar projeto.`,
+[upbeat, encouraging voice] Agora é a sua vez! Ponha o Som embaixo do Pular. Depois, toque na bandeira verde e no gato. Funcionou? Toque em Verificar projeto.`,
         linhas: [
           l(
             'Tocou, pulou!',
@@ -859,7 +859,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'estudio',
           ),
           l(
-            'Agora é com você!',
+            'Agora é a sua vez!',
             'conjunto',
             'A Helena volta. O Som some da mesa: ficam o Ao tocar e o Pular.',
             [h('apresentar')],
@@ -898,7 +898,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [curious] E o seu gato, como vai ficar quando você tocar nele?
 
-[upbeat, encouraging voice] Agora é com você! Escolha um som ou uma carinha, toque na bandeira verde e toque no gato. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.`,
+[upbeat, encouraging voice] Agora é a sua vez! Escolha um som ou uma carinha, toque na bandeira verde e toque no gato. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.`,
         linhas: [
           l(
             'Que cara você faz? Mostra para mim!',
@@ -965,7 +965,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'palco',
           ),
           l(
-            'Agora é com você!',
+            'Agora é a sua vez!',
             'conjunto',
             'As gavetas rosa e roxa pulsam, uma de cada vez.',
             [h('apresentar')],
@@ -1113,7 +1113,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [thoughtful] Ainda não! Falta mais um pouquinho. Tudo bem: agora eu sei onde ele parou.
 
-[upbeat, encouraging voice] Agora é com você! Ponha um Andar e toque na bandeira verde. Se faltar, ponha mais um. Quando o gato parar embaixo da estrela, toque em Verificar projeto.`,
+[upbeat, encouraging voice] Agora é a sua vez! Ponha um Andar e toque na bandeira verde. Se faltar, ponha mais um. Quando o gato parar embaixo da estrela, toque em Verificar projeto.`,
         linhas: [
           l(
             'A estrela está ali, e o gato está aqui.',
@@ -1186,7 +1186,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'palco',
           ),
           l(
-            'Agora é com você!',
+            'Agora é a sua vez!',
             'conjunto',
             'O gato volta ao começo e o Andar some da mesa. A Helena volta ao lado do Estúdio.',
             [h('apresentar')],
@@ -1225,7 +1225,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [curious] Será que agora ele chega? Escuta com atenção: quando ele encosta na estrela, toca um sino.
 
-[upbeat, encouraging voice] Agora é com você! Ponha mais um Andar e mude a setinha dele. Depois, toque na bandeira verde. Ouviu o sino? Toque em Verificar projeto.`,
+[upbeat, encouraging voice] Agora é a sua vez! Ponha mais um Andar e mude a setinha dele. Depois, toque na bandeira verde. Ouviu o sino? Toque em Verificar projeto.`,
         linhas: [
           l(
             'O gato está bem embaixo da estrela.',
@@ -1298,7 +1298,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'estudio',
           ),
           l(
-            'Agora é com você!',
+            'Agora é a sua vez!',
             'conjunto',
             'O último Andar some da mesa: ficam os dois de antes. A Helena volta.',
             [h('apresentar')],
@@ -1333,7 +1333,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [confident, clear, unhurried voice] No seu jogo, dá para tentar outro caminho só trocando as setas. Eu toco em uma setinha e escolho outra.
 
-[upbeat, encouraging voice] Agora é com você! Mude as setas e toque na bandeira verde. O gato não chegou? Olhe onde ele parou e mude mais uma. Quando ouvir o sino, toque em Enviar meu projeto e, depois, em Enviar.`,
+[upbeat, encouraging voice] Agora é a sua vez! Mude as setas e toque na bandeira verde. O gato não chegou? Olhe onde ele parou e mude mais uma. Quando ouvir o sino, toque em Enviar meu projeto e, depois, em Enviar.`,
         linhas: [
           l(
             'Será que só tem um caminho até a bola da Debinha?',
@@ -1534,7 +1534,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [curious] Que número é esse? Então, quantos pulos o sapo vai dar?
 
-[upbeat, encouraging voice] Agora é com você! Ponha o Repetir e, dentro dele, o Pular. Toque na bandeira verde e conte. Funcionou? Toque em Verificar projeto.`,
+[upbeat, encouraging voice] Agora é a sua vez! Ponha o Repetir e, dentro dele, o Pular. Toque na bandeira verde e conte. Funcionou? Toque em Verificar projeto.`,
         linhas: [
           l(
             'O sapo quer pular e pular de novo.',
@@ -1617,7 +1617,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'bloco-repetir',
           ),
           l(
-            'Agora é com você!',
+            'Agora é a sua vez!',
             'conjunto',
             'A mesa volta a ter só o Começar. A Helena volta ao lado do Estúdio.',
             [h('apresentar')],
@@ -1652,7 +1652,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [curious] Quantas vezes você quer: três, quatro ou sem parar?
 
-[upbeat, encouraging voice] Agora é com você! Toque no número, escolha outro e toque na bandeira verde. Funcionou? Toque em Verificar projeto.`,
+[upbeat, encouraging voice] Agora é a sua vez! Toque no número, escolha outro e toque na bandeira verde. Funcionou? Toque em Verificar projeto.`,
         linhas: [
           l(
             'Pulou, e pulou de novo!',
@@ -1705,7 +1705,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'menu-de-vezes',
           ),
           l(
-            'Agora é com você!',
+            'Agora é a sua vez!',
             'conjunto',
             'O menu fecha e o número continua no 2. A Helena volta.',
             [h('apresentar')],
@@ -1744,7 +1744,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [curious] E a sua dança, vai ter o sino dentro ou no fim?
 
-[upbeat, encouraging voice] Agora é com você! Ponha o sino e toque na bandeira verde. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.`,
+[upbeat, encouraging voice] Agora é a sua vez! Ponha o sino e toque na bandeira verde. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.`,
         linhas: [
           l(
             'Vamos pôr um sino?',
@@ -1823,7 +1823,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'fila-de-blocos',
           ),
           l(
-            'Agora é com você!',
+            'Agora é a sua vez!',
             'conjunto',
             'A mesa volta ao Repetir com o Pular dentro, sem o sino.',
             [h('apresentar')],
@@ -1960,7 +1960,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [curious] O palco ainda está escuro. O que precisa acontecer para a luz acender?
 
-[upbeat, encouraging voice] Agora é com você! Ponha a mãozinha e, embaixo dela, a lâmpada acesa. Toque na bandeira verde e, depois, na lâmpada do palco. Funcionou? Toque em Verificar projeto.`,
+[upbeat, encouraging voice] Agora é a sua vez! Ponha a mãozinha e, embaixo dela, a lâmpada acesa. Toque na bandeira verde e, depois, na lâmpada do palco. Funcionou? Toque em Verificar projeto.`,
         linhas: [
           l(
             'Estes blocos já estão prontos:',
@@ -2023,7 +2023,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'estudio',
           ),
           l(
-            'Agora é com você!',
+            'Agora é a sua vez!',
             'conjunto',
             'Os dois blocos novos somem; ficam os prontos. A Helena volta.',
             [h('apresentar')],
@@ -2062,7 +2062,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [curious] E se a luz ficar apagada, o gato pula?
 
-[upbeat, encouraging voice] Agora é com você! Toque no gato, ponha o Ao acender e, embaixo dele, o Pular. Depois, toque na bandeira verde e acenda a luz. Funcionou? Toque em Verificar projeto.`,
+[upbeat, encouraging voice] Agora é a sua vez! Toque no gato, ponha o Ao acender e, embaixo dele, o Pular. Depois, toque na bandeira verde e acenda a luz. Funcionou? Toque em Verificar projeto.`,
         linhas: [
           l(
             'Só que o gato nem ligou.',
@@ -2125,7 +2125,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'palco',
           ),
           l(
-            'Agora é com você!',
+            'Agora é a sua vez!',
             'conjunto',
             'O grupo do gato some da mesa. A Helena volta.',
             [h('apresentar')],
@@ -2162,7 +2162,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [curious] O que o seu gato vai fazer quando a luz chegar?
 
-[upbeat, encouraging voice] Agora é com você! Escolha mais uma coisa, toque na bandeira verde e acenda a luz. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.`,
+[upbeat, encouraging voice] Agora é a sua vez! Escolha mais uma coisa, toque na bandeira verde e acenda a luz. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.`,
         linhas: [
           l(
             'Eu também acendo, olha só!',
@@ -2223,7 +2223,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'estudio',
           ),
           l(
-            'Agora é com você!',
+            'Agora é a sua vez!',
             'conjunto',
             'A Helena volta; as gavetas azul e roxa pulsam de leve.',
             [h('apresentar')],
@@ -2368,7 +2368,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [curious] O que vai mudar lá em cima quando o gato encostar?
 
-[upbeat, encouraging voice] Agora é com você! Toque no Encostar e ponha a estrela. Depois, toque na bandeira verde e conte. Funcionou? Toque em Verificar projeto.`,
+[upbeat, encouraging voice] Agora é a sua vez! Toque no Encostar e ponha a estrela. Depois, toque na bandeira verde e conte. Funcionou? Toque em Verificar projeto.`,
         linhas: [
           l(
             'o gato anda, encosta na estrela, e ela foge para a frente.',
@@ -2431,7 +2431,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'estudio',
           ),
           l(
-            'Agora é com você!',
+            'Agora é a sua vez!',
             'conjunto',
             'O bloco Ganhar estrela some da mesa. A Helena volta.',
             [h('apresentar')],
@@ -2471,7 +2471,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [curious] Quantas vezes o som vai tocar no jogo inteiro?
 
-[upbeat, encouraging voice] Agora é com você! Toque no Encostar, ponha o Som e jogue de novo. Funcionou? Toque em Verificar projeto.`,
+[upbeat, encouraging voice] Agora é a sua vez! Toque no Encostar, ponha o Som e jogue de novo. Funcionou? Toque em Verificar projeto.`,
         linhas: [
           l(
             'Uma, duas, três estrelas… e festa!',
@@ -2548,7 +2548,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'estudio',
           ),
           l(
-            'Agora é com você!',
+            'Agora é a sua vez!',
             'conjunto',
             'O Som some da mesa. A Helena volta.',
             [h('apresentar')],
@@ -2582,7 +2582,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [curious] O que você acha: o combinado mudou ou continua igual?
 
-[upbeat, encouraging voice] Agora é com você! Escolha o lugar e toque na bandeira verde para descobrir.
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o lugar e toque na bandeira verde para descobrir.
 
 [pleased, lively voice] Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar. E chame alguém para jogar: uma vez cada um!`,
         linhas: [
@@ -2635,7 +2635,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'estudio',
           ),
           l(
-            'Agora é com você!',
+            'Agora é a sua vez!',
             'conjunto',
             'O palco volta à floresta; a fileira de cenários pulsa.',
             [h('apresentar')],
@@ -2783,7 +2783,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [reassuring, encouraging voice] Se errar a conta, não tem problema: toque na bandeira verde, olhe onde ele parou e ponha mais um.
 
-[upbeat, encouraging voice] Agora é com você! Ponha o Começar e leve o gato até a estrela. Funcionou? Toque em Verificar projeto.`,
+[upbeat, encouraging voice] Agora é a sua vez! Ponha o Começar e leve o gato até a estrela. Funcionou? Toque em Verificar projeto.`,
         linhas: [
           l(
             'Este pedaço do jogo já está pronto:',
@@ -2842,7 +2842,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'dar segurança para tentar',
           ),
           l(
-            'Agora é com você!',
+            'Agora é a sua vez!',
             'conjunto',
             'O Começar e o Andar somem da mesa; fica o grupo pronto.',
             [h('apresentar')],
@@ -2875,7 +2875,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [curious] Quando o gato pula, ele sai de cima da mesa. Para onde ele vai? Aponta!
 
-[upbeat, encouraging voice] Agora é com você! Ponha a mãozinha e, embaixo dela, o Pular. Toque na bandeira verde e, depois, no gato. Funcionou? Toque em Verificar projeto.`,
+[upbeat, encouraging voice] Agora é a sua vez! Ponha a mãozinha e, embaixo dela, o Pular. Toque na bandeira verde e, depois, no gato. Funcionou? Toque em Verificar projeto.`,
         linhas: [
           l(
             'O gato chegou na estrela!',
@@ -2926,7 +2926,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'palco',
           ),
           l(
-            'Agora é com você!',
+            'Agora é a sua vez!',
             'conjunto',
             'O grupo do Ao tocar some da mesa. A Helena volta.',
             [h('apresentar')],
@@ -2963,7 +2963,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [reassuring, encouraging voice] Mude uma coisa de cada vez e veja como ficou. Gostou? Deixa assim. Não gostou? Muda de novo!
 
-[upbeat, encouraging voice] Agora é com você! Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
+[upbeat, encouraging voice] Agora é a sua vez! Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
 
 [pleased, lively voice] E sabe de uma coisa? Você já fez sete jogos!`,
         linhas: [

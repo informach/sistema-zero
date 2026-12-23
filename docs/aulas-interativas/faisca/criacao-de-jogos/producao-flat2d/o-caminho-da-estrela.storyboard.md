@@ -38,7 +38,7 @@ Duração estimada: 48 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 5 | “Uma casa… e parou.” | próximo | A mão toca na bandeira verde. O gato anda uma casa e para. O rastro fica à vista. | só a voz da Helena | estrela | testar |
 | 6 | “Já chegou embaixo da estrela?” | próximo | O gato, a casa vazia ao lado e a estrela em cima dela. **Pausa de 3 s.** | Helena `escuta` | tudo | comparar com o que queria |
 | 7 | “Tudo bem: agora eu sei onde ele parou.” | próximo | Um contorno marca a casa onde o gato parou. | Helena `apresentar` | gato e estrela | tratar a falta como informação |
-| 8 | “Agora é com você!” | conjunto | O gato volta ao começo e o Andar some da mesa. A Helena volta ao lado do Estúdio. | Helena `apresentar` | estrela | passar a vez |
+| 8 | “Agora é a sua vez!” | conjunto | O gato volta ao começo e o Andar some da mesa. A Helena volta ao lado do Estúdio. | Helena `apresentar` | estrela | passar a vez |
 
 **Termina em:** Começar na mesa com o espaço embaixo pulsando; gato no começo e estrela à vista.
 
@@ -46,7 +46,7 @@ Duração estimada: 48 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-faisca-a03-p03 · A seta que sobe
 
-Duração estimada: 50 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 51 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Duração estimada: 50 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 5 | “Escolho a que aponta para cima.” | detalhe | A mão toca na seta para cima; o menu fecha e o bloco fica com ela. | só a voz da Helena | os outros blocos | mudar uma coisa só |
 | 6 | “eu mudei só um bloco.” | detalhe | O último Andar acende; os dois de cima ficam como estavam. | só a voz da Helena | fila de blocos | síntese |
 | 7 | “Será que agora ele chega?” | conjunto | Blocos prontos e gato no começo. Ninguém toca na bandeira. **Pausa de 2 s.** | Helena `escuta` | tudo | prever |
-| 8 | “Agora é com você!” | conjunto | O último Andar some da mesa: ficam os dois de antes. A Helena volta. | Helena `apresentar` | palco | passar a vez |
+| 8 | “Agora é a sua vez!” | conjunto | O último Andar some da mesa: ficam os dois de antes. A Helena volta. | Helena `apresentar` | palco | passar a vez |
 
 **Termina em:** dois Andar na mesa, espaço vazio no fim da fila e estrela esperando.
 

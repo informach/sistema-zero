@@ -42,9 +42,9 @@ criacao-de-jogos-faisca-a04-p02
 
 [curious] Que número é esse? Então, quantos pulos o sapo vai dar?
 
-[upbeat, encouraging voice] Agora é com você! Ponha o Repetir e, dentro dele, o Pular. Toque na bandeira verde e conte. Funcionou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Ponha o Repetir e, dentro dele, o Pular. Toque na bandeira verde e conte. Funcionou? Toque em Verificar projeto.
 
-**Na tela.** No "O sapo quer pular e pular de novo.", o palco com o sapo parado na margem da lagoa. A Helena ao lado. No "Ele mora na gaveta laranja,", o Estúdio, com o Começar na mesa. A mão toca na gaveta laranja, e o Repetir aparece. No "ele encaixa embaixo do Começar.", a mão toca; o Repetir encaixa embaixo do Começar. No "O que será que vai ali?", o espaço de dentro do Repetir pulsa. **Pausa de 3 s.** No "levo com o dedo e solto aqui dentro.", a mão segura o Pular, leva devagar até o espaço de dentro e solta. O Repetir cresce para abraçar o bloco. No "Se você só tocar no Pular, ele também entra.", de novo, mais rápido: o Pular está na gaveta, a mão só toca nele e ele vai para dentro. No "O que está dentro acontece de novo.", o Pular, dentro do Repetir, acende e apaga duas vezes. No palco, nada se mexe. No "quantos pulos o sapo vai dar?", o número com as duas bolinhas ganha um contorno. **Pausa de 3 s.** No "Agora é com você!", a mesa volta a ter só o Começar. A Helena volta ao lado do Estúdio.
+**Na tela.** No "O sapo quer pular e pular de novo.", o palco com o sapo parado na margem da lagoa. A Helena ao lado. No "Ele mora na gaveta laranja,", o Estúdio, com o Começar na mesa. A mão toca na gaveta laranja, e o Repetir aparece. No "ele encaixa embaixo do Começar.", a mão toca; o Repetir encaixa embaixo do Começar. No "O que será que vai ali?", o espaço de dentro do Repetir pulsa. **Pausa de 3 s.** No "levo com o dedo e solto aqui dentro.", a mão segura o Pular, leva devagar até o espaço de dentro e solta. O Repetir cresce para abraçar o bloco. No "Se você só tocar no Pular, ele também entra.", de novo, mais rápido: o Pular está na gaveta, a mão só toca nele e ele vai para dentro. No "O que está dentro acontece de novo.", o Pular, dentro do Repetir, acende e apaga duas vezes. No palco, nada se mexe. No "quantos pulos o sapo vai dar?", o número com as duas bolinhas ganha um contorno. **Pausa de 3 s.** No "Agora é a sua vez!", a mesa volta a ter só o Começar. A Helena volta ao lado do Estúdio.
 
 **Recado do Zappy na página.** Ponha o Repetir e, dentro dele, o Pular. Toque na bandeira verde e conte. Funcionou? Toque em Verificar projeto.
 
@@ -66,9 +66,9 @@ criacao-de-jogos-faisca-a04-p03
 
 [curious] Quantas vezes você quer: três, quatro ou sem parar?
 
-[upbeat, encouraging voice] Agora é com você! Toque no número, escolha outro e toque na bandeira verde. Funcionou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Toque no número, escolha outro e toque na bandeira verde. Funcionou? Toque em Verificar projeto.
 
-**Na tela.** No "Pulou, e pulou de novo!", o Estúdio com Repetir 2 e Pular. O sapo dá dois pulos. No "Que fila comprida!", só como ideia, num balão: uma fila de muitos blocos Pular que cresce até sair do quadro. O balão some. No "Eu toco no número do Repetir,", a mão toca no número; o menu abre com 2, 3, 4 e o oito deitado. No "Ele quer dizer sem parar!", o oito deitado acende, e um pontinho corre por ele, dando voltas. No "três, quatro ou sem parar?", cada opção acende quando é falada e apaga. Nenhuma fica escolhida. **Pausa de 3 s.** No "Agora é com você!", o menu fecha e o número continua no 2. A Helena volta.
+**Na tela.** No "Pulou, e pulou de novo!", o Estúdio com Repetir 2 e Pular. O sapo dá dois pulos. No "Que fila comprida!", só como ideia, num balão: uma fila de muitos blocos Pular que cresce até sair do quadro. O balão some. No "Eu toco no número do Repetir,", a mão toca no número; o menu abre com 2, 3, 4 e o oito deitado. No "Ele quer dizer sem parar!", o oito deitado acende, e um pontinho corre por ele, dando voltas. No "três, quatro ou sem parar?", cada opção acende quando é falada e apaga. Nenhuma fica escolhida. **Pausa de 3 s.** No "Agora é a sua vez!", o menu fecha e o número continua no 2. A Helena volta.
 
 **Recado do Zappy na página.** Toque no número do Repetir e escolha outro. Funcionou? Toque em Verificar projeto.
 
@@ -92,9 +92,9 @@ criacao-de-jogos-faisca-a04-p04
 
 [curious] E a sua dança, vai ter o sino dentro ou no fim?
 
-[upbeat, encouraging voice] Agora é com você! Ponha o sino e toque na bandeira verde. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
+[upbeat, encouraging voice] Agora é a sua vez! Ponha o sino e toque na bandeira verde. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
 
-**Na tela.** No "Vamos pôr um sino?", a Helena faz o gesto de balançar um sininho. No "Na gaveta rosa, este bloco tem um sino.", a mão toca na gaveta rosa; o bloco do sino aparece. No "ele encaixa depois do Repetir.", a mão toca; o bloco do sino encaixa embaixo do Repetir, do lado de fora. No "do lado de fora.", o contorno passa em volta do Repetir e, depois, em volta do sino. No "E se o sino ficar lá dentro?", o Zappy entra pelo lado do palco, longe dos blocos, e pergunta. No "ele repete junto com o pulo.", a mão arrasta o sino para dentro do Repetir, embaixo do Pular. Nada toca. No "o final nunca chega.", com o oito deitado, o pontinho dá voltas no Repetir e não passa para o bloco de baixo. No "vai ter o sino dentro ou no fim?", as duas montagens lado a lado, uma com o sino dentro e a outra com ele no fim. **Pausa de 3 s.** No "Agora é com você!", a mesa volta ao Repetir com o Pular dentro, sem o sino.
+**Na tela.** No "Vamos pôr um sino?", a Helena faz o gesto de balançar um sininho. No "Na gaveta rosa, este bloco tem um sino.", a mão toca na gaveta rosa; o bloco do sino aparece. No "ele encaixa depois do Repetir.", a mão toca; o bloco do sino encaixa embaixo do Repetir, do lado de fora. No "do lado de fora.", o contorno passa em volta do Repetir e, depois, em volta do sino. No "E se o sino ficar lá dentro?", o Zappy entra pelo lado do palco, longe dos blocos, e pergunta. No "ele repete junto com o pulo.", a mão arrasta o sino para dentro do Repetir, embaixo do Pular. Nada toca. No "o final nunca chega.", com o oito deitado, o pontinho dá voltas no Repetir e não passa para o bloco de baixo. No "vai ter o sino dentro ou no fim?", as duas montagens lado a lado, uma com o sino dentro e a outra com ele no fim. **Pausa de 3 s.** No "Agora é a sua vez!", a mesa volta ao Repetir com o Pular dentro, sem o sino.
 
 **Recado do Zappy na página.** Escolha quantas vezes ele pula e ponha um sino na dança. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
 

@@ -75,7 +75,7 @@
     {
       "id": "grande-gato-1",
       "arte": "faisca-cv-ator-gato",
-      "x": 682.47,
+      "x": 875.2,
       "y": 504.58,
       "escala": 0.98,
       "entrada": "fixa",
@@ -99,7 +99,7 @@
         "vez": 1
       },
       "ate": {
-        "fala": "agora é com você",
+        "fala": "agora é a sua vez",
         "offset": 0.32,
         "vez": 1
       },
@@ -132,7 +132,7 @@
         "vez": 1
       },
       "ate": {
-        "fala": "agora é com você",
+        "fala": "agora é a sua vez",
         "offset": 0.32,
         "vez": 1
       },
@@ -167,7 +167,7 @@
         "vez": 1
       },
       "ate": {
-        "fala": "agora é com você",
+        "fala": "agora é a sua vez",
         "offset": 0.32,
         "vez": 1
       },
@@ -202,7 +202,7 @@
         "vez": 1
       },
       "ate": {
-        "fala": "agora é com você",
+        "fala": "agora é a sua vez",
         "offset": 0.32,
         "vez": 1
       },
@@ -237,7 +237,7 @@
         "vez": 1
       },
       "ate": {
-        "fala": "agora é com você",
+        "fala": "agora é a sua vez",
         "offset": 0.32,
         "vez": 1
       },
@@ -260,7 +260,7 @@
     {
       "id": "ator-gato-2",
       "arte": "faisca-cv-ator-gato",
-      "x": 1092.56,
+      "x": 1180.84,
       "y": 465.5,
       "escala": 0.44888,
       "entrada": "fixa",
@@ -270,7 +270,7 @@
         "vez": 1
       },
       "ate": {
-        "fala": "agora é com você",
+        "fala": "agora é a sua vez",
         "offset": 0.32,
         "vez": 1
       },
@@ -279,7 +279,7 @@
     {
       "id": "ator-gato-3",
       "arte": "faisca-cv-ator-gato",
-      "x": 1370.27,
+      "x": 1449.3,
       "y": 446.45,
       "escala": 0.40185,
       "entrada": "fixa",
@@ -362,7 +362,7 @@
         "vez": 1
       },
       "ate": {
-        "fala": "agora é com você",
+        "fala": "agora é a sua vez",
         "offset": 0.32,
         "vez": 1
       },
@@ -382,7 +382,7 @@
         "vez": 1
       },
       "ate": {
-        "fala": "agora é com você",
+        "fala": "agora é a sua vez",
         "offset": 0.32,
         "vez": 1
       },
@@ -462,7 +462,7 @@
         "vez": 1
       },
       "ate": {
-        "fala": "agora é com você",
+        "fala": "agora é a sua vez",
         "offset": 0.32,
         "vez": 1
       },
@@ -505,7 +505,7 @@
     {
       "id": "pergunta-1",
       "arte": "faisca-cv-interrogacao",
-      "x": 686.47,
+      "x": 879.2,
       "y": 376.58,
       "escala": 0.68,
       "entrada": "crescer",
@@ -608,7 +608,7 @@
         "vez": 1
       },
       "ate": {
-        "fala": "agora é com você",
+        "fala": "agora é a sua vez",
         "offset": 0.32,
         "vez": 1
       },
@@ -698,7 +698,7 @@
     {
       "ator": "helena",
       "em": {
-        "fala": "agora é com você",
+        "fala": "agora é a sua vez",
         "offset": 0.3,
         "vez": 1
       },
@@ -856,7 +856,7 @@
         "vez": 1
       },
       "ate": {
-        "fala": "agora é com você",
+        "fala": "agora é a sua vez",
         "offset": 0.02,
         "vez": 1
       }
@@ -896,7 +896,7 @@
         }
       ],
       "de": {
-        "fala": "agora é com você",
+        "fala": "agora é a sua vez",
         "offset": 0.02,
         "vez": 1
       }

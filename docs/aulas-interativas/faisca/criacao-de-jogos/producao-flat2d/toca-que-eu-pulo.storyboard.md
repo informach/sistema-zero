@@ -38,7 +38,7 @@ Duração estimada: 52 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 5 | “o gato já está nele.” | detalhe | O gatinho dentro do bloco e o gato do palco pulsam juntos. | só a voz da Helena | mesa | ligar bloco e personagem |
 | 6 | “Ele encaixa embaixo da mãozinha.” | próximo | A gaveta azul abre, a mão toca no Pular e ele encaixa embaixo do Ao tocar. | só a voz da Helena | bloco Ao tocar | encaixe |
 | 7 | “O gato vai pular agora ou vai esperar?” | conjunto | Blocos montados e gato parado. Nada se mexe. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
-| 8 | “Agora é com você!” | conjunto | A Helena volta ao lado do Estúdio; a mesa fica vazia, como no jogo da criança. | Helena `apresentar` | palco | passar a vez |
+| 8 | “Agora é a sua vez!” | conjunto | A Helena volta ao lado do Estúdio; a mesa fica vazia, como no jogo da criança. | Helena `apresentar` | palco | passar a vez |
 
 **Termina em:** mesa vazia, gaveta amarela pulsando de leve e gato parado.
 
@@ -46,7 +46,7 @@ Duração estimada: 52 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-faisca-a02-p03 · Tocou, fez um som
 
-Duração estimada: 44 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 45 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Duração estimada: 44 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 4 | “ele encaixa embaixo do Pular.” | próximo | O espaço embaixo do Pular pulsa. A mão toca no Som, e ele encaixa ali. | só a voz da Helena | Ao tocar e Pular | encaixe |
 | 5 | “agora são duas coisas.” | detalhe | O Pular acende e fica aceso; depois o Som acende. Contados um a um. | só a voz da Helena | bloco Ao tocar | um toque, duas respostas |
 | 6 | “Que duas coisas o gato vai fazer quando você tocar nele?” | conjunto | Os destaques apagam e o gato espera. **Pausa de 3 s.** Nenhum som toca. | Helena `escuta` | tudo | prever |
-| 7 | “Agora é com você!” | conjunto | A Helena volta. O Som some da mesa: ficam o Ao tocar e o Pular. | Helena `apresentar` | palco | passar a vez |
+| 7 | “Agora é a sua vez!” | conjunto | A Helena volta. O Som some da mesa: ficam o Ao tocar e o Pular. | Helena `apresentar` | palco | passar a vez |
 
 **Termina em:** Ao tocar e Pular na mesa, espaço vazio embaixo pulsando e gato parado.
 
@@ -75,7 +75,7 @@ Duração estimada: 56 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estu
 | 5 | “aparecem outros sons: o sino e o bicho.” | detalhe | O menu dos sons; a palma, o sino e o bicho, com o desenho de cada um. Nenhum som toca. | só a voz da Helena | menu | conhecer as opções |
 | 6 | “Posso escolher qualquer um?” | conjunto | O Zappy chega voando perto da Helena, longe dos menus, e pergunta. | Zappy fala | menus | a pergunta que a criança faria |
 | 7 | “como vai ficar quando você tocar nele?” | conjunto | O gato parado no palco, sem carinha nova. **Pausa de 3 s.** | Helena `escuta`; Zappy `pensando` | tudo | escolher |
-| 8 | “Agora é com você!” | conjunto | As gavetas rosa e roxa pulsam, uma de cada vez. | Helena `apresentar` | blocos | passar a vez |
+| 8 | “Agora é a sua vez!” | conjunto | As gavetas rosa e roxa pulsam, uma de cada vez. | Helena `apresentar` | blocos | passar a vez |
 
 **Voz do Zappy:** “Posso escolher qualquer um?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

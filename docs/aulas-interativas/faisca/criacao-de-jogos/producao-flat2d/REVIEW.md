@@ -18,12 +18,13 @@ Quatro partes curtas, sempre na mesma ordem, para a criança saber o que vem dep
 | Uma ação de cada vez | Um bloco novo por parte |
 | Não depender de leitura | Blocos com figura e cor; a fala diz a cor da gaveta e o desenho do bloco |
 | Mostrar, passar a vez e esperar | Pausa de 2 a 4 s em toda pergunta, com a Helena em escuta |
-| Situações conhecidas | Sapato, estátua, quintal, dança, luz do quarto, brinquedos |
+| Situações conhecidas | Meia e tênis, estátua, quintal, dança, luz do quarto, brinquedos |
 | Errar pouco e retomar | O projeto continua de uma parte para a outra; o objetivo diz o que falta |
 | Vídeo curto | De 40 a 61 s por parte |
 
 ## O que foi corrigido nas atividades
 
+- O jogo pronto da primeira parte começava sozinho, antes de a criança tocar em alguma coisa. Agora ele espera a bandeira verde, que pulsa, nos sete cursos.
 - O objetivo aceitava o bloco certo embaixo do "Quando" errado. Agora ele confere o programa que está dentro do "Quando" pedido.
 - O "Quando" novo nasce com o personagem marcado no palco. Antes, "encostar" podia nascer com a estrela encostando nela mesma.
 - Em Pega três estrelas!, o jogo fecha na ordem em que a criança monta, e os programas não ficam um em cima do outro na mesa.

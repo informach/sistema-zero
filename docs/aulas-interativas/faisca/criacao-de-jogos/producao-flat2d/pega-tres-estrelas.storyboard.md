@@ -36,7 +36,7 @@ Duração estimada: 52 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 4 | “Eu toco nele primeiro.” | próximo | A mão toca no Encostar; o espaço no fim do grupo pulsa. | só a voz da Helena | os outros grupos | destino antes da peça |
 | 5 | “Ele encaixa no fim da fila do Encostar.” | próximo | A gaveta verde abre, a mão toca em Ganhar estrela e o bloco encaixa. | só a voz da Helena | os outros grupos | encaixe |
 | 6 | “O que vai mudar lá em cima quando o gato encostar?” | conjunto | Blocos prontos, gato no começo e placar vazio. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
-| 7 | “Agora é com você!” | conjunto | O bloco Ganhar estrela some da mesa. A Helena volta. | Helena `apresentar` | palco | passar a vez |
+| 7 | “Agora é a sua vez!” | conjunto | O bloco Ganhar estrela some da mesa. A Helena volta. | Helena `apresentar` | palco | passar a vez |
 
 **Termina em:** grupo do Encostar com o espaço no fim pulsando e placar vazio.
 
@@ -56,7 +56,7 @@ Duração estimada: 47 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 6 | “eu toco no Som.” | próximo | A gaveta rosa abre, a mão toca no Som e ele encaixa embaixo do Ganhar estrela. | só a voz da Helena | os outros grupos | encaixe |
 | 7 | “acontece tudo o que está ali.” | detalhe | Os blocos do grupo acendem de cima para baixo, um por vez. | só a voz da Helena | os outros grupos | síntese |
 | 8 | “Quantas vezes o som vai tocar no jogo inteiro?” | conjunto | Blocos prontos e placar vazio. Nenhum som. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
-| 9 | “Agora é com você!” | conjunto | O Som some da mesa. A Helena volta. | Helena `apresentar` | palco | passar a vez |
+| 9 | “Agora é a sua vez!” | conjunto | O Som some da mesa. A Helena volta. | Helena `apresentar` | palco | passar a vez |
 
 **Termina em:** grupo do Encostar com o espaço no fim pulsando e gato no começo.
 
@@ -73,7 +73,7 @@ Duração estimada: 46 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estu
 | 3 | “o jogo muda de lugar.” | próximo | A mão toca na praia. O fundo do palco troca; o gato, a estrela e o placar continuam onde estavam. | só a voz da Helena | gato, estrela e placar | mudar uma coisa só |
 | 4 | “Na praia, ainda precisa de três estrelas?” | conjunto | O Zappy chega pelo lado da Helena, longe do placar, e pergunta. | Zappy fala | palco | a dúvida que a criança teria |
 | 5 | “o combinado mudou ou continua igual?” | conjunto | O jogo parado na praia, com o placar vazio. **Pausa de 3 s.** | Helena `escuta`; Zappy `pensando` | tudo | prever |
-| 6 | “Agora é com você!” | conjunto | O palco volta à floresta; a fileira de cenários pulsa. | Helena `apresentar` | blocos | passar a vez |
+| 6 | “Agora é a sua vez!” | conjunto | O palco volta à floresta; a fileira de cenários pulsa. | Helena `apresentar` | blocos | passar a vez |
 | 7 | “uma vez cada um!” | médio da professora | A Helena abre as mãos, para um lado e para o outro. | Helena `apresentar` | Estúdio | jogar junto e esperar a vez |
 
 **Voz do Zappy:** “Na praia, ainda precisa de três estrelas?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
