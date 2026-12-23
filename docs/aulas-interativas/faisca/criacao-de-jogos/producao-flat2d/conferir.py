@@ -11,6 +11,8 @@ Confere que:
 - cada vídeo tem pausa de participação e termina na vez da criança;
 - entre a pergunta de previsão e a vez da criança, o vídeo de montagem não mostra o resultado;
 - cada instrução da vez da criança tem o próprio plano, com o sinal na tela, na palavra que a manda;
+- a abertura só promete o que o jogo daquele curso faz;
+- cada pergunta da Helena vem sozinha, com a pausa logo depois dela (na vez da criança, “Funcionou?” é a exceção);
 - Verificar projeto e Enviar meu projeto aparecem onde ficam na tela, nunca soltos;
 - o Zappy, o Dedé e a Debinha seguem o contrato (zappy_no_video.py), com uma voz convidada por aula, no máximo.
 O que a fala manda tocar é testado no Estúdio por scripts/cursos/estudio/conferir-passos-cena-viva.ts.
@@ -35,7 +37,14 @@ TAGS = {
 # O lugar de cada botão na tela da criança: o que o plano precisa dizer.
 LUGAR = {
     'botao-verificar': ('direita', 'Objetivos do projeto', 'embaixo do editor'),
-    'botao-enviar': ('barra superior', 'ao lado de Reduzir', 'janela de confirmação'),
+    'botao-enviar': ('barra superior', 'ao lado de Reduzir'),
+    'pergunta-do-envio': ('janela de confirmação', 'Como foi montar o seu jogo?', 'Falar'),
+    'botao-confirmar': ('Na janela de confirmação',),
+}
+# O que a abertura diz e a marca disso no jogo que a criança monta (`<curso>.szproject.json`).
+PROMESSAS = {
+    r'acend|lâmpada|\bluz\b': 'pronta:lampada', r'estrela': 'pronta:estrela', r'\bsapo\b': 'pronta:sapo', r'\bgato': 'pronta:gato',
+    r'\bpul(a|ar|e|o)\b': 'eu.pular(', r'\banda(r)?\b': 'eu.andar(', r'\bsino\b|\bsom\b|música': r'eu.som(',
 }
 INSTRUCAO = re.compile(r'\b(ponha|toque|mude|escolha|experimente|leve|siga)\b', re.I)
 sys.path.insert(0, str(RAIZ / 'docs/propostas/aulas-animadas-2026-12-21'))
@@ -113,6 +122,13 @@ for c in clipes:
                 falha(f"{cid}: o resultado aparece depois da pergunta ({e['detalhe']})")
     # Oi, Gato! segue a revisão dele (REVISAO-DE-PRODUCAO.md); os outros seis cursos seguem estas regras.
     if c['aula'] > 1:
+        if cid.endswith('p01'):
+            slug = SLUGS[c['aula'] - 1]
+            jogo = json.loads((FAIXA / slug / f'{slug}.szproject.json').read_text(encoding='utf-8'))['files']['script.js']
+            for palavra, marca in PROMESSAS.items():
+                dita = re.search(palavra, fala, flags=re.I)
+                if dita and marca not in jogo:
+                    falha(f'{cid}: a abertura fala em “{dita[0]}”, e o jogo deste curso não tem')
         vez = fala.find('Agora é a sua vez!') if not cid.endswith('p01') else len(fala) - len(limpa(bruta.strip().split('\n\n')[-1]))
         ancoras = [p['ancora'] for p in c['planos']]
         inicios = [fala.find(a) for a in ancoras] + [len(fala)]
@@ -123,7 +139,13 @@ for c in clipes:
                 falha(f"{cid}: o plano “{a}” cobre mais de uma instrução ({', '.join(v[0] for v in verbos)})")
             elif verbos and (a not in com_sinal or verbos[0].start() >= de + len(a)):
                 falha(f'{cid}: a instrução “{fala[verbos[0].start():][:40]}” passa sem sinal na tela')
-        for botao, frase in (('botao-verificar', 'em Verificar projeto'), ('botao-enviar', 'em Enviar meu projeto')):
+        # Pergunta sem pausa, ou com outra ordem antes da pausa, parece ter resposta na frase seguinte.
+        fins = {fala.find(e['ancora']) + len(e['ancora']) for e in pausas}
+        convidados_falam = [(fala.find(a), fala.find(a) + len(a)) for quem, a in falas_do_elenco(c['eventos'])]
+        for m in re.finditer(r'\?', fala if cid.endswith('p01') else fala[:vez]):
+            if m.end() not in fins and not any(de <= m.start() < ate for de, ate in convidados_falam):
+                falha(f'{cid}: pergunta sem pausa logo depois: “{fala[:m.end()][-50:]}”')
+        for botao, frase in (('botao-verificar', 'em Verificar projeto'), ('botao-enviar', 'em Enviar meu projeto'), ('pergunta-do-envio', 'em Enviar meu projeto'), ('botao-confirmar', 'em Enviar meu projeto')):
             onde = [e for e in c['eventos'] if e['alvo'] == botao]
             if frase in fala and not onde:
                 falha(f'{cid}: a fala pede {frase[3:]}, e o botão não aparece')

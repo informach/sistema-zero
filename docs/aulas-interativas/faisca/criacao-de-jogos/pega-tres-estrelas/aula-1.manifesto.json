@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: O combinado do jogo\n\nOi! O Dedé e a Debinha inventaram uma brincadeira com estrelas de papel. Antes de começar, eles fizeram um combinado: encostou na estrela, guarda na caixa. Com três estrelas, tem festa! Hoje quem começa sou eu! Vai, Debinha! O Dedé espera a vez dele. Encostou… uma! Encostou… duas! Quantas faltam para completar três? Mostra nos dedos! Falta uma! Encostou… três! Festa! O jogo do gato tem o mesmo combinado. Toque na bandeira verde e conte as estrelas que ele ganha.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
+      "plannedVideo": "Título: O combinado do jogo\n\nOi! O Dedé e a Debinha inventaram uma brincadeira com estrelas de papel. Antes de começar, eles fizeram um combinado: encostou na estrela, guarda na caixa. Com três estrelas, tem festa! Hoje quem começa sou eu! Vai, Debinha! O Dedé espera a vez dele. Encostou… uma! Encostou… duas! Mostra nos dedos quantas faltam para completar três! Falta uma! Encostou… três! Festa! O jogo do gato tem o mesmo combinado. Toque na bandeira verde e conte as estrelas que ele ganha.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
@@ -283,7 +283,7 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: Encostou, ganhou\n\nOlha o seu jogo: o gato anda, encosta na estrela, e ela foge para a frente. Encostou de novo… e fugiu! E os três lugares aqui de cima, encheram? Continuam vazios. O jogo ainda não sabe guardar as estrelas. É a mesma estrela. Cada vez que o gato encosta nela, você ganha mais uma lá em cima. Este bloco já está pronto. É o Encostar: ele percebe quando o gato chega na estrela. Eu toco nele primeiro. Agora, na gaveta verde, eu toco em Ganhar estrela. Ele encaixa no fim da fila do Encostar. O que vai mudar lá em cima quando o gato encostar? Agora é a sua vez! Toque no Encostar e ponha a estrela. Depois, toque na bandeira verde e conte. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
+      "plannedVideo": "Título: Encostou, ganhou\n\nOlha o seu jogo: o gato anda, encosta na estrela, e ela foge para a frente. Encostou de novo… e fugiu! E os três lugares aqui de cima, encheram? Continuam vazios. O jogo ainda não sabe guardar as estrelas. É a mesma estrela. Cada vez que o gato encosta nela, você ganha mais uma lá em cima. Este bloco já está pronto. É o Encostar: ele percebe quando o gato chega na estrela. Eu toco nele primeiro. Agora, na gaveta verde, eu toco em Ganhar estrela. Ele encaixa no fim da fila do Encostar. O que vai mudar lá em cima quando o gato encostar? Vai entrar uma estrela de cada vez! Agora é a sua vez! Toque no Encostar e ponha a estrela. Depois, toque na bandeira verde e conte. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
@@ -295,7 +295,7 @@
     },
     {
       "key": "video-parte-3",
-      "plannedVideo": "Título: Um som para cada estrela\n\nUma, duas, três estrelas… e festa! O seu jogo tem um combinado e tem um final. Agora fecha os olhos e escuta. Quantas palmas eu bati? Foram três! O som também ajuda a contar. Então, cada estrela vai ganhar um som. Eu toco no Encostar. Depois, na gaveta rosa, eu toco no Som. Ele ficou no mesmo grupo da estrela. Encostou, acontece tudo o que está ali. Quantas vezes o som vai tocar no jogo inteiro? Agora é a sua vez! Toque no Encostar e ponha o Som. Depois, toque na bandeira verde. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
+      "plannedVideo": "Título: Um som para cada estrela\n\nUma, duas, três estrelas… e festa! O seu jogo tem um combinado e tem um final. Agora fecha os olhos e escuta. Quantas palmas eu bati? Foram três! O som também ajuda a contar. Então, cada estrela vai ganhar um som. Eu toco no Encostar. Depois, na gaveta rosa, eu toco no Som. Ele ficou no mesmo grupo da estrela. Encostou, acontece tudo o que está ali. Quantas vezes o som vai tocar no jogo inteiro? Três! Um som para cada estrela. Agora é a sua vez! Toque no Encostar e ponha o Som. Depois, toque na bandeira verde. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-3",
@@ -307,7 +307,7 @@
     },
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: O lugar do seu jogo\n\nO seu jogo já tem começo, combinado e festa. Agora ele vai ganhar um lugar escolhido por você. Embaixo do palco ficam os lugares: a praia, a floresta, a noite e a lagoa. Eu toco em um, e o jogo muda de lugar. Na praia, ainda precisa de três estrelas? Ótima pergunta, Zappy! O que você acha: o combinado mudou ou continua igual? Agora é a sua vez! Escolha o lugar e toque na bandeira verde para descobrir. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar. E chame alguém para jogar: uma vez cada um!\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
+      "plannedVideo": "Título: O lugar do seu jogo\n\nO seu jogo já tem começo, combinado e festa. Agora ele vai ganhar um lugar escolhido por você. Embaixo do palco ficam os lugares: a praia, a floresta, a noite e a lagoa. Eu toco em um, e o jogo muda de lugar. Na praia, ainda precisa de três estrelas? Ótima pergunta, Zappy! O que você acha: o combinado mudou ou continua igual? Continua igual! Só o lugar mudou. Agora é a sua vez! Escolha o lugar e toque na bandeira verde para ver. Quando ficar do seu jeito, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar. E chame alguém para jogar: uma vez cada um!\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-4",

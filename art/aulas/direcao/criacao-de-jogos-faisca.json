@@ -799,7 +799,7 @@
       "clipe": "criacao-de-jogos-faisca-a02-p01",
       "aula": 2,
       "titulo": "Estátua!",
-      "duracaoEstimadaS": 43,
+      "duracaoEstimadaS": 42,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "quintal",
       "objetos": ["palco-praia", "gato", "bandeira-verde"],
@@ -827,7 +827,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "O que ele faz?",
+          "ancora": "o que ele faz?",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
@@ -906,7 +906,7 @@
           "pose": "falando"
         },
         {
-          "ancora": "O que ele faz?",
+          "ancora": "o que ele faz?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3,
@@ -964,7 +964,7 @@
       "clipe": "criacao-de-jogos-faisca-a02-p02",
       "aula": 2,
       "titulo": "Tocou, pulou",
-      "duracaoEstimadaS": 60,
+      "duracaoEstimadaS": 63,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -1026,6 +1026,13 @@
           "plano": "conjunto",
           "alvo": "estudio",
           "transicao": "continuidade"
+        },
+        {
+          "ancora": "Vai esperar!",
+          "plano": "proximo",
+          "alvo": "bloco-ao-tocar",
+          "transicao": "continuidade",
+          "ocorrencia": 2
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -1135,6 +1142,13 @@
           }
         },
         {
+          "ancora": "Vai esperar!",
+          "alvo": "bloco-ao-tocar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Só depois da pausa, o Ao tocar ganha um contorno. O gato continua parado.",
+          "ocorrencia": 2
+        },
+        {
           "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
@@ -1181,7 +1195,7 @@
       "clipe": "criacao-de-jogos-faisca-a02-p03",
       "aula": 2,
       "titulo": "Tocou, fez um som",
-      "duracaoEstimadaS": 45,
+      "duracaoEstimadaS": 47,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -1229,6 +1243,12 @@
           "ancora": "Que duas coisas o gato vai fazer quando você tocar nele?",
           "plano": "conjunto",
           "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ele pula e faz um som!",
+          "plano": "detalhe",
+          "alvo": "fila-de-blocos",
           "transicao": "continuidade"
         },
         {
@@ -1327,6 +1347,12 @@
           }
         },
         {
+          "ancora": "Ele pula e faz um som!",
+          "alvo": "fila-de-blocos",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Só depois da pausa, o Pular e o Som ganham um contorno, cada um na sua palavra. No palco, nada acontece."
+        },
+        {
           "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
@@ -1373,7 +1399,7 @@
       "clipe": "criacao-de-jogos-faisca-a02-p04",
       "aula": 2,
       "titulo": "A resposta é sua",
-      "duracaoEstimadaS": 57,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "zappy"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -1391,7 +1417,7 @@
       ],
       "planos": [
         {
-          "ancora": "Que cara você faz? Mostra para mim!",
+          "ancora": "Mostra para mim a cara que você faz!",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
@@ -1454,15 +1480,27 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "toque em Enviar meu projeto",
+          "ancora": "toque em Enviar meu projeto.",
           "plano": "proximo",
           "alvo": "botao-enviar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "conte como foi montar o seu jogo.",
+          "plano": "proximo",
+          "alvo": "janela-do-envio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Depois, toque em Enviar.",
+          "plano": "proximo",
+          "alvo": "janela-do-envio",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Que cara você faz? Mostra para mim!",
+          "ancora": "Mostra para mim a cara que você faz!",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4,
@@ -1552,10 +1590,22 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "toque em Enviar meu projeto",
+          "ancora": "toque em Enviar meu projeto.",
           "alvo": "botao-enviar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. Na janela de confirmação, toca Enviar."
+          "detalhe": "A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir."
+        },
+        {
+          "ancora": "conte como foi montar o seu jogo.",
+          "alvo": "pergunta-do-envio",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. O botão Falar, embaixo dela, ganha um contorno; a caixinha fica vazia."
+        },
+        {
+          "ancora": "Depois, toque em Enviar.",
+          "alvo": "botao-confirmar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia."
         }
       ],
       "terminaEm": "a janela de confirmação sobre o Estúdio, com o botão Enviar em destaque",
@@ -1567,7 +1617,7 @@
       "clipe": "criacao-de-jogos-faisca-a03-p01",
       "aula": 3,
       "titulo": "Um passo de cada vez",
-      "duracaoEstimadaS": 46,
+      "duracaoEstimadaS": 44,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "quintal-quadrados",
       "objetos": [
@@ -1597,7 +1647,7 @@
           "transicao": "corte"
         },
         {
-          "ancora": "para onde ela precisa ir?",
+          "ancora": "Aponta para onde ela precisa ir agora!",
           "plano": "superior",
           "alvo": "chao-de-quadrados",
           "transicao": "corte"
@@ -1657,7 +1707,7 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "para onde ela precisa ir?",
+          "ancora": "Aponta para onde ela precisa ir agora!",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3,
@@ -1952,7 +2002,7 @@
       "clipe": "criacao-de-jogos-faisca-a03-p03",
       "aula": 3,
       "titulo": "A seta que sobe",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 53,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -1975,7 +2025,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Aponta com o dedo!",
+          "ancora": "Aponta para onde ele precisa ir agora!",
           "plano": "proximo",
           "alvo": "palco",
           "transicao": "continuidade"
@@ -2009,6 +2059,13 @@
           "plano": "conjunto",
           "alvo": "estudio",
           "transicao": "continuidade"
+        },
+        {
+          "ancora": "Chega!",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade",
+          "ocorrencia": 3
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -2048,7 +2105,7 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Aponta com o dedo!",
+          "ancora": "Aponta para onde ele precisa ir agora!",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3,
@@ -2099,6 +2156,13 @@
           }
         },
         {
+          "ancora": "Chega!",
+          "alvo": "casa-do-gato",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Só depois da pausa, a casa da estrela ganha um contorno, em cima da casa do gato. Ele ainda não anda.",
+          "ocorrencia": 3
+        },
+        {
           "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
@@ -2144,7 +2208,7 @@
       "clipe": "criacao-de-jogos-faisca-a03-p04",
       "aula": 3,
       "titulo": "Outro caminho",
-      "duracaoEstimadaS": 51,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "quintal-quadrados",
       "objetos": [
@@ -2159,7 +2223,7 @@
       ],
       "planos": [
         {
-          "ancora": "Será que só tem um caminho até a bola da Debinha?",
+          "ancora": "Vamos procurar outro caminho até a bola da Debinha!",
           "plano": "superior",
           "alvo": "chao-de-quadrados",
           "transicao": "corte"
@@ -2171,11 +2235,10 @@
           "transicao": "corte"
         },
         {
-          "ancora": "E depois?",
+          "ancora": "Para onde ela vai depois?",
           "plano": "superior",
           "alvo": "chao-de-quadrados",
-          "transicao": "corte",
-          "ocorrencia": 1
+          "transicao": "corte"
         },
         {
           "ancora": "Para o lado… e para o lado.",
@@ -2214,13 +2277,13 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "toque na bandeira verde. O gato não chegou?",
+          "ancora": "toque na bandeira verde. Se ele não chegar,",
           "plano": "conjunto",
           "alvo": "palco",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Olhe onde ele parou e mude mais uma.",
+          "ancora": "olhe onde parou e mude mais uma.",
           "plano": "conjunto",
           "alvo": "estudio",
           "transicao": "continuidade"
@@ -2232,15 +2295,27 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "toque em Enviar meu projeto",
+          "ancora": "toque em Enviar meu projeto.",
           "plano": "proximo",
           "alvo": "botao-enviar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "conte como foi montar o seu jogo.",
+          "plano": "proximo",
+          "alvo": "janela-do-envio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Depois, toque em Enviar.",
+          "plano": "proximo",
+          "alvo": "janela-do-envio",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Será que só tem um caminho até a bola da Debinha?",
+          "ancora": "Vamos procurar outro caminho até a bola da Debinha!",
           "alvo": "helena",
           "pose": "pensar"
         },
@@ -2252,7 +2327,7 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "E depois?",
+          "ancora": "Para onde ela vai depois?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3,
@@ -2262,8 +2337,7 @@
             "boca": "rest",
             "revelar": false,
             "somDeResposta": false
-          },
-          "ocorrencia": 1
+          }
         },
         {
           "ancora": "Para o lado… e para o lado.",
@@ -2318,13 +2392,13 @@
           "detalhe": "A mão toca a setinha do primeiro Andar: o menu abre e fecha. Depois faz o mesmo na do último. Nada fica escolhido."
         },
         {
-          "ancora": "toque na bandeira verde. O gato não chegou?",
+          "ancora": "toque na bandeira verde. Se ele não chegar,",
           "alvo": "bandeira-verde",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca a bandeira verde, em cima do jogo. O gato anda uma casa para o lado e para."
         },
         {
-          "ancora": "Olhe onde ele parou e mude mais uma.",
+          "ancora": "olhe onde parou e mude mais uma.",
           "alvo": "casa-do-gato",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Um contorno marca a casa onde o gato parou. Depois, a mão aponta a setinha do bloco seguinte."
@@ -2336,10 +2410,22 @@
           "detalhe": "O gato na casa da estrela, feliz, e o sino tocando."
         },
         {
-          "ancora": "toque em Enviar meu projeto",
+          "ancora": "toque em Enviar meu projeto.",
           "alvo": "botao-enviar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. Na janela de confirmação, toca Enviar."
+          "detalhe": "A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir."
+        },
+        {
+          "ancora": "conte como foi montar o seu jogo.",
+          "alvo": "pergunta-do-envio",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. O botão Falar, embaixo dela, ganha um contorno; a caixinha fica vazia."
+        },
+        {
+          "ancora": "Depois, toque em Enviar.",
+          "alvo": "botao-confirmar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia."
         }
       ],
       "terminaEm": "a janela de confirmação sobre o Estúdio, com o botão Enviar em destaque",
@@ -2491,7 +2577,7 @@
       "clipe": "criacao-de-jogos-faisca-a04-p02",
       "aula": 4,
       "titulo": "Dentro do Repetir",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -2554,6 +2640,13 @@
           "plano": "detalhe",
           "alvo": "bloco-repetir",
           "transicao": "continuidade"
+        },
+        {
+          "ancora": "Dois!",
+          "plano": "detalhe",
+          "alvo": "bloco-repetir",
+          "transicao": "continuidade",
+          "ocorrencia": 2
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -2659,6 +2752,13 @@
           "detalhe": "O número com as duas bolinhas ganha um contorno. Pausa de 3 s."
         },
         {
+          "ancora": "Dois!",
+          "alvo": "numero-do-repetir",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Só depois da pausa, as duas bolinhas do número acendem, uma por vez. O sapo continua parado.",
+          "ocorrencia": 2
+        },
+        {
           "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
@@ -2698,7 +2798,7 @@
       "clipe": "criacao-de-jogos-faisca-a04-p03",
       "aula": 4,
       "titulo": "Mais vezes",
-      "duracaoEstimadaS": 40,
+      "duracaoEstimadaS": 39,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -2732,7 +2832,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Ele quer dizer sem parar!",
+          "ancora": "quer dizer sem parar!",
           "plano": "detalhe",
           "alvo": "menu-de-vezes",
           "transicao": "continuidade"
@@ -2806,7 +2906,7 @@
           "detalhe": "A mão toca no número; o menu abre com 2, 3, 4 e o oito deitado."
         },
         {
-          "ancora": "Ele quer dizer sem parar!",
+          "ancora": "quer dizer sem parar!",
           "alvo": "simbolo-sempre",
           "mecanismo": "trajeto",
           "detalhe": "O oito deitado acende, e um pontinho corre por ele, dando voltas.",
@@ -2877,7 +2977,7 @@
       "clipe": "criacao-de-jogos-faisca-a04-p04",
       "aula": 4,
       "titulo": "A música da dança",
-      "duracaoEstimadaS": 70,
+      "duracaoEstimadaS": 74,
       "elenco": ["helena", "zappy"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -2894,13 +2994,13 @@
       ],
       "planos": [
         {
-          "ancora": "Toque no botão vermelho, do quadradinho,",
+          "ancora": "toque no botão vermelho, do quadradinho,",
           "plano": "proximo",
           "alvo": "palco",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Vamos pôr um sino?",
+          "ancora": "Vamos pôr um sino!",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
@@ -2970,22 +3070,34 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "toque em Enviar meu projeto",
+          "ancora": "toque em Enviar meu projeto.",
           "plano": "proximo",
           "alvo": "botao-enviar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "conte como foi montar o seu jogo.",
+          "plano": "proximo",
+          "alvo": "janela-do-envio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Depois, toque em Enviar.",
+          "plano": "proximo",
+          "alvo": "janela-do-envio",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Toque no botão vermelho, do quadradinho,",
+          "ancora": "toque no botão vermelho, do quadradinho,",
           "alvo": "sapo",
           "mecanismo": "mover",
           "detalhe": "O sapo pula sem parar. A mão toca no botão vermelho, ao lado da bandeira verde, e ele para.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Vamos pôr um sino?",
+          "ancora": "Vamos pôr um sino!",
           "alvo": "helena",
           "pose": "apresentar"
         },
@@ -3083,10 +3195,22 @@
           "detalhe": "A mão toca a bandeira verde, em cima do jogo. O sapo dá três pulos e, no fim, o sino toca."
         },
         {
-          "ancora": "toque em Enviar meu projeto",
+          "ancora": "toque em Enviar meu projeto.",
           "alvo": "botao-enviar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. Na janela de confirmação, toca Enviar."
+          "detalhe": "A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir."
+        },
+        {
+          "ancora": "conte como foi montar o seu jogo.",
+          "alvo": "pergunta-do-envio",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. O botão Falar, embaixo dela, ganha um contorno; a caixinha fica vazia."
+        },
+        {
+          "ancora": "Depois, toque em Enviar.",
+          "alvo": "botao-confirmar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia."
         }
       ],
       "terminaEm": "a janela de confirmação sobre o Estúdio, com o botão Enviar em destaque",
@@ -3098,7 +3222,7 @@
       "clipe": "criacao-de-jogos-faisca-a05-p01",
       "aula": 5,
       "titulo": "No escuro e no claro",
-      "duracaoEstimadaS": 47,
+      "duracaoEstimadaS": 45,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "quarto-escuro",
       "objetos": [
@@ -3128,12 +3252,12 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Procura o chinelo!",
+          "ancora": "onde está o chinelo?",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
         {
-          "ancora": "do lado da cama!",
+          "ancora": "Do lado da cama!",
           "plano": "proximo",
           "alvo": "chinelo",
           "transicao": "continuidade"
@@ -3191,7 +3315,7 @@
           "detalhe": "A Debinha toca no interruptor. Só depois do toque a lâmpada do teto acende e as cores do quarto aparecem."
         },
         {
-          "ancora": "Procura o chinelo!",
+          "ancora": "onde está o chinelo?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4,
@@ -3204,17 +3328,17 @@
           }
         },
         {
-          "ancora": "do lado da cama!",
+          "ancora": "Do lado da cama!",
           "alvo": "helena",
           "pose": "apontar-d"
         },
         {
-          "ancora": "do lado da cama!",
+          "ancora": "Do lado da cama!",
           "alvo": "debinha-crianca",
           "pose": "comemorar"
         },
         {
-          "ancora": "do lado da cama!",
+          "ancora": "Do lado da cama!",
           "alvo": "chinelo",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Um contorno passa em volta do chinelo."
@@ -3266,7 +3390,7 @@
       "clipe": "criacao-de-jogos-faisca-a05-p02",
       "aula": 5,
       "titulo": "A lâmpada acende",
-      "duracaoEstimadaS": 49,
+      "duracaoEstimadaS": 51,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -3318,6 +3442,12 @@
           "ancora": "O que precisa acontecer para a luz acender?",
           "plano": "conjunto",
           "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Alguém precisa tocar na lâmpada!",
+          "plano": "proximo",
+          "alvo": "palco",
           "transicao": "continuidade"
         },
         {
@@ -3403,6 +3533,12 @@
           }
         },
         {
+          "ancora": "Alguém precisa tocar na lâmpada!",
+          "alvo": "lampada",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Só depois da pausa, a lâmpada do palco ganha um contorno. Ela continua apagada."
+        },
+        {
           "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
@@ -3448,7 +3584,7 @@
       "clipe": "criacao-de-jogos-faisca-a05-p03",
       "aula": 5,
       "titulo": "O gato espera a luz",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 57,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -3501,6 +3637,12 @@
           "ancora": "E se a luz ficar apagada, o gato pula?",
           "plano": "proximo",
           "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Não pula!",
+          "plano": "proximo",
+          "alvo": "mesa-de-montar",
           "transicao": "continuidade"
         },
         {
@@ -3593,6 +3735,12 @@
           "detalhe": "O palco volta ao escuro. O gato parado. Pausa de 3 s."
         },
         {
+          "ancora": "Não pula!",
+          "alvo": "bloco-ao-acender",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Só depois da pausa, o Ao acender ganha um contorno. O palco continua escuro e o gato, parado."
+        },
+        {
           "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
@@ -3644,7 +3792,7 @@
       "clipe": "criacao-de-jogos-faisca-a05-p04",
       "aula": 5,
       "titulo": "No claro, do seu jeito",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 59,
       "elenco": ["helena", "zappy"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -3667,7 +3815,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Mostra com o corpo!",
+          "ancora": "Mostra com o corpo uma coisa que você faz quando o dia clareia!",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
@@ -3726,9 +3874,21 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "toque em Enviar meu projeto",
+          "ancora": "toque em Enviar meu projeto.",
           "plano": "proximo",
           "alvo": "botao-enviar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "conte como foi montar o seu jogo.",
+          "plano": "proximo",
+          "alvo": "janela-do-envio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Depois, toque em Enviar.",
+          "plano": "proximo",
+          "alvo": "janela-do-envio",
           "transicao": "continuidade"
         }
       ],
@@ -3745,7 +3905,7 @@
           "detalhe": "Fundo de noite. O Zappy chega voando, fala e acende a barriguinha."
         },
         {
-          "ancora": "Mostra com o corpo!",
+          "ancora": "Mostra com o corpo uma coisa que você faz quando o dia clareia!",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4,
@@ -3835,10 +3995,22 @@
           "detalhe": "A mão toca a lâmpada do palco. A luz acende, e o gato pula e muda de cara."
         },
         {
-          "ancora": "toque em Enviar meu projeto",
+          "ancora": "toque em Enviar meu projeto.",
           "alvo": "botao-enviar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. Na janela de confirmação, toca Enviar."
+          "detalhe": "A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir."
+        },
+        {
+          "ancora": "conte como foi montar o seu jogo.",
+          "alvo": "pergunta-do-envio",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. O botão Falar, embaixo dela, ganha um contorno; a caixinha fica vazia."
+        },
+        {
+          "ancora": "Depois, toque em Enviar.",
+          "alvo": "botao-confirmar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia."
         }
       ],
       "terminaEm": "a janela de confirmação sobre o Estúdio, com o botão Enviar em destaque",
@@ -3886,7 +4058,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Mostra nos dedos!",
+          "ancora": "Mostra nos dedos quantas faltam para completar três!",
           "plano": "detalhe",
           "alvo": "caixa-com-tres-lugares",
           "transicao": "continuidade"
@@ -3956,7 +4128,7 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Mostra nos dedos!",
+          "ancora": "Mostra nos dedos quantas faltam para completar três!",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3,
@@ -3969,7 +4141,7 @@
           }
         },
         {
-          "ancora": "Mostra nos dedos!",
+          "ancora": "Mostra nos dedos quantas faltam para completar três!",
           "alvo": "lugar-vazio",
           "mecanismo": "lugar-vazio-pulsando",
           "detalhe": "A caixa com duas estrelas e um lugar vazio pulsando. Pausa de 3 s."
@@ -4032,7 +4204,7 @@
       "clipe": "criacao-de-jogos-faisca-a06-p02",
       "aula": 6,
       "titulo": "Encostou, ganhou",
-      "duracaoEstimadaS": 60,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -4088,6 +4260,12 @@
           "ancora": "O que vai mudar lá em cima quando o gato encostar?",
           "plano": "conjunto",
           "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Vai entrar uma estrela de cada vez!",
+          "plano": "detalhe",
+          "alvo": "placar-de-estrelas",
           "transicao": "continuidade"
         },
         {
@@ -4186,6 +4364,12 @@
           }
         },
         {
+          "ancora": "Vai entrar uma estrela de cada vez!",
+          "alvo": "placar-de-estrelas",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Só depois da pausa, os três lugares do placar ganham um contorno, um por vez. Eles continuam vazios."
+        },
+        {
           "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
@@ -4231,7 +4415,7 @@
       "clipe": "criacao-de-jogos-faisca-a06-p03",
       "aula": 6,
       "titulo": "Um som para cada estrela",
-      "duracaoEstimadaS": 51,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -4293,6 +4477,13 @@
           "plano": "conjunto",
           "alvo": "estudio",
           "transicao": "continuidade"
+        },
+        {
+          "ancora": "Três!",
+          "plano": "detalhe",
+          "alvo": "placar-de-estrelas",
+          "transicao": "continuidade",
+          "ocorrencia": 3
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -4408,6 +4599,13 @@
           }
         },
         {
+          "ancora": "Três!",
+          "alvo": "placar-de-estrelas",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Só depois da pausa, os três lugares do placar ganham um contorno, um por vez. Nenhum som toca.",
+          "ocorrencia": 3
+        },
+        {
           "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
@@ -4453,7 +4651,7 @@
       "clipe": "criacao-de-jogos-faisca-a06-p04",
       "aula": 6,
       "titulo": "O lugar do seu jogo",
-      "duracaoEstimadaS": 46,
+      "duracaoEstimadaS": 52,
       "elenco": ["helena", "zappy"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -4498,6 +4696,13 @@
           "transicao": "continuidade"
         },
         {
+          "ancora": "Continua igual!",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade",
+          "ocorrencia": 2
+        },
+        {
           "ancora": "Agora é a sua vez!",
           "plano": "conjunto",
           "alvo": "estudio",
@@ -4510,15 +4715,27 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "toque na bandeira verde para descobrir.",
+          "ancora": "toque na bandeira verde para ver.",
           "plano": "conjunto",
           "alvo": "palco",
           "transicao": "continuidade"
         },
         {
-          "ancora": "toque em Enviar meu projeto",
+          "ancora": "toque em Enviar meu projeto.",
           "plano": "proximo",
           "alvo": "botao-enviar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "conte como foi montar o seu jogo.",
+          "plano": "proximo",
+          "alvo": "janela-do-envio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Depois, toque em Enviar.",
+          "plano": "proximo",
+          "alvo": "janela-do-envio",
           "transicao": "continuidade"
         },
         {
@@ -4570,6 +4787,13 @@
           "pose": "pensando"
         },
         {
+          "ancora": "Continua igual!",
+          "alvo": "placar-de-estrelas",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Só depois da pausa, os três lugares do placar ganham um contorno, com a praia no fundo.",
+          "ocorrencia": 2
+        },
+        {
           "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
@@ -4587,16 +4811,28 @@
           "detalhe": "A mão passa pela fileira de cenários, embaixo do palco, e toca na praia, como exemplo. O fundo troca."
         },
         {
-          "ancora": "toque na bandeira verde para descobrir.",
+          "ancora": "toque na bandeira verde para ver.",
           "alvo": "bandeira-verde",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca a bandeira verde, em cima do jogo. O gato encosta três vezes e o placar enche, igual a antes."
         },
         {
-          "ancora": "toque em Enviar meu projeto",
+          "ancora": "toque em Enviar meu projeto.",
           "alvo": "botao-enviar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. Na janela de confirmação, toca Enviar."
+          "detalhe": "A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir."
+        },
+        {
+          "ancora": "conte como foi montar o seu jogo.",
+          "alvo": "pergunta-do-envio",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. O botão Falar, embaixo dela, ganha um contorno; a caixinha fica vazia."
+        },
+        {
+          "ancora": "Depois, toque em Enviar.",
+          "alvo": "botao-confirmar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia."
         },
         {
           "ancora": "uma vez cada um!",
@@ -4613,7 +4849,7 @@
       "clipe": "criacao-de-jogos-faisca-a07-p01",
       "aula": 7,
       "titulo": "Perto, longe e em cima",
-      "duracaoEstimadaS": 50,
+      "duracaoEstimadaS": 51,
       "elenco": ["helena"],
       "cenario": "mesa-de-brinquedos",
       "objetos": [
@@ -4676,7 +4912,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Ele ficou perto ou longe da estrela?",
+          "ancora": "Descubra se ele fica perto ou longe da estrela.",
           "plano": "proximo",
           "alvo": "palco",
           "transicao": "continuidade"
@@ -4750,7 +4986,7 @@
           "detalhe": "O contorno sai da bandeira e passa para o gato, na mesa 3D."
         },
         {
-          "ancora": "Ele ficou perto ou longe da estrela?",
+          "ancora": "Descubra se ele fica perto ou longe da estrela.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 2,
@@ -4796,7 +5032,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Lembra do primeiro bloco?",
+          "ancora": "Qual bloco vem primeiro?",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
@@ -4825,8 +5061,15 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "olhe onde ele parou e ponha mais um.",
-          "plano": "medio-da-professora",
+          "ancora": "Dois!",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "é só pôr mais um Andar.",
+          "plano": "conjunto",
+          "alvo": "estudio",
           "transicao": "continuidade"
         },
         {
@@ -4873,7 +5116,7 @@
           "detalhe": "O Estúdio com o palco da mesa 3D. O grupo do Encostar ganha um contorno."
         },
         {
-          "ancora": "Lembra do primeiro bloco?",
+          "ancora": "Qual bloco vem primeiro?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 2,
@@ -4920,9 +5163,21 @@
           }
         },
         {
-          "ancora": "olhe onde ele parou e ponha mais um.",
+          "ancora": "Dois!",
+          "alvo": "casas-da-mesa",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Só depois da pausa, a casa vazia e a casa da estrela ganham um contorno, uma por vez. O gato não anda."
+        },
+        {
+          "ancora": "é só pôr mais um Andar.",
           "alvo": "helena",
           "pose": "apresentar"
+        },
+        {
+          "ancora": "é só pôr mais um Andar.",
+          "alvo": "gavetas",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A gaveta azul abre e o Andar ganha um contorno."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -4971,7 +5226,7 @@
       "clipe": "criacao-de-jogos-faisca-a07-p03",
       "aula": 7,
       "titulo": "O pulo na mesa",
-      "duracaoEstimadaS": 40,
+      "duracaoEstimadaS": 43,
       "elenco": ["helena", "zappy"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -5010,7 +5265,13 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Para onde ele vai? Aponta!",
+          "ancora": "Aponta para onde ele vai!",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Para cima!",
           "plano": "proximo",
           "alvo": "palco",
           "transicao": "continuidade"
@@ -5072,7 +5333,7 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Para onde ele vai? Aponta!",
+          "ancora": "Aponta para onde ele vai!",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3,
@@ -5085,9 +5346,15 @@
           }
         },
         {
-          "ancora": "Para onde ele vai? Aponta!",
+          "ancora": "Aponta para onde ele vai!",
           "alvo": "zappy",
           "pose": "pensando"
+        },
+        {
+          "ancora": "Para cima!",
+          "alvo": "trajeto",
+          "mecanismo": "aparecer",
+          "detalhe": "Só depois da pausa, uma setinha para cima aparece ao lado do gato. Ele continua parado."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -5136,7 +5403,7 @@
       "clipe": "criacao-de-jogos-faisca-a07-p04",
       "aula": 7,
       "titulo": "O jogo é seu",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -5168,7 +5435,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Conta para quem está perto de você!",
+          "ancora": "Conta para quem está perto de você o que você quer mudar no seu jogo!",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
@@ -5185,9 +5452,21 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "toque em Enviar meu projeto",
+          "ancora": "toque em Enviar meu projeto.",
           "plano": "proximo",
           "alvo": "botao-enviar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "conte como foi montar o seu jogo.",
+          "plano": "proximo",
+          "alvo": "janela-do-envio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Depois, toque em Enviar.",
+          "plano": "proximo",
+          "alvo": "janela-do-envio",
           "transicao": "continuidade"
         },
         {
@@ -5223,7 +5502,7 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Conta para quem está perto de você!",
+          "ancora": "Conta para quem está perto de você o que você quer mudar no seu jogo!",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 5,
@@ -5258,10 +5537,22 @@
           "detalhe": "A Helena ao lado do Estúdio, com os três grupos da criança na mesa."
         },
         {
-          "ancora": "toque em Enviar meu projeto",
+          "ancora": "toque em Enviar meu projeto.",
           "alvo": "botao-enviar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. Na janela de confirmação, toca Enviar."
+          "detalhe": "A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir."
+        },
+        {
+          "ancora": "conte como foi montar o seu jogo.",
+          "alvo": "pergunta-do-envio",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. O botão Falar, embaixo dela, ganha um contorno; a caixinha fica vazia."
+        },
+        {
+          "ancora": "Depois, toque em Enviar.",
+          "alvo": "botao-confirmar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia."
         },
         {
           "ancora": "Este jogo quem fez foi você!",

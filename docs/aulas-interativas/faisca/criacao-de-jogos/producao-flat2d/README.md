@@ -1,16 +1,16 @@
 # Criação de Jogos · Faísca · produção em flat 2D
 
-São sete cursos curtos, com quatro vídeos cada: 28 clipes, 309 planos e pouco mais de 24 minutos (tempo estimado pela fala). Eles seguem o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). A revisão que deu forma a esta versão está em [REVIEW.md](REVIEW.md).
+São sete cursos curtos, com quatro vídeos cada: 28 clipes, 332 planos e pouco mais de 24 minutos (tempo estimado pela fala). Eles seguem o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). A revisão que deu forma a esta versão está em [REVIEW.md](REVIEW.md).
 
 | Ordem | Curso | A ideia | Vídeos | Tempo | Storyboard |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Oi, Gato! | Uma coisa acontece primeiro, a outra depois | a01-p01 a p04 | 3 min 36 s | [abrir](oi-gato.storyboard.md) |
-| 2 | Toca que eu pulo | Nada acontece até alguém tocar | a02-p01 a p04 | 3 min 25 s | [abrir](toca-que-eu-pulo.storyboard.md) |
-| 3 | O caminho da estrela | Uma casa de cada vez, por mais de um caminho | a03-p01 a p04 | 3 min 27 s | [abrir](o-caminho-da-estrela.storyboard.md) |
-| 4 | De novo, de novo! | O que está dentro do bloco se repete | a04-p01 a p04 | 3 min 33 s | [abrir](de-novo-de-novo.storyboard.md) |
-| 5 | Acende e apaga | A luz está apagada ou acesa | a05-p01 a p04 | 3 min 26 s | [abrir](acende-e-apaga.storyboard.md) |
-| 6 | Pega três estrelas! | Encostou, ganhou. Juntou três, acabou | a06-p01 a p04 | 3 min 17 s | [abrir](pega-tres-estrelas.storyboard.md) |
-| 7 | Meu jogo na mesa 3D | Juntar o que já sabe | a07-p01 a p04 | 3 min 26 s | [abrir](meu-jogo-na-mesa-3d.storyboard.md) |
+| 2 | Toca que eu pulo | Nada acontece até alguém tocar | a02-p01 a p04 | 3 min 33 s | [abrir](toca-que-eu-pulo.storyboard.md) |
+| 3 | O caminho da estrela | Uma casa de cada vez, por mais de um caminho | a03-p01 a p04 | 3 min 26 s | [abrir](o-caminho-da-estrela.storyboard.md) |
+| 4 | De novo, de novo! | O que está dentro do bloco se repete | a04-p01 a p04 | 3 min 38 s | [abrir](de-novo-de-novo.storyboard.md) |
+| 5 | Acende e apaga | A luz está apagada ou acesa | a05-p01 a p04 | 3 min 32 s | [abrir](acende-e-apaga.storyboard.md) |
+| 6 | Pega três estrelas! | Encostou, ganhou. Juntou três, acabou | a06-p01 a p04 | 3 min 28 s | [abrir](pega-tres-estrelas.storyboard.md) |
+| 7 | Meu jogo na mesa 3D | Juntar o que já sabe | a07-p01 a p04 | 3 min 34 s | [abrir](meu-jogo-na-mesa-3d.storyboard.md) |
 
 No estúdio de vídeo os sete formam um curso só, `criacao-de-jogos-faisca`, e cada um é uma aula de 1 a 7. As falas para gravar estão em [vozes](../vozes/), uma por pessoa: Helena, Zappy, Dedé e Debinha.
 
@@ -84,14 +84,15 @@ bun scripts/cursos/estudio/producao.ts filme-mudo criacao-de-jogos-faisca/criaca
 1. **Só prometer o que o curso faz.** A abertura anuncia o jogo daquela aula, com as ações que a criança vai montar. Nada de outro curso.
 2. **A pergunta vem antes do resultado.** A Helena monta, pergunta o que vai acontecer e espera. O resultado só aparece depois, na vez da criança.
 3. **Na vez da criança, cada instrução tem um sinal.** A mão toca o controle na palavra que manda tocar: primeiro aqui, depois ali. Um destaque por vez, até o botão do fim. A Helena nunca fala os passos com a tela parada.
-4. **O botão fica no lugar dele.** Verificar projeto está à direita na faixa Objetivos do projeto, embaixo do editor. Enviar meu projeto está na barra superior, ao lado de Reduzir, e abre a janela com Enviar. A câmera pode aproximar; o botão nunca aparece solto.
+4. **O botão fica no lugar dele.** Verificar projeto está à direita na faixa Objetivos do projeto, embaixo do editor. Enviar meu projeto está na barra superior, ao lado de Reduzir, e abre a janela com a pergunta opcional “Como foi montar o seu jogo?”, o botão Falar (com autorização da família) e Enviar. O jogo vai mesmo com a caixinha vazia. A câmera pode aproximar; o botão nunca aparece solto.
 5. **O que a fala manda fazer funciona na tela.** Antes de gravar a voz, rode o teste dos passos (veja Conferir). Ele toca no Estúdio de verdade e usa a régua do Verificar projeto.
 6. **O toque é o gesto principal.** Um toque na gaveta, outro no bloco, e ele encaixa sozinho. A mão só arrasta em De novo, de novo!: na parte 2, o Pular entra no Repetir (e também entra com um toque), e na parte 4, o sino.
 7. **A mão chega antes da palavra que nomeia** e toca junto dela. Se os toques não couberem na frase, a montagem abre um silêncio; o gesto não acelera. Depois sai de cima, para o bloco encaixado ficar à vista.
 8. **A tela começa inteira**, a câmera aproxima para o gesto e volta para o palco na hora da pergunta.
-9. **Quem está escondido some num corte** (`firme` na composição), mesmo quando a câmera anda devagar.
+9. **Uma pergunta por vez, e a resposta depois da pausa.** Nada entra entre a pergunta e a pausa: outra ordem ali parece ser a resposta. O gesto da criança vai dentro do pedido (“Aponta para onde ele precisa ir!”). Se existe uma resposta certa, a Helena diz qual é depois da pausa, com o destaque na tela. Na tomada de voz, confira se a pergunta soa como pergunta.
+10. **Quem está escondido some num corte** (`firme` na composição), mesmo quando a câmera anda devagar.
 
-As regras 1 a 5 vieram da revisão de Oi, Gato! em 23/12/2026. Problema achado num vídeo é conferido em todos os outros.
+As regras 1 a 5 e a 9 vieram da revisão de Oi, Gato! em 23/12/2026. Problema achado num vídeo é conferido em todos os outros.
 
 ## Acervo
 

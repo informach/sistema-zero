@@ -27,7 +27,7 @@ Duração estimada: 41 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 
 ## Clipe criacao-de-jogos-faisca-a04-p02 · Dentro do Repetir
 
-Duração estimada: 62 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 64 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,10 +39,11 @@ Duração estimada: 62 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 6 | “Se você só tocar no Pular, ele também entra.” | próximo | De novo, mais rápido: o Pular está na gaveta, a mão só toca nele e ele vai para dentro. | só a voz da Helena | Repetir | outro gesto para quem prefere tocar |
 | 7 | “O que está dentro acontece de novo.” | detalhe | O Pular, dentro do Repetir, acende e apaga duas vezes. No palco, nada se mexe. | só a voz da Helena | número | síntese |
 | 8 | “quantos pulos o sapo vai dar?” | detalhe | O número com as duas bolinhas ganha um contorno. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
-| 9 | “Agora é a sua vez!” | conjunto | A mesa volta a ter só o Começar, como no jogo da criança. A Helena volta ao lado do Estúdio. | Helena `apresentar` | palco | passar a vez |
-| 10 | “Ponha o Repetir e, dentro dele, o Pular.” | conjunto | A mão toca a gaveta laranja e o Repetir, que encaixa embaixo do Começar. Depois, toca a gaveta azul e o Pular, que entra sozinho no Repetir. | só a voz da Helena | palco | os blocos na ordem, só com toques |
-| 11 | “Toque na bandeira verde e conte.” | conjunto | A mão toca a bandeira verde, em cima do jogo. O sapo dá dois pulos, contados um a um. | só a voz da Helena | mesa | como o jogo começa |
-| 12 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 9 | “Dois!” | detalhe | Só depois da pausa, as duas bolinhas do número acendem, uma por vez. O sapo continua parado. | só a voz da Helena | sapo | confirmar a resposta |
+| 10 | “Agora é a sua vez!” | conjunto | A mesa volta a ter só o Começar, como no jogo da criança. A Helena volta ao lado do Estúdio. | Helena `apresentar` | palco | passar a vez |
+| 11 | “Ponha o Repetir e, dentro dele, o Pular.” | conjunto | A mão toca a gaveta laranja e o Repetir, que encaixa embaixo do Começar. Depois, toca a gaveta azul e o Pular, que entra sozinho no Repetir. | só a voz da Helena | palco | os blocos na ordem, só com toques |
+| 12 | “Toque na bandeira verde e conte.” | conjunto | A mão toca a bandeira verde, em cima do jogo. O sapo dá dois pulos, contados um a um. | só a voz da Helena | mesa | como o jogo começa |
+| 13 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Termina em:** a faixa Objetivos do projeto, embaixo do editor, com Verificar projeto em destaque à direita.
 
@@ -50,14 +51,14 @@ Duração estimada: 62 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-faisca-a04-p03 · Mais vezes
 
-Duração estimada: 40 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 39 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Pulou, e pulou de novo!” | conjunto | O Estúdio com Repetir 2 e Pular. O sapo dá dois pulos. | Helena `comemorar` | blocos | retomar |
 | 2 | “Que fila comprida!” | detalhe | Só como ideia, num balão: uma fila de muitos blocos Pular que cresce até sair do quadro. O balão some. | Helena `surpresa` | mesa | ver por que o Repetir ajuda |
 | 3 | “Eu toco no número do Repetir,” | detalhe | A mão toca no número; o menu abre com 2, 3, 4 e o oito deitado. | só a voz da Helena | blocos | um gesto |
-| 4 | “Ele quer dizer sem parar!” | detalhe | O oito deitado acende, e um pontinho corre por ele, dando voltas. | só a voz da Helena | os outros números | conhecer o símbolo |
+| 4 | “quer dizer sem parar!” | detalhe | O oito deitado acende, e um pontinho corre por ele, dando voltas. | só a voz da Helena | os outros números | conhecer o símbolo |
 | 5 | “três, quatro ou sem parar?” | detalhe | Cada opção acende quando é falada e apaga. Nenhuma fica escolhida. **Pausa de 3 s.** | Helena `escuta` | menu | escolher |
 | 6 | “Agora é a sua vez!” | conjunto | O menu fecha e o número continua no 2. A Helena volta. | Helena `apresentar` | palco | passar a vez |
 | 7 | “Toque no número,” | detalhe | A mão toca o número do Repetir, e o menu abre. | só a voz da Helena | blocos | onde fica o número |
@@ -71,12 +72,12 @@ Duração estimada: 40 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-faisca-a04-p04 · A música da dança
 
-Duração estimada: 70 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estudio-cena-viva`
+Duração estimada: 74 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Toque no botão vermelho, do quadradinho,” | próximo | O sapo pula sem parar. A mão toca no botão vermelho, ao lado da bandeira verde, e ele para. | só a voz da Helena | mesa de montar | parar antes de mudar o jogo |
-| 2 | “Vamos pôr um sino?” | médio da professora | A Helena faz o gesto de balançar um sininho. | Helena `apresentar` | Estúdio | convite |
+| 1 | “toque no botão vermelho, do quadradinho,” | próximo | O sapo pula sem parar. A mão toca no botão vermelho, ao lado da bandeira verde, e ele para. | só a voz da Helena | mesa de montar | parar antes de mudar o jogo |
+| 2 | “Vamos pôr um sino!” | médio da professora | A Helena faz o gesto de balançar um sininho. | Helena `apresentar` | Estúdio | convite |
 | 3 | “Na gaveta rosa, este bloco tem um sino.” | conjunto | A mão toca na gaveta rosa; o bloco do sino aparece. | só a voz da Helena | blocos | onde procurar |
 | 4 | “ele encaixa depois do Repetir.” | próximo | A mão toca; o bloco do sino encaixa embaixo do Repetir, do lado de fora. | só a voz da Helena | Repetir e Pular | encaixe |
 | 5 | “o sino toca uma vez só.” | detalhe | O Repetir está no 3. O contorno passa em volta dele e, depois, em volta do sino. No palco: três pulos e um sino. | só a voz da Helena | blocos | dentro e fora |
@@ -88,7 +89,9 @@ Duração estimada: 70 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estu
 | 11 | “Agora é a sua vez!” | conjunto | A mesa volta ao Repetir com o Pular dentro, sem o sino, como no jogo da criança. A Helena volta. | Helena `apresentar` | palco | passar a vez |
 | 12 | “Se quiser, experimente o sino.” | conjunto | A mão toca a gaveta rosa e o bloco do sino, que encaixa depois do Repetir. | só a voz da Helena | palco | onde fica o sino |
 | 13 | “Toque na bandeira verde e escute.” | conjunto | A mão toca a bandeira verde, em cima do jogo. O sapo dá três pulos e, no fim, o sino toca. | só a voz da Helena | mesa | como o jogo começa |
-| 14 | “toque em Enviar meu projeto” | próximo | A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. Na janela de confirmação, toca Enviar. | só a voz da Helena | Estúdio | como terminar a aula |
+| 14 | “toque em Enviar meu projeto.” | próximo | A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. | só a voz da Helena | Estúdio | como terminar a aula |
+| 15 | “conte como foi montar o seu jogo.” | próximo | A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. O botão Falar, embaixo dela, ganha um contorno; a caixinha fica vazia. | só a voz da Helena | Estúdio, atrás da janela | contar só se quiser |
+| 16 | “Depois, toque em Enviar.” | próximo | Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia. | só a voz da Helena | Estúdio, atrás da janela | mandar o jogo |
 
 **Voz do Zappy:** “E se o sino ficar lá dentro?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

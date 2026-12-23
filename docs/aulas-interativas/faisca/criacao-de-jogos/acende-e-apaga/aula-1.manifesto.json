@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: No escuro e no claro\n\nOi! Este é o quarto da Debinha. A luz está apagada. Cadê o meu chinelo neste escuro? Boa pergunta, Debinha! Está difícil de ver. Ela toca no botão da parede… clique! A luz acendeu. E agora, o que dá para ver? Procura o chinelo! Ele estava ali o tempo todo, do lado da cama! A luz fica de dois jeitos: apagada ou acesa. E cada jeito muda o que a gente faz. No jogo também tem uma lâmpada, e ela está apagada. Toque na bandeira verde. Depois, toque na lâmpada e olhe o gato!\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a05-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/acende-e-apaga.storyboard.md."
+      "plannedVideo": "Título: No escuro e no claro\n\nOi! Este é o quarto da Debinha. A luz está apagada. Cadê o meu chinelo neste escuro? Boa pergunta, Debinha! Está difícil de ver. Ela toca no botão da parede… clique! A luz acendeu. E agora, onde está o chinelo? Do lado da cama! Ele estava ali o tempo todo. A luz fica de dois jeitos: apagada ou acesa. E cada jeito muda o que a gente faz. No jogo também tem uma lâmpada, e ela está apagada. Toque na bandeira verde. Depois, toque na lâmpada e olhe o gato!\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a05-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/acende-e-apaga.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
@@ -209,7 +209,7 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: A lâmpada acende\n\nO jogo começa no escuro. Estes blocos já estão prontos: eles apagam a luz no começo. Falta o jeito de acender. Quem vai receber o toque é a lâmpada. Olha: ela está marcada aqui, embaixo do palco. Na gaveta amarela, eu toco no bloco da mãozinha. Ele já vem com a lâmpada. Agora, na gaveta roxa, eu toco na lâmpada acesa. Ela encaixa embaixo da mãozinha. O palco ainda está escuro. O que precisa acontecer para a luz acender? Agora é a sua vez! Ponha a mãozinha e, embaixo dela, a lâmpada acesa. Toque na bandeira verde e, depois, na lâmpada do palco. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a05-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/acende-e-apaga.storyboard.md."
+      "plannedVideo": "Título: A lâmpada acende\n\nO jogo começa no escuro. Estes blocos já estão prontos: eles apagam a luz no começo. Falta o jeito de acender. Quem vai receber o toque é a lâmpada. Olha: ela está marcada aqui, embaixo do palco. Na gaveta amarela, eu toco no bloco da mãozinha. Ele já vem com a lâmpada. Agora, na gaveta roxa, eu toco na lâmpada acesa. Ela encaixa embaixo da mãozinha. O palco ainda está escuro. O que precisa acontecer para a luz acender? Alguém precisa tocar na lâmpada! Agora é a sua vez! Ponha a mãozinha e, embaixo dela, a lâmpada acesa. Toque na bandeira verde e, depois, na lâmpada do palco. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a05-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/acende-e-apaga.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
@@ -221,7 +221,7 @@
     },
     {
       "key": "video-parte-3",
-      "plannedVideo": "Título: O gato espera a luz\n\nA luz acendeu! Só que o gato nem ligou. Vamos fazer ele acordar? Agora quem vai fazer alguma coisa é o gato. Então, primeiro, eu toco no gato, embaixo do palco. Ele ficou marcado. Na gaveta amarela tem um bloco com a lâmpada brilhando. É o Ao acender. Eu toco nele. E, da gaveta azul, eu ponho o Pular. A lâmpada espera o seu toque. O gato espera a luz. E se a luz ficar apagada, o gato pula? Agora é a sua vez! Toque no gato, embaixo do palco. Ponha o Ao acender e, embaixo dele, o Pular. Depois, toque na bandeira verde: fica escuro outra vez. Agora toque na lâmpada do palco. O gato pulou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a05-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/acende-e-apaga.storyboard.md."
+      "plannedVideo": "Título: O gato espera a luz\n\nA luz acendeu! Só que o gato nem ligou. Vamos fazer ele acordar! Agora quem vai fazer alguma coisa é o gato. Então, primeiro, eu toco no gato, embaixo do palco. Ele ficou marcado. Na gaveta amarela tem um bloco com a lâmpada brilhando. É o Ao acender. Eu toco nele. E, da gaveta azul, eu ponho o Pular. A lâmpada espera o seu toque. O gato espera a luz. E se a luz ficar apagada, o gato pula? Não pula! Ele espera a luz acender. Agora é a sua vez! Toque no gato, embaixo do palco. Ponha o Ao acender e, embaixo dele, o Pular. Depois, toque na bandeira verde: fica escuro outra vez. Agora toque na lâmpada do palco. O gato pulou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a05-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/acende-e-apaga.storyboard.md."
     },
     {
       "key": "ponte-parte-3",
@@ -233,7 +233,7 @@
     },
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: No claro, do seu jeito\n\nEu também acendo, olha só! Que luz bonita, Zappy! E você, o que gosta de fazer quando o dia clareia? Mostra com o corpo! O gato também pode fazer mais uma coisa no claro. Pode ser uma carinha, ou outro pulo. Primeiro, eu toco no bloco Ao acender. Assim, o bloco novo vai para o lugar certo. Depois, eu abro uma gaveta e escolho. O que o seu gato vai fazer quando a luz chegar? Agora é a sua vez! Se quiser, toque no Ao acender e ponha mais uma coisa. Toque na bandeira verde e, depois, na lâmpada do palco. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a05-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/acende-e-apaga.storyboard.md."
+      "plannedVideo": "Título: No claro, do seu jeito\n\nEu também acendo, olha só! Que luz bonita, Zappy! Mostra com o corpo uma coisa que você faz quando o dia clareia! O gato também pode fazer mais uma coisa no claro. Pode ser uma carinha, ou outro pulo. Primeiro, eu toco no bloco Ao acender. Assim, o bloco novo vai para o lugar certo. Depois, eu abro uma gaveta e escolho. O que o seu gato vai fazer quando a luz chegar? Agora é a sua vez! Se quiser, toque no Ao acender e ponha mais uma coisa. Toque na bandeira verde e, depois, na lâmpada do palco. Quando ficar do seu jeito, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a05-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/acende-e-apaga.storyboard.md."
     },
     {
       "key": "ponte-parte-4",
