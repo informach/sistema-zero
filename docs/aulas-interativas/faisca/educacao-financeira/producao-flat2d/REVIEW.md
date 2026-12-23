@@ -109,8 +109,9 @@ Todas as correções abaixo já estão na fonte e nos derivados regenerados. Os 
 
 ### Aula 4 · Guardar e poder usar
 
-- **Clipe 1, Guardar para depois.** A pergunta "será que apareceu outra ficha?" já era a melhor surpresa do curso; agora ela tem pausa de verdade com a caixa fechada, a criança segue a ficha da mão de Debinha até a caixa por um trajeto que fica desenhado, e o clipe termina convidando a guardar.
-- **Clipe 2, Quando vou precisar?** O vídeo resolvia as duas etapas do momento. Agora ele modela com "hoje" (o carrinho de pipoca) e deixa para a criança o "amanhã" e o que acontece depois dos três sóis.
+- **Guardar para depois.** A criança conta duas fichas antes de a tampa fechar. A noite passa, o Zappy pergunta se vai ter mais fichas e a criança tem três segundos para dar um palpite. A caixa abre com as mesmas duas, nos mesmos lugares. Depois a Debinha traz mais uma, e a criança segue o caminho dela com o dedo. O caminho continua na tela enquanto ela aponta de onde a ficha veio. No fim, a tampa fecha de novo e a última pergunta fica para o jogo.
+- **Quando vou precisar?** As duas caixas são iguais e guardam uma ficha cada uma. A diferença é só o dia em que abrem. O calendário mostra um sol para cada dia, e cada dia fica amarelo quando é contado. A Debinha quer pipoca hoje, e a criança tem três segundos para apontar a caixa que ajuda. A caixa com cadeado continua fechada até o fim: o que acontece depois dos três dias aparece só no jogo.
+- **Faça você.** A caixa, o cadeado e o calendário são os do vídeo. A criança guarda a ficha, a tampa fecha e ela escolhe quantas fichas vão aparecer: duas, três ou quatro. A caixa abre e mostra a resposta. Antes, a pergunta era quem trouxe a ficha, que o vídeo já respondia. No segundo caso, a Debinha quer um picolé amanhã. Depois os três sóis se apagam na tela, o cadeado abre e ela quer um suco. A caixa que abre hoje ficou vazia, e só a outra ajuda. Antes, as duas respostas valiam. O teste de interface cobre arraste, devolução, tampa fechada sem mostrar a resposta, escolhas erradas e conclusão.
 
 ### Aula 5 · Conhecer um combinado
 

@@ -1,13 +1,61 @@
-[curious] Debinha tem uma caixa de guardar fichas. Espie lá dentro: tem duas fichas. Agora ela fecha a tampa, e a gente espera um pouquinho. Quando abrir, vai ter mais fichas? O que você acha?
+[upbeat, welcoming voice] Oi! A Debinha tem uma caixa de guardar fichas. Vamos espiar lá dentro? Uma, duas. Tem duas fichas!
 
-[pleased, lively voice] Vamos abrir a caixa. Uma, duas. Continuam duas! A caixa guardou, mas não fez ficha nova. Agora olha a mão de Debinha: ela tem mais uma ficha. Siga essa ficha com o dedo até a caixa.
+[warmly] Agora, ela fecha a tampa. A noite chega, e a caixa fica lá, quietinha.
 
-[engaging, energetic, conversational voice] Pronto, agora tem três fichas na caixa. De onde veio a ficha nova? Aponte o lugar onde ela estava antes. A caixa guarda as fichas para depois, e ficha nova só aparece quando alguém coloca. Agora é a sua vez de guardar uma ficha.
+[curious] Quando abrir, vai ter mais fichas?
+
+[curious] Hum, o que você acha?
+
+[pleased, lively voice] Vamos abrir a caixa! Uma, duas. Continuam duas!
+
+[warmly] A caixa guardou as fichas. Ela não faz ficha nova.
+
+[interested, animated voice] Mas olha só! A Debinha trouxe mais uma ficha. Siga a ficha com o dedo até a caixa.
+
+[confident, clear, unhurried voice] Pronto! Agora a caixa tem três fichas.
+
+[curious] De onde veio a ficha nova? Aponte.
+
+[pleased, lively voice] Veio da Debinha! Foi ela que colocou a ficha na caixa.
+
+[warmly] Ficha nova só entra na caixa quando alguém coloca. E a caixa guarda tudo pra depois.
+
+[interested, animated voice] Olha, a Debinha fechou a tampa outra vez!
+
+[curious] Quantas fichas vão aparecer quando a caixa abrir?
+
+[upbeat, encouraging voice] Guarde o seu palpite. Você vai descobrir na brincadeira!
 
 [long pause]
 
-[curious] Fechar a caixa não faz aparecer mais fichas. Mas será que dá para abrir a caixa a qualquer hora? Debinha guardou uma ficha em cada caixa. Esta caixa abre hoje mesmo. Esta outra tem um cadeado que só abre daqui a três dias. Olha os três sóis no calendário: um sol para cada dia.
+[warmly] Lembra da caixa da Debinha? Ela guarda as fichas pra depois.
 
-[engaging, energetic, conversational voice] Agora passou o carrinho de pipoca. Eu quero uma pipoca hoje! Qual caixa ajuda agora? Aponte. A caixa que abre hoje! A do cadeado ainda está fechada, e só abre depois dos três sóis.
+[curious] Mas será que dá pra abrir a caixa a qualquer hora?
 
-[thoughtful] Então, para escolher a caixa, a gente olha quando vai precisar da ficha. E quando os três dias passarem, o que vai acontecer com o cadeado? Pense nisso, porque a próxima escolha é sua.
+[interested, animated voice] Olha só, agora são duas caixas! A Debinha guardou uma ficha em cada uma.
+
+[confident, clear, unhurried voice] Esta caixa abre hoje mesmo. Esta outra tem um cadeado. Ele só abre daqui a três dias.
+
+[interested, animated voice] Olhe os sóis no calendário. É um sol pra cada dia. Um, dois, três!
+
+[interested, animated voice] E lá vem o carrinho de pipoca!
+
+[excited] Eu quero uma pipoca hoje!
+
+[curious] Qual caixa ajuda a Debinha hoje? Aponte.
+
+[pleased, lively voice] A caixa que abre hoje! A Debinha pega a ficha e compra a pipoca.
+
+[warmly] E a outra caixa? O cadeado ainda está fechado. Ele só abre depois dos três sóis.
+
+[confident, clear, unhurried voice] Então, antes de escolher a caixa, a gente pensa: quando eu vou precisar da ficha?
+
+[upbeat, welcoming voice] Agora é a sua vez! Primeiro, toque na ficha da Debinha pra guardar na caixa. Depois, toque na marca de certo.
+
+[interested, animated voice] A tampa vai fechar! Toque no cartão que mostra quantas fichas vão aparecer quando a caixa abrir.
+
+[confident, clear, unhurried voice] Depois, a Debinha vai querer um picolé amanhã. Olhe o cadeado e os sóis pra escolher a caixa.
+
+[curious] E quando os três dias passarem, o que vai acontecer com o cadeado?
+
+[upbeat, encouraging voice] Você vai descobrir na brincadeira. Vamos guardar a ficha?

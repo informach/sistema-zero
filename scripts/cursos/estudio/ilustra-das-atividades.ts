@@ -21,6 +21,9 @@ const ARTES: { svg: string; nome: string; altura: number; rosto?: string; costas
   { svg: 'art/aulas/estudio/faisca-lapis.svg', nome: 'fin-lapis', altura: 320 },
   { svg: 'art/aulas/estudio/faisca-ficha.svg', nome: 'fin-ficha', altura: 160 },
   { svg: 'art/aulas/estudio/faisca-fin-bola.svg', nome: 'fin-bola', altura: 256 },
+  // Educação Financeira 4 da Faísca. As caixas são vetores (`aula-financas-caixas-arte.ts`).
+  { svg: 'art/aulas/estudio/faisca-picole.svg', nome: 'fin-picole', altura: 256 },
+  { svg: 'art/aulas/estudio/faisca-suco.svg', nome: 'fin-suco', altura: 256 },
   // Matemática 6 da Faísca (`a2-passos.tsx`): a Debinha que pula nas pedras do rio.
   {
     svg: 'art/aulas/estudio/faisca-mat-rio-debinha.svg',

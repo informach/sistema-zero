@@ -40,7 +40,7 @@ const solution = z
     mechanic,
     cena,
     inicio: xint(1, 5),
-    fim: z.array(xint(1, 4)).min(1).max(2).refine(xunique).readonly(),
+    fim: z.array(xint(1, 4)).length(1).readonly(),
     ajuste: xshortText,
     excesso: xshortText.optional(),
     tente: xshortText,
@@ -56,7 +56,7 @@ function quantidade(c: z.infer<typeof cena>) {
 }
 function opcoes(c: z.infer<typeof cena>) {
   if (c === 'celular') return [1, 2, 3]
-  return c === 'loja' || c === 'caminho' ? [2, 3, 4] : [1, 2]
+  return c === 'loja' || c === 'caminho' || c === 'guardar' ? [2, 3, 4] : [1, 2]
 }
 const logica = defineExplorador(
   { config, play, solution },
@@ -76,8 +76,6 @@ const logica = defineExplorador(
         s.fim.some((v) => !opcoes(c.cena).includes(v))
       )
         return 'Confira os gestos possíveis nesta cena.'
-      if (s.fim.length > 1 && c.cena !== 'prazo')
-        return 'Apenas a segunda data admite as duas caixas.'
       return null
     },
     initialPlay: (c) => ({

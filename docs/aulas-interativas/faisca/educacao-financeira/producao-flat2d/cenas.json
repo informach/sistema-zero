@@ -1096,72 +1096,80 @@
     {
       "clipe": "olitef-faisca-fundamentos-a04-p01",
       "aula": 4,
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 72,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "mesa-caixa",
       "objetos": ["caixa-guardar", "ficha", "trajeto-pontilhado"],
       "planos": [
         {
-          "ancora": "Debinha tem uma caixa de guardar fichas",
+          "ancora": "Oi! A Debinha tem uma caixa",
           "plano": "conjunto"
         },
         {
-          "ancora": "Espie lá dentro",
+          "ancora": "Vamos espiar lá dentro?",
           "plano": "detalhe",
           "alvo": "caixa"
         },
         {
-          "ancora": "Agora ela fecha a tampa",
+          "ancora": "ela fecha a tampa",
           "plano": "conjunto"
         },
         {
-          "ancora": "Vamos abrir a caixa",
+          "ancora": "Vamos abrir a caixa!",
           "plano": "detalhe",
           "alvo": "caixa"
         },
         {
-          "ancora": "Agora olha a mão de Debinha",
+          "ancora": "A caixa guardou as fichas",
+          "plano": "médio"
+        },
+        {
+          "ancora": "A Debinha trouxe mais uma ficha",
           "plano": "conjunto"
         },
         {
-          "ancora": "Pronto, agora tem três fichas na caixa",
+          "ancora": "Ficha nova só entra na caixa",
+          "plano": "médio"
+        },
+        {
+          "ancora": "a Debinha fechou a tampa outra vez",
           "plano": "detalhe",
           "alvo": "caixa"
         },
         {
-          "ancora": "De onde veio a ficha nova?",
+          "ancora": "Quantas fichas vão aparecer quando a caixa abrir?",
           "plano": "conjunto"
         }
       ],
       "eventos": [
         {
-          "ancora": "Debinha tem uma caixa de guardar fichas",
+          "ancora": "Oi! A Debinha tem uma caixa",
           "alvo": "caixa-guardar",
           "mecanismo": "aparecer",
-          "detalhe": "Debinha ao lado de uma caixa de madeira com tampa, sobre a mesa."
+          "detalhe": "Helena e Debinha no quarto, com a caixa roxa fechada na mesa."
         },
         {
-          "ancora": "Debinha tem uma caixa de guardar fichas",
+          "ancora": "Oi! A Debinha tem uma caixa",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Espie lá dentro",
+          "ancora": "Vamos espiar lá dentro?",
           "alvo": "fichas",
           "mecanismo": "contar",
-          "detalhe": "A tampa abre; as duas fichas lá dentro acendem uma de cada vez."
+          "detalhe": "A tampa abre. As duas fichas brilham uma de cada vez."
         },
         {
-          "ancora": "Agora ela fecha a tampa",
+          "ancora": "ela fecha a tampa",
           "alvo": "caixa-guardar",
           "mecanismo": "troca de estado",
-          "detalhe": "A tampa fecha."
+          "detalhe": "A tampa fecha. Em “A noite chega”, a janela escurece."
         },
         {
           "ancora": "Quando abrir, vai ter mais fichas?",
           "alvo": "caixa-guardar",
           "mecanismo": "aparecer",
-          "detalhe": "O Zappy aparece ao lado da mesa, olhando a caixa fechada."
+          "detalhe": "O Zappy pergunta ao lado da caixa fechada."
         },
         {
           "ancora": "Quando abrir, vai ter mais fichas?",
@@ -1169,91 +1177,75 @@
           "pose": "falando"
         },
         {
-          "ancora": "Quando abrir, vai ter mais fichas?",
-          "alvo": "helena",
-          "pose": "repouso"
-        },
-        {
-          "ancora": "O que você acha?",
+          "ancora": "Hum, o que você acha?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
         },
         {
-          "ancora": "Vamos abrir a caixa",
+          "ancora": "Vamos abrir a caixa!",
           "alvo": "fichas",
           "mecanismo": "contar",
-          "detalhe": "A tampa abre; as mesmas duas fichas, nos mesmos lugares, acendem em “Uma, duas”."
+          "detalhe": "A tampa abre. As mesmas duas fichas, nos mesmos lugares, brilham em “Uma, duas”."
         },
         {
-          "ancora": "Vamos abrir a caixa",
-          "alvo": "helena",
-          "pose": "contar-dedos"
-        },
-        {
-          "ancora": "Continuam duas!",
-          "alvo": "caixa-guardar",
-          "mecanismo": "troca de estado",
-          "detalhe": "Nada novo aparece na caixa."
-        },
-        {
-          "ancora": "Agora olha a mão de Debinha",
-          "alvo": "ficha",
-          "mecanismo": "aparecer",
-          "detalhe": "A mão de Debinha com uma ficha, em destaque."
-        },
-        {
-          "ancora": "Siga essa ficha com o dedo até a caixa",
-          "alvo": "ficha",
-          "mecanismo": "trajeto",
-          "detalhe": "A ficha vai da mão de Debinha até a caixa por um trajeto pontilhado, que fica visível."
-        },
-        {
-          "ancora": "Pronto, agora tem três fichas na caixa",
-          "alvo": "fichas",
-          "mecanismo": "aparecer",
-          "detalhe": "Três fichas na caixa."
-        },
-        {
-          "ancora": "Pronto, agora tem três fichas na caixa",
+          "ancora": "A caixa guardou as fichas",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "De onde veio a ficha nova?",
+          "ancora": "A Debinha trouxe mais uma ficha",
+          "alvo": "ficha",
+          "mecanismo": "aparecer",
+          "detalhe": "A terceira ficha aparece na mesa, na frente da Debinha."
+        },
+        {
+          "ancora": "Siga a ficha com o dedo até a caixa",
+          "alvo": "ficha",
+          "mecanismo": "trajeto",
+          "detalhe": "A ficha vai da mesa até a caixa por um trajeto pontilhado, que fica visível."
+        },
+        {
+          "ancora": "De onde veio a ficha nova? Aponte.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
         },
         {
-          "ancora": "A caixa guarda as fichas para depois",
-          "alvo": "caixa-guardar",
-          "mecanismo": "troca de estado",
-          "detalhe": "A tampa fecha; o trajeto continua desenhado."
+          "ancora": "Veio da Debinha!",
+          "alvo": "trajeto-pontilhado",
+          "mecanismo": "contorno progressivo",
+          "detalhe": "O começo do trajeto ganha um anel."
         },
         {
-          "ancora": "A caixa guarda as fichas para depois",
+          "ancora": "Ficha nova só entra na caixa",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Agora é a sua vez de guardar uma ficha",
-          "alvo": "ficha",
+          "ancora": "a Debinha fechou a tampa outra vez",
+          "alvo": "caixa-guardar",
           "mecanismo": "troca de estado",
-          "detalhe": "A cena volta ao começo: duas fichas na caixa aberta e a terceira na mão de Debinha."
+          "detalhe": "A tampa fecha com as três fichas dentro."
         },
         {
-          "ancora": "Agora é a sua vez de guardar uma ficha",
+          "ancora": "Quantas fichas vão aparecer quando a caixa abrir?",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Guarde o seu palpite",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "Caixa aberta com duas fichas e a terceira ficha ainda na mão de Debinha."
+      "terminaEm": "Helena ao lado da caixa fechada, sem mostrar quantas fichas estão dentro."
     },
     {
       "clipe": "olitef-faisca-fundamentos-a04-p02",
       "aula": 4,
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 94,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "calcada-pipoca",
       "objetos": [
@@ -1262,23 +1254,23 @@
         "calendario-sois",
         "ficha",
         "carrinho-pipoca",
-        "figurante-pipoqueiro",
         "pipoca",
-        "interrogacao"
+        "picole",
+        "marca-de-certo",
+        "cartoes-de-quantidade"
       ],
       "planos": [
         {
-          "ancora": "Fechar a caixa não faz aparecer mais fichas",
+          "ancora": "Lembra da caixa da Debinha?",
           "plano": "conjunto"
         },
         {
-          "ancora": "Debinha guardou uma ficha em cada caixa",
-          "plano": "comparação"
+          "ancora": "Mas será que dá pra abrir a caixa a qualquer hora?",
+          "plano": "médio"
         },
         {
-          "ancora": "Esta caixa abre hoje mesmo",
-          "plano": "detalhe",
-          "alvo": "caixa da esquerda"
+          "ancora": "agora são duas caixas",
+          "plano": "comparação"
         },
         {
           "ancora": "Esta outra tem um cadeado",
@@ -1286,99 +1278,82 @@
           "alvo": "cadeado"
         },
         {
-          "ancora": "Olha os três sóis no calendário",
+          "ancora": "Olhe os sóis no calendário",
           "plano": "detalhe",
           "alvo": "calendário"
         },
         {
-          "ancora": "Agora passou o carrinho de pipoca",
+          "ancora": "E lá vem o carrinho de pipoca!",
           "plano": "conjunto"
         },
         {
-          "ancora": "Qual caixa ajuda agora?",
-          "plano": "comparação"
-        },
-        {
-          "ancora": "A caixa que abre hoje!",
-          "plano": "conjunto"
-        },
-        {
-          "ancora": "A do cadeado ainda está fechada",
+          "ancora": "O cadeado ainda está fechado",
           "plano": "detalhe",
           "alvo": "cadeado"
         },
         {
-          "ancora": "Então, para escolher a caixa",
+          "ancora": "Então, antes de escolher a caixa",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
           "plano": "comparação"
+        },
+        {
+          "ancora": "a Debinha vai querer um picolé amanhã",
+          "plano": "conjunto"
         },
         {
           "ancora": "E quando os três dias passarem",
           "plano": "detalhe",
           "alvo": "cadeado"
+        },
+        {
+          "ancora": "Vamos guardar a ficha?",
+          "plano": "médio"
         }
       ],
       "eventos": [
         {
-          "ancora": "Fechar a caixa não faz aparecer mais fichas",
+          "ancora": "Lembra da caixa da Debinha?",
           "alvo": "retomada",
           "mecanismo": "aparecer",
-          "detalhe": "Mostrar a caixa fechada e as duas fichas que continuam dentro."
+          "detalhe": "Debinha e a caixa aberta, com três fichas."
         },
         {
-          "ancora": "Fechar a caixa não faz aparecer mais fichas",
+          "ancora": "Mas será que dá pra abrir a caixa a qualquer hora?",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Debinha guardou uma ficha em cada caixa",
+          "ancora": "agora são duas caixas",
           "alvo": "caixa-guardar",
           "mecanismo": "comparar lado a lado",
-          "detalhe": "Duas caixas iguais, cada uma com uma ficha: a da esquerda com a tampa solta e a da direita com um cadeado fechado."
-        },
-        {
-          "ancora": "Debinha guardou uma ficha em cada caixa",
-          "alvo": "helena",
-          "pose": "apresentar"
-        },
-        {
-          "ancora": "Esta caixa abre hoje mesmo",
-          "alvo": "caixa-guardar",
-          "mecanismo": "troca de estado",
-          "detalhe": "A tampa da esquerda levanta um pouco e volta."
-        },
-        {
-          "ancora": "Esta caixa abre hoje mesmo",
-          "alvo": "helena",
-          "pose": "apontar-e"
+          "detalhe": "Duas caixas abertas. Uma ficha entra em cada uma e as tampas fecham. A da esquerda abre de novo."
         },
         {
           "ancora": "Esta outra tem um cadeado",
           "alvo": "cadeado",
           "mecanismo": "aparecer",
-          "detalhe": "Aproximar o cadeado fechado."
+          "detalhe": "O cadeado aparece na segunda caixa, e depois o calendário com três sóis."
         },
         {
-          "ancora": "Esta outra tem um cadeado",
-          "alvo": "helena",
-          "pose": "apontar-d"
-        },
-        {
-          "ancora": "Olha os três sóis no calendário",
+          "ancora": "Olhe os sóis no calendário",
           "alvo": "calendario-sois",
           "mecanismo": "contar",
-          "detalhe": "Uma faixa de calendário acima da caixa do cadeado; três sóis acendem um por vez."
+          "detalhe": "O calendário acima da caixa do cadeado. Os três sóis brilham um por vez."
         },
         {
-          "ancora": "Agora passou o carrinho de pipoca",
+          "ancora": "E lá vem o carrinho de pipoca!",
           "alvo": "carrinho-pipoca",
           "mecanismo": "mover",
-          "detalhe": "O pipoqueiro empurra o carrinho de pipoca pela direita e para."
+          "detalhe": "O carrinho entra pela esquerda e para entre a mesinha das caixas e a Debinha."
         },
         {
           "ancora": "Eu quero uma pipoca hoje!",
           "alvo": "debinha-crianca",
           "mecanismo": "troca de estado",
-          "detalhe": "Debinha fala, olhando o carrinho."
+          "detalhe": "Debinha fala ao lado do carrinho."
         },
         {
           "ancora": "Eu quero uma pipoca hoje!",
@@ -1386,42 +1361,59 @@
           "pose": "falando"
         },
         {
-          "ancora": "Qual caixa ajuda agora?",
+          "ancora": "Qual caixa ajuda a Debinha hoje? Aponte.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
         },
         {
-          "ancora": "A caixa que abre hoje!",
+          "ancora": "A Debinha pega a ficha",
           "alvo": "ficha",
           "mecanismo": "mover",
-          "detalhe": "Debinha abre a caixa da esquerda, pega a ficha e troca pela pipoca; o cadeado continua fechado."
+          "detalhe": "A ficha sai da caixa aberta e vai ao balcão do carrinho. A pipoca aparece no balcão, perto da Debinha."
         },
         {
-          "ancora": "A do cadeado ainda está fechada",
+          "ancora": "O cadeado ainda está fechado",
           "alvo": "cadeado",
           "mecanismo": "aparecer",
-          "detalhe": "O cadeado em detalhe, com os três sóis acima."
+          "detalhe": "O cadeado e os três sóis."
         },
         {
-          "ancora": "Então, para escolher a caixa",
+          "ancora": "Então, antes de escolher a caixa",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "E quando os três dias passarem",
-          "alvo": "interrogacao",
+          "ancora": "Agora é a sua vez!",
+          "alvo": "ficha",
           "mecanismo": "aparecer",
-          "detalhe": "Cadeado fechado em detalhe com os três sóis; um ponto de interrogação aparece ao lado."
+          "detalhe": "A ficha da Debinha fora da caixa e a caixa com duas fichas. A ficha brilha e a marca de certo aparece."
+        },
+        {
+          "ancora": "Toque no cartão",
+          "alvo": "cartoes-de-quantidade",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "A caixa fechada e três cartões, com duas, três e quatro fichas, sem destaque."
+        },
+        {
+          "ancora": "a Debinha vai querer um picolé amanhã",
+          "alvo": "picole",
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha ao lado das duas caixas. O pedido dela mostra o picolé com um sol."
         },
         {
           "ancora": "E quando os três dias passarem",
+          "alvo": "cadeado",
+          "mecanismo": "aparecer",
+          "detalhe": "O cadeado fechado e os três sóis. Nada se abre."
+        },
+        {
+          "ancora": "Vamos guardar a ficha?",
           "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2
+          "pose": "escuta"
         }
       ],
-      "terminaEm": "Cadeado fechado em detalhe com os três sóis do calendário à vista e um ponto de interrogação; nada se abre."
+      "terminaEm": "Helena ao lado da caixa aberta com duas fichas e nenhuma resposta marcada."
     },
     {
       "clipe": "olitef-faisca-fundamentos-a05-p01",

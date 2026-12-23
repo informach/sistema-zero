@@ -30,6 +30,18 @@ A arte sai de [`arte_barracas.py`](../../../../../scripts/cursos/estudio/arte_ba
 
 Para conferir a prática, abra `/faca-voce?manifesto=educacao-financeira/3` na prévia local do Kids. O [teste da aula](../../../../../packages/community-kids/e2e-scenes/faisca-barracas.spec.ts) verifica os dois momentos em três larguras de tela.
 
+## Aula 4 · Guardar e poder usar
+
+[Abrir o pacote editável no acervo privado](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/olitef-faisca-fundamentos/olitef-faisca-fundamentos-aula-4-2026-12-23T12-41-06-790Z-235a43.zip) · [Notas de câmera](aula-04.camera.json) · [Receitas de animação](../../../../../art/aulas/receitas/olitef-faisca-fundamentos/)
+
+Em **Guardar para depois**, a criança confere que a caixa devolve as mesmas fichas que foram guardadas e acompanha a chegada de mais uma. No fim, a tampa fecha com três fichas dentro. Não mostre essa resposta no vídeo: ela é o primeiro desafio do Faça você. Em **Quando vou precisar?**, uma caixa abre hoje e a outra só abre depois de três sóis. O vídeo termina com o cadeado fechado.
+
+O MP4 de revisão tem 4.739 quadros em 1920 × 1080 a 30 fps. Para separar as partes, corte em **01:12,867**, após os primeiros 2.186 quadros. A segunda parte tem 2.553 quadros. Os dois clipes incluem 45 quadros de margem em cada ponta. Preserve as quatro pausas de resposta, de três segundos cada: três na primeira parte e uma na segunda.
+
+A arte sai de [`arte_caixas.py`](../../../../../scripts/cursos/estudio/arte_caixas.py), que gera as peças do vídeo e as da atividade. A animação sai de [`receita_caixas.py`](../../../../../scripts/cursos/estudio/receita_caixas.py).
+
+Para conferir a prática, abra `/faca-voce?manifesto=educacao-financeira/4` na prévia local do Kids. O [teste da aula](../../../../../packages/community-kids/e2e-scenes/faisca-caixas.spec.ts) verifica os dois momentos em três larguras de tela. A pergunta do primeiro momento mudou: importe o manifesto novo da aula junto com a publicação do código.
+
 ## Aula 5 · Conhecer um combinado
 
 [Abrir o pacote editável no acervo privado](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/olitef-faisca-fundamentos/olitef-faisca-fundamentos-aula-5-2026-12-23T12-33-46-129Z-ea87e0.zip) · [Notas de câmera](aula-05.camera.json) · [Receitas de animação](../../../../../art/aulas/receitas/olitef-faisca-fundamentos/)
