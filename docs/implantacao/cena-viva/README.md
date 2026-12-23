@@ -144,17 +144,15 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
 
 - `docs/aulas-interativas/faisca/criacao-de-jogos/<curso>/` (a pasta `faisca/` é do posto antigo da Jornada),
   gerados por `docs/aulas-interativas-tecnico/qa/gerar-faixa-faisca-cena-viva.ts` a partir de
-  `faixa-faisca-cena-viva.ts`. Cada curso tem uma aula: Conheça o jogo (vídeo planejado, recado do
-  Zappy, jogo pronto) e Monte o seu (vídeo planejado, recado, Estúdio com projeto inicial,
-  gabarito, objetivos de estrutura e envio).
+  `faixa-faisca-cena-viva.ts`. Desde 23/12/2026 cada curso tem uma aula de quatro partes, com um
+  vídeo flat 2D em cada uma, o mesmo projeto do Estúdio nas partes 2 a 4, objetivos conferidos embaixo do
+  "Quando" pedido e o bloco "Conheça a aula" nas três primeiras. Ver `producao-flat2d/README.md` e `REVIEW.md`.
 - O teste `faixa-faisca-cena-viva.test.ts` confere o manifesto, o tamanho da importação, a autoria
   de cada objetivo, o inicial que não cumpre, o gabarito que cumpre e os arquivos iguais ao gerado.
-- Os cursos ficam fora de `CURSOS_POR_PREFIXO` (os validadores de roteiro e de voz são para cursos
-  com roteiro gravado); entram lá quando a equipe escrever os roteiros.
+- Os roteiros (`roteiros/`) e as falas (`vozes/`) saem do mesmo gerador e passam pelo `validar-roteiros.py`.
 - A trilha e as marcações de cada curso (C7b-b): `docs/aulas-interativas/faisca/criacao-de-jogos/trilha.json`,
   do mesmo gerador (ver "C7b-b" abaixo).
-- Fica com a equipe: gravar e narrar os vídeos, as capas, o Passo a passo em PDF, a decisão sobre
-  experiência e quiz sem leitura na faixa Faísca, e o ensaio com crianças.
+- A produção dos 28 vídeos segue `producao-flat2d/README.md`, com o Estúdio em peças SVG.
 
 ## Achados do mapeamento (para os próximos lotes)
 

@@ -1,6 +1,6 @@
 # Faísca · alinhamento com o Guia, a BNCC e as olimpíadas
 
-Vale para Computação, Matemática e Educação financeira da Faísca (5 e 6 anos). Atualizado em 22/12/2026. O contrato de cena é o [STORYBOARD-EDISVG.md](../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
+Vale para Computação, Matemática, Educação financeira e Criação de Jogos da Faísca (5 e 6 anos). Atualizado em 23/12/2026. O contrato de cena é o [STORYBOARD-EDISVG.md](../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 
 A faixa cobre o fim da Educação Infantil (EI03, crianças pequenas) e o 1º ano (EF01). **Principal** é o que a criança faz no vídeo e no Faça você. **Em parte** quer dizer que a aula trabalha um pedaço da habilidade; o resto está escrito ao lado.
 
@@ -57,6 +57,20 @@ A BNCC não tem Educação financeira como matéria. Ela é um tema contemporân
 **Quem pode fazer a prova.** A OLITEF de 2026 vai do 6º ano ao Ensino Médio, e a de 2027 passa a receber do 3º ao 5º ano. A Faísca ainda não participa: é **preparação de base** para os três temas da olimpíada (educação financeira básica, renda fixa e renda variável), sem nomear produto, sem taxa e sem promessa de ganho.
 
 **Limite por causa do Guia.** Empréstimo ao governo e parte de um negócio aparecem só como história de combinar, devolver e "talvez". Nomes técnicos ficam para as faixas seguintes.
+
+## Criação de Jogos · BNCC Computação e Matemática
+
+| Curso | Habilidades | O que a criança faz |
+| --- | --- | --- |
+| Oi, Gato! | EI03CO02, EF01CO02 | Põe dois acontecimentos em ordem: andar e depois pular |
+| Toca que eu pulo | EI03CO08, EI03CO09 | Faz o personagem responder ao toque |
+| O caminho da estrela | EI03CO04, EI03CO05, EF01CO03 | Leva o gato casa por casa e tenta outro caminho |
+| De novo, de novo! | EI03CO01 | Repete um passo e escolhe quantas vezes |
+| Acende e apaga | EI03CO06, EI03CO07 | Usa dois estados: luz acesa e luz apagada |
+| Pega três estrelas! | EI03CO04, EI03ET07 | Conta até três e fecha o jogo |
+| Meu jogo na mesa 3D | EI03CO04, EF01MA12 | Junta o que aprendeu, com perto, longe e em cima |
+
+O Zappy fala em seis clipes (1.1, 2.4, 4.4, 5.4, 6.4 e 7.3), sempre com uma frase. A Debinha aparece em 2.1, 3.1, 3.4, 5.1 e 6.1, e o Dedé em 2.1, 4.1 e 6.1.
 
 ## Guia de Perfis Pedagógicos
 

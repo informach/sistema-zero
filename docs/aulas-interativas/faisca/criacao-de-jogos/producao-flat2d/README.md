@@ -1,0 +1,87 @@
+# Criação de Jogos · Faísca · produção em flat 2D
+
+São sete cursos curtos, com quatro vídeos cada: 28 clipes, 216 planos e quase 23 minutos (tempo estimado pela fala). Eles seguem o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). A revisão que deu forma a esta versão está em [REVIEW.md](REVIEW.md).
+
+| Ordem | Curso | A ideia | Vídeos | Tempo | Storyboard |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Oi, Gato! | Uma coisa acontece primeiro, a outra depois | a01-p01 a p04 | 3 min 18 s | [abrir](oi-gato.storyboard.md) |
+| 2 | Toca que eu pulo | Nada acontece até alguém tocar | a02-p01 a p04 | 3 min 15 s | [abrir](toca-que-eu-pulo.storyboard.md) |
+| 3 | O caminho da estrela | Uma casa de cada vez, por mais de um caminho | a03-p01 a p04 | 3 min 14 s | [abrir](o-caminho-da-estrela.storyboard.md) |
+| 4 | De novo, de novo! | O que está dentro do bloco se repete | a04-p01 a p04 | 3 min 17 s | [abrir](de-novo-de-novo.storyboard.md) |
+| 5 | Acende e apaga | A luz está apagada ou acesa | a05-p01 a p04 | 3 min 18 s | [abrir](acende-e-apaga.storyboard.md) |
+| 6 | Pega três estrelas! | Encostou, ganhou. Juntou três, acabou | a06-p01 a p04 | 3 min 5 s | [abrir](pega-tres-estrelas.storyboard.md) |
+| 7 | Meu jogo na mesa 3D | Juntar o que já sabe | a07-p01 a p04 | 3 min 17 s | [abrir](meu-jogo-na-mesa-3d.storyboard.md) |
+
+No estúdio de vídeo os sete formam um curso só, `criacao-de-jogos-faisca`, e cada um é uma aula de 1 a 7. As falas para gravar estão em [vozes](../vozes/), uma por pessoa: Helena, Zappy, Dedé e Debinha.
+
+## O Estúdio dentro do vídeo
+
+Os vídeos de montagem mostram a mesma tela que a criança usa. Ela não é uma gravação: cada parte foi extraída do editor aberto e virou desenho em SVG, com as letras em curva. A gaveta abre, o bloco sai dela, encaixa, e o jogo roda no palco.
+
+- **Peças:** `art/aulas/estudio/faisca-cv-*.svg`. Cada aula tem a tela de fundo, o palco, as gavetas abertas, os blocos, os menus e o selo Parado ou Rodando. Os personagens, os cenários, a mão, os contornos e o botão Verificar projeto servem a todas.
+- **Posições:** `scripts/cursos/estudio/cena-viva-medidas.json`, medidas no próprio editor. Nenhuma posição é estimada a olho.
+- **Receita:** `scripts/cursos/estudio/receita_cena_viva.py`. A classe `Tela` põe a tela no quadro, `casa(coluna, linha)` acha o lugar do personagem no palco e `mao(...)` leva a mão até cada toque.
+
+Quando o editor mudar de aparência, extraia as peças de novo:
+
+```bash
+bun run --cwd packages/studio dev -- --port 5193 --host 127.0.0.1 --strictPort
+node scripts/cursos/estudio/captura-cena-viva.mjs .cache/estudio-aulas/cena-viva.json   # ou só uma aula: ... oi-gato
+python scripts/cursos/estudio/arte_cena_viva.py
+```
+
+## Ensaio antes da voz
+
+O ensaio monta o clipe com o tempo estimado da fala. O filme dele é mudo e serve para conferir desenho, gesto e câmera antes de gastar uma gravação.
+
+```bash
+python scripts/cursos/estudio/receita_cena_viva.py
+bun scripts/cursos/estudio/producao.ts ensaio criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p02 1
+bun scripts/cursos/estudio/producao.ts filme-mudo criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p02 1
+```
+
+Dois clipes do Oi, Gato! já têm receita e ensaio: **O gato anda** (a01-p02) e **E depois, pula** (a01-p03). Eles são o modelo dos outros dezoito clipes que se passam no Estúdio.
+
+## Regras dos vídeos de montagem
+
+1. **O vídeo para antes do resultado.** A Helena monta, pergunta o que vai acontecer e espera. Quem toca na bandeira verde e descobre é a criança.
+2. **O toque é o gesto principal.** Um toque na gaveta, outro no bloco, e ele encaixa sozinho. A mão só arrasta na parte 2 de De novo, de novo!, porque o bloco precisa entrar no Repetir.
+3. **A mão chega antes da palavra que nomeia** e toca junto dela. Depois sai de cima, para o bloco encaixado ficar à vista.
+4. **A tela começa inteira**, a câmera aproxima para o gesto e volta para o palco na hora da pergunta.
+5. **A tela final é a da atividade.** O último plano mostra o Estúdio como a criança vai encontrar, com o botão Verificar projeto.
+6. **Quem está escondido some num corte** (`firme` na composição), mesmo quando a câmera anda devagar.
+
+## Acervo
+
+| No storyboard | Arte |
+| --- | --- |
+| Tudo do Estúdio: gavetas, blocos, menus, palcos, personagens, fantasma, `mao-crianca`, `bandeira-verde`, `placar-de-estrelas`, `botao-verificar` | `faisca-cv-*` |
+| `quarto-claro`, `quarto-escuro` | `faisca-fin-quarto`, `faisca-fin-quarto-noite` |
+| `quintal` | `faisca-voo-jardim` |
+| `sala-de-dancar` | `faisca-toque-sala` |
+| `mesa-de-brinquedos`, `mesa` | `faisca-mat-sala`, `faisca-mat-trilha-mesa` |
+| `pe`, `meia`, `sapato` | `faisca-ordem-meia-no-pe`, `faisca-ordem-meia`, `faisca-ordem-tenis` |
+| `lampada`, `bola`, `livro`, `copo`, `ursinho`, `tablet` | `faisca-lampada`, `faisca-bola`, `faisca-livro`, `faisca-ordem-copo`, `urso-mel`, `faisca-tablet` |
+
+Peças para desenhar junto do clipe que as usa: a meia por cima do sapato e os três cartões do que ela vai fazer (a01-p01), os quadrados no chão do quintal e a linha do trajeto (a03-p01 e a03-p04), o interruptor, a lâmpada do teto e o chinelo (a05-p01), a estrela de papel e a caixa com três lugares (a06-p01) e os cartões dos jogos (a07-p04).
+
+## "Conheça a aula"
+
+O bloco ensina a usar a página no momento em que a criança encontra cada coisa pela primeira vez. Não existe curso separado para isso.
+
+| Tema | Onde entra | O que a criança acabou de encontrar |
+| --- | --- | --- |
+| O vídeo | Oi, Gato!, parte 1 | O primeiro vídeo da trilha |
+| O Estúdio | Oi, Gato!, parte 2 | A primeira montagem |
+| O jogo | Toca que eu pulo, parte 1 | Uma brincadeira de tocar |
+| Os botões | O caminho da estrela, parte 2 | Tentar de novo e desfazer |
+
+## Conferir
+
+```bash
+python docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/conferir.py
+bun docs/aulas-interativas-tecnico/qa/gerar-faixa-faisca-cena-viva.ts     # storyboards, manifestos, roteiros e vozes
+bun test docs/aulas-interativas-tecnico/qa/faixa-faisca-cena-viva.test.ts
+```
+
+Os manifestos novos usam a conferência "embaixo de um Quando". Importe-os no Admin depois que essa versão da plataforma estiver no ar.

@@ -19,6 +19,6 @@ Fluxo de cada aula: roteiro (fala ElevenLabs + storyboard na seção “Na tela�
 2. Cadeia técnica: bocas no EdiSVG, áudio no export, entrada neutra no EdiAula; um trecho de 20 s até o player.
 3. Três pilotos publicados em staging e testados pela equipe pedagógica.
 4. Primeira onda, nesta ordem: Pensamento computacional, Computação, Matemática, Educação financeira e o curso dos pais.
-5. Os novos cursos de criação de jogos já nascem nesta linguagem.
+5. Os novos cursos de criação de jogos já nascem nesta linguagem. Os sete da Faísca estão prontos para produzir em [Criação de Jogos](../../aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/README.md), com o Estúdio em SVG extraído do editor.
 
 As horas de cada etapa dos pilotos viram a referência de custo por minuto (simulador no capítulo 17).
