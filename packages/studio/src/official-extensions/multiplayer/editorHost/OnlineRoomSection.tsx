@@ -2,8 +2,8 @@
  * A sala online do laboratório (Etapa 6.4), na aba "Quatro jogadores": só aparece quando o host
  * passou o adaptador (`multiplayerOnline`, só a equipe). Abre a sala do projeto salvo na conta,
  * mostra o código para as outras pessoas da equipe e monta a tela do jogo da sala com a execução
- * online, no mesmo documento da prévia que a sala local usa. O Turtle (MP-22) roda na execução
- * Python protegida, com a admissão da partida online.
+ * online, no mesmo documento da prévia que a sala local usa. Os motores Python (o Turtle na MP-22 e o
+ * Pygame Zero) rodam na execução Python protegida, com a admissão da partida online.
  */
 
 import type { StudioRuntimeSelection } from '@sistemazero/core/studio/project-environment'
@@ -36,7 +36,7 @@ import {
   type OnlineLabState,
   OnlineRoomRefusal,
 } from './labOnline'
-import { labTurtlePresentation, pythonReleaseOpensMultiplayer } from './labPython'
+import { labPythonPresentation, pythonReleaseOpensMultiplayer } from './labPython'
 import { attachedExecution } from './labSession'
 import { createPythonMultiplayerScreen } from './pythonScreen'
 
@@ -158,7 +158,7 @@ export function OnlineRoomSection({
         if (!target) throw new OnlineRoomRefusal('screen')
         const prepared = await prepareEditableStudioProject(artifact.project)
         if (!prepared) throw new OnlineRoomRefusal('document')
-        // MP-22: o Turtle roda na execução Python protegida, com a admissão da partida online.
+        // MP-22: o motor Python roda na execução protegida, com a admissão da partida online.
         if (isPythonProject(prepared))
           return presentPython(target, prepared, host, artifact, signal)
         const project = javaScriptProject(prepared)
@@ -207,7 +207,7 @@ export function OnlineRoomSection({
     })
 
     /**
-     * A tela Turtle da sala online (MP-22): o projeto que o SERVIDOR conferiu e compilou, na
+     * A tela Python da sala online (MP-22): o projeto que o SERVIDOR conferiu e compilou, na
      * execução Python protegida, com a release do projeto aprovada pelo catálogo do editor. A
      * admissão confere que o programa que vai rodar é o mesmo que a sala compilou (projeto e
      * revisão da fonte) e entrega a execução online, a mesma interface da sala local.
@@ -227,7 +227,14 @@ export function OnlineRoomSection({
     ): Promise<{ close(reason: BridgeCloseReason): Promise<void> }> {
       const support = labSupport(project)
       if (!support.ok || !isLabPythonEngine(support.engineId)) throw new OnlineRoomRefusal('engine')
-      if (!pythonReleaseOpensMultiplayer(runtime.current.environment?.catalog, project.runtime))
+      const python = support.engineId
+      if (
+        !pythonReleaseOpensMultiplayer(
+          runtime.current.environment?.catalog,
+          project.runtime,
+          python,
+        )
+      )
         throw new OnlineRoomRefusal('python-runtime')
       const { preparePythonExecutionSnapshot } = await import('../../../runtime/python/snapshot')
       const expected = (await preparePythonExecutionSnapshot(project as never, { signal })).revision
@@ -257,7 +264,7 @@ export function OnlineRoomSection({
           return {
             execution: attachedExecution(execution, () => settle.resolve()),
             declarationRules: artifact.declarationRules,
-            presentation: labTurtlePresentation(execution.rules),
+            presentation: labPythonPresentation(python, execution.rules),
           }
         },
       }

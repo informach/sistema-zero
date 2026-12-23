@@ -84,7 +84,7 @@ for (let aula = 1; aula <= 12; aula++) {
         const op = Number(marcada?.dataset.op ?? -1)
         expect(op >= 0).toBe(true)
         const mapa = config.cena === 'ponte' || config.cena === 'flor'
-        const usadas = solution!.planos.flatMap((p) => (mapa ? p : [p[0]]))
+        const usadas = solution.planos.flatMap((p) => (mapa ? p : p.slice(0, 1)))
         if (config.cena !== 'entrega') expect(usadas.includes(op)).toBe(false)
         await act(async () => raiz.unmount())
         demo.remove()

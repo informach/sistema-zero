@@ -294,11 +294,21 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
     targets: mouthNodes(actor),
     lines: guestLines.filter((g) => g.actor === actor).map(({ from, to }) => ({ from, to })),
   }))
+  // Um `piscar` com `segundos` mantém os olhos fechados. O piscar automático espera esse trecho acabar.
+  const closed = (who: string, t: number) =>
+    gestures.some(
+      (g) =>
+        g.actor === who &&
+        g.pose === 'piscar' &&
+        g.seconds &&
+        t > g.at - 0.3 &&
+        t < g.at + g.seconds + 0.3,
+    )
   for (const who of cast) {
     const eyes = node(who + '-olhos')
     eyes.transform.py = 0
     for (let s = 2.2 + cast.indexOf(who) * 0.57; s < duration; s += 3.7 + Math.sin(s)) {
-      if (quiet(s, 0.12)) continue
+      if (quiet(s, 0.12) || closed(who, s)) continue
       key(eyes.id, 'sy', [
         [s - 0.08, 1],
         [s, 0.07],
@@ -328,7 +338,8 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
       key(node(who + '-olhos').id, 'sy', [
         [t - 0.09, 1],
         [t, 0.05],
-        [t + 0.115, 1],
+        ...(event.seconds ? ([[t + event.seconds, 0.05]] as Key[]) : []),
+        [t + (event.seconds ?? 0) + 0.115, 1],
       ])
     for (const side of ['d', 'e']) {
       const animate = (id: string, prop: string, value: number) =>

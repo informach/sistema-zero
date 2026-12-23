@@ -6,8 +6,8 @@ import { cn } from '../../../../lib/cn'
 export type QuemConfere = 'dede' | 'debinha'
 
 const FOTO: Readonly<Record<QuemConfere, { src: string; nome: string; diz: string }>> = {
-  dede: { src: '/ilustra/dede.webp', nome: 'Dedé', diz: 'O Dedé diz:' },
-  debinha: { src: '/ilustra/debinha.webp', nome: 'Debinha', diz: 'A Debinha diz:' },
+  dede: { src: '/ilustra/dede-flat.webp', nome: 'Dedé', diz: 'O Dedé diz:' },
+  debinha: { src: '/ilustra/debinha-flat.webp', nome: 'Debinha', diz: 'A Debinha diz:' },
 }
 
 /**

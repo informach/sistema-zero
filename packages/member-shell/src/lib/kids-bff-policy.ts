@@ -44,7 +44,7 @@ export function kidsMayUseBff(
     pathname === '/api/commerce' ||
     pathname.startsWith('/api/commerce/') ||
     pathname.startsWith('/api/helpdesk/portal/') ||
-    // Etapa 6.4: a sala online do laboratório é só da equipe (a borda também nega ao aluno).
+    // O Kids mantém o bloqueio do perfil até as telas da criança (MP-45).
     pathname.startsWith('/api/multiplayer/')
   return !adultOnly
 }

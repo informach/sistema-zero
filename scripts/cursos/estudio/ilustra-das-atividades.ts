@@ -1,0 +1,83 @@
+/**
+ * Personagens flat 2D das atividades. Converte o SVG do acervo no WebP que o Kids e o Admin servem
+ * em `/ilustra/`, para a criança encontrar no "Faça você" o mesmo desenho do vídeo.
+ *
+ *   bun scripts/cursos/estudio/ilustra-das-atividades.ts
+ */
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import sharp from 'sharp'
+
+const raiz = resolve(import.meta.dir, '../../..')
+const ARTES: { svg: string; nome: string; altura: number; rosto?: string; costas?: true }[] = [
+  // Matemática 6 da Faísca (`a2-passos.tsx`): a Debinha que pula nas pedras do rio.
+  {
+    svg: 'art/aulas/estudio/faisca-mat-rio-debinha.svg',
+    nome: 'debinha-flat-pulando',
+    altura: 640,
+  },
+  // Computação (`aula-computacao.tsx`) e Educação Financeira (`aula-financas.tsx`) da Faísca.
+  { svg: 'art/aulas/flat-2d/prototipos/dede-crianca.svg', nome: 'dede-flat', altura: 640 },
+  { svg: 'art/aulas/flat-2d/prototipos/debinha-crianca.svg', nome: 'debinha-flat', altura: 640 },
+  // Matemática 6 do Explorador (`x2-direita.tsx`): a direita DELE quando ele está de costas.
+  {
+    svg: 'art/aulas/flat-2d/prototipos/dede-crianca.svg',
+    nome: 'dede-flat-costas',
+    altura: 640,
+    costas: true,
+  },
+  // O rosto num círculo, para os lugares pequenos: ali o corpo inteiro fica miúdo demais.
+  {
+    svg: 'art/aulas/flat-2d/prototipos/dede-crianca.svg',
+    nome: 'dede-flat-rosto',
+    altura: 256,
+    rosto: '#cfe8fb',
+  },
+  {
+    svg: 'art/aulas/flat-2d/prototipos/debinha-crianca.svg',
+    nome: 'debinha-flat-rosto',
+    altura: 256,
+    rosto: '#fde3ea',
+  },
+]
+/** A sombra do chão do acervo: na atividade o desenho aparece pequeno e sobre fundos diferentes. */
+const SOMBRA = /<ellipse[^>]*rx="104" ry="9"[^>]*\/>/
+
+function noCirculo(svg: string, fundo: string): string {
+  const dentro = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="106 14 268 268" width="268" height="268"><clipPath id="circulo"><circle cx="240" cy="148" r="134"/></clipPath><g clip-path="url(#circulo)"><path d="M106 14h268v268h-268z" fill="${fundo}"/>${dentro}</g></svg>`
+}
+
+/**
+ * O Dedé de costas, com as partes do acervo: saem a estrela da camiseta e o cadarço, a gola
+ * vira a de trás e a cabeça fica só com as orelhas, a nuca e o cabelo.
+ */
+function deCostas(svg: string): string {
+  const cabeca = svg.indexOf('<g data-part="cabeca"')
+  const gola = /<g transform="translate\(240 267\.0\)">.*?<\/g>/
+  const estrela = /<polygon points="240\.0,312\.0[^>]*\/>/
+  if (cabeca < 0 || !gola.test(svg) || !estrela.test(svg))
+    throw new Error('O desenho do Dedé mudou: confira as partes que saem de costas.')
+  const corpo = svg
+    .slice(0, cabeca)
+    .replace(estrela, '')
+    .replace(/<path d="M-10-3H10M-11 4H11M-12 11H12"[^>]*\/>/g, '')
+    .replace(
+      gola,
+      '<path d="M208 247Q240 238 272 247L276 268H204Z" fill="#213c61"/><path d="M214 243Q240 234 266 243L268 251Q240 242 212 251Z" fill="#35557e"/>',
+    )
+  return `${corpo}<g transform="translate(240 147)"><ellipse cx="-76" cy="10" rx="12" ry="20" fill="#edb38b"/><ellipse cx="76" cy="10" rx="12" ry="20" fill="#edb38b"/><path d="M-70 10C-68 58-34 84 0 84C34 84 68 58 70 10Z" fill="#d69872"/><path d="M-79-12C-92-40-88-76-72-94C-65-109-44-114-31-111C-21-128 1-120 12-113C31-125 57-116 67-103C88-103 101-81 91-63C96-42 84-24 79-9C80 26 66 54 47 66L38 60L28 71L15 64L2 73L-11 64L-24 71L-35 60L-47 65C-66 52-80 26-79-12Z" fill="#1f1814"/><path d="M-52-72C-60-44-58-8-46 22M-20-88C-26-54-24-10-16 30M16-90C22-56 22-12 16 30M50-76C60-46 58-8 47 24" fill="none" stroke="#4a382e" stroke-width="3" stroke-linecap="round"/></g></g></svg>`
+}
+
+for (const { svg, nome, altura, rosto, costas } of ARTES) {
+  const inteiro = readFileSync(resolve(raiz, svg), 'utf8').replace(SOMBRA, '')
+  const desenho = rosto ? noCirculo(inteiro, rosto) : costas ? deCostas(inteiro) : inteiro
+  const webp = await sharp(Buffer.from(desenho), { density: 144 })
+    .trim()
+    .resize({ height: altura })
+    .webp({ quality: 90, alphaQuality: 100 })
+    .toBuffer({ resolveWithObject: true })
+  for (const app of ['community-kids', 'admin'])
+    await Bun.write(resolve(raiz, `packages/${app}/public/ilustra/${nome}.webp`), webp.data)
+  console.log(nome, webp.info.width, webp.info.height, webp.info.size)
+}

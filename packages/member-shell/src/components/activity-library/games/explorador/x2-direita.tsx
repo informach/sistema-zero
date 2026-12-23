@@ -39,8 +39,9 @@ const T = X2_VERDE
 const CEL = 104
 const GX = 32
 const GY = 38
-const DEBINHA = '/ilustra/debinha.webp'
-const DEDE = '/ilustra/dede.webp'
+const DEBINHA = '/ilustra/debinha-flat.webp'
+const DEDE = '/ilustra/dede-flat.webp'
+const DEDE_DE_COSTAS = '/ilustra/dede-flat-costas.webp'
 const AZUL = '#1b5cf3'
 
 export function DireitaGame(props: ExploradorGameProps<'aula_exp_direita'>) {
@@ -363,55 +364,6 @@ const NOME_SETA: Readonly<Record<AulaExpSeta, string>> = {
   dir: 'Seta para a direita da tela',
 }
 
-/** O Dedé de costas, desenhado (cabelo escuro, camiseta azul-marinho, calça preta, tênis vermelho). */
-function DedeDeCostas() {
-  return (
-    <svg width={DW + 20} height={DH} viewBox="-10 0 95 180" aria-hidden="true">
-      <path
-        d="M10 64 Q4 90 6 112"
-        stroke="#e8a77d"
-        strokeWidth="10"
-        strokeLinecap="round"
-        fill="none"
-      />
-      <path
-        d="M65 64 Q72 90 70 112"
-        stroke="#e8a77d"
-        strokeWidth="10"
-        strokeLinecap="round"
-        fill="none"
-      />
-      <circle cx="6" cy="114" r="6" fill="#e8a77d" />
-      <circle cx="70" cy="114" r="6" fill="#e8a77d" />
-      <rect x="20" y="104" width="16" height="58" rx="6" fill="#1d1f24" />
-      <rect x="40" y="104" width="16" height="58" rx="6" fill="#1d1f24" />
-      <path
-        d="M14 50 Q38 40 62 50 L66 72 L58 70 L58 110 L18 110 L18 70 L10 72 Z"
-        fill="#1d2b55"
-        stroke="#121c3a"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <rect x="32" y="36" width="12" height="10" fill="#e8a77d" />
-      <ellipse cx="18" cy="24" rx="4" ry="6" fill="#e8a77d" />
-      <ellipse cx="58" cy="24" rx="4" ry="6" fill="#e8a77d" />
-      <circle cx="38" cy="22" r="20" fill="#2a1d17" />
-      <path
-        d="M20 14 q6 -10 14 -6 q6 -8 14 -2 q8 -4 10 8"
-        stroke="#3d2b22"
-        strokeWidth="4"
-        fill="none"
-        strokeLinecap="round"
-      />
-      <path
-        d="M14 162 h24 q4 0 4 8 h-30 q-2 -8 2 -8z M38 162 h24 q4 0 4 8 h-30 q-2 -8 2 -8z"
-        fill="#c8312b"
-      />
-      <path d="M12 170 h30 M36 170 h30" stroke="#fff" strokeWidth="3" />
-    </svg>
-  )
-}
-
 /** A seta amarela pintada no chão, para onde o Dedé olha. */
 function SetaNoChao({ olhar }: Readonly<{ olhar: AulaExpOlhar }>) {
   const cy = olhar === 'frente' ? 394 : 141
@@ -455,7 +407,7 @@ function DireitaDede({
   const feitos = fim ? pedidos.length : atual
   const costas = olhar === 'costas'
   const verMao = marks.has('mao')
-  const mao = costas ? { x: 580, y: 265, tx: 648, ty: 240 } : { x: 526, y: 243, tx: 368, ty: 222 }
+  const mao = costas ? { x: 571, y: 269, tx: 644, ty: 236 } : { x: 525, y: 269, tx: 368, ty: 236 }
 
   function virar(k: AulaExpSeta) {
     if (parado || fim) return
@@ -492,26 +444,17 @@ function DireitaDede({
           />
         ) : null}
       </svg>
-      {costas ? (
-        <div
-          role="img"
-          aria-label="Dedé, de costas para nós"
-          style={{ ...em(CX - Math.floor(DW / 2) - 10, DTOP, DW + 20, DH), zIndex: 6 }}
-        >
-          <DedeDeCostas />
-        </div>
-      ) : (
-        <img
-          src={DEDE}
-          alt="Dedé, de frente para nós"
-          draggable={false}
-          style={{
-            ...em(CX - Math.floor(DW / 2), DTOP, DW, DH),
-            zIndex: 6,
-            pointerEvents: 'none',
-          }}
-        />
-      )}
+      <img
+        src={costas ? DEDE_DE_COSTAS : DEDE}
+        alt={costas ? 'Dedé, de costas para nós' : 'Dedé, de frente para nós'}
+        draggable={false}
+        style={{
+          ...em(CX - Math.floor(DW / 2), DTOP, DW, DH),
+          objectFit: 'contain',
+          zIndex: 6,
+          pointerEvents: 'none',
+        }}
+      />
       {verMao ? (
         <>
           <span

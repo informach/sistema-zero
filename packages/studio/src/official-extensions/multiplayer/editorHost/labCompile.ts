@@ -3,8 +3,9 @@
  * compilam aqui). O compilador é o mesmo do servidor e não alcança módulos do Node
  * (`compiler/browser-graph.test.ts`).
  *
- * No Turtle (Etapa 4.1), o Python passa pelo mesmo analisador do parser de servidor, no quadro de
- * análise da distribuição Python aprovada do projeto (`python/language/analysisParser.ts`).
+ * Nos motores Python (o Turtle na Etapa 4.1 e o Pygame Zero), o Python passa pelo mesmo analisador
+ * do parser de servidor, no quadro de análise da distribuição Python aprovada do projeto
+ * (`python/language/analysisParser.ts`).
  */
 import {
   type ServerPythonParser,
@@ -13,7 +14,7 @@ import {
 import type { World3dCollisionMapExport } from '../../world-3d/runtimeContract'
 import { compileMultiplayerProject, MultiplayerPythonParserFailure } from '../compiler'
 import { isLabPythonEngine, LabProblem, labEngineDescriptor, labSupport } from './labInputs'
-import { labTurtleDescriptor } from './labPython'
+import { labPythonDescriptor } from './labPython'
 import type { LabCompiled } from './labSession'
 
 const NO_PYTHON: ServerPythonParser = {
@@ -28,7 +29,7 @@ export async function compileForLab(
   signal: AbortSignal,
   /** A foto do mundo gravado, tirada pelo laboratório num quadro escondido (só no Mundo 3D). */
   worldPhoto?: World3dCollisionMapExport,
-  /** O parser do quadro de análise do projeto (só no Turtle). */
+  /** O parser do quadro de análise do projeto (só nos motores Python). */
   pythonParser?: ServerPythonParser,
 ): Promise<LabCompiled> {
   const declared = (project && typeof project === 'object' ? project : {}) as {
@@ -44,7 +45,11 @@ export async function compileForLab(
   let descriptor: Awaited<ReturnType<typeof labEngineDescriptor>>
   if (isLabPythonEngine(support.engineId)) {
     if (!pythonParser) throw new LabProblem('failed', 'O laboratório não tem o analisador Python.')
-    descriptor = labTurtleDescriptor(installed.version, declared.runtime?.manifestSha256 ?? '')
+    descriptor = labPythonDescriptor(
+      support.engineId,
+      installed.version,
+      declared.runtime?.manifestSha256 ?? '',
+    )
   } else descriptor = await labEngineDescriptor(support.engineId, installed.version)
   // O erro de sintaxe vira diagnóstico do compilador; aqui ele guarda o arquivo e a linha.
   let syntax: ServerPythonSyntaxError | null = null

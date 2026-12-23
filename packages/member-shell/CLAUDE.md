@@ -864,8 +864,11 @@ Desenho completo: `docs/voz-do-zappy.md`, "A voz do Zappy na plataforma".
 
 ## Sala online do laboratório do Multiplayer (Etapa 6.4, 08/12/2026)
 
-- `routes/multiplayer.ts` (`shell.routes.multiplayer`): só a equipe (`isPrivilegedRole`; os outros
-  veem 404 sem borda). Criar pede ao Members o bilhete da cópia selada de QUEM PEDE
+- `routes/multiplayer.ts` (`shell.routes.multiplayer`) exige sessão própria (Etapa 5.5).
+  Sem sessão, a rota retorna 401. Suporte e crachá recebem 403. A gestão pelo responsável exige a
+  sessão da conta adulta. A borda exige conta ativa e o serviço decide o acesso pela `HostingPolicy`.
+  O laboratório do editor continua restrito à equipe e `kids-bff-policy.ts` bloqueia a rota do
+  perfil infantil até a MP-45. Criar pede ao Members o bilhete da cópia selada de QUEM PEDE
   (`getCreationDownload('studio', id, STUDIO_SEALED_STORAGE_READER)`), confere com
   `signCreationDownload`, assina os endereços e chama `gatewayFetchDual` (JWT + prova HMAC). As
   regras nunca passam pelo BFF. Entrar devolve lugar, bilhete e `MULTIPLAYER_SOCKET_URL` (sem ela,

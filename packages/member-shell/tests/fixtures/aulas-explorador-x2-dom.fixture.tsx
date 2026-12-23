@@ -158,7 +158,7 @@ test('E06 M2: a direita da tela mostra a mão dele; de frente é a esquerda; de 
   expect(game.container.textContent).toContain('direita dele')
   await game.tap('Seta para a esquerda da tela')
   expect(await game.check()).toMatchObject({ result: 'not_yet', marks: ['etapa-2'] })
-  expect(game.container.querySelector('[aria-label="Dedé, de costas para nós"]')).not.toBeNull()
+  expect(game.container.querySelector('[alt="Dedé, de costas para nós"]')).not.toBeNull()
   await game.tap('Seta para a esquerda da tela')
   expect(await game.check()).toMatchObject({ marks: ['etapa-2', 'seta-esq', 'mao'] })
   await game.tap('Seta para a direita da tela')

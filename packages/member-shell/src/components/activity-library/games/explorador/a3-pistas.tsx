@@ -2,15 +2,14 @@
 
 import {
   PISTAS_NOME_FORMA,
-  type PistasForma,
-  type PistasPista,
   pistasCombina,
   pistasFala,
   pistasLados,
 } from '@sistemazero/core/activity-games/explorador/a3'
 import { useEffect, useState } from 'react'
 import { cn } from '../../../../lib/cn'
-import { ANEL, AreaAula, CORES, pos, ROXO, TREME } from './a3-comum'
+import { ANEL, AreaAula, CORES, pos, ROXO, TREME, Tracos } from './a3-comum'
+import { CAIXA, CARTAO, FORMA, posicaoPista, posicoesPecas } from './a3-pistas-arte'
 import { BALOO } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
 
@@ -21,74 +20,6 @@ import type { ExploradorGameProps } from './tipos'
  * os lados da peça acendem numerados (quatro do quadrado). A certa conta os três lados.
  * Com a pista da caixa, as peças de dentro ficam na caixa aberta e as de fora, ao lado.
  */
-const FORMA: Readonly<
-  Record<PistasForma, Readonly<{ corpo: string; lados: readonly (readonly number[])[] }>>
-> = {
-  triangulo: {
-    corpo: 'M50 10L92 86H8Z',
-    lados: [
-      [50, 10, 92, 86],
-      [92, 86, 8, 86],
-      [8, 86, 50, 10],
-    ],
-  },
-  quadrado: {
-    corpo: 'M14 14H86V86H14Z',
-    lados: [
-      [14, 14, 86, 14],
-      [86, 14, 86, 86],
-      [86, 86, 14, 86],
-      [14, 86, 14, 14],
-    ],
-  },
-  circulo: { corpo: 'M10 50a40 40 0 1 0 80 0a40 40 0 1 0-80 0z', lados: [] },
-}
-const COR: Readonly<Record<PistasForma, readonly [string, string]>> = {
-  triangulo: ['#ff8a3d', '#c95f17'],
-  quadrado: ['#1b5cf3', '#1343b8'],
-  circulo: ['#f368a6', '#c8246f'],
-}
-
-function DesenhoPista({ pista }: Readonly<{ pista: PistasPista }>) {
-  if (pista === 'tres_lados')
-    return (
-      <path
-        d="M30 22L24 78M52 22L46 78M74 22L68 78"
-        stroke={ROXO.deep}
-        strokeWidth="10"
-        strokeLinecap="round"
-        fill="none"
-      />
-    )
-  return (
-    <>
-      <path
-        d="M14 44L26 34H74L86 44"
-        stroke="#8a5a2b"
-        strokeWidth="5"
-        fill="none"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M20 44H80V86H20Z"
-        fill="#e8c48f"
-        stroke="#8a5a2b"
-        strokeWidth="5"
-        strokeLinejoin="round"
-      />
-      <circle cx="50" cy="62" r="11" fill={ROXO.main} />
-      <path
-        d="M50 4v20M42 16l8 9 8-9"
-        stroke={ROXO.main}
-        strokeWidth="5"
-        fill="none"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </>
-  )
-}
-
 export function PistasView({
   config,
   play,
@@ -122,24 +53,13 @@ export function PistasView({
 
   // As placas: uma no meio, ou duas lado a lado.
   const placas = config.pistas.map((pista, i) => {
-    const [x, w] = config.pistas.length === 1 ? [440, 320] : [290 + i * 330, 290]
+    const { x, w } = posicaoPista(config.pistas.length, i)
     const estado = escolhida ? (pistasCombina(pista, escolhida) ? 'verde' : 'vermelho') : 'neutro'
     return { pista, x, w, estado, treme: marks.has(`pista-${i}-nao`) }
   })
 
   // As peças: em fila (sem caixa) ou dentro da caixa e fora dela.
-  let dentro = 0
-  let fora = 0
-  const pecas = config.pecas.map((peca, i) => {
-    if (!caixa) {
-      const n = config.pecas.length
-      const w = n <= 3 ? 230 : 180
-      const gap = (1080 - n * w) / Math.max(1, n - 1)
-      return { peca, x: 60 + i * (w + Math.min(gap, 100)) + (n <= 3 ? 95 : 0), y: 318, w }
-    }
-    if (peca.dentro) return { peca, x: 150 + dentro++ * 224, y: 448, w: 164 }
-    return { peca, x: 700 + fora++ * 230, y: 448, w: 164 }
-  })
+  const pecas = posicoesPecas(config.pecas, caixa)
 
   return (
     <AreaAula label="As pistas e as peças">
@@ -180,14 +100,20 @@ export function PistasView({
             aria-hidden="true"
             style={{ position: 'absolute', left: '50%', top: 12, marginLeft: -50 }}
           >
-            <DesenhoPista pista={pista} />
+            <Tracos tracos={CARTAO[pista]} />
           </svg>
           <svg
-            width="30"
-            height="30"
+            width="54"
+            height="54"
             viewBox="0 0 24 24"
             aria-hidden="true"
-            style={{ position: 'absolute', right: 10, bottom: 8 }}
+            style={{
+              position: 'absolute',
+              right: 16,
+              bottom: 35,
+              background: '#efe7ff',
+              borderRadius: 27,
+            }}
           >
             <path d="M4 9h4l5-4v14l-5-4H4z" fill={ROXO.main} />
             <path
@@ -229,58 +155,18 @@ export function PistasView({
         </button>
       ))}
       {caixa ? (
-        <>
-          <svg
-            width="560"
-            height="300"
-            viewBox="0 0 560 300"
-            aria-hidden="true"
-            style={{ ...pos(70, 340), zIndex: 6 }}
-          >
-            <path
-              d="M40 70L0 14L120 40Z"
-              fill="#d9a865"
-              stroke="#8a5a2b"
-              strokeWidth="6"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M520 70L560 14L440 40Z"
-              fill="#d9a865"
-              stroke="#8a5a2b"
-              strokeWidth="6"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M40 70H520V284H40Z"
-              fill="#fbf1df"
-              stroke="#8a5a2b"
-              strokeWidth="8"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M40 70L120 40H440L520 70"
-              fill="#e8c48f"
-              stroke="#8a5a2b"
-              strokeWidth="6"
-              strokeLinejoin="round"
-            />
-            <path d="M40 252H520" stroke="#e8c48f" strokeWidth="6" />
-          </svg>
-          <div
-            aria-hidden="true"
-            style={{
-              ...pos(640, 618, 500, 8),
-              borderRadius: 4,
-              background: ROXO.bg,
-              zIndex: 5,
-            }}
-          />
-        </>
+        <svg
+          width="604"
+          height="356"
+          viewBox="0 0 604 356"
+          aria-hidden="true"
+          style={{ ...pos(42, 297), zIndex: 6 }}
+        >
+          <Tracos tracos={CAIXA} />
+        </svg>
       ) : null}
       {pecas.map(({ peca, x, y, w }) => {
         const forma = FORMA[peca.forma]
-        const [cor, borda] = COR[peca.forma]
         const errada = marks.has(`peca-${peca.id}`)
         const certa = play.escolha === peca.id && !errada && combinaTodas(peca)
         const n = conta?.id === peca.id ? conta.n : 0
@@ -326,20 +212,14 @@ export function PistasView({
                 overflow: 'visible',
               }}
             >
-              <path
-                d={forma.corpo}
-                fill={cor}
-                stroke={peca.forma === 'circulo' ? (errada ? CORES.vermelho : borda) : 'none'}
-                strokeWidth={peca.forma === 'circulo' ? (errada ? 10 : 5) : 0}
-                strokeLinejoin="round"
-              />
-              {forma.lados.map(([a = 0, b = 0, c = 0, d = 0], i) => (
+              <Tracos tracos={forma.tracos} />
+              {forma.lados.slice(0, n).map(([a = 0, b = 0, c = 0, d = 0], i) => (
                 <path
                   // biome-ignore lint/suspicious/noArrayIndexKey: os lados da forma são fixos
                   key={i}
                   d={`M${a} ${b}L${c} ${d}`}
-                  stroke={i < n ? CORES.laranja : borda}
-                  strokeWidth={i < n ? 11 : 5}
+                  stroke="#482294"
+                  strokeWidth={9}
                   strokeLinecap="round"
                   fill="none"
                 />
@@ -355,17 +235,18 @@ export function PistasView({
                   position: 'absolute',
                   left: `${8 + 0.42 * (a + c)}%`,
                   top: `${8 + 0.42 * (b + d)}%`,
-                  width: 36,
-                  height: 36,
-                  margin: '-18px 0 0 -18px',
+                  width: 55,
+                  height: 55,
+                  margin: '-27px 0 0 -27px',
                   borderRadius: '50%',
-                  background: CORES.laranja,
+                  background: '#482294',
                   color: '#fff',
                   ...BALOO,
-                  fontSize: 22,
+                  fontSize: 40,
+                  lineHeight: 1,
                   display: 'grid',
                   placeItems: 'center',
-                  boxShadow: '0 3px 0 #b54d00',
+                  boxShadow: '0 0 0 4px white',
                 }}
               >
                 {i + 1}

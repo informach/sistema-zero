@@ -106,6 +106,7 @@ async function mount(item: AulaFaiscaMomento) {
 
 test('C11 M1: a barra no lugar errado volta com o porquê; em ordem, 2, 4, 9; a do meio é 4', async () => {
   const game = await mount(momento(11, 1))
+  expect(game.container.textContent).not.toMatch(/em ordem:\s*2,.*?, 9/)
   expect(game.teclado()).toBeNull()
   await game.tap('Lugar: meio')
   expect(game.said.at(-1)).toBe('Toque numa barra primeiro. Depois toque no lugar.')
@@ -123,7 +124,9 @@ test('C11 M1: a barra no lugar errado volta com o porquê; em ordem, 2, 4, 9; a 
   expect(game.said.at(-1)).toBe('Isso. E as outras?')
   expect(game.state().play).toMatchObject({ lugar: [2, 1, 0], recusada: null })
   await game.tap('Barra 2')
+  expect(game.container.textContent).not.toMatch(/em ordem:\s*2,.*?, 9/)
   await game.tap('Lugar: menor')
+  expect(game.container.textContent).toMatch(/em ordem:\s*2,.*?, 9/)
   expect(await game.check()).toMatchObject({
     feedback: 'Em ordem! Complete o registro: 2, quanto, 9?',
   })

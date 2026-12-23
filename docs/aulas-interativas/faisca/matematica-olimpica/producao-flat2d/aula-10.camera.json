@@ -1,0 +1,26 @@
+{
+  "video-10-ideia": {
+    "Oi! Vamos brincar": "Verificar o aceno com o rosto da Helena centralizado e a mão inteira.",
+    "A Debinha escolheu": "Conferir a altura da bancada, a Debinha, o Dedé e os três objetos da adivinha.",
+    "Tem um dado, uma bola e um livro.": "Preservar a ordem da esquerda para a direita. Dado, bola e livro têm o mesmo espaço.",
+    "É uma coisa redonda!": "Ouvir a Debinha com a própria voz e ver a pista circular, sem revelar o objeto.",
+    "Qual dessas três coisas é redonda? Aponte pra ela.": "Manter as três escolhas em tela durante quatro segundos.",
+    "Vamos conferir?": "Aproximar o dado e a capa por vez. Acompanhar a borda. Esperar três segundos antes dos cantos do livro. O ponto contorna a bola sem mudar de direção de repente.",
+    "Agora eu vou escolher": "Retomar a Helena antes de mudar a pista.",
+    "Minha pista é que ele tem páginas pra virar. Qual é?": "Esperar quatro segundos. Abrir o livro e virar uma página. Mostrar os mesmos objetos e devolver a pergunta à Helena."
+  },
+  "video-10-exemplo": {
+    "Na brincadeira de adivinhar": "Retomar a bola ao lado de Helena e Debinha para quem veio em outro dia.",
+    "Uma bola sem listras": "Distinguir a bola lisa da listrada. Mostrar o dado com listras e a pista redonda.",
+    "Aponte para cada brinquedo redondo.": "Aguardar quatro segundos, sem realce nas opções.",
+    "Achou as duas bolas?": "Realçar as duas bolas juntas. Manter o dado em cena.",
+    "Das duas bolas, qual tem listras?": "Aguardar três segundos com as duas candidatas em igualdade.",
+    "Essa aqui!": "Destacar a bola listrada só após a pausa.",
+    "E o dado, não serve?": "Manter o dado à vista ao ouvir a pergunta do Zappy.",
+    "Boa pergunta, Zappy!": "Conferir o dado com cada cartão. A bola listrada ganha as duas marcas verdes.",
+    "Vamos brincar com peças?": "Helena anuncia que a pista vai mudar para os lados.",
+    "Olhe a capa desse livro.": "Marcar o trecho de canto a canto e acender os quatro lados acompanhando os números falados, na ordem do contorno.",
+    "E se a pista pedir três lados? Aponte para a peça que combina.": "Segurar a primeira rodada sem seleção por quatro segundos.",
+    "Agora é a sua vez!": "Helena ao lado das peças. Trocar para a caixa ao introduzir a segunda rodada. Mostrar onde ouvir a pista sem escolher a peça."
+  }
+}

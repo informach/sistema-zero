@@ -1,0 +1,1136 @@
+{
+  "versao": 1,
+  "cenario": "faisca-mat-dias-painel",
+  "marca": false,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 314,
+      "y": 104,
+      "escala": 1.16
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1480,
+      "y": 200,
+      "escala": 1
+    },
+    {
+      "id": "zappy",
+      "x": 1470,
+      "y": 48,
+      "escala": 1.59,
+      "de": {
+        "fala": "e se a gente",
+        "offset": -0.11,
+        "vez": 1
+      },
+      "ate": "como é que"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "E se a gente usar a toalha primeiro e a água depois?",
+      "tomada": "fala-zappy-matematica-9"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "cozinha",
+      "arte": "faisca-ordem-cozinha",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "ate": "antes de comer",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "copa",
+      "arte": "faisca-ordem-cozinha",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "prontinho dedé",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "apoio-mesa",
+      "arte": "faisca-mat-dias-mesa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "ate": "antes de comer",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": true
+    },
+    {
+      "id": "prato",
+      "arte": "faisca-mat-dias-lanche",
+      "x": 966,
+      "y": 424,
+      "escala": 1.34,
+      "ate": "antes de comer",
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "banheiro",
+      "arte": "faisca-mat-dias-banheiro",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "antes de comer",
+      "ate": {
+        "fala": "e se a gente",
+        "offset": -0.11,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "cartao-errada",
+      "arte": "faisca-mat-dias-opcao",
+      "x": 173,
+      "y": 299,
+      "escala": 1.05,
+      "de": {
+        "fala": "e se a gente",
+        "offset": -0.11,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "molhadas zappy",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "errada",
+      "arte": "faisca-mat-dias-secar",
+      "x": 196.1,
+      "y": 322.1,
+      "escala": 1.05,
+      "de": {
+        "fala": "e se a gente",
+        "offset": -0.11,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "molhadas zappy",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "seta",
+      "arte": "faisca-mat-dias-salto",
+      "x": 570,
+      "y": 422,
+      "escala": 1,
+      "de": {
+        "fala": "e se a gente",
+        "offset": -0.11,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "molhadas zappy",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "cartao-depois",
+      "arte": "faisca-mat-dias-opcao",
+      "x": 731,
+      "y": 299,
+      "escala": 1.05,
+      "de": {
+        "fala": "e se a gente",
+        "offset": -0.11,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "molhadas zappy",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "depois",
+      "arte": "faisca-mat-dias-enxaguar",
+      "x": 754.1,
+      "y": 322.1,
+      "escala": 1.05,
+      "de": {
+        "fala": "e se a gente",
+        "offset": -0.11,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "molhadas zappy",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "molhadas0",
+      "arte": "faisca-mat-dias-mao",
+      "x": 502,
+      "y": 310,
+      "escala": 1,
+      "de": {
+        "fala": "molhadas zappy",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "ate": "algumas coisas",
+      "entrada": "fixa"
+    },
+    {
+      "id": "molhadas1",
+      "arte": "faisca-mat-dias-outra",
+      "x": 868,
+      "y": 440,
+      "escala": 1,
+      "de": {
+        "fala": "molhadas zappy",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "ate": "algumas coisas",
+      "entrada": "fixa"
+    },
+    {
+      "id": "pingos",
+      "arte": "faisca-mat-dias-gotas",
+      "x": 771,
+      "y": 609,
+      "escala": 1,
+      "de": {
+        "fala": "molhadas zappy",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "gotinhas",
+        "offset": 0.03,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "molhadas zappy",
+            "offset": 0.17,
+            "vez": 1
+          },
+          "x": 771,
+          "y": 739,
+          "duracao": 0.77,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "mais",
+      "arte": "faisca-mat-dias-gotas",
+      "x": 771,
+      "y": 609,
+      "escala": 1,
+      "de": {
+        "fala": "gotinhas",
+        "offset": 0.03,
+        "vez": 1
+      },
+      "ate": "algumas coisas",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "gotinhas",
+            "offset": 0.03,
+            "vez": 1
+          },
+          "x": 771,
+          "y": 739,
+          "duracao": 0.77,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "vagas",
+      "arte": "faisca-mat-dias-fila",
+      "x": 690,
+      "y": 316,
+      "escala": 0.8,
+      "de": "algumas coisas",
+      "ate": "vamos acompanhar",
+      "entrada": "fixa"
+    },
+    {
+      "id": "retorno",
+      "arte": "faisca-mat-dias-banheiro",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "vamos acompanhar",
+      "ate": {
+        "fala": "ele molha",
+        "offset": 0.45,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "pia",
+      "arte": "faisca-mat-dias-pia",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "ele molha",
+      "ate": "vamos lembrar",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "jato",
+      "arte": "faisca-mat-dias-agua",
+      "x": 925,
+      "y": 203,
+      "escala": 1,
+      "de": "ele molha",
+      "ate": "pega o sabão",
+      "entrada": "fixa"
+    },
+    {
+      "id": "lavando0",
+      "arte": "faisca-mat-dias-mao",
+      "x": 502,
+      "y": 310,
+      "escala": 1,
+      "de": "ele molha",
+      "ate": "vamos lembrar",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "e esfrega bem",
+            "offset": 0.05,
+            "vez": 1
+          },
+          "x": 592,
+          "y": 334,
+          "duracao": 0.51,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "e esfrega bem",
+            "offset": 0.71,
+            "vez": 1
+          },
+          "x": 502,
+          "y": 310,
+          "duracao": 0.51,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "e esfrega bem",
+            "offset": 1.35,
+            "vez": 1
+          },
+          "x": 583,
+          "y": 330,
+          "duracao": 0.46,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "e esfrega bem",
+            "offset": 1.98,
+            "vez": 1
+          },
+          "x": 502,
+          "y": 310,
+          "duracao": 0.44,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "lavando1",
+      "arte": "faisca-mat-dias-outra",
+      "x": 868,
+      "y": 440,
+      "escala": 1,
+      "de": "ele molha",
+      "ate": "vamos lembrar",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "e esfrega bem",
+            "offset": 0.05,
+            "vez": 1
+          },
+          "x": 778,
+          "y": 416,
+          "duracao": 0.51,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "e esfrega bem",
+            "offset": 0.71,
+            "vez": 1
+          },
+          "x": 868,
+          "y": 440,
+          "duracao": 0.51,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "e esfrega bem",
+            "offset": 1.35,
+            "vez": 1
+          },
+          "x": 787,
+          "y": 420,
+          "duracao": 0.46,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "e esfrega bem",
+            "offset": 1.98,
+            "vez": 1
+          },
+          "x": 868,
+          "y": 440,
+          "duracao": 0.44,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "barra",
+      "arte": "faisca-mat-dias-sabao",
+      "x": 823,
+      "y": 377,
+      "escala": 1,
+      "de": "pega o sabão",
+      "ate": "e esfrega bem",
+      "entrada": "crescer"
+    },
+    {
+      "id": "espuma",
+      "arte": "faisca-mat-dias-bolhas",
+      "x": 728,
+      "y": 296,
+      "escala": 1,
+      "de": "e esfrega bem",
+      "ate": "sair toda",
+      "entrada": "crescer"
+    },
+    {
+      "id": "cartao-escolha-agua",
+      "arte": "faisca-mat-dias-opcao",
+      "x": 89,
+      "y": 278,
+      "escala": 1,
+      "de": "pra tirar a espuma",
+      "ate": {
+        "fala": "a água ele enxágua",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "escolha-agua",
+      "arte": "faisca-mat-dias-enxaguar",
+      "x": 111,
+      "y": 300,
+      "escala": 1,
+      "de": "pra tirar a espuma",
+      "ate": {
+        "fala": "a água ele enxágua",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "cartao-escolha-pano",
+      "arte": "faisca-mat-dias-opcao",
+      "x": 1487,
+      "y": 278,
+      "escala": 1,
+      "de": "pra tirar a espuma",
+      "ate": {
+        "fala": "a água ele enxágua",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "escolha-pano",
+      "arte": "faisca-mat-dias-secar",
+      "x": 1509,
+      "y": 300,
+      "escala": 1,
+      "de": "pra tirar a espuma",
+      "ate": {
+        "fala": "a água ele enxágua",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "corrente",
+      "arte": "faisca-mat-dias-agua",
+      "x": 925,
+      "y": 203,
+      "escala": 1,
+      "de": {
+        "fala": "a água ele enxágua",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "ate": "agora sim",
+      "entrada": "fixa"
+    },
+    {
+      "id": "enxague",
+      "arte": "faisca-mat-dias-gotas",
+      "x": 771,
+      "y": 609,
+      "escala": 1,
+      "de": "ele enxágua",
+      "ate": "sair toda",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": "ele enxágua",
+          "x": 771,
+          "y": 739,
+          "duracao": 0.77,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "lavadas",
+      "arte": "faisca-mat-dias-gotas",
+      "x": 771,
+      "y": 609,
+      "escala": 1,
+      "de": "sair toda",
+      "ate": "agora sim",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": "sair toda",
+          "x": 771,
+          "y": 739,
+          "duracao": 0.77,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "pano",
+      "arte": "faisca-mat-dias-toalha",
+      "x": 761,
+      "y": 382,
+      "escala": 1.35,
+      "de": "agora sim",
+      "ate": "vamos lembrar",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "ele seca",
+            "offset": 0.04,
+            "vez": 1
+          },
+          "x": 844,
+          "y": 330,
+          "duracao": 0.61,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ele seca",
+            "offset": 0.79,
+            "vez": 1
+          },
+          "x": 730,
+          "y": 384,
+          "duracao": 0.66,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "brilho",
+      "arte": "faisca-mat-dias-limpo",
+      "x": 690,
+      "y": 270,
+      "escala": 1,
+      "de": "na toalha",
+      "ate": "vamos lembrar",
+      "entrada": "crescer"
+    },
+    {
+      "id": "ordem",
+      "arte": "faisca-mat-dias-fila",
+      "x": 230,
+      "y": 273,
+      "escala": 1,
+      "de": "vamos lembrar",
+      "ate": "prontinho dedé",
+      "entrada": "fixa"
+    },
+    {
+      "id": "etapa-0",
+      "arte": "faisca-mat-dias-lavar",
+      "x": 282,
+      "y": 297,
+      "escala": 1,
+      "de": "primeiro esfregar",
+      "ate": "prontinho dedé",
+      "entrada": "crescer"
+    },
+    {
+      "id": "etapa-1",
+      "arte": "faisca-mat-dias-enxaguar",
+      "x": 810,
+      "y": 297,
+      "escala": 1,
+      "de": "depois enxaguar",
+      "ate": "prontinho dedé",
+      "entrada": "crescer"
+    },
+    {
+      "id": "etapa-2",
+      "arte": "faisca-mat-dias-secar",
+      "x": 1338,
+      "y": 297,
+      "escala": 1,
+      "de": {
+        "fala": "secar com a toalha",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "ate": "prontinho dedé",
+      "entrada": "crescer"
+    },
+    {
+      "id": "mesinha",
+      "arte": "faisca-mat-dias-apoio",
+      "x": 540,
+      "y": 583,
+      "escala": 1,
+      "de": "prontinho dedé",
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "lanche",
+      "arte": "faisca-mat-dias-lanche",
+      "x": 725,
+      "y": 426,
+      "escala": 0.71,
+      "de": "prontinho dedé",
+      "entrada": "fixa",
+      "frente": true
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "ate": "antes de comer",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -239,
+          "dy": -82,
+          "escala": 1.59
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "antes de comer",
+      "ate": {
+        "fala": "e se a gente",
+        "offset": -0.11,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 88,
+          "dy": -50,
+          "escala": 1
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": 12,
+          "dy": 55,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "zappy",
+      "de": {
+        "fala": "e se a gente",
+        "offset": -0.11,
+        "vez": 1
+      },
+      "ate": "como é que",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "errada",
+      "de": "como é que",
+      "ate": {
+        "fala": "molhadas zappy",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "zoom": 1.32,
+      "centroX": 732,
+      "centroY": 493,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "molhadas0",
+      "de": {
+        "fala": "molhadas zappy",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "ate": "algumas coisas",
+      "zoom": 1.34,
+      "centroX": 960,
+      "centroY": 562,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "de": "algumas coisas",
+      "ate": "vamos acompanhar",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -239,
+          "dy": -82,
+          "escala": 1.59
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "vamos acompanhar",
+      "ate": "ele molha",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 88,
+          "dy": -50,
+          "escala": 1
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": 12,
+          "dy": 55,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "lavando0",
+      "de": "ele molha",
+      "ate": "e esfrega bem",
+      "zoom": 1.22,
+      "centroX": 960,
+      "centroY": 470,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "espuma",
+      "de": "e esfrega bem",
+      "ate": "olha quanta",
+      "zoom": 1.4,
+      "centroX": 960,
+      "centroY": 477,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "espuma",
+      "de": "olha quanta",
+      "ate": "pra tirar a espuma",
+      "zoom": 1.6,
+      "centroX": 960,
+      "centroY": 474,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "escolha-agua",
+      "de": "pra tirar a espuma",
+      "ate": {
+        "fala": "a água ele enxágua",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "corrente",
+      "de": {
+        "fala": "a água ele enxágua",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "ate": "agora sim",
+      "zoom": 1.19,
+      "centroX": 960,
+      "centroY": 514,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "pano",
+      "de": "agora sim",
+      "ate": "vamos lembrar",
+      "zoom": 1.33,
+      "centroX": 960,
+      "centroY": 514,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "ordem",
+      "de": "vamos lembrar",
+      "ate": "prontinho dedé",
+      "zoom": 1.15,
+      "centroX": 960,
+      "centroY": 491,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "prontinho dedé",
+      "ate": "e se entre",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 88,
+          "dy": -50,
+          "escala": 1
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": 12,
+          "dy": 55,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "e se entre",
+      "zoom": 1.12,
+      "centroX": 960,
+      "centroY": 491,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 117,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": -86,
+          "dy": 5,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.2,
+      "pose": "aceno",
+      "segundos": 1.52
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "algumas coisas",
+        "offset": 0.29,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.89
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "vamos acompanhar",
+        "offset": 0.07,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.39
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "e se entre",
+        "offset": 0.12,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.76
+    }
+  ],
+  "som": {
+    "efeitos": [
+      {
+        "em": {
+          "fala": "e se a gente",
+          "offset": -0.11,
+          "vez": 1
+        },
+        "efeito": "tecido",
+        "volume": 0.23
+      },
+      {
+        "em": {
+          "fala": "molhadas zappy",
+          "offset": 0.17,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.32
+      },
+      {
+        "em": "pega o sabão",
+        "efeito": "madeira",
+        "volume": 0.3
+      },
+      {
+        "em": "e esfrega bem",
+        "efeito": "tecido",
+        "volume": 0.42
+      },
+      {
+        "em": {
+          "fala": "a água ele enxágua",
+          "offset": 0.18,
+          "vez": 1
+        },
+        "efeito": "sinal",
+        "volume": 0.25
+      },
+      {
+        "em": "agora sim",
+        "efeito": "tecido",
+        "volume": 0.49
+      },
+      {
+        "em": "primeiro esfregar",
+        "efeito": "madeira",
+        "volume": 0.34
+      },
+      {
+        "em": "depois enxaguar",
+        "efeito": "madeira",
+        "volume": 0.34
+      },
+      {
+        "em": {
+          "fala": "secar com a toalha",
+          "offset": 0.2,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.34
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Testar a ideia do Zappy",
+      "ilustracao": "errada"
+    },
+    {
+      "acao": "Ver as gotas depois da água",
+      "ilustracao": "pingos"
+    },
+    {
+      "acao": "Ensaboar e tirar a espuma",
+      "ilustracao": "espuma"
+    },
+    {
+      "acao": "Secar antes do lanche",
+      "ilustracao": "pano"
+    },
+    {
+      "acao": "Relembrar a sequência",
+      "ilustracao": "ordem"
+    }
+  ]
+}

@@ -19,11 +19,12 @@ type Props = ExploradorGameProps<'aula_financas'>
 type Cena = Props['config']['cena']
 type Escolher = (valor: number, nome: string, arte: ReactNode) => ReactNode
 const numeros = [0, 1, 2, 3, 4, 5]
-function Pessoa({ dede = false }: { dede?: boolean }) {
+/** Nos lugares pequenos entra só o `rosto`: de corpo inteiro a criança não reconhece quem é. */
+function Pessoa({ dede = false, rosto = false }: { dede?: boolean; rosto?: boolean }) {
   return (
     <img
       className="ef-person"
-      src={dede ? '/ilustra/dede.webp' : '/ilustra/debinha.webp'}
+      src={`/ilustra/${dede ? 'dede' : 'debinha'}-flat${rosto ? '-rosto' : ''}.webp`}
       alt=""
       draggable={false}
     />
@@ -208,7 +209,7 @@ function Transferir({
         <div className="ef-bin" data-fg-drop="fonte">
           <div className="ef-label">
             {cena === 'guardar' ? (
-              <Pessoa />
+              <Pessoa rosto />
             ) : cena === 'celular' ? (
               <Icone tipo="celular" />
             ) : (
@@ -310,7 +311,7 @@ function Transferir({
         <div className="ef-pair" data-compact="true">
           {cena === 'guardar' ? (
             <>
-              {escolha(1, 'Debinha', <Pessoa />)}
+              {escolha(1, 'Debinha', <Pessoa rosto />)}
               {escolha(2, 'Caixa', <Icone tipo="caixa" />)}
             </>
           ) : cena === 'sobrou' ? (
@@ -356,6 +357,7 @@ function Comparar({
   const lapis = <Icone tipo="lapis" />
   const caixa = <Icone tipo="caixa" />
   const pessoa = <Pessoa />
+  const rosto = <Pessoa rosto />
   const cartao = <Icone tipo="cartao" />
   const feira = <Icone tipo="loja" />
 
@@ -381,7 +383,7 @@ function Comparar({
       return (
         <>
           <div className="ef-summary">
-            {pessoa}
+            {rosto}
             {segunda ? <Icone tipo="papel" /> : <span className="ef-blank" />}
             {feito ? bola : segunda ? 'Vamos brincar!' : 'Hora de desenhar'}
           </div>
@@ -456,10 +458,10 @@ function Comparar({
       return (
         <>
           <div className="ef-summary">
-            {segunda ? <Icone tipo="predio" /> : pessoa}
+            {segunda ? <Icone tipo="predio" /> : rosto}
             {segunda ? <Check aria-label="Combinado" /> : <Fichas n={2} />}
             {seta(false)}
-            {segunda ? pessoa : <Icone tipo="predio" />}
+            {segunda ? rosto : <Icone tipo="predio" />}
           </div>
           {segunda
             ? dupla(escolha(1, 'Governo', <Icone tipo="predio" />), escolha(2, 'Debinha', pessoa))
@@ -497,9 +499,9 @@ function Comparar({
       return (
         <>
           <div className="ef-summary">
-            {pessoa}
+            {rosto}
             {feito ? cartao : feira}
-            <Pessoa dede />
+            <Pessoa dede rosto />
           </div>
           {dupla(escolha(1, 'Cartão', cartao), escolha(2, 'Feira', feira))}
         </>

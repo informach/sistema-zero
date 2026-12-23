@@ -24,8 +24,8 @@ import {
  * parada abre (a trilha não tranca).
  */
 
-/** O Dedé, a criança da expedição (recorte com alfa, 215 × 520). */
-const DEDE = { src: '/ilustra/dede.webp', largura: 215, altura: 520 }
+/** O Dedé, a criança da expedição (recorte com alfa, 192 × 640). */
+const DEDE = { src: '/ilustra/dede-flat.webp', largura: 192, altura: 640 }
 
 function acampamentoDe(parada: FaiscaParada): Acampamento {
   return parada.island

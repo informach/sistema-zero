@@ -280,7 +280,8 @@ describe.skipIf(!enabled)('MP-20: o socket passa pela borda de verdade', () => {
       `/multiplayer/v1/rooms/${room.roomId}/connect`,
       { generation: room.generation, reservationId: seat.body.seat.reservationId },
     )
-    expect(refused.status).toBeGreaterThanOrEqual(400)
+    expect(refused.status).toBe(401)
+    expect(refused.body.error?.code).toBe('TICKET_INVALID')
     expect(refused.body.upgradeTicket).toBeUndefined()
     // Sem JWT nenhum.
     const anonymous = await fetch(`${gatewayA.url}/multiplayer/v1/rooms/${room.roomId}/connect`, {

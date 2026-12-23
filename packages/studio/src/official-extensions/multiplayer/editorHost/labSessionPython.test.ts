@@ -2,6 +2,9 @@ import { describe, expect, test } from 'bun:test'
 import { type RulesArtifact, validateRules } from '@sistemazero/core/multiplayer'
 import { familyRules } from '../../../../tests/multiplayer/fixtures'
 import type { PythonMultiplayerAdmission } from '../../../runtime/python/multiplayer/admission'
+import { readPgzeroFramePresentation } from '../../../runtime/python/multiplayer/pgzeroFramePresentation'
+import { readTurtleFramePresentation } from '../../../runtime/python/multiplayer/turtleFramePresentation'
+import { pgzeroRules } from '../adapters/__fixtures__/pgzero/rules'
 import type { LocalMultiplayerExecution } from '../bridge/localExecution'
 import type { LocalRoomClient } from '../simulator/roomClient'
 import type { RoomSnapshot } from '../simulator/roomProtocol'
@@ -9,8 +12,10 @@ import type { PlayerSlot } from '../simulator/types'
 import { createLabSession, type LabPythonHost, type LabSessionDeps } from './labSession'
 
 const RULES_HASH = 'a'.repeat(64)
-function rules(): RulesArtifact {
-  const checked = validateRules(familyRules('cooperative', 'game-2d'))
+function rules(engine: 'python-turtle' | 'python-pgzero' = 'python-turtle'): RulesArtifact {
+  const checked = validateRules(
+    engine === 'python-pgzero' ? pgzeroRules('cooperative') : familyRules('cooperative', 'game-2d'),
+  )
   if (!checked.ok) throw new Error('Regras da família inválidas.')
   return checked.value
 }
@@ -98,14 +103,14 @@ function fakeExecution(slot: PlayerSlot, live: Set<FakeExecution>, rulesHash = R
 
 const REVISION = 'c'.repeat(64)
 
-function turtleProject() {
+function turtleProject(engine: 'python-turtle' | 'python-pgzero' = 'python-turtle') {
   return {
     id: 'turtle-lab',
     kind: 'classic',
     programmingLanguage: 'python',
     runtime: { profileId: 'p', releaseId: 'r', manifestSha256: 'd'.repeat(64) },
     installedExtensions: [
-      { id: 'python-turtle', version: '1.0.0' },
+      { id: engine, version: '1.0.0' },
       { id: 'multiplayer', version: '1.0.0' },
     ],
     files: { 'main.py': 'import turtle\n' },
@@ -123,13 +128,16 @@ function pythonHarness(
     run?: Run
     host?: boolean
     supported?: boolean
+    engine?: 'python-turtle' | 'python-pgzero'
     revision?: () => Promise<string>
     onReset?: (reports: Map<PlayerSlot, (error: unknown) => void>) => void
   } = {},
 ) {
   const log: string[] = []
   const live = new Set<FakeExecution>()
-  let current: ReturnType<typeof turtleProject> | null = turtleProject()
+  const engine = options.engine ?? 'python-turtle'
+  let current: ReturnType<typeof turtleProject> | null = turtleProject(engine)
+  const asked: string[] = []
   const listeners = new Set<() => void>()
   const presentations: string[] = []
   const reports = new Map<PlayerSlot, (error: unknown) => void>()
@@ -149,7 +157,10 @@ function pythonHarness(
     })().catch(report)
   }
   const python: LabPythonHost = {
-    supports: () => options.supported ?? true,
+    supports: (_project, engineId) => {
+      asked.push(engineId)
+      return options.supported ?? true
+    },
     async revision() {
       return options.revision ? options.revision() : REVISION
     },
@@ -179,7 +190,7 @@ function pythonHarness(
       compiledWith = parser
       compiledProject = project
       log.push('compile')
-      return { rules: rules(), declarationRules: { autor: true }, rulesHash: RULES_HASH }
+      return { rules: rules(engine), declarationRules: { autor: true }, rulesHash: RULES_HASH }
     },
     openRoom: async () => {
       log.push('open')
@@ -205,6 +216,7 @@ function pythonHarness(
     log,
     live,
     presentations,
+    asked,
     parsers,
     reports,
     compiledWith: () => compiledWith,
@@ -364,5 +376,42 @@ describe('laboratório do Multiplayer: Turtle nas quatro telas', () => {
     await h.session.start()
     expect(h.session.state.problem?.code).toBe('python-editor')
     expect(h.log).not.toContain('open')
+  })
+})
+
+describe('laboratório do Multiplayer: Pygame Zero nas quatro telas', () => {
+  test('pergunta pela release do Pygame Zero e, sem a execução protegida dele, recusa antes da sala', async () => {
+    const h = pythonHarness({ engine: 'python-pgzero', supported: false })
+    await h.session.start()
+    expect(h.asked).toEqual(['python-pgzero'])
+    expect(h.session.state.problem?.code).toBe('python-runtime')
+    expect(h.log).toEqual(['unmount'])
+    expect(h.parsers).toEqual([])
+  })
+
+  test('com a release que abre o Pygame Zero, cada tela recebe a apresentação do Pygame Zero', async () => {
+    const h = pythonHarness({ engine: 'python-pgzero' })
+    await h.session.start()
+    expect(h.session.state.problem).toBeNull()
+    expect(h.session.state.phase).toBe('playing')
+    expect(h.asked).toEqual(['python-pgzero'])
+    expect(h.presentations).toHaveLength(4)
+    const compiled = rules('python-pgzero')
+    for (const presentation of h.presentations) {
+      const read = readPgzeroFramePresentation(presentation, compiled)
+      expect(read.appearance.map((item) => item.role)).toEqual(['player', 'item', 'item'])
+      // A apresentação do Turtle não serve ao quadro do Pygame Zero.
+      expect(() => readTurtleFramePresentation(presentation, compiled)).toThrow()
+    }
+    await h.session.stop()
+    expect(h.live.size).toBe(0)
+  })
+
+  test('o Turtle continua perguntando pela própria release e recebendo a própria apresentação', async () => {
+    const h = pythonHarness()
+    await h.session.start()
+    expect(h.asked).toEqual(['python-turtle'])
+    expect(() => readTurtleFramePresentation(h.presentations[0], rules())).not.toThrow()
+    await h.session.stop()
   })
 })
