@@ -164,39 +164,38 @@ def a01_p01():
     c.plano('medio-da-professora', 'helena', 1.97, 960, 324, atores=[('helena', 960, 53, 1.16)])
     k.gesto('helena', T('vamos começar', .05), 'comemorar', .8)
 
-    # O pé fica no tapetinho azul; a meia e o tênis esperam ao lado, longe dele.
-    f = T('se eu trocar', -.08)
-    c = k.cena(e, f, elenco=['helena'])
-    lisa(c)
-    painel = lambda c: c.peca('painel', 'faisca-ordem-painel', 640, 116, 1.05)
-    painel(c)
+    # O pé fica no painel azul; a meia e o tênis esperam ao lado. Cada um chega e FICA no pé: a criança
+    # vê a meia vestida, depois o tênis por cima, e só então tudo volta para a outra ordem.
+    f = T('se eu trocar', .34)
     px, py, pk = 700, 250, 1.06
-    lado = [(1270, 58), (1270, 388)]
-    c.peca('pe', 'faisca-ordem-pe', px, py, pk)
-    veste, calca = T('primeiro a meia depois', .2), T('depois o tênis se', .05)
-    leva = lambda em, x, y: [dict(em=em, x=x, y=y, duracao=.28, arco=0), dict(em=mais(em, .3), x=px, y=py, duracao=.4, arco=0)]
-    rota = dict(meia=(px + 230, lado[0][1]), tenis=(px + 470, py))
-    for nome, onde, vai, pulsa in (('meia', lado[0], veste, T('a meia ou', .1)), ('tenis', lado[1], calca, T('o tênis primeiro', .12))):
-        c.peca(nome + '-solto', 'faisca-ordem-' + nome, *onde, pk, ate=mais(vai, .04), seca=True, pulsar=[pulsa])
-        c.peca(nome, 'faisca-ordem-' + nome, *onde, pk, de=vai, seca=True, mover=leva(mais(vai, .06), *rota[nome]))
-    k.som(mais(veste, .6), 'tecido', .5)
-    k.som(mais(calca, .66), 'madeira', .35)
+    lado = dict(meia=(1270, 58), tenis=(1270, 388))
+    rota = dict(meia=(px + 230, 58), tenis=(px + 470, py))
+
+    def pe_e_roupas(c, veste, calca, ultima, **pulsa):
+        lisa(c)
+        c.peca('painel', 'faisca-ordem-painel', 640, 116, 1.05)
+        c.peca('pe', 'faisca-ordem-pe', px, py, pk)
+        for nome, vai in (('meia', veste), ('tenis', calca)):
+            onde = lado[nome]
+            chega = mais(vai, .62)
+            c.peca(nome + '-solto', 'faisca-ordem-' + nome, *onde, pk, ate=mais(vai, .04), seca=True, **({'pulsar': [pulsa[nome]]} if nome in pulsa else {}))
+            # Na ordem trocada, a última vem pela frente do que já está no pé.
+            c.peca('por-cima-vem' if nome == ultima else nome, 'faisca-ordem-' + nome, *onde, pk, de=vai, seca=True, **({'ate': chega} if nome == ultima else {}),
+                   mover=[dict(em=mais(vai, .04), x=rota[nome][0], y=rota[nome][1], duracao=.24, arco=0), dict(em=mais(vai, .29), x=px, y=py, duracao=.3, arco=0)])
+            k.som(mais(vai, .5), dict(meia='tecido', tenis='madeira')[nome], dict(meia=.5, tenis=.35)[nome])
+
+    c = k.cena(e, f, elenco=['helena'])
+    pe_e_roupas(c, T('primeiro a meia depois', .16), T('depois o tênis se', .1), None, meia=T('a meia ou', .1), tenis=T('o tênis primeiro', .12))
     c.plano('detalhe', 'pe')
     k.gesto('helena', T('olha o meu pé', .1), 'apontar-d', 1.3, 'pe-5')
     k.gesto('helena', T('primeiro a meia depois', .2), 'apresentar', 1.6)
 
-    g = T('no jogo também é', -.08)
-    # Trocado: o tênis entra primeiro, e a meia só cabe por cima dele.
+    g = T('no jogo também é', .3)
+    # Trocado: o tênis entra primeiro e fica; a meia só cabe esticada por cima dele.
     c = k.cena(f, g, elenco=['helena'])
-    lisa(c)
-    painel(c)
-    tx, ty, tk = 690, 226, 1.35
-    poe, cobre = T('se eu trocar', .16), T('olha que confusão', -.3)
-    c.peca('pe', 'faisca-ordem-pe', tx, ty, tk)
-    c.peca('tenis', 'faisca-ordem-tenis', tx + 520, ty, tk, mover=[dict(em=poe, x=tx, y=ty, duracao=.5, arco=0)])
-    c.peca('por-cima', 'meia-esticada', tx, ty, tk, de=cobre, entradaX=tx + 200)
-    k.som(mais(poe, .44), 'madeira', .35)
-    k.som(mais(cobre, .2), 'tecido', .5)
+    cobre = T('olha que confusão', .25)
+    pe_e_roupas(c, cobre, T('se eu trocar', .5), 'meia')
+    c.peca('por-cima', 'meia-esticada', px, py, pk, de=mais(cobre, .59), seca=True)
     c.plano('detalhe', 'painel')
     k.gesto('helena', T('olha que confusão', .1), 'surpresa', 2)
 
@@ -226,18 +225,26 @@ def a01_p02():
     k = ClipeJogo('faisca-fin-quarto', [dict(id='helena', x=330, y=70, escala=1.16)])
     k.r['situacoes'] = [dict(acao='o gato anda quando o Andar está embaixo do Começar', ilustracao='bloco-andar-2')]
 
-    a = T('é para isso que servem', -.1)
+    # O jogo pronto, como na parte 1: o gato anda duas casas e pula. Depois dele, a mesa nova.
+    a = T('agora vamos montar o', -.05)
     c = k.cena(None, a, elenco=['helena'])
-    c.peca('palco-grande', 'cenario-praia', 640, 190, .98)
-    gx, gy = 640 + .98 * (CASA[0] * 1.5 - 55), 190 + .98 * (CASA[1] * 2.5 - 54)
-    c.peca('grande-gato', 'ator-gato', gx, gy, .98)
-    c.peca('pergunta', 'interrogacao', gx + 4, gy - 128, .68, de=T('por que ele não', .05), ate=T('porque ninguém contou', .4), entrada='crescer')
+    lisa(c)
+    e, px, py = .98, 640, 190
+    casa = lambda col: (px + e * (CASA[0] * (col + .5) - 55), py + e * (CASA[1] * 2.5 - 54))
+    c.peca('palco-grande', 'cenario-praia', px, py, e)
+    anda, pula = T('do gato que andou', .4), T('e depois pulou', .3)
+    passos = [dict(em=mais(anda, .5 * i), x=round(casa(2 + i)[0], 2), y=round(casa(2 + i)[1], 2), duracao=.45, arco=0) for i in range(2)]
+    c.peca('grande-gato', 'ator-gato', *casa(1), e, mover=[*passos, *salto(*casa(3), *casa(3), 95, pula, .6)])
+    k.som(anda, 'passo', .5)
     c.plano('conjunto', 'palco-grande')
-    k.gesto('helena', T('o gato está parado', .1), 'apresentar', 1)
+    k.gesto('helena', T('aquele jogo já estava', .1), 'apresentar', 1.1)
 
     b = T('agora é a sua vez', .02)
     c = k.cena(a, b).montar(aula, CHEIA, 'praia')
-    c.ator('gato', 1, 2)
+    lisa(c)
+    c.ator('gato', 0, 2)
+    x0, y0 = c.casa(0, 2)
+    c.peca('pergunta', 'interrogacao', x0 + 6, y0 - 66, .4, de=T('como a gente faz o', .05), ate=T('com os blocos', .4), entrada='crescer')
     toca = T('aparece o bloco começar', .15)
     c.parte('fantasma', f'{aula}-fantasma', ate=toca, pulsar=[T('olha a bandeira piscando', .1), T('olha a bandeira piscando', .9)])
     c.parte('bloco-comecar', f'{aula}-bloco-00-comecar', de=toca)
@@ -260,7 +267,7 @@ def a01_p02():
           (T('olha a bandeira piscando', .75), c.meio(f'{aula}-fantasma', .62, .75), False),
           (toca, c.meio(f'{aula}-fantasma', .62, .75), True),
           (abre, c.p(bx + bw * .6, by + bh * .7), True),
-          (T('com as pegadas é', .5), (na_gaveta[0] + 60, na_gaveta[1]), False),
+          (T('com as pegadas é', .5), (na_gaveta[0] + 235, na_gaveta[1] - 6), False),
           (pega, (na_gaveta[0] + 60, na_gaveta[1]), True),
           sai=mais(pega, .35))
     x, y = c.p(430, 330)
@@ -271,12 +278,19 @@ def a01_p02():
     c.plano('proximo', 'bloco-comecar', perto, cx, cy, de=toca, ate=volta, sai=.6)
     c.plano('conjunto', 'base', de=mais(volta, .6))
     bandeira = c.p(765, 199)
-    c.peca('contorno-bandeira', 'contorno-redondo', bandeira[0] - 60 * .6, bandeira[1] - 60 * .6, .6, de=T('tocar na bandeira verde', .1), seca=True)
+    c.peca('contorno-bandeira', 'contorno-redondo', bandeira[0] - 60 * .6, bandeira[1] - 60 * .6, .6, de=T('esta outra bandeira a', .3), seca=True)
 
-    c = k.cena(b, None, antes=T('tocar na bandeira verde', .3), elenco=['helena']).montar(aula, AO_LADO, 'praia')
-    c.ator('gato', 1, 2)
+    c = k.cena(b, None, antes=T('quando a gente tocar', .6), elenco=['helena']).montar(aula, AO_LADO, 'praia')
+    lisa(c)
+    c.ator('gato', 0, 2)
     c.parte('fantasma', f'{aula}-fantasma', pulsar=[T('toque na bandeira que', .1), T('toque na bandeira que', .9)])
+    # Um alvo por vez, na ordem dos toques: a mesa, a gaveta azul e a bandeira verde.
+    bx, by, bw, bh = c.m[gaveta + '-botao']
+    verde = T('agora toque na bandeira', .35)
+    c.peca('aberta-fim', 'gaveta-escolhida', *c.p(bx - 6, by - 6), c.e, de=T('abra a gaveta azul', .1), ate=mais(verde, -.3), seca=True)
     v = T('toque em verificar projeto', -.1)
+    bandeira = c.p(765, 199)
+    c.peca('contorno-verde', 'contorno-redondo', bandeira[0] - 60 * .56, bandeira[1] - 60 * .56, .56, de=verde, ate=v, seca=True)
     c.peca('verificar', 'botao-verificar', 1060, 860, 1, de=v, entrada='crescer')
     c.plano('conjunto', 'helena')
     k.gesto('helena', T('agora é a sua vez', .3), 'apresentar', 1.4)
@@ -296,9 +310,10 @@ def a01_p03():
 
     a = T('faz comigo um passinho', -.1)
     c = k.cena(None, a, elenco=['helena']).montar(aula, AO_LADO, 'praia', rodando=True)
+    lisa(c)
     fila(c)
-    x, y = c.casa(2, 2)
-    c.ator('gato', 1, 2, mover=[dict(em=T('o seu gato já anda', .35), x=round(x, 2), y=round(y, 2), duracao=.9, arco=0)])
+    x, y = c.casa(1, 2)
+    c.ator('gato', 0, 2, mover=[dict(em=T('o seu gato já anda', .35), x=round(x, 2), y=round(y, 2), duracao=.9, arco=0)])
     k.som(T('o seu gato já anda', .35), 'passo', .5)
     c.plano('conjunto', 'helena')
 
@@ -306,12 +321,14 @@ def a01_p03():
     c = k.cena(a, b, elenco=['helena'])
     c.plano('conjunto', 'helena', atores=[('helena', 960, 60, 1.16)])
     k.gesto('helena', T('um passinho e depois', .1), 'dedos-andando', 1)
-    k.gesto('helena', T('um pulo', .1), 'comemorar', .7)
+    # A criança imita: os pés da Helena saem do chão em "pulo", e ela já pousou quando a pausa começa.
+    k.gesto('helena', T('um pulo', -.22), 'pular', .57)
 
     d = T('agora é a sua vez', .02)
     c = k.cena(b, d, antes=T('e depois um pulo', .6)).montar(aula, CHEIA, 'praia')
+    lisa(c)
     fila(c)
-    c.ator('gato', 2, 2)
+    c.ator('gato', 1, 2)
     abre, pega = T('gaveta azul é este', .35), T('ele encaixa embaixo', -.2)
     fecha, gaveta = mais(pega, .12), f'{aula}-gaveta-mover'
     c.parte('gaveta', gaveta, de=abre, ate=fecha)
@@ -336,8 +353,9 @@ def a01_p03():
     c.plano('proximo', 'bloco-andar', perto, cx, cy)
 
     c = k.cena(d, None, antes=T('faz por último', .4), elenco=['helena']).montar(aula, AO_LADO, 'praia')
+    lisa(c)
     fila(c)
-    c.ator('gato', 1, 2)
+    c.ator('gato', 0, 2)
     v = T('toque em verificar projeto', -.1)
     c.peca('verificar', 'botao-verificar', 1060, 860, 1, de=v, entrada='crescer')
     c.plano('conjunto', 'helena')

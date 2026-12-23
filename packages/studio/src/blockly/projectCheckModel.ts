@@ -477,6 +477,10 @@ export function projectCheckAuthoring(workspace: unknown) {
       return project.kind !== 'pro' && blocksEnabled && extensions.has('game-2d')
         ? []
         : ['Este objetivo precisa de um projeto com blocos e a extensão Jogo 2D.']
+    if (rule.type === 'cenaVivaResult')
+      return project.kind !== 'pro' && blocksEnabled && extensions.has('cena-viva')
+        ? []
+        : ['Este objetivo precisa de um projeto com blocos e a extensão Cena Viva.']
     // Etapa 2 (18/10/2026): as ideias de programação também são lidas no CÓDIGO. No Pro elas
     // sempre valem (e "usar um bloco" nunca: não há blocos); com a Ponte a criança pode digitá-las.
     if (project.kind === 'pro')

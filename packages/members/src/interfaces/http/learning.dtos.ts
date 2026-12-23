@@ -1,6 +1,8 @@
 import { ValidationError } from '@sistemazero/core/errors'
 import type { FaiscaGameMomento } from '@sistemazero/core/learning'
 import {
+  CENA_DEEDS,
+  CENA_EVENTS,
   EXECUTION_COMPARES,
   EXECUTION_GAME_FIELDS,
   EXECUTION_KEYS,
@@ -779,6 +781,21 @@ export const InteractiveBlockSchema = t.Object({
    */
   semPerguntaFinal: t.Optional(t.Literal(true)),
 })
+/** O que aconteceu na partida da Cena Viva; os limites finos são do core (`isCenaVivaResultRule`). */
+const cenaResultSteps = () =>
+  t.Array(
+    t.Object({
+      does: t.Union(CENA_DEEDS.map((deed) => t.Literal(deed))),
+      who: t.Optional(t.String({ maxLength: 60 })),
+      near: t.Optional(t.String({ maxLength: 60 })),
+      columns: t.Optional(t.Integer({ minimum: -5, maximum: 5 })),
+      rows: t.Optional(t.Integer({ minimum: -3, maximum: 3 })),
+      when: t.Optional(t.Union(CENA_EVENTS.map((event) => t.Literal(event)))),
+      times: t.Optional(t.Integer({ minimum: 1, maximum: 20 })),
+    }),
+    { minItems: 1, maxItems: 10 },
+  )
+
 function sectionRuleSchema(context: ExecutionStepValidationContext) {
   const ExecutionSteps = t.Array(
     t.Union([
@@ -938,6 +955,11 @@ function sectionRuleSchema(context: ExecutionStepValidationContext) {
       type: t.Literal('gameCausality'),
       actor: t.String({ maxLength: 100 }),
       step: t.Union(GAME_CAUSALITY_STEPS.map((step) => t.Literal(step))),
+    }),
+    t.Object({
+      type: t.Literal('cenaVivaResult'),
+      start: t.Optional(cenaResultSteps()),
+      tap: t.Optional(t.Object({ who: t.String({ maxLength: 60 }), steps: cenaResultSteps() })),
     }),
     t.Object({
       type: t.Literal('changedGamePosition'),

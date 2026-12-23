@@ -1,16 +1,16 @@
 # Criação de Jogos · Faísca · produção em flat 2D
 
-São sete cursos curtos, com quatro vídeos cada: 28 clipes, 216 planos e quase 23 minutos (tempo estimado pela fala). Eles seguem o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). A revisão que deu forma a esta versão está em [REVIEW.md](REVIEW.md).
+São sete cursos curtos, com quatro vídeos cada: 28 clipes, 234 planos e pouco mais de 24 minutos (tempo estimado pela fala). Eles seguem o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). A revisão que deu forma a esta versão está em [REVIEW.md](REVIEW.md).
 
 | Ordem | Curso | A ideia | Vídeos | Tempo | Storyboard |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Oi, Gato! | Uma coisa acontece primeiro, a outra depois | a01-p01 a p04 | 3 min 18 s | [abrir](oi-gato.storyboard.md) |
-| 2 | Toca que eu pulo | Nada acontece até alguém tocar | a02-p01 a p04 | 3 min 15 s | [abrir](toca-que-eu-pulo.storyboard.md) |
-| 3 | O caminho da estrela | Uma casa de cada vez, por mais de um caminho | a03-p01 a p04 | 3 min 14 s | [abrir](o-caminho-da-estrela.storyboard.md) |
-| 4 | De novo, de novo! | O que está dentro do bloco se repete | a04-p01 a p04 | 3 min 17 s | [abrir](de-novo-de-novo.storyboard.md) |
-| 5 | Acende e apaga | A luz está apagada ou acesa | a05-p01 a p04 | 3 min 18 s | [abrir](acende-e-apaga.storyboard.md) |
-| 6 | Pega três estrelas! | Encostou, ganhou. Juntou três, acabou | a06-p01 a p04 | 3 min 5 s | [abrir](pega-tres-estrelas.storyboard.md) |
-| 7 | Meu jogo na mesa 3D | Juntar o que já sabe | a07-p01 a p04 | 3 min 17 s | [abrir](meu-jogo-na-mesa-3d.storyboard.md) |
+| 1 | Oi, Gato! | Uma coisa acontece primeiro, a outra depois | a01-p01 a p04 | 3 min 36 s | [abrir](oi-gato.storyboard.md) |
+| 2 | Toca que eu pulo | Nada acontece até alguém tocar | a02-p01 a p04 | 3 min 25 s | [abrir](toca-que-eu-pulo.storyboard.md) |
+| 3 | O caminho da estrela | Uma casa de cada vez, por mais de um caminho | a03-p01 a p04 | 3 min 27 s | [abrir](o-caminho-da-estrela.storyboard.md) |
+| 4 | De novo, de novo! | O que está dentro do bloco se repete | a04-p01 a p04 | 3 min 33 s | [abrir](de-novo-de-novo.storyboard.md) |
+| 5 | Acende e apaga | A luz está apagada ou acesa | a05-p01 a p04 | 3 min 23 s | [abrir](acende-e-apaga.storyboard.md) |
+| 6 | Pega três estrelas! | Encostou, ganhou. Juntou três, acabou | a06-p01 a p04 | 3 min 16 s | [abrir](pega-tres-estrelas.storyboard.md) |
+| 7 | Meu jogo na mesa 3D | Juntar o que já sabe | a07-p01 a p04 | 3 min 22 s | [abrir](meu-jogo-na-mesa-3d.storyboard.md) |
 
 No estúdio de vídeo os sete formam um curso só, `criacao-de-jogos-faisca`, e cada um é uma aula de 1 a 7. As falas para gravar estão em [vozes](../vozes/), uma por pessoa: Helena, Zappy, Dedé e Debinha.
 
@@ -34,13 +34,40 @@ python scripts/cursos/estudio/arte_cena_viva.py
 
 ### Oi, Gato! · parte 1 · Primeiro e depois (a01-p01)
 
-[Abrir o pacote editável no acervo privado](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p01-2026-12-23T15-03-19-957Z-528aa1.zip) · [Notas de câmera](aula-01.camera.json) · [Receita](../../../../../art/aulas/receitas/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p01.json)
+[Abrir o pacote editável no acervo privado](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p01-2026-12-23T15-32-49-344Z-9eee7b.zip) · [Notas de câmera](aula-01.camera.json) · [Receita](../../../../../art/aulas/receitas/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p01.json)
 
-São 54 segundos (1.621 quadros) em 1920 × 1080 a 30 fps, com a Helena e uma frase do Zappy. O clipe inclui 45 quadros de margem em cada ponta. Preserve as duas pausas de resposta: 3 s em 00:27,3 e 2 s em 00:50,5, no fim. O volume é o mesmo dos outros cursos da Faísca (−18 LUFS). O vídeo termina com o gato parado e o anel na bandeira. O que o gato faz primeiro fica para a criança descobrir no jogo.
+São 55 segundos (1.644 quadros) em 1920 × 1080 a 30 fps, com a Helena e uma frase do Zappy. O clipe inclui 45 quadros de margem em cada ponta. Preserve as pausas: 3 s em 00:27,3 para a criança responder, 1 s em 00:32,6 com a meia e o tênis já no pé e 2 s em 00:51,3, no fim. Cada peça que a Helena veste fica no pé até tudo voltar para a ordem trocada. O volume é o mesmo dos outros cursos da Faísca (−18 LUFS). O vídeo termina com o gato parado e o anel na bandeira. O que o gato faz primeiro fica para a criança descobrir no jogo.
 
 A arte própria sai de [`arte_oi_gato.py`](../../../../../scripts/cursos/estudio/arte_oi_gato.py): os três cartões, a meia por cima do tênis, a parede lisa do quarto e o jogo pronto, igual ao que a aula mostra. O pé, a meia e o tênis são os da Computação.
 
 O jogo da atividade fica parado até a criança tocar na bandeira verde, nos sete cursos. Antes, ele começava sozinho e entregava a resposta. O [teste da aula](../../../../../packages/community-kids/e2e-scenes/project-play.spec.ts) confere os sete; para ver um deles, abra `/project-play?oi-gato` na prévia local do Kids.
+
+### Oi, Gato! · parte 2 · O gato anda (a01-p02)
+
+[Pacote editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p02-2026-12-23T16-14-57-414Z-135c71.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p02-2026-12-23T16-14-57-414Z-135c71.pt-BR.vtt) · [Notas de câmera](aula-01.camera.json) · [Receita](../../../../../art/aulas/receitas/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p02.json)
+
+São 59 segundos (1.776 quadros), com a Helena. Preserve as pausas: 2 s em 00:11,6, depois de “Como a gente faz o gato andar?”, e 3 s em 00:41,5, antes de a criança tocar na bandeira verde. A mão mostra o Andar pela direita, sem tapar o Pular. O gato não anda na montagem: o resultado é da criança. A voz é a tomada `voz-870e572d04ff8a56f36b6e27`.
+
+### Oi, Gato! · parte 3 · E depois, pula (a01-p03)
+
+[Pacote editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p03-2026-12-23T16-14-57-409Z-c7cb73.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p03-2026-12-23T16-14-57-409Z-c7cb73.pt-BR.vtt) · [Notas de câmera](aula-01.camera.json) · [Receita](../../../../../art/aulas/receitas/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p03.json)
+
+São 46 segundos (1.393 quadros), com a Helena. No convite “um passinho… e, depois, um pulo!”, ela anda com os dedos e depois pula, com os pés fora do chão. Ela pousa antes da pausa de 4 s em 00:09,9, que é a vez da criança. A outra pausa, de 3 s, fica em 00:31,7, depois de “o que o gato faz por último?”. A voz é a tomada `voz-bb65530533b8e56d8ed1e9ad`.
+
+As duas partes têm 45 quadros de margem em cada ponta e o volume dos outros cursos (−18 LUFS). Elas são o modelo dos outros dezoito clipes que se passam no Estúdio.
+
+### Oi, Gato! · parte 4 · O gato do seu jeito (a01-p04)
+
+[Pacote editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p04-2026-12-23T16-10-53-172Z-bf4d71.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p04-2026-12-23T16-10-53-172Z-bf4d71.pt-BR.vtt) · [Receita](../../../../../art/aulas/receitas/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p04.json)
+
+O jogo começa com uma casa e um pulo. A Helena escolhe duas casas, toca na bandeira e conta cada passo. O menu reaparece para a criança fazer a própria escolha. Manter os cinco números visíveis, a pausa de 25,37 a 28,37 s e os dois toques de envio. A legenda revisada no acervo mantém o nome de cada botão na mesma linha.
+
+O clipe tem 1.340 quadros a 30 fps, com 45 quadros de margem por ponta e áudio a −18,4 LUFS. Para reproduzir a versão com voz, restaurar a tomada alinhada `voz-dd6e3078b399343588b378eb` do acervo privado. A receita da parte 4 pode ser gerada separadamente das demais.
+
+```powershell
+python -B scripts/cursos/estudio/receita_oi_gato_final.py
+bun scripts/cursos/estudio/producao.ts lote criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p04 1
+```
 
 ## Ensaio antes da voz
 
@@ -52,12 +79,10 @@ bun scripts/cursos/estudio/producao.ts ensaio criacao-de-jogos-faisca/criacao-de
 bun scripts/cursos/estudio/producao.ts filme-mudo criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p02 1
 ```
 
-Mais dois clipes do Oi, Gato! já têm receita e ensaio: **O gato anda** (a01-p02) e **E depois, pula** (a01-p03). Eles são o modelo dos outros dezoito clipes que se passam no Estúdio.
-
 ## Regras dos vídeos de montagem
 
 1. **O vídeo para antes do resultado.** A Helena monta, pergunta o que vai acontecer e espera. Quem toca na bandeira verde e descobre é a criança.
-2. **O toque é o gesto principal.** Um toque na gaveta, outro no bloco, e ele encaixa sozinho. A mão só arrasta na parte 2 de De novo, de novo!, porque o bloco precisa entrar no Repetir.
+2. **O toque é o gesto principal.** Um toque na gaveta, outro no bloco, e ele encaixa sozinho. A mão só arrasta em De novo, de novo!: na parte 2, o Pular entra no Repetir, e na parte 4, o sino.
 3. **A mão chega antes da palavra que nomeia** e toca junto dela. Depois sai de cima, para o bloco encaixado ficar à vista.
 4. **A tela começa inteira**, a câmera aproxima para o gesto e volta para o palco na hora da pergunta.
 5. **A tela final é a da atividade.** O último plano mostra o Estúdio como a criança vai encontrar, com o botão Verificar projeto.

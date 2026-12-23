@@ -6,6 +6,15 @@
     "efeitos": [
       {
         "em": {
+          "fala": "do gato que andou",
+          "offset": 0.4,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.5
+      },
+      {
+        "em": {
           "fala": "ele encaixa sozinho",
           "offset": 0.31,
           "vez": 1
@@ -59,6 +68,56 @@
   ],
   "pecas": [
     {
+      "id": "fundo-1",
+      "arte": "faisca-cv-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "agora vamos montar o",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "frente": false,
+      "fundoIntegral": true
+    },
+    {
+      "id": "fundo-2",
+      "arte": "faisca-cv-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "agora vamos montar o",
+        "offset": -0.35,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": false,
+      "fundoIntegral": true
+    },
+    {
+      "id": "fundo-3",
+      "arte": "faisca-cv-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "quando a gente tocar",
+        "offset": 0.6,
+        "vez": 1
+      },
+      "frente": false,
+      "fundoIntegral": true
+    },
+    {
       "id": "palco-grande-1",
       "arte": "faisca-cv-cenario-praia",
       "x": 640,
@@ -66,8 +125,8 @@
       "escala": 0.98,
       "entrada": "fixa",
       "ate": {
-        "fala": "é para isso que servem",
-        "offset": 0.2,
+        "fala": "agora vamos montar o",
+        "offset": 0.25,
         "vez": 1
       },
       "frente": true
@@ -80,11 +139,134 @@
       "escala": 0.98,
       "entrada": "fixa",
       "ate": {
-        "fala": "é para isso que servem",
-        "offset": 0.2,
+        "fala": "agora vamos montar o",
+        "offset": 0.25,
         "vez": 1
       },
-      "frente": true
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "do gato que andou",
+            "offset": 0.4,
+            "vez": 1
+          },
+          "x": 1067.93,
+          "y": 504.58,
+          "duracao": 0.45,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "do gato que andou",
+            "offset": 0.9,
+            "vez": 1
+          },
+          "x": 1260.67,
+          "y": 504.58,
+          "duracao": 0.45,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "e depois pulou",
+            "offset": 0.3,
+            "vez": 1
+          },
+          "x": 1260.67,
+          "y": 467.05,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "e depois pulou",
+            "offset": 0.3667,
+            "vez": 1
+          },
+          "x": 1260.67,
+          "y": 438.9,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "e depois pulou",
+            "offset": 0.4333,
+            "vez": 1
+          },
+          "x": 1260.67,
+          "y": 420.14,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "e depois pulou",
+            "offset": 0.5,
+            "vez": 1
+          },
+          "x": 1260.67,
+          "y": 410.75,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "e depois pulou",
+            "offset": 0.5667,
+            "vez": 1
+          },
+          "x": 1260.67,
+          "y": 410.75,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "e depois pulou",
+            "offset": 0.6333,
+            "vez": 1
+          },
+          "x": 1260.67,
+          "y": 420.14,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "e depois pulou",
+            "offset": 0.7,
+            "vez": 1
+          },
+          "x": 1260.67,
+          "y": 438.9,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "e depois pulou",
+            "offset": 0.7667,
+            "vez": 1
+          },
+          "x": 1260.67,
+          "y": 467.05,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "e depois pulou",
+            "offset": 0.8333,
+            "vez": 1
+          },
+          "x": 1260.67,
+          "y": 504.58,
+          "duracao": 0.0659,
+          "arco": 0
+        }
+      ]
     },
     {
       "id": "moldura-2",
@@ -94,8 +276,8 @@
       "escala": 1.05,
       "entrada": "fixa",
       "de": {
-        "fala": "é para isso que servem",
-        "offset": -0.4,
+        "fala": "agora vamos montar o",
+        "offset": -0.35,
         "vez": 1
       },
       "ate": {
@@ -113,8 +295,8 @@
       "escala": 0.94,
       "entrada": "fixa",
       "de": {
-        "fala": "tocar na bandeira verde",
-        "offset": 0.3,
+        "fala": "quando a gente tocar",
+        "offset": 0.6,
         "vez": 1
       },
       "frente": true
@@ -127,8 +309,8 @@
       "escala": 1.05,
       "entrada": "fixa",
       "de": {
-        "fala": "é para isso que servem",
-        "offset": -0.4,
+        "fala": "agora vamos montar o",
+        "offset": -0.35,
         "vez": 1
       },
       "ate": {
@@ -147,8 +329,8 @@
       "escala": 0.94,
       "entrada": "fixa",
       "de": {
-        "fala": "tocar na bandeira verde",
-        "offset": 0.3,
+        "fala": "quando a gente tocar",
+        "offset": 0.6,
         "vez": 1
       },
       "frente": true,
@@ -162,8 +344,8 @@
       "escala": 1.05,
       "entrada": "fixa",
       "de": {
-        "fala": "é para isso que servem",
-        "offset": -0.4,
+        "fala": "agora vamos montar o",
+        "offset": -0.35,
         "vez": 1
       },
       "ate": {
@@ -182,8 +364,8 @@
       "escala": 0.94,
       "entrada": "fixa",
       "de": {
-        "fala": "tocar na bandeira verde",
-        "offset": 0.3,
+        "fala": "quando a gente tocar",
+        "offset": 0.6,
         "vez": 1
       },
       "frente": true,
@@ -197,8 +379,8 @@
       "escala": 1.05,
       "entrada": "fixa",
       "de": {
-        "fala": "é para isso que servem",
-        "offset": -0.4,
+        "fala": "agora vamos montar o",
+        "offset": -0.35,
         "vez": 1
       },
       "ate": {
@@ -217,8 +399,8 @@
       "escala": 0.94,
       "entrada": "fixa",
       "de": {
-        "fala": "tocar na bandeira verde",
-        "offset": 0.3,
+        "fala": "quando a gente tocar",
+        "offset": 0.6,
         "vez": 1
       },
       "frente": true,
@@ -232,8 +414,8 @@
       "escala": 0.44888,
       "entrada": "fixa",
       "de": {
-        "fala": "é para isso que servem",
-        "offset": -0.4,
+        "fala": "agora vamos montar o",
+        "offset": -0.35,
         "vez": 1
       },
       "ate": {
@@ -251,8 +433,8 @@
       "escala": 0.40185,
       "entrada": "fixa",
       "de": {
-        "fala": "tocar na bandeira verde",
-        "offset": 0.3,
+        "fala": "quando a gente tocar",
+        "offset": 0.6,
         "vez": 1
       },
       "frente": true
@@ -260,13 +442,13 @@
     {
       "id": "ator-gato-2",
       "arte": "faisca-cv-ator-gato",
-      "x": 1180.84,
+      "x": 1092.56,
       "y": 465.5,
       "escala": 0.44888,
       "entrada": "fixa",
       "de": {
-        "fala": "é para isso que servem",
-        "offset": -0.4,
+        "fala": "agora vamos montar o",
+        "offset": -0.35,
         "vez": 1
       },
       "ate": {
@@ -279,13 +461,13 @@
     {
       "id": "ator-gato-3",
       "arte": "faisca-cv-ator-gato",
-      "x": 1449.3,
+      "x": 1370.27,
       "y": 446.45,
       "escala": 0.40185,
       "entrada": "fixa",
       "de": {
-        "fala": "tocar na bandeira verde",
-        "offset": 0.3,
+        "fala": "quando a gente tocar",
+        "offset": 0.6,
         "vez": 1
       },
       "frente": true
@@ -298,8 +480,8 @@
       "escala": 1.05,
       "entrada": "fixa",
       "de": {
-        "fala": "é para isso que servem",
-        "offset": -0.4,
+        "fala": "agora vamos montar o",
+        "offset": -0.35,
         "vez": 1
       },
       "ate": {
@@ -330,8 +512,8 @@
       "escala": 0.94,
       "entrada": "fixa",
       "de": {
-        "fala": "tocar na bandeira verde",
-        "offset": 0.3,
+        "fala": "quando a gente tocar",
+        "offset": 0.6,
         "vez": 1
       },
       "frente": true,
@@ -430,6 +612,26 @@
       "seca": true
     },
     {
+      "id": "aberta-fim-3",
+      "arte": "faisca-cv-gaveta-escolhida",
+      "x": 665.04,
+      "y": 270.22,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "de": {
+        "fala": "abra a gaveta azul",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora toque na bandeira",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
       "id": "contorno-andar-2",
       "arte": "faisca-cv-contorno-andar",
       "x": 433.95,
@@ -457,13 +659,33 @@
       "escala": 0.6,
       "entrada": "fixa",
       "de": {
-        "fala": "tocar na bandeira verde",
-        "offset": 0.1,
+        "fala": "esta outra bandeira a",
+        "offset": 0.3,
         "vez": 1
       },
       "ate": {
         "fala": "agora é a sua vez",
         "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-verde-3",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 1335.5,
+      "y": 223.46,
+      "escala": 0.56,
+      "entrada": "fixa",
+      "de": {
+        "fala": "agora toque na bandeira",
+        "offset": 0.35,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toque em verificar projeto",
+        "offset": -0.1,
         "vez": 1
       },
       "frente": true,
@@ -503,19 +725,19 @@
       ]
     },
     {
-      "id": "pergunta-1",
+      "id": "pergunta-2",
       "arte": "faisca-cv-interrogacao",
-      "x": 879.2,
-      "y": 376.58,
-      "escala": 0.68,
+      "x": 1098.56,
+      "y": 399.5,
+      "escala": 0.4,
       "entrada": "crescer",
       "de": {
-        "fala": "por que ele não",
+        "fala": "como a gente faz o",
         "offset": 0.05,
         "vez": 1
       },
       "ate": {
-        "fala": "porque ninguém contou",
+        "fala": "com os blocos",
         "offset": 0.4,
         "vez": 1
       },
@@ -536,7 +758,7 @@
       "frente": true
     },
     {
-      "id": "toque13-2",
+      "id": "toque15-2",
       "arte": "faisca-cv-toque",
       "x": 535.3,
       "y": 186.75,
@@ -556,7 +778,7 @@
       "seca": true
     },
     {
-      "id": "toque14-2",
+      "id": "toque16-2",
       "arte": "faisca-cv-toque",
       "x": 323.28,
       "y": 296.16,
@@ -576,7 +798,7 @@
       "seca": true
     },
     {
-      "id": "toque15-2",
+      "id": "toque17-2",
       "arte": "faisca-cv-toque",
       "x": 522.3,
       "y": 163.65,
@@ -653,8 +875,8 @@
             "offset": -0.05,
             "vez": 1
           },
-          "x": 525.86,
-          "y": 190.77,
+          "x": 700.86,
+          "y": 184.77,
           "duracao": 0.5,
           "arco": 0
         },
@@ -688,12 +910,12 @@
     {
       "ator": "helena",
       "em": {
-        "fala": "o gato está parado",
+        "fala": "aquele jogo já estava",
         "offset": 0.1,
         "vez": 1
       },
       "pose": "apresentar",
-      "segundos": 1
+      "segundos": 1.1
     },
     {
       "ator": "helena",
@@ -723,7 +945,9 @@
             "selo-2",
             "palco-2",
             "cena-2",
+            "fundo-2",
             "ator-gato-2",
+            "pergunta-2",
             "fantasma-2",
             "bloco-comecar-2",
             "gaveta-2",
@@ -731,9 +955,9 @@
             "contorno-andar-2",
             "sai-andar-2",
             "bloco-andar-2",
-            "toque13-2",
-            "toque14-2",
             "toque15-2",
+            "toque16-2",
+            "toque17-2",
             "mao-2",
             "contorno-bandeira-2"
           ],
@@ -742,8 +966,8 @@
         }
       ],
       "ate": {
-        "fala": "é para isso que servem",
-        "offset": -0.1,
+        "fala": "agora vamos montar o",
+        "offset": -0.05,
         "vez": 1
       }
     },
@@ -757,14 +981,14 @@
       "saidaS": 0,
       "compor": [
         {
-          "ids": ["palco-grande-1", "grande-gato-1", "pergunta-1", "helena"],
+          "ids": ["fundo-1", "palco-grande-1", "grande-gato-1", "helena"],
           "ocultar": true,
           "firme": true
         }
       ],
       "de": {
-        "fala": "é para isso que servem",
-        "offset": -0.1,
+        "fala": "agora vamos montar o",
+        "offset": -0.05,
         "vez": 1
       },
       "ate": {
@@ -841,8 +1065,11 @@
             "selo-3",
             "palco-3",
             "cena-3",
+            "fundo-3",
             "ator-gato-3",
             "fantasma-3",
+            "aberta-fim-3",
+            "contorno-verde-3",
             "verificar-3",
             "helena"
           ],
@@ -877,7 +1104,9 @@
             "selo-2",
             "palco-2",
             "cena-2",
+            "fundo-2",
             "ator-gato-2",
+            "pergunta-2",
             "fantasma-2",
             "bloco-comecar-2",
             "gaveta-2",
@@ -885,9 +1114,9 @@
             "contorno-andar-2",
             "sai-andar-2",
             "bloco-andar-2",
-            "toque13-2",
-            "toque14-2",
             "toque15-2",
+            "toque16-2",
+            "toque17-2",
             "mao-2",
             "contorno-bandeira-2"
           ],

@@ -24,7 +24,7 @@ Duração estimada: 50 s (pela fala) · Elenco: Helena · Cenário: `mesa-de-bri
 
 ## Clipe criacao-de-jogos-faisca-a07-p02 · O gato chega à estrela
 
-Duração estimada: 53 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 55 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -32,9 +32,10 @@ Duração estimada: 53 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 2 | “Lembra do primeiro bloco?” | médio da professora | A Helena olha para a câmera, com o Estúdio ao fundo. **Pausa de 2 s.** | Helena `escuta` | Estúdio | puxar da memória |
 | 3 | “ele vai para a mesa de montar.” | conjunto | A gaveta amarela abre, a mão toca no Começar e ele vai para o espaço livre, ao lado do grupo pronto. | só a voz da Helena | grupo pronto | encaixe |
 | 4 | “Embaixo dele vai o Andar,” | próximo | A gaveta azul abre, a mão toca no Andar e ele encaixa embaixo do Começar. Só um. | só a voz da Helena | grupo pronto | encaixe |
-| 5 | “De quantos Andar o gato precisa?” | próximo | O palco 3D: as casas entre o gato e a estrela ficam visíveis, sem número. **Pausa de 4 s.** | Helena `escuta` | tudo | contar |
-| 6 | “olhe onde ele parou e ponha mais um.” | médio da professora | A Helena fala com calma, perto da câmera. | Helena `apresentar` | Estúdio | dar segurança para tentar |
-| 7 | “Agora é a sua vez!” | conjunto | O Começar e o Andar somem da mesa; fica o grupo pronto. | Helena `apresentar` | palco | passar a vez |
+| 5 | “Conte cada casa em que ele vai pisar,” | próximo | O palco 3D. A casa vazia acende e, depois, a casa da estrela. O gato não anda. | só a voz da Helena | gato | contar passos, não o espaço entre eles |
+| 6 | “De quantos Andar ele precisa?” | próximo | O palco 3D: a casa vazia e a casa da estrela ficam visíveis, sem número. **Pausa de 4 s.** | Helena `escuta` | tudo | contar |
+| 7 | “olhe onde ele parou e ponha mais um.” | médio da professora | A Helena fala com calma, perto da câmera. | Helena `apresentar` | Estúdio | dar segurança para tentar |
+| 8 | “Agora é a sua vez!” | conjunto | O Começar e o Andar somem da mesa; fica o grupo pronto. | Helena `apresentar` | palco | passar a vez |
 
 **Termina em:** grupo do Encostar na mesa, espaço livre ao lado e gato longe da estrela.
 
@@ -61,12 +62,12 @@ Duração estimada: 40 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estu
 
 ## Clipe criacao-de-jogos-faisca-a07-p04 · O jogo é seu
 
-Duração estimada: 54 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 57 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Quando começa, o gato anda.” | conjunto | O Estúdio com os três grupos. Cada grupo acende na sua frase, e o palco mostra o que ele faz. | Helena `apontar-d` | os outros grupos | reconhecer o que já sabe |
-| 2 | “E tudo isso foi você quem montou.” | médio da professora | A Helena perto da câmera, com o Estúdio ao fundo. | Helena `comemorar` | Estúdio | reconhecer a autoria |
+| 2 | “Você fez o gato andar até a estrela e pular com o seu toque!” | médio da professora | A Helena perto da câmera, com o Estúdio ao fundo. | Helena `comemorar` | Estúdio | reconhecer a autoria |
 | 3 | “Dá para trocar o som, pôr uma carinha ou fazer o gato pular de novo.” | conjunto | As gavetas rosa, roxa e laranja pulsam, uma em cada ideia. Nada é escolhido. | só a voz da Helena | mesa e palco | abrir possibilidades |
 | 4 | “Conta para quem está perto de você!” | médio da professora | A Helena põe a mão na orelha e escuta. **Pausa de 5 s.** | Helena `escuta` | Estúdio | dizer a própria ideia |
 | 5 | “Mude uma coisa de cada vez e veja como ficou.” | conjunto | A bandeira verde pulsa ao lado dos blocos. | Helena `apresentar` | blocos | como experimentar |

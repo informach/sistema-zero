@@ -216,12 +216,12 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Ponha a mãozinha e, embaixo dela, a lâmpada acesa. Depois, toque na lâmpada do palco. Funcionou? Toque em Verificar projeto."
+        "text": "Ponha a mãozinha e, embaixo dela, a lâmpada acesa. Toque na bandeira verde e, depois, na lâmpada do palco. Funcionou? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-3",
-      "plannedVideo": "Título: O gato espera a luz\n\nA luz acendeu! Só que o gato nem ligou. Vamos fazer ele acordar? Agora quem vai fazer alguma coisa é o gato. Então, primeiro, eu toco no gato, embaixo do palco. Ele ficou marcado. Na gaveta amarela tem um bloco com a lâmpada brilhando. É o Ao acender. Eu toco nele. E, da gaveta azul, eu ponho o Pular. A lâmpada espera o seu toque. O gato espera a luz. E se a luz ficar apagada, o gato pula? Agora é a sua vez! Toque no gato, ponha o Ao acender e, embaixo dele, o Pular. Depois, toque na bandeira verde e acenda a luz. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a05-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/acende-e-apaga.storyboard.md."
+      "plannedVideo": "Título: O gato espera a luz\n\nA luz acendeu! Só que o gato nem ligou. Vamos fazer ele acordar? Agora quem vai fazer alguma coisa é o gato. Então, primeiro, eu toco no gato, embaixo do palco. Ele ficou marcado. Na gaveta amarela tem um bloco com a lâmpada brilhando. É o Ao acender. Eu toco nele. E, da gaveta azul, eu ponho o Pular. A lâmpada espera o seu toque. O gato espera a luz. E se a luz ficar apagada, o gato pula? Agora é a sua vez! Toque no gato, embaixo do palco. Ponha o Ao acender e, embaixo dele, o Pular. Depois, toque na bandeira verde: fica escuro outra vez. Agora toque na lâmpada do palco. O gato pulou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a05-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/acende-e-apaga.storyboard.md."
     },
     {
       "key": "ponte-parte-3",
@@ -233,14 +233,14 @@
     },
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: No claro, do seu jeito\n\nEu também acendo, olha só! Que luz bonita, Zappy! E você, o que gosta de fazer quando o dia clareia? Mostra com o corpo! O gato também pode fazer mais uma coisa no claro. Pode ser uma carinha, ou outro pulo. Primeiro, eu toco no bloco Ao acender. Assim, o bloco novo vai para o lugar certo. Depois, eu abro uma gaveta e escolho. O que o seu gato vai fazer quando a luz chegar? Agora é a sua vez! Escolha mais uma coisa, toque na bandeira verde e acenda a luz. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a05-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/acende-e-apaga.storyboard.md."
+      "plannedVideo": "Título: No claro, do seu jeito\n\nEu também acendo, olha só! Que luz bonita, Zappy! E você, o que gosta de fazer quando o dia clareia? Mostra com o corpo! O gato também pode fazer mais uma coisa no claro. Pode ser uma carinha, ou outro pulo. Primeiro, eu toco no bloco Ao acender. Assim, o bloco novo vai para o lugar certo. Depois, eu abro uma gaveta e escolho. O que o seu gato vai fazer quando a luz chegar? Agora é a sua vez! Se quiser, experimente mais uma coisa. Toque na bandeira verde e acenda a luz. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a05-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/acende-e-apaga.storyboard.md."
     },
     {
       "key": "ponte-parte-4",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque no bloco Ao acender e ponha mais uma coisa para o gato fazer. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+        "text": "Se quiser, toque no bloco Ao acender e ponha mais uma coisa para o gato fazer. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
       }
     },
     {
@@ -1033,16 +1033,32 @@
         "blockIds": ["video-parte-2"],
         "projectChecks": [
           {
-            "id": "acender-ao-tocar",
-            "label": "O toque acende a luz.",
+            "id": "acender-na-maozinha",
+            "label": "O toque tem o bloco da lâmpada acesa.",
             "hint": "Ponha a mãozinha, da gaveta amarela. A lâmpada acesa, da gaveta roxa, fica embaixo dela.",
             "rule": {
               "type": "usesBlock",
               "blockType": "sz_cv_luz",
+              "withinBlock": "sz_frame_cv_tocar",
               "fields": {
                 "LUZ": "acender"
-              },
-              "withinBlock": "sz_frame_cv_tocar"
+              }
+            }
+          },
+          {
+            "id": "acender-ao-tocar",
+            "label": "O toque na lâmpada acende a luz.",
+            "hint": "Olhe a figura na mãozinha. Para acender, escolha a lâmpada.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:lampada",
+                "steps": [
+                  {
+                    "does": "light-on"
+                  }
+                ]
+              }
             }
           }
         ]
@@ -1062,13 +1078,53 @@
         "blockIds": ["video-parte-3"],
         "projectChecks": [
           {
+            "id": "acender-na-maozinha-de-novo",
+            "label": "O toque tem o bloco da lâmpada acesa.",
+            "hint": "Ponha a mãozinha, da gaveta amarela. A lâmpada acesa, da gaveta roxa, fica embaixo dela.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_luz",
+              "withinBlock": "sz_frame_cv_tocar",
+              "fields": {
+                "LUZ": "acender"
+              }
+            }
+          },
+          {
+            "id": "acender-ao-tocar-de-novo",
+            "label": "O toque na lâmpada acende a luz.",
+            "hint": "Olhe a figura na mãozinha. Para acender, escolha a lâmpada.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:lampada",
+                "steps": [
+                  {
+                    "does": "light-on"
+                  }
+                ]
+              }
+            }
+          },
+          {
             "id": "pular-no-claro",
             "label": "O gato pula quando a luz acende.",
             "hint": "Toque no gato, embaixo do palco. Depois, ponha o Ao acender e o Pular.",
             "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_pular",
-              "withinBlock": "sz_frame_cv_acender"
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:lampada",
+                "steps": [
+                  {
+                    "does": "light-on"
+                  },
+                  {
+                    "does": "jump",
+                    "who": "pronta:gato",
+                    "when": "acender"
+                  }
+                ]
+              }
             }
           }
         ]
@@ -1088,16 +1144,32 @@
         "blockIds": ["video-parte-4", "projeto"],
         "projectChecks": [
           {
-            "id": "acender-ao-tocar-no-fim",
-            "label": "O toque acende a luz.",
+            "id": "acender-na-maozinha-no-fim",
+            "label": "O toque tem o bloco da lâmpada acesa.",
             "hint": "Ponha a mãozinha, da gaveta amarela. A lâmpada acesa, da gaveta roxa, fica embaixo dela.",
             "rule": {
               "type": "usesBlock",
               "blockType": "sz_cv_luz",
+              "withinBlock": "sz_frame_cv_tocar",
               "fields": {
                 "LUZ": "acender"
-              },
-              "withinBlock": "sz_frame_cv_tocar"
+              }
+            }
+          },
+          {
+            "id": "acender-ao-tocar-no-fim",
+            "label": "O toque na lâmpada acende a luz.",
+            "hint": "Olhe a figura na mãozinha. Para acender, escolha a lâmpada.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:lampada",
+                "steps": [
+                  {
+                    "does": "light-on"
+                  }
+                ]
+              }
             }
           },
           {
@@ -1105,9 +1177,20 @@
             "label": "O gato pula quando a luz acende.",
             "hint": "Toque no gato, embaixo do palco. Depois, ponha o Ao acender e o Pular.",
             "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_pular",
-              "withinBlock": "sz_frame_cv_acender"
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:lampada",
+                "steps": [
+                  {
+                    "does": "light-on"
+                  },
+                  {
+                    "does": "jump",
+                    "who": "pronta:gato",
+                    "when": "acender"
+                  }
+                ]
+              }
             }
           }
         ],

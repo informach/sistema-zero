@@ -20,7 +20,7 @@ Quatro partes curtas, sempre na mesma ordem, para a criança saber o que vem dep
 | Mostrar, passar a vez e esperar | Pausa de 2 a 4 s em toda pergunta, com a Helena em escuta |
 | Situações conhecidas | Meia e tênis, estátua, quintal, dança, luz do quarto, brinquedos |
 | Errar pouco e retomar | O projeto continua de uma parte para a outra; o objetivo diz o que falta |
-| Vídeo curto | De 40 a 61 s por parte |
+| Vídeo curto | De 40 a 70 s por parte |
 
 ## O que foi corrigido nas atividades
 
@@ -33,3 +33,24 @@ Quatro partes curtas, sempre na mesma ordem, para a criança saber o que vem dep
 ## Vídeos e atividades juntos
 
 Cada vídeo termina na tela que a criança encontra logo abaixo. O vídeo mostra o gesto e para antes do resultado, então a atividade continua sendo uma descoberta.
+
+## Segunda revisão (23/12/2026)
+
+Sete projetos com os blocos certos e o jogo errado passavam na conferência. Agora ela olha o que acontece na partida, e os sete são recusados, cada um com a pista do próprio erro.
+
+| Curso | O que passava | O que a parte confere agora |
+| --- | --- | --- |
+| Oi, Gato! | Pular antes de andar | O gato anda e, depois, pula |
+| Toca que eu pulo | Só o som | O mesmo toque faz o gato pular e tocar o som |
+| O caminho da estrela | Parar antes da estrela | Parte 2: parar embaixo dela. Partes 3 e 4: chegar e tocar o sino, por qualquer caminho |
+| De novo, de novo! | Repetir uma nota sem o pulo | O Pular dentro do Repetir que mudou de número |
+| Acende e apaga | O toque no gato | O toque na lâmpada acende a luz |
+| Pega três estrelas! | Terminar com zero estrelas | Três encontros, três estrelas, o som e a festa |
+| Meu jogo na mesa 3D | Andar para o lado errado | Chegar à estrela e ganhar |
+
+- A faixa da aula mostra uma pista por vez, a do primeiro objetivo que falta. Por isso eles vão do mais simples ao que a parte ensina.
+- A parte 4 só protege o que já funcionava. Som, cor e carinha são livres ("Se quiser, experimente…").
+- Em Oi, Gato!, o gato da montagem começa na primeira casa, e cada número de 1 a 5 leva a um lugar diferente. No jogo pronto da parte 1 ele continua na segunda.
+- Falas e recados: o jogo pronto e a mesa nova são apresentados como dois jogos, a bandeira verde entra na ordem dos toques e as contas falam das casas em que o gato pisa.
+
+Os testes ficam em `docs/aulas-interativas-tecnico/qa/faixa-faisca-cena-viva.test.ts` ("a conferência olha o que acontece no jogo").

@@ -173,19 +173,19 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque no número do Repetir e escolha outro. Funcionou? Toque em Verificar projeto."
+        "text": "Toque no número do Repetir e escolha outro. Toque na bandeira verde. Funcionou? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: A música da dança\n\nToda dança fica melhor com música. Vamos pôr um sino? Na gaveta rosa, este bloco tem um sino. Eu toco nele, e ele encaixa depois do Repetir. Olha onde ele ficou: do lado de fora. Então ele toca uma vez só, quando os pulos acabam. E se o sino ficar lá dentro? Que ideia, Zappy! Lá dentro, ele repete junto com o pulo. Só um segredo: se o sapo pula sem parar, o final nunca chega. Para ouvir o sino no fim, escolha um número. E a sua dança, vai ter o sino dentro ou no fim? Agora é a sua vez! Ponha o sino e toque na bandeira verde. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a04-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/de-novo-de-novo.storyboard.md."
+      "plannedVideo": "Título: A música da dança\n\nO seu sapo está pulando sem parar? Toque no botão vermelho, do quadradinho, e ele para. Toda dança fica melhor com música. Vamos pôr um sino? Na gaveta rosa, este bloco tem um sino. Eu toco nele, e ele encaixa depois do Repetir. Olha onde ele ficou: do lado de fora. O sapo dá três pulos e, no fim, o sino toca uma vez só. E se o sino ficar lá dentro? Que ideia, Zappy! Eu seguro o sino, levo com o dedo e solto embaixo do Pular. Agora são três pulos e três sinos. Só um segredo: se o sapo pula sem parar, o final nunca chega. Para ouvir o sino no fim, escolha um número. E a sua dança, vai ter o sino dentro ou no fim? Agora é a sua vez! Se quiser, experimente o sino. Toque na bandeira verde e escute. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a04-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/de-novo-de-novo.storyboard.md."
     },
     {
       "key": "ponte-parte-4",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha quantas vezes ele pula e ponha um sino na dança. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+        "text": "O sapo não para? Toque no botão vermelho. Se quiser, mude o número e ponha um sino na dança. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
       }
     },
     {
@@ -815,16 +815,31 @@
         "blockIds": ["video-parte-3"],
         "projectChecks": [
           {
+            "id": "pulo-continua-dentro",
+            "label": "O pulo continua dentro do Repetir.",
+            "hint": "Falta o pulo. Ponha o Pular dentro do Repetir.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_pular",
+              "withinBlock": "sz_cv_repetir"
+            }
+          },
+          {
             "id": "mais-vezes",
-            "label": "O sapo repete mais de duas vezes.",
-            "hint": "Toque no número do bloco Repetir e escolha outro.",
+            "label": "O sapo pula mais de duas vezes.",
+            "hint": "Toque no número do Repetir que tem o Pular e escolha outro.",
             "rule": {
               "type": "usesBlock",
               "blockType": "sz_cv_repetir",
+              "withinBlock": "sz_frame_cv_comecar",
               "fieldOptions": {
                 "VEZES": ["3", "4", "sempre"]
               },
-              "withinBlock": "sz_frame_cv_comecar"
+              "inputBlocks": {
+                "FAZER": {
+                  "blockType": "sz_cv_pular"
+                }
+              }
             }
           }
         ]
@@ -844,9 +859,9 @@
         "blockIds": ["video-parte-4", "projeto"],
         "projectChecks": [
           {
-            "id": "pular-de-novo-no-fim",
-            "label": "O pulo está dentro do Repetir.",
-            "hint": "Ponha o Repetir, da gaveta laranja. Depois, solte o Pular dentro dele.",
+            "id": "pulo-continua-dentro-no-fim",
+            "label": "O pulo continua dentro do Repetir.",
+            "hint": "Falta o pulo. Ponha o Pular dentro do Repetir.",
             "rule": {
               "type": "usesBlock",
               "blockType": "sz_cv_pular",

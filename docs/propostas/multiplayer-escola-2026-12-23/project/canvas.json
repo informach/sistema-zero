@@ -1,0 +1,190 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T18:00:00Z"
+ },
+ "title": "Multiplayer na escola: a sala da turma",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 220,
+   "w": 1440,
+   "h": 921,
+   "title": "Mapa"
+  },
+  "Aluno-JogarComATurma.dc.html": {
+   "x": 0,
+   "y": 1521,
+   "w": 1200,
+   "h": 522,
+   "title": "Aluno: aba Jogar com a turma"
+  },
+  "Aluno-SalasDaTurma.dc.html": {
+   "x": 0,
+   "y": 2683,
+   "w": 1024,
+   "h": 505,
+   "title": "Aluno: salas da turma"
+  },
+  "Aluno-Tirado.dc.html": {
+   "x": 1104,
+   "y": 2683,
+   "w": 1024,
+   "h": 640,
+   "title": "Aluno: a escola tirou da sala"
+  },
+  "Escola-Turma-Salas.dc.html": {
+   "x": 0,
+   "y": 3963,
+   "w": 1440,
+   "h": 939,
+   "title": "Escola: turma, aba Salas de jogo"
+  },
+  "Escola-Encerrar.dc.html": {
+   "x": 1520,
+   "y": 3963,
+   "w": 1440,
+   "h": 939,
+   "title": "Escola: encerrar a sala"
+  },
+  "Escola-Tirar.dc.html": {
+   "x": 3040,
+   "y": 3963,
+   "w": 1440,
+   "h": 939,
+   "title": "Escola: tirar da sala"
+  },
+  "Escola-Combinados.dc.html": {
+   "x": 4560,
+   "y": 3963,
+   "w": 1440,
+   "h": 485,
+   "title": "Escola: combinado das salas de jogo"
+  },
+  "Escola-Unidade.dc.html": {
+   "x": 0,
+   "y": 5542,
+   "w": 1440,
+   "h": 711,
+   "title": "Escola: visão da unidade (coordenação)"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Aluno-JogarComATurma.dc.html",
+  "Aluno-SalasDaTurma.dc.html",
+  "Aluno-Tirado.dc.html",
+  "Escola-Turma-Salas.dc.html",
+  "Escola-Encerrar.dc.html",
+  "Escola-Tirar.dc.html",
+  "Escola-Combinados.dc.html",
+  "Escola-Unidade.dc.html"
+ ],
+ "notes": {
+  "tMapa": {
+   "x": 0,
+   "y": 0,
+   "text": "Mapa",
+   "kind": "title1",
+   "maxW": 1440
+  },
+  "tAbre": {
+   "x": 0,
+   "y": 1301,
+   "text": "Aluno: quem abre a sala",
+   "kind": "title1",
+   "maxW": 1440
+  },
+  "n-Aluno-JogarComATurma.dc.html": {
+   "x": 0,
+   "y": 2083,
+   "w": 640,
+   "text": "A mesma seção \"Jogar junto\" já aprovada, na variante da escola (sessão do crachá no tablet). Sem link de convite: a sala fica visível só para a turma do aluno, e o servidor recusa qualquer pessoa de outra turma ou de outra escola (contrato aprovado school-rooms). O nome é o do crachá (\"Bruno T.\"). Aparece quando o combinado \"Os alunos jogam juntos online\" da turma está ligado e o projeto tem a extensão Multiplayer. Os limites são os mesmos da família: 3 salas por aluno e 4 pessoas por sala.",
+   "fill": "orange",
+   "size": "m"
+  },
+  "tColega": {
+   "x": 0,
+   "y": 2463,
+   "text": "Aluno: colega da turma",
+   "kind": "title1",
+   "maxW": 2128
+  },
+  "n-Aluno-SalasDaTurma.dc.html": {
+   "x": 0,
+   "y": 3228,
+   "w": 640,
+   "text": "Página /sala da escola no app Kids, aberta pelo cartão \"Salas da turma\" no Início do aluno (só com o combinado ligado). Lista só as salas abertas agora na turma do aluno. Sem nenhuma: \"Nenhum colega abriu uma sala agora.\" \"Pedir para entrar\" abre as janelas já aprovadas (Pedido enviado, Desta vez não deu), com \"quem abriu a sala\" no lugar do nome. Com o combinado desligado, o cartão e a página não aparecem.",
+   "fill": "orange",
+   "size": "m"
+  },
+  "n-Aluno-Tirado.dc.html": {
+   "x": 1104,
+   "y": 3363,
+   "w": 640,
+   "text": "Quando a escola encerra a sala, a janela é a já aprovada \"A sala fechou\", com a frase \"A escola encerrou esta sala.\" O aluno não vê o motivo nem quem fez: isso fica no registro da turma. Acabar o tempo do tablet encerra a sala como na família (aviso 2 minutos antes).",
+   "fill": "orange",
+   "size": "m"
+  },
+  "tProfessor": {
+   "x": 0,
+   "y": 3743,
+   "text": "Escola: professor da turma",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "n-Escola-Turma-Salas.dc.html": {
+   "x": 0,
+   "y": 4942,
+   "w": 640,
+   "text": "Aba nova \"Salas de jogo · N\" na página da turma (P2), só com o combinado ligado; o número é o de salas abertas agora. O professor vê só as turmas dele; a coordenação vê todas. A gestão não aparece aqui: ela vê a Visão da unidade, sem encerrar nem tirar. \"Hoje\" mostra o registro do dia (encerrar e tirar, com quem fez e o motivo); o registro completo vai para Relatórios. Denúncia dos alunos segue para a equipe do Sistema Zero, como na família.",
+   "fill": "orange",
+   "size": "m"
+  },
+  "n-Escola-Encerrar.dc.html": {
+   "x": 1520,
+   "y": 4942,
+   "w": 640,
+   "text": "Motivo obrigatório (três opções; \"Outro motivo\" abre um campo de até 200 caracteres). Encerrar tira todo mundo da partida na hora; o jogo do aluno continua guardado. O registro guarda a turma, a sala, quem fez, o papel, o motivo e a hora, e entra na Auditoria do Admin.",
+   "fill": "orange",
+   "size": "m"
+  },
+  "n-Escola-Tirar.dc.html": {
+   "x": 3040,
+   "y": 4942,
+   "w": 640,
+   "text": "Tirar bloqueia o aluno só naquela sala, até ela fechar. Se o aluno tirado era quem tinha a vez de anfitrião, a vez passa para outro jogador, como já acontece na família. O aluno vê \"Você não está mais nesta sala\" (prancha do aluno).",
+   "fill": "orange",
+   "size": "m"
+  },
+  "n-Escola-Combinados.dc.html": {
+   "x": 4560,
+   "y": 4488,
+   "w": 640,
+   "text": "Combinado novo na aba Combinados da turma, desligado quando a turma é criada. Quem liga e desliga: o professor da turma e a coordenação. Desligar encerra na hora as salas abertas da turma.",
+   "fill": "orange",
+   "size": "m"
+  },
+  "tCoordenacao": {
+   "x": 0,
+   "y": 5322,
+   "text": "Escola: coordenação",
+   "kind": "title1",
+   "maxW": 1440
+  },
+  "n-Escola-Unidade.dc.html": {
+   "x": 0,
+   "y": 6293,
+   "w": 640,
+   "text": "Cartão novo na Visão da unidade (G3), para a coordenação e a gestão. Mostra só turmas com o combinado ligado. \"Ver na turma\" leva à aba \"Salas de jogo\" da turma, onde a coordenação encerra e tira.",
+   "fill": "orange",
+   "size": "m"
+  }
+ },
+ "designSystems": []
+}

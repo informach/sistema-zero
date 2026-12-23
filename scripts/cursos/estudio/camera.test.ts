@@ -1,6 +1,19 @@
 import { expect, test } from 'bun:test'
-import { cameraKeys, type Shot } from './camera'
+import { cameraKeys, type Shot, trocaSeca } from './camera'
 import { integrar } from './integracao'
+
+// O fim no meio de um quadro (992,5) caía no mesmo quadro do ponto anterior, e a peça se apagava
+// devagar desde a entrada: a meia do Oi, Gato! sumia assim que chegava ao pé.
+test('a troca seca muda em um quadro só, em qualquer instante', () => {
+  for (let i = 0; i < 4000; i++) {
+    const [entra, sai] = trocaSeca(1 + i / 777, 9 + i / 777, 60, 30)
+    const quadros = (pontos?: [number, number][]) => pontos?.map(([t]) => Math.round(t * 30)) ?? []
+    const [, antes, vista] = quadros(entra)
+    const [ainda, sumiu] = quadros(sai)
+    expect([vista! - antes!, sumiu! - ainda!]).toEqual([1, 1])
+  }
+  expect(trocaSeca(0, 60, 60, 30)).toEqual([])
+})
 
 const shot: Shot = {
   de: 0,

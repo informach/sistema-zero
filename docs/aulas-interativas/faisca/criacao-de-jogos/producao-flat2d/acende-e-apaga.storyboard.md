@@ -44,7 +44,7 @@ Duração estimada: 49 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-faisca-a05-p03 · O gato espera a luz
 
-Duração estimada: 50 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 54 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -55,14 +55,17 @@ Duração estimada: 50 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 5 | “O gato espera a luz.” | detalhe | O grupo da lâmpada acende e apaga; depois, o grupo do gato. | só a voz da Helena | palco | quem espera o quê |
 | 6 | “E se a luz ficar apagada, o gato pula?” | próximo | O palco volta ao escuro. O gato parado. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
 | 7 | “Agora é a sua vez!” | conjunto | O grupo do gato some da mesa. A Helena volta. | Helena `apresentar` | palco | passar a vez |
+| 8 | “Toque no gato, embaixo do palco.” | próximo | A câmera aproxima da figura do gato, na fileira embaixo do palco. Só ela pulsa. | só a voz da Helena | palco | o gato da fileira |
+| 9 | “fica escuro outra vez.” | conjunto | A bandeira verde pulsa e o palco está escuro. | só a voz da Helena | gato | o jogo recomeça no escuro |
+| 10 | “Agora toque na lâmpada do palco.” | próximo | A câmera aproxima da lâmpada do palco. Só ela pulsa. Nada acende. | só a voz da Helena | gato | a lâmpada do palco |
 
-**Termina em:** grupo da lâmpada na mesa, gato pulsando na fileira e palco escuro.
+**Termina em:** grupo da lâmpada na mesa, lâmpada do palco pulsando e palco escuro.
 
 **Acervo usado:** `fileira-de-personagens`, `gaveta-quando`, `gaveta-mover`, `bloco-ao-acender`, `bloco-pular`, `bloco-ao-tocar`, `bloco-acender`, `mao-crianca`, `palco-noite`, `gato`, `lampada`.
 
 ## Clipe criacao-de-jogos-faisca-a05-p04 · No claro, do seu jeito
 
-Duração estimada: 52 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estudio-cena-viva`
+Duração estimada: 53 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { Cena, EDISVG_APP } from '../lib/edisvg'
-import { cameraKeys, type Shot } from './camera'
+import { cameraKeys, type Shot, trocaSeca } from './camera'
 import { art, read, save, sha, work } from './kit'
 import { catalog, type Plan, pathSVG, prepare, recipe } from './receita'
 import { reconcile } from './reconciliar'
@@ -15,6 +15,7 @@ const { speakingTracks } = await load('src/shared/production')
 const { mouths, armPose, pointAt, liftPath } = await load('../../packages/edi-motion/src/acting')
 const { compileArtboard, renderEditorComposition } = await load('src/shared/components')
 type Key = [number, number]
+
 export async function montar(id: string, plan?: Plan, previousDir?: string) {
   if (!plan) {
     const e = catalog().find(
@@ -63,17 +64,7 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
   function show(target: string, start: number, end = duration, move = true, seca = false) {
     // Os quadros de uma troca no lugar aparecem e somem inteiros, sem transparência entre um e outro.
     if (seca) {
-      if (start > 0)
-        key(target, 'opacity', [
-          [0, 0],
-          [start - 1 / fps, 0],
-          [start, 100],
-        ])
-      if (end < duration)
-        key(target, 'opacity', [
-          [end - 1 / fps, 100],
-          [end, 0],
-        ])
+      for (const pontos of trocaSeca(start, end, duration, fps)) key(target, 'opacity', pontos)
       return
     }
     if (end - start < 0.42) throw Error('Peça curta demais para surgir e sumir: ' + target)
@@ -135,6 +126,13 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
           tag += `<g data-hand="passinhos" style="display:none"><g transform="rotate(90)"><path d="M-6-11H10Q20-11 20 1V12Q21 19 16 19H0Q-4 20-6 16L-7 11Q-18 10-14 4Z" fill="${skin}"/><g data-part="passo-a"><path d="M-5 11H4L3 35Q2 41-3 39Q-6 38-6 35Z" fill="${skin}"/></g><g data-part="passo-b"><path d="M7 10H16L18 37Q17 42 13 41Q10 41 9 37Z" fill="${skin}"/></g><path d="M-9 10Q-3 10-1 5M3 20L5 15M7 20L6 15" fill="none" stroke="#ad654c" stroke-width="1.1" opacity=".7" stroke-linecap="round"/></g></g>`
         return tag
       })
+    }
+    if (plan?.r.gestos.some((g) => g.ator === who && g.pose === 'pular')) {
+      // O corpo sobe e a sombra fica no chão: ela é a primeira elipse do personagem.
+      const body = source.match(/<g[^>]*data-character[^>]*>\s*<ellipse[^>]*\/>/)?.[0]
+      if (!body) throw Error('Sem sombra separada em ' + who)
+      source = source.replace(body, () => body + '<g data-part="salto">')
+      source = source.replace(/<\/g>(\s*<\/svg>)/, '</g></g>$1')
     }
     const svg = source
       .replace(/<g([^>]*)>/g, (a, attrs) => {
@@ -357,6 +355,19 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
         ...(event.seconds ? ([[t + event.seconds, 0.05]] as Key[]) : []),
         [t + (event.seconds ?? 0) + 0.115, 1],
       ])
+    if (event.pose === 'pular') {
+      // Parábola em trechos de dois quadros, como o pulo do gato: ninguém para no alto.
+      const air = 0.5,
+        steps = Math.round((air * fps) / 2)
+      key(
+        node(who + '-salto').id,
+        'y',
+        Array.from({ length: steps + 1 }, (_, i): Key => {
+          const u = i / steps
+          return [t - 0.05 + air * u, -56 * 4 * u * (1 - u)]
+        }),
+      )
+    }
     for (const side of ['d', 'e']) {
       const animate = (id: string, prop: string, value: number) =>
         key(id, prop, [
@@ -375,10 +386,13 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
         animate(pupil.id, 'y', Math.sin(bearing) * 2.8)
       }
       const expression = (
-        { surpresa: -6, pensar: side === 'e' ? -4 : 1.5, comemorar: -4, escuta: -2 } as Record<
-          string,
-          number
-        >
+        {
+          surpresa: -6,
+          pensar: side === 'e' ? -4 : 1.5,
+          comemorar: -4,
+          pular: -4,
+          escuta: -2,
+        } as Record<string, number>
       )[event.pose]
       if (expression) animate(node(who + '-sobrancelha-' + side).id, 'y', expression)
     }
@@ -537,7 +551,7 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
           continue
         }
         const pose = armPose(
-          event.pose === 'comemorar'
+          event.pose === 'comemorar' || event.pose === 'pular'
             ? 'maos-ao-alto'
             : event.pose === 'dar-mao-d'
               ? 'apontar-e'
@@ -546,7 +560,7 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
           arm.transform.px,
           person,
         )
-        const lifting = event.pose === 'maos-ao-alto' || event.pose === 'comemorar'
+        const lifting = ['maos-ao-alto', 'comemorar', 'pular'].includes(event.pose)
         const thumb = side === 'd' && event.pose.startsWith('joinha-')
         let hand = thumb ? event.pose : pose.hand
         let { shoulder, elbow } = pose

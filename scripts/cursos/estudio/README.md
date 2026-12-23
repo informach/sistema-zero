@@ -214,6 +214,8 @@ Para regenerar os desenhos, edite as fontes em art/aulas/flat-2d. Execute gerar-
 
 O alinhamento usa MFA 3.3.7 e os [modelos de português](https://github.com/MontrealCorpusTools/mfa-models/releases) de McAuliffe e Sonderegger, v2.0.0a, CC BY 4.0. Na pasta .cache/estudio-aulas ficam acoustic-portuguese_mfa.zip, dictionary-portuguese_brazil_mfa.dict e g2p-portuguese_brazil_mfa.zip. O ambiente local pt usa MAMBA_ROOT_PREFIX em mfa-edi no perfil do usuário. Preserve os arquivos de voz e os registros de geração ao transferir a produção.
 
+Antes de montar, compare as palavras alinhadas com o som. O MFA às vezes marca silêncio onde há voz, e a boca ficaria fechada durante a fala. Rode de novo com `--soltar` (`alinha.py TOMADA --soltar`), que devolve esse trecho às palavras vizinhas. Quando uma palavra cai do lado errado de uma pausa, corte ali: `7.05:18` alinha as 18 primeiras palavras até 7,05 s. O corte fica no começo da pausa. O teste é `python scripts/cursos/estudio/solta_fala_teste.py`.
+
 ### Gravações para responsáveis
 
 O catálogo usa a ordem e a numeração de cada `producao-flat2d/cenas.json`. A chave do clipe identifica a fala. Em Finanças, os 14 clipes **Em casa** vêm antes das 12 partes das aulas 15 a 20. O prefixo do roteiro próprio reinicia em `a01` na aula 15. Preserve as chaves ao editar a formação.

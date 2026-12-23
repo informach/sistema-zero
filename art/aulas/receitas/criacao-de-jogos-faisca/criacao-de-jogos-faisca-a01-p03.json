@@ -59,6 +59,56 @@
   ],
   "pecas": [
     {
+      "id": "fundo-1",
+      "arte": "faisca-cv-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "faz comigo um passinho",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": false,
+      "fundoIntegral": true
+    },
+    {
+      "id": "fundo-3",
+      "arte": "faisca-cv-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e depois um pulo",
+        "offset": 0.6,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": false,
+      "fundoIntegral": true
+    },
+    {
+      "id": "fundo-4",
+      "arte": "faisca-cv-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "faz por último",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "frente": false,
+      "fundoIntegral": true
+    },
+    {
       "id": "moldura-1",
       "arte": "faisca-cv-moldura",
       "x": 627.44,
@@ -305,7 +355,7 @@
     {
       "id": "ator-gato-1",
       "arte": "faisca-cv-ator-gato",
-      "x": 1449.3,
+      "x": 1370.27,
       "y": 446.45,
       "escala": 0.40185,
       "entrada": "fixa",
@@ -322,7 +372,7 @@
             "offset": 0.35,
             "vez": 1
           },
-          "x": 1528.33,
+          "x": 1449.3,
           "y": 446.45,
           "duracao": 0.9,
           "arco": 0
@@ -332,7 +382,7 @@
     {
       "id": "ator-gato-3",
       "arte": "faisca-cv-ator-gato",
-      "x": 1269.11,
+      "x": 1180.84,
       "y": 465.5,
       "escala": 0.44888,
       "entrada": "fixa",
@@ -351,7 +401,7 @@
     {
       "id": "ator-gato-4",
       "arte": "faisca-cv-ator-gato",
-      "x": 1449.3,
+      "x": 1370.27,
       "y": 446.45,
       "escala": 0.40185,
       "entrada": "fixa",
@@ -630,7 +680,7 @@
       "frente": true
     },
     {
-      "id": "toque13-3",
+      "id": "toque14-3",
       "arte": "faisca-cv-toque",
       "x": 323.28,
       "y": 296.16,
@@ -650,7 +700,7 @@
       "seca": true
     },
     {
-      "id": "toque14-3",
+      "id": "toque15-3",
       "arte": "faisca-cv-toque",
       "x": 508.5,
       "y": 268.65,
@@ -751,11 +801,11 @@
       "ator": "helena",
       "em": {
         "fala": "um pulo",
-        "offset": 0.1,
+        "offset": -0.22,
         "vez": 1
       },
-      "pose": "comemorar",
-      "segundos": 0.7
+      "pose": "pular",
+      "segundos": 0.57
     },
     {
       "ator": "helena",
@@ -800,6 +850,7 @@
             "selo-1",
             "palco-1",
             "cena-1",
+            "fundo-1",
             "bloco-comecar-1",
             "bloco-andar-1",
             "ator-gato-1",
@@ -808,6 +859,7 @@
             "selo-3",
             "palco-3",
             "cena-3",
+            "fundo-3",
             "bloco-comecar-3",
             "bloco-andar-3",
             "ator-gato-3",
@@ -816,8 +868,8 @@
             "contorno-pular-3",
             "sai-pular-3",
             "bloco-pular-3",
-            "toque13-3",
             "toque14-3",
+            "toque15-3",
             "mao-3",
             "contorno-de-cima-3",
             "contorno-de-baixo-3"
@@ -859,6 +911,7 @@
             "selo-4",
             "palco-4",
             "cena-4",
+            "fundo-4",
             "bloco-comecar-4",
             "bloco-andar-4",
             "ator-gato-4",
@@ -896,6 +949,7 @@
             "selo-3",
             "palco-3",
             "cena-3",
+            "fundo-3",
             "bloco-comecar-3",
             "bloco-andar-3",
             "ator-gato-3",
@@ -904,8 +958,8 @@
             "contorno-pular-3",
             "sai-pular-3",
             "bloco-pular-3",
-            "toque13-3",
             "toque14-3",
+            "toque15-3",
             "mao-3",
             "contorno-de-cima-3",
             "contorno-de-baixo-3"

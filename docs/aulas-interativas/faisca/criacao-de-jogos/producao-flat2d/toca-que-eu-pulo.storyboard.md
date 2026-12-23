@@ -27,20 +27,22 @@ Duração estimada: 43 s (pela fala) · Elenco: Helena, Dedé criança, Debinha 
 
 ## Clipe criacao-de-jogos-faisca-a02-p02 · Tocou, pulou
 
-Duração estimada: 52 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 60 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Eu toco no gato, e nada.” | próximo | A mão de criança toca no gato do palco. Ele continua parado. A mão toca de novo, e nada. | Helena `duvida` | gato | abrir a questão |
-| 2 | “O que está faltando?” | conjunto | A câmera abre: a mesa de montar está vazia. **Pausa de 2 s.** | Helena `escuta` | Estúdio | procurar |
-| 3 | “Ele fica na gaveta amarela, a da bandeira, e tem uma mãozinha.” | conjunto | A mão toca na gaveta amarela; ela abre e o bloco da mãozinha ganha um contorno. | só a voz da Helena | palco | onde procurar |
-| 4 | “ele vai para a mesa.” | próximo | A mão toca; o Ao tocar vai para a mesa. | só a voz da Helena | gavetas | encaixe |
-| 5 | “o gato já está nele.” | detalhe | O gatinho dentro do bloco e o gato do palco pulsam juntos. | só a voz da Helena | mesa | ligar bloco e personagem |
-| 6 | “Ele encaixa embaixo da mãozinha.” | próximo | A gaveta azul abre, a mão toca no Pular e ele encaixa embaixo do Ao tocar. | só a voz da Helena | bloco Ao tocar | encaixe |
-| 7 | “O gato vai pular agora ou vai esperar?” | conjunto | Blocos montados e gato parado. Nada se mexe. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
-| 8 | “Agora é a sua vez!” | conjunto | A Helena volta ao lado do Estúdio; a mesa fica vazia, como no jogo da criança. | Helena `apresentar` | palco | passar a vez |
+| 1 | “Agora vamos montar o nosso!” | conjunto | A Helena ao lado do Estúdio novo: a mesa vazia e o gato parado. | Helena `apresentar` | palco | separar o jogo pronto do novo |
+| 2 | “Eu toco na bandeira verde e, depois, no gato…” | próximo | A mão de criança toca na bandeira verde e, depois, no gato do palco. Ele continua parado. | Helena `duvida` | gato | abrir a questão |
+| 3 | “O que está faltando?” | conjunto | A câmera abre: a mesa de montar está vazia. **Pausa de 2 s.** | Helena `escuta` | Estúdio | procurar |
+| 4 | “Ele fica na gaveta amarela, a da bandeira, e tem uma mãozinha.” | conjunto | A mão toca na gaveta amarela; ela abre e o bloco da mãozinha ganha um contorno. | só a voz da Helena | palco | onde procurar |
+| 5 | “ele vai para a mesa.” | próximo | A mão toca; o Ao tocar vai para a mesa. | só a voz da Helena | gavetas | encaixe |
+| 6 | “o gato já está nele.” | detalhe | O gatinho dentro do bloco e o gato do palco pulsam juntos. | só a voz da Helena | mesa | ligar bloco e personagem |
+| 7 | “Ele encaixa embaixo da mãozinha.” | próximo | A gaveta azul abre, a mão toca no Pular e ele encaixa embaixo do Ao tocar. | só a voz da Helena | bloco Ao tocar | encaixe |
+| 8 | “O gato vai pular agora ou vai esperar?” | conjunto | Blocos montados e gato parado. Nada se mexe. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
+| 9 | “Agora é a sua vez!” | conjunto | A Helena volta ao lado do Estúdio; a mesa fica vazia, como no jogo da criança. | Helena `apresentar` | palco | passar a vez |
+| 10 | “Toque na bandeira verde e, depois,” | conjunto | A bandeira verde pulsa. Quando a fala diz o gato, ela para e o gato pulsa. | só a voz da Helena | mesa | os dois toques na ordem |
 
-**Termina em:** mesa vazia, gaveta amarela pulsando de leve e gato parado.
+**Termina em:** mesa vazia, bandeira verde à vista e gato parado.
 
 **Acervo usado:** `gaveta-quando`, `gaveta-mover`, `bloco-ao-tocar`, `bloco-pular`, `mao-crianca`, `palco-praia`, `gato`, `bandeira-verde`.
 
@@ -57,14 +59,15 @@ Duração estimada: 45 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 5 | “agora são duas coisas.” | detalhe | O Pular acende e fica aceso; depois o Som acende. Contados um a um. | só a voz da Helena | bloco Ao tocar | um toque, duas respostas |
 | 6 | “Que duas coisas o gato vai fazer quando você tocar nele?” | conjunto | Os destaques apagam e o gato espera. **Pausa de 3 s.** Nenhum som toca. | Helena `escuta` | tudo | prever |
 | 7 | “Agora é a sua vez!” | conjunto | A Helena volta. O Som some da mesa: ficam o Ao tocar e o Pular. | Helena `apresentar` | palco | passar a vez |
+| 8 | “Toque na bandeira verde e, depois,” | conjunto | A bandeira verde pulsa. Quando a fala diz o gato, ela para e o gato pulsa. | só a voz da Helena | mesa | os dois toques na ordem |
 
-**Termina em:** Ao tocar e Pular na mesa, espaço vazio embaixo pulsando e gato parado.
+**Termina em:** Ao tocar e Pular na mesa, bandeira verde à vista e gato parado.
 
 **Acervo usado:** `gaveta-som`, `bloco-ao-tocar`, `bloco-pular`, `bloco-som`, `mao-crianca`, `palco-praia`, `gato`.
 
 ## Clipe criacao-de-jogos-faisca-a02-p04 · A resposta é sua
 
-Duração estimada: 56 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estudio-cena-viva`
+Duração estimada: 57 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

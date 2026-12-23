@@ -26,17 +26,18 @@ Duração estimada: 40 s (pela fala) · Elenco: Helena, Debinha criança, Dedé 
 
 ## Clipe criacao-de-jogos-faisca-a06-p02 · Encostou, ganhou
 
-Duração estimada: 52 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 60 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “o gato anda, encosta na estrela, e ela foge para a frente.” | próximo | O palco: o gato anda e alcança a estrela; ela foge uma casa, e o gato dá um pulinho. Acontece de novo. | Helena `apontar-d` | placar | observar o que já funciona |
 | 2 | “encheram?” | detalhe | Os três lugares do placar, vazios. **Pausa de 2 s.** | Helena `escuta` | tudo | perceber o que falta |
-| 3 | “Este bloco já está pronto.” | conjunto | O Estúdio. Entre os grupos prontos, só o do Encostar ganha um contorno; os outros ficam apagados. | só a voz da Helena | os outros grupos | uma regra por vez |
-| 4 | “Eu toco nele primeiro.” | próximo | A mão toca no Encostar; o espaço no fim do grupo pulsa. | só a voz da Helena | os outros grupos | destino antes da peça |
-| 5 | “Ele encaixa no fim da fila do Encostar.” | próximo | A gaveta verde abre, a mão toca em Ganhar estrela e o bloco encaixa. | só a voz da Helena | os outros grupos | encaixe |
-| 6 | “O que vai mudar lá em cima quando o gato encostar?” | conjunto | Blocos prontos, gato no começo e placar vazio. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
-| 7 | “Agora é a sua vez!” | conjunto | O bloco Ganhar estrela some da mesa. A Helena volta. | Helena `apresentar` | palco | passar a vez |
+| 3 | “você ganha mais uma lá em cima.” | detalhe | A câmera aproxima dos três lugares do placar. Os três pulsam, um depois do outro, e continuam vazios. | só a voz da Helena | gato e estrela | uma estrela, três encontros |
+| 4 | “Este bloco já está pronto.” | conjunto | O Estúdio. Entre os grupos prontos, só o do Encostar ganha um contorno; os outros ficam apagados. | só a voz da Helena | os outros grupos | uma regra por vez |
+| 5 | “Eu toco nele primeiro.” | próximo | A mão toca no Encostar; o espaço no fim do grupo pulsa. | só a voz da Helena | os outros grupos | destino antes da peça |
+| 6 | “Ele encaixa no fim da fila do Encostar.” | próximo | A gaveta verde abre, a mão toca em Ganhar estrela e o bloco encaixa. | só a voz da Helena | os outros grupos | encaixe |
+| 7 | “O que vai mudar lá em cima quando o gato encostar?” | conjunto | Blocos prontos, gato no começo e placar vazio. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
+| 8 | “Agora é a sua vez!” | conjunto | O bloco Ganhar estrela some da mesa. A Helena volta. | Helena `apresentar` | palco | passar a vez |
 
 **Termina em:** grupo do Encostar com o espaço no fim pulsando e placar vazio.
 
@@ -44,12 +45,12 @@ Duração estimada: 52 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-faisca-a06-p03 · Um som para cada estrela
 
-Duração estimada: 47 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 50 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Uma, duas, três estrelas… e festa!” | próximo | O palco: os três lugares do placar enchem, um em cada número, e o gato comemora. | Helena `comemorar` | blocos | retomar |
-| 2 | “Agora fecha os olhos e escuta.” | médio da professora | A Helena fecha os olhos e bate três palmas, com o mesmo intervalo. A imagem não mostra número. | Helena `palma` | fundo | ouvir |
+| 2 | “Agora fecha os olhos e escuta.” | médio da professora | A Helena fecha os olhos e bate três palmas de verdade, com o mesmo intervalo. A imagem não mostra número. **Pausa de 3 s** para as palmas. | Helena `palma`; Helena `escuta` | fundo | ouvir |
 | 3 | “Quantas palmas eu bati?” | médio da professora | A Helena espera, com as mãos juntas. **Pausa de 3 s.** | Helena `escuta` | fundo | contar de ouvido |
 | 4 | “Foram três!” | médio da professora | A Helena mostra três dedos. | Helena `contar-dedos` | fundo | conferir |
 | 5 | “Eu toco no Encostar.” | próximo | O Estúdio. A mão toca no Encostar; o espaço no fim do grupo pulsa. | só a voz da Helena | os outros grupos | destino antes da peça |

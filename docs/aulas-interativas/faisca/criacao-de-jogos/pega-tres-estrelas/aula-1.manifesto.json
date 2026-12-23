@@ -283,14 +283,14 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: Encostou, ganhou\n\nOlha o seu jogo: o gato anda, encosta na estrela, e ela foge para a frente. Encostou de novo… e fugiu! E os três lugares aqui de cima, encheram? Continuam vazios. O jogo ainda não sabe guardar as estrelas. Este bloco já está pronto. É o Encostar: ele percebe quando o gato chega na estrela. Eu toco nele primeiro. Agora, na gaveta verde, eu toco em Ganhar estrela. Ele encaixa no fim da fila do Encostar. O que vai mudar lá em cima quando o gato encostar? Agora é a sua vez! Toque no Encostar e ponha a estrela. Depois, toque na bandeira verde e conte. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
+      "plannedVideo": "Título: Encostou, ganhou\n\nOlha o seu jogo: o gato anda, encosta na estrela, e ela foge para a frente. Encostou de novo… e fugiu! E os três lugares aqui de cima, encheram? Continuam vazios. O jogo ainda não sabe guardar as estrelas. É a mesma estrela. Cada vez que o gato encosta nela, você ganha mais uma lá em cima. Este bloco já está pronto. É o Encostar: ele percebe quando o gato chega na estrela. Eu toco nele primeiro. Agora, na gaveta verde, eu toco em Ganhar estrela. Ele encaixa no fim da fila do Encostar. O que vai mudar lá em cima quando o gato encostar? Agora é a sua vez! Toque no Encostar e ponha a estrela. Depois, toque na bandeira verde e conte. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque no bloco Encostar. Depois, ponha a estrela da gaveta verde. Funcionou? Toque em Verificar projeto."
+        "text": "Toque no bloco Encostar. Depois, ponha a estrela da gaveta verde. Toque na bandeira verde e conte. Funcionou? Toque em Verificar projeto."
       }
     },
     {
@@ -302,7 +302,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque no bloco Encostar. Depois, ponha o Som da gaveta rosa. Funcionou? Toque em Verificar projeto."
+        "text": "Toque no bloco Encostar. Depois, ponha o Som da gaveta rosa. Toque na bandeira verde e escute. Funcionou? Toque em Verificar projeto."
       }
     },
     {
@@ -1553,13 +1553,53 @@
         "blockIds": ["video-parte-2"],
         "projectChecks": [
           {
+            "id": "encostar-tres-vezes",
+            "label": "O gato encosta na estrela três vezes.",
+            "hint": "O gato precisa andar e pular. Ponha o Andar de volta antes do Pular, dentro do Repetir.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "meet",
+                  "who": "pronta:gato",
+                  "near": "pronta:estrela",
+                  "times": 3
+                }
+              ]
+            }
+          },
+          {
             "id": "ganhar-ao-encostar",
             "label": "Encostou, ganhou uma estrela.",
             "hint": "Toque no bloco Encostar. Depois, abra a gaveta verde e toque na estrela.",
             "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_estrela",
-              "withinBlock": "sz_frame_cv_encostar"
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "star",
+                  "when": "encostar",
+                  "times": 3
+                }
+              ]
+            }
+          },
+          {
+            "id": "festa-com-tres",
+            "label": "Encostou, ganhou! Com três estrelas, tem festa.",
+            "hint": "As três estrelas vieram, mas faltou a festa. Ponha o Fim embaixo do bloco Juntar.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "star",
+                  "when": "encostar",
+                  "times": 3
+                },
+                {
+                  "does": "finish",
+                  "when": "juntar"
+                }
+              ]
             }
           }
         ]
@@ -1579,13 +1619,68 @@
         "blockIds": ["video-parte-3"],
         "projectChecks": [
           {
+            "id": "encostar-tres-vezes-de-novo",
+            "label": "O gato encosta na estrela três vezes.",
+            "hint": "O gato precisa andar e pular. Ponha o Andar de volta antes do Pular, dentro do Repetir.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "meet",
+                  "who": "pronta:gato",
+                  "near": "pronta:estrela",
+                  "times": 3
+                }
+              ]
+            }
+          },
+          {
+            "id": "ganhar-ao-encostar-de-novo",
+            "label": "Encostou, ganhou uma estrela.",
+            "hint": "Toque no bloco Encostar. Depois, abra a gaveta verde e toque na estrela.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "star",
+                  "when": "encostar",
+                  "times": 3
+                }
+              ]
+            }
+          },
+          {
+            "id": "festa-com-tres-de-novo",
+            "label": "Encostou, ganhou! Com três estrelas, tem festa.",
+            "hint": "As três estrelas vieram, mas faltou a festa. Ponha o Fim embaixo do bloco Juntar.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "star",
+                  "when": "encostar",
+                  "times": 3
+                },
+                {
+                  "does": "finish",
+                  "when": "juntar"
+                }
+              ]
+            }
+          },
+          {
             "id": "som-ao-encostar",
             "label": "Cada estrela faz um som.",
             "hint": "Toque no bloco Encostar. Depois, abra a gaveta rosa e toque no bloco do som.",
             "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_som",
-              "withinBlock": "sz_frame_cv_encostar"
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "sound",
+                  "when": "encostar",
+                  "times": 3
+                }
+              ]
             }
           }
         ]
@@ -1605,13 +1700,53 @@
         "blockIds": ["video-parte-4", "projeto"],
         "projectChecks": [
           {
+            "id": "encostar-tres-vezes-no-fim",
+            "label": "O gato encosta na estrela três vezes.",
+            "hint": "O gato precisa andar e pular. Ponha o Andar de volta antes do Pular, dentro do Repetir.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "meet",
+                  "who": "pronta:gato",
+                  "near": "pronta:estrela",
+                  "times": 3
+                }
+              ]
+            }
+          },
+          {
             "id": "ganhar-ao-encostar-no-fim",
             "label": "Encostou, ganhou uma estrela.",
             "hint": "Toque no bloco Encostar. Depois, abra a gaveta verde e toque na estrela.",
             "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_estrela",
-              "withinBlock": "sz_frame_cv_encostar"
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "star",
+                  "when": "encostar",
+                  "times": 3
+                }
+              ]
+            }
+          },
+          {
+            "id": "festa-com-tres-no-fim",
+            "label": "Encostou, ganhou! Com três estrelas, tem festa.",
+            "hint": "As três estrelas vieram, mas faltou a festa. Ponha o Fim embaixo do bloco Juntar.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "star",
+                  "when": "encostar",
+                  "times": 3
+                },
+                {
+                  "does": "finish",
+                  "when": "juntar"
+                }
+              ]
             }
           },
           {
@@ -1619,9 +1754,14 @@
             "label": "Cada estrela faz um som.",
             "hint": "Toque no bloco Encostar. Depois, abra a gaveta rosa e toque no bloco do som.",
             "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_som",
-              "withinBlock": "sz_frame_cv_encostar"
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "sound",
+                  "when": "encostar",
+                  "times": 3
+                }
+              ]
             }
           }
         ],
