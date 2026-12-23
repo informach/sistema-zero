@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Preço à vista de R$ 800. Outra opção exige entrada de R$ 160, quatro parcelas de R$ 170 e tarifa inicial de R$ 20. A primeira parcela vence em um mês.",
+              "rever": "R$ 800 à vista ou entrada, quatro parcelas e tarifa inicial. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -77,8 +77,8 @@
                   "fim": 2,
                   "previsao": 0,
                   "revisao": 15720,
-                  "variacao": "Confira a conta. Primeiro, os juros do mês sobre o valor financiado. O que sobra da parcela?",
-                  "ajuste": "Confira o quadro. A entrada e a tarifa ocorrem uma vez cada.",
+                  "variacao": "Teste o seu valor: some a ele os juros do mês. Deve dar a parcela inteira.",
+                  "ajuste": "Releia o nome de cada espaço. Ele pede só as parcelas, todas as saídas ou a comparação com o preço à vista?",
                   "tente": "Compare o dinheiro disponibilizado no início com a sequência dos desembolsos.",
                   "explanation": "As saídas nominais totalizam R$ 860. Na primeira parcela, R$ 12,80 são juros e R$ 157,20 amortizam a dívida. O custo efetivo considera o fluxo completo, com seus encargos."
                 }
@@ -87,7 +87,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma cesta fixa de R$ 500 tem 60% em alimentação e 40% em transporte. Alimentação sobe 10% e transporte cai 5%. Mantenha quantidades.",
+              "rever": "Cesta de R$ 500: 60% em alimentação, que sobe 10%, e 40% em transporte, que cai 5%. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -134,8 +134,8 @@
                   "fim": 0,
                   "previsao": 1,
                   "revisao": 250,
-                  "variacao": "Confira a conta. Com pesos iguais, quanto cada grupo vale na cesta? Refaça a conta.",
-                  "ajuste": "Confira o quadro. Quanto da cesta é alimentação e quanto é transporte, em reais? Aplique cada variação só à sua parte.",
+                  "variacao": "Confira o sinal: uma parte sobe e a outra cai. A sua alta ficou entre as duas variações?",
+                  "ajuste": "Some as duas partes novas. O resultado bate com o valor que você pôs na cesta?",
                   "tente": "O que mudou entre os dois cenários: as variações ou os pesos?",
                   "explanation": "A primeira cesta subiu 4%. Com pesos iguais subiria 2,5%. Um índice depende da cesta e dos pesos. Estes exemplos não medem a inflação nacional."
                 }

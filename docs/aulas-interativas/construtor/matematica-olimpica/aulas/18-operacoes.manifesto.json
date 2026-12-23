@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Guarde as 31 peças. Cabem 5 em cada caixa. Toque numa caixa para encher.",
+                "prompt": "Toque numa caixa para encher. Guarde todas as peças.",
                 "hints": [
                   "Toque numa caixa vazia: ela enche com 5. A sobra também precisa de caixa."
                 ],
@@ -42,7 +42,8 @@
                   "caixas": 8,
                   "lacunas": [1, 1],
                   "plano": ["Encher caixas", "Ver a sobra", "Contar caixas"],
-                  "tema": "#b5470a"
+                  "tema": "#b5470a",
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_guardar",
@@ -99,7 +100,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora são 47 peças e cabem 6 em cada caixa. Guarde todas.",
+                "prompt": "Agora outras peças e outras caixas. Guarde todas.",
                 "hints": ["Encha caixas até não caber mais uma cheia. E as peças que sobram?"],
                 "config": {
                   "mechanic": "aula_con_guardar",
@@ -109,7 +110,8 @@
                   "caixas": 9,
                   "lacunas": [1],
                   "plano": ["Encher caixas", "Ver a sobra", "Contar caixas"],
-                  "tema": "#b5470a"
+                  "tema": "#b5470a",
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_guardar",
@@ -119,7 +121,7 @@
                       "erros": [
                         {
                           "valor": 7,
-                          "fala": "Sobraram 5 peças fora. Elas também precisam de caixa."
+                          "fala": "Ainda há peças fora. Elas também precisam de caixa."
                         },
                         {
                           "valor": 5,

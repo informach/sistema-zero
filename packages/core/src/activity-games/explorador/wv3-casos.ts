@@ -21,8 +21,7 @@ import type { CasosDoVisionario } from './visionario-casos'
 // e 2 objetos é o caso do Arquiteto) e 3 objetos (5 posições, 5 × 4 ÷ 2 = 10 filas). A fronteira
 // do momento 1 põe à prova a conta com ordem (P × (P − 1)); a do momento 2, objetos diferentes.
 const V11_M1 = {
-  prompt:
-    '1 objeto e 3 caixas, caixa vazia vale. Ponha os 2 separadores na fila: toque num separador e depois numa posição.',
+  prompt: 'Ponha os 2 separadores na fila: toque num separador e depois numa posição.',
   hints: ['Cada fila diferente é uma distribuição. Liste todas antes de contar sem listar.'],
   config: { objetos: 1 },
   solution: {
@@ -170,8 +169,7 @@ const V11_M2 = {
 // do momento 1 é a de duas regras que se cruzam (o par contado duas vezes); a do momento 2, a de
 // linhas × colunas quando a mesma dupla aparece duas vezes.
 const V12_M1 = {
-  prompt:
-    '3 símbolos e 3 molduras. Toque num símbolo para testar cada moldura. A casa do cadeado é proibida.',
+  prompt: 'Toque num símbolo para testar cada moldura. A casa do cadeado é proibida.',
   hints: [
     'Toque num símbolo: ele testa cada moldura. Depois conte a tabela toda e tire só o proibido.',
   ],
@@ -251,7 +249,7 @@ const V12_M1 = {
   },
 } as const
 const V12_M2 = {
-  prompt: 'Agora 5 símbolos e 5 molduras. Um par é proibido. Faça a tabela.',
+  prompt: 'Agora a tabela é maior. Toque num símbolo para testar cada moldura.',
   hints: ['Cada símbolo vai com cada moldura uma vez. Conte todos e tire só o do cadeado.'],
   config: {
     simbolos: ['estrela', 'lua', 'coracao', 'gota', 'raio'],
@@ -321,7 +319,7 @@ const V12_M2 = {
 // registro. A fronteira do momento 1 separa "pelo menos" de "exatamente"; a do momento 2, a meta 2
 // (mais peças que caixas basta) da meta 3.
 const V13_M1 = {
-  prompt: 'Quantas peças garantem 4 numa caixa, com 3 caixas? Monte o pior caso: 3 em cada.',
+  prompt: 'Quantas peças garantem 4 numa mesma caixa? Comece pelo pior caso.',
   hints: [
     'Espalhe: ponha nas caixas por igual, sem deixar 4 numa.',
     'Toque numa caixa para pôr a próxima peça.',
@@ -349,7 +347,7 @@ const V13_M1 = {
       },
     ],
     falas: [
-      'Quantas peças garantem 4 numa caixa, com 3 caixas? Monte o pior caso: 3 em cada.',
+      'Quantas peças garantem 4 numa mesma caixa? Comece pelo pior caso.',
       'Todas com 3: é o pior caso. Registre quantas peças há nas caixas.',
       'Ainda nenhuma caixa com 4. Ponha mais uma.',
       'Mais uma fez 4 numa caixa! Registre: quantas peças ao todo?',
@@ -389,8 +387,7 @@ const V13_M1 = {
   },
 } as const
 const V13_M2 = {
-  prompt:
-    'Agora 5 caixas e a meta é 2 numa. Pior caso: ponha sem deixar 2 numa. Toque na caixa para pôr.',
+  prompt: 'Agora a meta é 2 numa caixa. Ponha peças sem deixar 2 em nenhuma.',
   hints: [
     'Uma peça em cada caixa, sem repetir caixa.',
     'Com todas com uma, o que faz a próxima peça?',
@@ -420,7 +417,7 @@ const V13_M2 = {
       },
     ],
     falas: [
-      'Agora 5 caixas e a meta é 2 numa. Pior caso: ponha sem deixar 2 numa. Toque na caixa para pôr.',
+      'Agora a meta é 2 numa caixa. Ponha peças sem deixar 2 em nenhuma.',
       'Todas com uma: é o pior caso. E a próxima peça?',
       'Com mais uma, uma caixa ficou com 2! Quantas peças garantem 2?',
     ],
@@ -473,8 +470,7 @@ const V13_M2 = {
 // e têm os cantos nos cantos do polígono); a do momento 2, as viradas que somam 360° só sem canto
 // para dentro.
 const V14_M1 = {
-  prompt:
-    'Qual é a soma dos ângulos de um polígono de 15 lados? Do canto amarelo, trace as diagonais.',
+  prompt: 'Qual é a soma dos ângulos deste polígono? Trace as diagonais do canto amarelo.',
   hints: [
     'Do canto amarelo, toque nos cantos que não são vizinhos.',
     'Conte os triângulos pintados antes de pensar na soma.',
@@ -551,8 +547,7 @@ const V14_M1 = {
   },
 } as const
 const V14_M2 = {
-  prompt:
-    'Agora um polígono de 16 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos.',
+  prompt: 'Agora 16 lados. Trace as diagonais do canto amarelo.',
   hints: ['Trace todas as diagonais do canto amarelo. Cada triângulo tem 180°.'],
   config: { lados: 16, lacunas: [{ caixas: 4, max: 4 }] },
   solution: {
@@ -616,10 +611,9 @@ const V14_M2 = {
 // (base 14, altura 12, área 84 → 336). A fronteira do momento 1 separa área de perímetro; a do
 // momento 2, lados proporcionais com e sem a mesma forma (o quadrado e o losango).
 const V15_M1 = {
-  prompt:
-    'O maior é o menor, de área 30, ampliado e girado. Toque num lado do menor e no lado que corresponde a ele no maior.',
+  prompt: 'O maior é o menor ampliado e girado. Ligue cada lado do menor ao seu par no maior.',
   hints: ['Ligue cada lado do menor ao lado do maior que é o dobro dele.'],
-  config: { figura: 'retangulo-5-12-13' },
+  config: { figura: 'retangulo-5-12-13', pedidoCurto: true },
   solution: {
     areaMaior: 120,
     registro: [

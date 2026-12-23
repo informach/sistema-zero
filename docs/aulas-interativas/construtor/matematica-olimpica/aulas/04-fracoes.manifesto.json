@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A barra tem 12 peças. Use a metade: corte a barra em 2 partes iguais.",
+                "prompt": "Corte a barra em duas partes iguais e use uma delas.",
                 "hints": [
                   "Corte a barra no meio e use uma metade. Depois o resto vira o novo inteiro."
                 ],
@@ -116,7 +116,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora são 24 peças. Use a metade, depois um terço do que restou.",
+                "prompt": "Agora outra barra: use a metade e, depois, um terço do que restou.",
                 "hints": ["Primeiro a metade. Depois um terço do que restou, não das 24."],
                 "config": {
                   "mechanic": "aula_con_fracoes",
@@ -136,7 +136,7 @@
                       "erros": [
                         {
                           "valor": 4,
-                          "fala": "O terço é do resto, 12 peças, não das 24."
+                          "fala": "Esse é um terço da barra toda. O terço é do que restou depois da metade."
                         },
                         {
                           "valor": 12,

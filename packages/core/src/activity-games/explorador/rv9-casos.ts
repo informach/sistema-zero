@@ -21,8 +21,7 @@ export const CASOS_RV9: CasosDoRealizador = {
   // estrela + estrela = 28 e estrela + lua = 23 (estrela 14, lua 9, pista 3 = 9 + 9 + 14 = 32).
   48: [
     {
-      prompt:
-        'Duas peças iguais e mais 5 cubinhos equilibram 17. Tire 5 cubinhos dos dois lados, um de cada vez.',
+      prompt: 'Duas peças e 5 cubinhos equilibram 17. Tire 5 cubinhos de cada prato, alternando.',
       hints: ['Alterne: um cubinho do prato das peças, um do outro prato. A balança fica reta.'],
       config: {
         soltas: 5,
@@ -47,8 +46,8 @@ export const CASOS_RV9: CasosDoRealizador = {
           {
             certo: 6,
             erros: [
-              { valor: 12, fala: '12 é das duas peças juntas. Reparta o 12 nas duas.' },
-              { valor: 24, fala: '24 é 12 vezes 2. Repartir é dividir: 12 em 2 partes iguais.' },
+              { valor: 12, fala: '12 é das duas peças juntas. Quanto vale uma só?' },
+              { valor: 24, fala: '24 é 12 vezes 2. Repartir é dividir em partes iguais.' },
               { valor: 5, fala: 'Duas peças de 5 dão 10, não 12.' },
               { valor: 7, fala: 'Duas peças de 7 dão 14, não 12.' },
             ],
@@ -172,8 +171,7 @@ export const CASOS_RV9: CasosDoRealizador = {
   // (9000 e 345, pesos de 100 e de 15; cabe menos do que na primeira caixa).
   50: [
     {
-      prompt:
-        'A caixa de entrega aguenta 7 kg e já tem 6140 g. Primeiro, tudo em gramas: 7 kg são quantos gramas?',
+      prompt: 'Primeiro, tudo em gramas: quantos gramas a caixa aguenta?',
       hints: [
         'Quilo para grama: cada 1 kg vale 1000 g.',
         'Depois ponha pesos até o ponteiro tocar a linha vermelha.',
@@ -208,7 +206,7 @@ export const CASOS_RV9: CasosDoRealizador = {
       },
     },
     {
-      prompt: 'Agora aguenta 9 kg e já tem 8655 g. Quantos gramas ainda cabem?',
+      prompt: 'Agora outra caixa. Comece passando o limite para gramas.',
       hints: [
         'Passe os quilos para gramas antes de qualquer conta.',
         'Depois complete até a linha vermelha.',
@@ -251,8 +249,7 @@ export const CASOS_RV9: CasosDoRealizador = {
   // como um dia de Enem) → 300 depois das 14h (até as 19h). O plano cita a hora nova.
   51: [
     {
-      prompt:
-        'O turno começa às 6h35 e dura 175 minutos. Em quantos minutos passa das 7h? Ande até as 7h.',
+      prompt: 'Quantos minutos do turno passam das 7h? Comece andando até as 7h.',
       hints: ['Ande pedaço por pedaço até a linha das 7h.', 'Quantos minutos andou até ela?'],
       config: {
         inicio: 6 * 60 + 35,
@@ -299,7 +296,7 @@ export const CASOS_RV9: CasosDoRealizador = {
       },
     },
     {
-      prompt: 'O simulado começa às 13h30 e dura 330 minutos. Em quantos minutos passa das 14h?',
+      prompt: 'Agora o simulado. Quantos minutos dele passam das 14h?',
       hints: ['Primeiro até as 14h.', 'Depois conte só o que passa das 14h.'],
       config: {
         inicio: 13 * 60 + 30,
@@ -337,8 +334,7 @@ export const CASOS_RV9: CasosDoRealizador = {
   // 2 × 7 = 18. Os números de 3 retângulos ou mais (12, 16, 18, 20, 24) já são de outras faixas.
   52: [
     {
-      prompt:
-        'Com 15 quadradinhos, que retângulos dá para fazer? 1 × 15 já está na lista. Mude as linhas e guarde.',
+      prompt: 'Que outros retângulos dá para fazer com 15 quadradinhos? Mude as linhas e guarde.',
       hints: ['Teste 2, 3 e 4 linhas.', 'Guarde só o que fecha retângulo.'],
       config: { quadradinhos: 15, linhasMax: 4, prontos: [[1, 15]] },
       solution: {
@@ -348,11 +344,11 @@ export const CASOS_RV9: CasosDoRealizador = {
             erros: [
               {
                 valor: 15,
-                fala: '15 são os quadradinhos de dentro. Some os 4 lados: 3 + 5 + 3 + 5.',
+                fala: '15 são os quadradinhos de dentro. O contorno soma os 4 lados.',
               },
-              { valor: 8, fala: 'Isso é só a metade. Some os 4 lados: 3 + 5 + 3 + 5.' },
+              { valor: 8, fala: 'Isso é só a metade: o contorno tem 4 lados.' },
             ],
-            outro: 'Some os 4 lados: 3 + 5 + 3 + 5.',
+            outro: 'Some os 4 lados do retângulo dessa linha.',
           },
         ],
         explanation:
@@ -365,8 +361,7 @@ export const CASOS_RV9: CasosDoRealizador = {
       },
     },
     {
-      prompt:
-        'Agora são 14 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo.',
+      prompt: 'Agora 14 quadradinhos, e a lista começa vazia. Guarde cada retângulo que fechar.',
       hints: ['Teste as linhas de 1 a 4.', 'Guarde só os que fecham retângulo.'],
       config: { quadradinhos: 14, linhasMax: 4, prontos: [] },
       solution: {
@@ -376,22 +371,22 @@ export const CASOS_RV9: CasosDoRealizador = {
             erros: [
               {
                 valor: 14,
-                fala: '14 são os quadradinhos de dentro. Some os 4 lados: 1 + 14 + 1 + 14.',
+                fala: '14 são os quadradinhos de dentro. O contorno soma os 4 lados.',
               },
-              { valor: 15, fala: 'Isso é só a metade. Some os 4 lados: 1 + 14 + 1 + 14.' },
+              { valor: 15, fala: 'Isso é só a metade: o contorno tem 4 lados.' },
             ],
-            outro: 'Some os 4 lados: 1 + 14 + 1 + 14.',
+            outro: 'Some os 4 lados do retângulo dessa linha.',
           },
           {
             certo: 18,
             erros: [
               {
                 valor: 14,
-                fala: '14 são os quadradinhos de dentro. Some os 4 lados: 2 + 7 + 2 + 7.',
+                fala: '14 são os quadradinhos de dentro. O contorno soma os 4 lados.',
               },
-              { valor: 9, fala: 'Isso é só a metade. Some os 4 lados: 2 + 7 + 2 + 7.' },
+              { valor: 9, fala: 'Isso é só a metade: o contorno tem 4 lados.' },
             ],
-            outro: 'Some os 4 lados: 2 + 7 + 2 + 7.',
+            outro: 'Some os 4 lados do retângulo dessa linha.',
           },
         ],
         explanation:
@@ -411,7 +406,7 @@ export const CASOS_RV9: CasosDoRealizador = {
   // dois aros (91 e 139) cabe na lacuna, para o retorno do engano comum aparecer.
   53: [
     {
-      prompt: '52 usam A, 39 usam B e 17 usam os dois. Onde ficam os 17? Toque na região.',
+      prompt: 'Onde ficam os 17 que usam os dois? Toque na região.',
       hints: ['Quem usa os dois está nos dois grupos ao mesmo tempo. Que região é das duas?'],
       config: { a: 52, b: 39, ab: 17, lacunas: [2, 2, 2] },
       solution: {
@@ -419,12 +414,12 @@ export const CASOS_RV9: CasosDoRealizador = {
           {
             certo: 35,
             erros: [{ valor: 52, fala: '52 conta também os 17 do meio. Só A é sem eles.' }],
-            outro: 'Confira: 52 usam A; tire os 17 que estão no meio.',
+            outro: 'Confira: dos que usam A, tire os que estão no meio.',
           },
           {
             certo: 22,
             erros: [{ valor: 39, fala: '39 conta também os 17 do meio. Só B é sem eles.' }],
-            outro: 'Confira: 39 usam B; tire os 17 que estão no meio.',
+            outro: 'Confira: dos que usam B, tire os que estão no meio.',
           },
           {
             certo: 74,

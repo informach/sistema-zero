@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { AULAS_CONSTRUTOR } from '../src/activity-games/aulas-construtor'
+import { AULAS_CONSTRUTOR_BASE } from '../src/activity-games/aulas-construtor'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import type { AulaFaiscaMomento } from '../src/activity-games/explorador/aulas-tipos'
@@ -89,7 +89,7 @@ describe('aulas do Construtor, grupo 4 (C16–C20)', () => {
     for (const [aula, mechanic] of Object.entries(MECANICAS)) {
       const pair = K4_AULAS[Number(aula)]
       expect(pair).toHaveLength(2)
-      expect(AULAS_CONSTRUTOR[Number(aula)]).toBe(pair as never)
+      expect(AULAS_CONSTRUTOR_BASE[Number(aula)]).toBe(pair as never)
       for (const [index, item] of (pair ?? []).entries()) {
         const config = item.config as Record<string, unknown>
         expect(item.config.mechanic).toBe(mechanic as never)

@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos.
 
-1. **Como no vídeo:** O retângulo mede 26 por 15. Corte cada lado em dezenas e unidades. Rever: “No vídeo: cortar em dezenas e unidades transforma uma conta difícil em quatro contas fáceis.”
-2. **Agora outro caso:** Agora 34 por 12, sem nenhuma área pronta. Corte os lados. Rever: “No vídeo: são sempre quatro pedaços, e, se você esquecer um, a área fica menor do que é.”
+1. **Como no vídeo:** Escolha um corte para cada lado do retângulo. Rever: “No vídeo: cortar em dezenas e unidades transforma uma conta difícil em quatro contas fáceis.”
+2. **Agora outro caso:** Agora sem nenhuma área pronta. Corte os dois lados. Rever: “No vídeo: são sempre quatro pedaços, e, se você esquecer um, a área fica menor do que é.”
 
 **Verificação da apostila:** Um retângulo mede 26 por 15. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas? Referência para quem acompanha: As parcelas são 200, 100, 60 e 30; a soma é 390.
 

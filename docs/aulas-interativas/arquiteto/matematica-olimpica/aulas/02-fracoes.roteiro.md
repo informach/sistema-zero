@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões. Depois do jogo, o vídeo 3 revisa com critério uma solução escrita em linhas, com o engano comum da aula, e fecha a aula.
 
-1. **Como no vídeo:** A barra tem 30 peças. Use a metade: corte a barra em 2 partes iguais. Rever: “No vídeo: depois do primeiro passo, o resto vira o novo inteiro.”
-2. **Agora outro caso:** Agora são 36 peças. Use a metade, depois um terço do que restou. Rever: “No vídeo: a fração que sobra não depende do tamanho do começo.”
+1. **Como no vídeo:** Comece pela metade: corte a barra em 2 partes iguais. Rever: “No vídeo: depois do primeiro passo, o resto vira o novo inteiro.”
+2. **Agora outro caso:** Outra barra, o mesmo plano. Comece pela metade. Rever: “No vídeo: a fração que sobra não depende do tamanho do começo.”
 
 **Verificação da apostila:** Uma coleção tem 24 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram? Referência para quem acompanha: Após usar metade, restam 12. Um terço dessas é 4; sobram 8.
 

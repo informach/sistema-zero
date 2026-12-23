@@ -93,6 +93,8 @@ const artItem = z.strictObject({
   entradaX: z.number().optional(),
   entrada: z.enum(['fixa', 'crescer']).optional(),
   tracarS: z.number().positive().optional(),
+  // Troca de quadro no mesmo lugar: aparece e some de uma vez.
+  seca: z.literal(true).optional(),
   textoPx: z.number().positive().optional(),
   silenciosa: z.boolean().optional(),
   // A arte em primeiro plano inclui os dedos que envolvem o objeto.
@@ -375,6 +377,7 @@ type Hands = {
     end: number,
     deslizar?: boolean,
     tracarS?: number,
+    seca?: boolean,
   ) => string
   gesture: (
     t: number,
@@ -400,7 +403,8 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
     r.dialogos,
     isSpark(e) && !!e.c.duracaoEstimadaS,
     margin,
-    e.curso === 'matematica-olimpica-faisca' && e.c.aula >= 3,
+    e.curso === 'olitef-faisca-fundamentos' ||
+      (e.curso === 'matematica-olimpica-faisca' && e.c.aula >= 3),
   )
   const { at, duration } = voice
   const pauses = JSON.parse(read(join(out, 'pausas.json'))) as { start: number; end: number }[]
@@ -569,6 +573,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         end,
         actor || (!obj.entrada && !trace),
         trace,
+        actor ? undefined : obj.seca,
       )
       if (actor) {
         if (obj.susto !== undefined) {

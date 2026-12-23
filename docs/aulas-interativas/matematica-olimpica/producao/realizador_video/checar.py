@@ -58,6 +58,24 @@ MAXIMO_S = 120
 FORA_DAS_RESPOSTAS = {'previsao', 'revisao', 'fronteira', 'situacao', 'erros', 'mechanic', 'explanation'}
 
 
+
+def dados_na_tela(m1):
+    """Os números que o momento 1 do Faça você já dá a quem joga: os do pedido, os do primeiro nível da config
+    (números e listas de números), os da pergunta da previsão e, no tempo (`aula_con_tempo`), a duração que a tela
+    mostra em blocos. Desde a revisão do Faça você (22/12/2026) o pedido não repete o dado que a tela mostra, e o vídeo
+    pode dizer esse dado."""
+    cfg = m1['config']
+    dados = {int(x) for x in re.findall(r'\d+', m1['prompt'])}
+    for v in cfg.values():
+        for x in v if isinstance(v, list) else [v]:
+            if isinstance(x, (int, float)) and not isinstance(x, bool) and float(x).is_integer():
+                dados.add(int(x))
+    pergunta = (cfg.get('previsao') or {}).get('pergunta', '')
+    dados |= {int(x) for x in re.findall(r'\d+', pergunta)}
+    if cfg.get('mechanic') == 'aula_con_tempo' and 'passo' in cfg and 'blocos' in cfg:
+        dados.add(cfg['passo'] * cfg['blocos'])
+    return dados
+
 def respostas_do_momento(momento):
     """As respostas de um momento, lidas da solução: os valores `certo` (e `certa`) numéricos e os números soltos
     no primeiro nível (o resultado), fora da previsão, da revisão e dos erros."""
@@ -176,7 +194,7 @@ def conferir(aulas, jogo, com_core=True):
         if len(clipes) != len(chaves(n)):
             erros.append(f'aula {n}: {len(clipes)} clipes, esperava {len(chaves(n))}')
         m1, m2 = jogo[n]
-        dados_m1 = {int(x) for x in re.findall(r'\d+', m1['prompt'])}
+        dados_m1 = dados_na_tela(m1)
         respostas = sorted(set(respostas_do_momento(m1)) | set(respostas_do_momento(m2)))
         fronteira_antes = False
         antes_do_jogo = ''

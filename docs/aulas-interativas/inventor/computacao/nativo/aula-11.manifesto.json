@@ -54,14 +54,15 @@
                       "nome": "Continuar com",
                       "opcoes": ["Vamos medir as duas?", "Não vou testar.", "Deixa isso para lá."]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "forum",
                   "planos": [[1, 0]],
                   "ajuste": "Retome a preocupação de Nina sem atacar a pessoa.",
-                  "tente": "Falta propor uma ação que permita comparar as rotas.",
+                  "tente": "O começo acolhe a ideia de Nina. Agora a continuação: ela propõe um jeito de comparar?",
                   "explanation": "A resposta reconhece o argumento e convida a equipe a testar as duas opções."
                 }
               }
@@ -97,14 +98,15 @@
                       "nome": "Buscar ajuda",
                       "opcoes": ["Exigir confronto", "Adulto e canal de denúncia"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "ajuda",
                   "planos": [[1, 0, 1]],
                   "ajuste": "Discordar sobre uma regra não explica os ataques repetidos à pessoa.",
-                  "tente": "Interrompa a circulação. Apoie quem sofreu e procure mediação, sem exigir confronto.",
+                  "tente": "Você reconheceu a situação. Agora: o apoio espalha as mensagens? E quem pode ajudar de verdade?",
                   "explanation": "Você reconheceu o risco e mobilizou ajuda sem espalhar as mensagens. O grupo não precisa resolver isso sozinho."
                 }
               }

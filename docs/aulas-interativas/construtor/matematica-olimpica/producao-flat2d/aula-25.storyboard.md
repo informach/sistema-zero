@@ -1,6 +1,6 @@
 # Aula 25 · Lados, cantos e decomposições de polígonos
 
-Achar a soma dos ângulos de um polígono traçando as diagonais de um só canto e contando triângulos de cento e oitenta graus. · Faça você: Qual é a soma dos ângulos de um polígono de 9 lados? Do canto amarelo, trace as diagonais. Depois, outro caso: Agora um polígono de 7 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos. · Plano do jogo: Diagonais de um canto · Contar triângulos · 180 cada · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Achar a soma dos ângulos de um polígono traçando as diagonais de um só canto e contando triângulos de cento e oitenta graus. · Faça você: Qual é a soma dos ângulos deste polígono? Trace as diagonais do canto amarelo. Depois, outro caso: Agora este polígono. Trace as diagonais do canto amarelo. · Plano do jogo: Diagonais de um canto · Contar triângulos · 180 cada · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/25-poligonos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

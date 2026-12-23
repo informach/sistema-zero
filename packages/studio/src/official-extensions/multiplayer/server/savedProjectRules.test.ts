@@ -6,9 +6,17 @@ import {
   pythonParser,
 } from '../../../python/extensions/multiplayer/__tests__/harness'
 import { prepareEditableStudioProject } from '../../../state/editableProjectValidation'
+import { flatWorld3dMap } from '../__tests__/world3dMap'
+import { pgzeroProjectSource } from '../adapters/__fixtures__/pgzero/rules'
 import { turtleProjectSource } from '../adapters/__fixtures__/turtle/rules'
 import { compileForLab } from '../editorHost/labCompile'
-import { compileSavedMultiplayerProject } from './savedProjectRules'
+import { LAB_WORLD_CAPTURE_MESSAGE } from '../world3dCapture'
+import { compileSavedMultiplayerProject, SavedWorldMapUnavailable } from './savedProjectRules'
+import {
+  buildWorld3dCaptureDocument,
+  World3dCapturePageRefused,
+  world3dCaptureProjectHash,
+} from './world3dCaptureDocument'
 
 const signal = () => new AbortController().signal
 
@@ -46,9 +54,9 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
       expect(result.rules.entities.length).toBeGreaterThan(0)
     })
 
-  test('o Mundo 3D ainda não abre sala online: o servidor recusa sem a foto do mundo', async () => {
+  test('sem o ambiente aprovado da foto, o Mundo 3D não abre sala online', async () => {
     // A foto das colisões roda o código da criança e não pode rodar no processo das partidas
-    // (plano principal); até haver um ambiente isolado para ela, a recusa é explícita.
+    // (plano principal): sem a porta do studio-runtime, a recusa é explícita.
     expect(
       await compileSavedMultiplayerProject(
         familyProject('cooperative', 'world-3d'),
@@ -56,6 +64,98 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
         signal(),
       ),
     ).toMatchObject({ ok: false, reason: 'rules' })
+  })
+
+  test('com o mapa conferido pelo studio-runtime, o Mundo 3D abre com o mesmo resultado do laboratório', async () => {
+    const raw = familyProject('cooperative', 'world-3d')
+    const seen: unknown[] = []
+    const result = await compileSavedMultiplayerProject(raw, COMMITTED_KERNEL_HASH, signal(), {
+      captureWorld3dCollisionMap: async (project) => {
+        seen.push(project)
+        return flatWorld3dMap()
+      },
+    })
+    if (!result.ok) throw new Error(`recusado: ${result.reason} ${result.detail ?? ''}`)
+    const lab = await compileForLab(
+      await prepareEditableStudioProject(raw),
+      COMMITTED_KERNEL_HASH,
+      signal(),
+      flatWorld3dMap(),
+    )
+    expect(result.manifest.rulesHash).toBe(lab.rulesHash)
+    expect(result.manifest.engine).toMatchObject({ engineId: 'world-3d' })
+    // O mapa publicado vai às telas com as regras (os dados do motor).
+    expect<unknown>(result.world3dMap).toEqual(lab.world3dMap)
+    // A porta recebe o projeto que o compilador conferiu: é dele o hash que o runtime assina.
+    expect(seen).toHaveLength(1)
+    expect(world3dCaptureProjectHash(seen[0])).toBe(
+      world3dCaptureProjectHash(await prepareEditableStudioProject(raw)),
+    )
+  })
+
+  test('falha fechada: mapa em preparo, runtime fora do ar ou mundo recusado não publicam regras', async () => {
+    const raw = familyProject('cooperative', 'world-3d')
+    const cases = [
+      [
+        new SavedWorldMapUnavailable('preparing', { retryAfterMs: 3_000 }),
+        { state: 'preparing', retryAfterMs: 3_000 },
+      ],
+      [new SavedWorldMapUnavailable('unavailable'), { state: 'unavailable' }],
+      [
+        new SavedWorldMapUnavailable('world', { hint: 'world-pending' }),
+        { state: 'world', hint: 'world-pending' },
+      ],
+    ] as const
+    for (const [error, expected] of cases) {
+      const result = await compileSavedMultiplayerProject(raw, COMMITTED_KERNEL_HASH, signal(), {
+        captureWorld3dCollisionMap: async () => {
+          throw error
+        },
+      })
+      expect(result).toMatchObject({ ok: false, reason: 'world-map', ...expected })
+      expect('rules' in result).toBe(false)
+    }
+  })
+
+  test('um mapa fora da régua (água) é recusado pelo compilador mesmo assinado', async () => {
+    const result = await compileSavedMultiplayerProject(
+      familyProject('cooperative', 'world-3d'),
+      COMMITTED_KERNEL_HASH,
+      signal(),
+      { captureWorld3dCollisionMap: async () => ({ ...flatWorld3dMap(), waterLevel: 0.5 }) },
+    )
+    expect(result).toMatchObject({ ok: false, reason: 'rules' })
+  })
+
+  test('o documento da foto do servidor é o da prévia, com o script confiável antes do código da criança', async () => {
+    const project = await prepareEditableStudioProject(familyProject('cooperative', 'world-3d'))
+    const nonce = '0123456789abcdef0123456789abcdef'
+    const built = await buildWorld3dCaptureDocument(project, nonce)
+    expect(built.projectHash).toBe(world3dCaptureProjectHash(project))
+    const trusted = built.document.indexOf(JSON.stringify(nonce))
+    // O script.js da criança vai no fim, como na prévia (um script com endereço `data:`).
+    const scripts = [
+      ...built.document.matchAll(/<script[^>]*src="data:text\/javascript;base64,([^"]+)"/g),
+    ]
+    const last = scripts.at(-1)
+    const child = Buffer.from(last?.[1] ?? '', 'base64').toString('utf8')
+    expect(built.document).toContain(LAB_WORLD_CAPTURE_MESSAGE)
+    expect(trusted).toBeGreaterThan(built.document.indexOf('exportCollisionMap'))
+    expect(last?.index ?? -1).toBeGreaterThan(trusted)
+    expect(child.startsWith('with (window.__szLabWorldScope) {')).toBe(true)
+    expect(child).toContain('SZWorld3D.crater(0, 0, 200, 12)')
+    await expect(buildWorld3dCaptureDocument(project, 'curto')).rejects.toThrow()
+  })
+
+  test('o documento da foto recusa o projeto com código na página', async () => {
+    const raw = familyProject('cooperative', 'world-3d')
+    raw.files['index.html'] = '<body><script>window.antes = true</script></body>'
+    await expect(
+      buildWorld3dCaptureDocument(
+        await prepareEditableStudioProject(raw),
+        '0123456789abcdef0123456789abcdef',
+      ),
+    ).rejects.toBeInstanceOf(World3dCapturePageRefused)
   })
 
   test('o Turtle salvo compila no servidor com o analisador confiável e o mesmo resultado do laboratório (MP-22)', async () => {
@@ -76,6 +176,45 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
     expect(result.rules.entities.some((entity) => entity.owner === 'player')).toBe(true)
   })
 
+  test('o Pygame Zero salvo compila no servidor com o analisador confiável e o mesmo resultado do laboratório', async () => {
+    const raw = pythonDocument(pgzeroProjectSource('cooperative'), 'python-pgzero', 'bridge')
+    const result = await compileSavedMultiplayerProject(raw, COMMITTED_KERNEL_HASH, signal(), {
+      pythonParser,
+    })
+    if (!result.ok) throw new Error(`recusado: ${result.reason} ${result.detail ?? ''}`)
+    const lab = await compileForLab(
+      await prepareEditableStudioProject(raw),
+      COMMITTED_KERNEL_HASH,
+      signal(),
+      undefined,
+      pythonParser,
+    )
+    expect(result.manifest.rulesHash).toBe(lab.rulesHash)
+    expect(result.manifest.engine).toMatchObject({
+      engineId: 'python-pgzero',
+      language: 'python',
+      engineHash: 'a'.repeat(64),
+    })
+    expect(result.rules.entities.map((entity) => entity.id)).toEqual(['nave', 'estrela', 'perigo'])
+  })
+
+  test('o Pygame Zero sem o analisador no servidor ou sem distribuição aprovada não abre sala', async () => {
+    const raw = pythonDocument(pgzeroProjectSource('cooperative'), 'python-pgzero', 'bridge')
+    expect(
+      await compileSavedMultiplayerProject(raw, COMMITTED_KERNEL_HASH, signal()),
+    ).toMatchObject({
+      ok: false,
+      reason: 'python',
+    })
+    // Uma distribuição fora do formato não passa nem pelo saneamento do documento.
+    const withoutDistribution = { ...raw, runtime: { ...raw.runtime, manifestSha256: 'b' } }
+    expect(
+      await compileSavedMultiplayerProject(withoutDistribution, COMMITTED_KERNEL_HASH, signal(), {
+        pythonParser,
+      }),
+    ).toMatchObject({ ok: false, reason: 'document' })
+  })
+
   test('sem o analisador no servidor, com erro de sintaxe ou noutro motor Python, a sala não abre', async () => {
     const turtle = pythonDocument(turtleProjectSource('cooperative'), 'python-turtle', 'bridge')
     // O serviço sem o Python configurado recusa como antes (`ADAPTER_UNSUPPORTED`).
@@ -92,9 +231,9 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
         pythonParser,
       }),
     ).toMatchObject({ ok: false, reason: 'rules' })
-    const pgzero = pythonDocument(turtleProjectSource('cooperative'), 'python-pgzero', 'bridge')
+    const pygame = pythonDocument(turtleProjectSource('cooperative'), 'python-pygame', 'bridge')
     expect(
-      await compileSavedMultiplayerProject(pgzero, COMMITTED_KERNEL_HASH, signal(), {
+      await compileSavedMultiplayerProject(pygame, COMMITTED_KERNEL_HASH, signal(), {
         pythonParser,
       }),
     ).toMatchObject({ ok: false, reason: 'python' })

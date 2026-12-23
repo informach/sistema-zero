@@ -136,7 +136,7 @@ export const visPolinomioMaximos = (config: Readonly<{ momento: 1 | 2 }>) =>
 export const visPolinomioFala = {
   comeco: (config: PolinomioBase) =>
     config.momento === 1
-      ? `Qual é o resto de ${visPolinomioTexto(config)} por x − 2? Toque o x que zera o divisor.`
+      ? `Qual é o resto de ${visPolinomioTexto(config)} por x − 2? Toque no x que zera o divisor.`
       : `Agora ${visPolinomioTexto(config)} por x − 2, sem as parcelas. Ache o x e o resto.`,
   /** O x `i` da tabela tocado e recusado: x − 2 não zera ali. */
   x: (i: number) => {

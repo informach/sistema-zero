@@ -239,6 +239,9 @@ test('C17 M2: estrela 8, lua 5 e a pista 3 dá 18', async () => {
 test('C18 M1: 6 caixas cheias, sobra 1 (toque na peça em vez de arrasto), 7 caixas', async () => {
   const game = await mount(momento(18, 1))
   expect(game.passo()).toBe('Encher caixas')
+  // As caixas cheias só entram no registro depois de enchidas.
+  expect(document.body.textContent).toContain('__ × 5 = __')
+  expect(document.body.textContent).not.toContain('6 × 5 = 30')
   await game.tap('Peça solta')
   expect(game.said.at(-1)).toBe('Essa caixa ainda tem lugar.')
   expect(game.el('Caixa 1')?.getAttribute('aria-label')).toBe('Caixa 1, com 1')
@@ -252,6 +255,7 @@ test('C18 M1: 6 caixas cheias, sobra 1 (toque na peça em vez de arrasto), 7 cai
   )
   expect(game.passo()).toBe('Ver a sobra')
   expect(game.teclado()).toBe(true)
+  expect(document.body.textContent).toContain('6 × 5 = 30')
   await game.tap('Caixa 7')
   expect(game.said.at(-1)).toBe('Primeiro escreva a sobra no registro.')
   await game.digita(30)

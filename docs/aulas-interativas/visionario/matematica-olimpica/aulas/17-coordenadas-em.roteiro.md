@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira. Depois do jogo, o vídeo 3 (“Prova ou contraexemplo”) testa a fronteira de um argumento escrito em linhas e fecha a aula.
 
-1. **Como no vídeo:** A está em (0, 0). Leve o ponto até B = (36, 27). Cada quadrado vale 9. Rever: “No vídeo: a distância de A até B é a raiz de delta x ao quadrado mais delta y ao quadrado.”
-2. **Agora outro caso:** Agora cada quadrado vale 12. Leve o ponto até B = (48, 36) e ache AB. Rever: “No vídeo: se as duas coordenadas são multiplicadas pela mesma razão, a distância também é.”
+1. **Como no vídeo:** Leve o ponto de A até B = (36, 27). Cada quadrado vale 9. Rever: “No vídeo: a distância de A até B é a raiz de delta x ao quadrado mais delta y ao quadrado.”
+2. **Agora outro caso:** Agora cada quadrado vale 12. Leve o ponto até B = (48, 36). Rever: “No vídeo: se as duas coordenadas são multiplicadas pela mesma razão, a distância também é.”
 
 **Verificação da apostila:** A=(0,0) e B=(24,32). Qual é a distância AB? Referência para quem acompanha: Pitágoras: raiz de 576+1024=40.
 

@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-1. **Como no vídeo:** O bloco tem duas camadas. Em cada uma há 2 filas de 5 cubinhos. Quantos cubinhos tem uma camada? Rever: “No vídeo: contando por camadas, nenhum bloquinho escondido fica de fora.”
-2. **Agora outro caso:** Três colunas: 4, 5 e 6 cubinhos de altura. Quantos cubinhos há ao todo? Rever: “No vídeo: cada torre tem a sua: não dá para contar todas como se fossem a mais alta.”
+1. **Como no vídeo:** Quantos cubinhos tem uma camada do bloco? Rever: “No vídeo: contando por camadas, nenhum bloquinho escondido fica de fora.”
+2. **Agora outro caso:** Quantos cubinhos há nas três colunas juntas? Rever: “No vídeo: cada torre tem a sua: não dá para contar todas como se fossem a mais alta.”
 
 **Verificação da apostila:** Uma construção tem três colunas de alturas 4, 5 e 6, todas apoiadas na mesa e completas. Quantos cubinhos há? Referência para quem acompanha: Somando as alturas: 4+5+6=15.
 

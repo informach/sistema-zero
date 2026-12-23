@@ -158,7 +158,7 @@ test('E06 M2: a direita da tela mostra a mão dele; de frente é a esquerda; de 
   expect(game.container.textContent).toContain('direita dele')
   await game.tap('Seta para a esquerda da tela')
   expect(await game.check()).toMatchObject({ result: 'not_yet', marks: ['etapa-2'] })
-  expect(game.container.querySelector('[aria-label="Dedé, de costas para nós"]')).not.toBeNull()
+  expect(game.container.querySelector('[alt="Dedé, de costas para nós"]')).not.toBeNull()
   await game.tap('Seta para a esquerda da tela')
   expect(await game.check()).toMatchObject({ marks: ['etapa-2', 'seta-esq', 'mao'] })
   await game.tap('Seta para a direita da tela')
@@ -255,7 +255,9 @@ test('E09 M1: tirar inclina; o lado que subiu não perde; um grande e três pequ
   await game.tap('Peça grande, prato da esquerda')
   await game.tap('Peça pequena, prato da direita')
   await game.tap('Peça pequena, prato da direita')
-  expect(game.said.at(-1)).toBe('Igual de novo: um grande e três pequenas. Quanto vale um grande?')
+  expect(game.said.at(-1)).toBe(
+    'Igual de novo: um grande contra as pequenas. Quanto vale um grande?',
+  )
   expect(game.state().play).toMatchObject({ fora: [2, 0, 3, 4] })
   await game.tap('6')
   expect(await game.check()).toMatchObject({ marks: ['carta-6', 'direita'] })
@@ -272,7 +274,7 @@ test('E09 M2: a caixa fica; tirar o mesmo dos dois lados; cada caixa vale 4', as
     await game.tap('Peça pequena, prato da esquerda')
     await game.tap('Peça pequena, prato da direita')
   }
-  expect(game.said.at(-1)).toBe('Ficaram 2 caixas contra 8. Quanto vale cada caixa?')
+  expect(game.said.at(-1)).toBe('Ficaram só as caixas de um lado. Quanto vale cada caixa?')
   await game.tap('8')
   expect(await game.check()).toMatchObject({
     feedback: '8 é para as duas caixas juntas.',

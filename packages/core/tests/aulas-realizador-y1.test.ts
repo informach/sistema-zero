@@ -556,7 +556,7 @@ describe('aulas do Realizador, grupo y1 (R03 vistas, R04 barras, R05 fios)', () 
       ['etapa-2'],
     )
     const contou = { vista: 'frente', viuFrente: true, contadas: [1, 0, 2] }
-    passo(c, contou, 'As 3 colunas contadas. Complete o registro: 2 + 3 + 4 é igual a quanto?', [
+    passo(c, contou, 'As 3 colunas contadas. Complete o registro: quantos cubinhos ao todo?', [
       'etapa-3',
     ])
     const erros: readonly (readonly [number, string, readonly string[]])[] = [
@@ -628,7 +628,9 @@ describe('aulas do Realizador, grupo y1 (R03 vistas, R04 barras, R05 fios)', () 
       ['etapa-2'],
     )
     const tirou = { ...montou, fora: 3 }
-    passo(c, tirou, 'Saíram 2 do desenho e do total. Registro: 12 − 2 é quanto?', ['etapa-2'])
+    passo(c, tirou, 'Saíram 2 do desenho e do total. Registro: quanto sobra para as 2 peças?', [
+      'etapa-2',
+    ])
     // Qualquer erro em “12 − 2” faz o total piscar.
     passo(c, { ...tirou, registro: [14] }, 'Tiramos 2: o total diminui, não aumenta.', [
       'lacuna',
@@ -645,7 +647,7 @@ describe('aulas do Realizador, grupo y1 (R03 vistas, R04 barras, R05 fios)', () 
     passo(
       c,
       { ...tirou, registro: [10] },
-      'Isso: as 2 peças juntas valem 10. Agora reparta em 2: 10 ÷ 2.',
+      'Isso: as 2 peças juntas valem 10. Agora reparta em 2 partes iguais.',
       ['etapa-3'],
     )
     passo(c, { ...tirou, registro: [10, 8] }, 'Repartir em 2 não é tirar 2: são 2 partes iguais.', [
@@ -758,7 +760,7 @@ describe('aulas do Realizador, grupo y1 (R03 vistas, R04 barras, R05 fios)', () 
     passo(
       c,
       alinhou,
-      'Começos alinhados. A sobra do fio B é a diferença. Registro: 235 − 200 é quanto?',
+      'Começos alinhados. A sobra do fio B é a diferença. Registro: quantos cm ela mede?',
       ['etapa-3'],
     )
     const dif: readonly (readonly [number, string])[] = [

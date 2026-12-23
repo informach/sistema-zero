@@ -52,7 +52,7 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha.
 
-1. **Como no vídeo:** 52 usam A, 39 usam B e 17 usam os dois. Onde ficam os 17? Toque na região. Rever: “No vídeo: Quem usa os dois aparece nas duas listas.”
+1. **Como no vídeo:** Onde ficam os 17 que usam os dois? Toque na região. Rever: “No vídeo: Quem usa os dois aparece nas duas listas.”
 2. **Agora outro caso:** Agora: 76 usam A, 63 usam B e 31 usam os dois. Quantos usam pelo menos um? Rever: “No vídeo: O desenho mostra cada região; a conta junta tudo de uma vez.”
 
 **Verificação da apostila:** 13 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um? Referência para quem acompanha: Some e retire a interseção: 13+11−3=21.

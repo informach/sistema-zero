@@ -81,14 +81,38 @@ for (let aula = 1; aula <= 15; aula++) {
               : '[data-grupo="' + i + '"][data-op="' + plano[i] + '"]',
           )
         for (const i of plano.keys()) await escolher(i)
+        if (!fila) {
+          // Avanço: com o começo certo e a última escolha recusada, a tela diz que o começo está
+          // certo e marca as escolhas anteriores (o retorno do core é o `tente`).
+          const k = plano.length - 1
+          const recusada = config.grupos[k]!.opcoes.findIndex(
+            (_, o) =>
+              !solution.planos.some((p) => p.every((v, i) => (i === k ? v === o : v === plano[i]))),
+          )
+          if (recusada < 0) throw Error('Sem escolha recusada no último grupo')
+          await toque('[data-grupo="' + k + '"][data-op="' + recusada + '"]')
+          const feitos = results.length
+          await toque('.ea-testar')
+          await toque('.ea-play button', 0)
+          for (let i = 0; i < 20 && results.length === feitos; i++)
+            await toque('.ea-play button', 1)
+          expect(results.at(-1)).toBe('not_yet')
+          expect(el.querySelectorAll('[data-certo="true"]').length).toBe(k)
+          expect(el.querySelector('.ea-status')?.textContent ?? '').toStartWith(
+            'O começo está certo.',
+          )
+          await escolher(k)
+          expect(el.querySelectorAll('[data-certo="true"]').length).toBe(0)
+        }
         const antes = JSON.stringify(state)
         await toque('.ea-acoes button')
         expect(JSON.stringify(state)).not.toBe(antes)
         await escolher(plano.length - 1)
         expect(JSON.stringify(state)).toBe(antes)
+        const testes = results.length
         await toque('.ea-testar')
         await toque('.ea-play button', 0)
-        for (let i = 0; i < 20 && !results.length; i++) await toque('.ea-play button', 1)
+        for (let i = 0; i < 20 && results.length === testes; i++) await toque('.ea-play button', 1)
         expect(results.at(-1)).toBe('passed')
       } finally {
         await act(async () => root.unmount())

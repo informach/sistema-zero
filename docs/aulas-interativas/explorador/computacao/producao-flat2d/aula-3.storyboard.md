@@ -27,7 +27,7 @@ Duração estimada: 55 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 
 ## Clipe computacao-explorador-a03-p02 · Um pedido menor
 
-Duração estimada: 55 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `oficina-do-clube`
+Duração estimada: 56 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `oficina-do-clube`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

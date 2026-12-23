@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões. Depois do jogo, o vídeo 3 revisa com critério uma solução escrita em linhas, com o engano comum da aula, e fecha a aula.
 
 1. **Como no vídeo:** O sino A toca a cada 18 s e o apito B a cada 24 s. Toque em +18 s para marcar A. Rever: “No vídeo: O primeiro encontro é o menor múltiplo comum, o MMC.”
-2. **Agora outro caso:** Agora 14 s e 35 s, sem o registro do meio. Marque os toques de A. Rever: “No vídeo: Na decomposição, cada primo entra com a maior quantidade de vezes que aparece.”
+2. **Agora outro caso:** Agora o sino toca a cada 14 s e o apito, a cada 35 s. Marque os toques de A. Rever: “No vídeo: Na decomposição, cada primo entra com a maior quantidade de vezes que aparece.”
 
 **Verificação da apostila:** Dois sinais repetem a cada 16 e 24 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir? Referência para quem acompanha: MMC(16,24)=48.
 

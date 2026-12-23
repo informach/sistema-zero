@@ -73,7 +73,7 @@
                       "erros": [
                         {
                           "valor": 32,
-                          "fala": "30 + 2 soma. São 2 camadas de 30: 30 × 2."
+                          "fala": "30 + 2 soma. O prisma tem 2 camadas iguais."
                         },
                         {
                           "valor": 30,
@@ -95,10 +95,10 @@
                         },
                         {
                           "valor": 57,
-                          "fala": "60 − 3 tira 3. A pirâmide é um terço: divida 60 em 3."
+                          "fala": "60 − 3 tira 3. A pirâmide enche um terço do prisma."
                         }
                       ],
-                      "outro": "Três pirâmides fazem 60. Divida 60 em 3 partes iguais."
+                      "outro": "Três pirâmides enchem o prisma. Quanto cabe em cada uma?"
                     }
                   ],
                   "realce": [
@@ -181,7 +181,7 @@
                         },
                         {
                           "valor": 16,
-                          "fala": "Um terço de 96, e não de 48."
+                          "fala": "O terço é do prisma inteiro, não da base."
                         }
                       ],
                       "outro": "O prisma tem 2 camadas de 48. A pirâmide enche um terço dele."

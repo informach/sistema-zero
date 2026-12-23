@@ -48,8 +48,44 @@ const BAIXA = {
   controle:
     '[@media(max-height:800px)]:h-16 [@media(max-height:800px)]:w-16 sm:[@media(max-height:800px)]:size-16',
   conferir:
-    '[@media(max-height:800px)]:min-h-16 [@media(max-height:800px)]:text-2xl sm:[@media(max-height:800px)]:min-h-16 sm:[@media(max-height:800px)]:text-3xl',
+    '[@media(max-height:800px)]:min-h-16 [@media(max-height:800px)]:text-2xl max-[480px]:[@media(max-height:800px)]:text-[1.4rem] sm:[@media(max-height:800px)]:min-h-16 sm:[@media(max-height:800px)]:text-3xl',
 } as const
+
+/**
+ * As aulas em duas partes que conferem a primeira sozinha (Faísca, Explorador e as finanças do
+ * Construtor ao Realizador): o servidor marca `etapa-2` quando a primeira passou e falta a segunda.
+ */
+const EM_DUAS_PARTES: ReadonlySet<string> = new Set([
+  'aula_computacao',
+  'aula_financas',
+  'aula_exp_computacao',
+  'aula_exp_financas',
+  'aula_ct_financas',
+])
+/**
+ * A Computação do Construtor ao Realizador: o plano vai inteiro ao teste, escolha por escolha. A
+ * recusa diz qual escolha parou (`passo-<i>`); de `passo-1` em diante a primeira já estava certa
+ * (o Realizador também marca `avancou`), e o `tente` do Zappy começa pelo que está certo.
+ */
+const PLANO_EM_ESCOLHAS: ReadonlySet<string> = new Set([
+  'aula_ct_computacao',
+  'aula_iv_computacao',
+  'aula_aq_computacao',
+  'aula_vs_computacao',
+  'aula_rl_computacao',
+])
+/**
+ * Conferida e ainda não passou, a primeira parte está certa: o palco fica com a borda verde e o
+ * Zappy falando. Na aula em duas partes, só enquanto falta a segunda (com `ajustar` a segunda veio
+ * errada, e aí é engano); no plano em escolhas, quando a recusa veio de uma escolha depois da
+ * primeira.
+ */
+export function avancouNaAula(mechanic: string, marks: readonly string[]): boolean {
+  if (EM_DUAS_PARTES.has(mechanic)) return marks.includes('etapa-2') && !marks.includes('ajustar')
+  if (PLANO_EM_ESCOLHAS.has(mechanic))
+    return marks.includes('avancou') || marks.some((m) => /^passo-[1-9]\d*$/.test(m))
+  return false
+}
 
 /** Até quanto o desenho do jogo cresce, e a largura em que ele é montado antes de mudar. */
 const ESCALA_MAX = 1.8
@@ -270,13 +306,8 @@ function GameStage({
   }, [checked, result?.feedback])
   const balloon =
     said ?? (checked && result?.feedback && !toy ? falaDaRodada(result.feedback) : asked)
-  /** Fez a primeira parte certa e falta a segunda: é avanço, não engano. */
-  const avancou =
-    (config.mechanic === 'aula_computacao' || config.mechanic === 'aula_financas') &&
-    checked &&
-    !passed &&
-    Boolean(segundoGesto) &&
-    !result?.marks?.includes('ajustar')
+  /** A primeira parte está certa e falta o resto: é avanço, não engano (`avancouNaAula`). */
+  const avancou = checked && !passed && avancouNaAula(config.mechanic, result?.marks ?? [])
   const palco = useRef<HTMLElement>(null)
   const painel = useRef<HTMLDivElement>(null)
   const dentro = useRef<HTMLDivElement>(null)
@@ -341,7 +372,7 @@ function GameStage({
               : 'Ouvir a pergunta de novo'
           }
           onClick={() => setSaid(asked)}
-          className="shrink-0 rounded-full"
+          className="fg-zappy shrink-0 rounded-full"
         >
           <ZappyStill
             expression={passed ? 'celebrating' : said || avancou ? 'speaking' : 'thinking'}
@@ -364,7 +395,8 @@ function GameStage({
                 : 'border-sky-200',
           )}
         >
-          <p className="min-w-0 flex-1">
+          {/* A palavra comprida nunca entra embaixo do Ouvir: sem espaço, o botão desce de linha. */}
+          <p className="min-w-min flex-1">
             {config.mechanic === 'aula_ct_financas' && !passed && balloon !== asked && (
               <span className="mb-2 block text-base font-bold text-slate-700">{asked}</span>
             )}
@@ -583,11 +615,15 @@ function GameStage({
               disabled={!canCheck || toy}
               onClick={onCheck}
               className={cn(
-                'sz-display min-h-20 min-w-0 flex-1 rounded-[1.6rem] px-4 text-3xl sm:min-h-24 sm:max-w-[24rem] sm:rounded-[2rem] sm:px-8 sm:text-[2.5rem]',
+                'sz-display min-h-20 min-w-0 flex-1 rounded-[1.6rem] px-4 text-3xl max-[480px]:px-2 max-[480px]:text-[1.4rem] sm:min-h-24 sm:max-w-[24rem] sm:rounded-[2rem] sm:px-8 sm:text-[2.5rem]',
                 preencher && BAIXA.conferir,
               )}
             >
-              <Check className="size-9 shrink-0 sm:size-11" strokeWidth={3} aria-hidden="true" />{' '}
+              <Check
+                className="size-9 shrink-0 max-[480px]:size-7 sm:size-11"
+                strokeWidth={3}
+                aria-hidden="true"
+              />{' '}
               Conferir
             </GameButton>
           ) : null}

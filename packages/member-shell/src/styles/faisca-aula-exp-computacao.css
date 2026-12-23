@@ -569,6 +569,80 @@
     font-size: clamp(12px, 5.5cqw, 16px);
   }
 }
+/* Com largura (tablet deitado e computador), o desenho fica de um lado e as peças e os botões do
+   outro: a pergunta, o jogo e os controles cabem juntos na tela, sem rolar. */
+@container (min-width: 640px) {
+  .ix-clube :is(.ix-lab, .ix-oficina) {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-rows: 1fr repeat(5, auto) 1fr;
+    column-gap: 24px;
+    row-gap: 12px;
+    align-items: center;
+  }
+  .ix-clube :is(.ix-lab, .ix-oficina) > * {
+    grid-column: 2;
+  }
+  .ix-clube
+    :is(.ix-lab, .ix-oficina)
+    > :is(.ix-praca, .ix-mapa, .ix-prensa, .ix-trem, .ix-paisagem) {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+  .ix-clube .ix-lab > :is(.ix-lugares, .ix-previsao) {
+    grid-row: 3;
+  }
+  .ix-clube .ix-lab > :is(.ix-pecas, .ix-regras) {
+    grid-row: 4;
+  }
+  .ix-clube .ix-lab > .ix-aviso {
+    grid-row: 5;
+  }
+  .ix-clube .ix-lab > .ix-controles {
+    grid-row: 6;
+  }
+  .ix-clube .ix-oficina > .ix-convite {
+    grid-row: 2;
+  }
+  .ix-clube .ix-oficina > .ix-par.ix-editor {
+    grid-row: 3;
+  }
+  .ix-clube .ix-oficina > .ix-trilha {
+    grid-row: 4;
+  }
+  .ix-clube .ix-oficina > :is(.ix-par:not(.ix-editor), .ix-feito) {
+    grid-row: 5;
+  }
+  .ix-clube .ix-oficina > :is(.ix-dupla, .ix-ouvir) {
+    grid-row: 6;
+  }
+  .ix-clube .ix-lab > .ix-aviso {
+    margin: 0;
+  }
+  /* Na coluna das escolhas, cada grupo de regras fica em pé: o nome em cima, as opções embaixo. */
+  .ix-clube .ix-lab .ix-regras {
+    gap: 8px;
+  }
+  .ix-clube .ix-lab .ix-regras > div {
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 8px 9px;
+  }
+  /* A pergunta extra da prensa fica embaixo do desenho, e as escolhas sobem. */
+  .ix-clube .ix-lab:has(> .ix-extra) > .ix-prensa {
+    grid-row: 1 / 6;
+  }
+  .ix-clube .ix-lab > .ix-extra {
+    grid-column: 1;
+    grid-row: 6;
+    align-self: start;
+  }
+  .ix-clube .ix-lab .ix-regras b {
+    width: auto;
+  }
+  .ix-clube .ix-lab .ix-prensa {
+    flex-direction: column;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .ix-clube * {
     animation-duration: 1ms !important;

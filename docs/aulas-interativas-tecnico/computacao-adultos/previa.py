@@ -15,7 +15,7 @@ def render(out, data):
         entry = Path(tmp)/'oficina.ts'
         # as_posix: no Windows, a barra invertida do caminho viraria escape dentro do import.
         entry.write_text(f"import {{simularOficina}} from '{engine.as_posix()}'; window.simularOficina=simularOficina")
-        js = subprocess.check_output(['bun','build',str(entry),'--format=iife','--minify-whitespace'],text=True)
+        js = subprocess.check_output(['bun','build',str(entry),'--format=iife','--minify-whitespace'],text=True,encoding='utf-8')
     for lesson in data['lessons']:
         for key in ('first','second'):
             block = lesson[key]
@@ -29,7 +29,7 @@ def render(out, data):
                                                                 if k != 'historia'}}
                                for m in block['activity']['momentos']]
     payload=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
-    template=(HERE/'curso.html').read_text()
+    template=(HERE/'curso.html').read_text(encoding='utf-8')
     result=template.replace('__FONT__',base64.b64encode(font.read_bytes()).decode())
     result=result.replace('__ENGINE__',js).replace('__TITLE__',data['title']).replace('__COURSE__',payload)
     (out/'index.html').write_text(result, encoding='utf-8', newline='\n')

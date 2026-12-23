@@ -2,6 +2,20 @@
 
 Compilador isolado dos projetos Pro do Sistema Zero. Um BFF autorizado envia a árvore do projeto, o Worker aplica um catálogo fechado de dependências e o Cloudflare Sandbox executa o build sem acesso à internet. Somente o BFF chama o build; o navegador lê os arquivos compilados por um endereço temporário imprevisível, sem credenciais.
 
+## Foto do mundo do Mundo 3D para a sala online (23/12/2026)
+
+`POST /v1/multiplayer/world-3d-map` monta o mapa de colisões do Mundo 3D para o serviço de salas,
+que nunca roda o código da criança. O serviço manda o documento da foto (o mesmo do laboratório do
+Estúdio, com um `nonce`); o Worker o roda no contêiner 3D do `/v1/check` com
+`runtime/world3d-map.mjs` (Chromium sem internet, o documento num quadro `sandbox` de origem opaca
+dentro de uma página própria) e devolve o mapa ASSINADO por HMAC, com projeto, documento, `nonce` e
+validade de 10 min. O segredo é próprio: `MULTIPLAYER_WORLD_MAP_SECRET` (o `MP_WORLD_MAP_SECRET` do
+serviço de salas), nunca o `INTERNAL_TOKEN`; sem ele, a rota responde 503. O driver liga o Chromium
+com `--disable-features=IsolateSandboxedIframes`: com o quadro `sandbox` em processo próprio, os
+pedidos dele não passam pela rota do Playwright e sairiam para a rede. Desenho e conferência:
+`docs/qa/multiplayer/mundo3d-online-studio-runtime.md`. Mudou o runtime: `bun run
+gen:validation-profile` e deploy do Worker.
+
 ## A ida 3D termina encostando (26/11/2026)
 
 Caso real do Jardim Secreto em produção: com o regador num lugar do chão diferente do gabarito, o

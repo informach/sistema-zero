@@ -60,20 +60,20 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Escolha um desenho para ganhar uma estrela.",
-                "hints": ["Os dois desenhos aceitam a mudança.", "Procure a versão nova."],
+                "hints": ["Os dois desenhos aceitam a mudança.", "Qual cópia ganhou a estrela?"],
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "edicao",
                   "historia": "A Debinha desenhou um gato para o convite da feira e gostou muito. Só que agora ela quer colocar um chapéu de festa no gato, e também quer guardar o desenho do jeito que estava. Como fazer as duas coisas? “Eu desenharia o chapéu direto no gato e pronto!” Aí o gato de antes ia sumir, Zappy. Ela faz uma cópia. O original fica guardado, quietinho, e a mudança vai só para a cópia. É como fazer uma cópia de um desenho na impressora da escola e colorir só a cópia. Agora a Debinha tem duas versões: o gato de antes e o gato com chapéu. Aponte a versão nova. E pense: se ela quiser mostrar o desenho de antes amanhã, ele ainda existe? Agora é a sua vez: salve uma capa e abra de novo pelo nome e, depois, faça uma cópia nova de um convite.",
                   "titulo": "A cópia nova",
-                  "depois": "Abra a versão nova, com a estrela."
+                  "depois": "Agora abra o desenho com a sua mudança."
                 },
                 "solution": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "edicao",
                   "planos": [[0, 1], [1, 1]],
                   "ajuste": "Você pode escolher qualquer desenho.",
-                  "tente": "Essa é a versão antiga. A estrela ficou na cópia nova.",
+                  "tente": "Essa é a versão antiga. Onde a estrela ficou?",
                   "explanation": "Você abriu a cópia com a estrela. O original ficou guardado."
                 }
               }

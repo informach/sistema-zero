@@ -28,6 +28,8 @@ const dicas: Record<string, string> = {
     'Escolha um item em cada linha. Depois de testar, jogue aqui ou baixe sua página. Nenhum dado é enviado à internet.',
   jogo: 'O teste joga pela pista de cima. Depois que as regras funcionarem, você poderá mudar de pista a cada jogada.',
 }
+/** Cenas em que o quadro é a mensagem recebida: ele aparece dentro do painel, não no alto. */
+const EM_CONVERSA: ReadonlySet<string> = new Set(['forum', 'ajuda', 'sinal'])
 const resultadoPrevisto: Record<string, string> = {
   contrato: 'Com carga 3, o veículo parte. O limite inclui 3.',
   ciclo: 'Duas casas tinham pedras e a garra coletou as duas.',
@@ -96,7 +98,12 @@ export function AulaIvComputacao({
     return () => clearTimeout(t)
   }, [n, total])
   const visual = [...p]
-  if (demo) {
+  // O exemplo da cena (config.exemplo) mostra o gesto sem passar por uma escolha aceita: primeiro o
+  // bloco do começo, depois o plano inteiro rodando. O manifesto antigo, sem ele, cai no exemplo
+  // montado a partir do plano da criança.
+  if (demo && c.exemplo) {
+    for (const [i, v] of c.exemplo.entries()) if (fase >= 2 || i === 0) visual[i] = v
+  } else if (demo) {
     const slot = fila ? Math.max(0, ativo) : 0
     if (fila && !seta) {
       const disponivel = c.grupos[0]!.opcoes.findIndex((_, i) => !p.includes(i))
@@ -156,8 +163,12 @@ export function AulaIvComputacao({
               : 'Escolha um bloco em cada linha.'
   return (
     <div ref={quadro} className="au" data-cena={c.cena}>
+      {/* O título é o do clipe do vídeo (a comparação que a Helena fez); na tela, o que conta é o
+          quadro, que diz a situação do jogo. O título fica para o leitor de tela. Na conversa
+          (fórum, ajuda, sinal) o quadro é a mensagem e fica no painel. */}
       <div className="au-topo">
-        <strong>{c.titulo}</strong>
+        <strong className="au-titulo">{c.titulo}</strong>
+        {!EM_CONVERSA.has(c.cena) && <p className="au-quadro">{c.quadro}</p>}
         {!fim && (
           <button
             type="button"
@@ -174,7 +185,8 @@ export function AulaIvComputacao({
         <div className="au-ajuda">
           <span>
             {dicas[c.cena] ??
-              'Escolha um bloco por linha. Troque uma escolha para testar outra ideia. Em seguida compare o resultado com o anterior.'}
+              'Escolha um bloco por linha. Troque uma escolha para testar outra ideia. Em seguida compare o resultado com o anterior.'}{' '}
+            O exemplo mostra o gesto e o que acontece, sem dizer qual escolha está certa.
           </span>
           <button disabled={trava && !demo} type="button" onClick={() => ensinar(demo ? 0 : 1)}>
             <WandSparkles />
@@ -182,176 +194,185 @@ export function AulaIvComputacao({
           </button>
         </div>
       )}
-      {c.previsao && (!fim || play.palpite >= 0) && (
-        <details className="au-prever" key={fim ? 'fim' : 'antes'} open={fim || undefined}>
-          <summary>
-            <ChevronDown />
-            {play.palpite === -1
-              ? 'Fazer uma previsão • opcional'
-              : 'Minha previsão • ' + c.previsao.opcoes[play.palpite]}
-          </summary>
-          <b>{c.previsao.nome}</b>
-          {!fim ? (
-            <div>
-              {c.previsao.opcoes.map((s, i) => (
-                <button
-                  type="button"
-                  key={s}
-                  aria-pressed={play.palpite === i}
-                  disabled={trava || conferido}
-                  onClick={() => onPlay({ ...play, palpite: play.palpite === i ? -1 : i })}
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
-          ) : (
-            <p>{resultadoPrevisto[c.cena]} Sua previsão não vale nota.</p>
-          )}
-        </details>
-      )}
-      <Painel q={q} exemplo={fase > 1} />
-      {!fim ? (
-        <>
-          {fila ? (
-            <div className="au-montar">
-              <div className="au-fila">
-                {visual.map((v, i) => (
-                  <button
-                    type="button"
-                    data-slot={i}
-                    data-erro={q.erro === i}
-                    data-executar={q.passo === i + 1}
-                    aria-pressed={ativo === i}
-                    disabled={trava}
-                    key={c.grupos[i]!.nome}
-                    aria-label={
-                      c.grupos[i]!.nome +
-                      ' • ' +
-                      (v === -1 ? 'vazio' : nome(c, visual, i)) +
-                      (v === -1 || seta ? ' • selecionar' : ' • retirar')
-                    }
-                    onClick={() => {
-                      if (!seta && p[i] !== -1) escolher(i, -1)
-                      else apontar(pos === i ? -1 : i)
-                    }}
-                  >
-                    <small>{i + 1}</small>
-                    {v === -1 ? '…' : seta ? (v === 0 ? '→' : '↑') : nome(c, visual, i)}
-                    {!seta && v !== -1 && <X />}
-                  </button>
-                ))}
-              </div>
-              <div className="au-pecas">
-                {c.grupos[0]!.opcoes.map((t, i) => (
-                  <button
-                    key={t}
-                    type="button"
-                    data-peca={i}
-                    disabled={trava || (!seta && visual.includes(i)) || ativo === -1}
-                    onClick={() => escolher(ativo, i)}
-                  >
-                    {seta && (i === 0 ? '→ ' : '↑ ')}
-                    {t}
-                  </button>
-                ))}
-              </div>
-              {seta && pronto && <small>Para editar, escolha uma das quatro posições.</small>}
-            </div>
-          ) : (
-            <div className="au-blocos">
-              {c.grupos.map((g, i) => (
-                <div
-                  role="group"
-                  key={g.nome}
-                  aria-label={g.nome}
-                  data-erro={q.erro === i}
-                  data-executar={n === i + 1 && total === p.length}
-                >
-                  <b>{g.nome}</b>
-                  <div>
-                    {g.opcoes.map((s, k) => (
-                      <button
-                        type="button"
-                        key={s}
-                        disabled={trava}
-                        data-grupo={i}
-                        data-op={k}
-                        aria-pressed={visual[i] === k}
-                        onClick={() => escolher(i, k)}
-                      >
-                        {visual[i] === k && <Check />}
-                        {s}
-                      </button>
-                    ))}
-                  </div>
+      {/* Com largura (tablet deitado, computador), a previsão e o painel ficam de um lado e os
+          blocos, o retorno e o Testar do outro: a pergunta, o jogo e os controles cabem sem rolar.
+          Estreito, as caixas somem do layout e a ordem é a de antes. */}
+      <div className="au-corpo">
+        <div className="au-mesa">
+          {c.previsao && (!fim || play.palpite >= 0) && (
+            <details className="au-prever" key={fim ? 'fim' : 'antes'} open={fim || undefined}>
+              <summary>
+                <ChevronDown />
+                {play.palpite === -1
+                  ? 'Fazer uma previsão • opcional'
+                  : 'Minha previsão • ' + c.previsao.opcoes[play.palpite]}
+              </summary>
+              <b>{c.previsao.nome}</b>
+              {!fim ? (
+                <div>
+                  {c.previsao.opcoes.map((s, i) => (
+                    <button
+                      type="button"
+                      key={s}
+                      aria-pressed={play.palpite === i}
+                      disabled={trava || conferido}
+                      onClick={() => onPlay({ ...play, palpite: play.palpite === i ? -1 : i })}
+                    >
+                      {s}
+                    </button>
+                  ))}
                 </div>
-              ))}
-            </div>
-          )}
-          <span role="status" className="au-status">
-            {texto}
-          </span>
-          {antes && editando && !demo && (
-            <details className="au-comparar">
-              <summary>Comparar com o teste anterior</summary>
-              <p>{simular(c, antes, ciclos(c, antes))}</p>
-              {p.map((v, i) =>
-                v === antes[i] ? null : (
-                  <div key={c.grupos[i]!.nome}>
-                    <b>{c.grupos[i]!.nome}</b> {nome(c, antes, i)} <ArrowRight />
-                    {nome(c, p, i)}
-                  </div>
-                ),
+              ) : (
+                <p>{resultadoPrevisto[c.cena]} Sua previsão não vale nota.</p>
               )}
             </details>
           )}
-          <div className="au-acoes">
-            <button
-              type="button"
-              disabled={trava || !hist.length}
-              onClick={() => {
-                const ant = hist.at(-1)
-                if (!ant) return
-                historico((h) => h.slice(0, -1))
-                apontar(-1)
-                onPlay({ ...play, passos: ant })
-              }}
-            >
-              <Undo2 />
-              Desfazer
-            </button>
-            <button
-              type="button"
-              className="au-testar"
-              disabled={!pronto || trava}
-              onClick={() => {
-                abrir(false)
-                apontar(-1)
-                marcar(1)
-              }}
-            >
-              <Play />
-              {n
-                ? 'Executando…'
-                : c.cena === 'pagina'
-                  ? 'Criar página'
-                  : c.cena === 'publicar'
-                    ? 'Simular publicação'
-                    : 'Testar'}
-            </button>
-          </div>
-        </>
-      ) : (
-        <div className="au-resumo">
-          {p.map((_, i) => (
-            <span key={c.grupos[i]!.nome}>
-              <Check />
-              {nome(c, p, i)}
-            </span>
-          ))}
+          <Painel q={q} exemplo={fase > 1} />
         </div>
-      )}
+        <div className="au-lado">
+          {!fim ? (
+            <>
+              {fila ? (
+                <div className="au-montar">
+                  <div className="au-fila">
+                    {visual.map((v, i) => (
+                      <button
+                        type="button"
+                        data-slot={i}
+                        data-erro={q.erro === i}
+                        data-executar={q.passo === i + 1}
+                        aria-pressed={ativo === i}
+                        disabled={trava}
+                        key={c.grupos[i]!.nome}
+                        aria-label={
+                          c.grupos[i]!.nome +
+                          ' • ' +
+                          (v === -1 ? 'vazio' : nome(c, visual, i)) +
+                          (v === -1 || seta ? ' • selecionar' : ' • retirar')
+                        }
+                        onClick={() => {
+                          if (!seta && p[i] !== -1) escolher(i, -1)
+                          else apontar(pos === i ? -1 : i)
+                        }}
+                      >
+                        <small>{i + 1}</small>
+                        {v === -1 ? '…' : seta ? (v === 0 ? '→' : '↑') : nome(c, visual, i)}
+                        {!seta && v !== -1 && <X />}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="au-pecas">
+                    {c.grupos[0]!.opcoes.map((t, i) => (
+                      <button
+                        key={t}
+                        type="button"
+                        data-peca={i}
+                        disabled={trava || (!seta && visual.includes(i)) || ativo === -1}
+                        onClick={() => escolher(ativo, i)}
+                      >
+                        {seta && (i === 0 ? '→ ' : '↑ ')}
+                        {t}
+                      </button>
+                    ))}
+                  </div>
+                  {seta && pronto && <small>Para editar, escolha uma das quatro posições.</small>}
+                </div>
+              ) : (
+                <div className="au-blocos">
+                  {c.grupos.map((g, i) => (
+                    <div
+                      role="group"
+                      key={g.nome}
+                      aria-label={g.nome}
+                      data-erro={q.erro === i}
+                      data-executar={n === i + 1 && total === p.length}
+                    >
+                      <b>{g.nome}</b>
+                      <div>
+                        {g.opcoes.map((s, k) => (
+                          <button
+                            type="button"
+                            key={s}
+                            disabled={trava}
+                            data-grupo={i}
+                            data-op={k}
+                            aria-pressed={visual[i] === k}
+                            onClick={() => escolher(i, k)}
+                          >
+                            {visual[i] === k && <Check />}
+                            {s}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <span role="status" className="au-status">
+                {texto}
+              </span>
+              {antes && editando && !demo && (
+                <details className="au-comparar">
+                  <summary>Comparar com o teste anterior</summary>
+                  <p>{simular(c, antes, ciclos(c, antes))}</p>
+                  {p.map((v, i) =>
+                    v === antes[i] ? null : (
+                      <div key={c.grupos[i]!.nome}>
+                        <b>{c.grupos[i]!.nome}</b> {nome(c, antes, i)} <ArrowRight />
+                        {nome(c, p, i)}
+                      </div>
+                    ),
+                  )}
+                </details>
+              )}
+              <div className="au-acoes">
+                <button
+                  type="button"
+                  disabled={trava || !hist.length}
+                  onClick={() => {
+                    const ant = hist.at(-1)
+                    if (!ant) return
+                    historico((h) => h.slice(0, -1))
+                    apontar(-1)
+                    onPlay({ ...play, passos: ant })
+                  }}
+                >
+                  <Undo2 />
+                  Desfazer
+                </button>
+                <button
+                  type="button"
+                  className="au-testar"
+                  disabled={!pronto || trava}
+                  onClick={() => {
+                    abrir(false)
+                    apontar(-1)
+                    marcar(1)
+                  }}
+                >
+                  <Play />
+                  {n
+                    ? 'Executando…'
+                    : c.cena === 'pagina'
+                      ? 'Criar página'
+                      : c.cena === 'publicar'
+                        ? 'Simular publicação'
+                        : 'Testar'}
+                </button>
+              </div>
+            </>
+          ) : (
+            <div className="au-resumo">
+              {p.map((_, i) => (
+                <span key={c.grupos[i]!.nome}>
+                  <Check />
+                  {nome(c, p, i)}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   )
 }

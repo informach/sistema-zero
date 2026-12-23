@@ -91,8 +91,7 @@ export const CASOS_QA6: CasosDoArquiteto = {
       },
     },
     {
-      prompt:
-        'Agora um polígono de 13 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos.',
+      prompt: 'Agora 13 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos.',
       config: { lados: 13 },
       solution: {
         registro: [
@@ -160,7 +159,7 @@ export const CASOS_QA6: CasosDoArquiteto = {
   32: [
     {
       prompt: 'Guarde as 45 peças. Cabem 6 em cada caixa. Toque numa caixa para encher.',
-      hints: ['Toque numa caixa vazia: ela enche com 6. A sobra também precisa de caixa.'],
+      hints: ['Toque numa caixa vazia: ela enche com 6. Depois olhe o montinho.'],
       config: { pecas: 45, cabe: 6, caixas: 9, semAntecipar: true },
       solution: {
         registro: [
@@ -415,7 +414,7 @@ export const CASOS_QA6: CasosDoArquiteto = {
   34: [
     {
       prompt:
-        'O treino começa às 13h40 e dura 140 minutos. Em quantos minutos passa das 14h? Ande até as 14h.',
+        'O treino das 13h40 dura 140 minutos. Quanto dele fica depois das 14h? Ande até as 14h.',
       hints: ['Ande até a linha das 14h.', 'Quanto andou até ela?'],
       config: {
         inicio: 820,
@@ -488,7 +487,7 @@ export const CASOS_QA6: CasosDoArquiteto = {
       },
     },
     {
-      prompt: 'O torneio começa às 16h35 e dura 125 minutos. Em quantos minutos passa das 17h?',
+      prompt: 'O torneio das 16h35 dura 125 minutos. Quanto dele fica depois das 17h?',
       hints: ['Primeiro até as 17h.', 'Depois conte o que passa das 17h.'],
       config: {
         inicio: 995,
@@ -556,8 +555,7 @@ export const CASOS_QA6: CasosDoArquiteto = {
   // momento 2: 21, lista vazia → 1 × 21 = 44 e 3 × 7 = 20 (as linhas 2, 4, 5 e 6 não fecham).
   35: [
     {
-      prompt:
-        'Com 18 quadradinhos, que retângulos dá para fazer? 1 × 18 já está na lista. Mude as linhas e guarde.',
+      prompt: 'Que retângulos dá para fazer com 18 quadradinhos? Mude as linhas e guarde cada um.',
       config: { quadradinhos: 18, linhasMax: 6, prontos: [[1, 18]] },
       solution: {
         registro: [
@@ -566,19 +564,19 @@ export const CASOS_QA6: CasosDoArquiteto = {
             erros: [
               {
                 valor: 18,
-                fala: '18 são os quadradinhos de dentro. Some os 4 lados: 2 + 9 + 2 + 9.',
+                fala: '18 são os quadradinhos de dentro. O contorno soma os 4 lados.',
               },
-              { valor: 11, fala: 'Isso é só a metade. Some os 4 lados: 2 + 9 + 2 + 9.' },
+              { valor: 11, fala: 'Isso é só a metade. Some os 4 lados.' },
             ],
-            outro: 'Some os 4 lados: 2 + 9 + 2 + 9.',
+            outro: 'Some os 4 lados do 2 × 9.',
           },
           {
             certo: 18,
             erros: [
-              { valor: 9, fala: 'Isso é só a metade. Some os 4 lados: 3 + 6 + 3 + 6.' },
-              { valor: 6, fala: '6 é só um lado. Some os 4 lados: 3 + 6 + 3 + 6.' },
+              { valor: 9, fala: 'Isso é só a metade. Some os 4 lados.' },
+              { valor: 6, fala: '6 é só um lado. Some os 4 lados.' },
             ],
-            outro: 'Some os 4 lados: 3 + 6 + 3 + 6.',
+            outro: 'Some os 4 lados do 3 × 6.',
           },
         ],
         explanation: 'Isso! 3 × 6 tem o menor contorno: 18. Conferimos todas as escolhas.',
@@ -624,22 +622,22 @@ export const CASOS_QA6: CasosDoArquiteto = {
             erros: [
               {
                 valor: 21,
-                fala: '21 são os quadradinhos de dentro. Some os 4 lados: 1 + 21 + 1 + 21.',
+                fala: '21 são os quadradinhos de dentro. O contorno soma os 4 lados.',
               },
-              { valor: 22, fala: 'Isso é só a metade. Some os 4 lados: 1 + 21 + 1 + 21.' },
+              { valor: 22, fala: 'Isso é só a metade. Some os 4 lados.' },
             ],
-            outro: 'Some os 4 lados: 1 + 21 + 1 + 21.',
+            outro: 'Some os 4 lados do 1 × 21.',
           },
           {
             certo: 20,
             erros: [
               {
                 valor: 21,
-                fala: '21 são os quadradinhos de dentro. Some os 4 lados: 3 + 7 + 3 + 7.',
+                fala: '21 são os quadradinhos de dentro. O contorno soma os 4 lados.',
               },
-              { valor: 10, fala: 'Isso é só a metade. Some os 4 lados: 3 + 7 + 3 + 7.' },
+              { valor: 10, fala: 'Isso é só a metade. Some os 4 lados.' },
             ],
-            outro: 'Some os 4 lados: 3 + 7 + 3 + 7.',
+            outro: 'Some os 4 lados do 3 × 7.',
           },
         ],
         explanation:
@@ -691,7 +689,7 @@ export const CASOS_QA6: CasosDoArquiteto = {
     {
       prompt: 'Calcule 6004 − 2738 no quadro, das unidades para a esquerda. Quando faltar, troque.',
       hints: [
-        'Nas unidades, 4 − 8 não dá. Dezenas e centenas estão vazias: a troca começa no milhar.',
+        'Nas unidades, 4 − 8 não dá. Procure à esquerda a primeira ordem que tem o que trocar.',
       ],
       config: { a: 6004, b: 2738, semAntecipar: true },
       solution: {
@@ -702,7 +700,7 @@ export const CASOS_QA6: CasosDoArquiteto = {
           { certo: 3 },
           {
             certo: 6004,
-            erros: [{ valor: 528, fala: 'Para conferir, some: 3266 mais 2738.' }],
+            erros: [{ valor: 528, fala: 'Para conferir, some o resultado com o número de baixo.' }],
             outro:
               'Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima.',
           },
@@ -749,7 +747,9 @@ export const CASOS_QA6: CasosDoArquiteto = {
     },
     {
       prompt: 'Agora 9001 − 4386, sem ajuda por coluna. Troque no quadro e escreva o resultado.',
-      hints: ['Nas unidades, 1 − 6 não dá. Dezenas e centenas estão vazias: comece pelo milhar.'],
+      hints: [
+        'Nas unidades, 1 − 6 não dá. Procure à esquerda a primeira ordem que tem o que trocar.',
+      ],
       config: { a: 9001, b: 4386, semAntecipar: true },
       solution: {
         registro: [
@@ -768,7 +768,7 @@ export const CASOS_QA6: CasosDoArquiteto = {
           },
           {
             certo: 9001,
-            erros: [{ valor: 229, fala: 'Para conferir, some: 4615 mais 4386.' }],
+            erros: [{ valor: 229, fala: 'Para conferir, some o resultado com o número de baixo.' }],
             outro:
               'Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima.',
           },
@@ -913,7 +913,7 @@ export const CASOS_QA6: CasosDoArquiteto = {
           {
             certo: 814,
             erros: [
-              { valor: 614, fala: 'Faltaram dois retângulos: 7 × 20 e 30 × 2.' },
+              { valor: 614, fala: 'Faltaram dois retângulos.' },
               { valor: 214, fala: 'Faltou um retângulo. Some as quatro áreas.' },
               { valor: 674, fala: 'Faltou um retângulo. Some as quatro áreas.' },
               { valor: 754, fala: 'Faltou um retângulo. Some as quatro áreas.' },
@@ -1032,7 +1032,7 @@ export const CASOS_QA6: CasosDoArquiteto = {
     },
     {
       prompt: 'Agora 862 dividido por 8. Tire os grupos e digite só o resto.',
-      hints: ['Tire 100 grupos de 8, depois grupos de 10, depois de 1. O que sobra?'],
+      hints: ['Comece pelos grupos de 100, depois de 10, depois de 1. O que sobra?'],
       config: { dividendo: 862, divisor: 8, semAntecipar: true },
       solution: {
         registro: [

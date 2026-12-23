@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. O festival recebeu R$ 240. A equipe separou três oitavos para o som. Cada uma das oito partes tem o mesmo valor.",
+              "rever": "O festival separou uma parte da verba para o som. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Converta a fração, mantendo o total de R$ 240.",
+                "prompt": "Mostre a parte do som em reais e em porcentagem.",
                 "hints": [
                   "Quanto vale uma das oito partes? Para a porcentagem, pense em quanto seria em cada cem.",
                   "Um terço depende da verba inteira, assim como três oitavos."
@@ -75,14 +75,14 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Uma mesa de R$ 200 teve aumento de 20% e depois desconto de 20% sobre o preço aumentado.",
+              "rever": "Uma mesa ganhou duas etiquetas: primeiro um aumento, depois um desconto. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Reconstrua as duas etiquetas e o desconto.",
+                "prompt": "Coloque o preço depois de cada mudança e o desconto em reais.",
                 "hints": [
                   "Calcule um quinto do valor que aparece em cada etapa.",
-                  "Compare um quinto de R$ 200 com um quinto de R$ 240."
+                  "Sobre qual preço foi calculado o aumento? E o desconto?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -105,7 +105,7 @@
                     "Opção 1. A segunda taxa é maior. Opção 2. O desconto usa R$ 240 como base. Opção 3. A base se mantém em R$ 200."
                   ],
                   "previsao": {
-                    "pergunta": "O preço volta a R$ 200?",
+                    "pergunta": "Onde fica o preço final em relação aos R$ 200?",
                     "opcoes": ["Fica igual", "Fica abaixo", "Fica acima"]
                   }
                 },
@@ -116,7 +116,7 @@
                   "fim": 1,
                   "previsao": 1,
                   "ajuste": "Revise o registro. Calcule um quinto do valor que aparece em cada etapa.",
-                  "tente": "Teste a explicação. Compare um quinto de R$ 200 com um quinto de R$ 240.",
+                  "tente": "Teste a explicação. Sobre qual preço foi calculado o aumento? E o desconto?",
                   "explanation": "O aumento foi de R$ 40. O desconto foi de R$ 48. A diferença de R$ 8 equivale a 4% do preço original."
                 }
               }

@@ -16,6 +16,11 @@ import type { CasosDoRealizador } from './realizador-casos'
  */
 
 const PIOR_CASO = ['Pior caso: 2 em cada', 'Mais uma', 'Contar'] as const
+/**
+ * A revisão do Faça você (22/12/2026): o pedido com uma ação por vez e sem os números que a tela já
+ * mostra; os retornos sem a conta pronta. A 1ª fala das caixas é o próprio pedido.
+ */
+const CAIXAS_2 = 'Agora 6 caixas e a mesma meta, 3 numa. Monte o pior caso, uma peça por vez.'
 const HORA_COMO_CEM = 'Isso conta a hora como 100 minutos. Uma hora tem 60.'
 const SUBTRAIR =
   'Isso subtrai os horários como números comuns. Uma hora tem 60 minutos: some os trechos.'
@@ -113,8 +118,7 @@ export const CASOS_RV3: CasosDoRealizador = {
       },
     },
     {
-      prompt:
-        'Agora 6 caixas e a mesma meta: 3 numa. Pior caso: ponha sem deixar 3 numa. Toque na caixa para pôr.',
+      prompt: CAIXAS_2,
       hints: [
         'Encha todas as caixas por igual, uma peça de cada vez.',
         'Com todas no limite, o que faz a próxima peça?',
@@ -139,7 +143,7 @@ export const CASOS_RV3: CasosDoRealizador = {
           },
         ],
         falas: [
-          'Agora 6 caixas e a mesma meta: 3 numa. Pior caso: ponha sem deixar 3 numa. Toque na caixa para pôr.',
+          CAIXAS_2,
           'Todas com 2: é o pior caso. E a próxima peça?',
           'Com mais uma, uma caixa ficou com 3! Quantas peças garantem 3?',
         ],
@@ -201,7 +205,10 @@ export const CASOS_RV3: CasosDoRealizador = {
             erros: [
               { valor: 190, fala: HORA_COMO_CEM },
               { valor: 150, fala: BASE_CEM },
-              { valor: 50, fala: '40 + 10 deixa de fora a hora inteira, de 9h a 10h.' },
+              {
+                valor: 50,
+                fala: 'Faltou um trecho: a linha do tempo tem três. Confira o do meio.',
+              },
             ],
             outro: 'Some os três trechos da linha.',
           },
@@ -399,10 +406,12 @@ export const CASOS_RV3: CasosDoRealizador = {
   // "saíram 3 + 2, o recorte criou 3 + 2 novos" contava a resposta; saem. A situação passa da sala
   // retangular (que nem tem canto recortado) para a sala em L: 7 m por 5 m sem um canto de 3 m por
   // 2 m, rodapé de 24 m, o mesmo do retângulo. Momento 2: antes 7 por 6 menos 3 por 2 (36), o do
-  // Construtor 8 e da aula 11; agora 9 por 7 menos 4 por 3 (63 − 12 = 51), com o contorno 32 no
-  // contador e uma situação própria (o piso de uma loja com um balcão fixo, 48 − 6 = 42 m²).
+  // Construtor 8 e da aula 11; agora 7 por 6 menos 4 por 3 (42 − 12 = 30), com o contorno 26 no
+  // contador (na revisão do Faça você de 22/12/2026, a malha de 9 por 7 não cabia: a caixa do
+  // contorno cobria a fila de baixo; com 5 linhas as casas crescem, e 9 colunas cobriam o registro) e uma situação própria (o piso de uma loja com um balcão fixo, 48 − 6 = 42 m²).
   17: [
     {
+      prompt: 'Quanto mede o contorno do retângulo, em cm? Complete o registro.',
       solution: {
         lacunas: [
           {
@@ -412,9 +421,9 @@ export const CASOS_RV3: CasosDoRealizador = {
                 valor: 24,
                 fala: '24 conta os quadradinhos de dentro: é a área. O contorno mede a borda.',
               },
-              { valor: 10, fala: '6 + 4 é só meia volta. A borda tem 4 lados: some os 4.' },
+              { valor: 10, fala: 'Isso é só meia volta. A borda tem 4 lados: some todos.' },
             ],
-            outro: 'Siga a borda vermelha: um lado de 6, um de 4, outro de 6 e outro de 4.',
+            outro: 'Siga a borda vermelha com o dedo e some os 4 lados, em cm.',
           },
           {
             certo: 20,
@@ -477,38 +486,38 @@ export const CASOS_RV3: CasosDoRealizador = {
       },
     },
     {
-      prompt: 'Agora 9 por 7, tirando um pedaço de 4 por 3. Tire o pedaço e diga quanto sobra.',
+      prompt: 'Agora tire o pedaço desta malha. Quantos quadradinhos sobram?',
       hints: [
         'Primeiro a área toda, em linhas de quadradinhos. O pedaço sai inteiro, com as linhas dele.',
       ],
       config: {
-        colunas: 9,
-        linhas: 7,
-        pedaco: { x: 5, y: 0, w: 4, h: 3 },
+        colunas: 7,
+        linhas: 6,
+        pedaco: { x: 4, y: 0, w: 3, h: 1 },
         contas: ['sobra'],
         registro: [2],
       },
       solution: {
         lacunas: [
           {
-            certo: 51,
+            certo: 39,
             erros: [
-              { valor: 63, fala: 'Esse era antes de tirar.' },
-              { valor: 32, fala: 'Esse é o contorno. A área conta os quadradinhos.' },
+              { valor: 42, fala: 'Esse era antes de tirar.' },
+              { valor: 26, fala: 'Esse é o contorno. A área conta os quadradinhos.' },
               {
-                valor: 56,
-                fala: '4 + 3 mede os lados do pedaço. O que sai são os quadradinhos dele.',
+                valor: 38,
+                fala: '3 + 1 mede os lados do pedaço. O que sai são os quadradinhos dele.',
               },
-              { valor: 75, fala: 'Tirar diminui: o pedaço sai, não entra.' },
+              { valor: 45, fala: 'Tirar diminui: o pedaço sai, não entra.' },
             ],
-            outro: 'Confira: a área toda, 7 linhas de 9, menos o pedaço.',
+            outro: 'Confira: a área toda, 6 linhas de 7, menos o pedaço.',
           },
         ],
-        explanation: 'Isso! 63 menos 12: sobram 51 quadradinhos. O contorno continuou 32.',
+        explanation: 'Isso! 42 menos 3: sobram 39 quadradinhos. O contorno continuou 26.',
       },
       prever: {
-        pergunta: 'Na malha de 9 por 7, o contorno é 32. A área que sobra também é 32?',
-        opcoes: ['É 32', 'É outro número'],
+        pergunta: 'Na malha de 6 por 7, o contorno é 26. A área que sobra também é 26?',
+        opcoes: ['É 26', 'É outro número'],
         certo: 1,
       },
       situacao: {
@@ -568,14 +577,14 @@ export const CASOS_RV3: CasosDoRealizador = {
             erros: [
               {
                 valor: 9,
-                fala: '3 mais 6 conta as peças, não os pares. Cada linha tem 6 casas.',
+                fala: 'Somar símbolos e molduras conta as peças, não os pares. Cada linha tem uma casa por moldura.',
               },
               {
                 valor: 17,
                 fala: 'Esse número deixa o proibido de fora. Aqui conte todas as casas, até a do cadeado.',
               },
             ],
-            outro: 'Conte as casas: 3 linhas de 6.',
+            outro: 'Conte as casas: uma linha por símbolo, uma casa por moldura.',
           },
           {
             certo: 17,

@@ -373,7 +373,8 @@ Agora a questão da atividade: quinhentos reais passam a seiscentos e cinco em d
 )
 
 # Faça você: só texto, mesmas cenas, números, opções e respostas. As dicas (hints) aparecem quando o estudante pede e
-# se repetem no "ajuste" (dica 1), na "variacao" (dica 2) e no "tente" (dica 3), por isso cada troca vale para todos.
+# a dica 3 se repete no "tente"; desde a revisão do Faça você (22/12/2026, REVIEW.md), o "ajuste" e a "variacao" têm
+# texto próprio. A troca é feita no texto inteiro do caso.
 FV_TROCAS = {
     1: [('Some o som a uma só cobertura e confira se restam pelo menos R$ 150.',
          'Monte o som com uma cobertura de cada vez. A reserva continua inteira?'),

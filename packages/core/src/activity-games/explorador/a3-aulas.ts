@@ -22,10 +22,10 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'Quantos dias passaram até o broto sair? Toque em cada um.',
+      prompt: 'Toque no dia logo depois de plantar.',
       hints: [
-        'Comece no dia depois de plantar. Marque até o dia do broto.',
-        'O dia de plantar é o começo: ele ainda não passou.',
+        'Ache a mão plantando. Pule esse dia e toque no dia ao lado, à direita.',
+        'Cada toque faz um xis. Marque também o dia em que o broto apareceu.',
       ],
       rever: 'No vídeo: o dia do começo ainda não passou.',
       config: {
@@ -45,10 +45,10 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
   ],
   10: [
     {
-      prompt: 'A pista diz: tem três lados. Qual peça é?',
+      prompt: 'Toque na peça que tem três lados.',
       hints: [
         'Toque na pista para ouvir. Depois conte os lados de cada peça.',
-        'Passe o dedo pelos lados de cada peça: um, dois, três.',
+        'Siga a borda com o dedo. Conte cada lado reto até voltar ao começo.',
       ],
       rever: 'No vídeo: a gente olha cada coisa e vê se combina com a pista.',
       config: {
@@ -68,9 +68,9 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'Está dentro da caixa e tem três lados. Qual peça é?',
+      prompt: 'Toque na peça que está dentro da caixa e tem três lados.',
       hints: [
-        'Confira uma pista. Agora confira a outra. A peça precisa combinar com as duas.',
+        'Toque nos cartões para ouvir as pistas. A peça precisa combinar com as duas.',
         'Olhe só as peças dentro da caixa. Qual delas tem três lados?',
       ],
       rever: 'No vídeo: confira uma pista, depois a outra.',
@@ -124,7 +124,7 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
         'Olhe dentro de cada caixa. Tem só uma coisa, tem as duas, ou não tem?',
         'Toque numa caixa e depois num cesto.',
       ],
-      rever: 'No vídeo: quando só tem um tipo, vai sair esse tipo, com certeza.',
+      rever: 'No vídeo: se só tem bola, vai sair bola.',
       config: {
         mechanic: 'aula_sacola',
         momento: 2,
@@ -161,27 +161,27 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
   ],
   12: [
     {
-      prompt: 'A fila comprida tem mais? Toque uma de cima e uma de baixo.',
+      prompt: 'Tem mais flores? Faça pares: toque uma flor e uma borboleta.',
       hints: [
-        'Toque numa peça de cima e numa de baixo. Uma linha liga o par.',
-        'Se nenhuma sobrar, os dois grupos são iguais.',
+        'Toque numa flor e numa borboleta. Uma linha liga o par.',
+        'Se nenhuma sobrar sem par, é o mesmo tanto.',
       ],
       rever: 'No vídeo: fila comprida não quer dizer mais.',
       config: { mechanic: 'aula_pares', momento: 1, cima: 5, baixo: 5 },
       solution: {
         mechanic: 'aula_pares',
-        explanation: 'Nenhuma sobrou: são iguais, mesmo a fila sendo comprida.',
+        explanation: 'Nenhuma sobrou: é o mesmo tanto, mesmo com a fila comprida.',
       },
     },
     {
-      prompt: 'Ponha o mesmo tanto nas duas bandejas. Depois toque em Conferir.',
+      prompt: 'Ponha o mesmo tanto de bolachas nas duas bandejas. Depois toque em Conferir.',
       hints: [
-        'Ponha peças nas duas bandejas. Depois toque em Conferir: os pares vão conferir.',
+        'Ponha bolachas nas duas bandejas. Depois toque em Conferir: as linhas mostram os pares.',
         'Duas, três ou quatro em cada bandeja: o mesmo tanto nas duas.',
       ],
       rever: 'No vídeo: o mesmo tanto pode ficar de muitos jeitos.',
       config: { mechanic: 'aula_pares', momento: 2, monte: 8, casas: 4, minimo: 2 },
-      solution: { mechanic: 'aula_pares', explanation: 'Nenhuma sobrou. São iguais!' },
+      solution: { mechanic: 'aula_pares', explanation: 'Nenhuma sobrou. É o mesmo tanto!' },
     },
   ],
 }

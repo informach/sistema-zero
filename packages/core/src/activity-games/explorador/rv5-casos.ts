@@ -26,8 +26,7 @@ export const CASOS_RV5: CasosDoRealizador = {
   // suíte (1.600 − 200 = 1.400, 700 e 900), porque a de antes dependia da diferença zero.
   25: [
     {
-      prompt:
-        'Juntos são 31; o maior tem o pedaço 17 a mais. Tire o pedaço: arraste, toque nele ou no botão.',
+      prompt: 'Tire o pedaço da diferença: arraste, toque nele ou use o botão.',
       hints: ['Sem o pedaço da diferença, sobram duas barras iguais. Comece tirando o pedaço.'],
       config: { soma: 31, diferenca: 17 },
       solution: {
@@ -35,7 +34,7 @@ export const CASOS_RV5: CasosDoRealizador = {
         registro: [
           {
             certo: 14,
-            erros: [{ valor: 48, fala: 'O pedaço sai da soma: 31 menos 17, não mais.' }],
+            erros: [{ valor: 48, fala: 'O pedaço sai da soma: tire, não some.' }],
             outro: 'Tire a diferença da soma: o que sobra são as duas barras iguais.',
           },
           {
@@ -45,7 +44,7 @@ export const CASOS_RV5: CasosDoRealizador = {
           {
             certo: 24,
             erros: [
-              { valor: 7, fala: '7 é o menor. O maior tem o pedaço 17 a mais.' },
+              { valor: 7, fala: '7 é o menor. Falta devolver o pedaço ao maior.' },
               { valor: 17, fala: '17 é só o pedaço. Junte o menor e o pedaço.' },
               { valor: 31, fala: '31 é a soma dos dois.' },
             ],
@@ -68,7 +67,7 @@ export const CASOS_RV5: CasosDoRealizador = {
       },
     },
     {
-      prompt: 'Agora somam 38 e a diferença é 12. Tire o pedaço e descubra o maior.',
+      prompt: 'Agora soma 38 e diferença 12. Comece tirando o pedaço.',
       hints: [
         'Tire o pedaço, reparta o que sobra entre as duas barras e devolva o pedaço ao maior.',
       ],
@@ -158,6 +157,7 @@ export const CASOS_RV5: CasosDoRealizador = {
   // 30º exercício pelo 45º (45 = 3 × 15 + 0), para o caminho certo não dizer o 30 que o vídeo usa.
   26: [
     {
+      prompt: 'Qual símbolo fica na posição 25? Comece tocando no bloco que se repete.',
       solution: {
         registro: [
           {
@@ -193,7 +193,7 @@ export const CASOS_RV5: CasosDoRealizador = {
       },
     },
     {
-      prompt: 'Agora a posição 39. O bloco já está marcado: pule blocos e escolha o símbolo.',
+      prompt: 'Agora a posição 39, com o bloco já marcado. Qual símbolo fica nela?',
       hints: ['Pule blocos até o 39. Se não sobrar posição, olhe qual símbolo fecha cada bloco.'],
       config: { posicao: 39 },
       solution: {
@@ -260,9 +260,34 @@ export const CASOS_RV5: CasosDoRealizador = {
   // direita e 3 para cima: 2704 + 1521 = 4225 = 65 × 65, AB = 65 (5 quadrados de 13, a mesma forma
   // com outra unidade: passa do dobro dos 30 de antes).
   27: [
-    null,
     {
-      prompt: 'Agora cada quadrado vale 13. Leve o ponto até B = (52, 39) e ache AB.',
+      // Os retornos do 42 e o “outro” diziam a conta pronta da lacuna (324 + 576).
+      solution: {
+        registro: [
+          {
+            certo: 900,
+            erros: [
+              {
+                valor: 42,
+                fala: 'Somar os lados não dá AB. Some os números dos dois quadrados.',
+              },
+              { valor: 324, fala: 'Esse é um quadrado só. Some os dois.' },
+              { valor: 576, fala: 'Esse é um quadrado só. Some os dois.' },
+            ],
+            outro: 'Some os números dos quadrados dos dois lados.',
+          },
+          {
+            certo: 30,
+            erros: [
+              { valor: 42, fala: 'Pela malha são 42. AB é a reta, mais curta.' },
+              { valor: 900, fala: '900 é AB vezes AB.' },
+            ],
+          },
+        ],
+      },
+    },
+    {
+      prompt: 'Agora cada quadrado vale 13. Leve o ponto até B = (52, 39).',
       hints: [
         'Cada quadrado vale 13. Chegue a B; depois, que número vezes ele mesmo dá a soma dos quadrados dos lados?',
       ],
@@ -305,8 +330,7 @@ export const CASOS_RV5: CasosDoRealizador = {
   // a conta do caminho certo sem o 180 e o 360, que o vídeo usa para explicar a ideia.
   28: [
     {
-      prompt:
-        'Quanto somam os ângulos do heptágono, 7 lados? Do canto amarelo, trace as diagonais.',
+      prompt: 'Quanto somam os ângulos do heptágono? Trace as diagonais do canto amarelo.',
       config: { lados: 7 },
       solution: {
         registro: [
@@ -371,7 +395,7 @@ export const CASOS_RV5: CasosDoRealizador = {
       },
     },
     {
-      prompt: 'Agora o decágono, 10 lados. Trace as diagonais do canto amarelo e ache a soma.',
+      prompt: 'Agora o decágono. Trace as diagonais do canto amarelo.',
       hints: ['Trace todas as diagonais do canto amarelo e conte os triângulos: cada um tem 180°.'],
       config: { lados: 10, lacunas: [{ caixas: 4, max: 4 }] },
       solution: {
@@ -385,7 +409,7 @@ export const CASOS_RV5: CasosDoRealizador = {
               },
               { valor: 1260, fala: '7 × 180 usa as diagonais. Conte os triângulos pintados.' },
               { valor: 900, fala: '900 é a soma do heptágono, com 3 lados a menos.' },
-              { valor: 1620, fala: 'Um triângulo a mais: conte de novo os pintados.' },
+              { valor: 1620, fala: 'Confira a contagem: conte de novo os triângulos pintados.' },
             ],
             outro: 'Conte os triângulos pintados. Cada um tem 180°.',
           },
@@ -448,10 +472,13 @@ export const CASOS_RV5: CasosDoRealizador = {
           {
             certo: 42,
             erros: [
-              { valor: 23, fala: '21 + 2 soma base e altura. São 2 camadas de 21.' },
+              {
+                valor: 23,
+                fala: 'Somar base e altura não conta cubinhos. Conte as camadas do prisma.',
+              },
               { valor: 21, fala: '21 é uma camada só. O prisma tem 2 camadas.' },
             ],
-            outro: 'Conte: são 2 camadas de 21 cubinhos.',
+            outro: 'Conte os cubinhos de uma camada e quantas camadas há.',
           },
           {
             certo: 14,
@@ -460,7 +487,7 @@ export const CASOS_RV5: CasosDoRealizador = {
               { valor: 42, fala: '42 é o prisma todo. A pirâmide enche só uma parte dele.' },
               {
                 valor: 39,
-                fala: '42 − 3 tira 3. A pirâmide é um terço: divida 42 em 3 partes iguais.',
+                fala: 'Tirar 3 não é tirar um terço. A pirâmide é um terço do prisma inteiro.',
               },
               { valor: 7, fala: '7 é um terço da base. A pirâmide é um terço do prisma inteiro.' },
             ],
@@ -499,7 +526,7 @@ export const CASOS_RV5: CasosDoRealizador = {
               },
               { valor: 62, fala: '60 + 2 soma base e altura. Primeiro o prisma: camadas de 60.' },
             ],
-            outro: 'O prisma tem 2 camadas de 60. A pirâmide enche um terço dele.',
+            outro: 'Primeiro o prisma inteiro, camada por camada. A pirâmide enche um terço dele.',
           },
         ],
         realce: [
@@ -560,6 +587,24 @@ export const CASOS_RV5: CasosDoRealizador = {
   // sem o total.
   30: [
     {
+      // O passo 2 do plano era a conta pronta (“5 × 3”), e os retornos diziam as linhas e as casas.
+      config: { plano: ['Todos os pares', 'Linhas e colunas', 'Contar'] },
+      solution: {
+        lacunas: [
+          {
+            certo: 15,
+            erros: [
+              {
+                valor: 8,
+                fala: 'Somar símbolos e molduras conta as peças, não os pares. Cada linha tem uma casa por moldura.',
+              },
+              { valor: 3, fala: '3 é uma linha só. Conte as linhas também.' },
+              { valor: 5, fala: '5 são os símbolos. Cada um faz um par com cada moldura.' },
+            ],
+            outro: 'Conte as casas: uma linha por símbolo, uma casa por moldura.',
+          },
+        ],
+      },
       prever: {
         pergunta: 'Antes de tocar: o total de pares passa de 10?',
         opcoes: ['Passa de 10', 'Não passa'],
@@ -600,7 +645,9 @@ export const CASOS_RV5: CasosDoRealizador = {
     },
     {
       prompt: 'Agora 5 símbolos e 4 molduras. Um par é proibido. Faça a tabela.',
-      hints: ['Cada linha tem 4 casas, e a do cadeado não entra. Conte tudo e tire só ela.'],
+      hints: [
+        'Cada símbolo vai com cada moldura. Conte a tabela toda e tire só a casa do cadeado.',
+      ],
       config: {
         simbolos: ['estrela', 'lua', 'coracao', 'gota', 'raio'],
         molduras: ['circulo', 'quadrado', 'triangulo', 'losango'],

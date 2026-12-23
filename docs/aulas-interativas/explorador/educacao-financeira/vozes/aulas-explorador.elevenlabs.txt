@@ -8,13 +8,13 @@ Leve uma ficha por vez até a livraria.
 
 Conte só as fichas da carteira.
 
-Toque numa ficha para mudar de lado. Toque de novo para devolver. Livro por 3 fichas. Debinha trouxe 5.
+Debinha pagou o livro com fichas, uma de cada vez. Toque numa ficha para mudar de lado.
 
-Compare o número na livraria com o preço do livro. Toque para devolver ou levar mais.
+Compare as fichas da livraria com o preço do livro.
 
 Agora Debinha quer o jogo de cartas, de 3 fichas. Dá para levar?
 
-As três do livro já estão com a loja. Compare a carteira com três.
+As fichas do livro já ficaram na loja. Compare a carteira com o preço do jogo.
 
 As cinco fichas continuam na cena. Três foram para a loja e duas ficaram com Debinha. Falta uma para o jogo.
 
@@ -22,19 +22,19 @@ Conta de brincadeira. Uma ficha vale um real. O Pix sai da conta. De um lado, Co
 
 4 reais ou 10 reais ou 6 reais.
 
-Envie 4 reais por Pix na brincadeira.
+Pague o lanche de 4 reais com Pix.
 
-Passe quatro fichas para o outro lado.
+Cada ficha vale um real. Passe uma de cada vez.
 
-Olhe o lado da conta.
+Conte só as fichas do lado da conta.
 
-Toque numa ficha para mudar de lado. Toque de novo para devolver. Conta de brincadeira. Uma ficha vale um real. O Pix sai da conta.
+O Pix tirou fichas da conta da família e pôs na conta da lanchonete. Toque numa ficha para mudar de lado.
 
-Confira o valor enviado. O pedido era de quatro reais.
+Compare as fichas enviadas com o preço do lanche.
 
 O celular desligou. Quanto ficou na conta do banco?
 
-Desligar o aparelho não desfaz o pagamento.
+Desligar o celular não desfaz o Pix. Olhe as fichas da conta.
 
 O banco registra seis reais. O celular só ajudou a fazer o Pix.
 
@@ -42,17 +42,17 @@ Debinha vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova. Cartõe
 
 Uma bola ou Uma capa.
 
-Separe os dois objetos pensando na chuva.
+Está chovendo. Leve cada cartão para o seu grupo.
 
 O que impede a roupa de molhar?
 
-O time precisa de bola para treinar.
+Pense no que o time usa no treino.
 
-Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. Debinha vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova.
+Na chuva, Debinha pensou no que protege agora e no que pode esperar. Toque num cartão e depois no grupo.
 
 A promoção muda o preço. Veja se muda o que protege Debinha.
 
-Saiu o sol. No treino falta uma bola. O que ajuda agora?
+Saiu o sol, e a bola do time furou. O que faz falta agora?
 
 A capa resolveu a chuva. O que mudou no treino?
 
@@ -62,19 +62,19 @@ Chegaram 8 fichas. O lanche custou 3 e o suco, mais 2. De um lado, Saldo. Do out
 
 Sim, sobra 1 ou Não, falta 1.
 
-Passe os dois gastos para o mesmo lado.
+Passe o lanche e o suco para os gastos.
 
-Mova três fichas. Depois, mais duas.
+Uma compra de cada vez. Leia o preço de cada uma.
 
-Compare o saldo com quatro.
+Compare o saldo com o preço do caderno.
 
-Toque numa ficha para mudar de lado. Toque de novo para devolver. Chegaram 8 fichas. O lanche custou 3 e o suco, mais 2.
+Dedé anotou o que entrou e o que saiu. As fichas mudaram de coluna, uma de cada vez. Toque numa ficha para mudar de lado.
 
 As duas compras contam. Junte o lanche e o suco nos gastos.
 
-Com a sobra, dá para pagar um caderno de 4 fichas?
+Com o saldo, dá para comprar um caderno de 4 fichas?
 
-O dinheiro que saiu já pagou a comida. Conte o outro lado.
+Os gastos já foram pagos. Compare o saldo com o preço do caderno.
 
 Saíram cinco das oito fichas. Restaram três e o caderno custa quatro. Falta uma.
 
@@ -88,19 +88,19 @@ Entrega. Loja A, mais 6. Loja B, mais 0.
 
 Total. Loja A, 16. Loja B, 14. Onde o total é menor? Loja A ou Loja B.
 
-Abra os custos e escolha onde gastar menos.
+Abra as colunas e compare os totais.
 
 Avance até aparecer o total em reais.
 
-Cubra o seis da entrega. Compare os preços iniciais.
+Sem a entrega, olhe só a coluna do preço.
 
-Avance no quadro. Compare as duas linhas antes de escolher. Duas caixas iguais de suco. Compare com a entrega.
+Debinha juntou o preço e a entrega antes de comparar as lojas. Avance uma coluna por vez.
 
 Na loja A, some a entrega ao preço. Veja a última coluna.
 
 A entrega de A ficou grátis. Qual loja custa menos agora?
 
-Sem entrega para pagar, o total de A volta ao preço da caixa.
+Sem entrega, compare só os preços das caixas.
 
 Com entrega, B custava dois reais a menos. Com frete grátis nas duas, A custa quatro reais a menos.
 
@@ -114,15 +114,15 @@ O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana. H
 
 2ª semana. Guardou, 6. Meta, 6. Quando Dedé alcança a meta? Hoje ou Na 1ª semana ou Na 2ª semana.
 
-Passe as semanas até as linhas se encontrarem.
+Avance semana a semana até a meta.
 
 Procure dois números iguais na mesma coluna.
 
 Nessa semana não entra nenhuma ficha.
 
-Avance no quadro. Compare as duas linhas antes de escolher. O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana.
+Dedé contou os lugares vazios do cofrinho e guardou fichas toda semana. Avance uma coluna por vez.
 
-Quatro ainda é menos que seis. Siga a linha de cima.
+Procure a coluna em que o guardado fica igual à meta.
 
 E se Dedé pular uma semana e depois continuar?
 
@@ -134,19 +134,19 @@ São dois depósitos de duas fichas. Com uma pausa, Dedé chega às seis na terc
 
 Duas no azul ou Duas no verde ou Uma de cada lado.
 
-Divida as oito fichas em duas partes iguais.
+Divida as fichas em duas partes iguais.
 
-Deixe o mesmo número em cada lado.
+Uma para a azul, uma para a verde, e de novo.
 
 Cada grupo precisa crescer igual.
 
-Toque numa ficha para mudar de lado. Toque de novo para devolver. 50% é metade. Duas partes iguais formam o todo.
+Na gincana, cada equipe recebeu a mesma quantidade de fichas. Toque numa ficha para mudar de lado.
 
 Compare as quantidades. Mova uma do grupo maior para o menor.
 
 Chegam mais duas fichas. Como manter as metades iguais?
 
-Os dois lados tinham quatro. Aumente os dois do mesmo jeito.
+Os dois lados estavam iguais. As fichas novas também precisam ser repartidas.
 
 Agora são cinco em cada lado. Metade de oito é quatro e metade de dez é cinco.
 
@@ -154,19 +154,19 @@ Antes eram 10 fichas. Na oferta, o brinquedo custa 8. De um lado, Preço a pagar
 
 5 fichas ou 2 fichas ou 8 fichas.
 
-Tire do preço só o que a loja descontou.
+Passe para o desconto só o que a loja tirou.
 
-Pare quando o preço a pagar mostrar oito.
+Compare o preço a pagar com o preço da oferta.
 
 Divida o preço antigo em dois grupos iguais.
 
-Toque numa ficha para mudar de lado. Toque de novo para devolver. Antes eram 10 fichas. Na oferta, o brinquedo custa 8.
+Dedé separou o que paga do que a loja tirou: são dois grupos diferentes. Toque numa ficha para mudar de lado.
 
 Oito é o preço novo. Mova só a diferença para o desconto.
 
-Se o desconto fosse metade das dez, quanto você pagaria?
+E com metade de desconto sobre as dez, quanto Dedé pagaria?
 
-Duas saíram na primeira oferta. Agora sai metade de dez.
+Agora o desconto é outro. Reparta as dez em dois grupos iguais.
 
 Na oferta, saem duas e você paga oito. Com metade de desconto, saem cinco e você paga cinco.
 
@@ -180,19 +180,19 @@ Empréstimo de 10 fichas. O juro é de 1 ficha por rodada. Início. Empréstimo,
 
 2ª. Empréstimo, 10. A devolver, 12. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha.
 
-Avance duas rodadas e encontre só o acréscimo.
+Avance as rodadas e conte só o juro.
 
 Compare o valor a devolver com as dez iniciais.
 
-Continue a sequência dez, onze, doze.
+Veja quanto o total cresce a cada rodada.
 
-Avance no quadro. Compare as duas linhas antes de escolher. Empréstimo de 10 fichas. O juro é de 1 ficha por rodada.
+As dez do começo ficaram paradas, e as fichas de juro chegaram ao lado. Avance uma coluna por vez.
 
-Doze inclui o que foi emprestado. Conte apenas as fichas novas.
+Separe as dez do começo das fichas que chegaram depois.
 
-Se passar mais uma rodada com a mesma regra, qual será o total?
+Se passar mais uma rodada com a mesma regra, quanto Dedé devolve?
 
-A próxima rodada acrescenta apenas uma ficha ao último total.
+A regra não muda. Olhe quanto entrou em cada rodada.
 
 Dez mais três dá treze. Neste exemplo de juros simples, o acréscimo foi sempre de uma ficha.
 
@@ -206,17 +206,17 @@ Um grupo soma 2 por rodada. O outro dobra o que já tem. É uma brincadeira. In�
 
 2ª. Soma 2, 6. Dobra, 8. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª.
 
-Avance e descubra quando os caminhos se separam.
+Avance as rodadas e compare as duas linhas.
 
-Na primeira rodada os dois chegaram a quatro.
+Compare os dois números de cada coluna.
 
-Dobrar é juntar outro grupo igual ao de agora.
+Na linha que dobra, veja quanto já tem agora.
 
-Avance no quadro. Compare as duas linhas antes de escolher. Um grupo soma 2 por rodada. O outro dobra o que já tem. É uma brincadeira.
+Na bola de neve, o que entra depende do que já se juntou. Avance uma coluna por vez.
 
-Compare quatro com quatro e depois seis com oito.
+Olhe coluna por coluna. Em qual os números deixam de ser iguais?
 
-Para dobrar de novo, qual grupo você juntaria às 8 fichas da segunda linha?
+Na próxima rodada, quanto entra na linha que dobra?
 
 Na linha que dobra, use o último total como ponto de partida.
 
@@ -232,19 +232,19 @@ A bicicleta custa 6 fichas à vista ou 3 parcelas de 3. 1ª. Pago até aqui, 3. 
 
 3ª. Pago até aqui, 9. À vista, 6. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas.
 
-Passe pelas três parcelas e compare o custo final.
+Avance parcela por parcela.
 
 A primeira linha acumula os pagamentos.
 
 Compare os dois números finais.
 
-Avance no quadro. Compare as duas linhas antes de escolher. A bicicleta custa 6 fichas à vista ou 3 parcelas de 3.
+Debinha juntou as parcelas no calendário, semana a semana. Avance uma coluna por vez.
 
-Na segunda parcela ainda falta pagar a terceira.
+Avance até a última parcela e leia o que já foi pago.
 
 Quantas fichas a mais saem no plano parcelado?
 
-Nove é o total. Conte de seis até nove para achar a diferença.
+Compare o total parcelado com o preço à vista.
 
 Três parcelas de três dão nove. Neste plano, são três a mais que o preço à vista.
 
@@ -256,17 +256,17 @@ Dedé tem 10 fichas nos dois dias. São as mesmas maçãs. Antes. Cada maçã, 2
 
 Hoje. Cada maçã, 5. Pode levar, 2. Quando as dez fichas compravam mais maçãs? Antes ou Hoje.
 
-Vire o dia e compare o que cabe na cesta.
+Avance para hoje e compare as maçãs.
 
 Leia a linha de baixo.
 
-Pense em uma cesta com muitos produtos e serviços.
+Pense nos outros preços da feira.
 
-Avance no quadro. Compare as duas linhas antes de escolher. Dedé tem 10 fichas nos dois dias. São as mesmas maçãs.
+Com as mesmas dez fichas, Dedé separou um grupo de fichas para cada maçã. Avance uma coluna por vez.
 
-Um preço maior pode deixar menos maçãs na cesta.
+Leia a linha Pode levar nos dois dias.
 
-Só essa etiqueta prova que houve inflação em toda a cidade?
+Só a maçã mostra que tudo na Vila ficou mais caro?
 
 A maçã mostra o que aconteceu com uma fruta. E os outros preços?
 
@@ -280,15 +280,15 @@ Notícia inventada. O Copom decide a meta da Selic, uma referência de juros. An
 
 Depois. Meta ao ano, 12%. Preço do pão, 2 reais. O que subiu neste exemplo? Só o pão ou Só a meta ou Os dois.
 
-Abra a notícia e compare as duas linhas.
+Abra a notícia e veja o que mudou.
 
 Verifique qual linha mudou de número.
 
-Consulte a notícia acima.
+Leia de novo a notícia no alto.
 
-Avance no quadro. Compare as duas linhas antes de escolher. Notícia inventada. O Copom decide a meta da Selic, uma referência de juros.
+Na notícia do jornal da Vila, o ponteiro da Selic andou. Depois, olhamos o pão. Avance uma coluna por vez.
 
-A etiqueta do pão continua marcando dois reais.
+Compare antes e depois em cada linha.
 
 Quem decidiu a nova meta da Selic?
 
@@ -296,19 +296,19 @@ A padaria escolhe o preço do pão. Procure quem decide a meta.
 
 A meta subiu de dez para doze por cento. A padaria não precisa mudar o preço na mesma hora.
 
-O PIB mede a produção final de bens e serviços de um lugar em um período. Cartões. Pão feito hoje, Bola usada revendida, Conserto de bicicleta. Grupos. Produção de hoje, Já existia.
+O PIB soma os produtos e os serviços feitos num lugar, num tempo. Cartões. Pão feito hoje, Bola usada revendida, Conserto de bicicleta. Grupos. Produção de hoje, Já existia.
 
 Sim, todas ganharam igual ou Precisamos de outros dados.
 
-Separe a produção de hoje da revenda de um objeto.
+Separe o que foi feito hoje do que já existia.
 
-Um conserto também é um serviço produzido hoje.
+Pergunte de cada cartão: isso foi feito hoje?
 
-A produção total não mostra como a renda foi dividida.
+O PIB é um número só, da Vila inteira.
 
-Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. O PIB mede a produção final de bens e serviços de um lugar em um período.
+Na Vila, Debinha e Dedé viram o que foi feito hoje e o que já existia ontem. Toque num cartão e depois no grupo.
 
-Olhe para a bola em si. Ela já estava pronta antes da revenda.
+Um dos cartões fala de algo que já estava pronto antes. Procure qual.
 
 Se o PIB cresceu, sabemos quanto cada família recebeu?
 
@@ -320,13 +320,13 @@ Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento. De um lado, Sa
 
 De um depósito ou De um rendimento.
 
-Separe do total só o que Debinha colocou hoje.
+Passe para o depósito só as fichas que Debinha trouxe.
 
 As três de antes já estavam no cofrinho.
 
 Quem trouxe a ficha nova?
 
-Toque numa ficha para mudar de lado. Toque de novo para devolver. Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento.
+Debinha abriu o cofrinho, colocou fichas e fechou de novo. Toque numa ficha para mudar de lado.
 
 Cinco é o total. Mostre o que foi acrescentado às três de antes.
 
@@ -346,19 +346,19 @@ Amanhã. Caixa A, Abre. Caixa B, Fechada.
 
 Dia 5. Caixa A, Abre. Caixa B, Abre. Qual caixa atende ao prazo de amanhã? Caixa B ou Caixa A.
 
-Avance no calendário e encontre uma caixa para amanhã.
+Avance os dias e ache a caixa que abre amanhã.
 
 Volte à coluna de amanhã e veja qual abre.
 
 Leia as duas linhas da última coluna.
 
-Avance no quadro. Compare as duas linhas antes de escolher. Dedé precisa das fichas amanhã. As caixas mostram quando ele pode retirar.
+Dedé guardou fichas em duas caixas: uma abre a qualquer hora, a outra tem cadeado. Avance uma coluna por vez.
 
-A caixa B abre só no dia cinco. Dedé precisa antes.
+Leia a coluna Amanhã nas duas linhas.
 
 Se Dedé puder esperar até o dia 5, quais servem?
 
-A caixa A continua aberta quando B abre.
+Confira cada caixa no dia 5.
 
 A só precisava estar aberta amanhã. No dia cinco, as duas servem. Poder usar o dinheiro a tempo tem a ver com liquidez.
 
@@ -366,15 +366,15 @@ Prefixada fixa a taxa. Pós-fixada segue um índice. Híbrida junta os dois. Car
 
 Sim, sempre ou Não, há riscos.
 
-Use a legenda para ligar cada cartão à sua regra.
+Leve cada cartão para a sua regra.
 
 Ache primeiro o cartão que combina duas partes.
 
-Considere o que acontece se alguém não pagar.
+Pense em quem pegou emprestado.
 
-Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. Prefixada fixa a taxa. Pós-fixada segue um índice. Híbrida junta os dois.
+Debinha abriu três envelopes: cadeado, ponteiro ou os dois juntos. Toque num cartão e depois no grupo.
 
-Procure a taxa já definida, a que acompanha uma referência e a que junta as duas.
+Compare cada cartão com a legenda: número preso, número que muda ou os dois.
 
 Conhecer a regra garante que tudo vai dar certo?
 
@@ -382,23 +382,23 @@ A regra explica o cálculo. Ainda precisamos olhar quem vai pagar e quando.
 
 Mesmo com a regra combinada, há riscos. Quem deve pode não pagar.
 
-Consulte aqui. IPCA e IGP-M acompanham preços. Selic e CDI são referências de juros. Cartões. CDI, IPCA, IGP-M, Selic. Grupos. Preços, Juros.
+IPCA e IGP-M acompanham preços. Selic e CDI são referências de juros. Cartões. CDI, IPCA, IGP-M, Selic. Grupos. Preços, Juros.
 
 IPCA ou CDI.
 
-Monte dois grupos com a ajuda do quadro.
+Separe os cartões em preços e juros.
 
 Comece pelos dois nomes ligados aos preços.
 
-Veja onde ficou o IPCA.
+A cesta fala de preços. Olhe esse grupo.
 
-Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. Consulte aqui. IPCA e IGP-M acompanham preços. Selic e CDI são referências de juros.
+Uns cartões acompanham preços, como uma cesta. Outros acompanham juros, como um ponteiro. Toque num cartão e depois no grupo.
 
 Use a legenda acima. Cada grupo fica com dois cartões.
 
 Para acompanhar o preço de uma cesta, qual ajuda?
 
-O CDI ficou no grupo dos juros. Veja o outro grupo.
+Volte aos grupos: qual deles fala de preços?
 
 O IPCA acompanha uma cesta de produtos e serviços. Ele ajuda a medir a inflação.
 
@@ -412,13 +412,13 @@ Dia 20. Pode retirar, Sim. Crédito do ciclo, Ainda não.
 
 Próximo dia 5. Pode retirar, Sim. Crédito do ciclo, Sim. Se retirar tudo no dia 20, o que recebe desse ciclo? Só o depósito ou Depósito e rendimento.
 
-Avance até o aniversário. Depois confira o dia 20.
+Avance o calendário até o aniversário.
 
 No dia vinte, observe a linha do crédito.
 
-Poupar é um hábito. Poupança é o nome de uma aplicação.
+Poupar é o que você faz. Poupança é onde o dinheiro fica.
 
-Avance no quadro. Compare as duas linhas antes de escolher. Exemplo de poupança. Depósito no dia 5. Aniversário no dia 5 do mês seguinte.
+Um adulto guardou dinheiro na poupança no dia 5 e olhou o calendário até o aniversário. Avance uma coluna por vez.
 
 É possível retirar antes do aniversário. Veja se o rendimento já apareceu.
 
@@ -428,23 +428,23 @@ Dá para reservar uma parte para o futuro sem usar uma aplicação.
 
 Poupar é guardar para depois. Na poupança, retirar tudo antes do aniversário deixa aquele depósito sem rendimento do ciclo.
 
-No Tesouro, Educa+ prevê renda para estudos por 5 anos. RendA+ prevê renda por 20 anos. Cartões. Estudos por 5 anos, Renda por 20 anos. Grupos. RendA+, Educa+.
+No Tesouro, o Educa Mais prevê renda para estudos por 5 anos. O Renda Mais prevê renda por 20 anos. Cartões. Estudos por 5 anos, Renda por 20 anos. Grupos. Renda Mais, Educa Mais.
 
 A escola ou A família ou O governo federal.
 
-Organize os planos de acordo com o tempo de renda.
+Leve cada objetivo para o seu título.
 
 Compare os anos que aparecem no quadro.
 
-Lembre quem emite os títulos do Tesouro Nacional.
+Siga a seta do vídeo: para onde vai o dinheiro?
 
-Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. No Tesouro, Educa+ prevê renda para estudos por 5 anos. RendA+ prevê renda por 20 anos.
+Um título do Tesouro pode ter um objetivo, como o Educa Mais, para os estudos. Toque num cartão e depois no grupo.
 
-Procure o nome ligado aos estudos. O outro plano dura vinte anos.
+Leia na legenda quantos anos dura cada título.
 
 Quem recebe o empréstimo nesses dois títulos públicos?
 
-O objetivo é estudar ou receber renda. Quem emitiu o título foi o Tesouro.
+O objetivo muda de um título para outro. Siga a seta do dinheiro.
 
 O governo federal recebe o empréstimo. O prazo e a forma de pagar mudam de um título para outro.
 
@@ -452,13 +452,13 @@ CDB é dívida do banco. Debênture é dívida de uma empresa. Ação é uma par
 
 O banco ou O cliente ou A bolsa.
 
-Separe os cartões pelo tipo de combinado.
+Separe empréstimo de participação.
 
 Quem empresta espera a devolução combinada.
 
-Procure a palavra banco no quadro.
+Siga a seta do dinheiro no CDB.
 
-Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. CDB é dívida do banco. Debênture é dívida de uma empresa. Ação é uma participação.
+Debinha seguiu a seta de cada cartão: para onde vai o dinheiro? Toque num cartão e depois no grupo.
 
 Ser dono de uma pequena parte é diferente de emprestar. Releia a legenda.
 
@@ -468,25 +468,25 @@ O cliente emprestou. Quem recebeu o empréstimo?
 
 No CDB, o banco deve ao cliente. Quem compra uma ação passa a ter uma parte da empresa.
 
-Nesta história, o CDB e o depósito cooperativo seguem as regras de proteção. A ação fica de fora. Cartões. CDB coberto, Ação, Depósito cooperativo coberto. Grupos. Com proteção, Fora da regra.
+Nesta história, o escudo vale para o CDB e para o depósito na cooperativa. A ação fica de fora. Cartões. CDB, Ação, Depósito na cooperativa. Grupos. Com o escudo, Sem o escudo.
 
-Sim, cobre tudo ou É preciso conferir as regras.
+Sim, basta o nome ou Não, é preciso ver as regras.
 
-Separe os cartões usando as condições do exemplo.
+Use a legenda para separar os cartões.
 
-Veja o que a legenda diz da ação.
+Leia na legenda quais cartões o escudo cobre.
 
 Pense em dois produtos diferentes na mesma vitrine.
 
-Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. Nesta história, o CDB e o depósito cooperativo seguem as regras de proteção. A ação fica de fora.
+O FGC é um escudo com regras escritas: vale para alguns produtos, até um limite. Toque num cartão e depois no grupo.
 
-A proteção depende do produto. A ação representa uma parte da empresa.
+Leia a legenda de novo. Ela diz quais cartões ficam com o escudo.
 
 Basta ver o nome de um banco para saber se há proteção?
 
-Nem tudo vendido por um banco tem a mesma proteção.
+Nem tudo o que um banco vende tem a mesma proteção.
 
-É preciso conferir a instituição, o produto, os limites e as condições. A proteção não cobre a queda do preço de uma ação.
+É preciso conferir as regras: qual produto é e até que valor. O escudo não cobre a ação, que é um pedacinho de uma empresa.
 
 Uma ação vale 10 fichas no início. Imagine dois finais possíveis. Em qual caminho o preço caiu? Caminho A ou Caminho B.
 
@@ -496,15 +496,15 @@ Uma ação vale 10 fichas no início. Imagine dois finais possíveis. Início. C
 
 Depois. Caminho A, 8. Caminho B, 12. Em qual caminho o preço caiu? Caminho A ou Caminho B.
 
-Revele os finais e compare com o preço inicial.
+Abra o final e compare com o começo.
 
-Procure um número menor que dez.
+Compare cada final com as dez do começo.
 
-Os caminhos são possibilidades.
+Lembre da sorveteria no verão e no frio.
 
-Avance no quadro. Compare as duas linhas antes de escolher. Uma ação vale 10 fichas no início. Imagine dois finais possíveis.
+O pedacinho da sorveteria pode mudar de preço no verão e no frio. Avance uma coluna por vez.
 
-Compare o oito e o doze com as dez fichas iniciais.
+Compare cada final com as dez fichas do começo.
 
 Se o preço subiu hoje, o que pode acontecer amanhã?
 
@@ -522,9 +522,9 @@ Onde acontecem os negócios?
 
 Pense no placar do time e em cada jogador.
 
-Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. B3 é a bolsa do Brasil. Ibovespa acompanha o desempenho de um conjunto de ações.
+Na bolsa, quem quer vender encontra quem quer comprar. O placar conta como foi o time inteiro. Toque num cartão e depois no grupo.
 
-B3 é o ambiente de negociação. O outro nome acompanha um conjunto.
+Releia a legenda: qual nome é um lugar e qual é um número?
 
 Se o índice subiu, toda ação subiu?
 
@@ -548,11 +548,11 @@ Veja o que a entrega acrescentou.
 
 Desconfie de quem exige segredo e pressa.
 
-Avance no quadro. Compare as duas linhas antes de escolher. Mesmo produto em duas lojas. Os valores são de brincadeira, em reais.
+Com a avó, Debinha olhou o frete antes de correr atrás do anúncio. Avance uma coluna por vez.
 
 Quarenta é só o anúncio. Na última coluna já entrou a entrega.
 
-Uma mensagem pede sua senha em segredo para dar desconto. O que fazer?
+Uma mensagem pede sua senha para dar desconto. O que fazer?
 
 Não envie dados nem clique em links da mensagem. Pense em quem pode ajudar.
 
@@ -568,9 +568,9 @@ Passe para o outro lado só o que saiu.
 
 Leia o nome de cada lado antes de responder.
 
-Toque numa ficha para mudar de lado. Toque de novo para devolver. Entraram 8 fichas. Saíram 3. A pergunta é quanto saiu.
+Dedé achou a palavra que decide antes de contar. Toque numa ficha para mudar de lado.
 
-Oito é o começo. Três mudaram de lado.
+Oito é o começo. Passe só as que saíram.
 
 Agora a pergunta mudou. Quantas ficaram?
 

@@ -3,7 +3,7 @@ import { AULAS_ARQUITETO } from '../src/activity-games/aulas-arquiteto'
 import { AULAS_CONSTRUTOR } from '../src/activity-games/aulas-construtor'
 import { AULAS_EXPLORADOR } from '../src/activity-games/aulas-explorador'
 import { AULAS_FAISCA } from '../src/activity-games/aulas-faisca'
-import { AULAS_INVENTOR } from '../src/activity-games/aulas-inventor'
+import { AULAS_INVENTOR, AULAS_INVENTOR_BASE } from '../src/activity-games/aulas-inventor'
 import { AULAS_REALIZADOR } from '../src/activity-games/aulas-realizador'
 import { AULAS_VISIONARIO, AULAS_VISIONARIO_BASE } from '../src/activity-games/aulas-visionario'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
@@ -243,28 +243,28 @@ const ERRO: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     ],
   ],
   '22-2': [
-    [{ jogadas: [1, 1, 1], registro: [90, null] }, 'Aqui é somar, não multiplicar: 6 mais 15.'],
-    [{ jogadas: [1, 1, 1], registro: [9, null] }, 'Aqui é somar, não subtrair: 6 mais 15.'],
+    [{ jogadas: [1, 1, 1], registro: [90, null] }, 'Aqui é somar, não multiplicar.'],
+    [{ jogadas: [1, 1, 1], registro: [9, null] }, 'Aqui é somar, não subtrair.'],
     [
       { jogadas: [1, 1, 1], registro: [21, 21] },
-      '21 é a soma do começo. Agora some o alvo: 8 mais 12.',
+      '21 é a soma do começo. Agora some as duas quantidades do alvo.',
     ],
-    [{ jogadas: [1, 1, 1], registro: [21, 96] }, 'Aqui é somar, não multiplicar: 8 mais 12.'],
-    [{ jogadas: [1, 1, 1], registro: [21, 4] }, 'Aqui é somar, não subtrair: 8 mais 12.'],
-    [{ jogadas: [1, 1, 1], registro: [21, 30] }, 'Confira: some 8 e 12.'],
+    [{ jogadas: [1, 1, 1], registro: [21, 96] }, 'Aqui é somar, não multiplicar.'],
+    [{ jogadas: [1, 1, 1], registro: [21, 4] }, 'Aqui é somar, não subtrair.'],
+    [{ jogadas: [1, 1, 1], registro: [21, 30] }, 'Confira: some as duas quantidades do alvo.'],
   ],
   '23-1': [
-    [{ jogadas: [1, 1, 1, 1], registro: [84, null] }, 'Aqui é somar, não multiplicar: 7 mais 12.'],
-    [{ jogadas: [1, 1, 1, 1], registro: [5, null] }, 'Aqui é somar, não subtrair: 7 mais 12.'],
+    [{ jogadas: [1, 1, 1, 1], registro: [84, null] }, 'Aqui é somar, não multiplicar.'],
+    [{ jogadas: [1, 1, 1, 1], registro: [5, null] }, 'Aqui é somar, não subtrair.'],
     [
       { jogadas: [1, 1, 1, 1], registro: [33, null] },
-      'Some as duas quantidades da 1ª dupla: 7 e 12.',
+      'Some as duas quantidades da 1ª dupla do histórico.',
     ],
     [
       { jogadas: [1, 1, 1, 1], registro: [19, 19] },
-      '19 é a soma do começo. Agora some o alvo: 10 mais 10.',
+      '19 é a soma do começo. Agora some as duas quantidades do alvo.',
     ],
-    [{ jogadas: [1, 1, 1, 1], registro: [19, 0] }, 'Aqui é somar, não subtrair: 10 mais 10.'],
+    [{ jogadas: [1, 1, 1, 1], registro: [19, 0] }, 'Aqui é somar, não subtrair.'],
   ],
   '23-2': [
     [
@@ -687,8 +687,9 @@ describe('Matemática do Visionário, módulo 5 (aulas 20 a 23): o caso próprio
     expect(check(v23, jogou23).feedback).toBe(
       'Olhe o histórico e o alvo. Com +2 ou −2, que sobra fica no monte?',
     )
-    // As outras faixas não ligam o campo: o Inventor 18 e o Arquiteto 22 continuam como antes.
-    const inv = AULAS_INVENTOR[18]?.[0]
+    // As outras faixas não ligam o campo: a base do Inventor 18 (o curso liga na revisão do Faça
+    // você de 22/12/2026) e o Arquiteto 22 continuam como antes.
+    const inv = AULAS_INVENTOR_BASE[18]?.[0]
     const arq = AULAS_ARQUITETO[22]?.[0]
     if (!inv || !arq) throw new Error('Sem o Inventor 18 ou o Arquiteto 22')
     expect(inv.config).not.toHaveProperty('semAntecipar')

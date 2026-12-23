@@ -40,7 +40,7 @@
                   "cena": "rota",
                   "historia": "O Dedé entrou na equipe de robótica da escola. No simulador, o robô anda numa grade de 4 por 4, e cada comando move uma casa: norte, sul, leste ou oeste. A largada fica no canto de baixo, à esquerda, a chegada no canto de cima, à direita, e duas casas do meio têm caixas. O Dedé escreveu o programa de cabeça. “Pode rodar, esse vai direto na chegada.” No terceiro comando, o robô bateu numa caixa. Quantos movimentos, no mínimo, separam a largada da chegada? Mostre com os dedos. Seis: três para cima e três para a direita, em alguma ordem. Só que a ordem dos comandos muda as casas visitadas, e é aí que mora a caixa. Por que simular casa por casa antes de mandar o programa para o robô de verdade? Guarde essa ideia, porque daqui a pouco é você quem vai levar o robô da horta até o sensor.",
                   "titulo": "Mais de um caminho",
-                  "quadro": "Grade 3 por 3. Saída embaixo à esquerda. Sensor em cima à direita. O centro está interditado. Norte sobe e leste vai à direita.",
+                  "quadro": "Saída embaixo à esquerda, sensor em cima à direita e o centro interditado, como na grade. Norte sobe e leste vai à direita.",
                   "grupos": [
                     {
                       "nome": "1º movimento",
@@ -66,7 +66,7 @@
                   "cena": "rota",
                   "planos": [[0, 0, 1, 1], [1, 1, 0, 0]],
                   "ajuste": "Observe as bordas da grade.",
-                  "tente": "Faça a curva depois de alcançar uma borda livre.",
+                  "tente": "O primeiro movimento serve. Agora veja onde o robô parou: ele bateu no centro ou saiu da grade?",
                   "explanation": "As duas rotas pelas bordas funcionam. A ordem das instruções define as células visitadas."
                 }
               }
@@ -78,7 +78,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance nas casas livres e pare quando o sensor detectar a caixa.",
+                "prompt": "Programe o robô para chegar perto da caixa sem bater nela.",
                 "hints": [
                   "Leia a primeira linha do registro: com a casa livre, o robô saiu do lugar?",
                   "Veja a posição final. O robô chegou a encostar na caixa?"
@@ -106,7 +106,7 @@
                   "cena": "sensor",
                   "planos": [[1, 0]],
                   "ajuste": "Verifique o comando executado quando a casa está livre.",
-                  "tente": "A caixa ocupa a próxima casa. Interrompa antes dela.",
+                  "tente": "Com a casa livre, o robô anda. Agora: o que ele faz quando o sensor lê bloqueada?",
                   "explanation": "O robô avançou duas vezes e parou antes da caixa. O sensor mudou a ação."
                 }
               }

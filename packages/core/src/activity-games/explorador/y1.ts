@@ -43,6 +43,13 @@ import {
 
 const momento = z.union([z.literal(1), z.literal(2)])
 
+/**
+ * A 1ª fala do momento quando o caso do Realizador reescreve o pedido (revisão do Faça você de
+ * 22/12/2026: uma ação por vez, sem os números que a tela já mostra). A fala do começo é o
+ * `prompt`; sem este campo, ela é montada pelos números, como antes.
+ */
+export const reaComeco = z.string().trim().min(1).max(120)
+
 const temNumero = (valores: readonly (number | null)[]) => valores.some((v) => v !== null)
 const lista = (valores: readonly (number | null)[]) =>
   valores.map((v) => (v === null ? '_' : String(v))).join(',') || '-'
@@ -135,6 +142,7 @@ const vistasConfig = z
      * frente); o total só abre com as 3. Sem `parcelas` (momento 2), o teclado já pede o total.
      */
     parcelas: z.boolean(),
+    comeco: reaComeco.optional(),
     card: z.never().optional(),
     ...KIT_CONFIG,
   })
@@ -175,7 +183,7 @@ const vistasSolution = z
     ...KIT_SOLUCAO,
   })
   .readonly()
-type VistasBase = Readonly<{ alturas: readonly number[]; parcelas: boolean }>
+type VistasBase = Readonly<{ alturas: readonly number[]; parcelas: boolean; comeco?: string }>
 
 /** O total de cubinhos: a soma das alturas (público: a vista de frente mostra tudo). */
 export const reaVistasTotal = (config: Readonly<{ alturas: readonly number[] }>) =>
@@ -190,9 +198,10 @@ export const reaVistasMaisAlta = (config: Readonly<{ alturas: readonly number[] 
 export const reaVistasFala = {
   /** A 1ª fala do momento (depois da previsão). */
   comeco: (config: VistasBase) =>
-    config.parcelas
+    config.comeco ??
+    (config.parcelas
       ? 'Três colunas de cubinhos, apoiadas na mesa. Quantos cubinhos há? Escolha uma vista.'
-      : `Agora colunas de ${config.alturas.slice(0, -1).join(', ')} e ${config.alturas.at(-1) ?? 0}. Quantos cubinhos há ao todo? Use as vistas e o teclado.`,
+      : `Agora colunas de ${config.alturas.slice(0, -1).join(', ')} e ${config.alturas.at(-1) ?? 0}. Quantos cubinhos há ao todo? Use as vistas e o teclado.`),
   /** Tocou o botão de uma vista (`contadas`: as colunas já contadas). */
   vista: (config: VistasBase, vista: ReaVista, contadas: number) =>
     vista === '3d'
@@ -207,9 +216,12 @@ export const reaVistasFala = {
   /** Contou uma coluna de `altura` cubinhos (que não fecha as 3 do momento 1). */
   coluna: (config: VistasBase, altura: number) =>
     `Esta coluna tem ${altura} cubinhos.${config.parcelas ? ' E as outras?' : ''}`,
-  /** Momento 1: as 3 colunas contadas abrem o total. */
-  contadas: (config: VistasBase) =>
-    `As 3 colunas contadas. Complete o registro: ${config.alturas.join(' + ')} é igual a quanto?`,
+  /**
+   * Momento 1: as 3 colunas contadas abrem o total. Sem a conta pronta (revisão do Faça você de
+   * 22/12/2026): o registro na tela já mostra as parcelas, e a soma é de quem joga.
+   */
+  contadas: (_config: VistasBase) =>
+    'As 3 colunas contadas. Complete o registro: quantos cubinhos ao todo?',
 }
 
 const vistas = defineExplorador(
@@ -308,6 +320,7 @@ const barrasConfig = z
      * etapa a menos): só “cada peça = ☐☐”.
      */
     registro: z.enum(['partes', 'direto']),
+    comeco: reaComeco.optional(),
     card: z.never().optional(),
     ...KIT_CONFIG,
   })
@@ -356,6 +369,7 @@ type BarrasBase = Readonly<{
   unidades: number
   blocos: readonly number[]
   registro: 'partes' | 'direto'
+  comeco?: string
 }>
 
 /** O bloco `id` do banco é uma peça “?”. */
@@ -390,9 +404,10 @@ export const reaBarrasCompleto = (config: BarrasBase, desenho: readonly number[]
 export const reaBarrasFala = {
   /** A 1ª fala do momento (depois da previsão). */
   comeco: (config: BarrasBase) =>
-    config.registro === 'partes'
+    config.comeco ??
+    (config.registro === 'partes'
       ? `Monte o desenho de "2 peças iguais e mais ${config.unidades} somam ${config.total}": leve os blocos para baixo do total.`
-      : `Agora 2 peças iguais e mais ${config.unidades} somam ${config.total}. Monte o desenho, tire as unidades e diga quanto vale cada peça.`,
+      : `Agora 2 peças iguais e mais ${config.unidades} somam ${config.total}. Monte o desenho, tire as unidades e diga quanto vale cada peça.`),
   /** O enunciado embaixo do desenho. */
   enunciado: (config: BarrasBase) =>
     `Duas peças iguais e mais ${config.unidades} unidades somam ${config.total}.`,
@@ -428,12 +443,15 @@ export const reaBarrasFala = {
   /** As unidades saíram: abre a 1ª lacuna. */
   tirou: (config: BarrasBase) =>
     config.registro === 'partes'
-      ? `Saíram ${config.unidades} do desenho e do total. Registro: ${config.total} − ${config.unidades} é quanto?`
+      ? `Saíram ${config.unidades} do desenho e do total. Registro: quanto sobra para as 2 peças?`
       : `Saíram as ${config.unidades}. Agora reparta o que sobrou: quanto vale cada peça?`,
-  /** Momento 1: o que sobra certo; abre “÷ 2”. */
+  /**
+   * Momento 1: o que sobra certo; abre “÷ 2”. Sem a conta pronta (revisão do Faça você de
+   * 22/12/2026): o registro na tela já mostra a divisão, e o resultado é de quem joga.
+   */
   sobra: (config: BarrasBase) => {
     const { sobra } = reaBarrasConta(config)
-    return `Isso: as 2 peças juntas valem ${sobra}. Agora reparta em 2: ${sobra} ÷ 2.`
+    return `Isso: as 2 peças juntas valem ${sobra}. Agora reparta em 2 partes iguais.`
   },
   /** Tocou um bloco com o teclado aberto. */
   teclado: (config: BarrasBase) =>
@@ -561,6 +579,7 @@ const fiosConfig = z
      * etapa a menos), só a diferença.
      */
     troca: z.boolean(),
+    comeco: reaComeco.optional(),
     card: z.never().optional(),
     ...KIT_CONFIG,
   })
@@ -586,7 +605,12 @@ const fiosSolution = z
     ...KIT_SOLUCAO,
   })
   .readonly()
-type FiosBase = Readonly<{ metros: number; centimetros: number; troca: boolean }>
+type FiosBase = Readonly<{
+  metros: number
+  centimetros: number
+  troca: boolean
+  comeco?: string
+}>
 
 /** O fio A em centímetros e a diferença (públicos: os fios mostram tudo). */
 export const reaFiosConta = (config: Readonly<{ metros: number; centimetros: number }>) => {
@@ -607,9 +631,10 @@ export const reaFiosLacunaDiferenca = (config: FiosBase) => (config.troca ? 1 : 
 export const reaFiosFala = {
   /** A 1ª fala do momento (depois da previsão). */
   comeco: (config: FiosBase) =>
-    config.troca
+    config.comeco ??
+    (config.troca
       ? `Fio A: ${config.metros} m. Fio B: ${config.centimetros} cm. Qual é a diferença, em cm? Siga o plano: comece trocando os metros.`
-      : `Agora ${config.metros} m e ${config.centimetros} cm. Troque os metros, alinhe os começos e diga a diferença em cm.`,
+      : `Agora ${config.metros} m e ${config.centimetros} cm. Troque os metros, alinhe os começos e diga a diferença em cm.`),
   /** O enunciado embaixo dos fios. */
   enunciado: (config: FiosBase) =>
     `Fio A: ${config.metros} m. Fio B: ${config.centimetros} cm. Qual é a diferença, em cm?`,
@@ -640,7 +665,7 @@ export const reaFiosFala = {
   /** Alinhou: abre a diferença. */
   alinhou: (config: FiosBase) =>
     config.troca
-      ? `Começos alinhados. A sobra do fio B é a diferença. Registro: ${config.centimetros} − ${config.metros * 100} é quanto?`
+      ? 'Começos alinhados. A sobra do fio B é a diferença. Registro: quantos cm ela mede?'
       : 'Começos alinhados. Quantos cm o fio B tem a mais?',
 }
 

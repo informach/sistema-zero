@@ -52,7 +52,7 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira.
 
-1. **Como no vídeo:** Duas peças iguais e mais 8 cubinhos equilibram 14. Tire 8 cubinhos dos dois lados, um de cada vez. Rever: “No vídeo: Tirar o mesmo dos dois lados mantém a balança reta. Dividir só vale por um número que não é zero.”
+1. **Como no vídeo:** Tire os 8 cubinhos soltos dos dois lados, um de cada vez. Rever: “No vídeo: Tirar o mesmo dos dois lados mantém a balança reta. Dividir só vale por um número que não é zero.”
 2. **Agora outro caso:** Cada símbolo esconde um número. Quanto vale a estrela? Olhe a pista 1. Rever: “No vídeo: Comece pela pista que tem um símbolo só, e confira os valores em todas as pistas.”
 
 **Verificação da apostila:** Duas peças iguais e mais 6 unidades somam 16. Quanto vale cada peça? Referência para quem acompanha: Retire 6: sobram 10; divida por duas peças: 5.

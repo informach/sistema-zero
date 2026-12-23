@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-1. **Como no vídeo:** Fio A: 2 m. Fio B: 235 cm. Qual é a diferença, em cm? Siga o plano: comece trocando os metros. Rever: “No vídeo: antes de comparar, ponha as duas medidas na mesma unidade.”
-2. **Agora outro caso:** Agora 4 m e 432 cm. Troque os metros, alinhe os começos e diga a diferença em cm. Rever: “No vídeo: com os começos alinhados, a diferença é a sobra do mais comprido.”
+1. **Como no vídeo:** Qual é a diferença entre os fios, em cm? Comece trocando os metros por cm. Rever: “No vídeo: antes de comparar, ponha as duas medidas na mesma unidade.”
+2. **Agora outro caso:** Agora outros fios. Qual é a diferença, em cm? Comece pelos metros. Rever: “No vídeo: com os começos alinhados, a diferença é a sobra do mais comprido.”
 
 **Verificação da apostila:** Uma fita mede 4 metros e outra mede 435 centímetros. Qual é a diferença, em centímetros? Referência para quem acompanha: 4 m=400 cm; a diferença é 35 cm.
 

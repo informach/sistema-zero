@@ -73,14 +73,14 @@
                           "fala": "Com 10 dá para não ter 3. Conte a peça a mais."
                         }
                       ],
-                      "outro": "Some a peça que fez 3: 10 mais 1."
+                      "outro": "Conte também a peça que fez 3."
                     }
                   ],
                   "falas": [
                     "Quantas peças garantem 3 numa caixa? Monte o pior caso: 2 em cada.",
-                    "2 em cada: é o pior caso. Complete o registro: 5 × 2 é quanto?",
+                    "2 em cada: é o pior caso. Complete o registro: quantas peças até aqui?",
                     "10 peças e ainda nenhuma caixa com 3. Ponha mais uma.",
-                    "Mais uma fez 3 numa caixa! Complete: 10 + 1 é quanto?"
+                    "Mais uma fez 3 numa caixa! Quantas peças garantem 3?"
                   ],
                   "explanation": "Isso! No pior caso, 2 em cada: 10. Mais uma garante 3: 11.",
                   "previsao": 1,
@@ -102,7 +102,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 5 caixas e a meta é 4 numa. Pior caso: ponha sem deixar 4 numa. Toque na caixa para pôr.",
+                "prompt": "Agora a meta é 4 numa caixa. Monte o pior caso: toque numa caixa para pôr.",
                 "hints": [
                   "Encha todas as caixas por igual, uma de cada vez.",
                   "Com todas com 3, o que faz a próxima peça?"
@@ -153,7 +153,7 @@
                     }
                   ],
                   "falas": [
-                    "Agora 5 caixas e a meta é 4 numa. Pior caso: ponha sem deixar 4 numa. Toque na caixa para pôr.",
+                    "Agora a meta é 4 numa caixa. Monte o pior caso: toque numa caixa para pôr.",
                     "Todas com 3: é o pior caso. E a próxima peça?",
                     "Com mais uma, uma caixa ficou com 4! Quantas peças garantem 4?"
                   ],

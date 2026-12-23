@@ -171,7 +171,7 @@ export function BarrasGame({
     onSay(
       m1
         ? `O ${parte} encaixou no começo. Que barra completa até o ${total}?`
-        : `Sobram ${fim} nas duas barras. Reparta o ${fim} em duas peças iguais.`,
+        : `Tirou o ${extra}. Quanto vale cada peça igual?`,
     )
   }
   function escolher(n: number) {

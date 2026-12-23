@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Com 16 quadradinhos, que retângulos dá para fazer? 1 × 16 já está na lista. Mude as linhas e guarde.",
+                "prompt": "Que retângulos dá para fazer com 16 quadradinhos? Mude as linhas e guarde cada um.",
                 "hints": ["Mude as linhas uma de cada vez.", "Guarde cada retângulo novo."],
                 "config": {
                   "mechanic": "aula_con_retangulos",
@@ -61,28 +61,28 @@
                       "erros": [
                         {
                           "valor": 16,
-                          "fala": "16 são os quadradinhos de dentro. Some os 4 lados: 2 + 8 + 2 + 8."
+                          "fala": "16 são os quadradinhos de dentro. O contorno soma os 4 lados."
                         },
                         {
                           "valor": 10,
-                          "fala": "Isso é só a metade. Some os 4 lados: 2 + 8 + 2 + 8."
+                          "fala": "Isso é só a metade: o contorno tem 4 lados."
                         }
                       ],
-                      "outro": "Some os 4 lados: 2 + 8 + 2 + 8."
+                      "outro": "Some os 4 lados do retângulo."
                     },
                     {
                       "certo": 16,
                       "erros": [
                         {
                           "valor": 8,
-                          "fala": "Isso é só a metade. Some os 4 lados: 4 + 4 + 4 + 4."
+                          "fala": "Isso é só a metade: o contorno tem 4 lados."
                         },
                         {
                           "valor": 4,
-                          "fala": "4 é só um lado. Some os 4 lados: 4 + 4 + 4 + 4."
+                          "fala": "4 é só um lado. O contorno tem 4 lados."
                         }
                       ],
-                      "outro": "Some os 4 lados: 4 + 4 + 4 + 4."
+                      "outro": "Some os 4 lados do retângulo."
                     }
                   ],
                   "explanation": "Isso! 4 × 4 tem o menor contorno: 16. Conferimos todas as escolhas.",
@@ -105,7 +105,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora são 20 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo.",
+                "prompt": "Agora 20 quadradinhos, e a lista começa vazia. Teste as linhas e guarde cada retângulo.",
                 "hints": ["Teste todas as linhas.", "Só guarde os que fecham retângulo."],
                 "config": {
                   "mechanic": "aula_con_retangulos",
@@ -136,42 +136,42 @@
                       "erros": [
                         {
                           "valor": 20,
-                          "fala": "20 são os quadradinhos de dentro. Some os 4 lados: 1 + 20 + 1 + 20."
+                          "fala": "20 são os quadradinhos de dentro. O contorno soma os 4 lados."
                         },
                         {
                           "valor": 21,
-                          "fala": "Isso é só a metade. Some os 4 lados: 1 + 20 + 1 + 20."
+                          "fala": "Isso é só a metade: o contorno tem 4 lados."
                         }
                       ],
-                      "outro": "Some os 4 lados: 1 + 20 + 1 + 20."
+                      "outro": "Some os 4 lados do retângulo."
                     },
                     {
                       "certo": 24,
                       "erros": [
                         {
                           "valor": 20,
-                          "fala": "20 são os quadradinhos de dentro. Some os 4 lados: 2 + 10 + 2 + 10."
+                          "fala": "20 são os quadradinhos de dentro. O contorno soma os 4 lados."
                         },
                         {
                           "valor": 12,
-                          "fala": "Isso é só a metade. Some os 4 lados: 2 + 10 + 2 + 10."
+                          "fala": "Isso é só a metade: o contorno tem 4 lados."
                         }
                       ],
-                      "outro": "Some os 4 lados: 2 + 10 + 2 + 10."
+                      "outro": "Some os 4 lados do retângulo."
                     },
                     {
                       "certo": 18,
                       "erros": [
                         {
                           "valor": 20,
-                          "fala": "20 são os quadradinhos de dentro. Some os 4 lados: 4 + 5 + 4 + 5."
+                          "fala": "20 são os quadradinhos de dentro. O contorno soma os 4 lados."
                         },
                         {
                           "valor": 9,
-                          "fala": "Isso é só a metade. Some os 4 lados: 4 + 5 + 4 + 5."
+                          "fala": "Isso é só a metade: o contorno tem 4 lados."
                         }
                       ],
-                      "outro": "Some os 4 lados: 4 + 5 + 4 + 5."
+                      "outro": "Some os 4 lados do retângulo."
                     }
                   ],
                   "explanation": "Isso! 4 × 5 tem o menor contorno: 18. Nenhum é melhor.",

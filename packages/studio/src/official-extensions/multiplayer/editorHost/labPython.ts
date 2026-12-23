@@ -1,7 +1,8 @@
 /**
- * O que o laboratório entrega ao Turtle (Etapa 4.1), tirado só das regras compiladas e da
- * distribuição Python do projeto: o descritor do motor para o compilador e a apresentação
- * transitória das réplicas (`turtleFramePresentation.ts`), que o quadro protegido confere de novo.
+ * O que o laboratório entrega aos motores Python (Turtle na Etapa 4.1; Pygame Zero), tirado só das
+ * regras compiladas e da distribuição Python do projeto: o descritor do motor para o compilador e a
+ * apresentação transitória das réplicas (`turtleFramePresentation.ts`,
+ * `pgzeroFramePresentation.ts`), que o quadro protegido confere de novo.
  *
  * Nada aqui vem da partida nem de outro jogador, e nada vai para o documento do projeto.
  */
@@ -13,27 +14,50 @@ import {
 import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/compiler-contract'
 import type { StudioRuntimeSelection } from '@sistemazero/core/studio/project-environment'
 import {
+  PYTHON_MULTIPLAYER_TURTLE_FEATURE,
+  type StudioPythonRuntimeFeature,
+} from '@sistemazero/core/studio/python-runtime-features'
+import {
   type StudioRuntimeCatalog,
   selectStudioRuntimeRelease,
 } from '@sistemazero/core/studio/runtime-catalog'
+import type { PythonPgzeroAppearance } from '../adapters/pythonPgzeroRuntimeBridge'
 import { PYTHON_TURTLE_PRESENTATION } from '../adapters/pythonTurtlePresentation'
 import type { PythonTurtleAppearance } from '../adapters/pythonTurtleRuntimeBridge'
 import { simulatorControls } from '../simulator/rulesControls'
-import { LabProblem } from './labInputs'
+import { LabProblem, type LabPythonEngineId } from './labInputs'
 
 /**
- * O motor Turtle é a distribuição Python que o projeto roda: o hash dela identifica o motor, como
- * o hash do runtime completo identifica um motor JavaScript (`labEngineDescriptor`). Serve à sala
- * local e nunca sai do navegador; o inventário aprovado da publicação é outro (MP-26/27).
+ * O recurso da distribuição Python que traz a execução protegida (quadro e Worker) de cada motor
+ * com a partida. A extensão `multiplayer` declarada na release não basta: sem o recurso do motor,
+ * a execução recusaria a partida depois de a sala abrir.
+ *
+ * Pygame Zero: `null` até a distribuição trazer o quadro, o Worker e o vínculo nativo do Actor
+ * (o recurso `python-multiplayer-pgzero-v1` do Core, ainda não aprovado). Enquanto for `null`, o
+ * laboratório e a sala online recusam o Pygame Zero com `python-runtime`.
  */
-export function labTurtleDescriptor(
+export const PYTHON_MULTIPLAYER_ENGINE_FEATURES: Readonly<
+  Record<LabPythonEngineId, StudioPythonRuntimeFeature | null>
+> = Object.freeze({
+  'python-turtle': PYTHON_MULTIPLAYER_TURTLE_FEATURE,
+  'python-pgzero': null,
+})
+
+/**
+ * O motor Python é a distribuição Python que o projeto roda: o hash dela identifica o motor, como
+ * o hash do runtime completo identifica um motor JavaScript (`labEngineDescriptor`). Serve à sala
+ * local e à online (o servidor usa o mesmo descritor) e nunca é o inventário aprovado da
+ * publicação (MP-26/27).
+ */
+export function labPythonDescriptor(
+  engineId: LabPythonEngineId,
   installedVersion: string,
   runtimeManifestSha256: string,
 ): EngineDescriptor {
   if (!/^[a-f0-9]{64}$/.test(runtimeManifestSha256))
     throw new LabProblem('engine', 'O projeto não tem uma distribuição Python aprovada.')
   return {
-    engineId: 'python-turtle',
+    engineId,
     language: 'python',
     engineVersion: installedVersion,
     adapterVersion: MULTIPLAYER_AUTHORING_VERSION,
@@ -43,19 +67,26 @@ export function labTurtleDescriptor(
 }
 
 /**
- * A release Python do projeto declara o Multiplayer desta versão? Sem isso a execução recusaria a
- * extensão (`resolveStudioProjectCapabilities`); o laboratório diz antes.
+ * A release Python do projeto abre a partida deste motor? Ela precisa declarar o Multiplayer desta
+ * versão e o motor (sem isso a execução recusaria a extensão, `resolveStudioProjectCapabilities`)
+ * e a distribuição dela precisa trazer a execução protegida do motor. O laboratório diz antes.
  */
 export function pythonReleaseOpensMultiplayer(
   catalog: StudioRuntimeCatalog | null | undefined,
   runtime: StudioRuntimeSelection | null | undefined,
+  engineId: LabPythonEngineId,
 ): boolean {
+  const feature = PYTHON_MULTIPLAYER_ENGINE_FEATURES[engineId]
   const release = catalog && runtime ? selectStudioRuntimeRelease(catalog, runtime) : null
-  return Boolean(
-    release?.manifest.extensions.some(
+  if (!release || !feature) return false
+  const extensions = release.manifest.extensions
+  return (
+    extensions.some(
       (entry) =>
         entry.id === 'multiplayer' && entry.versions.includes(MULTIPLAYER_AUTHORING_VERSION),
-    ),
+    ) &&
+    extensions.some((entry) => entry.id === engineId) &&
+    (release.manifest.python?.features.includes(feature) ?? false)
   )
 }
 
@@ -109,4 +140,48 @@ export function labTurtlePresentation(rules: RulesArtifact): string {
       keys: Object.fromEntries(buttons.map((button, index) => [ACTION_KEYS[index], button])),
     },
   })
+}
+
+const PGZERO_WORLD_COLOR = '#fbbf24'
+
+/**
+ * Pygame Zero: o mesmo desenho do Turtle, na camada da partida do renderizador (MP-40). Quem é de
+ * jogador é um ator de pessoa (cor, padrão e nome pela vaga; a imagem vem do Actor da criança
+ * quando o vínculo nativo existir), e o mundo vira item com a cor do laboratório; o tamanho é
+ * sempre o do primeiro collider, que a ponte lê das regras. Os controles são os do painel de
+ * teste: a ação de movimento e até duas ações sem argumento, em Espaço e E (as setas, WASD e C,
+ * da câmera, já são da ponte).
+ */
+export function labPgzeroPresentation(rules: RulesArtifact): string {
+  const appearance: PythonPgzeroAppearance[] = rules.entities.map((entity) =>
+    entity.owner === 'player'
+      ? { role: 'player' }
+      : { role: 'item', color: PGZERO_WORLD_COLOR, pattern: 'solid' },
+  )
+  const controls = simulatorControls(rules)
+  const moving = controls.movement
+    ? rules.actions.find((action) => action.id === controls.movement?.action)
+    : undefined
+  const movement =
+    controls.movement && controls.movement.axes === 2 && moving
+      ? multiplayerActionChannel(moving) === 'movement'
+        ? { action: controls.movement.action, arity: controls.movement.arity, axes: 2 as const }
+        : null
+      : null
+  const buttons = controls.buttons.slice(0, ACTION_KEYS.length)
+  return JSON.stringify({
+    version: 1,
+    appearance,
+    palette: [PLAYER_COLOR],
+    controls: {
+      movement,
+      buttons,
+      keys: Object.fromEntries(buttons.map((button, index) => [ACTION_KEYS[index], button])),
+    },
+  })
+}
+
+/** A apresentação transitória do motor Python da partida, conferida de novo no quadro protegido. */
+export function labPythonPresentation(engineId: LabPythonEngineId, rules: RulesArtifact): string {
+  return engineId === 'python-pgzero' ? labPgzeroPresentation(rules) : labTurtlePresentation(rules)
 }

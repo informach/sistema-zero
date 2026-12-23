@@ -49,7 +49,8 @@
                       "Porque 15 é ímpar.",
                       "Dois ímpares fazem par; o terceiro deixa uma bolinha sem par."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_inv_paridade",
@@ -71,7 +72,7 @@
                           "fala": "12 é a soma de só dois cartões. Falta o terceiro."
                         }
                       ],
-                      "outro": "Conte de novo: 3 + 5 dá 8, mais 7."
+                      "outro": "Conte de novo: os dois primeiros cartões e depois o terceiro."
                     }
                   ],
                   "explanation": "Isso! 3 + 5 + 7 = 15, ímpar. E 1 + 9 + 11 = 21, ímpar também.",
@@ -95,7 +96,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Toque numa casa para pôr um dominó. \"Girar\" deixa o dominó deitado ou em pé.",
-                "hints": ["Ponha dominós. Depois conte as casas: 25, de 2 em 2."],
+                "hints": ["Ponha alguns dominós. Depois conte as casas: cada dominó cobre duas."],
                 "config": {
                   "mechanic": "aula_inv_paridade",
                   "momento": 2,
@@ -124,7 +125,7 @@
                       "erros": [
                         {
                           "valor": 0,
-                          "fala": "25 é ímpar: de 2 em 2, não fecha. Olhe a casa 25."
+                          "fala": "Conte as casas de 2 em 2. A conta chega certinho no fim?"
                         },
                         {
                           "valor": 12,

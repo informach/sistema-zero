@@ -82,7 +82,7 @@
                     },
                     {
                       "certo": 360,
-                      "outro": "Confira: 300 mais os 60 do aumento."
+                      "outro": "Confira: o valor de antes mais o aumento."
                     },
                     {
                       "certo": 90,
@@ -92,27 +92,27 @@
                           "fala": "75 é 25% de 300. Os 25% são do novo valor, 360."
                         }
                       ],
-                      "outro": "25% é um quarto: reparta 360 em 4 partes iguais."
+                      "outro": "25% é um quarto da barra nova. Quanto vale cada quarto?"
                     },
                     {
                       "certo": 270,
                       "erros": [
                         {
                           "valor": 285,
-                          "fala": "285 tira 25% de 300. A base agora é 360: tire os 90."
+                          "fala": "285 tira 25% de 300. A base agora é o novo valor."
                         }
                       ],
-                      "outro": "Confira: 360 menos os 90 que saíram."
+                      "outro": "Confira: o novo valor menos o que saiu."
                     }
                   ],
                   "falas": [
                     "A barra toda é 100% = 300. Aumente 20%: toque nas colunas novas.",
                     "Duas colunas novas: 20%. Quanto é 20% de 300? Use o teclado.",
-                    "Isso: 20% de 300 é 60. Agora 300 + 60.",
+                    "Isso: 20% de 300 é 60. Quanto ficou depois do aumento?",
                     "300 aumentou para 360. A base mudou: toque em Nova barra.",
                     "Agora 100% são 360. Tire 25%, um quarto: toque num quarto da barra.",
                     "Você tirou um quarto. Quanto é 25% de 360?",
-                    "Isso: um quarto de 360 é 90. Agora 360 − 90."
+                    "Isso: um quarto de 360 é 90. Quanto sobrou?"
                   ],
                   "explanation": "Isso! 300 virou 360, e 25% de 360 é 90: sobram 270.",
                   "previsao": 2,
@@ -140,7 +140,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 520 aumenta 30% e depois perde 25% do novo valor. Use a barra.",
+                "prompt": "Comece pelo aumento: toque nas colunas novas da barra.",
                 "hints": [
                   "Primeiro aumente, depois faça a nova barra e tire um quarto dela.",
                   "Os 25% são do novo valor, não de 520."
@@ -152,7 +152,7 @@
                   "aumento": 30,
                   "desconto": 25,
                   "lacunas": [3],
-                  "plano": ["Aumentar 20%", "Nova base", "Tirar 25%"],
+                  "plano": ["Aumentar 30%", "Nova base", "Tirar 25%"],
                   "tema": "#3f3fb5",
                   "previsao": {
                     "pergunta": "Agora o aumento é de 30%, e o desconto, de 25%. O final ainda fica abaixo de 520?",
@@ -200,7 +200,7 @@
                     }
                   ],
                   "falas": [
-                    "Agora 520 aumenta 30% e depois perde 25% do novo valor. Use a barra.",
+                    "Comece pelo aumento: toque nas colunas novas da barra.",
                     "Três colunas: 30% a mais. Agora a base mudou: toque em Nova barra.",
                     "A barra nova é o novo valor. Tire 25%, um quarto: toque num quarto.",
                     "Agora digite o resultado: quanto ficou?"

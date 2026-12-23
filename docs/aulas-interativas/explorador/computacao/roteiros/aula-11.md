@@ -12,9 +12,9 @@ computacao-explorador-a11-p01
 
 **Na tela.** No "Eu quero saber o que a tartaruga come!", cantinho de leitura do clube com o computador; ao lado, uma tartaruga num aquário raso; o Dedé fala, olhando para ela. No "um adulto fica junto", Helena senta ao lado do Dedé, diante da tela. No "Primeiro o Dedé escreveu só tartaruga", a caixa de busca com o desenho de uma tartaruga e a palavra tartaruga. No "tartaruga de brinquedo, desenho de tartaruga e até um bolo", três resultados entram um por vez como cartões com figura: o brinquedo, o desenho e o bolo em forma de tartaruga. No "Por que esse bolo não ajuda na nossa pergunta?", o cartão do bolo em destaque; os outros parados, e a cena espera. No "a busca não sabe o que a gente quer", a caixa de busca ganha um ponto de interrogação. No "junta o nome do bicho com o que quer saber", a figura da tartaruga e a de um prato se encaixam lado a lado na caixa de busca. No "Que palavras você juntaria?", uma caixa de busca vazia pulsa de leve, e a cena espera. No "como o guia de animais que eu escolhi.", um guia de animais com uma tartaruga na capa aparece ao lado da tela. No "Guarde essa ideia", Helena volta ao primeiro plano; o computador e o guia ao fundo. Plano a plano em [aula-11.storyboard.md](../producao-flat2d/aula-11.storyboard.md).
 
-**Faça você.** Com a professora, pesquise o que o coelho come.
+**Faça você.** Pesquise o que o coelho come. Escolha as palavras da busca.
 
-**Pistas.** Procure as palavras coelho e comida juntas. A professora escolheu o guia de animais.
+**Pistas.** Sua busca diz de qual bicho você quer saber? Qual das duas fontes é sobre animais?
 
 ## O palpite da máquina
 
@@ -24,9 +24,9 @@ computacao-explorador-a11-p02
 
 **Na tela.** No "perguntou para um programa de inteligência artificial", a Debinha com o tablet; na tela, um robozinho de palpites com um balão de resposta. No "sim, o pinguim voa bem alto.", o balão do palpite mostra um pinguim voando entre nuvens. No "Faça joinha para cima", o balão do palpite ao lado da Helena, parado, e a cena espera. No "Mas a resposta veio com tanta certeza!", o Zappy fala, olhando de longe o balão do palpite; o balão fica parado. No "junta palavras que costumam aparecer juntas", figuras de asa, pássaro e voar se juntam num balão, e o pinguim entra no meio por engano. No "procurou pinguim no índice", o livro aberto no índice com figuras; o dedo da Debinha desce até o pinguim. No "o pinguim tem asas, mas não voa.", a página do livro: o pinguim nadando debaixo d'água. No "o palpite e o livro disseram coisas diferentes", o palpite e a página do livro lado a lado; a página ganha um visto. No "Agora é a sua vez", Helena volta ao primeiro plano; o livro fechado ao fundo. Plano a plano em [aula-11.storyboard.md](../producao-flat2d/aula-11.storyboard.md).
 
-**Faça você.** Abra o livro na parte sobre o corpo do coelho.
+**Faça você.** Abra o livro na parte certa para conferir o palpite.
 
-**Pistas.** Veja o nome do animal no índice. Leia com a professora a palavra pelos.
+**Pistas.** Veja o nome do animal no índice. Leia o que o livro diz sobre o corpo do coelho.
 
 ## Para observar
 

@@ -61,8 +61,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "saldo",
                   "planos": [[1, 1]],
-                  "ajuste": "Somar as reservas faria a sala parecer maior.",
-                  "tente": "Qual turno ficou com saldo zero? Ele ainda pode receber alguém?",
+                  "ajuste": "Veja no painel: a conta deu mais vagas livres do que lugares na sala. Isso pode estar certo?",
+                  "tente": "A conta está certa. Qual turno ficou com saldo zero? Ele ainda pode receber alguém?",
                   "explanation": "Sobra uma vaga de manhã e nenhuma à tarde. A regra funciona para os dois tamanhos."
                 }
               }
@@ -101,8 +101,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "limite",
                   "planos": [[1, 0]],
-                  "ajuste": "Com zero vagas o primeiro sinal ainda permite entrada.",
-                  "tente": "Adiar a atualização faz as duas pessoas enxergarem a mesma vaga.",
+                  "ajuste": "Siga o saldo no painel: com zero vagas, a sua condição ainda aceitou alguém?",
+                  "tente": "A condição está certa. Quando B consultou o saldo, a vaga de A já aparecia como ocupada?",
                   "explanation": "A recebeu a vaga e o saldo passou a zero. B foi para a espera."
                 }
               }

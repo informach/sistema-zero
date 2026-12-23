@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O maior é o menor, de área 30, ampliado e girado. Toque num lado do menor e no lado que corresponde a ele no maior.",
+                "prompt": "O maior é o menor ampliado e girado. Ligue cada lado do menor ao seu par no maior.",
                 "hints": ["Ligue cada lado do menor ao lado do maior que é o dobro dele."],
                 "config": {
                   "mechanic": "aula_arq_semelhanca",
@@ -55,7 +55,8 @@
                       "Só medidas de área.",
                       "Só lados inteiros."
                     ]
-                  }
+                  },
+                  "pedidoCurto": true
                 },
                 "solution": {
                   "mechanic": "aula_arq_semelhanca",

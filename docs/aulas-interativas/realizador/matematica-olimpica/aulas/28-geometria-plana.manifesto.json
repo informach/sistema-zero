@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Quanto somam os ângulos do heptágono, 7 lados? Do canto amarelo, trace as diagonais.",
+                "prompt": "Quanto somam os ângulos do heptágono? Trace as diagonais do canto amarelo.",
                 "hints": ["Do canto amarelo, toque nos cantos que não são vizinhos."],
                 "config": {
                   "mechanic": "aula_con_diagonais",
@@ -125,7 +125,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora o decágono, 10 lados. Trace as diagonais do canto amarelo e ache a soma.",
+                "prompt": "Agora o decágono. Trace as diagonais do canto amarelo.",
                 "hints": [
                   "Trace todas as diagonais do canto amarelo e conte os triângulos: cada um tem 180°."
                 ],
@@ -180,7 +180,7 @@
                         },
                         {
                           "valor": 1620,
-                          "fala": "Um triângulo a mais: conte de novo os pintados."
+                          "fala": "Confira a contagem: conte de novo os triângulos pintados."
                         }
                       ],
                       "outro": "Conte os triângulos pintados. Cada um tem 180°."

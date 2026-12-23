@@ -72,7 +72,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: quando só tem um tipo, vai sair esse tipo, com certeza.",
+              "rever": "No vídeo: se só tem bola, vai sair bola.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",

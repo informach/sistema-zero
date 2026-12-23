@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { PROFILE_REVOCATION_PATH } from '@sistemazero/core/multiplayer/profile-revocation'
 import type { RoomService } from '../../src/application/rooms/room.service'
-import { RoomRefusal } from '../../src/domain/room-refusal'
+import { RoomOriginPreparing, RoomRefusal } from '../../src/domain/room-refusal'
 import { ROOMS_HTTP_ROUTES } from '../../src/infrastructure/colyseus/server'
 import { loadEnv } from '../../src/infrastructure/config/env'
 import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
@@ -265,6 +265,32 @@ describe('HTTP das salas', () => {
     )
     expect(close.status).toBe(503)
     expect(await close.text()).not.toContain('postgres')
+  })
+
+  test('Mundo 3D: com o mapa em preparo, a criação responde 202 com o prazo (não é falha do serviço)', async () => {
+    const created = (refusal: Error) =>
+      api({
+        create: async () => {
+          throw refusal
+        },
+      })(
+        new Request('http://mp/v1/rooms', {
+          method: 'POST',
+          headers: gateway({ 'idempotency-key': 'chave-de-teste-00001' }),
+          body: JSON.stringify({ origin: { kind: 'publication', publicationId: 'p' } }),
+        }),
+      )
+    const preparing = await created(new RoomOriginPreparing(3_000))
+    // Um 503 contaria como falha do serviço no disjuntor e na saúde da borda, a cada repetição.
+    expect(preparing.status).toBe(202)
+    expect(await preparing.json()).toEqual({ preparing: { retryAfterMs: 3_000 } })
+    const refused = await created(
+      new RoomRefusal('RULES_INVALID', undefined, { hint: 'world-pending' }),
+    )
+    expect(refused.status).toBe(422)
+    expect(await refused.json()).toEqual({
+      error: { code: 'RULES_INVALID', hint: 'world-pending' },
+    })
   })
 
   test('corpo grande ou que não é objeto é recusado antes do serviço', async () => {
@@ -569,6 +595,32 @@ describe('configuração', () => {
     expect(() => loadEnv({ ...base, MP_PYTHON_EXECUTABLE: 'python3' })).toThrow(
       'MP_PYTHON_EXECUTABLE',
     )
+  })
+})
+
+describe('configuração da foto do Mundo 3D', () => {
+  test('o studio-runtime e o segredo próprio são opcionais; pendente conta como ausente; produção só https', () => {
+    const base = { MP_DATABASE_URL: 'postgres://x' }
+    const secret = 's'.repeat(32)
+    expect(loadEnv(base).MP_WORLD_MAP_SECRET).toBeUndefined()
+    expect(
+      loadEnv({ ...base, MP_WORLD_MAP_RUNTIME_URL: 'pendente', MP_WORLD_MAP_SECRET: 'pendente' }),
+    ).toMatchObject({ MP_WORLD_MAP_RUNTIME_URL: undefined, MP_WORLD_MAP_SECRET: undefined })
+    expect(() => loadEnv({ ...base, MP_WORLD_MAP_SECRET: 'curto' })).toThrow('MP_WORLD_MAP_SECRET')
+    const production = {
+      ...base,
+      NODE_ENV: 'production',
+      APP_ENV: 'staging',
+      INTERNAL_API_TOKEN: 't'.repeat(32),
+      MP_WORLD_MAP_SECRET: secret,
+    }
+    expect(() =>
+      loadEnv({ ...production, MP_WORLD_MAP_RUNTIME_URL: 'http://runtime.interno' }),
+    ).toThrow('MP_WORLD_MAP_RUNTIME_URL')
+    expect(
+      loadEnv({ ...production, MP_WORLD_MAP_RUNTIME_URL: 'https://runtime.example' })
+        .MP_WORLD_MAP_RUNTIME_URL,
+    ).toBe('https://runtime.example')
   })
 })
 

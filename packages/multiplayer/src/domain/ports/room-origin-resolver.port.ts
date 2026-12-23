@@ -29,7 +29,17 @@ export interface ResolvedRoomOrigin {
 
 export type RoomOriginResolution =
   | { readonly ok: true; readonly room: ResolvedRoomOrigin }
-  | { readonly ok: false; readonly reason: MultiplayerErrorCode }
+  | {
+      readonly ok: false
+      readonly reason: MultiplayerErrorCode
+      /** A origem ainda está sendo preparada (o mapa do Mundo 3D): quem pediu repete depois. */
+      readonly retryAfterMs?: number
+      /** O motivo do mundo recusado, para a tela escolher a frase. */
+      readonly hint?: RoomRefusalHint
+    }
+
+/** O motivo do Mundo 3D recusado para a sala online (a foto do mundo no studio-runtime). */
+export type RoomRefusalHint = 'world-pending' | 'world' | 'page'
 
 /**
  * Fonte confiável da origem do jogo de uma sala. O pedido diz só QUAL origem (o tipo e o id, e no

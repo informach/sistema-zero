@@ -60,8 +60,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "trajeto",
                   "planos": [[0, 1, 1]],
-                  "ajuste": "A casa à direita da saída está bloqueada.",
-                  "tente": "A linha de cima tem um caminho livre até a bancada.",
+                  "ajuste": "O primeiro movimento bateu no bloqueio. Olhe as casas vizinhas da saída.",
+                  "tente": "O primeiro movimento está certo. Siga o carrinho no painel: de onde ele parte para o segundo?",
                   "explanation": "O carrinho contornou a caixa e chegou à bancada sem atravessar o bloqueio."
                 }
               }
@@ -73,7 +73,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance nas três casas livres e evite a colisão na quarta.",
+                "prompt": "Programe o sensor para o carrinho percorrer a pista sem bater.",
                 "hints": [
                   "O que o carrinho deve fazer quando a próxima casa está livre?",
                   "E quando o sensor encontra a caixa? Há mais de um jeito seguro?"
@@ -100,8 +100,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "sensor",
                   "planos": [[1, 1], [1, 2]],
-                  "ajuste": "A pista começa livre. Use as três casas disponíveis.",
-                  "tente": "Se a caixa aparecer, não avance. Decida se quer emitir o aviso.",
+                  "ajuste": "O carrinho nem saiu da base, com a pista livre à frente. Releia a regra da casa livre.",
+                  "tente": "Ele avança bem nas casas livres. Veja o que a sua regra faz quando o sensor encontra a caixa.",
                   "explanation": "O carrinho parou na posição três, antes da caixa. O alerta é opcional e o sensor protegeu o percurso."
                 }
               }

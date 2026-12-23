@@ -1,6 +1,6 @@
 # Aula 1 · Contar, comparar e transformar quantidades
 
-Formar o maior número com três cartões pondo o maior na casa que vale mais e justificar, pelo valor de cada casa, por que nenhuma outra ordem ganha. · Faça você: Forme o maior número com 0, 4 e 8. Siga o plano: comece pela centena. Aposta antes de começar: Com 0, 4 e 8, o maior número vai passar de 800? Depois, outro caso: Agora sem registro: forme o maior número com 0, 7 e 8. · Plano do jogo: Maior na centena · Depois a dezena · Ler o número · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Formar o maior número com três cartões pondo o maior na casa que vale mais e justificar, pelo valor de cada casa, por que nenhuma outra ordem ganha. · Faça você: Forme o maior número. Siga o plano: comece pela centena. Aposta antes de começar: Com 0, 4 e 8, o maior número vai passar de 800? Depois, outro caso: Agora sem registro: forme o maior número com estes cartões. · Plano do jogo: Maior na centena · Depois a dezena · Ler o número · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/01-contar-e-comparar.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

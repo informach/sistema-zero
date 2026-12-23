@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Forme o maior número com 0, 3 e 4. Siga o plano: comece pela centena.",
+                "prompt": "Monte o maior número com estes cartões. Comece pela centena.",
                 "hints": [
                   "A casa das centenas vale mais: comece por ela, com o maior cartão.",
                   "Toque num cartão e depois na casa."
@@ -52,7 +52,7 @@
                       "erros": [
                         {
                           "valor": 7,
-                          "fala": "4 + 3 + 0 soma os algarismos. Cada um vale pela casa: 400, 30 e 0."
+                          "fala": "Somar os algarismos não forma o número. Cada cartão vale pela casa em que está."
                         },
                         {
                           "valor": 403,
@@ -75,7 +75,7 @@
                           "fala": "Leia na ordem das casas: centena, dezena, unidade."
                         }
                       ],
-                      "outro": "Confira: 400 mais 30 mais 0."
+                      "outro": "Confira: quanto vale cada cartão na casa em que ficou?"
                     }
                   ],
                   "explanation": "Isso! 400 + 30 + 0 = 430, o maior número com 0, 3 e 4."
@@ -89,7 +89,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora sem registro: forme o maior número com 0, 4 e 5.",
+                "prompt": "Agora outros cartões. Monte o maior número.",
                 "hints": [
                   "Siga o plano: o maior cartão na centena, depois a dezena.",
                   "Toque num cartão e depois na casa."
@@ -99,7 +99,8 @@
                   "momento": 2,
                   "cartas": [4, 0, 5],
                   "plano": ["Maior na centena", "Depois a dezena", "Ler o número"],
-                  "tema": "#1b5cf3"
+                  "tema": "#1b5cf3",
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_casas",

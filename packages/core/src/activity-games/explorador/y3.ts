@@ -17,6 +17,7 @@ import {
   kregistro,
   kregistroSolucao,
 } from './kit-aulas'
+import { reaComeco } from './y1'
 
 /**
  * Realizador · experiências NOVAS das aulas do curso de matemática ("Matemática olímpica para
@@ -296,6 +297,7 @@ const balancaConfig = z
      * 22/12/2026). Sem: como antes.
      */
     semAntecipar: z.literal(true).optional(),
+    comeco: reaComeco.optional(),
     card: z.never().optional(),
     ...KIT_CONFIG,
   })
@@ -327,6 +329,7 @@ type BalancaBase = Readonly<{
   junto: number
   direita: number
   semAntecipar?: true
+  comeco?: string
 }>
 type BalancaPecas = Readonly<{ caixas: number; junto: number; direita: number }>
 
@@ -411,9 +414,10 @@ const inclinacoes = (config: BalancaPecas, fora: readonly number[]) => {
 /** As falas do protótipo que a tela também diz. */
 export const reaBalancaFala = {
   comeco: (config: BalancaBase) =>
-    config.momento === 1
+    config.comeco ??
+    (config.momento === 1
       ? `${config.caixas === 2 ? 'Duas' : 'Três'} caixas iguais e ${config.junto} kg equilibram ${config.direita} kg. Siga o plano: tire o mesmo dos dois lados.`
-      : `Agora ${config.caixas} caixas e ${config.junto} kg contra ${config.direita} kg. Tire dos dois lados e digite quanto pesa cada caixa.`,
+      : `Agora ${config.caixas} caixas e ${config.junto} kg contra ${config.direita} kg. Tire dos dois lados e digite quanto pesa cada caixa.`),
   caixa: 'A caixa fica: é o peso dela que queremos descobrir.',
   leve: 'Esse prato já está mais leve. Tire do outro, para voltar ao equilíbrio.',
   /** Tocou um peso com a balança pronta. */
@@ -426,8 +430,8 @@ export const reaBalancaFala = {
       if (agora.pronto)
         return config.momento === 1
           ? config.semAntecipar
-            ? `Igual! Só as caixas contra os pesos da direita. Complete o registro: ${config.direita} − ${config.junto} é quanto?`
-            : `Igual! Só as caixas contra ${agora.direita} kg. Complete o registro: ${config.direita} − ${config.junto} é quanto?`
+            ? 'Igual! Só as caixas contra os pesos da direita. Complete o registro: quanto ficou à direita?'
+            : `Igual! Só as caixas contra ${agora.direita} kg. Complete o registro.`
           : `Igual! ${config.caixas} caixas contra ${agora.direita} kg. Quanto pesa cada caixa?`
       return 'Igual de novo! Continue: tire o mesmo dos dois lados.'
     }
@@ -436,10 +440,13 @@ export const reaBalancaFala = {
       ? 'A balança inclinou: tirar de um lado só desfaz a igualdade. Tire o mesmo do outro lado.'
       : 'Inclinou. Agora tire do outro lado.'
   },
-  /** Momento 1: o que sobra está certo; falta repartir. */
+  /**
+   * Momento 1: o que sobra está certo; falta repartir. Sem a conta pronta (revisão do Faça você de
+   * 22/12/2026): o registro na tela já mostra a divisão, e o resultado é de quem joga.
+   */
   sobra: (config: BalancaBase) => {
     const sobra = config.direita - config.junto
-    return `Isso: as ${config.caixas === 2 ? 'duas' : 'três'} caixas pesam ${sobra} kg. Agora reparta: ${sobra} ÷ ${config.caixas}.`
+    return `Isso: as ${config.caixas === 2 ? 'duas' : 'três'} caixas pesam ${sobra} kg. Agora reparta entre elas.`
   },
   /** A conferência, com o peso de cada caixa certo: os montes. */
   conferindo: (config: BalancaPecas) => {

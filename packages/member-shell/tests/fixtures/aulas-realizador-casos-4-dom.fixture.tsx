@@ -383,7 +383,9 @@ test('R22 M2: prevê “Sempre o mesmo”; 8 → 33; 9 volta; 14 → 57; resto s
   await ateParar(game, desde)
   expect(game.said.at(-1)).toBe(invRestosFala.parou(33))
   await game.digita(9)
-  expect(game.fala()).toBe('9 é 4 × 2 + 1, mas ainda dá uma volta no relógio de 6.')
+  expect(game.fala()).toBe(
+    '9 é 4 × 2 + 1, mas o resto por 6 nunca passa de 5. Olhe onde o ponteiro parou.',
+  )
   await game.digita(3)
   expect(game.fala()).toBe('Isso. Será sorte? Teste outro cartão.')
   desde = game.said.length

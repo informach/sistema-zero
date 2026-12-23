@@ -334,11 +334,11 @@ export const CASOS_RV10: CasosDoRealizador = {
             erros: [
               {
                 valor: 1980,
-                fala: '1980 usa os 11 lados. São os triângulos que valem 180°: 9 × 180.',
+                fala: '1980 usa os 11 lados. São os triângulos que valem 180° cada.',
               },
               { valor: 1440, fala: '1440 usa as 8 diagonais. São os triângulos que valem 180°.' },
             ],
-            outro: 'Confira a conta: 9 × 100 + 9 × 80.',
+            outro: 'Confira a conta: os triângulos pintados, 180° cada.',
           },
         ],
         explanation: 'Isso! 9 triângulos de 180°: 9 × 180 = 1620°.',
@@ -384,8 +384,7 @@ export const CASOS_RV10: CasosDoRealizador = {
       },
     },
     {
-      prompt:
-        'Agora um polígono de 14 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos.',
+      prompt: 'Agora 14 lados. Do canto amarelo, trace as diagonais.',
       config: { lados: 14 },
       solution: {
         registro: [
@@ -449,7 +448,7 @@ export const CASOS_RV10: CasosDoRealizador = {
   // (mediana R$ 1050, média R$ 1750).
   58: [
     {
-      prompt: 'As medidas são 12, 3 e 7. Ponha as barras em ordem: a menor à esquerda.',
+      prompt: 'Ponha as três barras em ordem, a menor à esquerda.',
       config: { medidas: [12, 3, 7] },
       solution: {
         registro: [
@@ -468,7 +467,7 @@ export const CASOS_RV10: CasosDoRealizador = {
           },
         ],
         falas: [
-          'As medidas são 12, 3 e 7. Ponha as barras em ordem: a menor à esquerda.',
+          'Ponha as três barras em ordem, a menor à esquerda.',
           'Em ordem! Complete o registro: 3, quanto, 12?',
           'A fila em ordem está completa. E qual é a mediana?',
         ],
@@ -514,7 +513,7 @@ export const CASOS_RV10: CasosDoRealizador = {
       },
     },
     {
-      prompt: 'A fila 5, 9, 13 já está em ordem. Toque em “O 13 virou 40” e veja a barra mudar.',
+      prompt: 'A fila já está em ordem. Toque em “O 13 virou 40” e veja a barra mudar.',
       config: { medidas: [5, 9, 13], muda: { barra: 2, para: 40 } },
       solution: {
         registro: [
@@ -533,16 +532,16 @@ export const CASOS_RV10: CasosDoRealizador = {
           {
             certo: 18,
             erros: [
-              { valor: 54, fala: '54 é a soma. Reparta em 3.' },
+              { valor: 54, fala: '54 é a soma das três. A média é a parte de cada uma.' },
               { valor: 9, fala: 'Essa era a média de antes. Agora a ponta é 40, não 13.' },
             ],
-            outro: 'Confira: 5 + 9 + 40, e depois divida por 3.',
+            outro: 'Confira: some as três medidas de agora e reparta entre elas.',
           },
         ],
         falas: [
-          'A fila 5, 9, 13 já está em ordem. Toque em “O 13 virou 40” e veja a barra mudar.',
+          'A fila já está em ordem. Toque em “O 13 virou 40” e veja a barra mudar.',
           'O 13 virou 40! A fila continua em ordem. Qual é a mediana agora?',
-          'A mediana ficou 9. E a média? Some 5 + 9 + 40 e reparta em 3.',
+          'A mediana ficou 9. E a média? Use as três medidas de agora.',
         ],
         explanation:
           'A mediana ficou 9. A média foi de 9 para 18: dobrou por causa de um valor só.',
@@ -596,15 +595,15 @@ export const CASOS_RV10: CasosDoRealizador = {
     {
       prompt:
         'Juntos são 35; o maior tem o pedaço 19 a mais. Tire o pedaço: arraste, toque nele ou no botão.',
-      hints: ['Sem o pedaço da diferença, as duas barras ficam iguais. Comece por aí.'],
+      hints: ['O pedaço é a diferença. O que acontece com as duas barras sem ele?'],
       config: { soma: 35, diferenca: 19 },
       solution: {
         maior: 27,
         registro: [
           {
             certo: 16,
-            erros: [{ valor: 54, fala: 'Tire o pedaço: 35 menos 19, não mais.' }],
-            outro: 'Tire a diferença da soma: 35 menos o pedaço.',
+            erros: [{ valor: 54, fala: 'Tire o pedaço: é menos, não mais.' }],
+            outro: 'Tire da soma o pedaço da diferença.',
           },
           { certo: 8, outro: 'Reparta em 2 barras iguais.' },
           {
@@ -767,7 +766,7 @@ export const CASOS_RV10: CasosDoRealizador = {
               { valor: 196, fala: 'Faltou o 29.' },
               { valor: 29, fala: '29 é o último número. Some todos, de 21 a 29.' },
             ],
-            outro: 'Some de novo: 21 + 29, 22 + 28… dá para juntar de 50 em 50.',
+            outro: 'Some de novo: junte o primeiro com o último, o segundo com o penúltimo…',
           },
           {
             certo: 75,
@@ -778,7 +777,7 @@ export const CASOS_RV10: CasosDoRealizador = {
               { valor: 72, fala: 'Repartir em 3 é dividir em 3 partes iguais.' },
               { valor: 78, fala: 'Repartir em 3 é dividir em 3 partes iguais.' },
             ],
-            outro: 'Reparta 225 em 3 partes iguais.',
+            outro: 'Reparta a soma de todos entre as 3 linhas.',
           },
         ],
         explanation:
@@ -903,8 +902,7 @@ export const CASOS_RV10: CasosDoRealizador = {
   // perguntava pelo MDC (o algoritmo de Euclides), que não é a ideia do brinquedo.
   61: [
     {
-      prompt:
-        'A máquina multiplica por 4 e depois soma 13. Saiu 81. Qual era a entrada? Desfaça um passo.',
+      prompt: 'A máquina deu 81. Qual era a entrada? Desfaça um passo por vez.',
       config: {
         passos: [
           { op: 'vezes', n: 4 },
@@ -918,7 +916,7 @@ export const CASOS_RV10: CasosDoRealizador = {
           {
             certo: 68,
             erros: [{ valor: 94, fala: 'Desfazer o + 13 é tirar 13, não somar.' }],
-            outro: 'Confira: 81 menos 13.',
+            outro: 'Confira a subtração: a saída menos o 13.',
           },
           {
             certo: 17,
@@ -926,7 +924,7 @@ export const CASOS_RV10: CasosDoRealizador = {
               { valor: 64, fala: 'Desfazer o × 4 é dividir por 4, não tirar 4.' },
               { valor: 72, fala: 'Desfazer o × 4 é dividir por 4, não somar 4.' },
             ],
-            outro: 'Reparta 68 em 4 partes iguais.',
+            outro: 'Desfaça o × 4: reparta em 4 partes iguais.',
           },
           {
             certo: 81,
@@ -976,7 +974,7 @@ export const CASOS_RV10: CasosDoRealizador = {
       },
     },
     {
-      prompt: 'Nova máquina: − 9 e depois × 5. Saiu 95. Desfaça os passos e ache a entrada.',
+      prompt: 'Nova máquina, nova saída. Desfaça os passos e ache a entrada.',
       hints: ['A máquina terminou com × 5. Desfaça esse primeiro.'],
       config: {
         passos: [

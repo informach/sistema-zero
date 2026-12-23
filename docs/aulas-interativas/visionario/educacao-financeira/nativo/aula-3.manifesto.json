@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Para 150 impressões, A cobra R$ 0,80 por folha até 100 e R$ 0,50 só nas excedentes. B cobra R$ 0,65 por folha mais R$ 10 por pedido.",
+              "rever": "São 150 impressões. A tem um preço até 100 folhas e outro nas excedentes. B cobra por folha mais uma taxa por pedido. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -48,13 +48,13 @@
                     "alvos": ["A até 100", "A excedente", "A total", "B total"]
                   },
                   "respostas": [
-                    "A, porque tudo custa R$ 0,50.",
-                    "Empatam, pois o frete é igual.",
-                    "B, pois o pedido fica em R$ 88."
+                    "A, pois a faixa excedente é mais barata.",
+                    "Empatam, pois as duas baixam na mesma medida.",
+                    "B, pois fica abaixo de A nessa tiragem."
                   ],
                   "leituras": [
                     "Para 150 impressões, A cobra R$ 0,80 por folha até 100 e R$ 0,50 só nas excedentes. B cobra R$ 0,65 por folha mais R$ 10 por pedido. Destinos. A até 100, A excedente, A total, B total. Peças. R$ 25, R$ 107,50, R$ 80, R$ 105.",
-                    "Opção 1. A, porque tudo custa R$ 0,50. Opção 2. Empatam, pois o frete é igual. Opção 3. B, pois o pedido fica em R$ 88."
+                    "Opção 1. A, pois a faixa excedente é mais barata. Opção 2. Empatam, pois as duas baixam na mesma medida. Opção 3. B, pois fica abaixo de A nessa tiragem."
                   ],
                   "previsao": {
                     "pergunta": "Qual gráfica tem o menor total?",
@@ -73,8 +73,8 @@
                   "fim": 2,
                   "previsao": 0,
                   "revisao": 9000,
-                  "variacao": "Confira a conta. Calcule primeiro o número de folhas excedentes.",
-                  "ajuste": "Confira o quadro. Em A, quantas folhas passam de cem? Em B, quantas vezes a taxa do pedido entra?",
+                  "variacao": "Confira o seu total: ele tem a parte das primeiras 100 folhas e só o que passa de 100 com o outro preço?",
+                  "ajuste": "Os espaços de A precisam fechar: a parte até 100 mais a excedente dá o total de A.",
                   "tente": "Refaça B com a tiragem nova, sem esquecer a taxa do pedido.",
                   "explanation": "Com 150 folhas, A custa R$ 105 e B, R$ 107,50. Em 120 folhas, A passa a R$ 90 e B a R$ 88. A regra por faixas muda a vantagem."
                 }
@@ -83,7 +83,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Meta de R$ 950 em seis meses. O grupo já tem R$ 230. Os depósitos iguais entram no fim de cada mês. Não há juros nem retiradas.",
+              "rever": "Meta de R$ 950 em seis meses, com R$ 230 já guardados e depósitos iguais no fim de cada mês. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -105,13 +105,13 @@
                     "alvos": ["Falta inicial", "Aporte mensal exato", "Saldo após 4 aportes exatos"]
                   },
                   "respostas": [
-                    "O grupo consegue aumentar cada um dos três aportes em R$ 40.",
-                    "O mês sem aporte gera juros automaticamente.",
-                    "O saldo inicial aumenta por conta própria."
+                    "O grupo consegue guardar mais em cada um dos três meses.",
+                    "O mês sem aporte gera juros sozinho.",
+                    "O saldo inicial cresce por conta própria."
                   ],
                   "leituras": [
                     "Meta de R$ 950 em seis meses. O grupo já tem R$ 230. Os depósitos iguais entram no fim de cada mês. Não há juros nem retiradas. Destinos. Falta inicial, Aporte mensal exato, Saldo após 4 aportes exatos. Peças. R$ 710, R$ 720, R$ 120, R$ 690.",
-                    "Opção 1. O grupo consegue aumentar cada um dos três aportes em R$ 40. Opção 2. O mês sem aporte gera juros automaticamente. Opção 3. O saldo inicial aumenta por conta própria."
+                    "Opção 1. O grupo consegue guardar mais em cada um dos três meses. Opção 2. O mês sem aporte gera juros sozinho. Opção 3. O saldo inicial cresce por conta própria."
                   ],
                   "previsao": {
                     "pergunta": "R$ 115 por mês bastam?",
@@ -130,8 +130,8 @@
                   "fim": 0,
                   "previsao": 1,
                   "revisao": 16000,
-                  "variacao": "Confira a conta. Quanto o grupo já tem depois de dois depósitos? Quantos depósitos ainda restam?",
-                  "ajuste": "Confira o quadro. Quanto falta para a meta? Em quantos depósitos?",
+                  "variacao": "Teste o seu valor: o saldo depois dos dois aportes, mais três vezes o seu número, chega à meta?",
+                  "ajuste": "Os espaços dependem um do outro. Teste o aporte escolhido: seis vezes ele cobre a falta inicial?",
                   "tente": "O novo plano depende de quê para dar certo?",
                   "explanation": "R$ 115 por mês só levariam a R$ 920. Após dois depósitos de R$ 120, o grupo tem R$ 470. Restam R$ 480, distribuídos em três depósitos de R$ 160. Se esse valor não couber, será preciso rever prazo, meta ou outras despesas."
                 }

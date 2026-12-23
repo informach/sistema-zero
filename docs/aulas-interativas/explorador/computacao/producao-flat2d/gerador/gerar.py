@@ -159,9 +159,14 @@ for n, clipes in por_aula.items():
         c = clipes[k]
         k += 1
         assert m.group(2) == c['id'], (m.group(2), c['id'])
+        # Faça você e Pistas vêm do manifesto (o pedido e as pistas do momento deste clipe).
+        it = json.loads((CURSO / 'nativo' / f'aula-{n}.manifesto.json').read_text(encoding='utf-8'))[
+            'blocks'][-1]['content']['activity']['momentos'][k - 1]['interaction']
+        faca = re.sub(r'^\*\*Faça você\.\*\* .*$', lambda _: f"**Faça você.** {it['prompt']}", m.group(5), count=1, flags=re.M)
+        faca = re.sub(r'^\*\*Pistas\.\*\* .*$', lambda _: f"**Pistas.** {' '.join(it['hints'])}", faca, count=1, flags=re.M)
         natela = ' '.join(frase_na_tela(r) for r in c['rows'])
         natela += f' Plano a plano em [aula-{n}.storyboard.md](../producao-flat2d/aula-{n}.storyboard.md).'
-        novas.append(f"## {c['titulo']}\n\n{c['id']}\n\n{c['fala']}\n\n**Na tela.** {natela}\n\n{m.group(5)}")
+        novas.append(f"## {c['titulo']}\n\n{c['id']}\n\n{c['fala']}\n\n**Na tela.** {natela}\n\n{faca}")
     assert k == len(clipes)
     arq.write_text(''.join(novas), encoding='utf-8', newline='\n')
 

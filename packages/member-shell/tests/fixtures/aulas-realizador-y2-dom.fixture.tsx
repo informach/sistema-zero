@@ -283,7 +283,7 @@ test('R06 M1: prevê “Todos passam”; marca (1,1); até 2, depois 2, 2 × 2 =
   expect(game.el('2 + 2')?.classList).toContain('fg-wrong')
   await game.tap('2 × 2')
   expect(game.said.at(-1)).toBe(
-    'Isso: cada trecho até (1,1) segue por cada trecho depois. Quanto dá 2 × 2?',
+    'Isso: cada trecho até (1,1) segue por cada trecho depois. Quantos caminhos passam por ele?',
   )
   expect(game.state().play).toMatchObject({ multiplicou: true })
   expect(game.el('2 + 2')).toBeNull()

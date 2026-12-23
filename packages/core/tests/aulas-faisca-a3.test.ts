@@ -196,8 +196,10 @@ describe('A09 · Antes, depois e o que se repete no dia', () => {
     const item = momento(9, 2)
     naoAinda(item, { marcados: [1] }, /O dia de plantar é o começo/, ['dia-1'])
     naoAinda(item, { marcados: [6] }, /O broto já tinha aparecido no dia quatro/, ['dia-6'])
-    naoAinda(item, { marcados: [2] }, /Marque os outros dias/, ['etapa-1'])
-    naoAinda(item, { marcados: [2, 4, 3] }, /^Quantos dias passaram\?$/, ['etapa-2'])
+    naoAinda(item, { marcados: [2] }, /Toque nos próximos dias/, ['etapa-1'])
+    naoAinda(item, { marcados: [2, 3] }, /toque no dia do broto e pare/, ['etapa-1'])
+    naoAinda(item, { marcados: [2, 4] }, /Ficou um dia sem xis/, ['etapa-1'])
+    naoAinda(item, { marcados: [2, 4, 3] }, /^Conte os xis.*Toque na carta/, ['etapa-2'])
     expect(decides(item, { marcados: [] }, { marcados: [1] })).toBe(true)
     expect(decides(item, { marcados: [2] }, { marcados: [2, 6] })).toBe(true)
     expect(decides(item, { marcados: [] }, { marcados: [2] })).toBe(false)
@@ -350,7 +352,7 @@ describe('A12 · Mostre como você descobriu', () => {
         [4, 4],
       ],
     }
-    passa(item, cinco, 'Nenhuma sobrou: são iguais, mesmo a fila sendo comprida.')
+    passa(item, cinco, 'Nenhuma sobrou: é o mesmo tanto, mesmo com a fila comprida.')
     naoAinda(item, { pares: cinco.pares.slice(0, 2) }, /Dois pares/, ['etapa-1'])
     expect(decides(item, { pares: cinco.pares.slice(0, 4) }, cinco)).toBe(true)
     expect(decides(item, { pares: [] }, { pares: cinco.pares.slice(0, 1) })).toBe(false)
@@ -368,8 +370,8 @@ describe('A12 · Mostre como você descobriu', () => {
     naoAinda(item, { fila: 3, espalhada: 0 }, /pelo menos duas/, ['bandejas'])
     naoAinda(item, { fila: 3, espalhada: 2 }, /^Sobrou uma sem par/, ['pares', 'sobra'])
     naoAinda(item, { fila: 4, espalhada: 2 }, /^Sobraram duas sem par/, ['pares', 'sobra'])
-    passa(item, { fila: 3, espalhada: 3 }, 'Três e três: nenhuma sobrou. São iguais!')
-    passa(item, { fila: 4, espalhada: 4 }, 'Quatro e quatro: nenhuma sobrou. São iguais!')
+    passa(item, { fila: 3, espalhada: 3 }, 'Três e três: nenhuma sobrou. É o mesmo tanto!')
+    passa(item, { fila: 4, espalhada: 4 }, 'Quatro e quatro: nenhuma sobrou. É o mesmo tanto!')
     expect(decides(item, { fila: 2, espalhada: 2 }, { fila: 3, espalhada: 3 })).toBe(false)
     invalid(item, { fila: 5, espalhada: 0 })
     invalid(item, { fila: 4, espalhada: 5 })

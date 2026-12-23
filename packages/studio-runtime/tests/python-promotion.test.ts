@@ -338,12 +338,28 @@ test('a release that asks for Multiplayer declares it and approves exactly its b
   )
   expect(before.blockIds.filter((id) => !after.blockIds.includes(id))).toEqual([])
   expect(after.runtime.manifestSha256).toBe(plan.deployment.release.manifestSha256)
-  expect(pythonReleaseOpensMultiplayer(plan.configuration.members.catalog, after.runtime)).toBe(
-    true,
-  )
-  expect(pythonReleaseOpensMultiplayer(without.configuration.members.catalog, before.runtime)).toBe(
-    false,
-  )
+  expect(
+    pythonReleaseOpensMultiplayer(
+      plan.configuration.members.catalog,
+      after.runtime,
+      'python-turtle',
+    ),
+  ).toBe(true)
+  expect(
+    pythonReleaseOpensMultiplayer(
+      without.configuration.members.catalog,
+      before.runtime,
+      'python-turtle',
+    ),
+  ).toBe(false)
+  // O recurso do Turtle não abre o Pygame Zero: a distribuição não traz a execução protegida dele.
+  expect(
+    pythonReleaseOpensMultiplayer(
+      plan.configuration.members.catalog,
+      after.runtime,
+      'python-pgzero',
+    ),
+  ).toBe(false)
   expect(await verifyPythonPromotionPlan(plan, plan.planSha256)).toEqual(plan)
 })
 

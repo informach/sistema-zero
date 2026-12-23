@@ -26,19 +26,19 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. Empréstimo de 10 fichas. O juro é de 1 ficha por rodada.",
+              "rever": "As dez do começo ficaram paradas, e as fichas de juro chegaram ao lado. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance duas rodadas e encontre só o acréscimo.",
+                "prompt": "Avance as rodadas e conte só o juro.",
                 "hints": [
                   "Compare o valor a devolver com as dez iniciais.",
-                  "Continue a sequência dez, onze, doze."
+                  "Veja quanto o total cresce a cada rodada."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 9,
-                  "depois": "Se passar mais uma rodada com a mesma regra, qual será o total?",
+                  "depois": "Se passar mais uma rodada com a mesma regra, quanto Dedé devolve?",
                   "leituras": [
                     "Empréstimo de 10 fichas. O juro é de 1 ficha por rodada. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha.",
                     "12 ou 14 ou 13."
@@ -64,8 +64,8 @@
                   "cena": 9,
                   "inicio": [1],
                   "fim": 2,
-                  "ajuste": "Doze inclui o que foi emprestado. Conte apenas as fichas novas.",
-                  "tente": "A próxima rodada acrescenta apenas uma ficha ao último total.",
+                  "ajuste": "Separe as dez do começo das fichas que chegaram depois.",
+                  "tente": "A regra não muda. Olhe quanto entrou em cada rodada.",
                   "explanation": "Dez mais três dá treze. Neste exemplo de juros simples, o acréscimo foi sempre de uma ficha."
                 }
               }
@@ -73,19 +73,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. Um grupo soma 2 por rodada. O outro dobra o que já tem. É uma brincadeira.",
+              "rever": "Na bola de neve, o que entra depende do que já se juntou. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance e descubra quando os caminhos se separam.",
+                "prompt": "Avance as rodadas e compare as duas linhas.",
                 "hints": [
-                  "Na primeira rodada os dois chegaram a quatro.",
-                  "Dobrar é juntar outro grupo igual ao de agora."
+                  "Compare os dois números de cada coluna.",
+                  "Na linha que dobra, veja quanto já tem agora."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 10,
-                  "depois": "Para dobrar de novo, qual grupo você juntaria às 8 fichas da segunda linha?",
+                  "depois": "Na próxima rodada, quanto entra na linha que dobra?",
                   "leituras": [
                     "Um grupo soma 2 por rodada. O outro dobra o que já tem. É uma brincadeira. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª.",
                     "Mais 2 ou Mais 4 ou Mais 8."
@@ -111,7 +111,7 @@
                   "cena": 10,
                   "inicio": [1],
                   "fim": 2,
-                  "ajuste": "Compare quatro com quatro e depois seis com oito.",
+                  "ajuste": "Olhe coluna por coluna. Em qual os números deixam de ser iguais?",
                   "tente": "Na linha que dobra, use o último total como ponto de partida.",
                   "explanation": "Oito mais oito dá dezesseis. Como na bola de neve, nos juros compostos o que entra depende do que já se juntou. Dobrar foi só a regra deste jogo."
                 }

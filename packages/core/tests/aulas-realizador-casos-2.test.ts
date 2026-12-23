@@ -133,8 +133,8 @@ const VENCE: Readonly<Record<string, Patch>> = {
   '10-2': { ...linha1, registro: [3, 6, 10, 15, 21] },
   // 6 por 9 = 54; sem o pedaço de 2 por 4, 46.
   '11-1': { tirou: true, registro: [54, 46] },
-  // 7 por 10 = 70, sem um pedaço de 3 por 4: 58.
-  '11-2': { tirou: true, registro: [58] },
+  // 5 por 8 = 40, sem um pedaço de 3 por 3: 31.
+  '11-2': { tirou: true, registro: [31] },
   // Posição 24: 8 blocos de 3, sobra 0, o quadrado.
   '12-1': { ...ciclo8, registro: [0], figura: 'quadrado' },
   // Posição 46: 15 blocos de 3, sobra 1, a estrela.
@@ -174,8 +174,8 @@ const PASSO: Readonly<Record<string, Readonly<{ previsao: number; festa: string 
     festa: 'Isso! A área toda é 6 × 9 = 54. O pedaço tem 2 × 4 = 8: sobram 46 quadradinhos.',
   },
   '11-2': {
-    previsao: 1,
-    festa: 'Isso! 7 × 10 = 70, menos o pedaço de 3 × 4 = 12: sobram 58 quadradinhos.',
+    previsao: 0,
+    festa: 'Isso! 5 × 8 = 40, menos o pedaço de 3 × 3 = 9: sobram 31 quadradinhos.',
   },
   '12-1': {
     previsao: 1,
@@ -241,7 +241,7 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
   '8-1': [
     [
       { registro: [8] },
-      'A barra passa da linha do 8 e não chega à do 10: para no meio. Cada linha vale 2.',
+      'O topo da barra A não para numa linha da escala: fica entre duas. Leia o valor de cada uma.',
     ],
     // Com `semAntecipar`, a fila pronta não lista as medidas em ordem.
     [lido, 'Em ordem. Qual é a mediana? Olhe a barra do centro da fila e complete o registro.'],
@@ -266,11 +266,11 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     // Com `semAntecipar`, a balança pronta não diz os quilos que ficaram à direita.
     [
       pronta1,
-      'Igual! Só as caixas contra os pesos da direita. Complete o registro: 12 − 2 é quanto?',
+      'Igual! Só as caixas contra os pesos da direita. Complete o registro: quanto ficou à direita?',
     ],
     [{ ...pronta1, registro: [14] }, 'Tiramos 2 kg: o total diminui, não aumenta.'],
     [{ ...pronta1, registro: [9] }, 'Conte os pesos que ficaram no prato da direita.'],
-    [{ ...pronta1, registro: [10] }, 'Isso: as duas caixas pesam 10 kg. Agora reparta: 10 ÷ 2.'],
+    [{ ...pronta1, registro: [10] }, 'Isso: as duas caixas pesam 10 kg. Agora reparta entre elas.'],
     [{ ...pronta1, registro: [10, 10] }, '10 kg é o peso das duas caixas juntas.'],
   ],
   '9-2': [
@@ -305,7 +305,7 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     [{ ...linha1, registro: [2] }, '2 é só uma entrada. Some as duas: a de baixo e a da esquerda.'],
     [
       { ...linha1, registro: [3, 9] },
-      '3 × 3 não conta caminhos: cada caminho chega por uma entrada. Some.',
+      'Multiplicar as entradas não conta caminhos: cada caminho chega por uma delas. Some.',
     ],
     [
       { ...linha1, registro: [3, 6, 24] },
@@ -324,9 +324,12 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
   ],
   '11-1': [
     [{}, 'Quantos quadradinhos tem o retângulo todo, de 6 por 9?'],
-    [{ registro: [15] }, '6 mais 9 soma os lados, não conta os quadradinhos. São 6 linhas de 9.'],
+    [
+      { registro: [15] },
+      'Somar os lados não conta os quadradinhos. Conte uma linha e quantas linhas iguais há.',
+    ],
     [{ registro: [30] }, '30 é o contorno. A área conta os quadradinhos de dentro.'],
-    [{ registro: [45] }, 'Conte: são 6 linhas, cada uma com 9 quadradinhos.'],
+    [{ registro: [45] }, 'Conte os quadradinhos de uma linha e quantas linhas iguais a ela há.'],
     [
       { registro: [54] },
       'Isso, a área toda! Agora tire o pedaço: arraste para fora ou toque nele.',
@@ -347,14 +350,14 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
   '11-2': [
     [{}, 'Tire o pedaço: arraste para fora ou toque nele.'],
     [{ tirou: true }, 'O pedaço saiu. Quantos quadradinhos sobram?'],
-    [{ tirou: true, registro: [70] }, '70 era antes de tirar.'],
-    [{ tirou: true, registro: [34] }, '34 é o contorno. A área conta os quadradinhos.'],
+    [{ tirou: true, registro: [40] }, '40 era antes de tirar.'],
+    [{ tirou: true, registro: [26] }, '26 é o contorno. A área conta os quadradinhos.'],
     [
-      { tirou: true, registro: [63] },
-      'Tirar 4 + 3 soma os lados do pedaço. Ele tem 3 linhas de 4 quadradinhos.',
+      { tirou: true, registro: [34] },
+      'Tirar 3 + 3 soma os lados do pedaço. Ele tem 3 linhas de 3 quadradinhos.',
     ],
-    [{ tirou: true, registro: [80] }, 'Tirar diminui.'],
-    [{ tirou: true, registro: [50] }, 'Confira: a área toda, 7 linhas de 10, menos o pedaço.'],
+    [{ tirou: true, registro: [45] }, 'Tirar diminui.'],
+    [{ tirou: true, registro: [20] }, 'Confira: a área toda, 5 linhas de 8, menos o pedaço.'],
   ],
   '12-1': [
     [
@@ -595,7 +598,7 @@ describe('Realizador, módulo 2 (aulas 7 a 12): o caso próprio', () => {
       'Em ordem: 2, 4 e 9. Qual é a mediana? Complete o registro.',
     )
     expect(check(sem(balanca), { ...pronta1, previsao: 1 }).feedback).toBe(
-      'Igual! Só as caixas contra 10 kg. Complete o registro: 12 − 2 é quanto?',
+      'Igual! Só as caixas contra 10 kg. Complete o registro.',
     )
     // Os protótipos e os outros momentos dessas mecânicas não ligam o campo.
     for (const catalogo of [AULAS_REALIZADOR_BASE, AULAS_REALIZADOR])
@@ -626,9 +629,11 @@ describe('Realizador, módulo 2 (aulas 7 a 12): o caso próprio', () => {
             diz: false,
           })
       }
-      // Antes de qualquer lacuna: a dica, a previsão e o "No vídeo:" (o do core é conferido depois
-      // que o coordenador copia o da fonte dos vídeos, `rever_no_core.py`; o `checar.py` confere a fonte).
+      // Antes de qualquer lacuna: o pedido, a dica, a previsão e o "No vídeo:" (o do core é conferido
+      // depois que o coordenador copia o da fonte dos vídeos, `rever_no_core.py`; o `checar.py`
+      // confere a fonte).
       for (const texto of [
+        item.prompt,
         ...item.hints,
         cfg(item).previsao.pergunta,
         ...cfg(item).previsao.opcoes,
@@ -723,5 +728,15 @@ describe('Realizador, módulo 2 (aulas 7 a 12): o caso próprio', () => {
     expect(base(11, 2)).toMatchObject({ colunas: 7, linhas: 6 })
     expect(base(12, 1)).toMatchObject({ posicao: 24, sobraZero: true })
     expect(base(12, 2)).toMatchObject({ posicao: 30 })
+    expect(base(9, 2)).not.toHaveProperty('comeco')
+  })
+
+  test('a balança do momento 2: a fala do começo é o pedido revisto (`comeco`)', () => {
+    // Revisão do Faça você (22/12/2026): uma ação por vez; sem o campo, a mecânica voltaria ao
+    // pedido montado pelos números (“Tire dos dois lados e digite quanto pesa cada caixa”).
+    const item = AULAS_REALIZADOR[9]?.[1] as AulaFaiscaMomento
+    expect(item.prompt).toBe('Agora 2 caixas e 6 kg contra 12 kg. Tire o mesmo dos dois lados.')
+    expect(cfg(item) as unknown as Patch).toMatchObject({ comeco: item.prompt })
+    expect(check(item, { previsao: PASSO['9-2']?.previsao }).feedback).toBe(item.prompt)
   })
 })

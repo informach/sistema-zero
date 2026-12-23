@@ -10,7 +10,7 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
   // E14 · O código dos símbolos
   14: [
     {
-      prompt: 'As duas peças são iguais. Tire 6 cubinhos dos dois lados, um de cada vez.',
+      prompt: 'Tire um cubinho de cada lado, até as peças ficarem sozinhas.',
       hints: [
         'Toque num cubinho de um lado e depois num do outro. A balança fica reta.',
         'Depois reparta o que sobrou nas duas peças.',
@@ -21,7 +21,7 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
         mechanic: 'aula_exp_codigo',
         cada: 5,
         whys: [
-          { value: 10, text: '10 é para as duas peças. Reparta o 10 nas duas.' },
+          { value: 10, text: '10 é das duas peças juntas. Quanto vale uma só?' },
           { value: 4, text: 'Duas peças de 4 dão 8, não 10.' },
         ],
         explanation: 'Isso! Cada peça vale 5: 5 mais 5 dá 10, e mais 6 dá 16.',
@@ -30,7 +30,7 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Cada símbolo esconde um número. Leve um cartão para a estrela.',
       hints: [
-        'Na pista 1 só há estrelas: duas iguais que dão 12.',
+        'Comece pela pista 1: nela só há estrelas.',
         'Um símbolo vale o mesmo nas duas pistas. Depois, a lua.',
       ],
       rever: 'No vídeo: comece pela pista mais simples e leve o que descobriu para as outras.',
@@ -46,7 +46,7 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
   // E15 · Guardar em caixas
   15: [
     {
-      prompt: 'Guarde as 31 peças. Cabem 5 em cada caixa. Toque numa caixa para encher.',
+      prompt: 'Toque nas caixas até guardar todas as peças.',
       hints: ['Toque numa caixa vazia: ela enche com 5.', 'A sobra também precisa de caixa.'],
       rever: 'No vídeo: sobraram dois carrinhos. Eles também precisam ficar guardados.',
       config: {
@@ -68,7 +68,7 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'Agora são 17 peças e cabem 3 em cada caixa. Guarde todas.',
+      prompt: 'Agora caixas menores. Toque nelas até guardar todas as peças.',
       hints: [
         'Toque nas caixas até acabar as peças.',
         'Depois conte as caixas usadas, com a da sobra.',
@@ -97,7 +97,7 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
   // E16 · A unidade importa
   16: [
     {
-      prompt: 'A caixa aguenta 6 kg e já tem 5650 g. Primeiro: 6 kg são quantos gramas?',
+      prompt: 'Quanto ainda cabe na caixa? Comece trocando os quilos por gramas.',
       hints: [
         'Um quilo são mil gramas.',
         'Ponha pesos até o ponteiro chegar na linha vermelha.',
@@ -129,9 +129,9 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'Agora a caixa aguenta 2 kg e já tem 1700 g. 2 kg são quantos gramas?',
+      prompt: 'Quanto ainda cabe nesta caixa? Troque os quilos por gramas primeiro.',
       hints: [
-        'Primeiro troque os quilos por gramas.',
+        'Um quilo são mil gramas.',
         'Depois ponha pesos até a linha.',
         'Some só os pesos que você pôs.',
       ],
@@ -164,7 +164,7 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
   // E17 · A linha do tempo
   17: [
     {
-      prompt: 'O evento começa às 9h45 e dura 90 minutos. Toque em +15 min para andar.',
+      prompt: 'O evento dura 90 minutos. Toque em +15 min até ele acabar.',
       hints: ['Ande de 15 em 15 minutos.', 'Olhe a linha das 10h: conte só o que vem depois.'],
       rever: 'No vídeo: primeiro eu ando até a hora cheia.',
       config: {
@@ -187,8 +187,11 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'Hoje é segunda, dia 3. A festa é no dia 12. Ande uma casa por toque até a festa.',
-      hints: ['Ande uma casa por toque.', 'Conte só os movimentos: a casa de partida não conta.'],
+      prompt: 'Quantos dias faltam para a festa? Ande uma casa por toque.',
+      hints: [
+        'Toque em +1 dia até chegar na festa.',
+        'Conte só os movimentos: a casa de partida não conta.',
+      ],
       rever: 'No vídeo: a casa de hoje não conta, porque a Debinha já está nela.',
       config: {
         mechanic: 'aula_exp_tempo',
@@ -210,7 +213,7 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
   // E18 · O menor contorno
   18: [
     {
-      prompt: 'Com 12 quadradinhos, que retângulos dá para fazer? Mude as linhas e guarde.',
+      prompt: 'Mude as linhas e guarde cada retângulo que fechar.',
       hints: [
         'Mude as linhas uma de cada vez.',
         'Guarde cada retângulo novo.',
@@ -225,7 +228,7 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'Agora são 16 quadradinhos. Teste as linhas e guarde cada retângulo.',
+      prompt: 'Agora são 16 quadradinhos. Guarde cada retângulo que fechar.',
       hints: [
         'Teste todas as linhas.',
         'Só guarde os que fecham retângulo.',

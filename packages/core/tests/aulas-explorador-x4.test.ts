@@ -173,7 +173,7 @@ describe('E14 · O código dos símbolos', () => {
   test('M1: tirar dos dois lados abre a etapa 2; a carta 5 vence', () => {
     expect(check(m1, { tirados: [3, 3] })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Tire 6 cubinhos dos dois lados, um de cada vez.',
+      feedback: 'Tire um cubinho de cada lado, até as peças ficarem sozinhas.',
     })
     expect(check(m1, { tirados: [4, 3] })).toMatchObject({
       result: 'not_yet',
@@ -182,7 +182,7 @@ describe('E14 · O código dos símbolos', () => {
     })
     expect(check(m1, { tirados: [6, 6] })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Tirou 6 dos dois lados: 2 peças valem 10. Quanto vale cada peça?',
+      feedback: 'Ficaram só as peças. Quanto vale cada uma?',
       marks: ['etapa-2'],
     })
     expect(check(m1, { tirados: [6, 6], resposta: 5 })).toMatchObject({
@@ -194,7 +194,7 @@ describe('E14 · O código dos símbolos', () => {
   test('M1: 10 é para as duas peças; 4 daria 8', () => {
     expect(check(m1, { tirados: [6, 6], resposta: 10 })).toMatchObject({
       result: 'not_yet',
-      feedback: '10 é para as duas peças. Reparta o 10 nas duas.',
+      feedback: '10 é das duas peças juntas. Quanto vale uma só?',
       marks: ['etapa-2', 'carta-10'],
     })
     expect(check(m1, { tirados: [6, 6], resposta: 4 })).toMatchObject({

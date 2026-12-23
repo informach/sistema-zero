@@ -61,10 +61,10 @@
                       "erros": [
                         {
                           "valor": 12,
-                          "fala": "Tire o pedaço: 11 menos 1, não mais."
+                          "fala": "Tirar o pedaço é subtrair, não somar."
                         }
                       ],
-                      "outro": "Tire a diferença da soma: 11 menos o pedaço."
+                      "outro": "Tire o pedaço da soma. Quanto fica?"
                     },
                     {
                       "certo": 5,

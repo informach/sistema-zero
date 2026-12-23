@@ -30,9 +30,8 @@ import {
 import type { r2PresignGetUgc } from '../server/r2'
 
 /**
- * O BFF da sala online do laboratório da equipe (Etapa 6.4, MP-21). Só a equipe (o mesmo papel do
- * laboratório do editor); quem não é vê 404, sem chamar a borda. A regra de quem joga continua só
- * na `HostingPolicy` do serviço; a borda também só deixa a equipe passar.
+ * O BFF da sala online exige sessão própria. A borda exige conta ativa e a HostingPolicy do
+ * serviço decide quem pode abrir a sala ou jogar. O laboratório do editor tem acesso separado.
  *
  * - Criar: o navegador escolhe só o projeto. O BFF pede ao Members o bilhete da cópia selada de
  *   QUEM PEDE ("Guardado na sua conta"), confere as chaves e o recibo, assina os endereços e
@@ -553,7 +552,7 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
         )
       },
     },
-    /** Convites e pedidos de entrada (Etapa 5.3a), só da equipe enquanto durar a construção. */
+    /** Convites e pedidos de entrada (Etapa 5.3a). */
     invitation: {
       async POST(_request: Request, context: RoomContext) {
         const session = await deliverySession()

@@ -73,7 +73,7 @@
                           "fala": "47 conta também os 14 do meio. Só A é sem eles."
                         }
                       ],
-                      "outro": "Confira: 47 usam A; tire os 14 que estão no meio."
+                      "outro": "Confira: dos que usam A, tire os que estão no meio."
                     },
                     {
                       "certo": 25,
@@ -83,7 +83,7 @@
                           "fala": "39 conta também os 14 do meio. Só B é sem eles."
                         }
                       ],
-                      "outro": "Confira: 39 usam B; tire os 14 que estão no meio."
+                      "outro": "Confira: dos que usam B, tire os que estão no meio."
                     },
                     {
                       "certo": 72,
@@ -101,7 +101,7 @@
                           "fala": "Tirou o meio duas vezes: o meio conta uma vez."
                         }
                       ],
-                      "outro": "Some as três regiões: 33, 14 e 25."
+                      "outro": "Some as três regiões, cada uma uma vez."
                     }
                   ],
                   "explanation": "Isso! 33 + 14 + 25 = 72 usam pelo menos um. Com gente nos dois, nenhum = turma − 72: turma − A − B só vale com o meio vazio.",

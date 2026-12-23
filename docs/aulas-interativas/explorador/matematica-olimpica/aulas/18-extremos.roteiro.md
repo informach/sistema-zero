@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois.
 
-1. **Como no vídeo:** Com 12 quadradinhos, que retângulos dá para fazer? Mude as linhas e guarde. Rever: “No vídeo: eu testo todas as formas de juntar as seis placas num retângulo.”
-2. **Agora outro caso:** Agora são 16 quadradinhos. Teste as linhas e guarde cada retângulo. Rever: “No vídeo: eu guardo cada escolha numa tabela e só paro quando testei todas.”
+1. **Como no vídeo:** Mude as linhas e guarde cada retângulo que fechar. Rever: “No vídeo: eu testo todas as formas de juntar as seis placas num retângulo.”
+2. **Agora outro caso:** Agora são 16 quadradinhos. Guarde cada retângulo que fechar. Rever: “No vídeo: eu guardo cada escolha numa tabela e só paro quando testei todas.”
 
 **Verificação da apostila:** Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro? Referência para quem acompanha: Os pares de lados são 1×12, 2×6 e 3×4, com perímetros 26, 16 e 14.
 

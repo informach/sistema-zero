@@ -77,6 +77,12 @@ const config = z
     titulo: xshortText,
     quadro: xshortText,
     grupos: z.array(grupo).min(2).max(6).readonly(),
+    /**
+     * O plano do "Ver exemplo": mostra o gesto de montar sem passar pela resposta. Em cada grupo
+     * em que alguma opção não é aceita, o exemplo usa uma dessas (`solutionIssue` confere). Sem ele,
+     * o componente monta o exemplo a partir do plano da criança, como antes.
+     */
+    exemplo: z.array(xint(0, 8)).min(2).max(6).readonly().optional(),
     card: card.optional(),
   })
   .readonly()
@@ -136,6 +142,21 @@ function alternativas(c: C, planos: readonly (readonly number[])[]) {
       return planos.length === 1
   }
 }
+/**
+ * O exemplo ensina o gesto, nunca a resposta: não é um plano aceito (a não ser quando toda combinação
+ * é aceita, como no cartaz) e, em todo grupo com alguma opção recusada, usa uma opção que nenhum
+ * plano aceito usa naquela posição.
+ */
+function exemploSemResposta(c: C, planos: readonly (readonly number[])[]) {
+  const exemplo = c.exemplo
+  if (!exemplo) return true
+  const livre = planos.length === c.grupos.reduce((t, g) => t * g.opcoes.length, 1)
+  if (!livre && planos.some((p) => p.join() === exemplo.join())) return false
+  return c.grupos.every((g, i) => {
+    const aceitas = new Set(planos.map((p) => p[i]))
+    return aceitas.size >= g.opcoes.length || !aceitas.has(exemplo[i])
+  })
+}
 const logica = defineExplorador(
   { config, play, solution },
   {
@@ -152,6 +173,8 @@ const logica = defineExplorador(
         c.grupos.some((g, i) => g.opcoes.length !== forma[i])
       )
         return [['grupos'], 'Confira os controles previstos para esta cena.']
+      if (c.exemplo && !possivel(c, c.exemplo))
+        return [['exemplo'], 'O exemplo precisa de uma opção possível em cada grupo.']
       return null
     },
     solutionIssue(c, s) {
@@ -162,6 +185,8 @@ const logica = defineExplorador(
         !alternativas(c, s.planos)
       )
         return 'Confira os planos possíveis e as alternativas da cena.'
+      if (c.exemplo && !exemploSemResposta(c, s.planos))
+        return 'O exemplo não pode usar uma escolha aceita onde há escolha errada.'
       return null
     },
     initialPlay: (c) => ({ mechanic: 'aula_ct_computacao', cena: c.cena, passos: inicial(c) }),

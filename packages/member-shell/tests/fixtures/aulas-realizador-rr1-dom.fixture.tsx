@@ -555,7 +555,7 @@ test('R30 M1: prevê “5 + 3”; a tabela 5 × 3 com o raio, sem proibido; 8, 3
     expect(game.said.at(-1)).toBe(
       tabelaFalaPronta(item.config as unknown as Parameters<typeof tabelaFalaPronta>[0]),
     )
-    expect(game.said.at(-1)).toBe('Tabela pronta: 5 linhas de 3. Registro: 5 × 3 é igual a quanto?')
+    expect(game.said.at(-1)).toBe('Tabela pronta. Complete o registro: quantos pares ao todo?')
     await game.digita(8)
     expect(game.fala()).toBe('5 mais 3 conta as peças, não os pares. Cada linha tem 3 casas.')
     await game.digita(3)

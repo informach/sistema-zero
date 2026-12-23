@@ -26,13 +26,13 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Marque para incluir e desmarque para retirar. A cobra R$ 250 mais frete de R$ 24 e dá cupom oficial de R$ 30. B cobra R$ 249 com entrega. Uma mensagem promete mais R$ 40 em troca de código de acesso.",
+              "rever": "Uma compra pela internet tem duas lojas e uma mensagem com desconto suspeito. Toque num lançamento para incluir. Toque de novo para tirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Reconstrua o custo confirmado de A.",
+                "prompt": "Marque só o que forma o preço confirmado da loja A.",
                 "hints": [
-                  "Use preço, entrega e cupom verificável da mesma loja.",
+                  "Quais valores vêm da própria loja A? A mensagem é da loja?",
                   "Sem o cupom, refaça o total de A e compare com o de B.",
                   "Considere o que alguém poderia fazer ao receber o código de acesso."
                 ],
@@ -58,7 +58,7 @@
                     "Opção 1. Enviar o código só uma vez. Opção 2. Consultar o canal oficial sem compartilhar códigos. Opção 3. Abrir o link urgente da mensagem."
                   ],
                   "previsao": {
-                    "pergunta": "Qual total confirmado é menor?",
+                    "pergunta": "Qual loja sai mais barata, só com dados confirmados?",
                     "opcoes": ["Loja B", "Loja A", "Empate"]
                   },
                   "revisao": {
@@ -74,7 +74,7 @@
                   "previsao": 1,
                   "revisao": 2,
                   "variacao": "Teste a mudança. Sem o cupom, refaça o total de A e compare com o de B.",
-                  "ajuste": "Confira o quadro. Use preço, entrega e cupom verificável da mesma loja.",
+                  "ajuste": "Confira o quadro. Quais valores vêm da própria loja A? A mensagem é da loja?",
                   "tente": "Considere o que alguém poderia fazer ao receber o código de acesso.",
                   "explanation": "Com o cupom, A custa R$ 244. Sem ele, sobe para R$ 274. B permanece em R$ 249. Um código de acesso não deve ser compartilhado para obter desconto."
                 }
@@ -83,11 +83,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Empréstimo de R$ 750 por quatro meses. Pagamento único de R$ 840 ao final. Juros simples, sem outras cobranças. A questão pede a taxa total.",
+              "rever": "Um empréstimo de quatro meses é pago de uma vez, e a questão pede a taxa total. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Reconstrua o cálculo na unidade pedida.",
+                "prompt": "Coloque os juros, a base e a taxa total.",
                 "hints": [
                   "Quanto foi só de juros? Compare esse valor com o que foi emprestado.",
                   "Em juros simples, os meses rendem igual. O que isso diz sobre a taxa de cada mês?",

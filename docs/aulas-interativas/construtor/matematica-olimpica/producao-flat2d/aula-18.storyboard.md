@@ -1,6 +1,6 @@
 # Aula 18 · Escolher e conferir as quatro operações
 
-Guardar uma quantidade em caixas iguais enchendo caixas inteiras, olhando a sobra e decidindo, pela pergunta, se ela precisa de mais uma caixa. · Faça você: Guarde as 31 peças. Cabem 5 em cada caixa. Toque numa caixa para encher. Depois, outro caso: Agora são 47 peças e cabem 6 em cada caixa. Guarde todas. · Plano do jogo: Encher caixas · Ver a sobra · Contar caixas · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Guardar uma quantidade em caixas iguais enchendo caixas inteiras, olhando a sobra e decidindo, pela pergunta, se ela precisa de mais uma caixa. · Faça você: Toque numa caixa para encher. Guarde todas as peças. Depois, outro caso: Agora outras peças e outras caixas. Guarde todas. · Plano do jogo: Encher caixas · Ver a sobra · Contar caixas · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/18-operacoes.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

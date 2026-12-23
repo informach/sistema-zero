@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois.
 
-1. **Como no vídeo:** Guarde as 31 peças. Cabem 5 em cada caixa. Toque numa caixa para encher. Rever: “No vídeo: sobraram dois carrinhos. Eles também precisam ficar guardados.”
-2. **Agora outro caso:** Agora são 17 peças e cabem 3 em cada caixa. Guarde todas. Rever: “No vídeo: com os carrinhos, a sobra pediu mais uma garagem. Quem decide é a pergunta.”
+1. **Como no vídeo:** Toque nas caixas até guardar todas as peças. Rever: “No vídeo: sobraram dois carrinhos. Eles também precisam ficar guardados.”
+2. **Agora outro caso:** Agora caixas menores. Toque nelas até guardar todas as peças. Rever: “No vídeo: com os carrinhos, a sobra pediu mais uma garagem. Quem decide é a pergunta.”
 
 **Verificação da apostila:** Guarde 31 peças em caixas que comportam no máximo 5. Qual é a menor quantidade de caixas para guardar todas? Referência para quem acompanha: 6 caixas guardam 30, mas sobra uma peça. É necessária a caixa 7.
 

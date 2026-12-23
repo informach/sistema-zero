@@ -70,7 +70,7 @@
                       "erros": [
                         {
                           "valor": 28,
-                          "fala": "12 + 16 soma os lados. Aqui some os quadrados: 144 + 256."
+                          "fala": "12 + 16 soma os lados. Aqui some os dois quadrados."
                         },
                         {
                           "valor": 144,
@@ -137,7 +137,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora cada quadrado vale 8. Leve o ponto até B = (24, 32) e ache AB.",
+                "prompt": "Agora cada quadrado vale 8. Leve o ponto até B = (24, 32).",
                 "hints": ["Cada quadrado vale 8. O triângulo é o de antes, ampliado."],
                 "config": {
                   "mechanic": "aula_inv_malha",

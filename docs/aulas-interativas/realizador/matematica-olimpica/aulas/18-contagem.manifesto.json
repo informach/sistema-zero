@@ -76,14 +76,14 @@
                       "erros": [
                         {
                           "valor": 9,
-                          "fala": "3 mais 6 conta as peças, não os pares. Cada linha tem 6 casas."
+                          "fala": "Somar símbolos e molduras conta as peças, não os pares. Cada linha tem uma casa por moldura."
                         },
                         {
                           "valor": 17,
                           "fala": "Esse número deixa o proibido de fora. Aqui conte todas as casas, até a do cadeado."
                         }
                       ],
-                      "outro": "Conte as casas: 3 linhas de 6."
+                      "outro": "Conte as casas: uma linha por símbolo, uma casa por moldura."
                     },
                     {
                       "certo": 17,

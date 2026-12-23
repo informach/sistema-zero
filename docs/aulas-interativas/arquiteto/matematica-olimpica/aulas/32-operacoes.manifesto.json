@@ -31,9 +31,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Guarde as 45 peças. Cabem 6 em cada caixa. Toque numa caixa para encher.",
-                "hints": [
-                  "Toque numa caixa vazia: ela enche com 6. A sobra também precisa de caixa."
-                ],
+                "hints": ["Toque numa caixa vazia: ela enche com 6. Depois olhe o montinho."],
                 "config": {
                   "mechanic": "aula_con_guardar",
                   "momento": 1,

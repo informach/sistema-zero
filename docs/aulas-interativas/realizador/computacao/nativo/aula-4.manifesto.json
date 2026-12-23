@@ -61,8 +61,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "lista",
                   "planos": [[0, 1, 0]],
-                  "ajuste": "Uma reserva cancelada não ocupa lugar.",
-                  "tente": "Um segundo envio não cria uma nova pessoa. Conte os códigos diferentes.",
+                  "ajuste": "Veja o que passou pelo filtro: o pedido 32 continua na conta. Ele ocupa lugar?",
+                  "tente": "O filtro está certo. Olhe o código 31 e confira o total: quantas pessoas a lista tem?",
                   "explanation": "31 e 33 são as duas reservas ativas. A linha duplicada não aumenta a ocupação."
                 }
               }
@@ -101,8 +101,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "ficha",
                   "planos": [[1, 1]],
-                  "ajuste": "Confira a primeira coluna antes de editar.",
-                  "tente": "O pedido continua ativo. Altere o turno.",
+                  "ajuste": "A linha alterada era a 32. O que identifica uma reserva: a posição na tabela ou o código?",
+                  "tente": "A reserva certa foi encontrada. Depois da mudança, a pessoa continua inscrita e está na tarde?",
                   "explanation": "A reserva 33 passou para a tarde. As outras duas fichas foram preservadas."
                 }
               }

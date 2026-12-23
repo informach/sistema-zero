@@ -216,7 +216,7 @@
                       "erros": [
                         {
                           "valor": 55,
-                          "fala": "Tire, não some: sobra 34 − 21."
+                          "fala": "Tire, não some: compare as duas barras."
                         },
                         {
                           "valor": 11,
@@ -231,7 +231,7 @@
                           "fala": "21 é a 2ª barra toda: inteiro mais reduzido."
                         }
                       ],
-                      "outro": "Olhe o que sobrou na 1ª barra: 34 menos 21."
+                      "outro": "Olhe o que sobrou na 1ª barra depois de tirar a 2ª."
                     },
                     {
                       "certo": 8,
@@ -246,10 +246,10 @@
                         },
                         {
                           "valor": 34,
-                          "fala": "Tire, não some: 21 − 13."
+                          "fala": "Tire, não some: o reduzido é o que fica da 2ª barra sem o inteiro."
                         }
                       ],
-                      "outro": "Na 2ª barra: inteiro + reduzido = 21. Tire o 13."
+                      "outro": "Na 2ª barra, tire o inteiro que você achou."
                     }
                   ],
                   "realce": [

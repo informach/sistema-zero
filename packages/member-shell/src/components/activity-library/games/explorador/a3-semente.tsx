@@ -5,6 +5,7 @@ import {
   sementeDiaFora,
   sementeDiasQuePassaram,
   sementeMarcouTodos,
+  sementeProximoToque,
 } from '@sistemazero/core/activity-games/explorador/a3'
 import { useState } from 'react'
 import { cn } from '../../../../lib/cn'
@@ -19,10 +20,10 @@ import {
   pos,
   ROXO,
   TREME,
-  type Traco,
   Tracos,
 } from './a3-comum'
-import { BALOO } from './m1-pecas'
+import { CANTEIRO, FIGURA, SOL } from './a3-semente-arte'
+import { BALOO, em, Quadro } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
 
 /**
@@ -39,56 +40,6 @@ export function SementeView(props: ExploradorGameProps<'aula_semente'>) {
   return <Dias {...props} />
 }
 
-const CEU: Traco = ['M0 0h100v100H0z', '#eaf6ff']
-const SOLO: readonly Traco[] = [
-  ['M0 70h100v30H0z', '#a8743f'],
-  ['M0 70h100v4H0z', '#8a5a2b'],
-]
-const FIGURA: Readonly<Record<SementeFigura, readonly Traco[]>> = {
-  plantar: [
-    CEU,
-    ...SOLO,
-    ['M28 74a14 5 0 1 0 28 0a14 5 0 1 0 -28 0z', '#5a3616'],
-    [
-      'M62 8C76 8 88 16 88 28L88 40C88 46 82 48 78 44L70 36C66 40 58 40 56 34L54 24C52 14 56 8 62 8z',
-      '#f4c09a',
-      '#c98a5e',
-      2.5,
-    ],
-    ['M58 30C54 30 50 32 50 36', 'none', '#c98a5e', 2.5],
-    ['M38 54a6 8 0 1 0 12 0a6 8 0 1 0 -12 0z', '#6b4220'],
-    ['M36 36v8M44 32v10M52 36v8', 'none', '#9aa8c0', 2.5],
-  ],
-  regar: [
-    CEU,
-    ...SOLO,
-    ['M24 70a16 5 0 1 0 32 0a16 5 0 1 0 -32 0z', '#8a5a2b'],
-    ['M56 18h30v26H56z', '#5b7cfa', '#1343b8', 2.5],
-    ['M86 22c10 0 10 18 0 18', 'none', '#1343b8', 4],
-    ['M58 34L30 22', 'none', '#1343b8', 6],
-    ['M26 16l8 4-4 8-8-4z', '#5b7cfa', '#1343b8', 2],
-    ['M24 34c-3 4-3 7 0 7s3-3 0-7z', '#3fa8f5'],
-    ['M34 44c-3 4-3 7 0 7s3-3 0-7z', '#3fa8f5'],
-    ['M20 50c-3 4-3 7 0 7s3-3 0-7z', '#3fa8f5'],
-    ['M40 56c-3 4-3 7 0 7s3-3 0-7z', '#3fa8f5'],
-  ],
-  broto: [
-    CEU,
-    ...SOLO,
-    ['M50 72V46', 'none', '#0a6e3c', 5],
-    ['M50 52c-14-2-24-12-22-22c12 0 22 10 22 22z', '#0f9a55'],
-    ['M50 50c14-2 24-12 22-22c-12 0-22 10-22 22z', '#0f9a55'],
-  ],
-}
-const SOL: readonly Traco[] = [
-  ['M32 50a18 18 0 1 0 36 0a18 18 0 1 0 -36 0z', CORES.amarelo],
-  [
-    'M50 18v-10M50 82v10M18 50H8M82 50h10M27 27l-7-7M73 27l7-7M27 73l-7 7M73 73l7 7',
-    'none',
-    CORES.amarelo,
-    6,
-  ],
-]
 const NOME: Readonly<Record<SementeFigura, string>> = {
   plantar: 'Plantar a semente',
   regar: 'Regar',
@@ -97,9 +48,9 @@ const NOME: Readonly<Record<SementeFigura, string>> = {
 const LUGAR = ['Primeiro', 'Depois', 'Por último'] as const
 const LUGAR_FALA = ['Este é o primeiro.', 'Este é o depois.', 'Este é o por último.'] as const
 
-/** Os lugares (x de cada um) e as figuras esperando embaixo (x de cada uma), do protótipo. */
-const VX = [200, 500, 800] as const
-const TX = [282, 514, 746] as const
+// Os centros dos cartões ficam alinhados com os três destinos.
+// A ordem da bandeja vem do manifesto, não da solução.
+const CENTROS = [144, 454, 764] as const
 
 // ── Momento 1: primeiro, depois, por último ──────────────────────────────────────────────
 
@@ -142,6 +93,10 @@ function Ordem({
   })
   function tocarFigura(figura: SementeFigura) {
     if (sel === figura) return setSel(null)
+    // A carta cobre o botão da vaga. O segundo toque deve alcançar
+    // esse destino também quando as três figuras já estão em cima.
+    const destino = lugarDe(figura)
+    if (sel !== null && destino >= 0) return colocar(sel, destino)
     setSel(figura)
     onSay(`${NOME[figura]}. Agora toque num lugar.`)
   }
@@ -151,142 +106,156 @@ function Ordem({
   }
 
   return (
-    <AreaAula label="Primeiro, depois, por último">
-      {VX.map((x, v) => {
-        const livre = lugares[v] === null
-        return (
-          <div key={x}>
+    <section aria-label="Primeiro, depois, por último" className="flex justify-center">
+      <Quadro largura={908} altura={552} fundo={ROXO.board} borda={false}>
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            borderRadius: 28,
+            boxShadow: `inset 0 0 0 3px ${ROXO.edge}`,
+            pointerEvents: 'none',
+          }}
+        />
+        {CENTROS.map((x, v) => {
+          const livre = lugares[v] === null
+          return (
+            <div key={x}>
+              <button
+                type="button"
+                aria-label={LUGAR[v]}
+                data-fg-drop={`vaga-${v}`}
+                disabled={disabled}
+                onClick={() => tocarVaga(v)}
+                style={{
+                  ...em(x - 110, 18, 220, 220),
+                  border: 0,
+                  padding: 0,
+                  borderRadius: 30,
+                  cursor: 'pointer',
+                  zIndex: 6,
+                  background: sel !== null && livre ? CORES.amareloClaro : 'rgba(255,255,255,.75)',
+                  boxShadow: sel !== null ? ANEL.alvo : `0 0 0 2px ${ROXO.bg}`,
+                }}
+              >
+                <svg width="220" height="220" viewBox="0 0 200 200" aria-hidden="true">
+                  <rect
+                    x="8"
+                    y="8"
+                    width="184"
+                    height="184"
+                    rx="24"
+                    fill="none"
+                    stroke={ROXO.edge}
+                    strokeWidth="5"
+                    strokeDasharray="14 10"
+                  />
+                </svg>
+              </button>
+              <div
+                aria-hidden="true"
+                style={{
+                  ...em(x - (v + 1) * 18 - 18, 249, (v + 1) * 36 + 36, 44),
+                  borderRadius: 22,
+                  background: '#fff',
+                  boxShadow: `0 0 0 2px ${ROXO.edge}`,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 8,
+                  zIndex: 6,
+                }}
+              >
+                {Array.from({ length: v + 1 }, (_, i) => (
+                  <span
+                    // biome-ignore lint/suspicious/noArrayIndexKey: bolinhas iguais
+                    key={i}
+                    style={{ width: 22, height: 22, borderRadius: '50%', background: ROXO.main }}
+                  />
+                ))}
+              </div>
+            </div>
+          )
+        })}
+        {[267, 577].map((x) => (
+          <svg
+            key={x}
+            width="64"
+            height="64"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            style={{ ...em(x, 96), zIndex: 6 }}
+          >
+            <path
+              d="M4 12h14M12 5l7 7-7 7"
+              stroke={ROXO.main}
+              strokeWidth="3.4"
+              fill="none"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        ))}
+        <button
+          type="button"
+          aria-label="Lugar das figuras soltas"
+          data-fg-drop="bandeja"
+          disabled={disabled}
+          onClick={() => (sel !== null && lugarDe(sel) >= 0 ? voltar(sel) : undefined)}
+          style={{
+            ...em(24, 305, 860, 241),
+            border: 0,
+            padding: 0,
+            background: 'transparent',
+            borderTop: `4px solid ${ROXO.bg}`,
+            zIndex: 5,
+            cursor: sel !== null && lugarDe(sel) >= 0 ? 'pointer' : 'default',
+          }}
+        />
+        {figuras.map((figura, i) => {
+          const lugar = lugarDe(figura)
+          const x = (CENTROS[lugar >= 0 ? lugar : i] ?? 0) - 102
+          const y = lugar >= 0 ? 26 : 321
+          const errada = marks.has(`figura-${figura}`) && lugar >= 0
+          const bound = arrastavel(drag.bind(figura, disabled), {
+            ...em(x, y, 204, 204),
+            padding: 8,
+            border: 0,
+            borderRadius: 26,
+            background: '#fff',
+            cursor: 'grab',
+            zIndex: drag.dragging === figura ? 60 : 20,
+            boxShadow: sel === figura ? ANEL.escolhido : errada ? ANEL.errado : ANEL.neutro,
+            animation: errada && drag.dragging !== figura ? TREME : undefined,
+          })
+          return (
             <button
+              key={figura}
               type="button"
-              aria-label={LUGAR[v]}
-              data-fg-drop={`vaga-${v}`}
+              aria-label={`${NOME[figura]}${lugar >= 0 ? `, no lugar ${LUGAR[lugar]?.toLowerCase()}` : ''}`}
+              aria-pressed={sel === figura}
+              data-fg-figura={figura}
+              data-fg-drop={lugar >= 0 ? `vaga-${lugar}` : undefined}
               disabled={disabled}
-              onClick={() => tocarVaga(v)}
-              style={{
-                ...pos(x, 140, 200, 200),
-                border: 0,
-                padding: 0,
-                borderRadius: 30,
-                cursor: 'pointer',
-                zIndex: 6,
-                background: sel !== null && livre ? CORES.amareloClaro : 'rgba(255,255,255,.75)',
-                boxShadow: sel !== null ? ANEL.alvo : `0 0 0 2px ${ROXO.bg}`,
-              }}
+              className={cn(errada && 'fg-wrong')}
+              {...bound}
+              onClick={drag.tap(() => tocarFigura(figura))}
             >
-              <svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
-                <rect
-                  x="8"
-                  y="8"
-                  width="184"
-                  height="184"
-                  rx="24"
-                  fill="none"
-                  stroke={ROXO.edge}
-                  strokeWidth="5"
-                  strokeDasharray="14 10"
-                />
+              <svg
+                width="188"
+                height="188"
+                viewBox="0 0 100 100"
+                aria-hidden="true"
+                style={{ display: 'block', borderRadius: 18 }}
+              >
+                <Tracos tracos={FIGURA[figura]} />
               </svg>
             </button>
-            <div
-              aria-hidden="true"
-              style={{
-                ...pos(x + 100 - (v + 1) * 18 - 18, 352, (v + 1) * 36 + 36, 44),
-                borderRadius: 22,
-                background: '#fff',
-                boxShadow: `0 0 0 2px ${ROXO.edge}`,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 8,
-                zIndex: 6,
-              }}
-            >
-              {Array.from({ length: v + 1 }, (_, i) => (
-                <span
-                  // biome-ignore lint/suspicious/noArrayIndexKey: bolinhas iguais
-                  key={i}
-                  style={{ width: 22, height: 22, borderRadius: '50%', background: ROXO.main }}
-                />
-              ))}
-            </div>
-          </div>
-        )
-      })}
-      {[404, 704].map((x) => (
-        <svg
-          key={x}
-          width="64"
-          height="64"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          style={{ ...pos(x, 208), zIndex: 6 }}
-        >
-          <path
-            d="M4 12h14M12 5l7 7-7 7"
-            stroke={ROXO.main}
-            strokeWidth="3.4"
-            fill="none"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      ))}
-      <button
-        type="button"
-        aria-label="Lugar das figuras soltas"
-        data-fg-drop="bandeja"
-        disabled={disabled}
-        onClick={() => (sel !== null && lugarDe(sel) >= 0 ? voltar(sel) : undefined)}
-        style={{
-          ...pos(60, 414, 1080, 230),
-          border: 0,
-          padding: 0,
-          background: 'transparent',
-          borderTop: `4px solid ${ROXO.bg}`,
-          zIndex: 5,
-          cursor: sel !== null && lugarDe(sel) >= 0 ? 'pointer' : 'default',
-        }}
-      />
-      {figuras.map((figura, i) => {
-        const lugar = lugarDe(figura)
-        const [x, y] = lugar >= 0 ? [(VX[lugar] ?? 0) + 14, 154] : [TX[i] ?? 0, 432]
-        const errada = marks.has(`figura-${figura}`) && lugar >= 0
-        const bound = arrastavel(drag.bind(figura, disabled), {
-          ...pos(x, y, 172, 172),
-          padding: 10,
-          border: 0,
-          borderRadius: 26,
-          background: '#fff',
-          cursor: 'grab',
-          zIndex: drag.dragging === figura ? 60 : 20,
-          boxShadow: errada ? ANEL.errado : sel === figura ? ANEL.escolhido : ANEL.neutro,
-          animation: errada ? TREME : undefined,
-        })
-        return (
-          <button
-            key={figura}
-            type="button"
-            aria-label={`${NOME[figura]}${lugar >= 0 ? `, no lugar ${LUGAR[lugar]?.toLowerCase()}` : ''}`}
-            aria-pressed={sel === figura}
-            data-fg-figura={figura}
-            disabled={disabled}
-            className={cn(errada && 'fg-wrong')}
-            {...bound}
-            onClick={drag.tap(() => tocarFigura(figura))}
-          >
-            <svg
-              width="152"
-              height="152"
-              viewBox="0 0 100 100"
-              aria-hidden="true"
-              style={{ display: 'block', borderRadius: 18 }}
-            >
-              <Tracos tracos={FIGURA[figura]} />
-            </svg>
-          </button>
-        )
-      })}
-    </AreaAula>
+          )
+        })}
+      </Quadro>
+    </section>
   )
 }
 
@@ -305,8 +274,9 @@ function Dias({
   const broto = config.broto ?? plantio
   const marcados = play.marcados ?? []
   const perguntando = sementeMarcouTodos(config, play) || marks.has('etapa-2')
-  const passo = Math.min(156, 1092 / total)
+  const passo = Math.min(160, 1120 / total)
   const largura = passo - 16
+  const lado = Math.min(128, largura - 16)
   const x0 = 24 + (1152 - (passo * (total - 1) + largura)) / 2
   const opcoes = config.opcoes ?? []
   const painel = opcoes.length * 150 + (opcoes.length - 1) * 18 + 54
@@ -322,7 +292,7 @@ function Dias({
     const next = [...validos, dia]
     onPlay({ ...play, marcados: next })
     if (!sementeDiaFora(config, dia) && next.length < sementeDiasQuePassaram(config).length)
-      onSay('Isso. Marque os outros dias até o broto.')
+      onSay(sementeProximoToque(config, next))
   }
 
   return (
@@ -344,7 +314,7 @@ function Dias({
             onClick={() => tocarDia(dia)}
             className={cn(treme && 'fg-wrong')}
             style={{
-              ...pos(x, 136, largura, 272),
+              ...pos(x, 133, largura, 275),
               border: 0,
               padding: 0,
               borderRadius: 26,
@@ -364,37 +334,38 @@ function Dias({
               aria-hidden="true"
               style={{
                 position: 'absolute',
-                left: 10,
-                top: 8,
+                left: largura < 124 ? 12 : 23,
+                top: 7,
                 ...BALOO,
-                fontSize: 22,
+                fontSize: 39,
+                lineHeight: 1.18,
                 color: ROXO.deep,
               }}
             >
               {dia}
             </span>
             <svg
-              width="84"
-              height="84"
+              width="51"
+              height="51"
               viewBox="0 0 100 100"
               aria-hidden="true"
-              style={{ position: 'absolute', left: (largura - 84) / 2, top: 34 }}
+              style={{ position: 'absolute', right: largura < 124 ? 8 : 15, top: 5 }}
             >
               <Tracos tracos={SOL} />
             </svg>
             <svg
-              width="120"
-              height="120"
+              width={lado}
+              height={lado}
               viewBox="0 0 100 100"
               aria-hidden="true"
               style={{
                 position: 'absolute',
-                left: (largura - 120) / 2,
-                top: 136,
+                left: (largura - lado) / 2,
+                top: 62 + (128 - lado) / 2,
                 borderRadius: 16,
               }}
             >
-              <Tracos tracos={figura ? FIGURA[figura] : [CEU, ...SOLO]} />
+              <Tracos tracos={figura ? FIGURA[figura] : CANTEIRO} />
             </svg>
             {marcado ? (
               <svg
@@ -403,25 +374,37 @@ function Dias({
                 data-fg-x={dia}
                 style={{
                   position: 'absolute',
-                  left: (largura - 132) / 2,
-                  top: 64,
-                  width: 132,
-                  height: 132,
+                  left: (largura - 78) / 2,
+                  top: 192,
+                  width: 78,
+                  height: 78,
                   animation: marks.has('xis') ? PISCA : undefined,
                 }}
               >
                 <path
                   d="M18 18L82 82M82 18L18 82"
                   stroke={CORES.vermelho}
-                  strokeWidth="13"
+                  strokeWidth="18"
                   strokeLinecap="round"
-                  opacity=".85"
                 />
               </svg>
             ) : null}
           </button>
         )
       })}
+      {!perguntando && !marcados.some((dia) => !sementeDiaFora(config, dia)) ? (
+        <svg
+          aria-hidden="true"
+          data-fg-inicio={plantio + 1}
+          viewBox="0 0 124 60"
+          style={{
+            ...pos(x0 + (plantio - 1) * passo + largura / 2, 435, passo, passo / 2),
+            pointerEvents: 'none',
+          }}
+        >
+          <path d="M7 15H84V3L119 30 84 57V45H7Q3 45 3 41V19Q3 15 7 15Z" fill={ROXO.main} />
+        </svg>
+      ) : null}
       {perguntando ? (
         <>
           <div

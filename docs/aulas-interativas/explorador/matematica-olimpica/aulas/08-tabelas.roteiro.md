@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-1. **Como no vídeo:** Toque em cada barra para juntar no total. Rever: “No vídeo: primeiro eu leio o nome de cada barra, para saber o que ela conta.”
-2. **Agora outro caso:** Chegaram 2 bananas. Qual barra vai mudar? Toque nela. Rever: “No vídeo: quando chega um dado novo, leia o nome e mude só a barra dele.”
+1. **Como no vídeo:** Quantas frutas há ao todo? Toque em cada barra para juntar. Rever: “No vídeo: primeiro eu leio o nome de cada barra, para saber o que ela conta.”
+2. **Agora outro caso:** Qual barra vai mudar com as frutas que chegaram? Toque nela. Rever: “No vídeo: quando chega um dado novo, leia o nome e mude só a barra dele.”
 
 **Verificação da apostila:** As medidas são 4, 6 e 11. Qual é a mediana? Referência para quem acompanha: Os valores estão em ordem; a mediana é o central.
 

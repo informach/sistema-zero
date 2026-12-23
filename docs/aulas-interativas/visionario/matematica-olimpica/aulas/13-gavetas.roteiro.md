@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira. Depois do jogo, o vídeo 3 (“Prova ou contraexemplo”) testa a fronteira de um argumento escrito em linhas e fecha a aula.
 
-1. **Como no vídeo:** Quantas peças garantem 4 numa caixa, com 3 caixas? Monte o pior caso: 3 em cada. Rever: “No vídeo: se nenhuma caixa tivesse r, cada uma teria no máximo r menos um.”
-2. **Agora outro caso:** Agora 5 caixas e a meta é 2 numa. Pior caso: ponha sem deixar 2 numa. Toque na caixa para pôr. Rever: “No vídeo: a lista mostra o que aconteceu; o pior caso mostra o que é garantido.”
+1. **Como no vídeo:** Quantas peças garantem 4 numa mesma caixa? Comece pelo pior caso. Rever: “No vídeo: se nenhuma caixa tivesse r, cada uma teria no máximo r menos um.”
+2. **Agora outro caso:** Agora a meta é 2 numa caixa. Ponha peças sem deixar 2 em nenhuma. Rever: “No vídeo: a lista mostra o que aconteceu; o pior caso mostra o que é garantido.”
 
 **Verificação da apostila:** Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 4 caixas? Referência para quem acompanha: Sem quatro, cabem no máximo três por caixa: 12; mais uma garante quatro.
 

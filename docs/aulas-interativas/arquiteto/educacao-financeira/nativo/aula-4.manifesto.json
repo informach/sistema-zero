@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. A feira destinou três oitavos de R$ 640 ao som. A parcela restante financia a iluminação.",
+              "rever": "Uma feira divide o orçamento entre som e iluminação. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Converta a fração e distribua o orçamento.",
+                "prompt": "Mostre a parte do som em porcentagem e em reais, e o que vai para a iluminação.",
                 "hints": [
                   "Quanto vale uma das oito partes? Para a porcentagem, pense em quanto seria em cada cem.",
                   "Primeiro ache o novo total. A fração do som continua a mesma?",
@@ -82,11 +82,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma câmera de R$ 480 aumenta 25%. Depois recebe desconto de 25% sobre a nova etiqueta.",
+              "rever": "Uma câmera ganha um aumento e depois um desconto com a mesma porcentagem. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Reconstrua a mudança de base.",
+                "prompt": "Coloque o preço depois do aumento, o desconto e o preço final.",
                 "hints": [
                   "Antes de calcular o desconto, confira qual preço está na etiqueta naquele momento.",
                   "Faça a conta dos 20% sobre a etiqueta que está valendo e compare com o preço do começo.",
@@ -113,7 +113,7 @@
                     "Opção 1. Os percentuais se somam. Opção 2. Os R$ 120 são 20% de R$ 600. Opção 3. O preço inicial era R$ 600."
                   ],
                   "previsao": {
-                    "pergunta": "O preço final fica onde em relação ao inicial?",
+                    "pergunta": "Onde fica o preço final em relação aos R$ 480?",
                     "opcoes": ["Acima", "Igual", "Abaixo"]
                   },
                   "revisao": {

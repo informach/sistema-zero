@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Um empréstimo de R$ 300 cobra 5% de juros sobre o saldo no primeiro mês. A primeira prestação é R$ 95. Não há outros custos.",
+              "rever": "A primeira prestação de um empréstimo foi paga, e falta saber o que ela fez com a dívida. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Separe os juros da parte que reduz a dívida.",
+                "prompt": "Divida a prestação: juros, parte que abate e dívida que sobra.",
                 "hints": [
                   "Ache primeiro os juros do mês sobre o saldo. Que parte da prestação sobra depois deles?",
                   "A prestação tem duas funções. Some suas duas partes."
@@ -75,13 +75,13 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Antes, R$ 200 pagavam uma cesta. A cesta subiu 10% e o orçamento de R$ 200 cresceu 5%.",
+              "rever": "A cesta subiu de preço e o orçamento também, mas cada um subiu de um jeito. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Compare os dois aumentos em reais.",
+                "prompt": "Ligue o orçamento novo, o preço novo e o que falta.",
                 "hints": [
-                  "As duas bases eram R$ 200. Um aumento é de 5% e o outro de 10%.",
+                  "Calcule cada aumento sobre os R$ 200 de antes. Depois compare os dois.",
                   "Compare o que a verba consegue comprar antes e depois."
                 ],
                 "config": {
@@ -115,7 +115,7 @@
                   "inicio": [[3, 0, 2]],
                   "fim": 0,
                   "previsao": 1,
-                  "ajuste": "Revise o registro. As duas bases eram R$ 200. Um aumento é de 5% e o outro de 10%.",
+                  "ajuste": "Revise o registro. Calcule cada aumento sobre os R$ 200 de antes. Depois compare os dois.",
                   "tente": "Teste a explicação. Compare o que a verba consegue comprar antes e depois.",
                   "explanation": "O orçamento foi a R$ 210, a cesta a R$ 220. Faltam R$ 10. Essa comparação não mede sozinha a inflação de todo o país."
                 }

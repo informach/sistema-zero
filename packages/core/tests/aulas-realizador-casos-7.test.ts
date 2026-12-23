@@ -255,26 +255,26 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     [hip, 'A diagonal 89 é a hipotenusa. Quanto mede o outro lado?'],
     [
       { ...hip, registro: [50] },
-      '89 − 39 = 50 tira os lados. 50 × 50 = 2500, e o quadrado do outro lado é 7921 − 1521.',
+      '89 − 39 = 50 tira os lados. Para o outro lado, tire os quadrados, não os lados.',
     ],
     [{ ...hip, registro: [39] }, '39 é o lado que já está no retângulo. Falta o outro lado.'],
-    [{ ...hip, registro: [70] }, '70 × 70 = 4900, mas o quadrado do outro lado é 7921 − 1521.'],
+    [
+      { ...hip, registro: [70] },
+      '70 × 70 = 4900. Compare com a diferença entre os quadrados da diagonal e do lado.',
+    ],
     [{ ...hip, registro: [95] }, 'Um cateto é menor que a hipotenusa 89.'],
   ],
   '38-1': [
-    [
-      {},
-      'Ponha os 2 separadores na fila e monte 4 filas diferentes: toque num separador e depois numa posição.',
-    ],
+    [{}, 'Monte 4 filas diferentes: toque num separador e depois numa posição.'],
     [{ lista: LISTA4.slice(0, 1) }, 'Nova: 0, 0, 5. Monte outra fila.'],
     [{ lista: LISTA4.slice(0, 3) }, 'Nova: 1, 1, 3. Monte outra fila.'],
     [
       { lista: LISTA4 },
-      'Já são 4 filas diferentes, e há muitas mais. Agora conte sem listar: 7 posições, escolha 2. 7 × 6 ÷ 2 = ?',
+      'Já são 4 filas, e há muitas mais. Agora conte sem listar: 7 posições, escolha 2.',
     ],
     [
       { lista: LISTA4, registro: [42] },
-      '7 × 6 = 42 conta cada fila 2 vezes: os separadores são iguais. Divida por 2.',
+      '7 × 6 = 42 conta cada fila 2 vezes: os separadores são iguais.',
     ],
     [{ lista: LISTA4, registro: [49] }, '7 × 7 deixa os 2 separadores na mesma posição. Não pode.'],
     [
@@ -295,10 +295,7 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     ],
   ],
   '38-2': [
-    [
-      {},
-      'Agora 9 objetos e pelo menos 1 em cada caixa: sobram 6 para 8 posições. Monte uma fila com os 2 separadores.',
-    ],
+    [{}, 'Agora 9 objetos, com pelo menos 1 em cada caixa. Monte uma fila com os 2 separadores.'],
     [fila82, 'Esta fila é a distribuição 1, 3, 5. Quantas filas diferentes existem?'],
     [
       { ...fila82, registro: [56] },
@@ -466,7 +463,7 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
       { camadas: CAMADAS, registro: [9] },
       '9 é só a última camada. Some todas, ou conte o quadrado.',
     ],
-    [{ camadas: CAMADAS, registro: [16] }, '16 é o quadrado 4 × 4: falta a camada 9.'],
+    [{ camadas: CAMADAS, registro: [16] }, '16 é o quadrado 4 × 4: falta a última camada.'],
     [{ camadas: CAMADAS, registro: [30] }, '30 = 5 × 6: confira quantas colunas o quadrado tem.'],
     [
       { camadas: CAMADAS, registro: [24] },
@@ -477,8 +474,11 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     [{}, 'O quadrado antigo tem lado k = 5. Qual camada leva ao lado k + 1?'],
     [{ camada: true }, visInducaoFala.camadaCerta],
     [fechou, 'k² + 2k + 1 = (k + 1)². Confira com k = 5: quanto dá 25 + 11?'],
-    [{ ...fechou, registro: [35] }, '25 + 10 esquece o canto: a camada tem 11.'],
-    [{ ...fechou, registro: [26] }, '26 = 25 + 1: a camada nova tem 11 quadradinhos, não 1.'],
+    [{ ...fechou, registro: [35] }, '25 + 10 esquece o canto da camada nova.'],
+    [
+      { ...fechou, registro: [26] },
+      '26 = 25 + 1 conta só o canto: a camada nova tem também os dois braços.',
+    ],
     [
       { ...fechou, registro: [30] },
       '30 = 25 + 5 cobre um braço só: a camada tem dois braços e o canto.',

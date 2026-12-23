@@ -87,7 +87,7 @@
                           "fala": "Faltou um zero? Confira quanto vale cada um dos cm do segmento."
                         }
                       ],
-                      "outro": "Olhe o contador: quatro cm de 6000 cm cada."
+                      "outro": "Olhe o contador: quanto vale, de verdade, cada cm do segmento?"
                     },
                     {
                       "certo": 240,
@@ -112,7 +112,7 @@
                     "Escala 1 : 6000. Leve a régua até o começo do segmento, ou toque nela.",
                     "O 0 está no começo. Quanto mede o segmento no mapa?",
                     "Isso: 4 cm. Cada cm do mapa vale 6000 cm de verdade. Toque em cada cm.",
-                    "Quatro cm: complete o registro. 4 × 6000 é igual a quanto?",
+                    "Quatro cm no mapa: complete o registro. Quantos cm são de verdade?",
                     "Isso: 24000 cm. Agora passe para metros: 100 cm = 1 m."
                   ],
                   "explanation": "Isso! 4 × 6000 cm = 24000 cm, que são 240 m.",

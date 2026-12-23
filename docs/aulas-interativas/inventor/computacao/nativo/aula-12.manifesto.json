@@ -54,14 +54,15 @@
                       "nome": "Decisão",
                       "opcoes": ["Trocar tudo", "Substituir só o cabo"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "vida",
                   "planos": [[1, 0, 1]],
                   "ajuste": "A fábrica precisa de materiais antes da montagem.",
-                  "tente": "Use a fabricação como segunda etapa e conserve o que ainda funciona.",
+                  "tente": "O começo está certo. Agora: o que vem depois da extração? E o defeito pede trocar tudo?",
                   "explanation": "A troca de um cabo prolonga o uso do aparelho. O lançamento de outro modelo não torna o anterior inútil."
                 }
               }
@@ -93,14 +94,15 @@
                       "nome": "Destino",
                       "opcoes": ["Lixo comum", "Ponto de eletrônicos", "Desmontar em casa"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "coleta",
                   "planos": [[1, 1]],
                   "ajuste": "A entrega também precisa proteger as informações da turma.",
-                  "tente": "Um ponto autorizado encaminha os componentes para tratamento adequado.",
+                  "tente": "Os dados estão protegidos. Agora o destino: quem sabe lidar com as peças com segurança?",
                   "explanation": "O encaminhamento protege dados e reduz o risco de contaminar o ambiente. Materiais podem ser recuperados."
                 }
               }

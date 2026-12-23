@@ -18,6 +18,25 @@
   `tests/multiplayer-convidado.test.ts`, `tests/multiplayer-convite-da-sala.test.tsx`.
 - ⚠️ O `typecheck` deste pacote estoura a memória padrão do Node aqui (4 GB): rode no CI.
 
+## Ver o Faça você de qualquer aula fora da plataforma (22/12/2026)
+
+`bun e2e-scenes/fixtures/serve.ts` (porta 5198, ou `SCENE_E2E_PORT`; compila o CSS e os bundles
+ao subir, uns 30 s) serve `/faca-voce` com o player e o CSS reais do Kids e a conferência do core no
+lugar do servidor (sem login, backend nem dados de alunos).
+- `?manifesto=<faixa>/<curso>/<n>`: o manifesto publicado da aula. Faixa `faisca`, `explorador`,
+  `construtor`, `inventor`, `arquiteto`, `visionario` ou `realizador`; curso `computacao` e
+  `educacao-financeira` (`docs/aulas-interativas/<faixa>/<curso>/nativo/aula-<n>.manifesto.json`) ou
+  `matematica-olimpica` (o arquivo de `<faixa>/matematica-olimpica/aulas/` que começa por `<nn>-`).
+  Sem a faixa (`?manifesto=computacao/1`), a Faísca. Aula que não existe: 404 e a página não abre.
+- `&momento=2` abre pelo segundo momento. `?curso=<faixa>&aula=<n>` segue lendo as tabelas
+  `AULAS_*` do core (Matemática).
+- A página põe `data-sz-faixa` como a aula de verdade (`bandVisual`: só da Faísca ao Inventor), para
+  as regras de faixa do CSS valerem igual.
+- Exemplos: `http://127.0.0.1:5198/faca-voce?manifesto=inventor/computacao/4&momento=2`,
+  `?manifesto=explorador/matematica-olimpica/12`, `?manifesto=realizador/educacao-financeira/3`.
+- O que a tela do Faça você mostra em cada faixa: CLAUDE.md do member-shell, "O Faça você das aulas
+  da Faísca" (com as outras faixas).
+
 ## O Simulado do Realizador no Kids (19/12/2026)
 
 - `components/kids/realizador/simulado.ts`: `ehSimuladoDoRealizador(content)` = faixa `realizador`,

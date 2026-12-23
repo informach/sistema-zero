@@ -10,8 +10,8 @@ os retornos que mudaram), as opções que mudaram de nome ou de número e o plan
 forma dos grupos não mudam. Três cenas trocaram os números para não repetir o caso do Visionário
 (a parada, o turno e o sensor), e o simulador do member-shell (`oficina-simulador.ts`) acompanha.
 Rodar de novo não muda nada. Depois dele, rode o gerar.py com --escrever (os roteiros e o arquivo do
-Zappy leem o pedido e as pistas daqui). O porquê de cada mudança está no REVIEW.md, seção "Revisão
-da atividade".
+Zappy leem o pedido e as pistas daqui). O porquê de cada mudança está no REVIEW.md, seções "Revisão
+da atividade" e "Revisão do Faça você pela régua da Faísca" (a segunda passada, `REGUA_FAISCA`).
 """
 
 import json
@@ -217,6 +217,161 @@ ATIVIDADE = {
         exemplo=[0, 1, 0],
     ),
 }
+
+# Segunda passada, pela régua da Faísca (docs/aulas-interativas/REVISAO-DAS-EXPERIENCIAS.md): o
+# pedido diz só a tarefa, curto e sem o dado que entrega a escolha (a especificação fica no quadro); o
+# quadro perde a frase que já era a conclusão; o retorno do primeiro erro diz o que olhar no painel, e
+# o da primeira parte certa (`tente`, que só aparece com a primeira escolha aceita) começa pelo avanço
+# e aponta onde olhar, sem dizer a escolha. Vence a primeira passada onde as duas mexem no mesmo campo.
+REGUA_FAISCA = {
+    (1, 0): dict(
+        prompt='Guarde o aviso dos horários para a recepção, onde o sinal oscila, e diga como vai conferir.',
+        quadro='O site da oficina só abre com conexão. O PDF traz o aviso inteiro.',
+        ajuste='Sem rede, o link não mostrou os horários. O que leva o conteúdo para dentro do aparelho?',
+        tente='O começo está certo: o aviso está no aparelho. Ver o nome dele na lista prova que ele abre?',
+    ),
+    (1, 1): dict(
+        prompt='Recupere o sábado que sumiu da agenda, numa versão que a equipe ainda consiga editar.',
+        ajuste='Confira no painel: essa fonte tem o sábado? Ela deixa editar?',
+        tente='O começo está certo: a fonte tem os dois dias e deixa editar. Se a correção der errado, com que versão você compara?',
+    ),
+    (2, 0): dict(
+        prompt='Transforme “organizar melhor a fila” numa regra que a recepção consiga conferir.',
+        quadro='Pedidos A, B e C, nessa ordem. Há duas vagas, uma por pessoa.',
+        ajuste='Com a sua regra, quem chegou primeiro ficou em espera. Que fato do pedido a recepção consegue conferir depois?',
+        tente='O começo está certo: A e B têm vaga. E o pedido C, onde ele ficou registrado?',
+    ),
+    (2, 1): dict(
+        prompt='Monte, passo a passo, o atendimento de um pedido até o comprovante.',
+        ajuste='Releia o primeiro passo: ele já tem tudo de que precisa para acontecer?',
+        tente='O começo está certo. Em que passo alguém receberia uma promessa que o sistema ainda não registrou?',
+    ),
+    (3, 0): dict(
+        ajuste='Veja no painel: a conta deu mais vagas livres do que lugares na sala. Isso pode estar certo?',
+        tente='A conta está certa. Qual turno ficou com saldo zero? Ele ainda pode receber alguém?',
+    ),
+    (3, 1): dict(
+        ajuste='Siga o saldo no painel: com zero vagas, a sua condição ainda aceitou alguém?',
+        tente='A condição está certa. Quando B consultou o saldo, a vaga de A já aparecia como ocupada?',
+    ),
+    (4, 0): dict(
+        ajuste='Veja o que passou pelo filtro: o pedido 32 continua na conta. Ele ocupa lugar?',
+        tente='O filtro está certo. Olhe o código 31 e confira o total: quantas pessoas a lista tem?',
+    ),
+    (4, 1): dict(
+        ajuste='A linha alterada era a 32. O que identifica uma reserva: a posição na tabela ou o código?',
+        tente='A reserva certa foi encontrada. Depois da mudança, a pessoa continua inscrita e está na tarde?',
+    ),
+    (5, 0): dict(
+        quadro='Cada comparação ou visita custa uma operação. As duas rotinas dão o resultado certo.',
+        ajuste='Veja no painel: quantas operações a grade fez com oito linhas?',
+        tente='A rotina está certa. Quantas vezes ela percorre as oito linhas?',
+    ),
+    (5, 1): dict(
+        prompt='Escolha a ferramenta para uma rede instável e o teste que comprova a escolha.',
+        ajuste='Depois da queda, os campos de X voltaram vazios. Abrir um segundo mais rápido compensa refazer tudo?',
+        tente='A ferramenta está certa. O teste que você escolheu chega a mostrar o que acontece na queda?',
+    ),
+    (6, 0): dict(
+        quadro='A recepção usa a rede da associação. A agenda fica num servidor fora dela.',
+        tente='O começo está certo. Siga o pedido no painel: onde ele parou, e o que falta para sair da associação e chegar ao servidor?',
+    ),
+    (6, 1): dict(
+        prompt='Atenda um pedido que chegou durante a queda do serviço.',
+        ajuste='O outro terminal conseguiu reservar? Veja de que serviço ele depende.',
+        tente='O pedido ficou guardado, bom começo. Desde as 9 h, alguém pode ter ocupado a vaga?',
+    ),
+    (7, 0): dict(
+        prompt='Monte a ficha de presença e diga quem pode consultá-la.',
+        quadro='A senha é o número do pedido. A recepção confere o turno na entrada.',
+        ajuste='Para que a recepção usaria o documento e a saúde na entrada?',
+        tente='A ficha está certa. Com o acesso que você escolheu, quem mais consegue ver a lista?',
+    ),
+    (7, 1): dict(
+        prompt='Responda a um pedido de código que chegou sem você pedir.',
+        ajuste='Com o código na mão, o que essa pessoa consegue fazer na sua conta?',
+        tente='O código ficou com você, bom começo. O link da mensagem veio de quem?',
+    ),
+    (8, 0): dict(
+        ajuste='O painel mostrou só o fim de cada intervalo. Em que momento a sala ficou mais cheia?',
+        tente='O momento da medição está certo. Refaça a conta no painel, na ordem: quem ficou, quem chegou e quem saiu.',
+    ),
+    (8, 1): dict(
+        prompt='Simule o dia do evento e estime a maior fila.',
+        ajuste='Você simulou a rotina. Qual das duas distribuições é a do dia do evento?',
+        tente='Você simulou o evento. Olhe a fila no fim da primeira meia hora: o que ela diz sobre quando as pessoas chegam?',
+    ),
+    (9, 0): dict(
+        ajuste='Os comentários são de quem? Eles conseguem confirmar um registro oficial?',
+        tente='A fonte está certa. Releia a conclusão: o que a busca mostrou de fato, e o que ela não mostrou?',
+    ),
+    (9, 1): dict(
+        prompt='Corrija o número de vagas do aviso e diga como ele foi preparado.',
+        ajuste='O resumo diz dez vagas numa sala de oito lugares. Qual dos dois textos dá para conferir?',
+        tente='A fonte está certa. Refaça a conta no painel e veja se quem lê o aviso sabe como ele foi feito.',
+    ),
+    (10, 0): dict(
+        ajuste='A etiqueta saiu, e nenhuma senha foi emitida. O que consegue executar uma emissão?',
+        tente='O programa está certo. Quantas senhas saíram, e quantas o pedido lista?',
+    ),
+    (10, 1): dict(
+        ajuste='O lote parou com um pedido na fila. Quantos passos ele precisa ao todo?',
+        tente='O lote terminou, bom avanço. Releia as conclusões: o que a primeira parada prova, e sobre quais programas?',
+    ),
+    (11, 0): dict(
+        ajuste='O primeiro movimento bateu no bloqueio. Olhe as casas vizinhas da saída.',
+        tente='O primeiro movimento está certo. Siga o carrinho no painel: de onde ele parte para o segundo?',
+    ),
+    (11, 1): dict(
+        prompt='Programe o sensor para o carrinho percorrer a pista sem bater.',
+        ajuste='O carrinho nem saiu da base, com a pista livre à frente. Releia a regra da casa livre.',
+        tente='Ele avança bem nas casas livres. Veja o que a sua regra faz quando o sensor encontra a caixa.',
+    ),
+    (12, 0): dict(
+        prompt='Monte a rotina dos dez pedidos dentro do prazo e diga quanto tempo ela leva.',
+        ajuste='Compare no painel o tempo do registro com o prazo de 30 minutos.',
+        tente='O registro está certo. Alguém confere as duplicações? Some as etapas da rotina que você montou.',
+    ),
+    (12, 1): dict(
+        prompt='Combine como a equipe revisa a agenda.',
+        ajuste='Com essa permissão, quem mais consegue mudar a agenda?',
+        tente='A permissão está certa. Quem não foi à reunião consegue revisar? E quem usa só o teclado?',
+    ),
+    (13, 0): dict(
+        ajuste='Releia o apoio: ele deixa a colega mais exposta ou menos?',
+        tente='O apoio está certo. Quem pode agir sobre o caso, e o que essa pessoa precisa receber?',
+    ),
+    (13, 1): dict(
+        prompt='Decida o que fazer com os avisos que chegam às 20 h.',
+        ajuste='Dois avisos comuns tocaram fora do expediente. Eles precisam chegar agora?',
+        tente='Os avisos comuns estão certos. Quem precisa ser acordado por uma urgência? E o próximo turno, onde encontra o que falta?',
+    ),
+    (14, 0): dict(
+        prompt='Escolha uma imagem para o aviso e dê o crédito dela.',
+        ajuste='Quem aparece na foto autorizou o uso? Dar crédito resolve isso?',
+        tente='O material pode ser usado. O crédito que você escolheu fala desse mesmo material?',
+    ),
+    (14, 1): dict(
+        prompt='Publique a correção do horário do evento.',
+        ajuste='O horário publicado é o da ata de hoje?',
+        tente='O horário está certo. Agora confira quem a correção alcança e em que formato.',
+    ),
+    (15, 0): dict(
+        prompt='Divida as oito vagas do dia entre manhã e tarde e estime a espera.',
+        quadro='Pedidos • 5 de manhã e 3 à tarde. Há 8 vagas no dia, e a tarde fica com as que sobram. Cada pessoa só pode ir no turno que pediu.',
+        hints=['Quantas pessoas pediram cada turno?',
+               'Compare, turno a turno, a procura com as vagas.'],
+        tente='A divisão está certa. Confira no painel quantas pessoas ficaram em espera.',
+    ),
+    (15, 1): dict(
+        prompt='Divida 10 vagas para que, nos dois cenários, no máximo uma pessoa espere.',
+        quadro='Cenário A • 6 pedidos de manhã e 3 à tarde. Cenário B • 4 de manhã e 5 à tarde. Cada pessoa só vai no turno que pediu.',
+        ajuste='Veja nos dois cenários quantas pessoas ficaram esperando com essa divisão.',
+        tente='A divisão funciona nos dois cenários. Quem espera aparece na agenda? E os dois testes ficaram guardados?',
+    ),
+}
+for chave, campos in REGUA_FAISCA.items():
+    ATIVIDADE.setdefault(chave, {}).update(campos)
 
 mudou = 0
 for n in range(1, 16):

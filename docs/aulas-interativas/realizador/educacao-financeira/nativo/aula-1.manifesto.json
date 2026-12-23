@@ -35,7 +35,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Marque para incluir e desmarque para retirar. A associação tem R$ 820 e reserva R$ 100. O espaço custa R$ 420. A impressão fosca custa R$ 260 e a brilhante, R$ 295. O café é opcional.",
+              "rever": "Caixa de R$ 820, com R$ 100 de reserva. Entram o espaço e uma impressão, sem o café. Toque para incluir ou retirar cada valor.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -59,13 +59,13 @@
                     "valores": [-42000, -26000, -29500, -6000]
                   },
                   "respostas": [
-                    "Manter a brilhante porque o caixa é o mesmo.",
+                    "Manter a brilhante, porque o caixa é o mesmo.",
                     "Usar a reserva no café.",
-                    "Escolher a fosca e manter R$ 105 no caixa."
+                    "Escolher a fosca, que cabe no novo teto."
                   ],
                   "leituras": [
                     "A associação tem R$ 820 e reserva R$ 100. O espaço custa R$ 420. A impressão fosca custa R$ 260 e a brilhante, R$ 295. O café é opcional. Valor inicial, 820 reais. Espaço, menos 420 reais. Fosca, menos 260 reais. Brilhante, menos 295 reais. Café, menos 60 reais.",
-                    "Opção 1. Manter a brilhante porque o caixa é o mesmo. Opção 2. Usar a reserva no café. Opção 3. Escolher a fosca e manter R$ 105 no caixa."
+                    "Opção 1. Manter a brilhante, porque o caixa é o mesmo. Opção 2. Usar a reserva no café. Opção 3. Escolher a fosca, que cabe no novo teto."
                   ],
                   "previsao": {
                     "pergunta": "Quais impressões cabem, uma de cada vez?",
@@ -84,8 +84,8 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 26500,
-                  "variacao": "Confira a conta. Separe primeiro o dinheiro que deve sobrar.",
-                  "ajuste": "Confira o quadro. Confira se restam pelo menos R$ 100 depois das duas despesas.",
+                  "variacao": "Confira o seu teto: somado ao novo aluguel e à reserva, ele precisa dar exatamente o caixa.",
+                  "ajuste": "Olhe o que ficou marcado. O café entrou? Há mais de uma impressão?",
                   "tente": "Compare cada proposta com o novo teto.",
                   "explanation": "Antes sobravam R$ 140 ou R$ 105. Com o aluguel de R$ 455, o teto é R$ 265. A impressão fosca cabe e a brilhante ultrapassa o teto em R$ 30."
                 }
@@ -94,7 +94,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Marque para incluir e desmarque para retirar. Saldo de abertura de R$ 540. Entrou um Pix de R$ 185 e houve débito de R$ 90. O aplicativo exibe limite de R$ 250 e uma fatura de R$ 310 para sexta.",
+              "rever": "Abertura de R$ 540. Houve Pix recebido e débito; há limite e uma fatura para sexta. Toque para incluir ou retirar cada valor.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -143,8 +143,8 @@
                   "fim": 0,
                   "previsao": 0,
                   "revisao": 11650,
-                  "variacao": "Confira a conta. Parta do saldo próprio de hoje. O que sai na sexta?",
-                  "ajuste": "Confira o quadro. De cada linha, pergunte: isso já aconteceu hoje? O dinheiro é do titular?",
+                  "variacao": "Teste o seu valor: some a ele a fatura e o boleto. O resultado volta ao saldo de hoje?",
+                  "ajuste": "O quadro deve mostrar o saldo próprio de hoje. Releia a data e a origem de cada linha marcada.",
                   "tente": "Releia o que acontece quando o limite é usado.",
                   "explanation": "R$ 635 cobririam até R$ 620. Na sexta saem R$ 310 e R$ 208,50. Restam R$ 116,50. Pix é um meio de transferir recursos, e o limite não é renda."
                 }

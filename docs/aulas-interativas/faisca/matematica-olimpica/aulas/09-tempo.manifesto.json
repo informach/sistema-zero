@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-9-ideia",
-      "plannedVideo": "Título: Primeiro o sabão, depois a água\n\nFala integral e direção visual no roteiro 09-tempo.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Lavar, enxaguar e secar\n\nFala integral e direção visual no roteiro 09-tempo.roteiro.md, Parte 1."
     },
     {
       "key": "video-9-exemplo",
@@ -54,10 +54,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Quantos dias passaram até o broto sair? Toque em cada um.",
+                "prompt": "Toque no dia logo depois de plantar.",
                 "hints": [
-                  "Comece no dia depois de plantar. Marque até o dia do broto.",
-                  "O dia de plantar é o começo: ele ainda não passou."
+                  "Ache a mão plantando. Pule esse dia e toque no dia ao lado, à direita.",
+                  "Cada toque faz um xis. Marque também o dia em que o broto apareceu."
                 ],
                 "config": {
                   "mechanic": "aula_semente",
@@ -82,7 +82,7 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Primeiro o sabão, depois a água",
+      "title": "Lavar, enxaguar e secar",
       "objective": "Pôr acontecimentos em ordem e contar os dias que passaram depois de um começo.",
       "intent": "explanation",
       "blockKeys": ["video-9-ideia"],

@@ -3,7 +3,8 @@
  * (o jogo vem da sala, nunca do projeto de quem entra), montado com a execução online no mesmo
  * documento da prévia que a sala local usa. Serve à sala do editor (a equipe e a criança que abriu
  * a sala) e à página da sala de quem entra (`@sistemazero/studio/multiplayer-room`). O Turtle e o
- * Pygame Zero (MP-22) só rodam onde o host passou o ambiente Python do editor.
+ * Pygame Zero (MP-22) só rodam onde o host passou o ambiente Python do editor. O Mundo 3D recebe o
+ * mapa publicado pelo servidor (`engineData`) e confere o próprio mundo contra ele.
  */
 import type { StudioRuntimeSelection } from '@sistemazero/core/studio/project-environment'
 import type { BridgeCloseReason } from '@sistemazero/multiplayer-client/bridge'
@@ -20,7 +21,7 @@ import { simulatorCopy } from '../simulator/panelCopy'
 import { simulatorControls } from '../simulator/rulesControls'
 import { isLabPythonEngine, labAppearance, labSupport } from './labInputs'
 import { type OnlineRoomArtifact, OnlineRoomRefusal } from './labOnline'
-import { labTurtlePresentation, pythonReleaseOpensMultiplayer } from './labPython'
+import { labPythonPresentation, pythonReleaseOpensMultiplayer } from './labPython'
 import { attachedExecution } from './labSession'
 import { createPythonMultiplayerScreen } from './pythonScreen'
 
@@ -86,7 +87,7 @@ export async function presentOnlineRoomGame(input: {
   const { target, session: host, artifact, signal, security, python } = input
   const prepared = await prepareEditableStudioProject(artifact.project)
   if (!prepared) throw new OnlineRoomRefusal('document')
-  // MP-22: o Turtle roda na execução Python protegida, com a admissão da partida online.
+  // MP-22: o motor Python roda na execução protegida, com a admissão da partida online.
   if (isPythonProject(prepared)) {
     if (!python) throw new OnlineRoomRefusal('python-runtime')
     return presentPython(target, prepared, host, artifact, signal, python)
@@ -116,6 +117,8 @@ export async function presentOnlineRoomGame(input: {
             declarationRules: artifact.declarationRules,
             appearance: labAppearance(made.rules, engineId),
             controls: { movement: controls.movement, buttons: controls.buttons.slice(0, 2) },
+            // Mundo 3D: o mapa publicado pelo servidor; a tela confere o próprio mundo contra ele.
+            ...(artifact.engineData === undefined ? {} : { engineData: artifact.engineData }),
           }
         },
       },
@@ -131,7 +134,7 @@ export async function presentOnlineRoomGame(input: {
 }
 
 /**
- * A tela Turtle da sala online (MP-22): o projeto que o SERVIDOR conferiu e compilou, na
+ * A tela Python da sala online (MP-22): o projeto que o SERVIDOR conferiu e compilou, na
  * execução Python protegida, com a release do projeto aprovada pelo catálogo do editor. A
  * admissão confere que o programa que vai rodar é o mesmo que a sala compilou (projeto e
  * revisão da fonte) e entrega a execução online, a mesma interface da sala local.
@@ -152,7 +155,8 @@ async function presentPython(
 ): Promise<{ close(reason: BridgeCloseReason): Promise<void> }> {
   const support = labSupport(project)
   if (!support.ok || !isLabPythonEngine(support.engineId)) throw new OnlineRoomRefusal('engine')
-  if (!pythonReleaseOpensMultiplayer(python.environment()?.catalog, project.runtime))
+  const engine = support.engineId
+  if (!pythonReleaseOpensMultiplayer(python.environment()?.catalog, project.runtime, engine))
     throw new OnlineRoomRefusal('python-runtime')
   const { preparePythonExecutionSnapshot } = await import('../../../runtime/python/snapshot')
   const expected = (await preparePythonExecutionSnapshot(project as never, { signal })).revision
@@ -182,7 +186,7 @@ async function presentPython(
       return {
         execution: attachedExecution(execution, () => settle.resolve()),
         declarationRules: artifact.declarationRules,
-        presentation: labTurtlePresentation(execution.rules),
+        presentation: labPythonPresentation(engine, execution.rules),
       }
     },
   }

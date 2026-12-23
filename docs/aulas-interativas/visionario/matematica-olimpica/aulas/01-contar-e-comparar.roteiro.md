@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira. Depois do jogo, o vídeo 3 (“Prova ou contraexemplo”) testa a fronteira de um argumento escrito em linhas e fecha a aula.
 
-1. **Como no vídeo:** Forme o maior número com 0, 6 e 8. Siga o plano: comece pela centena. Rever: “No vídeo: a troca só aumenta o número quando o algarismo maior sobe para a casa mais alta.”
-2. **Agora outro caso:** Agora sem registro: forme o maior número com 0, 6 e 9. Rever: “No vídeo: cada unidade a mais na centena vale cem.”
+1. **Como no vídeo:** Forme o maior número com os três cartões. Comece pela centena. Rever: “No vídeo: a troca só aumenta o número quando o algarismo maior sobe para a casa mais alta.”
+2. **Agora outro caso:** Agora sem registro: forme o maior número com estes cartões. Rever: “No vídeo: cada unidade a mais na centena vale cem.”
 
 **Verificação da apostila:** Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5. Referência para quem acompanha: A maior ordem recebe 5, depois 4; zero fica na unidade.
 

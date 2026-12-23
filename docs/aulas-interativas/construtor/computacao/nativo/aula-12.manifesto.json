@@ -54,14 +54,15 @@
                       "nome": "Cuidado",
                       "opcoes": ["Ignorar cópias", "Conferir duplicações"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "antes",
                   "planos": [[0, 1, 1]],
-                  "ajuste": "A caderneta dependia de contagem manual.",
-                  "tente": "Confira a mudança trazida pela planilha e o cuidado que continua com a pessoa.",
+                  "ajuste": "Pense em antes do computador: como a equipe contava as aves?",
+                  "tente": "O antes está certo. Agora: o que a planilha faz hoje? E o que a pessoa ainda precisa conferir?",
                   "explanation": "A planilha acelerou a soma. A equipe ainda precisa conferir os registros."
                 }
               }
@@ -73,7 +74,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Crie sua nota sobre a câmera. Compare uma vantagem e um cuidado.",
+                "prompt": "Escreva sua nota sobre a câmera da trilha, com uma vantagem e um cuidado.",
                 "hints": [
                   "Você pode começar por qualquer um dos títulos.",
                   "A câmera registra movimentos, mas quem confere as fotos?"
@@ -97,14 +98,15 @@
                       "nome": "Cuidado",
                       "opcoes": ["Rever e proteger as imagens", "Publicar tudo"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 1]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "relato",
                   "planos": [[0, 0, 0], [1, 0, 0]],
                   "ajuste": "Escolha um título para a nota.",
-                  "tente": "A câmera não elimina a revisão. Pense no que fazer se alguém aparecer na foto.",
+                  "tente": "O título está bom. Agora a vantagem e o cuidado: a câmera acaba com a revisão? E se alguém aparecer na foto?",
                   "explanation": "Seu relato mostra uma mudança no trabalho e um cuidado que a equipe precisa manter."
                 }
               }

@@ -30,10 +30,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o símbolo. Toque nos pixels e transmita o código.",
+                "prompt": "Copie o desenho do modelo no editor e transmita.",
                 "hints": [
-                  "A primeira linha tem só o centro pintado.",
-                  "Na segunda linha, compare as três casas com o modelo."
+                  "Compare o editor com o modelo, uma linha de cada vez.",
+                  "Pintado vale 1 e vazio vale 0. Que casas do editor ainda estão diferentes?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_computacao",
@@ -66,14 +66,15 @@
                       "nome": "6",
                       "opcoes": ["0", "1"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 0, 1, 0, 0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "bits",
                   "planos": [[0, 1, 0, 1, 1, 1]],
-                  "ajuste": "Leia da esquerda para a direita. Comece pelo canto vazio.",
-                  "tente": "O primeiro pixel diferente está marcado. Inverta essa casa e transmita de novo.",
+                  "ajuste": "Olhe a primeira casa do modelo: ela está pintada ou vazia?",
+                  "tente": "O começo do código está certo. Compare a casa marcada com a mesma casa do modelo.",
                   "explanation": "O desenho virou seis dígitos. Com a mesma ordem e legenda, o receptor refez a imagem."
                 }
               }
@@ -95,7 +96,7 @@
                   "cena": "cores",
                   "historia": "Com um e zero, cada pixel só tem duas escolhas: pintado ou vazio. “Eu queria um pixel colorido, que nem eu!” Dá, Zappy! A saída é usar dois números para cada pixel. Com dois números, dá para fazer quatro combinações: zero zero, zero um, um zero e um um. Cada combinação vira uma cor numa legenda. A Debinha combinou com a turma: zero zero é branco, zero um é vermelho, um zero é azul e um um é amarelo. E o recado dela chegou: um um, zero zero. Usando a legenda, diga as duas cores, na ordem. Amarelo e branco. Repare que a leitura vai de dois em dois números, e não de um em um. Agora olhe bem: zero um e um zero têm os mesmos números. São a mesma cor? Por quê? Agora é a sua vez: mande o símbolo da trilha em uns e zeros e, depois, decifre a imagem colorida que chegou para a estação.",
                   "titulo": "Dois números para cada cor",
-                  "quadro": "01   10   00   11",
+                  "quadro": "Mensagem recebida • 01 10 00 11",
                   "grupos": [
                     {
                       "nome": "1",
@@ -113,14 +114,15 @@
                       "nome": "4",
                       "opcoes": ["Areia", "Água", "Mata", "Sol"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 0, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "cores",
                   "planos": [[1, 2, 0, 3]],
-                  "ajuste": "O primeiro par é zero um. Procure essa linha na legenda.",
-                  "tente": "Confira o par da casa marcada, sem inverter os dígitos.",
+                  "ajuste": "Leia os dois dígitos do primeiro par e procure o mesmo par na legenda.",
+                  "tente": "A primeira cor está certa. Procure o par da casa marcada na legenda, sem inverter os dígitos.",
                   "explanation": "Água, mata, areia e sol. A legenda permitiu reconstruir as quatro cores."
                 }
               }

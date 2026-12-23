@@ -14,7 +14,7 @@ computacao-construtor-a05-p01
 
 **Faça você.** Regue só os vasos secos e visite todos.
 
-**Pistas.** O vaso seco precisa de uma gota. O último vaso também precisa de uma visita.
+**Pistas.** Olhe o primeiro vaso: seco ou úmido? O que o robô deve fazer com ele? Quantos vasos o robô precisa visitar até parar?
 
 ## A sugestão do assistente
 
@@ -24,9 +24,9 @@ computacao-construtor-a05-p02
 
 **Na tela.** No "A Debinha pediu ajuda a um assistente de inteligência artificial", a Debinha com o tablet; na tela, um robozinho de palpites com um balão de fala. Não é o Zappy nem a marca de nenhum produto. No "se a luz está forte, troca as pilhas; se está fraca, deixa.", no balão do robozinho, a regra desenhada: lanterna de facho longo com o pote de pilhas; lanterna de facho curto com a mão espalmada. No "O computador sugeriu, então está certo, né?", o Zappy fala, pousado na borda do tablet, olhando o balão do robozinho; a fila de lanternas fica parada. No "palpite a gente testa.", o balão ganha um ponto de interrogação grande, ao lado da Helena. No "Ela seguiu a regra, lanterna por lanterna.", a seta circular passa pela fila; cada lanterna acende e recebe a ação da regra sugerida, sem nenhum destaque de certo ou errado. No "aponte a primeira lanterna em que a regra errou.", a fila parada, cada lanterna com o seu facho depois do teste; nenhuma marcada, e a cena espera. No "Isso, logo a primeira", a primeira lanterna ganha um contorno: facho curto, com o pote de pilhas fechado ao lado. No "a parte que percorre a fila funcionou", a regra se separa em duas partes: a seta circular ganha um visto, e a balança de decisão ganha um x. No "conserta essa parte e anota", os dois lados da balança trocam de lugar; embaixo da regra aparece a etiqueta: ideia do assistente, conferida pela equipe. No "E por que vale testar até a última lanterna", a fila inteira, parada, com as cinco lanternas apagadas, e a cena espera. No "Agora é a sua vez", Helena volta ao primeiro plano; ao fundo, três vasos em fila e o robô da rega parado no começo. Plano a plano em [aula-5.storyboard.md](../producao-flat2d/aula-5.storyboard.md).
 
-**Faça você.** Teste a sugestão da ferramenta. Corrija a parada para cuidar dos três vasos.
+**Faça você.** Teste o programa que a ferramenta sugeriu e conserte só a parte que falhou.
 
-**Pistas.** Os dois primeiros vasos receberam os cuidados certos. Mude a regra que encerra as visitas.
+**Pistas.** Teste sem mudar nada. Qual vaso ficou sem cuidado? Esse vaso é seco ou úmido? Ou o robô nem chegou até ele?
 
 ## Para observar
 

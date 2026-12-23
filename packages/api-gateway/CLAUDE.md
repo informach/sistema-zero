@@ -20,8 +20,10 @@
 - **Rotas** (`sponsored-play-routes.ts`): `auth-family-guests-list|guest-create|guest-delete|
   guest-code` (JWT de conta ativa, `authInternalTransforms`, trilha nas escritas),
   `auth-guest-session-exchange` (pública, 10/min por IP, código no corpo) e `auth-guest-me`.
-- ⚠️ A trava da equipe (`TEAM_ROLES` nas rotas `/multiplayer/*`) continua: até a 5.5 o convidado
-  passa na política e para no RBAC (403). Teste: `tests/unit/guest-access.test.ts`.
+- **Etapa 5.5 (22/12/2026).** A borda exige conta ativa nas rotas de sala e na gestão dos
+  convidados. A lista de rotas do convidado e a validação da sessão pelo Auth continuam obrigatórias.
+  A `HostingPolicy` do serviço decide o acesso à sala. Os testes ficam em
+  `tests/unit/guest-access.test.ts` e `tests/multiplayer-wss.test.ts`.
 
 ## A sala de jogo da criança (MP-45, 23/12/2026)
 

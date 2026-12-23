@@ -122,3 +122,27 @@ test('A matriz referencia todas as habilidades anuais do catálogo e os respecti
     expect(curso.lessonFiles).toContain('aula-' + n + '.manifesto.json')
   }
 })
+
+test('Computação · Construtor · o Ver exemplo de cada momento mostra o gesto sem passar por uma escolha aceita', () => {
+  for (const arquivo of curso.lessonFiles as string[]) {
+    const block = JSON.parse(readFileSync(pasta + arquivo, 'utf8')).blocks.at(-1).content
+    if (!isInteractiveBlock(block) || block.activity.type !== 'faisca-game') throw Error(arquivo)
+    expect(isFaiscaGameActivityCompleta(block.activity)).toBe(true)
+    for (const [j, m] of block.activity.momentos.entries()) {
+      const c = m.interaction.config
+      const s = m.interaction.solution
+      if (c.mechanic !== 'aula_ct_computacao' || s?.mechanic !== 'aula_ct_computacao')
+        throw Error(arquivo)
+      expect(c.exemplo, arquivo + ' · ' + j).toBeDefined()
+      // Sem o exemplo (manifesto de antes da revisão), o momento continua válido.
+      const sem = structuredClone(block.activity)
+      delete (sem.momentos[j]!.interaction.config as { exemplo?: unknown }).exemplo
+      expect(isFaiscaGameActivityCompleta(sem)).toBe(true)
+      // Um exemplo igual à resposta é recusado, menos quando toda combinação é aceita.
+      const todas = s.planos.length === c.grupos.reduce((t, g) => t * g.opcoes.length, 1)
+      const resposta = structuredClone(block.activity)
+      Object.assign(resposta.momentos[j]!.interaction.config, { exemplo: s.planos[0] })
+      expect(isFaiscaGameActivityCompleta(resposta)).toBe(todas)
+    }
+  }
+})

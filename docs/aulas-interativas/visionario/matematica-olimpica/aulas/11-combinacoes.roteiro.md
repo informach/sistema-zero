@@ -52,7 +52,7 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira. Depois do jogo, o vídeo 3 (“Prova ou contraexemplo”) testa a fronteira de um argumento escrito em linhas e fecha a aula.
 
-1. **Como no vídeo:** 1 objeto e 3 caixas, caixa vazia vale. Ponha os 2 separadores na fila: toque num separador e depois numa posição. Rever: “No vídeo: cada par de ganchos aparece duas vezes na conta com ordem.”
+1. **Como no vídeo:** Ponha os 2 separadores na fila: toque num separador e depois numa posição. Rever: “No vídeo: cada par de ganchos aparece duas vezes na conta com ordem.”
 2. **Agora outro caso:** Agora 3 objetos e 5 posições. Monte uma fila com os 2 separadores. Rever: “No vídeo: cada distribuição vira uma fila de objetos e separadores.”
 
 **Verificação da apostila:** Distribua 4 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem? Referência para quem acompanha: Objetos e dois separadores: escolher duas posições em 6, total 15.

@@ -1,13 +1,57 @@
-[upbeat, welcoming voice] Dedé montou uma barraca de limonada, e Debinha ajudou. Por isso ela ganhou este cartão com uma estrela, que mostra que um pedacinho da barraca é dela. Hoje, o cartão vale cinco fichas.
+[upbeat, welcoming voice] Oi! Hoje eu trouxe uma surpresa. Escuta o Dedé!
 
-[interested, animated voice] Só que o valor do cartão pode mudar. Num dia de sol, todo mundo quer limonada, e o cartão passa a valer seis fichas. Num dia de chuva, quase ninguém compra, e ele passa a valer quatro. Mostre o caminho em que o cartão vale menos.
+[excited] Olha a nossa barraca de limonada!
 
-[thoughtful] E amanhã, vai fazer sol ou vai chover? Ninguém sabe com certeza, Zappy. Por isso o valor do cartão é um talvez: talvez suba, talvez desça. E aí, dá para prometer que amanhã o cartão vai valer mais?
+[warmly] O Dedé e a Debinha montaram a barraca juntos. Uma parte é dele e a outra é dela.
+
+[interested, animated voice] Viu a estrela? Esse cartão mostra que a Debinha é dona de uma parte da barraca. É a participação dela.
+
+[engaging, energetic, conversational voice] Na nossa brincadeira, quanto vale o cartão hoje? Conte comigo. Uma, duas, três, quatro, cinco fichas!
+
+[curious] E amanhã? Vamos imaginar dois caminhos.
+
+[interested, animated voice] De um lado, faz sol. Muita gente quer limonada. Nesse caminho, o cartão pode valer uma ficha a mais. Cinco e mais uma... seis!
+
+[thoughtful] Do outro lado, chove. Pouca gente vem comprar. Nesse caminho, o cartão pode valer uma ficha a menos. Tira uma das cinco... ficam quatro!
+
+[curious] Olhe as duas fileiras. Aponte pra fileira que tem menos fichas.
+
+[pleased, lively voice] A da chuva! Quatro é menos que cinco.
+
+[curious] Agora aponte pra fileira que tem mais fichas.
+
+[pleased, lively voice] A do sol! Seis é mais que cinco.
+
+[curious] E aí, Zappy? Dá pra prometer que amanhã o cartão vai valer mais?
+
+[warmly] Não dá. Pode valer mais, pode valer menos, ou até continuar valendo cinco. Só amanhã a gente vai descobrir!
 
 [long pause]
 
-[curious] Na barraca do Dedé, a Debinha ganhou um cartão com uma estrela. Onde será que dá para trocar esse cartão? Você já foi a uma feira, com barraca de fruta e de pastel? As laranjas são o que se vende. E a feira é o lugar onde quem vende encontra quem compra. Uma coisa é o que se vende, e outra coisa é o lugar.
+[warmly] Lembra da barraca de limonada? O Dedé e a Debinha são os donos. O cartão com a estrela mostra a parte da Debinha.
 
-[engaging, energetic, conversational voice] Agora imagine uma feira diferente, onde as pessoas vendem e compram cartões com estrela, como o de Debinha. Debinha leva o cartão dela para vender, e Dedé chega querendo comprar. Os dois se encontram ali, no meio da feira.
+[interested, animated voice] Hoje ela tem uma ideia.
 
-[upbeat, encouraging voice] Então, nessa feira, o que está à venda? E qual é o lugar onde os dois se encontraram? Aponte uma coisa de cada vez. Depois é a sua vez de mostrar.
+[excited] Eu quero vender o meu cartão!
+
+[curious] Mas onde? Vamos dar uma volta na feira?
+
+[engaging, energetic, conversational voice] Olha as barracas! Tem uma cheia de laranjas. Se eu comprar uma laranja, o que eu levo pra casa?
+
+[pleased, lively voice] A laranja! E a feira fica lá. A laranja é o que eu comprei. A feira é o lugar onde eu comprei.
+
+[interested, animated voice] Agora imagine uma feira de cartões. A Debinha leva o cartão dela pra vender. O Dedé quer comprar. Eles se encontram nessa feira.
+
+[curious] Aqui estão os dois desenhos. Aponte pro que a Debinha quer vender.
+
+[pleased, lively voice] O cartão com a estrela!
+
+[curious] Agora mostre o lugar onde a Debinha encontrou o Dedé.
+
+[pleased, lively voice] A feira! É lá que quem vende encontra quem quer comprar.
+
+[upbeat, encouraging voice] Sua vez de brincar! Quando vir as fichas, toque primeiro na fileira que tem menos. Depois, na que tem mais.
+
+[engaging, energetic, conversational voice] Quando aparecerem os desenhos do cartão e da feira, toque no que a Debinha quer vender. Depois, toque no lugar do encontro.
+
+[warmly] Vamos começar pelas fichas?

@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Marque para incluir e desmarque para retirar. A cobra R$ 320 com entrega. B cobra R$ 270, frete de R$ 12 e assinatura mínima de três meses a R$ 15 por mês. Um link promete R$ 40 de desconto se você enviar um código de acesso.",
+              "rever": "A cobra R$ 320 com entrega. B cobra produto, frete e três mensalidades. Um link pede um código em troca de desconto. Toque para incluir ou retirar cada valor.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -47,16 +47,16 @@
                     "tipo": "extrato",
                     "base": 0,
                     "itens": ["Produto B", "Frete", "Link", "Três meses"],
-                    "valores": [27000, 1200, -4000, 4500]
+                    "valores": [-27000, -1200, 4000, -4500]
                   },
                   "respostas": [
                     "Enviar uma parte do código.",
                     "Usar o telefone da própria mensagem.",
-                    "Abrir o canal oficial por conta própria e conferir as condições sem passar códigos."
+                    "Conferir no canal oficial, sem passar códigos."
                   ],
                   "leituras": [
-                    "A cobra R$ 320 com entrega. B cobra R$ 270, frete de R$ 12 e assinatura mínima de três meses a R$ 15 por mês. Um link promete R$ 40 de desconto se você enviar um código de acesso. Valor inicial, 0 reais. Produto B, mais 270 reais. Frete, mais 12 reais. Link, menos 40 reais. Três meses, mais 45 reais.",
-                    "Opção 1. Enviar uma parte do código. Opção 2. Usar o telefone da própria mensagem. Opção 3. Abrir o canal oficial por conta própria e conferir as condições sem passar códigos."
+                    "A cobra R$ 320 com entrega. B cobra R$ 270, frete de R$ 12 e assinatura mínima de três meses a R$ 15 por mês. Um link promete R$ 40 de desconto se você enviar um código de acesso. Valor inicial, 0 reais. Produto B, menos 270 reais. Frete, menos 12 reais. Link, mais 40 reais. Três meses, menos 45 reais.",
+                    "Opção 1. Enviar uma parte do código. Opção 2. Usar o telefone da própria mensagem. Opção 3. Conferir no canal oficial, sem passar códigos."
                   ],
                   "previsao": {
                     "pergunta": "Qual oferta confirmada custa menos?",
@@ -75,8 +75,8 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 5200,
-                  "variacao": "Confira a conta. Só a duração da assinatura mudou. Refaça B e compare com A.",
-                  "ajuste": "Confira o quadro. Não compartilhe códigos. Considere apenas o preço e os encargos confirmados.",
+                  "variacao": "Teste a sua diferença: some-a ao total de A. Deve dar o custo de B com seis mensalidades.",
+                  "ajuste": "Confira se o resultado é o mínimo que você pagaria por B, só com cobranças certas.",
                   "tente": "Quem controla o link e o telefone recebidos?",
                   "explanation": "O custo mínimo de B é R$ 327. Com seis mensalidades chega a R$ 372, diferença de R$ 52. Se um código já foi enviado, contate imediatamente a instituição por um canal oficial."
                 }
@@ -85,11 +85,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um capital de R$ 400 vira R$ 484 após dois períodos completos em regime composto, sem outros fluxos. A taxa por período é constante. A questão pede a taxa por período.",
+              "rever": "R$ 400 viram R$ 484 em dois períodos, com taxa composta constante. A questão pede a taxa por período. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Confira a unidade da taxa e reconstrua os saldos.",
+                "prompt": "Monte os fatores e o saldo do primeiro período.",
                 "hints": [
                   "Compare o saldo final com o inicial. Que fator por período, usado duas vezes, chega lá?",
                   "No regime simples, sobre qual valor os juros de cada período são calculados?",
@@ -109,12 +109,12 @@
                   },
                   "respostas": [
                     "Escolher a taxa maior.",
-                    "Refazer o caminho até R$ 484 com a regra indicada em cada caso.",
+                    "Refazer os saldos com a regra de cada regime.",
                     "Usar a taxa acumulada como taxa de um período."
                   ],
                   "leituras": [
                     "Um capital de R$ 400 vira R$ 484 após dois períodos completos em regime composto, sem outros fluxos. A taxa por período é constante. A questão pede a taxa por período. Destinos. Fator acumulado, Fator por período, Saldo no primeiro período. Peças. 1,10, R$ 440, 1,21, R$ 442.",
-                    "Opção 1. Escolher a taxa maior. Opção 2. Refazer o caminho até R$ 484 com a regra indicada em cada caso. Opção 3. Usar a taxa acumulada como taxa de um período."
+                    "Opção 1. Escolher a taxa maior. Opção 2. Refazer os saldos com a regra de cada regime. Opção 3. Usar a taxa acumulada como taxa de um período."
                   ],
                   "previsao": {
                     "pergunta": "Qual resposta reproduz o saldo?",
@@ -133,8 +133,8 @@
                   "fim": 1,
                   "previsao": 2,
                   "revisao": 1050,
-                  "variacao": "Confira a conta. No regime simples, sobre qual valor os juros de cada período são calculados?",
-                  "ajuste": "Confira o quadro. Compare o saldo final com o inicial. Que fator por período, usado duas vezes, chega lá?",
+                  "variacao": "Teste a sua taxa: aplique-a duas vezes aos R$ 400, sempre sobre a mesma base. Chega a R$ 484?",
+                  "ajuste": "Confira as unidades: dois espaços pedem fatores e um pede saldo em reais.",
                   "tente": "Teste o valor obtido no enunciado antes de encerrar.",
                   "explanation": "No composto, R$ 400 passam a R$ 440 e depois a R$ 484. No simples, dois ganhos de R$ 42 usam sempre a mesma base. Cada um representa 10,5% de R$ 400."
                 }

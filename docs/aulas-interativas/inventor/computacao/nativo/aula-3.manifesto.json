@@ -41,6 +41,10 @@
                   "historia": "Na quadra, a turma fez um desafio de embaixadinhas, e a Debinha anotou o resultado de três colegas: 8, 15 e 12. Ela quer saber quantos chegaram a 10 ou mais. Ela usa um contador, uma informação guardada que começa em zero. Ela olha um resultado de cada vez: se chegou a 10, o contador sobe um; se não chegou, fica como está. Repare que o contador sobe um por colega, tenha ele feito 12 ou 15. Ele conta quantas vezes a regra valeu, e não quantas embaixadinhas foram. Então, quantos colegas chegaram a 10 ou mais? Mostre com os dedos. Dois: o do 15 e o do 12. Só que o Dedé fez outra conta. “Aposto que dá 27: é só somar 15 com 12.” Esse número responde à pergunta da Debinha? E o que ele mede? Guarde essa ideia, porque daqui a pouco é você quem vai contar as leituras fortes de uma antena.",
                   "titulo": "Contar não é somar",
                   "quadro": "A sequência é 2, 6, 4. O contador parte de zero.",
+                  "previsao": {
+                    "nome": "Qual será a contagem final?",
+                    "opcoes": ["1", "2", "10"]
+                  },
                   "grupos": [
                     {
                       "nome": "Para cada leitura",
@@ -51,17 +55,14 @@
                       "opcoes": ["Somar 1", "Somar a leitura", "Zerar"]
                     }
                   ],
-                  "previsao": {
-                    "nome": "Qual será a contagem final?",
-                    "opcoes": ["1", "2", "10"]
-                  }
+                  "exemplo": [0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "contar",
                   "planos": [[1, 0]],
-                  "ajuste": "Veja se a regra inclui o próprio quatro e todos os maiores.",
-                  "tente": "O objetivo é contar ocorrências. Que bloco acrescenta uma unidade por vez?",
+                  "ajuste": "Leia a regra escolhida com a leitura 4: ela entra na contagem?",
+                  "tente": "A comparação está certa. Agora o contador: ele conta as leituras ou soma os valores?",
                   "explanation": "Seis e quatro entraram na contagem. O total foi dois."
                 }
               }
@@ -73,7 +74,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Execute a regra sugerida, descubra por que ela não chega ao resultado certo e mude só o necessário.",
+                "prompt": "Execute a regra sugerida e conserte só o que está errado.",
                 "hints": [
                   "Execute sem editar e compare com o resultado certo. Que leitura ficou de fora?",
                   "Maior e maior ou igual dão o mesmo resultado para cinco. E para quatro?"
@@ -84,6 +85,10 @@
                   "historia": "A equipe montou o aplicativo do cineclube. O filme de sexta é para 12 anos ou mais, e uma ferramenta de inteligência artificial sugeriu a regra: libera se a idade for maior que 12. O Dedé testou com 10 anos, e o aplicativo barrou. Testou com 15, e liberou. A Debinha, que tem 12, tentou entrar e foi barrada. “Máquina que escreve regra não erra, né?” Erra, Zappy. Sugestão de máquina é um palpite, e palpite se testa. O jeito é reproduzir o erro, pensar numa hipótese e mudar só uma parte. Responda com o polegar: pela regra, 12 é maior que 12? Não é, e por isso a Debinha ficou de fora. Por que os testes com 10 e com 15 não pegaram esse erro? E que palavra da regra você trocaria? Agora é a sua vez: conte as leituras fortes da antena e, depois, conserte a regra que uma ferramenta sugeriu.",
                   "titulo": "Barrada aos 12",
                   "quadro": "Entradas 3, 4, 5. O resultado certo são duas leituras de 4 ou mais.",
+                  "previsao": {
+                    "nome": "Antes de editar, o programa conta 4?",
+                    "opcoes": ["Sim", "Não"]
+                  },
                   "grupos": [
                     {
                       "nome": "Para cada leitura",
@@ -94,17 +99,14 @@
                       "opcoes": ["Somar 1", "Somar a leitura", "Zerar"]
                     }
                   ],
-                  "previsao": {
-                    "nome": "Antes de editar, o programa conta 4?",
-                    "opcoes": ["Sim", "Não"]
-                  }
+                  "exemplo": [0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "depurar",
                   "planos": [[1, 0]],
                   "ajuste": "A comparação deixou de fora um valor que devia entrar ou aceitou o menor.",
-                  "tente": "O contador deve subir de um em um para cada leitura aceita.",
+                  "tente": "A comparação está certa. Agora o contador: ele sobe de um em um?",
                   "explanation": "Com o limite incluído, os valores quatro e cinco contam. Um teste de fronteira revelou o erro."
                 }
               }

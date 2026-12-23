@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Uma ação foi comprada por R$ 50, pagou R$ 4 de dividendo e foi vendida por R$ 48. Ignore taxas e impostos.",
+              "rever": "Dedé juntou tudo o que voltou para ele e comparou com o que pagou. Toque num lançamento para incluir ou retirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Registre a compra, a venda e o que a empresa pagou. Ignore preços de outros dias.",
+                "prompt": "Monte o resultado de Dedé com a ação.",
                 "hints": [
                   "Pense no dinheiro que saiu e no que voltou para quem comprou.",
                   "Mantenha o dividendo e troque só o preço da venda."
@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 23,
-                  "depois": "Se a venda fosse por R$ 46 e o dividendo igual, qual seria o resultado bruto?",
+                  "depois": "E se a venda fosse por R$ 46, com o mesmo dividendo?",
                   "titulo": "Resultado de uma ação",
                   "consulta": "Uma ação foi comprada por R$ 50, pagou R$ 4 de dividendo e foi vendida por R$ 48. Ignore taxas e impostos.",
                   "painel": {
@@ -67,11 +67,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. FII liga-se a imóveis. Fiagro ao agronegócio. ETF busca acompanhar um índice. BDR representa um ativo do exterior.",
+              "rever": "Na bolsa se negociam vários tipos de papel, e o nome de cada um traz uma pista. Toque numa peça e depois no espaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte as quatro ligações. Consulte a legenda.",
+                "prompt": "Ligue cada sigla à sua descrição.",
                 "hints": [
                   "Comece pelas duas referências a setores.",
                   "Pense em onde se negocia e em como se acompanha o conjunto."
@@ -79,7 +79,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 24,
-                  "depois": "Qual frase separa o ambiente do indicador?",
+                  "depois": "Qual frase diz certo o que é a B3 e o que é o Ibovespa?",
                   "titulo": "Painel da bolsa",
                   "consulta": "FII liga-se a imóveis. Fiagro ao agronegócio. ETF busca acompanhar um índice. BDR representa um ativo do exterior.",
                   "painel": {
@@ -101,8 +101,8 @@
                   "cena": 24,
                   "inicio": [[2, 3, 0, 1]],
                   "fim": 0,
-                  "ajuste": "ETF tenta seguir um índice. BDR representa um ativo do exterior. Reveja as duas posições.",
-                  "tente": "O nome da bolsa brasileira é B3.",
+                  "ajuste": "Releia a legenda para as siglas que não falam de um setor.",
+                  "tente": "Pense na feira e no placar do vídeo.",
                   "explanation": "A B3 organiza negociações. O Ibovespa resume o desempenho de uma carteira de referência. Ele não promete ganhos."
                 }
               }

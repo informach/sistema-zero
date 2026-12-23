@@ -344,7 +344,7 @@ function sessionsWithoutDeliveryActor(): SessionUser[] {
   ]
 }
 
-describe('BFF da sala online (só a equipe, só o projeto salvo de quem pede)', () => {
+describe('BFF da sala online (só o projeto salvo de quem pede)', () => {
   test('sem sessão nada passa; sem a trava da equipe (22/12), quem não é da equipe chega à borda', async () => {
     const none = setup({ session: null })
     const responses = [
@@ -929,7 +929,7 @@ describe('BFF da sala online (só a equipe, só o projeto salvo de quem pede)', 
     })
 })
 
-describe('BFF dos convites (Etapa 5.3a, só a equipe)', () => {
+describe('BFF dos convites (Etapa 5.3a)', () => {
   const requestId = 'b0000000-0000-4000-8000-0000000000bb'
   const code = 'A'.repeat(43)
   const body = (value: unknown) =>
@@ -1026,7 +1026,7 @@ describe('BFF da criança chamada (MP-45): cancelar o pedido e ver os lugares', 
   })
 })
 
-describe('BFF da expulsão (Etapa 5.3c, só a equipe)', () => {
+describe('BFF da expulsão (Etapa 5.3c)', () => {
   const profileId = 'c0000000-0000-4000-8000-0000000000cc'
   const kickCtx = (room = roomId, person = profileId) => ({
     params: Promise.resolve({ roomId: room, profileId: person }),
@@ -1041,7 +1041,7 @@ describe('BFF da expulsão (Etapa 5.3c, só a equipe)', () => {
   })
 })
 
-describe('BFF da denúncia (Etapa 5.3c, só a equipe)', () => {
+describe('BFF da denúncia (Etapa 5.3c)', () => {
   test('só o motivo pronto segue para a borda; texto livre não chega', async () => {
     const s = setup()
     await s.routes.reportRoom.POST(post({ reason: 'unexpected-player' }), ctx)
@@ -1053,7 +1053,7 @@ describe('BFF da denúncia (Etapa 5.3c, só a equipe)', () => {
   })
 })
 
-describe('BFF do responsável da criança de outra família (Etapa 5.3b, só a equipe)', () => {
+describe('BFF do responsável da criança de outra família (Etapa 5.3b)', () => {
   const child = 'd0000000-0000-4000-8000-0000000000dd'
   const requestId = 'b0000000-0000-4000-8000-0000000000bb'
   const linkId = 'e0000000-0000-4000-8000-0000000000ee'
@@ -1141,7 +1141,7 @@ describe('BFF do responsável da criança de outra família (Etapa 5.3b, só a e
   })
 })
 
-describe('BFF dos convidados gratuitos do responsável (Etapa 5.4, só a equipe)', () => {
+describe('BFF dos convidados gratuitos do responsável (Etapa 5.4)', () => {
   const guestId = 'f0000000-0000-4000-8000-0000000000ff'
   const guestCtx = (id = guestId) => ({ params: Promise.resolve({ guestId: id }) })
   const nickname = { animal: 'raposa', color: 'roxo', number: 14 }

@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-1. **Como no vídeo:** Cubra o retângulo com as 3 peças: sem buraco e sem passar da borda. Rever: “No vídeo: não ficou buraco, nada passou da borda e nenhuma peça ficou em cima da outra.”
-2. **Agora outro caso:** Quantos quadradinhos tem o retângulo todo, de 7 por 6? Rever: “No vídeo: conte uma linha: cinco. Tirar um pedaço diminui o que sobra.”
+1. **Como no vídeo:** Encaixe as peças no retângulo até cobrir tudo. Rever: “No vídeo: não ficou buraco, nada passou da borda e nenhuma peça ficou em cima da outra.”
+2. **Agora outro caso:** Quantos quadradinhos tem o retângulo todo? Rever: “No vídeo: conte uma linha: cinco. Tirar um pedaço diminui o que sobra.”
 
 **Verificação da apostila:** De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Referência para quem acompanha: Área total 42, menos 6: 36.
 

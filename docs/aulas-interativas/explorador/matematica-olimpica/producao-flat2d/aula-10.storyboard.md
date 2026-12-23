@@ -1,6 +1,6 @@
 # Aula 10 · Caminhos possíveis, curtos e permitidos
 
-Contar os passos de um caminho curto e achar todos os caminhos, guardando cada um que já testou. · Faça você: Leve o lápis até a estrela. Só vale para a direita ou para cima. Depois, outro caso: Ache TODOS os caminhos até a estrela. Cada um vai para a galeria. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Contar os passos de um caminho curto e achar todos os caminhos, guardando cada um que já testou. · Faça você: Desenhe um caminho do lápis até a estrela. Depois, outro caso: Ache todos os caminhos diferentes até a estrela. Cada um vai para a galeria. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/10-caminhos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

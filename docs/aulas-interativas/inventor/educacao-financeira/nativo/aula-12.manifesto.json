@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Marque um lançamento para incluí-lo. Marque de novo para retirar. Ação comprada por R$ 80 e vendida por R$ 76. Durante a posse houve dividendo de R$ 6. A cotação chegou a R$ 88 em outro dia. Ignore custos e tributos.",
+              "rever": "Alguém comprou e vendeu uma ação e recebeu dividendo no meio do caminho. Toque num lançamento para incluir. Toque de novo para tirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Marque os fluxos reais da operação.",
+                "prompt": "Marque só o dinheiro que de fato saiu e voltou.",
                 "hints": [
                   "Pense no dinheiro que saiu e no que voltou de verdade para quem comprou.",
                   "Compare a diferença de preços com o dividendo."
@@ -57,7 +57,7 @@
                     "Opção 1. A venda ocorreu por R$ 88. Opção 2. O dividendo superou a perda de R$ 4. Opção 3. O dividendo é o preço de venda."
                   ],
                   "previsao": {
-                    "pergunta": "Depois do dividendo, qual será o sinal do resultado?",
+                    "pergunta": "Qual é o resultado da operação, contando o dividendo?",
                     "opcoes": ["Positivo", "Nulo", "Negativo"]
                   }
                 },
@@ -76,11 +76,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. B3 é a bolsa. Ibovespa é um índice. ETF pode acompanhar um índice. FII liga-se ao mercado imobiliário, Fiagro ao agronegócio e BDR representa valor mobiliário do exterior.",
+              "rever": "A bolsa tem várias siglas, e a consulta explica cada uma. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Organize quatro instrumentos usando a legenda.",
+                "prompt": "Ligue cada sigla ao que ela acompanha.",
                 "hints": [
                   "Separe os dois setores, a referência de desempenho e a origem do ativo.",
                   "Um resultado conjunto pode esconder movimentos em direções opostas."

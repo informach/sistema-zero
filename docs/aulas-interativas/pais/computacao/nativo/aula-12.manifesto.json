@@ -29,7 +29,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Escolha como registrar os dez pedidos dentro do prazo, sem perder a chance de corrigir um erro, e diga quanto tempo leva.",
+                "prompt": "Monte a rotina dos dez pedidos dentro do prazo e diga quanto tempo ela leva.",
                 "hints": [
                   "Quanto tempo leva cada etapa da sua rotina? Some todas.",
                   "Se o lote trouxer uma duplicação, quem percebe e corrige?"
@@ -60,8 +60,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "turno",
                   "planos": [[1, 0, 1]],
-                  "ajuste": "O registro manual sozinho já passa do prazo.",
-                  "tente": "Some as etapas da rotina que você escolheu. Alguém confere as duplicações?",
+                  "ajuste": "Compare no painel o tempo do registro com o prazo de 30 minutos.",
+                  "tente": "O registro está certo. Alguém confere as duplicações? Some as etapas da rotina que você montou.",
                   "explanation": "A nova rotina leva 22 minutos. A decisão sobre duplicações continua com a equipe."
                 }
               }
@@ -73,7 +73,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Permita revisar em outro horário, com teclado e sem edição pública.",
+                "prompt": "Combine como a equipe revisa a agenda.",
                 "hints": [
                   "Quem precisa de permissão para editar?",
                   "Como alguém que não pôde ir à reunião vê o que mudou e deixa a sua opinião?"
@@ -104,8 +104,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "acesso",
                   "planos": [[0, 1, 1]],
-                  "ajuste": "A edição aberta expõe o documento a alterações externas.",
-                  "tente": "Comentários registram a revisão. Os botões também precisam aceitar teclado.",
+                  "ajuste": "Com essa permissão, quem mais consegue mudar a agenda?",
+                  "tente": "A permissão está certa. Quem não foi à reunião consegue revisar? E quem usa só o teclado?",
                   "explanation": "A agenda pode ser revisada em outro horário, com acesso restrito e alternativa ao mouse."
                 }
               }

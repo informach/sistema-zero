@@ -280,7 +280,7 @@ test('R44 M1: prevê “Mais perto de 45”; 69 volta; 51; etiquetas por toque-t
   const game = await mount(item)
   await preve(game, item, 'Mais perto de 45')
   await game.digita(69)
-  expect(game.fala()).toBe('45 + 24 soma os lados: 69 × 69 = 4761, não 2601.')
+  expect(game.fala()).toBe('45 + 24 soma os lados. A hipotenusa sai dos quadrados dos catetos.')
   await game.digita(51)
   await game.tap('Etiqueta do lado: cateto 24')
   await game.tap('Em cima da fração')
@@ -349,9 +349,7 @@ test('R45 M1: prevê “Mesma chance”; a tabela dos clientes do Pix; 3 e 4 vol
   await game.digita(4)
   expect(game.fala()).toBe('Isso: 4 casos, todos com a mesma chance. Agora tire o caso sem Pix.')
   await game.digita(4)
-  expect(game.fala()).toBe(
-    'Esse total conta também cartão e cartão, que não tem Pix. Tire esse caso.',
-  )
+  expect(game.fala()).toBe('Esse total conta também cartão e cartão, que não tem Pix.')
   await game.digita(3)
   expect(game.state().play).toMatchObject({ registro: [4, 3] })
   await situa(game, item, 'diferente', 1, 2)
@@ -413,7 +411,7 @@ test('R46 M2: prevê “Não é”; os cartões; o contraexemplo; Sim volta; Nã
     'Respeita a regra, é liso e não é círculo. Então: um cartão liso precisa ser círculo?',
   )
   await game.tap('Sim')
-  expect(game.fala()).toBe('Olhe a tabela: há um cartão liso que respeita a regra e não é círculo.')
+  expect(game.fala()).toBe('Olhe a tabela: os cartões lisos que a regra aceita são todos círculos?')
   await game.tap('Não')
   await situa(game, item, 'certa', 2, 1)
   await game.close()
@@ -428,11 +426,11 @@ test('R47 M1: prevê “Não dá”; 3 passes; 42 volta; 17; 17 volta; 18; a sit
     'O a passou por 6, mas o b estava em 11, não em 12. Some a 1ª dupla: 3 + 14.',
   )
   await game.digita(42)
-  expect(game.fala()).toBe('Aqui é somar, não multiplicar: 3 mais 14.')
+  expect(game.fala()).toBe('Aqui é somar, não multiplicar.')
   await game.digita(17)
   expect(game.fala()).toBe('Isso: 17. Veja o histórico: toda dupla soma 17. E o alvo, 6 + 12?')
   await game.digita(17)
-  expect(game.fala()).toBe('Essa é a soma do começo. Agora some o alvo: 6 mais 12.')
+  expect(game.fala()).toBe('Essa é a soma do começo. Agora some os dois números do alvo.')
   await game.digita(18)
   await situa(game, item, 'certa', 2, 0)
   await game.close()

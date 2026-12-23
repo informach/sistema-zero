@@ -60,8 +60,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "gerar",
                   "planos": [[1, 1]],
-                  "ajuste": "Escolha uma saída que contenha comandos executáveis.",
-                  "tente": "Conte as três senhas solicitadas.",
+                  "ajuste": "A etiqueta saiu, e nenhuma senha foi emitida. O que consegue executar uma emissão?",
+                  "tente": "O programa está certo. Quantas senhas saíram, e quantas o pedido lista?",
                   "explanation": "O gerador produziu três comandos. A execução emitiu 41, 42 e 43 sem repetir."
                 }
               }
@@ -104,8 +104,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "parada",
                   "planos": [[1, 0, 1]],
-                  "ajuste": "O teste precisa permitir o sexto passo.",
-                  "tente": "O corte foi do verificador. Limite sua conclusão ao lote observado.",
+                  "ajuste": "O lote parou com um pedido na fila. Quantos passos ele precisa ao todo?",
+                  "tente": "O lote terminou, bom avanço. Releia as conclusões: o que a primeira parada prova, e sobre quais programas?",
                   "explanation": "Com seis passos, o lote terminou. Interromper cedo não prova repetição infinita."
                 }
               }

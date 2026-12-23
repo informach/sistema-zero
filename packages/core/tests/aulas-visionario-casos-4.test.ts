@@ -146,7 +146,7 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     [{ hipotenusa: true }, 'A diagonal 61 é a hipotenusa. Quanto mede o outro lado?'],
     [
       { hipotenusa: true, registro: [1] },
-      '61 − 60 = 1 tira os lados. 1 × 1 = 1, e o quadrado do outro lado é 3721 − 3600.',
+      '61 − 60 = 1 tira os lados. O teorema tira os quadrados.',
     ],
     [
       { hipotenusa: true, registro: [60] },
@@ -154,7 +154,7 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     ],
     [
       { hipotenusa: true, registro: [10] },
-      '10 × 10 = 100, mas o quadrado do outro lado é 3721 − 3600.',
+      '10 × 10 = 100. Compare com a diferença entre os quadrados da diagonal e do lado.',
     ],
     [{ hipotenusa: true, registro: [70] }, 'Um cateto é menor que a hipotenusa 61.'],
   ],
@@ -233,7 +233,7 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
   ],
   '19-1': [
     [{}, 'Catetos 32 e 24. Qual é o seno de θ, o ângulo oposto ao 32? Primeiro, a hipotenusa.'],
-    [{ registro: [56] }, '32 + 24 soma os lados: 56 × 56 = 3136, não 1600.'],
+    [{ registro: [56] }, '32 + 24 soma os lados. A hipotenusa vem da soma dos quadrados.'],
     [
       { registro: [30] },
       'A hipotenusa fica de frente para o ângulo reto: é o maior lado, maior que 32.',

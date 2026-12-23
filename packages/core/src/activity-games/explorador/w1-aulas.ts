@@ -324,7 +324,7 @@ export const W1_AULAS: AulasFaiscaDoGrupo = {
     momento(
       8,
       {
-        prompt: 'Qual é o resto de x³ + 2x + 5 por x − 2? Toque o x que zera o divisor.',
+        prompt: 'Qual é o resto de x³ + 2x + 5 por x − 2? Toque no x que zera o divisor.',
         hint: 'Procure na tabela o x em que x − 2 vale zero.',
         rever: 'No vídeo: pelo teorema do resto, P(2) = 8 + 4 + 5 = 17.',
         festa: OK_08,

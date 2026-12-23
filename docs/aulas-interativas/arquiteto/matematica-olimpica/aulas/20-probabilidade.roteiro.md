@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões. Depois do jogo, o vídeo 3 revisa com critério uma solução escrita em linhas, com o engano comum da aula, e fecha a aula.
 
 1. **Como no vídeo:** Na urna há peças A e B. Qual é a chance de a 1ª ser A? Complete a fração. Rever: “No vídeo: a chance é casos favoráveis sobre casos possíveis, quando cada peça tem a mesma chance.”
-2. **Agora outro caso:** Agora 5 A e 5 B. A 1ª ser A: 5/10. Tire uma A da urna. Rever: “No vídeo: depois da primeira retirada, conte de novo a urna que sobrou.”
+2. **Agora outro caso:** Agora 5 A e 5 B, e a chance da 1ª já está pronta. Tire uma A da urna. Rever: “No vídeo: depois da primeira retirada, conte de novo a urna que sobrou.”
 
 **Verificação da apostila:** Uma urna tem 4 peças A e 4 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A? Referência para quem acompanha: Primeira A: 4/8. Segunda A, após A: 3/7. Multiplique.
 

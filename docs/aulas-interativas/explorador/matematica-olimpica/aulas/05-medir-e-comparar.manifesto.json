@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A fita está em cima da régua. Quanto mede a fita?",
+                "prompt": "Quanto mede a fita? Escolha um cartão.",
                 "hints": [
                   "Conte os espaços de 1 cm entre o começo e o fim da fita.",
                   "Olhe onde a fita começa. Ela não começa no zero."
@@ -67,9 +67,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A fita de cima tem 4 m. Toque em cada metro para trocar por 100 centímetros.",
+                "prompt": "Toque em cada metro da fita de cima para trocar por centímetros.",
                 "hints": [
-                  "Toque em cada metro para trocar por 100 cm.",
+                  "Cada metro vira 100 cm. Toque em todos.",
                   "Depois olhe o pedaço que sobra na fita de baixo."
                 ],
                 "config": {
@@ -89,7 +89,7 @@
                     },
                     {
                       "value": 31,
-                      "text": "Olhe o pedaço que sobra: de 400 até 435."
+                      "text": "Olhe só o pedaço da fita de baixo que passa do 400."
                     }
                   ],
                   "explanation": "De 400 até 435: a diferença é 35 cm."

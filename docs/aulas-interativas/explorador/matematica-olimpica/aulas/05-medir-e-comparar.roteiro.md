@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-1. **Como no vídeo:** A fita está em cima da régua. Quanto mede a fita? Rever: “No vídeo: vamos contar os espaços entre o começo e o fim.”
-2. **Agora outro caso:** A fita de cima tem 4 m. Toque em cada metro para trocar por 100 centímetros. Rever: “No vídeo: para comparar medidas, deixe as duas na mesma unidade. Um metro tem cem centímetros.”
+1. **Como no vídeo:** Quanto mede a fita? Escolha um cartão. Rever: “No vídeo: vamos contar os espaços entre o começo e o fim.”
+2. **Agora outro caso:** Toque em cada metro da fita de cima para trocar por centímetros. Rever: “No vídeo: para comparar medidas, deixe as duas na mesma unidade. Um metro tem cem centímetros.”
 
 **Verificação da apostila:** Uma fita mede 4 metros e outra mede 435 centímetros. Qual é a diferença, em centímetros? Referência para quem acompanha: 4 m=400 cm; a diferença é 35 cm.
 

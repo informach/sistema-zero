@@ -23,11 +23,11 @@ REALIZADOR_CENAS = AULAS / 'realizador/computacao/producao-flat2d/cenas.json'
 
 
 def rows(name):
-    return [line.split('|') for line in (HERE / (name + '.txt')).read_text().splitlines()]
+    return [line.split('|') for line in (HERE / (name + '.txt')).read_text(encoding='utf-8').splitlines()]
 
 
 def read(path):
-    return json.loads(path.read_text())
+    return json.loads(path.read_text(encoding='utf-8'))
 
 
 def dump(data):
@@ -44,7 +44,7 @@ def experience(title, prompt, scene, items, check, seed, hint):
     rng = random.Random(seed)
     rng.shuffle(items)
     data = dict(prompt=prompt, scene=scene, items=items)
-    html = (HERE / 'experiencia.html').read_text().replace('__DATA__', dump(data))
+    html = (HERE / 'experiencia.html').read_text(encoding='utf-8').replace('__DATA__', dump(data))
     options = check[1:4]
     rng.shuffle(options)
     answers = [dict(id=key, label=text) for key, text in zip('abc', options)]
@@ -98,7 +98,7 @@ def build(folder, role, title, audience, teacher):
             lab = labs[i-16]
             assert len(lab) == 19
             band, stage, code, topic, concept, scene, prompt = lab[:7]
-            source = (AULAS / band.lower().replace('í','i').replace('á','a') / 'computacao/roteiros/BNCC.md').read_text()
+            source = (AULAS / band.lower().replace('í','i').replace('á','a') / 'computacao/roteiros/BNCC.md').read_text(encoding='utf-8')
             text = re.search('## '+code+r'[^\n]*\n\n([^\n]+)', source)[1]
             refs = [dict(code=code, text=text)]
             if i == 16:

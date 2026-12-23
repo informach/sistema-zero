@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "13 usam A, 11 usam B e 3 usam os dois. Onde ficam os 3? Toque na região.",
+                "prompt": "Onde ficam os que usam os dois? Leve o cartão para a região.",
                 "hints": ["Quem usa os dois fica dentro dos dois aros: no meio."],
                 "config": {
                   "mechanic": "aula_con_aros",
@@ -50,34 +50,34 @@
                       "erros": [
                         {
                           "valor": 13,
-                          "fala": "13 conta também os 3 do meio. Só A é sem eles."
+                          "fala": "13 conta também os do meio. Só A é sem eles."
                         }
                       ],
-                      "outro": "Confira: 13 usam A; tire os 3 que estão no meio."
+                      "outro": "Confira: de quem usa A, tire os que estão no meio."
                     },
                     {
                       "certo": 8,
                       "erros": [
                         {
                           "valor": 11,
-                          "fala": "11 conta também os 3 do meio. Só B é sem eles."
+                          "fala": "11 conta também os do meio. Só B é sem eles."
                         }
                       ],
-                      "outro": "Confira: 11 usam B; tire os 3 que estão no meio."
+                      "outro": "Confira: de quem usa B, tire os que estão no meio."
                     },
                     {
                       "certo": 21,
                       "erros": [
                         {
                           "valor": 24,
-                          "fala": "Os 3 do meio foram contados duas vezes."
+                          "fala": "Os do meio foram contados duas vezes."
                         },
                         {
                           "valor": 18,
-                          "fala": "Faltou o meio: os 3 que usam os dois."
+                          "fala": "Faltou o meio: os que usam os dois."
                         }
                       ],
-                      "outro": "Some as três regiões: 10, 3 e 8."
+                      "outro": "Some as três regiões: só A, o meio e só B."
                     }
                   ],
                   "explanation": "Isso! 10 + 3 + 8 = 21. Os 3 do meio contam uma vez só."
@@ -91,8 +91,8 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora: 15 usam A, 12 usam B e 5 usam os dois. Quantos usam pelo menos um?",
-                "hints": ["Ponha o 5 no meio. Depois pense em só A e só B."],
+                "prompt": "Quantos usam pelo menos um dos dois? Comece pelo meio.",
+                "hints": ["Ponha o cartão no meio. Depois pense em só A e só B."],
                 "config": {
                   "mechanic": "aula_con_aros",
                   "momento": 2,

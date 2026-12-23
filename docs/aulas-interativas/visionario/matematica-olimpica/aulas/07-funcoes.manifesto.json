@@ -120,7 +120,9 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora f(x) = 2x + 4 e g(x) = x + 9. Avance x e ache o empate.",
-                "hints": ["f sobe 2 por passo e g sobe 1: a distância cai 1 a cada passo."],
+                "hints": [
+                  "Compare quanto f e g sobem a cada passo: o que acontece com a distância entre elas?"
+                ],
                 "config": {
                   "mechanic": "aula_arq_regras",
                   "momento": 2,

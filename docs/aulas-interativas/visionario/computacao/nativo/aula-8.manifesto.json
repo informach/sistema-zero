@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Calcule a média da manhã a partir das medições válidas.",
+                "prompt": "Calcule a média de umidade da manhã.",
                 "hints": [
                   "Confira o turno de cada linha antes de somar.",
                   "Depois do teste, veja o denominador. Quantas medições aconteceram de verdade de manhã?"
@@ -66,7 +66,7 @@
                   "cena": "consulta",
                   "planos": [[1, 0, 1]],
                   "ajuste": "O pedido é sobre o turno da manhã.",
-                  "tente": "O sensor mediu alguma coisa na hora vazia? Então ela entra na conta?",
+                  "tente": "O turno está certo. Agora a hora vazia: o sensor mediu alguma coisa nela? Então ela entra na conta?",
                   "explanation": "A soma é 60 e há duas leituras. A média é 30%."
                 }
               }
@@ -78,7 +78,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Mostre a evolução por dia e a mudança do primeiro ao último.",
+                "prompt": "Monte o gráfico da tarde e diga quanto a umidade mudou.",
                 "hints": [
                   "Em que ordem os dias aconteceram, e não em que ordem os dados chegaram?",
                   "O gráfico precisa mostrar partes de um total ou uma mudança ao longo dos dias?"
@@ -110,7 +110,7 @@
                   "cena": "serie",
                   "planos": [[1, 0, 0]],
                   "ajuste": "Organize o eixo pela data.",
-                  "tente": "Qual dia vem por último no calendário? Compare o primeiro com o último.",
+                  "tente": "A ordem pela data está certa. Agora: que dia vem por último no calendário? Compare o primeiro com o último.",
                   "explanation": "De segunda a quarta houve aumento de 25 pontos, com uma queda no último intervalo."
                 }
               }

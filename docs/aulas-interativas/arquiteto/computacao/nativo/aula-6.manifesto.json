@@ -30,9 +30,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Conte as quatro caixas em dois minutos e registre o total de kits.",
+                "prompt": "Conte as quatro caixas em dois minutos e registre o total.",
                 "hints": [
-                  "Cada balcão leva um minuto por caixa. Quantos minutos o balcão mais carregado vai levar?",
+                  "Quantos minutos o balcão mais carregado vai levar?",
                   "Depois do teste, o registro bate com o total das quatro caixas?"
                 ],
                 "config": {
@@ -40,7 +40,7 @@
                   "cena": "paralelo",
                   "historia": "Na eleição do grêmio, a Debinha e o Dedé contam os votos de seis urnas, e cada urna leva um minuto. Sozinha, a Debinha levaria seis minutos. Se cada um pega uma parte e os dois contam juntos, o trabalho anda em paralelo. “Deixa que eu conto quatro, sou mais rápido.” Com duas urnas, a Debinha terminou em dois minutos e ficou esperando. Em paralelo, o tempo é o de quem demora mais. No fim, cada um tem um subtotal, e o resultado é a soma dos dois, com cada urna contada uma vez. Como dividir as seis urnas para terminar mais rápido, e em quantos minutos? Mostre com os dedos. Três urnas para cada um, em três minutos. E se uma mesma urna fosse contada pelos dois, o que aconteceria com o total? Guarde essa ideia, porque daqui a pouco é você quem vai dividir a contagem de kits entre dois balcões.",
                   "titulo": "Dividir o trabalho",
-                  "quadro": "As caixas têm 2, 5, 4 e 1 kits. Divida a fila em dois lotes. Combinar os totais é imediato no modelo.",
+                  "quadro": "Fila de caixas com 2, 5, 4 e 1 kits. O balcão A conta as primeiras da fila, e o B, as outras, ao mesmo tempo. Cada caixa leva um minuto.",
                   "grupos": [
                     {
                       "nome": "Caixas no balcão A",
@@ -62,7 +62,7 @@
                   "cena": "paralelo",
                   "planos": [[1, 1]],
                   "ajuste": "Um balcão ainda trabalha quando o outro já terminou. Equilibre os lotes.",
-                  "tente": "Os postos contam caixas diferentes. Combine os dois subtotais.",
+                  "tente": "A divisão cabe nos dois minutos. Agora o registro: ele junta o que os dois balcões contaram?",
                   "explanation": "Os balcões contaram sete e cinco em paralelo. Em dois minutos havia doze kits registrados."
                 }
               }
@@ -114,7 +114,7 @@
                   "cena": "concorrencia",
                   "planos": [[0, 2, 1, 3], [1, 3, 0, 2]],
                   "ajuste": "Uma gravação não tem saldo de origem. Comece por uma leitura.",
-                  "tente": "Conclua a atualização de um balcão antes de o outro ler. Observe o saldo que foi sobrescrito.",
+                  "tente": "Começar por uma leitura está certo. Agora acompanhe o saldo: quando o segundo balcão lê, a primeira retirada já foi gravada?",
                   "explanation": "Restaram dois kits. Encerrar uma atualização antes da outra protegeu o saldo compartilhado."
                 }
               }

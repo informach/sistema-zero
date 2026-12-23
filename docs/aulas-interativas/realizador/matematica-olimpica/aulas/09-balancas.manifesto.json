@@ -82,7 +82,7 @@
                           "fala": "10 kg é o peso das duas caixas juntas."
                         }
                       ],
-                      "outro": "Reparta os 10 kg em 2 montes iguais."
+                      "outro": "Reparta o que ficou à direita entre as 2 caixas, em montes iguais."
                     }
                   ],
                   "explanation": "Isso! Tirando 2 kg dos dois lados, sobram 10. 10 ÷ 2 = 5: cada caixa pesa 5 kg.",
@@ -111,7 +111,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 2 caixas e 6 kg contra 12 kg. Tire dos dois lados e digite quanto pesa cada caixa.",
+                "prompt": "Agora 2 caixas e 6 kg contra 12 kg. Tire o mesmo dos dois lados.",
                 "hints": [
                   "Tire do prato da direita tantos pesos quantos estão junto às caixas. Depois reparta o que ficou entre as caixas."
                 ],
@@ -140,7 +140,8 @@
                       "Cada saco pesa o mesmo que o peso de 2 kg.",
                       "Os sacos ocupam mais espaço, então pesam mais."
                     ]
-                  }
+                  },
+                  "comeco": "Agora 2 caixas e 6 kg contra 12 kg. Tire o mesmo dos dois lados."
                 },
                 "solution": {
                   "mechanic": "aula_rea_balanca",

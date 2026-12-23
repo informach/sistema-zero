@@ -52,7 +52,7 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-1. **Como no vídeo:** 2 símbolos e 6 molduras. Toque num símbolo para testar cada moldura. A casa do cadeado é proibida. Rever: “No vídeo: cada par aparece numa casa só: nenhum se repete, nenhum fica de fora.”
+1. **Como no vídeo:** Toque num símbolo para testar cada moldura. A casa do cadeado é proibida. Rever: “No vídeo: cada par aparece numa casa só: nenhum se repete, nenhum fica de fora.”
 2. **Agora outro caso:** Agora 4 símbolos e 2 molduras. Um par é proibido. Faça a tabela. Rever: “No vídeo: conte a tabela inteira e tire só as casas com cadeado.”
 
 **Verificação da apostila:** Há 4 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos? Referência para quem acompanha: 16 pares totais menos um proibido: 15.

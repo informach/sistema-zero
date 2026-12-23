@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um grupo arrecada R$ 960. Separa um quarto para manutenção e destina 40% do restante à formação. O saldo fica livre para outros usos.",
+              "rever": "Fundo de R$ 960. Um quarto vai para a manutenção e a formação recebe 40% do restante. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -74,8 +74,8 @@
                   "fim": 1,
                   "previsao": 0,
                   "revisao": 3200,
-                  "variacao": "Confira a conta. Com a manutenção nova, que fração do total fica para a segunda divisão?",
-                  "ajuste": "Confira o quadro. Os 40% valem sobre qual valor?",
+                  "variacao": "Confira em reais: calcule a formação com a manutenção nova e veja que parte dos R$ 960 ela representa.",
+                  "ajuste": "Leia os três espaços em ordem. Cada um parte do valor do espaço anterior?",
                   "tente": "Observe a diferença entre a regra de divisão e o dinheiro disponível.",
                   "explanation": "A formação começa com R$ 288, ou 30% da arrecadação. Com a mudança, recebe 40% de 80%, ou 32% do total. A fração aplicada ao restante é a mesma."
                 }
@@ -84,7 +84,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um serviço de R$ 200 recebe aumento de 25%. No mês seguinte, a empresa oferece desconto de 20% sobre o preço reajustado. Não há taxas adicionais.",
+              "rever": "Serviço de R$ 200 com aumento de 25% e, no mês seguinte, desconto de 20% sobre o preço novo. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -132,8 +132,8 @@
                   "fim": 0,
                   "previsao": 2,
                   "revisao": 3750,
-                  "variacao": "Confira a conta. Quanto o preço subiu em reais? Que parte do preço novo isso representa?",
-                  "ajuste": "Confira o quadro. Cada mudança usa qual preço como base?",
+                  "variacao": "Teste o seu desconto: aplique-o ao preço com 60% de aumento. Você volta aos R$ 200?",
+                  "ajuste": "Leia cada espaço: dois pedem preços e um pede o desconto em reais. O valor escolhido mede a coisa certa?",
                   "tente": "Descreva a base de cada operação.",
                   "explanation": "O primeiro aumento leva a R$ 250 e o desconto de R$ 50 devolve R$ 200. Com alta de 60%, o preço seria R$ 320. Para retirar R$ 120 dessa base, o desconto é de 37,5%."
                 }

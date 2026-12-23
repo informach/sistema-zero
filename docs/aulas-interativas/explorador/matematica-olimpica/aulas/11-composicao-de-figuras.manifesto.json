@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Cubra o retângulo com as 3 peças: sem buraco e sem passar da borda.",
+                "prompt": "Encaixe as peças no retângulo até cobrir tudo.",
                 "hints": [
                   "Toque numa peça e depois num quadradinho. Toque de novo na peça para girar.",
                   "Ficou algum buraco? Uma peça passou da borda?"
@@ -85,9 +85,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Quantos quadradinhos tem o retângulo todo, de 7 por 6?",
+                "prompt": "Quantos quadradinhos tem o retângulo todo?",
                 "hints": [
-                  "Conte uma linha: 7. Quantas linhas de 7 há?",
+                  "Conte os quadradinhos de uma linha. Quantas linhas iguais a ela há?",
                   "Tirar o pedaço diminui o que sobra."
                 ],
                 "config": {
@@ -110,7 +110,7 @@
                   "whys": [
                     {
                       "value": 13,
-                      "text": "7 mais 6 não conta os quadradinhos: são 6 linhas de 7.",
+                      "text": "7 mais 6 não conta os quadradinhos. Conte as linhas de 7.",
                       "marca": "linhas"
                     },
                     {

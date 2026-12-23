@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "2 símbolos e 6 molduras. Toque num símbolo para testar cada moldura. A casa do cadeado é proibida.",
+                "prompt": "Toque num símbolo para testar cada moldura. A casa do cadeado é proibida.",
                 "hints": [
                   "Toque num símbolo: ele testa cada moldura. Depois conte a tabela toda e tire só o proibido."
                 ],

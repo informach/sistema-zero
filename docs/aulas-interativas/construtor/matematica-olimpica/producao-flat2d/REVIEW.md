@@ -145,3 +145,30 @@ Os jogos não mudaram nesta revisão. Alguns momentos pedem conteúdo acima do 4
 - **Títulos.** Os títulos das aulas 7, 11, 14, 18 e 23 prometem mais do que o jogo faz (simetria, tabelas, proporcionalidade, as quatro operações, semanas e meses). Trocar pede mudar o `modulos.md`, a apostila, o `catalogo-staging.json` e as aulas publicadas em staging juntos; os módulos também têm o título da primeira aula de cada grupo de quatro.
 - **Matriz de cobertura.** A `matriz-de-cobertura.csv` e o campo `experiencia` do `curso-editorial.json` continuam com a descrição antiga; a regeneração completa (`gerar_conteudo.py` sem opção) é a que reescreve a matriz de todas as faixas.
 - **Arquiteto.** O Rever que o Arquiteto herda ficou como era (com o resultado em várias aulas, como “sobram 350 g”); corrigir quando os vídeos da faixa forem revistos. O do Inventor foi corrigido na revisão dos vídeos do Inventor.
+
+## Revisão do Faça você (22/12/2026)
+
+A régua da Faísca (`docs/aulas-interativas/REVISAO-DAS-EXPERIENCIAS.md`) nos 50 momentos. A revisão mora em
+`packages/core/src/activity-games/explorador/construtor-revisao.ts`, por cima dos `k1-aulas.ts` a `k5-aulas.ts`
+(o Inventor e o Arquiteto leem esses como base, e eles não mudaram). Teste: `tests/aulas-construtor-revisao.test.ts`.
+
+- **Pedidos sem o dado que a tela já mostra nem a conta pronta, em até duas linhas** (40 pedidos). “Um bloco de 6,
+  por 2, por 2. Quantos cubinhos tem uma camada? Use as vistas.” → “Quantos cubinhos tem uma camada? Use as vistas
+  para ver.”; “A sessão começa às 8h20 e termina às 10h10. Ande pela linha até a bandeira.” → “Quanto dura a sessão?
+  Ande pela linha até a bandeira.”; os dois balões de três linhas (24/1 e 25/2) ficaram em duas.
+- **Retornos que dizem o que olhar:** “Isso, 10 pares ao todo. Agora tire o proibido: 10 − 1.” → “… Agora tire o
+  proibido.”; “Sobra 2: é o 2º do bloco.” → “A estrela abre o bloco. Conte a sobra a partir do começo do bloco.”;
+  “Some os 4 lados: 2 + 6 + 2 + 6.” → “Some os 4 lados do retângulo, um por um.”; “O terço é do resto, 12 peças”
+  → “O terço é do que restou depois da metade.”
+- **`semAntecipar`** ligado nas casas (momento 2), guardar, trocas, produtos e divisão: as falas fixas deixam de
+  dizer o número de uma lacuna vazia (“o 4 rende mais nas dezenas”, “6 × 5 = 30”, “Corte em 20 e 6”).
+- **Telas (para todas as faixas que usam o jogo):** a conta de tirar só mostra o total depois de registrado (`__ − 1 =`
+  na tabela, `__ − 6 =` na área, `__ × 5 = __` no guardar, `__ camadas de __` nas vistas); a régua dos gramas esconde
+  o limite até trocar os quilos; as vistas dizem o que olhar (“De cima: uma camada. Conte os quadradinhos dela.”, era
+  “De cima: 6 por 2.”); a balança não diz mais quantas pequenas ficaram (“Igual! Ficaram só as caixas.”) nem a conta
+  de repartir. A tabela de 5 símbolos com o registro embaixo (Inventor 14) e o retângulo de 16 de altura (Realizador
+  55) cabem no tabuleiro.
+- **Ajustes de desenho pedidos pelas outras faixas:** as caixas com 2 caixas e mais de 8 peças (Arquiteto 5) põem 5
+  ou 6 peças por fileira; o “passa das 14h:” do tempo (Realizador 51) não fica mais por baixo das lacunas (o “15h” da
+  aula 23 também não); o “cortar o 15” dos produtos fica numa linha; o registro da barra (“metade de 36 =”) não passa
+  por baixo da lacuna.

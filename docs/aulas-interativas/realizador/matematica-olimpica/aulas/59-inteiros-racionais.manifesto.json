@@ -31,7 +31,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Juntos são 35; o maior tem o pedaço 19 a mais. Tire o pedaço: arraste, toque nele ou no botão.",
-                "hints": ["Sem o pedaço da diferença, as duas barras ficam iguais. Comece por aí."],
+                "hints": ["O pedaço é a diferença. O que acontece com as duas barras sem ele?"],
                 "config": {
                   "mechanic": "aula_inv_barras",
                   "momento": 1,
@@ -67,10 +67,10 @@
                       "erros": [
                         {
                           "valor": 54,
-                          "fala": "Tire o pedaço: 35 menos 19, não mais."
+                          "fala": "Tire o pedaço: é menos, não mais."
                         }
                       ],
-                      "outro": "Tire a diferença da soma: 35 menos o pedaço."
+                      "outro": "Tire da soma o pedaço da diferença."
                     },
                     {
                       "certo": 8,

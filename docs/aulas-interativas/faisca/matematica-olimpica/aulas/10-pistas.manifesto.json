@@ -30,10 +30,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A pista diz: tem três lados. Qual peça é?",
+                "prompt": "Toque na peça que tem três lados.",
                 "hints": [
                   "Toque na pista para ouvir. Depois conte os lados de cada peça.",
-                  "Passe o dedo pelos lados de cada peça: um, dois, três."
+                  "Siga a borda com o dedo. Conte cada lado reto até voltar ao começo."
                 ],
                 "config": {
                   "mechanic": "aula_pistas",
@@ -68,9 +68,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Está dentro da caixa e tem três lados. Qual peça é?",
+                "prompt": "Toque na peça que está dentro da caixa e tem três lados.",
                 "hints": [
-                  "Confira uma pista. Agora confira a outra. A peça precisa combinar com as duas.",
+                  "Toque nos cartões para ouvir as pistas. A peça precisa combinar com as duas.",
                   "Olhe só as peças dentro da caixa. Qual delas tem três lados?"
                 ],
                 "config": {

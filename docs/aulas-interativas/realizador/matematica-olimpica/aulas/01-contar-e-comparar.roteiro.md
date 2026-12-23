@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-1. **Como no vídeo:** Forme o maior número com 0, 5 e 7. Siga o plano: comece pela centena. Rever: “No vídeo: cada casa vale dez vezes a casa da direita.”
-2. **Agora outro caso:** Agora sem registro: forme o maior número com 0, 6 e 7. Rever: “No vídeo: o algarismo vale pela casa em que fica, e a ordem dos cartões decide a casa.”
+1. **Como no vídeo:** Forme o maior número com os três cartões. Comece pela centena. Rever: “No vídeo: cada casa vale dez vezes a casa da direita.”
+2. **Agora outro caso:** Agora sem registro: forme o maior número com os novos cartões. Rever: “No vídeo: o algarismo vale pela casa em que fica, e a ordem dos cartões decide a casa.”
 
 **Verificação da apostila:** Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5. Referência para quem acompanha: A maior ordem recebe 5, depois 4; zero fica na unidade.
 

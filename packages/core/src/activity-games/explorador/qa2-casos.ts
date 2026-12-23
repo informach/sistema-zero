@@ -17,7 +17,7 @@ export const CASOS_QA2: CasosDoArquiteto = {
   // lugar para 2 caixas ao lado do registro, e a do momento 2 para até 5.
   5: [
     {
-      prompt: 'Quantas peças garantem 5 numa caixa? Monte o pior caso: 4 em cada.',
+      prompt: 'Quantas peças garantem 5 numa caixa? Comece pelo pior caso.',
       hints: [
         'Espalhe: ponha nas caixas por igual, sem deixar 5 numa.',
         'Toque numa caixa para pôr a próxima peça.',
@@ -40,8 +40,8 @@ export const CASOS_QA2: CasosDoArquiteto = {
           },
         ],
         falas: [
-          'Quantas peças garantem 5 numa caixa? Monte o pior caso: 4 em cada.',
-          '4 em cada: é o pior caso. Complete o registro: 4 + 4 é quanto?',
+          'Quantas peças garantem 5 numa caixa? Comece pelo pior caso.',
+          '4 em cada: é o pior caso. Quantas peças você pôs? Complete o registro.',
           'Pior caso montado e ainda nenhuma caixa com 5. Ponha mais uma.',
           'Mais uma fez 5 numa caixa! Complete o registro.',
         ],
@@ -83,8 +83,7 @@ export const CASOS_QA2: CasosDoArquiteto = {
       },
     },
     {
-      prompt:
-        'Agora 3 caixas e a mesma meta: 5 numa. Pior caso: ponha sem deixar 5 numa. Toque na caixa para pôr.',
+      prompt: 'Agora 3 caixas, a mesma meta. Monte o pior caso: toque numa caixa para pôr.',
       hints: [
         'Encha as caixas por igual, uma de cada vez.',
         'Com todas com 4, o que faz a próxima peça?',
@@ -110,7 +109,7 @@ export const CASOS_QA2: CasosDoArquiteto = {
           },
         ],
         falas: [
-          'Agora 3 caixas e a mesma meta: 5 numa. Pior caso: ponha sem deixar 5 numa. Toque na caixa para pôr.',
+          'Agora 3 caixas, a mesma meta. Monte o pior caso: toque numa caixa para pôr.',
           'Todas com 4: é o pior caso. E a próxima peça?',
           'Com mais uma, uma caixa ficou com 5! Quantas peças garantem 5?',
         ],
@@ -226,8 +225,8 @@ export const CASOS_QA2: CasosDoArquiteto = {
       },
     },
     {
-      prompt: 'Agora 14 s e 35 s, sem o registro do meio. Marque os toques de A.',
-      hints: ['Decomponha os dois: 14 = 2 × 7 e 35 = 5 × 7. Depois confira nas trilhas.'],
+      prompt: 'Agora o sino toca a cada 14 s e o apito, a cada 35 s. Marque os toques de A.',
+      hints: ['Decomponha 14 e 35 em primos. Que primo os dois têm em comum?'],
       config: { a: 14, b: 35, ate: 98, marca: 7 },
       solution: {
         encontro: 70,

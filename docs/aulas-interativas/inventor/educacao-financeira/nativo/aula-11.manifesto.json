@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Um banco emite CDB. Uma cooperativa recebe depósito por RDC. Uma empresa emite debêntures e ações. Uma dessas opções dá participação na empresa.",
+              "rever": "Um banco, uma cooperativa e uma empresa recebem dinheiro de quem aplica. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Relacione os três instrumentos de crédito.",
+                "prompt": "Ligue cada aplicação a quem fica devendo. Uma peça sobra.",
                 "hints": [
                   "A empresa oferece duas relações diferentes. Separe a participação.",
                   "Ser credor e ser dono de uma parte são relações diferentes."
@@ -75,11 +75,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Dois bancos do mesmo conglomerado, um titular. CDB de R$ 170 mil e RDB de R$ 95 mil, com juros. Limite ordinário do FGC de R$ 250 mil nesse grupo. Ignore outras restrições.",
+              "rever": "Uma pessoa tem dinheiro em dois bancos do mesmo grupo e confere a garantia. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Calcule a parcela que supera o limite do exemplo.",
+                "prompt": "Some os depósitos e separe o que fica dentro e acima do limite.",
                 "hints": [
                   "Confira se os dois bancos são do mesmo grupo antes de aplicar o limite.",
                   "Compare o grupo financeiro, além das marcas comerciais."
@@ -105,7 +105,7 @@
                     "Opção 1. Porque RDB nunca tem cobertura. Opção 2. Porque os juros ficaram fora da conta. Opção 3. Porque são do mesmo conglomerado e o titular é o mesmo."
                   ],
                   "previsao": {
-                    "pergunta": "Depois de juntar os depósitos, quanto fica acima do limite?",
+                    "pergunta": "Quanto fica acima do limite do FGC?",
                     "opcoes": ["Nada", "R$ 95 mil", "R$ 15 mil"]
                   }
                 },

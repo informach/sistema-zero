@@ -54,6 +54,8 @@ export function CartasX1({
   style,
   largura = 130,
   gap = 18,
+  fonte = 54,
+  folga = 16,
 }: Readonly<{
   opcoes: readonly number[]
   escolha: number | null
@@ -65,6 +67,10 @@ export function CartasX1({
   style?: CSSProperties
   largura?: number
   gap?: number
+  /** O tamanho do algarismo (54 sem o campo). Menor quando quatro cartas dividem a linha. */
+  fonte?: number
+  /** O respiro de cada lado do algarismo (16 sem o campo). */
+  folga?: number
 }>) {
   return (
     <div className="flex" style={{ gap, zIndex: 30, ...style }} role="group" aria-label="Cartas">
@@ -85,9 +91,9 @@ export function CartasX1({
               ...BALOO,
               minWidth: largura,
               height: 110,
-              padding: '0 16px',
+              padding: `0 ${folga}px`,
               borderRadius: 28,
-              fontSize: 54,
+              fontSize: fonte,
               color: X1_COR.funda,
               cursor: disabled ? 'default' : 'pointer',
               background: boa

@@ -183,6 +183,31 @@ test('A06 M1: a pedra do começo não é passo; 2ª explica, 3ª passa (só toca
   await game.close()
 })
 
+test('A06: na prancha encolhida, a Debinha cai na pedra em que o dedo soltou', async () => {
+  const game = await mount(momento(6, 1))
+  const debinha = game.container.querySelector<HTMLButtonElement>('button[aria-label^="Debinha"]')
+  const caixa = debinha?.parentElement
+  if (!debinha || !caixa) throw new Error('Debinha ausente')
+  // A prancha de 1152 aparece na tela com 576: metade do tamanho.
+  Object.defineProperty(debinha, 'offsetParent', { value: caixa })
+  Object.defineProperty(caixa, 'offsetWidth', { value: 1152 })
+  caixa.getBoundingClientRect = () => new DOMRect(0, 0, 576, 276)
+  const dedo = (tipo: string, x: number) =>
+    act(async () => {
+      debinha.dispatchEvent(
+        new PointerEvent(tipo, { bubbles: true, button: 0, pointerId: 1, clientX: x, clientY: 0 }),
+      )
+    })
+  // Duas pedras são 352 no desenho e 176 na tela.
+  await dedo('pointerdown', 0)
+  await dedo('pointermove', 176)
+  await dedo('pointerup', 176)
+  await game.wait()
+  expect(game.play()).toMatchObject({ pedra: 2 })
+  expect(await game.check()).toMatchObject({ result: 'passed' })
+  await game.close()
+})
+
 test('A06 M2: sete pedras, cinco passos; a sétima já são seis, a sexta passa', async () => {
   const game = await mount(momento(6, 2))
   expect(game.count('button[aria-label$="pedra"], button[aria-label*="pedra,"]')).toBe(7)

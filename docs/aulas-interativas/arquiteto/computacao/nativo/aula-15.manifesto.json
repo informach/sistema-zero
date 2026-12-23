@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Entregue a bateria ao Palco com cinco unidades iniciais.",
+                "prompt": "Entregue a bateria ao Palco.",
                 "hints": [
                   "Calcule quanto de energia sobra em cada rota antes de testar.",
                   "Teste também uma chegada sem a bateria. O portão deixa entrar?"
@@ -40,7 +40,7 @@
                   "cena": "resgate",
                   "historia": "A Debinha e o Dedé estão juntando tudo num jogo só: um patinete elétrico precisa levar o troféu da secretaria até o pódio. O mapa é um grafo de lugares. A carga é um valor que cada trecho gasta: o patinete sai da quadra com 7, ir direto à secretaria custa 4, e de lá ao pódio, 2. Também dá para passar pela tomada, que custa 2 e devolve 3, e de lá à secretaria são mais 2. E o portão do pódio tem uma regra: só abre com o troféu. “E se eu chegar sem o troféu?” Guarde esse teste, Zappy. Pela rota direta, quanto de carga sobra no pódio? Diga em voz alta. Sobra 1: 7, menos 4, menos 2. O jogo funcionou com o troféu. Por que testar também uma chegada sem ele, e uma carga que acaba no meio do caminho? Guarde essa ideia, porque daqui a pouco é você quem vai programar uma entrega na Estação Aberta.",
                   "titulo": "Mapa, carga e portão",
-                  "quadro": "Estação → Oficina custa 3. Estação → Solar custa 1 e recupera 2. Solar → Oficina custa 2. Oficina → Palco custa 2.",
+                  "quadro": "Energia inicial • 5. Estação → Oficina custa 3. Estação → Solar custa 1 e recupera 2. Solar → Oficina custa 2. Oficina → Palco custa 2. O Palco só recebe entregas com bateria.",
                   "grupos": [
                     {
                       "nome": "Saída",
@@ -66,7 +66,7 @@
                   "cena": "resgate",
                   "planos": [[0, 0, 1], [1, 0, 1]],
                   "ajuste": "Confira a saída no mapa.",
-                  "tente": "Retire a bateria e programe uma regra que também funcione quando a bateria faltar.",
+                  "tente": "A rota chega ao Palco. Agora a bateria: ela vai com você? E o portão recusa quem chega sem ela?",
                   "explanation": "As duas rotas funcionam. A direta gasta toda a energia. A outra deixa duas unidades de reserva."
                 }
               }
@@ -110,7 +110,7 @@
                   "cena": "projeto",
                   "planos": [[0, 2, 1], [1, 1, 1], [1, 2, 1], [2, 0, 1], [2, 1, 1], [2, 2, 1]],
                   "ajuste": "Tente uma energia inicial maior ou outra recarga.",
-                  "tente": "Verifique a soma da energia e da recarga. Exija a bateria para concluir.",
+                  "tente": "A energia inicial pode funcionar. Agora some energia e recarga: dá para a rota? E o portão barra quem chega sem bateria?",
                   "explanation": "O teste encontrou uma rota e o portão recusou uma entrega sem bateria. Agora jogue e peça que alguém teste outra estratégia."
                 }
               }

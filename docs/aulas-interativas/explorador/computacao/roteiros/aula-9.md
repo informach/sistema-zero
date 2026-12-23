@@ -12,9 +12,9 @@ computacao-explorador-a09-p01
 
 **Na tela.** No "na porta da geladeira do clube", geladeira com ímãs; preso nela, um bilhete com um 5 grande. No "Cinco ovos? Cinco dias para a festa? Cinco amigos", três balões aparecem um por vez em volta do 5: cinco ovos, um calendário com cinco dias marcados e cinco carinhas. No "Pense numa ideia sua.", os balões somem; fica o bilhete com o 5 sozinho, e a cena espera. No "O cinco é um dado", o 5 ganha um contorno; ao lado dele, um espaço vazio pulsa, à espera da etiqueta. No "Esse bilhete é meu, eu contei os ovos!", o Dedé entra na cozinha com um lápis e fala, apontando para o bilhete. No "o Dedé escreveu do lado: ovos.", o Dedé escreve; ao lado do 5 aparece a palavra ovos com o desenho de um ovo. No "tem cinco ovos na geladeira.", a porta da geladeira abre e cinco ovos acendem, um por vez. No "E se a etiqueta fosse dias", a etiqueta troca para dias, com um calendário; nada mais muda, e a cena espera. No "Guarde essa ideia", Helena volta ao primeiro plano; a geladeira com o bilhete ao fundo. Plano a plano em [aula-9.storyboard.md](../producao-flat2d/aula-9.storyboard.md).
 
-**Faça você.** Guarde a quantidade de folhas com um número.
+**Faça você.** Guarde quantas folhas o ramo tem.
 
-**Pistas.** Conte as folhas. Escolha a forma com um número. O que você contou no ramo?
+**Pistas.** Qual registro diz quantas folhas há? O que você contou no ramo?
 
 ## O bolo e a música
 
@@ -24,9 +24,9 @@ computacao-explorador-a09-p02
 
 **Na tela.** No "Hoje é aniversário do Dedé", sala do clube enfeitada; bolo com velas na mesa, o Dedé de chapéu de festa e a Debinha com o tablet. No "A Debinha tirou uma foto do bolo", clique: a foto do bolo aparece com moldura ao lado do tablet. No "A foto guarda tudo o que os olhos veem", um ícone de olho junto à foto; as cores do bolo e o chapéu ganham contorno. No "Mas e o parabéns que todo mundo cantou?", notas musicais saem da turma cantando; a foto continua muda, sem notas, e a cena espera. No "a foto não toca música.", as notas batem na moldura da foto e não entram; aparece um ponto de interrogação. No "a gente usa uma gravação", um gravador desenhado com ondas de som; as notas entram nele. No "Cada jeito de registrar guarda uma coisa diferente", três cartões lado a lado: foto com um olho, gravação com um ouvido e número com dedos contando. No "quantas velas tinha o bolo", o bolo com as velas; nenhum cartão escolhido, e a cena espera. No "dar um nome a cada registro", etiquetas surgem embaixo da foto e da gravação, cada uma com um desenho: o bolo e as notas. No "Agora é a sua vez", Helena volta ao primeiro plano; ao fundo, a horta do clube com um ramo e um sabiá num galho. Plano a plano em [aula-9.storyboard.md](../producao-flat2d/aula-9.storyboard.md).
 
-**Faça você.** Guarde o canto do sabiá para ouvir depois.
+**Faça você.** Guarde o canto do pássaro para ouvir depois.
 
-**Pistas.** Uma fotografia mostra as cores. O registro é do pássaro, não da chuva.
+**Pistas.** Uma fotografia mostra as cores. Quem fez o som que você gravou?
 
 ## Para observar
 

@@ -27,7 +27,7 @@ export function DoisPassosView(props: ExploradorGameProps<'doispassos'>) {
   return <Fila {...props} />
 }
 
-const FOTO = { dede: '/ilustra/dede.webp', debinha: '/ilustra/debinha.webp' } as const
+const FOTO = { dede: '/ilustra/dede-flat.webp', debinha: '/ilustra/debinha-flat.webp' } as const
 const NOME = { dede: 'Dedé', debinha: 'Debinha' } as const
 type Quem = keyof typeof FOTO
 

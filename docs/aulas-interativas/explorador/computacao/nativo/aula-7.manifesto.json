@@ -31,7 +31,10 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Pegue o aparelho para desenhar com o dedo.",
-                "hints": ["A caixa de som não tem tela.", "Veja qual programa tem um pincel."],
+                "hints": [
+                  "Para desenhar com o dedo, o aparelho precisa de quê?",
+                  "Veja qual programa tem um pincel."
+                ],
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "pintar",
@@ -70,7 +73,7 @@
                   "cena": "gravar",
                   "planos": [[1, 1]],
                   "ajuste": "As teclas enviam letras. Procure a peça que recebe a voz.",
-                  "tente": "O pincel é para desenhos. Escolha o gravador.",
+                  "tente": "O pincel é para desenhos. Qual programa guarda sons?",
                   "explanation": "O microfone recebe a voz e o gravador guarda o som."
                 }
               }

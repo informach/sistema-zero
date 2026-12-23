@@ -217,8 +217,8 @@ export function BalancaGame({
       if (depois.pronto)
         onSay(
           config.incognita === 'grande'
-            ? `Igual de novo: um grande e ${valor === 3 ? 'três' : valor} pequenas. ${pergunta}`
-            : `Ficaram ${config.quantas} caixas contra ${depois.direita}. ${pergunta}`,
+            ? `Igual de novo: um grande contra as pequenas. ${pergunta}`
+            : `Ficaram só as caixas de um lado. ${pergunta}`,
         )
       else onSay('Igual de novo! Continue: tire o mesmo dos dois lados.')
       return

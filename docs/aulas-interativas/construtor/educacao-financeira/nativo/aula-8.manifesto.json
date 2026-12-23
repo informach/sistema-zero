@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Havia R$ 20. Houve um aporte de R$ 15. O rendimento só foi anunciado para o mês seguinte.",
+              "rever": "No extrato de Debinha havia um depósito e um aviso de rendimento para o mês seguinte. Toque num lançamento para incluir ou retirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 15,
-                  "depois": "No mês seguinte o saldo chegou a R$ 37 sem depósitos ou saídas. Qual foi o rendimento?",
+                  "depois": "Um mês depois, o saldo chegou a R$ 37, sem depósitos nem saídas. Qual foi o rendimento?",
                   "titulo": "Extrato comentado",
                   "consulta": "Havia R$ 20. Houve um aporte de R$ 15. O rendimento só foi anunciado para o mês seguinte.",
                   "painel": {
@@ -67,11 +67,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Liquidez trata do acesso a tempo. Crédito envolve quem deve pagar. Mercado envolve mudança de preço.",
+              "rever": "Dedé precisava do dinheiro na sexta. Render mais não ajudava se o dinheiro chegasse depois. Toque numa peça e depois no espaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Associe cada risco à pista certa.",
+                "prompt": "Coloque cada pista no risco certo.",
                 "hints": [
                   "Comece pelo prazo. Depois, veja quem deve.",
                   "Verifique o dia em que o dinheiro já deve estar disponível."
@@ -79,7 +79,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 16,
-                  "depois": "Hoje é dia 10. O dinheiro precisa estar disponível antes do dia 11. Qual prazo serve?",
+                  "depois": "Hoje é dia 10, e o dinheiro é para amanhã. Qual prazo serve?",
                   "titulo": "Três perguntas",
                   "consulta": "Liquidez trata do acesso a tempo. Crédito envolve quem deve pagar. Mercado envolve mudança de preço.",
                   "painel": {
@@ -99,7 +99,7 @@
                   "inicio": [[1, 2, 0]],
                   "fim": 0,
                   "ajuste": "Atraso de acesso, falta de pagamento e queda de preço são problemas diferentes.",
-                  "tente": "O dia trinta fica depois do prazo do dia onze.",
+                  "tente": "Compare cada prazo com o dia em que o dinheiro é preciso.",
                   "explanation": "Um valor maior no futuro não resolve uma necessidade de amanhã. O prazo também faz parte da escolha."
                 }
               }

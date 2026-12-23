@@ -30,9 +30,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Dois clientes: cada um paga no Pix ou no cartão, meio a meio. Toque num resultado do 1º cliente.",
+                "prompt": "Cada cliente paga no Pix ou no cartão, meio a meio. Toque num resultado do 1º cliente.",
                 "hints": [
-                  "Toque num resultado do 1º cliente: a linha testa os dois do 2º cliente."
+                  "Cada casa é um par: o resultado do 1º cliente e o do 2º. Preencha as duas linhas."
                 ],
                 "config": {
                   "mechanic": "aula_vis_tabela_casos",
@@ -85,7 +85,7 @@
                       "erros": [
                         {
                           "valor": 4,
-                          "fala": "Esse total conta também cartão e cartão, que não tem Pix. Tire esse caso."
+                          "fala": "Esse total conta também cartão e cartão, que não tem Pix."
                         },
                         {
                           "valor": 2,
@@ -194,7 +194,7 @@
                       "erros": [
                         {
                           "valor": 4,
-                          "fala": "4 são as casas marcadas. A pergunta é outra: 4 em 36 é 1 em quantas?"
+                          "fala": "4 são as casas marcadas. A chance compara essas casas com todas, em fração simplificada."
                         },
                         {
                           "valor": 36,
@@ -213,7 +213,7 @@
                           "fala": "18 seria com 2 casas, como se 1 + 4 e 4 + 1 fossem uma só. Conte as casas marcadas."
                         }
                       ],
-                      "outro": "Confira: 4 casas em 36. Quantas vezes o 4 cabe no 36?"
+                      "outro": "Confira: as casas marcadas sobre todas as casas, simplificado até o 1 em cima."
                     }
                   ],
                   "realce": [

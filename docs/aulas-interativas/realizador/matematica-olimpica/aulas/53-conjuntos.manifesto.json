@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "52 usam A, 39 usam B e 17 usam os dois. Onde ficam os 17? Toque na região.",
+                "prompt": "Onde ficam os 17 que usam os dois? Toque na região.",
                 "hints": [
                   "Quem usa os dois está nos dois grupos ao mesmo tempo. Que região é das duas?"
                 ],
@@ -73,7 +73,7 @@
                           "fala": "52 conta também os 17 do meio. Só A é sem eles."
                         }
                       ],
-                      "outro": "Confira: 52 usam A; tire os 17 que estão no meio."
+                      "outro": "Confira: dos que usam A, tire os que estão no meio."
                     },
                     {
                       "certo": 22,
@@ -83,7 +83,7 @@
                           "fala": "39 conta também os 17 do meio. Só B é sem eles."
                         }
                       ],
-                      "outro": "Confira: 39 usam B; tire os 17 que estão no meio."
+                      "outro": "Confira: dos que usam B, tire os que estão no meio."
                     },
                     {
                       "certo": 74,

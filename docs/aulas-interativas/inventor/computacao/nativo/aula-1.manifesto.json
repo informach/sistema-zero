@@ -54,14 +54,15 @@
                       "nome": "Conectado? Sim",
                       "opcoes": ["Quantidade", "Texto", "Sim ou não"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "tipos",
                   "planos": [[1, 0, 2]],
-                  "ajuste": "O sete identifica o veículo junto com Lua.",
-                  "tente": "Conte as células. Depois observe que o sinal só pode estar ligado ou desligado.",
+                  "ajuste": "Pense no uso de Lua 7 na missão: ele entra numa conta ou dá um nome?",
+                  "tente": "Lua 7 está certo. Agora os outros campos: qual entra numa conta e qual só tem duas respostas?",
                   "explanation": "Texto identifica, número permite calcular e um valor lógico registra sim ou não."
                 }
               }
@@ -84,6 +85,10 @@
                   "historia": "Na cantina, o aplicativo do cartão responde uma pergunta só: dá para comprar o lanche? Ele recebe o saldo do cartão e compara com o preço. O dado que entra se chama entrada, e a resposta que sai é a saída. A entrada é um número, porque entra em conta, e a saída é do tipo lógico, porque a pergunta só aceita sim ou não. Definir um problema é isso: dizer o que entra, o que sai e a regra que liga os dois. O lanche custa 6 reais, e o Dedé tem 3 no cartão. “Tomara que o aplicativo esteja de bom humor hoje.” Dá para comprar? Responda com o polegar. Não dá: 3 não cobre 6. E se o aplicativo recebesse o nome do Dedé no lugar do saldo, ele conseguiria responder? Por quê? Agora é a sua vez: separe por tipo os dados do veículo Lua 7 e, depois, monte a entrada e a saída do teste de partida.",
                   "titulo": "A pergunta do aplicativo",
                   "quadro": "O veículo parte com carga de 3 ou mais.",
+                  "previsao": {
+                    "nome": "Com carga 3, o veículo parte?",
+                    "opcoes": ["Sim", "Não"]
+                  },
                   "grupos": [
                     {
                       "nome": "Entrada",
@@ -94,17 +99,14 @@
                       "opcoes": ["Pode sair? Sim ou não", "Nome da equipe", "Número do veículo"]
                     }
                   ],
-                  "previsao": {
-                    "nome": "Com carga 3, o veículo parte?",
-                    "opcoes": ["Sim", "Não"]
-                  }
+                  "exemplo": [0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "contrato",
                   "planos": [[1, 0]],
                   "ajuste": "A regra compara uma medida com três. O nome ou a cor não dão essa medida.",
-                  "tente": "A tela precisa responder à pergunta de partida, não identificar o veículo.",
+                  "tente": "A entrada está certa. Agora a saída: ela responde à pergunta de partida?",
                   "explanation": "O programa recebe uma quantidade e devolve uma decisão. Três já atende ao limite."
                 }
               }

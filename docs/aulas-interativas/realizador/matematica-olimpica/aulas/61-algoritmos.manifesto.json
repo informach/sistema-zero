@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A máquina multiplica por 4 e depois soma 13. Saiu 81. Qual era a entrada? Desfaça um passo.",
+                "prompt": "A máquina deu 81. Qual era a entrada? Desfaça um passo por vez.",
                 "hints": ["Qual foi o último passo da máquina? Comece por ele."],
                 "config": {
                   "mechanic": "aula_inv_maquina",
@@ -79,7 +79,7 @@
                           "fala": "Desfazer o + 13 é tirar 13, não somar."
                         }
                       ],
-                      "outro": "Confira: 81 menos 13."
+                      "outro": "Confira a subtração: a saída menos o 13."
                     },
                     {
                       "certo": 17,
@@ -93,7 +93,7 @@
                           "fala": "Desfazer o × 4 é dividir por 4, não somar 4."
                         }
                       ],
-                      "outro": "Reparta 68 em 4 partes iguais."
+                      "outro": "Desfaça o × 4: reparta em 4 partes iguais."
                     },
                     {
                       "certo": 81,
@@ -132,7 +132,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Nova máquina: − 9 e depois × 5. Saiu 95. Desfaça os passos e ache a entrada.",
+                "prompt": "Nova máquina, nova saída. Desfaça os passos e ache a entrada.",
                 "hints": ["A máquina terminou com × 5. Desfaça esse primeiro."],
                 "config": {
                   "mechanic": "aula_inv_maquina",

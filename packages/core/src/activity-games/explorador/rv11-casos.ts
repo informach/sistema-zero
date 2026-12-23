@@ -491,7 +491,7 @@ export const CASOS_RV11: CasosDoRealizador = {
               { valor: 12, fala: '18 − 6 tira. 6t quer dizer 6 vezes t.' },
               {
                 valor: 6,
-                fala: '6 é quantos t há na soma. Agora resolva 6t = 18: que número vezes 6 dá 18?',
+                fala: '6 é quantos t há na soma. Agora resolva a equação em t.',
               },
               { valor: 9, fala: '2t = 18 olha só o y. A soma toda é 6t.' },
             ],
@@ -789,7 +789,7 @@ export const CASOS_RV11: CasosDoRealizador = {
             erros: [
               {
                 valor: 72,
-                fala: '9 × 8 = 72 conta cada fila 2 vezes: os separadores são iguais. Divida por 2.',
+                fala: '9 × 8 = 72 conta cada fila 2 vezes: os separadores são iguais.',
               },
               {
                 valor: 15,
@@ -938,13 +938,13 @@ export const CASOS_RV11: CasosDoRealizador = {
   // 110 cadeiras num bloco quadrado (10 filas).
   68: [
     {
-      prompt:
-        '√160: cresça o quadrado até passar de 160 quadradinhos. Toque em + borda, ou arraste o canto.',
+      prompt: 'Cresça o quadrado até passar de 160: toque em + borda ou arraste o canto.',
       hints: ['Cresça o quadrado até passar de 160. Depois olhe o quadrado que ainda cabia.'],
       config: {
         numero: 160,
         plano: ['Passar de 160', 'O que cabe', 'Os vizinhos'],
         semAntecipar: true,
+        pedidoCurto: true,
       },
       solution: {
         menor: 12,

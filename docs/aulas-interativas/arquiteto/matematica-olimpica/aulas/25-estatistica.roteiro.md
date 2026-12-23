@@ -52,7 +52,7 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões.
 
-1. **Como no vídeo:** As medidas são 14, 2 e 5. Ponha as barras em ordem: a menor à esquerda. Rever: “No vídeo: a mediana é o valor do meio, com a lista em ordem.”
+1. **Como no vídeo:** Ponha as barras em ordem: a menor à esquerda, a maior à direita. Rever: “No vídeo: a mediana é o valor do meio, com a lista em ordem.”
 2. **Agora outro caso:** A fila 4, 7, 10 já está em ordem. Toque em “O 10 virou 37” e veja a barra mudar. Rever: “No vídeo: a mediana só fica parada enquanto o valor que muda continua sendo uma ponta.”
 
 **Verificação da apostila:** As medidas são 6, 8 e 13. Qual é a mediana? Referência para quem acompanha: Os valores estão em ordem; a mediana é o central.

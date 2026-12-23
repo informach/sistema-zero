@@ -191,7 +191,7 @@ const ERRO: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     [{ ...MALHA, registro: [99] }, '99 × 99 = 9801. Passou de 9025.'],
   ],
   '44-1': [
-    [{ registro: [69] }, '45 + 24 soma os lados: 69 × 69 = 4761, não 2601.'],
+    [{ registro: [69] }, '45 + 24 soma os lados. A hipotenusa sai dos quadrados dos catetos.'],
     [
       { registro: [40] },
       'A hipotenusa fica de frente para o ângulo reto: é o maior lado, maior que 45.',
@@ -249,14 +249,14 @@ const ERRO: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     ],
     [
       { ...CLIENTES, registro: [4, 4] },
-      'Esse total conta também cartão e cartão, que não tem Pix. Tire esse caso.',
+      'Esse total conta também cartão e cartão, que não tem Pix.',
     ],
     [{ ...CLIENTES, registro: [4, 0] }, 'Conte as casas que têm pelo menos um Pix.'],
   ],
   '45-2': [
     [
       { ...DADOS, registro: [4] },
-      '4 são as casas marcadas. A pergunta é outra: 4 em 36 é 1 em quantas?',
+      '4 são as casas marcadas. A chance compara essas casas com todas, em fração simplificada.',
     ],
     [
       { ...DADOS, registro: [36] },
@@ -274,7 +274,10 @@ const ERRO: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
       { ...DADOS, registro: [18] },
       '18 seria com 2 casas, como se 1 + 4 e 4 + 1 fossem uma só. Conte as casas marcadas.',
     ],
-    [{ ...DADOS, registro: [12] }, 'Confira: 4 casas em 36. Quantas vezes o 4 cabe no 36?'],
+    [
+      { ...DADOS, registro: [12] },
+      'Confira: as casas marcadas sobre todas as casas, simplificado até o 1 em cima.',
+    ],
   ],
   '46-1': [
     [
@@ -300,20 +303,23 @@ const ERRO: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     ],
     [
       { cartoes: CONTRA, resposta: 'sim' },
-      'Olhe a tabela: há um cartão liso que respeita a regra e não é círculo.',
+      'Olhe a tabela: os cartões lisos que a regra aceita são todos círculos?',
     ],
   ],
   '47-1': [
-    [{ jogadas: [1, 1, 1], registro: [42, null] }, 'Aqui é somar, não multiplicar: 3 mais 14.'],
-    [{ jogadas: [1, 1, 1], registro: [11, null] }, 'Aqui é somar, não subtrair: 3 mais 14.'],
-    [{ jogadas: [1, 1, 1], registro: [20, null] }, 'Some as duas quantidades da 1ª dupla: 3 e 14.'],
+    [{ jogadas: [1, 1, 1], registro: [42, null] }, 'Aqui é somar, não multiplicar.'],
+    [{ jogadas: [1, 1, 1], registro: [11, null] }, 'Aqui é somar, não subtrair.'],
+    [
+      { jogadas: [1, 1, 1], registro: [20, null] },
+      'Some as duas quantidades da 1ª dupla do histórico.',
+    ],
     [
       { jogadas: [1, 1, 1], registro: [17, 17] },
-      'Essa é a soma do começo. Agora some o alvo: 6 mais 12.',
+      'Essa é a soma do começo. Agora some os dois números do alvo.',
     ],
-    [{ jogadas: [1, 1, 1], registro: [17, 72] }, 'Aqui é somar, não multiplicar: 6 mais 12.'],
-    [{ jogadas: [1, 1, 1], registro: [17, 6] }, 'Aqui é somar, não subtrair: 6 mais 12.'],
-    [{ jogadas: [1, 1, 1], registro: [17, 19] }, 'Confira: some 6 e 12.'],
+    [{ jogadas: [1, 1, 1], registro: [17, 72] }, 'Aqui é somar, não multiplicar.'],
+    [{ jogadas: [1, 1, 1], registro: [17, 6] }, 'Aqui é somar, não subtrair.'],
+    [{ jogadas: [1, 1, 1], registro: [17, 19] }, 'Confira: some os dois números do alvo.'],
   ],
   '47-2': [
     [

@@ -195,7 +195,7 @@ const ERRO: Readonly<Record<string, readonly (readonly [Record<string, unknown>,
     [{ diagonais: cantos(11), registro: [8] }, '8 são as diagonais. Conte os triângulos pintados.'],
     [
       { diagonais: cantos(11), registro: [9, 1980] },
-      '1980 usa os 11 lados. São os triângulos que valem 180°: 9 × 180.',
+      '1980 usa os 11 lados. São os triângulos que valem 180° cada.',
     ],
   ],
   '57-2': [
@@ -219,10 +219,10 @@ const ERRO: Readonly<Record<string, readonly (readonly [Record<string, unknown>,
       { mudou: true, registro: [18] },
       'A mediana não é uma conta: é a barra do meio, com a fila em ordem.',
     ],
-    [{ mudou: true, registro: [9, 54] }, '54 é a soma. Reparta em 3.'],
+    [{ mudou: true, registro: [9, 54] }, '54 é a soma das três. A média é a parte de cada uma.'],
   ],
   '59-1': [
-    [{ pedaco: 'fora', registro: [54] }, 'Tire o pedaço: 35 menos 19, não mais.'],
+    [{ pedaco: 'fora', registro: [54] }, 'Tire o pedaço: é menos, não mais.'],
     [{ pedaco: 'volta', registro: [16, 8, 11] }, 'O pedaço volta para o maior: some, não tire.'],
   ],
   '59-2': [

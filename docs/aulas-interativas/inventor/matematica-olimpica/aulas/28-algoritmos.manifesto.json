@@ -73,7 +73,7 @@
                           "fala": "Desfazer o + 5 é tirar 5, não somar."
                         }
                       ],
-                      "outro": "Confira: 17 menos 5."
+                      "outro": "Confira: desfaça o + 5 da saída."
                     },
                     {
                       "certo": 6,
@@ -87,14 +87,14 @@
                           "fala": "Desfazer o × 2 é dividir por 2, não tirar 2."
                         }
                       ],
-                      "outro": "Reparta 12 em 2 partes iguais."
+                      "outro": "Desfazer o × 2 é dividir por 2."
                     },
                     {
                       "certo": 17,
                       "erros": [
                         {
                           "valor": 12,
-                          "fala": "Falta o + 5: 6 × 2 dá 12, e depois soma 5."
+                          "fala": "Falta o + 5: rode os dois passos da máquina."
                         }
                       ],
                       "outro": "Rode na ordem da máquina: primeiro × 2, depois + 5."

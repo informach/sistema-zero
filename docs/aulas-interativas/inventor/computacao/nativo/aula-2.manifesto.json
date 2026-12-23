@@ -58,14 +58,15 @@
                       "nome": "4º passo",
                       "opcoes": ["Direita", "Cima"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "trilha",
                   "planos": [[0, 0, 1, 1], [1, 1, 0, 0]],
                   "ajuste": "Observe a borda escolhida.",
-                  "tente": "Procure a cratera no centro. Se mudou de direção cedo demais, troque a segunda seta.",
+                  "tente": "O primeiro passo está bom. Siga o veículo na grade: em que passo ele pisou na cratera ou saiu do caminho?",
                   "explanation": "Você criou uma sequência executável. Outra rota funciona se você começar pela outra borda."
                 }
               }
@@ -88,6 +89,10 @@
                   "historia": "No fim da aula, o Dedé ficou de recolher o que a turma esqueceu na fileira. Ele faz assim: anda até a próxima carteira, olha em cima e, se tiver alguma coisa esquecida, põe na caixa de achados. “Eu copiava o trecho para cada carteira!” Dá, Zappy, mas a repetição faz o mesmo trecho uma vez para cada carteira, sem escrever tudo de novo. E, dentro dela, a condição decide: só recolhe se tiver objeto. A fileira tem cinco carteiras, e só duas têm coisas esquecidas: um estojo e um fone. Quantas vezes o trecho se repete? Mostre com os dedos. Cinco, uma por carteira, mesmo recolhendo só duas coisas. E se o recolher ficasse fora do se, o que o Dedé faria nas carteiras vazias? Agora é a sua vez: leve o veículo até a antena sem cair na cratera e, depois, programe a garra que recolhe as pedras.",
                   "titulo": "Carteira por carteira",
                   "quadro": "Cada volta avança uma casa e depois faz a ação escolhida.",
+                  "previsao": {
+                    "nome": "Quantas pedras vão para o depósito?",
+                    "opcoes": ["2", "3", "4"]
+                  },
                   "grupos": [
                     {
                       "nome": "Repetir",
@@ -102,17 +107,14 @@
                       ]
                     }
                   ],
-                  "previsao": {
-                    "nome": "Quantas pedras vão para o depósito?",
-                    "opcoes": ["2", "3", "4"]
-                  }
+                  "exemplo": [0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "ciclo",
                   "planos": [[1, 1]],
-                  "ajuste": "A faixa não terminou. Conte uma volta por casa.",
-                  "tente": "A garra não deve tentar pegar o chão vazio. Verifique a condição.",
+                  "ajuste": "Depois do teste, olhe onde a garra parou. Ela passou por todas as casas?",
+                  "tente": "As voltas estão certas. Agora a ação: a garra fechou em alguma casa vazia?",
                   "explanation": "A repetição visitou quatro casas. A condição ativou a garra somente nas duas com pedra."
                 }
               }

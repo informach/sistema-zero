@@ -22,7 +22,7 @@ const aulas = [
     ['caminho', 2, 2],
   ],
   [
-    ['guardar', 1, 1],
+    ['guardar', 1, 3],
     ['prazo', 1, 2],
   ],
   [
@@ -67,14 +67,11 @@ for (const [i, casos] of aulas.entries()) {
       const parcial = testar({ fim: null })
       expect(parcial.passed).toBe(false)
       expect(parcial.momento?.marks).toContain('etapa-2')
-      if (cena === 'prazo') expect(testar({ fim: 1 }).passed).toBe(true)
-      else {
-        const errada = testar({
-          fim: fim === 2 ? (cena === 'loja' || cena === 'caminho' ? 3 : 1) : 2,
-        })
-        expect(errada.momento?.result).toBe('not_yet')
-        expect(errada.momento?.marks).toContain('ajustar')
-      }
+      const errada = testar({
+        fim: fim === 2 ? (cena === 'loja' || cena === 'caminho' ? 3 : 1) : 2,
+      })
+      expect(errada.momento?.result).toBe('not_yet')
+      expect(errada.momento?.marks).toContain('ajustar')
       if (movidas.length) {
         expect(testar({ movidas: [] }).momento?.result).not.toBe('passed')
         expect(testar({ movidas: [0, 0] }).momento?.result).not.toBe('passed')

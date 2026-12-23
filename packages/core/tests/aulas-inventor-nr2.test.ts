@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { AULAS_INVENTOR } from '../src/activity-games/aulas-inventor'
+import { AULAS_INVENTOR_BASE } from '../src/activity-games/aulas-inventor'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import type { AulaFaiscaMomento } from '../src/activity-games/explorador/aulas-tipos'
@@ -448,7 +448,7 @@ describe('aulas do Inventor que reaproveitam o Construtor (nr2)', () => {
     for (const [aula, pair] of Object.entries(NR2_AULAS)) {
       const esperado = AULAS[Number(aula)]
       expect(pair).toHaveLength(2)
-      expect(AULAS_INVENTOR[Number(aula)]).toBe(pair as never)
+      expect(AULAS_INVENTOR_BASE[Number(aula)]).toBe(pair as never)
       for (const [index, item] of pair.entries()) {
         const config = cfg(item)
         expect(config.mechanic).toBe(esperado?.mechanic as never)

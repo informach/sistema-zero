@@ -1,6 +1,6 @@
 # Aula 22 · Comprimento, massa e capacidade: a unidade importa
 
-Passar quilos para gramas antes de comparar ou de fazer a conta e descobrir quanto falta para um limite completando até ele. · Faça você: A caixa aguenta 6 kg e já tem 5650 g. Primeiro, tudo em gramas: 6 kg são quantos gramas? Depois, outro caso: Agora aguenta 3 kg e já tem 2475 g. Quantos gramas ainda cabem? · Plano do jogo: Tudo em gramas · Completar até o limite · Quanto falta · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Passar quilos para gramas antes de comparar ou de fazer a conta e descobrir quanto falta para um limite completando até ele. · Faça você: Primeiro, tudo em gramas: 6 kg são quantos gramas? Depois, outro caso: Agora outra caixa. Quantos gramas ainda cabem nela? · Plano do jogo: Tudo em gramas · Completar até o limite · Quanto falta · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/22-medidas-unidades.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

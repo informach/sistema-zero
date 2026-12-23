@@ -24,7 +24,7 @@
             "Opção 1. Os dois preços aumentaram. Opção 2. O limite de gasto caiu para R$ 125. Opção 3. A reserva é um desconto."
           ],
           "previsao": {
-            "pergunta": "Quais suportes cabem, um por vez?",
+            "pergunta": "Com a reserva de R$ 40, quais suportes cabem, um de cada vez?",
             "opcoes": ["Só o varal", "Ambos", "Nenhum"]
           },
           "revisao": {
@@ -32,22 +32,22 @@
             "opcoes": ["Ambos", "Nenhum", "Só o varal"]
           }
         },
-        "prompt": "Monte uma proposta com a reserva mínima.",
+        "prompt": "Marque um pedido para a mostra que deixe a reserva no caixa.",
         "hints": [
-          "Inclua impressões e um único suporte. Confira a sobra.",
-          "Com a reserva maior, quanto fica livre para o pedido? Teste de novo cada suporte.",
+          "Releia o que a mostra precisa. A sobra fica acima da reserva?",
+          "Com a reserva maior, quanto fica livre para gastar? Faça a conta com cada suporte.",
           "Separe o que mudou no orçamento do que continuou igual nas etiquetas."
         ],
-        "rever": "Marque para incluir e desmarque para retirar. Há R$ 180. Para expor, compre impressões e um suporte, sem extras. Reserve pelo menos R$ 40. Impressões custam R$ 89,50. Painel custa R$ 50 e varal, R$ 32.",
+        "rever": "Uma mostra de fotos tem R$ 180 e precisa guardar uma reserva. Toque num lançamento para incluir. Toque de novo para tirar.",
         "inicio": [[0, 1], [0, 2]],
-        "ajuste": "Confira o quadro. Inclua impressões e um único suporte. Confira a sobra.",
+        "ajuste": "Confira o quadro. Releia o que a mostra precisa. A sobra fica acima da reserva?",
         "depois": "Por que mudou a escolha?",
         "fim": 1,
         "previsao": 1,
         "revisao": 2,
         "tente": "Separe o que mudou no orçamento do que continuou igual nas etiquetas.",
         "explanation": "Com painel sobram R$ 40,50 e com varal, R$ 58,50. Os preços são os mesmos. A nova reserva reduz o que se pode gastar.",
-        "variacao": "Teste a mudança. Com a reserva maior, quanto fica livre para o pedido? Teste de novo cada suporte."
+        "variacao": "Teste a mudança. Com a reserva maior, quanto fica livre para gastar? Faça a conta com cada suporte."
       },
       {
         "cena": 2,
@@ -70,24 +70,24 @@
             "Opção 1. O Pix empresta R$ 80. Opção 2. O limite pertence ao saldo. Opção 3. O banco mantém a conta e o Pix permite transferir."
           ],
           "previsao": {
-            "pergunta": "Qual o saldo de hoje?",
+            "pergunta": "Qual é o saldo de hoje?",
             "opcoes": ["R$ 118", "R$ 198", "R$ 88"]
           },
           "revisao": {
-            "pergunta": "E se o banco efetivar amanhã a transferência e nada mais mudar?",
+            "pergunta": "E se a transferência sair amanhã e nada mais mudar? Qual fica o saldo?",
             "opcoes": ["R$ 118", "R$ 88", "R$ 168"]
           }
         },
-        "prompt": "Registre apenas movimentos concluídos.",
+        "prompt": "Monte o saldo de hoje da conta.",
         "hints": [
           "Pergunte de cada linha: o dinheiro já se mexeu hoje? Ele é mesmo da conta?",
           "O que acontece amanhã com a ordem marcada? Parta do saldo de hoje.",
           "Confira cada frase com o extrato: o que é da conta, o que é empréstimo e o que só transfere?"
         ],
-        "rever": "Marque para incluir e desmarque para retirar. Uma conta tem R$ 95. Hoje recebeu R$ 65 via Pix e pagou R$ 42 no débito. Há limite de R$ 80 e uma transferência de R$ 30 agendada para amanhã.",
+        "rever": "Alguém confere o extrato da conta para saber o saldo de hoje. Toque num lançamento para incluir. Toque de novo para tirar.",
         "inicio": [[1, 3]],
         "ajuste": "Confira o quadro. Pergunte de cada linha: o dinheiro já se mexeu hoje? Ele é mesmo da conta?",
-        "depois": "Qual afirmação distingue os papéis?",
+        "depois": "Qual frase descreve certo o banco, o Pix e o limite?",
         "fim": 2,
         "previsao": 0,
         "revisao": 1,
@@ -129,16 +129,16 @@
             "opcoes": ["Ninguém", "L", "M"]
           }
         },
-        "prompt": "Relacione cada fato ao seu papel.",
+        "prompt": "Ligue cada fato ao papel dele na decisão.",
         "hints": [
           "Pergunte de cada fato: o que acontece com a gravação de hoje se ele não for atendido?",
           "Com o cabo emprestado, o que ainda impede a gravação de hoje?",
           "Volte ao objetivo de hoje: do que L precisa para gravar?"
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. A equipe L precisa gravar hoje e perdeu o único cabo. M tem cabo e quer outra cor. Uma loja mostra um contador de dois minutos para o fim da oferta.",
+        "rever": "Duas equipes veem o mesmo anúncio com contador. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
         "inicio": [[2, 1, 0]],
         "ajuste": "Confira o quadro. Pergunte de cada fato: o que acontece com a gravação de hoje se ele não for atendido?",
-        "depois": "O que mudou?",
+        "depois": "O que o empréstimo mudou na decisão?",
         "fim": 1,
         "previsao": 1,
         "revisao": 0,
@@ -175,15 +175,15 @@
             "opcoes": ["R$ 120", "R$ 30", "Faltariam R$ 50"]
           }
         },
-        "prompt": "Reconstrua o fechamento de caixa.",
+        "prompt": "Monte o caixa do fim de abril.",
         "hints": [
-          "Confira de cada linha: o dinheiro já entrou ou saiu do caixa?",
+          "Pergunte de cada linha: o dinheiro já entrou ou saiu do caixa?",
           "Sem o apoio, refaça o resultado de abril. O saldo final usa só ele?",
           "Compare as duas contas: o que abril gerou e o que havia no caixa no fim."
         ],
-        "rever": "Marque para incluir e desmarque para retirar. O caixa abre abril com R$ 80. Entram R$ 260 em bilhetes e R$ 90 de apoio. Saem R$ 210 de locação e R$ 100 de transporte. Uma promessa de R$ 50 ainda não foi paga.",
+        "rever": "O festival fecha o caixa de abril. Toque num lançamento para incluir. Toque de novo para tirar.",
         "inicio": [[0, 1, 3, 4]],
-        "ajuste": "Confira o quadro. Confira de cada linha: o dinheiro já entrou ou saiu do caixa?",
+        "ajuste": "Confira o quadro. Pergunte de cada linha: o dinheiro já entrou ou saiu do caixa?",
         "depois": "Como o caixa ficaria positivo com déficit no mês?",
         "fim": 0,
         "previsao": 2,
@@ -226,13 +226,13 @@
             "opcoes": ["A vence", "B vence", "Empate"]
           }
         },
-        "prompt": "Compare pedidos de 48 unidades.",
+        "prompt": "Coloque o total de cada pedido de 48 camisetas.",
         "hints": [
           "Quantos pacotes de cada loja fazem 48 camisetas? Veja como cada loja cobra a entrega.",
           "Com o frete novo, monte de novo o total de A e compare com o de B.",
           "Releia a pergunta: ela pede o empate ou que A fique mais barata?"
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Para 48 camisetas, A vende pacotes de 12 por R$ 96 mais R$ 30 por pedido. B vende pacotes de 8 por R$ 68 com entrega incluída.",
+        "rever": "Um time compra 48 camisetas e compara duas lojas com entrega. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
         "inicio": [[1, 2, 0]],
         "ajuste": "Confira o quadro. Quantos pacotes de cada loja fazem 48 camisetas? Veja como cada loja cobra a entrega.",
         "depois": "Quando A fica estritamente mais barata?",
@@ -263,7 +263,7 @@
             "Opção 1. Os juros diminuíram. Opção 2. O saldo inicial mudou. Opção 3. Após seis meses ainda faltam R$ 15."
           ],
           "previsao": {
-            "pergunta": "Quantos depósitos serão necessários para atingir ou superar a meta?",
+            "pergunta": "Quantos depósitos a equipe precisa para chegar à meta?",
             "opcoes": ["5", "6", "7"]
           },
           "revisao": {
@@ -271,13 +271,13 @@
             "opcoes": ["7 depósitos", "6 depósitos", "5 depósitos"]
           }
         },
-        "prompt": "Teste o último mês e o anterior.",
+        "prompt": "Coloque o que falta no início e o saldo depois de 5 e de 6 depósitos.",
         "hints": [
           "Comece pelo que falta. Depois acompanhe o saldo depósito a depósito.",
           "O depósito menor muda só aquele mês ou também os saldos seguintes?",
           "Que dado do quadro mostra se a meta foi atingida no sexto mês?"
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Meta de R$ 500. A equipe parte de R$ 145 e guarda R$ 60 no fim de cada mês, sem rendimentos. Não há resgates.",
+        "rever": "Uma equipe guarda o mesmo valor todo mês para chegar a uma meta. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
         "inicio": [[1, 2, 0]],
         "ajuste": "Confira o quadro. Comece pelo que falta. Depois acompanhe o saldo depósito a depósito.",
         "depois": "O que justifica o novo prazo?",
@@ -322,13 +322,13 @@
             "opcoes": ["R$ 240", "R$ 192", "R$ 128"]
           }
         },
-        "prompt": "Converta a fração e distribua o orçamento.",
+        "prompt": "Mostre a parte do som em porcentagem e em reais, e o que vai para a iluminação.",
         "hints": [
           "Quanto vale uma das oito partes? Para a porcentagem, pense em quanto seria em cada cem.",
           "Primeiro ache o novo total. A fração do som continua a mesma?",
           "Compare a parte do som antes e depois: em que proporção ela mudou?"
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. A feira destinou três oitavos de R$ 640 ao som. A parcela restante financia a iluminação.",
+        "rever": "Uma feira divide o orçamento entre som e iluminação. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
         "inicio": [[2, 1, 0]],
         "ajuste": "Confira o quadro. Quanto vale uma das oito partes? Para a porcentagem, pense em quanto seria em cada cem.",
         "depois": "Qual relação continua válida?",
@@ -359,7 +359,7 @@
             "Opção 1. Os percentuais se somam. Opção 2. Os R$ 120 são 20% de R$ 600. Opção 3. O preço inicial era R$ 600."
           ],
           "previsao": {
-            "pergunta": "O preço final fica onde em relação ao inicial?",
+            "pergunta": "Onde fica o preço final em relação aos R$ 480?",
             "opcoes": ["Acima", "Igual", "Abaixo"]
           },
           "revisao": {
@@ -367,13 +367,13 @@
             "opcoes": ["R$ 450", "R$ 500", "R$ 480"]
           }
         },
-        "prompt": "Reconstrua a mudança de base.",
+        "prompt": "Coloque o preço depois do aumento, o desconto e o preço final.",
         "hints": [
           "Antes de calcular o desconto, confira qual preço está na etiqueta naquele momento.",
           "Faça a conta dos 20% sobre a etiqueta que está valendo e compare com o preço do começo.",
           "Pergunte de qual preço os R$ 120 precisam ser retirados."
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma câmera de R$ 480 aumenta 25%. Depois recebe desconto de 25% sobre a nova etiqueta.",
+        "rever": "Uma câmera ganha um aumento e depois um desconto com a mesma porcentagem. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
         "inicio": [[2, 3, 0]],
         "ajuste": "Confira o quadro. Antes de calcular o desconto, confira qual preço está na etiqueta naquele momento.",
         "depois": "Por que 20% desfaz o aumento de 25%?",
@@ -410,7 +410,7 @@
             "Opção 1. O capital passou a R$ 520. Opção 2. O regime virou composto. Opção 3. Os R$ 10 entram duas vezes em vez de seis."
           ],
           "previsao": {
-            "pergunta": "Quanto se acumula em juros?",
+            "pergunta": "Quanto rende de juros em meio ano?",
             "opcoes": ["R$ 10", "R$ 60", "R$ 560"]
           },
           "revisao": {
@@ -418,13 +418,13 @@
             "opcoes": ["R$ 520", "R$ 560", "R$ 510"]
           }
         },
-        "prompt": "Faça taxa e prazo usarem a mesma unidade.",
+        "prompt": "Coloque o juro de um mês, os juros de meio ano e o montante.",
         "hints": [
           "Quantos meses cabem no prazo? Em juros simples, sobre qual valor cada mês é calculado?",
           "Com a taxa por trimestre, em que unidade o prazo precisa ser contado?",
           "Volte ao capital e à taxa: eles mudaram? Então o que mudou na conta?"
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma simulação aplica juros simples de 2% ao mês sobre R$ 500 por meio ano, sem custos.",
+        "rever": "Uma simulação aplica juros simples sobre R$ 500 por meio ano. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
         "inicio": [[1, 0, 2]],
         "ajuste": "Confira o quadro. Quantos meses cabem no prazo? Em juros simples, sobre qual valor cada mês é calculado?",
         "depois": "Por que o resultado muda?",
@@ -455,7 +455,7 @@
             "Opção 1. Juros sobre os R$ 84 já acumulados. Opção 2. A taxa passou a 12,1%. Opção 3. Houve aporte de R$ 84."
           ],
           "previsao": {
-            "pergunta": "Qual a diferença final?",
+            "pergunta": "Qual é a diferença entre os dois planos no fim?",
             "opcoes": ["R$ 4", "R$ 40", "Nenhuma"]
           },
           "revisao": {
@@ -463,13 +463,13 @@
             "opcoes": ["R$ 40", "R$ 48,40", "R$ 44"]
           }
         },
-        "prompt": "Compare as duas bases no segundo período.",
+        "prompt": "Coloque o saldo de cada plano depois de cada período.",
         "hints": [
           "Em cada caminho, ache a base do segundo período antes de somar.",
           "No terceiro período, qual é a base do plano composto?",
           "De onde vem cada parte dos juros do terceiro período?"
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Compare R$ 400 a 10% por período durante dois períodos. Um plano usa juros simples e o outro, compostos. Sem custos ou aportes.",
+        "rever": "Dois planos aplicam R$ 400 a 10% por período, um com juros simples e outro com compostos. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
         "inicio": [[2, 0, 1]],
         "ajuste": "Confira o quadro. Em cada caminho, ache a base do segundo período antes de somar.",
         "depois": "O que explica os R$ 8,40 além dos R$ 40 iniciais?",
@@ -514,13 +514,13 @@
             "opcoes": ["R$ 472", "R$ 480", "R$ 488"]
           }
         },
-        "prompt": "Separe juros, amortização e saldo.",
+        "prompt": "Coloque os juros, a amortização e a dívida que sobra.",
         "hints": [
           "Ache primeiro os juros do mês sobre o saldo. Que parte da prestação sobra depois deles?",
           "A tarifa sai de dentro da mesma prestação. O que muda na parte que abate a dívida?",
           "Compare as partes da prestação nos dois casos: qual delas encolheu?"
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Saldo devedor de R$ 600. No mês, juros de 3% sobre esse saldo. Prestação de R$ 138 no fim do mês. Não há tarifas.",
+        "rever": "Uma dívida de R$ 600 recebe uma prestação no fim do mês. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
         "inicio": [[1, 3, 0]],
         "ajuste": "Confira o quadro. Ache primeiro os juros do mês sobre o saldo. Que parte da prestação sobra depois deles?",
         "depois": "O que explica a diferença?",
@@ -559,13 +559,13 @@
             "opcoes": ["Faltam R$ 10", "Sobram R$ 2", "Empate"]
           }
         },
-        "prompt": "Atualize os preços mantendo as quantidades.",
+        "prompt": "Ligue o transporte novo, a cesta nova e a verba nova.",
         "hints": [
           "Quais preços mudaram? E sobre qual valor cada porcentagem é calculada?",
           "Refaça a cesta com a alimentação mais barata e compare com a verba nova.",
           "Pense em quem um índice como o IPCA acompanha: só a equipe?"
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Cesta inicial de R$ 200. Transporte custa R$ 80 e alimentação, R$ 120. Transporte sobe 25% e alimentação fica estável. O orçamento sobe 5%.",
+        "rever": "A cesta da equipe muda de preço, e a verba também sobe. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
         "inicio": [[1, 0, 2]],
         "ajuste": "Confira o quadro. Quais preços mudaram? E sobre qual valor cada porcentagem é calculada?",
         "depois": "Por que o aumento do transporte não mede a inflação do país?",
@@ -610,13 +610,13 @@
             "opcoes": ["2%", "20%", "25%"]
           }
         },
-        "prompt": "Ligue os números às medidas.",
+        "prompt": "Ligue cada número ao que ele mede.",
         "hints": [
           "Separe a meta definida pelo Copom dos dois dados acumulados.",
           "A alta relativa compara a mudança com qual valor: o de antes ou o de depois?",
           "Diferencie a mudança da meta do que pode ocorrer nos contratos de cada banco."
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Dados fictícios do mesmo ano. A meta Selic passa de 8% para 10% ao ano. A taxa DI ligada ao CDI acumula 9% e o IPCA, 4%.",
+        "rever": "Um boletim fictício traz a meta da Selic, a taxa DI e o IPCA do ano. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
         "inicio": [[2, 3, 0]],
         "ajuste": "Confira o quadro. Separe a meta definida pelo Copom dos dois dados acumulados.",
         "depois": "O que esse cálculo autoriza a afirmar?",
@@ -648,7 +648,7 @@
             "Opção 1. Sim, cada pessoa recebeu R$ 15. Opção 2. Não, falta saber como a renda se distribuiu. Opção 3. Sim, todos têm a mesma parcela do PIB."
           ],
           "previsao": {
-            "pergunta": "Qual o valor final produzido?",
+            "pergunta": "Quanto a ilha produziu de novo no período?",
             "opcoes": ["R$ 440", "R$ 360", "R$ 480"]
           },
           "revisao": {
@@ -656,13 +656,13 @@
             "opcoes": ["R$ 375", "R$ 495", "R$ 360"]
           }
         },
-        "prompt": "Conte cada bem ou serviço final novo uma vez.",
+        "prompt": "Monte o total do que a ilha produziu.",
         "hints": [
           "Pergunte de cada linha: foi produzido agora? Já está dentro de outro produto?",
           "A bicicleta continua usada. O que a revenda produziu de novo neste período?",
           "Volte à pergunta: o que você precisaria saber sobre cada pessoa?"
         ],
-        "rever": "Marque para incluir e desmarque para retirar. Numa ilha, frutas de R$ 80 viram sucos vendidos por R$ 220. Consertos novos valem R$ 140. Há revenda de uma bicicleta usada por R$ 120, sem comissão.",
+        "rever": "Uma ilha soma o que produziu no período. Toque num lançamento para incluir. Toque de novo para tirar.",
         "inicio": [[2, 3]],
         "ajuste": "Confira o quadro. Pergunte de cada linha: foi produzido agora? Já está dentro de outro produto?",
         "depois": "A alta do PIB prova que todos ganharam renda?",
@@ -700,7 +700,7 @@
             "Opção 1. Aumenta R$ 20. Opção 2. Passa a R$ 77. Opção 3. Continua em R$ 12 porque o aporte não é rendimento."
           ],
           "previsao": {
-            "pergunta": "Quanto o resultado líquido acrescentou sem contar aporte e saque?",
+            "pergunta": "Sem contar aporte e saque, quanto a aplicação acrescentou?",
             "opcoes": ["R$ 57", "R$ 16", "R$ 12"]
           },
           "revisao": {
@@ -710,13 +710,13 @@
         },
         "prompt": "Monte o saldo de fechamento.",
         "hints": [
-          "Confira de cada linha: o dinheiro já entrou ou saiu da conta?",
+          "Pergunte de cada linha: o dinheiro já entrou ou saiu da conta?",
           "Só o aporte mudou. O que acontece com o saldo final?",
           "O aporte veio da aplicação ou da própria turma?"
         ],
-        "rever": "Marque para incluir e desmarque para retirar. Saldo inicial de R$ 320. Entram aporte de R$ 80 e rendimento de R$ 16. Saem R$ 35 de saque e R$ 4 de taxa. Há promessa de R$ 10 de bônus.",
+        "rever": "A conta do projeto fecha o mês, e falta separar o que foi ganho do que foi movimentado. Toque num lançamento para incluir. Toque de novo para tirar.",
         "inicio": [[0, 1, 3, 4]],
-        "ajuste": "Confira o quadro. Confira de cada linha: o dinheiro já entrou ou saiu da conta?",
+        "ajuste": "Confira o quadro. Pergunte de cada linha: o dinheiro já entrou ou saiu da conta?",
         "depois": "O que acontece com o resultado líquido?",
         "fim": 2,
         "previsao": 2,
@@ -753,13 +753,13 @@
             "opcoes": ["A", "B", "Empate"]
           }
         },
-        "prompt": "Associe cada risco a um evento.",
+        "prompt": "Ligue cada risco ao acontecimento que o mostra.",
         "hints": [
           "Compare quem deve pagar, quanto vale a venda e quando o valor fica disponível.",
           "Compare primeiro as datas e depois os valores nas duas opções elegíveis.",
           "O que a mudança de data fez com a lista de opções possíveis?"
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Pagamento no dia 18. A libera R$ 410 no dia 17. B libera R$ 425 no dia 21. Em C é possível vender antes, a preço incerto. A prioridade é receber a tempo sem vender.",
+        "rever": "Um pagamento tem data marcada, e três opções liberam o dinheiro de jeitos diferentes. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
         "inicio": [[2, 0, 1]],
         "ajuste": "Confira o quadro. Compare quem deve pagar, quanto vale a venda e quando o valor fica disponível.",
         "depois": "Por que a escolha muda?",
@@ -804,13 +804,13 @@
             "opcoes": ["B", "A", "Empate"]
           }
         },
-        "prompt": "Separe taxa conhecida e regra conhecida.",
+        "prompt": "Ligue cada contrato ao tipo de regra dele.",
         "hints": [
           "Para cada contrato, pergunte: o número final já é conhecido hoje, depende de uma referência ou mistura as duas coisas?",
           "Com o CDI em 8%, quanto rende B? Compare com a taxa de A.",
           "Com os dados do quadro, qual contrato você ainda não consegue calcular?"
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. No mesmo período, A paga 9% combinados na contratação, B acompanha 100% do CDI e C combina IPCA com 4%. Considere o vencimento e ignore custos.",
+        "rever": "Três contratos de renda fixa combinam o rendimento de jeitos diferentes. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
         "inicio": [[1, 2, 0]],
         "ajuste": "Confira o quadro. Para cada contrato, pergunte: o número final já é conhecido hoje, depende de uma referência ou mistura as duas coisas?",
         "depois": "O que ainda não sabemos?",
@@ -849,13 +849,13 @@
             "opcoes": ["A vence", "Empate", "B vence"]
           }
         },
-        "prompt": "Compare as taxas para o mesmo prazo.",
+        "prompt": "Ligue a taxa de A, a de B e a diferença entre elas.",
         "hints": [
           "Comece pela taxa de referência do período e compare com a taxa fixa de B.",
           "Só o CDI mudou. Refaça A e veja se B se mexe.",
           "O que mudou entre os dois cenários, e qual contrato reagiu a essa mudança?"
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Para um período, compare A a 90% do CDI com B a 10% prefixados. Use CDI de 12% e uma aproximação proporcional, sem tributos nem custos.",
+        "rever": "Um contrato acompanha o CDI e outro tem taxa fixa. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
         "inicio": [[2, 0, 1]],
         "ajuste": "Confira o quadro. Comece pela taxa de referência do período e compare com a taxa fixa de B.",
         "depois": "Qual conclusão resiste aos dois cenários?",
@@ -900,13 +900,13 @@
             "opcoes": ["R$ 0", "R$ 4", "R$ 3,90"]
           }
         },
-        "prompt": "Calcule o saldo mantendo todo o depósito até o crédito.",
+        "prompt": "Coloque a taxa em decimal, o rendimento e o saldo no aniversário.",
         "hints": [
           "Meio por cento é metade de 1%. Como fica isso em número decimal?",
           "Compare o dia de retirada com o aniversário do depósito.",
           "Pense no que aconteceu em 9 de maio e no que só aconteceria em 10 de maio."
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Pessoa física, depósito único de R$ 800 na poupança em 10 de abril. Neste ciclo, use adicional de 0,5% ao mês e TR igual a zero. Aniversário em 10 de maio.",
+        "rever": "Um depósito na poupança completa o ciclo no aniversário. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
         "inicio": [[3, 0, 2]],
         "ajuste": "Confira o quadro. Meio por cento é metade de 1%. Como fica isso em número decimal?",
         "depois": "Que diferença explica o resultado?",
@@ -945,13 +945,13 @@
             "opcoes": ["RendA+ maior", "Iguais", "Educa+ maior"]
           }
         },
-        "prompt": "Compare durações e some as parcelas do Educa+.",
+        "prompt": "Ligue os meses de cada plano e a soma do Educa+.",
         "hints": [
           "Quantos meses tem cada ano? Conte as parcelas de cada plano.",
           "Com a parcela nova, refaça a soma do plano mais longo e compare.",
           "Uma soma igual diz quando e quanto se recebe em cada mês?"
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Educa+ paga renda mensal por 5 anos e RendA+ por 20 anos. Neste modelo, ambas começam no mesmo mês e cada parcela vale R$ 200 em poder de compra constante.",
+        "rever": "Dois títulos públicos pagam renda por mês, por prazos diferentes. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
         "inicio": [[2, 0, 1]],
         "ajuste": "Confira o quadro. Quantos meses tem cada ano? Conte as parcelas de cada plano.",
         "depois": "Por que as somas iguais não tornam os planos idênticos?",
@@ -996,16 +996,16 @@
             "opcoes": ["Um", "Três", "Dois"]
           }
         },
-        "prompt": "Associe os instrumentos de dívida aos emissores.",
+        "prompt": "Ligue cada aplicação a quem fica devendo. Uma peça sobra.",
         "hints": [
           "Diferencie credor de sócio mesmo quando o aplicativo é o mesmo.",
           "Depois da troca, a debênture ainda existe? O que entrou no lugar dela?",
           "Pergunte o que o titular recebe em troca do dinheiro em cada instrumento."
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um banco emite LCI. Uma cooperativa capta via RDC. Uma empresa emite debêntures e ações. Os quatro papéis aparecem no mesmo aplicativo.",
+        "rever": "Quatro papéis aparecem no mesmo aplicativo, mas cada um vem de um emissor. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
         "inicio": [[2, 3, 1]],
         "ajuste": "Confira o quadro. Diferencie credor de sócio mesmo quando o aplicativo é o mesmo.",
-        "depois": "Qual é a evidência decisiva?",
+        "depois": "O que separa a ação dos outros papéis?",
         "fim": 1,
         "previsao": 1,
         "revisao": 2,
@@ -1033,7 +1033,7 @@
             "Opção 1. Produto, emissor e limites precisam ser verificados. Opção 2. Usar dois bancos cobre qualquer produto. Opção 3. Toda ação é um depósito elegível."
           ],
           "previsao": {
-            "pergunta": "Quanto excede esse limite?",
+            "pergunta": "Quanto passa do limite do FGC?",
             "opcoes": ["R$ 30 mil", "R$ 95 mil", "Nada"]
           },
           "revisao": {
@@ -1041,15 +1041,15 @@
             "opcoes": ["R$ 30 mil", "Nada", "R$ 95 mil"]
           }
         },
-        "prompt": "Organize os valores diante do limite do FGC.",
+        "prompt": "Some os depósitos e separe o que fica dentro e acima do limite.",
         "hints": [
-          "Confira se os dois bancos são do mesmo grupo antes de aplicar o limite.",
+          "Veja se os dois bancos são do mesmo grupo antes de aplicar o limite.",
           "Em grupos diferentes, cada depósito tem o seu limite? Compare.",
           "Separe a instituição que vende o produto da regra que garante o depósito."
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. CDB de R$ 185 mil e RDB de R$ 95 mil, com juros, em bancos do mesmo conglomerado. Use só o limite ordinário do FGC de R$ 250 mil por titular e grupo. Considere os dois depósitos elegíveis.",
+        "rever": "Uma pessoa tem dois depósitos em bancos do mesmo grupo e confere a garantia. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
         "inicio": [[2, 0, 1]],
-        "ajuste": "Confira o quadro. Confira se os dois bancos são do mesmo grupo antes de aplicar o limite.",
+        "ajuste": "Confira o quadro. Veja se os dois bancos são do mesmo grupo antes de aplicar o limite.",
         "depois": "O que impede concluir que todo investimento tem garantia?",
         "fim": 0,
         "previsao": 0,
@@ -1093,13 +1093,13 @@
             "opcoes": ["Ganho de R$ 1", "Perda de R$ 3", "Perda de R$ 1"]
           }
         },
-        "prompt": "Registre somente fluxos realizados.",
+        "prompt": "Marque só o dinheiro que de fato saiu e voltou.",
         "hints": [
           "Pense no dinheiro que saiu e no que voltou de verdade para quem comprou.",
           "Só os dividendos mudaram. Refaça o caixa com o valor novo.",
           "Para não perder nada, o dividendo precisa cobrir o quê?"
         ],
-        "rever": "Marque para incluir e desmarque para retirar. Uma ação foi comprada por R$ 120 e vendida por R$ 114. Pagou R$ 9 de dividendos. A cotação máxima foi R$ 131. Há R$ 2 de custos totais. Ignore impostos.",
+        "rever": "Alguém comprou e vendeu uma ação, recebeu dividendos e pagou custos. Toque num lançamento para incluir. Toque de novo para tirar.",
         "inicio": [[0, 1, 3, 4]],
         "ajuste": "Confira o quadro. Pense no dinheiro que saiu e no que voltou de verdade para quem comprou.",
         "depois": "Qual dividendo cobriria exatamente a perda e os custos?",
@@ -1138,13 +1138,13 @@
             "opcoes": ["R$ 410", "R$ 400", "R$ 380"]
           }
         },
-        "prompt": "Calcule em reais antes de juntar as taxas.",
+        "prompt": "Ligue a variação de A, a de B e o total final.",
         "hints": [
           "Use o valor inicial de cada posição como base.",
           "Com R$ 200 em cada uma, quanto cada posição ganha ou perde em reais?",
           "As porcentagens mudaram de um cenário para o outro? Então o que mudou?"
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma carteira fictícia começa com R$ 300 em A e R$ 100 em B. A sobe 10% e B cai 20%. Sem outras mudanças.",
+        "rever": "Uma carteira com duas ações muda de valor: uma sobe e a outra cai. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
         "inicio": [[2, 0, 1]],
         "ajuste": "Confira o quadro. Use o valor inicial de cada posição como base.",
         "depois": "O que mudou o sentido da variação?",
@@ -1195,10 +1195,10 @@
           "Compare quantas cestas inteiras se compram no início e no fim.",
           "Para obter um ganho real, pergunte quanto o saldo líquido compra aos preços novos."
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. R$ 500 viraram R$ 560 antes de custos de R$ 10. No mesmo período, uma cesta de R$ 500 passou a R$ 525. Use a cesta como referência de preços.",
+        "rever": "Um dinheiro aplicado cresceu, e os preços da cesta também subiram. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
         "inicio": [[1, 0, 3]],
         "ajuste": "Confira o quadro. Primeiro, quanto sobrou depois dos custos? Depois compare esse crescimento com a alta da cesta.",
-        "depois": "Por que a primeira conta não dá exatamente 5% reais?",
+        "depois": "Por que o ganho real não é 10% menos 5%?",
         "fim": 1,
         "previsao": 1,
         "revisao": 0,
@@ -1234,13 +1234,13 @@
             "opcoes": ["Agora vale mais", "Depois vale mais", "Empate"]
           }
         },
-        "prompt": "Compare na mesma data. Arredonde para centavos.",
+        "prompt": "Leve os dois valores à mesma data: ligue cada número ao lugar dele.",
         "hints": [
           "Leve os dois valores para a mesma data antes de comparar. Onde R$ 400 chegam em um ano a 10%?",
           "Com a taxa nova, onde os R$ 400 chegam no fim do ano?",
           "Qual dos valores do quadro mudou quando a taxa mudou?"
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Compare receber R$ 400 agora ou R$ 450 daqui a um ano. Pode-se aplicar o dinheiro por um ano a 10%, sem risco, custos ou tributos neste modelo.",
+        "rever": "Alguém escolhe entre receber R$ 400 agora ou R$ 450 daqui a um ano. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
         "inicio": [[2, 0, 1]],
         "ajuste": "Confira o quadro. Leve os dois valores para a mesma data antes de comparar. Onde R$ 400 chegam em um ano a 10%?",
         "depois": "Por que a preferência se inverte?",
@@ -1278,7 +1278,7 @@
             "Opção 1. Enviar o código só uma vez. Opção 2. Consultar o canal oficial sem compartilhar códigos. Opção 3. Abrir o link urgente da mensagem."
           ],
           "previsao": {
-            "pergunta": "Qual total confirmado é menor?",
+            "pergunta": "Qual loja sai mais barata, só com dados confirmados?",
             "opcoes": ["Loja B", "Loja A", "Empate"]
           },
           "revisao": {
@@ -1286,15 +1286,15 @@
             "opcoes": ["A economiza R$ 15", "B economiza R$ 5", "B economiza R$ 25"]
           }
         },
-        "prompt": "Reconstrua o custo confirmado de A.",
+        "prompt": "Marque só o que forma o preço confirmado da loja A.",
         "hints": [
-          "Use preço, entrega e cupom verificável da mesma loja.",
+          "Quais valores vêm da própria loja A? A mensagem é da loja?",
           "Sem o cupom, refaça o total de A e compare com o de B.",
           "Considere o que alguém poderia fazer ao receber o código de acesso."
         ],
-        "rever": "Marque para incluir e desmarque para retirar. A cobra R$ 250 mais frete de R$ 24 e dá cupom oficial de R$ 30. B cobra R$ 249 com entrega. Uma mensagem promete mais R$ 40 em troca de código de acesso.",
+        "rever": "Uma compra pela internet tem duas lojas e uma mensagem com desconto suspeito. Toque num lançamento para incluir. Toque de novo para tirar.",
         "inicio": [[0, 2, 4]],
-        "ajuste": "Confira o quadro. Use preço, entrega e cupom verificável da mesma loja.",
+        "ajuste": "Confira o quadro. Quais valores vêm da própria loja A? A mensagem é da loja?",
         "depois": "Como verificar a oferta com segurança?",
         "fim": 1,
         "previsao": 1,
@@ -1331,13 +1331,13 @@
             "opcoes": ["3%", "12%", "4%"]
           }
         },
-        "prompt": "Reconstrua o cálculo na unidade pedida.",
+        "prompt": "Coloque os juros, a base e a taxa total.",
         "hints": [
           "Quanto foi só de juros? Compare esse valor com o que foi emprestado.",
           "Em juros simples, os meses rendem igual. O que isso diz sobre a taxa de cada mês?",
           "Volte ao caso: a taxa que você achou leva de R$ 750 a R$ 840?"
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Empréstimo de R$ 750 por quatro meses. Pagamento único de R$ 840 ao final. Juros simples, sem outras cobranças. A questão pede a taxa total.",
+        "rever": "Um empréstimo de quatro meses é pago de uma vez, e a questão pede a taxa total. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
         "inicio": [[3, 0, 2]],
         "ajuste": "Confira o quadro. Quanto foi só de juros? Compare esse valor com o que foi emprestado.",
         "depois": "Como verificar o resultado sem repetir a divisão?",

@@ -75,7 +75,7 @@
       {
         "cena": "precos",
         "prompt": "Os lápis são iguais. Qual barraca pede menos fichas?",
-        "depois": "A placa virou e os preços mudaram! Qual barraca pede menos agora?",
+        "depois": "As placas viraram! Qual barraca pede menos fichas agora?",
         "rever": "No Sol, o lápis custava duas fichas. Na Lua, três. Os lápis eram iguais.",
         "hints": [
           "Faça pares: uma ficha de cada lado.",
@@ -89,8 +89,8 @@
       },
       {
         "cena": "caminho",
-        "prompt": "Debinha já guardou duas fichas. Guarde as duas que chegaram.",
-        "depois": "Já são quatro! Quantos lugares faltam para completar seis?",
+        "prompt": "A Debinha já guardou duas fichas. Guarde as duas que chegaram.",
+        "depois": "Já são quatro! Quantos lugares ainda estão vazios?",
         "rever": "A trilha começou com duas fichas. Chegaram mais duas.",
         "hints": [
           "Leve cada ficha nova a um lugar vazio.",
@@ -100,39 +100,42 @@
         "fim": [2],
         "ajuste": "Ainda tem uma ficha para guardar.",
         "tente": "Não conte as fichas guardadas. Quantos lugares estão vazios?",
-        "explanation": "Faltam duas. Com mais duas fichas, a trilha fica completa!"
+        "explanation": "Faltam dois lugares. Com mais duas fichas, a bola é da Debinha!"
       }
     ]
   },
   {
-    "objetivo": "Distinguir uma ficha nova das guardadas e comparar quando é possível retirar.",
+    "objetivo": "Reconhecer que a caixa conserva as fichas guardadas e escolher a caixa pelo dia em que ela abre.",
     "casos": [
       {
         "cena": "guardar",
-        "prompt": "Leve a ficha de Debinha para a caixa.",
-        "depois": "Agora são três. De onde veio a ficha nova?",
-        "rever": "A caixa tinha duas fichas. Debinha colocou mais uma.",
+        "prompt": "Guarde a ficha da Debinha na caixa.",
+        "depois": "A tampa fechou. Quantas fichas vão aparecer quando a caixa abrir?",
+        "rever": "A caixa só guarda. Ficha nova entra quando alguém coloca.",
         "hints": [
-          "Olhe a ficha que está fora da caixa.",
-          "Lembre onde a ficha estava antes de entrar."
+          "Toque na ficha que está com a Debinha.",
+          "A caixa tinha duas fichas. Você colocou mais uma."
         ],
         "inicio": 1,
-        "fim": [1],
-        "ajuste": "A ficha nova ainda está com Debinha.",
-        "tente": "A caixa só guarda. Quem trouxe a ficha nova?",
-        "explanation": "Foi Debinha! A caixa só guardou a ficha que ela trouxe."
+        "fim": [3],
+        "ajuste": "A ficha ainda está com a Debinha.",
+        "tente": "A caixa só guarda. Conte as duas de antes e a que você colocou.",
+        "explanation": "Três! A caixa guardou as duas de antes e a que você colocou."
       },
       {
         "cena": "prazo",
-        "prompt": "Debinha vai precisar da ficha amanhã. Qual caixa abre a tempo?",
-        "depois": "Passaram os três dias. Toque numa caixa que já abre.",
-        "rever": "Uma caixa abre hoje. A outra só abre depois de três dias.",
-        "hints": ["Procure o cadeado aberto.", "Os três dias passaram. Olhe os dois cadeados."],
+        "prompt": "A Debinha quer um picolé amanhã. Qual caixa ajuda?",
+        "depois": "A Debinha comprou o picolé. Três dias depois, ela quer um suco. Qual caixa ajuda?",
+        "rever": "Uma caixa abre hoje. O cadeado da outra só abre depois de três sóis.",
+        "hints": [
+          "Procure a caixa que já abre.",
+          "Os três sóis passaram e o cadeado abriu. A ficha ficou guardada lá."
+        ],
         "inicio": 1,
-        "fim": [1, 2],
-        "ajuste": "Esta só abre daqui a três dias. Amanhã ainda vai estar fechada.",
-        "tente": "Olhe os dois cadeados agora.",
-        "explanation": "Agora as duas abrem! Esperar mudou as escolhas de Debinha."
+        "fim": [2],
+        "ajuste": "O cadeado só abre depois de três sóis. Amanhã, esta caixa ainda vai estar fechada.",
+        "tente": "Esta caixa ficou vazia. Olhe o cadeado da outra.",
+        "explanation": "A do cadeado! Os três dias passaram, ela abriu, e a ficha estava lá."
       }
     ]
   },

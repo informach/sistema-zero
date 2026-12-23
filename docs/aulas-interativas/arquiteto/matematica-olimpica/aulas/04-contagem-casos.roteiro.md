@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões. Depois do jogo, o vídeo 3 revisa com critério uma solução escrita em linhas, com o engano comum da aula, e fecha a aula.
 
-1. **Como no vídeo:** 3 símbolos e 4 molduras. Toque num símbolo para testar cada moldura. A casa do cadeado é proibida. Rever: “No vídeo: conte todas as combinações e tire só as proibidas.”
-2. **Agora outro caso:** Agora 4 símbolos e 5 molduras. Um par é proibido. Faça a tabela. Rever: “No vídeo: o complemento tira só os pares proibidos, cada um uma vez.”
+1. **Como no vídeo:** Toque num símbolo para testar cada moldura. A casa do cadeado é proibida. Rever: “No vídeo: conte todas as combinações e tire só as proibidas.”
+2. **Agora outro caso:** Agora a tabela é maior, e de novo um par é proibido. Faça a tabela. Rever: “No vídeo: o complemento tira só os pares proibidos, cada um uma vez.”
 
 **Verificação da apostila:** Há 4 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos? Referência para quem acompanha: 16 pares totais menos um proibido: 15.
 

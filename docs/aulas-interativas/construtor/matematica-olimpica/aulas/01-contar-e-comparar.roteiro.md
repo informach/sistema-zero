@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-1. **Como no vídeo:** Forme o maior número com 0, 3 e 4. Siga o plano: comece pela centena. Rever: “No vídeo: o maior cartão vai para a casa que vale mais, o seguinte para a dezena, e o menor fica na unidade.”
-2. **Agora outro caso:** Agora sem registro: forme o maior número com 0, 4 e 5. Rever: “No vídeo: uma centena vale mais do que tudo o que cabe nas outras duas casas.”
+1. **Como no vídeo:** Monte o maior número com estes cartões. Comece pela centena. Rever: “No vídeo: o maior cartão vai para a casa que vale mais, o seguinte para a dezena, e o menor fica na unidade.”
+2. **Agora outro caso:** Agora outros cartões. Monte o maior número. Rever: “No vídeo: uma centena vale mais do que tudo o que cabe nas outras duas casas.”
 
 **Verificação da apostila:** Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5. Referência para quem acompanha: A maior ordem recebe 5, depois 4; zero fica na unidade.
 

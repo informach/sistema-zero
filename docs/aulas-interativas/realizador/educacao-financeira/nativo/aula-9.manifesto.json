@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Em um ano até o vencimento, A paga 10% combinados na contratação, B acompanha 100% do CDI e C combina IPCA de 5% no cenário com taxa real de 4%. Ignore custos e tributos.",
+              "rever": "Três propostas por um ano: A com taxa combinada, B pelo CDI e C com IPCA mais taxa real. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -74,8 +74,8 @@
                   "fim": 1,
                   "previsao": 0,
                   "revisao": 1128,
-                  "variacao": "Confira a conta. Com a inflação nova, refaça o fator de C.",
-                  "ajuste": "Confira o quadro. Os dois pedaços de C se somam ou se multiplicam?",
+                  "variacao": "Teste a sua conta com o caso anterior: com IPCA de 5%, ela precisa dar 9,2%.",
+                  "ajuste": "Releia as três categorias. Em qual delas o valor final já está fechado no dia da contratação?",
                   "tente": "Procure o dado que a simulação não informou.",
                   "explanation": "Com IPCA de 5%, C rende 9,2%, abaixo de A. Com IPCA de 7%, rende 11,28% e supera A. B depende da taxa DI do período. O cálculo supõe que o emissor pague o combinado."
                 }
@@ -84,7 +84,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Para R$ 800 por um período, X rende 110% do CDI e desconta R$ 4 de custos. Y rende 10% sem custos. Use CDI de 10% e cálculo proporcional. Ignore impostos.",
+              "rever": "R$ 800 por um período: X paga 110% do CDI menos R$ 4 de custos e Y paga 10%. CDI de 10%. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -132,8 +132,8 @@
                   "fim": 0,
                   "previsao": 1,
                   "revisao": 6640,
-                  "variacao": "Confira a conta. Só o CDI mudou. Refaça X com a referência nova.",
-                  "ajuste": "Confira o quadro. O percentual de X vale sobre qual taxa? Os custos saem em reais, quantas vezes?",
+                  "variacao": "Teste o seu valor: some os custos e divida pelo capital. Deve dar 110% do CDI novo.",
+                  "ajuste": "Confira cada espaço: o bruto vem antes dos custos e o líquido vem depois. A peça escolhida está do lado certo?",
                   "tente": "O percentual da referência é diferente do ganho sobre o capital.",
                   "explanation": "Com CDI de 10%, X deixa R$ 84 contra R$ 80 de Y. A 8%, X rende 8,8% brutos e deixa R$ 66,40. Contratos reais podem usar acumulação diária e impostos."
                 }

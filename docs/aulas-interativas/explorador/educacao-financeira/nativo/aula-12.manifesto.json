@@ -26,12 +26,15 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. Uma ação vale 10 fichas no início. Imagine dois finais possíveis.",
+              "rever": "O pedacinho da sorveteria pode mudar de preço no verão e no frio. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Revele os finais e compare com o preço inicial.",
-                "hints": ["Procure um número menor que dez.", "Os caminhos são possibilidades."],
+                "prompt": "Abra o final e compare com o começo.",
+                "hints": [
+                  "Compare cada final com as dez do começo.",
+                  "Lembre da sorveteria no verão e no frio."
+                ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 23,
@@ -60,7 +63,7 @@
                   "cena": 23,
                   "inicio": [0],
                   "fim": 2,
-                  "ajuste": "Compare o oito e o doze com as dez fichas iniciais.",
+                  "ajuste": "Compare cada final com as dez fichas do começo.",
                   "tente": "O preço de hoje não decide o de amanhã.",
                   "explanation": "A ação representa uma parte da empresa. O preço pode variar e não há promessa de ganho."
                 }
@@ -69,7 +72,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. B3 é a bolsa do Brasil. Ibovespa acompanha o desempenho de um conjunto de ações.",
+              "rever": "Na bolsa, quem quer vender encontra quem quer comprar. O placar conta como foi o time inteiro. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -100,7 +103,7 @@
                   "cena": 24,
                   "inicio": [1, 0],
                   "fim": 0,
-                  "ajuste": "B3 é o ambiente de negociação. O outro nome acompanha um conjunto.",
+                  "ajuste": "Releia a legenda: qual nome é um lugar e qual é um número?",
                   "tente": "Um conjunto pode subir mesmo com uma parte em queda.",
                   "explanation": "O índice resume o conjunto. Para saber o que aconteceu com uma ação, precisamos olhar aquela ação."
                 }

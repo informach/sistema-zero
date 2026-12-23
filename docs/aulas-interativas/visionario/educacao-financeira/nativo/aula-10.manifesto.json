@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Pessoa física. Depósitos de R$ 600 em 5 de maio e R$ 400 em 15 de maio. Use 0,5% ao mês e TR zero. Não há saque até 10 de junho. Cada depósito tem seu aniversário.",
+              "rever": "Depósitos de R$ 600 em 5 de maio e R$ 400 em 15 de maio, a 0,5% ao mês. Consulta em 10 de junho. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -77,8 +77,8 @@
                   "fim": 1,
                   "previsao": 0,
                   "revisao": 500,
-                  "variacao": "Confira a conta. Quanto cada depósito rende no seu ciclo? Some os dois.",
-                  "ajuste": "Confira o quadro. Cada depósito tem o seu aniversário. Qual é a data de cada um?",
+                  "variacao": "Confira se você usou cada depósito no próprio ciclo, sem juntar os dois num só.",
+                  "ajuste": "Confira a peça em reais: ela conta só o que foi creditado até 10 de junho?",
                   "tente": "Compare as duas datas de aniversário com a data da consulta.",
                   "explanation": "O primeiro ciclo gera R$ 3 e o segundo, R$ 2. Até 10 de junho só houve o primeiro crédito. A regra do exemplo depende da data de cada depósito e da taxa adotada."
                 }
@@ -87,7 +87,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Na simulação em reais de hoje, Educa+ paga R$ 600 por mês por 5 anos e RendA+ paga R$ 180 por mês por 20 anos. Ignore o valor do dinheiro no tempo nesta primeira soma.",
+              "rever": "Educa+ paga R$ 600 por mês por 5 anos; RendA+, R$ 180 por mês por 20 anos. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -139,8 +139,8 @@
                   "fim": 0,
                   "previsao": 1,
                   "revisao": 15000,
-                  "variacao": "Confira a conta. Qual soma o RendA+ precisa igualar? Em quantas parcelas?",
-                  "ajuste": "Confira o quadro. Multiplique cada prazo por doze e depois pelo pagamento correspondente.",
+                  "variacao": "Teste a sua parcela: multiplique-a pelos meses do RendA+. Chega à soma do Educa+?",
+                  "ajuste": "Veja a unidade de cada espaço: dois pedem meses e dois pedem somas em reais.",
                   "tente": "Considere quando cada parcela fica disponível.",
                   "explanation": "R$ 150 por 240 meses e R$ 600 por 60 meses somam R$ 36 mil cada. A distribuição no tempo é diferente. O Tesouro é o emissor e o preço de venda antecipada pode variar."
                 }

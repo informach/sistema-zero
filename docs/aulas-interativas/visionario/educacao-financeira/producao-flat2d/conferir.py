@@ -16,8 +16,8 @@ Só usa a biblioteca padrão. Confere:
    que saíram da faixa, o primeiro clipe não diz a previsão, a montagem, a mudança nem a justificativa do
    momento Como no vídeo e o segundo clipe não diz as do momento Agora outro caso;
 7. o Na tela de cada parte cita as mesmas âncoras do cenas.json (os dois saem de cenas_dados.py), os
-   textos do Faça você que davam a resposta não voltaram ao faca-voce.json e cada parte tem as três dicas
-   repetidas no ajuste, na variação e no tente;
+   textos do Faça você que davam a resposta não voltaram ao faca-voce.json, o tente é a dica 3 e o ajuste e a
+   variação não repetem as dicas;
 8. nenhum arquivo da produção ou dos roteiros usa travessão ou meia-risca.
 """
 import json
@@ -274,8 +274,12 @@ for cena, trocas in FV_TROCAS.items():
 for aula in json.loads(fv_texto):
     for caso in aula['casos']:
         dicas = caso['hints']
-        if len(dicas) != 3 or caso['ajuste'] != 'Confira o quadro. ' + dicas[0] or caso['variacao'] != 'Confira a conta. ' + dicas[1] or caso['tente'] != dicas[2]:
-            falha(f'faca-voce.json: cena {caso["cena"]} com dica fora do ajuste, da variação ou do tente.')
+        # Revisão do Faça você (22/12/2026): o ajuste e a variação dizem o que observar com palavras próprias, sem
+        # repetir a dica nem começar por "Confira o quadro." ou "Confira a conta."; o tente segue sendo a dica 3.
+        if (len(dicas) != 3 or caso['tente'] != dicas[2]
+                or caso['ajuste'] in dicas or caso['ajuste'].startswith('Confira o quadro. ')
+                or caso['variacao'] in dicas or caso['variacao'].startswith('Confira a conta. ')):
+            falha(f'faca-voce.json: cena {caso["cena"]} com ajuste ou variação repetindo a dica, ou tente fora da dica 3.')
 
 # pontuação da casa
 for pasta in (AQUI, ROTEIROS):

@@ -29,12 +29,12 @@ export const CASOS_WV7: CasosDoVisionario = {
           {
             certo: 33,
             erros: [{ valor: 47, fala: '47 conta também os 14 do meio. Só A é sem eles.' }],
-            outro: 'Confira: 47 usam A; tire os 14 que estão no meio.',
+            outro: 'Confira: dos que usam A, tire os que estão no meio.',
           },
           {
             certo: 25,
             erros: [{ valor: 39, fala: '39 conta também os 14 do meio. Só B é sem eles.' }],
-            outro: 'Confira: 39 usam B; tire os 14 que estão no meio.',
+            outro: 'Confira: dos que usam B, tire os que estão no meio.',
           },
           {
             certo: 72,
@@ -43,7 +43,7 @@ export const CASOS_WV7: CasosDoVisionario = {
               { valor: 58, fala: 'Faltou o meio: os 14 que usam os dois.' },
               { valor: 44, fala: 'Tirou o meio duas vezes: o meio conta uma vez.' },
             ],
-            outro: 'Some as três regiões: 33, 14 e 25.',
+            outro: 'Some as três regiões, cada uma uma vez.',
           },
         ],
         explanation:
@@ -324,8 +324,7 @@ export const CASOS_WV7: CasosDoVisionario = {
   // volta a uma entrada inteira.
   32: [
     {
-      prompt:
-        'A máquina divide por 3 e depois soma 14. Saiu 39. Qual era a entrada? Desfaça um passo.',
+      prompt: 'Saiu 39. Qual era a entrada? Desfaça um passo da máquina.',
       hints: ['Leia a máquina na ordem em que ela rodou. Qual operação desfaz cada passo?'],
       config: {
         passos: [
@@ -346,7 +345,7 @@ export const CASOS_WV7: CasosDoVisionario = {
                 fala: 'O ÷ 3 foi o 1º passo. Do fim para o começo, o + 14 vem antes.',
               },
             ],
-            outro: 'Confira: 39 menos 14.',
+            outro: 'Confira: que conta desfaz o + 14?',
           },
           {
             certo: 75,
@@ -406,7 +405,7 @@ export const CASOS_WV7: CasosDoVisionario = {
       },
     },
     {
-      prompt: 'Nova máquina: − 6 e depois × 4. Saiu 92. Desfaça os passos e ache a entrada.',
+      prompt: 'Nova máquina: − 6 e depois × 4. Saiu 92: desfaça os passos.',
       hints: ['Desfaça do fim para o começo e confira rodando a máquina para a frente.'],
       config: {
         passos: [
@@ -631,13 +630,13 @@ export const CASOS_WV7: CasosDoVisionario = {
   // conferir; e as faixas de erro do momento 2 não dizem mais o quadrado do menor inteiro.
   34: [
     {
-      prompt:
-        '√120: cresça o quadrado até passar de 120 quadradinhos. Toque em + borda, ou arraste o canto.',
-      hints: ['Cresça o quadrado até passar de 120. Depois olhe o quadrado que ainda cabia.'],
+      prompt: 'Cresça o quadrado até passar de 120: toque em + borda ou arraste o canto.',
+      hints: ['Depois de passar, olhe o maior quadrado que ainda cabia em 120.'],
       config: {
         numero: 120,
         plano: ['Passar de 120', 'O que cabe', 'Os vizinhos'],
         semAntecipar: true,
+        pedidoCurto: true,
       },
       solution: {
         menor: 10,

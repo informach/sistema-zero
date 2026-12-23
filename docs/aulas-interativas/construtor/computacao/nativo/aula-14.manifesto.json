@@ -32,7 +32,7 @@
                 "kind": "faisca_game",
                 "prompt": "Monte o filtro. Conte só as observações reais sem repetição.",
                 "hints": [
-                  "O primeiro registro atende aos dois critérios.",
+                  "Faça as mesmas duas perguntas a cada ficha: é ave real? É a primeira vez?",
                   "Ensaio e repetição ficam fora por motivos diferentes."
                 ],
                 "config": {
@@ -58,14 +58,15 @@
                       "nome": "4 · Ave real, primeira vez",
                       "opcoes": ["Deixar fora", "Incluir"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "filtro",
                   "planos": [[1, 0, 0, 1]],
-                  "ajuste": "O registro 1 é real e ainda não apareceu.",
-                  "tente": "Olhe a ficha marcada. Confira o tipo e depois veja se é repetida.",
+                  "ajuste": "Faça as duas perguntas do filtro com o registro 1.",
+                  "tente": "O primeiro registro está certo. Na ficha marcada, pergunte: é ave real? Já apareceu antes?",
                   "explanation": "O filtro deixou duas observações. Cada registro passou pelas mesmas perguntas."
                 }
               }
@@ -87,7 +88,7 @@
                   "cena": "boletim",
                   "historia": "Para fechar a expedição, a turma vai publicar no mural da escola uma notícia da gincana. O rascunho ficou assim: a manchete diz que a turma achou trinta pegadas, mas essa conta incluiu as repetidas; a foto mostra o rosto de um visitante que ninguém consultou; e a ilustração do tatu não diz quem desenhou. “Ficou lindo, pode publicar!” Calma, Zappy: antes, vale fazer três conferências: o número passou pelo filtro? A imagem tem permissão? O crédito diz quem fez? Olhe o rascunho e aponte um problema. Agora pense: qual dos três problemas pode prejudicar uma pessoa de verdade? Por quê? Repare que um boletim bom não é só bonito: ele é conferido, respeita quem aparece e reconhece quem fez. Agora é a sua vez: faça a contagem final das aves e, depois, monte o boletim da estação para o mural.",
                   "titulo": "Antes de publicar",
-                  "quadro": "O filtro confirmou 2 registros. Só o desenho tem permissão.",
+                  "quadro": "Antes de publicar, confira o número, a imagem e o crédito.",
                   "grupos": [
                     {
                       "nome": "Manchete",
@@ -101,14 +102,15 @@
                       "nome": "Crédito",
                       "opcoes": ["Sem nome", "Arte da turma"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "boletim",
                   "planos": [[1, 0, 1]],
                   "ajuste": "O boletim precisa usar o total revisado. Ensaio e duplicação não contam.",
-                  "tente": "Revise a autorização da imagem e o crédito da turma.",
+                  "tente": "A manchete usa o total revisado. Agora a imagem e o crédito: há permissão? Quem fez aparece?",
                   "explanation": "Boletim pronto! Você organizou dados, testou uma regra e publicou no mural simulado com cuidado."
                 }
               }

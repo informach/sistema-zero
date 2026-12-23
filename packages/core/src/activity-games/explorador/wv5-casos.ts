@@ -277,8 +277,7 @@ export const CASOS_WV5: CasosDoVisionario = {
   // em 9.
   22: [
     {
-      prompt:
-        'Comece com 10 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes e tente chegar a 13.',
+      prompt: 'Cada jogada põe 2 ou tira 2. Jogue e tente chegar a 13.',
       config: { montes: [10], alvo: [13], semAntecipar: true },
       solution: {
         registro: [
@@ -346,19 +345,19 @@ export const CASOS_WV5: CasosDoVisionario = {
           {
             certo: 21,
             erros: [
-              { valor: 90, fala: 'Aqui é somar, não multiplicar: 6 mais 15.' },
-              { valor: 9, fala: 'Aqui é somar, não subtrair: 6 mais 15.' },
+              { valor: 90, fala: 'Aqui é somar, não multiplicar.' },
+              { valor: 9, fala: 'Aqui é somar, não subtrair.' },
             ],
-            outro: 'Some as duas quantidades da 1ª dupla: 6 e 15.',
+            outro: 'Some as duas quantidades da 1ª dupla do histórico.',
           },
           {
             certo: 20,
             erros: [
-              { valor: 21, fala: '21 é a soma do começo. Agora some o alvo: 8 mais 12.' },
-              { valor: 96, fala: 'Aqui é somar, não multiplicar: 8 mais 12.' },
-              { valor: 4, fala: 'Aqui é somar, não subtrair: 8 mais 12.' },
+              { valor: 21, fala: '21 é a soma do começo. Agora some as duas quantidades do alvo.' },
+              { valor: 96, fala: 'Aqui é somar, não multiplicar.' },
+              { valor: 4, fala: 'Aqui é somar, não subtrair.' },
             ],
-            outro: 'Confira: some 8 e 12.',
+            outro: 'Confira: some as duas quantidades do alvo.',
           },
         ],
         explanation: 'Isso! A soma fica sempre 21, e (8, 12) soma 20. Não dá para chegar.',
@@ -421,18 +420,18 @@ export const CASOS_WV5: CasosDoVisionario = {
           {
             certo: 19,
             erros: [
-              { valor: 84, fala: 'Aqui é somar, não multiplicar: 7 mais 12.' },
-              { valor: 5, fala: 'Aqui é somar, não subtrair: 7 mais 12.' },
+              { valor: 84, fala: 'Aqui é somar, não multiplicar.' },
+              { valor: 5, fala: 'Aqui é somar, não subtrair.' },
             ],
-            outro: 'Some as duas quantidades da 1ª dupla: 7 e 12.',
+            outro: 'Some as duas quantidades da 1ª dupla do histórico.',
           },
           {
             certo: 20,
             erros: [
-              { valor: 19, fala: '19 é a soma do começo. Agora some o alvo: 10 mais 10.' },
-              { valor: 0, fala: 'Aqui é somar, não subtrair: 10 mais 10.' },
+              { valor: 19, fala: '19 é a soma do começo. Agora some as duas quantidades do alvo.' },
+              { valor: 0, fala: 'Aqui é somar, não subtrair.' },
             ],
-            outro: 'Confira: some 10 e 10.',
+            outro: 'Confira: some as duas quantidades do alvo.',
           },
         ],
         explanation: 'Isso! A soma fica sempre 19, e (10, 10) soma 20. Não dá para chegar.',
@@ -475,7 +474,7 @@ export const CASOS_WV5: CasosDoVisionario = {
       },
     },
     {
-      prompt: 'Agora um monte de 9 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes; alvo 16.',
+      prompt: 'Agora um monte de 9. Cada jogada põe 2 ou tira 2: tente chegar a 16.',
       hints: [
         'Para a prova valer para qualquer jogada, olhe o que +2 e −2 fazem com a sobra, não só o histórico.',
       ],

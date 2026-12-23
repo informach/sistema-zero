@@ -62,7 +62,7 @@
                   "cena": "porta",
                   "planos": [[1, 0]],
                   "ajuste": "O ingresso válido deveria mudar o primeiro estado.",
-                  "tente": "O segundo visitante passou sem ingresso. Revise a transição após a passagem.",
+                  "tente": "O ingresso já abre a catraca. Mas o segundo visitante passou sem ingresso: o que acontece depois da passagem?",
                   "explanation": "Um ingresso liberou uma única passagem. O último evento foi ignorado com a catraca fechada."
                 }
               }
@@ -106,7 +106,7 @@
                   "cena": "evento",
                   "planos": [[1, 0]],
                   "ajuste": "A regra de entrada estava correta. Preserve a abertura com ingresso.",
-                  "tente": "O prazo acabou com a catraca aberta. Mude o estado nesse evento.",
+                  "tente": "A entrada com ingresso continua certa. Agora o fim do prazo: em que estado a catraca fica?",
                   "explanation": "O ingresso abriu a catraca e o prazo a fechou. A última passagem foi bloqueada."
                 }
               }

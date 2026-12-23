@@ -2,8 +2,8 @@
  * A sala online do laboratório (Etapa 6.4), na aba "Quatro jogadores": só aparece quando o host
  * passou o adaptador (`multiplayerOnline`, só a equipe). Abre a sala do projeto salvo na conta,
  * mostra o código para as outras pessoas da equipe e monta a tela do jogo da sala com a execução
- * online, no mesmo documento da prévia que a sala local usa. O Turtle (MP-22) roda na execução
- * Python protegida, com a admissão da partida online.
+ * online, no mesmo documento da prévia que a sala local usa. Os motores Python (o Turtle na MP-22 e o
+ * Pygame Zero) rodam na execução Python protegida, com a admissão da partida online.
  */
 
 import {
@@ -44,6 +44,7 @@ function problemText(code: string, child: boolean): string {
 
 const IDLE: OnlineLabState = {
   phase: 'idle',
+  preparing: false,
   room: null,
   info: null,
   isHost: false,
@@ -168,7 +169,9 @@ export function OnlineRoomSection({
   const info = state.info
   const status =
     state.phase === 'opening'
-      ? t('online.opening')
+      ? state.preparing
+        ? t('online.preparing')
+        : t('online.opening')
       : state.reconnecting
         ? t('online.reconnecting')
         : state.phase === 'playing'

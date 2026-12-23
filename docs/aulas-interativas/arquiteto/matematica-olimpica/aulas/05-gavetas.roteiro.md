@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões. Depois do jogo, o vídeo 3 revisa com critério uma solução escrita em linhas, com o engano comum da aula, e fecha a aula.
 
-1. **Como no vídeo:** Quantas peças garantem 5 numa caixa? Monte o pior caso: 4 em cada. Rever: “No vídeo: Quem garante não conta com a sorte. Monta o pior caso e põe mais um.”
-2. **Agora outro caso:** Agora 3 caixas e a mesma meta: 5 numa. Pior caso: ponha sem deixar 5 numa. Toque na caixa para pôr. Rever: “No vídeo: Testar muitas vezes mostra o que é comum, não o que é garantido.”
+1. **Como no vídeo:** Quantas peças garantem 5 numa caixa? Comece pelo pior caso. Rever: “No vídeo: Quem garante não conta com a sorte. Monta o pior caso e põe mais um.”
+2. **Agora outro caso:** Agora 3 caixas, a mesma meta. Monte o pior caso: toque numa caixa para pôr. Rever: “No vídeo: Testar muitas vezes mostra o que é comum, não o que é garantido.”
 
 **Verificação da apostila:** Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 4 caixas? Referência para quem acompanha: Sem quatro, cabem no máximo três por caixa: 12; mais uma garante quatro.
 

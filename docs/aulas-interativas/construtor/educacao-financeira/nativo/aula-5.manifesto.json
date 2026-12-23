@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Capital de R$ 80. A taxa é 10% por período. Nos juros simples, use sempre os R$ 80.",
+              "rever": "Dedé pegou emprestado, e os juros vieram sempre sobre o valor do começo. Toque num lançamento para incluir ou retirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -35,7 +35,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 9,
-                  "depois": "Quanto dos R$ 96 corresponde apenas a juros?",
+                  "depois": "Dos R$ 96, quanto é só de juros?",
                   "titulo": "Juros simples",
                   "consulta": "Capital de R$ 80. A taxa é 10% por período. Nos juros simples, use sempre os R$ 80.",
                   "painel": {
@@ -56,7 +56,7 @@
                   "inicio": [[0, 2]],
                   "fim": 0,
                   "ajuste": "Procure os dois períodos pedidos. Um depósito não é juro.",
-                  "tente": "Oito é o acréscimo de um período. Junte os dois.",
+                  "tente": "O montante tem o capital dentro. Separe o que veio de juros.",
                   "explanation": "O capital foi oitenta. Os dois acréscimos iguais somam dezesseis. O montante é noventa e seis."
                 }
               }
@@ -64,7 +64,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Os dois caminhos começam em R$ 100 e chegam a R$ 110. No segundo período a taxa continua em 10%.",
+              "rever": "Na bola de neve, a neve nova gruda em tudo o que já se juntou. Toque numa peça e depois no espaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -100,7 +100,7 @@
                   "inicio": [[2, 0]],
                   "fim": 2,
                   "ajuste": "Comece ambos em cento e dez no segundo período. Só a base do cálculo muda.",
-                  "tente": "Os dez de juros do primeiro período também entraram na segunda base.",
+                  "tente": "Olhe o que a base de cento e dez tem a mais.",
                   "explanation": "Dez por cento dos dez reais de juros dão mais um real. A taxa ficou igual e a base aumentou."
                 }
               }

@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Leve cada cartão para a sua casa. Conte as placas, as barras e os cubinhos.",
+                "prompt": "Que número o material mostra? Leve cada cartão para a sua casa.",
                 "hints": [
                   "Conte as placas: é o algarismo das centenas. Depois as barras e os cubinhos.",
                   "Toque num cartão e depois na casa."
@@ -55,7 +55,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora sem peças: forme o maior número com 0, 4 e 5.",
+                "prompt": "Agora sem material. Forme o maior número com estes três cartões.",
                 "hints": [
                   "A casa das centenas vale mais. Comece por ela.",
                   "O zero não pode ficar na frente."

@@ -58,7 +58,7 @@ export function EditorMultiplayerPanel(): JSX.Element {
   // Quem só observa (aula ao vivo) não roda o jogo: perder a autoria no meio encerra a partida.
   const execution = useStudioExecution()
   const author = execution.editingAccess === 'author'
-  // O Turtle roda cada tela pelo ambiente Python do editor, lido na hora (não no render).
+  // Os motores Python rodam cada tela pelo ambiente Python do editor, lido na hora (não no render).
   const environment = useStudioRuntimeEnvironment()
   const host = useRef({ environment, execution })
   host.current = { environment, execution }
@@ -137,15 +137,16 @@ export function EditorMultiplayerPanel(): JSX.Element {
       onChange: setState,
     }
 
-    /** As telas do Turtle: uma execução Python protegida por vaga, com a admissão da partida. */
+    /** As telas Python: uma execução protegida por vaga, com a admissão da partida. */
     function pythonHost(): LabPythonHost | undefined {
       if (!stores) return undefined
       const store = stores.project
       return {
-        supports(project) {
+        supports(project, engineId) {
           return pythonReleaseOpensMultiplayer(
             host.current.environment?.catalog,
             (project as { runtime?: StudioRuntimeSelection }).runtime,
+            engineId,
           )
         },
         async revision(project, signal) {

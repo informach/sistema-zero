@@ -1,6 +1,6 @@
 # Aula 8 · Área e perímetro são perguntas diferentes
 
-Contar a área de um retângulo por linhas iguais e achar a área que sobra tirando o pedaço que saiu, sem confundir área com a soma dos lados. · Faça você: Quantos quadradinhos tem o retângulo todo, de 5 por 7? Complete o registro. Depois, outro caso: Agora 7 por 6, tirando um pedaço de 3 por 2. Tire o pedaço e diga quanto sobra. · Plano do jogo: Área toda · Tirar o pedaço · O que sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Contar a área de um retângulo por linhas iguais e achar a área que sobra tirando o pedaço que saiu, sem confundir área com a soma dos lados. · Faça você: Quantos quadradinhos tem o retângulo todo? Complete o registro. Depois, outro caso: Tire o pedaço e digite quantos quadradinhos sobram. · Plano do jogo: Área toda · Tirar o pedaço · O que sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/08-medidas.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

@@ -1,5 +1,62 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O Faça você de Matemática, Explorador ao Realizador, no tablet deitado (22/12/2026)
+
+Régua: `docs/aulas-interativas/REVISAO-DAS-EXPERIENCIAS.md`; os dados e as falas moram no core (seção de mesmo
+assunto no CLAUDE.md de lá). Nos componentes de `activity-library/games/explorador/`:
+- O número que é a resposta de uma lacuna anterior não aparece no registro antes de ela ser registrada (fica
+  "__"): tabela, área, guardar e vistas do Construtor (`k*`) e a pirâmide (`n2-piramide`, "__ ÷ 3"). A régua
+  do unidade esconde o último número até trocar os quilos.
+- `kit-aulas.tsx`: a previsão (`PrevisaoAula`) com três opções ou pergunta longa fica mais baixa (`denso`), e o
+  selo da previsão quebra em duas linhas; `k2-area` ajusta a casa da malha ao espaço (`areaCasa`, até 10 × 10);
+  `k3-caixas` cabe com 6 caixas e mais de 8 peças; `k5-tempo` põe a lacuna depois do rótulo.
+- Medido na prévia (`?curso=<faixa>&aula=N[&momento=2]` do `serve.ts` do community-kids) a 1024 × 768: os 446
+  momentos com o balão em até duas linhas e nada vazando nem rolando dentro do tabuleiro.
+
+## O Faça você de Educação financeira, Explorador ao Realizador (22/12/2026)
+
+- `explorador/aula-ct-financas.tsx` (Construtor ao Realizador): duas caixas, `.ct-dados` (consulta e
+  quadro) e `.ct-passo` (exemplo resolvido, calculadora, previsão, registro, peças soltas, pergunta e
+  botões; as peças ficam embaixo dos espaços na tela estreita, como um banco de palavras). A
+  nova condição (`novaCondicao`) fica no passo enquanto se calcula e, resolvida, desce para os dados
+  quando o quadro conferido tem até três linhas (`revisaoNosDados`). Com 900 px ou mais viram duas colunas (`construtor-aula-financas.css`); na tela estreita são
+  `display: contents`. Três ou mais espaços de ligar ficam dois por linha.
+- "Ver como": as peças de treino (`TREINO_EXTRATO`, `TREINO_LIGAR`, `TREINO_ETAPAS`) entram também no
+  extrato, que antes incluía o primeiro lançamento do caso e mostrava o total dele. A fala de cada passo
+  diz o que a cena mostra (`falaDoExemplo`). O mesmo no `aula-exp-financas.tsx` (Explorador).
+- A previsão mostra a própria pergunta junto das opções (`.ct-hipotese strong`; o Ouvir lê pergunta e
+  opções). O "Ver exemplo resolvido" do Realizador (`recursos`) só aparece depois dela: no teste fica
+  no passo, no cálculo vai para os dados e na explicação final sai.
+- Jogos das bibliotecas (`construtor-financeira/`): no "Ver cálculo", tabela com 9 linhas ou mais fica
+  compacta, e a "Como o saldo cresce?" põe gráfico e observação ao lado da tabela (`.cresce`,
+  `investigacoes.js`). O `close` do `#library` em `arquiteto.js` e `arquiteto-intermediario.js` ignora o
+  fechamento depois do `destroy`.
+- Testes: `tests/aulas-financeiras.test.ts` (fixture `aulas-financeiras-dom.fixture.tsx`). Tela:
+  `/faca-voce?manifesto=<faixa>/educacao-financeira/<n>` do `serve.ts` do community-kids.
+
+## O Faça você da Computação, Explorador ao Realizador, no tablet deitado (22/12/2026)
+
+Régua: `docs/aulas-interativas/REVISAO-DAS-EXPERIENCIAS.md`. Cada faixa tem o seu componente em
+`activity-library/games/explorador/aula-<exp|ct|iv|aq|vs|rl>-computacao.tsx`; todas viram duas colunas
+(desenho/painel de um lado, escolhas, status e Testar do outro) com o palco largo, e ficam numa coluna só no
+estreito, como antes:
+- Explorador (`faisca-aula-exp-computacao.css`): `@container (min-width: 640px)` põe o desenho
+  (`.ix-praca`, `.ix-mapa`, `.ix-prensa`, `.ix-trem`, `.ix-paisagem`) na coluna 1 e o resto na 2, por linha
+  (`.ix-previsao` é o status do trem). O "Ver como" usa a peça de `EXEMPLO` por cena, fora da resposta (a
+  fixture confere); a obra não tem "Ver como" (o plano já vem montado). A peça da campainha é "Botão".
+- Construtor e Inventor: `.mt-corpo`/`.mt-lado` e `.au-corpo`/`.au-mesa`/`.au-lado` (`display: contents` no
+  estreito; duas colunas a partir de `@container (min-width: 660px)`). O título do clipe fica só para o leitor
+  de tela e o quadro vai ao topo (menos no fórum, na ajuda e no sinal do Inventor). O "Ver exemplo" usa o
+  `config.exemplo`; sem ele, volta o exemplo antigo.
+- Arquiteto e Visionário: `.ea-corpo` > `.ea-mesa` + `.ea-comandos` (CSS no fim de
+  `faisca-aula-aq-computacao.css`, que o Visionário também usa), a partir de 660 px; `data-curtas` na
+  `.ea-blocos` põe nome e opções numa linha. A árvore da cena `arvore` (`estacao-painel.tsx`) tem o Sim e o Não
+  de cada pergunta.
+- Realizador: `ofc-mesa`/`ofc-palco`/`ofc-comandos` (a partir de 660 px); com `passo-k` (k > 0), os grupos antes
+  de k ganham `data-certo` e o status diz "O começo está certo. Revise • …".
+- Medido na prévia (`community-kids/e2e-scenes/fixtures/serve.ts`) em 1024 × 768 e 1180 × 820: a pergunta,
+  o jogo e os controles cabem sem rolar. Testes: `tests/aulas-<faixa>-computacao.test.ts` (fixtures DOM).
+
 ## A Oficina do Bairro (Computação do Realizador): exemplo e números próprios (22/12/2026)
 
 - `explorador/aula-rl-computacao.tsx`: o "Ver exemplo" usa o plano da cena (`config.exemplo`, conferido no
@@ -66,8 +123,40 @@ investigação do avançado no índice do gabarito).
   no jogo com Conferir (três controles) eles seguem embaixo e o palco encolhe.
 - `faisca-game-stage.tsx`: `avancou` põe borda verde e o Zappy falando quando só a primeira parte
   está certa (`aula_computacao` e `aula_financas`).
+- Educação financeira 3 (23/12/2026): `aula-financas.tsx` desenha as barracas e a trilha com a arte
+  do vídeo (`aula-financas-arte.ts`, gerado por `scripts/cursos/estudio/arte_barracas.py`: mude a arte
+  lá). As placas viram (`ef-vira`) antes da segunda escolha. Tela:
+  `community-kids/e2e-scenes/faisca-barracas.spec.ts`.
+- Educação financeira 4 (23/12/2026): a `Caixa` do `aula-financas.tsx` é a do vídeo, em camadas (fundo,
+  fichas, frente e tampa; `aula-financas-caixas-arte.ts`, gerado por `scripts/cursos/estudio/arte_caixas.py`).
+  Fechada, ela não desenha as fichas nem diz a quantidade no `aria-label`: a quantidade é a resposta.
+  `guardar` responde 2, 3 ou 4 (antes, quem trouxe a ficha) e nenhuma cena aceita mais de uma resposta:
+  o manifesto antigo da aula 4 deixa de valer, então importe o novo junto com o deploy. Tela:
+  `community-kids/e2e-scenes/faisca-caixas.spec.ts`.
 - Para ver as 27 aulas: `e2e-scenes/fixtures/serve.ts` do community-kids, `/faca-voce?aula=N`
   (Matemática) ou `?manifesto=computacao/N` e `?manifesto=educacao-financeira/N`, com `&momento=2`.
+- **As outras faixas (22/12/2026, a mesma régua):** a "história" (a fala inteira do vídeo) saiu
+  da tela em todas as faixas; só fica a "orientação" de `aula_rl_computacao` (Realizador), porque o
+  mesmo jogo serve às formações dos pais e dos educadores, que não têm o vídeo. O Rever fala ao
+  abrir na Faísca e no Explorador (`reverFalaAoAbrir`: `DA_FAISCA` e as mecânicas `aula_exp_*`). A
+  coluna da dica e do recomeçar (900 px ou mais) vale para todo `.sz-faisca-faca` com até dois
+  controles (o Arquiteto em diante não tem `data-sz-faixa`, então a regra não depende dele); o
+  jogo com Conferir só muda na Faísca, e os controles ficam na linha do palco (`grid-row: 2`)
+  mesmo com o recado da conta embaixo dele. O avanço parcial é `avancouNaAula(mecânica, marcas)`
+  (`faisca-game-stage.tsx`): `etapa-2` sem `ajustar` nas aulas em duas partes (`aula_computacao`,
+  `aula_financas`, `aula_exp_computacao`, `aula_exp_financas`, `aula_ct_financas`) e, na
+  Computação do Construtor ao Realizador (o plano inteiro de uma vez), a recusa em `passo-1` ou
+  depois (ou a marca `avancou` do Realizador). O título "Faça você" já era só para o leitor de
+  tela em todas as faixas (o chip vale para todo `faisca-game`). Teste:
+  `tests/faca-voce-faixas.test.tsx` (manifestos reais e o avaliador do core). Ver no navegador:
+  `?manifesto=<faixa>/<curso>/<n>` (seção da fixture no CLAUDE.md do community-kids).
+- **A tela enxuta fora da Faísca (22/12/2026, 1024 × 768):** o `.sz-faisca-faca` da Faísca leva
+  `data-faca-da-faisca`; nas outras faixas, com 900 px ou mais, o `faisca-games.css` encolhe o que
+  fica em volta do jogo (Zappy `.fg-zappy` de 104 para 80 px, balão de 28 para 24 px, `.fg-rever`
+  de 56 para 48 px, vãos de 16 para 12 px e os do chip e da linha de "Guardado" de 20 para 8 px). A
+  orientação do Realizador virou o botão "Orientação" na linha dos momentos, ao lado do Rever
+  (abrir um fecha o outro); a faixa inteira acima dos momentos saiu. Medido na prévia: o fim do jogo
+  fica a até 724 px em 1024 × 768 em todas as faixas.
 
 ## A casca do Realizador no player de prova (19/12/2026)
 
@@ -786,8 +875,11 @@ Desenho completo: `docs/voz-do-zappy.md`, "A voz do Zappy na plataforma".
 
 ## Sala online do laboratório do Multiplayer (Etapa 6.4, 08/12/2026)
 
-- `routes/multiplayer.ts` (`shell.routes.multiplayer`): só a equipe (`isPrivilegedRole`; os outros
-  veem 404 sem borda). Criar pede ao Members o bilhete da cópia selada de QUEM PEDE
+- `routes/multiplayer.ts` (`shell.routes.multiplayer`) exige sessão própria (Etapa 5.5).
+  Sem sessão, a rota retorna 401. Suporte e crachá recebem 403. A gestão pelo responsável exige a
+  sessão da conta adulta. A borda exige conta ativa e o serviço decide o acesso pela `HostingPolicy`.
+  O laboratório do editor continua restrito à equipe e `kids-bff-policy.ts` bloqueia a rota do
+  perfil infantil até a MP-45. Criar pede ao Members o bilhete da cópia selada de QUEM PEDE
   (`getCreationDownload('studio', id, STUDIO_SEALED_STORAGE_READER)`), confere com
   `signCreationDownload`, assina os endereços e chama `gatewayFetchDual` (JWT + prova HMAC). As
   regras nunca passam pelo BFF. Entrar devolve lugar, bilhete e `MULTIPLAYER_SOCKET_URL` (sem ela,

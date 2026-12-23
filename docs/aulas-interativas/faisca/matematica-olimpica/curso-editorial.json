@@ -640,46 +640,70 @@
         {
           "key": "ideia",
           "titulo": "A casa do começo não é passo",
-          "fala": "[upbeat, welcoming voice] A Debinha está jogando um jogo de trilha. O pino dela está na casa do começo, e ela tirou três no dado. [curious] Até onde o pino vai? [short pause] [curious] Posso contar a casa do começo? [engaging, energetic, conversational voice] Repare, Zappy: a casa onde o pino está não conta. Ela é o começo, e ali ainda não teve nenhum passo. Cada pulo para a casa vizinha é um passo. [confident, clear, unhurried voice] Um, dois, três. [pleased, lively voice] Olha só onde o pino parou: três pulos, três passos. [upbeat, encouraging voice] Mostre com o dedo: pule de casa em casa e conte junto, um, dois, três. [short pause] Agora imagine que o caminho é feito de pedras.",
+          "fala": "[warm, welcoming voice] Oi! Hoje a Debinha escolheu um jogo de trilha! [engaging, conversational voice] Este é o pino dela. Ele está na casa do começo, do lado da bandeira. [excited] A Debinha jogou o dado, e saiu três! O pino vai andar três passos. [curious] Em que casa ele vai parar? Aponte para ela. [short pause] [curious] Posso contar a casa do começo? [engaging, conversational voice] Boa pergunta, Zappy! Repare: a casa onde o pino está não conta. Ele ainda não saiu do lugar! Cada pulo para a casa vizinha é um passo. [confident, clear, unhurried voice] Vamos contar: um, dois, três. [pleased, lively voice] Três passos! O pino parou na casa do cogumelo. [engaging, conversational voice] Agora ele voltou para a bandeira, e o pino é o seu dedo! [upbeat, encouraging voice] Pule três casas e conte cada pulo. [short pause] [pleased, lively voice] Seu dedo parou no cogumelo? Então você contou só os pulos! [curious] E se a trilha fosse de pedras, e o pino fosse a Debinha?",
           "naTela": [
             [
-              "A Debinha está jogando um jogo de trilha.",
-              "vista de cima do tabuleiro de trilha, com a casa do começo marcada e Debinha ao lado"
+              "Hoje a Debinha escolheu um jogo de trilha!",
+              "Helena acena de perto e a cena abre na sala, com a Debinha à mesa do jogo"
             ],
-            ["ela tirou três no dado", "o dado mostra três pintas"],
-            ["Até onde o pino vai?", "pausa com o pino parado na casa do começo"],
+            [
+              "do lado da bandeira",
+              "vista de cima do tabuleiro, com o pino na casa da bandeira e um desenho em cada casa"
+            ],
+            ["saiu três", "o dado rola e para com três pintas"],
+            [
+              "Em que casa ele vai parar?",
+              "pausa com o pino parado na casa do começo, sem nenhuma pista da chegada"
+            ],
             [
               "Posso contar a casa do começo?",
-              "o Zappy aparece fora do tabuleiro e faz a pergunta"
+              "o Zappy aparece ao lado do tabuleiro e faz a pergunta"
             ],
-            ["a casa onde o pino está não conta", "a casa do começo fica cinza e não ganha número"],
             [
-              "Um, dois, três.",
-              "o pino dá um pulo em arco a cada número, e cada casa de chegada ganha o seu número"
+              "a casa onde o pino está não conta",
+              "a casa da bandeira ganha contorno e continua sem número"
             ],
-            ["Mostre com o dedo", "pausa com o trajeto dos três pulos visível"]
+            [
+              "Cada pulo para a casa vizinha é um passo.",
+              "um arco tracejado liga a casa da bandeira à primeira casa"
+            ],
+            [
+              "um, dois, três.",
+              "o pino dá um pulo a cada número, e a casa de chegada ganha o seu número"
+            ],
+            [
+              "Pule três casas e conte cada pulo.",
+              "pausa com o pino de volta na bandeira e a trilha limpa"
+            ]
           ]
         },
         {
           "key": "exemplo",
           "titulo": "Pedra por pedra",
-          "fala": "[engaging, energetic, conversational voice] No jogo de trilha, o pino só conta um passo quando sai do lugar. Vamos brincar de ser o pino? No jardim, tem uma fila de pedras, e a Debinha está na primeira, a pedra do começo. Ela vai avançar pulando de pedra em pedra. Para não se perder, dá para pular com o dedo e contar cada pulo. Onde o último pulo para, é ali que ela chega. [upbeat, encouraging voice] Olhe o caminho da Debinha. A Debinha vai avançar dois espaços. [curious] Até onde ela chega? Mostre com o dedo. [short pause] [upbeat, encouraging voice] Agora é a sua vez! Leve a Debinha dois pulos adiante.",
+          "fala": "[warm, welcoming voice] No jogo de trilha, o pino andou de casa em casa. [excited] Agora quem vai pular é a Debinha! [engaging, conversational voice] Ela está no rio rasinho, na pedra do começo, do lado da bandeira. Olhe a placa: cada pezinho é um pulo. [pleased, lively voice] Três pezinhos! Vou dar três pulos! [curious] Em que pedra ela vai contar o um? Aponte para ela. [short pause] [engaging, conversational voice] É nesta aqui, depois do primeiro pulo! Na pedra do começo, ela ainda não saiu do lugar. [confident, clear, unhurried voice] Conte com a Debinha: um, dois, três. [pleased, lively voice] Três pulos, e ela chegou! [engaging, conversational voice] Avançar um espaço é isso: dar um pulo para a pedra vizinha. [curious] A Debinha voltou para o começo, e a placa mudou. Agora são dois pezinhos: ela vai avançar dois espaços. Até onde ela chega? Mostre com o dedo. [short pause] [upbeat, encouraging voice] Agora é a sua vez! Leve a Debinha até a pedra certa!",
           "naTela": [
             [
-              "No jardim, tem uma fila de pedras",
-              "visual do jogo: a fila de pedras no jardim, com Debinha na pedra do começo"
+              "Agora quem vai pular é a Debinha!",
+              "o jogo de trilha dá lugar ao rio, com a Debinha na pedra do começo e a bandeira laranja"
             ],
-            ["dá para pular com o dedo", "a mão de Helena aparece ao lado da fila, sem pular"],
-            ["Onde o último pulo para", "a pedra do começo continua marcada como começo"],
+            ["cada pezinho é um pulo", "a placa do jogo aparece de perto, com três pezinhos"],
+            ["Vou dar três pulos!", "a Debinha fala de perto com a própria voz"],
+            ["Em que pedra ela vai contar o um?", "pausa com a Debinha parada na pedra do começo"],
+            ["É nesta aqui, depois do primeiro pulo!", "a pedra vizinha ganha contorno"],
             [
-              "A Debinha vai avançar dois espaços.",
-              "as pedras ficam paradas; nenhuma ganha número"
+              "um, dois, três.",
+              "a Debinha pula uma pedra a cada número, com o arco e as bolinhas do jogo"
             ],
-            ["Até onde ela chega?", "pausa final com Debinha na pedra do começo"],
             [
-              "Agora é a sua vez!",
-              "Helena em plano médio ao lado da trilha com a Debinha no começo"
-            ]
+              "dar um pulo para a pedra vizinha",
+              "um arco entre duas pedras vizinhas repete o que é um espaço"
+            ],
+            [
+              "a placa mudou",
+              "a Debinha está de volta no começo, sem arcos nem números; a placa mostra dois pezinhos"
+            ],
+            ["Até onde ela chega?", "pausa com o desafio inicial do jogo inteiro na tela"],
+            ["Agora é a sua vez!", "Helena em plano médio ao lado da placa e das pedras do desafio"]
           ]
         }
       ],
@@ -723,48 +747,79 @@
         {
           "key": "ideia",
           "titulo": "Sem buraco e sem peça em cima",
-          "fala": "[upbeat, welcoming voice] O Dedé está montando o tapete de encaixe do quarto. Ele quer cobrir o cantinho todo com as peças. [engaging, energetic, conversational voice] Ele encaixou uma peça aqui e outra ali. [curious] Ficou bom? [short pause] [engaging, energetic, conversational voice] Repare: ficou um buraco no meio, dá para ver o chão. Então ele empurra a peça até encostar. [curious] E se uma peça ficar em cima da outra? [engaging, energetic, conversational voice] Também não vale, Zappy, porque sobra um pedaço sem cobrir. [pleased, lively voice] Pronto: o cantinho ficou todo coberto. Para cobrir direitinho: nenhum buraco e nenhuma peça em cima da outra. [upbeat, encouraging voice] Aponte onde estava o buraco. [short pause] E se a peça só couber quando a gente virar?",
+          "fala": "[upbeat, welcoming voice] Oi! Vem espiar o quarto do Dedé! [excited] Ele está montando um tapete espacial! [engaging, conversational voice] Tá vendo essa linha tracejada no chão? É esse espaço que ele quer cobrir. Primeiro vem a peça da lua. Depois, a do foguete. [curious] Espere um pouquinho. Onde é que ainda dá pra ver o chão? Aponte com o dedo. [short pause] [warm] Bem aqui, entre as duas peças! Ficou um buraco no meio. [encouraging] Vamos deslizar o foguete até encostar na lua. [pleased] Olha só como ficou! [curious] E se uma peça ficar em cima da outra? [thoughtful] Vamos testar, Zappy? Lá vai o foguete, passando por cima da peça da lua. [curious] E agora, onde apareceu o chão? [short pause] [engaging, conversational voice] Ali, na beiradinha! Vamos trazer o foguete de volta. [pleased] Agora sim! Nenhum buraco e nenhuma peça em cima da outra. [curious] Mas o Dedé quer um tapete maior. Olhe a peça das estrelas. Ela está em pé ou deitada? [short pause] [warm] Deitada! Será que vai caber assim?",
           "naTela": [
+            ["Oi! Vem espiar o quarto do Dedé!", "Helena acena de perto no quarto"],
+            ["Ele está montando um tapete espacial!", "mostrar o Dedé e o tema espacial do quarto"],
             [
-              "O Dedé está montando o tapete de encaixe",
-              "vista de cima do canto do quarto, com o contorno tracejado do tapete e Dedé agachado ao lado"
+              "Tá vendo essa linha tracejada no chão?",
+              "mostrar o chão entre as duas peças e o espaço tracejado vazio"
             ],
-            ["Ele encaixou uma peça aqui e outra ali.", "duas peças entram, com um vão entre elas"],
-            ["Ficou bom?", "pausa com o vão visível"],
-            ["ficou um buraco no meio", "o vão ganha contorno pulsante"],
-            ["ele empurra a peça até encostar", "a peça desliza e fecha o vão"],
+            ["Primeiro vem a peça da lua.", "deslizar a lua e depois o foguete deixando um vão"],
+            [
+              "Onde é que ainda dá pra ver o chão? Aponte com o dedo.",
+              "esperar com o vão aberto e sem pistas"
+            ],
+            [
+              "Bem aqui, entre as duas peças!",
+              "destacar o chão no vão e deslizar a peça do foguete até fechar"
+            ],
             [
               "E se uma peça ficar em cima da outra?",
-              "o Zappy, na beira do quadro, faz a pergunta; uma peça sobe em cima da outra, aparece um pedaço vazio e a peça volta"
+              "Zappy pergunta com a própria voz ao lado do tapete"
             ],
             [
-              "Aponte onde estava o buraco.",
-              "pausa com o tapete coberto e uma marca leve onde era o vão"
+              "Vamos testar, Zappy?",
+              "passar o foguete por cima da peça da lua deixando o chão à direita à vista"
+            ],
+            ["E agora, onde apareceu o chão?", "esperar com as peças sobrepostas"],
+            ["Ali, na beiradinha!", "realçar a borda descoberta e devolver o foguete até encostar"],
+            ["Nenhum buraco e nenhuma peça em cima da outra.", "Helena apresenta o tapete coberto"],
+            [
+              "Olhe a peça das estrelas. Ela está em pé ou deitada?",
+              "mostrar a peça de estrelas separada do tapete"
             ]
           ]
         },
         {
           "key": "exemplo",
           "titulo": "Girar para caber",
-          "fala": "[engaging, energetic, conversational voice] No tapete de encaixe do Dedé, sobrou um lugar comprido em pé, e a última peça estava deitada. [curious] Ela cabe assim? [short pause] [thoughtful] Ih, não coube! [engaging, energetic, conversational voice] Deitada, ela fica sobrando para fora. Então o Dedé gira a peça e testa de novo. [pleased, lively voice] Em pé, ela encaixa certinho! Quando a peça não cabe deitada, dá para girar e testar em pé. [upbeat, encouraging voice] Vamos experimentar outro encaixe? Tem um quadrado tracejado e duas peças. Será que as duas cobrem o quadrado, sem buraco? [short pause] [upbeat, encouraging voice] Agora é a sua vez! Encaixe as duas peças para cobrir o quadrado.",
+          "fala": "[warm, welcoming voice] O Dedé fez um tapete espacial com a lua e o foguete. As peças ficaram juntinhas, sem buraco. [upbeat] Agora ele quer aumentar o tapete! Olhe o espaço novo, aqui do lado. É alto e estreito. [engaging, conversational voice] A peça das estrelas está deitada. [curious] Será que ela cabe assim? [short pause] [surprised] Ih, não coube! [warm] É, Dedé. Sobrou um pedaço pra fora e ficou um buraco embaixo. [curious] Como você viraria essa peça? Mostre com as mãos. [short pause] [encouraging] Vamos girar a peça das estrelas e tentar de novo. [pleased] Encaixou! Quando a peça não cabe deitada, dá para girar e testar em pé. [engaging, conversational voice] Vamos brincar de encaixar também? Aqui tem um quadrado tracejado e duas peças. [curious] Como você cobriria o quadrado sem deixar buraco? [short pause] [upbeat, encouraging voice] Agora é a sua vez! Arraste as duas peças para cobrir o quadrado. Depois, tente cobrir um retângulo com três peças. Se quiser girar uma peça, toque nela e toque de novo!",
           "naTela": [
             [
-              "No tapete de encaixe do Dedé, sobrou um lugar comprido em pé",
-              "o lugar vazio, alto e estreito, pulsa; a peça deitada espera ao lado"
-            ],
-            ["Ela cabe assim?", "pausa com a peça deitada sobre o lugar, sobrando para fora"],
-            ["Ih, não coube!", "o Dedé fala"],
-            ["Então o Dedé gira a peça", "a peça gira um quarto de volta em torno do centro"],
-            ["Em pé, ela encaixa certinho!", "a peça desce no lugar"],
-            [
-              "Tem um quadrado tracejado e duas peças.",
-              "troca para o visual do jogo: o quadrado tracejado na grade e as duas peças fora dele"
+              "O Dedé fez um tapete espacial com a lua e o foguete.",
+              "retomar o quarto do Dedé e o tapete já montado"
             ],
             [
-              "Será que as duas cobrem o quadrado, sem buraco?",
-              "pausa final; as peças não se mexem"
+              "Olhe o espaço novo, aqui do lado.",
+              "destacar a faixa estreita tracejada ao lado do tapete"
             ],
-            ["Agora é a sua vez!", "Helena em plano médio ao lado das peças fora do quadrado"]
+            [
+              "A peça das estrelas está deitada.",
+              "levar a peça horizontal até o topo do espaço novo"
+            ],
+            ["Será que ela cabe assim?", "esperar com a peça deitada e a sobra visível"],
+            ["Ih, não coube!", "Dedé fala com a voz dele ao lado do tapete"],
+            ["Sobrou um pedaço pra fora", "destacar primeiro a sobra e depois o vão embaixo"],
+            ["Como você viraria essa peça? Mostre com as mãos.", "esperar o gesto antes do giro"],
+            [
+              "Vamos girar a peça das estrelas e tentar de novo.",
+              "afastar a peça, girar um quarto de volta e encaixar na faixa"
+            ],
+            ["Encaixou!", "conferir a faixa coberta de alto a baixo"],
+            ["Vamos brincar de encaixar também?", "voltar à Helena para o convite"],
+            [
+              "Aqui tem um quadrado tracejado e duas peças.",
+              "mostrar a grade de cinco por quatro e as duas peças em pé na bandeja"
+            ],
+            [
+              "Como você cobriria o quadrado sem deixar buraco?",
+              "deixar o quadrado vazio e as peças na bandeja"
+            ],
+            [
+              "Agora é a sua vez!",
+              "Helena convida ao lado do desafio aberto e apresenta depois o retângulo com as três peças deitadas"
+            ]
           ]
         }
       ],
@@ -807,53 +862,99 @@
         {
           "key": "ideia",
           "titulo": "Começar na mesma linha",
-          "fala": "[upbeat, welcoming voice] A Debinha e o Dedé fizeram cobrinhas de massinha. [pleased, lively voice] A minha é a mais comprida! [curious] Parece, Debinha. Mas será que é mesmo? [short pause] [engaging, energetic, conversational voice] Repare: a cobrinha dela começa mais para a frente. Assim não dá para comparar. É como numa corrida: todo mundo sai da mesma linha. [confident, clear, unhurried voice] Então eu encosto as duas cobrinhas na beirada da mesa. [pleased, lively voice] Olha só: agora a do Dedé vai mais longe. [engaging, energetic, conversational voice] Para comparar, as duas começam na mesma linha. Aí é só olhar qual vai mais longe. [upbeat, encouraging voice] Aponte para a cobrinha mais comprida. [short pause] A do Dedé vai mais longe! Mas quanto ela é mais comprida?",
+          "fala": "[upbeat, welcoming voice] Oi! Vamos brincar com massinha? [warm] A Debinha fez uma cobrinha rosa. O Dedé fez uma azul. [excited] A minha é a mais comprida! [curious] Será, Debinha? Olhe as duas cobrinhas. Qual parece mais comprida? [short pause] [engaging, conversational voice] A cabeça da rosa está lá na frente! Mas olhe onde começa cada rabinho. [curious] Os dois começam no mesmo lugar? [short pause] [warm] O rabinho da rosa já começa bem mais à frente. [playful] Já pensou se, numa corrida, a Debinha saísse lá na frente do Dedé? [confident] Pra ser justo, os dois saem da mesma linha. [encouraging] Vamos fazer assim com as cobrinhas? Deslize a azul até a linha. Agora, a rosa. [warm] Pronto! Os dois rabinhos estão na linha. [curious] E agora, qual cabeça vai mais longe? Aponte pra ela. [short pause] [pleased] A azul! A cobrinha do Dedé é a mais comprida. [warm] Para comparar, as duas começam na mesma linha. Aí a gente olha até onde cada uma vai. [curious] Mas quanto a azul tem a mais?",
           "naTela": [
             [
-              "fizeram cobrinhas de massinha",
-              "vista de cima da mesa: a cobrinha rosa da Debinha começa mais à direita que a azul do Dedé"
+              "Oi! Vamos brincar com massinha?",
+              "Helena acena perto da câmera e apresenta a brincadeira"
             ],
-            ["A minha é a mais comprida!", "a Debinha fala e aponta a cobrinha rosa"],
-            ["Mas será que é mesmo?", "pausa com as cobrinhas paradas"],
+            ["A Debinha fez uma cobrinha rosa.", "mostrar cada criança com a massinha da sua cor"],
             [
-              "começa mais para a frente",
-              "os dois começos ganham uma marca, em lugares diferentes"
+              "A minha é a mais comprida!",
+              "Debinha dá o palpite com a própria voz ao lado da rosa"
+            ],
+            ["Olhe as duas cobrinhas.", "vista de cima com a rosa adiantada e a azul abaixo"],
+            ["Qual parece mais comprida?", "manter os dois começos visíveis sem marcas"],
+            [
+              "A cabeça da rosa está lá na frente!",
+              "mostrar a cabeça rosa e voltar aos dois rabinhos"
+            ],
+            ["Os dois começam no mesmo lugar?", "esperar com os começos separados"],
+            [
+              "O rabinho da rosa já começa bem mais à frente.",
+              "marcar os dois começos com guias diferentes"
             ],
             [
-              "É como numa corrida",
-              "desenho de 2 a 3 segundos: Dedé e Debinha lado a lado na linha de largada"
+              "Já pensou se, numa corrida,",
+              "mostrar a Debinha na frente e o Dedé na linha de partida"
             ],
             [
-              "eu encosto as duas cobrinhas na beirada da mesa",
-              "as cobrinhas deslizam até a beirada, que vira uma linha forte"
+              "Pra ser justo, os dois saem da mesma linha.",
+              "Debinha volta até a linha comum, junto ao Dedé"
             ],
-            ["agora a do Dedé vai mais longe", "a ponta da cobrinha azul ganha contorno"],
-            ["Aponte para a cobrinha mais comprida.", "pausa com as cobrinhas alinhadas"]
+            [
+              "Vamos fazer assim com as cobrinhas?",
+              "mostrar de novo as duas cobrinhas e a linha com a bandeirinha"
+            ],
+            [
+              "Deslize a azul até a linha.",
+              "mover primeiro a azul, depois a rosa, sem mudar o comprimento"
+            ],
+            [
+              "E agora, qual cabeça vai mais longe? Aponte pra ela.",
+              "esperar com os rabinhos na partida. Só após a pausa, destacar a cabeça azul e voltar à Helena com as duas alinhadas"
+            ]
           ]
         },
         {
           "key": "exemplo",
           "titulo": "Medir com blocos iguais",
-          "fala": "[engaging, energetic, conversational voice] A Debinha e o Dedé fizeram cobrinhas de massinha. Quanto uma é maior que a outra? Ela mede com blocos de montar, todos do mesmo tamanho. [confident, clear, unhurried voice] Os blocos vão um do lado do outro, sem espaço e sem ficar um em cima do outro. [engaging, energetic, conversational voice] A cobrinha da Debinha cobre três blocos. [curious] E a do Dedé? [short pause] [confident, clear, unhurried voice] Um, dois, três, quatro. [pleased, lively voice] Quatro blocos: a do Dedé tem um bloco a mais. [engaging, energetic, conversational voice] Blocos iguais, um do lado do outro, sem espaço: assim a medida fica justa. [upbeat, encouraging voice] Olhe estas fitas. Tem duas fitas, cada uma começando num lugar. Qual é a mais comprida? [short pause] [upbeat, encouraging voice] Agora é a sua vez! Encoste as duas fitas na linha de partida e compare.",
+          "fala": "[warm, welcoming voice] Olhe as cobrinhas de massinha da Debinha e do Dedé! As duas começam na mesma linha. A azul vai mais longe. [curious] Quanto será que ela tem a mais? [excited] Eu trouxe blocos pra medir! [warm] Boa ideia, Dedé! Os blocos são todos do mesmo tamanho. [guiding] Comece no rabinho da rosa. Coloque um bloco bem encostado no outro, até chegar à cabeça. [slowly, clearly] Um. Dois. Três! [pleased] A rosa mede três blocos. [encouraging] Agora vamos medir a azul do mesmo jeito. [curious] Quantos blocos você contou? [short pause] [slowly, clearly] Um. Dois. Três. Quatro! [guiding] Olhe onde a rosa termina. Até aqui, as duas têm três blocos. [curious] Quantos blocos da azul passam dessa linha? [short pause] [pleased] Só um! A azul tem um bloco a mais. [warm] Blocos iguais, um do lado do outro, sem espaço. Assim dá pra medir! [upbeat] Vamos experimentar com fitas? A verde e a rosa começam em lugares diferentes. [curious] O que você faria primeiro pra comparar as duas? [short pause] [upbeat, encouraging voice] Agora é a sua vez! Arraste as duas fitas até a linha de partida. Depois, toque na mais comprida. [guiding] No outro par, coloque blocos debaixo de cada fita. Conte só os blocos que passam da ponta da fita de cima. Escolha a carta que mostra quantos são!",
           "naTela": [
             [
-              "Ela mede com blocos de montar",
-              "blocos iguais aparecem ao lado das cobrinhas alinhadas"
+              "Olhe as cobrinhas de massinha da Debinha e do Dedé!",
+              "retomar as duas cores e a brincadeira na mesa"
             ],
-            ["um do lado do outro", "os blocos se encaixam embaixo da cobrinha rosa, sem vão"],
+            ["As duas começam na mesma linha.", "mostrar as cobrinhas alinhadas, sem blocos"],
+            ["Eu trouxe blocos pra medir!", "Dedé fala junto dos blocos amarelos"],
+            ["Os blocos são todos do mesmo tamanho.", "mostrar blocos iguais lado a lado"],
+            ["Comece no rabinho da rosa.", "marcar o começo e encostar os três blocos sem vão"],
+            ["Um. Dois. Três!", "numerar os três blocos no ritmo da voz"],
             [
-              "A cobrinha da Debinha cobre três blocos.",
-              "os três blocos da rosa acendem um de cada vez"
+              "Agora vamos medir a azul do mesmo jeito.",
+              "entrar com quatro blocos sem números sob a azul"
             ],
-            ["E a do Dedé?", "pausa com os blocos da azul ainda apagados"],
-            ["Um, dois, três, quatro.", "os blocos da azul acendem quando o número é falado"],
-            ["a do Dedé tem um bloco a mais", "o quarto bloco ganha contorno"],
+            ["Quantos blocos você contou?", "esperar a contagem da criança"],
+            ["Um. Dois. Três. Quatro!", "marcar os quatro blocos um por vez com a voz"],
             [
-              "Tem duas fitas, cada uma começando num lugar.",
-              "troca para o visual do jogo: duas fitas com começos diferentes e a linha de partida"
+              "Olhe onde a rosa termina.",
+              "traçar a guia no fim do terceiro bloco das duas fileiras"
             ],
-            ["Qual é a mais comprida?", "pausa final; as fitas não se mexem"],
-            ["Agora é a sua vez!", "Helena em plano médio ao lado das fitas ainda desalinhadas"]
+            [
+              "Quantos blocos da azul passam dessa linha?",
+              "deixar a criança observar a diferença sem realce"
+            ],
+            ["Só um!", "destacar o único bloco que passou da linha"],
+            [
+              "Blocos iguais, um do lado do outro, sem espaço.",
+              "mostrar as duas medidas inteiras com a mesma escala"
+            ],
+            [
+              "Vamos experimentar com fitas?",
+              "Helena convida a transferir a comparação para as fitas"
+            ],
+            [
+              "A verde e a rosa começam em lugares diferentes.",
+              "mostrar o primeiro par na posição inicial do jogo"
+            ],
+            [
+              "O que você faria primeiro pra comparar as duas?",
+              "esperar antes de alinhar sem mover nenhuma fita"
+            ],
+            [
+              "Agora é a sua vez!",
+              "Helena convida ao lado das fitas desalinhadas e depois apresenta o outro par com os trilhos vazios e os blocos"
+            ]
           ]
         }
       ],
@@ -896,51 +997,81 @@
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Primeiro o sabão, depois a água",
-          "fala": "[upbeat, welcoming voice] O Dedé vai lanchar e precisa lavar as mãos. [curious] E se a gente usar a toalha primeiro e a água depois? [short pause] [engaging, energetic, conversational voice] Não dá certo, né, Zappy? A mão fica molhada no fim! Algumas coisas têm uma ordem certa: o que vem antes e o que vem depois. [confident, clear, unhurried voice] Primeiro o sabão. Depois a água. Por último, a toalha. [upbeat, encouraging voice] Mostre nos dedos: um, o sabão. Dois, a água. Três, a toalha. [short pause] E quando uma mudança demora vários dias?",
+          "titulo": "Lavar, enxaguar e secar",
+          "fala": "[upbeat, welcoming voice] Oi! Chegou a hora do lanche! [warm] Antes de comer, o Dedé vai lavar as mãos. [curious] E se a gente usar a toalha primeiro e a água depois? [playful] Como é que as mãos vão ficar no fim? Secas ou molhadas? [short pause] [amused] Molhadas, Zappy! Olha as gotinhas caindo! [engaging, conversational voice] Algumas coisas têm uma ordem certa: o que vem antes e o que vem depois. [warm] Vamos acompanhar o Dedé? Ele molha as mãos. Pega o sabão e esfrega bem, até entre os dedos. [curious] Olha quanta espuma! E agora? Pra tirar a espuma, ele usa a água ou a toalha? [short pause] [pleased] A água! Ele enxágua as mãos até sair toda a espuma. [warm] Agora, sim, ele seca as mãos na toalha. [encouraging] Vamos lembrar a ordem? Primeiro, esfregar com sabão. Depois, enxaguar. [curious] E por último? Faça o gesto com as mãos. [short pause] [pleased] Secar com a toalha! [warm] Prontinho, Dedé! Agora é hora de lanchar. [curious] E se entre uma coisa e outra passarem vários dias?",
           "naTela": [
+            ["Oi! Chegou a hora do lanche!", "Helena acena de perto ao lado do lanche"],
             [
-              "O Dedé vai lanchar",
-              "Dedé diante da pia, com o sabão, a torneira e a toalha à vista"
+              "Antes de comer, o Dedé vai lavar as mãos.",
+              "mostrar Dedé diante da pia com o sabão e a toalha"
             ],
             [
-              "E se a gente usar a toalha primeiro",
-              "o Zappy, ao lado da toalha, faz a pergunta; pausa depois dela"
+              "E se a gente usar a toalha primeiro e a água depois?",
+              "Zappy fala ao lado das figuras da toalha e da água, nessa ordem"
             ],
             [
-              "A mão fica molhada no fim!",
-              "desenho de 2 a 3 segundos: Dedé com a toalha no ombro e as mãos pingando, com cara de espanto"
+              "Como é que as mãos vão ficar no fim? Secas ou molhadas?",
+              "esperar com a toalha antes da água e o resultado escondido"
             ],
+            ["Molhadas, Zappy!", "mostrar as gotas caindo das mãos"],
+            ["Algumas coisas têm uma ordem certa", "Helena apresenta três lugares em fila"],
+            ["Vamos acompanhar o Dedé?", "retomar a pia do Dedé"],
+            ["Ele molha as mãos.", "animar a água e depois as mãos com sabão e bolhas"],
             [
-              "Primeiro o sabão.",
-              "três quadros aparecem em fila, um a cada frase: o sabão, a água, a toalha"
+              "Pra tirar a espuma, ele usa a água ou a toalha?",
+              "esperar com as duas opções ao lado da espuma"
             ],
-            ["Mostre nos dedos", "Helena conta nos dedos; pausa com os três quadros parados"]
+            ["A água! Ele enxágua as mãos", "a água cai e a espuma desaparece"],
+            [
+              "Agora, sim, ele seca as mãos na toalha.",
+              "a toalha envolve as mãos e as gotas desaparecem"
+            ],
+            ["Vamos lembrar a ordem?", "preencher os dois primeiros lugares no ritmo da fala"],
+            [
+              "E por último? Faça o gesto com as mãos.",
+              "esperar o gesto com o terceiro lugar vazio e só então mostrar a toalha e voltar ao lanche"
+            ]
           ]
         },
         {
           "key": "exemplo",
           "titulo": "Os dias que passaram",
-          "fala": "[engaging, energetic, conversational voice] Primeiro a gente lava as mãos, depois seca. Na natureza também tem coisas que acontecem numa ordem. No jardim, o Dedé fez uma descoberta. [pleased, lively voice] Olha, eu achei um casulo! [engaging, energetic, conversational voice] Isso foi no dia um, e ele marcou no calendário. A borboleta saiu no dia três. [curious] Quantos dias passaram? [short pause] [engaging, energetic, conversational voice] Repare: o dia do começo ainda não passou. Então a gente faz um risquinho em cada dia que veio depois. [confident, clear, unhurried voice] Um risquinho, dois risquinhos. [pleased, lively voice] Passaram dois dias até a borboleta sair. [upbeat, encouraging voice] Vamos ver como cresce uma sementinha? As figuras estão misturadas. O que acontece primeiro? [short pause] [upbeat, encouraging voice] Agora é a sua vez! Coloque as figuras na ordem e conte a história da sementinha.",
+          "fala": "[warm, welcoming voice] O Dedé lavou as mãos e depois secou. Isso foi rapidinho! [curious] Mas tem coisa que demora dias. [engaging, conversational voice] Uma manhã, lá no jardim, o Dedé viu uma coisa pendurada numa folha. [excited] Olha, eu achei um casulo! [warm] Lá dentro, uma borboleta já estava quase pronta. O Dedé marcou no calendário o dia em que encontrou o casulo. Era o dia um. [excited] Na manhã do dia três, a borboleta saiu! [curious] Desde a manhã em que o Dedé achou o casulo, quantos dias passaram? [short pause] [guiding] Vamos contar juntos? O dia do começo ainda não passou. Então deixamos o dia um sem marca. [slowly, clearly] Do dia um até o dia dois, passou um dia. Vamos marcar um xis no dia dois. [curious] E do dia dois até o dia três? [short pause] [pleased] Passou mais um dia! Outro xis, agora no dia três. [encouraging] Conte os dois xis comigo. Um. Dois! [warm] A borboleta saiu dois dias depois que o Dedé encontrou o casulo. [upbeat] Agora tem outra história no jardim. É a de uma sementinha! [curious] As figuras estão misturadas. Qual delas vem primeiro? Aponte pra ela. [short pause] [upbeat, encouraging voice] Agora é a sua vez! Toque numa figura e depois no lugar dela. Coloque as três na ordem. [guiding] Depois, no calendário, procure a mão plantando a semente. Esse é o começo. Deixe esse dia sem xis. [warm] Olhe o dia logo à direita. Comece por ele. Toque em um dia de cada vez. Cada toque coloca um xis. [encouraging] Quando chegar ao dia do broto, marque esse dia também e pare. [guiding] Agora conte os xis. Quando as cartas aparecerem, toque na que tem a mesma quantidade de bolinhas.",
           "naTela": [
-            ["Olha, eu achei um casulo!", "o Dedé fala, no jardim, olhando o casulo"],
             [
-              "Isso foi no dia um",
-              "ao lado, uma fileira de dias com figuras, o dia um com um adesivo de casulo"
+              "O Dedé lavou as mãos e depois secou.",
+              "retomar as imagens de lavar e secar ao lado da Helena"
             ],
-            ["A borboleta saiu no dia três.", "o dia três ganha um adesivo de borboleta"],
-            ["Quantos dias passaram?", "pausa com os dois adesivos"],
-            ["o dia do começo ainda não passou", "o dia um fica cinza"],
+            ["Uma manhã, lá no jardim,", "situar o Dedé no jardim com o casulo na folha"],
+            ["Olha, eu achei um casulo!", "aproximar o Dedé durante a fala com a voz dele"],
+            ["Lá dentro, uma borboleta já estava quase pronta.", "aproximar o casulo no galho"],
+            ["O Dedé marcou no calendário", "mostrar o primeiro dia com a figura do casulo"],
             [
-              "Um risquinho, dois risquinhos.",
-              "o dia dois e o dia três ganham um risquinho cada um, quando é falado"
+              "Na manhã do dia três, a borboleta saiu!",
+              "mostrar a borboleta deixando a casca e o registro no dia três"
             ],
+            [
+              "Desde a manhã em que o Dedé achou o casulo, quantos dias passaram?",
+              "esperar com os dois acontecimentos visíveis e sem marcas"
+            ],
+            ["Vamos contar juntos?", "mostrar o dia um como início e mantê-lo sem xis"],
+            [
+              "Do dia um até o dia dois, passou um dia.",
+              "percorrer o primeiro intervalo e marcar o dia dois"
+            ],
+            ["E do dia dois até o dia três?", "esperar sem adiantar a segunda marca"],
+            ["Passou mais um dia!", "percorrer o segundo intervalo e marcar o dia três"],
+            ["Conte os dois xis comigo.", "destacar cada xis no ritmo da contagem"],
+            ["Agora tem outra história no jardim.", "Helena convida a pensar em outra sequência"],
             [
               "As figuras estão misturadas.",
-              "troca para o visual do jogo: três figuras da sementinha embaralhadas e três lugares vazios"
+              "mostrar as três vagas e as figuras de broto, plantio e rega na ordem da bandeja"
             ],
-            ["O que acontece primeiro?", "pausa final; o primeiro lugar pulsa"],
-            ["Agora é a sua vez!", "Helena em plano médio ao lado das figuras embaralhadas"]
+            ["Qual delas vem primeiro? Aponte pra ela.", "esperar sem apontar uma figura"],
+            [
+              "Agora é a sua vez!",
+              "Helena apresenta as figuras, localiza o plantio, indica onde começar e onde parar e mostra como associar xis a bolinhas em um exemplo separado"
+            ]
           ]
         }
       ],
@@ -983,55 +1114,57 @@
         {
           "key": "ideia",
           "titulo": "Uma pista ajuda a escolher",
-          "fala": "[upbeat, welcoming voice] A Debinha está brincando de adivinha com o Dedé. Na mesa tem um dado, uma bola e um livro. Ela pensou num deles e vai dar uma pista. [pleased, lively voice] É uma coisa redonda! [curious] Qual pode ser? [short pause] [engaging, energetic, conversational voice] A gente olha cada coisa e vê se combina com a pista. O dado tem cantos, não é redondo. O livro também não. [pleased, lively voice] A bola é redonda: combina com a pista! [upbeat, encouraging voice] Aponte para o que combina com a pista. [short pause] E se a gente tiver duas pistas ao mesmo tempo?",
+          "fala": "[upbeat, welcoming voice] Oi! Vamos brincar de adivinha com a Debinha e o Dedé? [playful] A Debinha escolheu uma coisa na mesa. Só que ela não vai contar qual é! [warm] Tem um dado, uma bola e um livro. Como é que a gente vai descobrir? [curious] Escute a pista da Debinha. [excited] É uma coisa redonda! [curious] Qual dessas três coisas é redonda? Aponte pra ela. [short pause] [guiding] Vamos conferir? A gente olha cada coisa e vê se combina com a pista. O dado tem cantos. Passe o dedo no ar, acompanhando a borda do livro. [curious] Tem cantos também? [short pause] [pleased] Tem! Agora dê uma volta com o dedo em torno da bola. Dá pra dar a volta toda sem encontrar nenhum canto. [excited] É a bola! Ela é redonda! [playful] Agora eu vou escolher um dos três. Minha pista é que ele tem páginas pra virar. Qual é? [short pause] [pleased] O livro! Olha a página virando. [warm] As coisas na mesa eram as mesmas. Mudou a pista, mudou a resposta! [curious] E se a Debinha der duas pistas de uma vez?",
           "naTela": [
+            ["Oi! Vamos brincar", "Helena acena e convida a brincar"],
+            ["A Debinha escolheu", "mostrar Debinha e Dedé junto da mesa"],
+            ["Tem um dado, uma bola e um livro.", "apresentar os três objetos na ordem da fala"],
+            ["É uma coisa redonda!", "Debinha fala com o cartão da pista ao lado"],
             [
-              "brincando de adivinha com o Dedé",
-              "Debinha e Dedé à mesa; o dado, a bola e o livro em fila"
+              "Qual dessas três coisas é redonda? Aponte pra ela.",
+              "esperar com todas as opções iguais"
             ],
+            ["Vamos conferir?", "mostrar os cantos do dado e depois acompanhar a borda do livro"],
+            ["Tem cantos também?", "esperar antes de marcar os cantos do livro"],
+            ["Agora dê uma volta", "percorrer a volta inteira da bola"],
+            ["Agora eu vou escolher", "Helena propõe outra adivinha com as mesmas opções"],
             [
-              "É uma coisa redonda!",
-              "a Debinha fala; um cartão com o desenho de um círculo aparece acima da fila"
-            ],
-            ["Qual pode ser?", "pausa com a fila parada"],
-            ["O dado tem cantos", "o dado é conferido com o cartão e fica apagado; depois o livro"],
-            ["A bola é redonda", "a bola ganha contorno"],
-            ["Aponte para o que combina com a pista.", "pausa com a bola em destaque"]
+              "Minha pista é que ele tem páginas pra virar. Qual é?",
+              "manter os três objetos sem destaque e só depois abrir o livro, virar a página e voltar à Helena"
+            ]
           ]
         },
         {
           "key": "exemplo",
           "titulo": "Duas pistas, as duas valem",
-          "fala": "[engaging, energetic, conversational voice] Uma pista ajudou o Dedé a descobrir o que a Debinha escolheu. Será que ele consegue seguir duas pistas juntas? Na mesa tem uma bola lisa, uma bola listrada e um dado listrado. A Debinha deu duas pistas: é redondo e tem listras. [curious] Qual é? [short pause] [engaging, energetic, conversational voice] Confira uma pista, depois a outra. Redondo: as duas bolas servem. Tem listras: dessas duas, só uma. [pleased, lively voice] A bola listrada combina com as duas pistas! [curious] E o dado, não serve? [engaging, energetic, conversational voice] Olhe bem, Zappy: o dado tem listras, mas não é redondo. Combinar com uma pista só não basta. [upbeat, encouraging voice] Aqui vai outra pista. A pista diz: tem três lados. Qual peça combina? [short pause] [upbeat, encouraging voice] Agora é a sua vez! Escolha a peça que combina com a pista.",
+          "fala": "[warm, welcoming voice] Na brincadeira de adivinhar, a pista da Debinha era uma coisa redonda. E a gente descobriu a bola! [playful] Agora, olha só o que tem na mesa. Uma bola sem listras, uma bola listrada e um dado listrado. [curious] A primeira pista é que o brinquedo é redondo. Aponte para cada brinquedo redondo. [short pause] [pleased] Achou as duas bolas? Agora vem a segunda pista. Tem listras! [curious] Das duas bolas, qual tem listras? [short pause] [excited] Essa aqui! A bola listrada! [curious] E o dado, não serve? [warm] Boa pergunta, Zappy! O dado tem listras, mas tem cantos. Ele não é redondo. A bola listrada combina com as duas pistas. [guiding] Confira uma pista, depois a outra. [upbeat] Vamos brincar com peças? Agora a pista fala dos lados. [guiding] Olhe a capa desse livro. Cada pedacinho reto, de um canto até o outro, é um lado. Conte comigo. [slowly, clearly] Um. Dois. Três. Quatro! [warm] Voltamos ao começo. A capa tem quatro lados. [curious] E se a pista pedir três lados? Aponte para a peça que combina. [short pause] [upbeat, encouraging voice] Agora é a sua vez! Toque na peça que tem três lados. [guiding] Depois, procure uma peça que esteja dentro da caixa e tenha três lados. Toque nela. [warm] Se quiser ouvir uma pista de novo, toque no cartão lá em cima.",
           "naTela": [
-            ["uma bola lisa, uma bola listrada e um dado listrado", "a nova fila entra na mesa"],
+            ["Na brincadeira de adivinhar", "retomar a pista da Debinha e a bola"],
+            ["Uma bola sem listras", "mostrar as duas bolas e o dado listrado"],
+            ["A primeira pista", "apresentar o cartão de redondo"],
             [
-              "é redondo e tem listras",
-              "dois cartões aparecem: um círculo e um quadradinho listrado"
+              "Aponte para cada brinquedo redondo.",
+              "mostrar o cartão redondo e esperar que a criança aponte as duas bolas"
             ],
-            ["Qual é?", "pausa com os dois cartões"],
+            ["Achou as duas bolas?", "destacar as duas bolas e apresentar a pista de listras"],
+            ["Das duas bolas, qual tem listras?", "esperar sem eliminar nenhuma bola"],
+            ["Essa aqui!", "realçar a bola listrada"],
+            ["E o dado, não serve?", "Zappy fala ao lado do dado listrado"],
+            ["Boa pergunta, Zappy!", "comparar o dado com os cartões e mostrar os cantos"],
+            ["A bola listrada combina", "ligar a bola aos dois cartões"],
+            ["Vamos brincar com peças?", "Helena apresenta o livro para relembrar o que é um lado"],
             [
-              "Redondo: as duas bolas servem.",
-              "o cartão do círculo acende e as duas bolas ganham contorno"
-            ],
-            [
-              "Tem listras: dessas duas, só uma.",
-              "o cartão das listras acende e a bola lisa apaga"
-            ],
-            [
-              "E o dado, não serve?",
-              "o Zappy, do lado oposto à bola listrada, olha o dado e faz a pergunta"
-            ],
-            [
-              "o dado tem listras, mas não é redondo.",
-              "o dado ganha um contorno tracejado e apaga"
+              "Olhe a capa desse livro.",
+              "partir de um canto e iluminar os lados da capa um por vez, voltando ao início"
             ],
             [
-              "A pista diz: tem três lados.",
-              "troca para o visual do jogo: o cartão da pista e três peças, círculo, quadrado e triângulo"
+              "E se a pista pedir três lados? Aponte para a peça que combina.",
+              "mostrar a primeira rodada do jogo sem selecionar uma peça"
             ],
-            ["Qual peça combina?", "pausa final; nada acende"],
-            ["Agora é a sua vez!", "Helena em plano médio ao lado das três peças sem destaque"]
+            [
+              "Agora é a sua vez!",
+              "Helena convida ao toque e apresenta a caixa quando pede duas pistas"
+            ]
           ]
         }
       ],
@@ -1074,49 +1207,67 @@
         {
           "key": "ideia",
           "titulo": "O que está lá dentro",
-          "fala": "[upbeat, welcoming voice] O Dedé tem uma caixa com carrinhos e bolas. Ele vai pegar um brinquedo sem olhar. [curious] Pode sair um carrinho? [short pause] [engaging, energetic, conversational voice] Pode, porque tem carrinho na caixa. [curious] E uma boneca, pode sair? [short pause] [engaging, energetic, conversational voice] Não pode, Zappy: não tem nenhuma boneca lá dentro. Antes de dizer o que pode sair, a gente olha o que tem dentro. O que não está lá dentro não pode sair. [upbeat, encouraging voice] Responda com a cabeça, sim ou não: pode sair uma bola? [short pause] Pode, sim! Tem bola na caixa. E se o Dedé guardar só bolas?",
+          "fala": "[upbeat, welcoming voice] O Dedé guardou carrinhos e bolas nesta caixa. Agora ele vai fechar os olhos e pegar um brinquedo sem olhar. [curious] Pode sair um carrinho? [short pause] [engaging, energetic, conversational voice] Pode, porque tem carrinho na caixa. A mão dele pode pegar este carrinho, ou este aqui. [curious] E uma boneca, pode sair? [short pause] [engaging, energetic, conversational voice] Não pode, Zappy! Olhe dentro da caixa: não tem nenhuma boneca. O que não está lá dentro não pode sair. [pleased, lively voice] Vamos ver, Dedé! Ele tirou um carrinho! Depois, guardou de volta na caixa. [upbeat, encouraging voice] Responda com a cabeça, sim ou não: agora pode sair uma bola? [short pause] Pode, sim! Tem bola na caixa. [curious] E se ele guardar só bolas?",
           "naTela": [
             [
-              "O Dedé tem uma caixa com carrinhos e bolas.",
-              "a caixa aberta, em corte, mostra os carrinhos e as bolas; Dedé de olhos fechados com a mão em cima"
+              "O Dedé guardou carrinhos e bolas nesta caixa.",
+              "o Dedé atrás da mesa; os brinquedos entram na caixa, que tem a frente transparente"
             ],
             ["Pode sair um carrinho?", "pausa com um cartão de carrinho ao lado da caixa"],
+            [
+              "este carrinho, ou este aqui",
+              "a mão passa por cima de cada carrinho; o cartão ganha o sinal de certo, igual ao do cesto do jogo"
+            ],
             [
               "E uma boneca, pode sair?",
               "o Zappy, ao lado do cartão de boneca, faz a pergunta; pausa"
             ],
             [
-              "Não pode, Zappy: não tem nenhuma boneca lá dentro.",
-              "o cartão da boneca ganha um contorno tracejado e fica de fora"
+              "não tem nenhuma boneca",
+              "um realce percorre a caixa; o cartão da boneca ganha o xis, igual ao do cesto do jogo"
             ],
             [
-              "pode sair uma bola?",
-              "pausa com um cartão de bola; Helena faz sim e não com a cabeça, devagar, sem responder"
-            ]
+              "Ele tirou um carrinho!",
+              "o Dedé, de olhos fechados, tira um carrinho; depois o carrinho volta para a caixa"
+            ],
+            ["agora pode sair uma bola?", "pausa com um cartão de bola"],
+            ["E se ele guardar só bolas?", "o Dedé pensa; um balão mostra só bolas"]
           ]
         },
         {
           "key": "exemplo",
           "titulo": "Quando só tem um tipo",
-          "fala": "[engaging, energetic, conversational voice] Na caixa do Dedé tinha carrinho e bola. Sem olhar, podia sair qualquer um dos dois. Agora o Dedé guardou só bolas num saco. [pleased, lively voice] Eu vou pegar uma coisa sem olhar! [curious] O que vai sair? [short pause] [engaging, energetic, conversational voice] Uma bola, com certeza, porque só tem bola. Quando só tem um tipo, vai sair esse tipo, com certeza. Mas na caixa misturada, a bola pode sair e pode não sair: é um talvez. [upbeat, encouraging voice] Olhe dentro desta sacola. A sacola tem três estrelas. O que pode sair dela, e o que não pode? [short pause] [upbeat, encouraging voice] Agora é a sua vez! Escolha um cartão. Pode sair da sacola? Leve o cartão para o cesto certo.",
+          "fala": "[engaging, energetic, conversational voice] Na caixa do Dedé tinha carrinho e bola. Sem olhar, podia sair um ou podia sair o outro. Agora ele guardou só bolas num saco. [pleased, lively voice] Eu vou pegar uma coisa sem olhar! [curious] O que vai sair do saco? [short pause] [engaging, energetic, conversational voice] Uma bola, com certeza! Se só tem bola, vai sair bola. [curious] E na caixa misturada, vai sair bola? [short pause] [engaging, energetic, conversational voice] Talvez! Pode sair bola, mas também pode sair carrinho. [upbeat, encouraging voice] Agora olhe dentro desta sacola. Ela tem três estrelas. Este cesto é para o que pode sair da sacola. O cesto do xis é para o que não pode sair. [curious] Qual destas figuras pode sair? [short pause] [upbeat, encouraging voice] Agora é a sua vez! Pegue um cartão, olhe dentro da sacola e leve para o cesto certo.",
           "naTela": [
-            ["guardou só bolas num saco", "o saco em corte mostra só bolas"],
+            [
+              "Na caixa do Dedé tinha carrinho e bola.",
+              "a caixa da primeira parte volta para quem está vendo em outro dia; o carrinho e a bola se destacam, um de cada vez"
+            ],
+            ["ele guardou só bolas num saco", "as bolas entram num saco com a frente transparente"],
             ["Eu vou pegar uma coisa sem olhar!", "o Dedé fala e fecha os olhos"],
-            ["O que vai sair?", "pausa com a mão do Dedé parada na boca do saco"],
-            ["Uma bola, com certeza", "sai uma bola"],
+            ["O que vai sair do saco?", "pausa com a mão do Dedé dentro do saco"],
             [
-              "Mas na caixa misturada",
-              "comparação: o saco só com bolas e a caixa misturada, lado a lado"
+              "Uma bola, com certeza!",
+              "sai uma bola; aparece o sinal de dois certos, igual ao do segundo desafio"
+            ],
+            ["E na caixa misturada, vai sair bola?", "o saco e a caixa lado a lado; pausa"],
+            [
+              "Talvez!",
+              "aparece o ponto de interrogação, igual ao do segundo desafio; a bola e o carrinho se destacam um de cada vez"
+            ],
+            ["Ela tem três estrelas.", "a sacola do jogo, com as três estrelas"],
+            [
+              "Este cesto é para o que pode sair",
+              "destaque no cesto do sinal de certo; depois, no cesto do xis"
             ],
             [
-              "A sacola tem três estrelas.",
-              "troca para o visual do jogo: a sacola com três estrelas e os dois cestos vazios"
+              "Qual destas figuras pode sair?",
+              "os cartões da estrela e da lua, sem resposta; pausa final"
             ],
             [
-              "O que pode sair dela, e o que não pode?",
-              "pausa final; nenhum cartão vai para os cestos"
-            ],
-            ["Agora é a sua vez!", "Helena em plano médio ao lado dos cestos vazios e da sacola"]
+              "Agora é a sua vez!",
+              "Helena em plano médio ao lado da sacola, dos cartões e dos cestos vazios"
+            ]
           ]
         }
       ],
@@ -1159,51 +1310,70 @@
         {
           "key": "ideia",
           "titulo": "Fila comprida engana",
-          "fala": "[upbeat, welcoming voice] O Dedé enfileirou os carrinhos bem separados, numa fila comprida. A Debinha deixou as bonecas juntinhas. [pleased, lively voice] Olha, tem mais carrinhos! [curious] Será, Dedé? [short pause] [engaging, energetic, conversational voice] Vamos fazer pares: um carrinho com uma boneca, de cada vez. [confident, clear, unhurried voice] Um par, dois pares, três pares, quatro pares. [pleased, lively voice] Nenhum ficou sem par. Então é o mesmo tanto! [engaging, energetic, conversational voice] Fila comprida não quer dizer mais. E quem descobre com pares pode mostrar os pares para todo mundo ver. [upbeat, encouraging voice] Mostre com o dedo um par: um carrinho e uma boneca. [short pause] Será que dá para mostrar de outro jeito?",
+          "fala": "[upbeat, welcoming voice] O Dedé pôs os carrinhos bem separados, numa fila comprida. A Debinha pôs as bonecas bem juntinhas. [pleased, lively voice] Olha, tem mais carrinhos! [curious] Será? Tem mais carrinhos do que bonecas? [short pause] [engaging, energetic, conversational voice] Vamos descobrir fazendo pares. Cada boneca ganha um carrinho! [confident, clear, unhurried voice] Um par, dois pares, três pares, quatro pares. [curious] Sobrou alguém sem par? [short pause] [pleased, lively voice] Ninguém! Tem uma boneca para cada carrinho. É o mesmo tanto! [engaging, energetic, conversational voice] A fila dos carrinhos só ficou comprida porque eles estão longe um do outro. Fila comprida não quer dizer mais. [upbeat, encouraging voice] Agora mostre você: aponte um carrinho e a boneca que faz par com ele. [short pause] [pleased, lively voice] Cada linha mostra um par! [curious] Será que dá para mostrar de outro jeito?",
           "naTela": [
             [
-              "O Dedé enfileirou os carrinhos",
-              "Dedé e Debinha no tapete: a fila de carrinhos, comprida, em cima; as bonecas juntinhas embaixo"
+              "O Dedé pôs os carrinhos bem separados",
+              "o Dedé e a Debinha atrás da mesa; quatro carrinhos chegam andando e param longe um do outro, em cima do tapetinho"
             ],
-            ["Olha, tem mais carrinhos!", "o Dedé fala, orgulhoso, com os braços abertos"],
-            ["Será, Dedé?", "pausa com as duas filas"],
+            [
+              "A Debinha pôs as bonecas bem juntinhas.",
+              "quatro bonecas pulam para o tapetinho e ficam lado a lado, embaixo dos carrinhos"
+            ],
+            ["Olha, tem mais carrinhos!", "o Dedé fala, contente"],
+            ["Tem mais carrinhos do que bonecas?", "pausa com as duas filas paradas"],
             [
               "Um par, dois pares, três pares, quatro pares.",
               "uma linha liga cada carrinho a uma boneca quando o número é falado"
             ],
-            ["Nenhum ficou sem par.", "as quatro linhas ficam paradas"],
+            ["Sobrou alguém sem par?", "pausa com as quatro linhas no lugar"],
             [
-              "Fila comprida não quer dizer mais.",
-              "comparação: as duas filas, sem mexer nas posições"
+              "Tem uma boneca para cada carrinho.",
+              "o Dedé e a Debinha comemoram com os pares na mesa"
             ],
-            ["Mostre com o dedo um par", "pausa com um par em destaque"]
+            ["eles estão longe um do outro", "setas mostram o espaço entre os carrinhos"],
+            [
+              "aponte um carrinho e a boneca que faz par com ele",
+              "pausa com os quatro pares, sem destaque"
+            ],
+            ["Cada linha mostra um par!", "só depois da pausa, os pares se destacam um por um"]
           ]
         },
         {
           "key": "exemplo",
           "titulo": "Mostrar como descobriu",
-          "fala": "[engaging, energetic, conversational voice] Olha só a brincadeira da Debinha com as bonecas! Primeiro, ela fez uma roda. Aí a Debinha arrumou as bonecas de outros jeitos: em fila, espalhadas, num montinho. O mesmo tanto pode ficar de muitos jeitos. [curious] Como você mostra que dois grupos têm o mesmo tanto? [short pause] [engaging, energetic, conversational voice] Dá para mostrar do seu jeito: apontando os pares, contando nos dedos ou falando o que você viu. Mostrar como descobriu ajuda todo mundo a entender a sua ideia. [upbeat, encouraging voice] Vamos comparar estas duas filas? A fila de cima é mais comprida. Será que tem mais peças? Faça pares para descobrir. [short pause] [upbeat, encouraging voice] Agora é a sua vez! Junte uma peça de cima com uma de baixo até formar todos os pares.",
+          "fala": "[engaging, energetic, conversational voice] O Dedé tem quatro carrinhos. A Debinha tem quatro bonecas. É o mesmo tanto! [pleased, lively voice] Olhe o que a Debinha fez com as bonecas: uma roda! Depois, ela espalhou. E depois, fez um montinho. [curious] Agora tem menos bonecas? [short pause] [engaging, energetic, conversational voice] Não! Ninguém tirou e ninguém pôs boneca. O mesmo tanto pode ficar de muitos jeitos. [curious] E como você mostra para alguém que é o mesmo tanto? [short pause] [engaging, energetic, conversational voice] Dá para apontar os pares. Dá para contar nos dedos. E dá para falar o que você descobriu! [pleased, lively voice] Eu fiz os pares, e ninguém sobrou! [upbeat, encouraging voice] Muito bem, Debinha! Agora olhe esta fila de flores. Ela é bem comprida! Embaixo, as borboletas estão juntinhas. [curious] Tem mais flores do que borboletas? [short pause] [upbeat, encouraging voice] Agora é a sua vez! Faça os pares para descobrir. Toque numa flor e numa borboleta.",
           "naTela": [
             [
-              "a Debinha arrumou as bonecas de outros jeitos",
-              "as quatro bonecas passam de fila para espalhadas e para um montinho, uma troca de cada vez"
+              "O Dedé tem quatro carrinhos.",
+              "a Helena ao lado do tapetinho da primeira parte, para quem está vendo em outro dia; os carrinhos se destacam e, depois, as bonecas"
+            ],
+            ["uma roda!", "a Debinha atrás da mesa; as quatro bonecas pulam para uma roda"],
+            ["Depois, ela espalhou.", "as mesmas bonecas pulam para longe uma da outra"],
+            ["fez um montinho", "as bonecas se juntam; os carrinhos não saem do lugar"],
+            ["Agora tem menos bonecas?", "pausa com o montinho e os carrinhos"],
+            [
+              "O mesmo tanto pode ficar de muitos jeitos.",
+              "três cartões lado a lado: as quatro bonecas na roda, espalhadas e no montinho"
+            ],
+            ["E como você mostra para alguém que é o mesmo tanto?", "pausa com a Helena esperando"],
+            [
+              "Dá para apontar os pares.",
+              "três cartões entram um por um, cada um na sua frase: a mão que aponta um par, os quatro dedos e o balão de fala"
             ],
             [
-              "Como você mostra que dois grupos têm o mesmo tanto?",
-              "pausa com as bonecas no montinho e os carrinhos em fila"
+              "Eu fiz os pares, e ninguém sobrou!",
+              "a Debinha fala; os quatro pares estão ligados na mesa"
             ],
             [
-              "apontando os pares, contando nos dedos ou falando",
-              "três pequenos quadros: a mão apontando um par, os dedos levantados e Debinha falando"
+              "Agora olhe esta fila de flores.",
+              "o jardim do jogo: cinco flores longe uma da outra"
             ],
-            [
-              "A fila de cima é mais comprida.",
-              "troca para o visual do jogo: cinco peças em cima, em fila comprida, e cinco embaixo, juntinhas"
-            ],
-            ["Faça pares para descobrir.", "pausa final; nenhuma linha liga as peças"],
+            ["Embaixo, as borboletas estão juntinhas.", "cinco borboletas aparecem juntas embaixo"],
+            ["Tem mais flores do que borboletas?", "pausa final; nenhuma linha liga as peças"],
             [
               "Agora é a sua vez!",
-              "Helena em plano médio ao lado das duas filas sem pares marcados"
+              "Helena em plano médio ao lado das flores e das borboletas, sem pares marcados"
             ]
           ]
         }

@@ -1,64 +1,64 @@
 Logo na chegada à estação, cada equipe ganha um escaninho neste armário. Repare: as prateleiras têm letras, de cima para baixo, e as colunas têm números, da esquerda para a direita. Um quadro assim, em linhas e colunas, se chama matriz. Para achar o escaninho B2, você desce até a linha B e anda até a coluna 2. É como achar a sua poltrona no cinema: primeiro a fileira, depois o número. A Debinha guardou o binóculo no C3. Aponte onde ele está. Isso, linha C, terceira coluna. Agora pense: por que o armário usa letra para a linha e número para a coluna, e não número para as duas? Guarde essa ideia, porque daqui a pouco é você quem vai marcar pontos no mapa da reserva.
 
-Marque a nascente em B3. Depois marque o abrigo em C1.
+Marque a nascente em B3. Depois, o abrigo em C1.
 
-Siga a segunda linha até o fim.
+Ache a linha pela letra, à esquerda da grade.
 
-O abrigo fica no começo da última linha.
+Com a linha achada, ande por ela até a coluna do número, que fica no alto.
 
 A letra diz a linha e o número diz a coluna, como no escaninho B2 do armário da estação.
 
-Confira a nascente. Cruze a linha B com a coluna 3.
+Confira a nascente: a letra mostra a linha, e o número, a coluna.
 
-Confira o abrigo. C1 fica na linha de baixo, à esquerda.
+A nascente está no lugar certo. Agora o abrigo: em que linha fica a letra C?
 
 As coordenadas indicam dois lugares diferentes na mesma matriz.
 
 Cada coisa da estação tem uma ficha, que o computador guarda como um registro. Olha a ficha do binóculo: o código é BI-4, o lugar de guardar é o escaninho C3 e a situação é disponível. O código é como o nome do binóculo: é por ele que a gente acha a ficha certa no meio de muitas. Os outros campos contam onde ele fica e como ele está agora. Só que o Dedé chegou correndo. “Vou levar o binóculo para ver as garças!” Na ficha, qual campo você mudaria? Aponte. Isso, só a situação: agora ele está emprestado. O código e o lugar de guardar continuam os mesmos. E se alguém trocasse o código do binóculo por engano, o que aconteceria com quem procura a ficha dele? Agora é a sua vez: marque dois pontos no mapa da reserva e, depois, atualize a ficha de um lugar da expedição.
 
-Atualize o abrigo em C1 para “Em manutenção”. Preserve a nascente.
+O abrigo vai passar uns dias em conserto. Atualize a ficha dele.
 
-Identifique o ponto pelo nome e pela posição.
+Qual das duas fichas é a do abrigo?
 
-A situação mudou por um tempo. O código ficou igual.
+O conserto dura um tempo. Que situação diz isso?
 
 O código identifica o registro e não muda. Os outros campos contam como a coisa está agora, como na ficha do binóculo.
 
-Você mudou a ficha da nascente. Selecione o abrigo.
+Essa ficha é da nascente. Procure a ficha do lugar que vai para o conserto.
 
-A equipe vai consertar o abrigo. Confira a situação temporária.
+A ficha certa está aberta. Agora a situação: o conserto é para sempre ou por um tempo?
 
 O registro A2 mudou de situação e continuou em C1. A outra ficha ficou intacta.
 
 Na van, a caminho da reserva, a turma montou uma lista de músicas para a viagem. Uma lista guarda coisas em sequência: cada música tem a sua posição, primeira, segunda, terceira, e a lista pode crescer ou encolher. A lista começou com quatro músicas. Aí o Dedé fez careta para a primeira. “Tira essa, que eu já enjoei dela!” Repare no que aconteceu com as outras: todas subiram uma posição, e a lista ficou com três. A música que era a terceira, em que posição ela está agora? Mostre com os dedos. Isso, agora ela é a segunda. Só que a Debinha quer pôr a música dela bem no começo da lista. O que acontece com a posição de todas as outras, e com o tamanho da lista? Guarde essa ideia, porque daqui a pouco é você quem vai arrumar uma lista da expedição.
 
-Retire a lanterna. Ponha o rádio antes da água e deixe o mapa por último.
+A trilha é de dia, e o rádio precisa estar à mão. Arrume a mochila.
 
-Use o sinal de menos para tirar a lanterna.
+De dia, que item sobra? Que botão tira um item da lista?
 
-Quem vai precisar do rádio deve alcançá-lo primeiro.
+Um item novo entra no fim. Onde fica o que precisa estar à mão?
 
 Quando um item sai ou entra, os outros mudam de posição e a lista muda de tamanho, como na lista de músicas da van.
 
-O rádio ficou longe do começo. Mova-o para a primeira posição.
+Olhe o primeiro item da lista. É o que precisa estar à mão?
 
-A água fica entre o rádio e o mapa.
+O rádio está à mão. Agora confira o resto: o item que sobra de dia saiu? A água vai antes do mapa?
 
 A lista encolheu, cresceu e mudou de ordem sem perder a água e o mapa.
 
 Na reserva, as plataformas de observação ficam no alto das árvores, ligadas por pontes de corda. Um desenho assim, com pontos e ligações, se chama grafo. Cada ponte liga duas plataformas, e dá para atravessar nos dois sentidos. A Debinha está na plataforma do tucano e quer chegar à da coruja. “A coruja está pertinho, é só ir reto!” Parece, Zappy, mas não existe ponte entre as duas. Num grafo, o que conta não é a distância no papel: é ter uma ligação. Com o dedo, trace um caminho do tucano até a coruja, ponte por ponte. Passando pelo macaco, com uma parada no caminho. Agora a ponte entre o macaco e a coruja arrebentou. Ainda dá para chegar? Que ponte nova você faria para resolver? Agora é a sua vez: arrume a lista da mochila e, depois, ligue o mirante à rede de trilhas da reserva.
 
-Ligue o mirante à rede e chegue lá com uma parada.
+Construa uma ponte e leve a equipe da base ao mirante, com uma parada no caminho.
 
-A ponte nova precisa tocar o mirante.
+Olhe o mapa: que ponto ainda não tem nenhuma ponte?
 
-Passe pelo ponto que acabou de ganhar uma ponte até o mirante.
+A parada fica na outra ponta da ponte nova.
 
 Num grafo, o que conta é a ligação, e não a distância no desenho. Cada ponte vale nos dois sentidos, como as pontes de corda das plataformas.
 
 Essa ponte une dois pontos já ligados à base. O mirante ficou de fora.
 
-A primeira parte funciona, mas falta a ligação da parada ao mirante. Troque a parada ou a ponte.
+A ponte chega ao mirante. Agora a parada: a ponte nova sai dela?
 
 Você criou um caminho com duas ligações. Há outra ponte que também resolve.
 
@@ -66,37 +66,37 @@ Hoje à noite tem apresentação no pátio da estação, e o Dedé ficou de arru
 
 Plante duas fileiras com três mudas em cada uma.
 
-Conte primeiro as linhas de cima para baixo.
+Qual número diz quantas fileiras a máquina faz?
 
-Em cada linha, conte os espaços da esquerda para a direita.
+E qual diz o que acontece dentro de cada fileira?
 
 A repetição de dentro faz uma fileira. A de fora repete a fileira inteira, como o Dedé com as cadeiras do pátio.
 
-Confira quantas fileiras a máquina começou.
+Depois do teste, conte as fileiras plantadas. São as que o pedido pede?
 
-A quantidade de fileiras está certa. Ajuste só as mudas de cada uma.
+As fileiras estão certas. Agora conte as mudas dentro de uma delas.
 
 A repetição de fora criou duas fileiras. A de dentro plantou três mudas em cada uma.
 
 Só que a mesa do som ficou ali do lado, e na terceira fileira cabem menos cadeiras. A regra de pôr sempre quatro não serve mais. “Ih, a última cadeira vai bater na mesa!” A Debinha inventou outra regra: antes de cada cadeira, olhar o próximo lugar. Se ainda tem espaço, põe a cadeira e anda; se chegou na mesa, para e começa a fileira seguinte. É como pôr livros numa prateleira: você não conta antes, vai pondo até encostar no fim. Nessa fileira, a mesa fica logo depois do terceiro lugar. Quantas cadeiras a regra da Debinha põe? Mostre com os dedos. Três, e ela para sozinha, sem ninguém contar antes. Por que essa regra serve para qualquer fileira, curta ou comprida, e a de sempre quatro não serve? Agora é a sua vez: plante o canteiro do viveiro e, depois, faça a máquina parar na cerca.
 
-Encha as duas fileiras sem tocar na cerca. Preveja o total.
+Escolha uma regra que encha as duas fileiras sem tocar na cerca. Depois, preveja o total.
 
-Uma quantidade fixa pode deixar espaço ou passar da cerca.
+Uma quantidade fixa serve para as duas fileiras?
 
-Conte as casas livres nas duas fileiras.
+Conte as casas livres antes da cerca, em cada fileira.
 
 Uma regra que olha antes de cada passo serve para qualquer tamanho, como a Debinha com as cadeiras. Uma contagem fixa só serve quando o tamanho não muda.
 
-Compare o fim das linhas. A posição da cerca muda.
+Olhe onde cada fileira termina. A cerca está no mesmo lugar nas duas?
 
-A regra usou todas as casas livres. Conte as mudas das duas linhas.
+A regra está certa. Agora a previsão: conte as mudas de cada fileira e junte.
 
 A mesma regra produziu duas e quatro mudas. O sensor decidiu quando parar.
 
 No lago da reserva, a regra é clara: a turma só entra no barco com colete salva-vidas E com um adulto junto. Repare no E: ele junta duas condições, e as duas precisam valer ao mesmo tempo. “Já estou de colete, posso entrar no barco?” E eu estou ao lado dela. Joinha para cima se ela pode entrar, joinha para baixo se não pode. Pode, sim: as duas condições valem. Agora eu continuo junto, mas ela tirou o colete e deixou no banco. E agora? Não pode, porque falta o colete, mesmo com o adulto do lado. Com o E, basta faltar uma condição para a resposta virar não. Agora pense: de quantos jeitos diferentes dá para combinar colete e adulto, e em quantos a Debinha entra no barco? Guarde essa ideia, porque daqui a pouco é você quem vai decidir quando a porta da irrigação abre.
 
-Abra só quando há sol E o solo está seco.
+Decida o que a porta faz em cada caso. Ela só abre com sol E solo seco.
 
 Compare os dois sinais da primeira linha.
 
@@ -104,9 +104,9 @@ Nas outras linhas, qual sinal está faltando?
 
 Com E, as duas condições precisam valer ao mesmo tempo, como o colete e o adulto para entrar no barco.
 
-Com sol e solo seco, as duas condições foram atendidas.
+Leia a primeira linha: os dois sinais que a regra pede estão lá?
 
-Nesta linha falta uma condição. Basta uma faltar para a porta fechar.
+A primeira linha está certa. Agora a linha marcada: falta algum sinal?
 
 Só a primeira linha reuniu sol e solo seco ao mesmo tempo.
 
@@ -114,15 +114,15 @@ Na varanda, o Dedé tem uma regra para o casaco: ele leva o casaco se estiver fr
 
 Ative o alerta se há vento OU se NÃO há luz.
 
-Com vento, o alerta já pode tocar.
+Leia a regra em duas partes: o vento e o escuro. Cada uma sozinha basta?
 
-Escuro significa que não há luz. O que acontece se as duas pistas valerem?
+Escuro quer dizer sem luz. E quando as duas partes valem juntas?
 
 Com OU, basta uma condição valer, e as duas juntas também valem. O NÃO vira a condição do avesso, como na regra do boné do Dedé.
 
-O vento basta para ativar o alerta, mesmo de dia.
+Olhe a primeira linha: há vento? O que a regra diz quando há vento?
 
-Reveja a linha marcada. Com vento ou no escuro, o alerta toca.
+A primeira linha está certa. Na linha marcada, confira: há vento? Há luz?
 
 O alerta ficou quieto só quando havia luz e não havia vento.
 
@@ -130,47 +130,47 @@ Antes da trilha noturna, a Debinha confere as cinco lanternas da equipe, que fic
 
 Regue só os vasos secos e visite todos.
 
-O vaso seco precisa de uma gota.
+Olhe o primeiro vaso: seco ou úmido? O que o robô deve fazer com ele?
 
-O último vaso também precisa de uma visita.
+Quantos vasos o robô precisa visitar até parar?
 
 Para cada item: olhe, decida o que fazer e passe para o próximo, como a Debinha com as lanternas.
 
 O primeiro vaso continuou seco. Confira a ação para solo seco.
 
-Confira se o robô poupou o vaso úmido e chegou ao fim.
+Os vasos secos recebem água. Agora siga o robô: ele poupou o úmido e chegou ao último vaso?
 
 O robô tomou uma decisão a cada visita e regou os vasos 1 e 3.
 
 A Debinha pediu ajuda a um assistente de inteligência artificial, que sugeriu uma regra: se a luz está forte, troca as pilhas; se está fraca, deixa. “O computador sugeriu, então está certo, né?” Nem sempre, Zappy: uma sugestão do computador é um palpite, e palpite a gente testa. Ela seguiu a regra, lanterna por lanterna. Olha a fila e aponte a primeira lanterna em que a regra errou. Isso, logo a primeira: luz fraca, e ficou fraca. Repare: a parte que percorre a fila funcionou; o erro está só na decisão, que veio trocada. Ela não joga a regra fora: conserta essa parte e anota que a ideia veio do assistente e foi conferida. E por que vale testar até a última lanterna, e não só as primeiras? Agora é a sua vez: programe o robô da rega e, depois, teste a sugestão da ferramenta para ele.
 
-Teste a sugestão da ferramenta. Corrija a parada para cuidar dos três vasos.
+Teste o programa que a ferramenta sugeriu e conserte só a parte que falhou.
 
-Os dois primeiros vasos receberam os cuidados certos.
+Teste sem mudar nada. Qual vaso ficou sem cuidado?
 
-Mude a regra que encerra as visitas.
+Esse vaso é seco ou úmido? Ou o robô nem chegou até ele?
 
 Uma sugestão do computador é um palpite: teste em todos os casos, ache a primeira falha e conserte só a parte que errou, como a Debinha fez com as lanternas.
 
-O vaso seco precisa ser regado. Reveja a primeira decisão.
+Depois do teste, olhe os vasos secos. Eles receberam água?
 
-Observe o vaso úmido e o último da fila. Qual comando deixou trabalho por fazer?
+A rega dos vasos secos está certa. Agora siga o robô até o fim da fila: algum vaso ficou sem visita?
 
 A equipe revisou a sugestão da ferramenta. O terceiro vaso também recebeu água.
 
 O Dedé quer mandar um desenho para a Debinha, que está na outra sala, só que o rádio da estação manda números, e não desenhos. Então ele dividiu o desenho numa grade de quadradinhos. Cada quadradinho é um pixel: pintado vira um, vazio vira zero. O desenho é a letra T, de tucano, numa grade de três por três. A primeira linha está toda pintada, então, lendo da esquerda para a direita, sai um, um, um. Leia comigo a segunda linha, em voz alta, com os números. Zero, um, zero: só o meio está pintado. Só que a Debinha montou a grade começando pela linha de baixo. “Ué, o T saiu de ponta-cabeça!” Por que os dois precisam combinar a legenda e também por onde começar a ler? Guarde essa ideia, porque daqui a pouco é você quem vai mandar o símbolo da trilha em números.
 
-Copie o símbolo. Toque nos pixels e transmita o código.
+Copie o desenho do modelo no editor e transmita.
 
-A primeira linha tem só o centro pintado.
+Compare o editor com o modelo, uma linha de cada vez.
 
-Na segunda linha, compare as três casas com o modelo.
+Pintado vale 1 e vazio vale 0. Que casas do editor ainda estão diferentes?
 
 Cada pixel vira um número: pintado é um, vazio é zero. Quem manda e quem recebe combinam a legenda e por onde começar a ler, como no T do Dedé.
 
-Leia da esquerda para a direita. Comece pelo canto vazio.
+Olhe a primeira casa do modelo: ela está pintada ou vazia?
 
-O primeiro pixel diferente está marcado. Inverta essa casa e transmita de novo.
+O começo do código está certo. Compare a casa marcada com a mesma casa do modelo.
 
 O desenho virou seis dígitos. Com a mesma ordem e legenda, o receptor refez a imagem.
 
@@ -184,15 +184,15 @@ Veja o par inteiro, inclusive o zero à esquerda.
 
 Cada par de números é uma cor da legenda. Leia de dois em dois, como no recado da Debinha: a ordem dos números muda a cor.
 
-O primeiro par é zero um. Procure essa linha na legenda.
+Leia os dois dígitos do primeiro par e procure o mesmo par na legenda.
 
-Confira o par da casa marcada, sem inverter os dígitos.
+A primeira cor está certa. Procure o par da casa marcada na legenda, sem inverter os dígitos.
 
 Água, mata, areia e sol. A legenda permitiu reconstruir as quatro cores.
 
 O Dedé fotografou uma borboleta com o tablet da estação, e essa foto fez uma viagem por dentro do aparelho. Primeiro, a câmera captou a imagem: ela é uma peça de entrada, porque leva a informação para dentro. Depois, o processador, que trabalha como o cérebro do tablet, transformou a imagem em números. Em seguida, o armazenamento guardou a foto, para ela continuar lá mesmo com o tablet desligado. Por fim, a tela mostrou a borboleta: a tela é uma peça de saída. Com o dedo, aponte as quatro paradas na ordem da viagem. “Então a foto mora dentro da tela?” Boa pergunta, Zappy. Imagine que a tela do tablet quebrou. A foto da borboleta ainda pode estar guardada? Por quê? Guarde essa ideia, porque daqui a pouco é você quem vai montar o caminho de outro registro da expedição.
 
-Monte o caminho para captar, processar, guardar e ouvir.
+Monte o caminho do canto da ave: captar, processar, guardar e ouvir.
 
 Qual peça recebe o canto da ave?
 
@@ -202,23 +202,23 @@ A informação entra por uma peça, o processador transforma, o armazenamento gu
 
 Comece na peça que recebe som do ambiente.
 
-Compare a função marcada com a peça escolhida. Para ouvir, precisamos de uma saída de som.
+O começo do caminho está certo. Compare a etapa marcada com a peça escolhida: ela faz esse trabalho?
 
 A gravação entrou pelo microfone, foi processada, guardada e saiu pelo alto-falante.
 
 A Debinha terminou o cartaz da borboleta e clicou para imprimir. Só que o programa de desenho não sabe nada de impressoras. Quem cuida disso é o sistema operacional: o programa principal, que organiza quem usa cada peça. É como a recepção da estação, que manda cada pedido para o lugar certo. O programa pede, o sistema operacional escolhe a peça e entrega o pedido. “Ué, cadê o meu cartaz?” Olha só: a folha saiu na impressora da secretaria, no outro prédio. Para sair aqui na sala, adianta mudar a cor da borboleta? Faça o joinha. Não adianta: o desenho está certo, o que precisa mudar é o destino do pedido. Pense num outro pedido do dia a dia em que o sistema operacional escolhe a peça. Agora é a sua vez: monte o caminho do canto de uma ave e, depois, faça o som chegar a toda a turma.
 
-Ligue o gravador à caixa de som da turma.
+Faça o som do gravador sair para a turma toda ouvir.
 
-O arquivo guarda dados. Quem gerencia os dispositivos?
+O arquivo guarda dados. Quem cuida dos aparelhos ligados ao computador?
 
-Todos querem ouvir juntos.
+Todos querem ouvir juntos. Que saída faz isso?
 
 O programa pede, e o sistema operacional escolhe a peça que atende, como a recepção da estação com os pedidos.
 
 O pedido precisa de uma camada que gerencia programas e dispositivos.
 
-A saída escolhida ainda não leva o som à turma.
+O pedido chegou a quem organiza os aparelhos. Agora a saída: ela leva o som à turma toda?
 
 O sistema operacional encaminhou o som do aplicativo à caixa escolhida.
 
@@ -232,15 +232,15 @@ Sem rede, procure o arquivo no aparelho.
 
 Um arquivo local fica no aparelho e abre sem rede. Um link é só o endereço de um arquivo remoto, como a música nova da Debinha.
 
-O tablet ainda tem o mapa antigo. Copie o arquivo atualizado.
+Depois do teste, olhe o tablet: ele tem o mapa de hoje?
 
-O servidor ficou fora de alcance. Onde está a cópia baixada?
+O mapa de hoje está no tablet. Agora, sem sinal, de onde ele abre?
 
 Você levou a cópia atual no tablet. O original remoto continuou no servidor.
 
 O Dedé fez o convite da festa num editor. No arquivo do projeto, cada coisa é uma parte separada: o desenho do sapo, o fundo e o texto com a data. Para mandar no grupo, exportou uma imagem, e na imagem tudo vira uma camada só, como uma foto. Aí ele viu que a data estava errada. “É só apagar a data da imagem com a borracha!” Ele tentou, Zappy: a borracha apagou o número e um pedaço do sapo junto! É como um bolo pronto: dá para ver o que tem nele, mas não dá para tirar o açúcar. Para mudar, você volta na receita e faz outro bolo. Então, quem é a receita e quem é o bolo? Aponte. Pois é: o projeto é a receita, e a imagem é o bolo. E por que vale guardar os dois arquivos, e não só um? Agora é a sua vez: leve o mapa de hoje para a mata sem internet e, depois, conserte o título do cartaz.
 
-Corrija só o título e entregue uma imagem sem perder o projeto.
+Corrija o título do cartaz e entregue uma imagem, sem perder o projeto.
 
 Qual arquivo mantém a caixa de texto separada?
 
@@ -248,9 +248,9 @@ Serão necessários dois arquivos no final.
 
 O projeto guarda as partes separadas para editar, como a receita. A imagem exportada junta tudo para mostrar, como o bolo pronto.
 
-A imagem tem uma camada só. Procure o projeto para editar o título.
+Nessa imagem, o título está grudado no desenho. Qual arquivo deixa mexer só nele?
 
-Escolha uma cópia para mostrar e preserve a versão editável.
+Você abriu o arquivo certo. Agora, ao terminar: o projeto continua para a próxima correção?
 
 O título mudou no projeto. A nova imagem está pronta para mostrar e o projeto continua editável.
 
@@ -290,15 +290,15 @@ No grupo da turma apareceu uma mensagem: amanhã a trilha do lago vai estar fech
 
 Encontre a inspeção de hoje e uma confirmação independente.
 
-Procure quem esteve na ponte hoje.
+Leia a data e quem escreveu cada aviso.
 
-Uma segunda equipe precisa ter conferido por conta própria.
+Uma segunda equipe precisa ter conferido a ponte por conta própria.
 
 Antes de acreditar, pergunte quem disse, quando disse e como sabe, como a turma fez com a mensagem da trilha do lago.
 
 Compare a data e quem fez a inspeção, não o destaque do título.
 
-Uma cópia repete o aviso. Procure a outra vistoria.
+A inspeção está certa. Agora a confirmação: é uma cópia do aviso ou outra equipe olhou a ponte?
 
 Duas equipes observaram a ponte fechada hoje. A notícia antiga já não orienta a visita.
 
@@ -306,15 +306,15 @@ A Debinha fotografou um pasto pela janela da van e pediu a um assistente de inte
 
 Confira o palpite e monte uma conclusão com a origem da ideia.
 
-Que registro tem outra cor?
+Compare cada registro com o palpite da ferramenta.
 
-Conte o que foi observado e indique quem revisou.
+Conte o que foi observado e diga quem revisou.
 
 Uma frase sobre todos cai com uma única exceção, como o cavalo no meio das vacas. Anote quando uma ideia veio do assistente e quem conferiu.
 
 Esse registro combina com o palpite. Procure uma exceção.
 
-A conclusão deve respeitar as três observações e reconhecer a sugestão da ferramenta.
+Você achou a exceção. Agora a conclusão: ela vale para as três aves? E a origem diz quem ajudou?
 
 Você corrigiu a sugestão com evidência, contou as três aves e identificou a ajuda recebida.
 
@@ -330,7 +330,7 @@ Antes de pedir um dado, pergunte para que ele serve, como na ficha do sorvete. D
 
 Esse campo identifica uma pessoa e não ajuda na contagem.
 
-Guarde a ficha com a equipe e mostre apenas o total.
+A coleta está certa. Agora: quem pode abrir a ficha? E o mural precisa de tudo ou só do resultado?
 
 Você reduziu a coleta, protegeu a ficha e compartilhou só o resultado.
 
@@ -346,7 +346,7 @@ Estar disponível não é ter permissão: quem fez decide, como nas imagens do t
 
 Não sabemos se esse arquivo pode ser usado. Procure uma autorização.
 
-A licença pede crédito. Faça o nome combinar com o arquivo.
+Esse som pode ser usado. Agora o crédito: o nome é de quem fez esse som?
 
 A obra escolhida tem autorização e a apresentação identifica a autoria.
 
@@ -360,15 +360,15 @@ Quem verifica se uma observação apareceu duas vezes?
 
 Quando a tecnologia muda um trabalho, pense no que ela passou a fazer e no que ainda precisa de alguém olhando, como no caixa do mercado.
 
-A caderneta dependia de contagem manual.
+Pense em antes do computador: como a equipe contava as aves?
 
-Confira a mudança trazida pela planilha e o cuidado que continua com a pessoa.
+O antes está certo. Agora: o que a planilha faz hoje? E o que a pessoa ainda precisa conferir?
 
 A planilha acelerou a soma. A equipe ainda precisa conferir os registros.
 
 A brigada de incêndio da reserva subia numa torre alta para procurar fumaça. Agora eles têm um drone, um aviãozinho sem piloto que voa sobre as árvores e mostra tudo numa tela. Isso ajuda: o drone chega rápido em lugares difíceis, sem ninguém correr risco. “Então o drone só tem vantagem!” Tem muitas, Zappy, só que tecnologia nova traz cuidados novos. O drone filma tudo por onde passa, inclusive o quintal de uma casa na beira da reserva. Diga uma vantagem do drone e um cuidado que a brigada precisa ter com as imagens. Dá para gostar de uma tecnologia e pedir um cuidado: a sua opinião pode ter as duas coisas. Se você fosse escrever uma notícia sobre o drone, que título daria? Agora é a sua vez: monte a reportagem sobre a contagem das aves e, depois, a nota da equipe sobre a câmera noturna.
 
-Crie sua nota sobre a câmera. Compare uma vantagem e um cuidado.
+Escreva sua nota sobre a câmera da trilha, com uma vantagem e um cuidado.
 
 Você pode começar por qualquer um dos títulos.
 
@@ -378,7 +378,7 @@ Uma tecnologia pode ajudar o trabalho e trazer cuidados novos, como o drone da b
 
 Escolha um título para a nota.
 
-A câmera não elimina a revisão. Pense no que fazer se alguém aparecer na foto.
+O título está bom. Agora a vantagem e o cuidado: a câmera acaba com a revisão? E se alguém aparecer na foto?
 
 Seu relato mostra uma mudança no trabalho e um cuidado que a equipe precisa manter.
 
@@ -392,15 +392,15 @@ Combine cada ferramenta com o lugar onde ela guarda a anotação.
 
 A ferramenta certa depende das condições: sinal, bateria e quem precisa ler depois, como no acampamento da clareira.
 
-Esse formulário exige sinal. Escolha o caderno ou o editor local.
+Essa ferramenta precisa de sinal, e no vale não há.
 
-O caderno usa papel. O editor local grava no aparelho. Confira sua dupla.
+A ferramenta funciona sem sinal. Agora o motivo: onde ela guarda a anotação?
 
 Sua escolha funciona nas condições do vale. Outra solução também serve se o motivo combinar.
 
 De volta à escola, a Debinha e dois colegas vão escrever juntos o roteiro de uma peça, mas cada um mora longe. A primeira ideia foi tirar foto da folha e mandar no grupo. Só que numa foto ninguém consegue mudar o texto. Então eles abriram um documento compartilhado: um arquivo só, guardado na internet, que os três editam ao mesmo tempo, cada um da sua casa. “Deixa todo mundo mexer, assim fica mais rápido!” Calma, Zappy: dá para escolher quem edita, quem só vê e quem nem abre. A professora quer acompanhar o roteiro, mas sem mexer. Que permissão você daria para ela? Diga em voz alta. Só para ver. E para quem não faz parte da peça, o roteiro deveria ficar aberto? Por quê? Agora é a sua vez: escolha como a equipe anota no vale sem sinal e, depois, faça as duas equipes editarem o mesmo mapa.
 
-Permita que só as duas equipes editem o mesmo mapa.
+As duas equipes vão mexer no mesmo mapa, cada uma de um lugar. Prepare o mapa.
 
 Procure a ferramenta que permite mudar o mesmo documento à distância.
 
@@ -410,7 +410,7 @@ Para editar junto de longe, use um documento compartilhado e escolha quem edita,
 
 Uma imagem ou um caderno separado não permite a edição simultânea.
 
-Restrinja a edição às duas equipes, sem abrir ao público.
+A ferramenta deixa editar junto. Agora o acesso: quem pode mudar o mapa?
 
 A rede permite trabalhar em conjunto. A permissão limita quem pode mudar o mapa.
 
@@ -418,15 +418,15 @@ No último dia, o Dedé abriu os pacotinhos de figurinhas do álbum da reserva. 
 
 Monte o filtro. Conte só as observações reais sem repetição.
 
-O primeiro registro atende aos dois critérios.
+Faça as mesmas duas perguntas a cada ficha: é ave real? É a primeira vez?
 
 Ensaio e repetição ficam fora por motivos diferentes.
 
 O filtro faz as mesmas perguntas para cada item, e só entra quem responde sim a todas, como as figurinhas do Dedé.
 
-O registro 1 é real e ainda não apareceu.
+Faça as duas perguntas do filtro com o registro 1.
 
-Olhe a ficha marcada. Confira o tipo e depois veja se é repetida.
+O primeiro registro está certo. Na ficha marcada, pergunte: é ave real? Já apareceu antes?
 
 O filtro deixou duas observações. Cada registro passou pelas mesmas perguntas.
 
@@ -442,6 +442,6 @@ Antes de publicar, confira o número, a permissão da imagem e o crédito de que
 
 O boletim precisa usar o total revisado. Ensaio e duplicação não contam.
 
-Revise a autorização da imagem e o crédito da turma.
+A manchete usa o total revisado. Agora a imagem e o crédito: há permissão? Quem fez aparece?
 
 Boletim pronto! Você organizou dados, testou uma regra e publicou no mural simulado com cuidado.

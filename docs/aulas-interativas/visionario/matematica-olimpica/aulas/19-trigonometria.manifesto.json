@@ -66,7 +66,7 @@
                       "erros": [
                         {
                           "valor": 56,
-                          "fala": "32 + 24 soma os lados: 56 × 56 = 3136, não 1600."
+                          "fala": "32 + 24 soma os lados. A hipotenusa vem da soma dos quadrados."
                         }
                       ]
                     },

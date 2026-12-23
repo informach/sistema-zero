@@ -48,7 +48,27 @@ const BOX_H = 170
  * (o Visionário 13) cabe à esquerda do registro, que começa em 548: caixas de 150, montinho em
  * fileiras de 6.
  */
-function desenho(caixas: number, m1 = false) {
+function desenho(caixas: number, m1 = false, pecas = 0) {
+  // O momento 1 com 4 a 6 caixas (o Inventor 15 tem 5): as caixas em cima, como no momento 2, e
+  // embaixo o montinho à esquerda (5 por fileira, até 16 peças) e o registro à direita dele, em
+  // `REG_MUITAS`; nada passa de 816, onde começa o teclado.
+  if (m1 && caixas >= 4)
+    return {
+      ...caixasEmCima(caixas),
+      ps: 48,
+      casa: (i: number) => ({ x: 62 + (i % 5) * 64, y: 330 + Math.floor(i / 5) * 52 }),
+      bandeja: { x: 48, y: 316, w: 332, h: 224 },
+    }
+  // Momento 1 com 3 caixas e mais de 12 peças: 3 fileiras de 6, peças de 48.
+  if (m1 && caixas === 3 && pecas > 12)
+    return {
+      w: 150,
+      gap: 16,
+      x0: 40,
+      ps: 48,
+      casa: (i: number) => ({ x: 68 + (i % 6) * 70, y: 328 + Math.floor(i / 6) * 60 }),
+      bandeja: { x: 48, y: 316, w: 460, h: 196 },
+    }
   if (m1 && caixas === 3)
     return {
       w: 150,
@@ -57,6 +77,26 @@ function desenho(caixas: number, m1 = false) {
       ps: 56,
       casa: (i: number) => ({ x: 68 + (i % 6) * 70, y: 334 + Math.floor(i / 6) * 72 }),
       bandeja: { x: 48, y: 316, w: 460, h: 164 },
+    }
+  // Duas caixas com mais de 8 peças (o Arquiteto 5 tem 10): 5 por fileira e peças de 56 até 10;
+  // 6 por fileira e peças de 48 acima disso. Até 8 peças, como sempre.
+  if (caixas <= 2 && pecas > 10)
+    return {
+      w: 200,
+      gap: 40,
+      x0: 60,
+      ps: 48,
+      casa: (i: number) => ({ x: 74 + (i % 6) * 70, y: 342 + Math.floor(i / 6) * 58 }),
+      bandeja: { x: 48, y: 320, w: 448, h: 196 },
+    }
+  if (caixas <= 2 && pecas > 8)
+    return {
+      w: 200,
+      gap: 40,
+      x0: 60,
+      ps: 56,
+      casa: (i: number) => ({ x: 74 + (i % 5) * 84, y: 342 + Math.floor(i / 5) * 80 }),
+      bandeja: { x: 48, y: 320, w: 448, h: 196 },
     }
   if (caixas <= 2)
     return {
@@ -67,17 +107,27 @@ function desenho(caixas: number, m1 = false) {
       casa: (i: number) => ({ x: 74 + (i % 4) * 100, y: 342 + Math.floor(i / 4) * 86 }),
       bandeja: { x: 48, y: 320, w: 448, h: 196 },
     }
-  const w = caixas >= 5 ? 140 : 170
-  const gap = caixas >= 5 ? 16 : 22
   return {
-    w,
-    gap,
-    x0: 40,
+    ...caixasEmCima(caixas),
     ps: 56,
     casa: (i: number) => ({ x: 68 + (i % 8) * 70, y: 334 + Math.floor(i / 8) * 72 }),
     bandeja: { x: 48, y: 316, w: 572, h: 164 },
   }
 }
+
+/**
+ * As caixas em fila no alto (3 ou mais caixas no momento 2, 4 ou mais no momento 1): 6 caixas têm
+ * 118 de largura, para a última terminar em 808, antes do teclado (em 832).
+ */
+function caixasEmCima(caixas: number) {
+  if (caixas >= 6) return { w: 118, gap: 12, x0: 40 }
+  return { w: caixas >= 5 ? 140 : 170, gap: caixas >= 5 ? 16 : 22, x0: 40 }
+}
+/**
+ * O registro do momento 1 com 4 a 6 caixas: à direita do montinho, abaixo das caixas, em Baloo 30
+ * (24 com 6 caixas: “4 + 4 + 4 + 4 + 4 + 4 = ☐☐” termina em ~805, antes do teclado).
+ */
+const REG_MUITAS = { x: 400, y: 330, rotulo: 304, postas: { x: 676, y: 412, w: 140, h: 112 } }
 
 export function CaixasGame({
   config,
@@ -94,7 +144,9 @@ export function CaixasGame({
   const parado = disabled || mode === 'still'
   const { caixas: nb, limite, pecas: np } = config
   const m1 = config.lacunas.length === 2
-  const d = desenho(nb, m1)
+  const d = desenho(nb, m1, np)
+  /** Momento 1 com 4 a 6 caixas: o registro vai embaixo, à direita do montinho. */
+  const muitas = m1 && nb >= 4
   const bx = (b: number) => d.x0 + b * (d.w + d.gap)
   const pior = aulaConCaixasPior(config)
   const garante = pior + 1
@@ -224,6 +276,9 @@ export function CaixasGame({
         const menor = marks.has('espalhar') && cheias.length > 0 && n < limite
         const cheia = n > limite
         const esc = d.w / 200
+        // Na caixa estreita (6 caixas), as duas colunas de peças ficam lado a lado, sem se cobrir.
+        const passoBola = d.w < 140 ? 50 : 58 * esc
+        const bolaX = d.w < 140 ? d.w / 2 - 49 : d.w / 2 - 52 * esc - 4
         const bolas = play.postas.filter((p) => p.caixa === b)
         return (
           <button
@@ -281,7 +336,7 @@ export function CaixasGame({
                 className="fg-k3-chega rounded-full"
                 style={{
                   ...em(
-                    Math.round(d.w / 2 - 52 * esc - 4 + (j % 2) * 58 * esc),
+                    Math.round(bolaX + (j % 2) * passoBola),
                     BOX_H - 20 - (Math.floor(j / 2) + 1) * 52,
                     48,
                     48,
@@ -354,7 +409,14 @@ export function CaixasGame({
           aria-label={`Postas: ${total}`}
           className="flex flex-col items-center justify-center"
           style={{
-            ...em(m1 ? 548 : 636, m1 ? 358 : 326, 170, 112),
+            ...(muitas
+              ? em(
+                  REG_MUITAS.postas.x,
+                  REG_MUITAS.postas.y,
+                  REG_MUITAS.postas.w,
+                  REG_MUITAS.postas.h,
+                )
+              : em(m1 ? 548 : 636, m1 ? 358 : 326, 170, 112)),
             boxSizing: 'border-box',
             borderRadius: 26,
             background: '#fff',
@@ -371,7 +433,10 @@ export function CaixasGame({
         <span
           aria-hidden="true"
           style={{
-            ...em(m1 ? 548 : 812, 88, m1 ? 520 : 300),
+            ...(muitas
+              ? em(REG_MUITAS.x, REG_MUITAS.rotulo + 12, 416)
+              : // Momento 2: à direita da última caixa (com 6 caixas, ela termina em 808).
+                em(m1 ? 548 : Math.max(812, bx(nb - 1) + d.w + 8), 88, m1 ? 520 : 300)),
             ...BALOO,
             fontSize: 28,
             lineHeight: 1.1,
@@ -382,13 +447,21 @@ export function CaixasGame({
           Quantas peças garantem {limite + 1} numa mesma caixa, com {nb} caixas?
         </span>
       ) : m1 ? (
-        <K3Rotulo left={548} top={84} cor={tema.deep}>
+        <K3Rotulo
+          left={muitas ? REG_MUITAS.x : 548}
+          top={muitas ? REG_MUITAS.rotulo : 84}
+          cor={tema.deep}
+        >
           Registro
         </K3Rotulo>
       ) : null}
       {linhas.map((linha, i) => (
-        <K3Linha key={linha.indice} left={m1 ? 548 : 40} top={(m1 ? 110 : 358) + i * 82}>
-          <K3Texto cor={K3_COR.tinta} tamanho={m1 ? 36 : 34}>
+        <K3Linha
+          key={linha.indice}
+          left={muitas ? REG_MUITAS.x : m1 ? 548 : 40}
+          top={(muitas ? REG_MUITAS.y : m1 ? 110 : 358) + i * 82}
+        >
+          <K3Texto cor={K3_COR.tinta} tamanho={muitas ? (nb >= 6 ? 24 : 30) : m1 ? 36 : 34}>
             {linha.txt}
           </K3Texto>
           <K3Lacuna

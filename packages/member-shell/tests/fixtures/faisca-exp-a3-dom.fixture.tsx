@@ -105,10 +105,11 @@ test('A09 M2: o dia de plantar treme e sai; 2, 3 e 4 abrem as cartas; 3 passa', 
   expect(game.container.querySelectorAll('.fg-wrong')).toHaveLength(1)
   await game.tap('Dia 2')
   expect(game.state().play).toMatchObject({ marcados: [2] })
-  expect(game.said.at(-1)).toBe('Isso. Marque os outros dias até o broto.')
+  expect(game.said.at(-1)).toBe('Toque nos próximos dias até chegar ao broto.')
   await game.tap('Dia 2')
   expect(game.said.at(-1)).toBe('Esse dia já tem X.')
   await game.tap('Dia 3')
+  expect(game.said.at(-1)).toBe('Agora toque no dia do broto e pare.')
   await game.tap('Dia 4')
   expect(await game.conferir()).toMatchObject({ marks: ['etapa-2'] })
   await game.tap('4')
@@ -190,11 +191,11 @@ test('A11 M2: as três cenas nos cestos', async () => {
 
 test('A12: pares tocando (a que tem par é recusada); bandejas com sobra e iguais', async () => {
   const game = await mount(momento(12, 1))
-  await game.tap('Peça de cima 1')
-  expect(game.said.at(-1)).toBe('Agora toque numa peça de baixo.')
-  await game.tap('Peça de baixo 3')
+  await game.tap('Flor 1')
+  expect(game.said.at(-1)).toBe('Agora toque numa borboleta.')
+  await game.tap('Borboleta 3')
   expect(game.said.at(-1)).toBe('Um par.')
-  await game.tap('Peça de cima 1')
+  await game.tap('Flor 1')
   expect(game.said.at(-1)).toBe('Essa já tem par. Escolha uma sem linha.')
   for (const [a, b] of [
     [2, 1],
@@ -202,8 +203,8 @@ test('A12: pares tocando (a que tem par é recusada); bandejas com sobra e iguai
     [4, 4],
     [5, 5],
   ]) {
-    await game.tap(`Peça de cima ${a}`)
-    await game.tap(`Peça de baixo ${b}`)
+    await game.tap(`Flor ${a}`)
+    await game.tap(`Borboleta ${b}`)
   }
   expect(game.container.querySelector('[data-fg-linhas="5"]')).not.toBeNull()
   expect(game.evaluate()).toMatchObject({ result: 'passed' })
@@ -211,26 +212,26 @@ test('A12: pares tocando (a que tem par é recusada); bandejas com sobra e iguai
 
   const bandejas = await mount(momento(12, 2))
   const leva = async (para: string) => {
-    await bandejas.tap('Peça no montinho')
+    await bandejas.tap('Bolacha no montinho')
     await bandejas.tap(para)
   }
   for (let i = 0; i < 4; i++) await leva('Bandeja em fila')
   await leva('Bandeja em fila')
   expect(bandejas.said.at(-1)).toBe('A fila está cheia: quatro casas.')
-  await bandejas.tap('Peça na fila')
+  await bandejas.tap('Bolacha na fila')
   await bandejas.tap('Montinho')
   await leva('Bandeja espalhada')
   await leva('Bandeja espalhada')
   expect(bandejas.state().play).toMatchObject({ fila: 3, espalhada: 2 })
   expect(await bandejas.conferir()).toMatchObject({
-    feedback: 'Sobrou uma sem par. Não estão iguais.',
+    feedback: 'Sobrou uma sem par. Ainda não é o mesmo tanto.',
   })
   expect(bandejas.container.querySelectorAll('[data-fg-sobra]')).toHaveLength(1)
   expect(bandejas.container.querySelector('[data-fg-linhas="2"]')).not.toBeNull()
   await leva('Bandeja espalhada')
   expect(bandejas.evaluate()).toMatchObject({
     result: 'passed',
-    feedback: 'Três e três: nenhuma sobrou. São iguais!',
+    feedback: 'Três e três: nenhuma sobrou. É o mesmo tanto!',
   })
   await bandejas.close()
 })

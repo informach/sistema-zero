@@ -118,7 +118,7 @@ const escolhas: Record<EmPartes, readonly [Dupla, Dupla, string]> = {
   som: [
     [
       [Monitor, 'Tela de saída'],
-      [Hand, 'Apertar botão'],
+      [Hand, 'Botão'],
     ],
     [caixa, [Monitor, 'Tela']],
     'Dim, dom!',
@@ -572,9 +572,8 @@ function Oficina({ config, marks, play, onDecide, onPlay, disabled }: Props) {
       )}
       {fim && c === 'sugestao' && (
         <p className="ix-dupla">
-          Com um adulto, abra dois navegadores. Em cada um, use uma busca escolhida por ele.
-          Procurem o que o coelho come. Abram uma página de cada vez. Quem escreveu? O que
-          descobriram?
+          Para fazer com um adulto: procurem o que o coelho come em dois sites que ele escolher.
+          Quem escreveu cada um?
         </p>
       )}
       {fim && (c === 'som' || c === 'canto') && <SomDaOficina sino={c === 'som'} />}
@@ -674,6 +673,16 @@ function Praca() {
       <path d="M80 68v50" stroke="#895632" strokeWidth="11" />
     </svg>
   )
+}
+/** A peça (ou a escolha do primeiro grupo) que o "Ver como" mostra, fora da resposta da cena. */
+const EXEMPLO: Partial<Record<Cena, number>> = {
+  ponte: 2,
+  flor: 1,
+  entrega: 0,
+  faixa: 1,
+  selo: 0,
+  parada: 0,
+  partida: 0,
 }
 function percorrer(p: readonly number[], n: number, obra: boolean) {
   let pos = 3
@@ -777,7 +786,8 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
   const trava = disabled || fim || !!etapa || !!demo
   const pos = p.indexOf(-1)
   const alvo = pos !== -1 ? pos : erro ? marcado : 0
-  const exemplo = mapa ? 0 : rota ? 1 : 0
+  // O "Ver como" ensina o gesto com uma peça que não é o começo da resposta da cena.
+  const exemplo = EXEMPLO[c] ?? 0
   const meta = c === 'partida' ? 0 : 2
   // Pare a animação no primeiro passo impossível, mesmo se faltarem setas.
   const limite = rota ? percorrer(p, p.length, c === 'obra').passos : p.length
@@ -843,7 +853,7 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
         <>
           <Trem pos={n} meta={meta} />
           {(etapa > 0 || fim || erro) && (
-            <p role="status">
+            <p className="ix-previsao" role="status">
               Previsão • {p[1]}　 Passos dados • {n}
             </p>
           )}

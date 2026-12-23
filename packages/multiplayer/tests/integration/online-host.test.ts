@@ -665,7 +665,7 @@ describe.skipIf(!enabled)('Etapa 6.4: a sala online do projeto salvo, pela borda
     expect(withoutProof.status).toBe(401)
   }, 60_000)
 
-  test('o jogo da sala é só de quem tem lugar, e só da equipe', async () => {
+  test('a sala recusa quem não tem lugar, seja da equipe ou cliente', async () => {
     const created = await bff(author).rooms.POST(
       request(
         { origin: { kind: 'saved-project', projectId: PROJECT } },

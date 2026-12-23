@@ -364,7 +364,7 @@ Agora a pergunta mudou: quantas fichas ficaram? Repare que nenhuma ficha se mexe
 NOMES_FV = {1: 'Debinha', 3: 'Debinha', 6: 'Dedé', 12: 'Dedé', 15: 'Debinha', 16: 'Dedé'}
 FV_TROCAS = {
     1: [('Agora Debinha quer um jogo de 3 fichas. E aí?', 'Agora Debinha quer o jogo de cartas, de 3 fichas. Dá para levar?')],
-    3: [('A tarefa agora é jogar.', 'O time precisa de bola para treinar.')],
+    3: [('A tarefa agora é jogar.', 'Pense no que o time usa no treino.')],
     10: [('Oito mais oito dá dezesseis. Nos juros compostos a base muda com o saldo. Dobrar foi só a regra deste jogo.',
           'Oito mais oito dá dezesseis. Como na bola de neve, nos juros compostos o que entra depende do que já se juntou. Dobrar foi só a regra deste jogo.')],
     15: [('Deixe três no primeiro lado.', 'As três de antes já estavam no cofrinho.')],

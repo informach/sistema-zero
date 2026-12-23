@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Saldo devedor de R$ 600. No mês, juros de 3% sobre esse saldo. Prestação de R$ 138 no fim do mês. Não há tarifas.",
+              "rever": "Uma dívida de R$ 600 recebe uma prestação no fim do mês. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Separe juros, amortização e saldo.",
+                "prompt": "Coloque os juros, a amortização e a dívida que sobra.",
                 "hints": [
                   "Ache primeiro os juros do mês sobre o saldo. Que parte da prestação sobra depois deles?",
                   "A tarifa sai de dentro da mesma prestação. O que muda na parte que abate a dívida?",
@@ -82,11 +82,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Cesta inicial de R$ 200. Transporte custa R$ 80 e alimentação, R$ 120. Transporte sobe 25% e alimentação fica estável. O orçamento sobe 5%.",
+              "rever": "A cesta da equipe muda de preço, e a verba também sobe. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Atualize os preços mantendo as quantidades.",
+                "prompt": "Ligue o transporte novo, a cesta nova e a verba nova.",
                 "hints": [
                   "Quais preços mudaram? E sobre qual valor cada porcentagem é calculada?",
                   "Refaça a cesta com a alimentação mais barata e compare com a verba nova.",

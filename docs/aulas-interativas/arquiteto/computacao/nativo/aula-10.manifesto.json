@@ -58,7 +58,7 @@
                   "cena": "dados",
                   "planos": [[1, 0]],
                   "ajuste": "O portão já indica onde começar. GPS contínuo registra mais que o necessário.",
-                  "tente": "Os contatos expõem outras pessoas sem melhorar o mapa.",
+                  "tente": "A origem está certa. Agora os contatos: eles mudam alguma coisa na rota?",
                   "explanation": "A rota manual usa o portão e dispensa acesso aos contatos e ao histórico de movimentos."
                 }
               }
@@ -70,7 +70,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Leia a cláusula, decida o que perguntar e o que fazer com os lembretes por enquanto.",
+                "prompt": "Leia a cláusula e decida o que fazer com os lembretes.",
                 "hints": [
                   "Compare o lembrete do dia da feira com o uso descrito para depois.",
                   "Que pergunta, respondida, mudaria a sua decisão de ativar?"
@@ -102,7 +102,7 @@
                   "cena": "termos",
                   "planos": [[1, 1, 0]],
                   "ajuste": "O lembrete era esperado. Qual uso adicional aparece na cláusula?",
-                  "tente": "Procure as duas lacunas e deixe a função desligada enquanto faltam respostas.",
+                  "tente": "Você achou o uso a mais. Agora releia a pergunta e a decisão: elas tratam do que ainda falta saber?",
                   "explanation": "A cláusula amplia a finalidade. Sem prazo e destinatários claros, é possível adiar o aceite e pedir apoio."
                 }
               }

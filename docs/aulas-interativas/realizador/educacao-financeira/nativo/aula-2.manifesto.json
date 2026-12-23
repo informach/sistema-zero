@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma bicicleta compartilhada custa R$ 8 por viagem. O passe de 30 dias custa R$ 96 e inclui até 20 viagens. A campanha termina hoje. Há 10 viagens previstas.",
+              "rever": "Viagem avulsa a R$ 8 ou passe de R$ 96 com até 20 viagens, para 10 viagens previstas. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -51,11 +51,11 @@
                   "respostas": [
                     "O prazo da campanha.",
                     "O preço das viagens além da franquia.",
-                    "A cor da bicicleta."
+                    "O preço do passe de 30 dias."
                   ],
                   "leituras": [
                     "Uma bicicleta compartilhada custa R$ 8 por viagem. O passe de 30 dias custa R$ 96 e inclui até 20 viagens. A campanha termina hoje. Há 10 viagens previstas. Destinos. Avulso em 10 viagens, Diferença de custo, Viagens para empatar. Peças. 12, R$ 16, R$ 80, R$ 8.",
-                    "Opção 1. O prazo da campanha. Opção 2. O preço das viagens além da franquia. Opção 3. A cor da bicicleta."
+                    "Opção 1. O prazo da campanha. Opção 2. O preço das viagens além da franquia. Opção 3. O preço do passe de 30 dias."
                   ],
                   "previsao": {
                     "pergunta": "O passe custa menos para o uso previsto?",
@@ -74,8 +74,8 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 3200,
-                  "variacao": "Confira a conta. Confira se as viagens novas ainda cabem no que o passe inclui.",
-                  "ajuste": "Confira o quadro. Compare as duas opções para o mesmo número de viagens. Com quantas viagens elas custam igual?",
+                  "variacao": "Teste o seu valor: some-o ao preço do passe. Dá o custo das 16 viagens avulsas?",
+                  "ajuste": "Leia o nome de cada espaço. Ele pede um custo, uma diferença ou um número de viagens?",
                   "tente": "Releia o que o passe inclui e o que ele não diz.",
                   "explanation": "Com 10 viagens, o avulso custa R$ 80, abaixo de R$ 96. Com 16, custa R$ 128. A economia passa a R$ 32. Para 24 viagens, seria preciso conhecer o preço das quatro extras."
                 }
@@ -84,7 +84,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Caixa inicial de R$ 80. No dia 2 entram R$ 360. No dia 6 saem R$ 400. No dia 15 entram R$ 280 e no dia 18 saem R$ 220.",
+              "rever": "Caixa de R$ 80 com entradas e saídas nos dias 2, 6, 15 e 18. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -109,11 +109,11 @@
                   "respostas": [
                     "Contar a entrada futura como recebida.",
                     "Mudar o vencimento do dia 6 para o dia 9 sem multa.",
-                    "Aumentar a despesa do dia 18."
+                    "Pagar o dia 6 com o limite da conta."
                   ],
                   "leituras": [
                     "Caixa inicial de R$ 80. No dia 2 entram R$ 360. No dia 6 saem R$ 400. No dia 15 entram R$ 280 e no dia 18 saem R$ 220. Destinos. Dia 2, Dia 6, Dia 15, Dia 18. Peças. R$ 100, R$ 440, R$ 40, R$ 320.",
-                    "Opção 1. Contar a entrada futura como recebida. Opção 2. Mudar o vencimento do dia 6 para o dia 9 sem multa. Opção 3. Aumentar a despesa do dia 18."
+                    "Opção 1. Contar a entrada futura como recebida. Opção 2. Mudar o vencimento do dia 6 para o dia 9 sem multa. Opção 3. Pagar o dia 6 com o limite da conta."
                   ],
                   "previsao": {
                     "pergunta": "O caixa fica negativo em alguma dessas datas?",
@@ -132,8 +132,8 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 32000,
-                  "variacao": "Confira a conta. Com a entrada atrasada, o que já entrou até o dia 6?",
-                  "ajuste": "Confira o quadro. Comece pelos R$ 80. Cada saldo passa a ser o início da linha seguinte.",
+                  "variacao": "Teste o seu valor: somado ao que existe no dia 6, ele paga exatamente a saída desse dia?",
+                  "ajuste": "Leia o quadro na ordem dos dias. Algum saldo ficou com uma entrada ou saída de outra data?",
                   "tente": "Qual opção resolve sem pegar dinheiro emprestado?",
                   "explanation": "O saldo original mínimo após os lançamentos é R$ 40. Com o atraso, faltam R$ 320 no dia 6. Se houver acordo para pagar no dia 9, o saldo final continua em R$ 100."
                 }

@@ -76,7 +76,7 @@
                         },
                         {
                           "valor": 16,
-                          "fala": "16 é o quadrado 4 × 4: falta a camada 9."
+                          "fala": "16 é o quadrado 4 × 4: falta a última camada."
                         },
                         {
                           "valor": 30,
@@ -148,11 +148,11 @@
                       "erros": [
                         {
                           "valor": 35,
-                          "fala": "25 + 10 esquece o canto: a camada tem 11."
+                          "fala": "25 + 10 esquece o canto da camada nova."
                         },
                         {
                           "valor": 26,
-                          "fala": "26 = 25 + 1: a camada nova tem 11 quadradinhos, não 1."
+                          "fala": "26 = 25 + 1 conta só o canto: a camada nova tem também os dois braços."
                         },
                         {
                           "valor": 30,

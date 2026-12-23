@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-1. **Como no vídeo:** Leve cada cartão para a sua casa. Conte as placas, as barras e os cubinhos. Rever: “No vídeo: cada placa vale cem, cada barra vale dez e cada cubinho vale um.”
-2. **Agora outro caso:** Agora sem peças: forme o maior número com 0, 4 e 5. Rever: “No vídeo: para fazer o maior número, o cartão maior vai para a casa que vale mais.”
+1. **Como no vídeo:** Que número o material mostra? Leve cada cartão para a sua casa. Rever: “No vídeo: cada placa vale cem, cada barra vale dez e cada cubinho vale um.”
+2. **Agora outro caso:** Agora sem material. Forme o maior número com estes três cartões. Rever: “No vídeo: para fazer o maior número, o cartão maior vai para a casa que vale mais.”
 
 **Verificação da apostila:** Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5. Referência para quem acompanha: A maior ordem recebe 5, depois 4; zero fica na unidade.
 

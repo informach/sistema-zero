@@ -1,6 +1,6 @@
 # Aula 9 · Listar, separar e contar pelo complementar
 
-Contar todos os pares numa tabela, linha por linha, e tirar só os proibidos, sem somar os itens soltos no lugar dos pares. · Faça você: Toque num símbolo para testar cada moldura. A casa do cadeado é proibida. Depois, outro caso: Agora 4 símbolos e 4 molduras. Um par é proibido. Faça a tabela. · Plano do jogo: Todos os pares · Tirar o proibido · Contar · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Contar todos os pares numa tabela, linha por linha, e tirar só os proibidos, sem somar os itens soltos no lugar dos pares. · Faça você: Toque num símbolo para testar cada moldura. A casa do cadeado é proibida. Depois, outro caso: Agora encha esta tabela. Um par é proibido. · Plano do jogo: Todos os pares · Tirar o proibido · Contar · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/09-contagem.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

@@ -35,7 +35,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Marque para incluir e desmarque para retirar. O coletivo tem R$ 900 e reserva R$ 150. Precisa de som por R$ 460 e uma cobertura. Tenda custa R$ 280 e lona, R$ 215. O letreiro é opcional e ficará de fora.",
+              "rever": "Caixa de R$ 900, com R$ 150 de reserva. Entram o som e uma só cobertura, sem o letreiro. Toque para incluir ou retirar cada valor.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -83,8 +83,8 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 25320,
-                  "variacao": "Confira a conta. O aumento vale para qual item? Recalcule só ele e veja quanto sobra para a cobertura.",
-                  "ajuste": "Confira o quadro. Monte o som com uma cobertura de cada vez. A reserva continua inteira?",
+                  "variacao": "Confira o seu teto: somado ao som novo e à reserva, ele precisa dar exatamente o caixa.",
+                  "ajuste": "Olhe o que ficou marcado. O letreiro entrou? Há mais de uma cobertura?",
                   "tente": "Compare o teto calculado com cada preço, sem somar as duas coberturas.",
                   "explanation": "Com o som original, sobram R$ 160 com a tenda ou R$ 225 com a lona. O novo som custa R$ 496,80. Dos R$ 750 disponíveis para gastos, sobram R$ 253,20 para cobertura. A tenda excede esse teto em R$ 26,80."
                 }
@@ -93,7 +93,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Marque para incluir e desmarque para retirar. Saldo inicial de R$ 360. Hoje entraram R$ 275 por Pix e saiu um débito de R$ 148. Há R$ 300 de limite e um Pix de R$ 80 agendado para amanhã.",
+              "rever": "Conta com R$ 360 no início. Hoje houve Pix recebido e débito; há limite e um Pix agendado para amanhã. Toque para incluir ou retirar cada valor.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -141,8 +141,8 @@
                   "fim": 0,
                   "previsao": 0,
                   "revisao": 40450,
-                  "variacao": "Confira a conta. Parta do saldo de hoje. O que sai amanhã, além do Pix marcado?",
-                  "ajuste": "Confira o quadro. Pergunte de cada linha: o dinheiro já se mexeu hoje? Ele é mesmo da conta?",
+                  "variacao": "Teste o seu valor: some a ele o Pix e a tarifa. O resultado volta ao saldo de hoje?",
+                  "ajuste": "O quadro deve mostrar o saldo de hoje. Releia a data e a origem de cada linha marcada.",
                   "tente": "Distinga o prestador do serviço, o instrumento e a origem do dinheiro.",
                   "explanation": "O Pix recebido aumentou o saldo para R$ 635 antes do débito. O dia fecha em R$ 487. Depois das duas saídas ficam R$ 404,50. O limite pode gerar dívida."
                 }

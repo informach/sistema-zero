@@ -1,6 +1,6 @@
 # Aula 6 · Localizar, girar e mudar de perspectiva
 
-Contar os passos de um caminho na malha e reconhecer a direita de quem está de frente para nós. · Faça você: Leve a Debinha até a estrela. Um passo de cada vez. Depois, outro caso: O Dedé está de frente para nós. Ele vai virar para a direita DELE. Para onde ele vai? · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Contar os passos de um caminho na malha e reconhecer a direita de quem está de frente para nós. · Faça você: Leve a Debinha até a estrela pelas setas. Depois, outro caso: Para onde fica a direita DELE? Toque na seta. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/06-orientacao-espacial.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

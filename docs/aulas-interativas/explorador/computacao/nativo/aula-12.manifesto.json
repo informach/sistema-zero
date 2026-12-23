@@ -32,8 +32,8 @@
                 "kind": "faisca_game",
                 "prompt": "Sua colega aparece na foto. O que fazer antes do mural?",
                 "hints": [
-                  "Ouça sua colega primeiro.",
-                  "Respeite o não e escolha o desenho do clube."
+                  "A foto é um pouco da sua colega. Quem decide se ela aparece?",
+                  "Ela disse não. O que pode ir no lugar da foto?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_computacao",
@@ -46,8 +46,8 @@
                   "mechanic": "aula_exp_computacao",
                   "cena": "mural",
                   "planos": [[0, 1]],
-                  "ajuste": "Ainda não sabemos se ela quer. Pergunte antes de mostrar.",
-                  "tente": "Ela não quer mostrar a foto. Use o desenho no mural.",
+                  "ajuste": "Ainda não sabemos se ela quer aparecer. O que fazer antes?",
+                  "tente": "Ela disse que não. A foto pode ir?",
                   "explanation": "Você respeitou a escolha da colega e usou o desenho do clube."
                 }
               }
@@ -60,7 +60,10 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Uma mensagem pediu a senha. O que você faz?",
-                "hints": ["Deixe a senha em segredo.", "Peça ajuda a um adulto de confiança."],
+                "hints": [
+                  "Senha é para mostrar ou para guardar?",
+                  "Quem cuida de você na internet?"
+                ],
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "segredo",
@@ -72,8 +75,8 @@
                   "mechanic": "aula_exp_computacao",
                   "cena": "segredo",
                   "planos": [[1, 0]],
-                  "ajuste": "Não envie a senha. Pare antes de responder.",
-                  "tente": "Um colega também pode precisar de ajuda. Chame um adulto.",
+                  "ajuste": "Senha é segredo. Pare antes de responder.",
+                  "tente": "Um colega também pode não saber o que fazer. Quem pode ajudar?",
                   "explanation": "Você parou e pediu ajuda sem revelar a senha."
                 }
               }

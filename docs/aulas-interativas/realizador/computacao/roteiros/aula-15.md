@@ -12,11 +12,11 @@ computacao-realizador-a15-p01
 
 **Na tela.** No "O posto de saúde do bairro tem 12 consultas por dia", recepção de um posto de saúde: um quadro de consultas com doze casinhas, divididas em manhã e tarde, ainda vazias; a Débora no balcão, com o crachá de recepcionista. No "a procura é de 9 pessoas de manhã e 3 à tarde.", duas barras de procura na mesma escala, manhã com 9 e tarde com 3, sob o quadro de consultas. No "Seis e seis é o mais justo, ninguém pode reclamar.", a Débora fala, dividindo o quadro ao meio com a mão; as barras de procura ficam paradas. No "quantas pessoas da manhã ficam sem consulta?", o quadro dividido seis e seis, ao lado das barras de procura; câmera parada, e a cena espera. No "Três, e à tarde sobram três vagas vazias.", três figuras da manhã ficam do lado de fora do quadro, e três casinhas da tarde ficam vazias, com textura de rascunho. No "a vaga só serve no horário em que a pessoa pode ir.", um contorno liga cada figura de fora às casinhas vazias da tarde, e a ligação se parte, com um relógio entre elas. No "é preciso negociar.", Helena ao lado do quadro, com uma mesa de conversa desenhada e duas cadeiras, sem ninguém. No "Se a direção só aceitar até 8 consultas de manhã", o quadro com uma linha de limite no 8 da manhã e as casinhas vazias pulsando, sem divisão escolhida, e a cena espera. No "Guarde essa ideia", corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, oito vagas e duas filas de pedidos, manhã e tarde, viradas. Plano a plano em [aula-15.storyboard.md](../producao-flat2d/aula-15.storyboard.md).
 
-**Faça você.** Atenda cinco pedidos de manhã e três à tarde sem aumentar a capacidade.
+**Faça você.** Divida as oito vagas do dia entre manhã e tarde e estime a espera.
 
 **Rever.** O total de vagas não diz se elas estão no horário em que as pessoas podem ir. No posto de saúde, dividir 12 consultas em seis e seis deixava três pessoas da manhã sem consulta e três vagas vazias à tarde. A divisão nasce dos dados da procura.
 
-**Pistas.** O total de vagas não indica se elas estão no horário necessário. Compare, turno a turno, a procura com as vagas.
+**Pistas.** Quantas pessoas pediram cada turno? Compare, turno a turno, a procura com as vagas.
 
 ## Um plano que aguenta dois dias
 
@@ -26,7 +26,7 @@ computacao-realizador-a15-p02
 
 **Na tela.** No "O André vai contratar uma ajudante", cozinha do André: duas bancadas, uma com um sol e outra com uma lua, para o almoço e o jantar; o André com um caderno. No "na segunda, os pedidos se concentram no almoço", duas barras de pedidos sob o rótulo segunda, almoço alto e jantar baixo, na mesma escala. No "na sexta, no jantar.", ao lado, duas barras sob o rótulo sexta, almoço baixo e jantar alto, na mesma escala. No "Ele montou uma divisão olhando só a segunda.", no caderno do André, uma divisão desenhada em dois blocos, sol maior e lua menor, encaixada só sobre a segunda. No "serve também para a sexta?", a mesma divisão do caderno pairando sobre a sexta, sem encaixe; câmera parada, e a cena espera. No "Nem sempre.", na sexta, a divisão sobra no almoço, com marmitas paradas, e falta no jantar, com pedidos do lado de fora. No "os resultados ficam guardados lado a lado.", os dois cenários lado a lado, cada um com o seu resultado guardado numa ficha, sem nenhum veredito. No "a escolha, o que ela resolve e o que o teste não cobriu.", uma ficha de apresentação com três linhas que acendem uma por vez: escolha, o que resolve e limite. No "Ao apresentar a sua escolha à equipe", a ficha com a linha do limite vazia, pulsando, e a cena espera. No "Agora é a sua vez", corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, a agenda da oficina com dez vagas e dois cenários de procura, A e B, virados. Plano a plano em [aula-15.storyboard.md](../producao-flat2d/aula-15.storyboard.md).
 
-**Faça você.** Planeje 10 vagas para os dois cenários com no máximo uma pessoa em espera por cenário.
+**Faça você.** Divida 10 vagas para que, nos dois cenários, no máximo uma pessoa espere.
 
 **Rever.** Um plano bom é testado em mais de um cenário, com os resultados guardados lado a lado. A divisão que o André fez olhando só a segunda sobrava no almoço e faltava no jantar da sexta. Ao apresentar, diga a escolha, o que ela resolve e o que o teste não cobriu.
 

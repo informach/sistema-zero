@@ -17,7 +17,7 @@ export const CASOS_QA1: CasosDoArquiteto = {
   // (o mesmo algarismo vale 700 na centena e 70 na dezena, a notação 100a + 10b + c do vídeo).
   1: [
     {
-      prompt: 'Forme o maior número com 0, 5 e 9. Siga o plano: comece pela centena.',
+      prompt: 'Forme o maior número com os três cartões. Comece pela centena.',
       hints: [
         'Cada casa vale dez vezes a da direita: comece pela centena, com o maior cartão.',
         'Toque num cartão e depois na casa.',
@@ -80,9 +80,9 @@ export const CASOS_QA1: CasosDoArquiteto = {
       },
     },
     {
-      prompt: 'Agora sem registro: forme o maior número com 0, 7 e 7.',
+      prompt: 'Agora forme o maior número com estes três cartões.',
       hints: [
-        'Os dois setes não valem o mesmo: o valor depende da casa em que cada um fica.',
+        'Compare quanto cada 7 vale em cada casa antes de escolher.',
         'Toque num cartão e depois na casa.',
       ],
       config: { cartas: [7, 0, 7] },
@@ -131,7 +131,7 @@ export const CASOS_QA1: CasosDoArquiteto = {
   // da barra toda).
   2: [
     {
-      prompt: 'A barra tem 30 peças. Use a metade: corte a barra em 2 partes iguais.',
+      prompt: 'Comece pela metade: corte a barra em 2 partes iguais.',
       hints: [
         'Corte a barra no meio e use uma metade. Depois, o que restou vira o novo inteiro.',
         'O terço do segundo passo é do que restou, não da barra toda.',
@@ -217,7 +217,7 @@ export const CASOS_QA1: CasosDoArquiteto = {
       },
     },
     {
-      prompt: 'Agora são 36 peças. Use a metade, depois um terço do que restou.',
+      prompt: 'Outra barra, o mesmo plano. Comece pela metade.',
       hints: ['Primeiro a metade. Depois um terço do que restou, não das 36.'],
       config: { pecas: 36, tesouras: false, lacunas: [2] },
       solution: {
@@ -294,8 +294,7 @@ export const CASOS_QA1: CasosDoArquiteto = {
   // último do bloco, que agora é a estrela, e não o quadrado de todas as outras faixas).
   3: [
     {
-      prompt:
-        'Estrela, círculo, quadrado... Qual fica na posição 38? Primeiro toque no bloco que se repete.',
+      prompt: 'Qual símbolo fica na posição 38? Primeiro toque no bloco que se repete.',
       hints: ['Pule de bloco em bloco sem passar do 38. Depois veja quantas posições sobram.'],
       config: { posicao: 38 },
       solution: {
@@ -361,10 +360,9 @@ export const CASOS_QA1: CasosDoArquiteto = {
       },
     },
     {
-      prompt:
-        'Agora o bloco começa no círculo. Qual fica na posição 42? Pule blocos e escolha o símbolo.',
+      prompt: 'Agora o bloco começa no círculo. Qual símbolo fica na posição 42?',
       hints: [
-        'Pule blocos sem passar do 42 e veja o que sobra. Sobra zero quer dizer que a posição fecha um bloco.',
+        'Pule blocos sem passar do 42 e veja o que sobra. Se não sobrar nada, onde a posição cai no bloco?',
       ],
       config: { bloco: ['circulo', 'quadrado', 'estrela'], posicao: 42 },
       solution: {
@@ -422,8 +420,7 @@ export const CASOS_QA1: CasosDoArquiteto = {
   // podem); momento 2 com 4 símbolos × 5 molduras, a lua no hexágono proibida (19 podem).
   4: [
     {
-      prompt:
-        '3 símbolos e 4 molduras. Toque num símbolo para testar cada moldura. A casa do cadeado é proibida.',
+      prompt: 'Toque num símbolo para testar cada moldura. A casa do cadeado é proibida.',
       hints: [
         'Toque num símbolo: ele testa cada moldura. Depois troque o símbolo.',
         'Primeiro conte a tabela toda, até a casa do cadeado. Depois tire só ela.',
@@ -497,7 +494,7 @@ export const CASOS_QA1: CasosDoArquiteto = {
       },
     },
     {
-      prompt: 'Agora 4 símbolos e 5 molduras. Um par é proibido. Faça a tabela.',
+      prompt: 'Agora a tabela é maior, e de novo um par é proibido. Faça a tabela.',
       hints: ['Conte a tabela toda e tire só o par do cadeado.'],
       config: {
         simbolos: ['estrela', 'lua', 'coracao', 'gota'],

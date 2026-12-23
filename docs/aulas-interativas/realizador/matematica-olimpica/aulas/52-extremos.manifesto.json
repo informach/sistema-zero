@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Com 15 quadradinhos, que retângulos dá para fazer? 1 × 15 já está na lista. Mude as linhas e guarde.",
+                "prompt": "Que outros retângulos dá para fazer com 15 quadradinhos? Mude as linhas e guarde.",
                 "hints": ["Teste 2, 3 e 4 linhas.", "Guarde só o que fecha retângulo."],
                 "config": {
                   "mechanic": "aula_con_retangulos",
@@ -67,14 +67,14 @@
                       "erros": [
                         {
                           "valor": 15,
-                          "fala": "15 são os quadradinhos de dentro. Some os 4 lados: 3 + 5 + 3 + 5."
+                          "fala": "15 são os quadradinhos de dentro. O contorno soma os 4 lados."
                         },
                         {
                           "valor": 8,
-                          "fala": "Isso é só a metade. Some os 4 lados: 3 + 5 + 3 + 5."
+                          "fala": "Isso é só a metade: o contorno tem 4 lados."
                         }
                       ],
-                      "outro": "Some os 4 lados: 3 + 5 + 3 + 5."
+                      "outro": "Some os 4 lados do retângulo dessa linha."
                     }
                   ],
                   "explanation": "Isso! 3 × 5 tem o menor contorno: 16. As linhas 2 e 4 não fecham, então não há outra escolha.",
@@ -103,7 +103,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora são 14 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo.",
+                "prompt": "Agora 14 quadradinhos, e a lista começa vazia. Guarde cada retângulo que fechar.",
                 "hints": ["Teste as linhas de 1 a 4.", "Guarde só os que fecham retângulo."],
                 "config": {
                   "mechanic": "aula_con_retangulos",
@@ -140,28 +140,28 @@
                       "erros": [
                         {
                           "valor": 14,
-                          "fala": "14 são os quadradinhos de dentro. Some os 4 lados: 1 + 14 + 1 + 14."
+                          "fala": "14 são os quadradinhos de dentro. O contorno soma os 4 lados."
                         },
                         {
                           "valor": 15,
-                          "fala": "Isso é só a metade. Some os 4 lados: 1 + 14 + 1 + 14."
+                          "fala": "Isso é só a metade: o contorno tem 4 lados."
                         }
                       ],
-                      "outro": "Some os 4 lados: 1 + 14 + 1 + 14."
+                      "outro": "Some os 4 lados do retângulo dessa linha."
                     },
                     {
                       "certo": 18,
                       "erros": [
                         {
                           "valor": 14,
-                          "fala": "14 são os quadradinhos de dentro. Some os 4 lados: 2 + 7 + 2 + 7."
+                          "fala": "14 são os quadradinhos de dentro. O contorno soma os 4 lados."
                         },
                         {
                           "valor": 9,
-                          "fala": "Isso é só a metade. Some os 4 lados: 2 + 7 + 2 + 7."
+                          "fala": "Isso é só a metade: o contorno tem 4 lados."
                         }
                       ],
-                      "outro": "Some os 4 lados: 2 + 7 + 2 + 7."
+                      "outro": "Some os 4 lados do retângulo dessa linha."
                     }
                   ],
                   "explanation": "Isso! Com 14 só há 1 × 14 e 2 × 7: o menor contorno é 18. As linhas 3 e 4 não fecham.",

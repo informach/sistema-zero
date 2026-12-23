@@ -63,7 +63,8 @@
                       "Porque 1647 termina em 7.",
                       "Porque são 205 grupos."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_divisao",

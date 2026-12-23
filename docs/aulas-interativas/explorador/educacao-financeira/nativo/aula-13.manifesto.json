@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. Mesmo produto em duas lojas. Os valores são de brincadeira, em reais.",
+              "rever": "Com a avó, Debinha olhou o frete antes de correr atrás do anúncio. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 25,
-                  "depois": "Uma mensagem pede sua senha em segredo para dar desconto. O que fazer?",
+                  "depois": "Uma mensagem pede sua senha para dar desconto. O que fazer?",
                   "leituras": [
                     "Mesmo produto em duas lojas. Os valores são de brincadeira, em reais. Qual loja tem o menor custo completo? A ou B.",
                     "Parar e chamar um adulto de confiança ou Enviar a senha."
@@ -73,7 +73,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Toque numa ficha para mudar de lado. Toque de novo para devolver. Entraram 8 fichas. Saíram 3. A pergunta é quanto saiu.",
+              "rever": "Dedé achou a palavra que decide antes de contar. Toque numa ficha para mudar de lado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -104,7 +104,7 @@
                   "cena": 26,
                   "inicio": [3],
                   "fim": 1,
-                  "ajuste": "Oito é o começo. Três mudaram de lado.",
+                  "ajuste": "Oito é o começo. Passe só as que saíram.",
                   "tente": "Você encontrou a saída. Agora olhe o grupo que ficou.",
                   "explanation": "Saíram três e ficaram cinco. Juntando os grupos, voltamos às oito do começo. Conferir a pergunta muda a resposta."
                 }

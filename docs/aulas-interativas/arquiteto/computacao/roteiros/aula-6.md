@@ -12,9 +12,9 @@ computacao-arquiteto-a06-p01
 
 **Na tela.** No "Na eleição do grêmio", sala de projetos depois da votação: seis urnas de papelão na bancada, a Debinha e o Dedé de cada lado. No "Sozinha, a Debinha levaria seis minutos.", no painel de estado, uma barra de tempo em escala fixa de 0 a 6 minutos cresce de minuto em minuto, com uma urna em cada trecho. No "o trabalho anda em paralelo.", duas barras na mesma escala, uma em cima da outra, com o nome de cada um; ainda vazias. No "Deixa que eu conto quatro, sou mais rápido.", o Dedé fala, puxando quatro urnas para o lado dele; duas ficam com a Debinha, e as barras continuam vazias. No "a Debinha terminou em dois minutos e ficou esperando.", as duas barras crescem juntas: a da Debinha para em 2, a do Dedé segue até 4; a Debinha cruza os braços ao lado da barra parada. No "cada um tem um subtotal", no quadro de hipótese, os subtotais dos dois aparecem em cartões separados e se juntam num total; nenhum número de voto aparece. No "Como dividir as seis urnas para terminar mais rápido", as seis urnas soltas na bancada e as duas barras vazias na mesma escala; câmera parada, e a cena espera. No "Três urnas para cada um, em três minutos.", três urnas vão para cada lado, e as duas barras crescem juntas até 3. No "E se uma mesma urna fosse contada pelos dois", uma urna aparece duplicada, uma cópia em cada lado, com os dois cartões de subtotal parados ao lado; nenhuma soma acontece, e a cena espera. No "Guarde essa ideia", Helena volta ao primeiro plano; ao fundo, os dois balcões da feira com caixas de kits fechadas entre eles. Plano a plano em [aula-6.storyboard.md](../producao-flat2d/aula-6.storyboard.md).
 
-**Faça você.** Conte as quatro caixas em dois minutos e registre o total de kits.
+**Faça você.** Conte as quatro caixas em dois minutos e registre o total.
 
-**Pistas.** Cada balcão leva um minuto por caixa. Quantos minutos o balcão mais carregado vai levar? Depois do teste, o registro bate com o total das quatro caixas?
+**Pistas.** Quantos minutos o balcão mais carregado vai levar? Depois do teste, o registro bate com o total das quatro caixas?
 
 ## A última gravação
 

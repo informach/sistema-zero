@@ -192,7 +192,7 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
       { tirados: [4, 4], registro: [14, 9] },
       '18 ÷ 2 reparte também os 4 cubinhos soltos. Reparta só o que ficou com as peças.',
     ],
-    [{ tirados: [4, 4], registro: [14, 7, 11] }, 'São duas peças de 7, e mais 4.'],
+    [{ tirados: [4, 4], registro: [14, 7, 11] }, 'São duas peças, e mais os 4 cubinhos.'],
   ],
   '24-2': [
     [{ registro: [11] }, '11 mais 11 dá 22, não 24.'],

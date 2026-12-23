@@ -173,7 +173,7 @@ const ERRO: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     ],
     [
       { tirados: [5, 5], registro: [12, 24] },
-      '24 é 12 vezes 2. Repartir é dividir: 12 em 2 partes iguais.',
+      '24 é 12 vezes 2. Repartir é dividir em partes iguais.',
     ],
     [{ tirados: [5, 5], registro: [12, 6, 11] }, 'São duas peças iguais, e mais 5.'],
   ],
@@ -221,7 +221,7 @@ const ERRO: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
   '52-1': [
     [
       { lista: [[3, 5]], registro: [15] },
-      '15 são os quadradinhos de dentro. Some os 4 lados: 3 + 5 + 3 + 5.',
+      '15 são os quadradinhos de dentro. O contorno soma os 4 lados.',
     ],
   ],
   '52-2': [
@@ -233,7 +233,7 @@ const ERRO: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
         ],
         registro: [30, 9],
       },
-      'Isso é só a metade. Some os 4 lados: 2 + 7 + 2 + 7.',
+      'Isso é só a metade: o contorno tem 4 lados.',
     ],
   ],
   '53-1': [

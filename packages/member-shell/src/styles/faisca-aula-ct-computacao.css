@@ -552,3 +552,97 @@
     grid-column: 1 / -1;
   }
 }
+
+/* O título é o do clipe do vídeo: fica só para o leitor de tela. No alto, o quadro diz a situação
+   do jogo, ao lado do Como fazer. */
+.mt-estacao .mt-titulo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.mt-estacao div.mt-topo {
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+}
+.mt-quadro {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+/*
+ * Mesa e comandos. Estreito, as caixas `.mt-corpo` e `.mt-lado` somem do layout e a ordem é a de
+ * sempre (quadro, painel, escolhas, Testar). Com largura (tablet deitado de 1024 px, computador),
+ * o painel fica de um lado e as escolhas, o retorno e o Testar do outro: a pergunta, o jogo e os
+ * controles cabem sem rolar. Os números acompanham a mesa do Arquiteto (`.ea-corpo`).
+ */
+.mt-corpo,
+.mt-lado {
+  display: contents;
+}
+@media (min-width: 900px) {
+  .mt-estacao {
+    max-width: 940px;
+    gap: 10px;
+  }
+}
+@container (min-width: 660px) {
+  .mt-corpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+  }
+  .mt-lado {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    align-content: center;
+  }
+  /* Na coluna das escolhas, o nome do grupo vai em cima e as opções ganham a largura toda. */
+  .mt-lado .mt-grupos {
+    gap: 7px;
+  }
+  .mt-lado .mt-grupos > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+    padding: 7px 9px 9px;
+  }
+  .mt-lado .mt-grupos button {
+    min-height: 44px;
+    padding: 6px 8px;
+  }
+  /* Com quatro grupos (os casos do OU, as cores, as fichas do filtro), o nome fica ao lado das
+     opções: assim os quatro cabem na altura do painel. */
+  .mt-lado .mt-grupos:has(> :nth-child(4)) > div {
+    grid-template-columns: fit-content(42%) minmax(0, 1fr);
+    gap: 8px;
+    padding: 5px 8px;
+  }
+  .mt-lado .mt-grupos:has(> :nth-child(4)) > div > div {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .mt-lado .mt-grupos:has(> :nth-child(4)) button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 5px 4px;
+  }
+  /* Sem escolhas ao lado (mapa, lista, pixels, peças), o painel tem os controles e fica maior. */
+  .mt-corpo:not(:has(.mt-grupos)) {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+  .mt-corpo .mt-sinais {
+    grid-template-columns: repeat(auto-fit, minmax(min(124px, 100%), 1fr));
+  }
+  .mt-lado .mt-comandos button {
+    min-height: 50px;
+  }
+  .mt-visor {
+    padding: 12px;
+  }
+}

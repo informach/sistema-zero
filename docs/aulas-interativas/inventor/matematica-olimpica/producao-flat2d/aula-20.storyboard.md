@@ -1,6 +1,6 @@
 # Aula 20 · Média, mediana e conclusões sustentadas pelos dados
 
-Achar a mediana pondo os valores em ordem e pegando o do meio, dizer o que é a média como a soma repartida igualmente e prever qual das duas muda quando um valor da ponta cresce. · Faça você: As medidas são 13, 6 e 8. Ponha as barras em ordem: a menor à esquerda. Aposta antes de começar: A mediana vai ser um dos três números? Depois, outro caso: A fila 6, 8, 13 já está em ordem. Toque em “O 13 virou 31” e veja a barra mudar. · Plano do jogo: Pôr em ordem · Achar a do meio · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Achar a mediana pondo os valores em ordem e pegando o do meio, dizer o que é a média como a soma repartida igualmente e prever qual das duas muda quando um valor da ponta cresce. · Faça você: Ponha as barras em ordem: a menor à esquerda. Aposta antes de começar: A mediana vai ser um dos três números? Depois, outro caso: Toque em “O 13 virou 31” e veja a barra mudar. · Plano do jogo: Pôr em ordem · Achar a do meio · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/20-estatistica.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

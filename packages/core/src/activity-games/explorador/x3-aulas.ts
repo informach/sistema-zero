@@ -9,7 +9,7 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
   // E10 · Os caminhos da malha
   10: [
     {
-      prompt: 'Leve o lápis até a estrela. Só vale para a direita ou para cima.',
+      prompt: 'Desenhe um caminho do lápis até a estrela.',
       hints: [
         'Toque no ponto ao lado: para a direita ou para cima.',
         'Cada risco entre dois pontos é um passo.',
@@ -45,7 +45,7 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
     },
     {
       // Adaptado: o roteiro pede 4 para a direita e 2 para cima (15 caminhos), longo demais.
-      prompt: 'Ache TODOS os caminhos até a estrela. Cada um vai para a galeria.',
+      prompt: 'Ache todos os caminhos diferentes até a estrela. Cada um vai para a galeria.',
       hints: [
         'Comece pelos caminhos que sobem primeiro. Depois os que sobem no meio.',
         'Cada caminho tem 2 passos para a direita e 2 para cima.',
@@ -63,7 +63,7 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
   // E11 · Cobrir e contar a área
   11: [
     {
-      prompt: 'Cubra o retângulo com as 3 peças: sem buraco e sem passar da borda.',
+      prompt: 'Encaixe as peças no retângulo até cobrir tudo.',
       hints: [
         'Toque numa peça e depois num quadradinho. Toque de novo na peça para girar.',
         'Ficou algum buraco? Uma peça passou da borda?',
@@ -101,8 +101,11 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'Quantos quadradinhos tem o retângulo todo, de 7 por 6?',
-      hints: ['Conte uma linha: 7. Quantas linhas de 7 há?', 'Tirar o pedaço diminui o que sobra.'],
+      prompt: 'Quantos quadradinhos tem o retângulo todo?',
+      hints: [
+        'Conte os quadradinhos de uma linha. Quantas linhas iguais a ela há?',
+        'Tirar o pedaço diminui o que sobra.',
+      ],
       rever: 'No vídeo: conte uma linha: cinco. Tirar um pedaço diminui o que sobra.',
       config: {
         mechanic: 'aula_exp_area',
@@ -119,7 +122,7 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
         whys: [
           {
             value: 13,
-            text: '7 mais 6 não conta os quadradinhos: são 6 linhas de 7.',
+            text: '7 mais 6 não conta os quadradinhos. Conte as linhas de 7.',
             marca: 'linhas',
           },
           {
@@ -141,9 +144,9 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
   // E12 · A figura que cresce
   12: [
     {
-      prompt: 'Monte a figura 4. Leve as peças que chegam para as casas tracejadas.',
+      prompt: 'Monte a figura 4: leve as peças que chegam para as casas tracejadas.',
       hints: [
-        'Olhe o laranja das figuras: chegam 3 peças de cada vez.',
+        'Olhe o laranja das figuras: quantas peças chegam de uma para a outra?',
         'Toque numa peça e depois numa casa tracejada.',
       ],
       rever: 'No vídeo: eu pinto de laranja só os bloquinhos novos.',
@@ -172,7 +175,7 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'Começa em 4 e cresce de 3 em 3. Quantos saltos da figura 1 até a 10?',
+      prompt: 'Cada salto traz 3 peças. Quantos saltos há da figura 1 até a 10?',
       hints: [
         'Conte os saltos, não as figuras. Da 1 até a 4 são 3 saltos.',
         'Cada toque em +3 é um salto.',
@@ -213,7 +216,7 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
   // E13 · O pior caso nas caixas
   13: [
     {
-      prompt: 'Tente NÃO repetir: ponha as peças sem deixar duas na mesma caixa.',
+      prompt: 'Ponha todas as peças nas caixas. Dá para não ter duas na mesma caixa?',
       hints: ['Ponha uma peça em cada caixa vazia.', 'Toque numa peça e depois numa caixa.'],
       rever:
         'No vídeo: vamos tentar espalhar o máximo: uma bola nesta caixa, uma nesta e uma nesta.',
@@ -225,11 +228,10 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt:
-        'Toque nas caixas para distribuir as peças. Tente colocar o máximo possível sem chegar a 4 em nenhuma caixa.',
+      prompt: 'Ponha o máximo de peças sem deixar 4 em nenhuma caixa.',
       hints: [
         'Encha todas as caixas por igual: uma de cada vez.',
-        'Com todas com 3, o que faz a próxima peça?',
+        'Quando todas estiverem no máximo, para onde vai a próxima peça?',
       ],
       rever: 'No vídeo: para ter certeza, pense no pior caso: espalhar o máximo antes de repetir.',
       config: {
@@ -243,7 +245,7 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
       solution: {
         mechanic: 'aula_exp_caixas',
         espalhar: 'Com 4 numa caixa ficou fácil. Espalhe.',
-        proximo: 'Qual é o menor total de peças que garante pelo menos 4 em uma mesma caixa?',
+        proximo: 'Quantas peças, no mínimo, garantem 4 numa mesma caixa?',
         resposta: 13,
         whys: [
           { value: 12, text: 'Com 12 você deixou todas com 3.' },

@@ -55,6 +55,7 @@ const LUGARES_A_CADA_MS = 3_000
 
 const vazio: RoomPlayerState = {
   phase: 'idle',
+  preparing: false,
   room: null,
   info: null,
   isHost: false,

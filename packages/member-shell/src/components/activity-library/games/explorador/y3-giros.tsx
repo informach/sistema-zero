@@ -33,7 +33,8 @@ import { LacunaLinhaW1, useTremeW1 } from './w1-comum'
  * coordenadas são as do quadro (1152 × 552): as do protótipo menos 24 e 112.
  */
 
-const CX = 256
+/** O centro da roda: com 256, o nome “esquerda” começava fora do quadro (revisão de 22/12/2026). */
+const CX = 276
 const CY = 288
 const R = 140
 /** As 4 posições da roda (as marcas fixas em volta) e o nome de cada uma. */

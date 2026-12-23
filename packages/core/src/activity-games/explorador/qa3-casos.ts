@@ -1,4 +1,5 @@
 import type { CasosDoArquiteto } from './arquiteto-casos'
+import { ARQ_SEMELHANCA_PEDIDO_CURTO } from './q1'
 
 /**
  * O caso próprio do Arquiteto nas aulas 10 a 16 (revisão de 22/12/2026; ver `arquiteto-casos.ts`).
@@ -163,11 +164,11 @@ const A11_M1 = {
     falas: [
       'A barra toda é 100% = 400. Aumente 30%: toque nas colunas novas.',
       'Três colunas novas: 30%. Quanto é 30% de 400? Use o teclado.',
-      'Isso: 30% de 400 é 120. Agora 400 + 120.',
+      'Isso: 30% de 400 é 120. Com o aumento, quanto ficou?',
       '400 aumentou para 520. A base mudou: toque em Nova barra.',
       'Agora 100% são 520. Tire 25%, um quarto: toque num quarto da barra.',
       'Você tirou um quarto. Quanto é 25% de 520?',
-      'Isso: um quarto de 520 é 130. Agora 520 − 130.',
+      'Isso: um quarto de 520 é 130. Quanto sobrou?',
     ],
     explanation: 'Isso! 400 virou 520, e 25% de 520 é 130: sobram 390.',
   },
@@ -313,7 +314,7 @@ const A12_M1 = {
       'Escala 1 : 2500. Leve a régua até o começo do segmento, ou toque nela.',
       'O 0 está no começo. Quanto mede o segmento no mapa?',
       'Isso: 3 cm. Cada cm do mapa vale 2500 cm de verdade. Toque em cada cm.',
-      'Três cm: complete o registro. 3 × 2500 é igual a quanto?',
+      'Três cm: complete o registro. Quantos cm de verdade?',
       'Isso: 7500 cm. Agora passe para metros: 100 cm = 1 m.',
     ],
     explanation: 'Isso! 3 × 2500 cm = 7500 cm, que são 75 m.',
@@ -432,10 +433,13 @@ const A13_M1 = {
       {
         certo: 7,
         erros: [
-          { valor: 11, fala: '11 é a saída. Aqui é o lado direito sem o x: x + 7 menos x.' },
+          {
+            valor: 11,
+            fala: '11 é a saída. Aqui é o lado direito depois de tirar x dos dois lados.',
+          },
           { valor: 14, fala: 'Tire x dos dois lados, não some.' },
         ],
-        outro: 'Do lado direito, x + 7 menos x: o que sobra?',
+        outro: 'Tire x dos dois lados: o que sobra do lado direito?',
       },
       {
         certo: 4,
@@ -678,7 +682,11 @@ const A14_M2 = {
 // 3-4-5 e o isósceles 5-5-6, razão 2), as mesmas do Visionário 15 e do Realizador 36: trocar os
 // números pede mudar a mecânica compartilhada. Corrigidos os retornos que davam a conta pronta
 // ("São 4 cópias de 6", "2 cópias cobrem só metade"). Respostas: 4 e 24; 48.
+// Revisão do Faça você (22/12/2026): o pedido do protótipo tinha três linhas no balão do tablet;
+// `pedidoCurto` (`q1.ts`) troca a fala do começo pela de duas linhas.
 const A15_M1 = {
+  prompt: ARQ_SEMELHANCA_PEDIDO_CURTO,
+  config: { pedidoCurto: true },
   solution: {
     registro: [
       {
@@ -733,6 +741,8 @@ const A15_M2 = {
 const A16_M1 = {
   prompt:
     'Um retângulo tem lado 8 e diagonal 17. Qual é o outro lado? Toque primeiro na hipotenusa.',
+  // A dica do protótipo dizia qual lado tocar (“é a diagonal”): agora aponta o que procurar.
+  hints: ['A hipotenusa fica de frente para o ângulo reto. Ache o canto reto primeiro.'],
   config: { lado: 8, diagonal: 17, semAntecipar: true },
   solution: {
     outroLado: 15,

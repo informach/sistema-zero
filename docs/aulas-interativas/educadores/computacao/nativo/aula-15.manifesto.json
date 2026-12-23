@@ -29,9 +29,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Atenda cinco pedidos de manhã e três à tarde sem aumentar a capacidade.",
+                "prompt": "Divida as oito vagas do dia entre manhã e tarde e estime a espera.",
                 "hints": [
-                  "O total de vagas não indica se elas estão no horário necessário.",
+                  "Quantas pessoas pediram cada turno?",
                   "Compare, turno a turno, a procura com as vagas."
                 ],
                 "config": {
@@ -39,7 +39,7 @@
                   "cena": "acordo",
                   "historia": "O posto de saúde do bairro tem 12 consultas por dia, entre manhã e tarde. Pelos registros, a procura é de 9 pessoas de manhã e 3 à tarde. “Seis e seis é o mais justo, ninguém pode reclamar.” Dividindo seis e seis, quantas pessoas da manhã ficam sem consulta? Diga o número. Três, e à tarde sobram três vagas vazias. São 12 vagas para 12 pessoas, e mesmo assim gente fica sem atendimento, porque a vaga só serve no horário em que a pessoa pode ir. Uma boa divisão nasce dos dados da procura, e não da conta mais simples. E nem sempre é você quem decide: às vezes, é preciso negociar. Se a direção só aceitar até 8 consultas de manhã, que proposta você levaria, e que dado usaria para defendê-la? Guarde essa ideia, porque daqui a pouco é você quem vai dividir as vagas da oficina.",
                   "titulo": "Vagas onde a procura está",
-                  "quadro": "Há 8 vagas no dia. Cada pessoa só pode comparecer no turno pedido. A tarde recebe as vagas que restam depois de reservar as da manhã.",
+                  "quadro": "Pedidos • 5 de manhã e 3 à tarde. Há 8 vagas no dia, e a tarde fica com as que sobram. Cada pessoa só pode ir no turno que pediu.",
                   "grupos": [
                     {
                       "nome": "Vagas de manhã",
@@ -61,7 +61,7 @@
                   "cena": "acordo",
                   "planos": [[2, 0]],
                   "ajuste": "Compare a procura de cada turno com as vagas nesse horário.",
-                  "tente": "Em algum turno sobrou vaga enquanto alguém esperava no outro?",
+                  "tente": "A divisão está certa. Confira no painel quantas pessoas ficaram em espera.",
                   "explanation": "Com cinco vagas de manhã e três à tarde, não há espera nem ociosidade."
                 }
               }
@@ -73,7 +73,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Planeje 10 vagas para os dois cenários com no máximo uma pessoa em espera por cenário.",
+                "prompt": "Divida 10 vagas para que, nos dois cenários, no máximo uma pessoa espere.",
                 "hints": [
                   "Teste primeiro a maior procura de manhã e depois a maior procura da tarde.",
                   "Qual divisão deixa no máximo uma pessoa esperando em A? E em B?"
@@ -83,7 +83,7 @@
                   "cena": "agenda",
                   "historia": "O André vai contratar uma ajudante e precisa decidir quantas marmitas fazer para o almoço e quantas para o jantar. A procura muda: na segunda, os pedidos se concentram no almoço; na sexta, no jantar. Ele montou uma divisão olhando só a segunda. Uma divisão que funciona na segunda serve também para a sexta? Pense e responda. Nem sempre. A procura mudou, e a mesma divisão pode sobrar num turno e faltar no outro. Um plano bom é testado em mais de um cenário, e os resultados ficam guardados lado a lado. Ao apresentar, você diz a escolha, o que ela resolve e o que o teste não cobriu. Ao apresentar a sua escolha à equipe, que limite do seu teste você contaria junto? Agora é a sua vez: divida as vagas da oficina entre os turnos e, depois, monte a agenda que aguenta os dois cenários.",
                   "titulo": "Um plano que aguenta dois dias",
-                  "quadro": "Cenário A • 6 pedidos de manhã e 3 à tarde. B • 4 de manhã e 5 à tarde. O turno não muda. A agenda deve mostrar a espera e preservar as duas simulações.",
+                  "quadro": "Cenário A • 6 pedidos de manhã e 3 à tarde. Cenário B • 4 de manhã e 5 à tarde. Cada pessoa só vai no turno que pediu.",
                   "grupos": [
                     {
                       "nome": "Vagas de manhã",
@@ -104,8 +104,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "agenda",
                   "planos": [[1, 0, 1], [2, 0, 1]],
-                  "ajuste": "Uma distribuição extrema deixa duas pessoas em espera em um dos dias.",
-                  "tente": "Deixe a espera explícita e mantenha os dois resultados para comparação.",
+                  "ajuste": "Veja nos dois cenários quantas pessoas ficaram esperando com essa divisão.",
+                  "tente": "A divisão funciona nos dois cenários. Quem espera aparece na agenda? E os dois testes ficaram guardados?",
                   "explanation": "O plano limita a espera nos dois cenários. Compare agora o efeito de mudar uma vaga de turno."
                 }
               }

@@ -134,6 +134,14 @@ export function AulaVsComputacao({
     iniciar(tipo)
     if (tipo !== 'exemplo') abrir(false)
   }
+  // Grupos de duas opções curtas ("1º movimento" • Norte, Leste) cabem numa linha na coluna dos
+  // comandos; os outros ("Medição independente em turnos equivalentes") ficam com o nome em cima.
+  const curtas = c.grupos.every(
+    (g) =>
+      g.nome.length <= 18 &&
+      g.opcoes.length === 2 &&
+      g.opcoes.reduce((t, o) => t + o.length, 0) <= 22,
+  )
   const status =
     erro >= 0
       ? 'Revise • ' + c.grupos[erro]!.nome
@@ -158,7 +166,6 @@ export function AulaVsComputacao({
           </button>
         )}
       </header>
-      <p className="ea-contexto">{c.quadro}</p>
       {ajuda && (
         <div className="ea-ajuda">
           <p>
@@ -176,198 +183,210 @@ export function AulaVsComputacao({
           )}
         </div>
       )}
-      {c.previsao && (!fim || play.palpite >= 0) && (
-        <details className="ea-previsao" key={fim ? 'fim' : 'inicio'} open={fim || undefined}>
-          <summary>
-            <Lightbulb />
-            {play.palpite < 0
-              ? 'Fazer uma previsão • opcional'
-              : 'Minha previsão • ' + c.previsao.opcoes[play.palpite]}
-          </summary>
-          <p>{c.previsao.nome}</p>
-          {fim ? (
-            <p>{conclusoes[c.cena]} A previsão não vale nota.</p>
-          ) : (
-            <div>
-              {c.previsao.opcoes.map((v, i) => (
-                <button
-                  key={v}
-                  type="button"
-                  aria-pressed={play.palpite === i}
-                  disabled={bloqueado || erro >= 0}
-                  onClick={() => onPlay({ ...play, palpite: play.palpite === i ? -1 : i })}
-                >
-                  {v}
-                </button>
-              ))}
+      {/* Com largura (tablet deitado, computador), a mesa (quadro, previsão e painel) fica de um lado e
+          os comandos (escolhas, Testar) do outro: pergunta, jogo e controles cabem sem rolar. Estreito,
+          as duas caixas somem do layout e a ordem é a de antes. */}
+      <div className="ea-corpo">
+        <div className="ea-mesa">
+          <p className="ea-contexto">{c.quadro}</p>
+          {c.previsao && (!fim || play.palpite >= 0) && (
+            <details className="ea-previsao" key={fim ? 'fim' : 'inicio'} open={fim || undefined}>
+              <summary>
+                <Lightbulb />
+                {play.palpite < 0
+                  ? 'Fazer uma previsão • opcional'
+                  : 'Minha previsão • ' + c.previsao.opcoes[play.palpite]}
+              </summary>
+              <p>{c.previsao.nome}</p>
+              {fim ? (
+                <p>{conclusoes[c.cena]} A previsão não vale nota.</p>
+              ) : (
+                <div>
+                  {c.previsao.opcoes.map((v, i) => (
+                    <button
+                      key={v}
+                      type="button"
+                      aria-pressed={play.palpite === i}
+                      disabled={bloqueado || erro >= 0}
+                      onClick={() => onPlay({ ...play, palpite: play.palpite === i ? -1 : i })}
+                    >
+                      {v}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </details>
+          )}
+          <PainelPulso
+            c={c}
+            p={visual}
+            q={atual}
+            passo={Math.max(0, n - montagem)}
+            contador={n}
+            total={total}
+            demo={demo}
+            fim={fim && !ocupado}
+            erro={!ocupado && erro >= 0}
+          />
+          {ocupado && (
+            <div className="ea-play">
+              <button type="button" onClick={() => pausar(!pausa)}>
+                {pausa ? <Play /> : <Pause />}
+                {pausa ? 'Continuar' : 'Pausar'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  pausar(true)
+                  controle.current()
+                }}
+              >
+                <StepForward />
+                {passo === total ? 'Finalizar' : 'Avançar passo'}
+              </button>
+              <button
+                type="button"
+                disabled={passo <= 1}
+                onClick={() => {
+                  pausar(true)
+                  avancar(passo - 1)
+                }}
+              >
+                <Undo2 />
+                Voltar passo
+              </button>
+              <button type="button" onClick={() => rodar(null)}>
+                <X />
+                {demo ? 'Parar exemplo' : 'Parar'}
+              </button>
             </div>
           )}
-        </details>
-      )}
-      <PainelPulso
-        c={c}
-        p={visual}
-        q={atual}
-        passo={Math.max(0, n - montagem)}
-        contador={n}
-        total={total}
-        demo={demo}
-        fim={fim && !ocupado}
-        erro={!ocupado && erro >= 0}
-      />
-      {ocupado && (
-        <div className="ea-play">
-          <button type="button" onClick={() => pausar(!pausa)}>
-            {pausa ? <Play /> : <Pause />}
-            {pausa ? 'Continuar' : 'Pausar'}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              pausar(true)
-              controle.current()
-            }}
-          >
-            <StepForward />
-            {passo === total ? 'Finalizar' : 'Avançar passo'}
-          </button>
-          <button
-            type="button"
-            disabled={passo <= 1}
-            onClick={() => {
-              pausar(true)
-              avancar(passo - 1)
-            }}
-          >
-            <Undo2 />
-            Voltar passo
-          </button>
-          <button type="button" onClick={() => rodar(null)}>
-            <X />
-            {demo ? 'Parar exemplo' : 'Parar'}
-          </button>
         </div>
-      )}
-      {!fim ? (
-        <>
-          {fila ? (
-            <div className="ea-fila">
-              <div>
-                {visual.map((v, i) => (
-                  <button
-                    type="button"
-                    key={c.grupos[i]!.nome}
-                    data-slot={i}
-                    disabled={bloqueado || v < 0}
-                    aria-label={
-                      c.grupos[i]!.nome +
-                      (v < 0 ? ' vazia' : ' • remover ' + nomeBloco(c, visual, i))
-                    }
-                    data-erro={!ocupado && erro === i}
-                    data-atual={ocupado && (passo <= montagem ? passo : passo - montagem) === i + 1}
-                    onClick={() => mudar(i, -1)}
-                  >
-                    <small>{i + 1}º</small>
-                    {nomeBloco(c, visual, i)}
-                    {v >= 0 && <X />}
-                  </button>
-                ))}
-              </div>
-              <div>
-                {c.grupos[0]!.opcoes.map((x, i) => (
-                  <button
-                    type="button"
-                    data-peca={i}
-                    key={x}
-                    disabled={bloqueado || completo || visual.includes(i)}
-                    onClick={() => mudar(p.indexOf(-1), i)}
-                  >
-                    {x}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <div className="ea-blocos">
-              {c.grupos.map((g, i) => (
-                <div
-                  key={g.nome}
-                  role="group"
-                  aria-label={g.nome}
-                  data-erro={!ocupado && erro === i}
-                >
-                  <b>{g.nome}</b>
+        <div className="ea-comandos">
+          {!fim ? (
+            <>
+              {fila ? (
+                <div className="ea-fila">
                   <div>
-                    {g.opcoes.map((v, k) => (
+                    {visual.map((v, i) => (
                       <button
                         type="button"
-                        key={v}
-                        aria-pressed={visual[i] === k}
-                        disabled={bloqueado}
-                        data-grupo={i}
-                        data-op={k}
-                        onClick={() => mudar(i, k)}
+                        key={c.grupos[i]!.nome}
+                        data-slot={i}
+                        disabled={bloqueado || v < 0}
+                        aria-label={
+                          c.grupos[i]!.nome +
+                          (v < 0 ? ' vazia' : ' • remover ' + nomeBloco(c, visual, i))
+                        }
+                        data-erro={!ocupado && erro === i}
+                        data-atual={
+                          ocupado && (passo <= montagem ? passo : passo - montagem) === i + 1
+                        }
+                        onClick={() => mudar(i, -1)}
                       >
-                        {visual[i] === k && <Check />}
-                        {v}
+                        <small>{i + 1}º</small>
+                        {nomeBloco(c, visual, i)}
+                        {v >= 0 && <X />}
+                      </button>
+                    ))}
+                  </div>
+                  <div>
+                    {c.grupos[0]!.opcoes.map((x, i) => (
+                      <button
+                        type="button"
+                        data-peca={i}
+                        key={x}
+                        disabled={bloqueado || completo || visual.includes(i)}
+                        onClick={() => mudar(p.indexOf(-1), i)}
+                      >
+                        {x}
                       </button>
                     ))}
                   </div>
                 </div>
+              ) : (
+                <div className="ea-blocos" data-curtas={curtas || undefined}>
+                  {c.grupos.map((g, i) => (
+                    <div
+                      key={g.nome}
+                      role="group"
+                      aria-label={g.nome}
+                      data-erro={!ocupado && erro === i}
+                    >
+                      <b>{g.nome}</b>
+                      <div>
+                        {g.opcoes.map((v, k) => (
+                          <button
+                            type="button"
+                            key={v}
+                            aria-pressed={visual[i] === k}
+                            disabled={bloqueado}
+                            data-grupo={i}
+                            data-op={k}
+                            onClick={() => mudar(i, k)}
+                          >
+                            {visual[i] === k && <Check />}
+                            {v}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {!ocupado && (
+                <>
+                  <p role="status" className="ea-status">
+                    {status}
+                  </p>
+                  <div className="ea-acoes">
+                    <button
+                      type="button"
+                      disabled={disabled || !historico.length}
+                      onClick={() => {
+                        const ant = historico.at(-1)
+                        if (ant) {
+                          salvar((h) => h.slice(0, -1))
+                          onPlay({ ...play, passos: ant })
+                        }
+                      }}
+                    >
+                      <Undo2 />
+                      Desfazer
+                    </button>
+                    <button
+                      className="ea-testar"
+                      type="button"
+                      disabled={disabled || !completo}
+                      onClick={() => rodar('teste')}
+                    >
+                      <Play />
+                      {c.cena === 'painel' ? 'Criar painel' : 'Testar'}
+                    </button>
+                  </div>
+                </>
+              )}
+            </>
+          ) : (
+            <div className="ea-concluido">
+              {p.map((_, i) => (
+                <span key={c.grupos[i]!.nome}>
+                  <Check />
+                  <span>
+                    {c.grupos[i]!.nome} • {nomeBloco(c, p, i)}
+                  </span>
+                </span>
               ))}
+              {!ocupado && c.cena !== 'painel' && (
+                <button type="button" onClick={() => rodar('rever')}>
+                  <Play />
+                  Rever execução
+                </button>
+              )}
             </div>
           )}
-          {!ocupado && (
-            <>
-              <p role="status" className="ea-status">
-                {status}
-              </p>
-              <div className="ea-acoes">
-                <button
-                  type="button"
-                  disabled={disabled || !historico.length}
-                  onClick={() => {
-                    const ant = historico.at(-1)
-                    if (ant) {
-                      salvar((h) => h.slice(0, -1))
-                      onPlay({ ...play, passos: ant })
-                    }
-                  }}
-                >
-                  <Undo2 />
-                  Desfazer
-                </button>
-                <button
-                  className="ea-testar"
-                  type="button"
-                  disabled={disabled || !completo}
-                  onClick={() => rodar('teste')}
-                >
-                  <Play />
-                  {c.cena === 'painel' ? 'Criar painel' : 'Testar'}
-                </button>
-              </div>
-            </>
-          )}
-        </>
-      ) : (
-        <div className="ea-concluido">
-          {p.map((_, i) => (
-            <span key={c.grupos[i]!.nome}>
-              <Check />
-              <span>
-                {c.grupos[i]!.nome} • {nomeBloco(c, p, i)}
-              </span>
-            </span>
-          ))}
-          {!ocupado && c.cena !== 'painel' && (
-            <button type="button" onClick={() => rodar('rever')}>
-              <Play />
-              Rever execução
-            </button>
-          )}
         </div>
-      )}
+      </div>
       {antes && finalAnterior && !ocupado && (
         <details className="ea-comparar">
           <summary>Comparar com o teste anterior</summary>

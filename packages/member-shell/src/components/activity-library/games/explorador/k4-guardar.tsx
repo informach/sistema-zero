@@ -132,7 +132,9 @@ export function GuardarConGame({
     if (resta === 0 || (agora === q && cheias < q)) return decide(next)
     onPlay(next)
     if ((novas[k] ?? 0) < cabe) return onSay('Essa caixa ainda tem lugar.')
-    onSay(`${agora} ${agora === 1 ? 'caixa cheia' : 'caixas cheias'}. Sobram ${resta} peças.`)
+    onSay(
+      `${agora} ${agora === 1 ? 'caixa cheia' : 'caixas cheias'}. ${resta === 1 ? 'Sobra 1 peça' : `Sobram ${resta} peças`}.`,
+    )
   }
   const drag = useFaiscaDrag((_item, alvo) => {
     if (alvo.startsWith('caixa-')) guardar(Number(alvo.slice(6)), 'uma')
@@ -302,7 +304,8 @@ export function GuardarConGame({
             aria-hidden="true"
             style={{ ...pos(880, 206), ...BALOO, fontSize: 36, lineHeight: 1, color: TINTA }}
           >
-            {q} × {cabe} = {q * cabe}
+            {/* As caixas cheias só aparecem depois de enchidas: antes, a conta dava a sobra. */}
+            {cheias >= q ? `${q} × ${cabe} = ${q * cabe}` : `__ × ${cabe} = __`}
           </span>
           <LinhaK4 x={880} y={246} style={{ height: 56 }}>
             <span style={{ fontSize: 36, marginRight: 4 }}>sobra</span>

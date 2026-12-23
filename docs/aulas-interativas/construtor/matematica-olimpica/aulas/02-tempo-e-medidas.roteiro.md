@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-1. **Como no vídeo:** A sessão começa às 8h20 e termina às 10h10. Ande pela linha até a bandeira. Rever: “No vídeo: o jeito esperto é andar primeiro até a hora cheia.”
-2. **Agora outro caso:** Agora começa às 8h30 e termina às 10h10. Ande e depois digite o total. Rever: “No vídeo: uma hora tem sessenta minutos.”
+1. **Como no vídeo:** Quanto dura a sessão? Ande pela linha até a bandeira. Rever: “No vídeo: o jeito esperto é andar primeiro até a hora cheia.”
+2. **Agora outro caso:** Agora outro horário. Ande até a bandeira e digite quanto durou. Rever: “No vídeo: uma hora tem sessenta minutos.”
 
 **Verificação da apostila:** Uma sessão começa às 8h30 e termina às 10h10. Quantos minutos dura? Referência para quem acompanha: Das 8h30 às 9h são 30 minutos; mais 70 até 10h10: 100.
 

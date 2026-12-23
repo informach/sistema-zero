@@ -132,7 +132,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 6 caixas e a mesma meta: 3 numa. Pior caso: ponha sem deixar 3 numa. Toque na caixa para pôr.",
+                "prompt": "Agora 6 caixas e a mesma meta, 3 numa. Monte o pior caso, uma peça por vez.",
                 "hints": [
                   "Encha todas as caixas por igual, uma peça de cada vez.",
                   "Com todas no limite, o que faz a próxima peça?"
@@ -197,7 +197,7 @@
                     }
                   ],
                   "falas": [
-                    "Agora 6 caixas e a mesma meta: 3 numa. Pior caso: ponha sem deixar 3 numa. Toque na caixa para pôr.",
+                    "Agora 6 caixas e a mesma meta, 3 numa. Monte o pior caso, uma peça por vez.",
                     "Todas com 2: é o pior caso. E a próxima peça?",
                     "Com mais uma, uma caixa ficou com 3! Quantas peças garantem 3?"
                   ],

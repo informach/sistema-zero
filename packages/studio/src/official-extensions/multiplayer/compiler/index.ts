@@ -47,6 +47,17 @@ export class MultiplayerPythonParserFailure extends Error {
   }
 }
 
+/**
+ * A porta da foto do Mundo 3D falhou (o ambiente aprovado fora do ar, sem o mapa ainda, o mundo
+ * que não se montou): não é erro das regras. Quem compila decide o que dizer e nunca publica.
+ */
+export class MultiplayerWorldCaptureFailure extends Error {
+  constructor(readonly reason: unknown) {
+    super(reason instanceof Error ? reason.message : String(reason))
+    this.name = 'MultiplayerWorldCaptureFailure'
+  }
+}
+
 export interface CompileInput {
   /** The existing v3 document boundary is checked again; derived visual caches never grant authority. */
   project: unknown
@@ -261,7 +272,13 @@ export async function compileMultiplayerProject(
             },
           ],
         }
-      const photo = await awaitWithSignal(() => capture(structuredClone(project), signal), signal)
+      const photo = await awaitWithSignal(
+        () => capture(structuredClone(project), signal),
+        signal,
+      ).catch((reason: unknown) => {
+        signal.throwIfAborted()
+        throw new MultiplayerWorldCaptureFailure(reason)
+      })
       signal.throwIfAborted()
       // Capture the response before asynchronous hashing; readers cannot change it mid-compilation.
       const frozenPhoto = copyStudioProjectJson(photo)
@@ -316,6 +333,7 @@ export async function compileMultiplayerProject(
   } catch (error) {
     services.signal?.throwIfAborted()
     if (error instanceof MultiplayerPythonParserFailure) throw error
+    if (error instanceof MultiplayerWorldCaptureFailure) throw error
     if (budget.aborted)
       return {
         ok: false,

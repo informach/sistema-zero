@@ -1,6 +1,6 @@
 # Aula 10 · O que as pistas deixam escolher
 
-Escolher o que combina com uma pista e depois com duas pistas ao mesmo tempo. · Faça você: A pista diz: tem três lados. Qual peça é? Depois, outro caso: Está dentro da caixa e tem três lados. Qual peça é?
+Escolher o que combina com uma pista e depois com duas pistas ao mesmo tempo. · Faça você: Toque na peça que tem três lados. Depois, outro caso: Toque na peça que está dentro da caixa e tem três lados.
 
 BNCC: EI03ET05, EF01MA09 · Base para as olimpíadas (OBMEP Mirim e Canguru): usar pistas e eliminar opções · [Alinhamento da faixa](../../ALINHAMENTO.md)
 
@@ -8,45 +8,50 @@ Fala completa e Na tela: [roteiro da aula](../aulas/10-pistas.roteiro.md). As â
 
 ## Clipe video-10-ideia · Uma pista ajuda a escolher
 
-Duração estimada: 41 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-casa`, Dedé criança `dede-casa`
+Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-casa`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A Debinha está brincando de adivinha com o Dedé.” | conjunto | Os dois à mesa; Debinha com a mão no queixo, Dedé esperando. | Helena `apresentar` (curiosa); Debinha `pensar`; Dedé `sentado` | mesa | situar |
-| 2 | “Na mesa tem um dado, uma bola e um livro.” | detalhe | O dado, a bola e o livro em fila, aparecendo quando nomeados. | Helena `apontar-d` (atencao) | fila | apresentar as opções |
-| 3 | “É uma coisa redonda!” | detalhe | Debinha fala; um cartão com o desenho de um círculo aparece acima da fila. | Debinha `falando` (satisfeita) | fila | apresentar a pista |
-| 4 | “Qual pode ser?” | detalhe | Fila parada. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
-| 5 | “O dado tem cantos, não é redondo.” | detalhe | O dado é comparado com o cartão (os cantos piscam) e fica apagado; depois o livro. | Helena `apontar-d` (atencao) | bola e cartão | conferir cada uma |
-| 6 | “A bola é redonda: combina com a pista!” | detalhe | A bola ganha contorno. | Helena `apresentar` (satisfeita); Dedé `comemorar` | tudo | mostrar o resultado |
-| 7 | “Aponte para o que combina com a pista.” | detalhe | A bola continua em destaque. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+| 1 | “Oi! Vamos brincar” | medio | Helena acena e convida a brincar | Helena `apresentar` (curiosa) | fundo | acompanhar a ideia |
+| 2 | “A Debinha escolheu” | conjunto | mostrar Debinha e Dedé junto da mesa | Helena `apresentar`; Debinha `pensar`; Dedé `repouso` | fundo | acompanhar a ideia |
+| 3 | “Tem um dado, uma bola e um livro.” | superior | apresentar os três objetos na ordem da fala | Helena `repouso` | fundo | acompanhar a ideia |
+| 4 | “É uma coisa redonda!” | proximo | Debinha fala com o cartão da pista ao lado | Debinha `falando` (satisfeita) | fundo | acompanhar a ideia |
+| 5 | “Qual dessas três coisas é redonda? Aponte pra ela.” | comparacao | esperar com todas as opções iguais. **pausa de 4 s** | Helena `escuta` (curiosa) | tudo | participar |
+| 6 | “Vamos conferir?” | detalhe | mostrar os cantos do dado e depois acompanhar a borda do livro | Helena `repouso` | fundo | acompanhar a ideia |
+| 7 | “Tem cantos também?” | detalhe | esperar antes de marcar os cantos do livro. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | participar |
+| 8 | “Agora dê uma volta” | detalhe | percorrer a volta inteira da bola | Helena `repouso` | fundo | acompanhar a ideia |
+| 9 | “Agora eu vou escolher” | medio | Helena propõe outra adivinha com as mesmas opções | Helena `apresentar` | fundo | acompanhar a ideia |
+| 10 | “Minha pista é que ele tem páginas pra virar. Qual é?” | comparacao | manter os três objetos sem destaque e só depois abrir o livro, virar a página e voltar à Helena. **pausa de 4 s** | Helena `escuta` (curiosa) | tudo | participar |
 
 **Voz da Debinha:** “É uma coisa redonda!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** a bola em destaque ao lado do cartão da pista.
+**Último quadro:** Helena retoma a brincadeira.
 
 **Acervo usado:** `helena`, `debinha-crianca`, `dede-crianca`, cenário `mesa-da-cozinha`, objetos `dado`, `bola-lisa`, `livro`, `cartao-pista-redondo`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-10-exemplo · Duas pistas, as duas valem
 
-Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-casa`
+Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Na mesa tem uma bola lisa, uma bola listrada e um dado listrado.” | detalhe | A nova fila entra na mesa, uma coisa a cada nome. | Helena `apresentar` (curiosa) | mesa | apresentar as opções |
-| 2 | “A Debinha deu duas pistas: é redondo e tem listras.” | detalhe | Dois cartões aparecem: um círculo e um quadradinho listrado. | Helena `apontar-d` (atencao); Debinha `apresentar` | fila | apresentar as pistas |
-| 3 | “Qual é?” | detalhe | Tudo parado. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
-| 4 | “Redondo: as duas bolas servem.” | detalhe | O cartão do círculo acende e as duas bolas ganham contorno. | Helena `apontar-d` (atencao) | cartão das listras | conferir a primeira pista |
-| 5 | “Tem listras: dessas duas, só uma.” | detalhe | O cartão das listras acende e a bola lisa apaga. | Helena `apontar-d` (atencao) | bolas | conferir a segunda pista |
-| 6 | “A bola listrada combina com as duas pistas!” | detalhe | A bola listrada fica com contorno forte, ligada aos dois cartões. | Helena `apresentar` (satisfeita); Debinha `comemorar` | tudo | mostrar o resultado |
-| 7 | “E o dado, não serve?” | detalhe | O Zappy aparece do lado oposto à bola listrada, olha o dado e fala. | Helena `escuta` (curiosa); Zappy `falando` (duvida) | bola listrada | dúvida curta do Zappy |
-| 8 | “o dado tem listras, mas não é redondo.” | detalhe | O dado acende só com o cartão das listras e apaga. | Helena `apontar-d` (duvida) | bola listrada | mostrar o erro comum |
-| 9 | “Aqui vai outra pista.” | medio (fusao) | Fusão para o palco do jogo da aula 10. | Helena `apresentar` (curiosa) | palco | ponte |
-| 10 | “A pista diz: tem três lados.” | conjunto | O cartão da pista e as três peças do jogo: círculo, quadrado e triângulo. | Helena `apontar-d` (atencao) | peças | apresentar o caso |
-| 11 | “Qual peça combina?” | conjunto | Nada acende. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
-| 12 | “Agora é a sua vez!” | medio | Helena em plano médio ao lado das três peças sem destaque | Helena `apresentar` (satisfeita) | desafio | convidar |
+| 1 | “Na brincadeira de adivinhar” | medio | retomar a pista da Debinha e a bola | Helena `apresentar` | fundo | acompanhar a ideia |
+| 2 | “Uma bola sem listras” | superior | mostrar as duas bolas e o dado listrado | Helena `repouso` | fundo | acompanhar a ideia |
+| 3 | “A primeira pista” | superior | apresentar o cartão de redondo | Helena `repouso` | fundo | acompanhar a ideia |
+| 4 | “Aponte para cada brinquedo redondo.” | comparacao | mostrar o cartão redondo e esperar que a criança aponte as duas bolas. **pausa de 4 s** | Helena `escuta` (curiosa) | tudo | participar |
+| 5 | “Achou as duas bolas?” | superior | destacar as duas bolas e apresentar a pista de listras | Helena `repouso` | fundo | acompanhar a ideia |
+| 6 | “Das duas bolas, qual tem listras?” | comparacao | esperar sem eliminar nenhuma bola. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | participar |
+| 7 | “Essa aqui!” | detalhe | realçar a bola listrada | Helena `repouso` | fundo | acompanhar a ideia |
+| 8 | “E o dado, não serve?” | proximo | Zappy fala ao lado do dado listrado | Zappy `falando` (duvida) | fundo | acompanhar a ideia |
+| 9 | “Boa pergunta, Zappy!” | comparacao | comparar o dado com os cartões e mostrar os cantos | Helena `repouso` | fundo | acompanhar a ideia |
+| 10 | “A bola listrada combina” | comparacao | ligar a bola aos dois cartões | Helena `repouso` | fundo | acompanhar a ideia |
+| 11 | “Vamos brincar com peças?” | medio | Helena apresenta o livro para relembrar o que é um lado | Helena `apresentar` | fundo | acompanhar a ideia |
+| 12 | “Olhe a capa desse livro.” | detalhe | partir de um canto e iluminar os lados da capa um por vez, voltando ao início | Helena `repouso` | fundo | acompanhar a ideia |
+| 13 | “E se a pista pedir três lados? Aponte para a peça que combina.” | superior | mostrar a primeira rodada do jogo sem selecionar uma peça. **pausa de 4 s** | Helena `escuta` (curiosa) | tudo | participar |
+| 14 | “Agora é a sua vez!” | medio | Helena convida ao toque e apresenta a caixa quando pede duas pistas | Helena `apresentar` (satisfeita) | fundo | acompanhar a ideia |
 
 **Voz do Zappy:** “E o dado, não serve?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** o cartão "três lados" e as três peças, nenhuma em destaque, com a Helena em plano médio ao lado do desafio.
+**Último quadro:** Helena ao lado das quatro peças com os dois cartões.
 
-**Acervo usado:** `helena`, `debinha-crianca`, `zappy`, cenário `mesa-da-cozinha`, objetos `bola-lisa`, `bola-listrada`, `dado-listrado`, `cartao-pista-redondo`, `cartao-pista-listras`, `peca-circulo`, `peca-quadrado`, `peca-triangulo`, `cartao-pista-tres-lados`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `debinha-crianca`, `zappy`, cenário `mesa-da-cozinha`, objetos `bola-lisa`, `bola-listrada`, `dado-listrado`, `livro`, `caixa`, `pecas`, `cartoes`. O que falta desenhar está no [README](README.md).

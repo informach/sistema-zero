@@ -1,6 +1,6 @@
 # Aula 8 · Ler dados antes de calcular
 
-Ler o nome de cada barra antes de contar, juntar as barras e mudar só a barra que mudou. · Faça você: Toque em cada barra para juntar no total. Depois, outro caso: Chegaram 2 bananas. Qual barra vai mudar? Toque nela. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Ler o nome de cada barra antes de contar, juntar as barras e mudar só a barra que mudou. · Faça você: Quantas frutas há ao todo? Toque em cada barra para juntar. Depois, outro caso: Qual barra vai mudar com as frutas que chegaram? Toque nela. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/08-tabelas.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

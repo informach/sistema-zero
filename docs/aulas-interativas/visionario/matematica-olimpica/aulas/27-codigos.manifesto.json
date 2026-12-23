@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Duas peças iguais e mais 8 cubinhos equilibram 14. Tire 8 cubinhos dos dois lados, um de cada vez.",
+                "prompt": "Tire os 8 cubinhos soltos dos dois lados, um de cada vez.",
                 "hints": ["Um cubinho de cada lado por vez: assim a balança continua reta."],
                 "config": {
                   "mechanic": "aula_con_codigo",

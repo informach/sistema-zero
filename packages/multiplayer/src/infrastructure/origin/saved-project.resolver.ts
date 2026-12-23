@@ -157,6 +157,18 @@ export class SavedProjectResolver {
 
     const compiled = await this.deps.compile(document, this.deps.kernelHash, signal)
     if (signal.aborted) return unresolved
+    // O mapa do Mundo 3D (studio-runtime): em preparo, a criação é repetida depois; fora do ar,
+    // falha fechada; o mundo recusado é das regras, com a dica para a tela.
+    if (!compiled.ok && compiled.reason === 'world-map')
+      return compiled.state === 'world'
+        ? { ok: false, reason: 'RULES_INVALID', ...(compiled.hint ? { hint: compiled.hint } : {}) }
+        : {
+            ok: false,
+            reason: 'OWNERSHIP_UNRESOLVED',
+            ...(compiled.state === 'preparing' && compiled.retryAfterMs !== undefined
+              ? { retryAfterMs: compiled.retryAfterMs }
+              : {}),
+          }
     if (!compiled.ok)
       return compiled.reason === 'rules'
         ? refused('RULES_INVALID')
@@ -183,8 +195,10 @@ export class SavedProjectResolver {
         rules: compiled.rules,
         declarationRules: compiled.declarationRules,
         rulesHash: compiled.manifest.rulesHash,
+        ...(compiled.world3dMap ? { engineData: compiled.world3dMap } : {}),
       },
-      jsonBytes,
+      // O mapa publicado do Mundo 3D também fica na memória da sala.
+      jsonBytes + (compiled.world3dMap ? JSON.stringify(compiled.world3dMap).length : 0),
     )
     if (!hold) return refused('CAPACITY_REACHED')
     return {

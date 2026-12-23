@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira.
 
-1. **Como no vídeo:** Com 9 quadradinhos, que retângulos dá para fazer? 1 × 9 já está na lista. Mude as linhas e guarde. Rever: “No vídeo: o contorno nunca fica abaixo de quatro vezes a raiz de n, e só chega lá quando a é igual a b.”
-2. **Agora outro caso:** Agora são 22 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo. Rever: “No vídeo: teste as linhas só até a raiz e guarde cada par uma vez.”
+1. **Como no vídeo:** Que retângulos dá para fazer com 9 quadradinhos? Mude as linhas e guarde. Rever: “No vídeo: o contorno nunca fica abaixo de quatro vezes a raiz de n, e só chega lá quando a é igual a b.”
+2. **Agora outro caso:** Agora 22 quadradinhos. Teste as linhas e guarde cada retângulo. Rever: “No vídeo: teste as linhas só até a raiz e guarde cada par uma vez.”
 
 **Verificação da apostila:** Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro? Referência para quem acompanha: Os pares de lados são 1×12, 2×6 e 3×4, com perímetros 26, 16 e 14.
 

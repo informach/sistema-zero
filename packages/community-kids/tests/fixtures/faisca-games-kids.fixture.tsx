@@ -567,7 +567,7 @@ test('a biblioteca do Explorador vira o mapa da expedição: 18 paradas, 5 acamp
     expect(screen.getByText(new RegExp(`^Acampamento ${acampamento.number} · `))).toBeTruthy()
   // O Dedé (decorativo) fica na parada de agora.
   expect(
-    container.querySelector('img[src="/ilustra/dede.webp"]')?.getAttribute('alt') ?? null,
+    container.querySelector('img[src="/ilustra/dede-flat.webp"]')?.getAttribute('alt') ?? null,
   ).toBe('')
   expect(
     screen.getByRole('heading', { level: 1, name: 'Detetives dos números e das formas' }),

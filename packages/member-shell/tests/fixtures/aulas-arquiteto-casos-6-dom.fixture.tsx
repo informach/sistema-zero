@@ -433,10 +433,10 @@ test('A35 M1: prevê “2”; 2 × 9 e 3 × 6; 18 volta; 22; 9 volta; 18; o meno
   await game.tap('Uma linha a mais')
   await game.tap('Guardar')
   await game.digita(18)
-  expect(game.fala()).toBe('18 são os quadradinhos de dentro. Some os 4 lados: 2 + 9 + 2 + 9.')
+  expect(game.fala()).toBe('18 são os quadradinhos de dentro. O contorno soma os 4 lados.')
   await game.digita(22)
   await game.digita(9)
-  expect(game.fala()).toBe('Isso é só a metade. Some os 4 lados: 3 + 6 + 3 + 6.')
+  expect(game.fala()).toBe('Isso é só a metade. Some os 4 lados.')
   await game.digita(18)
   await game.tap('3 por 6')
   await revisa(
@@ -460,10 +460,10 @@ test('A35 M2: prevê “Não dá”; 1 × 21 e 3 × 7; 22 volta; 44; 21 volta; 2
   await game.tap('Uma linha a mais')
   await game.tap('Guardar')
   await game.digita(22)
-  expect(game.fala()).toBe('Isso é só a metade. Some os 4 lados: 1 + 21 + 1 + 21.')
+  expect(game.fala()).toBe('Isso é só a metade. Some os 4 lados.')
   await game.digita(44)
   await game.digita(21)
-  expect(game.fala()).toBe('21 são os quadradinhos de dentro. Some os 4 lados: 3 + 7 + 3 + 7.')
+  expect(game.fala()).toBe('21 são os quadradinhos de dentro. O contorno soma os 4 lados.')
   await game.digita(20)
   await game.tap('3 por 7')
   await revisa(
@@ -492,7 +492,7 @@ test('A36 M1: prevê “Entre 3000 e 3500”; as trocas em cadeia; 6, 6, 2 e 3; 
   )
   for (const n of [6, 2, 3]) await game.digita(n)
   await game.digita(528)
-  expect(game.fala()).toBe('Para conferir, some: 3266 mais 2738.')
+  expect(game.fala()).toBe('Para conferir, some o resultado com o número de baixo.')
   await game.digita(6004)
   await revisa(
     game,
@@ -517,7 +517,7 @@ test('A36 M2: prevê “2”; 5385 volta; as trocas em cadeia; 4615; 229 volta; 
   await game.tap('dezenas:')
   await game.digita(4615)
   await game.digita(229)
-  expect(game.fala()).toBe('Para conferir, some: 4615 mais 4386.')
+  expect(game.fala()).toBe('Para conferir, some o resultado com o número de baixo.')
   await game.digita(9001)
   await revisa(
     game,
@@ -574,7 +574,7 @@ test('A37 M2: prevê “Passa”; 30 | 7 e 20 | 2; as quatro áreas; 614 volta; 
     await game.digita(area)
   }
   await game.digita(614)
-  expect(game.fala()).toBe('Faltaram dois retângulos: 7 × 20 e 30 × 2.')
+  expect(game.fala()).toBe('Faltaram dois retângulos.')
   await game.digita(814)
   await revisa(
     game,

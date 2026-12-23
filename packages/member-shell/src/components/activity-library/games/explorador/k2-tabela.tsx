@@ -116,7 +116,10 @@ const G = { x0: 32, top: 80, cw: 110, sw: 104, hh: 64, gap: 8 } as const
  * A geometria de cada tabela: 5 símbolos (R30) têm linhas de 68 e o cabeçalho de 56; 6 molduras
  * (R18), casas de 100 × 84; as outras, como sempre (100 de altura com 2 símbolos; 80 com mais).
  */
-function geometria(simbolos: number, molduras: number) {
+function geometria(simbolos: number, molduras: number, embaixo = false) {
+  // 5 símbolos com o registro embaixo (o Inventor 14, 5 × 4 com um proibido): linhas de 56 e
+  // cabeçalho de 48, para o registro caber no quadro (com 68, ele passava da borda de baixo).
+  if (simbolos > 4 && embaixo) return { ...G, top: 78, hh: 48, ch: 56, gap: 6 }
   // 5 símbolos e 5 molduras (o Visionário 12): casas de 88 de largura, para a última coluna (e o
   // número que acende ao lado dela) não chegar ao registro da direita, em 676.
   if (simbolos > 4 && molduras > 4) return { ...G, top: 78, hh: 56, ch: 68, cw: 88 }
@@ -141,11 +144,13 @@ export function TabelaGame({
   const parado = disabled || mode === 'still'
   const tema = temaAula(config.tema)
   const { simbolos, molduras, contas } = config
-  const g = geometria(simbolos.length, molduras.length)
+  const semProibido = !config.proibido
+  /** O registro vai embaixo da tabela (momento 1 ou duas contas com um proibido). */
+  const embaixo = !semProibido && (config.momento === 1 || contas.length > 1)
+  const g = geometria(simbolos.length, molduras.length, embaixo)
   const { ch } = g
   const { todas, permitidos } = tabelaContas(config)
   const [pi, pj] = config.proibido ?? [-1, -1]
-  const semProibido = !config.proibido
   const casas = new Set(play.casas)
   const cheia = play.casas.length >= permitidos
   const registro = play.registro
@@ -452,7 +457,7 @@ export function TabelaGame({
             rotulo={`Pares ao todo: ${registro[0] ?? 'vazia'}`}
           />
         </>
-      ) : config.momento === 1 || contas.length > 1 ? (
+      ) : embaixo ? (
         <>
           <RotuloK2 left={32} top={REG_Y - 4} cor={tema.deep}>
             Registro
@@ -472,7 +477,8 @@ export function TabelaGame({
                   {conta === 'todos'
                     ? `${simbolos.length} × ${molduras.length} =`
                     : comTodos
-                      ? `${todas} − 1 =`
+                      ? // O total só aparece depois de registrado: antes, ele respondia a 1ª lacuna.
+                        `${reg.feita(0) ? todas : '__'} − 1 =`
                       : 'podem ='}
                 </TextoK2>
                 <LacunaK2
