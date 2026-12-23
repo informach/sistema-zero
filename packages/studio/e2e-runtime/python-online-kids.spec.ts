@@ -13,7 +13,8 @@ import { PYTHON_PGZERO_AUTHORING_COLORS } from './fixtures/multiplayer-python-au
  * sessões emitidas pelo Auth, e joga o jogo Python DA SALA: o BFF lê o jogo pela borda, o Members
  * decide o ambiente `multiplayer-room` com a release de QA e o quadro Python roda no executor do
  * ensaio. A prova é de PIXELS: a peça de cada jogador tem a cor dele (`multiplayer-python-
- * authoring/program.ts`), e o teclado da criança move a peça dela na tela dela.
+ * authoring/program.ts`); a tela da criança mostra a peça dela e a de quem abriu, e o teclado da
+ * criança move a peça dela na tela de quem abriu.
  */
 const probe = `http://127.0.0.1:${process.env.PYTHON_PROBE_PORT ?? '5298'}`
 const stack = `http://127.0.0.1:${process.env.MP_ONLINE_STACK_PORT ?? '5413'}`
@@ -341,8 +342,16 @@ for (const engine of ENGINES)
         .toBe(true)
     }
 
-    // O teclado da criança move a peça dela: o kernel do servidor confirma e a tela mostra.
-    const start = (await centroid(screen, slot))!
+    // O teclado da criança move a peça dela: o kernel do servidor confirma e a tela de QUEM ABRIU
+    // mostra (no Turtle, a câmera de cada tela segue a própria tartaruga, como na bancada).
+    const hostElement = online(host.page).locator('iframe[data-online-screen]')
+    await expect(hostElement).toHaveCount(1, { timeout: 60_000 })
+    const hostScreen = await (await hostElement.elementHandle())?.contentFrame()
+    if (!hostScreen) throw new Error('A tela de quem abriu não abriu.')
+    await expect
+      .poll(async () => Boolean(await centroid(hostScreen, slot)), { timeout: 120_000 })
+      .toBe(true)
+    const start = (await centroid(hostScreen, slot))!
     await screen
       .locator('canvas')
       .first()
@@ -350,7 +359,7 @@ for (const engine of ENGINES)
     await child.page.keyboard.down('ArrowRight')
     try {
       await expect
-        .poll(async () => (await centroid(screen, slot))?.x ?? 0, { timeout: 30_000 })
+        .poll(async () => (await centroid(hostScreen, slot))?.x ?? 0, { timeout: 30_000 })
         .toBeGreaterThan(start.x + 5)
     } finally {
       await child.page.keyboard.up('ArrowRight')
