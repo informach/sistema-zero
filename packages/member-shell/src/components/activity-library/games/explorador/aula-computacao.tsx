@@ -138,7 +138,11 @@ function Dupla({ config, play, disabled, marks, onDecide, onPlay }: Props) {
         ) : (
           <>
             <img
-              src={c === 'sol' || c === 'foto' ? '/ilustra/dede.webp' : '/ilustra/debinha.webp'}
+              src={
+                c === 'sol' || c === 'foto'
+                  ? '/ilustra/dede-flat.webp'
+                  : '/ilustra/debinha-flat.webp'
+              }
               alt={c === 'sol' || c === 'foto' ? 'Dedé' : 'Debinha'}
               draggable={false}
             />
