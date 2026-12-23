@@ -43,6 +43,7 @@ const report = {
     code: '5f1c2a90',
     engineId: 'game-2d' as const,
     projectId: 'coleta',
+    title: 'Coleta na floresta',
     author: { profileId: ANA, accountId: SOUZA, audience: 'kids' as const },
     open: true,
     state: 'playing' as const,
@@ -154,11 +155,9 @@ describe('frases do Admin de Multiplayer', () => {
     )
   })
 
-  test('a busca acha pelo código, pela família e pelo apelido, sem acento', () => {
-    expect(frases.denunciaCombina(report, people, '5f1c')).toBe(true)
-    expect(frases.denunciaCombina(report, people, 'familia prado')).toBe(true)
-    expect(frases.denunciaCombina(report, people, 'coruja')).toBe(true)
-    expect(frases.denunciaCombina(report, people, 'lima')).toBe(false)
+  test('o jogo da sala pelo nome guardado; sem ele, de quem é', () => {
+    expect(frases.jogoDaSala(report.room, people)).toBe('Coleta na floresta')
+    expect(frases.jogoDaSala({ ...report.room, title: null }, people)).toBe('Jogo de Ana')
   })
 })
 

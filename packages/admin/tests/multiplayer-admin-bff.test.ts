@@ -39,10 +39,10 @@ describe('MP-48: o proxy do Admin só passa as operações cadastradas', () => {
       sql: 'drop',
       cursor: "x'--",
     })
+    // A busca livre (`q`) e o código não passam direto: o BFF os traduz para o serviço.
     expect(multiplayerAdminUpstream('GET', ['rooms'], search)?.query).toEqual({
       state: 'playing',
       engine: 'game-2d',
-      code: '5f1c',
     })
     expect(
       multiplayerAdminUpstream(
@@ -61,9 +61,24 @@ describe('MP-48: o proxy do Admin só passa as operações cadastradas', () => {
 
 type Call = { path: string; method?: string; body?: unknown; query?: unknown }
 
-function setup(role = 'admin', reply?: (path: string) => { status: number; body: unknown }) {
+function setup(
+  role = 'admin',
+  reply?: (path: string) => { status: number; body: unknown },
+  extra: {
+    findPeople?: (q: string) => Promise<{ ids: string[]; truncated: boolean } | { error: string }>
+    testAccounts?: () => Promise<{ ids: string[] } | { error: string }>
+  } = {},
+) {
   const calls: Call[] = []
+  const searches: string[] = []
   const handler = createMultiplayerAdminHandler({
+    findPeople:
+      extra.findPeople ??
+      (async (q) => {
+        searches.push(q)
+        return { ids: [ANA, SOUZA], truncated: false }
+      }),
+    testAccounts: extra.testAccounts ?? (async () => ({ ids: [PRADO] })),
     session: async () => (role ? { status: 'active', role } : null),
     gatewayFetch: async (path, opts) => {
       calls.push({ path, method: opts.method, body: opts.body, query: opts.query })
@@ -102,7 +117,7 @@ function setup(role = 'admin', reply?: (path: string) => { status: number; body:
   })
   const call = (method: string, path: string, body?: unknown) =>
     handler(
-      new Request(`https://admin.test/api/admin/multiplayer/${path}`, {
+      new Request(`https://admin.test/api/admin/multiplayer/${encodeURI(path)}`, {
         method,
         ...(body === undefined
           ? {}
@@ -110,7 +125,7 @@ function setup(role = 'admin', reply?: (path: string) => { status: number; body:
       }),
       { params: Promise.resolve({ path: path.split('?')[0]?.split('/') ?? [] }) },
     )
-  return { calls, call }
+  return { calls, call, searches }
 }
 
 const report = {
@@ -126,6 +141,7 @@ const report = {
     code: '5f1c2a90',
     engineId: 'game-2d',
     projectId: 'coleta',
+    title: 'Coleta na floresta',
     author: { profileId: ANA, accountId: SOUZA, audience: 'kids' },
     open: true,
     state: 'playing',
@@ -226,5 +242,42 @@ describe('MP-48: o BFF do Admin de Multiplayer', () => {
     })
     const odd = setup('admin', () => ({ status: 200, body: { rooms: 'x' } }))
     expect((await odd.call('GET', 'rooms')).status).toBe(502)
+  })
+})
+
+describe('MP-48: busca por nome e uso sem as contas de teste, no servidor', () => {
+  const emptyRooms = () => ({ status: 200, body: { rooms: [], total: 0, nextCursor: null } })
+
+  test('a busca acha as pessoas no Auth e o serviço filtra por elas, pelo nome do jogo e pelo código', async () => {
+    const s = setup('staff', emptyRooms)
+    const response = await s.call('GET', 'rooms?q=Família Souza&state=playing')
+    expect(response.status).toBe(200)
+    expect(s.searches).toEqual(['Família Souza'])
+    expect(s.calls[0]?.query).toEqual({
+      state: 'playing',
+      title: 'Família Souza',
+      people: `${ANA},${SOUZA}`,
+    })
+    const code = setup('staff', emptyRooms)
+    await code.call('GET', 'rooms?q=5F1C')
+    expect(code.calls[0]?.query).toMatchObject({ code: '5f1c', title: '5F1C' })
+  })
+
+  test('busca longa demais ou Auth fora do ar: nada chega ao serviço', async () => {
+    const long = setup('staff', emptyRooms)
+    expect((await long.call('GET', `rooms?q=${'a'.repeat(61)}`)).status).toBe(400)
+    expect(long.calls).toEqual([])
+    const down = setup('staff', emptyRooms, { findPeople: async () => ({ error: 'fora' }) })
+    expect((await down.call('GET', 'reports?q=Ana')).status).toBe(503)
+    expect(down.calls).toEqual([])
+  })
+
+  test('o uso leva as contas de teste; sem conferir a lista, o uso não sai', async () => {
+    const s = setup('staff', () => ({ status: 200, body: {} }))
+    await s.call('GET', 'usage')
+    expect(s.calls[0]?.query).toEqual({ excludeAccountIds: PRADO })
+    const down = setup('staff', emptyRooms, { testAccounts: async () => ({ error: 'fora' }) })
+    expect((await down.call('GET', 'usage')).status).toBe(503)
+    expect(down.calls).toEqual([])
   })
 })

@@ -97,42 +97,17 @@ export function quemAbriu(room: Pick<AdminRoom, 'author'>, people: MultiplayerPe
   return family ? `${name} · ${family}` : name
 }
 
-/** O "jogo" da sala: o nome do projeto não viaja até o Admin; o autor diz de quem é. */
-export function jogoDaSala(room: Pick<AdminRoom, 'author'>, people: MultiplayerPeople): string {
+/**
+ * O "jogo" da sala: o nome que a sala guardou ao abrir (o do projeto conferido). Sem nome (salas de
+ * antes da MP-48, publicação), o autor diz de quem é.
+ */
+export function jogoDaSala(
+  room: Pick<AdminRoom, 'author' | 'title'>,
+  people: MultiplayerPeople,
+): string {
+  if (room.title) return room.title
   const name = people[room.author.profileId]?.name
   return name ? `Jogo de ${name}` : 'Jogo salvo'
-}
-
-/** Busca da lista: código, motor, nome e família de quem abriu (sem acento, sem caixa). */
-export function salaCombina(room: AdminRoom, people: MultiplayerPeople, busca: string): boolean {
-  const termo = normalize(busca)
-  if (!termo) return true
-  const campos = [
-    room.code,
-    ENGINE_LABELS[room.engineId],
-    quemAbriu(room, people),
-    jogoDaSala(room, people),
-  ]
-  return campos.some((campo) => normalize(campo).includes(termo))
-}
-
-export function denunciaCombina(
-  report: AdminReport,
-  people: MultiplayerPeople,
-  busca: string,
-): boolean {
-  const termo = normalize(busca)
-  if (!termo) return true
-  const campos = [report.room?.code ?? '', report.room ? quemAbriu(report.room, people) : '']
-  for (const person of report.room?.participants ?? []) {
-    campos.push(nameOf(people, person.profileId, ''), people[person.profileId]?.family ?? '')
-    if (person.label) campos.push(person.label)
-  }
-  return campos.some((campo) => normalize(campo).includes(termo))
-}
-
-function normalize(value: string): string {
-  return value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
 }
 
 /** "Leo · Família Souza (jogador 2)". */

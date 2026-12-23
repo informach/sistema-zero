@@ -11,7 +11,10 @@ import {
 } from '@sistemazero/core/multiplayer/admin-rooms'
 import { NextResponse } from 'next/server'
 import type { z } from 'zod'
-import { multiplayerAdminUpstream } from '@/lib/multiplayer-admin-route-policy'
+import {
+  multiplayerAdminSearchOf,
+  multiplayerAdminUpstream,
+} from '@/lib/multiplayer-admin-route-policy'
 import { canWriteRole, isTeamRole, type UserView } from '@/lib/types'
 import { normalizeUpstreamError } from '@/lib/upstream'
 import type { CallOpts, GatewayResponse } from './gateway'
@@ -59,6 +62,13 @@ export interface MultiplayerAdminDeps {
   /** Perfis e contas em lote (o Auth), em melhor esforço: falha só tira os nomes. */
   profiles: (ids: string[]) => Promise<GatewayResponse<{ profiles: AdminBatchProfile[] }>>
   users: (ids: string[]) => Promise<GatewayResponse<{ users: UserView[] }>>
+  /**
+   * As contas e os perfis cujo nome (ou o nome do responsável) casa com a busca, no Auth. A busca
+   * por nome vale em todas as páginas: o serviço de salas filtra por esses ids.
+   */
+  findPeople: (q: string) => Promise<{ ids: string[]; truncated: boolean } | { error: string }>
+  /** As contas de teste (a mesma lista dos indicadores), que o Uso deixa de fora. */
+  testAccounts: () => Promise<{ ids: string[] } | { error: string }>
 }
 
 /** "Família Souza" (o sobrenome da conta); sem sobrenome, "Família de Marta". */
@@ -206,11 +216,30 @@ export function createMultiplayerAdminHandler(deps: MultiplayerAdminDeps) {
         return error(400, 'INVALID_INPUT', 'Escreva o motivo (de 3 a 500 caracteres).')
       body = parsed.data
     }
+    const query: Record<string, string> = { ...operation.query }
+    let truncated = false
+    if (operation.kind === 'rooms' || operation.kind === 'reports') {
+      const q = multiplayerAdminSearchOf(url.searchParams)
+      if (q === '') return error(400, 'INVALID_INPUT', 'A busca tem até 60 caracteres.')
+      if (q) {
+        const people = await deps.findPeople(q)
+        if ('error' in people) return error(503, 'SEARCH_UNAVAILABLE', people.error)
+        truncated = people.truncated
+        query.title = q
+        if (/^[0-9a-f]{1,8}$/i.test(q)) query.code = q.toLowerCase()
+        if (people.ids.length) query.people = people.ids.join(',')
+      }
+    }
+    if (operation.kind === 'usage') {
+      const accounts = await deps.testAccounts()
+      if ('error' in accounts) return error(503, 'EXCLUSIONS_UNAVAILABLE', accounts.error)
+      if (accounts.ids.length) query.excludeAccountIds = accounts.ids.join(',')
+    }
     let response: GatewayResponse
     try {
       response = await deps.gatewayFetch(operation.path, {
         method: operation.write ? 'POST' : 'GET',
-        query: operation.query,
+        query,
         ...(operation.write ? { body } : {}),
       })
     } catch {
@@ -245,7 +274,10 @@ export function createMultiplayerAdminHandler(deps: MultiplayerAdminDeps) {
           page.rooms.map((room) => room.author.profileId),
           page.rooms.map((room) => room.author.accountId),
         )
-        return NextResponse.json({ ...page, people }, { headers: NO_STORE })
+        return NextResponse.json(
+          { ...page, people, searchTruncated: truncated },
+          { headers: NO_STORE },
+        )
       }
       case 'room-close': {
         const closed = read(AdminRoomCloseResultSchema)
@@ -260,7 +292,10 @@ export function createMultiplayerAdminHandler(deps: MultiplayerAdminDeps) {
           ids.flatMap((item) => item.profiles),
           ids.flatMap((item) => item.accounts),
         )
-        return NextResponse.json({ ...page, people }, { headers: NO_STORE })
+        return NextResponse.json(
+          { ...page, people, searchTruncated: truncated },
+          { headers: NO_STORE },
+        )
       }
       case 'report-decision': {
         const decided = read(AdminReportDecisionResultSchema)
@@ -270,5 +305,53 @@ export function createMultiplayerAdminHandler(deps: MultiplayerAdminDeps) {
         return NextResponse.json({ ...decided, people }, { headers: NO_STORE })
       }
     }
+  }
+}
+
+/** Quantos achados de cada busca no Auth (contas e perfis) seguem para o serviço de salas. */
+const SEARCH_PAGE = 100
+
+/**
+ * A busca por nome no Auth (MP-48): perfis pelo nome da criança ou do responsável, e contas pelo
+ * nome. Só ids seguem para o serviço de salas, que filtra em todas as páginas. Mais de 100 achados
+ * de um lado: a tela pede para refinar (`truncated`).
+ */
+export async function findPeopleByName(
+  q: string,
+  deps: {
+    searchProfiles: (input: {
+      q: string
+      limit: number
+    }) => Promise<
+      GatewayResponse<{ items: { id: string; accountUserId: string }[]; total: number }>
+    >
+    searchUsers: (input: {
+      q: string
+      limit: number
+    }) => Promise<GatewayResponse<{ items: { id: string }[]; total: number }>>
+  },
+): Promise<{ ids: string[]; truncated: boolean } | { error: string }> {
+  const failed = { error: 'Não deu para buscar pelos nomes agora. Tente de novo.' }
+  try {
+    const [profiles, users] = await Promise.all([
+      deps.searchProfiles({ q, limit: SEARCH_PAGE }),
+      deps.searchUsers({ q, limit: SEARCH_PAGE }),
+    ])
+    if (profiles.status !== 200 || users.status !== 200) return failed
+    const ids = new Set<string>()
+    for (const profile of profiles.body.items) {
+      ids.add(profile.id.toLowerCase())
+      ids.add(profile.accountUserId.toLowerCase())
+    }
+    for (const user of users.body.items) ids.add(user.id.toLowerCase())
+    return {
+      ids: [...ids].slice(0, 2 * SEARCH_PAGE),
+      truncated:
+        profiles.body.total > SEARCH_PAGE ||
+        users.body.total > SEARCH_PAGE ||
+        ids.size > 2 * SEARCH_PAGE,
+    }
+  } catch {
+    return failed
   }
 }

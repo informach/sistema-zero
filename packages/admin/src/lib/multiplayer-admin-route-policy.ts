@@ -15,9 +15,20 @@ export type MultiplayerAdminOperation =
 
 /** As chaves de busca de cada lista; os valores o serviço confere (e recusa o que não conhece). */
 const QUERY_KEYS = {
-  rooms: ['state', 'engine', 'code', 'cursor', 'limit'],
-  reports: ['status', 'reason', 'code', 'cursor', 'limit'],
+  rooms: ['state', 'engine', 'cursor', 'limit'],
+  reports: ['status', 'reason', 'cursor', 'limit'],
 } as const
+
+/**
+ * A busca livre da tela (`q`, "Buscar por sala, jogo ou família"): até 60 caracteres. O BFF a
+ * traduz para o serviço (começo do código, nome do jogo e as pessoas achadas pelo nome no Auth).
+ */
+export const MULTIPLAYER_ADMIN_SEARCH_MAX = 60
+export function multiplayerAdminSearchOf(search: URLSearchParams | undefined): string | null {
+  const raw = search?.get('q')?.replace(/\s+/g, ' ').trim() ?? ''
+  if (!raw) return null
+  return raw.length > MULTIPLAYER_ADMIN_SEARCH_MAX ? '' : raw
+}
 /** Cada valor de busca é curto e sem caractere estranho; o resto cai. */
 const QUERY_VALUE = /^[A-Za-z0-9_-]{1,200}$/
 

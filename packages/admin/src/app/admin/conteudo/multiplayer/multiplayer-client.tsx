@@ -24,7 +24,7 @@ import {
 import { Textarea } from '@sistemazero/ui/textarea'
 import { Search } from 'lucide-react'
 import Link from 'next/link'
-import { useCallback, useEffect, useId, useMemo, useState } from 'react'
+import { useCallback, useEffect, useId, useState } from 'react'
 import { toast } from 'sonner'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { EmptyState, LoadError } from '@/components/admin/empty-state'
@@ -34,7 +34,6 @@ import { TableSkeletonRows } from '@/components/admin/table-skeleton'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import {
-  denunciaCombina,
   ENGINE_LABELS,
   estadoDaSala,
   haQuanto,
@@ -48,7 +47,6 @@ import {
   quemDenunciou,
   REPORT_REASON_LABELS,
   STATE_LABELS,
-  salaCombina,
 } from '@/lib/multiplayer-admin'
 import { BOTH_COMMUNITIES_LABEL } from '@/lib/platform'
 import { canWriteRole } from '@/lib/types'
@@ -73,8 +71,27 @@ type Leitura<T> =
   | { state: 'desligado' }
   | { state: 'falhou' }
 
-type RoomsView = AdminRoomsPage & { people: MultiplayerPeople }
-type ReportsView = AdminReportsPage & { people: MultiplayerPeople }
+type RoomsView = AdminRoomsPage & { people: MultiplayerPeople; searchTruncated?: boolean }
+type ReportsView = AdminReportsPage & { people: MultiplayerPeople; searchTruncated?: boolean }
+
+/** A busca vai ao servidor só quando a pessoa para de digitar. */
+function useAdiado(valor: string, ms = 400): string {
+  const [adiado, setAdiado] = useState(valor)
+  useEffect(() => {
+    const timer = setTimeout(() => setAdiado(valor.trim()), ms)
+    return () => clearTimeout(timer)
+  }, [valor, ms])
+  return adiado
+}
+
+/** Com mais de 100 pessoas com o nome buscado, a tela pede para escrever mais. */
+function BuscaAmpla({ show }: { show: boolean | undefined }) {
+  return show ? (
+    <p className="text-[13px] text-muted-foreground">
+      Muita gente com esse nome. Escreva mais do nome para achar o que procura.
+    </p>
+  ) : null
+}
 
 /** A borda sem o Multiplayer neste ambiente responde 404 às listas. */
 function falhaDe(error: unknown): Leitura<never> {
@@ -228,18 +245,29 @@ function Salas({ canModerate }: { canModerate: boolean }) {
   const [motor, setMotor] = useState<(typeof MOTORES)[number]>('all')
   const [encerrar, setEncerrar] = useState<AdminRoom | null>(null)
   const [mais, setMais] = useState(false)
+  const termo = useAdiado(busca)
+  const consulta = useCallback(
+    (cursor?: string) =>
+      new URLSearchParams({
+        state: estado,
+        engine: motor,
+        limit: '100',
+        ...(termo ? { q: termo } : {}),
+        ...(cursor ? { cursor } : {}),
+      }),
+    [estado, motor, termo],
+  )
 
   const ler = useCallback(
     async (signal?: AbortSignal) => {
       try {
-        const query = new URLSearchParams({ state: estado, engine: motor, limit: '100' })
-        const page = await apiGet<RoomsView>(`${API}/rooms?${query}`, { signal })
+        const page = await apiGet<RoomsView>(`${API}/rooms?${consulta()}`, { signal })
         setLeitura({ state: 'ok', value: page })
       } catch (error) {
         if (!signal?.aborted) setLeitura(falhaDe(error))
       }
     },
-    [estado, motor],
+    [consulta],
   )
 
   useEffect(() => {
@@ -258,13 +286,7 @@ function Salas({ canModerate }: { canModerate: boolean }) {
     if (leitura.state !== 'ok' || !leitura.value.nextCursor) return
     setMais(true)
     try {
-      const query = new URLSearchParams({
-        state: estado,
-        engine: motor,
-        limit: '100',
-        cursor: leitura.value.nextCursor,
-      })
-      const page = await apiGet<RoomsView>(`${API}/rooms?${query}`)
+      const page = await apiGet<RoomsView>(`${API}/rooms?${consulta(leitura.value.nextCursor)}`)
       setLeitura((atual) =>
         atual.state === 'ok'
           ? {
@@ -284,13 +306,7 @@ function Salas({ canModerate }: { canModerate: boolean }) {
     }
   }
 
-  const salas = useMemo(
-    () =>
-      leitura.state === 'ok'
-        ? leitura.value.rooms.filter((room) => salaCombina(room, leitura.value.people, busca))
-        : [],
-    [leitura, busca],
-  )
+  const salas = leitura.state === 'ok' ? leitura.value.rooms : []
 
   if (leitura.state === 'desligado') return <Desligado />
   return (
@@ -397,17 +413,22 @@ function Salas({ canModerate }: { canModerate: boolean }) {
           {leitura.state === 'ok' && !salas.length ? (
             <EmptyState
               zappy="happy"
-              title={busca ? 'Nenhuma sala com essa busca.' : 'Nenhuma sala aberta agora.'}
+              title={termo ? 'Nenhuma sala com essa busca.' : 'Nenhuma sala aberta agora.'}
             />
           ) : null}
         </div>
       )}
+      {leitura.state === 'ok' ? <BuscaAmpla show={leitura.value.searchTruncated} /> : null}
       {leitura.state === 'ok' ? (
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-[13px] text-muted-foreground">
-            {leitura.value.total === 1
-              ? '1 sala aberta agora.'
-              : `${leitura.value.total} salas abertas agora.`}{' '}
+            {termo
+              ? leitura.value.total === 1
+                ? '1 sala aberta com essa busca.'
+                : `${leitura.value.total} salas abertas com essa busca.`
+              : leitura.value.total === 1
+                ? '1 sala aberta agora.'
+                : `${leitura.value.total} salas abertas agora.`}{' '}
             A lista se atualiza a cada 30 segundos.
           </p>
           {leitura.value.nextCursor ? (
@@ -455,20 +476,56 @@ function Denuncias({
   const [razao, setRazao] = useState('')
   const [enviando, setEnviando] = useState<'close-room' | 'resolve' | null>(null)
   const motivoId = useId()
+  const [mais, setMais] = useState(false)
+  const termo = useAdiado(busca)
+  const consulta = useCallback(
+    (cursor?: string) =>
+      new URLSearchParams({
+        status: situacao,
+        reason: motivo,
+        limit: '50',
+        ...(termo ? { q: termo } : {}),
+        ...(cursor ? { cursor } : {}),
+      }),
+    [situacao, motivo, termo],
+  )
 
   const ler = useCallback(
     async (signal?: AbortSignal) => {
       try {
-        const query = new URLSearchParams({ status: situacao, reason: motivo, limit: '50' })
-        const page = await apiGet<ReportsView>(`${API}/reports?${query}`, { signal })
+        const page = await apiGet<ReportsView>(`${API}/reports?${consulta()}`, { signal })
         setLeitura({ state: 'ok', value: page })
         onOpenCount(page.openCount)
       } catch (error) {
         if (!signal?.aborted) setLeitura(falhaDe(error))
       }
     },
-    [situacao, motivo, onOpenCount],
+    [consulta, onOpenCount],
   )
+
+  async function carregarMais() {
+    if (leitura.state !== 'ok' || !leitura.value.nextCursor) return
+    setMais(true)
+    try {
+      const page = await apiGet<ReportsView>(`${API}/reports?${consulta(leitura.value.nextCursor)}`)
+      setLeitura((atual) =>
+        atual.state === 'ok'
+          ? {
+              state: 'ok',
+              value: {
+                ...page,
+                reports: [...atual.value.reports, ...page.reports],
+                people: { ...atual.value.people, ...page.people },
+              },
+            }
+          : atual,
+      )
+    } catch (error) {
+      toast.error((error as ApiError).message ?? 'Não carregou mais denúncias.')
+    } finally {
+      setMais(false)
+    }
+  }
 
   useEffect(() => {
     const controller = new AbortController()
@@ -476,15 +533,7 @@ function Denuncias({
     return () => controller.abort()
   }, [ler])
 
-  const lista = useMemo(
-    () =>
-      leitura.state === 'ok'
-        ? leitura.value.reports.filter((report) =>
-            denunciaCombina(report, leitura.value.people, busca),
-          )
-        : [],
-    [leitura, busca],
-  )
+  const lista = leitura.state === 'ok' ? leitura.value.reports : []
   const selecionada = lista.find((report) => report.id === ativa) ?? lista[0] ?? null
   const people = leitura.state === 'ok' ? leitura.value.people : {}
 
@@ -566,7 +615,7 @@ function Denuncias({
         <EmptyState
           zappy="celebrating"
           title={
-            situacao === 'open' && !busca
+            situacao === 'open' && !termo
               ? 'Nenhuma denúncia esperando a equipe.'
               : 'Nenhuma denúncia com esses filtros.'
           }
@@ -715,10 +764,16 @@ function Denuncias({
           ) : null}
         </div>
       )}
+      {leitura.state === 'ok' ? <BuscaAmpla show={leitura.value.searchTruncated} /> : null}
       {leitura.state === 'ok' && leitura.value.nextCursor ? (
-        <p className="text-[13px] text-muted-foreground">
-          Mostrando as 50 mais novas. Use os filtros para achar as outras.
-        </p>
+        <Button
+          variant="outline"
+          className="self-start"
+          disabled={mais}
+          onClick={() => void carregarMais()}
+        >
+          {mais ? 'Carregando…' : 'Carregar mais denúncias'}
+        </Button>
       ) : null}
     </div>
   )
@@ -775,6 +830,13 @@ function Uso() {
           apoio={uso.peakToday ? `às ${horaCurta(uso.peakToday.at)}` : 'ainda não houve sala hoje'}
         />
       </div>
+      {uso.excludedAccounts ? (
+        <p className="text-[13px] text-muted-foreground">
+          {uso.excludedAccounts === 1
+            ? 'Os números não contam a conta de teste marcada.'
+            : `Os números não contam as ${uso.excludedAccounts} contas de teste marcadas.`}
+        </p>
+      ) : null}
       <section
         aria-labelledby="uso-motor"
         className="flex flex-col gap-3.5 rounded-[18px] border border-border bg-card p-5"
