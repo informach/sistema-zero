@@ -21,11 +21,11 @@ mock.module('next/headers', () => ({
   }),
 }))
 process.env.GATEWAY_URL = 'http://gateway.test'
-process.env.MULTIPLAYER_SOCKET_URL = 'wss://borda.test'
 process.env.JWT_HS256_SECRET = 'segredo-de-teste-com-32-caracteres!'
 delete process.env.JWT_JWKS_URL
 const { getEnv } = await import('../src/lib/env')
 const { createShell } = await import('../src/index')
+const { createSchoolMultiplayerRoutes } = await import('../src/routes/school-multiplayer')
 const { encodeSchoolNickname } = await import('../src/lib/school-tablet')
 const shell = createShell({ cookieBase: 'test_kids', audience: 'kids', serviceName: 'kids-test' })
 const routes = shell.routes
@@ -188,8 +188,13 @@ describe('a sala da turma pelo crachá', () => {
       call.path.endsWith('/seats')
         ? Response.json({ seat: { reservationId: 'r-1', generation: 3 } }, { status: 201 })
         : Response.json({ seat: { name: 'mp' }, upgradeTicket: 't-1' }, { status: 201 })
+    // O endereço do socket entra direto (o env do processo é lido uma vez e é de todos os arquivos).
+    const comSocket = createSchoolMultiplayerRoutes({
+      tablet: shell.schoolTablet,
+      socketUrl: () => 'wss://borda.test',
+    }).schoolMultiplayer
     const entrada = await json(
-      await routes.schoolMultiplayer.admission.POST(
+      await comSocket.admission.POST(
         req(`/api/escola/salas/${SALA}/entrada`, {
           method: 'POST',
           body: { generation: 2 },
