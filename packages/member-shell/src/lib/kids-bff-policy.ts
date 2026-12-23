@@ -62,6 +62,9 @@ export function kidsMayUseBff(
     pathname.startsWith('/api/auth/') ||
     pathname.startsWith('/api/study/') ||
     pathname.startsWith('/api/escola/') ||
+    // MP-46: as rotas do convidado usam só o cookie próprio dele; a sessão da criança esquecida
+    // no navegador não passa por elas (o handler nunca a lê).
+    pathname.startsWith('/api/convidado/') ||
     pathname === '/api/onboarding/events'
   )
     return true

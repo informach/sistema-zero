@@ -77,6 +77,10 @@ describe('MP-45: a sala de jogo da criança, só as rotas que ela usa', () => {
       })
     expect(kidsMayUseBff(child, '/api/multiplayer-extra', 'GET', 'child')).toBe(true)
   })
+  test('MP-46: as rotas do convidado não dependem da sessão da criança (cookie próprio)', () => {
+    expect(kidsMayUseBff(child, '/api/convidado/sessao', 'POST', 'child')).toBe(true)
+    expect(kidsMayUseBff(child, `/api/convidado/salas/${ROOM}/jogo`, 'GET', 'child')).toBe(true)
+  })
   test('o suporte na área da criança não abre nem lê nada da sala', () => {
     const support = { kind: 'support', sessionId: 'session' } as const
     for (const [method, path] of allowed)

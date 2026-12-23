@@ -23,6 +23,14 @@ export function useKidsOrigin(): string | null {
   return useContext(KidsOriginContext)
 }
 
+/**
+ * MP-46: o link de entrada do convidado gratuito (`/convidado#<código>` no Kids). O código vai
+ * depois do `#`: o navegador não o manda ao servidor nem aos registros. `null` sem a origem.
+ */
+export function kidsGuestEntryUrl(origin: string | null, code: string): string | null {
+  return origin ? `${new URL('/convidado', origin).toString()}#${encodeURIComponent(code)}` : null
+}
+
 /** O endereço absoluto do jogo publicado da criança no Kids, ou `null` sem a origem. */
 export function kidsPlayUrl(origin: string | null, playId: string): string | null {
   return origin ? new URL(`/jogar/${encodeURIComponent(playId)}`, origin).toString() : null
