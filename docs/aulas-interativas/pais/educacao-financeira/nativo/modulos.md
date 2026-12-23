@@ -43,16 +43,16 @@
 
 **Resumo:** Aplicar os fundamentos ao papel, com apoios e avaliação coerentes.
 
-### Aula 15. Acompanhar sem tomar a decisão / Conhecer a faixa e observar a pessoa
+### Aula 15. Dinheiro em casa, do tamanho de cada idade
 
-### Aula 16. Dinheiro sem vergonha ou obrigação / Explicar uma conta sem pular a ideia
+### Aula 16. Mesada, tarefas e presentes
 
-### Aula 17. Conversar sobre economia e investimentos / Telas, anúncios e pedidos de ajuda
+### Aula 17. Pedidos, impulso e telas
 
-### Aula 18. Usar as três bibliotecas / Dar devolutiva e retomar
+### Aula 18. Ajudar sem tomar a decisão
 
-### Aula 19. Organizar uma rotina possível / Preparar a experiência de prova
+### Aula 19. Conversas com o adolescente
 
-### Aula 20. Lidar com expectativas de resultado / Montar o plano de acompanhamento
+### Aula 20. Rotina, olimpíada e plano da família
 
 ### Aula 21. Simulado final de Educação financeira

@@ -1,49 +1,53 @@
-# Planejar pela matriz e pela evidência / Diagnosticar sem confundir barreiras
+# Planejar a educação financeira na escola
 
 Fonte de produção. A aula combina videoaulas e prática no player.
 
-## Parte 1. Planejar pela matriz e pela evidência
+## Parte 1. Do objetivo à evidência
 
-**Objetivo:** Ligar conteúdo, representação, prática e avaliação.
+**Objetivo:** Escrever um objetivo de educação financeira pelo que o estudante faz e pela situação nova em que isso será observado, ligado à BNCC e aos macrotemas da OLITEF.
 
 **Clipe:** `olitef-realizador-educadores-a01-p01`
 
-**Na tela:** No "Planejar começa com uma pergunta concreta: o que o estudante deverá conseguir explicar ou resolver ao final? Em orçamento, por exemplo, queremos que relacione entradas, saídas e saldo no mesmo período", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "A matriz de preparação reúne os três macrotemas: planejamento financeiro, renda fixa e renda variável", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Separe o que a fonte confirma do que foi adaptado pedagogicamente", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Ao planejar liquidez, registre o objetivo: relacionar acesso e necessidade de uso", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para conferir a ideia: Uma lista de produtos estudados comprova que o aluno sabe comparar investimentos? Não", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Nas seis últimas aulas, a conversa sai da matemática do dinheiro", júlio em plano médio na sala dos professores; o quadro abre para a mesa de planejamento. No "Eu abri o caderno e fiz uma lista de temas", o caderno aberto com quatro temas em lista, um embaixo do outro. No "Uma lista de temas não diz o que a turma vai conseguir fazer", a lista se apaga; no lugar, uma pergunta em ícones: um estudante, uma seta e um olho. No "Depois vêm as referências", dois selos entram no painel: o da BNCC, com a faixa tema contemporâneo e uma escada do 1º ano ao Ensino Médio; o da OLITEF, com três ícones, um para cada macrotema. No "No meu caderno, cada tema virou uma linha com três colunas", o quadro de três colunas, o que faz, onde observo, com que apoio, preenche a linha da liquidez com ícones: um cofre com um calendário, uma situação nova, uma tabela de prazos. No "No seu planejamento atual, que tema ainda está escrito como assunto", júlio volta ao quadro; o cartão da pergunta mostra uma lista com uma linha vazia ao lado; nada se mexe. Pausa de quatro segundos. No "Na sua próxima aula de planejamento, reescreva um tema do seu plano em três colunas", o cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone é o quadro de três colunas vazio.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Planejar começa com uma pergunta concreta: o que o estudante deverá conseguir explicar ou resolver ao final? Em orçamento, por exemplo, queremos que relacione entradas, saídas e saldo no mesmo período. Essa finalidade orienta o vídeo, o exemplo, a prática e a avaliação. Uma lista de termos sozinha não mostra qual relação será ensinada.
+[engaging, energetic, conversational voice] Nas seis últimas aulas, a conversa sai da matemática do dinheiro e chega ao seu trabalho na escola. Começo pelo dia em que a coordenação me pediu um projeto de educação financeira. Eu abri o caderno e fiz uma lista de temas: orçamento, juros, poupança e golpes.
 
-[engaging, conversational voice] A matriz de preparação reúne os três macrotemas: planejamento financeiro, renda fixa e renda variável. Nos níveis mais altos, não podemos reduzir o curso a contas de consumo. Precisamos incluir instituições, economia, regras de remuneração, riscos e instrumentos. Os cadernos oficiais e as provas anteriores ajudam a observar o vocabulário e os tipos de relação cobrados.
+[confident, clear, unhurried voice] Uma lista de temas não diz o que a turma vai conseguir fazer. O planejamento começa por outra pergunta: ao final, o que o estudante deverá explicar ou resolver, e o que eu vou ver para saber? No orçamento, por exemplo, relacionar entradas, saídas e saldo no mesmo período, num caso que ele ainda não viu. Esse objetivo decide o exemplo, a prática e a avaliação.
 
-[engaging, conversational voice] Separe o que a fonte confirma do que foi adaptado pedagogicamente. Para os Anos Iniciais, o regulamento consultado confirma a estrutura da prova e os macrotemas. A distribuição detalhada de microtemas proposta aqui é uma adaptação dos materiais disponíveis, sujeita a revisão quando houver orientação específica. Essa distinção permite oferecer uma formação completa sem chamar uma escolha editorial de programa oficial publicado.
+[engaging, energetic, conversational voice] Depois vêm as referências. Na BNCC, a educação financeira é um tema contemporâneo, que atravessa as áreas, e aparece em habilidades de Matemática do primeiro ano ao Ensino Médio, das moedas aos juros. A OLITEF organiza a prova em três macrotemas: educação financeira básica, renda fixa e renda variável. E vale separar o que a fonte confirma do que é escolha sua: a distribuição de temas por ano, por exemplo, é uma adaptação, e não um programa oficial.
 
-[engaging, conversational voice] Ao planejar liquidez, registre o objetivo: relacionar acesso e necessidade de uso. O vídeo compara prazos; o básico reconhece a função; o intermediário escolhe uma condição adequada; o avançado altera a necessidade e pede nova análise. Cada etapa observa a mesma relação com exigência diferente.
+[reassuring, encouraging voice] No meu caderno, cada tema virou uma linha com três colunas: o que o estudante faz, a situação nova em que eu observo e o apoio permitido. Liquidez, no nono ano, ficou assim: escolher onde guardar um dinheiro que tem data para ser usado e explicar a escolha pela data.
 
-[engaging, conversational voice] Para conferir a ideia: Uma lista de produtos estudados comprova que o aluno sabe comparar investimentos? Não. A matriz precisa incluir relações observáveis e situações de aplicação.
+[curious] No seu planejamento atual, que tema ainda está escrito como assunto, e não como algo que o estudante faz?
+
+[upbeat, encouraging voice] Na sua próxima aula de planejamento, reescreva um tema do seu plano em três colunas: o que o estudante faz, onde você vai observar e com que apoio.
 ```
 
-## Parte 2. Diagnosticar sem confundir barreiras
+## Parte 2. Diagnosticar antes de ensinar
 
-**Objetivo:** Distinguir leitura, operação, matemática e conceito financeiro.
+**Objetivo:** Separar, diante de um erro, as barreiras de vocabulário, leitura, operação e ideia financeira, e registrar o apoio dado.
 
 **Clipe:** `olitef-realizador-educadores-a01-p02`
 
-**Na tela:** No "Uma resposta errada pode ter origens diferentes", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Apresente uma situação curta com dados visíveis", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Ensine uma operação ou um termo desconhecido antes de usá-lo como condição de avaliação", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Uma aluna soma corretamente com fichas e erra o enunciado que usa a palavra despesa", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para conferir a ideia: Como verificar se o problema foi a leitura e não o conceito? Ofereça acesso equivalente, preserve a decisão e observe a relação numa situação nova", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "No terceiro ano, a Debinha acertava todas as trocas com fichas", sala do 3º ano; a Debinha troca fichas com facilidade e, depois, olha para uma folha com um problema e a palavra despesa em destaque. No "Eu sei fazer, só não entendi a pergunta.", debinha mostra a folha ao Júlio. No "Uma resposta errada pode ter origens diferentes", júlio sai do quadro. Quatro cartões entram no painel: palavra, leitura, operação, ideia; um de cada vez. No "Com a Debinha, eu expliquei a palavra despesa e ofereci outro caso", o cartão palavra acende; ao lado, o mesmo caso em fichas, e a Debinha resolve. No "No nono ano, a mesma investigação vale para um gráfico", um gráfico de linhas inventado com os eixos contornados, sem números; o cartão leitura acende. No "Aceite a resposta falada, o desenho e a demonstração como evidência", três ícones, boca, lápis e mão, entram ao lado de uma folha de registro com a linha apoio. No "Pense no último erro que se repetiu na sua turma.", o cartão da pergunta mostra três cartões vazios, leitura, operação e ideia; nada se mexe. Pausa de quatro segundos. No "Na sua próxima aula, quando um erro se repetir", o cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone são três portas para o mesmo caso: fichas, tabela e voz.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Uma resposta errada pode ter origens diferentes. A pessoa pode desconhecer uma palavra, não conseguir operar a interface, perder uma informação do texto ou escolher uma regra financeira inadequada. O diagnóstico precisa separar essas possibilidades antes de decidir qual conteúdo retomar.
+[engaging, energetic, conversational voice] No terceiro ano, a Debinha acertava todas as trocas com fichas. No papel, errou um problema que usava a palavra despesa. Eu sei fazer, só não entendi a pergunta.
 
-[engaging, conversational voice] Apresente uma situação curta com dados visíveis. Se a leitura for barreira, leia sem interpretar. Se a operação for barreira, registre a escolha da pessoa e opere conforme a indicação. Depois peça que explique ou represente o que fez. A resposta oral, o desenho e a demonstração podem revelar uma compreensão que um texto escrito longo esconderia.
+[confident, clear, unhurried voice] Uma resposta errada pode ter origens diferentes: uma palavra desconhecida, a leitura do enunciado, a operação ou a ideia financeira. Antes de decidir o que retomar, separe essas possibilidades. Se o objetivo é a ideia financeira, a leitura pode ser apoiada: leia sem interpretar e registre esse apoio.
 
-[engaging, conversational voice] Ensine uma operação ou um termo desconhecido antes de usá-lo como condição de avaliação. Registre o apoio, porque desempenho com leitura assistida e desempenho com leitura autônoma respondem a perguntas diferentes. Nenhum deles autoriza uma conclusão global sobre capacidade. Para o adulto da EJA, mantenha linguagem respeitosa e retome fundamentos sem supor escolarização uniforme. A trilha adulta chega ao Ensino Médio, mas começa pelo que precisa ser construído.
+[engaging, energetic, conversational voice] Com a Debinha, eu expliquei a palavra despesa e ofereci outro caso, com os mesmos dados em fichas. A relação apareceu. O próximo passo, então, era vocabulário e representação, e não repetir todas as operações. No nono ano, a mesma investigação vale para um gráfico: o tropeço pode estar na leitura dos eixos, e não na ideia.
 
-[engaging, conversational voice] Uma aluna soma corretamente com fichas e erra o enunciado que usa a palavra despesa. Você explica o termo e oferece outro caso. Se a relação aparece, o próximo estudo é de vocabulário e representação, sem repetir indiscriminadamente todas as operações.
+[reassuring, encouraging voice] Aceite a resposta falada, o desenho e a demonstração como evidência, quando o objetivo não é a escrita. E registre o apoio, porque acertar com leitura apoiada e acertar com leitura autônoma respondem a perguntas diferentes. Nenhuma das duas diz quem a pessoa é.
 
-[engaging, conversational voice] Para conferir a ideia: Como verificar se o problema foi a leitura e não o conceito? Ofereça acesso equivalente, preserve a decisão e observe a relação numa situação nova.
+[curious] Pense no último erro que se repetiu na sua turma. Ele era de leitura, de operação ou de ideia?
+
+[upbeat, encouraging voice] Na sua próxima aula, quando um erro se repetir, ofereça o mesmo caso com outro acesso, em fichas, em tabela ou lido em voz alta, e anote o que mudou.
 ```
 
 ## Faça você nas aulas
@@ -52,16 +56,16 @@ Após a segunda videoaula, peça uma hipótese antes da consulta ao apoio. Em se
 
 ### Explore o caso
 
-A habilidade é comparar custo total em pagamentos à vista e parcelados. Qual evidência mostra essa comparação?
+O plano de uma unidade do 7º ano diz apenas: "Trabalhar porcentagem e descontos". Qual reescrita deixa a aprendizagem observável?
 
-**Apoio.** O problema precisa incluir valor à vista, entrada e parcelas com quantidade definida.
+**Apoio.** O plano nomeia o tema, mas não diz o que o estudante fará nem em que situação será observado.
 
-**Resposta e devolutiva.** Pedir que registrem os dois totais e justifiquem a comparação. Comparar exige reconstruir os dois custos e explicar como os dados sustentam a escolha.
+**Resposta e devolutiva.** Calcular o preço final de uma oferta nova e dizer de que valor parte o desconto. Um objetivo observável diz o que o estudante faz e em que situação nova a relação aparece. Conhecer e fazer a lista não dizem o que será observado.
 
 ### Aplique em outro caso
 
-Uma estudante explica o que é desconto oralmente, mas omite um valor quando o anúncio tem layout carregado. Qual diagnóstico testar?
+Uma estudante do 5º ano calcula 10% de preços com fichas, mas erra quando o mesmo problema aparece num folheto cheio de imagens e preços. Qual próximo passo testa a hipótese de barreira de leitura?
 
-**Apoio.** Há uma hipótese de barreira de leitura que pode ser testada antes de mudar a meta matemática.
+**Apoio.** O objetivo da atividade é a porcentagem, e não a leitura do folheto.
 
-**Resposta e devolutiva.** Oferecer os mesmos dados em tabela rotulada e pedir a mesma justificativa. Com a mesma pergunta e menos ruído de leitura, é possível observar a relação matemática.
+**Resposta e devolutiva.** Oferecer os mesmos dados numa tabela rotulada e pedir a mesma justificativa. Com a mesma pergunta e menos ruído de leitura, a relação matemática fica observável. Se ela acertar, a retomada é de leitura do folheto, e não do conceito.

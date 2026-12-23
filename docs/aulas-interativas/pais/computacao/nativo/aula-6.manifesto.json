@@ -118,7 +118,7 @@
       "key": "leitura-2",
       "content": {
         "kind": "rich_text",
-        "markdown": "A demora pode dar vontade de apertar outra vez. Contem o caminho do pedido como uma história de ida e volta. Uma resposta que ainda não chegou deixa mais de uma explicação possível."
+        "markdown": "Com crianças de 5 a 10 anos, conte o caminho de um pedido como uma história de ida e volta: o aparelho, o roteador de casa, a internet e quem está do outro lado. Depois testem um trecho de cada vez, como abrir outro desenho. Uma resposta que não chega pode ter mais de uma explicação.\n\nCom quem tem de 11 a 17 anos, antes de trocar um aparelho ou de culpar alguém, pergunte que teste separa os trechos: outro aplicativo abre? Outras pessoas conseguem usar? Quando o serviço caiu para todos, trocar de aparelho não resolve."
       }
     },
     {
@@ -127,30 +127,30 @@
         "kind": "interactive",
         "title": "Onde o pedido parou?",
         "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
-        "hints": ["Até onde vai a mensagem que a luz do roteador consegue comprovar?"],
+        "hints": ["Até onde vai o trecho que a luz do roteador consegue mostrar?"],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"A tela congelou depois do envio de uma reserva. A criança quer apertar várias vezes.\",\"scene\":\"\",\"items\":[[\"Aperte até aparecer uma resposta.\",\"Vários pedidos podem chegar juntos quando a conexão voltar.\",\"\"],[\"Vamos marcar como pendente e verificar a confirmação?\",\"A consulta posterior mostra um único pedido. O grupo evita duplicá-lo.\",\"\"],[\"Se a tela travou, está cancelado.\",\"O pedido pode ter chegado antes da falha na resposta.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"O menino de onze anos enviou a inscrição de um campeonato de xadrez online, e a tela congelou. Ele quer clicar em Enviar várias vezes.\",\"scene\":\"\",\"items\":[[\"Clicar até aparecer uma resposta.\",\"Várias inscrições podem chegar juntas quando a conexão voltar.\",\"\"],[\"Anotar a inscrição como pendente e conferir depois se ela chegou.\",\"A consulta mostra uma inscrição só, e ninguém se inscreve em dobro.\",\"\"],[\"Dizer que, se a tela travou, a inscrição foi cancelada.\",\"O pedido pode ter chegado antes de a resposta se perder.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
-          "prompt": "A luz do roteador está acesa. Isso garante que a reserva foi gravada?",
+          "prompt": "A luz do roteador está acesa. Isso garante que a inscrição foi registrada?",
           "choices": [
             {
               "id": "a",
-              "label": "Só o registro do serviço pode confirmar a reserva."
+              "label": "Não. Só a confirmação do campeonato garante."
             },
             {
               "id": "b",
-              "label": "Um segundo aparelho ligado já garante a vaga."
+              "label": "Sim, se outro aparelho da casa estiver ligado."
             },
             {
               "id": "c",
-              "label": "A luz confirma o recebimento do pedido."
+              "label": "Sim. A luz mostra que o pedido chegou ao campeonato."
             }
           ],
           "correctChoiceId": "a",
-          "explanation": "A conexão local é apenas uma parte do caminho."
+          "explanation": "A luz mostra só o trecho de casa. O registro fica do outro lado do caminho."
         }
       }
     },
@@ -158,7 +158,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nPasse um bilhete entre três pessoas. Interrompa o bilhete de volta e compare o que cada pessoa sabe.\n\n**Para retomar**\n\nO que a pessoa tentou sozinha? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
+        "markdown": "**Para experimentar sem tela**\n\nPassem um bilhete por três pessoas, ida e volta. Interrompam o bilhete na volta e perguntem o que cada pessoa sabe. Com os maiores, desenhem o caminho de um pedido e marquem que teste mostraria cada trecho.\n\n**Para retomar**\n\nO que a criança ou o adolescente tentou sozinho? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
       }
     }
   ],
@@ -180,7 +180,7 @@
     {
       "key": "parte-2",
       "title": "Em família · Onde o pedido parou?",
-      "objective": "Passe um bilhete entre três pessoas. Interrompa o bilhete de volta e compare o que cada pessoa sabe.",
+      "objective": "Passem um bilhete por três pessoas, ida e volta. Interrompam o bilhete na volta e perguntem o que cada pessoa sabe. Com os maiores, desenhem o caminho de um pedido e marquem que teste mostraria cada trecho.",
       "intent": "application",
       "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,

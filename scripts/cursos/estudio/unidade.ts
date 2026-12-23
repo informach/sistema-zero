@@ -15,6 +15,13 @@ import { build, film, paths, published, refresh, report, root } from './producao
 import { type Entry, pathSVG, recipe } from './receita'
 
 const fileHash = (f: string) => sha(readFileSync(f))
+// A tomada preserva a direção do ElevenLabs. A citação contém só a fala.
+export function textoDoDialogo(texto: string) {
+  return texto
+    .replace(/\[[^\]\r\n]+\]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
 export function group(entries: Entry[], key: Entry) {
   const rows = entries.filter((e) => e.curso === key.curso && e.c.aula === key.c.aula)
   if (!rows.length || !rows.includes(key)) throw Error('Aula fora do catálogo')
@@ -37,7 +44,7 @@ export function diagnosis(e: Entry) {
       for (const line of r.dialogos) {
         if (
           !['.mp3', '.txt', '.json'].every((ext) => existsSync(join(work, line.tomada + ext))) ||
-          read(join(work, line.tomada + '.txt')).trim() !== line.fala.trim()
+          textoDoDialogo(read(join(work, line.tomada + '.txt'))) !== textoDoDialogo(line.fala)
         )
           issues.push('Rever fala de ' + line.ator + ' · ' + line.tomada)
       }

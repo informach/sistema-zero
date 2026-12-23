@@ -25,6 +25,18 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Na sala: agora ou depois\n\nOferecer à turma uma escolha entre agora e depois e pedir a razão, considerando o que o dinheiro compra em cada data e, nos maiores, levando valores a uma data comum.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-sala-a13"
+    },
+    {
+      "key": "ponte-3",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
         "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
       }
     },
@@ -38,26 +50,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n[data-cenario][aria-pressed=true]{background:#d7e6ff;border-color:#235ac5}\n[data-cenario]{margin:.3rem .3rem .3rem 0}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma aplicação sobe de R$ 100 para R$ 105 no ano. A cesta que custava R$ 100 passa a R$ 108. O que ocorreu?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Houve ganho em reais e perda de poder de compra</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Houve ganho real igual a 5%</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Houve perda nominal de R$ 3</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<div id=\"apoio\" hidden><p>Compare o valor acumulado com o preço atualizado da mesma cesta.</p><fieldset><legend>Compare as duas condições</legend>\n    <button type=\"button\" data-cenario=\"0\" aria-pressed=\"false\" aria-controls=\"resultado-0\">Cesta a R$ 208</button>\n    <div role=\"status\"><p id=\"resultado-0\" hidden>Se o saldo de R$ 200 sobe para R$ 210, o dinheiro acumulado cobre a cesta.</p></div>\n    <button type=\"button\" data-cenario=\"1\" aria-pressed=\"false\" aria-controls=\"resultado-1\">Cesta a R$ 214</button>\n    <div role=\"status\"><p id=\"resultado-1\" hidden>Com o mesmo saldo acumulado de R$ 210, agora faltam R$ 4 para a cesta.</p></div></fieldset></div>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst cenarios = Array.from(document.querySelectorAll('[data-cenario]'))\nlet cenario = ''\nfunction selecionarCenario(id) {\n  cenario = cenarios.some((botao) => botao.dataset.cenario === id) ? id : ''\n  for (const botao of cenarios) {\n    const selecionado = botao.dataset.cenario === cenario\n    botao.setAttribute('aria-pressed', String(selecionado))\n    document.getElementById(botao.getAttribute('aria-controls')).hidden = !selecionado\n  }\n}\nfor (const botao of cenarios) botao.addEventListener('click', () => {\n  selecionarCenario(botao.dataset.cenario)\n  gravar()\n})\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden, cenario })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  selecionarCenario(evento.detail?.cenario)\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n[data-cenario][aria-pressed=true]{background:#d7e6ff;border-color:#235ac5}\n[data-cenario]{margin:.3rem .3rem .3rem 0}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Em um ano, R$ 750 viram R$ 855 antes de custos. Taxas e tributos totalizam R$ 15. Os preços da cesta de referência sobem 8%. Não há aportes ou saques. O retorno real líquido supera 4%?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Não</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Sim</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Exatamente 4%</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<div id=\"apoio\" hidden><p>Se uma renda e os preços sobem ambos 6%, a razão dos fatores é 1,06 dividido por 1,06. O poder de compra permanece estável.</p><fieldset><legend>Compare as duas condições</legend>\n    <button type=\"button\" data-cenario=\"0\" aria-pressed=\"false\" aria-controls=\"resultado-0\">Cesta a R$ 208</button>\n    <div role=\"status\"><p id=\"resultado-0\" hidden>Se o saldo de R$ 200 sobe para R$ 210, o dinheiro acumulado cobre a cesta.</p></div>\n    <button type=\"button\" data-cenario=\"1\" aria-pressed=\"false\" aria-controls=\"resultado-1\">Cesta a R$ 214</button>\n    <div role=\"status\"><p id=\"resultado-1\" hidden>Com o mesmo saldo acumulado de R$ 210, agora faltam R$ 4 para a cesta.</p></div></fieldset></div>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst cenarios = Array.from(document.querySelectorAll('[data-cenario]'))\nlet cenario = ''\nfunction selecionarCenario(id) {\n  cenario = cenarios.some((botao) => botao.dataset.cenario === id) ? id : ''\n  for (const botao of cenarios) {\n    const selecionado = botao.dataset.cenario === cenario\n    botao.setAttribute('aria-pressed', String(selecionado))\n    document.getElementById(botao.getAttribute('aria-controls')).hidden = !selecionado\n  }\n}\nfor (const botao of cenarios) botao.addEventListener('click', () => {\n  selecionarCenario(botao.dataset.cenario)\n  gravar()\n})\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden, cenario })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  selecionarCenario(evento.detail?.cenario)\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Uma aplicação sobe de R$ 100 para R$ 105 no ano. A cesta que custava R$ 100 passa a R$ 108. O que ocorreu?",
+          "prompt": "Em um ano, R$ 750 viram R$ 855 antes de custos. Taxas e tributos totalizam R$ 15. Os preços da cesta de referência sobem 8%. Não há aportes ou saques. O retorno real líquido supera 4%?",
           "choices": [
             {
               "id": "a",
-              "label": "Houve ganho em reais e perda de poder de compra"
+              "label": "Não"
             },
             {
               "id": "b",
-              "label": "Houve ganho real igual a 5%"
+              "label": "Sim"
             },
             {
               "id": "c",
-              "label": "Houve perda nominal de R$ 3"
+              "label": "Exatamente 4%"
             }
           ],
           "correctChoiceId": "a",
-          "explanation": "O saldo nominal cresceu R$ 5, mas não acompanha o preço da mesma cesta."
+          "explanation": "O ganho líquido é R$ 90 (R$ 855 − R$ 750 − R$ 15), ou 12%. O ganho real é 1,12 ÷ 1,08, cerca de 3,7%."
         }
       }
     },
@@ -66,31 +78,31 @@
       "content": {
         "kind": "interactive",
         "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Peça ao estudante que anote as datas de cada valor antes de comparar ganhos.",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Na sua turma, ofereça uma escolha pequena entre agora e depois, com valores inventados, e peça que cada estudante explique a razão.",
         "hints": [],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Num exemplo em que R$ 100 disponíveis hoje acumulam 10% líquidos até o ano que vem, qual oferta para o ano que vem equivale a esses R$ 100 hoje?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>R$ 100 daqui a um ano</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>R$ 110 daqui a um ano</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>R$ 90 daqui a um ano</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Leve as duas ofertas à mesma data usando a taxa do enunciado.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma prestação de serviço pode ser paga com R$ 790 hoje ou R$ 420 no fim do primeiro mês e R$ 441 no fim do segundo. Use taxa composta de 5% ao mês, sem custos ou risco. Qual proposta vale mais hoje?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Hoje</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Parcelada</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Empate</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Com taxa de 10% por período, R$ 110 daqui a um período equivalem a R$ 100 hoje. Para trazer de volta, divida por 1,10.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Num exemplo em que R$ 100 disponíveis hoje acumulam 10% líquidos até o ano que vem, qual oferta para o ano que vem equivale a esses R$ 100 hoje?",
+          "prompt": "Uma prestação de serviço pode ser paga com R$ 790 hoje ou R$ 420 no fim do primeiro mês e R$ 441 no fim do segundo. Use taxa composta de 5% ao mês, sem custos ou risco. Qual proposta vale mais hoje?",
           "choices": [
             {
               "id": "a",
-              "label": "R$ 100 daqui a um ano"
+              "label": "Hoje"
             },
             {
               "id": "b",
-              "label": "R$ 110 daqui a um ano"
+              "label": "Parcelada"
             },
             {
               "id": "c",
-              "label": "R$ 90 daqui a um ano"
+              "label": "Empate"
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "Na taxa assumida, 100 passa a 110 em um ano. A equivalência depende da taxa e da data."
+          "explanation": "A 5% ao mês, R$ 420 daqui a um mês valem R$ 400 hoje, e R$ 441 daqui a dois meses também. Juntas, R$ 800, mais que R$ 790."
         }
       }
     }
@@ -122,6 +134,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "parte-3",
+      "title": "Na sala: agora ou depois",
+      "objective": "Oferecer à turma uma escolha entre agora e depois e pedir a razão, considerando o que o dinheiro compra em cada data e, nos maiores, levando valores a uma data comum.",
+      "intent": "explanation",
+      "blockKeys": ["video-3", "ponte-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
       }
     },
     {

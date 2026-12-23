@@ -25,6 +25,18 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Em casa: uma meta com três números\n\nTransformar um desejo da criança numa meta com o preço, o que já tem, o que falta e um prazo proposto por ela.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-casa-a03"
+    },
+    {
+      "key": "ponte-3",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
         "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
       }
     },
@@ -38,26 +50,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n[data-cenario][aria-pressed=true]{background:#d7e6ff;border-color:#235ac5}\n[data-cenario]{margin:.3rem .3rem .3rem 0}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma embalagem de 600 g custa R$ 12 e outra de 1 kg custa R$ 22. Qual custa menos por 100 g?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>A de 1 kg, a R$ 2 por 100 g</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Ambas custam R$ 2,20 por 100 g</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>A de 600 g, a R$ 2 por 100 g</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<div id=\"apoio\" hidden><p>Converta cada massa em grupos de 100 g e divida o preço pelo número de grupos.</p><fieldset><legend>Compare as duas condições</legend>\n    <button type=\"button\" data-cenario=\"0\" aria-pressed=\"false\" aria-controls=\"resultado-0\">Embalagem de 200 g</button>\n    <div role=\"status\"><p id=\"resultado-0\" hidden>Cinco embalagens de R$ 4 chegam a 1 kg por R$ 20.</p></div>\n    <button type=\"button\" data-cenario=\"1\" aria-pressed=\"false\" aria-controls=\"resultado-1\">Embalagem de 500 g</button>\n    <div role=\"status\"><p id=\"resultado-1\" hidden>Duas embalagens de R$ 9 chegam a 1 kg por R$ 18.</p></div></fieldset></div>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst cenarios = Array.from(document.querySelectorAll('[data-cenario]'))\nlet cenario = ''\nfunction selecionarCenario(id) {\n  cenario = cenarios.some((botao) => botao.dataset.cenario === id) ? id : ''\n  for (const botao of cenarios) {\n    const selecionado = botao.dataset.cenario === cenario\n    botao.setAttribute('aria-pressed', String(selecionado))\n    document.getElementById(botao.getAttribute('aria-controls')).hidden = !selecionado\n  }\n}\nfor (const botao of cenarios) botao.addEventListener('click', () => {\n  selecionarCenario(botao.dataset.cenario)\n  gravar()\n})\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden, cenario })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  selecionarCenario(evento.detail?.cenario)\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n[data-cenario][aria-pressed=true]{background:#d7e6ff;border-color:#235ac5}\n[data-cenario]{margin:.3rem .3rem .3rem 0}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>São necessários 2 kg de café. A vende pacotes de 250 g a R$ 9 e cobra R$ 6 pela entrega do pedido. B vende pacotes de 500 g a R$ 19 com retirada gratuita. Qual opção tem o menor custo informado?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>A</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Empate</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>B</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<div id=\"apoio\" hidden><p>Para comprar 1 kg em pacotes de 200 g, divida 1.000 por 200. São cinco pacotes. Multiplique o preço por cinco e some uma única entrega.</p><fieldset><legend>Compare as duas condições</legend>\n    <button type=\"button\" data-cenario=\"0\" aria-pressed=\"false\" aria-controls=\"resultado-0\">Embalagem de 200 g</button>\n    <div role=\"status\"><p id=\"resultado-0\" hidden>Cinco embalagens de R$ 4 chegam a 1 kg por R$ 20.</p></div>\n    <button type=\"button\" data-cenario=\"1\" aria-pressed=\"false\" aria-controls=\"resultado-1\">Embalagem de 500 g</button>\n    <div role=\"status\"><p id=\"resultado-1\" hidden>Duas embalagens de R$ 9 chegam a 1 kg por R$ 18.</p></div></fieldset></div>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst cenarios = Array.from(document.querySelectorAll('[data-cenario]'))\nlet cenario = ''\nfunction selecionarCenario(id) {\n  cenario = cenarios.some((botao) => botao.dataset.cenario === id) ? id : ''\n  for (const botao of cenarios) {\n    const selecionado = botao.dataset.cenario === cenario\n    botao.setAttribute('aria-pressed', String(selecionado))\n    document.getElementById(botao.getAttribute('aria-controls')).hidden = !selecionado\n  }\n}\nfor (const botao of cenarios) botao.addEventListener('click', () => {\n  selecionarCenario(botao.dataset.cenario)\n  gravar()\n})\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden, cenario })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  selecionarCenario(evento.detail?.cenario)\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Uma embalagem de 600 g custa R$ 12 e outra de 1 kg custa R$ 22. Qual custa menos por 100 g?",
+          "prompt": "São necessários 2 kg de café. A vende pacotes de 250 g a R$ 9 e cobra R$ 6 pela entrega do pedido. B vende pacotes de 500 g a R$ 19 com retirada gratuita. Qual opção tem o menor custo informado?",
           "choices": [
             {
               "id": "a",
-              "label": "A de 1 kg, a R$ 2 por 100 g"
+              "label": "A"
             },
             {
               "id": "b",
-              "label": "Ambas custam R$ 2,20 por 100 g"
+              "label": "Empate"
             },
             {
               "id": "c",
-              "label": "A de 600 g, a R$ 2 por 100 g"
+              "label": "B"
             }
           ],
           "correctChoiceId": "c",
-          "explanation": "A menor custa 12 ÷ 6 = R$ 2 por 100 g, e a maior 22 ÷ 10 = R$ 2,20."
+          "explanation": "Para 2 kg, A pede oito pacotes de R$ 9 (R$ 72) e mais R$ 6 de entrega: R$ 78. B pede quatro pacotes de R$ 19: R$ 76, com retirada gratuita."
         }
       }
     },
@@ -66,31 +78,31 @@
       "content": {
         "kind": "interactive",
         "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Use rótulos fictícios e pergunte como comparar quantidades do mesmo tamanho.",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Em casa, ajude seu filho a escrever uma meta com três números: quanto custa, quanto já tem e quanto falta.",
         "hints": [],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma meta exige R$ 210. Já há R$ 60 e é possível guardar R$ 40 por semana. Quantas semanas completas são necessárias?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>4 semanas</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>3 semanas</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>5 semanas</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Compare o saldo depois da terceira semana com o saldo depois da quarta.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma ferramenta custa R$ 930. Já há R$ 210 guardados e cabem seis depósitos mensais antes da compra. Sem juros, retiradas ou mudança de preço. R$ 110 por mês bastam?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Não</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Sim</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Só se o preço cair</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Uma meta de R$ 500 com R$ 200 guardados deixa R$ 300 por completar. Se houver cinco depósitos iguais, cada um será de R$ 60.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Uma meta exige R$ 210. Já há R$ 60 e é possível guardar R$ 40 por semana. Quantas semanas completas são necessárias?",
+          "prompt": "Uma ferramenta custa R$ 930. Já há R$ 210 guardados e cabem seis depósitos mensais antes da compra. Sem juros, retiradas ou mudança de preço. R$ 110 por mês bastam?",
           "choices": [
             {
               "id": "a",
-              "label": "4 semanas"
+              "label": "Não"
             },
             {
               "id": "b",
-              "label": "3 semanas"
+              "label": "Sim"
             },
             {
               "id": "c",
-              "label": "5 semanas"
+              "label": "Só se o preço cair"
             }
           ],
           "correctChoiceId": "a",
-          "explanation": "Faltam R$ 150. Três depósitos dão R$ 120 e quatro dão R$ 160."
+          "explanation": "Faltam R$ 720 (R$ 930 − R$ 210). Seis depósitos de R$ 110 somam R$ 660, e o saldo chega a R$ 870, abaixo do preço."
         }
       }
     }
@@ -122,6 +134,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "parte-3",
+      "title": "Em casa: uma meta com três números",
+      "objective": "Transformar um desejo da criança numa meta com o preço, o que já tem, o que falta e um prazo proposto por ela.",
+      "intent": "explanation",
+      "blockKeys": ["video-3", "ponte-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
       }
     },
     {

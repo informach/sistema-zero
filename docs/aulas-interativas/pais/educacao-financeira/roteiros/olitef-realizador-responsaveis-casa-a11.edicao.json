@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-responsaveis-casa-a11",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-responsaveis-casa-a11",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-responsaveis-casa-a11",
+          "personagem": "Debinha",
+          "falaPrincipal": "O dinheiro do jogo é seu ou é do jogo?",
+          "falaPersonagem": "O dinheiro do jogo é seu ou é do jogo?",
+          "ancoraAntes": "A Debinha ficou intrigada com as moedas do jogo.",
+          "ancoraDepois": "É uma ótima pergunta, e vale para gente grande.",
+          "ocorrencia": 1,
+          "tags": ["[curious]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Debinha"],
+  "state": "texto-sem-audio-gerado"
+}

@@ -7,9 +7,21 @@
     },
     {
       "clipKey": "olitef-realizador-responsaveis-a06-p02",
-      "interventions": []
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-responsaveis-a06-p02",
+          "personagem": "Debinha",
+          "falaPrincipal": "Eu quero escrever a minha meta também!",
+          "falaPersonagem": "Eu quero escrever a minha meta também!",
+          "ancoraAntes": "A Debinha viu a folha e puxou uma cadeira.",
+          "ancoraDepois": "O plano tem quatro movimentos.",
+          "ocorrencia": 1,
+          "tags": ["[pleased, lively voice]"]
+        }
+      ]
     }
   ],
-  "characters": [],
+  "characters": ["Debinha"],
   "state": "texto-sem-audio-gerado"
 }

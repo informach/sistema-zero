@@ -34,6 +34,16 @@ const props = {
   voz: false,
 }
 
+test('o diário respeita a pontuação dos objetivos que já terminam em ponto ou pergunta', () => {
+  for (const label of ['Recolha o regador.', 'A flor abriu?']) {
+    const resultado = verificacao(false)
+    const objectives = resultado.objectives.map((caso) => ({ ...caso, label }))
+    expect(resultadoDaVerificacao({ ...resultado, objectives }).texto).toBe(
+      `O jogo passou em 1 de 2 testes. Falta conferir “${label}”`,
+    )
+  }
+})
+
 test('o resultado da verificação vira texto do diário', () => {
   expect(resultadoDaVerificacao(verificacao(true))).toEqual({
     estado: 'confirmada',
@@ -41,7 +51,7 @@ test('o resultado da verificação vira texto do diário', () => {
   })
   expect(resultadoDaVerificacao(verificacao(false))).toEqual({
     estado: 'ainda-nao',
-    texto: '1 de 2 casos bateram. Ainda falha: O drone vira antes da parede.',
+    texto: 'O jogo passou em 1 de 2 testes. Falta conferir “O drone vira antes da parede.”',
   })
 })
 
@@ -94,7 +104,7 @@ test('sem hipótese escrita a verificação não inventa entrada no diário', ()
   expect(lerDiario(window.localStorage, chaveDoDiario('v'))).toEqual([])
 })
 
-test('a faixa do Inventor fala da hipótese', () => {
+test('a faixa do Inventor só afirma o que a verificação do projeto comprovou', () => {
   const certa = render(
     <ConstrutorRespostaFaixa
       resposta={verificacao(true)}
@@ -103,7 +113,8 @@ test('a faixa do Inventor fala da hipótese', () => {
       continuationAction={<button type="button">Continuar</button>}
     />,
   )
-  expect(certa.getByText('Sua hipótese se confirmou')).toBeTruthy()
+  expect(certa.getByText('O projeto passou nos testes!')).toBeTruthy()
+  expect(certa.queryByText(/hipótese se confirmou|está no seu diário/i)).toBeNull()
   cleanup()
   const errada = render(
     <ConstrutorRespostaFaixa
@@ -114,7 +125,7 @@ test('a faixa do Inventor fala da hipótese', () => {
     />,
   )
   expect(errada.getByText('Ainda não: 1 de 2 casos batem')).toBeTruthy()
-  expect(errada.getByRole('button', { name: /Voltar à hipótese/ })).toBeTruthy()
+  expect(errada.getByRole('button', { name: /Testar de novo/ })).toBeTruthy()
 })
 
 test('"Conte o que você aprendeu" em três partes vai para a conta, e o que estava no aparelho sobe', async () => {

@@ -261,10 +261,13 @@ def courses(catalog):
     for band,folder in TARGETS.items():
         c=read(folder/'roteiros/curso.json');slug='educacao-financeira-'+band
         lessons=(foundation['lessons']+c['lessons']) if c.get('foundationModule') else c['lessons']
+        # Nas formações, cada aula de fundação pode ganhar um terceiro vídeo próprio do papel (Em casa, nos pais),
+        # depois dos dois clipes reaproveitados do Realizador.
+        extras={p['foundationLesson']:p for p in (c.get('foundationModule') or {}).get('homeParts',[])}
         native=[];video_parts=[]
         for li,l in enumerate(lessons,1):
             blocks=[];sections=[]
-            for pi,p in enumerate(l['parts'],1):
+            for pi,p in enumerate(l['parts']+([extras[li]] if li in extras else []),1):
                 video='video-'+str(pi);bridge='ponte-'+str(pi)
                 blocks.extend([dict(key=video,plannedVideo='Título: '+p['title']+'\n\n'+p['objective']+'\n\nVídeo ainda não gravado. Fala integral: '+p['key']),dict(key=bridge,content=dict(kind='dialogue',pose='speaking',text='Você pode rever a explicação. A prática continua nas atividades deste percurso.'))])
                 video_parts.append(dict(lessonSlug=slug+'-aula-'+str(li),videoKey=video,partKey=p['key'],title=p['title'],topic=p['topic'],plannedPoster=f'capas-das-aulas/aula-{li:02d}-parte-{pi:02d}.png'))

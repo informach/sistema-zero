@@ -50,7 +50,7 @@
           },
           {
             "id": "q2",
-            "prompt": "O grupo dividiu a pesquisa, mas dois colegas pesquisaram Marte. E agora?",
+            "prompt": "Na feira de ciências, o grupo dividiu as tarefas, mas duas pessoas fizeram o mesmo cartaz. E agora?",
             "choices": [
               {
                 "id": "a",
@@ -58,7 +58,7 @@
               },
               {
                 "id": "b",
-                "label": "Combinar um planeta por pessoa e conferir o resultado."
+                "label": "Combinar quem faz cada cartaz e conferir o resultado."
               }
             ],
             "correctChoiceIds": ["b"],

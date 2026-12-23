@@ -1,49 +1,53 @@
-# Ensinar as contas financeiras / Ensinar economia e instrumentos
+# Ensinar as contas e as instituições
 
 Fonte de produção. A aula combina videoaulas e prática no player.
 
-## Parte 1. Ensinar as contas financeiras
+## Parte 1. As contas com a ideia à vista
 
-**Objetivo:** Expor dados, unidade, base, período e conferência.
+**Objetivo:** Mostrar numa resolução por que a conta foi escolhida, com dados na mesma unidade e período, e ensinar o ganho real pelo poder de compra.
 
 **Clipe:** `olitef-realizador-educadores-a03-p01`
 
-**Na tela:** No "Uma resolução didática precisa mostrar por que a conta foi escolhida", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Em juros simples, o acréscimo de cada período usa o capital inicial", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Na comparação de retorno real, alinhe períodos e custos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Um saldo de cem chega a cento e oito", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para conferir a ideia: Por que não basta subtrair inflação para obter toda taxa real exata? Porque o poder de compra compara fatores; a subtração é uma aproximação que deve ser explicitada", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "No Ensino Médio, uma turma copiou do quadro a fórmula do ganho real", sala do Ensino Médio; uma fórmula no quadro e a turma, figurante, copiando. No "Uma resolução didática mostra por que a conta foi escolhida", quatro passos entram no painel em sequência: pergunta, dados na mesma unidade, relação e conta, conferência. No "No ganho real, eu comecei pelo poder de compra", duas barras em escala fixa: o saldo de 100 a 108 e a cesta de 100 a 104; a barra do saldo é dividida pela da cesta e sobra um pedaço pequeno. No "O mesmo vale para os juros", duas tabelas inventadas lado a lado, simples e composta, com a base de cada linha contornada. No "Que fórmula a sua turma usa sem saber de onde ela vem?", o cartão da pergunta mostra uma fórmula com uma interrogação; nada se mexe. Pausa de quatro segundos. No "Na sua próxima aula, antes de mostrar uma fórmula", o cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone é uma tabela com uma fórmula vazia ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Uma resolução didática precisa mostrar por que a conta foi escolhida. Primeiro identificamos o que se pede e quais dados têm a mesma unidade e período. Depois representamos a relação, calculamos e conferimos se o resultado responde à pergunta. Escrever apenas a fórmula e o resultado deixa invisível a decisão principal.
+[engaging, energetic, conversational voice] No Ensino Médio, uma turma copiou do quadro a fórmula do ganho real e acertou todas as contas da lista. Na prova, diante de um rendimento e de uma inflação, quase todos subtraíram uma taxa da outra.
 
-[engaging, conversational voice] Em juros simples, o acréscimo de cada período usa o capital inicial. Nos compostos, o saldo atualizado pode se tornar a nova base. Taxa mensal e número de anos precisam ser colocados numa referência compatível. Converter uma taxa composta por simples multiplicação pode produzir um resultado incorreto; o fator acumulado depende do regime.
+[confident, clear, unhurried voice] Uma resolução didática mostra por que a conta foi escolhida. Primeiro, o que se pede e quais dados estão na mesma unidade e no mesmo período. Depois, a relação, a conta e a conferência. Escrever só a fórmula e o resultado esconde a decisão principal.
 
-[engaging, conversational voice] Na comparação de retorno real, alinhe períodos e custos. Um rendimento líquido de oito por cento e uma inflação de quatro por cento dão fator real de um vírgula zero oito dividido por um vírgula zero quatro. O resultado é aproximadamente três vírgula oitenta e cinco por cento. A diferença de quatro pontos percentuais é uma aproximação, que precisa ser identificada como tal. Ensine primeiro o poder de compra que justifica a divisão.
+[engaging, energetic, conversational voice] No ganho real, eu comecei pelo poder de compra, e não pela fórmula. Um saldo de cem vira cento e oito. Uma cesta de cem passa a cento e quatro. O saldo final compra cento e oito divididos por cento e quatro cestas, um pouco mais de uma. A divisão dos fatores nasce dessa pergunta, e a subtração das taxas aparece como o que ela é: uma aproximação.
 
-[engaging, conversational voice] Um saldo de cem chega a cento e oito. A cesta de cem passa a cento e quatro. O saldo final compra cento e oito dividido por cento e quatro cestas, aproximadamente uma vírgula zero três oito cinco. Isso explica o ganho real sem começar por uma fórmula sem significado.
+[reassuring, encouraging voice] O mesmo vale para os juros. Nos simples, o acréscimo de cada período sai do valor inicial; nos compostos, o saldo atualizado vira a nova base. E uma taxa ao mês e um prazo em anos precisam ir para a mesma referência antes da conta. A evidência é o estudante dizer, antes de calcular, qual é a base e o período de cada número.
 
-[engaging, conversational voice] Para conferir a ideia: Por que não basta subtrair inflação para obter toda taxa real exata? Porque o poder de compra compara fatores; a subtração é uma aproximação que deve ser explicitada.
+[curious] Que fórmula a sua turma usa sem saber de onde ela vem?
+
+[upbeat, encouraging voice] Na sua próxima aula, antes de mostrar uma fórmula, peça que a turma resolva o mesmo caso com uma tabela ou com uma pergunta de poder de compra, e só então escreva a fórmula ao lado.
 ```
 
-## Parte 2. Ensinar economia e instrumentos
+## Parte 2. Economia e instrumentos, sem recomendar produto
 
-**Objetivo:** Distinguir instituição, indicador, contrato e ativo.
+**Objetivo:** Distinguir instituição, indicador, contrato e ativo pela pergunta a que cada termo responde, sem recomendar produto nem pedir abertura de conta.
 
 **Clipe:** `olitef-realizador-educadores-a03-p02`
 
-**Na tela:** No "Muitos erros nas provas são de classificação de funções", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Use cartões com a pergunta a que cada termo responde", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Trate os exemplos do curso como modelos de estudo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Uma pergunta apresenta uma debênture vendida num aplicativo de banco", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para conferir a ideia: Qual pergunta evita confundir dívida e participação? Que relação o comprador assume com o emissor: credor de um compromisso ou participante societário?", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "No nono ano, o Dedé trouxe para a aula o vídeo de um influenciador", sala do 9º ano; na tela de projeção, um vídeo inventado, sem rosto real nem marca, com uma seta subindo e selo de exemplo. No "Um influenciador garantiu que essa ação só sobe, professor.", dedé aponta a seta subindo. No "Muitos erros nessa parte são de classificação", júlio sai do quadro. Seis cartões em três pares: bolsa e índice, taxa de referência e produção, dívida e participação; cada par se separa quando é dito. No "Na turma, cada termo virou um cartão com a pergunta a que ele responde", cada cartão ganha um ícone de pergunta; a seta do vídeo tenta entrar em cada um e volta. No "Os exemplos da aula são modelos de estudo", júlio volta ao quadro; ao lado, um selo de modelo de estudo. No "Que termo financeiro a sua turma repete sem saber a que pergunta ele responde?", o cartão da pergunta mostra um cartão de termo em branco; nada se mexe. Pausa de quatro segundos. No "Na sua próxima aula, monte com a turma cartões de termos", o cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone é um cartão de termo com a linha da pergunta vazia.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Muitos erros nas provas são de classificação de funções. B3 é uma instituição de mercado; Ibovespa é um índice. Selic é uma referência de juros; PIB mede produção num território e período. CDB é uma dívida bancária; ação é participação societária. Organizar essas diferenças prepara a interpretação antes de qualquer cálculo.
+[engaging, energetic, conversational voice] No nono ano, o Dedé trouxe para a aula o vídeo de um influenciador que indicava uma ação. Um influenciador garantiu que essa ação só sobe, professor.
 
-[engaging, conversational voice] Use cartões com a pergunta a que cada termo responde. Quem recebeu o dinheiro? Qual regra remunera? Quando o recurso pode ser usado? Quem assume o compromisso? Há proteção e quais limites? A regra conhecida de renda fixa não elimina todos os riscos. Uma ação pode gerar distribuições e variar de preço; o retorno precisa considerar os dois movimentos e os custos pertinentes.
+[confident, clear, unhurried voice] Muitos erros nessa parte são de classificação. A B3 é a bolsa, um lugar de negociação; o Ibovespa é um índice. A Selic é uma referência de juros; o PIB mede a produção. Um CDB é uma dívida do banco; uma ação é um pedaço de uma empresa. Organizar essas funções vem antes de qualquer cálculo.
 
-[engaging, conversational voice] Trate os exemplos do curso como modelos de estudo. Produtos e normas têm condições próprias e podem mudar. O professor não precisa converter a aula numa recomendação de investimento nem pedir que os estudantes abram contas. O propósito é compreender relações, ler condições e reconhecer quando uma informação não basta para concluir.
+[engaging, energetic, conversational voice] Na turma, cada termo virou um cartão com a pergunta a que ele responde: quem recebeu o dinheiro, qual regra remunera, quando o dinheiro pode ser usado, quem assume o compromisso, e que proteção existe e com que limite. O vídeo do influenciador passou pelos mesmos cartões, e a promessa de que só sobe não encontrou lugar em nenhum.
 
-[engaging, conversational voice] Uma pergunta apresenta uma debênture vendida num aplicativo de banco. O canal de venda não muda o emissor nem dá cobertura ordinária do FGC ao produto. Outra apresenta um ETF: conhecer o índice e os ativos é necessário antes de afirmar quais riscos ele acompanha.
+[thoughtful] Os exemplos da aula são modelos de estudo. O professor não recomenda produto, não pede que ninguém abra conta e não usa a carteira de ninguém como exemplo. Produtos e regras mudam, e a aula ensina a ler condições e a reconhecer quando uma informação não basta para concluir.
 
-[engaging, conversational voice] Para conferir a ideia: Qual pergunta evita confundir dívida e participação? Que relação o comprador assume com o emissor: credor de um compromisso ou participante societário?
+[curious] Que termo financeiro a sua turma repete sem saber a que pergunta ele responde?
+
+[upbeat, encouraging voice] Na sua próxima aula, monte com a turma cartões de termos, cada um com a pergunta a que responde, e use os cartões para ler uma notícia ou um anúncio inventado.
 ```
 
 ## Faça você nas aulas
@@ -52,16 +56,16 @@ Após a segunda videoaula, peça uma hipótese antes da consulta ao apoio. Em se
 
 ### Explore o caso
 
-Uma turma calcula juros compostos usando sempre o principal inicial. Qual contraste evidencia o problema?
+Uma turma do Ensino Médio transforma 2% ao mês em 24% ao ano num caso de juros compostos e chega a um valor menor que o da planilha. Qual intervenção mostra a origem da diferença?
 
-**Apoio.** Em dois exemplos, a taxa e o principal podem ser iguais. A base é o elemento que muda.
+**Apoio.** Na planilha, a base de cada mês já inclui os juros dos meses anteriores.
 
-**Resposta e devolutiva.** Comparar as bases de cada período em duas tabelas, uma simples e outra composta. Colocar as bases lado a lado localiza a diferença no primeiro período em que os resultados divergem.
+**Resposta e devolutiva.** Comparar, mês a mês, a base usada na conta da turma com a base da planilha. Pôr as bases lado a lado mostra que multiplicar a taxa pelo número de meses só vale nos juros simples.
 
 ### Aplique em outro caso
 
-A turma acha que toda alta de taxa causa exatamente a mesma alta no preço dos empréstimos. Qual tarefa ajuda?
+A turma acha que toda alta da Selic aumenta na mesma medida o preço de todos os empréstimos. Qual tarefa ajuda?
 
-**Apoio.** A taxa de referência e o custo de um contrato representam níveis diferentes de análise.
+**Apoio.** A taxa de referência e o custo de um contrato estão em níveis diferentes de análise.
 
-**Resposta e devolutiva.** Dar dois contratos fictícios e pedir que identifiquem taxa, tarifa e risco antes de comparar. A comparação dos contratos mostra que uma referência comum convive com condições diferentes.
+**Resposta e devolutiva.** Dar dois contratos fictícios e pedir que identifiquem taxa, tarifa e risco. A comparação dos contratos mostra que uma referência comum convive com condições diferentes.

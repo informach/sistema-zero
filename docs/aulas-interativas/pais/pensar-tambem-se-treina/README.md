@@ -21,12 +21,12 @@ Com Helena, Júlio, Debinha e Dedé, o responsável experimenta perguntas, demon
 | [7. A ponte para a vida](pensar-tambem-se-treina-aula-7.md) | Usar uma ideia em outra tarefa | [2 clipes](pensar-tambem-se-treina-aula-7.roteiro.md) |
 | [8. Um plano de treino](pensar-tambem-se-treina-aula-8.md) | Planejar e rever uma semana possível | [2 clipes](pensar-tambem-se-treina-aula-8.roteiro.md) |
 
-A apostila tem dez páginas. As páginas 2 a 8 acompanham as aulas de 1 a 7. A página 9 ajuda a escolher apoios por idade e a 10 traz o plano da aula 8. Para escrever, baixar o arquivo e abrir num leitor que aceite formulários. As 28 respostas são locais. A família pode imprimir, apontar, desenhar ou conversar. Não solicitar devolução.
+A apostila tem dez páginas. As páginas 2 a 8 acompanham as aulas de 1 a 7. A página 9 ajuda a escolher apoios pelas seis faixas de idade das crianças no Guia de Perfis Pedagógicos e a 10 traz o plano da aula 8. Para escrever, baixar o arquivo e abrir num leitor que aceite formulários. As 28 respostas são locais. A família pode imprimir, apontar, desenhar ou conversar. Não solicitar devolução.
 
 ## Produção e lançamento
 
 1. Cadastrar como curso gravado de audiência Kids, `learner = parents`, fora da Jornada infantil, com três módulos e oito aulas na ordem indicada em [modulos.md](modulos.md). Confirmar título, apresentação da Helena como mãe, capas e carga horária antes da gravação. São cerca de 7,3 mil palavras. A 120 a 135 palavras por minuto, estimam-se 54 a 61 minutos de fala, além de pausas. Não usar essa estimativa como carga horária aprovada.
-2. Cada aula tem ficha, roteiro, texto para voz, mapa de edição e manifesto v5. Conferir a pronúncia dos nomes, as pausas dos problemas, a leitura de valores e as legendas. Os 22 blocos `plannedVideo` precisam de mídia final. Nenhum áudio foi solicitado à ElevenLabs.
+2. Cada aula tem ficha, roteiro, texto para voz, mapa de edição e manifesto v5. Os 22 vídeos são produzidos em flat 2D no EdiSVG pela pasta [producao-flat2d](producao-flat2d/README.md): storyboards plano a plano, `cenas.json`, o [review](producao-flat2d/REVIEW.md) e o [alinhamento com o Guia e a BNCC](producao-flat2d/ALINHAMENTO.md). A Helena grava cada aula inteira; as frases do Zappy, da Debinha e do Dedé estão em [vozes/](vozes/) e entram no lugar da mesma frase na montagem. Conferir a pronúncia dos nomes, as pausas, a leitura de valores e as legendas. Os 22 blocos `plannedVideo` precisam de mídia final. Nenhum áudio foi solicitado à ElevenLabs.
 3. Anexar [apostila.pdf](apostila.pdf) no bloco de materiais da terceira parte da aula 1. A lista de anexos está vazia até o envio real. Conferir o download com a conta de responsável. O [gerador do PDF](../../../aulas-interativas-tecnico/recursos/pensar-tambem-se-treina/gerar-apostila.py) usa as fontes do projeto.
 4. Os seis desafios das aulas 2 a 7 têm duas perguntas comentadas cada. A conclusão não depende deles, da atividade de casa, de uma compra ou de entrega de criação. Na aula 8, conferir a emissão do certificado como registro do curso do adulto. Validar fundo, assinaturas e carga horária no Admin. Não reaproveitar assinaturas por conta própria.
 5. Conferir na versão que será publicada o [Mapa de habilidades](../../../../packages/core/src/skills/index.ts), o [cartão no Família](../../../../packages/familia/src/app/%28app%29/minha-familia/_components/child-skills.tsx), o Pensa, o pedido do Mural no Explorador e o acesso às atividades por perfil. Mostrar apenas telas de demonstração autorizadas. O jogo da gata e os problemas ilustrativos não são ofertas de projetos prontos.
@@ -48,4 +48,8 @@ bun docs/aulas-interativas-tecnico/qa/gerar-falas-elevenlabs.ts pensar-tambem-se
 python3 docs/aulas-interativas-tecnico/validar-roteiros.py pensar-tambem-se-treina
 bun test docs/aulas-interativas-tecnico/qa/curso-para-pais.test.ts docs/aulas-interativas-tecnico/qa/pensar-tambem-se-treina.test.ts
 python3 docs/aulas-interativas-tecnico/recursos/pensar-tambem-se-treina/gerar-leitura.py
+python3 docs/aulas-interativas-tecnico/recursos/pensar-tambem-se-treina/gerar-fichas.py
+python3 docs/aulas-interativas/pais/pensar-tambem-se-treina/producao-flat2d/conferir.py
 ```
+
+As fichas das aulas saem do manifesto (`gerar-fichas.py`) e o Na tela dos roteiros, do gerador da produção: edite o manifesto, a fala do roteiro ou `producao-flat2d/gerador/cenas_dados.py`, nunca o arquivo gerado.

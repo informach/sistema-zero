@@ -2,11 +2,11 @@
   "version": 5,
   "courseSlug": "educacao-financeira-realizador-responsaveis",
   "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-19",
-  "title": "Organizar uma rotina possível / Preparar a experiência de prova",
+  "title": "Conversas com o adolescente",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Organizar uma rotina possível\n\nConstruir um plano de estudo ajustável, sem sessões rígidas por idade.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-a05-p01"
+      "plannedVideo": "Título: Promessas de ganho fácil\n\nConversar com o adolescente sobre investimentos e promessas de ganho com três perguntas, regra, quem paga e risco, sem recomendar produto.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-a05-p01"
     },
     {
       "key": "ponte-1",
@@ -18,7 +18,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Preparar a experiência de prova\n\nDistinguir treino com ajuda e simulado com condições combinadas.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-a05-p02"
+      "plannedVideo": "Título: O primeiro dinheiro do adolescente\n\nPlanejar com o adolescente a primeira renda e a primeira conta, com um plano simples e uma autonomia que cresce a cada decisão explicada.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-a05-p02"
     },
     {
       "key": "ponte-2",
@@ -38,26 +38,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>A semana ficou apertada, mas a família tem dez minutos na sexta. Qual plano cabe?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Retomar a questão marcada e combinar o próximo encontro</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Acumular todas as atividades num único bloco</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Esperar que surja uma semana sem compromissos</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Há uma questão interrompida e um registro de onde a criança travou.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>O adolescente quer entrar num grupo que promete dobrar o dinheiro em uma semana, desde que ele traga dois amigos. Qual conversa ajuda?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Deixar que ele teste com pouco dinheiro para aprender</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Perguntar de onde viria o ganho e quem paga se ninguém mais entrar</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Dizer que todo investimento é golpe</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Ele viu prints de ganhos e acha que entrar cedo é a vantagem. Ninguém explicou de onde vem o dinheiro.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "A semana ficou apertada, mas a família tem dez minutos na sexta. Qual plano cabe?",
+          "prompt": "O adolescente quer entrar num grupo que promete dobrar o dinheiro em uma semana, desde que ele traga dois amigos. Qual conversa ajuda?",
           "choices": [
             {
               "id": "a",
-              "label": "Retomar a questão marcada e combinar o próximo encontro"
+              "label": "Deixar que ele teste com pouco dinheiro para aprender"
             },
             {
               "id": "b",
-              "label": "Acumular todas as atividades num único bloco"
+              "label": "Perguntar de onde viria o ganho e quem paga se ninguém mais entrar"
             },
             {
               "id": "c",
-              "label": "Esperar que surja uma semana sem compromissos"
+              "label": "Dizer que todo investimento é golpe"
             }
           ],
           "correctChoiceId": "a",
-          "explanation": "Uma tarefa focal e registrável mantém a continuidade dentro do tempo possível."
+          "explanation": "Quando o ganho depende de trazer gente nova, quem paga é quem entra depois. A pergunta sobre quem paga mostra o risco sem que o adulto decida por ele."
         }
       }
     },
@@ -71,26 +71,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>O jovem vai experimentar um simulado cronometrado pela primeira vez. O que preparar?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Sugerir uso de materiais sem verificar o regulamento</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Conferir regras e combinar como marcar itens para voltar depois</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Prometer um prêmio condicionado ao número de acertos</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>A família quer ensaiar organização. O regulamento oficial informa o que é permitido.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Aos dezesseis anos, o jovem começou como aprendiz e quer comprar um celular em doze parcelas com o primeiro salário. Qual conversa cabe?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Proibir, porque o salário deve ir para a família</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Somar as parcelas e ver quanto de cada salário fica comprometido até o fim</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Deixar sem conversa, porque o dinheiro é dele</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Cada parcela cabe no salário de um mês. Ele ainda não somou as doze.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "O jovem vai experimentar um simulado cronometrado pela primeira vez. O que preparar?",
+          "prompt": "Aos dezesseis anos, o jovem começou como aprendiz e quer comprar um celular em doze parcelas com o primeiro salário. Qual conversa cabe?",
           "choices": [
             {
               "id": "a",
-              "label": "Sugerir uso de materiais sem verificar o regulamento"
+              "label": "Proibir, porque o salário deve ir para a família"
             },
             {
               "id": "b",
-              "label": "Conferir regras e combinar como marcar itens para voltar depois"
+              "label": "Somar as parcelas e ver quanto de cada salário fica comprometido até o fim"
             },
             {
               "id": "c",
-              "label": "Prometer um prêmio condicionado ao número de acertos"
+              "label": "Deixar sem conversa, porque o dinheiro é dele"
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "Condições claras permitem praticar tempo e retomada sem transformar o ensaio em pressão."
+          "explanation": "A decisão continua com ele, agora vendo o compromisso inteiro: o total e os meses que ficam presos. O adulto ajuda a enxergar, sem decidir por ele."
         }
       }
     }
@@ -98,8 +98,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Organizar uma rotina possível",
-      "objective": "Construir um plano de estudo ajustável, sem sessões rígidas por idade.",
+      "title": "Promessas de ganho fácil",
+      "objective": "Conversar com o adolescente sobre investimentos e promessas de ganho com três perguntas, regra, quem paga e risco, sem recomendar produto.",
       "intent": "explanation",
       "blockKeys": ["video-1", "ponte-1"],
       "workspaceKey": null,
@@ -112,8 +112,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Preparar a experiência de prova",
-      "objective": "Distinguir treino com ajuda e simulado com condições combinadas.",
+      "title": "O primeiro dinheiro do adolescente",
+      "objective": "Planejar com o adolescente a primeira renda e a primeira conta, com um plano simples e uma autonomia que cresce a cada decisão explicada.",
       "intent": "explanation",
       "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,

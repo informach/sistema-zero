@@ -111,3 +111,9 @@ A procura do ursinho termina antes da brincadeira com a lâmpada. A câmera mant
 No [álbum](../../../art/aulas/receitas/computacao-faisca/computacao-faisca-a08-p01.json), use `mover[].proporcao` para animar o tamanho de uma imagem. O valor é relativo à escala da peça na receita. A flor vai a 0,62 e volta a 1. As coordenadas indicam o canto superior esquerdo do novo tamanho. Confira o toque, a miniatura e a reabertura em sequência. Para comparar dois desenhos, preserve cor e orientação. Mantenha a resposta oculta até o fim da espera.
 
 Nas [caixas](../../../art/aulas/receitas/computacao-faisca/computacao-faisca-a08-p02.json), mantenha os mesmos deslocamentos e tempos na caixa, tampa e marca. Separe as trajetórias na vertical antes da passagem horizontal. Confira o meio do cruzamento. Na volta à atividade, mostre as alternativas nas posições iniciais sem indicar uma delas.
+
+## Computação 9 e o tempo de decidir
+
+Na [cena da flor](../../../art/aulas/receitas/computacao-faisca/computacao-faisca-a09-p01.json), preserve a autoria. A primeira espera termina antes de aparecer o balão. A segunda termina antes de a folha entrar na pasta. Desenhe a frente da pasta por cima da folha e o fundo atrás dela. O ensaio da frase de permissão mantém a pasta fechada.
+
+No [pedido de foto](../../../art/aulas/receitas/computacao-faisca/computacao-faisca-a09-p02.json), use a voz da Debinha para chamar a Helena. Confira o início de “Helena” e o fim de “ajudar” em velocidade normal. No descanso, confira as pontas dos dedos das duas personagens e o cabelo durante o percurso inteiro. A tela permanece apagada. A volta dos braços ao repouso precede o corte para a Helena.

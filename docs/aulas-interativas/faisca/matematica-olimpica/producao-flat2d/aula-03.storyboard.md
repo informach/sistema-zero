@@ -8,41 +8,46 @@ Fala completa e Na tela: [roteiro da aula](../aulas/03-igual-diferente.roteiro.m
 
 ## Clipe video-3-ideia · Quem sobra sem par
 
-Duração estimada: 42 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O Dedé guardou os carrinhos em duas garagens.” | conjunto | Dedé no tapete entre duas garagens: a azul à esquerda com quatro carrinhos, a amarela à direita com dois (a posição também identifica cada uma). | Helena `apresentar` (curiosa); Dedé `sentado` | garagens | situar |
-| 2 | “Qual garagem tem mais carrinhos?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
-| 3 | “Um par, mais um par.” | detalhe | Os carrinhos saem em pares, um de cada garagem, e uma linha liga cada par. | Helena `apontar-d` (atencao) | carrinhos sem par | fazer pares |
-| 4 | “dois carrinhos ficaram sem par” | detalhe | Os dois carrinhos da garagem azul sem par ganham contorno. | Helena `apontar-e` (descoberta); Dedé `surpresa` | pares | mostrar o resultado |
-| 5 | “Quem sobra sem par mostra o lado que tem mais.” | conjunto | Pares ligados e os dois sem par. | Helena `apresentar` (satisfeita) | tudo | nomear a ideia |
-| 6 | “É como dançar em pares” | proximo (corte) | Desenho de 2 a 3 s: Dedé e Debinha dançam de mãos dadas; o Zappy fica ao lado, sem par. | Helena `repouso` (satisfeita); Dedé `comemorar`; Debinha `comemorar` | nada da cena principal | analogia |
-| 7 | “E eu fiquei sem par!” | proximo | Dedé e Debinha param; o Zappy fala e bate as asas no ritmo. | Helena `repouso` (satisfeita); Zappy `falando` (satisfeita) | par de dançarinos | mostrar quem sobra |
-| 8 | “Aponte para os carrinhos que ficaram sem par.” | conjunto (corte) | Volta à cena; os dois sem par pulsam. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `apontar-e` | tudo | passar a vez |
+| 1 | “Oi! Hoje o Dedé trouxe uma brincadeira com carrinhos.” | medio | Helena cumprimenta de perto e apresenta o desafio | Helena `apresentar` (curiosa) | fundo | acolher |
+| 2 | “Ele guardou os carrinhos em duas garagens.” | conjunto | mostrar Dedé e duas garagens com quatro carrinhos à esquerda e dois à direita | Helena `apresentar` (curiosa); Dedé `repouso` | garagens | situar |
+| 3 | “Qual garagem tem mais carrinhos?” | conjunto | manter as garagens sem linhas nem pistas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
+| 4 | “Um daqui, outro de lá.” | detalhe | indicar um carro de cada garagem e ligar a primeira dupla | Helena `repouso` | outros carros | formar um par |
+| 5 | “Agora eu ligo mais um da azul” | detalhe | ligar a segunda dupla mantendo visível o primeiro par | Helena `repouso` | primeiro par | repetir |
+| 6 | “Aponte para os carrinhos que ficaram sem par.” | conjunto | aguardar o apontamento antes de destacar os dois carros. **pausa de 4 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | localizar |
+| 7 | “São esses dois aqui!” | detalhe | destacar só os dois carros sem par da azul e conservar as linhas das duplas | Helena `apresentar` (satisfeita) | pares | conferir |
+| 8 | “Até dá para formar pares com a nossa turma.” | proximo | mostrar o Dedé e a Debinha unidos pela mesma linha dos pares de carrinhos | Helena `repouso`; Dedé `comemorar`; Debinha `comemorar` | fundo | analogia |
+| 9 | “E eu fiquei sem par!” | proximo | o Zappy fala ao lado da dupla sem nenhuma linha ligada a ele | Helena `repouso`; Zappy `falando` (satisfeita) | dupla | comparar |
+| 10 | “como esses dois carrinhos da garagem azul.” | conjunto | retomar a cena dos dois carros sem par na garagem azul | Helena `apresentar` (curiosa); Dedé `repouso` | garagens | retomar |
+| 11 | “Será que dá pra deixar as duas garagens com o mesmo tanto de carrinhos?” | conjunto | preservar os dois grupos originais durante a previsão. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso` | tudo | prever |
 
 **Voz do Zappy:** “E eu fiquei sem par!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** os dois carrinhos sem par pulsando, à espera do dedo da criança.
+**Último quadro:** os seis carrinhos nas garagens originais, com dois pares ligados.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, `zappy`, cenário `sala-tapete`, objetos `garagem-azul`, `garagem-amarela`, `carrinho-de-brinquedo`, `linha-de-par`, `analogia-danca-em-pares`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-3-exemplo · Passar um deixa igual
 
-Duração estimada: 50 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`
+Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O Dedé tem quatro carrinhos na garagem azul e dois na amarela. Olha a ideia dele!” | conjunto | As garagens de novo: quatro na azul, dois na amarela. | Helena `apresentar` (curiosa); Dedé `pensar` | garagens | situar |
-| 2 | “Eu quero o mesmo tanto nas duas garagens!” | conjunto | Dedé fala, olhando de uma garagem para a outra. | Helena `escuta` (satisfeita); Dedé `falando` (satisfeita) | garagens | mostrar o que ele quer |
-| 3 | “O que ele pode fazer?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
-| 4 | “leva para a outra” | detalhe | Um carrinho vai da garagem azul para a amarela; a vaga de onde saiu fica marcada. | Helena `apontar-d` (atencao); Dedé `apontar-d` | os outros carrinhos | mostrar a mudança |
-| 5 | “uma garagem perde um e a outra ganha um” | detalhe | Seta saindo sobre a azul e seta chegando sobre a amarela, sem números. | Helena `apresentar` (descoberta) | carrinhos | nomear a ideia |
-| 6 | “um par, dois pares, três pares.” | detalhe | Três linhas ligam os pares, uma a cada número falado; nenhum sobra. | Helena `contar-dedos` (atencao) | pares já feitos | conferir com pares |
-| 7 | “Nenhum sobrou, então ficaram iguais.” | conjunto | Os três pares parados. | Helena `apresentar` (satisfeita); Dedé `comemorar` | tudo | mostrar o resultado |
-| 8 | “Agora é a sua vez, com morangos.” | medio (fusao) | Fusão para o palco do jogo da aula 3. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “Um prato tem cinco, o outro tem três.” | conjunto | Dois pratos de morangos lado a lado, cinco e três, aparecendo quando nomeados. | Helena `apontar-d` (atencao) | pratos | apresentar o caso |
-| 10 | “Como deixar os dois pratos iguais?” | conjunto | Nenhum morango se mexe. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “Olhe as garagens do Dedé.” | conjunto | retomar as garagens com quatro e dois e reconstituir os dois pares | Helena `apresentar` (curiosa); Dedé `repouso` | garagens | retomar |
+| 2 | “Eu quero o mesmo tanto nas duas garagens!” | medio | aproximar o Dedé durante a fala dele | Helena `escuta` (satisfeita); Dedé `falando` (satisfeita) | garagens | ouvir o desafio |
+| 3 | “Será que vai dar certo?” | conjunto | aguardar a previsão mantendo todos os carrinhos no lugar. **pausa de 4 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
+| 4 | “Acompanhe o carrinho vermelho.” | detalhe | destacar o vermelho e seguir o trajeto da última vaga azul até a terceira amarela | Helena `repouso` | cinco carros | transferir |
+| 5 | “Uma garagem perde um e a outra ganha um.” | conjunto | indicar primeiro a vaga de saída e depois o carro na chegada | Helena `apresentar` (atencao) | garagens | relacionar |
+| 6 | “Quantos carrinhos ficaram em cada garagem?” | conjunto | aguardar com três carros de cada lado sem numerais. **pausa de 4 s** | Helena `escuta` (atencao) | tudo | contar |
+| 7 | “Três na azul.” | detalhe | mostrar o total de cada garagem conforme a fala | Helena `repouso` | carros | conferir |
+| 8 | “Um par. Dois pares. Três pares!” | detalhe | ligar um carro de cada lado por vez até os três pares | Helena `repouso` | garagens | validar |
+| 9 | “Todos têm par.” | conjunto | manter as três linhas e os seis carros no quadro | Helena `apresentar` (satisfeita); Dedé `comemorar` | pares | concluir |
+| 10 | “Agora é a sua vez.” | medio | voltar à Helena e apresentar o jogo dos pratos | Helena `apresentar` (curiosa) | fundo | transferir |
+| 11 | “Um prato tem cinco morangos.” | conjunto | mostrar cinco morangos no prato da esquerda e três no da direita como no jogo | Helena `repouso` | pratos | apresentar o caso |
+| 12 | “De qual prato você vai tirar um morango para passar para o outro?” | conjunto | aguardar sem destacar o prato nem deslocar morangos. **pausa de 4 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Voz do Dedé:** “Eu quero o mesmo tanto nas duas garagens!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

@@ -1,49 +1,49 @@
-# Usar as três bibliotecas / Dar devolutiva e retomar
+# Ajudar sem tomar a decisão
 
 Fonte de produção. A aula combina videoaulas e prática no player.
 
-## Parte 1. Usar as três bibliotecas
+## Parte 1. Ajudar sem dar a resposta
 
-**Objetivo:** Distinguir reconhecer, aplicar e combinar uma ideia.
+**Objetivo:** Separar a ajuda de acesso, como ler ou tocar na tela, da ajuda de resposta, e apoiar com perguntas que apontam a ideia.
 
 **Clipe:** `olitef-realizador-responsaveis-a04-p01`
 
-**Na tela:** No "Depois do curso, a biblioteca básica trabalha o reconhecimento das relações e os fundamentos que a pessoa ainda precisa construir", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Não precisamos cumprir um grande bloco sem pausa", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Use o vínculo com a parte do vídeo para retomar a dúvida específica", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "A criança reconhece que o frete entra no total, mas escolhe a menor etiqueta num problema com duas lojas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para conferir a ideia: Acertar uma afirmação no básico demonstra domínio de todo o tópico? Não", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "A Debinha estava no Faça você do curso dela", mesa de estudo; o tablet com a atividade desenhada (sem a interface real), moedas na mesa, Júlio ao lado. No "Logo depois, sem perceber, ele começou a contar as moedas por ela", a mão do Júlio puxa as moedas; a mão da Debinha recua. No "A ajuda de acesso abre a porta", duas portas desenhadas: na primeira, o adulto abre e a criança passa; na segunda, o adulto passa no lugar da criança. No "Quando a criança trava, uma boa pergunta aponta para a ideia sem dizer o resultado", três balões de pergunta entram, um por vez, sem nenhuma resposta escrita. No "A sua ajuda abriu a porta ou atravessou por ele?", o cartão da pergunta mostra as duas portas, sem ninguém. Pausa de quatro segundos. No "Nesta semana, na próxima atividade dele, faça só ajudas de acesso", o cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é a porta aberta e um balão vazio para anotar a pergunta.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Depois do curso, a biblioteca básica trabalha o reconhecimento das relações e os fundamentos que a pessoa ainda precisa construir. A intermediária coloca a ideia em uso com dados e condições. A avançada combina relações, pede uma justificativa ou altera uma hipótese. Esses nomes descrevem tarefas dentro da faixa; não são rótulos de inteligência.
+[engaging, energetic, conversational voice] A Debinha estava no Faça você do curso dela, numa pergunta sobre troco. Ela ainda lê devagar. O Júlio leu a pergunta em voz alta, e ela apontou uma resposta. Logo depois, sem perceber, ele começou a contar as moedas por ela.
 
-[engaging, conversational voice] Não precisamos cumprir um grande bloco sem pausa. Escolha um conjunto pequeno, observe a resposta e consulte a devolutiva depois da tentativa. Um acerto por eliminação ou memória pode ser um começo, mas precisa ser confirmado num caso diferente. Uma resposta errada também informa: faltou entender uma palavra, escolher a regra, calcular ou conferir o pedido?
+[confident, clear, unhurried voice] Existem dois tipos de ajuda. A ajuda de acesso abre a porta: ler o enunciado, tocar na opção que a criança indicou, segurar o celular. Ela não muda o que está sendo aprendido. A ajuda de resposta atravessa a porta pela criança: contar por ela, apontar a opção certa, completar a frase. A primeira preserva a decisão. A segunda deixa uma resposta certa que não mostra o que ela entendeu.
 
-[engaging, conversational voice] Use o vínculo com a parte do vídeo para retomar a dúvida específica. Depois tente uma variação que não seja a mesma pergunta com a resposta já lembrada. A criança pode manter áudio, leitura apoiada e objetos no estudo. Na preparação para a prova, introduza progressivamente as condições da avaliação, sem retirar apoios de aprendizagem antes de ensinar o que falta.
+[engaging, energetic, conversational voice] Quando a criança trava, uma boa pergunta aponta para a ideia sem dizer o resultado. O que mudou na história? O que saiu e o que ficou? De que número a porcentagem parte? Se ainda faltar uma base, volte ao vídeo ou mostre outro exemplo, com outros números. Isso é ensinar de novo, e está tudo bem. A tentativa seguinte é dela.
 
-[engaging, conversational voice] A criança reconhece que o frete entra no total, mas escolhe a menor etiqueta num problema com duas lojas. Ela conhece a frase e ainda precisa aplicar a relação. Retome a soma dos custos e ofereça outra comparação. Mandar repetir toda a biblioteca básica não esclarece necessariamente essa dificuldade.
+[curious] Pense na última vez que você ajudou seu filho numa tarefa. A sua ajuda abriu a porta ou atravessou por ele?
 
-[engaging, conversational voice] Para conferir a ideia: Acertar uma afirmação no básico demonstra domínio de todo o tópico? Não. É preciso observar aplicação e transferência em outra situação.
+[upbeat, encouraging voice] Nesta semana, na próxima atividade dele, faça só ajudas de acesso, e anote uma pergunta que ajudou sem entregar a resposta.
 ```
 
-## Parte 2. Dar devolutiva e retomar
+## Parte 2. O erro como pista
 
-**Objetivo:** Transformar o erro em informação sobre o próximo estudo.
+**Objetivo:** Transformar um erro numa pista do que retomar, com uma devolutiva que dá para conferir e uma nova tentativa com outros números.
 
 **Clipe:** `olitef-realizador-responsaveis-a04-p02`
 
-**Na tela:** No "Uma devolutiva útil aponta o que foi observado e qual relação precisa ser revista", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Depois da explicação, deixe a criança refazer com outros valores", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Registre só o necessário: assunto, tipo de dúvida, apoio utilizado e resultado de outra tentativa", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "No exemplo cem, cento e dez, cento e vinte e um, a criança diz que o segundo aumento foi dez", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para conferir a ideia: O que registrar além de certo ou errado? A relação que faltou, o apoio usado e a compreensão numa nova tentativa", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "O Dedé errou três questões seguidas", o caderno do Dedé com três marcas de erro desenhadas, sem enunciados legíveis. No "Eu sou ruim em porcentagem, não adianta.", dedé fecha o caderno. No "Ele mostra onde a ideia escapou", quatro cartões de pista: palavra, regra, conta e o que a pergunta pede; o último acende. No "você achou a parte que saiu, e a pergunta pedia o que fica", uma etiqueta dividida: a parte que saiu ganha um visto; a parte que fica pisca, com um ponto de interrogação. No "As atividades têm três níveis", três degraus: reconhecer, aplicar, combinar; nenhum com rótulo de pessoa. No "Que pista ele dava sobre o que retomar?", o cartão da pergunta mostra os quatro cartões de pista apagados. Pausa de quatro segundos. No "Nesta semana, quando aparecer um erro", o cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é um balão com o que já fez e o que a pergunta pede, em branco.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Uma devolutiva útil aponta o que foi observado e qual relação precisa ser revista. Dizer você é bom nisso pode agradar, mas não mostra como continuar. Dizer você não sabe porcentagem também é amplo demais. Prefira algo verificável: você encontrou a parte retirada, mas a pergunta pede o que será pago.
+[engaging, energetic, conversational voice] O Dedé errou três questões seguidas na biblioteca de atividades do curso dele. Todas falavam de desconto. Eu sou ruim em porcentagem, não adianta.
 
-[engaging, conversational voice] Depois da explicação, deixe a criança refazer com outros valores. Se você resolver tudo e pedir que repita, observará a reprodução do caminho. Para observar compreensão, mude uma condição e peça uma previsão. A resposta pode vir por fala ou demonstração. Não transforme escrita longa numa condição para demonstrar uma ideia financeira.
+[reassuring, encouraging voice] Um erro diz mais do que certo ou errado. Ele mostra onde a ideia escapou: faltou entender uma palavra, escolher a regra, fazer a conta ou conferir o que a pergunta pedia? Olhando as três questões com calma, o Dedé tinha achado o desconto certo. Só que a pergunta pedia o preço final.
 
-[engaging, conversational voice] Registre só o necessário: assunto, tipo de dúvida, apoio utilizado e resultado de outra tentativa. Não use comparação pública entre irmãos ou colegas. Um apoio pode continuar necessário mesmo quando há avanço. O critério é conseguir usar a relação com os recursos combinados, e não parecer independente a qualquer custo.
+[confident, clear, unhurried voice] Uma devolutiva útil diz o que ele já fez e o que falta, de um jeito que dá para conferir: você achou a parte que saiu, e a pergunta pedia o que fica. Elogio vago não mostra o caminho, e rótulo também não. Depois vem outra tentativa, com outros números, porque repetir a mesma questão mostra só a memória. As atividades têm três níveis: o básico reconhece a ideia, o intermediário aplica e o avançado combina e justifica. Nível não é rótulo de inteligência.
 
-[engaging, conversational voice] No exemplo cem, cento e dez, cento e vinte e um, a criança diz que o segundo aumento foi dez. Você compara o saldo antes e depois e mostra onze. Em outro exemplo com saldos preparados, pergunta de qual valor saiu o novo acréscimo. Assim observa a mudança de base, sem exigir uma fórmula ainda não ensinada.
+[curious] Pense num erro recente do seu filho. Que pista ele dava sobre o que retomar?
 
-[engaging, conversational voice] Para conferir a ideia: O que registrar além de certo ou errado? A relação que faltou, o apoio usado e a compreensão numa nova tentativa.
+[upbeat, encouraging voice] Nesta semana, quando aparecer um erro, troque o está errado por uma frase que diga o que ele já fez e o que a pergunta pede. Depois, ofereça um caso novo.
 ```
 
 ## Faça você nas aulas
@@ -64,4 +64,4 @@ O jovem escolheu a parcela menor e esqueceu de contar a entrada. Qual devolutiva
 
 **Apoio.** A tela mostra entrada, parcelas e datas. O jovem já comparou os valores mensais.
 
-**Resposta e devolutiva.** Pedir que marque todas as cobranças na linha do tempo e compare o total. A devolutiva identifica uma relação ausente e deixa a recomposição com o jovem.
+**Resposta e devolutiva.** Dizer apenas que a alternativa escolhida está errada. A devolutiva identifica uma relação ausente e deixa a recomposição com o jovem.

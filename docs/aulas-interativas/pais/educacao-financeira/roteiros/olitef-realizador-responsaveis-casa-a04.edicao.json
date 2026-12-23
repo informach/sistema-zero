@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-responsaveis-casa-a04",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-responsaveis-casa-a04",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-responsaveis-casa-a04",
+          "personagem": "Dedé",
+          "falaPrincipal": "Trinta por cento de desconto é trinta reais a menos, né?",
+          "falaPersonagem": "Trinta por cento de desconto é trinta reais a menos, né?",
+          "ancoraAntes": "Numa loja de esportes, o Dedé viu uma etiqueta vermelha: trinta por cento de desconto num tênis de cento e cinquenta reais.",
+          "ancoraDepois": "A porcentagem é sempre de alguma coisa.",
+          "ocorrencia": 1,
+          "tags": ["[curious]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Dedé"],
+  "state": "texto-sem-audio-gerado"
+}

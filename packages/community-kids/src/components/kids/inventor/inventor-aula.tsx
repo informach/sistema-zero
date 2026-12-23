@@ -49,12 +49,16 @@ export function idDaInvestigacao(lessonId: string, sectionId: string | null | un
 export function resultadoDaVerificacao(verificacao: ProjectCheckOutcome) {
   const casos = verificacao.objectives.filter((objetivo) => !objetivo.optional)
   const batem = casos.filter((caso) => caso.passed).length
-  const falhou = casos.find((caso) => !caso.passed)
+  const falha =
+    casos.find((caso) => !caso.passed)?.label?.trim() || 'Confira os objetivos do projeto'
+  const frase = /[.!?…]$/.test(falha) ? falha : `${falha}.`
   return {
     estado: verificacao.passed ? ('confirmada' as const) : ('ainda-nao' as const),
     texto: verificacao.passed
-      ? `Os ${casos.length} casos bateram.`
-      : `${batem} de ${casos.length} casos bateram. Ainda falha: ${falhou?.label ?? 'um caso'}.`.slice(
+      ? casos.length === 1
+        ? 'O caso bateu.'
+        : `Os ${casos.length} casos bateram.`
+      : `O jogo passou em ${batem} de ${casos.length} ${casos.length === 1 ? 'teste' : 'testes'}. Falta conferir “${frase}”`.slice(
           0,
           CAMPO_MAX,
         ),

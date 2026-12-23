@@ -110,7 +110,7 @@
       "key": "leitura-2",
       "content": {
         "kind": "rich_text",
-        "markdown": "Diante de um pedido de segredo, interrompa o contato antes de discutir pistas. Acolha quem chamou você. Se o código já foi enviado, use o canal oficial de recuperação e reveja as sessões da conta."
+        "markdown": "Com crianças de 5 a 10 anos, sente junto na hora de criar um perfil e pergunte, campo por campo, para que aquele dado serve. Um apelido e um desenho no lugar da foto costumam bastar. Combine que, antes de digitar qualquer informação, a criança chama um adulto.\n\nCom quem tem de 11 a 17 anos, agradeça quando a pessoa vier mostrar uma mensagem estranha, antes de discutir as pistas. Combinem uma frase para parar a conversa e um canal conhecido para conferir. Se um código ou uma senha já foi enviado, usem a recuperação oficial da conta e revejam os aparelhos conectados a ela."
       }
     },
     {
@@ -119,22 +119,22 @@
         "kind": "interactive",
         "title": "Um pedido de código",
         "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
-        "hints": ["Separe o número da vez de uma senha de acesso."],
+        "hints": ["Para que serve cada dado nessa lista?"],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Um perfil com a foto de um amigo pede um código recebido por mensagem para liberar um jogo.\",\"scene\":\"\",\"items\":[[\"Pergunte ao perfil se ele é mesmo seu amigo.\",\"A própria pessoa que fez o pedido controla a resposta.\",\"\"],[\"Mande só a primeira metade.\",\"O remetente já recebe parte de um segredo de acesso.\",\"\"],[\"Pare aqui. Vamos verificar pelo canal oficial já conhecido.\",\"O código fica protegido. Vocês conseguem pedir ajuda fora da conversa suspeita.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"O menino de dez anos recebe, de um perfil com a foto do melhor amigo, o pedido do código que acabou de chegar por mensagem, para liberar um jogo.\",\"scene\":\"\",\"items\":[[\"Perguntar ao perfil se ele é mesmo o amigo.\",\"Quem fez o pedido controla a resposta.\",\"\"],[\"Mandar só a primeira metade do código.\",\"Quem pediu já recebe parte de um segredo de acesso.\",\"\"],[\"Parar a conversa e conferir com o amigo por um canal que vocês já conhecem.\",\"O código fica protegido, e a conferência acontece fora da conversa suspeita.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
-          "prompt": "Para ensaiar uma lista de turnos, de que dados precisamos?",
+          "prompt": "Para uma lista de turnos de uma brincadeira, que dados bastam?",
           "choices": [
             {
               "id": "a",
-              "label": "Um código de acesso e o nome da escola."
+              "label": "O nome completo e a escola de cada criança."
             },
             {
               "id": "b",
-              "label": "Uma senha de fila inventada e o turno."
+              "label": "Um apelido e o horário."
             },
             {
               "id": "c",
@@ -142,7 +142,7 @@
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "A ficha só precisa distinguir os pedidos e os horários."
+          "explanation": "A lista só precisa distinguir as pessoas e os horários."
         }
       }
     },
@@ -150,7 +150,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nEncenem um pedido com cartões vazios. Combinem uma frase para interromper o contato e pedir ajuda a alguém de confiança.\n\n**Para retomar**\n\nO que a pessoa tentou sozinha? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
+        "markdown": "**Para experimentar sem tela**\n\nEncenem um pedido com cartões em branco, sem nenhum dado de verdade. Combinem uma frase para parar a conversa e chamar um adulto de confiança. Com os maiores, listem os campos de um cadastro inventado e risquem os que não têm para quê.\n\n**Para retomar**\n\nO que a criança ou o adolescente tentou sozinho? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
       }
     }
   ],
@@ -172,7 +172,7 @@
     {
       "key": "parte-2",
       "title": "Em família · Um pedido de código",
-      "objective": "Encenem um pedido com cartões vazios. Combinem uma frase para interromper o contato e pedir ajuda a alguém de confiança.",
+      "objective": "Encenem um pedido com cartões em branco, sem nenhum dado de verdade. Combinem uma frase para parar a conversa e chamar um adulto de confiança. Com os maiores, listem os campos de um cadastro inventado e risquem os que não têm para quê.",
       "intent": "application",
       "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,

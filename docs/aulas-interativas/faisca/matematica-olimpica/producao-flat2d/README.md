@@ -1,6 +1,6 @@
 # Matemática da Faísca em flat 2D: o acervo da produção
 
-Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 24 clipes, cerca de 18 minutos (1.095 s estimados com as pausas de participação, antes das margens de corte). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
+Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 24 clipes, cerca de 23 minutos (1.381 s estimados com as pausas de participação, antes das margens de corte). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
 
 | Arquivo | O que tem |
 | --- | --- |
@@ -24,9 +24,9 @@ O `--so-faisca` regera só a Faísca (curso-editorial, roteiros, falas e manifes
 
 ## Como cada clipe funciona
 
-- **Clipe 1 (`video-N-ideia`)**: uma situação de casa ou de brincadeira com Dedé ou Debinha, a pergunta, a pausa para a criança, a resposta mostrada naquela situação, a ideia numa frase e um pedido de gesto (apontar, mostrar nos dedos, passar o dedo no ar). É a ideia do momento 1 do Faça você, num caso diferente do dele.
-- **Clipe 2 (`video-N-exemplo`)**: a ideia do momento 2, noutra situação, e no fim o caso do momento 1, no visual do jogo, parado na pergunta. O vídeo nunca mostra a resposta do Faça você.
-- **Pausa de participação**: cada `[short pause]` da fala é uma pausa de 3 s na edição. A imagem fica parada, a Helena fica em `escuta` com a boca em repouso, e nada se revela antes do fim. Na geração do ElevenLabs a tag marca o lugar; o silêncio de 3 s é ajustado na montagem (contrato de voz, "Pausas e cortes"). Entre os dois clipes, `[long pause]`, com uns 3 s para o corte.
+- **Clipe 1 (`video-N-ideia`)**: uma situação de casa ou de brincadeira com Dedé ou Debinha, a pergunta, a pausa para a criança, a resposta mostrada naquela situação, a ideia numa frase e um pedido de gesto (apontar, mostrar nos dedos, passar o dedo no ar). A brincadeira prepara a primeira ação do Faça você. Se mudar de objetos, mostre o que continua igual.
+- **Clipe 2 (`video-N-exemplo`)**: retome a situação em uma frase e mostre o que a criança precisa saber para brincar. Apresente o desafio inicial do jogo, faça a pergunta e segure a imagem durante a resposta. A partir da aula 4, a Helena volta em plano médio ao lado do desafio e diz “Agora é a sua vez!”. Convide a agir sem revelar a solução ou instruir sobre a navegação. Siga a [receita do Faísca](../../../../../scripts/cursos/estudio/README.md#faísca--assistir-junto-ou-em-dias-diferentes).
+- **Pausa de participação**: cada `[short pause]` da fala usa o tempo indicado por `pausaS` no storyboard, em geral 3 ou 4 s. A imagem fica parada, a Helena fica em `escuta` com a boca em repouso, e nada se revela antes do fim. Na geração do ElevenLabs a tag marca o lugar; o silêncio é ajustado na montagem (contrato de voz, "Pausas e cortes"). Entre os dois clipes, `[long pause]`, com uns 3 s para o corte.
 - **Professora**: Helena em todos os clipes. Entra no começo, sai do quadro quando o conteúdo precisa da tela (planos `detalhe`, `superior` e `comparacao`, em que só a voz conduz) e volta para o convite final.
 - **Crianças**: Dedé e Debinha atuam na cena e, em dez clipes, dizem uma frase curta com a própria voz (`../vozes/dede-videos.elevenlabs.txt` e `../vozes/debinha-videos.elevenlabs.txt`). Eles nunca falam no clipe em que o Zappy fala, e a frase nunca responde à pergunta do vídeo.
 - **Zappy**: entra em 9 dos 24 clipes, com uma dúvida curta ou um engano que a criança desfaz. Ele fala com a própria voz ([zappy-videos.elevenlabs.txt](../vozes/zappy-videos.elevenlabs.txt)), a Helena responde pelo nome, e ele nunca dá a resposta (regras em `zappy_no_video.py`). Na página, continua acompanhando o Faça você.
@@ -44,7 +44,7 @@ O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2
 | `dede-pijama` | Dedé | Pijama azul-marinho de estrelinhas amarelas, descalço | 7 | **falta** |
 | `dede-avental` | Dedé | `dede-casa` com avental de massinha azul-claro | 8 | **falta** o avental |
 | `debinha-casa` | Debinha | Vestido rosa de gola clara, legging azul-marinho e sapatilha rosa | 4, 6, 10, 12 | existe (figurino padrão) |
-| `debinha-praca` | Debinha | Vestido rosa com casaquinho rosa-claro e chapéu de sol | 2 | **falta** o casaquinho e o chapéu |
+| `debinha-praca` | Debinha | Vestido rosa e óculos da Debinha criança | 2 | usado nas duas partes |
 | `debinha-jardim` | Debinha | Vestido rosa, galochas rosa (pedras do jardim) | 6 | **falta** as galochas |
 | `debinha-avental` | Debinha | `debinha-casa` com avental de massinha rosa-claro | 8 | **falta** o avental |
 
@@ -55,7 +55,7 @@ O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2
 | `repouso`, `apresentar`, `apontar-d`, `apontar-e` | Helena, Dedé, Debinha | sim | rig atual (mão aberta, apresentar e apontar, lado anatômico registrado) |
 | `escuta` | Helena (44 vezes, toda pausa) | **falta** | cabeça um pouco inclinada para a criança, mãos juntas na frente da cintura, boca `rest`; piscada pontual, sem gesto |
 | `contar-dedos` | Helena, Dedé, Debinha | **falta** | mão com 1 a 5 dedos levantados, cinco desenhos por lado, trocados no número falado |
-| `palma` | Helena e Debinha (aula 4) | **falta** | duas mãos se encontrando na frente do peito; preparação e volta ao repouso |
+| `palma` | Debinha (aula 4) | em uso | duas mãos se encontrando na frente do peito; preparação e volta ao repouso |
 | `pensar` | Dedé e Debinha | **falta** | mão no queixo, olhar para cima |
 | `comemorar` | Dedé e Debinha | **falta** | braços para cima com punhos fechados (pode partir do `maos-ao-alto` com mão fechada nova) |
 | `maos-ao-alto` | Dedé (aula 12) | parcial | rotação de braço e antebraço existe; falta testar o gesto extremo sem fissura no ombro |
@@ -68,15 +68,63 @@ Expressões usadas: `curiosa`, `duvida`, `descoberta`, `atencao` e `satisfeita` 
 
 Vista três quartos: não é necessária nestes 24 clipes. Helena fica de frente, à esquerda do quadro, olhando e apontando para a direita; quando o conteúdo ocupa a tela, ela sai.
 
+## Aula 1 · Um lugar para cada peça
+
+O [projeto editável no acervo privado](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-1-2026-12-22T22-27-36-469Z-b509f1.zip) contém a montagem EdiAula e as duas partes em EdiSVG. A versão de revisão tem 4.733 quadros a 30 fps. O corte fica no quadro 2.347 (01:18,233), dentro de uma pausa de 3,18 s.
+
+Antes de gravar cada aula, compare o exemplo com a primeira tela do jogo. Confira se a criança consegue responder antes da pista e se entende a segunda parte mesmo depois de um dia. Nesta aula, retome os mesmos quatro ursinhos, mova cada um para a fila uma única vez e deixe os quatro lugares e as três peças do jogo sem solução. Confira as seis pausas no MP4 e escute os finais de “cadeira” e “ursinhos” ao remontar com outras tomadas.
+
+## Aula 2 · O que chegou e o que saiu
+
+O [pacote editável da aula 2](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-2-2026-12-22T22-50-31-633Z-3d7483.zip) traz as duas partes no EdiAula. As [notas de câmera](aula-02.camera.json) acompanham as receitas do EdiSVG. O vídeo tem 3.866 quadros a 30 fps. Para separar as partes, corte no quadro 1.817 (01:00,567), no silêncio de 3,2 s entre as falas.
+
+- A Debinha diz “Olha, estão chegando mais dois!” com a voz DeboraPro. Use a tomada da Helena correspondente ao texto revisado, que passa diretamente ao pedido de apontar. A gravação integral anterior continua guardada no acervo.
+- Nas sete pausas, espere a resposta antes de destacar a dupla ou mostrar números. Verifique o caminho até o ninho quadro a quadro. A palha fica atrás dos patinhos.
+- O jogo começa com quatro pedras cinzas no lago e duas laranjas no carrinho. Mantenha as cores e posições enquanto a Helena explica a ida e a volta. A criança faz as duas ações no jogo.
+
+## Aula 3 · Como deixar os grupos iguais
+
+O [pacote editável da aula 3](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-3-2026-12-22T23-20-09-573Z-3c9ca3.zip) contém o EdiAula e os dois EdiSVG. Consulte as [notas de câmera](aula-03.camera.json). A montagem tem 4.603 quadros a 30 fps. Corte no quadro 2.211 (01:13,700), durante o silêncio.
+
+- Na primeira parte, ligue um carrinho de cada garagem por vez. Espere a previsão da criança antes de destacar as duas sobras. Mostre o mesmo tipo de ligação entre Dedé e Debinha. Zappy fala por si ao perceber que ficou sem par.
+- Reabra a segunda parte com quatro carrinhos na garagem azul e dois na amarela. Depois do pedido do Dedé, acompanhe a transferência do carrinho vermelho sem cortes. Conte os três de cada lado e refaça os pares.
+- Preserve três pausas para resposta em cada parte. No convite ao jogo, mostre cinco morangos em um prato e três no outro. Deixe a criança decidir qual morango mover.
+- Confira os braços do Zappy com as asas abertas e durante a fala. O gerador de protótipos espelha as três peças do braço esquerdo no eixo central do SVG. Use o protótipo da aula para preservar a correção.
+
+### Volume a partir da aula 3
+
+Na Matemática do Faísca, o estúdio mede cada tomada em mono e nivela as vozes antes de inserir os diálogos e as pausas. Para a revisão, espere cerca de −18 LUFS integrados no MP4 e pico real abaixo de −1 dBTP. Escute a passagem da Helena para os outros personagens e a retomada no mesmo volume. Confira também o arquivo final com o comando abaixo. As aulas 1 e 2 mantêm a mixagem anterior.
+
+~~~sh
+ffmpeg -hide_banner -nostats -i aula.mp4 -vn -af ebur128=peak=true:framelog=verbose -f null -
+~~~
+
+## Aula 4 · A parte que recomeça
+
+O [pacote editável da aula 4](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-4-2026-12-23T00-01-52-008Z-dd72f5.zip) contém o EdiAula e os dois EdiSVG. Consulte as [notas de câmera](aula-04.camera.json). A montagem tem 4.088 quadros a 30 fps. Corte no quadro 2.167 (01:12,233), dentro dos 3,24 s de silêncio entre as partes.
+
+- **O pedacinho que volta**. Mostre seis contas, uma por vez. Espere a criança descobrir o grupo antes de contornar cada trio. O som `motivo-tres-notas` repete a mesma frase musical duas vezes, acompanhando as notas na tela. Só revele a sétima conta depois do palpite.
+- **Um ritmo com o corpo**. Retome o colar para quem voltou em outro dia. A Debinha apresenta o ritmo com a própria voz. Confira a boca na troca de locutora. Sincronize `palma` com o encontro das mãos e `toque-mesa` com o contato no tampo. Mantenha o quinto lugar em aberto para a criança completar a sequência no jogo e indicar a dupla que volta.
+- Na volta ao ateliê, confira a distância entre o cabelo da Helena e a primeira carta. Durante o convite, verifique as cinco cartas, o gesto da professora e a interrogação. Use a tomada montada `voz-fdc19153982c919adc1d9769`. A ficha de origem identifica os trechos da voz da Helena nas aulas 4 e 2 e os pontos de corte.
+- Preserve as seis pausas de participação, três por parte. As duas imitações duram três segundos cada e as outras quatro esperas duram quatro segundos cada.
+
+## Aula 5 · A forma continua quando gira
+
+O [pacote editável da aula 5](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-5-2026-12-23T00-30-23-768Z-a0896b.zip) leva o EdiAula e os dois EdiSVG. Consulte as [notas de câmera](aula-05.camera.json). A montagem soma 4.220 quadros a 30 fps. O corte fica no quadro 2.103 (01:10,100), entre as duas falas.
+
+- **Contar os lados com o dedo**. O Dedé anuncia a pipa com a própria voz. A estrela marca o canto inferior direito. Na mesa, deixe só uma estrela. No traçado, confira a ponta do dedo no início, no meio e no fim de cada lado. O número fica sobre o papel depois da passagem do dedo. Mostre o encontro de dois lados e compare o canto do papel com o da página do caderno.
+- **Girou e continua quadrado**. Reapresente a pipa para quem voltou em outro dia. Gire o papel 45 graus em torno do centro, com a estrela presa ao mesmo canto. A fala do Zappy é um palpite. Espere a resposta antes da contagem. Compare figuras do mesmo tamanho e mostre a estrela na pipa pronta. Mantenha o triângulo de [a2-aulas.ts](../../../../../packages/core/src/activity-games/explorador/a2-aulas.ts) sem lados destacados. A Helena volta ao lado dele para convidar a criança a contar e procurar triângulos em outras posições.
+- Preserve as três esperas de cada parte, 22 s ao todo. Na primeira, procure a estrela, conte os lados e faça o gesto no ar. Na segunda, avalie o palpite do Zappy, encontre a estrela na pipa e conte os lados do triângulo.
+
 ## Cenários
 
-Nenhum cenário de matemática existe no acervo (`art/aulas/flat-2d/ilustracoes/` tem os do piloto de Computação e de outros cursos). Fundos claros, áreas de cor controladas e o objeto da ação diferente do cenário pela forma e pela posição.
+A [sala com tapete](../../../../../art/aulas/estudio/faisca-mat-sala.svg) e as peças da primeira aula ficam em `art/aulas/estudio/faisca-mat-*.svg`. Nas próximas aulas, mantenha fundos claros e destaque o objeto da ação pela forma e pela posição.
 
 | Cenário | Clipes | O que precisa ter |
 | --- | --- | --- |
 | `sala-tapete` | 1, 3, 11 e 12 (os dois de cada) | Tapete grande visto de frente e levemente de cima, sofá ao fundo, área livre para cadeirinhas, garagens, filas de carrinhos e bonecas |
 | `mesa-da-cozinha` | 4, 5, 8 e 10 (os dois de cada) | Mesa de madeira de frente, com cadeiras; e a **vista de cima** da mesma mesa, com a beirada reta (aula 8 usa a beirada como linha de partida) |
-| `lagoa-da-praca` | 2 (os dois) | Lagoa de frente com margem, ninho na margem direita, banco da praça; variação de fim de tarde (paleta mais quente, sem escurecer o conteúdo) |
+| `lagoa-da-praca` | 2 (os dois) | Lagoa de frente com margem, ninho à direita e variação de fim de tarde com paleta mais quente |
 | `tabuleiro-de-trilha` | 6-ideia | Vista de cima desenhada para isso: trilha de 8 casas grandes em curva suave, a casa do começo marcada |
 | `quarto-do-dede` | 7 (os dois) | Quarto de frente e a vista de cima do canto do chão com o contorno tracejado do tapete de encaixe |
 | `pia-do-banheiro` | 9-ideia | Pia baixa com torneira, sabão e toalha à vista, espaço ao lado da toalha para o Zappy |
@@ -104,13 +152,13 @@ O fim do clipe 2 mostra o caso do momento 1 com a cara do jogo que vem logo depo
 
 ## Objetos e diagramas
 
-Todos faltam no acervo. Objetos grandes, contorno firme, cor nunca como única pista (a garagem azul também é a da esquerda; o cartão "não pode" também é tracejado e fica de fora).
+Objetos grandes, contorno firme, cor nunca como única pista (a garagem azul também é a da esquerda; o cartão "não pode" também é tracejado e fica de fora).
 
-- **Aula 1**: `cadeirinha` (×3), `ursinho` (×4, com variação de pose sentado e em pé), `linha-de-par`, `numeral-grande` (1 a 5).
+- **Aula 1**: `cadeirinha` (×3), quatro ursinhos, um deles com laço azul, quatro numerais, mão de indicação, quatro lugares tracejados e três blocos nas cores do jogo. Consulte as [receitas](../../../../../art/aulas/receitas/matematica-olimpica-faisca) e as [notas de câmera](aula-01.camera.json).
 - **Aula 2**: `patinho` (×5, nadando e saindo), `ninho`, `pedra-do-lago`, `carrinho-de-pedras`.
-- **Aula 3**: `garagem-azul`, `garagem-amarela`, `carrinho-de-brinquedo` (×6), `seta-sai`, `seta-chega` (sem números), `prato`, `morango`.
-- **Aula 4**: `fio-do-colar`, `conta-redonda`, `conta-quadrada`, `arco-de-grupo` (contorno progressivo), `figura-palma`, `figura-toque`, `lugar-tracejado`, `notas-musicais`.
-- **Aula 5**: `quadrado-de-papel` (deitado e girado, mesmo tamanho), `tesoura-sem-ponta`, `ponto-de-canto`, `triangulo-do-jogo`.
+- **Aula 3** usa garagens azul e amarela, seis carrinhos, ligações entre pares, marcação de sobras, seta de transferência, dois pratos e oito morangos.
+- **Aula 4** usa o ateliê, a bandeja, o fio, contas redondas e quadradas, molduras de três peças, notas musicais, mão e mesa em detalhe e as cartas de palma, toque e interrogação.
+- **Aula 5** usa as artes `faisca-mat-pipa-*.svg` da oficina, o papel com a estrela, as faixas de contagem, o dedo, as marcações de cantos, o caderno, o campo, a pipa e o triângulo do jogo.
 - **Aula 6**: `tabuleiro-de-trilha`, `pino`, `dado` (faces 1 a 6 em pintas), arco de pulo (trajeto), `pedra-do-jardim`, `mao-de-helena` (mão solta, para apontar sem o corpo).
 - **Aula 7**: `peca-de-encaixe` (do tapete, encaixes nas bordas), `contorno-tracejado`, `grade-do-jogo`, `quadrado-tracejado`, `peca-dupla`.
 - **Aula 8**: `cobrinha-rosa`, `cobrinha-azul`, `bloco-de-montar` (todos do mesmo tamanho), `linha-de-partida`, `fita-do-jogo`.
@@ -123,10 +171,9 @@ Todos faltam no acervo. Objetos grandes, contorno firme, cor nunca como única p
 
 | Aula | Desenho | Frase da fala |
 | --- | --- | --- |
-| 1 | Roda da dança das cadeiras com um ursinho sem lugar | “É igual à dança das cadeiras” |
-| 3 | Dedé e Debinha dançando de mãos dadas e o Zappy ao lado, sem par | “É como dançar em pares” |
-| 4 | Debinha cantando, o mesmo grupo de notas voltando duas vezes | “É como o refrão de uma música” |
-| 5 | Dedé de cabeça para baixo na cambalhota, sorrindo | “É como você dando uma cambalhota” |
+| 3 | Dedé e Debinha ligados como os carrinhos, com Zappy ao lado | “E eu fiquei sem par!” |
+| 4 | Debinha entre dois grupos de três notas, com a mesma melodia duas vezes | “É como o refrão de uma música” |
+| 5 | O canto do papel ao lado do canto da página do caderno | “Cada um é igualzinho ao canto de uma folha de caderno.” |
 | 8 | Dedé e Debinha lado a lado na linha de largada | “É como numa corrida” |
 | 9 | Dedé com a toalha no ombro e as mãos pingando, cara de espanto | “A mão fica molhada no fim!” |
 
@@ -136,7 +183,7 @@ Todos faltam no acervo. Objetos grandes, contorno firme, cor nunca como única p
 
 ## Ordem sugerida de produção
 
-1. Poses que faltam (`escuta`, `contar-dedos`, `palma`, `pensar`, `comemorar`, `sentado`, `agachado`) e os conjuntos de expressão: servem às 12 aulas.
+1. Poses que faltam (`escuta`, `contar-dedos`, `pensar`, `comemorar`, `sentado`, `agachado`) e os conjuntos de expressão: servem às 12 aulas.
 2. `sala-tapete` e `mesa-da-cozinha` (16 dos 24 clipes) e o `palco-do-jogo` com os 12 casos.
 3. Os figurinos `dede-casa` (bermuda) e `debinha-casa`, e depois os de cena.
 4. Uma aula piloto inteira (a 1: dois clipes, um cenário, objetos simples) para testar a voz, as pausas de 3 s e o tempo dos gestos antes das outras 11.

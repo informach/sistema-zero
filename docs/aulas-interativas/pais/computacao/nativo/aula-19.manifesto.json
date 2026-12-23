@@ -48,7 +48,7 @@
       "key": "leitura-2",
       "content": {
         "kind": "rich_text",
-        "markdown": "Em vez de abrir um cadastro real, inventem códigos engraçados. Pergunte quais operações fariam sentido em cada coluna e quais dados vocês podem dispensar."
+        "markdown": "Com quem tem onze ou doze anos, peça licença antes de olhar um projeto e pergunte sobre o que o projeto precisa, não sobre tudo o que está lá. Para testar, dados inventados funcionam como os verdadeiros e não expõem ninguém. Pergunte também que conta faz sentido em cada coluna: o número da camisa identifica, os gols se somam."
       }
     },
     {
@@ -61,18 +61,18 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Uma adolescente quer simular um cadastro com contatos de colegas. Ela quer que você respeite sua privacidade.\",\"scene\":\"\",\"items\":[[\"Exigir que ela abra toda a lista de contatos.\",\"A conversa sobre finalidade vira uma inspeção e inclui terceiros.\",\"\"],[\"Propor exemplos inventados e perguntar que campos o projeto precisa.\",\"Ela consegue testar as regras sem expor a turma nem entregar conversas pessoais.\",\"\"],[\"Copiar os contatos e apagar depois.\",\"As informações já passaram por um sistema sem necessidade.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"O menino de onze anos quer pôr no jogo que criou um ranking com o nome completo e a escola de cada amigo que jogar.\",\"scene\":\"\",\"items\":[[\"Proibir o ranking.\",\"A ideia dele some, e a conversa sobre dados não acontece.\",\"\"],[\"Perguntar que dado o ranking precisa para funcionar e propor apelidos.\",\"O ranking funciona com apelidos, e ninguém fica exposto.\",\"\"],[\"Deixar como está, porque são só os amigos.\",\"Nome e escola ficam à vista de qualquer pessoa que jogar.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
-          "prompt": "Um código fictício é 007. Se os zeros importam, como guardá-lo?",
+          "prompt": "No jogo, o código de uma fase é 007. Se os zeros importam, como guardar esse código?",
           "choices": [
             {
               "id": "a",
-              "label": "Como quantidade igual a sete."
+              "label": "Como a quantidade sete."
             },
             {
               "id": "b",
-              "label": "Como valor de sim ou não."
+              "label": "Como uma resposta de sim ou não."
             },
             {
               "id": "c",
@@ -80,7 +80,7 @@
             }
           ],
           "correctChoiceId": "c",
-          "explanation": "O formato deve preservar a informação necessária e limitar usos indevidos."
+          "explanation": "O formato preserva a informação de que a tarefa precisa e evita contas que não fazem sentido."
         }
       }
     },
@@ -88,7 +88,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nInventem cartões de uma feira. Classifiquem código, quantidade e presença. Risquem um campo que não faz falta.\n\n**Para retomar**\n\nO que a pessoa tentou sozinha? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
+        "markdown": "**Para experimentar sem tela**\n\nInventem cartões de uma feira com código, quantidade e se o produto está disponível. Perguntem que conta faz sentido em cada campo e risquem um campo que não faz falta.\n\n**Para retomar**\n\nO que a criança ou o adolescente tentou sozinho? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
       }
     }
   ],
@@ -110,7 +110,7 @@
     {
       "key": "parte-2",
       "title": "Em família · Combinados sobre dados",
-      "objective": "Inventem cartões de uma feira. Classifiquem código, quantidade e presença. Risquem um campo que não faz falta.",
+      "objective": "Inventem cartões de uma feira com código, quantidade e se o produto está disponível. Perguntem que conta faz sentido em cada campo e risquem um campo que não faz falta.",
       "intent": "application",
       "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,

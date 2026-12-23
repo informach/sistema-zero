@@ -39,12 +39,12 @@ Uma mensagem diz que quem entregou a ficha no prazo receberá um convite. Quem r
 
 Resposta B. As duas regras aceitam 14. Só a primeira aceita 12.
 
-**O personagem abriu a porta com a chave. Qual teste ainda falta para verificar a exigência da chave?**
+**O portão da garagem abriu quando o cartão chegou perto. Que teste ainda falta para saber se ele exige o cartão?**
 
-- A. Chegar à porta sem a chave.
-- B. Repetir com a chave.
+- A. Chegar perto sem o cartão e ver se continua fechado.
+- B. Repetir com o cartão.
 
-Resposta A. Só jogar com a chave pode esconder uma porta que sempre abre.
+Resposta A. Só testar com o cartão pode esconder um portão que abre sempre.
 
 ## Para consultar
 

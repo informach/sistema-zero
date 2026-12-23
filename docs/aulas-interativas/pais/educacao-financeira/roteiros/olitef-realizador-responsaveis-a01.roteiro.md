@@ -1,49 +1,49 @@
-# Acompanhar sem tomar a decisão / Conhecer a faixa e observar a pessoa
+# Dinheiro em casa, do tamanho de cada idade
 
 Fonte de produção. A aula combina videoaulas e prática no player.
 
-## Parte 1. Acompanhar sem tomar a decisão
+## Parte 1. Falar de dinheiro sem pôr a criança nas contas
 
-**Objetivo:** Distinguir apoio de acesso e resposta financeira.
+**Objetivo:** Conversar sobre dinheiro com valores inventados, sem expor a renda da família e sem passar à criança decisões de adulto.
 
 **Clipe:** `olitef-realizador-responsaveis-a01-p01`
 
-**Na tela:** No "Imagine que a criança entende a história, mas ainda não lê a pergunta", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Antes de começar, veja o vídeo da faixa e prepare só o que o exemplo precisa", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Durante uma tentativa, uma pergunta útil é: o que mudou nesta história? Ela aponta para a relação estudada sem dizer a solução", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Há oito fichas e três foram usadas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para conferir a ideia: O adulto leu a pergunta, e a criança apontou a resposta", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Nas últimas seis aulas, a conversa muda de lugar", helena em plano médio sobre o fundo da casa; o quadro abre para o canto do computador. No "O Júlio pagava as contas no computador, com a testa franzida", júlio diante da tela desenhada, sem números legíveis; Debinha chega por trás e se encolhe. No "As contas da casa, a renda e as dívidas são assuntos e decisões de adulto", a tela se fecha numa pasta com o cartão de adulto; a Debinha fica do lado de fora, sem a pasta. No "O Júlio pegou dez fichas de papel", na mesa, dez fichas; Júlio conta a história e a Debinha separa as fichas em três pilhas: casa, comida e ônibus, com ícones. No "o que o seu filho escuta: decisão, preocupação ou explicação?", helena volta ao quadro; o cartão da pergunta mostra três balões vazios. Pausa de quatro segundos. No "Nesta semana, invente com seu filho uma família de mentira", o cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é a família de mentira com as dez fichas ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Imagine que a criança entende a história, mas ainda não lê a pergunta. Você pode ler. Se o movimento na tela for difícil, pode tocar na opção indicada por ela. O que precisamos preservar é a decisão: qual situação ela escolheu e por quê? Ajudar no acesso não apaga a aprendizagem. Já escolher por ela deixa uma resposta correta sem revelar o que compreendeu.
+[warmly] Nas últimas seis aulas, a conversa muda de lugar: sai do dinheiro e vai para o seu papel ao lado da criança. E começa numa terça à noite, aqui em casa. O Júlio pagava as contas no computador, com a testa franzida. A Debinha chegou perto, viu os números na tela e ficou preocupada: será que a gente estava sem dinheiro?
 
-[engaging, conversational voice] Antes de começar, veja o vídeo da faixa e prepare só o que o exemplo precisa. Conte uma instrução por vez e dê espaço para uma resposta por fala, gesto, desenho ou recurso de comunicação. Espere uma indicação antes de completar a frase. O tempo necessário pode variar de uma atividade para outra; rapidez não é o objetivo financeiro.
+[confident, clear, unhurried voice] Falar de dinheiro em casa é bom, desde que a criança fique no lugar de criança. As contas da casa, a renda e as dívidas são assuntos e decisões de adulto. Ela não precisa saber quanto a família ganha para aprender a comparar um preço ou a planejar uma compra. E não precisa carregar uma preocupação que ela não pode resolver.
 
-[engaging, conversational voice] Durante uma tentativa, uma pergunta útil é: o que mudou nesta história? Ela aponta para a relação estudada sem dizer a solução. Se ainda faltar uma base, volte ao vídeo ou mostre outro exemplo. Nesse momento você está ensinando de novo. Registre a tentativa seguinte como uma nova oportunidade, em vez de tratar uma resposta feita em conjunto como resposta independente.
+[engaging, energetic, conversational voice] O que funcionou foi trocar a conta de verdade por uma história com valores de mentira. O Júlio pegou dez fichas de papel e contou a história de uma família que tinha dez fichas para o mês: casa, comida e ônibus. A Debinha ajudou a separar as fichas e viu que os adultos decidem o que vem primeiro. A preocupação virou curiosidade.
 
-[engaging, conversational voice] Há oito fichas e três foram usadas. A criança aponta cinco como o que ficou, e você move as fichas conforme a indicação. O cálculo foi dela; a operação foi apoiada. Se você primeiro separar cinco e perguntar se está certo, a cena já oferece a resposta. Na próxima rodada, troque os valores e observe de novo.
+[reassuring, encouraging voice] E, quando o dinheiro estiver mesmo curto, dá para dizer a verdade do tamanho dela: este mês a gente escolheu não comprar isso, e os adultos estão cuidando do resto. Ter menos dinheiro não é planejar mal, e não é motivo de vergonha. Quando o assunto dinheiro aparece na sua casa, o que o seu filho escuta: decisão, preocupação ou explicação?
 
-[engaging, conversational voice] Para conferir a ideia: O adulto leu a pergunta, e a criança apontou a resposta. O apoio invalida a decisão? Não. Registre leitura apoiada e decisão da criança; confira a compreensão em outra situação.
+[upbeat, encouraging voice] Nesta semana, invente com seu filho uma família de mentira, com um valor de mentira, e deixe que ele ajude a separar o que vem primeiro. Os números da sua casa ficam com os adultos.
 ```
 
-## Parte 2. Conhecer a faixa e observar a pessoa
+## Parte 2. O que cabe em cada idade
 
-**Objetivo:** Escolher apoios pelo perfil e pela resposta observada.
+**Objetivo:** Escolher uma tarefa de dinheiro que cabe na idade e ajustar o apoio pelo que a criança mostra.
 
 **Clipe:** `olitef-realizador-responsaveis-a01-p02`
 
-**Na tela:** No "As faixas do guia ajudam a preparar a linguagem e as representações", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "No Faísca, fichas, imagens e uma mudança visível tornam o dinheiro compreensível", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Se uma criança não conhece a palavra saldo, explique antes de usar a palavra para avaliar", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Uma estudante calcula oito menos três com objetos, mas não entende uma tabela de entradas e saídas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para conferir a ideia: Uma idade maior permite retirar automaticamente os apoios visuais? Não", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "No sábado, a Debinha e o Dedé foram comigo à feira", feira de bairro; Debinha estende uma nota na banca de bananas e recebe o troco; ao fundo, Dedé entre duas bancas de tomate. No "O Dedé, de doze, comparou o preço do quilo do tomate em duas bancas", as duas placas de preço por quilo lado a lado, paradas para leitura. No "A idade orienta o que oferecer", a régua das idades entra na base do painel, com quatro degraus (5 e 6, 7 a 10, 11 e 12, 13 a 17). Cada degrau acende quando a fala chega nele, com um ícone: troca, troco, metade e dez por cento, preço por quilo, juros e parcelas. No "Se ela entende com fichas e se perde numa tabela", fichas à esquerda e uma tabela à direita com os mesmos valores; uma linha liga cada ficha à sua linha. No "que tarefa de dinheiro ele já faz sozinho, e qual ainda faz com você ao lado?", o cartão da pergunta mostra duas colunas vazias, sozinho e com você. Pausa de quatro segundos. No "Nesta semana, dê a ele uma tarefa de dinheiro pequena e de verdade", o cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é uma nota pequena e um olho, observar onde ele precisa de você.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] As faixas do guia ajudam a preparar a linguagem e as representações. Elas não descrevem uma criança inteira nem garantem uma habilidade pelo aniversário. Duas crianças da mesma idade podem precisar de apoios diferentes para ler, contar ou acompanhar uma comparação. Comece por uma situação pequena e observe a ideia que ela consegue explicar.
+[engaging, energetic, conversational voice] No sábado, a Debinha e o Dedé foram comigo à feira, e cada um ganhou uma tarefa. A Debinha, de oito anos, pagou as bananas com uma nota e conferiu o troco comigo. O Dedé, de doze, comparou o preço do quilo do tomate em duas bancas. Os dois ajudaram de verdade, cada um do tamanho da idade.
 
-[engaging, conversational voice] No Faísca, fichas, imagens e uma mudança visível tornam o dinheiro compreensível. No Explorador, mantenha histórias curtas e leitura disponível. No Construtor, ligue imagens, tabelas e contas. Com o Inventor, ensine a passagem do exemplo para a regra. Arquiteto e Visionário podem comparar condições e modelos, sem perder o direito a exemplos e retomadas.
+[confident, clear, unhurried voice] A idade orienta o que oferecer. Com cinco e seis anos, o dinheiro aparece em trocas: a moeda sai da mão e o objeto chega. Com sete e oito, entram moedas, notas e troco. Com nove e dez, os décimos e as porcentagens mais usadas, como dez por cento e a metade. Com onze e doze, descontos, preço por quilo e o orçamento da semana. De treze a dezessete, juros, parcelas, inflação e o primeiro dinheiro próprio.
 
-[engaging, conversational voice] Se uma criança não conhece a palavra saldo, explique antes de usar a palavra para avaliar. Saldo é o que fica depois dos movimentos que estamos comparando. Se ela compreende usando fichas e se perde com uma tabela, a dificuldade pode estar na representação. Isso orienta a próxima explicação; não autoriza concluir que ela não sabe nada de finanças. Troque um apoio de cada vez e observe o efeito.
+[reassuring, encouraging voice] Mas a idade não descreve uma criança inteira. A observação mostra o apoio de que ela precisa. Se ela entende com fichas e se perde numa tabela, a dificuldade pode estar na forma de mostrar, e não na ideia. Mantenha o desafio, mude um apoio de cada vez e veja o que acontece. E crescer não tira, sozinho, o direito a um desenho ou a uma conta feita junto.
 
-[engaging, conversational voice] Uma estudante calcula oito menos três com objetos, mas não entende uma tabela de entradas e saídas. Você mantém os mesmos valores e liga cada linha a um movimento dos objetos. Depois oferece outro caso com a tabela. Assim a passagem de representação é ensinada, em vez de cobrada como algo já dominado.
+[curious] Pensando no seu filho, que tarefa de dinheiro ele já faz sozinho, e qual ainda faz com você ao lado?
 
-[engaging, conversational voice] Para conferir a ideia: Uma idade maior permite retirar automaticamente os apoios visuais? Não. A retirada depende de compreensão observada em outra situação, não só da idade.
+[upbeat, encouraging voice] Nesta semana, dê a ele uma tarefa de dinheiro pequena e de verdade, na medida da idade, e repare em que momento ele precisa de você.
 ```
 
 ## Faça você nas aulas
@@ -52,11 +52,11 @@ Após a segunda videoaula, peça uma hipótese antes da consulta ao apoio. Em se
 
 ### Explore o caso
 
-O jovem quer comprar um ingresso, mas também precisa recarregar o transporte. Qual frase ajuda a decidir?
+Na volta da escola, a criança conta que a família de um colega é pobre e pergunta se a sua também é. Como conduzir a conversa?
 
-**Apoio.** Ele já consegue ler os dois preços e explicar o que é mais urgente para ele.
+**Apoio.** Ela ouviu um comentário e ainda não sabe o que ele quer dizer. A renda da sua família não precisa entrar na conversa.
 
-**Resposta e devolutiva.** Quanto sobra em cada opção e de qual gasto você precisará primeiro. Uma pergunta de comparação preserva a decisão e traz à conversa as consequências.
+**Resposta e devolutiva.** Dizer que dinheiro não mede o valor de ninguém e usar uma família inventada. A criança pode entender que as famílias têm recursos diferentes sem expor a renda da casa e sem rótulo para ninguém. A família inventada leva a conversa para as escolhas.
 
 ### Aplique em outro caso
 

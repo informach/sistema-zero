@@ -8,7 +8,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/10-pistas.roteiro.md). As â
 
 ## Clipe video-10-ideia · Uma pista ajuda a escolher
 
-Duração estimada: 39 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-casa`, Dedé criança `dede-casa`
+Duração estimada: 41 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-casa`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Duração estimada: 39 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-10-exemplo · Duas pistas, as duas valem
 
-Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-casa`
+Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -40,12 +40,13 @@ Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 6 | “A bola listrada combina com as duas pistas!” | detalhe | A bola listrada fica com contorno forte, ligada aos dois cartões. | Helena `apresentar` (satisfeita); Debinha `comemorar` | tudo | mostrar o resultado |
 | 7 | “E o dado, não serve?” | detalhe | O Zappy aparece do lado oposto à bola listrada, olha o dado e fala. | Helena `escuta` (curiosa); Zappy `falando` (duvida) | bola listrada | dúvida curta do Zappy |
 | 8 | “o dado tem listras, mas não é redondo.” | detalhe | O dado acende só com o cartão das listras e apaga. | Helena `apontar-d` (duvida) | bola listrada | mostrar o erro comum |
-| 9 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 10. | Helena `apresentar` (curiosa) | palco | ponte |
+| 9 | “Aqui vai outra pista.” | medio (fusao) | Fusão para o palco do jogo da aula 10. | Helena `apresentar` (curiosa) | palco | ponte |
 | 10 | “A pista diz: tem três lados.” | conjunto | O cartão da pista e as três peças do jogo: círculo, quadrado e triângulo. | Helena `apontar-d` (atencao) | peças | apresentar o caso |
 | 11 | “Qual peça combina?” | conjunto | Nada acende. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 12 | “Agora é a sua vez!” | medio | Helena em plano médio ao lado das três peças sem destaque | Helena `apresentar` (satisfeita) | desafio | convidar |
 
 **Voz do Zappy:** “E o dado, não serve?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** o cartão "três lados" e as três peças, nenhuma em destaque.
+**Último quadro:** o cartão "três lados" e as três peças, nenhuma em destaque, com a Helena em plano médio ao lado do desafio.
 
 **Acervo usado:** `helena`, `debinha-crianca`, `zappy`, cenário `mesa-da-cozinha`, objetos `bola-lisa`, `bola-listrada`, `dado-listrado`, `cartao-pista-redondo`, `cartao-pista-listras`, `peca-circulo`, `peca-quadrado`, `peca-triangulo`, `cartao-pista-tres-lados`. O que falta desenhar está no [README](README.md).

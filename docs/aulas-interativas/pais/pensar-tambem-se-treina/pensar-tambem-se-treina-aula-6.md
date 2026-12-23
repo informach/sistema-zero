@@ -16,7 +16,7 @@ Comparar duas escolhas, calcular o que sobra e ensaiar um plano para o momento d
 
 Simulem uma loja com seis fichas. O adesivo custa duas e a bola, cinco. Tentem comprar um item e contem o que sobra. As duas compras juntas exigiriam sete fichas.
 
-Com os maiores, comparem o fone de R$ 70 com frete de R$ 15 e o de R$ 80 com frete grátis. De R$ 100, reservem R$ 30 para o passeio. Qual cabe nos R$ 70 restantes? Nenhum. Que opção vocês procurariam agora?
+Com os maiores, comparem um livro de R$ 38 com frete de R$ 14 e o mesmo livro por R$ 49 com retirada grátis na loja. De R$ 80, reservem R$ 30 para o lanche da excursão. Qual cabe nos R$ 50 restantes? O que mais vocês confeririam antes de escolher?
 
 Façam um combinado. “Se aparecer uma oferta, então vou anotar o preço total e conferir o que sobra.” Ensaiem com outra oferta. Para uma meta sem dinheiro, usem três tardes para criar uma história. Se uma tarde ficar ocupada, refaçam o calendário.
 
@@ -32,12 +32,12 @@ Compare dois planos fictícios de internet. Um cobra R$ 40 por mês mais R$ 60 d
 
 ## Desafio rápido opcional
 
-**Com R$ 100 e R$ 30 reservados, cabe um fone de R$ 70 mais R$ 15 de entrega?**
+**Com R$ 80 e R$ 30 reservados, cabe um livro de R$ 38 mais R$ 14 de entrega?**
 
-- A. Não. Ficariam só R$ 15 para o passeio.
-- B. Sim, porque o produto custa R$ 70.
+- A. Não. O total passa do que sobra depois da reserva.
+- B. Sim, porque o livro custa R$ 38.
 
-Resposta A. O custo final é R$ 85. Para preservar o passeio, o limite é R$ 70.
+Resposta A. O custo final é R$ 52. Para preservar a reserva, o limite é R$ 50.
 
 **Qual combinado identifica o momento de agir?**
 

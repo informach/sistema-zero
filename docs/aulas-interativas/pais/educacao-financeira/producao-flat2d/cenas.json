@@ -1,0 +1,2595 @@
+{
+  "curso": "olitef-realizador-responsaveis",
+  "versao": 1,
+  "clipes": [
+    {
+      "clipe": "olitef-realizador-responsaveis-casa-a01",
+      "aula": 1,
+      "duracaoEstimadaS": 127,
+      "elenco": ["helena", "julio", "debinha-crianca", "dede-inventor"],
+      "cenario": "mercado-caixa",
+      "objetos": [
+        "quadro-da-familia",
+        "celular-maquininha",
+        "pote-fichas",
+        "fichas-papel",
+        "extrato-inventado",
+        "coluna-limite",
+        "regua-idades",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "Agora eu volto para casa",
+          "plano": "médio"
+        },
+        {
+          "ancora": "No mercado, a Debinha me viu pagar a compra",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Mãe, por que você não paga tudo com o celular?",
+          "plano": "médio"
+        },
+        {
+          "ancora": "A ideia desta semana é tornar visível o dinheiro que não se vê",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Na sua casa, que pagamento o seu filho vê acontecer sem ver dinheiro nenhum?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Agora eu volto para casa",
+          "alvo": "quadro-da-familia",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena em plano médio, rosto no centro; o quadro abre e mostra a família na porta de casa: Júlio, Debinha e Dedé, cada um entra quando é nomeado."
+        },
+        {
+          "ancora": "Agora eu volto para casa",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "No mercado, a Debinha me viu pagar a compra",
+          "alvo": "celular-maquininha",
+          "mecanismo": "troca de estado",
+          "detalhe": "Fusão para o caixa do mercado: Helena encosta o celular na maquininha, que acende com um bipe curto."
+        },
+        {
+          "ancora": "Mãe, por que você não paga tudo com o celular?",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "A ideia desta semana é tornar visível o dinheiro que não se vê",
+          "alvo": "pote-fichas",
+          "mecanismo": "mover",
+          "detalhe": "Helena sai do quadro. No painel, o pote de fichas cheio; a cada ficha retirada, ela vai para a sacola, uma de cada vez."
+        },
+        {
+          "ancora": "Com o Dedé, monto um extrato inventado",
+          "alvo": "extrato-inventado",
+          "mecanismo": "separar e juntar",
+          "detalhe": "O extrato inventado entra à direita do pote: três linhas (saldo, Pix que entrou, débito) e, separada por um traço, a coluna do limite com o rótulo empréstimo."
+        },
+        {
+          "ancora": "Com uma criança de cinco ou seis anos, basta a troca",
+          "alvo": "regua-idades",
+          "mecanismo": "contar",
+          "detalhe": "A régua das idades entra na base do painel, com quatro degraus (5 e 6, 7 a 10, 11 e 12, 13 a 17). O primeiro degrau acende com uma ficha que vira um lanche; o último, com uma fatura desenhada sem números."
+        },
+        {
+          "ancora": "Com uma criança de cinco ou seis anos, basta a troca",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Na sua casa, que pagamento o seu filho vê acontecer sem ver dinheiro nenhum?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Helena volta ao quadro; o cartão da pergunta mostra um celular e um ponto de interrogação; o resto fica parado. Pausa de 4 s."
+        },
+        {
+          "ancora": "Na sua casa, que pagamento o seu filho vê acontecer sem ver dinheiro nenhum?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, escolha uma compra pequena",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é uma sacola com uma ficha saindo."
+        },
+        {
+          "ancora": "Nesta semana, escolha uma compra pequena",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Helena em repouso ao lado do cartão Nesta semana, com a sacola e a ficha desenhadas e a linha em branco esperando."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-casa-a02",
+      "aula": 2,
+      "duracaoEstimadaS": 100,
+      "elenco": ["helena", "dede-inventor", "julio"],
+      "cenario": "vitrine-shopping",
+      "objetos": [
+        "vitrine-fone",
+        "placa-so-hoje",
+        "envelope-aniversario",
+        "cartao-bicicleta",
+        "fone-do-pai",
+        "picole",
+        "figurinhas",
+        "regua-idades",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "No shopping, o Dedé parou na frente de uma vitrine",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "É só hoje, mãe, se eu não comprar agora, eu perco.",
+          "plano": "médio"
+        },
+        {
+          "ancora": "A placa fala do prazo da loja, e não da vontade dele",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "que pergunta você faria ao seu filho?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No shopping, o Dedé parou na frente de uma vitrine",
+          "alvo": "vitrine-fone",
+          "mecanismo": "aparecer",
+          "detalhe": "Corredor do shopping; a vitrine do fone com a placa de oferta, preço 89, pisca duas vezes e para."
+        },
+        {
+          "ancora": "É só hoje, mãe, se eu não comprar agora, eu perco.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[excited]"
+        },
+        {
+          "ancora": "A placa fala do prazo da loja, e não da vontade dele",
+          "alvo": "placa-so-hoje",
+          "mecanismo": "separar e juntar",
+          "detalhe": "A placa sai da vitrine e vai para uma coluna própria, prazo da loja; a outra coluna, vontade, fica com um ponto de interrogação."
+        },
+        {
+          "ancora": "A placa fala do prazo da loja, e não da vontade dele",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Ele lembrou que está juntando para uma bicicleta",
+          "alvo": "cartao-bicicleta",
+          "mecanismo": "trajeto",
+          "detalhe": "Do envelope sai um caminho até o cartão da bicicleta; ao lado, aparece o fone do pai pendurado na mochila de viagem."
+        },
+        {
+          "ancora": "Com a Debinha, a mesma ideia cabe em duas coisas",
+          "alvo": "regua-idades",
+          "mecanismo": "contar",
+          "detalhe": "A régua das idades entra na base do painel, com quatro degraus (5 e 6, 7 a 10, 11 e 12, 13 a 17). No degrau de 7 a 10, um picolé e um pacote de figurinhas lado a lado: quando um vai para a mão, o outro fica no balcão. No último degrau, uma semana com sete dias e setas de entrada e saída."
+        },
+        {
+          "ancora": "Com a Debinha, a mesma ideia cabe em duas coisas",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "que pergunta você faria ao seu filho?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Helena volta ao quadro; o cartão da pergunta mostra a placa de oferta com um balão vazio; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "que pergunta você faria ao seu filho?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, troque a resposta rápida por duas perguntas",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone são dois balões de pergunta, para quê e do que abre mão, sem resposta."
+        },
+        {
+          "ancora": "Nesta semana, troque a resposta rápida por duas perguntas",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com os dois balões de pergunta vazios e a placa de oferta apagada ao fundo."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-casa-a03",
+      "aula": 3,
+      "duracaoEstimadaS": 92,
+      "elenco": ["helena", "dede-inventor", "debinha-crianca"],
+      "cenario": "quarto-dede",
+      "objetos": [
+        "foto-bicicleta",
+        "barra-meta",
+        "cartao-ja-tem",
+        "cartao-falta",
+        "blocos-semana",
+        "papel-casas",
+        "regua-idades",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "O Dedé quer uma bicicleta usada",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Eu vou guardando o que sobrar, uma hora chega.",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Uma meta tem três números",
+          "plano": "comparação",
+          "alvo": "barra-meta"
+        },
+        {
+          "ancora": "Se forem doze semanas, são quinze reais por semana",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Ele saberia dizer quanto falta e em quanto tempo chega?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O Dedé quer uma bicicleta usada",
+          "alvo": "foto-bicicleta",
+          "mecanismo": "aparecer",
+          "detalhe": "Quarto do Dedé; na parede, a foto da bicicleta com o preço 300."
+        },
+        {
+          "ancora": "Eu vou guardando o que sobrar, uma hora chega.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Uma meta tem três números",
+          "alvo": "barra-meta",
+          "mecanismo": "barra em escala fixa",
+          "detalhe": "Helena sai do quadro. A barra da meta em escala fixa, 300; dentro dela, o pedaço de 120 já guardado e o resto pontilhado, 180, com o cartão falta."
+        },
+        {
+          "ancora": "Se forem doze semanas, são quinze reais por semana",
+          "alvo": "blocos-semana",
+          "mecanismo": "contar",
+          "detalhe": "O pedaço pontilhado se divide em doze blocos iguais de 15, que se encaixam um a um até a barra ficar cheia."
+        },
+        {
+          "ancora": "Se uma semana falhar, o plano não acabou",
+          "alvo": "blocos-semana",
+          "mecanismo": "separar e juntar",
+          "detalhe": "Um bloco fica de fora; os blocos já encaixados continuam no lugar, e o que falta se redistribui pelas semanas que restam."
+        },
+        {
+          "ancora": "Se uma semana falhar, o plano não acabou",
+          "alvo": "helena",
+          "pose": "palma"
+        },
+        {
+          "ancora": "Com a Debinha, eu desenho a meta num papel com casas para pintar",
+          "alvo": "regua-idades",
+          "mecanismo": "contar",
+          "detalhe": "A régua das idades entra na base do painel, com quatro degraus (5 e 6, 7 a 10, 11 e 12, 13 a 17). No degrau de 7 a 10, o papel com casas que se pintam uma a uma; no primeiro, uma meta de três dias; no último, uma planilha desenhada."
+        },
+        {
+          "ancora": "Com a Debinha, eu desenho a meta num papel com casas para pintar",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Ele saberia dizer quanto falta e em quanto tempo chega?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão da pergunta mostra uma barra vazia com três lugares para números; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Ele saberia dizer quanto falta e em quanto tempo chega?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, ajude seu filho a escrever a meta com três números",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é uma barra com três casas vazias e um relógio sem ponteiros, o prazo que a criança vai propor."
+        },
+        {
+          "ancora": "Nesta semana, ajude seu filho a escrever a meta com três números",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com a barra de três casas vazias e o relógio sem ponteiros."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-casa-a04",
+      "aula": 4,
+      "duracaoEstimadaS": 86,
+      "elenco": ["helena", "dede-inventor", "debinha-crianca"],
+      "cenario": "loja-esportes",
+      "objetos": [
+        "etiqueta-desconto",
+        "barra-preco",
+        "partes-de-dez",
+        "fichas-dez",
+        "duas-etiquetas",
+        "regua-idades",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "Numa loja de esportes, o Dedé viu uma etiqueta vermelha",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Trinta por cento de desconto é trinta reais a menos, né?",
+          "plano": "médio"
+        },
+        {
+          "ancora": "A porcentagem é sempre de alguma coisa",
+          "plano": "comparação",
+          "alvo": "barra-preco"
+        },
+        {
+          "ancora": "Dez por cento é a décima parte",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Se o seu filho visse essa etiqueta, que conta ele faria primeiro?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Numa loja de esportes, o Dedé viu uma etiqueta vermelha",
+          "alvo": "etiqueta-desconto",
+          "mecanismo": "aparecer",
+          "detalhe": "Parede de tênis; a etiqueta vermelha, 30% e 150, balança no cadarço e para."
+        },
+        {
+          "ancora": "Trinta por cento de desconto é trinta reais a menos, né?",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "A porcentagem é sempre de alguma coisa",
+          "alvo": "barra-preco",
+          "mecanismo": "barra em escala fixa",
+          "detalhe": "Helena sai do quadro. O preço 150 vira uma barra em escala fixa, com o rótulo de onde parte."
+        },
+        {
+          "ancora": "Dez por cento é a décima parte",
+          "alvo": "partes-de-dez",
+          "mecanismo": "contar",
+          "detalhe": "A barra se divide em dez partes iguais de 15; três delas acendem uma por vez e saem para o lado, 45; fica a parte paga, 105."
+        },
+        {
+          "ancora": "Com a Debinha, eu ainda não falo em por cento",
+          "alvo": "regua-idades",
+          "mecanismo": "contar",
+          "detalhe": "A régua das idades entra na base do painel, com quatro degraus (5 e 6, 7 a 10, 11 e 12, 13 a 17). No degrau de 7 a 10, dez fichas que se separam em duas metades de cinco; no último, duas etiquetas em sequência, a segunda partindo do preço já baixado."
+        },
+        {
+          "ancora": "Com a Debinha, eu ainda não falo em por cento",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Se o seu filho visse essa etiqueta, que conta ele faria primeiro?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Helena volta ao quadro; o cartão da pergunta mostra a etiqueta com o preço de partida em branco. Pausa de 4 s."
+        },
+        {
+          "ancora": "Se o seu filho visse essa etiqueta, que conta ele faria primeiro?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, procure com seu filho uma etiqueta de desconto",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é uma etiqueta com o preço de partida circulado e vazio."
+        },
+        {
+          "ancora": "Nesta semana, procure com seu filho uma etiqueta de desconto",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com a etiqueta e o círculo vazio no preço de partida."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-casa-a05",
+      "aula": 5,
+      "duracaoEstimadaS": 92,
+      "elenco": ["helena", "dede-inventor", "debinha-crianca"],
+      "cenario": "cozinha-casa",
+      "objetos": [
+        "nota-dez",
+        "calendario-semana",
+        "cartao-combinado",
+        "fichas-rodadas",
+        "tabela-divida",
+        "regua-idades",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "Na quarta-feira, o Dedé pediu dez reais emprestados à Debinha",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Empresto, mas só se você me devolver mais!",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Todo empréstimo tem um combinado, mesmo dentro de casa",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "cem reais que viram cento e dez num mês",
+          "plano": "comparação",
+          "alvo": "tabela-divida"
+        },
+        {
+          "ancora": "Com cinco ou seis anos, basta o combinado de devolver o que pegou",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "quando alguém adianta dinheiro, o combinado de devolver fica claro para todo mundo?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Na quarta-feira, o Dedé pediu dez reais emprestados à Debinha",
+          "alvo": "calendario-semana",
+          "mecanismo": "aparecer",
+          "detalhe": "Cozinha; Debinha segura uma nota de 10; no calendário da geladeira, a quarta e o sábado acendem."
+        },
+        {
+          "ancora": "Empresto, mas só se você me devolver mais!",
+          "alvo": "debinha-crianca",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Todo empréstimo tem um combinado, mesmo dentro de casa",
+          "alvo": "cartao-combinado",
+          "mecanismo": "aparecer",
+          "detalhe": "O cartão do combinado entra no painel com três linhas, quanto, quando volta e quanto custa, preenchidas uma por vez com ícones."
+        },
+        {
+          "ancora": "Todo empréstimo tem um combinado, mesmo dentro de casa",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Com a Debinha, os juros cabem num jogo de rodadas",
+          "alvo": "fichas-rodadas",
+          "mecanismo": "contar",
+          "detalhe": "Fichas em rodadas: a cada rodada, uma ficha a mais volta para quem emprestou."
+        },
+        {
+          "ancora": "cem reais que viram cento e dez num mês",
+          "alvo": "tabela-divida",
+          "mecanismo": "barra em escala fixa",
+          "detalhe": "A tabela da dívida inventada, em escala fixa: 100, depois 110 com o juro dourado, depois o juro do segundo mês calculado sobre 110, com contorno brilhante."
+        },
+        {
+          "ancora": "Com cinco ou seis anos, basta o combinado de devolver o que pegou",
+          "alvo": "regua-idades",
+          "mecanismo": "contar",
+          "detalhe": "A régua das idades entra na base do painel, com quatro degraus (5 e 6, 7 a 10, 11 e 12, 13 a 17). Os degraus acendem enquanto os exemplos passam: devolver, rodadas, tabela, cartão."
+        },
+        {
+          "ancora": "Com cinco ou seis anos, basta o combinado de devolver o que pegou",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "quando alguém adianta dinheiro, o combinado de devolver fica claro para todo mundo?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Helena volta ao quadro; o cartão da pergunta mostra o cartão do combinado com as três linhas vazias. Pausa de 4 s."
+        },
+        {
+          "ancora": "quando alguém adianta dinheiro, o combinado de devolver fica claro para todo mundo?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, se aparecer um pedido de adiantamento",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é o cartão do combinado, com quanto, até quando e como volta em branco."
+        },
+        {
+          "ancora": "Nesta semana, se aparecer um pedido de adiantamento",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com o combinado de três linhas em branco."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-casa-a06",
+      "aula": 6,
+      "duracaoEstimadaS": 91,
+      "elenco": ["helena", "dede-inventor", "debinha-crianca"],
+      "cenario": "cantina-escola",
+      "objetos": [
+        "placa-precos",
+        "mesada-semana",
+        "lanches",
+        "picoles",
+        "fichas-dez",
+        "cesta-precos",
+        "regua-idades",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "A mesada do Dedé é a mesma desde o começo do ano",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Mãe, a mesada não dá mais para os lanches da semana.",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Com vinte e cinco reais por semana",
+          "plano": "comparação",
+          "alvo": "mesada-semana"
+        },
+        {
+          "ancora": "Com a Debinha, eu conto em picolés",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Que preço da rotina do seu filho daria para acompanhar com ele por alguns meses?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "A mesada do Dedé é a mesma desde o começo do ano",
+          "alvo": "placa-precos",
+          "mecanismo": "troca de estado",
+          "detalhe": "Cantina da escola; na placa de preços, o 6 do lanche é coberto por um 7 novo."
+        },
+        {
+          "ancora": "Mãe, a mesada não dá mais para os lanches da semana.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Com vinte e cinco reais por semana",
+          "alvo": "mesada-semana",
+          "mecanismo": "barra em escala fixa",
+          "detalhe": "Helena sai do quadro. A mesada vira uma barra fixa de 25; em cima, quatro lanches de 6 cabem; trocando o preço para 7, só três cabem, e o quarto fica de fora, apagado."
+        },
+        {
+          "ancora": "Com a Debinha, eu conto em picolés",
+          "alvo": "picoles",
+          "mecanismo": "contar",
+          "detalhe": "Dez fichas viram cinco picolés de duas; com o preço de três, o mesmo punhado vira só três picolés."
+        },
+        {
+          "ancora": "Com cinco ou seis anos, basta perceber que o mesmo punhado de fichas leva menos",
+          "alvo": "regua-idades",
+          "mecanismo": "contar",
+          "detalhe": "A régua das idades entra na base do painel, com quatro degraus (5 e 6, 7 a 10, 11 e 12, 13 a 17). No último degrau, uma pequena cesta de preços com três itens e um calendário de meses."
+        },
+        {
+          "ancora": "Com cinco ou seis anos, basta perceber que o mesmo punhado de fichas leva menos",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Que preço da rotina do seu filho daria para acompanhar com ele por alguns meses?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Helena volta ao quadro; o cartão da pergunta mostra uma etiqueta com o preço em branco e um calendário. Pausa de 4 s."
+        },
+        {
+          "ancora": "Que preço da rotina do seu filho daria para acompanhar com ele por alguns meses?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, anote com seu filho o preço de duas coisas",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone são duas etiquetas vazias e um calendário marcado daqui a um mês."
+        },
+        {
+          "ancora": "Nesta semana, anote com seu filho o preço de duas coisas",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com as duas etiquetas vazias e o calendário daqui a um mês."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-casa-a07",
+      "aula": 7,
+      "duracaoEstimadaS": 91,
+      "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
+      "cenario": "sala-jantar",
+      "objetos": [
+        "tv-noticia",
+        "cartao-o-que-mede",
+        "ponteiro-selic",
+        "pao-padaria",
+        "cartao-fato-opiniao",
+        "pontos-ou-por-cento",
+        "regua-idades",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "Na hora do jantar, o jornal da televisão anunciou",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Se os juros subiram, a gente ficou mais pobre?",
+          "plano": "médio"
+        },
+        {
+          "ancora": "A primeira pergunta é: o que esse número mede?",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Qual foi a última notícia de economia que o seu filho ouviu em casa",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Na hora do jantar, o jornal da televisão anunciou",
+          "alvo": "tv-noticia",
+          "mecanismo": "aparecer",
+          "detalhe": "Mesa do jantar; na TV desenhada, um selo de exemplo e uma seta para cima ao lado da palavra Selic."
+        },
+        {
+          "ancora": "Se os juros subiram, a gente ficou mais pobre?",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "A primeira pergunta é: o que esse número mede?",
+          "alvo": "cartao-o-que-mede",
+          "mecanismo": "separar e juntar",
+          "detalhe": "O cartão o que mede entra no painel; a seta da TV vira um ponteiro de referência, separado de uma carteira de família, que não se mexe."
+        },
+        {
+          "ancora": "A primeira pergunta é: o que esse número mede?",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Quando ela sobe, os empréstimos novos tendem a ficar mais caros",
+          "alvo": "ponteiro-selic",
+          "mecanismo": "troca de estado",
+          "detalhe": "O ponteiro sobe um degrau; ao lado, um cartão de empréstimo novo fica um pouco maior e um cofre ganha um brilho leve."
+        },
+        {
+          "ancora": "Com a Debinha, a economia cabe no preço do pão da padaria",
+          "alvo": "regua-idades",
+          "mecanismo": "contar",
+          "detalhe": "A régua das idades entra na base do painel, com quatro degraus (5 e 6, 7 a 10, 11 e 12, 13 a 17). No degrau de 7 a 10, o pão com a etiqueta; ao lado, dois cartões, fato e opinião; no último, os cartões pontos e por cento."
+        },
+        {
+          "ancora": "Com a Debinha, a economia cabe no preço do pão da padaria",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Qual foi a última notícia de economia que o seu filho ouviu em casa",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Helena volta ao quadro; o cartão da pergunta mostra a TV desligada com um balão vazio. Pausa de 4 s."
+        },
+        {
+          "ancora": "Qual foi a última notícia de economia que o seu filho ouviu em casa",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, quando aparecer um número no noticiário",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é uma lupa sobre um número em branco."
+        },
+        {
+          "ancora": "Nesta semana, quando aparecer um número no noticiário",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com a lupa sobre o número em branco."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-casa-a08",
+      "aula": 8,
+      "duracaoEstimadaS": 87,
+      "elenco": ["helena", "dede-inventor", "debinha-crianca"],
+      "cenario": "quarto-dede",
+      "objetos": [
+        "fone-quebrado",
+        "envelope-bicicleta",
+        "cartao-quando-usar",
+        "pote-transparente",
+        "pote-pequeno",
+        "caderno-dede",
+        "regua-idades",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "O fone do Dedé quebrou numa sexta",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "quando dá para usar?",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "de onde sairia o dinheiro do seu filho?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O fone do Dedé quebrou numa sexta",
+          "alvo": "fone-quebrado",
+          "mecanismo": "aparecer",
+          "detalhe": "Quarto do Dedé; o fone com o fio partido na escrivaninha; ao lado, o envelope da bicicleta fechado com fita."
+        },
+        {
+          "ancora": "quando dá para usar?",
+          "alvo": "cartao-quando-usar",
+          "mecanismo": "aparecer",
+          "detalhe": "O cartão quando usar entra no painel, antes de qualquer número de rendimento."
+        },
+        {
+          "ancora": "quando dá para usar?",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Um imprevisto pede outro lugar, pequeno e fácil de abrir",
+          "alvo": "envelope-bicicleta",
+          "mecanismo": "separar e juntar",
+          "detalhe": "O envelope da meta fica fechado com o cadeado; ao lado aparece uma caixinha aberta, pequena, para imprevistos."
+        },
+        {
+          "ancora": "Com a Debinha, são dois potes",
+          "alvo": "pote-pequeno",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Na prateleira da Debinha, o pote transparente da meta e o pote pequeno dos imprevistos, lado a lado."
+        },
+        {
+          "ancora": "Com cinco ou seis anos, um pote só já ensina a esperar",
+          "alvo": "regua-idades",
+          "mecanismo": "contar",
+          "detalhe": "A régua das idades entra na base do painel, com quatro degraus (5 e 6, 7 a 10, 11 e 12, 13 a 17). No degrau de 11 e 12, o caderno com duas colunas, o que eu pus e o que ganhei; no último, um calendário com o dia em que o dinheiro sai."
+        },
+        {
+          "ancora": "Com cinco ou seis anos, um pote só já ensina a esperar",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "de onde sairia o dinheiro do seu filho?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Helena volta ao quadro; o cartão da pergunta mostra uma moeda com uma seta que ainda não aponta para nenhum lugar. Pausa de 4 s."
+        },
+        {
+          "ancora": "de onde sairia o dinheiro do seu filho?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, combine com seu filho dois lugares para guardar",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone são dois potes vazios, um grande e um pequeno."
+        },
+        {
+          "ancora": "Nesta semana, combine com seu filho dois lugares para guardar",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com os dois potes vazios, um grande e um pequeno."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-casa-a09",
+      "aula": 9,
+      "duracaoEstimadaS": 97,
+      "elenco": ["helena", "debinha-crianca", "dede-inventor"],
+      "cenario": "cozinha-casa",
+      "objetos": [
+        "banco-de-casa",
+        "papel-combinado",
+        "anuncio-celular",
+        "ponteiro-cdi",
+        "cartao-quem-paga",
+        "regua-idades",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "Aqui em casa, a gente brinca de banco",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Com cento e cinco por cento, o dinheiro mais que dobra!",
+          "plano": "médio"
+        },
+        {
+          "ancora": "No banco de casa, a regra é fixa",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "o que ele acharia que vai receber?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Aqui em casa, a gente brinca de banco",
+          "alvo": "banco-de-casa",
+          "mecanismo": "troca de estado",
+          "detalhe": "Mesa da cozinha com uma caixinha de banco de brinquedo; Debinha entrega uma nota de 20 a Helena, e um papel com a data aparece."
+        },
+        {
+          "ancora": "Aqui em casa, a gente brinca de banco",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Com cento e cinco por cento, o dinheiro mais que dobra!",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[excited]"
+        },
+        {
+          "ancora": "No banco de casa, a regra é fixa",
+          "alvo": "papel-combinado",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena sai do quadro. À esquerda, o papel do combinado: entram 20, saem 22, numa data marcada."
+        },
+        {
+          "ancora": "É de uma taxa, o CDI, que muda com o tempo",
+          "alvo": "ponteiro-cdi",
+          "mecanismo": "trajeto",
+          "detalhe": "À direita, o anúncio; o por cento sai do dinheiro e vai para um ponteiro que oscila devagar, rotulado CDI. A pilha de moedas não dobra."
+        },
+        {
+          "ancora": "E todo combinado depende de quem promete pagar",
+          "alvo": "cartao-quem-paga",
+          "mecanismo": "aparecer",
+          "detalhe": "Acima dos dois, o cartão quem paga: no papel, a Helena; no anúncio, um prédio genérico de quem emitiu."
+        },
+        {
+          "ancora": "E todo combinado depende de quem promete pagar",
+          "alvo": "helena",
+          "pose": "apontar-e"
+        },
+        {
+          "ancora": "Com cinco ou seis anos, o combinado é desenhado",
+          "alvo": "regua-idades",
+          "mecanismo": "contar",
+          "detalhe": "A régua das idades entra na base do painel, com quatro degraus (5 e 6, 7 a 10, 11 e 12, 13 a 17). Os degraus acendem: fichas que entram e voltam, o papel com a data, o anúncio com o por cento circulado."
+        },
+        {
+          "ancora": "Com cinco ou seis anos, o combinado é desenhado",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "o que ele acharia que vai receber?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão da pergunta mostra o anúncio com o valor final em branco. Pausa de 4 s."
+        },
+        {
+          "ancora": "o que ele acharia que vai receber?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, escreva com seu filho um combinado de guardar dinheiro",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é o papel do combinado com quanto, por quanto tempo e quanto volta em branco."
+        },
+        {
+          "ancora": "Nesta semana, escreva com seu filho um combinado de guardar dinheiro",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com o papel do combinado em branco."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-casa-a10",
+      "aula": 10,
+      "duracaoEstimadaS": 87,
+      "elenco": ["helena", "debinha-crianca", "dede-inventor"],
+      "cenario": "quarto-debinha",
+      "objetos": [
+        "pote-moedas",
+        "cartao-acao",
+        "cartao-produto",
+        "calendario-sabado",
+        "caderno-dede",
+        "regua-idades",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "No sábado da mesada, a Debinha separou as moedas no pote",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "poupar é uma ação",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "O que o seu filho já faz que é poupar, mesmo sem conta nenhuma?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No sábado da mesada, a Debinha separou as moedas no pote",
+          "alvo": "pote-moedas",
+          "mecanismo": "aparecer",
+          "detalhe": "Quarto da Debinha; ela segura o pote com as moedas e o ergue para a mãe."
+        },
+        {
+          "ancora": "poupar é uma ação",
+          "alvo": "cartao-acao",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Dois cartões entram lado a lado: poupar, com a mão separando moedas, e poupança, com um prédio genérico de banco, sem marca."
+        },
+        {
+          "ancora": "poupar é uma ação",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Primeiro vem o hábito",
+          "alvo": "cartao-produto",
+          "mecanismo": "mover",
+          "detalhe": "O cartão poupar sobe para o primeiro lugar; o cartão poupança desce para depois, ligado a um objetivo e a um prazo."
+        },
+        {
+          "ancora": "O hábito pega quando tem dia marcado",
+          "alvo": "calendario-sabado",
+          "mecanismo": "contar",
+          "detalhe": "No calendário, os sábados se acendem; em cada um, uma moeda sai para o pote antes de qualquer compra."
+        },
+        {
+          "ancora": "O hábito pega quando tem dia marcado",
+          "alvo": "helena",
+          "pose": "palma"
+        },
+        {
+          "ancora": "Com cinco ou seis anos, o pote basta",
+          "alvo": "regua-idades",
+          "mecanismo": "contar",
+          "detalhe": "A régua das idades entra na base do painel, com quatro degraus (5 e 6, 7 a 10, 11 e 12, 13 a 17). No degrau de 11 e 12, o caderno do Dedé com as semanas; no último, cartões de prazos, sem nome de produto."
+        },
+        {
+          "ancora": "Com cinco ou seis anos, o pote basta",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "O que o seu filho já faz que é poupar, mesmo sem conta nenhuma?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Helena volta ao quadro; o cartão da pergunta mostra o pote vazio com um ponto de interrogação. Pausa de 4 s."
+        },
+        {
+          "ancora": "O que o seu filho já faz que é poupar, mesmo sem conta nenhuma?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, escolha com seu filho um dia fixo",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é um calendário com um dia em branco para circular."
+        },
+        {
+          "ancora": "Nesta semana, escolha com seu filho um dia fixo",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com o calendário e o dia em branco."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-casa-a11",
+      "aula": 11,
+      "duracaoEstimadaS": 86,
+      "elenco": ["helena", "dede-inventor", "debinha-crianca"],
+      "cenario": "sala-celular",
+      "objetos": [
+        "moedas-jogo",
+        "cartao-cantina",
+        "envelope-dede",
+        "lista-quem-guarda",
+        "tela-investimento",
+        "escudo-limite",
+        "regua-idades",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "O Dedé tem moedas de um jogo, crédito no cartão da cantina e dinheiro num envelope",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "O dinheiro do jogo é seu ou é do jogo?",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Cada dinheiro está guardado com alguém",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Que dinheiro do seu filho está guardado com outra pessoa ou com uma empresa?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O Dedé tem moedas de um jogo, crédito no cartão da cantina e dinheiro num envelope",
+          "alvo": "moedas-jogo",
+          "mecanismo": "aparecer",
+          "detalhe": "Sofá da sala; três objetos entram, um por vez, presos às palavras: a tela do jogo com moedas, o cartão da cantina e o envelope."
+        },
+        {
+          "ancora": "O dinheiro do jogo é seu ou é do jogo?",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "Cada dinheiro está guardado com alguém",
+          "alvo": "lista-quem-guarda",
+          "mecanismo": "trajeto",
+          "detalhe": "A lista quem guarda entra no painel: cada objeto ganha uma seta até quem guarda, o Dedé, a escola e a empresa do jogo."
+        },
+        {
+          "ancora": "Cada dinheiro está guardado com alguém",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "o aplicativo que mostra o investimento não é, necessariamente, quem deve o dinheiro",
+          "alvo": "tela-investimento",
+          "mecanismo": "trajeto",
+          "detalhe": "Uma tela desenhada de aplicativo mostra um título; a seta passa pela tela e chega a um prédio genérico, quem deve; ao lado, um escudo pequeno com uma régua de limite."
+        },
+        {
+          "ancora": "Com cinco ou seis anos, basta saber onde está o próprio pote",
+          "alvo": "regua-idades",
+          "mecanismo": "contar",
+          "detalhe": "A régua das idades entra na base do painel, com quatro degraus (5 e 6, 7 a 10, 11 e 12, 13 a 17). Os degraus acendem: um pote, uma lista de três lugares, uma lista de quatro, a tela do aplicativo."
+        },
+        {
+          "ancora": "Com cinco ou seis anos, basta saber onde está o próprio pote",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Que dinheiro do seu filho está guardado com outra pessoa ou com uma empresa?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Helena volta ao quadro; o cartão da pergunta mostra uma seta sem ponta de chegada. Pausa de 4 s."
+        },
+        {
+          "ancora": "Que dinheiro do seu filho está guardado com outra pessoa ou com uma empresa?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, façam juntos a lista",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é a lista com duas colunas, onde e quem guarda, em branco."
+        },
+        {
+          "ancora": "Nesta semana, façam juntos a lista",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com a lista de duas colunas em branco."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-casa-a12",
+      "aula": 12,
+      "duracaoEstimadaS": 86,
+      "elenco": ["helena", "dede-inventor", "debinha-crianca"],
+      "cenario": "festa-escola",
+      "objetos": [
+        "barraca-brigadeiro",
+        "tres-notas-vinte",
+        "balanca-socios",
+        "amigo-credor",
+        "barraca-limonada",
+        "linha-preco-acao",
+        "regua-idades",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "Para a festa da escola, o Dedé e dois amigos resolveram vender brigadeiros",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Se der lucro, eu fico com mais, porque a ideia foi minha.",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Sócio divide o resultado pelo combinado",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "o que o seu filho deveria perguntar?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Para a festa da escola, o Dedé e dois amigos resolveram vender brigadeiros",
+          "alvo": "barraca-brigadeiro",
+          "mecanismo": "aparecer",
+          "detalhe": "Pátio da festa; a barraca de brigadeiros com três notas de 20 numa caixinha."
+        },
+        {
+          "ancora": "Se der lucro, eu fico com mais, porque a ideia foi minha.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Sócio divide o resultado pelo combinado",
+          "alvo": "balanca-socios",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Uma balança com dois pratos: num, moedas que sobram; no outro, brigadeiros que sobram. Os três sócios ficam do mesmo lado da balança."
+        },
+        {
+          "ancora": "Sócio divide o resultado pelo combinado",
+          "alvo": "helena",
+          "pose": "palma"
+        },
+        {
+          "ancora": "Outro amigo preferiu só emprestar dez reais",
+          "alvo": "amigo-credor",
+          "mecanismo": "trajeto",
+          "detalhe": "Fora da balança, o amigo entrega uma nota de 10 e recebe a mesma nota de volta por uma seta que não passa pela balança."
+        },
+        {
+          "ancora": "Com a Debinha, a sociedade é uma barraca de limonada com fichas",
+          "alvo": "regua-idades",
+          "mecanismo": "contar",
+          "detalhe": "A régua das idades entra na base do painel, com quatro degraus (5 e 6, 7 a 10, 11 e 12, 13 a 17). No degrau de 7 a 10, a barraca de limonada com fichas divididas; no último, uma linha de preço que sobe e desce, sem números."
+        },
+        {
+          "ancora": "Com a Debinha, a sociedade é uma barraca de limonada com fichas",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "o que o seu filho deveria perguntar?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Helena volta ao quadro; o cartão da pergunta mostra a balança vazia. Pausa de 4 s."
+        },
+        {
+          "ancora": "o que o seu filho deveria perguntar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, inventem juntos uma pequena sociedade",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é a balança com três lugares em branco, quem coloca, quanto e como divide."
+        },
+        {
+          "ancora": "Nesta semana, inventem juntos uma pequena sociedade",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com a balança e os três lugares em branco."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-casa-a13",
+      "aula": 13,
+      "duracaoEstimadaS": 89,
+      "elenco": ["helena", "debinha-crianca", "dede-inventor"],
+      "cenario": "sala-avo",
+      "objetos": [
+        "nota-dez",
+        "calendario-tres-meses",
+        "picoles",
+        "etiqueta-picole",
+        "biscoitos",
+        "linha-tempo",
+        "regua-idades",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "A avó ofereceu à Debinha uma escolha",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Eu quero os dez agora, depois eu nem lembro!",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Hoje, dez reais compram cinco picolés de dois reais",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Que escolha entre agora e depois aparece na rotina do seu filho?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "A avó ofereceu à Debinha uma escolha",
+          "alvo": "calendario-tres-meses",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala da avó; numa mão da avó, uma nota de 10; na outra, um cartão com 12 e o calendário com o aniversário daqui a três meses."
+        },
+        {
+          "ancora": "Eu quero os dez agora, depois eu nem lembro!",
+          "alvo": "debinha-crianca",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Não existe uma resposta certa para todo mundo",
+          "alvo": "nota-dez",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "As duas mãos da avó ficam paradas, lado a lado, sem destaque para nenhuma."
+        },
+        {
+          "ancora": "Não existe uma resposta certa para todo mundo",
+          "alvo": "helena",
+          "pose": "palma"
+        },
+        {
+          "ancora": "Hoje, dez reais compram cinco picolés de dois reais",
+          "alvo": "picoles",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Helena sai do quadro. Hoje: a nota de 10 vira cinco picolés. Depois: a etiqueta do picolé muda para 2,50, e os 12 viram quatro picolés."
+        },
+        {
+          "ancora": "Com cinco ou seis anos, a escolha é concreta e curta",
+          "alvo": "regua-idades",
+          "mecanismo": "contar",
+          "detalhe": "A régua das idades entra na base do painel, com quatro degraus (5 e 6, 7 a 10, 11 e 12, 13 a 17). Os degraus acendem: um biscoito agora e dois depois do almoço; uma conta de crescimento; uma linha do tempo com datas."
+        },
+        {
+          "ancora": "Com cinco ou seis anos, a escolha é concreta e curta",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Que escolha entre agora e depois aparece na rotina do seu filho?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Helena volta ao quadro; o cartão da pergunta mostra a linha do tempo com agora e depois e nada em cima. Pausa de 4 s."
+        },
+        {
+          "ancora": "Que escolha entre agora e depois aparece na rotina do seu filho?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, ofereça uma escolha pequena entre agora e depois",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é a linha do tempo com dois lugares vazios e um balão para a razão."
+        },
+        {
+          "ancora": "Nesta semana, ofereça uma escolha pequena entre agora e depois",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com a linha do tempo, os dois lugares vazios e o balão da razão."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-casa-a14",
+      "aula": 14,
+      "duracaoEstimadaS": 99,
+      "elenco": ["helena", "dede-inventor", "debinha-crianca"],
+      "cenario": "sala-celular",
+      "objetos": [
+        "mensagem-codigo",
+        "escudo-codigo",
+        "canal-oficial",
+        "frase-familia",
+        "sinais-golpe",
+        "regua-idades",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "O Dedé estava jogando quando chegou uma mensagem",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Mãe, chegou um código no seu celular, posso passar para o meu amigo?",
+          "plano": "médio"
+        },
+        {
+          "ancora": "se um código já foi enviado, a criança conta na hora para um adulto",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "ele saberia o que fazer e a quem contar?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O Dedé estava jogando quando chegou uma mensagem",
+          "alvo": "mensagem-codigo",
+          "mecanismo": "aparecer",
+          "detalhe": "Sofá da sala; na tela do jogo, um balão de mensagem com selo de exemplo e mil moedas desenhadas; nenhum link legível."
+        },
+        {
+          "ancora": "Mãe, chegou um código no seu celular, posso passar para o meu amigo?",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "código e senha não se mandam para ninguém",
+          "alvo": "escudo-codigo",
+          "mecanismo": "troca de estado",
+          "detalhe": "Um escudo fecha sobre o código no celular; o código não sai da tela."
+        },
+        {
+          "ancora": "código e senha não se mandam para ninguém",
+          "alvo": "helena",
+          "pose": "palma"
+        },
+        {
+          "ancora": "se um código já foi enviado, a criança conta na hora para um adulto",
+          "alvo": "canal-oficial",
+          "mecanismo": "trajeto",
+          "detalhe": "Uma seta vai da criança até o adulto e, dele, até um ícone de canal oficial genérico, sem marca nem número."
+        },
+        {
+          "ancora": "Com cinco ou seis anos, a regra é parar e chamar um adulto",
+          "alvo": "regua-idades",
+          "mecanismo": "contar",
+          "detalhe": "A régua das idades entra na base do painel, com quatro degraus (5 e 6, 7 a 10, 11 e 12, 13 a 17). Os degraus acendem: a mão aberta de parar, o balão da frase de família, três ícones de sinal (relógio, presente e cadeado)."
+        },
+        {
+          "ancora": "Com cinco ou seis anos, a regra é parar e chamar um adulto",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "ele saberia o que fazer e a quem contar?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Helena volta ao quadro; o cartão da pergunta mostra o balão da frase de família em branco. Pausa de 4 s."
+        },
+        {
+          "ancora": "ele saberia o que fazer e a quem contar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, combine uma frase de família",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é o balão da frase em branco e um coração pequeno, contar sem castigo."
+        },
+        {
+          "ancora": "Nesta semana, combine uma frase de família",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com o balão da frase de família em branco."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a01-p01",
+      "aula": 15,
+      "duracaoEstimadaS": 126,
+      "elenco": ["helena", "julio", "debinha-crianca"],
+      "cenario": "escritorio-casa",
+      "objetos": [
+        "tela-contas",
+        "cartao-de-adulto",
+        "dez-fichas",
+        "familia-de-mentira",
+        "tres-pilhas",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "Nas últimas seis aulas, a conversa muda de lugar",
+          "plano": "médio"
+        },
+        {
+          "ancora": "O Júlio pagava as contas no computador, com a testa franzida",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "As contas da casa, a renda e as dívidas são assuntos e decisões de adulto",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "o que o seu filho escuta: decisão, preocupação ou explicação?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Nas últimas seis aulas, a conversa muda de lugar",
+          "alvo": "tela-contas",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena em plano médio sobre o fundo da casa; o quadro abre para o canto do computador."
+        },
+        {
+          "ancora": "Nas últimas seis aulas, a conversa muda de lugar",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "O Júlio pagava as contas no computador, com a testa franzida",
+          "alvo": "tela-contas",
+          "mecanismo": "troca de estado",
+          "detalhe": "Júlio diante da tela desenhada, sem números legíveis; Debinha chega por trás e se encolhe."
+        },
+        {
+          "ancora": "As contas da casa, a renda e as dívidas são assuntos e decisões de adulto",
+          "alvo": "cartao-de-adulto",
+          "mecanismo": "separar e juntar",
+          "detalhe": "A tela se fecha numa pasta com o cartão de adulto; a Debinha fica do lado de fora, sem a pasta."
+        },
+        {
+          "ancora": "As contas da casa, a renda e as dívidas são assuntos e decisões de adulto",
+          "alvo": "helena",
+          "pose": "palma"
+        },
+        {
+          "ancora": "O Júlio pegou dez fichas de papel",
+          "alvo": "tres-pilhas",
+          "mecanismo": "mover",
+          "detalhe": "Na mesa, dez fichas; Júlio conta a história e a Debinha separa as fichas em três pilhas: casa, comida e ônibus, com ícones."
+        },
+        {
+          "ancora": "o que o seu filho escuta: decisão, preocupação ou explicação?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Helena volta ao quadro; o cartão da pergunta mostra três balões vazios. Pausa de 4 s."
+        },
+        {
+          "ancora": "o que o seu filho escuta: decisão, preocupação ou explicação?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, invente com seu filho uma família de mentira",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é a família de mentira com as dez fichas ao lado."
+        },
+        {
+          "ancora": "Nesta semana, invente com seu filho uma família de mentira",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com a família de mentira e as dez fichas, sem nenhum número da casa."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a01-p02",
+      "aula": 15,
+      "duracaoEstimadaS": 113,
+      "elenco": ["helena", "debinha-crianca", "dede-inventor"],
+      "cenario": "feira-bairro",
+      "objetos": [
+        "nota-troco",
+        "placas-quilo",
+        "regua-idades",
+        "fichas-e-tabela",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "No sábado, a Debinha e o Dedé foram comigo à feira",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "O Dedé, de doze, comparou o preço do quilo do tomate em duas bancas",
+          "plano": "detalhe"
+        },
+        {
+          "ancora": "A idade orienta o que oferecer",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "que tarefa de dinheiro ele já faz sozinho, e qual ainda faz com você ao lado?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No sábado, a Debinha e o Dedé foram comigo à feira",
+          "alvo": "nota-troco",
+          "mecanismo": "aparecer",
+          "detalhe": "Feira de bairro; Debinha estende uma nota na banca de bananas e recebe o troco; ao fundo, Dedé entre duas bancas de tomate."
+        },
+        {
+          "ancora": "O Dedé, de doze, comparou o preço do quilo do tomate em duas bancas",
+          "alvo": "placas-quilo",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "As duas placas de preço por quilo lado a lado, paradas para leitura."
+        },
+        {
+          "ancora": "A idade orienta o que oferecer",
+          "alvo": "regua-idades",
+          "mecanismo": "contar",
+          "detalhe": "A régua das idades entra na base do painel, com quatro degraus (5 e 6, 7 a 10, 11 e 12, 13 a 17). Cada degrau acende quando a fala chega nele, com um ícone: troca, troco, metade e dez por cento, preço por quilo, juros e parcelas."
+        },
+        {
+          "ancora": "A idade orienta o que oferecer",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Se ela entende com fichas e se perde numa tabela",
+          "alvo": "fichas-e-tabela",
+          "mecanismo": "separar e juntar",
+          "detalhe": "Fichas à esquerda e uma tabela à direita com os mesmos valores; uma linha liga cada ficha à sua linha."
+        },
+        {
+          "ancora": "Se ela entende com fichas e se perde numa tabela",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "que tarefa de dinheiro ele já faz sozinho, e qual ainda faz com você ao lado?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão da pergunta mostra duas colunas vazias, sozinho e com você. Pausa de 4 s."
+        },
+        {
+          "ancora": "que tarefa de dinheiro ele já faz sozinho, e qual ainda faz com você ao lado?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, dê a ele uma tarefa de dinheiro pequena e de verdade",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é uma nota pequena e um olho, observar onde ele precisa de você."
+        },
+        {
+          "ancora": "Nesta semana, dê a ele uma tarefa de dinheiro pequena e de verdade",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com a nota pequena e o olho, ao lado das duas colunas vazias."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a02-p01",
+      "aula": 16,
+      "duracaoEstimadaS": 111,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "cozinha-casa",
+      "objetos": [
+        "figurinhas",
+        "brinquedo-vitrine",
+        "cartao-mesada",
+        "cartao-nao-premio",
+        "carteira-vazia",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "No sábado, a Debinha recebeu a mesada",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Mãe, só dessa vez, me dá o dinheiro do brinquedo?",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Mesada não é obrigatória para aprender educação financeira",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Naquela quarta, eu sentei com ela",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No sábado, a Debinha recebeu a mesada",
+          "alvo": "figurinhas",
+          "mecanismo": "troca de estado",
+          "detalhe": "Calendário da geladeira: no sábado, as moedas viram pacotes de figurinhas; na quarta, a carteira dela aparece vazia ao lado de um brinquedo desenhado."
+        },
+        {
+          "ancora": "Mãe, só dessa vez, me dá o dinheiro do brinquedo?",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "Mesada não é obrigatória para aprender educação financeira",
+          "alvo": "cartao-mesada",
+          "mecanismo": "aparecer",
+          "detalhe": "O cartão da mesada entra no painel com três linhas, quanto, em que dia e o que paga, preenchidas com ícones uma por vez."
+        },
+        {
+          "ancora": "Mesada não é obrigatória para aprender educação financeira",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Se a mesada vira prêmio por nota boa ou some como castigo",
+          "alvo": "cartao-nao-premio",
+          "mecanismo": "separar e juntar",
+          "detalhe": "Uma estrela de prêmio e um cadeado de castigo tentam se prender ao cartão da mesada e são afastados, um de cada vez."
+        },
+        {
+          "ancora": "Se a mesada vira prêmio por nota boa ou some como castigo",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Naquela quarta, eu sentei com ela",
+          "alvo": "carteira-vazia",
+          "mecanismo": "trajeto",
+          "detalhe": "Helena e Debinha sentadas lado a lado, olhando o caminho das moedas até as figurinhas, sem nenhum dinheiro novo na mesa."
+        },
+        {
+          "ancora": "o que a mesada paga, e o que acontece quando ela acaba antes do dia?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão da pergunta mostra o cartão da mesada com as linhas vazias. Pausa de 4 s."
+        },
+        {
+          "ancora": "o que a mesada paga, e o que acontece quando ela acaba antes do dia?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, escreva o combinado da mesada num papel",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é um papel com três linhas em branco."
+        },
+        {
+          "ancora": "Nesta semana, escreva o combinado da mesada num papel",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com o papel de três linhas em branco."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a02-p02",
+      "aula": 16,
+      "duracaoEstimadaS": 112,
+      "elenco": ["helena", "dede-inventor", "julio"],
+      "cenario": "cozinha-casa",
+      "objetos": [
+        "duas-listas",
+        "carro-familia",
+        "envelope-presente",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "O Dedé descobriu que um colega ganha cinco reais para arrumar o quarto",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "As tarefas de cuidar da casa são de quem mora nela",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Lavar o carro da família num sábado",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "E tem o dinheiro que chega de presente",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "que tarefas são de todos, e qual poderia ser um trabalho extra?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O Dedé descobriu que um colega ganha cinco reais para arrumar o quarto",
+          "alvo": "duas-listas",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé no corredor, com balões de conta saindo da cabeça, sem números finais."
+        },
+        {
+          "ancora": "As tarefas de cuidar da casa são de quem mora nela",
+          "alvo": "duas-listas",
+          "mecanismo": "separar e juntar",
+          "detalhe": "Duas listas no painel: à esquerda, de todos, com cama, prato e limpeza, sem preço; à direita, extra, ainda vazia."
+        },
+        {
+          "ancora": "As tarefas de cuidar da casa são de quem mora nela",
+          "alvo": "helena",
+          "pose": "apontar-e"
+        },
+        {
+          "ancora": "Lavar o carro da família num sábado",
+          "alvo": "carro-familia",
+          "mecanismo": "mover",
+          "detalhe": "Júlio e Dedé lavando o carro da família; o item entra na lista extra."
+        },
+        {
+          "ancora": "E tem o dinheiro que chega de presente",
+          "alvo": "envelope-presente",
+          "mecanismo": "separar e juntar",
+          "detalhe": "Um envelope de presente se divide em dois: usar logo e meta."
+        },
+        {
+          "ancora": "E tem o dinheiro que chega de presente",
+          "alvo": "helena",
+          "pose": "palma"
+        },
+        {
+          "ancora": "que tarefas são de todos, e qual poderia ser um trabalho extra?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão da pergunta mostra as duas listas em branco. Pausa de 4 s."
+        },
+        {
+          "ancora": "que tarefas são de todos, e qual poderia ser um trabalho extra?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, faça com seu filho duas listas",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone são as duas listas com um item da segunda esperando um preço."
+        },
+        {
+          "ancora": "Nesta semana, faça com seu filho duas listas",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com as duas listas e o preço em branco."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a03-p01",
+      "aula": 17,
+      "duracaoEstimadaS": 99,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "mercado-caixa",
+      "objetos": [
+        "prateleira-caixa",
+        "quatro-respostas",
+        "calendario-sabado",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "Fila do caixa do mercado",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Eu quero esse, mãe, por favor, só esse!",
+          "plano": "médio"
+        },
+        {
+          "ancora": "você tem mais respostas do que o sim e o não",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Dá para dizer o que ela sente sem mudar a decisão",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Fila do caixa do mercado",
+          "alvo": "prateleira-caixa",
+          "mecanismo": "aparecer",
+          "detalhe": "Fila do caixa; a prateleira baixa de chocolates e brinquedos bem na altura da Debinha."
+        },
+        {
+          "ancora": "Eu quero esse, mãe, por favor, só esse!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[excited]"
+        },
+        {
+          "ancora": "você tem mais respostas do que o sim e o não",
+          "alvo": "quatro-respostas",
+          "mecanismo": "aparecer",
+          "detalhe": "Quatro cartões entram um por vez: sim, não, agora não (com um relógio) e vamos planejar (com uma meta)."
+        },
+        {
+          "ancora": "você tem mais respostas do que o sim e o não",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Dá para dizer o que ela sente sem mudar a decisão",
+          "alvo": "calendario-sabado",
+          "mecanismo": "troca de estado",
+          "detalhe": "Helena se agacha na altura da Debinha; o brinquedo volta para a prateleira; o cartão agora não fica aceso com o sábado do calendário."
+        },
+        {
+          "ancora": "qual pedido mais aparece na fila do caixa, e qual resposta você costuma dar?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão da pergunta mostra os quatro cartões apagados. Pausa de 4 s."
+        },
+        {
+          "ancora": "qual pedido mais aparece na fila do caixa, e qual resposta você costuma dar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, antes de sair para uma compra",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é uma lista de compras e um porta-moedas, combinados em casa."
+        },
+        {
+          "ancora": "Nesta semana, antes de sair para uma compra",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com a lista de compras e o porta-moedas."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a03-p02",
+      "aula": 17,
+      "duracaoEstimadaS": 106,
+      "elenco": ["helena", "dede-inventor", "debinha-crianca"],
+      "cenario": "sala-celular",
+      "objetos": [
+        "caixa-surpresa",
+        "moedas-jogo",
+        "tres-escondidos",
+        "cadeado-senha",
+        "conversor-reais",
+        "lista-mes",
+        "botao-comprar",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "Num domingo, ele me mostrou uma caixa surpresa do jogo",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Dentro de um jogo, o dinheiro fica ainda mais escondido",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "apareceu um botão de comprar, ela para e chama um adulto",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Num domingo, ele me mostrou uma caixa surpresa do jogo",
+          "alvo": "caixa-surpresa",
+          "mecanismo": "aparecer",
+          "detalhe": "Sofá; na tela desenhada, uma caixa surpresa fechada com o preço em moedas do jogo; três recibos pequenos caem atrás do sofá."
+        },
+        {
+          "ancora": "Dentro de um jogo, o dinheiro fica ainda mais escondido",
+          "alvo": "tres-escondidos",
+          "mecanismo": "aparecer",
+          "detalhe": "Três cartões entram um por vez: moeda do jogo no lugar de reais, compras pequenas que se empilham, caixa surpresa como sorteio."
+        },
+        {
+          "ancora": "Dentro de um jogo, o dinheiro fica ainda mais escondido",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Nenhum cartão fica salvo no aparelho das crianças",
+          "alvo": "cadeado-senha",
+          "mecanismo": "troca de estado",
+          "detalhe": "Um cadeado de senha se fecha sobre o botão de compra; ao lado, o conversor mostra moedas do jogo virando reais; abaixo, a lista do mês se soma junto."
+        },
+        {
+          "ancora": "apareceu um botão de comprar, ela para e chama um adulto",
+          "alvo": "botao-comprar",
+          "mecanismo": "troca de estado",
+          "detalhe": "Debinha com o tablet; aparece um botão de comprar, ela tira as mãos da tela e chama."
+        },
+        {
+          "ancora": "saberia o total?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão da pergunta mostra a lista do mês com o total em branco. Pausa de 4 s."
+        },
+        {
+          "ancora": "saberia o total?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, abra com seu filho as configurações de compra do aparelho",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é uma engrenagem e um cadeado, sem tela real de aparelho."
+        },
+        {
+          "ancora": "Nesta semana, abra com seu filho as configurações de compra do aparelho",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com a engrenagem e o cadeado, ao lado da lista do mês com o total em branco."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a04-p01",
+      "aula": 18,
+      "duracaoEstimadaS": 98,
+      "elenco": ["helena", "julio", "debinha-crianca"],
+      "cenario": "mesa-estudo",
+      "objetos": [
+        "tablet-curso",
+        "moedas",
+        "porta-acesso",
+        "porta-resposta",
+        "tres-perguntas",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "A Debinha estava no Faça você do curso dela",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Logo depois, sem perceber, ele começou a contar as moedas por ela",
+          "plano": "detalhe"
+        },
+        {
+          "ancora": "A ajuda de acesso abre a porta",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "A sua ajuda abriu a porta ou atravessou por ele?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "A Debinha estava no Faça você do curso dela",
+          "alvo": "tablet-curso",
+          "mecanismo": "aparecer",
+          "detalhe": "Mesa de estudo; o tablet com a atividade desenhada (sem a interface real), moedas na mesa, Júlio ao lado."
+        },
+        {
+          "ancora": "Logo depois, sem perceber, ele começou a contar as moedas por ela",
+          "alvo": "moedas",
+          "mecanismo": "mover",
+          "detalhe": "A mão do Júlio puxa as moedas; a mão da Debinha recua."
+        },
+        {
+          "ancora": "A ajuda de acesso abre a porta",
+          "alvo": "porta-acesso",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Duas portas desenhadas: na primeira, o adulto abre e a criança passa; na segunda, o adulto passa no lugar da criança."
+        },
+        {
+          "ancora": "A ajuda de acesso abre a porta",
+          "alvo": "helena",
+          "pose": "apontar-e"
+        },
+        {
+          "ancora": "Quando a criança trava, uma boa pergunta aponta para a ideia sem dizer o resultado",
+          "alvo": "tres-perguntas",
+          "mecanismo": "aparecer",
+          "detalhe": "Três balões de pergunta entram, um por vez, sem nenhuma resposta escrita."
+        },
+        {
+          "ancora": "Quando a criança trava, uma boa pergunta aponta para a ideia sem dizer o resultado",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "A sua ajuda abriu a porta ou atravessou por ele?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão da pergunta mostra as duas portas, sem ninguém. Pausa de 4 s."
+        },
+        {
+          "ancora": "A sua ajuda abriu a porta ou atravessou por ele?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, na próxima atividade dele, faça só ajudas de acesso",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é a porta aberta e um balão vazio para anotar a pergunta."
+        },
+        {
+          "ancora": "Nesta semana, na próxima atividade dele, faça só ajudas de acesso",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com a porta aberta e o balão vazio."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a04-p02",
+      "aula": 18,
+      "duracaoEstimadaS": 94,
+      "elenco": ["helena", "dede-inventor"],
+      "cenario": "mesa-estudo",
+      "objetos": [
+        "tres-erros",
+        "quatro-pistas",
+        "etiqueta-parte",
+        "tres-niveis",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "O Dedé errou três questões seguidas",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Eu sou ruim em porcentagem, não adianta.",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Ele mostra onde a ideia escapou",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Que pista ele dava sobre o que retomar?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O Dedé errou três questões seguidas",
+          "alvo": "tres-erros",
+          "mecanismo": "aparecer",
+          "detalhe": "O caderno do Dedé com três marcas de erro desenhadas, sem enunciados legíveis."
+        },
+        {
+          "ancora": "Eu sou ruim em porcentagem, não adianta.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Ele mostra onde a ideia escapou",
+          "alvo": "quatro-pistas",
+          "mecanismo": "contar",
+          "detalhe": "Quatro cartões de pista: palavra, regra, conta e o que a pergunta pede; o último acende."
+        },
+        {
+          "ancora": "Ele mostra onde a ideia escapou",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "você achou a parte que saiu, e a pergunta pedia o que fica",
+          "alvo": "etiqueta-parte",
+          "mecanismo": "separar e juntar",
+          "detalhe": "Uma etiqueta dividida: a parte que saiu ganha um visto; a parte que fica pisca, com um ponto de interrogação."
+        },
+        {
+          "ancora": "As atividades têm três níveis",
+          "alvo": "tres-niveis",
+          "mecanismo": "aparecer",
+          "detalhe": "Três degraus: reconhecer, aplicar, combinar; nenhum com rótulo de pessoa."
+        },
+        {
+          "ancora": "As atividades têm três níveis",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Que pista ele dava sobre o que retomar?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão da pergunta mostra os quatro cartões de pista apagados. Pausa de 4 s."
+        },
+        {
+          "ancora": "Que pista ele dava sobre o que retomar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, quando aparecer um erro",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é um balão com o que já fez e o que a pergunta pede, em branco."
+        },
+        {
+          "ancora": "Nesta semana, quando aparecer um erro",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com o balão em branco, ao lado dos quatro cartões de pista."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a05-p01",
+      "aula": 19,
+      "duracaoEstimadaS": 97,
+      "elenco": ["helena", "dede-inventor"],
+      "cenario": "sala-celular",
+      "objetos": [
+        "video-promessa",
+        "tres-perguntas-promessa",
+        "cadeado-regra",
+        "linha-preco-acao",
+        "selo-alerta",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "O Dedé chegou da escola falando de um vídeo",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Mãe, dá para transformar cem reais em mil num mês?",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Três perguntas organizam qualquer promessa",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Quando a promessa é alta, rápida e sem risco",
+          "plano": "detalhe"
+        },
+        {
+          "ancora": "qual das três perguntas você faria primeiro?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O Dedé chegou da escola falando de um vídeo",
+          "alvo": "video-promessa",
+          "mecanismo": "aparecer",
+          "detalhe": "Sofá; no celular, um vídeo desenhado com setas para cima e uma pilha de moedas que cresce, selo de exemplo, sem pessoa reconhecível."
+        },
+        {
+          "ancora": "Mãe, dá para transformar cem reais em mil num mês?",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "Três perguntas organizam qualquer promessa",
+          "alvo": "tres-perguntas-promessa",
+          "mecanismo": "aparecer",
+          "detalhe": "Três cartões: regra, quem paga e risco, cada um entra quando é falado."
+        },
+        {
+          "ancora": "Três perguntas organizam qualquer promessa",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Na renda fixa, a regra é combinada",
+          "alvo": "cadeado-regra",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Dois exemplos passam pelas perguntas: um cadeado com um papel (regra combinada, depende de quem deve) e uma linha de preço que sobe e desce (ação). Nenhum multiplica a pilha por dez."
+        },
+        {
+          "ancora": "Quando a promessa é alta, rápida e sem risco",
+          "alvo": "selo-alerta",
+          "mecanismo": "troca de estado",
+          "detalhe": "O vídeo da promessa passa pelas três perguntas e ganha um selo de alerta."
+        },
+        {
+          "ancora": "Quando a promessa é alta, rápida e sem risco",
+          "alvo": "helena",
+          "pose": "palma"
+        },
+        {
+          "ancora": "qual das três perguntas você faria primeiro?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão da pergunta mostra os três cartões apagados. Pausa de 4 s."
+        },
+        {
+          "ancora": "qual das três perguntas você faria primeiro?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, assista com ele a um anúncio",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone são os três cartões, regra, quem paga e risco, com uma marca em branco ao lado de cada um."
+        },
+        {
+          "ancora": "Nesta semana, assista com ele a um anúncio",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com os três cartões e as marcas em branco."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a05-p02",
+      "aula": 19,
+      "duracaoEstimadaS": 92,
+      "elenco": ["helena", "dede-visionario"],
+      "cenario": "imaginacao-futuro",
+      "objetos": [
+        "cartao-debito",
+        "contracheque-aprendiz",
+        "plano-tres-partes",
+        "parcelas-presas",
+        "mensagem-codigo",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "Imagine o Dedé daqui a três anos",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "O seu papel muda: de quem decide para quem ajuda a planejar",
+          "plano": "médio"
+        },
+        {
+          "ancora": "uma parte para a reserva, que sai primeiro",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Que decisão de dinheiro o seu filho já poderia tomar sozinho, desde agora?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Imagine o Dedé daqui a três anos",
+          "alvo": "contracheque-aprendiz",
+          "mecanismo": "aparecer",
+          "detalhe": "O quadro de imaginação se abre com borda pontilhada: o Dedé de quinze anos, de crachá de aprendiz, recebe o contracheque desenhado e um cartão de débito."
+        },
+        {
+          "ancora": "O seu papel muda: de quem decide para quem ajuda a planejar",
+          "alvo": "cartao-debito",
+          "mecanismo": "mover",
+          "detalhe": "Helena, fora do quadro de imaginação, dá um passo para o lado e deixa o Dedé no centro."
+        },
+        {
+          "ancora": "O seu papel muda: de quem decide para quem ajuda a planejar",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "uma parte para a reserva, que sai primeiro",
+          "alvo": "plano-tres-partes",
+          "mecanismo": "separar e juntar",
+          "detalhe": "O salário vira uma barra em escala fixa, dividida em três: reserva primeiro, meta, e o resto livre."
+        },
+        {
+          "ancora": "a parcela que cabe no mês, mas prende os meses seguintes",
+          "alvo": "parcelas-presas",
+          "mecanismo": "contar",
+          "detalhe": "Uma fileira de meses; uma parcela pequena ocupa um pedaço de cada mês seguinte, como um cadeado leve."
+        },
+        {
+          "ancora": "Que decisão de dinheiro o seu filho já poderia tomar sozinho, desde agora?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O quadro de imaginação se fecha; o cartão da pergunta mostra uma mão aberta com um espaço vazio. Pausa de 4 s."
+        },
+        {
+          "ancora": "Que decisão de dinheiro o seu filho já poderia tomar sozinho, desde agora?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, converse com ele sobre um primeiro salário imaginado",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é a barra das três partes, ainda sem números."
+        },
+        {
+          "ancora": "Nesta semana, converse com ele sobre um primeiro salário imaginado",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com a barra das três partes sem números."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a06-p01",
+      "aula": 20,
+      "duracaoEstimadaS": 109,
+      "elenco": ["helena", "dede-inventor", "debinha-crianca"],
+      "cenario": "mesa-estudo",
+      "objetos": [
+        "tres-momentos",
+        "registro-retomada",
+        "treino-simulado",
+        "medalha-riscada",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "Na nossa família, a semana quase nunca sai como planejada",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Se uma semana falhar, o plano recomeça do último registro",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "E resultado não se promete",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Na nossa família, a semana quase nunca sai como planejada",
+          "alvo": "tres-momentos",
+          "mecanismo": "aparecer",
+          "detalhe": "Um calendário da semana com rabiscos e mudanças; três momentos curtos se destacam em três dias."
+        },
+        {
+          "ancora": "Na nossa família, a semana quase nunca sai como planejada",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Se uma semana falhar, o plano recomeça do último registro",
+          "alvo": "registro-retomada",
+          "mecanismo": "trajeto",
+          "detalhe": "Uma semana fica cinza; a seta volta para a última linha do registro e continua dali."
+        },
+        {
+          "ancora": "Se uma semana falhar, o plano recomeça do último registro",
+          "alvo": "helena",
+          "pose": "palma"
+        },
+        {
+          "ancora": "vale separar treino de simulado",
+          "alvo": "treino-simulado",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Duas colunas: treino, com explicação, consulta e nova tentativa; simulado, com relógio e um envelope fechado da correção."
+        },
+        {
+          "ancora": "E resultado não se promete",
+          "alvo": "medalha-riscada",
+          "mecanismo": "troca de estado",
+          "detalhe": "Uma medalha e um placar de irmãos aparecem e saem do quadro; fica só a meta de estudo."
+        },
+        {
+          "ancora": "E resultado não se promete",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Que meta de estudo faria sentido para o seu filho, sem falar em nota?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão da pergunta mostra a meta de estudo em branco. Pausa de 4 s."
+        },
+        {
+          "ancora": "Que meta de estudo faria sentido para o seu filho, sem falar em nota?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, escolha com seu filho três momentos curtos e um assunto",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone são três marcas na semana e um assunto em branco."
+        },
+        {
+          "ancora": "Nesta semana, escolha com seu filho três momentos curtos e um assunto",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com as três marcas e o assunto em branco."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a06-p02",
+      "aula": 20,
+      "duracaoEstimadaS": 89,
+      "elenco": ["helena", "julio", "debinha-crianca"],
+      "cenario": "cozinha-casa",
+      "objetos": [
+        "folha-plano",
+        "quatro-movimentos",
+        "registro-quatro-colunas",
+        "cartao-pergunta",
+        "cartao-nesta-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "o Júlio e eu sentamos à mesa com uma folha",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Eu quero escrever a minha meta também!",
+          "plano": "médio"
+        },
+        {
+          "ancora": "O plano tem quatro movimentos",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "qual seria o primeiro assunto, e qual o primeiro apoio?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "o Júlio e eu sentamos à mesa com uma folha",
+          "alvo": "folha-plano",
+          "mecanismo": "aparecer",
+          "detalhe": "Mesa da cozinha; Helena e Júlio com uma folha em branco; Debinha puxa uma cadeira."
+        },
+        {
+          "ancora": "Eu quero escrever a minha meta também!",
+          "alvo": "debinha-crianca",
+          "pose": "falando"
+        },
+        {
+          "ancora": "O plano tem quatro movimentos",
+          "alvo": "quatro-movimentos",
+          "mecanismo": "aparecer",
+          "detalhe": "Quatro cartões em sequência, ligados por setas: conhecer, assistir junto, praticar e próximo passo."
+        },
+        {
+          "ancora": "O plano tem quatro movimentos",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "O registro é curto",
+          "alvo": "registro-quatro-colunas",
+          "mecanismo": "aparecer",
+          "detalhe": "A folha vira uma tabela de quatro colunas: assunto, dúvida, apoio e tentativa seguinte, todas em branco."
+        },
+        {
+          "ancora": "qual seria o primeiro assunto, e qual o primeiro apoio?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão da pergunta mostra a primeira linha da tabela em branco. Pausa de 4 s."
+        },
+        {
+          "ancora": "qual seria o primeiro assunto, e qual o primeiro apoio?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nesta semana, preencha com seu filho a primeira linha do registro",
+          "alvo": "cartao-nesta-semana",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é a tabela de quatro colunas com a primeira linha pulsando."
+        },
+        {
+          "ancora": "Nesta semana, preencha com seu filho a primeira linha do registro",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Nesta semana com a tabela de quatro colunas e a primeira linha em branco pulsando."
+    }
+  ]
+}

@@ -25,6 +25,18 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Em casa: o dinheiro que não se vê\n\nTornar visível para a criança o dinheiro que sai sem nota, com fichas para os pequenos e um extrato inventado para os maiores.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-casa-a01"
+    },
+    {
+      "key": "ponte-3",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
         "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
       }
     },
@@ -47,26 +59,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n[data-cenario][aria-pressed=true]{background:#d7e6ff;border-color:#235ac5}\n[data-cenario]{margin:.3rem .3rem .3rem 0}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma feira tem três bancas. A primeira compra seu livro por R$ 20, e a terceira vende a bola por R$ 18. A terceira não quer o livro. Como conseguir a bola sem trocar diretamente?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Vender o livro à primeira banca e pagar a bola na terceira</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Oferecer o livro na terceira até ela aceitar</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Entregar R$ 20 à primeira banca e buscar a bola na terceira</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<div id=\"apoio\" hidden><p>Siga dois fluxos separados: objeto entregue e dinheiro recebido ou pago.</p><fieldset><legend>Compare as duas condições</legend>\n    <button type=\"button\" data-cenario=\"0\" aria-pressed=\"false\" aria-controls=\"resultado-0\">Troca direta</button>\n    <div role=\"status\"><p id=\"resultado-0\" hidden>A banca pede uma bola em troca da mochila. Sem a bola, não há acordo.</p></div>\n    <button type=\"button\" data-cenario=\"1\" aria-pressed=\"false\" aria-controls=\"resultado-1\">Venda e compra</button>\n    <div role=\"status\"><p id=\"resultado-1\" hidden>Outra banca compra a bola por R$ 32. A mochila custa R$ 25, e a compra deixa R$ 7.</p></div></fieldset></div>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst cenarios = Array.from(document.querySelectorAll('[data-cenario]'))\nlet cenario = ''\nfunction selecionarCenario(id) {\n  cenario = cenarios.some((botao) => botao.dataset.cenario === id) ? id : ''\n  for (const botao of cenarios) {\n    const selecionado = botao.dataset.cenario === cenario\n    botao.setAttribute('aria-pressed', String(selecionado))\n    document.getElementById(botao.getAttribute('aria-controls')).hidden = !selecionado\n  }\n}\nfor (const botao of cenarios) botao.addEventListener('click', () => {\n  selecionarCenario(botao.dataset.cenario)\n  gravar()\n})\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden, cenario })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  selecionarCenario(evento.detail?.cenario)\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n[data-cenario][aria-pressed=true]{background:#d7e6ff;border-color:#235ac5}\n[data-cenario]{margin:.3rem .3rem .3rem 0}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>A associação tem R$ 820 e reserva R$ 100. O espaço custa R$ 420. A impressão fosca custa R$ 260 e a brilhante, R$ 295. O café é opcional. Quais impressões cabem, uma de cada vez?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>As duas</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Só a fosca</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Nenhuma</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<div id=\"apoio\" hidden><p>Com R$ 200 em caixa e R$ 40 de reserva, o limite de gastos é R$ 160. Uma despesa de R$ 100 deixa espaço para mais R$ 60.</p><fieldset><legend>Compare as duas condições</legend>\n    <button type=\"button\" data-cenario=\"0\" aria-pressed=\"false\" aria-controls=\"resultado-0\">Sem separar a reserva</button>\n    <div role=\"status\"><p id=\"resultado-0\" hidden>Com R$ 300 e uma compra de R$ 260, sobram R$ 40, e a reserva de R$ 50 já foi usada sem ninguém perceber.</p></div>\n    <button type=\"button\" data-cenario=\"1\" aria-pressed=\"false\" aria-controls=\"resultado-1\">Reserva separada primeiro</button>\n    <div role=\"status\"><p id=\"resultado-1\" hidden>Dos R$ 300, R$ 50 ficam guardados. Só R$ 250 podem ser gastos, e a compra de R$ 260 não cabe.</p></div></fieldset></div>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst cenarios = Array.from(document.querySelectorAll('[data-cenario]'))\nlet cenario = ''\nfunction selecionarCenario(id) {\n  cenario = cenarios.some((botao) => botao.dataset.cenario === id) ? id : ''\n  for (const botao of cenarios) {\n    const selecionado = botao.dataset.cenario === cenario\n    botao.setAttribute('aria-pressed', String(selecionado))\n    document.getElementById(botao.getAttribute('aria-controls')).hidden = !selecionado\n  }\n}\nfor (const botao of cenarios) botao.addEventListener('click', () => {\n  selecionarCenario(botao.dataset.cenario)\n  gravar()\n})\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden, cenario })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  selecionarCenario(evento.detail?.cenario)\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Uma feira tem três bancas. A primeira compra seu livro por R$ 20, e a terceira vende a bola por R$ 18. A terceira não quer o livro. Como conseguir a bola sem trocar diretamente?",
+          "prompt": "A associação tem R$ 820 e reserva R$ 100. O espaço custa R$ 420. A impressão fosca custa R$ 260 e a brilhante, R$ 295. O café é opcional. Quais impressões cabem, uma de cada vez?",
           "choices": [
             {
               "id": "a",
-              "label": "Vender o livro à primeira banca e pagar a bola na terceira"
+              "label": "As duas"
             },
             {
               "id": "b",
-              "label": "Oferecer o livro na terceira até ela aceitar"
+              "label": "Só a fosca"
             },
             {
               "id": "c",
-              "label": "Entregar R$ 20 à primeira banca e buscar a bola na terceira"
+              "label": "Nenhuma"
             }
           ],
           "correctChoiceId": "a",
-          "explanation": "O dinheiro permite que venda e compra aconteçam com pessoas diferentes e ainda sobrem R$ 2."
+          "explanation": "Sem a reserva, sobram R$ 720 para gastar. Depois do espaço, o teto da impressão é R$ 300: a fosca deixa R$ 140 no caixa e a brilhante, R$ 105, as duas acima da reserva."
         }
       }
     },
@@ -75,31 +87,31 @@
       "content": {
         "kind": "interactive",
         "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Peça ao jovem que conte quem recebe e quem paga em cada etapa da troca.",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Em casa, escolha uma compra pequena e conte em voz alta, do jeito da idade do seu filho, de onde saiu o dinheiro.",
         "hints": [],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um saldo de R$ 72 aparece no aplicativo. Foram feitos um Pix de R$ 18 e uma compra a débito de R$ 24, ambos confirmados. Qual saldo resta sem outros movimentos?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>R$ 54</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>R$ 30</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>R$ 48</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Registre cada confirmação como uma saída da mesma conta.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Saldo de abertura de R$ 540. Entrou um Pix de R$ 185 e houve débito de R$ 90. O aplicativo exibe limite de R$ 250 e uma fatura de R$ 310 para sexta. O saldo próprio de hoje cobre duas faturas iguais?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Não</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Sim</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Só se o limite entrar na conta</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Uma conta com R$ 80 de saldo e R$ 50 de limite contém R$ 80 próprios. Se sair um débito de R$ 25, restarão R$ 55 próprios.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Um saldo de R$ 72 aparece no aplicativo. Foram feitos um Pix de R$ 18 e uma compra a débito de R$ 24, ambos confirmados. Qual saldo resta sem outros movimentos?",
+          "prompt": "Saldo de abertura de R$ 540. Entrou um Pix de R$ 185 e houve débito de R$ 90. O aplicativo exibe limite de R$ 250 e uma fatura de R$ 310 para sexta. O saldo próprio de hoje cobre duas faturas iguais?",
           "choices": [
             {
               "id": "a",
-              "label": "R$ 54"
+              "label": "Não"
             },
             {
               "id": "b",
-              "label": "R$ 30"
+              "label": "Sim"
             },
             {
               "id": "c",
-              "label": "R$ 48"
+              "label": "Só se o limite entrar na conta"
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "Pix e débito movimentaram o mesmo saldo: 72 − 18 − 24 = 30."
+          "explanation": "O saldo próprio é R$ 540 + R$ 185 − R$ 90 = R$ 635, que cobre duas faturas de R$ 310 (R$ 620). O limite é crédito e fica fora dessa conta."
         }
       }
     }
@@ -131,6 +143,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "parte-3",
+      "title": "Em casa: o dinheiro que não se vê",
+      "objective": "Tornar visível para a criança o dinheiro que sai sem nota, com fichas para os pequenos e um extrato inventado para os maiores.",
+      "intent": "explanation",
+      "blockKeys": ["video-3", "ponte-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
       }
     },
     {

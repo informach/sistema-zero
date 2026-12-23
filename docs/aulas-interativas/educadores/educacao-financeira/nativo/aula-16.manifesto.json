@@ -2,11 +2,11 @@
   "version": 5,
   "courseSlug": "educacao-financeira-realizador-educadores",
   "lessonSlug": "educacao-financeira-realizador-educadores-aula-16",
-  "title": "Do concreto à representação / Adaptar a faixa sem reduzir o conceito",
+  "title": "Do concreto ao modelo, em cada faixa",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Do concreto à representação\n\nConstruir a passagem entre objetos, desenhos, tabelas e expressões.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-a02-p01"
+      "plannedVideo": "Título: Do concreto à representação\n\nConstruir a passagem entre objetos, desenhos, tabelas e expressões, explicitando o que cada representação conserva.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-a02-p01"
     },
     {
       "key": "ponte-1",
@@ -18,7 +18,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Adaptar a faixa sem reduzir o conceito\n\nVariar linguagem e apoio preservando a relação financeira.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-a02-p02"
+      "plannedVideo": "Título: Adaptar à faixa sem reduzir o conceito\n\nVariar linguagem, apoio e tamanho dos números conforme a faixa do Guia de Perfis, preservando a ideia financeira.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-a02-p02"
     },
     {
       "key": "ponte-2",
@@ -38,26 +38,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>A turma usa fichas para representar R$ 30 de saldo e duas saídas. Qual etapa liga a ação ao registro?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Ligar cada movimento a uma linha de extrato com valor e sinal</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Retirar as fichas e avaliar só o resultado mental</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Registrar cada valor sem indicar entrada ou saída</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Após mover as fichas, o grupo precisa representar os três movimentos e o resultado.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>No 8º ano, a turma lê bem uma tabela de preços mês a mês, mas se perde no gráfico de linhas dos mesmos dados. Qual ajuste faz a ponte?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Marcar no gráfico alguns pontos da tabela e pedir que a turma localize cada mês</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Trocar o gráfico por um texto explicativo</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Mostrar de uma vez o gráfico, a tabela e a fórmula da variação, para a turma comparar as três</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>A tabela já é compreendida; o gráfico é a representação nova.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "A turma usa fichas para representar R$ 30 de saldo e duas saídas. Qual etapa liga a ação ao registro?",
+          "prompt": "No 8º ano, a turma lê bem uma tabela de preços mês a mês, mas se perde no gráfico de linhas dos mesmos dados. Qual ajuste faz a ponte?",
           "choices": [
             {
               "id": "a",
-              "label": "Ligar cada movimento a uma linha de extrato com valor e sinal"
+              "label": "Marcar no gráfico alguns pontos da tabela e pedir que a turma localize cada mês"
             },
             {
               "id": "b",
-              "label": "Retirar as fichas e avaliar só o resultado mental"
+              "label": "Trocar o gráfico por um texto explicativo"
             },
             {
               "id": "c",
-              "label": "Registrar cada valor sem indicar entrada ou saída"
+              "label": "Mostrar de uma vez o gráfico, a tabela e a fórmula da variação, para a turma comparar as três"
             }
           ],
           "correctChoiceId": "a",
-          "explanation": "Relacionar ação e sinal prepara a leitura de um extrato com números diferentes."
+          "explanation": "Ligar cada ponto a uma linha da tabela mostra o que o gráfico conserva. A ideia continua a mesma; só a representação mudou."
         }
       }
     },
@@ -71,26 +71,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Você quer abordar custo de oportunidade com uma faixa que ainda não calcula porcentagem. Qual adaptação preserva a ideia?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Ensinar que toda opção mais barata é melhor</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Usar fichas limitadas e pedir que nomeiem o que deixam de fazer em cada opção</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Substituir a tarefa por recitar a definição</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>É possível comparar duas escolhas mutuamente excludentes usando quantias inteiras.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Você quer trabalhar custo de oportunidade com uma turma de 6 e 7 anos, que ainda não calcula porcentagem. Qual adaptação preserva a ideia?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Ensinar que a opção mais barata é sempre a melhor</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Dar poucas fichas e pedir que nomeiem o que deixam de fazer em cada opção</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Deixar o tema para o 5º ano, quando a turma já souber calcular porcentagens</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Duas escolhas que se excluem podem ser comparadas com quantias pequenas e inteiras.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Você quer abordar custo de oportunidade com uma faixa que ainda não calcula porcentagem. Qual adaptação preserva a ideia?",
+          "prompt": "Você quer trabalhar custo de oportunidade com uma turma de 6 e 7 anos, que ainda não calcula porcentagem. Qual adaptação preserva a ideia?",
           "choices": [
             {
               "id": "a",
-              "label": "Ensinar que toda opção mais barata é melhor"
+              "label": "Ensinar que a opção mais barata é sempre a melhor"
             },
             {
               "id": "b",
-              "label": "Usar fichas limitadas e pedir que nomeiem o que deixam de fazer em cada opção"
+              "label": "Dar poucas fichas e pedir que nomeiem o que deixam de fazer em cada opção"
             },
             {
               "id": "c",
-              "label": "Substituir a tarefa por recitar a definição"
+              "label": "Deixar o tema para o 5º ano, quando a turma já souber calcular porcentagens"
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "O conceito está em explicitar a alternativa deixada de lado. Fichas tornam o limite manipulável."
+          "explanation": "O conceito está na alternativa deixada de lado. Fichas limitadas tornam o limite visível sem nenhuma porcentagem."
         }
       }
     }
@@ -99,7 +99,7 @@
     {
       "key": "parte-1",
       "title": "Do concreto à representação",
-      "objective": "Construir a passagem entre objetos, desenhos, tabelas e expressões.",
+      "objective": "Construir a passagem entre objetos, desenhos, tabelas e expressões, explicitando o que cada representação conserva.",
       "intent": "explanation",
       "blockKeys": ["video-1", "ponte-1"],
       "workspaceKey": null,
@@ -112,8 +112,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Adaptar a faixa sem reduzir o conceito",
-      "objective": "Variar linguagem e apoio preservando a relação financeira.",
+      "title": "Adaptar à faixa sem reduzir o conceito",
+      "objective": "Variar linguagem, apoio e tamanho dos números conforme a faixa do Guia de Perfis, preservando a ideia financeira.",
       "intent": "explanation",
       "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,

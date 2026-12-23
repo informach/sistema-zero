@@ -371,7 +371,11 @@ describe('Desenhar: transformar e comparar', () => {
     // O "como era antes" e os números aparecem na folha.
     const palco = screen.getByRole('img', { name: COPY.a11y.drawArea })
     expect(palco.querySelector('[data-pin-original]') !== null).toBe(true)
-    expect(palco.querySelector('[data-pin-numeros]') !== null).toBe(true)
+    const medidas = palco.querySelector('[data-pin-numeros] rect')!
+    const numero = (nome: string) => Number(medidas.getAttribute(nome))
+    expect(numero('width')).toBeGreaterThan(0)
+    expect(numero('x') + numero('width')).toBeLessThanOrEqual(64)
+    expect(numero('y') + numero('height')).toBeLessThanOrEqual(64)
   })
 
   test('Tamanho com proporção (Maior) e sem ela (Mais largo), com o aviso da proporção', async () => {

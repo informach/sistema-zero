@@ -427,6 +427,7 @@ export function ColunaComparar({
   onFicar,
   onContraexemplo,
   onFazer,
+  onCriarCriterio,
   medidos,
 }: {
   work: ArquitetoWork
@@ -437,6 +438,7 @@ export function ColunaComparar({
   onFicar: () => void
   onContraexemplo: () => void
   onFazer: (() => void) | null
+  onCriarCriterio: () => void
   /**
    * Visionário (18/12/2026): critérios MEDIDOS, não votados (o peso). Para cada id, a frase da
    * medida no lugar dos botões; a nota dele já vem no `work`/`placar` de quem chama.
@@ -447,6 +449,7 @@ export function ColunaComparar({
   const notas = work.comparacao?.notas ?? {}
   const noDesenho = escolhida ?? 'B'
   const pode = placar.faltam === 0 && placar.vencedora !== null && placar.vencedora !== noDesenho
+  const empate = placar.faltam === 0 && !placar.vencedora
   const nota =
     placar.faltam > 0
       ? C.placarFaltam
@@ -479,13 +482,22 @@ export function ColunaComparar({
             {C.fazerAlternativa}
           </button>
         ) : null
+      ) : criterios.length === 0 ? (
+        <div className="pin-inventor-bloco">
+          <p className="pin-faisca-rotulo">{C.criteriosDaComparacao}</p>
+          <p className="pin-construtor-dica">{C.semCriterios}</p>
+          <button
+            type="button"
+            className="pin-construtor-botao pin-arquiteto-roxo"
+            onClick={onCriarCriterio}
+          >
+            {C.novoCriterio}
+          </button>
+        </div>
       ) : (
         <>
           <div className="pin-inventor-bloco">
             <p className="pin-faisca-rotulo">{C.criteriosDaComparacao}</p>
-            {criterios.length === 0 ? (
-              <p className="pin-construtor-dica">{C.semCriterios}</p>
-            ) : null}
             {criterios.map((criterio) => (
               <div key={criterio.id} className="pin-arquiteto-julgar">
                 <b>{criterio.nome}</b>
@@ -519,10 +531,10 @@ export function ColunaComparar({
             <button
               type="button"
               className="pin-construtor-botao pin-arquiteto-roxo"
-              aria-disabled={!pode}
-              onClick={onFicar}
+              disabled={!empate && !pode}
+              onClick={empate ? onCriarCriterio : onFicar}
             >
-              {botao}
+              {empate ? C.novoCriterio : botao}
             </button>
           </div>
           <button type="button" className="pin-construtor-mini" onClick={onContraexemplo}>

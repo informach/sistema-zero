@@ -225,6 +225,29 @@ describe('a porcentagem do vídeo no rodapé anda junto com o vídeo', () => {
     ])
   })
 
+  test('com o vídeo visto, mostra o objetivo que falta sem alterar os requisitos recebidos', () => {
+    const items = [item(0), outro]
+    const pendentes = liveVideoPendingItems({
+      items,
+      videos,
+      learningProgress: undefined,
+      localWatched: { video: { revision: 'r1', fraction: 1 } },
+    })
+    expect(pendentes).toEqual([outro])
+    expect(items).toEqual([item(0), outro])
+  })
+
+  test('sem outra ação, espera a confirmação em vez de mandar rever o vídeo', () => {
+    expect(
+      liveVideoPendingItems({
+        items: [item(0)],
+        videos,
+        learningProgress: assistido(1),
+        localWatched: undefined,
+      }),
+    ).toEqual([{ kind: 'lesson', text: 'Aguardando a confirmação do vídeo.' }])
+  })
+
   test('o progresso guardado mais novo que a frase também conta', () => {
     const itens = liveVideoPendingItems({
       items: [item(0)],

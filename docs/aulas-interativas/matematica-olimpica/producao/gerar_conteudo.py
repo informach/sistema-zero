@@ -18,8 +18,10 @@ LABEL=['Básico','Intermediário','Avançado']
 AGES={'faisca':(5,6),'explorador':(7,8),'construtor':(9,10),'inventor':(11,12),'arquiteto':(13,14),'visionario':(15,17),'realizador':(18,24)}
 GRADES={'faisca':(0,1),'explorador':(2,3),'construtor':(4,5),'inventor':(6,7),'arquiteto':(8,9),'visionario':(10,12),'realizador':(2,12)}
 
-# Faixas cujos vídeos são aulas animadas em flat 2D (fala, Na tela e storyboard da revisão de 22/12/2026).
-FLAT2D=('faisca','explorador','construtor','inventor','arquiteto','visionario','realizador')
+# Faixas cujos vídeos são aulas animadas em flat 2D (fala, Na tela e storyboard da revisão de 22/12/2026), o curso
+# para pais e responsáveis (Como acompanhar a preparação matemática, fonte em pais_video/) e o curso para professores
+# e educadores (Como ensinar matemática para olimpíadas, fonte em professores_video/).
+FLAT2D=('faisca','explorador','construtor','inventor','arquiteto','visionario','realizador','pais','professores')
 # Na conferência (`--check`), dump e write não escrevem: guardam aqui os arquivos que ficariam diferentes.
 CHECK=None
 
@@ -142,9 +144,41 @@ def adult_course(kind,rows):
         d['aulas'].append(dict(id=slug(t),numero=i,titulo=t,assunto=kind,teoria=th,erro='Não inferir capacidade, domínio ou causa de erro com uma observação isolada.',partes=[make_part('ideia',t,th),make_part('caso','Uma situação para analisar',case),make_part('aplicar','Leve a ideia para sua prática',task+' Confira sua proposta por este critério: '+rubric+' Quando terminar, clique em Concluir aula.')],unidades=[],experiencia=task,verificacao=dict(kind='justification',prompt=task,answer=rubric,solution=rubric,rubric=[rubric]),objetivo=rubric,prerequisitos='Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.'))
     return d
 
+def pais_course():
+    """O curso para pais e responsáveis em flat 2D (revisão de 22/12/2026): títulos e números das aulas continuam os do
+    `PARENTS`; a fala, os títulos dos clipes, o Na tela, o objetivo, o resumo e a prática da apostila vêm de
+    `pais_video/`, frase a frase com a folha do storyboard (`pais/apoiar-a-preparacao-matematica/producao-flat2d/`)."""
+    from pais_video import PAIS_VIDEO as VIDEO,montar,na_tela,chaves
+    c=adult_course('pais',PARENTS)
+    for a in c['aulas']:
+        v=VIDEO[a['numero']]
+        if v['id']!=a['id']:raise ValueError(f'pais_video: a aula {a["numero"]} é {a["id"]}, não {v["id"]}')
+        partes=[]
+        for key,clipe in zip(chaves(a['numero']),v['clipes'],strict=True):
+            fala,linhas=montar(clipe);partes.append(make_part(key,clipe['titulo'],fala,na_tela(linhas)))
+        a.update(partes=partes,objetivo=v['objetivo'],teoria=v['teoria'],experiencia=v['experiencia'],verificacao=dict(kind='justification',prompt=v['experiencia'],answer=v['criterio'],solution=v['criterio'],rubric=[v['criterio']]),prerequisitos='Não é preciso saber resolver os problemas: o curso ensina a acompanhar, não a dar a resposta.',falaDoVideo=True)
+    c['apresentador']='Helena, desenhada em flat 2D e com a voz do ElevenLabs, como professora e mãe; Debinha, Dedé e o Zappy dizem frases curtas com a própria voz.'
+    return c
+
+def professores_course():
+    """O curso para professores e educadores em flat 2D (revisão de 22/12/2026): títulos e números das aulas continuam os
+    do `TEACHERS`; a fala, os títulos dos clipes, o Na tela, o objetivo, o resumo e a prática da apostila vêm de
+    `professores_video/`, frase a frase com a folha do storyboard (`professores/ensinar-matematica-olimpica/producao-flat2d/`)."""
+    from professores_video import PROFESSORES_VIDEO as VIDEO,montar,na_tela,chaves
+    c=adult_course('professores',TEACHERS)
+    for a in c['aulas']:
+        v=VIDEO[a['numero']]
+        if v['id']!=a['id']:raise ValueError(f'professores_video: a aula {a["numero"]} é {a["id"]}, não {v["id"]}')
+        partes=[]
+        for key,clipe in zip(chaves(a['numero']),v['clipes'],strict=True):
+            fala,linhas=montar(clipe);partes.append(make_part(key,clipe['titulo'],fala,na_tela(linhas)))
+        a.update(partes=partes,objetivo=v['objetivo'],teoria=v['teoria'],experiencia=v['experiencia'],verificacao=dict(kind='justification',prompt=v['experiencia'],answer=v['criterio'],solution=v['criterio'],rubric=[v['criterio']]),prerequisitos='Não exige formação em matemática olímpica: cada aula mostra o problema, a pergunta que o professor faz e o que observar.',falaDoVideo=True)
+    c['apresentador']='Júlio, professor de matemática, desenhado em flat 2D e com a voz do ElevenLabs; o Dedé e a Debinha da turma de cada aula e o Zappy, na abertura, dizem frases curtas com a própria voz.'
+    return c
+
 def export_course(c,so_aulas=False):
     """Escreve curso-editorial, roteiros, falas e manifestos. `so_aulas` deixa README, modulos e fontes como estão."""
-    if c['band']=='pais':
+    if c['band'] in ('pais','professores'):
         def normalize_parent(v):
             if isinstance(v,str):return v.replace('–',' a ').replace(chr(0x2014),', ')
             if isinstance(v,list):return [normalize_parent(x) for x in v]
@@ -171,7 +205,8 @@ def export_course(c,so_aulas=False):
         index.append(f'- {number}. [{lesson["titulo"]}]({ref}.roteiro.md)')
         script=[f'# Aula {number} · {lesson["titulo"]}\n',f'**Objetivo observável:** {lesson["objetivo"]}\n',f'**Pré-requisitos e apoio:** {lesson["prerequisitos"]} {c["apoio"]}\n','**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.\n','**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.\n']
         if faisca:
-            script[3:5]=[f'**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-{number:02d}.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.\n','**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.\n','**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.\n']
+            situacao_voz = 'A equipe guarda as tomadas e o projeto editável no acervo de produção.' if number in (1, 2, 3, 4, 5) else 'Nenhuma voz ou gravação está pronta.'
+            script[3:5]=[f'**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-{number:02d}.storyboard.md) e `producao-flat2d/cenas.json`. {situacao_voz}\n','**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.\n','**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.\n']
         if c['band']=='inventor' and faisca:
             # Inventor em flat 2D: a versão Inventor (11 e 12 anos) do acervo, e a vez é de quem assiste.
             script[4:6]=['**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Inventor (11 e 12 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz (uma aposta, uma objeção ou um plano, nunca a resposta); todo jovem ilustrado é um dos dois. O Zappy entra só nos clipes que o storyboard indica, como parceiro de teste ou contraponto, com uma frase curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.\n','**Pausas:** cada `[short pause]` depois de uma pergunta, de uma aposta ou de um pedido de explicação é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.\n']
@@ -184,6 +219,12 @@ def export_course(c,so_aulas=False):
         elif c['band']=='realizador' and faisca:
             # Realizador em flat 2D: André e Débora, as versões adultas do Dedé e da Debinha; o Zappy raramente no vídeo.
             script[4:6]=['**Personagens:** Helena conduz e fala. André e Débora, as versões adultas do Dedé e da Debinha no acervo flat 2D (`art/aulas/flat-2d/`, `andre` e `debora`, adultos jovens de 18 a 24 anos), vivem a situação real de cada clipe e, só nos clipes que o storyboard indica, dizem uma frase curta de adulto com a própria voz (uma decisão, uma dúvida prática ou um atalho tentador, nunca a resposta); todo adulto ilustrado é um dos dois. O Zappy fica nas atividades e aparece raramente no vídeo: além da abertura do curso, só nos clipes que o storyboard indica, como contraponto breve, com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.\n','**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de uma escolha de caminho ou de um pedido de conferência é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.\n']
+        elif c['band']=='pais' and faisca:
+            # Pais e responsáveis em flat 2D: a Helena como professora e mãe; o storyboard fica ao lado dos roteiros.
+            script[3:6]=[f'**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](producao-flat2d/aula-{number:02d}.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.\n','**Personagens:** Helena conduz e fala, como professora e como mãe. A família é a dos cursos para pais: o Júlio, pai, atua sem fala; a Debinha (8 anos) usa a versão criança do acervo flat 2D (`art/aulas/flat-2d/`); o Dedé (12 anos), a versão Inventor. Nos clipes que o storyboard indica, a Debinha ou o Dedé dizem uma frase curta com a própria voz (o que sentem, querem ou planejam, nunca a resposta); toda criança ilustrada é um dos dois. O Zappy entra só na abertura do curso e onde o storyboard indica, com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.\n','**Pausas:** cada `[short pause]` depois de uma pergunta para quem assiste é a vez de pensar na própria casa. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.\n']
+        elif c['band']=='professores' and faisca:
+            # Professores e educadores em flat 2D: o Júlio conduz; os alunos são o Dedé e a Debinha da faixa da turma.
+            script[3:6]=[f'**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz do Júlio gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-{number:02d}.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.\n','**Personagens:** o Júlio, professor de matemática, conduz e fala, com o figurino de professor do acervo flat 2D (`art/aulas/flat-2d/`). Os alunos da cena são o Dedé e a Debinha na versão da faixa da turma (criança até o Construtor, depois Inventor, Arquiteto e Visionário); a turma em volta aparece em silhuetas, sem rosto. No clipe que o storyboard indica, um deles diz uma frase curta com a própria voz (o que sente, aposta ou objeta, nunca a resposta). O Zappy só entra na abertura do curso, com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.\n','**Pausas:** cada `[short pause]` depois de uma pergunta para quem assiste é a vez de pensar na própria turma. A imagem fica parada, o Júlio fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.\n']
         elif c['band'] in ['inventor','arquiteto','visionario']:
             script.append('**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.\n')
         if c['band'] in ['realizador','pais','professores'] and not faisca:
@@ -241,7 +282,13 @@ def export_course(c,so_aulas=False):
             blocks.append(dict(key='verificacao',content=quiz))
             # A resposta é formativa e acompanha o último vídeo, sem criar uma parte sem critério.
             sections[-1]['blockKeys'].append('verificacao')
-        write(path.with_suffix('.roteiro.md'),'\n'.join(script))
+        if c['band'] in ('pais','professores') and CHECK is not None:
+            # Pais e professores: o praticas-adultos/gerar.ts troca a verificação pelo Faça você no fim do roteiro (e tem o próprio
+            # --check); aqui vale tudo o que vem antes.
+            antes=lambda t:t.split('\n## Faça você na aula\n')[0].split('\n## Verificação formativa\n')[0].rstrip()
+            atual=path.with_suffix('.roteiro.md')
+            if not atual.exists() or antes(atual.read_text(encoding='utf-8'))!=antes('\n'.join(script)):CHECK.append(atual)
+        else:write(path.with_suffix('.roteiro.md'),'\n'.join(script))
         write(path.with_suffix('.elevenlabs.txt'),'\n\n[long pause]\n\n'.join(audio)+'\n')
         manifest=dict(version=5,courseSlug=c['slug'],lessonSlug=c['slug']+'-'+stem,title=lesson['titulo'],blocks=blocks,sections=sections)
         # Faísca e Explorador: a aposentadoria da pergunta antiga continua; o faca-voce-<faixa>.ts põe o jogo depois.
@@ -260,7 +307,8 @@ def export_course(c,so_aulas=False):
         if retire:manifest['retireBlockKeys']=retire
         if CHECK is not None and path.with_suffix('.manifesto.json').exists():
             # Conferência: o jogo do Faça você é do faca-voce-<faixa>.ts (que tem o próprio --check).
-            sem_jogo=dict(old_manifest,blocks=[b for b in old_manifest['blocks'] if b['key']!='faca-voce'],sections=[s for s in old_manifest['sections'] if s['key']!='faca-voce'])
+            # Nos pais, as duas práticas (faca-voce-explorar e faca-voce-aplicar) são do praticas-adultos/gerar.ts.
+            sem_jogo=dict(old_manifest,blocks=[b for b in old_manifest['blocks'] if not b['key'].startswith('faca-voce')],sections=[s for s in old_manifest['sections'] if s['key']!='faca-voce'])
             if sem_jogo!=json.loads(json.dumps(manifest,ensure_ascii=False)):CHECK.append(path.with_suffix('.manifesto.json'))
         else:dump(path.with_suffix('.manifesto.json'),manifest)
     if so_aulas:return c
@@ -277,7 +325,7 @@ def export_course(c,so_aulas=False):
             modules.append(f'- [{lesson["titulo"]}]({ref}.roteiro.md)')
         modules.append('')
     write(out/'modulos.md','\n'.join(modules)+'\n')
-    write(out/'fontes.md','# Fontes internas de produção\n\nGuia de Perfis Pedagógicos Sistema Zero fornecido pelo usuário; programa e regulamento Canguru; regulamentos, provas e soluções OBMEP e Mirim; materiais teóricos do Portal da OBMEP e acervo versionado da plataforma.\n\nInventário e recortes estudados: `docs/aulas-interativas/matematica-olimpica/pesquisa/fontes.json` e `estudo-do-acervo.md`. As questões novas são autorais. Exemplos de missões com observações editoriais foram retirados; o curso mantém os exemplos autorais e as referências sem observação.\n\nMídia: professora Helena. Falas prontas para produção, sem declarar gravações realizadas.\n')
+    write(out/'fontes.md','# Fontes internas de produção\n\nGuia de Perfis Pedagógicos Sistema Zero fornecido pelo usuário; programa e regulamento Canguru; regulamentos, provas e soluções OBMEP e Mirim; materiais teóricos do Portal da OBMEP e acervo versionado da plataforma.\n\nInventário e recortes estudados: `docs/aulas-interativas/matematica-olimpica/pesquisa/fontes.json` e `estudo-do-acervo.md`. As questões novas são autorais. Exemplos de missões com observações editoriais foram retirados; o curso mantém os exemplos autorais e as referências sem observação.\n\nMídia: '+('professor Júlio, em flat 2D, com a voz do ElevenLabs' if c['band']=='professores' else 'professora Helena')+'. Falas prontas para produção, sem declarar gravações realizadas.\n')
 
 AREA={
  'decimal':'ma-contagem-numeracao','igualdade':'ma-padroes-igualdade','ciclo':'ma-padroes-igualdade','fila':'ma-localizacao-caminhos','relogio':'ma-tempo-dinheiro','regua':'ma-medidas',
@@ -337,15 +385,19 @@ def regerar_faixa(band,check=False):
     core volta aos manifestos), escreve os roteiros de novo para o Faça você deles citar o jogo de agora e formata os
     JSON com o Biome. Não mexe nas outras faixas, na apostila nem em README, modulos e fontes.
     Com `check`, não escreve nada: confere que os arquivos da faixa estão em dia com a fonte e roda o
-    faca-voce-<faixa>.ts --check."""
+    faca-voce-<faixa>.ts --check. Com `pais` (o curso para pais e responsáveis, fonte em pais_video/), o Faça você são as
+    duas práticas do praticas-adultos/gerar.ts, e os manifestos ficam na pasta do curso. Com `professores` (o curso para
+    professores e educadores, fonte em professores_video/), o Faça você também vem do praticas-adultos/gerar.ts, e os
+    manifestos ficam em `aulas/`."""
     global CHECK
     import subprocess
-    facavoce=['bun',str(Path(__file__).with_name(f'faca-voce-{band}.ts'))]
+    facavoce=['bun',str(Path(__file__).with_name('praticas-adultos')/'gerar.ts')] if band in ('pais','professores') else ['bun',str(Path(__file__).with_name(f'faca-voce-{band}.ts'))]
+    curso=pais_course if band=='pais' else professores_course if band=='professores' else lambda:make_course(band)
     linha=lambda c:{k:v for k,v in c.items() if k!='aulas'}|dict(aulas=len(c['aulas']),partes=sum(len(a['partes']) for a in c['aulas']))
     if check:
         CHECK=[]
         try:
-            c=export_course(make_course(band),so_aulas=True)
+            c=export_course(curso(),so_aulas=True)
             catalog=json.loads((COMMON/'catalogo-cursos.json').read_text(encoding='utf-8'))
             if next(r for r in catalog if r.get('band')==band)!=json.loads(json.dumps(linha(c),ensure_ascii=False)):CHECK.append(COMMON/'catalogo-cursos.json')
             diferentes=[str(p.relative_to(ROOT)).replace('\\','/') for p in CHECK]
@@ -357,14 +409,14 @@ def regerar_faixa(band,check=False):
         print(json.dumps(dict(faixa=band,conferido=True,aulas=len(c['aulas']),partes=sum(len(a['partes']) for a in c['aulas'])),ensure_ascii=False))
         return
     for _ in range(2):
-        c=export_course(make_course(band),so_aulas=True)
+        c=export_course(curso(),so_aulas=True)
         subprocess.run(facavoce,cwd=ROOT,check=True)
     catalog=json.loads((COMMON/'catalogo-cursos.json').read_text(encoding='utf-8'))
     for i,row in enumerate(catalog):
         if row.get('band')==band:catalog[i]=linha(c)
     dump(COMMON/'catalogo-cursos.json',catalog)
     out=ROOT/c['pasta']
-    jsons=[str(p.relative_to(ROOT)) for p in sorted((out/'aulas').glob('*.manifesto.json'))]+[str((out/'curso-editorial.json').relative_to(ROOT)),str((COMMON/'catalogo-cursos.json').relative_to(ROOT))]
+    jsons=[str(p.relative_to(ROOT)) for p in sorted((out if band=='pais' else out/'aulas').glob('*.manifesto.json'))]+[str((out/'curso-editorial.json').relative_to(ROOT)),str((COMMON/'catalogo-cursos.json').relative_to(ROOT))]
     subprocess.run(['bunx','biome','format','--write',*jsons],cwd=ROOT,check=True,shell=__import__('os').name=='nt')
     print(json.dumps(dict(faixa=band,aulas=len(c['aulas']),partes=sum(len(a['partes']) for a in c['aulas'])),ensure_ascii=False))
 
@@ -373,7 +425,7 @@ def regerar_faisca():
     regerar_faixa('faisca')
 
 def main():
-    courses=[make_course(b) for b in BANDS]+[adult_course('pais',PARENTS),adult_course('professores',TEACHERS)]
+    courses=[make_course(b) for b in BANDS]+[pais_course(),professores_course()]
     for c in courses:export_course(c)
     old=curate();bank=[];summary=[];refs=[]
     for bi,band in enumerate(BANDS):
@@ -424,7 +476,7 @@ def main():
     print(json.dumps(dict(cursos=len(courses),aulas=sum(len(c['aulas']) for c in courses),partes=sum(len(a['partes']) for c in courses for a in c['aulas']),novas=len(bank),curadas=sum(len(x) for x in old.values())),ensure_ascii=False))
 
 if __name__=='__main__':
-    # --faixa faisca|explorador|construtor|inventor|arquiteto|visionario|realizador  regera só essa faixa (--so-faisca = --faixa faisca); com --check, só confere.
+    # --faixa faisca|explorador|construtor|inventor|arquiteto|visionario|realizador|pais|professores  regera só essa faixa (pais: o curso para pais e responsáveis; professores: o curso para professores e educadores) (--so-faisca = --faixa faisca); com --check, só confere.
     faixa='faisca' if '--so-faisca' in sys.argv else sys.argv[sys.argv.index('--faixa')+1] if '--faixa' in sys.argv else None
     if faixa and faixa not in FLAT2D:sys.exit(f'--faixa aceita {", ".join(FLAT2D)}; as outras faixas regeram com o gerador completo.')
     regerar_faixa(faixa,'--check' in sys.argv) if faixa else main()

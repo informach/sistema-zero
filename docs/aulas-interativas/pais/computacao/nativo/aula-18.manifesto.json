@@ -50,7 +50,7 @@
       "key": "leitura-2",
       "content": {
         "kind": "rich_text",
-        "markdown": "Se a procura cansar, cubra a outra linha com uma folha. Deixe a criança indicar o destino por gesto ou palavra e depois esconder uma peça para você."
+        "markdown": "Com crianças de nove ou dez anos, quando a frustração chegar, ofereça uma pausa antes de insistir. Na volta, ofereça um apoio pequeno, como uma régua que cobre as outras linhas, e deixe que a criança decida se usa. Pedir apoio também é uma escolha, e a decisão das duas pistas continua dela."
       }
     },
     {
@@ -59,30 +59,30 @@
         "kind": "interactive",
         "title": "Quando a tentativa trava",
         "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
-        "hints": ["Como deixar uma ajuda disponível sem indicar a resposta?"],
+        "hints": ["A pergunta deixa a correção com ela ou com você?"],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Na caça ao tesouro, a criança troca linha por coluna e amassa a folha.\",\"scene\":\"\",\"items\":[[\"Oferecer uma pausa e depois marcar só a linha com uma régua.\",\"A régua reduz a procura. A criança ainda decide qual coluna usar.\",\"\"],[\"Exigir mais cinco tentativas antes do descanso.\",\"A frustração aumenta e o motivo da troca fica escondido.\",\"\"],[\"Terminar todas as casas por ela.\",\"A brincadeira acaba sem uma nova tentativa da criança.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Ontem, a menina de dez anos achou o tesouro da grade usando a régua. Hoje quer tentar sem, erra duas vezes e pede a régua de volta.\",\"scene\":\"\",\"items\":[[\"Entregar a régua e perguntar depois como foi com e sem ela.\",\"Ela escolhe o apoio e consegue comparar as duas tentativas.\",\"\"],[\"Dizer que ontem ela conseguiu, então hoje não precisa.\",\"A frustração cresce, e o pedido de ajuda vira problema.\",\"\"],[\"Mostrar a casa certa para ela não desanimar.\",\"O tesouro aparece, mas a escolha das duas pistas não foi dela.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
-          "prompt": "Como retomar em outro dia com menos ajuda?",
+          "prompt": "Ela trocou a linha pela coluna. Que pergunta ajuda a achar o engano sem dar a casa?",
           "choices": [
             {
               "id": "a",
-              "label": "Mostrar a primeira casa e pedir que copie a posição."
+              "label": "Por que você não presta atenção?"
             },
             {
               "id": "b",
-              "label": "Oferecer a régua se ela quiser."
+              "label": "Qual das duas pistas você usou primeiro?"
             },
             {
               "id": "c",
-              "label": "Ditar a resposta."
+              "label": "Quer que eu mostre onde está o tesouro dessa vez?"
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "Pedir apoio também é uma escolha. A mudança de casa revela se a orientação ficou clara."
+          "explanation": "A pergunta aponta a ordem das pistas e deixa a correção com ela."
         }
       }
     },
@@ -90,7 +90,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nDesenhem uma grade de três por três em papel ou com barbante. Combinem primeiro o sentido de leitura.\n\n**Para retomar**\n\nO que a pessoa tentou sozinha? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
+        "markdown": "**Para experimentar sem tela**\n\nDesenhem uma grade de três por três no papel ou com barbante no chão e escondam um objeto. Combinem primeiro de que lado se começa a contar e deem duas pistas: a linha e a coluna.\n\n**Para retomar**\n\nO que a criança ou o adolescente tentou sozinho? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
       }
     }
   ],
@@ -112,7 +112,7 @@
     {
       "key": "parte-2",
       "title": "Em família · Quando a tentativa trava",
-      "objective": "Desenhem uma grade de três por três em papel ou com barbante. Combinem primeiro o sentido de leitura.",
+      "objective": "Desenhem uma grade de três por três no papel ou com barbante no chão e escondam um objeto. Combinem primeiro de que lado se começa a contar e deem duas pistas: a linha e a coluna.",
       "intent": "application",
       "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,

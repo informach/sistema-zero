@@ -314,6 +314,16 @@ describe('as tarefas', () => {
     }
   })
 
+  test('Comparar sem critérios leva à criação do primeiro em vez de declarar empate', async () => {
+    await abrir(cenario([retangulo('a', AMARELO)]))
+    fireEvent.click(tarefas().getByRole('button', { name: A.tarefas.comparar }))
+    fireEvent.click(screen.getAllByRole('button', { name: A.fazerAlternativa })[0] as HTMLElement)
+    await esperar(() => expect(trabalho()?.comparacao?.b).toBe('agora'))
+    expect(screen.queryByText(A.placarEmpate)).toBeNull()
+    fireEvent.click(botao(A.novoCriterio))
+    expect(screen.getByText(A.meusCriterios)).toBeTruthy()
+  })
+
   test('Comparar: "Fazer uma alternativa", julgar e "Ficar com a A" vão para o diário', async () => {
     await abrir(
       cenario([retangulo('a', AMARELO)], {
@@ -336,6 +346,11 @@ describe('as tarefas', () => {
     expect(screen.queryByRole('region', { name: A.alternativaAria('A') }) !== null).toBe(true)
     expect(screen.queryByRole('region', { name: A.alternativaAria('B') }) !== null).toBe(true)
     const julgar = within(screen.getByRole('group', { name: 'Lê-se no ícone' }))
+    fireEvent.click(julgar.getByRole('button', { name: 'Empate' }))
+    await esperar(() => expect(trabalho()?.comparacao?.notas.k1).toBe('E'))
+    expect(screen.getByText(A.placarEmpate)).toBeTruthy()
+    expect(botao(A.novoCriterio).hasAttribute('disabled')).toBe(false)
+    expect(trabalho()?.comparacao?.escolhida).toBeNull()
     fireEvent.click(julgar.getByRole('button', { name: 'A' }))
     await esperar(() => expect(trabalho()?.comparacao?.notas.k1).toBe('A'))
     expect(screen.getByText(A.placar(1, 0, 0, 0)).getAttribute('role')).toBe('status')

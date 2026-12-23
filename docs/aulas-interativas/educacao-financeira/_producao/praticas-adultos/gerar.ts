@@ -92,11 +92,15 @@ for (const curso of catalogo.courses) {
     assert.equal(aula.lessonSlug, `${curso.slug}-aula-${i + 1}`, arquivo)
     assert.equal(aula.courseSlug, curso.slug, arquivo)
     const videos = aula.blocks.filter((bloco) => 'plannedVideo' in bloco)
+    // Nas duas formações, as aulas de fundação têm um terceiro vídeo próprio depois dos dois do Realizador: Em
+    // casa, nos pais, e Na sala, nos educadores.
+    const comVideoProprio = i < 14
     assert.deepEqual(
       videos.map((bloco) => bloco.key),
-      ['video-1', 'video-2'],
+      comVideoProprio ? ['video-1', 'video-2', 'video-3'] : ['video-1', 'video-2'],
       arquivo,
     )
+    const ultimaPonte = `ponte-${videos.length}`
     const partesDeVideo = curso.videoParts.filter((parte) => parte.lessonSlug === aula.lessonSlug)
     assert.deepEqual(
       partesDeVideo.map((parte) => parte.videoKey),
@@ -121,7 +125,7 @@ for (const curso of catalogo.courses) {
     aula.blocks = aula.blocks
       .filter((item) => !chaves.includes(item.key))
       .map((item) => {
-        if (item.key !== 'ponte-2' || !('content' in item) || item.content.kind !== 'dialogue')
+        if (item.key !== ultimaPonte || !('content' in item) || item.content.kind !== 'dialogue')
           return item
         return {
           ...item,

@@ -31,8 +31,12 @@ Escolher e justificar intervenções adequadas ao objetivo, perfil e evidência 
 - [Apostila em Word](materiais/apostila.docx) · [PDF](materiais/apostila.pdf)
 - [Fonte editorial completa](curso-editorial.json)
 
+## Produção em flat 2D
+
+Revisto em 22/12/2026 para a aula animada em flat 2D: o Júlio, professor de matemática, abre o curso e conduz as aulas; cada aula se passa numa turma de uma faixa (da educação infantil ao Ensino Médio, com o Dedé e a Debinha na versão da idade), mostra um problema de verdade da idade, o erro comum e a pergunta que o professor faz, nunca a conta pronta, pede uma decisão a quem assiste e termina no que fazer nesta semana com a própria turma. Fonte da fala: `matematica-olimpica/producao/professores_video/` (`gerar_conteudo.py --faixa professores`). Storyboards, `cenas.json`, acervo e conferência: [producao-flat2d](producao-flat2d/README.md); review: [REVIEW](producao-flat2d/REVIEW.md); Guia, BNCC e provas: [ALINHAMENTO](producao-flat2d/ALINHAMENTO.md).
+
 ## Estado de produção
 
-Os catálogos, as bibliotecas e as trilhas estão publicados em staging para homologação. A gravação dos vídeos e da voz definitiva continua pendente. Não houve ensaio com alunos. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.
+Os catálogos, as bibliotecas e as trilhas estão publicados em staging para homologação. A gravação dos vídeos e da voz definitiva continua pendente; roteiros, falas e storyboards estão prontos para o ElevenLabs e o EdiSVG. Não houve ensaio com alunos. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.
 
 O certificado, a carga horária oficial e o ministrante não foram inventados. A duração de fala pode ser estimada pelo texto, mas precisa de ensaio na voz selecionada.

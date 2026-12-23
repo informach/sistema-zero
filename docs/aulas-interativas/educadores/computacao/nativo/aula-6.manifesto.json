@@ -118,7 +118,7 @@
       "key": "leitura-2",
       "content": {
         "kind": "rich_text",
-        "markdown": "Dê a cada participante apenas o que seria visível no seu ponto da rede. Compare a visão do aparelho com a do servidor quando a confirmação se perde na volta."
+        "markdown": "Com turmas de 5 a 10 anos, encene o caminho de um pedido com bilhetes: cada criança é um ponto do caminho e só vê o que passa pela mão dela. O erro comum é achar que, se a tela não respondeu, o outro lado desligou. Segure a resposta num trecho e pergunte quem sabe onde o bilhete parou. A evidência é a criança que propõe perguntar trecho por trecho. No quinto ano, isso trabalha a EF05CO02: pontos ligados por caminhos, como numa rede.\n\nCom turmas de 11 a 17 anos, quando um serviço cai, pergunte o que a turma sabe de verdade: o que foi enviado, o que voltou confirmado e o que ficou sem resposta. O erro comum é reenviar até aparecer confirmado, o que pode duplicar pedidos. Combine como registrar o que ficou sem resposta para conferir depois. A evidência é a dupla que explica a diferença entre enviado e confirmado. No oitavo ano, isso trabalha a EF08CO06: a estrutura e o funcionamento da internet."
       }
     },
     {
@@ -127,30 +127,30 @@
         "kind": "interactive",
         "title": "Percorrer uma rede",
         "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
-        "hints": ["É possível registrar uma dúvida sem prometer a vaga?"],
+        "hints": ["Até onde vai o trecho que os risquinhos do wi-fi conseguem mostrar?"],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"A turma confunde ícone de Wi-Fi com confirmação no servidor.\",\"scene\":\"\",\"items\":[[\"Encenar o caminho e interromper a volta da resposta.\",\"A solicitação chegou e o aparelho ficou sem confirmação. Surge a necessidade de consulta.\",\"\"],[\"Repetir envios sem identificar o pedido.\",\"O serviço pode criar duplicatas na retomada.\",\"\"],[\"Mostrar só a tela do aparelho conectado.\",\"A turma não consegue localizar a falha.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Numa turma de sexto ano, a atividade online de matemática fica carregando para metade da turma. Um estudante diz que o wi-fi do tablet está com todos os risquinhos, então o problema é do site.\",\"scene\":\"\",\"items\":[[\"Pedir que a turma teste um trecho de cada vez, abrindo outra página no mesmo tablet e a atividade em outro aparelho.\",\"A turma descobre que outras páginas abrem e que o problema está mais adiante no caminho.\",\"\"],[\"Confirmar que a culpa é do site e encerrar a atividade.\",\"A conclusão vem sem teste, e a turma não aprende a procurar o trecho.\",\"\"],[\"Reiniciar todos os tablets da sala.\",\"Pode parecer que resolveu, mas ninguém sabe onde estava a falha.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
-          "prompt": "Qual registro permite continuar após a queda com segurança?",
+          "prompt": "O site voltou, mas não se sabe se as respostas de antes chegaram. O que a turma registra para continuar com segurança?",
           "choices": [
             {
               "id": "a",
-              "label": "Comprovante provisório emitido com o saldo da última consulta."
+              "label": "Uma resposta nova enviada a cada tentativa."
             },
             {
               "id": "b",
-              "label": "Pendência com código para conciliar."
+              "label": "Uma lista do que ficou sem confirmação, para conferir depois."
             },
             {
               "id": "c",
-              "label": "Um pedido novo por tentativa."
+              "label": "O horário em que o wi-fi voltou."
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "Conferir cada pendência evita prometer vagas antes da sincronização."
+          "explanation": "Separar o que foi confirmado do que ficou pendente evita respostas repetidas e respostas perdidas."
         }
       }
     },
@@ -158,7 +158,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nDistribua papéis de aparelho, roteador, provedor e servidor. Registrem onde cada bilhete parou.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
+        "markdown": "**Para experimentar sem tela**\n\nCom os menores, distribuam os papéis de tablet, roteador, provedor e servidor e passem um bilhete de ida e volta; interrompam a volta e perguntem o que cada ponto sabe. Com os maiores, desenhem o caminho de um pedido e marquem, em cada trecho, que teste mostraria se ele funciona.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
       }
     }
   ],
@@ -180,7 +180,7 @@
     {
       "key": "parte-2",
       "title": "Na sala de aula · Percorrer uma rede",
-      "objective": "Distribua papéis de aparelho, roteador, provedor e servidor. Registrem onde cada bilhete parou.",
+      "objective": "Com os menores, distribuam os papéis de tablet, roteador, provedor e servidor e passem um bilhete de ida e volta; interrompam a volta e perguntem o que cada ponto sabe. Com os maiores, desenhem o caminho de um pedido e marquem, em cada trecho, que teste mostraria se ele funciona.",
       "intent": "application",
       "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,

@@ -8,37 +8,43 @@ Fala completa e Na tela: [roteiro da aula](../aulas/02-juntar-retirar.roteiro.md
 
 ## Clipe video-2-ideia · Chegaram mais patinhos
 
-Duração estimada: 45 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `lagoa-da-praca` · Figurino: Debinha criança `debinha-praca`
+Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `lagoa-da-praca` · Figurino: Debinha criança `debinha-praca`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Na lagoa da praça, a Debinha está olhando os patinhos.” | conjunto | Lagoa vista de frente; Debinha na margem; três patinhos nadando no meio. | Helena `apresentar` (curiosa); Debinha `repouso` | lagoa | situar |
-| 2 | “Olha, estão chegando mais dois!” | conjunto | Debinha fala e aponta; dois patinhos entram pela direita e param um pouco afastados dos três. | Helena `escuta` (satisfeita); Debinha `falando` (descoberta) | os três patinhos | mostrar o que chegou |
-| 3 | “eu deixo os que chegaram um pouquinho separados” | conjunto | Um arco leve envolve os dois que chegaram. | Helena `apontar-d` (atencao) | os dois grupos | separar o que mudou |
-| 4 | “Quantos patinhos tem na lagoa agora?” | conjunto | Os dois grupos separados, parados. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
-| 5 | “Vamos contar todos: um, dois, três, quatro, cinco.” | detalhe | Os dois novos nadam até a turma; cada patinho acende com o numeral quando o número é falado. | Helena `contar-dedos` (atencao) | patinhos já contados | contar junto |
-| 6 | “Quando chega alguém, a turma fica maior.” | conjunto | A turma de cinco parada; o arco dos dois que chegaram some. | Helena `apresentar` (satisfeita); Debinha `comemorar` | a turma | nomear a ideia |
-| 7 | “Mostre com os dedos quantos patinhos chegaram.” | medio | Os dois que chegaram ganham contorno. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `contar-dedos` | tudo | passar a vez |
+| 1 | “Oi! Hoje a gente vai passear” | medio | Helena cumprimenta de perto e apresenta a lagoa da praça | Helena `apresentar` (curiosa) | lagoa | acolher |
+| 2 | “Olhe para a água. Quantos patinhos você vê?” | conjunto | Debinha observa os três patinhos na água. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso` | tudo | observar |
+| 3 | “Olha, estão chegando mais dois!” | conjunto | Debinha fala enquanto dois patinhos nadam pela direita e param afastados dos três | Helena `escuta` (satisfeita); Debinha `falando` (descoberta) | os três patinhos | mostrar a chegada |
+| 4 | “Aponte só para os patinhos que acabaram de chegar.” | conjunto | Aguardar sem realce nos dois grupos. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | identificar a mudança |
+| 5 | “São esses dois aqui.” | detalhe | Destacar a dupla e aproximá-la dos outros três sem sobreposição | Helena `apresentar` (atencao) | os três primeiros | conferir |
+| 6 | “Quantos patinhos tem na lagoa agora?” | conjunto | Mostrar o grupo inteiro sem numerais. **pausa de 4 s** | Helena `escuta` (curiosa) | tudo | prever |
+| 7 | “Aponte comigo!” | detalhe | Um numeral por patinho na ordem da contagem da Helena | Helena `repouso` | patinhos | conferir o total |
+| 8 | “Quando chega alguém, a turma fica maior.” | conjunto | Voltar ao conjunto com os cinco patinhos | Helena `apresentar` (satisfeita); Debinha `comemorar` | lagoa | nomear a ideia |
+| 9 | “E se dois patinhos saírem da água?” | conjunto | Manter os cinco na água enquanto a criança prevê a saída. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso` | tudo | prever |
 
 **Voz da Debinha:** “Olha, estão chegando mais dois!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** a turma de cinco com os dois que chegaram em destaque, enquanto a criança mostra nos dedos.
+**Último quadro:** cinco patinhos na água, sem mostrar ainda quais vão sair.
 
 **Acervo usado:** `helena`, `debinha-crianca`, cenário `lagoa-da-praca`, objetos `patinho`, `numeral-grande`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-2-exemplo · Saíram dois patinhos
 
-Duração estimada: 41 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `lagoa-da-praca` · Figurino: Debinha criança `debinha-praca`
+Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `lagoa-da-praca` · Figurino: Debinha criança `debinha-praca`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Cinco patinhos nadavam na lagoa. Ficou tarde, e dois patinhos voltaram para o ninho.” | conjunto | Mostrar os cinco juntos. Em “Ficou tarde”, luz mais quente e dois patinhos nadam até o ninho na margem, com a origem marcada por um pontilhado. | Helena `repouso` (curiosa); Debinha `apontar-d` | os patinhos que ficam | mostrar o que saiu |
-| 2 | “Quantos ficaram na lagoa?” | conjunto | Três patinhos na lagoa e dois no ninho, parados. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
-| 3 | “Repare: saíram dois” | detalhe | Os três patinhos da lagoa acendem um de cada vez, sem numerais. | Helena `apontar-d` (atencao) | ninho | conferir |
-| 4 | “Quando alguém sai, a turma fica menor.” | comparacao | Lado a lado, na mesma escala: a lagoa com cinco (apagada) e a lagoa com três. | Helena `apresentar` (satisfeita) | os dois quadros | nomear a ideia |
-| 5 | “Agora é a sua vez, no lago das pedras.” | medio (fusao) | Fusão para o palco do jogo da aula 2. | Helena `apresentar` (curiosa) | palco | ponte |
-| 6 | “Tem quatro pedras, e o carrinho trouxe mais duas.” | conjunto | O lago com quatro pedras; o carrinho com duas pedras para na beira. | Helena `apontar-d` (atencao) | lago | apresentar o caso |
-| 7 | “Quantas pedras vão ficar no lago?” | conjunto | As pedras do carrinho não entram no lago. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “Na lagoa da praça, a Debinha viu três patinhos.” | conjunto | Retomar a lagoa e os três patinhos com a Debinha na margem | Helena `apresentar` (curiosa); Debinha `repouso` | lagoa | retomar |
+| 2 | “Chegaram mais dois” | conjunto | Mostrar novamente a chegada da dupla e o grupo de cinco | Helena `repouso` | os três primeiros | retomar a mudança |
+| 3 | “Dois patinhos saíram da água” | conjunto | Acompanhar dois patinhos da água até o ninho na margem direita | Helena `repouso` | os três primeiros | mostrar a saída |
+| 4 | “Aponte para os dois que saíram.” | conjunto | Aguardar com os dois no ninho e os outros três na água. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | localizar a dupla |
+| 5 | “Estão aqui no ninho!” | detalhe | Aproximar o ninho depois da resposta | Helena `apresentar` (satisfeita) | ninho | conferir |
+| 6 | “quantos patinhos ficaram na lagoa?” | conjunto | Voltar ao conjunto sem números. **pausa de 4 s** | Helena `escuta` (curiosa) | tudo | prever |
+| 7 | “Vamos contar só os que ficaram na água.” | detalhe | Mostrar um numeral por patinho na água e deixar os do ninho fora da contagem | Helena `repouso` | patinhos | conferir |
+| 8 | “Quando alguém sai, a turma fica menor.” | conjunto | Reunir no quadro os três na água e os dois no ninho | Helena `apresentar` (satisfeita) | lagoa | nomear a ideia |
+| 9 | “Agora é a sua vez!” | medio | Helena apresenta o jogo das pedras | Helena `apresentar` (curiosa) | lago | transferir |
+| 10 | “Já tem quatro pedras no lago.” | conjunto | Mostrar quatro pedras na água e revelar as duas no carrinho quando a Helena as nomear | Helena `repouso` | lago | apresentar o caso |
+| 11 | “quantas pedras vão ficar no lago?” | conjunto | Manter duas pedras no carrinho e quatro no lago sem resolver a atividade. **pausa de 4 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** o lago com quatro pedras e o carrinho parado com duas: a criança decide quantas ficam.
 

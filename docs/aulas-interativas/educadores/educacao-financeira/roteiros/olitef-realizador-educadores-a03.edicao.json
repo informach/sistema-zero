@@ -7,9 +7,21 @@
     },
     {
       "clipKey": "olitef-realizador-educadores-a03-p02",
-      "interventions": []
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-educadores-a03-p02",
+          "personagem": "Dedé",
+          "falaPrincipal": "Um influenciador garantiu que essa ação só sobe, professor.",
+          "falaPersonagem": "Um influenciador garantiu que essa ação só sobe, professor.",
+          "ancoraAntes": "No nono ano, o Dedé trouxe para a aula o vídeo de um influenciador que indicava uma ação.",
+          "ancoraDepois": "Muitos erros nessa parte são de classificação.",
+          "ocorrencia": 1,
+          "tags": ["[excited]"]
+        }
+      ]
     }
   ],
-  "characters": [],
+  "characters": ["Dedé"],
   "state": "texto-sem-audio-gerado"
 }

@@ -54,19 +54,19 @@
           },
           {
             "id": "q2",
-            "prompt": "O personagem abriu a porta com a chave. Qual teste ainda falta para verificar a exigência da chave?",
+            "prompt": "O portão da garagem abriu quando o cartão chegou perto. Que teste ainda falta para saber se ele exige o cartão?",
             "choices": [
               {
                 "id": "a",
-                "label": "Chegar à porta sem a chave."
+                "label": "Chegar perto sem o cartão e ver se continua fechado."
               },
               {
                 "id": "b",
-                "label": "Repetir com a chave."
+                "label": "Repetir com o cartão."
               }
             ],
             "correctChoiceIds": ["a"],
-            "explanation": "Só jogar com a chave pode esconder uma porta que sempre abre."
+            "explanation": "Só testar com o cartão pode esconder um portão que abre sempre."
           }
         ]
       }

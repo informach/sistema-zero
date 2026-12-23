@@ -7,9 +7,21 @@
     },
     {
       "clipKey": "olitef-realizador-educadores-a04-p02",
-      "interventions": []
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-educadores-a04-p02",
+          "personagem": "Dedé",
+          "falaPrincipal": "Esse rende mais, então é o melhor, professor.",
+          "falaPersonagem": "Esse rende mais, então é o melhor, professor.",
+          "ancoraAntes": "No nono ano, o Dedé escolheu o título com a maior taxa para guardar o dinheiro da formatura, que seria usado antes do vencimento.",
+          "ancoraDepois": "Mediar não é dar a resposta, nem deixar o estudante sozinho.",
+          "ocorrencia": 1,
+          "tags": ["[confident, clear, unhurried voice]"]
+        }
+      ]
     }
   ],
-  "characters": [],
+  "characters": ["Dedé"],
   "state": "texto-sem-audio-gerado"
 }

@@ -6,15 +6,15 @@
   "blocks": [
     {
       "key": "video-6-ideia",
-      "plannedVideo": "Título: Ensinar argumentação antes da segunda fase\n\nFala integral e direção visual no roteiro 06-ensinar-argumentacao-antes-da-segunda-fase.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A resposta certa com nota baixa\n\nFala integral e direção visual no roteiro 06-ensinar-argumentacao-antes-da-segunda-fase.roteiro.md, Parte 1."
     },
     {
       "key": "video-6-caso",
-      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro 06-ensinar-argumentacao-antes-da-segunda-fase.roteiro.md, Parte 2."
+      "plannedVideo": "Título: O tabuleiro sem dois cantos\n\nFala integral e direção visual no roteiro 06-ensinar-argumentacao-antes-da-segunda-fase.roteiro.md, Parte 2."
     },
     {
       "key": "video-6-aplicar",
-      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro 06-ensinar-argumentacao-antes-da-segunda-fase.roteiro.md, Parte 3."
+      "plannedVideo": "Título: Nesta semana: uma rubrica com três evidências\n\nFala integral e direção visual no roteiro 06-ensinar-argumentacao-antes-da-segunda-fase.roteiro.md, Parte 3."
     },
     {
       "key": "faca-voce-explorar",
@@ -26,26 +26,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um estudante escreve «é par porque 2, 4 e 6 são pares» para justificar que a soma de dois pares é par. O que a rubrica deve distinguir?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Organização gráfica e rapidez da resposta</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Quantidade de exemplos como único critério</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Evidência por exemplos e justificativa para o caso geral</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Três exemplos mostram observação de um padrão. O enunciado trata de quaisquer dois números pares.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Duas soluções do mesmo problema de provar chegam à mesma conclusão. Uma tem a propriedade que vale para todos os casos, em três linhas; a outra tem três páginas de exemplos. Como a rubrica pontua?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Igual para as duas, porque chegam à mesma conclusão</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Mais para a de três páginas, que mostra mais trabalho</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Mais para a de três linhas, que tem a propriedade geral</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>A rubrica olha a evidência da passagem decisiva.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Um estudante escreve «é par porque 2, 4 e 6 são pares» para justificar que a soma de dois pares é par. O que a rubrica deve distinguir?",
+          "prompt": "Duas soluções do mesmo problema de provar chegam à mesma conclusão. Uma tem a propriedade que vale para todos os casos, em três linhas; a outra tem três páginas de exemplos. Como a rubrica pontua?",
           "choices": [
             {
               "id": "a",
-              "label": "Organização gráfica e rapidez da resposta"
+              "label": "Igual para as duas, porque chegam à mesma conclusão"
             },
             {
               "id": "b",
-              "label": "Quantidade de exemplos como único critério"
+              "label": "Mais para a de três páginas, que mostra mais trabalho"
             },
             {
               "id": "c",
-              "label": "Evidência por exemplos e justificativa para o caso geral"
+              "label": "Mais para a de três linhas, que tem a propriedade geral"
             }
           ],
           "correctChoiceId": "c",
-          "explanation": "Um argumento geral pode agrupar ambos os números em pares e mostrar que a soma preserva esse agrupamento."
+          "explanation": "Exemplos, por muitos que sejam, mostram um padrão. A propriedade geral é a evidência que a rubrica procura."
         }
       }
     },
@@ -59,26 +59,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Outro estudante escreve (2a + 2b) = 2(a + b) e afirma que o resultado é par, sem definir as letras. Qual devolutiva ajuda?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Pedir que explicite que a e b são inteiros e por que isso importa</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Pedir dez novos exemplos numéricos</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Considerar o argumento inválido em qualquer interpretação</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>A ideia algébrica é pertinente, mas há uma hipótese implícita sobre a e b.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma aluna do 1º ano do médio afirma que não dá para pagar exatamente onze reais só com notas de dois reais, e mostra cinco tentativas. Que pergunta a leva à prova?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>O que acontece com o total cada vez que você põe uma nota a mais?</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Você já tentou também com seis notas, com sete e com oito?</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Você pode escrever as cinco tentativas por extenso, uma por linha?</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Numa impossibilidade, procure o que não muda, qualquer que seja a escolha.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Outro estudante escreve (2a + 2b) = 2(a + b) e afirma que o resultado é par, sem definir as letras. Qual devolutiva ajuda?",
+          "prompt": "Uma aluna do 1º ano do médio afirma que não dá para pagar exatamente onze reais só com notas de dois reais, e mostra cinco tentativas. Que pergunta a leva à prova?",
           "choices": [
             {
               "id": "a",
-              "label": "Pedir que explicite que a e b são inteiros e por que isso importa"
+              "label": "O que acontece com o total cada vez que você põe uma nota a mais?"
             },
             {
               "id": "b",
-              "label": "Pedir dez novos exemplos numéricos"
+              "label": "Você já tentou também com seis notas, com sete e com oito?"
             },
             {
               "id": "c",
-              "label": "Considerar o argumento inválido em qualquer interpretação"
+              "label": "Você pode escrever as cinco tentativas por extenso, uma por linha?"
             }
           ],
           "correctChoiceId": "a",
-          "explanation": "A definição deixa claro por que a soma é múltipla de 2 para todos os casos do enunciado."
+          "explanation": "Cada nota de dois mantém o total par. Essa propriedade vale para qualquer quantidade de notas e explica por que onze, que é ímpar, não sai."
         }
       }
     }
@@ -86,8 +86,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Ensinar argumentação antes da segunda fase",
-      "objective": "A rubrica aceita métodos alternativos corretos e identifica a passagem decisiva.",
+      "title": "A resposta certa com nota baixa",
+      "objective": "Ensinar a turma a passar das tentativas para uma razão que vale sempre, com uma rubrica de três evidências (a propriedade geral, o que ela implica no caso e a conclusão ligada às duas), que aceita caminhos diferentes e não premia o tamanho do texto.",
       "intent": "explanation",
       "blockKeys": ["video-6-ideia"],
       "workspaceKey": null,
@@ -100,8 +100,8 @@
     },
     {
       "key": "caso",
-      "title": "Uma situação para analisar",
-      "objective": "A rubrica aceita métodos alternativos corretos e identifica a passagem decisiva.",
+      "title": "O tabuleiro sem dois cantos",
+      "objective": "Ensinar a turma a passar das tentativas para uma razão que vale sempre, com uma rubrica de três evidências (a propriedade geral, o que ela implica no caso e a conclusão ligada às duas), que aceita caminhos diferentes e não premia o tamanho do texto.",
       "intent": "explanation",
       "blockKeys": ["video-6-caso"],
       "workspaceKey": null,
@@ -114,8 +114,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Leve a ideia para sua prática",
-      "objective": "A rubrica aceita métodos alternativos corretos e identifica a passagem decisiva.",
+      "title": "Nesta semana: uma rubrica com três evidências",
+      "objective": "Ensinar a turma a passar das tentativas para uma razão que vale sempre, com uma rubrica de três evidências (a propriedade geral, o que ela implica no caso e a conclusão ligada às duas), que aceita caminhos diferentes e não premia o tamanho do texto.",
       "intent": "explanation",
       "blockKeys": ["video-6-aplicar"],
       "workspaceKey": null,

@@ -1,0 +1,3980 @@
+{
+  "curso": "ensinar-matematica-olimpica",
+  "versao": 1,
+  "linguagem": "entender-para-aplicar",
+  "publico": "professores-e-educadores",
+  "conduz": "julio",
+  "fonteDaFala": "curso-editorial.json (de matematica-olimpica/producao/professores_video/)",
+  "clipes": [
+    {
+      "clipe": "video-1-ideia",
+      "aula": 1,
+      "titulo": "A lista da prova mais difícil",
+      "duracaoEstimadaS": 104,
+      "elenco": ["julio", "zappy", "dede-arquiteto", "debinha-arquiteto"],
+      "figurino": {
+        "julio": "julio-aula",
+        "dede-arquiteto": "dede-arquiteto",
+        "debinha-arquiteto": "debinha-arquiteto"
+      },
+      "cenario": "sala-de-aula",
+      "objetos": ["abertura-do-curso", "aviso-da-coordenacao", "lista-de-provas", "tres-mapas"],
+      "planos": [
+        {
+          "ancora": "Oi, eu sou o Júlio.",
+          "plano": "medio",
+          "alvo": "abertura"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "plano": "conjunto",
+          "alvo": "abertura",
+          "transicao": "iris"
+        },
+        {
+          "ancora": "Se fosse a sua turma, por onde você começaria a preparação?",
+          "plano": "medio",
+          "alvo": "lista-de-provas"
+        },
+        {
+          "ancora": "O regulamento diz qual prova e qual nível a turma faz.",
+          "plano": "detalhe",
+          "alvo": "tres-mapas"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Oi, eu sou o Júlio.",
+          "alvo": "abertura",
+          "mecanismo": "aparecer",
+          "detalhe": "Fundo claro do curso; o Júlio de frente, com o figurino de professor. Três fichas discretas aparecem ao lado quando as provas são nomeadas: “OBMEP”, “Mirim”, “Canguru”."
+        },
+        {
+          "ancora": "Oi, eu sou o Júlio.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Este curso é para quem prepara uma turma, de cinco a dezessete anos, e quer que a preparação ensine matemática, e não só treine prova.",
+          "alvo": "abertura",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado do Júlio, uma fila de carteiras de tamanhos diferentes, da menor à maior, sem ninguém sentado."
+        },
+        {
+          "ancora": "Este curso é para quem prepara uma turma, de cinco a dezessete anos, e quer que a preparação ensine matemática, e não só treine prova.",
+          "alvo": "julio",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "E se eu nunca tiver preparado ninguém para olimpíada?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "funcao": "fazer a pergunta de quem assiste"
+        },
+        {
+          "ancora": "E se eu nunca tiver preparado ninguém para olimpíada?",
+          "alvo": "julio",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "alvo": "abertura",
+          "mecanismo": "aparecer",
+          "detalhe": "Três desenhos aparecem um de cada vez, quando nomeados: uma lupa sobre uma folha; um balão de pergunta; um calendário com semanas marcadas até uma data."
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "alvo": "julio",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "alvo": "zappy",
+          "pose": "pensando"
+        },
+        {
+          "ancora": "Em cada aula, você assiste a uma cena com uma turma de uma idade, e depois decide o que faria em dois casos.",
+          "alvo": "abertura",
+          "mecanismo": "aparecer",
+          "detalhe": "Os três desenhos ficam pequenos, em fila; ao lado, um vídeo e, depois dele, a tela do Faça você com dois cartões."
+        },
+        {
+          "ancora": "Em cada aula, você assiste a uma cena com uma turma de uma idade, e depois decide o que faria em dois casos.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Em cada aula, você assiste a uma cena com uma turma de uma idade, e depois decide o que faria em dois casos.",
+          "alvo": "zappy",
+          "pose": "saudacao"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "abertura",
+          "mecanismo": "troca-estado",
+          "detalhe": "A abertura sai da tela; entra a sala de aula do oitavo ano numa manhã de março."
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "No começo do ano, a coordenação avisou:",
+          "alvo": "aviso-da-coordenacao",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala de aula; um aviso da coordenação aparece no mural, com “OBMEP · 8º ano”. A turma em silhuetas nas carteiras; o Dedé e a Debinha na primeira fila."
+        },
+        {
+          "ancora": "No começo do ano, a coordenação avisou:",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "No começo do ano, a coordenação avisou:",
+          "alvo": "dede-arquiteto",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "No começo do ano, a coordenação avisou:",
+          "alvo": "debinha-arquiteto",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Eu separei os problemas mais difíceis das provas antigas do nível dois e dei três na primeira aula.",
+          "alvo": "lista-de-provas",
+          "mecanismo": "troca-estado",
+          "detalhe": "O Júlio distribui uma lista grossa; as folhas ficam quase em branco; o Dedé apoia a cabeça na mão; a Debinha vira a folha e volta."
+        },
+        {
+          "ancora": "Eu separei os problemas mais difíceis das provas antigas do nível dois e dei três na primeira aula.",
+          "alvo": "julio",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Eu separei os problemas mais difíceis das provas antigas do nível dois e dei três na primeira aula.",
+          "alvo": "dede-arquiteto",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Eu separei os problemas mais difíceis das provas antigas do nível dois e dei três na primeira aula.",
+          "alvo": "debinha-arquiteto",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Se fosse a sua turma, por onde você começaria a preparação?",
+          "alvo": "lista-de-provas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "A pilha de folhas quase em branco parada sobre a mesa do professor."
+        },
+        {
+          "ancora": "Se fosse a sua turma, por onde você começaria a preparação?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Eu tinha olhado um mapa só, a prova.",
+          "alvo": "tres-mapas",
+          "mecanismo": "troca-estado",
+          "detalhe": "O Júlio de frente; a pilha some; três cartões em branco aparecem ao lado dele."
+        },
+        {
+          "ancora": "Eu tinha olhado um mapa só, a prova.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "O regulamento diz qual prova e qual nível a turma faz.",
+          "alvo": "tres-mapas",
+          "mecanismo": "aparecer",
+          "detalhe": "Os três cartões ganham rótulo quando nomeados: “Prova”, com o regulamento; “Perfil”, com o desenho de um adolescente; “Turma”, com uma lupa."
+        },
+        {
+          "ancora": "Na sua turma, qual desses três mapas costuma ficar de fora?",
+          "alvo": "tres-mapas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Os três cartões parados, nenhum marcado."
+        },
+        {
+          "ancora": "Na sua turma, qual desses três mapas costuma ficar de fora?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "os três mapas, Prova, Perfil e Turma, lado a lado e nenhum marcado, enquanto quem assiste pensa em qual fica de fora na sua turma",
+      "turma": "arquiteto"
+    },
+    {
+      "clipe": "video-1-caso",
+      "aula": 1,
+      "titulo": "A pizza de oito pedaços",
+      "duracaoEstimadaS": 104,
+      "elenco": ["julio", "dede-arquiteto", "debinha-arquiteto"],
+      "figurino": {
+        "julio": "julio-aula",
+        "dede-arquiteto": "dede-arquiteto",
+        "debinha-arquiteto": "debinha-arquiteto"
+      },
+      "cenario": "sala-de-aula",
+      "objetos": ["folha-do-diagnostico", "duas-pizzas", "caderno-de-registro"],
+      "planos": [
+        {
+          "ancora": "Na semana seguinte, eu dei um diagnóstico de três problemas curtos:",
+          "plano": "conjunto",
+          "alvo": "folha-do-diagnostico"
+        },
+        {
+          "ancora": "O de figura saiu bem para quase todos.",
+          "plano": "detalhe",
+          "alvo": "folha-do-diagnostico"
+        },
+        {
+          "ancora": "Metade da turma marcou o Beto.",
+          "plano": "medio",
+          "alvo": "folha-do-diagnostico"
+        },
+        {
+          "ancora": "Ele cortou uma pizza em oito e a outra em quatro, pintou, e pôs uma sobre a outra.",
+          "plano": "detalhe",
+          "alvo": "duas-pizzas"
+        },
+        {
+          "ancora": "Com isso, eu não troquei o desafio de geometria por exercício fácil.",
+          "plano": "medio",
+          "alvo": "caderno-de-registro"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Na semana seguinte, eu dei um diagnóstico de três problemas curtos:",
+          "alvo": "folha-do-diagnostico",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala de aula; cada aluno com uma folha de três problemas curtos; o Júlio passa entre as carteiras."
+        },
+        {
+          "ancora": "Na semana seguinte, eu dei um diagnóstico de três problemas curtos:",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Na semana seguinte, eu dei um diagnóstico de três problemas curtos:",
+          "alvo": "dede-arquiteto",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Na semana seguinte, eu dei um diagnóstico de três problemas curtos:",
+          "alvo": "debinha-arquiteto",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "O de figura saiu bem para quase todos.",
+          "alvo": "folha-do-diagnostico",
+          "mecanismo": "contorno",
+          "detalhe": "A folha do diagnóstico em detalhe: o problema de figura com vistos; o de frações em destaque, sem marca."
+        },
+        {
+          "ancora": "Uma pizza foi cortada em oito pedaços iguais.",
+          "alvo": "folha-do-diagnostico",
+          "mecanismo": "aparecer",
+          "detalhe": "O enunciado em letra grande, com uma pizza de contorno ao lado, sem cortes desenhados."
+        },
+        {
+          "ancora": "Metade da turma marcou o Beto.",
+          "alvo": "folha-do-diagnostico",
+          "mecanismo": "aparecer",
+          "detalhe": "A folha do Dedé: “Beto”, e embaixo “4 > 3”. Nada é riscado."
+        },
+        {
+          "ancora": "Metade da turma marcou o Beto.",
+          "alvo": "julio",
+          "pose": "sentado",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Metade da turma marcou o Beto.",
+          "alvo": "dede-arquiteto",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Professor, eu sou bom em geometria, mas fração eu nunca entendi.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "funcao": "o rótulo que ele mesmo se dá",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Professor, eu sou bom em geometria, mas fração eu nunca entendi.",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O que você pediria a ele agora, sem dizer qual fração é maior?",
+          "alvo": "folha-do-diagnostico",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "A folha do Dedé parada sobre a carteira."
+        },
+        {
+          "ancora": "O que você pediria a ele agora, sem dizer qual fração é maior?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "O que você pediria a ele agora, sem dizer qual fração é maior?",
+          "alvo": "dede-arquiteto",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Eu pedi:",
+          "alvo": "duas-pizzas",
+          "mecanismo": "aparecer",
+          "detalhe": "O Júlio aponta a folha; o Dedé pega o lápis."
+        },
+        {
+          "ancora": "Eu pedi:",
+          "alvo": "julio",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Eu pedi:",
+          "alvo": "dede-arquiteto",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Ele cortou uma pizza em oito e a outra em quatro, pintou, e pôs uma sobre a outra.",
+          "alvo": "duas-pizzas",
+          "mecanismo": "mover",
+          "detalhe": "O desenho do Dedé, traço a traço: duas pizzas do mesmo tamanho, uma em oitavos com três pintados de rosa e com um losango, outra em quartos com um pintado de azul e com um círculo; a de quartos desliza sobre a de oitavos e cobre dois pedaços."
+        },
+        {
+          "ancora": "No caderno, eu anotei três linhas, sem rótulo.",
+          "alvo": "caderno-de-registro",
+          "mecanismo": "aparecer",
+          "detalhe": "Um caderno com três linhas, escritas uma de cada vez: “Figura: sozinho”, “Frações: conta pedaços”, “Mesmo inteiro: compara certo”."
+        },
+        {
+          "ancora": "Com isso, eu não troquei o desafio de geometria por exercício fácil.",
+          "alvo": "caderno-de-registro",
+          "mecanismo": "aparecer",
+          "detalhe": "O Júlio de frente; ao lado, duas pilhas: “Figura: nível 2” e “Frações: retomada”, do mesmo tamanho."
+        },
+        {
+          "ancora": "Com isso, eu não troquei o desafio de geometria por exercício fácil.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "E na sua turma:",
+          "alvo": "caderno-de-registro",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Volta ao caderno de três linhas, parado."
+        },
+        {
+          "ancora": "E na sua turma:",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "as duas pizzas do mesmo tamanho e o registro de três linhas parados, enquanto quem assiste pensa no diagnóstico da sua turma",
+      "turma": "arquiteto"
+    },
+    {
+      "clipe": "video-1-aplicar",
+      "aula": 1,
+      "titulo": "Nesta semana: três problemas antes da lista",
+      "duracaoEstimadaS": 58,
+      "elenco": ["julio"],
+      "figurino": {
+        "julio": "julio-aula"
+      },
+      "cenario": "quadro-do-julio",
+      "objetos": [
+        "folha-do-diagnostico",
+        "provas-antigas",
+        "caderno-de-registro",
+        "calendario-da-semana"
+      ],
+      "planos": [
+        {
+          "ancora": "Nesta semana, antes da primeira lista de olimpíada, faça um diagnóstico curto:",
+          "plano": "medio",
+          "alvo": "folha-do-diagnostico"
+        },
+        {
+          "ancora": "Um de figura, um de número e um que peça para ler uma situação, todos curtos e da idade da turma.",
+          "plano": "detalhe",
+          "alvo": "provas-antigas"
+        },
+        {
+          "ancora": "E confira no regulamento do ano qual nível a sua turma faz.",
+          "plano": "medio",
+          "alvo": "caderno-de-registro"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Nesta semana, antes da primeira lista de olimpíada, faça um diagnóstico curto:",
+          "alvo": "folha-do-diagnostico",
+          "mecanismo": "aparecer",
+          "detalhe": "O Júlio de frente; a folha de três problemas, pequena, no canto."
+        },
+        {
+          "ancora": "Nesta semana, antes da primeira lista de olimpíada, faça um diagnóstico curto:",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Um de figura, um de número e um que peça para ler uma situação, todos curtos e da idade da turma.",
+          "alvo": "provas-antigas",
+          "mecanismo": "aparecer",
+          "detalhe": "Três quadros na folha ganham ícone quando nomeados: um triângulo, um número, um balão de texto. Ao lado, uma prova antiga e uma folha de soluções, sem texto legível."
+        },
+        {
+          "ancora": "Para cada problema, anote o que cada aluno fez, e não uma nota:",
+          "alvo": "caderno-de-registro",
+          "mecanismo": "aparecer",
+          "detalhe": "O caderno de registro com uma linha por aluno e três colunas vazias."
+        },
+        {
+          "ancora": "E confira no regulamento do ano qual nível a sua turma faz.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Pense agora:",
+          "alvo": "calendario-da-semana",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Um calendário da semana aparece ao lado da folha, com os dias sem marca."
+        },
+        {
+          "ancora": "Pense agora:",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "o calendário da semana sem nenhum dia marcado, ao lado da folha de três problemas em branco, enquanto quem assiste escolhe o problema que vai travar primeiro"
+    },
+    {
+      "clipe": "video-2-ideia",
+      "aula": 2,
+      "titulo": "A conta certa, a resposta errada",
+      "duracaoEstimadaS": 66,
+      "elenco": ["julio", "dede-crianca", "debinha-crianca"],
+      "figurino": {
+        "julio": "julio-aula",
+        "dede-crianca": "dede-crianca",
+        "debinha-crianca": "debinha-crianca"
+      },
+      "cenario": "sala-de-aula",
+      "objetos": ["conta-armada", "tres-passos"],
+      "planos": [
+        {
+          "ancora": "Em outubro, eu ensinei ao quarto ano a divisão com resto, na conta armada, passo a passo, no quadro.",
+          "plano": "conjunto",
+          "alvo": "conta-armada"
+        },
+        {
+          "ancora": "Na lista, todo mundo armou as contas direitinho, com o quociente e o resto no lugar.",
+          "plano": "medio",
+          "alvo": "conta-armada"
+        },
+        {
+          "ancora": "E em cada passo você diz o papel de cada número:",
+          "plano": "detalhe",
+          "alvo": "tres-passos"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Em outubro, eu ensinei ao quarto ano a divisão com resto, na conta armada, passo a passo, no quadro.",
+          "alvo": "conta-armada",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do quarto ano; no quadro, uma conta de divisão armada com o resto circulado; a turma em silhuetas; o Dedé e a Debinha na frente."
+        },
+        {
+          "ancora": "Em outubro, eu ensinei ao quarto ano a divisão com resto, na conta armada, passo a passo, no quadro.",
+          "alvo": "julio",
+          "pose": "apontar-e",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Em outubro, eu ensinei ao quarto ano a divisão com resto, na conta armada, passo a passo, no quadro.",
+          "alvo": "dede-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Em outubro, eu ensinei ao quarto ano a divisão com resto, na conta armada, passo a passo, no quadro.",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Na lista, todo mundo armou as contas direitinho, com o quociente e o resto no lugar.",
+          "alvo": "conta-armada",
+          "mecanismo": "aparecer",
+          "detalhe": "Os cadernos da Debinha e do Dedé com contas armadas e vistos."
+        },
+        {
+          "ancora": "Na lista, todo mundo armou as contas direitinho, com o quociente e o resto no lugar.",
+          "alvo": "julio",
+          "pose": "repouso",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Na lista, todo mundo armou as contas direitinho, com o quociente e o resto no lugar.",
+          "alvo": "dede-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Na lista, todo mundo armou as contas direitinho, com o quociente e o resto no lugar.",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Aí eu apontei o resto de uma conta e perguntei à turma o que aquele número era, na história do problema.",
+          "alvo": "conta-armada",
+          "mecanismo": "contorno",
+          "detalhe": "O Júlio aponta o resto circulado no quadro; a turma parada."
+        },
+        {
+          "ancora": "Aí eu apontei o resto de uma conta e perguntei à turma o que aquele número era, na história do problema.",
+          "alvo": "julio",
+          "pose": "apontar-e",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Aí eu apontei o resto de uma conta e perguntei à turma o que aquele número era, na história do problema.",
+          "alvo": "dede-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Aí eu apontei o resto de uma conta e perguntei à turma o que aquele número era, na história do problema.",
+          "alvo": "debinha-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Professor, o resto é o que a gente joga fora?",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "funcao": "a dúvida dela"
+        },
+        {
+          "ancora": "Professor, o resto é o que a gente joga fora?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Por que uma turma que acerta a conta não sabe dizer o que o resto é?",
+          "alvo": "conta-armada",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O resto circulado parado no quadro."
+        },
+        {
+          "ancora": "Por que uma turma que acerta a conta não sabe dizer o que o resto é?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Porque o símbolo chegou antes do significado.",
+          "alvo": "tres-passos",
+          "mecanismo": "aparecer",
+          "detalhe": "O Júlio de frente; três quadros em fila ganham rótulo quando nomeados: “Objeto”, “Desenho”, “Símbolo”, ligados por setas."
+        },
+        {
+          "ancora": "Porque o símbolo chegou antes do significado.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "E em cada passo você diz o papel de cada número:",
+          "alvo": "tres-passos",
+          "mecanismo": "aparecer",
+          "detalhe": "Três etiquetas pequenas aparecem embaixo dos quadros: “grupo”, “sobra”, “resposta”."
+        },
+        {
+          "ancora": "Na sua última explicação, o símbolo chegou antes ou depois do desenho?",
+          "alvo": "tres-passos",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Os três passos parados, nenhum marcado."
+        },
+        {
+          "ancora": "Na sua última explicação, o símbolo chegou antes ou depois do desenho?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "os três passos, Objeto, Desenho e Símbolo, em fila e nenhum marcado, enquanto quem assiste pensa na sua última explicação",
+      "turma": "construtor"
+    },
+    {
+      "clipe": "video-2-caso",
+      "aula": 2,
+      "titulo": "As caixas de ovos",
+      "duracaoEstimadaS": 90,
+      "elenco": ["julio", "dede-crianca", "debinha-crianca"],
+      "figurino": {
+        "julio": "julio-aula",
+        "dede-crianca": "dede-crianca",
+        "debinha-crianca": "debinha-crianca"
+      },
+      "cenario": "sala-de-aula",
+      "objetos": [
+        "folha-do-problema",
+        "caixa-de-ovos",
+        "desenho-das-caixas",
+        "expressao-com-papeis"
+      ],
+      "planos": [
+        {
+          "ancora": "Na semana seguinte, eu comecei por um problema, e não pela conta.",
+          "plano": "conjunto",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "A cantina recebeu quarenta e cinco ovos e vai guardar todos em caixas de seis.",
+          "plano": "detalhe",
+          "alvo": "folha-do-problema"
+        },
+        {
+          "ancora": "Antes de qualquer conta, a turma apostou.",
+          "plano": "medio",
+          "alvo": "folha-do-problema"
+        },
+        {
+          "ancora": "Sete caixas cheias, e três tampinhas sobrando na mesa.",
+          "plano": "detalhe",
+          "alvo": "caixa-de-ovos"
+        },
+        {
+          "ancora": "No dia seguinte, um caso novo, sem as caixas:",
+          "plano": "medio",
+          "alvo": "desenho-das-caixas"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Na semana seguinte, eu comecei por um problema, e não pela conta.",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala de aula; o Júlio com uma caixa de ovos vazia na mão; a turma em silhuetas."
+        },
+        {
+          "ancora": "Na semana seguinte, eu comecei por um problema, e não pela conta.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Na semana seguinte, eu comecei por um problema, e não pela conta.",
+          "alvo": "dede-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Na semana seguinte, eu comecei por um problema, e não pela conta.",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "A cantina recebeu quarenta e cinco ovos e vai guardar todos em caixas de seis.",
+          "alvo": "folha-do-problema",
+          "mecanismo": "aparecer",
+          "detalhe": "O enunciado em letra grande, com uma caixa de seis lugares desenhada ao lado."
+        },
+        {
+          "ancora": "Antes de qualquer conta, a turma apostou.",
+          "alvo": "folha-do-problema",
+          "mecanismo": "aparecer",
+          "detalhe": "Um cartaz de apostas no quadro com o “7” repetido várias vezes, sem nada riscado."
+        },
+        {
+          "ancora": "Antes de qualquer conta, a turma apostou.",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Antes de qualquer conta, a turma apostou.",
+          "alvo": "dede-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Antes de qualquer conta, a turma apostou.",
+          "alvo": "debinha-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Antes de mostrar a conta, o que você poria na mesa da turma?",
+          "alvo": "folha-do-problema",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O cartaz de apostas parado."
+        },
+        {
+          "ancora": "Antes de mostrar a conta, o que você poria na mesa da turma?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Eu pus caixas de verdade e tampinhas no lugar dos ovos.",
+          "alvo": "caixa-de-ovos",
+          "mecanismo": "contar",
+          "detalhe": "O Dedé e a Debinha enchem caixas de seis lugares com tampinhas; cada caixa cheia vai para a fila; as tampinhas soltas diminuem."
+        },
+        {
+          "ancora": "Eu pus caixas de verdade e tampinhas no lugar dos ovos.",
+          "alvo": "julio",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Eu pus caixas de verdade e tampinhas no lugar dos ovos.",
+          "alvo": "dede-crianca",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Eu pus caixas de verdade e tampinhas no lugar dos ovos.",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Sete caixas cheias, e três tampinhas sobrando na mesa.",
+          "alvo": "caixa-de-ovos",
+          "mecanismo": "contorno",
+          "detalhe": "Sete caixas cheias em fila; três tampinhas soltas ao lado, com contorno."
+        },
+        {
+          "ancora": "Sete caixas cheias, e três tampinhas sobrando na mesa.",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Eles mesmos pegaram a oitava caixa.",
+          "alvo": "desenho-das-caixas",
+          "mecanismo": "aparecer",
+          "detalhe": "O desenho no caderno, traço a traço: sete retângulos com seis bolinhas e um oitavo com três bolinhas."
+        },
+        {
+          "ancora": "Só no fim veio o símbolo, com o papel de cada número escrito embaixo:",
+          "alvo": "expressao-com-papeis",
+          "mecanismo": "aparecer",
+          "detalhe": "Embaixo do desenho, a expressão “45 = 6 × 7 + 3” e, sob cada número, uma etiqueta: “caixas cheias”, “ovos que sobram”; ao lado, “resposta: 8 caixas”."
+        },
+        {
+          "ancora": "No dia seguinte, um caso novo, sem as caixas:",
+          "alvo": "desenho-das-caixas",
+          "mecanismo": "troca-estado",
+          "detalhe": "Um barquinho desenhado no quadro; nos cadernos, desenhos de viagens, sem resposta à vista."
+        },
+        {
+          "ancora": "No dia seguinte, um caso novo, sem as caixas:",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "No dia seguinte, um caso novo, sem as caixas:",
+          "alvo": "dede-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "No dia seguinte, um caso novo, sem as caixas:",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "E no problema que você vai explicar nesta semana:",
+          "alvo": "expressao-com-papeis",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Volta à expressão com as etiquetas, parada."
+        },
+        {
+          "ancora": "E no problema que você vai explicar nesta semana:",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "o desenho das caixas e a expressão com o papel de cada número parados, enquanto quem assiste pensa no problema que vai explicar",
+      "turma": "construtor"
+    },
+    {
+      "clipe": "video-2-aplicar",
+      "aula": 2,
+      "titulo": "Nesta semana: uma explicação em três passos",
+      "duracaoEstimadaS": 52,
+      "elenco": ["julio"],
+      "figurino": {
+        "julio": "julio-aula"
+      },
+      "cenario": "quadro-do-julio",
+      "objetos": ["folha-do-plano", "tres-passos"],
+      "planos": [
+        {
+          "ancora": "Nesta semana, escolha um problema que a sua turma vai resolver e escreva a explicação antes da aula.",
+          "plano": "medio",
+          "alvo": "folha-do-plano"
+        },
+        {
+          "ancora": "Três passos, um embaixo do outro:",
+          "plano": "detalhe",
+          "alvo": "tres-passos"
+        },
+        {
+          "ancora": "E tire do quadro o que só enfeita.",
+          "plano": "medio",
+          "alvo": "folha-do-plano"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Nesta semana, escolha um problema que a sua turma vai resolver e escreva a explicação antes da aula.",
+          "alvo": "folha-do-plano",
+          "mecanismo": "aparecer",
+          "detalhe": "O Júlio de frente; uma folha de plano ao lado."
+        },
+        {
+          "ancora": "Nesta semana, escolha um problema que a sua turma vai resolver e escreva a explicação antes da aula.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Três passos, um embaixo do outro:",
+          "alvo": "tres-passos",
+          "mecanismo": "aparecer",
+          "detalhe": "Na folha, os três passos aparecem um de cada vez: “Objeto”, “Desenho”, “Símbolo · papel de cada número”."
+        },
+        {
+          "ancora": "Antes do objeto, uma pergunta de previsão.",
+          "alvo": "folha-do-plano",
+          "mecanismo": "aparecer",
+          "detalhe": "Acima dos passos, um balão “Quanto você aposta?”; abaixo, um cartão “Caso novo” com uma parte apagada."
+        },
+        {
+          "ancora": "E tire do quadro o que só enfeita.",
+          "alvo": "folha-do-plano",
+          "mecanismo": "troca-estado",
+          "detalhe": "Um desenho enfeitado ao lado da folha ganha um X discreto, sem sumir."
+        },
+        {
+          "ancora": "E tire do quadro o que só enfeita.",
+          "alvo": "julio",
+          "pose": "pensar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "No problema que você escolheu, qual vai ser o objeto?",
+          "alvo": "folha-do-plano",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "A folha do plano parada, com os passos em branco."
+        },
+        {
+          "ancora": "No problema que você escolheu, qual vai ser o objeto?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "a folha do plano com os três passos em branco e a pergunta de previsão parada, enquanto quem assiste escolhe o objeto da sua explicação"
+    },
+    {
+      "clipe": "video-3-ideia",
+      "aula": 3,
+      "titulo": "O aplicativo que só brilhava",
+      "duracaoEstimadaS": 61,
+      "elenco": ["julio", "dede-crianca", "debinha-crianca"],
+      "figurino": {
+        "julio": "julio-aula",
+        "dede-crianca": "dede-crianca",
+        "debinha-crianca": "debinha-crianca"
+      },
+      "cenario": "sala-da-educacao-infantil",
+      "objetos": ["tablet-das-formas", "seis-partes"],
+      "planos": [
+        {
+          "ancora": "Um dia, eu levei para a turma da educação infantil um aplicativo de formas que giram, mudam de cor e fazem barulho.",
+          "plano": "conjunto",
+          "alvo": "tablet-das-formas"
+        },
+        {
+          "ancora": "Todo mundo tocou em tudo, o tempo todo, e se divertiu muito.",
+          "plano": "medio",
+          "alvo": "tablet-das-formas"
+        },
+        {
+          "ancora": "Seis partes:",
+          "plano": "detalhe",
+          "alvo": "seis-partes"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Um dia, eu levei para a turma da educação infantil um aplicativo de formas que giram, mudam de cor e fazem barulho.",
+          "alvo": "tablet-das-formas",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala da Faísca; o Júlio sentado na mesa baixa com um tablet; o Dedé e a Debinha em volta; a turma em silhuetas no tapete."
+        },
+        {
+          "ancora": "Um dia, eu levei para a turma da educação infantil um aplicativo de formas que giram, mudam de cor e fazem barulho.",
+          "alvo": "julio",
+          "pose": "sentado",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Um dia, eu levei para a turma da educação infantil um aplicativo de formas que giram, mudam de cor e fazem barulho.",
+          "alvo": "dede-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Um dia, eu levei para a turma da educação infantil um aplicativo de formas que giram, mudam de cor e fazem barulho.",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Todo mundo tocou em tudo, o tempo todo, e se divertiu muito.",
+          "alvo": "tablet-das-formas",
+          "mecanismo": "troca-estado",
+          "detalhe": "Mãos pequenas tocam a tela; as formas giram e trocam de cor."
+        },
+        {
+          "ancora": "Todo mundo tocou em tudo, o tempo todo, e se divertiu muito.",
+          "alvo": "julio",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Todo mundo tocou em tudo, o tempo todo, e se divertiu muito.",
+          "alvo": "dede-crianca",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Todo mundo tocou em tudo, o tempo todo, e se divertiu muito.",
+          "alvo": "debinha-crianca",
+          "pose": "apontar-e"
+        },
+        {
+          "ancora": "Olha, professor, ele gira e muda de cor!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "funcao": "o que ela viu"
+        },
+        {
+          "ancora": "Olha, professor, ele gira e muda de cor!",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "No fim, eu perguntei o que a turma tinha descoberto sobre as formas.",
+          "alvo": "tablet-das-formas",
+          "mecanismo": "troca-estado",
+          "detalhe": "O tablet desligado na mesa; o Dedé dá de ombros."
+        },
+        {
+          "ancora": "No fim, eu perguntei o que a turma tinha descoberto sobre as formas.",
+          "alvo": "julio",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "No fim, eu perguntei o que a turma tinha descoberto sobre as formas.",
+          "alvo": "dede-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "No fim, eu perguntei o que a turma tinha descoberto sobre as formas.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O que faltou, para essa brincadeira ensinar alguma coisa?",
+          "alvo": "tablet-das-formas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O tablet parado, de tela apagada."
+        },
+        {
+          "ancora": "O que faltou, para essa brincadeira ensinar alguma coisa?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Faltou a pergunta matemática.",
+          "alvo": "seis-partes",
+          "mecanismo": "troca-estado",
+          "detalhe": "O Júlio de frente; o tablet some; um balão de pergunta aparece ao lado dele."
+        },
+        {
+          "ancora": "Faltou a pergunta matemática.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Seis partes:",
+          "alvo": "seis-partes",
+          "mecanismo": "aparecer",
+          "detalhe": "Seis cartões aparecem em fila, um de cada vez, quando nomeados: “Prever”, “Mudar uma coisa”, “Observar”, “Guardar”, “Explicar”, “Caso novo”."
+        },
+        {
+          "ancora": "Na última experiência que você levou para a turma, qual dessas partes faltou?",
+          "alvo": "seis-partes",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Os seis cartões parados, nenhum marcado."
+        },
+        {
+          "ancora": "Na última experiência que você levou para a turma, qual dessas partes faltou?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "as seis partes da experiência em fila, nenhuma marcada, enquanto quem assiste pensa na última experiência que levou para a turma",
+      "turma": "faisca"
+    },
+    {
+      "clipe": "video-3-caso",
+      "aula": 3,
+      "titulo": "Seis quadradinhos, um tapete",
+      "duracaoEstimadaS": 91,
+      "elenco": ["julio", "dede-crianca", "debinha-crianca"],
+      "figurino": {
+        "julio": "julio-aula",
+        "dede-crianca": "dede-crianca",
+        "debinha-crianca": "debinha-crianca"
+      },
+      "cenario": "sala-da-educacao-infantil",
+      "objetos": ["quadradinhos-de-eva", "tapetes-tracados", "folha-dos-tapetes"],
+      "planos": [
+        {
+          "ancora": "Na semana seguinte, eu voltei com seis quadradinhos de EVA para cada dupla, e uma pergunta.",
+          "plano": "conjunto",
+          "alvo": "quadradinhos-de-eva"
+        },
+        {
+          "ancora": "Com os seis quadradinhos, monte um tapete inteiro, em fileiras certinhas, sem buraco.",
+          "plano": "detalhe",
+          "alvo": "quadradinhos-de-eva"
+        },
+        {
+          "ancora": "Antes de mexer, cada um mostrou nos dedos quantos jeitos achava que tinha.",
+          "plano": "medio",
+          "alvo": "quadradinhos-de-eva"
+        },
+        {
+          "ancora": "O Dedé montou uma fileira comprida, de seis.",
+          "plano": "detalhe",
+          "alvo": "quadradinhos-de-eva"
+        },
+        {
+          "ancora": "Eu pedi que cada tapete fosse traçado numa folha, para não se perder.",
+          "plano": "medio",
+          "alvo": "tapetes-tracados"
+        },
+        {
+          "ancora": "O Dedé virou a folha, olhou, e ele mesmo pôs um tapete em cima do outro.",
+          "plano": "detalhe",
+          "alvo": "tapetes-tracados"
+        },
+        {
+          "ancora": "E o caso novo veio sem a folha pronta:",
+          "plano": "medio",
+          "alvo": "quadradinhos-de-eva"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Na semana seguinte, eu voltei com seis quadradinhos de EVA para cada dupla, e uma pergunta.",
+          "alvo": "quadradinhos-de-eva",
+          "mecanismo": "aparecer",
+          "detalhe": "Mesa baixa; seis quadradinhos grandes de EVA na frente do Dedé e da Debinha; o Júlio sentado junto."
+        },
+        {
+          "ancora": "Na semana seguinte, eu voltei com seis quadradinhos de EVA para cada dupla, e uma pergunta.",
+          "alvo": "julio",
+          "pose": "sentado",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Na semana seguinte, eu voltei com seis quadradinhos de EVA para cada dupla, e uma pergunta.",
+          "alvo": "dede-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Na semana seguinte, eu voltei com seis quadradinhos de EVA para cada dupla, e uma pergunta.",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Com os seis quadradinhos, monte um tapete inteiro, em fileiras certinhas, sem buraco.",
+          "alvo": "quadradinhos-de-eva",
+          "mecanismo": "aparecer",
+          "detalhe": "Os seis quadradinhos soltos, de cima; um tapete de exemplo, só de contorno, sem quadradinhos dentro."
+        },
+        {
+          "ancora": "Antes de mexer, cada um mostrou nos dedos quantos jeitos achava que tinha.",
+          "alvo": "quadradinhos-de-eva",
+          "mecanismo": "aparecer",
+          "detalhe": "O Dedé mostra quatro dedos; a Debinha mostra dois; ninguém mexe nas peças."
+        },
+        {
+          "ancora": "Antes de mexer, cada um mostrou nos dedos quantos jeitos achava que tinha.",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Antes de mexer, cada um mostrou nos dedos quantos jeitos achava que tinha.",
+          "alvo": "dede-crianca",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Antes de mexer, cada um mostrou nos dedos quantos jeitos achava que tinha.",
+          "alvo": "debinha-crianca",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "O Dedé montou uma fileira comprida, de seis.",
+          "alvo": "quadradinhos-de-eva",
+          "mecanismo": "mover",
+          "detalhe": "De cima: uma fileira de seis; ao lado, duas fileiras de três; o Dedé gira o tapete de duas fileiras e ele vira três fileiras de duas."
+        },
+        {
+          "ancora": "O que você faria agora, sem dizer se girar vale ou não?",
+          "alvo": "quadradinhos-de-eva",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Os tapetes parados na mesa."
+        },
+        {
+          "ancora": "O que você faria agora, sem dizer se girar vale ou não?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "O que você faria agora, sem dizer se girar vale ou não?",
+          "alvo": "dede-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Eu pedi que cada tapete fosse traçado numa folha, para não se perder.",
+          "alvo": "tapetes-tracados",
+          "mecanismo": "troca-estado",
+          "detalhe": "A Debinha contorna cada tapete com giz de cera numa folha grande; o Júlio vira a folha devagar."
+        },
+        {
+          "ancora": "Eu pedi que cada tapete fosse traçado numa folha, para não se perder.",
+          "alvo": "julio",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Eu pedi que cada tapete fosse traçado numa folha, para não se perder.",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Eu pedi que cada tapete fosse traçado numa folha, para não se perder.",
+          "alvo": "dede-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "O Dedé virou a folha, olhou, e ele mesmo pôs um tapete em cima do outro.",
+          "alvo": "tapetes-tracados",
+          "mecanismo": "mover",
+          "detalhe": "O tapete de duas fileiras de três desliza sobre o de três fileiras de duas, girado, e cobre igual; um losango marca os dois iguais."
+        },
+        {
+          "ancora": "Na folha, ficaram os tapetes que eram diferentes de verdade, e cada um explicou apontando:",
+          "alvo": "folha-dos-tapetes",
+          "mecanismo": "aparecer",
+          "detalhe": "A folha com os tapetes traçados, parada; os dedos do Dedé e da Debinha apontam um de cada vez."
+        },
+        {
+          "ancora": "E o caso novo veio sem a folha pronta:",
+          "alvo": "quadradinhos-de-eva",
+          "mecanismo": "troca-estado",
+          "detalhe": "Quatro quadradinhos soltos na mesa; a folha anterior virada para baixo."
+        },
+        {
+          "ancora": "E o caso novo veio sem a folha pronta:",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "E o caso novo veio sem a folha pronta:",
+          "alvo": "dede-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "E o caso novo veio sem a folha pronta:",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "E na experiência que você vai levar:",
+          "alvo": "folha-dos-tapetes",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Volta à folha dos tapetes traçados, parada."
+        },
+        {
+          "ancora": "E na experiência que você vai levar:",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "a folha com os tapetes traçados parada e os quatro quadradinhos do caso novo ao lado, ainda soltos, enquanto quem assiste pensa na condição da sua experiência",
+      "turma": "faisca"
+    },
+    {
+      "clipe": "video-3-aplicar",
+      "aula": 3,
+      "titulo": "Nesta semana: uma experiência com começo, meio e outro caso",
+      "duracaoEstimadaS": 53,
+      "elenco": ["julio"],
+      "figurino": {
+        "julio": "julio-aula"
+      },
+      "cenario": "quadro-do-julio",
+      "objetos": ["seis-partes", "calendario-da-semana"],
+      "planos": [
+        {
+          "ancora": "Nesta semana, antes de levar um material ou um aplicativo para a turma, escreva as seis partes numa folha.",
+          "plano": "medio",
+          "alvo": "seis-partes"
+        },
+        {
+          "ancora": "A pergunta de previsão, o que muda, uma coisa por vez, o que se observa, como cada estado fica guardado, a explicação que você vai pedir e o caso novo.",
+          "plano": "detalhe",
+          "alvo": "seis-partes"
+        },
+        {
+          "ancora": "Se for um aplicativo, ele pode conferir uma montagem ou um número.",
+          "plano": "medio",
+          "alvo": "seis-partes"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Nesta semana, antes de levar um material ou um aplicativo para a turma, escreva as seis partes numa folha.",
+          "alvo": "seis-partes",
+          "mecanismo": "aparecer",
+          "detalhe": "O Júlio de frente; os seis cartões da cena anterior, pequenos, com espaços em branco."
+        },
+        {
+          "ancora": "Nesta semana, antes de levar um material ou um aplicativo para a turma, escreva as seis partes numa folha.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "A pergunta de previsão, o que muda, uma coisa por vez, o que se observa, como cada estado fica guardado, a explicação que você vai pedir e o caso novo.",
+          "alvo": "seis-partes",
+          "mecanismo": "contar",
+          "detalhe": "Os seis cartões acendem um de cada vez."
+        },
+        {
+          "ancora": "Se for um aplicativo, ele pode conferir uma montagem ou um número.",
+          "alvo": "seis-partes",
+          "mecanismo": "contorno",
+          "detalhe": "Um tablet pequeno ao lado dos cartões, com um visto na tela; o cartão “Explicar” ganha contorno."
+        },
+        {
+          "ancora": "Se for um aplicativo, ele pode conferir uma montagem ou um número.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Com a turma da educação infantil, ainda não há prova de olimpíada.",
+          "alvo": "seis-partes",
+          "mecanismo": "troca-estado",
+          "detalhe": "Os cartões “Prever”, “Mudar uma coisa” e “Explicar” ganham um losango discreto."
+        },
+        {
+          "ancora": "Com a turma da educação infantil, ainda não há prova de olimpíada.",
+          "alvo": "julio",
+          "pose": "repouso",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Escreva agora:",
+          "alvo": "calendario-da-semana",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O calendário da semana aparece ao lado dos cartões, sem dia marcado."
+        },
+        {
+          "ancora": "Escreva agora:",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "os seis cartões da experiência com espaços em branco e o calendário da semana parados, enquanto quem assiste escreve a pergunta de previsão"
+    },
+    {
+      "clipe": "video-4-ideia",
+      "aula": 4,
+      "titulo": "O avançado com número grande",
+      "duracaoEstimadaS": 57,
+      "elenco": ["julio", "dede-inventor", "debinha-inventor"],
+      "figurino": {
+        "julio": "julio-aula",
+        "dede-inventor": "dede-inventor",
+        "debinha-inventor": "debinha-inventor"
+      },
+      "cenario": "sala-de-aula",
+      "objetos": ["tres-listas", "tres-degraus-de-nivel"],
+      "planos": [
+        {
+          "ancora": "No sexto ano, eu montei três listas de contagem:",
+          "plano": "conjunto",
+          "alvo": "tres-listas"
+        },
+        {
+          "ancora": "Na básica, três sucos e quatro sanduíches.",
+          "plano": "detalhe",
+          "alvo": "tres-listas"
+        },
+        {
+          "ancora": "Quem resolveu a básica resolveu a avançada do mesmo jeito, só com uma conta maior.",
+          "plano": "medio",
+          "alvo": "tres-listas"
+        },
+        {
+          "ancora": "No básico, aplicar uma relação dita.",
+          "plano": "detalhe",
+          "alvo": "tres-degraus-de-nivel"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No sexto ano, eu montei três listas de contagem:",
+          "alvo": "tres-listas",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do sexto ano; três pilhas de folhas na mesa do professor, com etiquetas “Básico”, “Intermediário” e “Avançado”."
+        },
+        {
+          "ancora": "No sexto ano, eu montei três listas de contagem:",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "No sexto ano, eu montei três listas de contagem:",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "No sexto ano, eu montei três listas de contagem:",
+          "alvo": "debinha-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Na básica, três sucos e quatro sanduíches.",
+          "alvo": "tres-listas",
+          "mecanismo": "comparar",
+          "detalhe": "Duas folhas lado a lado: “3 sucos, 4 sanduíches” e “30 sucos, 40 sanduíches”, com a mesma pergunta embaixo."
+        },
+        {
+          "ancora": "Quem resolveu a básica resolveu a avançada do mesmo jeito, só com uma conta maior.",
+          "alvo": "tres-listas",
+          "mecanismo": "troca-estado",
+          "detalhe": "O Dedé entrega as duas folhas resolvidas ao mesmo tempo."
+        },
+        {
+          "ancora": "Quem resolveu a básica resolveu a avançada do mesmo jeito, só com uma conta maior.",
+          "alvo": "julio",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Quem resolveu a básica resolveu a avançada do mesmo jeito, só com uma conta maior.",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Quem resolveu a básica resolveu a avançada do mesmo jeito, só com uma conta maior.",
+          "alvo": "debinha-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Professor, o avançado é igual ao básico, só com número grande.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "funcao": "a objeção dele",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Professor, o avançado é igual ao básico, só com número grande.",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Se o número grande não muda o nível, o que muda?",
+          "alvo": "tres-listas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "As duas folhas paradas lado a lado."
+        },
+        {
+          "ancora": "Se o número grande não muda o nível, o que muda?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Muda a decisão que o problema pede.",
+          "alvo": "tres-degraus-de-nivel",
+          "mecanismo": "aparecer",
+          "detalhe": "O Júlio de frente; uma escada de três degraus aparece ao lado dele."
+        },
+        {
+          "ancora": "Muda a decisão que o problema pede.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "No básico, aplicar uma relação dita.",
+          "alvo": "tres-degraus-de-nivel",
+          "mecanismo": "aparecer",
+          "detalhe": "Os degraus ganham rótulo quando nomeados: “Aplicar”, “Organizar casos”, “Provar e construir”."
+        },
+        {
+          "ancora": "A sua última lista avançada pedia uma decisão nova, ou só uma conta maior?",
+          "alvo": "tres-degraus-de-nivel",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "A escada parada, nenhum degrau marcado."
+        },
+        {
+          "ancora": "A sua última lista avançada pedia uma decisão nova, ou só uma conta maior?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "os três degraus Aplicar, Organizar casos e Provar e construir parados, nenhum marcado, enquanto quem assiste pensa na sua última lista avançada",
+      "turma": "inventor"
+    },
+    {
+      "clipe": "video-4-caso",
+      "aula": 4,
+      "titulo": "A lanchonete em três níveis",
+      "duracaoEstimadaS": 91,
+      "elenco": ["julio", "dede-inventor", "debinha-inventor"],
+      "figurino": {
+        "julio": "julio-aula",
+        "dede-inventor": "dede-inventor",
+        "debinha-inventor": "debinha-inventor"
+      },
+      "cenario": "sala-de-aula",
+      "objetos": ["quadro-da-lanchonete", "tabela-de-lanches", "prova-do-limite"],
+      "planos": [
+        {
+          "ancora": "No mês seguinte, eu refiz as três listas com o mesmo tema, a lanchonete da escola, e com decisões diferentes.",
+          "plano": "conjunto",
+          "alvo": "quadro-da-lanchonete"
+        },
+        {
+          "ancora": "Básico:",
+          "plano": "detalhe",
+          "alvo": "tabela-de-lanches"
+        },
+        {
+          "ancora": "A Debinha achou quatro sucos e cinco sanduíches, vinte lanches, nove itens, e parou aí.",
+          "plano": "medio",
+          "alvo": "tabela-de-lanches"
+        },
+        {
+          "ancora": "E viu que o máximo, com oito itens, é dezesseis lanches.",
+          "plano": "detalhe",
+          "alvo": "prova-do-limite"
+        },
+        {
+          "ancora": "É isso que separa os níveis:",
+          "plano": "medio",
+          "alvo": "tres-degraus-de-nivel"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No mês seguinte, eu refiz as três listas com o mesmo tema, a lanchonete da escola, e com decisões diferentes.",
+          "alvo": "quadro-da-lanchonete",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala de aula; no quadro, o desenho de uma lanchonete com copos de suco e sanduíches."
+        },
+        {
+          "ancora": "No mês seguinte, eu refiz as três listas com o mesmo tema, a lanchonete da escola, e com decisões diferentes.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "No mês seguinte, eu refiz as três listas com o mesmo tema, a lanchonete da escola, e com decisões diferentes.",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "No mês seguinte, eu refiz as três listas com o mesmo tema, a lanchonete da escola, e com decisões diferentes.",
+          "alvo": "debinha-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Básico:",
+          "alvo": "tabela-de-lanches",
+          "mecanismo": "contar",
+          "detalhe": "Uma tabela de três linhas e quatro colunas; cada casa acende quando é contada, até o 12."
+        },
+        {
+          "ancora": "Intermediário:",
+          "alvo": "tabela-de-lanches",
+          "mecanismo": "troca-estado",
+          "detalhe": "Na mesma tabela, a casa laranja com queijo ganha um X e um contorno; o total muda para 11."
+        },
+        {
+          "ancora": "Avançado:",
+          "alvo": "quadro-da-lanchonete",
+          "mecanismo": "aparecer",
+          "detalhe": "O enunciado do avançado em letra grande no quadro; a tabela anterior fica pequena, no canto."
+        },
+        {
+          "ancora": "A Debinha achou quatro sucos e cinco sanduíches, vinte lanches, nove itens, e parou aí.",
+          "alvo": "tabela-de-lanches",
+          "mecanismo": "aparecer",
+          "detalhe": "O caderno da Debinha: “4 × 5 = 20” e “9 itens”, com um ponto final."
+        },
+        {
+          "ancora": "A Debinha achou quatro sucos e cinco sanduíches, vinte lanches, nove itens, e parou aí.",
+          "alvo": "julio",
+          "pose": "sentado",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "A Debinha achou quatro sucos e cinco sanduíches, vinte lanches, nove itens, e parou aí.",
+          "alvo": "debinha-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "O que ainda falta na solução dela, e que pergunta você faria?",
+          "alvo": "tabela-de-lanches",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O caderno da Debinha parado."
+        },
+        {
+          "ancora": "O que ainda falta na solução dela, e que pergunta você faria?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "O que ainda falta na solução dela, e que pergunta você faria?",
+          "alvo": "debinha-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Eu perguntei:",
+          "alvo": "prova-do-limite",
+          "mecanismo": "aparecer",
+          "detalhe": "No caderno, três tabelas pequenas aparecem uma de cada vez: 4 por 4, 3 por 5, 2 por 6."
+        },
+        {
+          "ancora": "Eu perguntei:",
+          "alvo": "julio",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Eu perguntei:",
+          "alvo": "debinha-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "E viu que o máximo, com oito itens, é dezesseis lanches.",
+          "alvo": "prova-do-limite",
+          "mecanismo": "aparecer",
+          "detalhe": "Duas caixas no quadro: “Construção: 4 sucos e 5 sanduíches” e “Limite: com 8 itens, no máximo 16”."
+        },
+        {
+          "ancora": "É isso que separa os níveis:",
+          "alvo": "tres-degraus-de-nivel",
+          "mecanismo": "aparecer",
+          "detalhe": "O Júlio de frente; ao lado, a escada da cena anterior com os três problemas da lanchonete, um em cada degrau."
+        },
+        {
+          "ancora": "É isso que separa os níveis:",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Qual tema da sua turma aguenta esses três degraus?",
+          "alvo": "prova-do-limite",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Volta às duas caixas, construção e limite, paradas."
+        },
+        {
+          "ancora": "Qual tema da sua turma aguenta esses três degraus?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "a tabela de quatro por cinco e a frase do limite paradas no quadro, enquanto quem assiste pensa no tema dos seus três problemas",
+      "turma": "inventor"
+    },
+    {
+      "clipe": "video-4-aplicar",
+      "aula": 4,
+      "titulo": "Nesta semana: um tema, três decisões",
+      "duracaoEstimadaS": 45,
+      "elenco": ["julio"],
+      "figurino": {
+        "julio": "julio-aula"
+      },
+      "cenario": "quadro-do-julio",
+      "objetos": ["tres-degraus-de-nivel", "folha-do-plano"],
+      "planos": [
+        {
+          "ancora": "Nesta semana, escolha um tema da sua turma e escreva três problemas, um em cada degrau.",
+          "plano": "medio",
+          "alvo": "tres-degraus-de-nivel"
+        },
+        {
+          "ancora": "Ao lado de cada um, uma frase:",
+          "plano": "detalhe",
+          "alvo": "tres-degraus-de-nivel"
+        },
+        {
+          "ancora": "No avançado, combine com a turma o que é uma solução completa:",
+          "plano": "medio",
+          "alvo": "prova-do-limite"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Nesta semana, escolha um tema da sua turma e escreva três problemas, um em cada degrau.",
+          "alvo": "tres-degraus-de-nivel",
+          "mecanismo": "aparecer",
+          "detalhe": "O Júlio de frente; a escada de três degraus com espaços em branco."
+        },
+        {
+          "ancora": "Nesta semana, escolha um tema da sua turma e escreva três problemas, um em cada degrau.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Ao lado de cada um, uma frase:",
+          "alvo": "tres-degraus-de-nivel",
+          "mecanismo": "troca-estado",
+          "detalhe": "Ao lado de cada degrau, uma linha em branco; a frase “números maiores” aparece no degrau de cima e ganha um X discreto."
+        },
+        {
+          "ancora": "No avançado, combine com a turma o que é uma solução completa:",
+          "alvo": "prova-do-limite",
+          "mecanismo": "aparecer",
+          "detalhe": "As duas caixas “Construção” e “Limite” aparecem pequenas ao lado do degrau de cima."
+        },
+        {
+          "ancora": "No avançado, combine com a turma o que é uma solução completa:",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Pense agora:",
+          "alvo": "tres-degraus-de-nivel",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "A escada parada com os espaços em branco."
+        },
+        {
+          "ancora": "Pense agora:",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "a escada de três degraus com os espaços em branco parada, enquanto quem assiste escolhe o tema"
+    },
+    {
+      "clipe": "video-5-ideia",
+      "aula": 5,
+      "titulo": "Tente de novo",
+      "duracaoEstimadaS": 45,
+      "elenco": ["julio", "dede-crianca", "debinha-crianca"],
+      "figurino": {
+        "julio": "julio-aula",
+        "dede-crianca": "dede-crianca",
+        "debinha-crianca": "debinha-crianca"
+      },
+      "cenario": "sala-de-aula",
+      "objetos": ["folhas-corrigidas", "escada-de-pistas"],
+      "planos": [
+        {
+          "ancora": "No terceiro ano, eu corrigia as listas com um X e um bilhete:",
+          "plano": "conjunto",
+          "alvo": "folhas-corrigidas"
+        },
+        {
+          "ancora": "No dia seguinte, os mesmos erros voltavam, nas mesmas questões.",
+          "plano": "medio",
+          "alvo": "folhas-corrigidas"
+        },
+        {
+          "ancora": "Depois, as pistas vêm em degraus.",
+          "plano": "detalhe",
+          "alvo": "escada-de-pistas"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No terceiro ano, eu corrigia as listas com um X e um bilhete:",
+          "alvo": "folhas-corrigidas",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do terceiro ano; o Júlio na mesa do professor com uma pilha de folhas; em cada uma, um X e um bilhete."
+        },
+        {
+          "ancora": "No terceiro ano, eu corrigia as listas com um X e um bilhete:",
+          "alvo": "julio",
+          "pose": "sentado",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "No terceiro ano, eu corrigia as listas com um X e um bilhete:",
+          "alvo": "dede-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "No terceiro ano, eu corrigia as listas com um X e um bilhete:",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "No dia seguinte, os mesmos erros voltavam, nas mesmas questões.",
+          "alvo": "folhas-corrigidas",
+          "mecanismo": "troca-estado",
+          "detalhe": "As folhas voltam para a mesa com os mesmos X nos mesmos lugares."
+        },
+        {
+          "ancora": "No dia seguinte, os mesmos erros voltavam, nas mesmas questões.",
+          "alvo": "julio",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "No dia seguinte, os mesmos erros voltavam, nas mesmas questões.",
+          "alvo": "dede-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "No dia seguinte, os mesmos erros voltavam, nas mesmas questões.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Tentei de novo e deu errado de novo.",
+          "alvo": "dede-crianca",
+          "pose": "falando",
+          "funcao": "o que ele sente",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Tentei de novo e deu errado de novo.",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O que falta num tente de novo?",
+          "alvo": "folhas-corrigidas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O bilhete “tente de novo” parado sobre a folha."
+        },
+        {
+          "ancora": "O que falta num tente de novo?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Falta informação.",
+          "alvo": "escada-de-pistas",
+          "mecanismo": "troca-estado",
+          "detalhe": "O Júlio de frente; o bilhete some; um balão “Como você pensou?” aparece ao lado dele."
+        },
+        {
+          "ancora": "Falta informação.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Depois, as pistas vêm em degraus.",
+          "alvo": "escada-de-pistas",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma escada de três degraus aparece embaixo do balão, um degrau por vez: “Tarefa”, “Representação”, “Relação”."
+        },
+        {
+          "ancora": "Na sua correção de hoje, qual degrau veio primeiro?",
+          "alvo": "escada-de-pistas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "A escada parada, nenhum degrau marcado."
+        },
+        {
+          "ancora": "Na sua correção de hoje, qual degrau veio primeiro?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "a escada de pistas parada, com o balão Como você pensou na frente e nenhum degrau marcado, enquanto quem assiste pensa na correção da sua turma",
+      "turma": "explorador"
+    },
+    {
+      "clipe": "video-5-caso",
+      "aula": 5,
+      "titulo": "Quatro notas e três moedas",
+      "duracaoEstimadaS": 82,
+      "elenco": ["julio", "dede-crianca", "debinha-crianca"],
+      "figurino": {
+        "julio": "julio-aula",
+        "dede-crianca": "dede-crianca",
+        "debinha-crianca": "debinha-crianca"
+      },
+      "cenario": "sala-de-aula",
+      "objetos": ["folha-do-problema", "notas-e-moedas", "escada-de-pistas", "caderno-de-registro"],
+      "planos": [
+        {
+          "ancora": "Na lista da Mirim, a Debinha empacou neste problema, de uma prova para o terceiro ano.",
+          "plano": "conjunto",
+          "alvo": "folha-do-problema"
+        },
+        {
+          "ancora": "A Lia tem quatro notas de dez reais e três moedas de um real.",
+          "plano": "detalhe",
+          "alvo": "folha-do-problema"
+        },
+        {
+          "ancora": "Eu perguntei como ela pensou.",
+          "plano": "medio",
+          "alvo": "notas-e-moedas"
+        },
+        {
+          "ancora": "Ela contou de dez em dez nas notas e de um em um nas moedas, e chegou lá sozinha.",
+          "plano": "detalhe",
+          "alvo": "notas-e-moedas"
+        },
+        {
+          "ancora": "E na sua turma:",
+          "plano": "medio",
+          "alvo": "caderno-de-registro"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Na lista da Mirim, a Debinha empacou neste problema, de uma prova para o terceiro ano.",
+          "alvo": "folha-do-problema",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala de aula; o Júlio agachado ao lado da carteira da Debinha; a folha no meio."
+        },
+        {
+          "ancora": "Na lista da Mirim, a Debinha empacou neste problema, de uma prova para o terceiro ano.",
+          "alvo": "julio",
+          "pose": "sentado",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Na lista da Mirim, a Debinha empacou neste problema, de uma prova para o terceiro ano.",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "A Lia tem quatro notas de dez reais e três moedas de um real.",
+          "alvo": "folha-do-problema",
+          "mecanismo": "aparecer",
+          "detalhe": "O enunciado em letra grande, com quatro notas e três moedas desenhadas só de contorno."
+        },
+        {
+          "ancora": "Ela escreveu sete.",
+          "alvo": "folha-do-problema",
+          "mecanismo": "aparecer",
+          "detalhe": "Na folha da Debinha, um “7” grande; nada é riscado."
+        },
+        {
+          "ancora": "Antes de corrigir, o que você perguntaria a ela?",
+          "alvo": "folha-do-problema",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O “7” parado na folha."
+        },
+        {
+          "ancora": "Antes de corrigir, o que você perguntaria a ela?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Antes de corrigir, o que você perguntaria a ela?",
+          "alvo": "debinha-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Eu perguntei como ela pensou.",
+          "alvo": "notas-e-moedas",
+          "mecanismo": "contar",
+          "detalhe": "A Debinha aponta as quatro notas e as três moedas, uma de cada vez; o Júlio olha, sem escrever nada."
+        },
+        {
+          "ancora": "Eu perguntei como ela pensou.",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Eu perguntei como ela pensou.",
+          "alvo": "debinha-crianca",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Então ela contou coisas, não dinheiro.",
+          "alvo": "escada-de-pistas",
+          "mecanismo": "contorno",
+          "detalhe": "O degrau “Tarefa” da escada acende; ao lado, as palavras “quanto dinheiro” do enunciado ganham contorno."
+        },
+        {
+          "ancora": "Então ela contou coisas, não dinheiro.",
+          "alvo": "julio",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Então ela contou coisas, não dinheiro.",
+          "alvo": "debinha-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Ela ficou em dúvida.",
+          "alvo": "notas-e-moedas",
+          "mecanismo": "aparecer",
+          "detalhe": "O degrau “Representação” acende; a Debinha desenha as notas com “10” e as moedas com “1”."
+        },
+        {
+          "ancora": "Ela ficou em dúvida.",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Ela ficou em dúvida.",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Ela contou de dez em dez nas notas e de um em um nas moedas, e chegou lá sozinha.",
+          "alvo": "notas-e-moedas",
+          "mecanismo": "contar",
+          "detalhe": "Cada nota acende quando é contada, de dez em dez; depois cada moeda, de um em um, até o 43; o degrau “Relação” continua apagado."
+        },
+        {
+          "ancora": "No caderno, a ajuda ficou anotada:",
+          "alvo": "caderno-de-registro",
+          "mecanismo": "aparecer",
+          "detalhe": "O caderno de registro: “Pista: tarefa e desenho”, “Relação: não precisou”, “Caso novo: amanhã”."
+        },
+        {
+          "ancora": "E na sua turma:",
+          "alvo": "caderno-de-registro",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Volta ao caderno de registro, parado."
+        },
+        {
+          "ancora": "E na sua turma:",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "o caderno de registro com o degrau usado parado, ao lado da escada de pistas, enquanto quem assiste escolhe o problema da próxima lista",
+      "turma": "explorador"
+    },
+    {
+      "clipe": "video-5-aplicar",
+      "aula": 5,
+      "titulo": "Nesta semana: uma pergunta e três pistas no papel",
+      "duracaoEstimadaS": 39,
+      "elenco": ["julio"],
+      "figurino": {
+        "julio": "julio-aula"
+      },
+      "cenario": "quadro-do-julio",
+      "objetos": ["bloco-de-pistas", "escada-de-pistas"],
+      "planos": [
+        {
+          "ancora": "Nesta semana, escolha um problema da próxima lista e prepare, antes da aula, uma pergunta e três pistas.",
+          "plano": "medio",
+          "alvo": "bloco-de-pistas"
+        },
+        {
+          "ancora": "A pergunta é para ver como o aluno pensou.",
+          "plano": "detalhe",
+          "alvo": "bloco-de-pistas"
+        },
+        {
+          "ancora": "Ler o enunciado junto é apoio de leitura, e não pista.",
+          "plano": "medio",
+          "alvo": "bloco-de-pistas"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Nesta semana, escolha um problema da próxima lista e prepare, antes da aula, uma pergunta e três pistas.",
+          "alvo": "bloco-de-pistas",
+          "mecanismo": "aparecer",
+          "detalhe": "O Júlio de frente; um bloquinho ao lado."
+        },
+        {
+          "ancora": "Nesta semana, escolha um problema da próxima lista e prepare, antes da aula, uma pergunta e três pistas.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "A pergunta é para ver como o aluno pensou.",
+          "alvo": "bloco-de-pistas",
+          "mecanismo": "aparecer",
+          "detalhe": "No bloquinho, quatro linhas aparecem uma de cada vez: “Como você pensou?”, “Tarefa”, “Representação”, “Relação”."
+        },
+        {
+          "ancora": "Ler o enunciado junto é apoio de leitura, e não pista.",
+          "alvo": "bloco-de-pistas",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado do bloquinho, duas etiquetas: “Leitura” e “Pista”, separadas por uma linha."
+        },
+        {
+          "ancora": "Ler o enunciado junto é apoio de leitura, e não pista.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Qual vai ser o problema, e qual será a sua primeira pista sobre a tarefa?",
+          "alvo": "bloco-de-pistas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O bloquinho parado com as linhas em branco."
+        },
+        {
+          "ancora": "Qual vai ser o problema, e qual será a sua primeira pista sobre a tarefa?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "o bloquinho com a pergunta e as três pistas em branco, parado, enquanto quem assiste escolhe o problema"
+    },
+    {
+      "clipe": "video-6-ideia",
+      "aula": 6,
+      "titulo": "A resposta certa com nota baixa",
+      "duracaoEstimadaS": 68,
+      "elenco": ["julio", "dede-visionario", "debinha-visionario"],
+      "figurino": {
+        "julio": "julio-aula",
+        "dede-visionario": "dede-visionario",
+        "debinha-visionario": "debinha-visionario"
+      },
+      "cenario": "sala-de-aula",
+      "objetos": ["prova-da-segunda-fase", "tres-evidencias"],
+      "planos": [
+        {
+          "ancora": "No ano passado, uma aluna minha do primeiro ano do médio passou para a segunda fase da OBMEP.",
+          "plano": "conjunto",
+          "alvo": "prova-da-segunda-fase"
+        },
+        {
+          "ancora": "Num problema de mostrar que algo era impossível, ela escreveu:",
+          "plano": "detalhe",
+          "alvo": "prova-da-segunda-fase"
+        },
+        {
+          "ancora": "A segunda fase é discursiva:",
+          "plano": "medio",
+          "alvo": "prova-da-segunda-fase"
+        },
+        {
+          "ancora": "E a correção usa uma rubrica de três evidências:",
+          "plano": "detalhe",
+          "alvo": "tres-evidencias"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No ano passado, uma aluna minha do primeiro ano do médio passou para a segunda fase da OBMEP.",
+          "alvo": "prova-da-segunda-fase",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do Ensino Médio; no mural, o cartaz “OBMEP · 2ª fase”; a turma em silhuetas; o Dedé e a Debinha na frente."
+        },
+        {
+          "ancora": "No ano passado, uma aluna minha do primeiro ano do médio passou para a segunda fase da OBMEP.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "No ano passado, uma aluna minha do primeiro ano do médio passou para a segunda fase da OBMEP.",
+          "alvo": "dede-visionario",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "No ano passado, uma aluna minha do primeiro ano do médio passou para a segunda fase da OBMEP.",
+          "alvo": "debinha-visionario",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Num problema de mostrar que algo era impossível, ela escreveu:",
+          "alvo": "prova-da-segunda-fase",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma folha de resposta discursiva com várias tentativas desenhadas e, embaixo, “não dá”; ao lado, uma pontuação baixa."
+        },
+        {
+          "ancora": "A segunda fase é discursiva:",
+          "alvo": "prova-da-segunda-fase",
+          "mecanismo": "aparecer",
+          "detalhe": "O Júlio de frente; ao lado, uma ficha “2ª fase: 6 questões · 3 h · sem calculadora”."
+        },
+        {
+          "ancora": "A segunda fase é discursiva:",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Se tentativas não bastam, o que uma justificativa precisa ter?",
+          "alvo": "prova-da-segunda-fase",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "A folha das tentativas parada ao lado da ficha."
+        },
+        {
+          "ancora": "Se tentativas não bastam, o que uma justificativa precisa ter?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Uma razão que vale sempre, e não só nos casos tentados.",
+          "alvo": "tres-evidencias",
+          "mecanismo": "troca-estado",
+          "detalhe": "O Júlio de frente; as tentativas ficam pequenas; um cadeado desenhado aparece ao lado delas."
+        },
+        {
+          "ancora": "Uma razão que vale sempre, e não só nos casos tentados.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "E a correção usa uma rubrica de três evidências:",
+          "alvo": "tres-evidencias",
+          "mecanismo": "aparecer",
+          "detalhe": "Três cartões aparecem quando nomeados: “Propriedade”, “Neste caso”, “Conclusão”, ligados por setas."
+        },
+        {
+          "ancora": "Texto comprido não vale ponto, e quantidade de exemplos também não.",
+          "alvo": "tres-evidencias",
+          "mecanismo": "troca-estado",
+          "detalhe": "Ao lado dos cartões, uma folha cheia de texto e uma pilha de exemplos, as duas com um X discreto."
+        },
+        {
+          "ancora": "Na sua última correção de um problema de provar, o que valeu mais:",
+          "alvo": "tres-evidencias",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Os três cartões parados, nenhum marcado."
+        },
+        {
+          "ancora": "Na sua última correção de um problema de provar, o que valeu mais:",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "as três evidências da rubrica paradas, nenhuma marcada, enquanto quem assiste pensa na última correção de um problema de provar",
+      "turma": "visionario"
+    },
+    {
+      "clipe": "video-6-caso",
+      "aula": 6,
+      "titulo": "O tabuleiro sem dois cantos",
+      "duracaoEstimadaS": 91,
+      "elenco": ["julio", "dede-visionario", "debinha-visionario"],
+      "figurino": {
+        "julio": "julio-aula",
+        "dede-visionario": "dede-visionario",
+        "debinha-visionario": "debinha-visionario"
+      },
+      "cenario": "sala-de-aula",
+      "objetos": ["tabuleiro-sem-cantos", "domino", "tres-evidencias"],
+      "planos": [
+        {
+          "ancora": "Neste ano, antes da segunda fase, eu dei à turma um problema clássico de olimpíada.",
+          "plano": "conjunto",
+          "alvo": "tabuleiro-sem-cantos"
+        },
+        {
+          "ancora": "Tiramos dois cantos opostos de um tabuleiro de xadrez.",
+          "plano": "detalhe",
+          "alvo": "tabuleiro-sem-cantos"
+        },
+        {
+          "ancora": "A turma desenhou, apagou e desenhou de novo.",
+          "plano": "medio",
+          "alvo": "tabuleiro-sem-cantos"
+        },
+        {
+          "ancora": "A Debinha pintou o tabuleiro em duas cores e olhou o dominó.",
+          "plano": "detalhe",
+          "alvo": "domino"
+        },
+        {
+          "ancora": "E no problema de provar que você vai dar:",
+          "plano": "medio",
+          "alvo": "tres-evidencias"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Neste ano, antes da segunda fase, eu dei à turma um problema clássico de olimpíada.",
+          "alvo": "tabuleiro-sem-cantos",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala de aula; um tabuleiro de xadrez grande desenhado no quadro, ainda inteiro."
+        },
+        {
+          "ancora": "Neste ano, antes da segunda fase, eu dei à turma um problema clássico de olimpíada.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Neste ano, antes da segunda fase, eu dei à turma um problema clássico de olimpíada.",
+          "alvo": "dede-visionario",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Neste ano, antes da segunda fase, eu dei à turma um problema clássico de olimpíada.",
+          "alvo": "debinha-visionario",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Tiramos dois cantos opostos de um tabuleiro de xadrez.",
+          "alvo": "tabuleiro-sem-cantos",
+          "mecanismo": "troca-estado",
+          "detalhe": "O tabuleiro em detalhe: o canto de cima à esquerda e o de baixo à direita somem; um dominó de duas casas aparece ao lado."
+        },
+        {
+          "ancora": "A turma desenhou, apagou e desenhou de novo.",
+          "alvo": "tabuleiro-sem-cantos",
+          "mecanismo": "aparecer",
+          "detalhe": "Nos cadernos do Dedé e da Debinha, tabuleiros pequenos com dominós e sempre duas casas sobrando."
+        },
+        {
+          "ancora": "A turma desenhou, apagou e desenhou de novo.",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "A turma desenhou, apagou e desenhou de novo.",
+          "alvo": "dede-visionario",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "A turma desenhou, apagou e desenhou de novo.",
+          "alvo": "debinha-visionario",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Professor, se eu mostrar dez tentativas que não dão, já vale como prova?",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "funcao": "a objeção dele"
+        },
+        {
+          "ancora": "Professor, se eu mostrar dez tentativas que não dão, já vale como prova?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Que pergunta faria a turma sair das tentativas e procurar uma razão?",
+          "alvo": "tabuleiro-sem-cantos",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O tabuleiro sem cantos parado no quadro."
+        },
+        {
+          "ancora": "Que pergunta faria a turma sair das tentativas e procurar uma razão?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Que pergunta faria a turma sair das tentativas e procurar uma razão?",
+          "alvo": "dede-visionario",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Que pergunta faria a turma sair das tentativas e procurar uma razão?",
+          "alvo": "debinha-visionario",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Eu perguntei:",
+          "alvo": "domino",
+          "mecanismo": "mover",
+          "detalhe": "O Júlio aponta o dominó solto ao lado do tabuleiro; o dominó desliza por várias posições."
+        },
+        {
+          "ancora": "Eu perguntei:",
+          "alvo": "julio",
+          "pose": "apontar-e",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "A Debinha pintou o tabuleiro em duas cores e olhou o dominó.",
+          "alvo": "domino",
+          "mecanismo": "troca-estado",
+          "detalhe": "O tabuleiro ganha as cores do xadrez, casa clara com um ponto, casa escura sem ponto; o dominó cobre uma de cada, em três posições diferentes."
+        },
+        {
+          "ancora": "E os dois cantos tirados são da mesma cor.",
+          "alvo": "tabuleiro-sem-cantos",
+          "mecanismo": "comparar",
+          "detalhe": "Os dois cantos tirados ganham contorno e um ponto cada; ao lado, duas pilhas de casas, 30 e 32, de alturas diferentes."
+        },
+        {
+          "ancora": "Na rubrica, as três evidências estão ali:",
+          "alvo": "tres-evidencias",
+          "mecanismo": "contar",
+          "detalhe": "Os três cartões da rubrica voltam e cada um acende quando nomeado; ao lado, as tentativas do caderno ficam com a etiqueta “padrão”."
+        },
+        {
+          "ancora": "E no problema de provar que você vai dar:",
+          "alvo": "tres-evidencias",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Volta ao tabuleiro colorido e à rubrica, parados."
+        },
+        {
+          "ancora": "E no problema de provar que você vai dar:",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "o tabuleiro colorido sem os dois cantos e a rubrica com as três evidências paradas, enquanto quem assiste pensa no seu problema de provar",
+      "turma": "visionario"
+    },
+    {
+      "clipe": "video-6-aplicar",
+      "aula": 6,
+      "titulo": "Nesta semana: uma rubrica com três evidências",
+      "duracaoEstimadaS": 38,
+      "elenco": ["julio"],
+      "figurino": {
+        "julio": "julio-aula"
+      },
+      "cenario": "quadro-do-julio",
+      "objetos": ["tres-evidencias", "folha-do-plano"],
+      "planos": [
+        {
+          "ancora": "Nesta semana, escolha um problema de provar da sua turma e escreva a rubrica antes de corrigir.",
+          "plano": "medio",
+          "alvo": "tres-evidencias"
+        },
+        {
+          "ancora": "Três evidências, cada uma com um exemplo de resposta que atende e outro que atende só em parte.",
+          "plano": "detalhe",
+          "alvo": "tres-evidencias"
+        },
+        {
+          "ancora": "Aceite caminhos diferentes que acertam a passagem decisiva.",
+          "plano": "medio",
+          "alvo": "folha-do-plano"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Nesta semana, escolha um problema de provar da sua turma e escreva a rubrica antes de corrigir.",
+          "alvo": "tres-evidencias",
+          "mecanismo": "aparecer",
+          "detalhe": "O Júlio de frente; os três cartões da rubrica, pequenos, em branco."
+        },
+        {
+          "ancora": "Nesta semana, escolha um problema de provar da sua turma e escreva a rubrica antes de corrigir.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Três evidências, cada uma com um exemplo de resposta que atende e outro que atende só em parte.",
+          "alvo": "tres-evidencias",
+          "mecanismo": "aparecer",
+          "detalhe": "Embaixo de cada cartão, duas linhas: “atende” e “em parte”."
+        },
+        {
+          "ancora": "Aceite caminhos diferentes que acertam a passagem decisiva.",
+          "alvo": "folha-do-plano",
+          "mecanismo": "mover",
+          "detalhe": "Duas soluções diferentes chegam ao mesmo cartão “Conclusão”; ao lado, o cartão “Caso novo”."
+        },
+        {
+          "ancora": "Aceite caminhos diferentes que acertam a passagem decisiva.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Qual vai ser a primeira evidência da sua rubrica?",
+          "alvo": "tres-evidencias",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Os três cartões parados, em branco."
+        },
+        {
+          "ancora": "Qual vai ser a primeira evidência da sua rubrica?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "a rubrica de três evidências em branco e os dois exemplos de resposta parados, enquanto quem assiste escolhe o problema de provar"
+    },
+    {
+      "clipe": "video-7-ideia",
+      "aula": 7,
+      "titulo": "Todo mundo acertou na sexta",
+      "duracaoEstimadaS": 62,
+      "elenco": ["julio", "dede-inventor", "debinha-inventor"],
+      "figurino": {
+        "julio": "julio-aula",
+        "dede-inventor": "dede-inventor",
+        "debinha-inventor": "debinha-inventor"
+      },
+      "cenario": "sala-de-aula",
+      "objetos": ["quadro-dos-apertos", "calendario-do-assunto"],
+      "planos": [
+        {
+          "ancora": "Numa segunda-feira, no sétimo ano, eu ensinei a contar apertos de mão:",
+          "plano": "conjunto",
+          "alvo": "quadro-dos-apertos"
+        },
+        {
+          "ancora": "Na sexta, eu dei o mesmo problema.",
+          "plano": "medio",
+          "alvo": "quadro-dos-apertos"
+        },
+        {
+          "ancora": "O treino tem três peças:",
+          "plano": "detalhe",
+          "alvo": "calendario-do-assunto"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Numa segunda-feira, no sétimo ano, eu ensinei a contar apertos de mão:",
+          "alvo": "quadro-dos-apertos",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do sétimo ano; no quadro, cinco bonequinhos e linhas ligando cada par."
+        },
+        {
+          "ancora": "Numa segunda-feira, no sétimo ano, eu ensinei a contar apertos de mão:",
+          "alvo": "julio",
+          "pose": "apontar-e",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Numa segunda-feira, no sétimo ano, eu ensinei a contar apertos de mão:",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Numa segunda-feira, no sétimo ano, eu ensinei a contar apertos de mão:",
+          "alvo": "debinha-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Na sexta, eu dei o mesmo problema.",
+          "alvo": "quadro-dos-apertos",
+          "mecanismo": "aparecer",
+          "detalhe": "Folhas com vistos em fila; o Júlio sorri."
+        },
+        {
+          "ancora": "Na sexta, eu dei o mesmo problema.",
+          "alvo": "julio",
+          "pose": "repouso",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Na sexta, eu dei o mesmo problema.",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Na sexta, eu dei o mesmo problema.",
+          "alvo": "debinha-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Esse é igual ao de segunda, eu já sei de cor!",
+          "alvo": "debinha-inventor",
+          "pose": "falando",
+          "funcao": "o que ela percebeu"
+        },
+        {
+          "ancora": "Esse é igual ao de segunda, eu já sei de cor!",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Um mês depois, no simulado, veio a mesma ideia num campeonato de times.",
+          "alvo": "quadro-dos-apertos",
+          "mecanismo": "troca-estado",
+          "detalhe": "Uma folha de simulado com um desenho de times e bolas; nos cadernos, contas soltas e pontos de interrogação."
+        },
+        {
+          "ancora": "Um mês depois, no simulado, veio a mesma ideia num campeonato de times.",
+          "alvo": "julio",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Um mês depois, no simulado, veio a mesma ideia num campeonato de times.",
+          "alvo": "dede-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Um mês depois, no simulado, veio a mesma ideia num campeonato de times.",
+          "alvo": "debinha-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "O que o acerto da sexta mediu, de verdade?",
+          "alvo": "quadro-dos-apertos",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "As folhas com vistos paradas ao lado do simulado."
+        },
+        {
+          "ancora": "O que o acerto da sexta mediu, de verdade?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Mediu memória.",
+          "alvo": "calendario-do-assunto",
+          "mecanismo": "troca-estado",
+          "detalhe": "O Júlio de frente; os vistos ficam pequenos; um calendário de quatro semanas aparece ao lado dele."
+        },
+        {
+          "ancora": "Mediu memória.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "O treino tem três peças:",
+          "alvo": "calendario-do-assunto",
+          "mecanismo": "aparecer",
+          "detalhe": "No calendário, três marcas aparecem quando nomeadas: duas retomadas em semanas diferentes, com desenhos diferentes, e um envelope fechado na última semana."
+        },
+        {
+          "ancora": "No seu último simulado, havia algum problema que a turma já tinha visto resolvido?",
+          "alvo": "calendario-do-assunto",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O calendário parado, com o envelope fechado."
+        },
+        {
+          "ancora": "No seu último simulado, havia algum problema que a turma já tinha visto resolvido?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "o calendário do assunto com a retomada espaçada e o envelope do item reservado parados, enquanto quem assiste pensa no seu último simulado",
+      "turma": "inventor"
+    },
+    {
+      "clipe": "video-7-caso",
+      "aula": 7,
+      "titulo": "O campeonato de seis times",
+      "duracaoEstimadaS": 87,
+      "elenco": ["julio", "dede-inventor", "debinha-inventor"],
+      "figurino": {
+        "julio": "julio-aula",
+        "dede-inventor": "dede-inventor",
+        "debinha-inventor": "debinha-inventor"
+      },
+      "cenario": "sala-de-aula",
+      "objetos": [
+        "folha-do-campeonato",
+        "tabela-dos-jogos",
+        "envelope-reservado",
+        "caderno-de-registro"
+      ],
+      "planos": [
+        {
+          "ancora": "Neste ano, eu ensinei os apertos de mão e só voltei à ideia duas semanas depois, com outra cara.",
+          "plano": "conjunto",
+          "alvo": "folha-do-campeonato"
+        },
+        {
+          "ancora": "Num campeonato de seis times, cada time joga uma vez contra cada um dos outros.",
+          "plano": "detalhe",
+          "alvo": "folha-do-campeonato"
+        },
+        {
+          "ancora": "Eu apontei um jogo só, o do time A contra o time B, e perguntei:",
+          "plano": "medio",
+          "alvo": "tabela-dos-jogos"
+        },
+        {
+          "ancora": "Ele achou o jogo na conta do A e de novo na conta do B.",
+          "plano": "detalhe",
+          "alvo": "tabela-dos-jogos"
+        },
+        {
+          "ancora": "Na gaveta da mesa, desde o primeiro dia, há um envelope com o item reservado:",
+          "plano": "medio",
+          "alvo": "envelope-reservado"
+        },
+        {
+          "ancora": "E o caderno separa o que aconteceu com cada aluno:",
+          "plano": "detalhe",
+          "alvo": "caderno-de-registro"
+        },
+        {
+          "ancora": "E na sua turma:",
+          "plano": "medio",
+          "alvo": "caderno-de-registro"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Neste ano, eu ensinei os apertos de mão e só voltei à ideia duas semanas depois, com outra cara.",
+          "alvo": "folha-do-campeonato",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala de aula; no quadro, só o desenho de seis escudos de times."
+        },
+        {
+          "ancora": "Neste ano, eu ensinei os apertos de mão e só voltei à ideia duas semanas depois, com outra cara.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Neste ano, eu ensinei os apertos de mão e só voltei à ideia duas semanas depois, com outra cara.",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Neste ano, eu ensinei os apertos de mão e só voltei à ideia duas semanas depois, com outra cara.",
+          "alvo": "debinha-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Num campeonato de seis times, cada time joga uma vez contra cada um dos outros.",
+          "alvo": "folha-do-campeonato",
+          "mecanismo": "aparecer",
+          "detalhe": "O enunciado em letra grande, com os seis escudos em círculo, sem linhas."
+        },
+        {
+          "ancora": "O Dedé fez seis times vezes cinco adversários e escreveu trinta.",
+          "alvo": "folha-do-campeonato",
+          "mecanismo": "aparecer",
+          "detalhe": "No caderno do Dedé: “6 × 5 = 30”; nada é riscado."
+        },
+        {
+          "ancora": "O Dedé fez seis times vezes cinco adversários e escreveu trinta.",
+          "alvo": "julio",
+          "pose": "sentado",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "O Dedé fez seis times vezes cinco adversários e escreveu trinta.",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Que pergunta você faria, sem dizer que ele contou cada jogo duas vezes?",
+          "alvo": "folha-do-campeonato",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O “6 × 5 = 30” parado."
+        },
+        {
+          "ancora": "Que pergunta você faria, sem dizer que ele contou cada jogo duas vezes?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Que pergunta você faria, sem dizer que ele contou cada jogo duas vezes?",
+          "alvo": "dede-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Eu apontei um jogo só, o do time A contra o time B, e perguntei:",
+          "alvo": "tabela-dos-jogos",
+          "mecanismo": "contorno",
+          "detalhe": "O Júlio liga o escudo A ao escudo B com uma linha; a linha ganha contorno."
+        },
+        {
+          "ancora": "Eu apontei um jogo só, o do time A contra o time B, e perguntei:",
+          "alvo": "julio",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Eu apontei um jogo só, o do time A contra o time B, e perguntei:",
+          "alvo": "dede-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Ele achou o jogo na conta do A e de novo na conta do B.",
+          "alvo": "tabela-dos-jogos",
+          "mecanismo": "contar",
+          "detalhe": "A tabela de seis por seis aparece; a diagonal fica cinza; a metade de cima acende casa a casa até o 15, e a metade de baixo fica igual, com um losango."
+        },
+        {
+          "ancora": "Na gaveta da mesa, desde o primeiro dia, há um envelope com o item reservado:",
+          "alvo": "envelope-reservado",
+          "mecanismo": "aparecer",
+          "detalhe": "O Júlio abre a gaveta e mostra um envelope fechado; o envelope volta para a gaveta sem ser aberto."
+        },
+        {
+          "ancora": "Na gaveta da mesa, desde o primeiro dia, há um envelope com o item reservado:",
+          "alvo": "julio",
+          "pose": "apontar-e",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "E o caderno separa o que aconteceu com cada aluno:",
+          "alvo": "caderno-de-registro",
+          "mecanismo": "aparecer",
+          "detalhe": "O caderno de registro com quatro colunas: “1ª vez”, “Com pista”, “Revisão”, “Sem ajuda”; uma marca na coluna “Com pista” na linha do Dedé."
+        },
+        {
+          "ancora": "E na sua turma:",
+          "alvo": "caderno-de-registro",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Volta ao caderno de quatro colunas e ao envelope fechado, parados."
+        },
+        {
+          "ancora": "E na sua turma:",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "o caderno de registro com as quatro colunas e o envelope fechado parados, enquanto quem assiste escolhe o problema da retomada",
+      "turma": "inventor"
+    },
+    {
+      "clipe": "video-7-aplicar",
+      "aula": 7,
+      "titulo": "Nesta semana: o calendário de um assunto",
+      "duracaoEstimadaS": 38,
+      "elenco": ["julio"],
+      "figurino": {
+        "julio": "julio-aula"
+      },
+      "cenario": "quadro-do-julio",
+      "objetos": ["calendario-do-assunto", "envelope-reservado"],
+      "planos": [
+        {
+          "ancora": "Nesta semana, escolha um assunto e monte o calendário dele, de quatro semanas.",
+          "plano": "medio",
+          "alvo": "calendario-do-assunto"
+        },
+        {
+          "ancora": "O dia em que você ensina, duas retomadas espaçadas, com problemas de aparência diferente, e o item reservado, separado desde já, num envelope ou numa pasta à parte.",
+          "plano": "detalhe",
+          "alvo": "calendario-do-assunto"
+        },
+        {
+          "ancora": "O gabarito do reservado não circula antes.",
+          "plano": "medio",
+          "alvo": "envelope-reservado"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Nesta semana, escolha um assunto e monte o calendário dele, de quatro semanas.",
+          "alvo": "calendario-do-assunto",
+          "mecanismo": "aparecer",
+          "detalhe": "O Júlio de frente; o calendário de quatro semanas, em branco."
+        },
+        {
+          "ancora": "Nesta semana, escolha um assunto e monte o calendário dele, de quatro semanas.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O dia em que você ensina, duas retomadas espaçadas, com problemas de aparência diferente, e o item reservado, separado desde já, num envelope ou numa pasta à parte.",
+          "alvo": "calendario-do-assunto",
+          "mecanismo": "aparecer",
+          "detalhe": "No calendário, as marcas aparecem uma de cada vez: “Ensino”, “Retomada”, “Retomada” e o envelope fechado."
+        },
+        {
+          "ancora": "O gabarito do reservado não circula antes.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Marque agora:",
+          "alvo": "calendario-do-assunto",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O calendário parado, sem marca no dia da retomada."
+        },
+        {
+          "ancora": "Marque agora:",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "o calendário de quatro semanas com as retomadas e o envelope sem data, parado, enquanto quem assiste marca a primeira retomada"
+    },
+    {
+      "clipe": "video-8-ideia",
+      "aula": 8,
+      "titulo": "A folha mais fácil",
+      "duracaoEstimadaS": 50,
+      "elenco": ["julio", "dede-crianca", "debinha-crianca"],
+      "figurino": {
+        "julio": "julio-aula",
+        "dede-crianca": "dede-crianca",
+        "debinha-crianca": "debinha-crianca"
+      },
+      "cenario": "sala-de-aula",
+      "objetos": ["duas-folhas", "cinco-camadas"],
+      "planos": [
+        {
+          "ancora": "No quinto ano, o Dedé tinha muita dificuldade para segurar o lápis e traçar figuras.",
+          "plano": "conjunto",
+          "alvo": "duas-folhas"
+        },
+        {
+          "ancora": "Num dia de lista, eu dei a ele uma folha mais curta, com problemas mais fáceis, para ele não se cansar.",
+          "plano": "medio",
+          "alvo": "duas-folhas"
+        },
+        {
+          "ancora": "Toda tarefa tem camadas separadas:",
+          "plano": "detalhe",
+          "alvo": "cinco-camadas"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No quinto ano, o Dedé tinha muita dificuldade para segurar o lápis e traçar figuras.",
+          "alvo": "duas-folhas",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do quinto ano; o Dedé na carteira com um lápis grosso de apoio; a Debinha ao lado; a turma em silhuetas."
+        },
+        {
+          "ancora": "No quinto ano, o Dedé tinha muita dificuldade para segurar o lápis e traçar figuras.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "No quinto ano, o Dedé tinha muita dificuldade para segurar o lápis e traçar figuras.",
+          "alvo": "dede-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "No quinto ano, o Dedé tinha muita dificuldade para segurar o lápis e traçar figuras.",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Num dia de lista, eu dei a ele uma folha mais curta, com problemas mais fáceis, para ele não se cansar.",
+          "alvo": "duas-folhas",
+          "mecanismo": "aparecer",
+          "detalhe": "O Júlio entrega ao Dedé uma folha menor; a da Debinha é maior, com figuras."
+        },
+        {
+          "ancora": "Num dia de lista, eu dei a ele uma folha mais curta, com problemas mais fáceis, para ele não se cansar.",
+          "alvo": "julio",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Num dia de lista, eu dei a ele uma folha mais curta, com problemas mais fáceis, para ele não se cansar.",
+          "alvo": "dede-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Num dia de lista, eu dei a ele uma folha mais curta, com problemas mais fáceis, para ele não se cansar.",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Professor, por que a minha folha é diferente?",
+          "alvo": "dede-crianca",
+          "pose": "falando",
+          "funcao": "o que ele sente",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Professor, por que a minha folha é diferente?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "O que a folha mais fácil tirou dele?",
+          "alvo": "duas-folhas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "As duas folhas paradas, lado a lado."
+        },
+        {
+          "ancora": "O que a folha mais fácil tirou dele?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Tirou o desafio que ele consegue.",
+          "alvo": "duas-folhas",
+          "mecanismo": "troca-estado",
+          "detalhe": "O Júlio de frente; a folha curta ganha um X discreto, sem sumir."
+        },
+        {
+          "ancora": "Tirou o desafio que ele consegue.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Toda tarefa tem camadas separadas:",
+          "alvo": "cinco-camadas",
+          "mecanismo": "aparecer",
+          "detalhe": "Seis faixas empilhadas aparecem quando nomeadas: “Ler”, “Ver”, “Falar”, “Mover”, “Escrever” e, embaixo, mais grossa, “Matemática”."
+        },
+        {
+          "ancora": "Pense num aluno da sua turma:",
+          "alvo": "cinco-camadas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "As camadas paradas, nenhuma marcada."
+        },
+        {
+          "ancora": "Pense num aluno da sua turma:",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "as cinco camadas da tarefa paradas, com a camada Matemática em destaque e nenhuma outra marcada, enquanto quem assiste pensa num aluno da sua turma",
+      "turma": "construtor"
+    },
+    {
+      "clipe": "video-8-caso",
+      "aula": 8,
+      "titulo": "Quantos triângulos?",
+      "duracaoEstimadaS": 78,
+      "elenco": ["julio", "dede-crianca", "debinha-crianca"],
+      "figurino": {
+        "julio": "julio-aula",
+        "dede-crianca": "dede-crianca",
+        "debinha-crianca": "debinha-crianca"
+      },
+      "cenario": "sala-de-aula",
+      "objetos": ["figura-dos-triangulos", "caderno-de-registro"],
+      "planos": [
+        {
+          "ancora": "Na lista seguinte, o Dedé recebeu a mesma folha da turma, com um problema de figura, no estilo da Mirim.",
+          "plano": "conjunto",
+          "alvo": "figura-dos-triangulos"
+        },
+        {
+          "ancora": "Um triângulo grande tem dois segmentos que saem do vértice de cima e vão até a base.",
+          "plano": "detalhe",
+          "alvo": "figura-dos-triangulos"
+        },
+        {
+          "ancora": "Com as letras nos vértices, ele foi dizendo cada triângulo pelas três letras, e eu tracei o que ele dizia.",
+          "plano": "medio",
+          "alvo": "figura-dos-triangulos"
+        },
+        {
+          "ancora": "Primeiro os três pequenos.",
+          "plano": "detalhe",
+          "alvo": "figura-dos-triangulos"
+        },
+        {
+          "ancora": "O desafio era o mesmo da turma.",
+          "plano": "medio",
+          "alvo": "figura-dos-triangulos"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Na lista seguinte, o Dedé recebeu a mesma folha da turma, com um problema de figura, no estilo da Mirim.",
+          "alvo": "figura-dos-triangulos",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala de aula; o Dedé e a Debinha com a mesma folha; o Júlio sentado ao lado do Dedé."
+        },
+        {
+          "ancora": "Na lista seguinte, o Dedé recebeu a mesma folha da turma, com um problema de figura, no estilo da Mirim.",
+          "alvo": "julio",
+          "pose": "sentado",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Na lista seguinte, o Dedé recebeu a mesma folha da turma, com um problema de figura, no estilo da Mirim.",
+          "alvo": "dede-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Na lista seguinte, o Dedé recebeu a mesma folha da turma, com um problema de figura, no estilo da Mirim.",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Um triângulo grande tem dois segmentos que saem do vértice de cima e vão até a base.",
+          "alvo": "figura-dos-triangulos",
+          "mecanismo": "aparecer",
+          "detalhe": "A figura em letra grande: o triângulo ABC com os pontos D e E na base, ligados ao vértice A. As letras estão em cada ponto."
+        },
+        {
+          "ancora": "Na folha antiga, cada triângulo era marcado só com uma cor.",
+          "alvo": "figura-dos-triangulos",
+          "mecanismo": "comparar",
+          "detalhe": "Uma versão antiga da figura, só com áreas coloridas, ao lado da nova com letras; a antiga ganha um X discreto."
+        },
+        {
+          "ancora": "Como o Dedé pode mostrar o raciocínio dele, sem traçar?",
+          "alvo": "figura-dos-triangulos",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "A figura com as letras, parada."
+        },
+        {
+          "ancora": "Como o Dedé pode mostrar o raciocínio dele, sem traçar?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Como o Dedé pode mostrar o raciocínio dele, sem traçar?",
+          "alvo": "dede-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Com as letras nos vértices, ele foi dizendo cada triângulo pelas três letras, e eu tracei o que ele dizia.",
+          "alvo": "figura-dos-triangulos",
+          "mecanismo": "contorno",
+          "detalhe": "O Dedé aponta os pontos; o Júlio traça devagar cada triângulo que o Dedé nomeia."
+        },
+        {
+          "ancora": "Com as letras nos vértices, ele foi dizendo cada triângulo pelas três letras, e eu tracei o que ele dizia.",
+          "alvo": "julio",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Com as letras nos vértices, ele foi dizendo cada triângulo pelas três letras, e eu tracei o que ele dizia.",
+          "alvo": "dede-crianca",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Primeiro os três pequenos.",
+          "alvo": "figura-dos-triangulos",
+          "mecanismo": "contar",
+          "detalhe": "Os triângulos acendem um a um conforme são nomeados: os três pequenos, os dois formados por dois vizinhos e o grande, até o 6; cada um ganha um número pequeno."
+        },
+        {
+          "ancora": "No caderno, duas linhas separadas.",
+          "alvo": "caderno-de-registro",
+          "mecanismo": "aparecer",
+          "detalhe": "O caderno de registro: “Decisão: Dedé, 6 triângulos, por tamanho” e “Ajuda: traço do professor”."
+        },
+        {
+          "ancora": "O desafio era o mesmo da turma.",
+          "alvo": "figura-dos-triangulos",
+          "mecanismo": "comparar",
+          "detalhe": "O Júlio de frente; as folhas do Dedé e da Debinha lado a lado, iguais."
+        },
+        {
+          "ancora": "O desafio era o mesmo da turma.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "E na sua turma:",
+          "alvo": "caderno-de-registro",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Volta ao caderno de duas linhas, parado."
+        },
+        {
+          "ancora": "E na sua turma:",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "a figura com as letras nos vértices e o registro de duas linhas parados, enquanto quem assiste pensa no apoio de acesso que vai oferecer",
+      "turma": "construtor"
+    },
+    {
+      "clipe": "video-8-aplicar",
+      "aula": 8,
+      "titulo": "Nesta semana: uma atividade revista para um aluno",
+      "duracaoEstimadaS": 58,
+      "elenco": ["julio"],
+      "figurino": {
+        "julio": "julio-aula"
+      },
+      "cenario": "quadro-do-julio",
+      "objetos": ["cinco-camadas", "ficha-do-regulamento"],
+      "planos": [
+        {
+          "ancora": "Nesta semana, pegue uma atividade da próxima lista e revise para um aluno real da sua turma.",
+          "plano": "medio",
+          "alvo": "cinco-camadas"
+        },
+        {
+          "ancora": "O que ela pede de leitura, de visão, de movimento, de escrita e de matemática.",
+          "plano": "detalhe",
+          "alvo": "cinco-camadas"
+        },
+        {
+          "ancora": "Planeje com o aluno, e com os recursos que ele já usa.",
+          "plano": "medio",
+          "alvo": "cinco-camadas"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Nesta semana, pegue uma atividade da próxima lista e revise para um aluno real da sua turma.",
+          "alvo": "cinco-camadas",
+          "mecanismo": "aparecer",
+          "detalhe": "O Júlio de frente; as camadas da tarefa, pequenas, ao lado."
+        },
+        {
+          "ancora": "Nesta semana, pegue uma atividade da próxima lista e revise para um aluno real da sua turma.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O que ela pede de leitura, de visão, de movimento, de escrita e de matemática.",
+          "alvo": "cinco-camadas",
+          "mecanismo": "contar",
+          "detalhe": "As camadas acendem uma de cada vez; a camada “Matemática” fica fixa, com um cadeado pequeno."
+        },
+        {
+          "ancora": "Planeje com o aluno, e com os recursos que ele já usa.",
+          "alvo": "cinco-camadas",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado das camadas, um balão de conversa e uma figura com letras e cores juntas."
+        },
+        {
+          "ancora": "Planeje com o aluno, e com os recursos que ele já usa.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Na prova oficial, o atendimento segue o regulamento de cada olimpíada, e o pedido passa pela escola.",
+          "alvo": "ficha-do-regulamento",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma ficha “Regulamento do ano” aparece ao lado, com o desenho de uma prova em letra grande e de uma prova em braile."
+        },
+        {
+          "ancora": "Na prova oficial, o atendimento segue o regulamento de cada olimpíada, e o pedido passa pela escola.",
+          "alvo": "julio",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Qual aluno, e qual atividade, você vai revisar primeiro?",
+          "alvo": "cinco-camadas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "As camadas e a ficha paradas."
+        },
+        {
+          "ancora": "Qual aluno, e qual atividade, você vai revisar primeiro?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "as camadas da tarefa e a ficha do regulamento paradas, enquanto quem assiste escolhe o aluno e a atividade"
+    },
+    {
+      "clipe": "video-9-ideia",
+      "aula": 9,
+      "titulo": "O gabarito errado",
+      "duracaoEstimadaS": 51,
+      "elenco": ["julio", "dede-arquiteto", "debinha-arquiteto"],
+      "figurino": {
+        "julio": "julio-aula",
+        "dede-arquiteto": "dede-arquiteto",
+        "debinha-arquiteto": "debinha-arquiteto"
+      },
+      "cenario": "sala-de-aula",
+      "objetos": ["lista-projetada", "quatro-conferencias"],
+      "planos": [
+        {
+          "ancora": "Na véspera de um simulado do nono ano, eu baixei uma lista pronta e projetei no quadro, sem resolver antes.",
+          "plano": "conjunto",
+          "alvo": "lista-projetada"
+        },
+        {
+          "ancora": "Na questão quatro, a turma do fundo não conseguia ler as frações.",
+          "plano": "medio",
+          "alvo": "lista-projetada"
+        },
+        {
+          "ancora": "E o parecer tem quatro conferências separadas:",
+          "plano": "detalhe",
+          "alvo": "quatro-conferencias"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Na véspera de um simulado do nono ano, eu baixei uma lista pronta e projetei no quadro, sem resolver antes.",
+          "alvo": "lista-projetada",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do nono ano; a lista projetada no quadro, com letra pequena; a turma em silhuetas; o Dedé e a Debinha na frente."
+        },
+        {
+          "ancora": "Na véspera de um simulado do nono ano, eu baixei uma lista pronta e projetei no quadro, sem resolver antes.",
+          "alvo": "julio",
+          "pose": "apontar-e",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Na véspera de um simulado do nono ano, eu baixei uma lista pronta e projetei no quadro, sem resolver antes.",
+          "alvo": "dede-arquiteto",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Na véspera de um simulado do nono ano, eu baixei uma lista pronta e projetei no quadro, sem resolver antes.",
+          "alvo": "debinha-arquiteto",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Na questão quatro, a turma do fundo não conseguia ler as frações.",
+          "alvo": "lista-projetada",
+          "mecanismo": "contorno",
+          "detalhe": "As frações da questão quatro, minúsculas no projetor; duas alternativas com contorno igual."
+        },
+        {
+          "ancora": "Na questão quatro, a turma do fundo não conseguia ler as frações.",
+          "alvo": "julio",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Na questão quatro, a turma do fundo não conseguia ler as frações.",
+          "alvo": "dede-arquiteto",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Na questão quatro, a turma do fundo não conseguia ler as frações.",
+          "alvo": "debinha-arquiteto",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Professor, a letra B e a letra D estão certas, olha.",
+          "alvo": "debinha-arquiteto",
+          "pose": "falando",
+          "funcao": "a objeção dela"
+        },
+        {
+          "ancora": "Professor, a letra B e a letra D estão certas, olha.",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O que deveria ter acontecido antes desta aula?",
+          "alvo": "lista-projetada",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "A lista projetada parada."
+        },
+        {
+          "ancora": "O que deveria ter acontecido antes desta aula?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Uma revisão.",
+          "alvo": "quatro-conferencias",
+          "mecanismo": "troca-estado",
+          "detalhe": "O Júlio de frente; a lista sai do quadro; uma folha com uma caneta aparece ao lado dele."
+        },
+        {
+          "ancora": "Uma revisão.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "E o parecer tem quatro conferências separadas:",
+          "alvo": "quatro-conferencias",
+          "mecanismo": "aparecer",
+          "detalhe": "Quatro cartões aparecem quando nomeados: “Matemática”, “Funcionamento”, “Acesso”, “Evidência”."
+        },
+        {
+          "ancora": "No último material que você baixou, qual dessas quatro você conferiu?",
+          "alvo": "quatro-conferencias",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Os quatro cartões parados, nenhum marcado."
+        },
+        {
+          "ancora": "No último material que você baixou, qual dessas quatro você conferiu?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "as quatro conferências do parecer paradas, nenhuma marcada, enquanto quem assiste pensa no último material que baixou",
+      "turma": "arquiteto"
+    },
+    {
+      "clipe": "video-9-caso",
+      "aula": 9,
+      "titulo": "Duas moedas",
+      "duracaoEstimadaS": 81,
+      "elenco": ["julio"],
+      "figurino": {
+        "julio": "julio-aula"
+      },
+      "cenario": "sala-dos-professores",
+      "objetos": ["item-das-moedas", "espaco-das-moedas", "teste-no-fundo-da-sala"],
+      "planos": [
+        {
+          "ancora": "Depois daquele dia, eu passei a revisar na sala dos professores.",
+          "plano": "conjunto",
+          "alvo": "item-das-moedas"
+        },
+        {
+          "ancora": "Jogamos duas moedas ao mesmo tempo.",
+          "plano": "detalhe",
+          "alvo": "item-das-moedas"
+        },
+        {
+          "ancora": "Depois, a aparência:",
+          "plano": "medio",
+          "alvo": "teste-no-fundo-da-sala"
+        },
+        {
+          "ancora": "O parecer ficou em quatro linhas.",
+          "plano": "detalhe",
+          "alvo": "quatro-conferencias"
+        },
+        {
+          "ancora": "E no item que você vai levar nesta semana:",
+          "plano": "medio",
+          "alvo": "quatro-conferencias"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Depois daquele dia, eu passei a revisar na sala dos professores.",
+          "alvo": "item-das-moedas",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala dos professores; o Júlio na mesa com uma lista impressa e uma caneta."
+        },
+        {
+          "ancora": "Depois daquele dia, eu passei a revisar na sala dos professores.",
+          "alvo": "julio",
+          "pose": "sentado",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Jogamos duas moedas ao mesmo tempo.",
+          "alvo": "item-das-moedas",
+          "mecanismo": "aparecer",
+          "detalhe": "O enunciado em letra grande, com duas moedas desenhadas; embaixo, alternativas com frações."
+        },
+        {
+          "ancora": "O gabarito da lista dizia um terço:",
+          "alvo": "item-das-moedas",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado do item, o gabarito impresso “1/3” e três cartões: “duas caras”, “duas coroas”, “uma de cada”."
+        },
+        {
+          "ancora": "Como você conferiria esse gabarito antes de levar para a turma?",
+          "alvo": "item-das-moedas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O gabarito e os três cartões parados."
+        },
+        {
+          "ancora": "Como você conferiria esse gabarito antes de levar para a turma?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Eu escrevi o espaço de possibilidades, moeda por moeda, com uma moeda de cada cor.",
+          "alvo": "espaco-das-moedas",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma moeda com um ponto e uma moeda lisa; uma tabela de dois por dois aparece casa a casa: cara e cara, cara e coroa, coroa e cara, coroa e coroa."
+        },
+        {
+          "ancora": "São quatro resultados igualmente prováveis, e dois deles têm uma cara e uma coroa.",
+          "alvo": "espaco-das-moedas",
+          "mecanismo": "separar-juntar",
+          "detalhe": "As duas casas “uma de cada” acendem; o cartão “uma de cada” da lista se divide em dois; o gabarito “1/3” ganha um X discreto."
+        },
+        {
+          "ancora": "Depois, a aparência:",
+          "alvo": "teste-no-fundo-da-sala",
+          "mecanismo": "troca-estado",
+          "detalhe": "O Júlio na última carteira da sala vazia, olhando o projetor; o item volta ao quadro com frações grandes."
+        },
+        {
+          "ancora": "Depois, a aparência:",
+          "alvo": "julio",
+          "pose": "apontar-e",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "O parecer ficou em quatro linhas.",
+          "alvo": "quatro-conferencias",
+          "mecanismo": "aparecer",
+          "detalhe": "Os quatro cartões da cena anterior voltam, cada um com uma linha preenchida."
+        },
+        {
+          "ancora": "E no item que você vai levar nesta semana:",
+          "alvo": "quatro-conferencias",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Volta ao espaço das duas moedas e ao parecer, parados."
+        },
+        {
+          "ancora": "E no item que você vai levar nesta semana:",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "o espaço das duas moedas com os quatro resultados e o parecer de quatro linhas parados, enquanto quem assiste escolhe o item que vai revisar",
+      "turma": "arquiteto"
+    },
+    {
+      "clipe": "video-9-aplicar",
+      "aula": 9,
+      "titulo": "Nesta semana: três itens revisados antes da aula",
+      "duracaoEstimadaS": 55,
+      "elenco": ["julio"],
+      "figurino": {
+        "julio": "julio-aula"
+      },
+      "cenario": "quadro-do-julio",
+      "objetos": ["quatro-conferencias", "folha-do-plano"],
+      "planos": [
+        {
+          "ancora": "Nesta semana, escolha três itens que você vai usar:",
+          "plano": "medio",
+          "alvo": "folha-do-plano"
+        },
+        {
+          "ancora": "Resolva cada um antes de olhar o gabarito.",
+          "plano": "detalhe",
+          "alvo": "folha-do-plano"
+        },
+        {
+          "ancora": "E veja onde a turma vai ver:",
+          "plano": "medio",
+          "alvo": "quatro-conferencias"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Nesta semana, escolha três itens que você vai usar:",
+          "alvo": "folha-do-plano",
+          "mecanismo": "aparecer",
+          "detalhe": "O Júlio de frente; três fichas pequenas: “Fechado”, “Aberto”, “Com figura”."
+        },
+        {
+          "ancora": "Nesta semana, escolha três itens que você vai usar:",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Resolva cada um antes de olhar o gabarito.",
+          "alvo": "folha-do-plano",
+          "mecanismo": "aparecer",
+          "detalhe": "Embaixo de cada ficha, a conferência aparece quando nomeada: “só uma serve”, “resposta completa”, “outra vista”."
+        },
+        {
+          "ancora": "E veja onde a turma vai ver:",
+          "alvo": "quatro-conferencias",
+          "mecanismo": "contorno",
+          "detalhe": "Um projetor e um celular aparecem pequenos ao lado das fichas; o cartão “Evidência” ganha contorno."
+        },
+        {
+          "ancora": "E veja onde a turma vai ver:",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Qual vai ser o seu item com figura, e de que outro jeito você vai desenhá-lo?",
+          "alvo": "folha-do-plano",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "As três fichas paradas, com o parecer em branco."
+        },
+        {
+          "ancora": "Qual vai ser o seu item com figura, e de que outro jeito você vai desenhá-lo?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "o parecer de quatro linhas em branco para os três itens, parado, enquanto quem assiste escolhe o item com figura"
+    },
+    {
+      "clipe": "video-10-ideia",
+      "aula": 10,
+      "titulo": "A unidade que era uma lista",
+      "duracaoEstimadaS": 51,
+      "elenco": ["julio"],
+      "figurino": {
+        "julio": "julio-aula"
+      },
+      "cenario": "sala-dos-professores",
+      "objetos": ["lista-de-trinta", "oito-partes"],
+      "planos": [
+        {
+          "ancora": "No ano passado, a minha unidade de contagem para o segundo ano do médio era uma lista de trinta exercícios e um simulado.",
+          "plano": "conjunto",
+          "alvo": "lista-de-trinta"
+        },
+        {
+          "ancora": "O simulado foi mal.",
+          "plano": "medio",
+          "alvo": "lista-de-trinta"
+        },
+        {
+          "ancora": "Diagnóstico de entrada, explicação de uma relação, tentativa com pistas em degraus, caso novo sem o mesmo apoio, rubrica, retomada, recado para a família e, no fim, a revisão do seu próprio plano.",
+          "plano": "detalhe",
+          "alvo": "oito-partes"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No ano passado, a minha unidade de contagem para o segundo ano do médio era uma lista de trinta exercícios e um simulado.",
+          "alvo": "lista-de-trinta",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala dos professores; uma lista grossa e um simulado grampeado sobre a mesa; o Júlio folheando."
+        },
+        {
+          "ancora": "No ano passado, a minha unidade de contagem para o segundo ano do médio era uma lista de trinta exercícios e um simulado.",
+          "alvo": "julio",
+          "pose": "sentado",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O simulado foi mal.",
+          "alvo": "lista-de-trinta",
+          "mecanismo": "troca-estado",
+          "detalhe": "O simulado com notas baixas; ao lado, uma pasta vazia com a etiqueta “registro”."
+        },
+        {
+          "ancora": "O simulado foi mal.",
+          "alvo": "julio",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "O que faltou nessa unidade, além de exercício?",
+          "alvo": "lista-de-trinta",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "A lista e o simulado parados sobre a mesa."
+        },
+        {
+          "ancora": "O que faltou nessa unidade, além de exercício?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Faltaram as partes que juntam tudo o que este curso mostrou.",
+          "alvo": "oito-partes",
+          "mecanismo": "troca-estado",
+          "detalhe": "O Júlio de frente; a lista some; oito cartões em branco aparecem em fila."
+        },
+        {
+          "ancora": "Faltaram as partes que juntam tudo o que este curso mostrou.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Diagnóstico de entrada, explicação de uma relação, tentativa com pistas em degraus, caso novo sem o mesmo apoio, rubrica, retomada, recado para a família e, no fim, a revisão do seu próprio plano.",
+          "alvo": "oito-partes",
+          "mecanismo": "aparecer",
+          "detalhe": "Os oito cartões ganham rótulo um de cada vez: “Diagnóstico”, “Explicação”, “Pistas”, “Caso novo”, “Rubrica”, “Retomada”, “Família”, “Revisão do plano”."
+        },
+        {
+          "ancora": "Na sua última unidade, quais dessas partes existiram?",
+          "alvo": "oito-partes",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Os oito cartões parados, nenhum marcado."
+        },
+        {
+          "ancora": "Na sua última unidade, quais dessas partes existiram?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "as oito partes da unidade em fila, nenhuma marcada, enquanto quem assiste pensa na sua última unidade",
+      "turma": "visionario"
+    },
+    {
+      "clipe": "video-10-caso",
+      "aula": 10,
+      "titulo": "Os números pares",
+      "duracaoEstimadaS": 80,
+      "elenco": ["julio", "dede-visionario", "debinha-visionario"],
+      "figurino": {
+        "julio": "julio-aula",
+        "dede-visionario": "dede-visionario",
+        "debinha-visionario": "debinha-visionario"
+      },
+      "cenario": "sala-de-aula",
+      "objetos": ["folha-do-problema", "arvore-de-escolhas", "caderno-de-registro"],
+      "planos": [
+        {
+          "ancora": "Neste ano, a unidade começou por um diagnóstico.",
+          "plano": "conjunto",
+          "alvo": "folha-do-problema"
+        },
+        {
+          "ancora": "Aí veio a tentativa:",
+          "plano": "detalhe",
+          "alvo": "folha-do-problema"
+        },
+        {
+          "ancora": "Primeiro degrau, sobre a tarefa:",
+          "plano": "medio",
+          "alvo": "folha-do-problema"
+        },
+        {
+          "ancora": "Eles fizeram a árvore de trás para frente:",
+          "plano": "detalhe",
+          "alvo": "arvore-de-escolhas"
+        },
+        {
+          "ancora": "E na sua unidade:",
+          "plano": "medio",
+          "alvo": "caderno-de-registro"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Neste ano, a unidade começou por um diagnóstico.",
+          "alvo": "folha-do-problema",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do Ensino Médio; no quadro, cinco cartões com os algarismos de 1 a 5; o Dedé e a Debinha na frente."
+        },
+        {
+          "ancora": "Neste ano, a unidade começou por um diagnóstico.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Neste ano, a unidade começou por um diagnóstico.",
+          "alvo": "dede-visionario",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Neste ano, a unidade começou por um diagnóstico.",
+          "alvo": "debinha-visionario",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Aí veio a tentativa:",
+          "alvo": "folha-do-problema",
+          "mecanismo": "aparecer",
+          "detalhe": "O enunciado em letra grande, com os cinco cartões e três casas vazias."
+        },
+        {
+          "ancora": "Metade da turma escreveu trinta:",
+          "alvo": "folha-do-problema",
+          "mecanismo": "aparecer",
+          "detalhe": "Nos cadernos, “60 ÷ 2 = 30”; nada é riscado."
+        },
+        {
+          "ancora": "Que pergunta você faria, sem dizer onde está o erro?",
+          "alvo": "folha-do-problema",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O “60 ÷ 2 = 30” parado."
+        },
+        {
+          "ancora": "Que pergunta você faria, sem dizer onde está o erro?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Que pergunta você faria, sem dizer onde está o erro?",
+          "alvo": "dede-visionario",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Que pergunta você faria, sem dizer onde está o erro?",
+          "alvo": "debinha-visionario",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Primeiro degrau, sobre a tarefa:",
+          "alvo": "folha-do-problema",
+          "mecanismo": "contorno",
+          "detalhe": "Os cartões 2 e 4 ganham contorno; os outros três ficam sem; o Dedé franze a testa."
+        },
+        {
+          "ancora": "Primeiro degrau, sobre a tarefa:",
+          "alvo": "julio",
+          "pose": "apontar-e",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Primeiro degrau, sobre a tarefa:",
+          "alvo": "dede-visionario",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Primeiro degrau, sobre a tarefa:",
+          "alvo": "debinha-visionario",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Segundo degrau, a representação:",
+          "alvo": "arvore-de-escolhas",
+          "mecanismo": "contorno",
+          "detalhe": "A terceira casa vazia ganha contorno."
+        },
+        {
+          "ancora": "Segundo degrau, a representação:",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Eles fizeram a árvore de trás para frente:",
+          "alvo": "arvore-de-escolhas",
+          "mecanismo": "contar",
+          "detalhe": "A árvore, galho a galho: dois galhos para a última casa, quatro para a primeira, três para a do meio; o total acende no fim, 24."
+        },
+        {
+          "ancora": "No caderno, quem precisou de qual degrau.",
+          "alvo": "caderno-de-registro",
+          "mecanismo": "aparecer",
+          "detalhe": "O caderno de registro com duas colunas, “Tarefa” e “Representação”, e marcas por aluno; embaixo, o caso novo, sem resposta."
+        },
+        {
+          "ancora": "E na sua unidade:",
+          "alvo": "caderno-de-registro",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Volta à árvore e ao caderno, parados."
+        },
+        {
+          "ancora": "E na sua unidade:",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "a árvore que começa pelo último algarismo e o registro por degrau de pista parados, enquanto quem assiste pensa no diagnóstico da sua unidade",
+      "turma": "visionario"
+    },
+    {
+      "clipe": "video-10-aplicar",
+      "aula": 10,
+      "titulo": "Nesta semana: o plano de uma unidade",
+      "duracaoEstimadaS": 54,
+      "elenco": ["julio", "debinha-visionario"],
+      "figurino": {
+        "julio": "julio-aula",
+        "debinha-visionario": "debinha-visionario"
+      },
+      "cenario": "quadro-do-julio",
+      "objetos": ["oito-partes", "recado-para-a-familia", "revisao-do-plano"],
+      "planos": [
+        {
+          "ancora": "Nesta semana, escolha uma habilidade e uma turma real, e escreva o plano da unidade com as oito partes.",
+          "plano": "medio",
+          "alvo": "oito-partes"
+        },
+        {
+          "ancora": "Para cada parte, uma evidência:",
+          "plano": "detalhe",
+          "alvo": "oito-partes"
+        },
+        {
+          "ancora": "Professor, minha mãe quer saber se eu vou ganhar medalha.",
+          "plano": "medio",
+          "alvo": "debinha-visionario"
+        },
+        {
+          "ancora": "O recado para a família diz o que foi observado e o próximo passo.",
+          "plano": "detalhe",
+          "alvo": "recado-para-a-familia"
+        },
+        {
+          "ancora": "E, no fim da unidade, revise o seu plano:",
+          "plano": "medio",
+          "alvo": "revisao-do-plano"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Nesta semana, escolha uma habilidade e uma turma real, e escreva o plano da unidade com as oito partes.",
+          "alvo": "oito-partes",
+          "mecanismo": "aparecer",
+          "detalhe": "O Júlio de frente; os oito cartões, pequenos, em branco."
+        },
+        {
+          "ancora": "Nesta semana, escolha uma habilidade e uma turma real, e escreva o plano da unidade com as oito partes.",
+          "alvo": "julio",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Para cada parte, uma evidência:",
+          "alvo": "oito-partes",
+          "mecanismo": "aparecer",
+          "detalhe": "Embaixo de cada cartão, uma lupa pequena; um tablet aparece ao lado e fica de fora da fila."
+        },
+        {
+          "ancora": "Professor, minha mãe quer saber se eu vou ganhar medalha.",
+          "alvo": "debinha-visionario",
+          "pose": "falando",
+          "funcao": "a pergunta da família"
+        },
+        {
+          "ancora": "Professor, minha mãe quer saber se eu vou ganhar medalha.",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O recado para a família diz o que foi observado e o próximo passo.",
+          "alvo": "recado-para-a-familia",
+          "mecanismo": "troca-estado",
+          "detalhe": "Um bilhete aparece com duas linhas: “O que vimos” e “Próximo passo”; uma medalha desenhada ao lado ganha um X discreto."
+        },
+        {
+          "ancora": "E, no fim da unidade, revise o seu plano:",
+          "alvo": "revisao-do-plano",
+          "mecanismo": "aparecer",
+          "detalhe": "O Júlio de frente; o cartão “Revisão do plano” cresce, com três linhas: “outra representação”, “pista demais”, “recurso que distraiu”."
+        },
+        {
+          "ancora": "E, no fim da unidade, revise o seu plano:",
+          "alvo": "julio",
+          "pose": "pensar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Qual habilidade vai ser a sua unidade, e com qual diagnóstico ela começa?",
+          "alvo": "oito-partes",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Os oito cartões parados, em branco."
+        },
+        {
+          "ancora": "Qual habilidade vai ser a sua unidade, e com qual diagnóstico ela começa?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "o plano de oito partes em branco e o recado para a família parados, enquanto quem assiste escolhe a habilidade da unidade",
+      "turma": "visionario"
+    }
+  ]
+}

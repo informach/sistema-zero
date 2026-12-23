@@ -3,13 +3,25 @@
   "clips": [
     {
       "clipKey": "olitef-realizador-responsaveis-a05-p01",
-      "interventions": []
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-responsaveis-a05-p01",
+          "personagem": "Dedé",
+          "falaPrincipal": "Mãe, dá para transformar cem reais em mil num mês?",
+          "falaPersonagem": "Mãe, dá para transformar cem reais em mil num mês?",
+          "ancoraAntes": "O Dedé chegou da escola falando de um vídeo: um rapaz mostrava o extrato e garantia que qualquer pessoa podia fazer igual.",
+          "ancoraDepois": "Essa conversa costuma chegar entre os doze e os dezessete anos, e vale mais do que uma proibição.",
+          "ocorrencia": 1,
+          "tags": ["[curious]"]
+        }
+      ]
     },
     {
       "clipKey": "olitef-realizador-responsaveis-a05-p02",
       "interventions": []
     }
   ],
-  "characters": [],
+  "characters": ["Dedé"],
   "state": "texto-sem-audio-gerado"
 }

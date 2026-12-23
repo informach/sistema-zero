@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-educadores-sala-a03",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-educadores-sala-a03",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-educadores-sala-a03",
+          "personagem": "Debinha",
+          "falaPrincipal": "A gente junta o que sobrar e pronto!",
+          "falaPersonagem": "A gente junta o que sobrar e pronto!",
+          "ancoraAntes": "A Debinha já tinha a solução.",
+          "ancoraDepois": "Juntar o que sobrar é um plano sem número.",
+          "ocorrencia": 1,
+          "tags": ["[excited]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Debinha"],
+  "state": "texto-sem-audio-gerado"
+}

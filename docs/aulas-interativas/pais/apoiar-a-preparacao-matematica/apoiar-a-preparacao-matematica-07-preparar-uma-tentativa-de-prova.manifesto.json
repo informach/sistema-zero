@@ -6,15 +6,15 @@
   "blocks": [
     {
       "key": "video-7-ideia",
-      "plannedVideo": "Título: Preparar uma tentativa de prova\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A véspera da prova\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.roteiro.md, Parte 1."
     },
     {
       "key": "video-7-caso",
-      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.roteiro.md, Parte 2."
+      "plannedVideo": "Título: O ensaio de trinta minutos\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.roteiro.md, Parte 2."
     },
     {
       "key": "video-7-aplicar",
-      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.roteiro.md, Parte 3."
+      "plannedVideo": "Título: Nesta semana: escola, ensaio e véspera\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.roteiro.md, Parte 3."
     },
     {
       "key": "faca-voce-explorar",
@@ -26,26 +26,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Na véspera de uma prova, família e criança querem revisar o combinado. O que fazer primeiro?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Conferir as regras oficiais e combinar a logística</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Fazer uma prova mais longa que a oficial na véspera</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Supor que toda competição autoriza calculadora</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Os horários e materiais permitidos são publicados pela organização, e a criança já praticou questões.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Seu filho vai para a segunda fase da OBMEP e treinou as contas sempre com calculadora. O que fazer nas próximas semanas?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Treinar as contas dos próximos problemas no papel</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Seguir com a calculadora e pedir uma à escola</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Trocar os problemas por listas de contas soltas</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>O regulamento da segunda fase proíbe calculadora, celular e outros aparelhos durante a prova.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Na véspera de uma prova, família e criança querem revisar o combinado. O que fazer primeiro?",
+          "prompt": "Seu filho vai para a segunda fase da OBMEP e treinou as contas sempre com calculadora. O que fazer nas próximas semanas?",
           "choices": [
             {
               "id": "a",
-              "label": "Conferir as regras oficiais e combinar a logística"
+              "label": "Treinar as contas dos próximos problemas no papel"
             },
             {
               "id": "b",
-              "label": "Fazer uma prova mais longa que a oficial na véspera"
+              "label": "Seguir com a calculadora e pedir uma à escola"
             },
             {
               "id": "c",
-              "label": "Supor que toda competição autoriza calculadora"
+              "label": "Trocar os problemas por listas de contas soltas"
             }
           ],
           "correctChoiceId": "a",
-          "explanation": "Conhecer horário, materiais e deslocamento libera atenção para resolver a prova."
+          "explanation": "Se a prova não permite calculadora, o ensaio precisa ser nas mesmas condições. Contas soltas, sem problema, treinam outra coisa."
         }
       }
     },
@@ -59,26 +59,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>A criança encontra uma questão difícil durante um ensaio com tempo. Que estratégia vale ensaiar?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Gastar todo o tempo na primeira dificuldade</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Marcar a questão, avançar e reservar tempo para voltar</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Passar a responder tudo ao acaso</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Ela tem outras questões disponíveis e pode voltar dentro do tempo previsto.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Na véspera da prova, sua filha pede para fazer mais uma lista de problemas antes de dormir. Qual é a melhor resposta?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Fazer a lista inteira, já que ela mesma pediu</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Separar o material e manter o horário de dormir</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Fazer uma prova completa para ela se acostumar</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Ela treinou nas últimas semanas, e a prova é de manhã cedo.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "A criança encontra uma questão difícil durante um ensaio com tempo. Que estratégia vale ensaiar?",
+          "prompt": "Na véspera da prova, sua filha pede para fazer mais uma lista de problemas antes de dormir. Qual é a melhor resposta?",
           "choices": [
             {
               "id": "a",
-              "label": "Gastar todo o tempo na primeira dificuldade"
+              "label": "Fazer a lista inteira, já que ela mesma pediu"
             },
             {
               "id": "b",
-              "label": "Marcar a questão, avançar e reservar tempo para voltar"
+              "label": "Separar o material e manter o horário de dormir"
             },
             {
               "id": "c",
-              "label": "Passar a responder tudo ao acaso"
+              "label": "Fazer uma prova completa para ela se acostumar"
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "Gerenciar o tempo faz parte da tentativa e permite voltar com mais informação."
+          "explanation": "Na véspera, descanso e logística ajudam mais que treino extra. O que ela praticou nas semanas anteriores não some numa noite."
         }
       }
     }
@@ -86,8 +86,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Preparar uma tentativa de prova",
-      "objective": "Diferencia prática apoiada de avaliação independente e não transfere regras de uma olimpíada para outra.",
+      "title": "A véspera da prova",
+      "objective": "Conferir com a escola a inscrição, a data e o que levar, ler com seu filho como a prova funciona, fazer com antecedência um ensaio curto para treinar marcar, seguir e voltar, e deixar a véspera leve.",
       "intent": "explanation",
       "blockKeys": ["video-7-ideia"],
       "workspaceKey": null,
@@ -100,8 +100,8 @@
     },
     {
       "key": "caso",
-      "title": "Uma situação para analisar",
-      "objective": "Diferencia prática apoiada de avaliação independente e não transfere regras de uma olimpíada para outra.",
+      "title": "O ensaio de trinta minutos",
+      "objective": "Conferir com a escola a inscrição, a data e o que levar, ler com seu filho como a prova funciona, fazer com antecedência um ensaio curto para treinar marcar, seguir e voltar, e deixar a véspera leve.",
       "intent": "explanation",
       "blockKeys": ["video-7-caso"],
       "workspaceKey": null,
@@ -114,8 +114,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Leve a ideia para sua prática",
-      "objective": "Diferencia prática apoiada de avaliação independente e não transfere regras de uma olimpíada para outra.",
+      "title": "Nesta semana: escola, ensaio e véspera",
+      "objective": "Conferir com a escola a inscrição, a data e o que levar, ler com seu filho como a prova funciona, fazer com antecedência um ensaio curto para treinar marcar, seguir e voltar, e deixar a véspera leve.",
       "intent": "explanation",
       "blockKeys": ["video-7-aplicar"],
       "workspaceKey": null,

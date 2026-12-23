@@ -236,6 +236,8 @@ export interface LessonPlayerContextValue {
    * amarra o id): é o que decide se, ao ampliar a atividade, o vídeo vira o flutuante.
    */
   onVideoPlayingChange?: (playing: boolean) => void
+  /** Fim natural da gravação, distinto de pausa ou desmontagem. */
+  onVideoEnded?: () => void
   /** O player entrega como dar play e pausa nele (`null` ao desmontar). Mesmo dono do anterior. */
   registerVideoControls?: (controls: LessonVideoControls | null) => void
   /**

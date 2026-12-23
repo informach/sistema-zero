@@ -2,11 +2,11 @@
   "version": 5,
   "courseSlug": "educacao-financeira-realizador-responsaveis",
   "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-15",
-  "title": "Acompanhar sem tomar a decisão / Conhecer a faixa e observar a pessoa",
+  "title": "Dinheiro em casa, do tamanho de cada idade",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Acompanhar sem tomar a decisão\n\nDistinguir apoio de acesso e resposta financeira.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-a01-p01"
+      "plannedVideo": "Título: Falar de dinheiro sem pôr a criança nas contas\n\nConversar sobre dinheiro com valores inventados, sem expor a renda da família e sem passar à criança decisões de adulto.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-a01-p01"
     },
     {
       "key": "ponte-1",
@@ -18,7 +18,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Conhecer a faixa e observar a pessoa\n\nEscolher apoios pelo perfil e pela resposta observada.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-a01-p02"
+      "plannedVideo": "Título: O que cabe em cada idade\n\nEscolher uma tarefa de dinheiro que cabe na idade e ajustar o apoio pelo que a criança mostra.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-a01-p02"
     },
     {
       "key": "ponte-2",
@@ -38,26 +38,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>O jovem quer comprar um ingresso, mas também precisa recarregar o transporte. Qual frase ajuda a decidir?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Eu compro o transporte e você aprende observando.</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Escolha o preço menor, seja qual for a compra.</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Quanto sobra em cada opção e de qual gasto você precisará primeiro?</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Ele já consegue ler os dois preços e explicar o que é mais urgente para ele.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Na volta da escola, a criança conta que a família de um colega é pobre e pergunta se a sua também é. Como conduzir a conversa?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Mostrar quanto a sua família ganha para ela comparar com a do colega</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Dizer que esse assunto não é para criança e encerrar</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Dizer que dinheiro não mede o valor de ninguém e usar uma família inventada</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Ela ouviu um comentário e ainda não sabe o que ele quer dizer. A renda da sua família não precisa entrar na conversa.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "O jovem quer comprar um ingresso, mas também precisa recarregar o transporte. Qual frase ajuda a decidir?",
+          "prompt": "Na volta da escola, a criança conta que a família de um colega é pobre e pergunta se a sua também é. Como conduzir a conversa?",
           "choices": [
             {
               "id": "a",
-              "label": "Eu compro o transporte e você aprende observando."
+              "label": "Mostrar quanto a sua família ganha para ela comparar com a do colega"
             },
             {
               "id": "b",
-              "label": "Escolha o preço menor, seja qual for a compra."
+              "label": "Dizer que esse assunto não é para criança e encerrar"
             },
             {
               "id": "c",
-              "label": "Quanto sobra em cada opção e de qual gasto você precisará primeiro?"
+              "label": "Dizer que dinheiro não mede o valor de ninguém e usar uma família inventada"
             }
           ],
           "correctChoiceId": "c",
-          "explanation": "Uma pergunta de comparação preserva a decisão e traz à conversa as consequências."
+          "explanation": "A criança pode entender que as famílias têm recursos diferentes sem expor a renda da casa e sem rótulo para ninguém. A família inventada leva a conversa para as escolhas."
         }
       }
     },
@@ -98,8 +98,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Acompanhar sem tomar a decisão",
-      "objective": "Distinguir apoio de acesso e resposta financeira.",
+      "title": "Falar de dinheiro sem pôr a criança nas contas",
+      "objective": "Conversar sobre dinheiro com valores inventados, sem expor a renda da família e sem passar à criança decisões de adulto.",
       "intent": "explanation",
       "blockKeys": ["video-1", "ponte-1"],
       "workspaceKey": null,
@@ -112,8 +112,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Conhecer a faixa e observar a pessoa",
-      "objective": "Escolher apoios pelo perfil e pela resposta observada.",
+      "title": "O que cabe em cada idade",
+      "objective": "Escolher uma tarefa de dinheiro que cabe na idade e ajustar o apoio pelo que a criança mostra.",
       "intent": "explanation",
       "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,

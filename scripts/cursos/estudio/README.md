@@ -85,11 +85,25 @@ Cada aula tem duas partes. Abra a segunda sozinha antes de aprovar. Uma criança
 - **Esboço**. Onde ainda falta receita, use Ensaiar esboço. Confira o storyboard, a lista de peças, quantidades, posições, alvos, enquadramentos e gestos aproximados. Ajuste os movimentos, relacione as situações às ilustrações e salve a direção. Uma fala de personagem vai para Falas e precisa de uma tomada própria. O ZIP exige uma direção salva sem avisos.
 - **Revisão de roteiro**. Atualize as fontes dos geradores, rode o `conferir.py` de cada curso e use Reler roteiros. Compare a fala com a gravação antes de reutilizá-la. Pilotos antigos e pacotes já enviados conservam o texto e o tempo da época.
 
-As onze aulas com direção própria nesta revisão são Computação 1 a 8, Matemática 1 e 2 e Educação Financeira 1. As outras 16 têm esboços de partida. Cada uma das 27 segundas partes começa com uma fala de retomada. Confira a correspondência entre o áudio e o roteiro vigente antes de gravar.
+As aulas com direção própria nesta revisão são Computação 1 a 9, Matemática 1 a 5 e Educação Financeira 1. As demais têm esboços de partida. Cada uma das 27 segundas partes começa com uma fala de retomada. Confira a correspondência entre o áudio e o roteiro vigente antes de gravar.
+
+Na contagem da pipa da aula 5, a peça `guia` usa `ajustarAoRitmoDaFala`. Cada lado começa na palavra correspondente. Quando o intervalo até a próxima palavra ou o fim da cena é curto, o Estúdio encurta os passos desse lado na mesma proporção. Os outros movimentos mantêm os tempos da receita. Confira os quatro lados no ensaio e na gravação.
+
+### Padrão para as próximas produções do Faísca
+
+Use a aula 1 de Computação como referência para o ritmo, os enquadramentos e a participação da família. Confira o [convite da aula 4 de Matemática](../../../docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/aula-04.camera.json). O mesmo padrão vale para Educação Financeira e os próximos cursos do Faísca.
+
+1. Comece com uma situação que a criança reconhece. Dê uma intenção ao Dedé ou à Debinha. O Zappy pode perguntar ou experimentar quando isso ajudar. Aproxime a câmera de quem fala e abra o plano para mostrar a consequência da ação.
+2. Convide a criança a prever, apontar ou imitar. Espere, mostre o resultado do exemplo e explique como chegar a ele. Deixe o desafio do jogo para a criança resolver. A segunda parte deve funcionar mesmo em outro dia.
+3. Compare o vídeo com a atividade implementada. Mantenha os objetos da história quando fizer sentido. Se mudar o exemplo, mostre em imagem e fala o que permanece igual. Apresente o estado inicial do desafio com as quantidades, posições e pistas corretas. Confira se é possível reconhecer a brincadeira sem ler.
+4. Faça uma pergunta e preserve o tempo para pensar. Volte ao cenário com Helena ou Júlio em destaque, em plano médio ao lado do desafio. Mantenha as pistas visíveis, inclusive durante gestos. Diga **“Agora é a sua vez!”** e convide a fazer a primeira ação do jogo. Deixe a instrução dos botões de navegação para a plataforma.
+5. Assista aos últimos 15 segundos com som e depois sem som. Confira a transição, a boca, a pausa e o espaço para o gesto. O aluno precisa entender o que vai fazer e ainda ter uma escolha. Verifique o roteiro, o projeto e o MP4.
+
+Mantenha as aulas já aprovadas, incluindo Computação 1 a 9 e Matemática 1 a 3. Reabra uma aula anterior quando houver erro de conteúdo, problema pedagógico ou falha que prejudique a criança. Aplique os refinamentos de estilo nas próximas produções.
 
 ### Referências para a próxima aula de Computação
 
-Trabalhe em uma aula por vez enquanto a equipe valida o fluxo. Leia o [guia de câmera](CAMERA.md) e o storyboard da aula escolhida. Use as [receitas das oito primeiras aulas](../../../art/aulas/receitas/computacao-faisca) como exemplos de enquadramento, duração e gestos. Preserve o avatar oficial e adapte os planos à ação de cada cena. Mantenha a tela livre de marca, número de aula e cabeçalhos.
+Trabalhe em uma aula por vez enquanto a equipe valida o fluxo. Leia o [guia de câmera](CAMERA.md) e o storyboard da aula escolhida. Use as [receitas das nove aulas](../../../art/aulas/receitas/computacao-faisca) como exemplos de enquadramento, duração e gestos. Preserve o avatar oficial e adapte os planos à ação de cada cena. Mantenha a tela livre de marca, número de aula e cabeçalhos.
 
 - [Aula 1, versão de câmera aprovada](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/computacao-faisca/computacao-faisca-aula-1-2026-12-22T18-06-27-366Z-b7d77f.zip). A Helena abre perto e ao centro. A segunda parte retoma o cordão no jardim antes da passagem para o céu.
 - [Aula 2, versão para validação](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/computacao-faisca/computacao-faisca-aula-2-2026-12-22T19-09-03-582Z-1bf14e.zip). A Helena mostra o gesto de corpo inteiro. O Zappy responde com voz própria. O voo só começa depois da espera. Consulte as [notas por fala](../../../docs/aulas-interativas/faisca/computacao/producao-flat2d/aula-2.camera.json).
@@ -99,6 +113,7 @@ Trabalhe em uma aula por vez enquanto a equipe valida o fluxo. Leia o [guia de c
 - [Aula 6, E se o tempo mudar?](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/computacao-faisca/computacao-faisca-aula-6-2026-12-22T20-39-09-011Z-6b978b.zip). Acompanhe os gestos e as mudanças do céu nas [notas dos 20 planos](../../../docs/aulas-interativas/faisca/computacao/producao-flat2d/aula-6.camera.json). São 1.592 e 1.778 quadros a 30 fps. O corte fica em 53,07 s.
 - [Aula 7, O botão e a mudança](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/computacao-faisca/computacao-faisca-aula-7-2026-12-22T21-20-10-235Z-1d5696.zip). Confira a procura do ursinho, a luz e a força do vento nas [notas dos 25 planos](../../../docs/aulas-interativas/faisca/computacao/producao-flat2d/aula-7.camera.json). São 1.756 e 1.854 quadros a 30 fps. O corte fica em 58,53 s.
 - [Aula 8, Guarde e encontre](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/computacao-faisca/computacao-faisca-aula-8-2026-12-22T21-39-03-795Z-871c11.zip). Veja a miniatura e a troca das caixas nas [notas dos 27 planos](../../../docs/aulas-interativas/faisca/computacao/producao-flat2d/aula-8.camera.json). O clipe do álbum tem 1.396 quadros e o das caixas, 1.784. O corte fica em 46,53 s a 30 fps.
+- [Aula 9, Posso mostrar?](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/computacao-faisca/computacao-faisca-aula-9-2026-12-22T21-56-46-696Z-f9dbbb.zip). Consulte as [notas dos 28 planos](../../../docs/aulas-interativas/faisca/computacao/producao-flat2d/aula-9.camera.json) para conferir a decisão sobre a flor, a chamada da Debinha e o descanso. O clipe do Dedé tem 1.844 quadros e o da Debinha, 1.888. O corte fica em 61,47 s a 30 fps.
 
 Para conferir a instalação depois de importar o acervo, execute `bun scripts/cursos/estudio/producao.ts montar computacao-faisca 2`. O resultado esperado para esta revisão é de 1.336 e 1.816 quadros a 30 fps. Esse comando usa as tomadas existentes e não gera MP4. Para continuar uma revisão, abra o ZIP indicado acima. Para testar outras aulas sem gravações, use os ensaios abaixo.
 
@@ -188,3 +203,9 @@ Pedido e estimar operam sobre um clipe. O transporte MCP direto da CLI usa ELEVE
 Para regenerar os desenhos, edite as fontes em art/aulas/flat-2d. Execute gerar-prototipos.py, preparar-edisvg.ts e depois python -B scripts/cursos/estudio/cenas.py. Esta última etapa também gera as peças de arte.py. Os dois HTML da proposta possuem SVGs incorporados. Proteja alterações manuais antes de regenerar pelos scripts gerar-html.py e gerar-revisao.py. O comando bun scripts/cursos/estudio/perfis.ts atualiza a galeria de perfis.
 
 O alinhamento usa MFA 3.3.7 e os [modelos de português](https://github.com/MontrealCorpusTools/mfa-models/releases) de McAuliffe e Sonderegger, v2.0.0a, CC BY 4.0. Na pasta .cache/estudio-aulas ficam acoustic-portuguese_mfa.zip, dictionary-portuguese_brazil_mfa.dict e g2p-portuguese_brazil_mfa.zip. O ambiente local pt usa MAMBA_ROOT_PREFIX em mfa-edi no perfil do usuário. Preserve os arquivos de voz e os registros de geração ao transferir a produção.
+
+### Gravações para responsáveis
+
+O catálogo usa a ordem e a numeração de cada `producao-flat2d/cenas.json`. A chave do clipe identifica a fala. Em Finanças, os 14 clipes **Em casa** vêm antes das 12 partes das aulas 15 a 20. O prefixo do roteiro próprio reinicia em `a01` na aula 15. Preserve as chaves ao editar a formação.
+
+Para atualizar os quatro cursos, deixe `EDISVG_SOMENTE_FAISCA` desativado, rode `python -B scripts/cursos/estudio/revisar.py` e formate os JSON alterados em `art/aulas/direcao` com o Biome do repositório. Repita a geração e confira que os arquivos continuam iguais. Antes de gravar, confira a receita da abertura de **Pensar também se treina** com a intervenção do Zappy e compare os tempos com o roteiro novo. Preserve os vídeos já editados.

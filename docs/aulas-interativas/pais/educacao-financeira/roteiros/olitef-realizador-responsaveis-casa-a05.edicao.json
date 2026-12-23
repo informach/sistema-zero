@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-responsaveis-casa-a05",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-responsaveis-casa-a05",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-responsaveis-casa-a05",
+          "personagem": "Debinha",
+          "falaPrincipal": "Empresto, mas só se você me devolver mais!",
+          "falaPersonagem": "Empresto, mas só se você me devolver mais!",
+          "ancoraAntes": "A Debinha pensou um pouco.",
+          "ancoraDepois": "Sem saber, a Debinha inventou os juros: o preço de usar o dinheiro de outra pessoa por um tempo.",
+          "ocorrencia": 1,
+          "tags": ["[pleased, lively voice]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Debinha"],
+  "state": "texto-sem-audio-gerado"
+}

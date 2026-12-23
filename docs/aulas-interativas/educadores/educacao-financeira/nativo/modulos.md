@@ -43,16 +43,16 @@
 
 **Resumo:** Aplicar os fundamentos ao papel, com apoios e avaliação coerentes.
 
-### Aula 15. Planejar pela matriz e pela evidência / Diagnosticar sem confundir barreiras
+### Aula 15. Planejar a educação financeira na escola
 
-### Aula 16. Do concreto à representação / Adaptar a faixa sem reduzir o conceito
+### Aula 16. Do concreto ao modelo, em cada faixa
 
-### Aula 17. Ensinar as contas financeiras / Ensinar economia e instrumentos
+### Aula 17. Ensinar as contas e as instituições
 
-### Aula 18. Construir problemas por dificuldade / Mediar sem entregar a resposta
+### Aula 18. Problemas, mediação e o erro como pista
 
-### Aula 19. Corrigir por relações e não só por letras / Aplicar simulados e analisar o conjunto
+### Aula 19. Avaliar: correção, simulado e olimpíada
 
-### Aula 20. Trabalhar com famílias e com EJA / Revisar o curso e produzir um plano de ensino
+### Aula 20. A turma real: famílias, temas sensíveis e o plano
 
 ### Aula 21. Simulado final de Educação financeira

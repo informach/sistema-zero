@@ -160,3 +160,13 @@ print(json.dumps(hands))
     }
   }
 })
+
+test('o módulo Em casa antecede as seis aulas próprias de Finanças na fila de gravação', () => {
+  const clips = all.filter((e) => e.curso === 'educacao-financeira-realizador-responsaveis')
+  expect(clips.map((e) => e.c.aula)).toEqual([
+    ...Array.from({ length: 14 }, (_, i) => i + 1),
+    ...Array.from({ length: 12 }, (_, i) => 15 + Math.floor(i / 2)),
+  ])
+  expect(clips[0]?.c.clipe).toBe('olitef-realizador-responsaveis-casa-a01')
+  expect(clips[14]?.c.clipe).toBe('olitef-realizador-responsaveis-a01-p01')
+})

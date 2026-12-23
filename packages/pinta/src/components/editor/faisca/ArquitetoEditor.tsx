@@ -1154,6 +1154,7 @@ function ArquitetoTela({
             />
           ) : tarefa === 'comparar' ? (
             <ColunaComparar
+              onCriarCriterio={() => trocarTarefa('conferir')}
               work={work}
               placar={placar}
               escolhida={escolhida}

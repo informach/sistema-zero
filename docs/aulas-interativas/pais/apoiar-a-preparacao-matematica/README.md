@@ -29,8 +29,12 @@ Escolher e justificar intervenções adequadas ao objetivo, perfil e evidência 
 - [Apostila em Word](materiais/apostila.docx) · [PDF](materiais/apostila.pdf)
 - [Fonte editorial completa](curso-editorial.json)
 
+## Produção em flat 2D
+
+Revisto em 22/12/2026 para a aula animada em flat 2D: cada aula parte de uma cena aqui de casa (a Helena, professora e mãe, o Júlio, a Debinha de 8 anos e o Dedé de 12), mostra um problema de verdade da idade do filho, pede uma decisão a quem assiste e termina no que fazer nesta semana. Quem assiste não precisa saber resolver. Storyboards, `cenas.json`, acervo e conferência: [producao-flat2d/](producao-flat2d/README.md); o review: [REVIEW.md](producao-flat2d/REVIEW.md); o alinhamento com o Guia de Perfis e com a OBMEP, a OBMEP Mirim e o Canguru: [ALINHAMENTO.md](producao-flat2d/ALINHAMENTO.md); as falas do Zappy, da Debinha e do Dedé: [vozes/](vozes/).
+
 ## Estado de produção
 
-Os catálogos, as bibliotecas e as trilhas estão publicados em staging para homologação. A gravação dos vídeos e da voz definitiva continua pendente. Não houve ensaio com alunos. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.
+Os catálogos, as bibliotecas e as trilhas estão publicados em staging para homologação. A gravação dos vídeos e da voz definitiva continua pendente; roteiros, falas e storyboards estão prontos para o ElevenLabs e o EdiSVG. Não houve ensaio com alunos. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.
 
 O certificado fica depois da aprovação no simulado final, em uma seção própria. Confirme a carga horária oficial e o ministrante antes de publicar. A duração de fala pode ser estimada pelo texto, mas precisa de ensaio na voz selecionada.

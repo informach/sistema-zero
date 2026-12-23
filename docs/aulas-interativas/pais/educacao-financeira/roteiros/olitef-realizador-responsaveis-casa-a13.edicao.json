@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-responsaveis-casa-a13",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-responsaveis-casa-a13",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-responsaveis-casa-a13",
+          "personagem": "Debinha",
+          "falaPrincipal": "Eu quero os dez agora, depois eu nem lembro!",
+          "falaPersonagem": "Eu quero os dez agora, depois eu nem lembro!",
+          "ancoraAntes": "A avó ofereceu à Debinha uma escolha: dez reais hoje, ou doze no aniversário dela, daqui a três meses.",
+          "ancoraDepois": "Não existe uma resposta certa para todo mundo.",
+          "ocorrencia": 1,
+          "tags": ["[pleased, lively voice]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Debinha"],
+  "state": "texto-sem-audio-gerado"
+}

@@ -4,10 +4,72 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { catalog } from './catalogo'
 import { isSpark, sparkModel } from './faisca'
-import { read } from './kit'
-import { inspect, prepare, recipe } from './receita'
+import { art, read } from './kit'
+import { ajustarAoRitmoDaFala, inspect, prepare, recipe, zappyArt } from './receita'
+import { textoDoDialogo } from './unidade'
+import { nivelarVoz } from './voz'
 
 const clips = catalog().filter(isSpark)
+
+test('Faísca • cada lado da pipa acompanha seu número e conserva o tempo quando cabe', () => {
+  const passo = (fala: string, offset: number) => ({
+    em: { fala, offset },
+    x: 12,
+    y: 42,
+    duracao: 0.3,
+    arco: 0,
+  })
+  const passos = [passo('um', 0), passo('um', 0.4), passo('dois', 0)]
+  const tempo = (t: number | string | { fala: string }) =>
+    typeof t === 'object' && t.fala === 'dois' ? 1.35 : 1
+  const ajustados = ajustarAoRitmoDaFala(passos, tempo, 2)
+  expect(ajustados[0]!.duracao).toBeCloseTo(0.15, 3)
+  expect(ajustados[1]!.em.offset + ajustados[1]!.duracao).toBeLessThan(0.35)
+  expect(ajustados[2]).toEqual(passos[2]!)
+  expect(passos[1]!.em.offset).toBe(0.4)
+  expect(() => ajustarAoRitmoDaFala([...passos].reverse(), tempo, 2)).toThrow('ordem')
+})
+
+test('Faísca • Zappy mantém os três traços do braço esquerdo em espelho durante a fala', () => {
+  const source = read(join(art, 'prototipos/zappy.svg'))
+  const paths = ['29056f62', '1dec174c', '2a267142'].map((id) => {
+    const piece = source.split('<g data-edi-object="node-' + id)[1]?.split('</g>')[0]
+    return piece?.match(/<path [^>]+><\/path>/)?.[0]
+  })
+  expect(paths.every(Boolean)).toBe(true)
+  const speaking = zappyArt(source)
+  expect(speaking).toContain(
+    '<g id="zappy-braco-direito" transform="translate(500 0) scale(-1 1)">' +
+      paths.join('') +
+      '</g>',
+  )
+  expect(source).not.toContain('data-edi-object="node-5f729476')
+})
+
+test('Faísca • nivela as vozes sem deslocar a fala nem preencher o silêncio', () => {
+  const tone = (amplitude: number) => {
+    const raw = Buffer.alloc(2 * 48000)
+    for (let i = 4800; i < 43200; i++)
+      raw.writeInt16LE(Math.round(amplitude * Math.sin((Math.PI * i) / 24)), i * 2)
+    const adjusted = nivelarVoz(raw)
+    expect(adjusted.length).toBe(raw.length)
+    expect(adjusted.subarray(0, 9600).equals(Buffer.alloc(9600))).toBe(true)
+    expect(adjusted.subarray(86400).equals(Buffer.alloc(9600))).toBe(true)
+    return adjusted.readInt16LE(2 * 24012)
+  }
+  const quiet = tone(3200)
+  const loud = tone(12000)
+  expect(quiet).toBeGreaterThan(3200)
+  expect(loud).toBeLessThan(12000)
+  expect(Math.abs(20 * Math.log10(quiet / loud))).toBeLessThan(0.3)
+  expect(() => nivelarVoz(Buffer.alloc(96000))).toThrow()
+})
+
+test('Faísca • a direção de voz do Zappy preserva as palavras da pergunta', () => {
+  const fala = 'Ih, será que ficaram mais ursinhos?'
+  expect(textoDoDialogo('[curious] Ih, [short pause] será que ficaram mais ursinhos?')).toBe(fala)
+  expect(textoDoDialogo('[curious] Ih, será que ficaram menos ursinhos?')).not.toBe(fala)
+})
 
 test('Faísca • elenco, intervenções e alvos dos três cursos', () => {
   expect(clips).toHaveLength(54)
@@ -243,4 +305,50 @@ test('Faísca • a aula 8 reabre o desenho e troca as caixas com as marcas pres
   }
   expect(caixas!.dialogos[0]!.ator).toBe('dede-crianca')
   expect(album!.dialogos[0]!.ator).toBe('zappy')
+})
+
+test('Faísca • o desenho é do Dedé e a Debinha pede ajuda antes da pausa', () => {
+  const partes = clips.filter((e) => e.curso === 'computacao-faisca' && e.c.aula === 9)
+  expect(partes).toHaveLength(2)
+  const [folha, tela] = partes.map((e) => recipe.parse(JSON.parse(read(e.file))))
+  const aula = JSON.parse(
+    read(
+      join(
+        import.meta.dir,
+        '../../../docs/aulas-interativas/faisca/computacao/nativo/aula-9.manifesto.json',
+      ),
+    ),
+  )
+  const [foto, aviso] = aula.blocks.at(-1).content.activity.momentos
+  expect(foto.interaction.solution).toMatchObject({ cena: 'foto', planos: [[0, 1]] })
+  expect(aviso.interaction.solution).toMatchObject({
+    cena: 'aviso',
+    planos: [
+      [1, 0],
+      [1, 1],
+    ],
+  })
+  expect(partes[0]!.texto).toMatch(
+    /Dedé desenhou.*antes de mostrar.*short pause.*Perguntar.*posso mostrar.*Não, eu quero guardar.*short pause.*Guardo na pasta/s,
+  )
+  expect(folha!.atores.map((a) => a.id)).not.toContain('debinha-crianca')
+  expect(folha!.dialogos[0]!.ator).toBe('dede-crianca')
+  expect(folha!.pecas.find((p) => p.id === 'folha')!.mover).toHaveLength(2)
+  expect(partes[1]!.texto).toMatch(/aviso pedindo uma foto/s)
+  expect(partes[1]!.texto).toMatch(
+    /Não tirou foto.*Helena, você vem me ajudar.*adulto de confiança.*short pause.*olhar lá longe.*espreguiçar.*short pause/s,
+  )
+  expect(tela!.dialogos[0]!.ator).toBe('debinha-crianca')
+  expect(tela!.pecas.map((p) => p.arte)).not.toContain('faisca-licenca-mostrar')
+  expect(tela!.gestos.filter((g) => g.pose === 'maos-ao-alto').map((g) => g.ator)).toEqual([
+    'helena',
+    'debinha-crianca',
+  ])
+  for (const [i, e] of partes.entries()) {
+    expect(
+      e.c.eventos
+        .filter((v: { pausaS?: number }) => v.pausaS)
+        .map((v: { pausaS: number }) => v.pausaS),
+    ).toEqual(i === 0 ? [3, 3, 4] : [4, 5])
+  }
 })

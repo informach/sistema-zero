@@ -4,4 +4,4 @@ Guia de Perfis Pedagógicos Sistema Zero fornecido pelo usuário; programa e reg
 
 Inventário e recortes estudados: `docs/aulas-interativas/matematica-olimpica/pesquisa/fontes.json` e `estudo-do-acervo.md`. As questões novas são autorais. Exemplos de missões com observações editoriais foram retirados; o curso mantém os exemplos autorais e as referências sem observação.
 
-Mídia: avatar docente ainda a definir entre Helena e Júlio. Falas prontas para produção, sem declarar gravações realizadas.
+Mídia: professor Júlio, em flat 2D, com a voz do ElevenLabs. Falas prontas para produção, sem declarar gravações realizadas.

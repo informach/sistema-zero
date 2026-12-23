@@ -117,7 +117,7 @@ function VideoDeMentira() {
     <LessonVideoFrame>
       <div className="aspect-video">
         {/* biome-ignore lint/a11y/useMediaCaption: vídeo de mentira do teste, sem fala nem som */}
-        <video data-testid="o-video" />
+        <video data-testid="o-video" onEnded={player?.onVideoEnded} />
         <button type="button" onClick={() => player?.onVideoPlayingChange?.(true)}>
           tocar
         </button>
@@ -319,6 +319,22 @@ describe('o vídeo flutuante', () => {
     // ⚠️⚠️ O MESMO nó: remontar o player recarregaria o vídeo do Vimeo.
     expect(screen.getByTestId('o-video')).toBe(video)
     expect(flutuante.contains(video)).toBe(true)
+  })
+
+  test('pausa mantém a referência e o fim libera o jogo sem desmontar o vídeo', () => {
+    render(<Aula aula={aberta} />)
+    const video = screen.getByTestId('o-video')
+    fireEvent.click(screen.getByRole('button', { name: 'tocar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Ampliar jogo' }))
+    const toggle = screen.getByRole('button', { name: 'Vídeo' })
+    fireEvent.click(screen.getByRole('button', { name: 'pausar' }))
+    expect(toggle.getAttribute('aria-pressed')).toBe('true')
+    fireEvent.ended(video)
+    expect(screen.queryByRole('region', { name: 'Vídeo da aula' })).toBeNull()
+    expect(toggle.getAttribute('aria-pressed')).toBe('false')
+    fireEvent.click(toggle)
+    expect(screen.getByRole('region', { name: 'Vídeo da aula' }).contains(video)).toBe(true)
+    expect(plays).toEqual(['play'])
   })
 
   test('ampliar com o vídeo PARADO: o interruptor "Vídeo" desligado na barra, que liga e dá play', () => {

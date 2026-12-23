@@ -2,11 +2,11 @@
   "version": 5,
   "courseSlug": "educacao-financeira-realizador-educadores",
   "lessonSlug": "educacao-financeira-realizador-educadores-aula-18",
-  "title": "Construir problemas por dificuldade / Mediar sem entregar a resposta",
+  "title": "Problemas, mediação e o erro como pista",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Construir problemas por dificuldade\n\nPlanejar progressão com transferência e condições alteradas.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-a04-p01"
+      "plannedVideo": "Título: Problemas por dificuldade\n\nPlanejar uma família de problemas em que o nível mais alto muda a relação ou a decisão exigida, e não só o tamanho dos números.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-a04-p01"
     },
     {
       "key": "ponte-1",
@@ -18,7 +18,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Mediar sem entregar a resposta\n\nSeparar convite, explicação e evidência de aprendizagem.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-a04-p02"
+      "plannedVideo": "Título: Mediar sem entregar a resposta\n\nUsar perguntas que apontam o dado relevante sem dar a conclusão, registrar o apoio e separar a mediação do estudo da condição do simulado.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-a04-p02"
     },
     {
       "key": "ponte-2",
@@ -38,10 +38,10 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>O problema básico pede calcular o saldo após uma saída. Qual variação exige uma decisão nova?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Trocar R$ 20 por R$ 200 e manter a mesma pergunta</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Repetir o problema e diminuir o tempo de leitura</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Pedir um plano que atenda dois gastos prioritários e justificar o que pode ser adiado</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Uma tarefa de nível mais alto pode introduzir restrições simultâneas e mais de um plano possível.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>O problema básico pede o saldo depois de uma saída. Qual variação exige uma decisão nova?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Trocar R$ 20 por R$ 200 e manter a mesma pergunta</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Repetir o mesmo problema com menos tempo de leitura, para aumentar a exigência da tarefa</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Pedir um plano que atenda dois gastos prioritários e justificar o que fica para depois</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Uma tarefa de nível mais alto pode trazer restrições simultâneas e mais de um plano possível.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "O problema básico pede calcular o saldo após uma saída. Qual variação exige uma decisão nova?",
+          "prompt": "O problema básico pede o saldo depois de uma saída. Qual variação exige uma decisão nova?",
           "choices": [
             {
               "id": "a",
@@ -49,15 +49,15 @@
             },
             {
               "id": "b",
-              "label": "Repetir o problema e diminuir o tempo de leitura"
+              "label": "Repetir o mesmo problema com menos tempo de leitura, para aumentar a exigência da tarefa"
             },
             {
               "id": "c",
-              "label": "Pedir um plano que atenda dois gastos prioritários e justificar o que pode ser adiado"
+              "label": "Pedir um plano que atenda dois gastos prioritários e justificar o que fica para depois"
             }
           ],
           "correctChoiceId": "c",
-          "explanation": "Justificar entre planos com restrições exige mais do que repetir a operação."
+          "explanation": "Justificar a escolha entre planos com restrições exige mais do que repetir a operação."
         }
       }
     },
@@ -71,18 +71,18 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>O estudante compara os preços de embalagens sem olhar o peso. Qual primeira pista mantém a decisão com ele?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Pedir que indique qual quantidade seria justa para comparar</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Dizer qual embalagem deve escolher</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Fazer a divisão completa no quadro antes de ouvir o raciocínio</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>As embalagens têm massas diferentes. Uma mesma unidade permitiria compará-las.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>O estudante compara os preços de duas embalagens sem olhar o peso. Qual primeira pista mantém a decisão com ele?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Perguntar qual quantidade seria justa para comparar</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Dizer qual embalagem ele deve escolher</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Fazer a divisão completa no quadro antes de ouvir o raciocínio</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>As embalagens têm massas diferentes. Uma mesma unidade permitiria compará-las.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "O estudante compara os preços de embalagens sem olhar o peso. Qual primeira pista mantém a decisão com ele?",
+          "prompt": "O estudante compara os preços de duas embalagens sem olhar o peso. Qual primeira pista mantém a decisão com ele?",
           "choices": [
             {
               "id": "a",
-              "label": "Pedir que indique qual quantidade seria justa para comparar"
+              "label": "Perguntar qual quantidade seria justa para comparar"
             },
             {
               "id": "b",
-              "label": "Dizer qual embalagem deve escolher"
+              "label": "Dizer qual embalagem ele deve escolher"
             },
             {
               "id": "c",
@@ -90,7 +90,7 @@
             }
           ],
           "correctChoiceId": "a",
-          "explanation": "Uma pergunta sobre unidade focaliza a relação que faltou e deixa a escolha com o estudante."
+          "explanation": "Uma pergunta sobre a unidade aponta a relação que faltou e deixa a escolha com o estudante."
         }
       }
     }
@@ -98,8 +98,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Construir problemas por dificuldade",
-      "objective": "Planejar progressão com transferência e condições alteradas.",
+      "title": "Problemas por dificuldade",
+      "objective": "Planejar uma família de problemas em que o nível mais alto muda a relação ou a decisão exigida, e não só o tamanho dos números.",
       "intent": "explanation",
       "blockKeys": ["video-1", "ponte-1"],
       "workspaceKey": null,
@@ -113,7 +113,7 @@
     {
       "key": "parte-2",
       "title": "Mediar sem entregar a resposta",
-      "objective": "Separar convite, explicação e evidência de aprendizagem.",
+      "objective": "Usar perguntas que apontam o dado relevante sem dar a conclusão, registrar o apoio e separar a mediação do estudo da condição do simulado.",
       "intent": "explanation",
       "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,

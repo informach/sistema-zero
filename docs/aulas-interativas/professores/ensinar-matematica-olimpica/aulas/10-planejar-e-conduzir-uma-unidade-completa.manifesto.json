@@ -6,15 +6,15 @@
   "blocks": [
     {
       "key": "video-10-ideia",
-      "plannedVideo": "Título: Planejar e conduzir uma unidade completa\n\nFala integral e direção visual no roteiro 10-planejar-e-conduzir-uma-unidade-completa.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A unidade que era uma lista\n\nFala integral e direção visual no roteiro 10-planejar-e-conduzir-uma-unidade-completa.roteiro.md, Parte 1."
     },
     {
       "key": "video-10-caso",
-      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro 10-planejar-e-conduzir-uma-unidade-completa.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Os números pares\n\nFala integral e direção visual no roteiro 10-planejar-e-conduzir-uma-unidade-completa.roteiro.md, Parte 2."
     },
     {
       "key": "video-10-aplicar",
-      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro 10-planejar-e-conduzir-uma-unidade-completa.roteiro.md, Parte 3."
+      "plannedVideo": "Título: Nesta semana: o plano de uma unidade\n\nFala integral e direção visual no roteiro 10-planejar-e-conduzir-uma-unidade-completa.roteiro.md, Parte 3."
     },
     {
       "key": "faca-voce-explorar",
@@ -26,26 +26,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma unidade de proporcionalidade tem vídeo e exercícios de regra de três. Que experiência completa a sequência?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Comparar duas tabelas, prever um valor e testar se a razão se conserva</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Colocar uma animação depois de cada exercício de cálculo</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Apresentar só exemplos que já têm a resposta aberta</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>A evidência desejada é reconhecer quando a razão permanece constante e justificar a decisão.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma unidade de 2º ano do médio sobre probabilidade tem explicação, trinta exercícios e um simulado. Que parte acrescentar primeiro?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Um diagnóstico de entrada com três itens curtos</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Mais exercícios avançados para quem terminar antes</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Uma videoaula extra antes do simulado</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Sem saber de onde a turma parte, os exercícios não dizem o que ensinar.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Uma unidade de proporcionalidade tem vídeo e exercícios de regra de três. Que experiência completa a sequência?",
+          "prompt": "Uma unidade de 2º ano do médio sobre probabilidade tem explicação, trinta exercícios e um simulado. Que parte acrescentar primeiro?",
           "choices": [
             {
               "id": "a",
-              "label": "Comparar duas tabelas, prever um valor e testar se a razão se conserva"
+              "label": "Um diagnóstico de entrada com três itens curtos"
             },
             {
               "id": "b",
-              "label": "Colocar uma animação depois de cada exercício de cálculo"
+              "label": "Mais exercícios avançados para quem terminar antes"
             },
             {
               "id": "c",
-              "label": "Apresentar só exemplos que já têm a resposta aberta"
+              "label": "Uma videoaula extra antes do simulado"
             }
           ],
           "correctChoiceId": "a",
-          "explanation": "Comparar casos proporcionais e não proporcionais torna observável a decisão que a unidade quer ensinar."
+          "explanation": "O diagnóstico decide por onde a unidade começa e dá a base para ler o resultado do simulado."
         }
       }
     },
@@ -59,26 +59,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Ao revisar a unidade, você precisa de evidência de que o aluno transfere a ideia. O que incluir?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Pedir que reconstrua a tabela do vídeo com os mesmos números</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Propor outra situação, com uma taxa fixa adicional, e pedir justificativa</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Contar apenas quem abriu a experiência</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Durante a aula, a turma comparou preços por unidade em tabelas.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma mãe pergunta ao professor se o filho, do 7º ano, vai ganhar medalha na OBMEP. Qual recado serve?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Ele tem boas chances de medalha, porque está entre os melhores da turma</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Ele organiza casos sozinho; o próximo passo é escrever a solução</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Medalha depende de muita coisa; o importante é participar</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>O recado diz o que foi observado e o próximo passo.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Ao revisar a unidade, você precisa de evidência de que o aluno transfere a ideia. O que incluir?",
+          "prompt": "Uma mãe pergunta ao professor se o filho, do 7º ano, vai ganhar medalha na OBMEP. Qual recado serve?",
           "choices": [
             {
               "id": "a",
-              "label": "Pedir que reconstrua a tabela do vídeo com os mesmos números"
+              "label": "Ele tem boas chances de medalha, porque está entre os melhores da turma"
             },
             {
               "id": "b",
-              "label": "Propor outra situação, com uma taxa fixa adicional, e pedir justificativa"
+              "label": "Ele organiza casos sozinho; o próximo passo é escrever a solução"
             },
             {
               "id": "c",
-              "label": "Contar apenas quem abriu a experiência"
+              "label": "Medalha depende de muita coisa; o importante é participar"
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "Uma taxa fixa muda a relação e revela se o aluno sabe quando a proporcionalidade deixa de valer."
+          "explanation": "O recado mostra uma evidência e um próximo passo. Previsão de medalha e frase genérica não dizem à família o que acompanhar."
         }
       }
     }
@@ -86,8 +86,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Planejar e conduzir uma unidade completa",
-      "objective": "O plano é executável, respeita o perfil e inclui revisão das intervenções.",
+      "title": "A unidade que era uma lista",
+      "objective": "Planejar e conduzir uma unidade com diagnóstico de entrada, explicação de uma relação, tentativa com pistas em degraus, caso novo sem o mesmo apoio, rubrica, retomada, recado para a família sem promessa de medalha e a revisão do próprio planejamento.",
       "intent": "explanation",
       "blockKeys": ["video-10-ideia"],
       "workspaceKey": null,
@@ -100,8 +100,8 @@
     },
     {
       "key": "caso",
-      "title": "Uma situação para analisar",
-      "objective": "O plano é executável, respeita o perfil e inclui revisão das intervenções.",
+      "title": "Os números pares",
+      "objective": "Planejar e conduzir uma unidade com diagnóstico de entrada, explicação de uma relação, tentativa com pistas em degraus, caso novo sem o mesmo apoio, rubrica, retomada, recado para a família sem promessa de medalha e a revisão do próprio planejamento.",
       "intent": "explanation",
       "blockKeys": ["video-10-caso"],
       "workspaceKey": null,
@@ -114,8 +114,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Leve a ideia para sua prática",
-      "objective": "O plano é executável, respeita o perfil e inclui revisão das intervenções.",
+      "title": "Nesta semana: o plano de uma unidade",
+      "objective": "Planejar e conduzir uma unidade com diagnóstico de entrada, explicação de uma relação, tentativa com pistas em degraus, caso novo sem o mesmo apoio, rubrica, retomada, recado para a família sem promessa de medalha e a revisão do próprio planejamento.",
       "intent": "explanation",
       "blockKeys": ["video-10-aplicar"],
       "workspaceKey": null,

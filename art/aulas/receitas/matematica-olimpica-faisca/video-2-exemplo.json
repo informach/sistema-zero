@@ -1,195 +1,681 @@
 {
   "versao": 1,
-  "cenario": "faisca-lagoa",
+  "cenario": "faisca-mat-lagoa",
+  "marca": false,
   "atores": [
     {
       "id": "helena",
-      "x": 196,
-      "y": 134,
-      "escala": 1.12
+      "x": 192,
+      "y": 126,
+      "escala": 1.13
     },
     {
       "id": "debinha-crianca",
-      "x": 1718,
-      "y": 303,
-      "escala": 0.91
+      "x": 1722,
+      "y": 269,
+      "escala": 0.94,
+      "ate": "Agora é a sua vez"
     }
   ],
   "pecas": [
     {
-      "id": "pato-0",
-      "arte": "faisca-pato",
-      "x": 380,
-      "y": 495,
-      "escala": 0.83,
+      "id": "sol",
+      "arte": "faisca-mat-tarde",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "Ficou tarde",
       "ate": "Agora é a sua vez",
-      "mover": [],
-      "pulsar": ["Um, dois, três"]
-    },
-    {
-      "id": "pato-1",
-      "arte": "faisca-pato",
-      "x": 558,
-      "y": 523,
-      "escala": 0.83,
-      "ate": "Agora é a sua vez",
-      "mover": [],
-      "pulsar": ["dois, três"]
-    },
-    {
-      "id": "pato-2",
-      "arte": "faisca-pato",
-      "x": 736,
-      "y": 495,
-      "escala": 0.83,
-      "ate": "Agora é a sua vez",
-      "mover": [],
-      "pulsar": ["três! Ficaram"]
-    },
-    {
-      "id": "pato-3",
-      "arte": "faisca-pato",
-      "x": 1070,
-      "y": 523,
-      "escala": 0.83,
-      "ate": "Agora é a sua vez",
-      "mover": [
-        {
-          "em": {
-            "fala": "dois patinhos voltaram",
-            "offset": 0.0,
-            "vez": 1
-          },
-          "x": 1080,
-          "y": 161,
-          "arco": 55,
-          "duracao": 0.89
-        }
-      ]
-    },
-    {
-      "id": "pato-4",
-      "arte": "faisca-pato",
-      "x": 1248,
-      "y": 495,
-      "escala": 0.83,
-      "ate": "Agora é a sua vez",
-      "mover": [
-        {
-          "em": {
-            "fala": "dois patinhos voltaram",
-            "offset": 0.26,
-            "vez": 1
-          },
-          "x": 1258,
-          "y": 161,
-          "arco": 55,
-          "duracao": 0.89
-        }
-      ]
+      "entrada": "fixa",
+      "fundoIntegral": true
     },
     {
       "id": "ninho",
-      "arte": "faisca-cesto",
-      "x": 1060,
-      "y": 242,
-      "escala": 1.62,
-      "ate": "Agora é a sua vez"
+      "arte": "faisca-mat-ninho",
+      "x": 1105,
+      "y": 294,
+      "escala": 1,
+      "de": "Ficou tarde",
+      "ate": "Agora é a sua vez",
+      "entrada": "fixa"
+    },
+    {
+      "id": "palha",
+      "arte": "faisca-mat-palha",
+      "x": 1105,
+      "y": 321,
+      "escala": 1,
+      "de": "Ficou tarde",
+      "ate": "Agora é a sua vez",
+      "entrada": "fixa"
+    },
+    {
+      "id": "onda-0",
+      "arte": "faisca-mat-onda",
+      "x": 412,
+      "y": 671,
+      "escala": 1,
+      "ate": "Agora é a sua vez",
+      "entrada": "fixa",
+      "mover": []
+    },
+    {
+      "id": "pato-0",
+      "arte": "faisca-mat-patinho",
+      "x": 412,
+      "y": 522,
+      "escala": 1,
+      "ate": "Agora é a sua vez",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "um dois três",
+            "offset": 0.035,
+            "vez": 1
+          },
+          "x": 412,
+          "y": 522,
+          "duracao": 0.46,
+          "arco": 22
+        }
+      ]
+    },
+    {
+      "id": "onda-1",
+      "arte": "faisca-mat-onda",
+      "x": 634,
+      "y": 671,
+      "escala": 1,
+      "ate": "Agora é a sua vez",
+      "entrada": "fixa",
+      "mover": []
+    },
+    {
+      "id": "pato-1",
+      "arte": "faisca-mat-patinho",
+      "x": 634,
+      "y": 522,
+      "escala": 1,
+      "ate": "Agora é a sua vez",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "dois três ficaram",
+            "offset": 0.035,
+            "vez": 1
+          },
+          "x": 634,
+          "y": 522,
+          "duracao": 0.46,
+          "arco": 22
+        }
+      ]
+    },
+    {
+      "id": "onda-2",
+      "arte": "faisca-mat-onda",
+      "x": 856,
+      "y": 671,
+      "escala": 1,
+      "ate": "Agora é a sua vez",
+      "entrada": "fixa",
+      "mover": []
+    },
+    {
+      "id": "pato-2",
+      "arte": "faisca-mat-patinho",
+      "x": 856,
+      "y": 522,
+      "escala": 1,
+      "ate": "Agora é a sua vez",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "três ficaram três",
+            "offset": 0.035,
+            "vez": 1
+          },
+          "x": 856,
+          "y": 522,
+          "duracao": 0.46,
+          "arco": 22
+        }
+      ]
+    },
+    {
+      "id": "onda-3",
+      "arte": "faisca-mat-onda",
+      "x": 1078,
+      "y": 671,
+      "escala": 1,
+      "de": {
+        "fala": "Chegaram mais dois",
+        "offset": 0.21,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "dois patinhos saíram",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "entradaX": 1183,
+      "mover": []
+    },
+    {
+      "id": "pato-3",
+      "arte": "faisca-mat-patinho",
+      "x": 1078,
+      "y": 522,
+      "escala": 1,
+      "de": {
+        "fala": "Chegaram mais dois",
+        "offset": 0.21,
+        "vez": 1
+      },
+      "ate": "Agora é a sua vez",
+      "entrada": "fixa",
+      "entradaX": 1183,
+      "mover": [
+        {
+          "em": {
+            "fala": "dois patinhos saíram",
+            "offset": 0.26,
+            "vez": 1
+          },
+          "x": 1125,
+          "y": 180,
+          "duracao": 1.6,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "id": "onda-4",
+      "arte": "faisca-mat-onda",
+      "x": 1300,
+      "y": 671,
+      "escala": 1,
+      "de": {
+        "fala": "Chegaram mais dois",
+        "offset": 0.55,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "dois patinhos saíram",
+        "offset": 0.68,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "entradaX": 1405,
+      "mover": []
+    },
+    {
+      "id": "pato-4",
+      "arte": "faisca-mat-patinho",
+      "x": 1300,
+      "y": 522,
+      "escala": 1,
+      "de": {
+        "fala": "Chegaram mais dois",
+        "offset": 0.55,
+        "vez": 1
+      },
+      "ate": "Agora é a sua vez",
+      "entrada": "fixa",
+      "entradaX": 1405,
+      "mover": [
+        {
+          "em": {
+            "fala": "dois patinhos saíram",
+            "offset": 0.54,
+            "vez": 1
+          },
+          "x": 1326,
+          "y": 180,
+          "duracao": 1.6,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "id": "numero-0",
+      "arte": "faisca-mat-n1",
+      "x": 458,
+      "y": 724,
+      "escala": 1,
+      "de": {
+        "fala": "um dois três",
+        "offset": 0.025,
+        "vez": 1
+      },
+      "ate": "Quando alguém sai",
+      "entrada": "crescer"
+    },
+    {
+      "id": "numero-1",
+      "arte": "faisca-mat-n2",
+      "x": 680,
+      "y": 724,
+      "escala": 1,
+      "de": {
+        "fala": "dois três ficaram",
+        "offset": 0.025,
+        "vez": 1
+      },
+      "ate": "Quando alguém sai",
+      "entrada": "crescer"
+    },
+    {
+      "id": "numero-2",
+      "arte": "faisca-mat-n3",
+      "x": 902,
+      "y": 724,
+      "escala": 1,
+      "de": {
+        "fala": "três ficaram três",
+        "offset": 0.025,
+        "vez": 1
+      },
+      "ate": "Quando alguém sai",
+      "entrada": "crescer"
+    },
+    {
+      "id": "agua",
+      "arte": "faisca-mat-jogo",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "Olhe lá",
+      "entrada": "fixa",
+      "fundoIntegral": true
     },
     {
       "id": "pedra-0",
-      "arte": "faisca-pedra",
-      "x": 457,
-      "y": 472,
-      "escala": 0.76,
-      "de": "Agora é a sua vez"
+      "arte": "faisca-mat-pedra-cinza",
+      "x": 350,
+      "y": 388,
+      "escala": 1.55,
+      "de": "Olhe lá",
+      "entrada": "fixa"
     },
     {
       "id": "pedra-1",
-      "arte": "faisca-pedra",
-      "x": 626,
-      "y": 472,
-      "escala": 0.76,
-      "de": "Agora é a sua vez"
+      "arte": "faisca-mat-pedra-cinza",
+      "x": 536,
+      "y": 388,
+      "escala": 1.55,
+      "de": "Olhe lá",
+      "entrada": "fixa"
     },
     {
       "id": "pedra-2",
-      "arte": "faisca-pedra",
-      "x": 795,
-      "y": 472,
-      "escala": 0.76,
-      "de": "Agora é a sua vez"
+      "arte": "faisca-mat-pedra-cinza",
+      "x": 722,
+      "y": 388,
+      "escala": 1.55,
+      "de": "Olhe lá",
+      "entrada": "fixa"
     },
     {
       "id": "pedra-3",
-      "arte": "faisca-pedra",
-      "x": 964,
-      "y": 472,
-      "escala": 0.76,
-      "de": "Agora é a sua vez"
+      "arte": "faisca-mat-pedra-cinza",
+      "x": 908,
+      "y": 388,
+      "escala": 1.55,
+      "de": "Olhe lá",
+      "entrada": "fixa"
     },
     {
-      "id": "carro",
-      "arte": "faisca-carretinha",
-      "x": 1160,
-      "y": 750,
-      "escala": 1,
-      "de": "o carrinho trouxe",
-      "entradaX": 1310
+      "id": "carrinho",
+      "arte": "faisca-mat-carrinho",
+      "x": 1246,
+      "y": 388,
+      "escala": 1.53,
+      "de": "O carrinho trouxe",
+      "entrada": "fixa",
+      "entradaX": 1930
     },
     {
-      "id": "carga-0",
-      "arte": "faisca-pedra",
-      "x": 1187,
-      "y": 694,
-      "escala": 0.68,
-      "de": "o carrinho trouxe",
-      "entradaX": 1337
+      "id": "nova-0",
+      "arte": "faisca-mat-pedra-laranja",
+      "x": 1330,
+      "y": 319,
+      "escala": 1.55,
+      "de": "O carrinho trouxe",
+      "entrada": "fixa",
+      "entradaX": 2014
     },
     {
-      "id": "carga-1",
-      "arte": "faisca-pedra",
-      "x": 1327,
-      "y": 694,
-      "escala": 0.68,
-      "de": "o carrinho trouxe",
-      "entradaX": 1477
+      "id": "nova-1",
+      "arte": "faisca-mat-pedra-laranja",
+      "x": 1496,
+      "y": 319,
+      "escala": 1.55,
+      "de": "O carrinho trouxe",
+      "entrada": "fixa",
+      "entradaX": 2180
     }
   ],
-  "dialogos": [],
   "gestos": [
     {
       "ator": "helena",
       "em": 0.36,
       "pose": "apresentar",
-      "segundos": 1.58
+      "segundos": 1.9
     },
     {
-      "ator": "helena",
-      "em": "Quantos ficaram",
-      "pose": "escuta"
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "dois patinhos saíram",
+        "offset": 0.64,
+        "vez": 1
+      },
+      "pose": "apontar-e",
+      "segundos": 1.9,
+      "alvo": "ninho"
     },
     {
       "ator": "helena",
       "em": {
-        "fala": "Repare",
-        "offset": 0.31,
+        "fala": "Quando alguém sai",
+        "offset": 0.24,
         "vez": 1
       },
-      "pose": "apontar-d",
-      "alvo": "pato-0",
-      "segundos": 1.8
+      "pose": "apresentar",
+      "segundos": 1.56
     },
     {
       "ator": "helena",
-      "em": "Quantas pedras",
-      "pose": "escuta"
+      "em": {
+        "fala": "Agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.78
     }
   ],
+  "camera": [
+    {
+      "plano": "conjunto",
+      "alvo": "debinha-crianca",
+      "ate": "Ficou tarde",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "pato-2",
+      "de": "Ficou tarde",
+      "ate": {
+        "fala": "Estão aqui no ninho",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "zoom": 1.35,
+      "centroX": 989,
+      "centroY": 438,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "ninho",
+      "de": {
+        "fala": "Estão aqui no ninho",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "ate": "E agora quantos",
+      "zoom": 2.76,
+      "centroX": 1326,
+      "centroY": 291,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "E agora quantos",
+      "ate": {
+        "fala": "Vamos contar só",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "pato-1",
+      "de": {
+        "fala": "Vamos contar só",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "ate": "Quando alguém sai",
+      "zoom": 2.28,
+      "centroX": 708,
+      "centroY": 687,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "Quando alguém sai",
+      "ate": "Agora é a sua vez",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": "Agora é a sua vez",
+      "ate": "Olhe lá",
+      "zoom": 2.11,
+      "centroX": 960,
+      "centroY": 320,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 768,
+          "dy": -48
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "pedra-1",
+      "de": "Olhe lá",
+      "ate": "O carrinho trouxe",
+      "zoom": 1.49,
+      "centroX": 700,
+      "centroY": 525,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "pedra-2",
+      "de": "O carrinho trouxe",
+      "ate": {
+        "fala": "Leve as duas pedras",
+        "offset": 0.23,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "pedra-1",
+      "de": {
+        "fala": "Leve as duas pedras",
+        "offset": 0.23,
+        "vez": 1
+      },
+      "ate": "Depois duas vão",
+      "zoom": 1.04,
+      "centroX": 990,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "carrinho",
+      "de": "Depois duas vão",
+      "ate": "Aí conte só",
+      "zoom": 2.45,
+      "centroX": 1512,
+      "centroY": 510,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "pedra-2",
+      "de": "Aí conte só",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "som": {
+    "efeitos": [
+      {
+        "em": 0.3,
+        "efeito": "jardim",
+        "volume": 0.2
+      },
+      {
+        "em": {
+          "fala": "dois patinhos saíram",
+          "offset": 0.52,
+          "vez": 1
+        },
+        "efeito": "passarinho",
+        "volume": 0.21
+      },
+      {
+        "em": {
+          "fala": "um dois três",
+          "offset": 0.04,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.24
+      },
+      {
+        "em": {
+          "fala": "dois três ficaram",
+          "offset": 0.04,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.24
+      },
+      {
+        "em": {
+          "fala": "três ficaram três",
+          "offset": 0.04,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.24
+      },
+      {
+        "em": {
+          "fala": "O carrinho trouxe",
+          "offset": 0.68,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.33
+      }
+    ]
+  },
   "situacoes": [
     {
-      "acao": "Dois patinhos saem da lagoa",
+      "acao": "Dois saem e três ficam na água",
       "ilustracao": "pato-3"
+    },
+    {
+      "acao": "Quatro pedras no lago e duas no carrinho",
+      "ilustracao": "nova-0"
     }
-  ]
+  ],
+  "dialogos": []
 }

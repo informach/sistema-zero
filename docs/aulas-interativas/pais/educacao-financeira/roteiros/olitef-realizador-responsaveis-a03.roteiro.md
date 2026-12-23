@@ -1,49 +1,49 @@
-# Conversar sobre economia e investimentos / Telas, anúncios e pedidos de ajuda
+# Pedidos, impulso e telas
 
 Fonte de produção. A aula combina videoaulas e prática no player.
 
-## Parte 1. Conversar sobre economia e investimentos
+## Parte 1. Quando o pedido chega no caixa
 
-**Objetivo:** Ajudar a distinguir função, regra e risco sem recomendar aplicações.
+**Objetivo:** Responder a um pedido de compra com uma pergunta ou um plano, acolhendo a frustração sem decidir no calor do momento.
 
 **Clipe:** `olitef-realizador-responsaveis-a03-p01`
 
-**Na tela:** No "Os três macrotemas da preparação incluem planejamento financeiro, renda fixa e renda variável", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Renda fixa significa que a regra de remuneração é definida", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Na economia, mais reais e maior poder de compra também são ideias diferentes", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "A criança diz que renda fixa nunca perde e que toda ação sempre sobe", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para conferir a ideia: Comprar um investimento num aplicativo de banco garante cobertura do FGC? Não", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Fila do caixa do mercado", fila do caixa; a prateleira baixa de chocolates e brinquedos bem na altura da Debinha. No "Eu quero esse, mãe, por favor, só esse!", debinha segura um brinquedo pequeno com as duas mãos. No "você tem mais respostas do que o sim e o não", quatro cartões entram um por vez: sim, não, agora não (com um relógio) e vamos planejar (com uma meta). No "Dá para dizer o que ela sente sem mudar a decisão", helena se agacha na altura da Debinha; o brinquedo volta para a prateleira; o cartão agora não fica aceso com o sábado do calendário. No "qual pedido mais aparece na fila do caixa, e qual resposta você costuma dar?", o cartão da pergunta mostra os quatro cartões apagados. Pausa de quatro segundos. No "Nesta semana, antes de sair para uma compra", o cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é uma lista de compras e um porta-moedas, combinados em casa.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Os três macrotemas da preparação incluem planejamento financeiro, renda fixa e renda variável. A criança não precisa aplicar dinheiro para compreender essas relações. Podemos estudar empréstimo e participação com contratos e cartões fictícios. Quem empresta tem um compromisso de pagamento a conhecer. Quem compra uma ação passa a ter uma participação, cujo resultado pode variar.
+[engaging, energetic, conversational voice] Fila do caixa do mercado. Ao lado, uma prateleira de chocolates e brinquedos pequenos, bem na altura dos olhos da Debinha. Eu quero esse, mãe, por favor, só esse!
 
-[engaging, conversational voice] Renda fixa significa que a regra de remuneração é definida. O valor futuro pode depender de uma referência ainda desconhecida. Uma promessa de cem por cento do CDI não significa dobrar o capital. Primeiro identificamos a regra; depois olhamos devedor, prazo, acesso, custos e proteção, quando houver.
+[confident, clear, unhurried voice] Aquela prateleira foi pensada para o impulso: a vontade chega antes de qualquer conta. Nessa hora, você tem mais respostas do que o sim e o não. Existe o agora não, que diz quando a conversa volta. E existe o vamos planejar, que transforma a vontade numa meta, com o dinheiro dela.
 
-[engaging, conversational voice] Na economia, mais reais e maior poder de compra também são ideias diferentes. Se o saldo cresce e a mesma cesta de produtos fica proporcionalmente mais cara, talvez o dinheiro compre menos. Uma notícia sobre Selic não é uma notícia sobre PIB: a primeira trata de uma referência de juros; o segundo, da produção num período. A conversa fica mais clara quando cada palavra responde a uma pergunta concreta. Se a dúvida ultrapassar o que você conhece, consulte a explicação do curso antes de improvisar uma regra.
+[reassuring, encouraging voice] A vontade da criança não está errada, e a frustração faz parte. Dá para dizer o que ela sente sem mudar a decisão: você queria muito, e hoje não vai dar. Com cinco ou seis anos, ajuda nomear o sentimento e oferecer uma escolha que caiba. Com oito ou dez, a pergunta pode ser se aquilo cabe no dinheiro dela. Com um adolescente, combinar um dia de espera antes de comprar com o próprio dinheiro separa a vontade do momento da vontade que fica.
 
-[engaging, conversational voice] A criança diz que renda fixa nunca perde e que toda ação sempre sobe. Você apresenta dois cartões: um compromisso com regra conhecida, mas sujeito a condições, e uma participação com duas trajetórias de preço. O contraexemplo desfaz as duas certezas sem pedir nenhuma transação real.
+[curious] Na sua casa, qual pedido mais aparece na fila do caixa, e qual resposta você costuma dar?
 
-[engaging, conversational voice] Para conferir a ideia: Comprar um investimento num aplicativo de banco garante cobertura do FGC? Não. A cobertura depende do produto, da instituição e das condições, e não do aplicativo.
+[upbeat, encouraging voice] Nesta semana, antes de sair para uma compra, combine com seu filho o que vai ser comprado e se ele leva o dinheiro dele. O combinado feito em casa pesa mais do que a conversa na fila.
 ```
 
-## Parte 2. Telas, anúncios e pedidos de ajuda
+## Parte 2. Compras dentro do jogo
 
-**Objetivo:** Ensinar verificação de ofertas e proteção de informações.
+**Objetivo:** Combinar regras de compra em jogos e aplicativos, com o preço em reais à vista, a senha com os adultos e a soma do mês feita junto.
 
 **Clipe:** `olitef-realizador-responsaveis-a03-p02`
 
-**Na tela:** No "Uma oferta pode chamar atenção para o menor número e deixar outras condições em segundo plano", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Também precisamos reconhecer situações em que a melhor ação é interromper e pedir apoio", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Se a criança já compartilhou algo ou clicou numa mensagem, acolha o pedido de ajuda", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Um anúncio promete um prêmio imediato e exige um código recebido no celular", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para conferir a ideia: Um preço atraente dispensa conferir entrega e condições? Não", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Num domingo, ele me mostrou uma caixa surpresa do jogo", sofá; na tela desenhada, uma caixa surpresa fechada com o preço em moedas do jogo; três recibos pequenos caem atrás do sofá. No "Dentro de um jogo, o dinheiro fica ainda mais escondido", três cartões entram um por vez: moeda do jogo no lugar de reais, compras pequenas que se empilham, caixa surpresa como sorteio. No "Nenhum cartão fica salvo no aparelho das crianças", um cadeado de senha se fecha sobre o botão de compra; ao lado, o conversor mostra moedas do jogo virando reais; abaixo, a lista do mês se soma junto. No "apareceu um botão de comprar, ela para e chama um adulto", debinha com o tablet; aparece um botão de comprar, ela tira as mãos da tela e chama. No "saberia o total?", o cartão da pergunta mostra a lista do mês com o total em branco. Pausa de quatro segundos. No "Nesta semana, abra com seu filho as configurações de compra do aparelho", o cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é uma engrenagem e um cadeado, sem tela real de aparelho.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Uma oferta pode chamar atenção para o menor número e deixar outras condições em segundo plano. Por isso, olhamos produto, quantidade, entrega e total. Se a história apresenta um item por vinte com frete de oito e outro por vinte e cinco com entrega incluída, os totais são vinte e oito e vinte e cinco. A menor etiqueta não foi o menor custo.
+[engaging, energetic, conversational voice] O Dedé joga online com os amigos. Num domingo, ele me mostrou uma caixa surpresa do jogo: por dez reais, saía um item aleatório, que podia ser raro. Naquele mês, ele já tinha comprado moedas do jogo três vezes, sem perceber quanto somava.
 
-[engaging, conversational voice] Também precisamos reconhecer situações em que a melhor ação é interromper e pedir apoio. Uma mensagem pede senha, código ou segredo para liberar um prêmio? Não use uma conta real para testar. Na preparação, podemos comparar mensagens fictícias e praticar uma frase: vou conferir com uma pessoa de confiança antes de continuar.
+[confident, clear, unhurried voice] Dentro de um jogo, o dinheiro fica ainda mais escondido. O preço aparece em moedas do jogo, e não em reais. As compras são pequenas e rápidas, e o total só aparece no fim do mês. E a caixa surpresa funciona como um sorteio: ninguém sabe o que vem, e a vontade de tentar de novo cresce a cada item comum.
 
-[engaging, conversational voice] Se a criança já compartilhou algo ou clicou numa mensagem, acolha o pedido de ajuda. Uma ameaça de castigo pode dificultar que ela conte da próxima vez. O adulto cuida das medidas necessárias. O aprendizado financeiro é reconhecer sinais, conferir condições e procurar apoio. Ele não depende de uma criança conseguir identificar sozinha toda tentativa de engano.
+[engaging, energetic, conversational voice] Aqui em casa, a gente combinou três coisas. Nenhum cartão fica salvo no aparelho das crianças, e toda compra pede uma senha que só os adultos sabem. Antes de comprar, o Dedé converte as moedas do jogo em reais. E as compras do mês vão para uma lista, que a gente soma junto. Com a Debinha, o combinado é mais simples: apareceu um botão de comprar, ela para e chama um adulto. Com um adolescente, vale lembrar que apostas online são proibidas para menores de dezoito anos.
 
-[engaging, conversational voice] Um anúncio promete um prêmio imediato e exige um código recebido no celular. A resposta segura na atividade é parar e buscar ajuda, sem informar o código. Compare depois com um anúncio fictício que informa total e condições, mas ainda precisa ser avaliado pelo objetivo e pelo orçamento.
+[curious] Se você somasse hoje as compras de jogos e aplicativos do seu filho no último mês, saberia o total?
 
-[engaging, conversational voice] Para conferir a ideia: Um preço atraente dispensa conferir entrega e condições? Não. Preço, custo completo, finalidade e condições precisam ser analisados juntos.
+[upbeat, encouraging voice] Nesta semana, abra com seu filho as configurações de compra do aparelho, e combinem juntos onde fica a senha e quem decide cada compra.
 ```
 
 ## Faça você nas aulas
@@ -52,16 +52,16 @@ Após a segunda videoaula, peça uma hipótese antes da consulta ao apoio. Em se
 
 ### Explore o caso
 
-Uma criança ouve que uma aplicação pode render mais e pergunta se isso é certo. Qual conversa ajuda?
+O adolescente quer um tênis de marca que custa o dobro de um modelo parecido e diz que todos os amigos têm. Que proposta ensina a decidir?
 
-**Apoio.** Há um cartão de exemplo com prazo, regra de pagamento e risco.
+**Apoio.** A família já ia comprar um tênis para ele. Ele tem algum dinheiro guardado.
 
-**Resposta e devolutiva.** Ler o que está combinado e imaginar o que poderia mudar até a data. A situação fictícia permite separar regra, expectativa e risco sem pressionar a decisão.
+**Resposta e devolutiva.** Comprar o mais caro para ele não se sentir excluído. O valor que a família paga fica claro, e a decisão sobre a diferença passa a ser dele, com o dinheiro dele. A vontade é levada a sério sem que a pressão decida.
 
 ### Aplique em outro caso
 
-Uma tela de jogo diz que é preciso pagar para liberar um prêmio. Como combinar um pedido de ajuda?
+O adolescente usa a própria mesada no jogo e diz que, por ser dinheiro dele, não precisa contar a ninguém o que compra. Qual combinado respeita a autonomia dele?
 
-**Apoio.** O jovem pode pausar e mostrar a tela sem informar dados pessoais.
+**Apoio.** As compras são pequenas e frequentes. Ele nunca somou quanto gasta por mês.
 
-**Resposta e devolutiva.** Combinar que ele pausa e procura um adulto de confiança. Uma combinação anterior torna mais fácil interromper a pressão e verificar a oferta.
+**Resposta e devolutiva.** Deixar a decisão com ele, com um teto por mês e a soma das compras feita junto. O dinheiro é dele, e a decisão também. O teto e a soma do mês tornam visível o total que as compras pequenas escondem, sem tirar a autonomia.

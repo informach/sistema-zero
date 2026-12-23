@@ -50,7 +50,7 @@
       "key": "leitura-2",
       "content": {
         "kind": "rich_text",
-        "markdown": "Separe orientação espacial de precisão motora. Disponibilize uma grade tátil ou leitura por linhas. Preserve a escolha das duas coordenadas em todos os formatos."
+        "markdown": "Com turmas de nove e dez anos, defina o que está sendo observado: a escolha das duas pistas, na ordem combinada. Tudo o que for só operação do aparelho pode ganhar outro caminho, sem tirar essa escolha de ninguém. Quando a frustração chegar, ofereça uma pausa antes de insistir e, na volta, peça uma previsão antes de corrigir. Um apoio pequeno, como uma régua que cobre as outras linhas, deixa a decisão com a criança."
       }
     },
     {
@@ -59,30 +59,30 @@
         "kind": "interactive",
         "title": "Uma grade para todos",
         "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
-        "hints": ["O que cada estudante terá de decidir sem a resposta da dupla?"],
+        "hints": ["O que cada pessoa terá de decidir sem a resposta da dupla?"],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Uma dupla entende as posições, mas um estudante não consegue arrastar o marcador. Como incluir os dois?\",\"scene\":\"\",\"items\":[[\"Entregar a casa já marcada.\",\"O apoio resolve justamente a decisão que deveria ser observada.\",\"\"],[\"Permitir indicar linha e coluna por fala, teclado ou relevo.\",\"O estudante escolhe as duas coordenadas e o colega confirma a posição.\",\"\"],[\"Dar nota apenas à pessoa que arrasta.\",\"A habilidade motora decide o resultado da atividade.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Numa turma de quinto ano, uma dupla localiza casas numa grade. Os dois entendem as posições, mas um deles não consegue arrastar o marcador com precisão.\",\"scene\":\"\",\"items\":[[\"Entregar a casa já marcada para ele.\",\"O apoio resolve justamente a decisão que deveria ser observada.\",\"\"],[\"Permitir indicar a fileira e a coluna por fala, teclado ou grade em relevo.\",\"O estudante escolhe as duas pistas, e o colega confirma a posição.\",\"\"],[\"Dar nota só a quem arrasta o marcador.\",\"A habilidade motora passa a decidir o resultado da atividade.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
-          "prompt": "Como verificar a contribuição individual depois da dupla?",
+          "prompt": "Como verificar a contribuição de cada um depois do trabalho em dupla?",
           "choices": [
             {
               "id": "a",
-              "label": "Uma nova posição por pessoa."
+              "label": "Uma posição nova para cada pessoa, no formato que ela usa."
             },
             {
               "id": "b",
-              "label": "A mesma coordenada da demonstração repetida pelo porta-voz da dupla."
+              "label": "A mesma coordenada da demonstração, dita por quem fala pela dupla."
             },
             {
               "id": "c",
-              "label": "Uma foto do último tabuleiro."
+              "label": "Uma foto do último tabuleiro da dupla."
             }
           ],
           "correctChoiceId": "a",
-          "explanation": "Uma nova coordenada separa participação de reprodução do resultado."
+          "explanation": "Uma posição nova separa a participação de cada um da reprodução do resultado da dupla."
         }
       }
     },
@@ -90,7 +90,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nEm dez minutos, modelem uma posição, alternem quem dita e localiza, depois recolham uma resposta individual em formato livre.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
+        "markdown": "**Para experimentar sem tela**\n\nEm dez minutos, modelem uma posição numa grade no chão ou no papel, alternem quem dita e quem localiza, e recolham uma resposta individual no formato que cada um escolher.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
       }
     }
   ],
@@ -112,7 +112,7 @@
     {
       "key": "parte-2",
       "title": "Na sala de aula · Uma grade para todos",
-      "objective": "Em dez minutos, modelem uma posição, alternem quem dita e localiza, depois recolham uma resposta individual em formato livre.",
+      "objective": "Em dez minutos, modelem uma posição numa grade no chão ou no papel, alternem quem dita e quem localiza, e recolham uma resposta individual no formato que cada um escolher.",
       "intent": "application",
       "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,

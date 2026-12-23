@@ -36,12 +36,53 @@ const motion = z.strictObject({
   graus: z.number().min(-360).max(360).optional(),
   encaixarCom: z.strictObject({ ator: id, x: z.number(), y: z.number() }).optional(),
 })
+// Cada palavra inicia um trecho. Se a contagem for mais rápida que a prevista,
+// encurte os intervalos e os deslocamentos temporais juntos, sem mudar o trajeto.
+export function ajustarAoRitmoDaFala(
+  movimentos: z.output<typeof motion>[],
+  tempo: (t: z.output<typeof time>) => number,
+  fim: number,
+) {
+  const trechos: {
+    inicio: number
+    passos: (z.output<typeof motion> & { em: Exclude<z.output<typeof time>, string | number> })[]
+  }[] = []
+  for (const m of movimentos) {
+    const em = m.em
+    if (typeof em !== 'object' || em.offset < 0)
+      throw Error('O movimento precisa de uma fala com deslocamento não negativo.')
+    const anterior = trechos.at(-1)?.passos[0]?.em
+    if (
+      !anterior ||
+      anterior.fala !== em.fala ||
+      anterior.vez !== em.vez ||
+      anterior.fim !== em.fim
+    )
+      trechos.push({ inicio: tempo({ ...em, offset: 0 }), passos: [] })
+    trechos.at(-1)!.passos.push({ ...m, em })
+  }
+  return trechos.flatMap(({ inicio, passos }, i) => {
+    const janela = (trechos[i + 1]?.inicio ?? fim) - inicio
+    if (janela <= 0) throw Error('Confira a ordem das falas do movimento.')
+    const ultimo = passos.at(-1)!
+    const duracao = ultimo.em.offset + ultimo.duracao
+    if (duracao <= janela) return passos
+    // Pequena folga para que o arredondamento de ponto flutuante não cruze a próxima fala.
+    const escala = (janela * 0.9999) / duracao
+    return passos.map((m) => ({
+      ...m,
+      em: { ...m.em, offset: m.em.offset * escala },
+      duracao: m.duracao * escala,
+    }))
+  })
+}
 const artItem = z.strictObject({
   id,
   arte: id,
   ...span,
   ...location,
   mover: z.array(motion).default([]),
+  ajustarAoRitmoDaFala: z.literal(true).optional(),
   pulsar: z.array(time).default([]),
   frente: z.boolean().default(false),
   fundoIntegral: z.literal(true).optional(),
@@ -83,6 +124,8 @@ export const recipe = z.strictObject({
             efeito: z.enum([
               'passarinho',
               'madeira',
+              'toque-mesa',
+              'motivo-tres-notas',
               'passo',
               'jardim',
               'abelha',
@@ -357,6 +400,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
     r.dialogos,
     isSpark(e) && !!e.c.duracaoEstimadaS,
     margin,
+    e.curso === 'matematica-olimpica-faisca' && e.c.aula >= 3,
   )
   const { at, duration } = voice
   const pauses = JSON.parse(read(join(out, 'pausas.json'))) as { start: number; end: number }[]
@@ -641,6 +685,9 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
           )
         }
       }
+      const movimentos = obj.ajustarAoRitmoDaFala
+        ? ajustarAoRitmoDaFala(obj.mover, time, end)
+        : obj.mover
       const grip = obj.pegada
       if (grip) {
         const person = boxes.get(grip.ator)
@@ -661,7 +708,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
           y: y + grip.y * obj.escala,
         })
         api.gesture(start, 'segurar-d', grip.ator, wrist(obj.x, obj.y), 0)
-        for (const m of obj.mover) {
+        for (const m of movimentos) {
           if (m.arco || m.graus !== undefined || m.encaixarCom)
             throw Error('Use trechos retos para conduzir a pegada')
           api.gesture(time(m.em) + m.duracao, 'segurar-d', grip.ator, wrist(m.x, m.y), m.duracao)
@@ -738,7 +785,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         angle = 0,
         dx = 0,
         dy = 0
-      for (const m of obj.mover) {
+      for (const m of movimentos) {
         const a = time(m.em),
           z = a + m.duracao
         if (a < last || z > end)

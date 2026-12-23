@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-responsaveis-casa-a09",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-responsaveis-casa-a09",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-responsaveis-casa-a09",
+          "personagem": "Dedé",
+          "falaPrincipal": "Com cento e cinco por cento, o dinheiro mais que dobra!",
+          "falaPersonagem": "Com cento e cinco por cento, o dinheiro mais que dobra!",
+          "ancoraAntes": "Já o Dedé viu um anúncio de aplicação no celular.",
+          "ancoraDepois": "Nos dois casos, o mais importante é o que fica combinado.",
+          "ocorrencia": 1,
+          "tags": ["[excited]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Dedé"],
+  "state": "texto-sem-audio-gerado"
+}

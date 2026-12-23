@@ -33,19 +33,19 @@
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé tem uma caixa com carrinhos e bolas. Ele vai pegar um brinquedo sem olhar. [curious] Pode sair um carrinho? [short pause] [engaging, energetic, conversational voice] Pode, porque tem carrinho na caixa. [curious] E uma boneca, pode sair? [short pause] [engaging, energetic, conversational voice] Não pode, Zappy: não tem nenhuma boneca lá dentro. Antes de dizer o que pode sair, a gente olha o que tem dentro. O que não está lá dentro não pode sair. [upbeat, encouraging voice] Responda com a cabeça, sim ou não: pode sair uma bola? [short pause] Agora toque em Próxima parte.
+[upbeat, welcoming voice] O Dedé tem uma caixa com carrinhos e bolas. Ele vai pegar um brinquedo sem olhar. [curious] Pode sair um carrinho? [short pause] [engaging, energetic, conversational voice] Pode, porque tem carrinho na caixa. [curious] E uma boneca, pode sair? [short pause] [engaging, energetic, conversational voice] Não pode, Zappy: não tem nenhuma boneca lá dentro. Antes de dizer o que pode sair, a gente olha o que tem dentro. O que não está lá dentro não pode sair. [upbeat, encouraging voice] Responda com a cabeça, sim ou não: pode sair uma bola? [short pause] Pode, sim! Tem bola na caixa. E se o Dedé guardar só bolas?
 ```
 
 ## Parte 2 · Quando só tem um tipo
 
 **Clipe:** `video-11-exemplo`
 
-**Na tela:** No "guardou só bolas num saco", o saco em corte mostra só bolas. No "Eu vou pegar uma coisa sem olhar!", o Dedé fala e fecha os olhos. No "O que vai sair?", pausa com a mão do Dedé parada na boca do saco. No "Uma bola, com certeza", sai uma bola. No "Mas na caixa misturada", comparação: o saco só com bolas e a caixa misturada, lado a lado. No "A sacola tem três estrelas.", troca para o visual do jogo: a sacola com três estrelas e os dois cestos vazios. No "O que pode sair dela, e o que não pode?", pausa final; nenhum cartão vai para os cestos.
+**Na tela:** No "guardou só bolas num saco", o saco em corte mostra só bolas. No "Eu vou pegar uma coisa sem olhar!", o Dedé fala e fecha os olhos. No "O que vai sair?", pausa com a mão do Dedé parada na boca do saco. No "Uma bola, com certeza", sai uma bola. No "Mas na caixa misturada", comparação: o saco só com bolas e a caixa misturada, lado a lado. No "A sacola tem três estrelas.", troca para o visual do jogo: a sacola com três estrelas e os dois cestos vazios. No "O que pode sair dela, e o que não pode?", pausa final; nenhum cartão vai para os cestos. No "Agora é a sua vez!", Helena em plano médio ao lado dos cestos vazios e da sacola.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Na caixa do Dedé tinha carrinho e bola. Sem olhar, podia sair qualquer um dos dois. Agora o Dedé guardou só bolas num saco. [pleased, lively voice] Eu vou pegar uma coisa sem olhar! [curious] O que vai sair? [short pause] [engaging, energetic, conversational voice] Uma bola, com certeza, porque só tem bola. Quando só tem um tipo, vai sair esse tipo, com certeza. Mas na caixa misturada, a bola pode sair e pode não sair: é um talvez. [upbeat, encouraging voice] Agora é a sua vez. A sacola tem três estrelas. O que pode sair dela, e o que não pode? [short pause] Para descobrir, toque em Próxima parte.
+[engaging, energetic, conversational voice] Na caixa do Dedé tinha carrinho e bola. Sem olhar, podia sair qualquer um dos dois. Agora o Dedé guardou só bolas num saco. [pleased, lively voice] Eu vou pegar uma coisa sem olhar! [curious] O que vai sair? [short pause] [engaging, energetic, conversational voice] Uma bola, com certeza, porque só tem bola. Quando só tem um tipo, vai sair esse tipo, com certeza. Mas na caixa misturada, a bola pode sair e pode não sair: é um talvez. [upbeat, encouraging voice] Olhe dentro desta sacola. A sacola tem três estrelas. O que pode sair dela, e o que não pode? [short pause] [upbeat, encouraging voice] Agora é a sua vez! Escolha um cartão. Pode sair da sacola? Leve o cartão para o cesto certo.
 ```
 
 ## Faça você

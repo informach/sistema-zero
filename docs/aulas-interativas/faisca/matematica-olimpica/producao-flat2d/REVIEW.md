@@ -32,7 +32,7 @@ Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos), 12 aulas, 
 
 **Evidência.** As 24 falas tinham uma única tag, `[engaging, energetic, conversational voice]`, no começo. As frases eram definições soltas (“Uma coleção pode mudar. Juntar traz peças para ela; retirar leva peças embora.”, “Uma previsão pode ser certa, possível ou impossível.”), com vocabulário de adulto (coleção, previsão, possível, impossível, unidade, referências).
 
-**Correção.** Conversa com conectores (então, por isso, mas, e aí), o porquê junto de cada resultado, chamados de atenção pontuais (“Olha só”, “Repare”) e a direção de voz por intenção: `[upbeat, welcoming voice]` na abertura, `[curious]` nas perguntas, `[confident, clear, unhurried voice]` nas contagens, `[pleased, lively voice]` no resultado e `[upbeat, encouraging voice]` no convite. As palavras difíceis viraram as da criança: “pode sair”, “não pode sair”, “com certeza”, “o mesmo tanto”, “o pedacinho que volta”, “blocos iguais”. Cada analogia vem de casa ou da brincadeira: dança das cadeiras, dançar em pares, refrão de música, cambalhota, linha de largada, enxugar a mão antes de lavar.
+**Correção.** Conversa com conectores (então, por isso, mas, e aí), o porquê junto de cada resultado, chamados de atenção pontuais (“Olha só”, “Repare”) e a direção de voz por intenção: `[upbeat, welcoming voice]` na abertura, `[curious]` nas perguntas, `[confident, clear, unhurried voice]` nas contagens, `[pleased, lively voice]` no resultado e `[upbeat, encouraging voice]` no convite. As palavras difíceis viraram as da criança: “pode sair”, “não pode sair”, “com certeza”, “o mesmo tanto”, “o pedacinho que volta”, “blocos iguais”. Cada analogia vem de casa ou da brincadeira: dança das cadeiras, formar pares de carrinhos, refrão de música, canto de uma folha de caderno, linha de largada, enxugar a mão antes de lavar.
 
 ### 6. O roteiro não descrevia a aula que existe na plataforma
 
@@ -62,7 +62,7 @@ O que fica como estava, de propósito: os jogos do Faça você (mecânicas, núm
 
 **Aula 4 · A parte que recomeça.** Problema: bloco, peça escondida, sequência inventada e regra combinada no mesmo clipe; o vídeo dizia que o quinto gesto é palma. Correção: clipe 1, o colar da Debinha com o pedacinho de três contas que volta (o refrão da música); clipe 2, o ritmo palma e toque feito junto, parado no quinto gesto.
 
-**Aula 5 · A forma continua quando gira.** Problema: quatro ideias e o vocabulário das definições. Correção: clipe 1, contar lados e cantos passando o dedo no quadrado de papel do Dedé; clipe 2, o papel gira, a contagem é a mesma (a cambalhota) e a cena para no triângulo do jogo.
+**Aula 5 · A forma continua quando gira.** O dedo percorre um trecho reto de canto a canto antes da contagem. O canto do caderno ajuda a reconhecer os cantos do quadrado. Ao girar, a estrela acompanha o papel até a ponta inferior da pipa. A Helena e o Zappy retomam a dúvida e a contagem. No convite, o triângulo do jogo fica sem marcas para a criança descobrir os lados e reconhecer os triângulos em outras posições.
 
 **Aula 6 · Do começo até o destino.** Problema: começo, destino, referências, direita e esquerda no mesmo clipe; o vídeo dava o terceiro lugar. Correção: clipe 1, a trilha da Debinha, a casa do começo não conta e cada pulo é um passo; clipe 2, contar os pulos com o dedo, parado na Debinha na pedra do começo, antes de avançar dois espaços.
 
@@ -93,12 +93,12 @@ O curso não dizia qual habilidade da BNCC cada aula trabalha nem o que ela prep
 | Aula | O que mudou |
 | --- | --- |
 | 1 | A Helena se apresenta |
-| 3 | A analogia de atravessar a rua de mãos dadas com outra criança saiu, por segurança. Ficou a dança em pares |
+| 3 | A analogia de atravessar a rua de mãos dadas com outra criança saiu, por segurança. Dedé e Debinha formam um par, como os carrinhos. Zappy fica sem par. A transferência de um carrinho prepara a troca entre os pratos de morangos |
 | 4 | "Contar as contas" confundia; agora são pecinhas |
 | 9 | Meia e tênis já era o exemplo da aula 3 de Computação. Aqui virou lavar as mãos. No calendário, um risquinho por dia no lugar de "Dia dois, um dia" |
 | 11 | As três palavras da EF01MA20 aparecem na fala: não pode, talvez, com certeza |
 | 12 | "Achou que tinha mais" ganhou a comparação inteira: mais carrinhos do que bonecas |
-| Todas | O convite do fim diz "toque em Próxima parte", porque a faixa usa tablet |
+| 4 a 12 | Após a pergunta e a pausa, a Helena volta ao lado do desafio e diz “Agora é a sua vez!”. O convite descreve o que fazer no jogo. A plataforma cuida da navegação. |
 
 O Zappy entrou em oito clipes. As aulas 2, 4, 8 e 12 ficaram sem ele porque a cena não precisava.
 

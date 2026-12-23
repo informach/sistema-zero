@@ -1,49 +1,49 @@
-# Organizar uma rotina possível / Preparar a experiência de prova
+# Conversas com o adolescente
 
 Fonte de produção. A aula combina videoaulas e prática no player.
 
-## Parte 1. Organizar uma rotina possível
+## Parte 1. Promessas de ganho fácil
 
-**Objetivo:** Construir um plano de estudo ajustável, sem sessões rígidas por idade.
+**Objetivo:** Conversar com o adolescente sobre investimentos e promessas de ganho com três perguntas, regra, quem paga e risco, sem recomendar produto.
 
 **Clipe:** `olitef-realizador-responsaveis-a05-p01`
 
-**Na tela:** No "Uma rotina de preparação precisa caber nas condições da família", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Depois de cada conjunto, escolha o próximo passo pela evidência", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Uma tabela simples pode ter assunto, tentativa, apoio e próxima ação", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "A família dispõe de três momentos curtos na semana", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para conferir a ideia: É obrigatório usar uma duração fixa de estudo para toda criança da faixa? Não", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "O Dedé chegou da escola falando de um vídeo", sofá; no celular, um vídeo desenhado com setas para cima e uma pilha de moedas que cresce, selo de exemplo, sem pessoa reconhecível. No "Mãe, dá para transformar cem reais em mil num mês?", dedé vira a tela para a mãe. No "Três perguntas organizam qualquer promessa", três cartões: regra, quem paga e risco, cada um entra quando é falado. No "Na renda fixa, a regra é combinada", dois exemplos passam pelas perguntas: um cadeado com um papel (regra combinada, depende de quem deve) e uma linha de preço que sobe e desce (ação). Nenhum multiplica a pilha por dez. No "Quando a promessa é alta, rápida e sem risco", o vídeo da promessa passa pelas três perguntas e ganha um selo de alerta. No "qual das três perguntas você faria primeiro?", o cartão da pergunta mostra os três cartões apagados. Pausa de quatro segundos. No "Nesta semana, assista com ele a um anúncio", o cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone são os três cartões, regra, quem paga e risco, com uma marca em branco ao lado de cada um.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Uma rotina de preparação precisa caber nas condições da família. Comece combinando momentos possíveis e uma meta de estudo concreta: assistir a uma parte, explicar o exemplo e tentar poucas atividades. O tempo de uma sessão não é uma medida da maturidade da criança. Pausas, retomadas e mudanças de apoio podem fazer parte do plano.
+[engaging, energetic, conversational voice] O Dedé chegou da escola falando de um vídeo: um rapaz mostrava o extrato e garantia que qualquer pessoa podia fazer igual. Mãe, dá para transformar cem reais em mil num mês?
 
-[engaging, conversational voice] Depois de cada conjunto, escolha o próximo passo pela evidência. Se a ideia ficou clara e se aplica num caso novo, avance. Se a dúvida foi uma base necessária, retome essa base. Se a pessoa cansou ou perdeu o acesso à tarefa, preserve o ponto e volte depois. Não é necessário terminar toda uma dificuldade num único dia.
+[confident, clear, unhurried voice] Essa conversa costuma chegar entre os doze e os dezessete anos, e vale mais do que uma proibição. Três perguntas organizam qualquer promessa. Qual é a regra: o que está combinado, e o que depende de algo que ninguém sabe? Quem promete pagar, e o que acontece se não pagar? E qual é o risco: o que pode dar errado, e quanto se perde se der errado?
 
-[engaging, conversational voice] Uma tabela simples pode ter assunto, tentativa, apoio e próxima ação. Use dados fictícios e registro privado. O planejamento também precisa de folga para imprevistos. O objetivo é chegar às situações de prova com compreensão e familiaridade com o formato, mantendo o estudo possível. O calendário ajuda a distribuir oportunidades; ele não garante uma pontuação.
+[engaging, energetic, conversational voice] Com essas perguntas, as coisas se separam. Na renda fixa, a regra é combinada, mas o pagamento depende de quem deve. Uma ação é um pedaço de uma empresa, e o preço sobe e desce. Nenhuma das duas multiplica o dinheiro por dez num mês. Quando a promessa é alta, rápida e sem risco, costuma esconder um golpe ou uma aposta. Você não precisa recomendar nenhum produto: o que você ensina são as perguntas.
 
-[engaging, conversational voice] A família dispõe de três momentos curtos na semana. No primeiro, assiste e conversa sobre um conceito. No segundo, pratica e identifica uma dúvida. No terceiro, retoma e tenta uma variação. Se uma semana mudar, reajusta o plano a partir do último registro, sem tratar a mudança como fracasso.
+[curious] Se o seu filho trouxesse amanhã uma promessa de ganho rápido, qual das três perguntas você faria primeiro?
 
-[engaging, conversational voice] Para conferir a ideia: É obrigatório usar uma duração fixa de estudo para toda criança da faixa? Não. Combine condições e observe compreensão, acesso e necessidade de pausa.
+[upbeat, encouraging voice] Nesta semana, assista com ele a um anúncio de investimento ou de ganho fácil, e façam juntos as três perguntas, sem pressa de concluir.
 ```
 
-## Parte 2. Preparar a experiência de prova
+## Parte 2. O primeiro dinheiro do adolescente
 
-**Objetivo:** Distinguir treino com ajuda e simulado com condições combinadas.
+**Objetivo:** Planejar com o adolescente a primeira renda e a primeira conta, com um plano simples e uma autonomia que cresce a cada decisão explicada.
 
 **Clipe:** `olitef-realizador-responsaveis-a05-p02`
 
-**Na tela:** No "No estudo, a explicação, a consulta e novas tentativas ajudam a aprender", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Na edição de dois mil e vinte e sete consultada, Anos Iniciais tem quinze questões e noventa minutos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "O Faísca encerra com um desafio de compreensão, sem imitar uma prova formal para a qual ainda não tem a elegibilidade usual", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Durante um simulado, a criança pergunta se cem por cento do CDI significa ganhar cem por cento do dinheiro", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para conferir a ideia: O familiar pode interpretar uma alternativa durante um simulado reservado? Isso altera a condição da tentativa", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Imagine o Dedé daqui a três anos", o quadro de imaginação se abre com borda pontilhada: o Dedé de quinze anos, de crachá de aprendiz, recebe o contracheque desenhado e um cartão de débito. No "O seu papel muda: de quem decide para quem ajuda a planejar", helena, fora do quadro de imaginação, dá um passo para o lado e deixa o Dedé no centro. No "uma parte para a reserva, que sai primeiro", o salário vira uma barra em escala fixa, dividida em três: reserva primeiro, meta, e o resto livre. No "a parcela que cabe no mês, mas prende os meses seguintes", uma fileira de meses; uma parcela pequena ocupa um pedaço de cada mês seguinte, como um cadeado leve. No "Que decisão de dinheiro o seu filho já poderia tomar sozinho, desde agora?", o quadro de imaginação se fecha; o cartão da pergunta mostra uma mão aberta com um espaço vazio. Pausa de quatro segundos. No "Nesta semana, converse com ele sobre um primeiro salário imaginado", o cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é a barra das três partes, ainda sem números.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] No estudo, a explicação, a consulta e novas tentativas ajudam a aprender. No simulado, primeiro vem a tentativa; depois, a correção. Separar esses momentos permite observar o que a pessoa consegue mobilizar nas condições combinadas. Guarde as respostas comentadas para depois, sem transformar essa separação em pressão.
+[engaging, energetic, conversational voice] Imagine o Dedé daqui a três anos, com quinze, começando como jovem aprendiz. O primeiro salário cai numa conta no nome dele, com cartão de débito. Logo chegam as ofertas de parcelar e os pedidos dos amigos.
 
-[engaging, conversational voice] Na edição de dois mil e vinte e sete consultada, Anos Iniciais tem quinze questões e noventa minutos. Os demais níveis têm vinte questões e cem minutos. Há cinco alternativas e uma correta; calculadora e consulta não são permitidas. As condições de acesso da aplicação devem ser verificadas com a escola. A leitura prevista para o terceiro ano não autoriza explicar o conteúdo ou sugerir alternativas.
+[confident, clear, unhurried voice] O primeiro dinheiro próprio é o melhor treino que existe, porque as decisões passam a ser dele. O seu papel muda: de quem decide para quem ajuda a planejar. Antes do primeiro salário, vale combinar um plano simples: uma parte para a reserva, que sai primeiro, uma parte para uma meta, e o resto para usar sem pedir licença.
 
-[engaging, conversational voice] O Faísca encerra com um desafio de compreensão, sem imitar uma prova formal para a qual ainda não tem a elegibilidade usual. No Explorador, confirme a matrícula no terceiro ano para participação oficial. O perfil de idade orienta a explicação; o regulamento define a participação. Uma preparação cuidadosa conhece as duas referências.
+[engaging, energetic, conversational voice] E vale conversar antes sobre o que vai aparecer: a parcela que cabe no mês, mas prende os meses seguintes; o limite, que é dinheiro emprestado; a mensagem pedindo código ou senha. Se ele errar, e às vezes vai errar, o erro com pouco dinheiro aos quinze custa menos do que o mesmo erro aos vinte e cinco. Com crianças menores, esse treino acontece com a mesada.
 
-[engaging, conversational voice] Durante um simulado, a criança pergunta se cem por cento do CDI significa ganhar cem por cento do dinheiro. Se você explicar a regra e ela mudar a resposta, registre que houve ensino durante a tentativa. Na correção, ensine a distinção e depois use outro item para verificar a aprendizagem.
+[curious] Que decisão de dinheiro o seu filho já poderia tomar sozinho, desde agora?
 
-[engaging, conversational voice] Para conferir a ideia: O familiar pode interpretar uma alternativa durante um simulado reservado? Isso altera a condição da tentativa. A explicação deve ocorrer na correção ou ser registrada como apoio de ensino.
+[upbeat, encouraging voice] Nesta semana, converse com ele sobre um primeiro salário imaginado: o que separaria primeiro, para quê, e o que faria se uma loja oferecesse dez parcelas.
 ```
 
 ## Faça você nas aulas
@@ -52,16 +52,16 @@ Após a segunda videoaula, peça uma hipótese antes da consulta ao apoio. Em se
 
 ### Explore o caso
 
-A semana ficou apertada, mas a família tem dez minutos na sexta. Qual plano cabe?
+O adolescente quer entrar num grupo que promete dobrar o dinheiro em uma semana, desde que ele traga dois amigos. Qual conversa ajuda?
 
-**Apoio.** Há uma questão interrompida e um registro de onde a criança travou.
+**Apoio.** Ele viu prints de ganhos e acha que entrar cedo é a vantagem. Ninguém explicou de onde vem o dinheiro.
 
-**Resposta e devolutiva.** Retomar a questão marcada e combinar o próximo encontro. Uma tarefa focal e registrável mantém a continuidade dentro do tempo possível.
+**Resposta e devolutiva.** Deixar que ele teste com pouco dinheiro para aprender. Quando o ganho depende de trazer gente nova, quem paga é quem entra depois. A pergunta sobre quem paga mostra o risco sem que o adulto decida por ele.
 
 ### Aplique em outro caso
 
-O jovem vai experimentar um simulado cronometrado pela primeira vez. O que preparar?
+Aos dezesseis anos, o jovem começou como aprendiz e quer comprar um celular em doze parcelas com o primeiro salário. Qual conversa cabe?
 
-**Apoio.** A família quer ensaiar organização. O regulamento oficial informa o que é permitido.
+**Apoio.** Cada parcela cabe no salário de um mês. Ele ainda não somou as doze.
 
-**Resposta e devolutiva.** Conferir regras e combinar como marcar itens para voltar depois. Condições claras permitem praticar tempo e retomada sem transformar o ensaio em pressão.
+**Resposta e devolutiva.** Somar as parcelas e ver quanto de cada salário fica comprometido até o fim. A decisão continua com ele, agora vendo o compromisso inteiro: o total e os meses que ficam presos. O adulto ajuda a enxergar, sem decidir por ele.

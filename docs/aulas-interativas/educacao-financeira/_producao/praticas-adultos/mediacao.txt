@@ -1,15 +1,15 @@
-# Em cada linha: convite à família | evidência para o educador
-Peça ao jovem que conte quem recebe e quem paga em cada etapa da troca.|Observe se o estudante distingue saldo, limite e meio de pagamento no caso novo.
-Peça que ele mostre qual gasto precisa vir primeiro e onde anotaria a sobra.|Peça um registro em que seja possível separar prioridade escolhida de operação calculada.
-Use rótulos fictícios e pergunte como comparar quantidades do mesmo tamanho.|Verifique se a justificativa usa uma unidade comum e se a meta considera semanas inteiras.
-Pergunte de qual etiqueta sai o valor usado para calcular cada mudança.|Peça que o estudante identifique explicitamente a base em cada linha antes de calcular.
-Convide o jovem a ler os dois saldos do primeiro mês e prever o segundo.|Compare as justificativas que usam o principal inicial com as que atualizam a base.
-Monte com o jovem um calendário fictício das cobranças e fale sobre o que fica comprometido.|Peça que a turma explique separadamente custo total e quantidade de bens comprados.
-Pergunte qual informação cada número ajuda a entender no noticiário.|Peça um contraexemplo para testar a alegação de que dois indicadores sempre caminham juntos.
-Pergunte quando o dinheiro faria falta num objetivo fictício e em que dia estaria disponível.|Observe se a escolha explicita prazo, possibilidade de resgate e risco.
-Peça que o jovem diga qual parte da remuneração já está combinada e qual ainda pode variar.|Peça cenários comparáveis e verifique se as duas projeções terminam na mesma data.
-Converse sobre uma meta fictícia e separe o hábito de poupar da escolha do produto.|Observe se o estudante diferencia a remuneração no vencimento do valor de uma venda antecipada.
-Peça que o jovem procure onde aparece o nome de quem promete pagar, sem abrir contas reais.|Verifique se o estudante localiza emissor e distribuidor em documentos fictícios e indica como conferir cobertura.
-Peça uma explicação em palavras próprias para o que muda entre ser sócio e ser credor.|Peça que o estudante relacione cada direito ao tipo de produto e compare fundo e índice.
-Use uma cesta fictícia e pergunte como mudou a quantidade que o mesmo saldo consegue comprar.|Peça ao estudante que anote as datas de cada valor antes de comparar ganhos.
-Ensaie com o jovem uma frase para interromper a urgência e pedir ajuda por um canal conhecido.|Observe se o estudante identifica o dado omitido num anúncio e justifica o canal usado para verificar uma mensagem.
+# Em cada linha: convite à família (o mesmo do vídeo Em casa da aula) | convite ao educador (o mesmo do vídeo Na sala da aula). Nenhum dos dois dá pista do caso a que é acrescentado.
+Em casa, escolha uma compra pequena e conte em voz alta, do jeito da idade do seu filho, de onde saiu o dinheiro.|Na sua turma, leve um pote de fichas ou um extrato inventado e peça que os estudantes mostrem de onde saiu o dinheiro de uma compra, explicando cada movimento.
+Em casa, troque a resposta rápida ao próximo pedido com pressa por duas perguntas: para que você quer, e do que abriria mão?|Na sua turma, peça que cada estudante diga do que abriria mão numa escolha, antes de qualquer conta, e registre as justificativas.
+Em casa, ajude seu filho a escrever uma meta com três números: quanto custa, quanto já tem e quanto falta.|Na sua turma, escrevam uma meta coletiva com três números e deixem que os estudantes proponham o prazo.
+Em casa, procure com seu filho uma etiqueta de desconto e peça que ele encontre primeiro o preço de partida.|Na sua turma, leve um encarte inventado e peça que os estudantes encontrem o preço de partida antes de qualquer conta; com os menores, use metade e dobro.
+Em casa, quando alguém pedir um adiantamento, deixe o combinado inteiro à vista: quanto, até quando e como volta.|Na sua turma, monte um combinado de empréstimo de fichas: quanto, até quando e quanto volta.
+Em casa, anote com seu filho o preço de duas coisas que ele compra sempre e confiram de novo daqui a um mês.|Na sua turma, peça que os estudantes desenhem a linha do tempo de uma compra parcelada inventada, com todos os pagamentos.
+Em casa, quando aparecer um número no noticiário, pergunte primeiro o que seu filho acha que ele mede.|Na sua turma, escolha um número do noticiário e peça que os estudantes digam primeiro o que ele mede; depois, procurem juntos a fonte.
+Em casa, combine com seu filho dois lugares para guardar: um para a meta e outro, pequeno, para imprevistos.|Na sua turma, combinem dois lugares para guardar: um para a meta e outro, pequeno, para imprevistos.
+Em casa, escreva com seu filho um combinado de guardar dinheiro: quanto, por quanto tempo e quanto volta.|Na sua turma, escrevam um combinado de guardar fichas no banco da sala: quanto, por quanto tempo e quanto volta.
+Em casa, escolha com seu filho um dia fixo para separar o que vai guardar, antes de gastar.|Na sua turma, escolham um dia fixo para separar o que vai ser guardado, antes de gastar, e um calendário para marcar.
+Em casa, façam juntos a lista de onde está o dinheiro do seu filho e de quem guarda cada parte.|Na sua turma, façam o mapa de onde está o dinheiro de uma família inventada e escrevam ao lado de cada lugar quem guarda e quem deve.
+Em casa, inventem juntos uma pequena sociedade: quem coloca quanto e como se divide o resultado, inclusive o prejuízo.|Na sua turma, inventem uma pequena sociedade: quem coloca quanto e como se divide o resultado, inclusive o prejuízo.
+Em casa, ofereça uma escolha pequena entre agora e depois, com valores inventados, e peça que seu filho explique a dele.|Na sua turma, ofereça uma escolha pequena entre agora e depois, com valores inventados, e peça que cada estudante explique a razão.
+Em casa, combine uma frase de família para pedidos de código ou senha e diga que contar nunca dá castigo.|Na sua turma, combinem uma frase curta para pedidos de código ou senha e digam com todas as letras que contar nunca dá castigo.

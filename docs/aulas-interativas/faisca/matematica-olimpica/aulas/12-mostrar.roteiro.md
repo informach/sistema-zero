@@ -33,19 +33,19 @@
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé enfileirou os carrinhos bem separados, numa fila comprida. A Debinha deixou as bonecas juntinhas. [pleased, lively voice] Olha, tem mais carrinhos! [curious] Será, Dedé? [short pause] [engaging, energetic, conversational voice] Vamos fazer pares: um carrinho com uma boneca, de cada vez. [confident, clear, unhurried voice] Um par, dois pares, três pares, quatro pares. [pleased, lively voice] Nenhum ficou sem par. Então é o mesmo tanto! [engaging, energetic, conversational voice] Fila comprida não quer dizer mais. E quem descobre com pares pode mostrar os pares para todo mundo ver. [upbeat, encouraging voice] Mostre com o dedo um par: um carrinho e uma boneca. [short pause] Agora toque em Próxima parte.
+[upbeat, welcoming voice] O Dedé enfileirou os carrinhos bem separados, numa fila comprida. A Debinha deixou as bonecas juntinhas. [pleased, lively voice] Olha, tem mais carrinhos! [curious] Será, Dedé? [short pause] [engaging, energetic, conversational voice] Vamos fazer pares: um carrinho com uma boneca, de cada vez. [confident, clear, unhurried voice] Um par, dois pares, três pares, quatro pares. [pleased, lively voice] Nenhum ficou sem par. Então é o mesmo tanto! [engaging, energetic, conversational voice] Fila comprida não quer dizer mais. E quem descobre com pares pode mostrar os pares para todo mundo ver. [upbeat, encouraging voice] Mostre com o dedo um par: um carrinho e uma boneca. [short pause] Será que dá para mostrar de outro jeito?
 ```
 
 ## Parte 2 · Mostrar como descobriu
 
 **Clipe:** `video-12-exemplo`
 
-**Na tela:** No "a Debinha arrumou as bonecas de outros jeitos", as quatro bonecas passam de fila para espalhadas e para um montinho, uma troca de cada vez. No "Como você mostra que dois grupos têm o mesmo tanto?", pausa com as bonecas no montinho e os carrinhos em fila. No "apontando os pares, contando nos dedos ou falando", três pequenos quadros: a mão apontando um par, os dedos levantados e Debinha falando. No "A fila de cima é mais comprida.", troca para o visual do jogo: cinco peças em cima, em fila comprida, e cinco embaixo, juntinhas. No "Faça pares para descobrir.", pausa final; nenhuma linha liga as peças.
+**Na tela:** No "a Debinha arrumou as bonecas de outros jeitos", as quatro bonecas passam de fila para espalhadas e para um montinho, uma troca de cada vez. No "Como você mostra que dois grupos têm o mesmo tanto?", pausa com as bonecas no montinho e os carrinhos em fila. No "apontando os pares, contando nos dedos ou falando", três pequenos quadros: a mão apontando um par, os dedos levantados e Debinha falando. No "A fila de cima é mais comprida.", troca para o visual do jogo: cinco peças em cima, em fila comprida, e cinco embaixo, juntinhas. No "Faça pares para descobrir.", pausa final; nenhuma linha liga as peças. No "Agora é a sua vez!", Helena em plano médio ao lado das duas filas sem pares marcados.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Olha só a brincadeira da Debinha com as bonecas! Primeiro, ela fez uma roda. Aí a Debinha arrumou as bonecas de outros jeitos: em fila, espalhadas, num montinho. O mesmo tanto pode ficar de muitos jeitos. [curious] Como você mostra que dois grupos têm o mesmo tanto? [short pause] [engaging, energetic, conversational voice] Dá para mostrar do seu jeito: apontando os pares, contando nos dedos ou falando o que você viu. Mostrar como descobriu ajuda todo mundo a entender a sua ideia. [upbeat, encouraging voice] Agora é a sua vez. A fila de cima é mais comprida. Será que tem mais peças? Faça pares para descobrir. [short pause] Para começar, toque em Próxima parte.
+[engaging, energetic, conversational voice] Olha só a brincadeira da Debinha com as bonecas! Primeiro, ela fez uma roda. Aí a Debinha arrumou as bonecas de outros jeitos: em fila, espalhadas, num montinho. O mesmo tanto pode ficar de muitos jeitos. [curious] Como você mostra que dois grupos têm o mesmo tanto? [short pause] [engaging, energetic, conversational voice] Dá para mostrar do seu jeito: apontando os pares, contando nos dedos ou falando o que você viu. Mostrar como descobriu ajuda todo mundo a entender a sua ideia. [upbeat, encouraging voice] Vamos comparar estas duas filas? A fila de cima é mais comprida. Será que tem mais peças? Faça pares para descobrir. [short pause] [upbeat, encouraging voice] Agora é a sua vez! Junte uma peça de cima com uma de baixo até formar todos os pares.
 ```
 
 ## Faça você

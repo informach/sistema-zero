@@ -110,7 +110,7 @@
       "key": "leitura-2",
       "content": {
         "kind": "rich_text",
-        "markdown": "Faça a análise de finalidade antes de abrir qualquer formulário. Para cada campo, peça uma justificativa, um destinatário e um prazo de descarte. Trabalhe com dados inventados, inclusive na demonstração."
+        "markdown": "Com turmas de 5 a 10 anos, quando aparecer uma ficha ou um cadastro, peça que a turma pergunte, campo por campo, para que aquele dado serve. O erro comum é preencher tudo o que aparece, até o nome inteiro e o endereço. Use sempre dados inventados, também na sua demonstração, e deixe que as crianças risquem o que não tem finalidade. A evidência é a criança que faz a pergunta sozinha diante de uma ficha nova. No terceiro ano, isso trabalha a EF03CO09: o impacto de compartilhar informações pessoais e dos colegas.\n\nCom turmas de 11 a 17 anos, ensaie a resposta a um pedido com pressa com uma mensagem inventada, nunca com uma conversa real da turma. O erro comum é confiar no que a mensagem mostra, como um nome, uma foto ou um brasão. Pergunte por onde dá para conferir sem depender de quem mandou. A evidência é o estudante que escolhe um canal que já conhecia antes da mensagem. No oitavo ano, isso trabalha a EF08CO10: segurança e privacidade nos ambientes virtuais."
       }
     },
     {
@@ -119,30 +119,30 @@
         "kind": "interactive",
         "title": "Dados sob medida",
         "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
-        "hints": ["Quem controla o canal em que o pedido chegou?"],
+        "hints": ["Para cada campo: quem precisa ler, para quê e até quando?"],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Uma equipe quer anexar documentos reais para tornar um formulário de ensaio convincente.\",\"scene\":\"\",\"items\":[[\"Substituir por dados fictícios e justificar cada campo.\",\"O grupo ainda testa o serviço e remove campos sem finalidade.\",\"\"],[\"Pedir fotos só dos voluntários.\",\"Documentos pessoais passam a circular sem necessidade didática.\",\"\"],[\"Manter a coleta e esconder apenas os nomes.\",\"Outros campos ainda podem identificar as pessoas.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Numa turma de primeiro ano do Ensino Médio, uma equipe cria o formulário de inscrição da feira de profissões e quer testá-lo com o documento e a foto dos colegas, para parecer de verdade.\",\"scene\":\"\",\"items\":[[\"Pedir dados inventados e uma justificativa para cada campo.\",\"A equipe testa o formulário do mesmo jeito e tira dois campos que não tinham finalidade.\",\"\"],[\"Aceitar só os documentos de quem se oferecer.\",\"Documentos pessoais circulam sem que o teste precise deles.\",\"\"],[\"Manter a coleta e esconder só os nomes.\",\"Os outros campos ainda identificam os colegas.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
-          "prompt": "Qual evidência avalia uma resposta segura a pedido de acesso?",
+          "prompt": "Que entrega mostra que a equipe aprendeu a pensar a finalidade de cada dado?",
           "choices": [
             {
               "id": "a",
-              "label": "Mostrar um código válido na apresentação."
+              "label": "O formulário pronto, com todos os campos preenchidos."
             },
             {
               "id": "b",
-              "label": "Pedir confirmação ao mesmo perfil suspeito."
+              "label": "A lista dos colegas que autorizaram o uso."
             },
             {
               "id": "c",
-              "label": "Simular a recusa e consultar um canal independente."
+              "label": "Cada campo com quem vai ler e por quanto tempo fica guardado."
             }
           ],
           "correctChoiceId": "c",
-          "explanation": "Verificar fora da conversa reduz a dependência do remetente."
+          "explanation": "Justificar cada campo pela finalidade, por quem lê e pelo prazo é o que se espera de quem coleta dados com cuidado."
         }
       }
     },
@@ -150,7 +150,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nDê cartões de campos fictícios. Cada dupla deve descartar dois e explicar quem ainda precisa ler os demais.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
+        "markdown": "**Para experimentar sem tela**\n\nCom os menores, deem cartões de campos inventados, como apelido, cor preferida, endereço e foto, e peçam que a turma separe o que um jogo precisa saber. Com os maiores, cada dupla descarta dois campos de uma ficha fictícia e explica quem ainda precisa ler os outros.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
       }
     }
   ],
@@ -172,7 +172,7 @@
     {
       "key": "parte-2",
       "title": "Na sala de aula · Dados sob medida",
-      "objective": "Dê cartões de campos fictícios. Cada dupla deve descartar dois e explicar quem ainda precisa ler os demais.",
+      "objective": "Com os menores, deem cartões de campos inventados, como apelido, cor preferida, endereço e foto, e peçam que a turma separe o que um jogo precisa saber. Com os maiores, cada dupla descarta dois campos de uma ficha fictícia e explica quem ainda precisa ler os outros.",
       "intent": "application",
       "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,

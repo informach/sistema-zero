@@ -17,8 +17,8 @@ infantil={
 'Mostrar o ventilador parado, girando e soprando mais forte. Manter o mais à esquerda e ligar à direita. A fita mostra a força do vento.',
 'Reduzir o desenho a uma miniatura na tela do álbum, diante da criança. Abrir o álbum sem acender a resposta.',
 'Manter a etiqueta presa à caixa enquanto ela muda de lugar. Desligar o movimento antes de procurar.',
-'Mostrar as duas folhas juntas. Preservar a autoria com a mão de cada criança na borda da própria folha.',
-'Interromper a animação da tela. Abrir para Helena ao alcance da Debinha, com espaço para a criança ensaiar o pedido.'],
+'Manter a flor azul do Dedé sobre a mesa. Esperar a decisão antes de guardar a folha na pasta. A Debinha só aparece na outra cena.',
+'Mostrar o pedido de foto sem controles. A Debinha chama a Helena antes do descanso. Desligar o tablet e mostrar as duas opções de pausa.'],
 'educacao-financeira':[
 'Deslocar cada ficha da carteira até o balcão sem duplicá-la. Repor o conjunto original antes da vez da criança.',
 'Fixar o saldo na mesma posição antes e depois do toque. Esperar a leitura das bolinhas sem depender dos algarismos.',
@@ -58,47 +58,3 @@ infantil={
 'Separar as peças de uma fila sem alterar a quantidade. Conservar as linhas dos pares durante o movimento.',
 'Abrir com a mesma quantidade em duas disposições. Deixar a criança escolher se conta, aproxima ou faz pares.']}
 # Cada linha dá a operação visual do primeiro e do segundo clipe.
-computacao=[
-('Separar endereço e arquivo baixado. Interromper o sinal e conservar o arquivo local.','Júlio afasta a mão do aparelho. Esperar a previsão antes de comparar os dois ícones.'),
-('Fixar dois lugares e três cartões em ordem de chegada. Preservar a espera.','Debinha troca a ordem dos pedidos. Júlio repete a regra sobre a fila nova.'),
-('Mostrar capacidade e reservas em faixas alinhadas. Destacar só os lugares livres.','Mover uma peça para a reserva. Retirar a disponibilidade no mesmo instante.'),
-('Contornar os identificadores repetidos. Aproximar as linhas sem somá-las.','Dedé cria marcas fictícias. Comparar duas ocorrências com dois pedidos diferentes.'),
-('Manter o resultado e contar comparações em duas rotinas.','Júlio altera um caso pequeno e verifica novamente o resultado.'),
-('Animar pedido e resposta entre aparelho, roteador e serviço, um sentido por vez.','Parar o pedido em trânsito antes de um segundo toque. Acompanhar a volta com o dedo.'),
-('Separar senha de atendimento de credencial pessoal. Usar dados fictícios.','Interromper a conversa e abrir para um adulto disponível. Ocultar a tela de contato.'),
-('Congelar o estado após as chegadas e de novo após as saídas.','Debinha monta duas fotografias com peças de mesa. Conservar o intervalo entre elas.'),
-('Isolar a alegação no anúncio e confrontá-la com a fonte responsável.','Aproximar datas de duas fontes. Dedé aponta a data antes de revisar o resumo.'),
-('Reutilizar o mesmo número em etiqueta e regra. Indicar qual estado muda.','Separar fim do brinquedo de interrupção da tentativa. Júlio devolve o controle.'),
-('Traçar a rota do carrinho por trechos mantendo a bancada no quadro.','Júlio representa o robô. Congelar o gesto na instrução ambígua e esperar a revisão.'),
-('Mostrar em trilhas separadas registro manual, importação e conferência.','Alternar os papéis de propor, executar e conferir. Conservar a decisão do jovem.'),
-('Ocultar o conteúdo ofensivo. Mostrar interrupção do repasse e busca de apoio.','Helena escuta com a tela virada para baixo. Retirar estímulos enquanto acolhe.'),
-('Dispor as três obras junto às respectivas condições de uso.','Fixar a origem e levar uma cópia do crédito para o convite de família.'),
-('Manter oito lugares à vista. Separar manhã e tarde e registrar a espera.','Trocar a procura do dia sem mudar a capacidade. Conservar o caso anterior ao lado.'),
-('Mostrar uma palma e duas batidas de pé com enquadramento de corpo inteiro.','Debinha inventa a próxima sequência com objetos. Helena espera antes de imitar.'),
-('Desenhar rio, ponte e destinos. Retirar detalhes sem mudar o acesso.','Júlio tenta usar o desenho e para na dúvida. Deixar a autora decidir qual pista falta.'),
-('Percorrer a grade primeiro por linha e depois por coluna. Manter a origem.','Cobrir a linha vizinha com papel e retirar o apoio após a indicação.'),
-('Separar código do livro e quantidade. Manter zeros à esquerda no identificador.','Dedé inventa um cadastro de brincadeira. Mostrar qual coluna aceita uma soma.'),
-('Caminhar pela lista com um cursor. Conservar as posições já comparadas.','Júlio escolhe o alvo. Dedé conduz a busca sem o cursor antecipar o resultado.'),
-('Fixar o total e atualizar o disponível depois de cada empréstimo.','Transferir a regra para um objeto da casa. Mostrar o que se mantém entre os casos.')]
-matematica=[
-('Contrapor uma medalha ao registro das estratégias tentadas.','Mostrar o mesmo enunciado ouvido e lido. Preservar o raciocínio da criança.','Separar leitura, compreensão e cálculo em três campos.'),
-('Mostrar a pergunta do adulto e esperar uma decisão.','Percorrer a borda e depois preencher a superfície da mesma figura.','Distribuir as perguntas em tarefa, desenho e conferência.'),
-('Manter a previsão ao lado da torre em rotação.','Trocar por uma torre estática e retirar a indicação de camadas.','Comparar tentativa com apoio e novo caso sem giro.'),
-('Isolar o primeiro passo divergente, mantendo as tentativas.','Partir barras de mesmo comprimento em sextos e recompor as duas parcelas.','Vincular o erro observado ao desenho escolhido para retomar.'),
-('Abrir a trilha de estudo e mostrar o retorno a uma ideia anterior.','Reencontrar a mesma relação em duas representações afastadas no calendário.','Reservar uma janela de retomada e um dia livre.'),
-('Trocar julgamento por descrição do caso contado duas vezes.','Dedé deixa uma marca na pista descoberta antes de parar.','Revelar uma descrição de ação por vez, com espaço para a próxima tentativa.'),
-('Isolar nível e formato no regulamento da edição correspondente.','Separar análise da estratégia e gestão do tempo em duas tentativas.','Manter materiais e apoios previstos junto ao nível conferido.'),
-('Desagrupar o total por tipo de problema.','Conservar o mesmo total e contrastar geometria com leitura de condições.','Relacionar um tema observado a uma ação possível na semana.')]
-financeira=[
-'Mostrar oito fichas. Debinha decide antes de o adulto mover três. Contrapor com o adulto indicando a resposta.',
-'Manter a decisão e variar apenas o apoio de leitura e a forma de responder.',
-'Usar fichas fictícias em duas escolhas de família, sem exibir renda ou saldo real.',
-'Manter o preço original. Destacar a base do desconto antes de mover a parcela abatida.',
-'Separar objetivo, prazo e riscos. Evitar logotipos ou indicações comerciais.',
-'Expandir as condições do anúncio e interromper a ação antes do toque de confirmação.',
-'Mostrar o mesmo assunto nas três bibliotecas e destacar o que muda na tarefa.',
-'Manter a tentativa visível ao lado da devolutiva e só depois trocar o exemplo.',
-'Montar uma semana possível com um intervalo que a família possa deslocar.',
-'Distinguir momento de estudo e tentativa de prova, conservando visíveis os apoios permitidos.',
-'Substituir o destaque na classificação pelo progresso de uma estratégia observável.',
-'Apresentar uma ação de acompanhamento por vez e terminar com o espaço da família em branco.']

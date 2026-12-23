@@ -8,6 +8,6 @@ Curso em vídeo com apostila ilustrada opcional. Os roteiros são arquivos da eq
 - [Orientações de produção](roteiros/README-producao.md).
 - [Pesquisa e projeto comum](../../educacao-financeira/index.html).
 
-6 aulas próprias, mais as 14 aulas financeiras comuns ao público adulto.
+6 aulas próprias, mais as 14 aulas financeiras comuns ao público adulto, cada uma com um terceiro vídeo próprio, Na sala.
 
-Apresentação dos vídeos: Helena ou Júlio, a definir; gravação pendente. Nas atividades nativas, Zappy usa o controle Ouvir da plataforma. Os protótipos locais usam a voz do navegador. Os lotes editoriais de ElevenLabs não indicam MP3 já produzidos e escutados. Consulte o [estado da revisão e da integração](../../educacao-financeira/revisao/REVISAO-COMPLETA.md).
+Apresentação dos vídeos: Júlio nos clipes próprios e Helena nos clipes reaproveitados do Realizador, em flat 2D; storyboards em [producao-flat2d](producao-flat2d/README.md); gravação pendente. Nas atividades nativas, Zappy usa o controle Ouvir da plataforma. Os protótipos locais usam a voz do navegador. Os lotes editoriais de ElevenLabs não indicam MP3 já produzidos e escutados. Consulte o [estado da revisão e da integração](../../educacao-financeira/revisao/REVISAO-COMPLETA.md).

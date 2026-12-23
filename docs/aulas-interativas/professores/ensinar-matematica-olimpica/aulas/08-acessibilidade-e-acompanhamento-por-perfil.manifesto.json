@@ -6,15 +6,15 @@
   "blocks": [
     {
       "key": "video-8-ideia",
-      "plannedVideo": "Título: Acessibilidade e acompanhamento por perfil\n\nFala integral e direção visual no roteiro 08-acessibilidade-e-acompanhamento-por-perfil.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A folha mais fácil\n\nFala integral e direção visual no roteiro 08-acessibilidade-e-acompanhamento-por-perfil.roteiro.md, Parte 1."
     },
     {
       "key": "video-8-caso",
-      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro 08-acessibilidade-e-acompanhamento-por-perfil.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Quantos triângulos?\n\nFala integral e direção visual no roteiro 08-acessibilidade-e-acompanhamento-por-perfil.roteiro.md, Parte 2."
     },
     {
       "key": "video-8-aplicar",
-      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro 08-acessibilidade-e-acompanhamento-por-perfil.roteiro.md, Parte 3."
+      "plannedVideo": "Título: Nesta semana: uma atividade revista para um aluno\n\nFala integral e direção visual no roteiro 08-acessibilidade-e-acompanhamento-por-perfil.roteiro.md, Parte 3."
     },
     {
       "key": "faca-voce-explorar",
@@ -26,26 +26,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>A cena pede distinguir trajetos por cor e arrastar pontos. Qual revisão garante acesso ao mesmo objetivo?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Acrescentar uma terceira cor sem rótulo</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Identificar trajetos com texto e oferecer operação por teclado</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Vincular a avaliação à velocidade de arraste</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Cor e arraste são detalhes da interface. A evidência esperada é uma comparação de distâncias.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma aluna do 4º ano com baixa visão resolve bem os problemas lidos em voz alta, mas não enxerga as figuras pequenas da folha. Qual apoio mantém o desafio?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Trocar por um problema sem figura, do mesmo assunto</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Ampliar a figura e manter o mesmo problema</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Pedir que a colega descreva a figura e diga o que vê nela</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>O apoio vai na camada que trava; a matemática fica.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "A cena pede distinguir trajetos por cor e arrastar pontos. Qual revisão garante acesso ao mesmo objetivo?",
+          "prompt": "Uma aluna do 4º ano com baixa visão resolve bem os problemas lidos em voz alta, mas não enxerga as figuras pequenas da folha. Qual apoio mantém o desafio?",
           "choices": [
             {
               "id": "a",
-              "label": "Acrescentar uma terceira cor sem rótulo"
+              "label": "Trocar por um problema sem figura, do mesmo assunto"
             },
             {
               "id": "b",
-              "label": "Identificar trajetos com texto e oferecer operação por teclado"
+              "label": "Ampliar a figura e manter o mesmo problema"
             },
             {
               "id": "c",
-              "label": "Vincular a avaliação à velocidade de arraste"
+              "label": "Pedir que a colega descreva a figura e diga o que vê nela"
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "Identificação textual e controle por teclado preservam a comparação com outras formas de interação."
+          "explanation": "A dificuldade é de visão: ampliar a figura resolve o acesso sem tirar o problema. Trocar de problema ou depender da leitura da colega muda o que se observa."
         }
       }
     },
@@ -59,26 +59,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um gráfico está nítido em tela grande, mas os valores somem no celular. Que alternativa mantém o problema?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Documentar só os títulos das séries</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Escrever qual série cresceu mais na legenda</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Oferecer uma tabela rotulada com os valores de ambas as séries</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>A meta é comparar como duas séries mudam no mesmo intervalo.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Numa atividade no tablet, a turma do 6º ano arrasta peças para completar uma figura. Um aluno com dificuldade motora sabe qual peça vai em cada lugar. Como registrar?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>A atividade como feita com ajuda, sem separar as partes</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>A atividade como não avaliada, porque ele não arrastou</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>A escolha das peças como dele e o arraste como ajuda</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>A decisão e a execução são coisas diferentes no registro.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Um gráfico está nítido em tela grande, mas os valores somem no celular. Que alternativa mantém o problema?",
+          "prompt": "Numa atividade no tablet, a turma do 6º ano arrasta peças para completar uma figura. Um aluno com dificuldade motora sabe qual peça vai em cada lugar. Como registrar?",
           "choices": [
             {
               "id": "a",
-              "label": "Documentar só os títulos das séries"
+              "label": "A atividade como feita com ajuda, sem separar as partes"
             },
             {
               "id": "b",
-              "label": "Escrever qual série cresceu mais na legenda"
+              "label": "A atividade como não avaliada, porque ele não arrastou"
             },
             {
               "id": "c",
-              "label": "Oferecer uma tabela rotulada com os valores de ambas as séries"
+              "label": "A escolha das peças como dele e o arraste como ajuda"
             }
           ],
           "correctChoiceId": "c",
-          "explanation": "A tabela torna os dados acessíveis e preserva a pergunta."
+          "explanation": "Separar a decisão da ajuda de execução mostra o que ele sabe. Marcar tudo como ajuda ou como não avaliado apaga a decisão dele."
         }
       }
     }
@@ -86,8 +86,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Acessibilidade e acompanhamento por perfil",
-      "objective": "As alternativas mantêm uma decisão matemática significativa.",
+      "title": "A folha mais fácil",
+      "objective": "Separar, para um aluno, o que é acesso (ler, ver, falar, mover, escrever) do que é a decisão matemática, oferecer o apoio de acesso sem baixar o desafio, registrar a decisão dele e a ajuda em separado e conferir as regras de atendimento da prova oficial.",
       "intent": "explanation",
       "blockKeys": ["video-8-ideia"],
       "workspaceKey": null,
@@ -100,8 +100,8 @@
     },
     {
       "key": "caso",
-      "title": "Uma situação para analisar",
-      "objective": "As alternativas mantêm uma decisão matemática significativa.",
+      "title": "Quantos triângulos?",
+      "objective": "Separar, para um aluno, o que é acesso (ler, ver, falar, mover, escrever) do que é a decisão matemática, oferecer o apoio de acesso sem baixar o desafio, registrar a decisão dele e a ajuda em separado e conferir as regras de atendimento da prova oficial.",
       "intent": "explanation",
       "blockKeys": ["video-8-caso"],
       "workspaceKey": null,
@@ -114,8 +114,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Leve a ideia para sua prática",
-      "objective": "As alternativas mantêm uma decisão matemática significativa.",
+      "title": "Nesta semana: uma atividade revista para um aluno",
+      "objective": "Separar, para um aluno, o que é acesso (ler, ver, falar, mover, escrever) do que é a decisão matemática, oferecer o apoio de acesso sem baixar o desafio, registrar a decisão dele e a ajuda em separado e conferir as regras de atendimento da prova oficial.",
       "intent": "explanation",
       "blockKeys": ["video-8-aplicar"],
       "workspaceKey": null,

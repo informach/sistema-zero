@@ -143,14 +143,14 @@ paginas = [
   'Façam uma versão pequena. Peçam a alguém de confiança para jogar uma vez. Perguntem onde houve dúvida. Quem criou escolhe uma mudança. Joguem de novo.',
   ['O que precisa funcionar na primeira versão?','Qual foi a dúvida de quem jogou?','O que mudou no novo teste? Que ideia fica para depois?'],
   'Compartilhar é uma escolha','Mostrar só em casa já permite explicar e ouvir. Antes de publicar, combinem quem pode ver e confiram se o jogo expõe dados pessoais.'),
- ('O preço que cabe','O mesmo fone custa R$ 70 mais R$ 15 de frete ou R$ 80 com entrega grátis. Dedé tem R$ 100 e quer guardar R$ 30 para um passeio.',
+ ('O preço que cabe','O mesmo livro custa R$ 38 mais R$ 14 de frete ou R$ 49 com retirada grátis na loja. Dedé tem R$ 80 e quer guardar R$ 30 para o lanche da excursão.',
   'Façam as contas lado a lado. Sem dinheiro, usem seis fichas. Um adesivo custa duas fichas e uma bola custa cinco. Experimentem as escolhas em outra ordem.',
   ['Qual é o preço total de cada opção?','Quanto sobra? A segunda escolha ainda cabe?','Se surgir uma oferta, o que vamos fazer antes de decidir?'],
-  'Confiram juntos depois de tentar','Os totais são R$ 85 e R$ 80. Nenhum cabe nos R$ 70 disponíveis. Os dois itens da loja de brincadeira custam 7 fichas. Uma possibilidade é esperar.'),
- ('A estratégia em outro lugar','Dividir um jogo em missões ajudou o Dedé. Na pesquisa em grupo, ele também dividiu o trabalho. Dois colegas pesquisaram o mesmo planeta.',
+  'Confiram juntos depois de tentar','Os totais são R$ 52 e R$ 49. Só o segundo cabe nos R$ 50 que sobram, e ainda fica R$ 1. Na loja de brincadeira, os dois itens juntos custam 7 fichas.'),
+ ('A estratégia em outro lugar','Dividir o jogo em missões ajudou o Dedé. No trabalho em grupo, ele propôs dividir a pesquisa também. Na véspera, ninguém tinha juntado as partes.',
   'Escolham uma ideia que já ajudou. Experimentem em outra situação. Vejam o que precisa mudar. Depois de alguns dias, voltem à experiência para saber se ainda ajuda.',
   ['Como fizemos da primeira vez?','Onde mais tentamos? Quem lembrou da ideia?','O que precisou mudar? O que aconteceu depois?'],
-  'O detalhe que fez diferença','O grupo combinou um planeta por pessoa. Uma pista do adulto também vale. Anotem que ajuda foi usada para decidir se ela precisa continuar.')
+  'O detalhe que fez diferença','Uma adaptação possível é combinar quem junta as partes e quando. Uma pista do adulto também vale. Anotem que ajuda foi usada.')
 ]
 for i,(titulo,caso,acao,rotulos,dica,nota) in enumerate(paginas,1):
     cabecalho(i+1,f'AULA  0{i}',titulo)
@@ -166,17 +166,21 @@ for i,(titulo,caso,acao,rotulos,dica,nota) in enumerate(paginas,1):
 
 cabecalho(9,'APOIO','Escolher o apoio')
 texto(43,115,'Como oferecer ajuda',30,azul,'Titulo')
-texto(43,154,'Comece pelo que a criança já consegue fazer. As idades a seguir são exemplos. Você pode usar desenhos, fala, gestos ou escrita em qualquer uma delas.',15)
+texto(43,148,'Comece pelo que a criança já consegue fazer. As idades a seguir são exemplos. Você pode usar desenhos, fala, gestos ou escrita em qualquer uma delas.',14)
+# As seis faixas das crianças no Guia de Perfis Pedagógicos (Faísca a Visionário), com o apoio de
+# "Planejamento e memória" de cada uma. A idade orienta a oferta; a observação orienta o apoio.
 faixas=[
- ('5 a 7 anos','Mostre dois objetos. “O que vai na mochila?” Deixe a criança apontar, escolher e conferir com uma figura. Faça a primeira tentativa junto.'),
- ('8 a 10 anos','Desenhem três passos. A criança escolhe a ordem e confere no final. “Se mudarmos a ordem, o que acontece?”'),
- ('11 a 13 anos','Escolham uma entrega real. “Quer que eu leia o pedido com você ou prefere me chamar depois?” Combinem uma hora para retomar.'),
- ('14 a 17 anos','Peça licença para participar. Ofereça ajuda para testar um plano ou ouvir um ensaio. Combine os limites e respeite as anotações pessoais.')]
+ ('5 e 6 anos','Mostre duas figuras ou dois objetos e deixe apontar o que vem primeiro. Façam a primeira tentativa juntos.'),
+ ('7 e 8 anos','Desenhem as etapas e deixe a criança marcar o que já fez. Ofereça duas escolhas de caminho.'),
+ ('9 e 10 anos','Usem um quadro simples com fazer, fazendo e feito. Faça junto a primeira divisão do trabalho.'),
+ ('11 e 12 anos','Ajude a passar da ideia grande para uma primeira versão pequena. Combinem uma hora para retomar.'),
+ ('13 e 14 anos','Acompanhe por entregas pequenas. Pergunte antes de ajudar e anotem juntos o que ficou pendente.'),
+ ('15 a 17 anos','Peça licença para participar. Ofereça ouvir um ensaio ou testar um plano e respeite as anotações pessoais.')]
 for j,(idade,exemplo) in enumerate(faixas):
-    y=237+j*107
-    caixa(43,y,509,95,gelo if j%2==0 else '#F4F8FC')
-    texto(59,y+29,idade,15,azul,'Forte')
-    assert texto(59,y+51,exemplo,13.5,tinta,limite=475) < y+106
+    y=200+j*78
+    caixa(43,y,509,70,gelo if j%2==0 else '#F4F8FC')
+    texto(59,y+24,idade,14,azul,'Forte')
+    assert texto(59,y+44,exemplo,12.5,tinta,limite=475,entre=16) < y+78
 aviso(678,'Quando procurar apoio','Se as dificuldades forem frequentes, trouxerem sofrimento ou atrapalharem a rotina, converse com a escola e a equipe de saúde. Um jogo não faz diagnóstico.')
 pdf.showPage()
 cabecalho(10,'AULA  08','Nosso plano da semana')
