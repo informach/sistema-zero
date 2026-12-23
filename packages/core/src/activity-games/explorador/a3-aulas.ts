@@ -124,7 +124,7 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
         'Olhe dentro de cada caixa. Tem só uma coisa, tem as duas, ou não tem?',
         'Toque numa caixa e depois num cesto.',
       ],
-      rever: 'No vídeo: quando só tem um tipo, vai sair esse tipo, com certeza.',
+      rever: 'No vídeo: se só tem bola, vai sair bola.',
       config: {
         mechanic: 'aula_sacola',
         momento: 2,

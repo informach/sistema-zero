@@ -8,45 +8,50 @@ Fala completa e Na tela: [roteiro da aula](../aulas/11-chance.roteiro.md). As â
 
 ## Clipe video-11-ideia · O que está lá dentro
 
-Duração estimada: 45 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`
+Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O Dedé tem uma caixa com carrinhos e bolas.” | conjunto | A caixa aberta, em corte, mostra os carrinhos e as bolas; Dedé ao lado. | Helena `apresentar` (curiosa); Dedé `sentado` | caixa | situar |
-| 2 | “Ele vai pegar um brinquedo sem olhar.” | medio | Dedé de olhos fechados com a mão em cima da caixa. | Helena `repouso` (curiosa); Dedé `olhos-fechados` | caixa | situar |
-| 3 | “Pode sair um carrinho?” | detalhe | Um cartão de carrinho ao lado da caixa. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | prever |
-| 4 | “Pode, porque tem carrinho na caixa.” | detalhe | Os carrinhos dentro da caixa ganham contorno, ligados ao cartão. | Helena `apontar-d` (descoberta) | bolas | conferir dentro |
-| 5 | “E uma boneca, pode sair?” | detalhe | O Zappy aparece junto de um cartão de boneca, ao lado da caixa, e fala. **pausa de 3 s** | Helena `escuta` (curiosa); Zappy `falando` (curiosa) | tudo | prever |
-| 6 | “Não pode, Zappy: não tem nenhuma boneca lá dentro.” | detalhe | O cartão da boneca ganha contorno tracejado e fica de fora (forma e posição, não só cor). | Helena `apresentar` (atencao) | caixa | mostrar o resultado |
-| 7 | “O que não está lá dentro não pode sair.” | conjunto | Caixa e os dois cartões parados. | Helena `apresentar` (satisfeita) | tudo | nomear a ideia |
-| 8 | “Responda com a cabeça, sim ou não: pode sair uma bola?” | detalhe | Um cartão de bola; Helena faz sim e não com a cabeça, devagar, sem responder. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+| 1 | “O Dedé guardou carrinhos e bolas nesta caixa.” | conjunto | O Dedé atrás da mesa. Dois carrinhos e duas bolas entram na caixa de frente transparente. | Helena `apresentar` (curiosa); Dedé `apresentar` | mesa | situar |
+| 2 | “Agora ele vai fechar os olhos e pegar um brinquedo sem olhar.” | medio | Dedé fecha os olhos atrás da caixa. | Helena `repouso` (curiosa); Dedé `olhos-fechados` | caixa | situar |
+| 3 | “Pode sair um carrinho?” | detalhe | Um cartão de carrinho ao lado da caixa. **pausa de 4 s** | Helena `escuta` (curiosa) | tudo | prever |
+| 4 | “A mão dele pode pegar este carrinho, ou este aqui.” | detalhe | A mão passa por cima de cada carrinho. O cartão ganha o sinal de certo do cesto do jogo. | Helena `repouso` (descoberta) | bolas | conferir dentro |
+| 5 | “E uma boneca, pode sair?” | conjunto | O Zappy aparece junto do cartão de boneca, ao lado da caixa, e fala. **pausa de 4 s** | Helena `escuta` (curiosa); Zappy `falando` (curiosa) | tudo | prever |
+| 6 | “não tem nenhuma boneca” | detalhe | Um realce percorre os quatro brinquedos da caixa. | Helena `repouso` (atencao) | caixa | conferir dentro |
+| 7 | “O que não está lá dentro não pode sair.” | detalhe | O cartão da boneca ganha o xis do cesto do jogo e fica do lado de fora. | Helena `repouso` (satisfeita) | caixa | nomear a ideia |
+| 8 | “Ele tirou um carrinho!” | medio | Dedé, de olhos fechados, ergue um carrinho. | Helena `repouso` (satisfeita); Dedé `comemorar` | caixa | mostrar o resultado |
+| 9 | “Depois, guardou de volta na caixa.” | detalhe | O carrinho volta para a caixa. | Helena `repouso` (satisfeita) | bolas | voltar ao começo |
+| 10 | “Responda com a cabeça, sim ou não” | medio | Helena convida a responder com a cabeça. | Helena `apresentar` (atencao) | tudo | convidar |
+| 11 | “agora pode sair uma bola?” | detalhe | A caixa e um cartão de bola, sem sinal. **pausa de 4 s** | Helena `escuta` (atencao) | tudo | passar a vez |
 
 **Voz do Zappy:** “E uma boneca, pode sair?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** a caixa em corte e o cartão da bola esperando a resposta da criança.
+**Último quadro:** o Dedé pensando ao lado da caixa, com um balão que mostra só bolas.
 
 **Acervo usado:** `helena`, `dede-crianca`, `zappy`, cenário `sala-tapete`, objetos `caixa-em-corte`, `carrinho-de-brinquedo`, `bola-lisa`, `cartao-carrinho`, `cartao-boneca`, `cartao-bola`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-11-exemplo · Quando só tem um tipo
 
-Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`
+Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Agora o Dedé guardou só bolas num saco.” | conjunto | O saco em corte mostra só bolas. | Helena `apresentar` (curiosa); Dedé `sentado` | saco | situar |
-| 2 | “Eu vou pegar uma coisa sem olhar!” | conjunto | Dedé fala e fecha os olhos. | Helena `escuta` (satisfeita); Dedé `falando` (satisfeita) | saco | preparar a pergunta |
-| 3 | “O que vai sair?” | detalhe | A mão do Dedé parada na boca do saco. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `olhos-fechados` | tudo | prever |
-| 4 | “Uma bola, com certeza, porque só tem bola.” | detalhe | Sai uma bola. | Helena `apresentar` (descoberta); Dedé `comemorar` | saco | mostrar o resultado |
-| 5 | “Quando só tem um tipo, vai sair esse tipo, com certeza.” | medio | Saco parado. | Helena `apresentar` (satisfeita) | tudo | nomear a ideia |
-| 6 | “Mas na caixa misturada” | comparacao | Lado a lado: o saco só com bolas e a caixa misturada da parte anterior, no mesmo tamanho. | Helena `apontar-e` (atencao) | os dois recipientes | comparar |
-| 7 | “é um talvez” | comparacao | Na caixa misturada, uma bola e um carrinho acendem alternados. | Helena `apresentar` (duvida) | saco | nomear a ideia |
-| 8 | “Olhe dentro desta sacola.” | medio (fusao) | Fusão para o palco do jogo da aula 11. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “A sacola tem três estrelas.” | conjunto | A sacola em corte com três estrelas e os dois cestos vazios. | Helena `apontar-d` (atencao) | cestos | apresentar o caso |
-| 10 | “O que pode sair dela, e o que não pode?” | conjunto | Nenhum cartão vai para os cestos. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
-| 11 | “Agora é a sua vez!” | medio | Helena em plano médio ao lado dos cestos vazios e da sacola | Helena `apresentar` (satisfeita) | desafio | convidar |
+| 1 | “Na caixa do Dedé tinha carrinho e bola.” | medio | Helena ao lado da caixa da primeira parte. O carrinho e a bola se destacam, um de cada vez. | Helena `apresentar` (curiosa) | caixa | situar |
+| 2 | “Agora ele guardou só bolas num saco.” | conjunto | Três bolas entram no saco de frente transparente. | Helena `repouso` (curiosa); Dedé `apresentar` | mesa | situar |
+| 3 | “Eu vou pegar uma coisa sem olhar!” | proximo | Dedé fala e fecha os olhos. | Helena `escuta` (satisfeita); Dedé `falando` (satisfeita) | saco | preparar a pergunta |
+| 4 | “O que vai sair do saco?” | detalhe | O saco com as três bolas. **pausa de 4 s** | Helena `escuta` (curiosa); Dedé `olhos-fechados` | tudo | prever |
+| 5 | “Uma bola, com certeza!” | medio | Sai uma bola na mão do Dedé. | Helena `repouso` (descoberta); Dedé `comemorar` | saco | mostrar o resultado |
+| 6 | “Se só tem bola, vai sair bola.” | detalhe | O saco ganha o sinal de dois certos do segundo desafio. | Helena `repouso` (satisfeita) | saco | nomear a ideia |
+| 7 | “E na caixa misturada, vai sair bola?” | comparacao | Lado a lado, o saco só com bolas e a caixa misturada. **pausa de 4 s** | Helena `escuta` (atencao) | os dois recipientes | comparar |
+| 8 | “Talvez!” | comparacao | A caixa ganha o ponto de interrogação do segundo desafio. | Helena `repouso` (duvida) | saco | nomear a ideia |
+| 9 | “Agora olhe dentro desta sacola.” | conjunto | O palco do jogo da aula 11. | Helena `repouso` (curiosa) | palco | ponte |
+| 10 | “Ela tem três estrelas.” | detalhe | A sacola transparente com três estrelas. | Helena `repouso` (atencao) | sacola | apresentar o caso |
+| 11 | “Este cesto é para o que pode sair da sacola.” | detalhe | Destaque no cesto do sinal de certo, depois no cesto do xis. | Helena `repouso` (atencao) | sacola | explicar os cestos |
+| 12 | “Qual destas figuras pode sair?” | conjunto | Os cartões da estrela e da lua esperam fora dos cestos. **pausa de 4 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 13 | “Agora é a sua vez!” | medio | Helena em plano médio ao lado da sacola, dos cartões e dos cestos vazios | Helena `apresentar` (satisfeita) | desafio | convidar |
 
 **Voz do Dedé:** “Eu vou pegar uma coisa sem olhar!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** a sacola com três estrelas e os dois cestos vazios, com a Helena em plano médio ao lado do desafio.
+**Último quadro:** a sacola com três estrelas, os dois cartões e os dois cestos vazios, com a Helena em plano médio ao lado do desafio.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `sala-tapete`, objetos `saco-em-corte`, `bola-lisa`, `caixa-em-corte`, `carrinho-de-brinquedo`, `sacola-do-jogo`, `estrela`, `cesto-pode`, `cesto-nao-pode`. O que falta desenhar está no [README](README.md).
