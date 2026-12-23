@@ -1,6 +1,6 @@
 # De novo, de novo!
 
-Quatro vídeos curtos, um para cada parte da aula. Cada um termina na vez da criança. Gerado por `gerar-faixa-faisca-cena-viva.ts`; não editar à mão.
+Aula 1 · O sapo pula de novo (partes 1 a 3). Aula 2 · A música da dança (partes 4 e 5). Cada um termina na vez da criança. Gerado por `gerar-faixa-faisca-cena-viva.ts`; não editar à mão.
 
 ## Faz de novo
 

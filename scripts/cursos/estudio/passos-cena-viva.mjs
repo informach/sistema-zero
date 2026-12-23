@@ -2,8 +2,8 @@
  * Faz, só com toques, o que a Helena manda em “Agora é a sua vez!” e guarda o projeto de cada parte.
  * Quem confere os objetivos é o `conferir-passos-cena-viva.ts`, que chama este arquivo.
  *
- * As partes seguem na mesma mesa, como na aula. O bloco vai sozinho para o lugar; o único arraste é o
- * do sino, em De novo, de novo!, porque a fala manda levar com o dedo.
+ * As partes seguem na mesma mesa, como na aula. O bloco vai sozinho para o lugar; só se arrasta o
+ * que a fala manda levar com o dedo: a segunda peça de um Repetir, que o toque põe do lado de fora.
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -12,6 +12,8 @@ import { resolve } from 'node:path'
 const { chromium } = createRequire(resolve('packages/studio/package.json'))('@playwright/test')
 const base = process.env.PLAYGROUND ?? 'http://127.0.0.1:5193'
 const [pasta, ...so] = process.argv.slice(2)
+/** O passo em que cada aula do curso começa (vem de `conferir-passos-cena-viva.ts`). */
+const AULAS = JSON.parse(process.env.AULAS)
 const MESA = '.blocklyWorkspace .blocklyBlockCanvas'
 
 const gaveta = (nome, bloco) => ['gaveta', nome, bloco]
@@ -29,9 +31,16 @@ export const PASSOS = {
     [gaveta('Jeito', /./), bandeira],
   ],
   'o-caminho-da-estrela': [
-    [gaveta('Mover', /Andar/), bandeira, gaveta('Mover', /Andar/), bandeira],
-    [gaveta('Mover', /Andar/), ['campo', 'sz_cv_andar', 2, 0, 'cima'], bandeira],
-    [['campo', 'sz_cv_andar', 0, 0, 'cima'], ['campo', 'sz_cv_andar', 2, 0, 'direita'], bandeira],
+    [
+      ['fantasma'],
+      gaveta('Mover', /Andar/),
+      bandeira,
+      ['campo', 'sz_cv_andar', 0, 1, 'duas'],
+      bandeira,
+    ],
+    [gaveta('Mover', /Andar/), ['campo', 'sz_cv_andar', 1, 0, 'cima'], bandeira],
+    [bandeira, gaveta('Quando', /Encostar/i), gaveta('Som', /Som/), bandeira],
+    [['bloco', 'sz_cv_som'], gaveta('Jeito', /Carinha/), bandeira],
   ],
   'de-novo-de-novo': [
     [['fantasma'], gaveta('Repetir e decidir', /Repetir/), gaveta('Mover', /Pular/), bandeira],
@@ -50,14 +59,13 @@ export const PASSOS = {
     [['fantasma'], gaveta('Jeito', /acend/i), ['campo', 'sz_cv_luz', 0, 0, 'apaga'], bandeira],
     [gaveta('Quando', /tocar/i), gaveta('Jeito', /acend/i), bandeira],
     [['personagem', 'gato'], gaveta('Quando', /acender/i), gaveta('Mover', /Pular/), bandeira],
-    [gaveta('Jeito', /Carinha/), bandeira],
+    [['bloco', 'sz_cv_pular'], gaveta('Jeito', /Carinha/), bandeira],
   ],
   'pega-tres-estrelas': [
     [['fantasma'], gaveta('Repetir e decidir', /Repetir/), gaveta('Mover', /Andar/), bandeira],
-    // Com o Repetir cheio, um toque na gaveta põe a peça do lado de fora: a fala manda tocar no Andar antes.
     [
-      ['bloco', 'sz_cv_andar'],
       gaveta('Mover', /Pular/),
+      ['levar', 'sz_cv_pular', 'sz_cv_andar'],
       ['campo', 'sz_cv_repetir', 0, 0, 'três'],
       bandeira,
       ['espera', 2500],
@@ -69,20 +77,27 @@ export const PASSOS = {
       bandeira,
       ['espera', 3000],
     ],
-    [gaveta('Cena', /estrela/i), bandeira, ['espera', 3000]],
-    [gaveta('Som', /Som/), bandeira, ['espera', 3000]],
+    [['bloco', 'sz_cv_andar', 1], gaveta('Cena', /estrela/i), bandeira, ['espera', 3000]],
+    [['bloco', 'sz_cv_estrela'], gaveta('Som', /Som/), bandeira, ['espera', 3000]],
     [
       ['personagem', 'gato'],
       gaveta('Quando', /Juntar/),
-      ['campo', 'sz_frame_cv_juntar', 0, 0, 'três'],
       gaveta('Cena', /Fim/),
+      bandeira,
+      ['campo', 'sz_frame_cv_juntar', 0, 1, 'três'],
       bandeira,
       ['espera', 4000],
     ],
     [['cenario', 'praia'], bandeira],
   ],
   'meu-jogo-na-mesa-3d': [
-    [['fantasma'], gaveta('Mover', /Andar/), ['campo', 'sz_cv_andar', 0, 1, 'duas'], bandeira],
+    [
+      ['fantasma'],
+      gaveta('Mover', /Andar/),
+      bandeira,
+      ['campo', 'sz_cv_andar', 0, 1, 'duas'],
+      bandeira,
+    ],
     [gaveta('Quando', /Encost/), gaveta('Cena', /estrela/i), gaveta('Som', /Som/), bandeira],
     [gaveta('Quando', /tocar/i), gaveta('Mover', /Pular/), bandeira],
     [bandeira],
@@ -113,10 +128,10 @@ async function percorrer(slug) {
       if (!(await alvo.count())) throw Error(`gaveta ${nome} sem ${bloco}: ${nomes}`)
       await alvo.tap({ position: { x: 36, y: 32 } })
     },
-    bloco: (tipo) =>
+    bloco: (tipo, qual = 0) =>
       p
         .locator(`${MESA} g.${tipo}`)
-        .first()
+        .nth(qual)
         .tap({ position: { x: 36, y: 32 } }),
     campo: async (tipo, qual, campo, opcao) => {
       const blocos = p.locator(`${MESA} g.${tipo}:not(.blocklyFlyout *)`)
@@ -172,10 +187,16 @@ async function percorrer(slug) {
   }
   const partes = []
   try {
-    await p.goto(`${base}/aula?faixa=faisca&aula=${slug}/aula-1`, { timeout: 60000 })
-    await p.getByRole('treeitem').first().waitFor({ timeout: 60000 })
-    await espera(1800)
+    async function abrir(n) {
+      await p.goto(`${base}/aula?faixa=faisca&aula=${slug}/aula-${n}`, { timeout: 60000 })
+      await p.getByRole('treeitem').first().waitFor({ timeout: 60000 })
+      await espera(1800)
+    }
+    await abrir(1)
     for (const [i, toques] of PASSOS[slug].entries()) {
+      // Conferir também a entrada independente, sem histórico da aula anterior.
+      const aula = AULAS[slug].indexOf(i) + 1
+      if (aula > 1) await abrir(aula)
       for (const [acao, ...dados] of toques) {
         try {
           await fazer[acao](...dados)

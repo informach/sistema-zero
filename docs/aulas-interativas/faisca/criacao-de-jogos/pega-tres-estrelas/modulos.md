@@ -4,18 +4,28 @@
 
 **Descrição curta:** Encostou, ganhou! Com três estrelas, tem festa.
 
-**Descrição longa:** Este jogo tem um combinado: cada vez que o gato encosta na estrela, você ganha uma. Com três, ele faz festa. Você monta o ponto, põe um som e escolhe o lugar do jogo.
+**Descrição longa:** Este jogo tem um combinado: cada vez que o gato encosta na estrela, você ganha uma. Com três, tem festa. Você monta tudo, um pedaço em cada aula: o gato corre, a estrela conta e o jogo acaba.
 
 ## Módulo 1 · Pega três estrelas!
 
-**Resumo:** Faz o gato ganhar três estrelas e comemorar. Blocos novos: Ganhar estrela (Encostar, Juntar e Fim já vêm prontos).
+**Resumo:** Faz o gato ganhar três estrelas e comemorar. Blocos novos: Ganhar estrela, Juntar, Fim.
 
-### Aula 1. Pega três estrelas!
+### Aula 1. O gato corre e pula
 
 1. O combinado do jogo (vídeo, recado do Zappy e o jogo para experimentar).
-2. Encostou, ganhou (vídeo, recado do Zappy e o Estúdio).
-3. Um som para cada estrela (vídeo, recado do Zappy e o Estúdio).
-4. O lugar do seu jogo (vídeo, recado do Zappy e o Estúdio, com o envio).
+2. Anda de novo (vídeo, recado do Zappy e o Estúdio).
+3. Anda e pula (vídeo, recado do Zappy e o Estúdio).
+
+### Aula 2. Encostou, ganhou
+
+4. A estrela foge (vídeo, recado do Zappy e o Estúdio).
+5. Encostou, ganhou (vídeo, recado do Zappy e o Estúdio).
+6. Um som para cada estrela (vídeo, recado do Zappy e o Estúdio).
+
+### Aula 3. A festa das três estrelas
+
+7. Três estrelas, festa! (vídeo, recado do Zappy e o Estúdio).
+8. O lugar do seu jogo (vídeo, recado do Zappy e o Estúdio, com o envio).
 
 ## Notas de produção
 

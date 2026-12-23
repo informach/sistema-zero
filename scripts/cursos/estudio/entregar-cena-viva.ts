@@ -1,0 +1,53 @@
+/** Uma entrega editável e um MP4 por manifesto, mesmo com vários no mesmo curso. */
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import {
+  CURSO_DOS_VIDEOS,
+  clipesDoCurso,
+} from '../../../docs/aulas-interativas-tecnico/qa/faixa-faisca-cena-viva-videos'
+import { type Entry, refresh } from './catalogo'
+import { assemble } from './unidade'
+
+export function separarAulas(slug: string, entries: Entry[]) {
+  const clipes = clipesDoCurso(slug)
+  const pasta = resolve(
+    import.meta.dir,
+    '../../../docs/aulas-interativas/faisca/criacao-de-jogos',
+    slug,
+  )
+  const aulas: Entry[][] = []
+  let i = 0
+  while (i < clipes.length) {
+    const nome = `aula-${aulas.length + 1}`
+    const m = JSON.parse(readFileSync(resolve(pasta, `${nome}.manifesto.json`), 'utf8'))
+    if (m.lessonSlug !== nome || m.courseSlug !== slug || !m.sections.length)
+      throw Error(`Manifesto inválido ${nome}`)
+    const partes: Entry[] = []
+    for (const secao of m.sections) {
+      const clipe = clipes[i++]
+      const e = entries.find((e) => e.id === `${CURSO_DOS_VIDEOS}/${clipe?.id}`)
+      if (
+        !e ||
+        !clipe ||
+        secao.title !== clipe.titulo ||
+        !secao.blockKeys.includes(`video-parte-${clipe.parte}`)
+      )
+        throw Error(`Revise a ordem dos vídeos de ${nome} · ${secao.title}`)
+      partes.push(e)
+    }
+    aulas.push(partes)
+  }
+  return aulas
+}
+
+if (import.meta.main) {
+  const [slug, numero] = process.argv.slice(2)
+  if (!slug) throw Error('Informe o curso da Cena Viva e, se quiser, o número da aula')
+  const aulas = separarAulas(slug, refresh())
+  if (numero && !aulas[Number(numero) - 1]) throw Error('Aula inexistente')
+  for (const [i, partes] of aulas.entries()) {
+    if (numero && i + 1 !== Number(numero)) continue
+    const entrega = await assemble(partes, partes[0]!)
+    console.log(entrega.pasta)
+  }
+}
