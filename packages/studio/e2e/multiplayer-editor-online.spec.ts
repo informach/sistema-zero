@@ -1,6 +1,13 @@
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { type Browser, expect, type Frame, type Page, test } from '@playwright/test'
+import {
+  type Browser,
+  type BrowserContext,
+  expect,
+  type Frame,
+  type Page,
+  test,
+} from '@playwright/test'
 
 /**
  * A sala ONLINE do Jogo 2D no editor de verdade (`playwright.multiplayer-online.config.ts`): duas
@@ -20,6 +27,15 @@ test.beforeAll(() => {
   )
 })
 
+/**
+ * As janelas de cada caso fecham no fim dele: senão os editores dos casos anteriores continuam
+ * abertos (com os jogos deles) e o caso seguinte divide o computador com eles.
+ */
+const opened: BrowserContext[] = []
+test.afterEach(async () => {
+  for (const context of opened.splice(0)) await context.close()
+})
+
 interface Person {
   readonly page: Page
   readonly errors: string[]
@@ -30,6 +46,7 @@ interface Person {
 /** Uma pessoa da equipe com o editor aberto no projeto Jogo 2D e a aba do laboratório. */
 async function openEditor(browser: Browser, person: string, source = project): Promise<Person> {
   const context = await browser.newContext()
+  opened.push(context)
   const page = await context.newPage()
   const errors: string[] = []
   page.on('console', (message) => {
