@@ -226,6 +226,8 @@ const gatewayOptions = {
   socketOrigins: KIDS ? [editorOrigin, kidsOrigin] : [editorOrigin],
   ...(gatewayAuth ? { auth: gatewayAuth } : {}),
   ...(members ? { members: { url: members.url, internalToken: members.internalToken } } : {}),
+  // O Python da sala pela página do Kids: o acesso de cada pedido na saída (diagnóstico no CI).
+  ...(kidsPython ? { accessLog: true } : {}),
 }
 let gateway = await startGateway(rooms.endpoint, gatewayOptions)
 cleanups.push(() => gateway.stop())

@@ -221,10 +221,17 @@ export async function startPlayMembers(
   const server = Bun.serve({
     port: 0,
     hostname: '127.0.0.1',
-    fetch: (request) =>
-      new URL(request.url).pathname === '/members/internal/studio/multiplayer-room-runtime'
-        ? roomRuntime.handle(request)
-        : routes.handle(request),
+    async fetch(request) {
+      if (new URL(request.url).pathname !== '/members/internal/studio/multiplayer-room-runtime')
+        return routes.handle(request)
+      const response = await roomRuntime.handle(request)
+      // A recusa do ambiente do jogo da sala vai para a saída do ensaio (o BFF só repassa o código).
+      if (response.status !== 200)
+        console.error(
+          `[ensaio online] o Members recusou o ambiente da sala: ${response.status} ${await response.clone().text()}`,
+        )
+      return response
+    },
   })
   return {
     url: server.url.origin,

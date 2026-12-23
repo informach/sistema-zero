@@ -91,6 +91,14 @@ function watch(page: Page, who: string): string[] {
     errors.push(`[${who}] ${String(error)}`)
     logs.push(`[${who}] erro da página: ${String(error)}`)
   })
+  // A recusa do ambiente Python da sala, com o código que o BFF devolveu.
+  page.on('response', (response) => {
+    if (!response.url().endsWith('/ambiente-python') || response.ok()) return
+    void response
+      .text()
+      .then((body) => logs.push(`[${who}] ambiente-python ${response.status()}: ${body}`))
+      .catch(() => undefined)
+  })
   return errors
 }
 

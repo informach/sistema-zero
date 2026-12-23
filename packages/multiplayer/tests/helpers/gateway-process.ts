@@ -108,6 +108,11 @@ export async function startGateway(
     auth?: GatewayAuth
     /** O Members atrás da borda (as rotas `/members/*`), com o token interno que ela injeta. */
     members?: { readonly url: string; readonly internalToken: string }
+    /**
+     * O registro de acesso da borda (`gateway.access`, com o status e a ida ao serviço de cada
+     * pedido) na saída do ensaio. Sem isto, a borda só registra erro e a saída é descartada.
+     */
+    accessLog?: boolean
   } = {},
 ): Promise<GatewayProcess> {
   // `port`: a mesma borda de volta no mesmo endereço (o ensaio da queda no navegador).
@@ -137,7 +142,7 @@ export async function startGateway(
       FUNNEL_HMAC_SECRET: 'funnel-test-secret-with-32-characters',
       FUNNEL_INTERNAL_TOKEN: 'funnel-test-token-with-32-characters',
       MEMBER_SHELL_HMAC_SECRET: MEMBER_SHELL_SECRET,
-      LOG_LEVEL: 'error',
+      LOG_LEVEL: options.accessLog ? 'info' : 'error',
       PORT: String(port),
       SHUTDOWN_DRAIN_MS: '0',
       ...jwt,
@@ -151,7 +156,7 @@ export async function startGateway(
       MULTIPLAYER_INTERNAL_TOKEN: INTERNAL_TOKEN,
       MULTIPLAYER_SOCKET_ORIGINS: [GATEWAY_ORIGIN, ...(options.socketOrigins ?? [])].join(','),
     },
-    stdout: 'ignore',
+    stdout: options.accessLog ? 'inherit' : 'ignore',
     stderr: 'pipe',
   })
   // O texto do stderr fica pronto quando o processo termina (só é lido na falha do boot).
