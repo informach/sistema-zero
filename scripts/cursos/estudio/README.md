@@ -46,6 +46,8 @@ Se os aplicativos de desktop ainda não estiverem instalados, com as dependênci
 
 **Antes de produzir qualquer aula, revise a sequência pela perspectiva do aluno.** Faça essa leitura mesmo quando outra sessão já revisou o curso. Se houver dúvida sobre o que a criança deve entender ou fazer, melhore a fonte e repita a revisão antes de gravar. Os testes de arquivo, som e câmera só cobrem a parte técnica.
 
+**Teste de clareza para cada rodada**. Antes de gravar, ouça a última fala e abra o desafio. Depois faça o caminho inverso e abra a atividade sem rever o vídeo. Em cada caso, confira se a criança consegue identificar o primeiro toque, o que muda, quando parar e como terminar. Se houver duas ações, demonstre a passagem de uma para a outra com um exemplo já resolvido. Só peça a segunda ação no jogo quando ela estiver disponível. Repita a verificação no MP4 e no player, inclusive ao errar e tentar de novo.
+
 1. Comece pelo Faça você. Leia a atividade implementada, o enunciado, a segunda instrução, as pistas e o resultado esperado. Liste cada ação. Para cada uma, identifique a fala e a imagem que dão à criança o conhecimento necessário. Confira se o objeto, a ordem dos controles e o efeito são os mesmos. Se o exemplo mudar, mostre e explique a ligação antes de pedir a ação.
 2. Releia o roteiro como uma criança da faixa que pode ainda não ler. Ela sabe quem quer o quê? O que aconteceu, por quê e o que mudou? Há um único pedido por vez? Explique um termo novo com uma imagem conhecida. Corte saltos, informações concorrentes e perguntas que exijam adivinhar algo ainda não apresentado.
 3. Para cada pausa, registre a pergunta, o que a criança pode fazer, a imagem durante a espera e a primeira fala depois dela. A resposta deve concluir a mesma ação. Se pediu para procurar, mostre onde estava. Se pediu um gesto, mostre o efeito dele. Separe o fim de uma história da próxima brincadeira.
@@ -88,7 +90,7 @@ Cada aula tem duas partes. Abra a segunda sozinha antes de aprovar. Uma criança
 - **Esboço**. Onde ainda falta receita, use Ensaiar esboço. Confira o storyboard, a lista de peças, quantidades, posições, alvos, enquadramentos e gestos aproximados. Ajuste os movimentos, relacione as situações às ilustrações e salve a direção. Uma fala de personagem vai para Falas e precisa de uma tomada própria. O ZIP exige uma direção salva sem avisos.
 - **Revisão de roteiro**. Atualize as fontes dos geradores, rode o `conferir.py` de cada curso e use Reler roteiros. Compare a fala com a gravação antes de reutilizá-la. Pilotos antigos e pacotes já enviados conservam o texto e o tempo da época.
 
-As aulas com direção própria nesta revisão são Computação 1 a 9, Matemática 1 a 9 e Educação Financeira 1. As demais têm esboços de partida. Cada uma das 27 segundas partes começa com uma fala de retomada. Confira a correspondência entre o áudio e o roteiro vigente antes de gravar.
+As aulas com direção própria nesta revisão são Computação 1 a 9, Matemática 1 a 11 e Educação Financeira 1. As demais têm esboços de partida. Cada uma das 27 segundas partes começa com uma fala de retomada. Confira a correspondência entre o áudio e o roteiro vigente antes de gravar.
 
 Na contagem da pipa da aula 5, a peça `guia` usa `ajustarAoRitmoDaFala`. Cada lado começa na palavra correspondente. Quando o intervalo até a próxima palavra ou o fim da cena é curto, o Estúdio encurta os passos desse lado na mesma proporção. Os outros movimentos mantêm os tempos da receita. Confira os quatro lados no ensaio e na gravação.
 

@@ -321,6 +321,136 @@
       "y": 281,
       "escala": 1,
       "de": "depois no calendário",
+      "entrada": "fixa",
+      "ate": "agora conte os xis"
+    },
+    {
+      "id": "plantou",
+      "arte": "faisca-mat-dias-moldura",
+      "x": 689,
+      "y": 312,
+      "escala": 1,
+      "de": "procure a mão",
+      "ate": "olhe o dia logo",
+      "entrada": "fixa"
+    },
+    {
+      "id": "direita",
+      "arte": "faisca-mat-dias-seta",
+      "x": 778,
+      "y": 631,
+      "escala": 1.29,
+      "de": "olhe o dia logo",
+      "ate": "cada toque coloca",
+      "entrada": "fixa"
+    },
+    {
+      "id": "primeiro-toque",
+      "arte": "faisca-mat-dias-moldura",
+      "x": 849,
+      "y": 312,
+      "escala": 1,
+      "de": "comece por ele",
+      "ate": "cada toque coloca",
+      "entrada": "fixa"
+    },
+    {
+      "id": "toque",
+      "arte": "faisca-mat-dias-toque",
+      "x": 1032,
+      "y": 695,
+      "escala": 0.88,
+      "de": "cada toque coloca",
+      "ate": "quando chegar ao dia",
+      "entrada": "fixa"
+    },
+    {
+      "id": "efeito",
+      "arte": "faisca-mat-dias-seta",
+      "x": 1190,
+      "y": 735,
+      "escala": 1,
+      "de": "cada toque coloca",
+      "ate": "quando chegar ao dia",
+      "entrada": "fixa"
+    },
+    {
+      "id": "um-toque",
+      "arte": "faisca-mat-dias-xis",
+      "x": 1353,
+      "y": 708,
+      "escala": 0.68,
+      "de": "coloca um xis",
+      "ate": "quando chegar ao dia",
+      "entrada": "crescer"
+    },
+    {
+      "id": "pare",
+      "arte": "faisca-mat-dias-moldura",
+      "x": 1169,
+      "y": 312,
+      "escala": 1,
+      "de": "quando chegar ao dia",
+      "ate": "agora conte os xis",
+      "entrada": "fixa"
+    },
+    {
+      "id": "lembranca",
+      "arte": "faisca-mat-dias-borboleta",
+      "x": 712,
+      "y": 388,
+      "escala": 0.76,
+      "de": "agora conte os xis",
+      "ate": "quantidade de bolinhas",
+      "entrada": "fixa"
+    },
+    {
+      "id": "reconta-1",
+      "arte": "faisca-mat-dias-xis",
+      "x": 1002,
+      "y": 418,
+      "escala": 0.72,
+      "de": "agora conte os xis",
+      "ate": "quantidade de bolinhas",
+      "entrada": "fixa"
+    },
+    {
+      "id": "reconta-2",
+      "arte": "faisca-mat-dias-xis",
+      "x": 1148,
+      "y": 418,
+      "escala": 0.72,
+      "de": "agora conte os xis",
+      "ate": "quantidade de bolinhas",
+      "entrada": "fixa"
+    },
+    {
+      "id": "ligar",
+      "arte": "faisca-mat-dias-seta",
+      "x": 1321,
+      "y": 438,
+      "escala": 1.22,
+      "de": "quando as cartas aparecerem",
+      "ate": "quantidade de bolinhas",
+      "entrada": "fixa"
+    },
+    {
+      "id": "pares",
+      "arte": "faisca-mat-dias-bolinhas",
+      "x": 1520,
+      "y": 360,
+      "escala": 1.36,
+      "de": "quando as cartas aparecerem",
+      "ate": "quantidade de bolinhas",
+      "entrada": "crescer"
+    },
+    {
+      "id": "semana-final",
+      "arte": "faisca-mat-dias-semana",
+      "x": 658,
+      "y": 281,
+      "escala": 1,
+      "de": "quantidade de bolinhas",
       "entrada": "fixa"
     }
   ],

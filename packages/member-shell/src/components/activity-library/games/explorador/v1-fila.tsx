@@ -225,7 +225,7 @@ function Fila({
         >
           {eu && !teo ? (
             <img
-              src="/ilustra/debinha.webp"
+              src="/ilustra/debinha-flat.webp"
               alt=""
               draggable={false}
               className="size-full select-none object-cover object-top"

@@ -3612,7 +3612,7 @@
       "clipe": "video-9-exemplo",
       "aula": 9,
       "titulo": "Os dias que passaram",
-      "duracaoEstimadaS": 104,
+      "duracaoEstimadaS": 119,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa"
@@ -3838,7 +3838,7 @@
       "clipe": "video-10-ideia",
       "aula": 10,
       "titulo": "Uma pista ajuda a escolher",
-      "duracaoEstimadaS": 41,
+      "duracaoEstimadaS": 80,
       "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-casa",
@@ -3848,58 +3848,80 @@
       "objetos": ["dado", "bola-lisa", "livro", "cartao-pista-redondo"],
       "planos": [
         {
-          "ancora": "A Debinha está brincando de adivinha com o Dedé.",
+          "ancora": "Oi! Vamos brincar",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "A Debinha escolheu",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Na mesa tem um dado, uma bola e um livro.",
-          "plano": "detalhe",
-          "alvo": "fila",
+          "ancora": "Tem um dado, uma bola e um livro.",
+          "plano": "superior",
+          "alvo": "cena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "É uma coisa redonda!",
+          "plano": "proximo",
+          "alvo": "cena",
           "transicao": "continuidade"
+        },
+        {
+          "ancora": "Qual dessas três coisas é redonda? Aponte pra ela.",
+          "plano": "comparacao",
+          "alvo": "cena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Vamos conferir?",
+          "plano": "detalhe",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora eu vou escolher",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Minha pista é que ele tem páginas pra virar. Qual é?",
+          "plano": "comparacao",
+          "alvo": "cena",
+          "transicao": "corte"
         }
       ],
       "eventos": [
         {
-          "ancora": "A Debinha está brincando de adivinha com o Dedé.",
-          "alvo": "cena",
-          "mecanismo": "aparecer",
-          "detalhe": "Os dois à mesa; Debinha com a mão no queixo, Dedé esperando."
-        },
-        {
-          "ancora": "A Debinha está brincando de adivinha com o Dedé.",
+          "ancora": "Oi! Vamos brincar",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha está brincando de adivinha com o Dedé.",
+          "ancora": "A Debinha escolheu",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "A Debinha escolheu",
           "alvo": "debinha-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "A Debinha está brincando de adivinha com o Dedé.",
+          "ancora": "A Debinha escolheu",
           "alvo": "dede-crianca",
-          "pose": "sentado"
+          "pose": "repouso"
         },
         {
-          "ancora": "Na mesa tem um dado, uma bola e um livro.",
-          "alvo": "fila",
-          "mecanismo": "aparecer",
-          "detalhe": "O dado, a bola e o livro em fila, aparecendo quando nomeados."
-        },
-        {
-          "ancora": "Na mesa tem um dado, uma bola e um livro.",
+          "ancora": "Tem um dado, uma bola e um livro.",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "É uma coisa redonda!",
-          "alvo": "cartao",
-          "mecanismo": "aparecer",
-          "detalhe": "Debinha fala; um cartão com o desenho de um círculo aparece acima da fila."
+          "pose": "repouso"
         },
         {
           "ancora": "É uma coisa redonda!",
@@ -3908,7 +3930,26 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Qual pode ser?",
+          "ancora": "Qual dessas três coisas é redonda? Aponte pra ela.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Vamos conferir?",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Tem cantos também?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -3922,45 +3963,21 @@
           }
         },
         {
-          "ancora": "Qual pode ser?",
-          "alvo": "dede-crianca",
-          "pose": "pensar"
-        },
-        {
-          "ancora": "O dado tem cantos, não é redondo.",
-          "alvo": "dado-e-livro",
-          "mecanismo": "troca-estado",
-          "detalhe": "O dado é comparado com o cartão (os cantos piscam) e fica apagado; depois o livro."
-        },
-        {
-          "ancora": "O dado tem cantos, não é redondo.",
+          "ancora": "Agora dê uma volta",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
+          "pose": "repouso"
         },
         {
-          "ancora": "A bola é redonda: combina com a pista!",
-          "alvo": "bola",
-          "mecanismo": "contorno",
-          "detalhe": "A bola ganha contorno."
-        },
-        {
-          "ancora": "A bola é redonda: combina com a pista!",
+          "ancora": "Agora eu vou escolher",
           "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
+          "pose": "apresentar"
         },
         {
-          "ancora": "A bola é redonda: combina com a pista!",
-          "alvo": "dede-crianca",
-          "pose": "comemorar"
-        },
-        {
-          "ancora": "Aponte para o que combina com a pista.",
+          "ancora": "Minha pista é que ele tem páginas pra virar. Qual é?",
           "alvo": "helena",
           "pose": "escuta",
-          "expressao": "atencao",
-          "pausaS": 3,
+          "expressao": "curiosa",
+          "pausaS": 4,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -3970,7 +3987,7 @@
           }
         }
       ],
-      "terminaEm": "a bola em destaque ao lado do cartão da pista",
+      "terminaEm": "Helena retoma a brincadeira",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
       "direcao": "Colocar a pista ao lado dos objetos. Retirar o realce do exemplo antes da pergunta seguinte.",
       "locutor": "helena"
@@ -3979,7 +3996,7 @@
       "clipe": "video-10-exemplo",
       "aula": 10,
       "titulo": "Duas pistas, as duas valem",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 94,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
@@ -3989,31 +4006,77 @@
         "bola-lisa",
         "bola-listrada",
         "dado-listrado",
-        "cartao-pista-redondo",
-        "cartao-pista-listras",
-        "peca-circulo",
-        "peca-quadrado",
-        "peca-triangulo",
-        "cartao-pista-tres-lados"
+        "livro",
+        "caixa",
+        "pecas",
+        "cartoes"
       ],
       "planos": [
         {
-          "ancora": "Na mesa tem uma bola lisa, uma bola listrada e um dado listrado.",
-          "plano": "detalhe",
-          "alvo": "fila",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Aqui vai outra pista.",
+          "ancora": "Na brincadeira de adivinhar",
           "plano": "medio-da-professora",
-          "alvo": "palco-do-jogo",
+          "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "A pista diz: tem três lados.",
-          "plano": "conjunto",
-          "alvo": "pista-e-pecas",
+          "ancora": "Uma bola sem listras",
+          "plano": "superior",
+          "alvo": "cena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Aponte para cada brinquedo redondo.",
+          "plano": "comparacao",
+          "alvo": "cena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Achou as duas bolas?",
+          "plano": "superior",
+          "alvo": "cena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Das duas bolas, qual tem listras?",
+          "plano": "comparacao",
+          "alvo": "cena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Essa aqui!",
+          "plano": "detalhe",
+          "alvo": "cena",
           "transicao": "continuidade"
+        },
+        {
+          "ancora": "E o dado, não serve?",
+          "plano": "proximo",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "plano": "comparacao",
+          "alvo": "cena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Vamos brincar com peças?",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Olhe a capa desse livro.",
+          "plano": "detalhe",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "E se a pista pedir três lados? Aponte para a peça que combina.",
+          "plano": "superior",
+          "alvo": "cena",
+          "transicao": "corte"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -4024,36 +4087,41 @@
       ],
       "eventos": [
         {
-          "ancora": "Na mesa tem uma bola lisa, uma bola listrada e um dado listrado.",
-          "alvo": "fila",
-          "mecanismo": "aparecer",
-          "detalhe": "A nova fila entra na mesa, uma coisa a cada nome."
-        },
-        {
-          "ancora": "Na mesa tem uma bola lisa, uma bola listrada e um dado listrado.",
+          "ancora": "Na brincadeira de adivinhar",
           "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "curiosa"
-        },
-        {
-          "ancora": "A Debinha deu duas pistas: é redondo e tem listras.",
-          "alvo": "cartoes",
-          "mecanismo": "aparecer",
-          "detalhe": "Dois cartões aparecem: um círculo e um quadradinho listrado."
-        },
-        {
-          "ancora": "A Debinha deu duas pistas: é redondo e tem listras.",
-          "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "A Debinha deu duas pistas: é redondo e tem listras.",
-          "alvo": "debinha-crianca",
           "pose": "apresentar"
         },
         {
-          "ancora": "Qual é?",
+          "ancora": "Uma bola sem listras",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "A primeira pista",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Aponte para cada brinquedo redondo.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Achou as duas bolas?",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Das duas bolas, qual tem listras?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -4067,62 +4135,9 @@
           }
         },
         {
-          "ancora": "Qual é?",
-          "alvo": "debinha-crianca",
-          "pose": "pensar"
-        },
-        {
-          "ancora": "Redondo: as duas bolas servem.",
-          "alvo": "bolas",
-          "mecanismo": "contorno",
-          "detalhe": "O cartão do círculo acende e as duas bolas ganham contorno."
-        },
-        {
-          "ancora": "Redondo: as duas bolas servem.",
+          "ancora": "Essa aqui!",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "Tem listras: dessas duas, só uma.",
-          "alvo": "bola-lisa",
-          "mecanismo": "troca-estado",
-          "detalhe": "O cartão das listras acende e a bola lisa apaga."
-        },
-        {
-          "ancora": "Tem listras: dessas duas, só uma.",
-          "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "A bola listrada combina com as duas pistas!",
-          "alvo": "bola-listrada",
-          "mecanismo": "contorno",
-          "detalhe": "A bola listrada fica com contorno forte, ligada aos dois cartões."
-        },
-        {
-          "ancora": "A bola listrada combina com as duas pistas!",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "A bola listrada combina com as duas pistas!",
-          "alvo": "debinha-crianca",
-          "pose": "comemorar"
-        },
-        {
-          "ancora": "E o dado, não serve?",
-          "alvo": "zappy",
-          "mecanismo": "aparecer",
-          "detalhe": "O Zappy aparece do lado oposto à bola listrada, olha o dado e fala."
-        },
-        {
-          "ancora": "E o dado, não serve?",
-          "alvo": "helena",
-          "pose": "escuta",
-          "expressao": "curiosa"
+          "pose": "repouso"
         },
         {
           "ancora": "E o dado, não serve?",
@@ -4131,47 +4146,31 @@
           "expressao": "duvida"
         },
         {
-          "ancora": "o dado tem listras, mas não é redondo.",
-          "alvo": "dado-listrado",
-          "mecanismo": "troca-estado",
-          "detalhe": "O dado acende só com o cartão das listras e apaga."
-        },
-        {
-          "ancora": "o dado tem listras, mas não é redondo.",
+          "ancora": "Boa pergunta, Zappy!",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "duvida"
+          "pose": "repouso"
         },
         {
-          "ancora": "Aqui vai outra pista.",
-          "alvo": "palco-do-jogo",
-          "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 10."
-        },
-        {
-          "ancora": "Aqui vai outra pista.",
+          "ancora": "A bola listrada combina",
           "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "curiosa"
+          "pose": "repouso"
         },
         {
-          "ancora": "A pista diz: tem três lados.",
-          "alvo": "pista-e-pecas",
-          "mecanismo": "aparecer",
-          "detalhe": "O cartão da pista e as três peças do jogo: círculo, quadrado e triângulo."
-        },
-        {
-          "ancora": "A pista diz: tem três lados.",
+          "ancora": "Vamos brincar com peças?",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
+          "pose": "apresentar"
         },
         {
-          "ancora": "Qual peça combina?",
+          "ancora": "Olhe a capa desse livro.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "E se a pista pedir três lados? Aponte para a peça que combina.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
-          "pausaS": 3,
+          "pausaS": 4,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -4187,7 +4186,7 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "o cartão \"três lados\" e as três peças, nenhuma em destaque, com a Helena em plano médio ao lado do desafio",
+      "terminaEm": "Helena ao lado das quatro peças com os dois cartões",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
       "direcao": "Exibir ambas as condições simultaneamente. Não excluir peças antes de a criança responder.",
       "locutor": "helena"
@@ -4196,12 +4195,12 @@
       "clipe": "video-11-ideia",
       "aula": 11,
       "titulo": "O que está lá dentro",
-      "duracaoEstimadaS": 45,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
-      "cenario": "sala-tapete",
+      "cenario": "quarto-de-brinquedos",
       "objetos": [
         "caixa-em-corte",
         "carrinho-de-brinquedo",
@@ -4212,13 +4211,13 @@
       ],
       "planos": [
         {
-          "ancora": "O Dedé tem uma caixa com carrinhos e bolas.",
+          "ancora": "O Dedé guardou carrinhos e bolas nesta caixa.",
           "plano": "conjunto",
           "alvo": "caixa",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Ele vai pegar um brinquedo sem olhar.",
+          "ancora": "Agora ele vai fechar os olhos e pegar um brinquedo sem olhar.",
           "plano": "medio-da-professora",
           "alvo": "dede",
           "transicao": "continuidade"
@@ -4230,13 +4229,25 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "O que não está lá dentro não pode sair.",
+          "ancora": "E uma boneca, pode sair?",
           "plano": "conjunto",
-          "alvo": "cena",
+          "alvo": "cartao-boneca",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Responda com a cabeça, sim ou não: pode sair uma bola?",
+          "ancora": "não tem nenhuma boneca",
+          "plano": "detalhe",
+          "alvo": "caixa",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ele tirou um carrinho!",
+          "plano": "medio-da-professora",
+          "alvo": "carrinho",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "agora pode sair uma bola?",
           "plano": "detalhe",
           "alvo": "cartao-bola",
           "transicao": "continuidade"
@@ -4244,36 +4255,36 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé tem uma caixa com carrinhos e bolas.",
+          "ancora": "O Dedé guardou carrinhos e bolas nesta caixa.",
           "alvo": "caixa",
           "mecanismo": "aparecer",
-          "detalhe": "A caixa aberta, em corte, mostra os carrinhos e as bolas; Dedé ao lado."
+          "detalhe": "O Dedé atrás da mesa. Dois carrinhos e duas bolas entram na caixa de frente transparente."
         },
         {
-          "ancora": "O Dedé tem uma caixa com carrinhos e bolas.",
+          "ancora": "O Dedé guardou carrinhos e bolas nesta caixa.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé tem uma caixa com carrinhos e bolas.",
+          "ancora": "O Dedé guardou carrinhos e bolas nesta caixa.",
           "alvo": "dede-crianca",
-          "pose": "sentado"
+          "pose": "apresentar"
         },
         {
-          "ancora": "Ele vai pegar um brinquedo sem olhar.",
+          "ancora": "Agora ele vai fechar os olhos e pegar um brinquedo sem olhar.",
           "alvo": "dede",
           "mecanismo": "troca-estado",
-          "detalhe": "Dedé de olhos fechados com a mão em cima da caixa."
+          "detalhe": "Dedé fecha os olhos atrás da caixa."
         },
         {
-          "ancora": "Ele vai pegar um brinquedo sem olhar.",
+          "ancora": "Agora ele vai fechar os olhos e pegar um brinquedo sem olhar.",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Ele vai pegar um brinquedo sem olhar.",
+          "ancora": "Agora ele vai fechar os olhos e pegar um brinquedo sem olhar.",
           "alvo": "dede-crianca",
           "pose": "olhos-fechados"
         },
@@ -4282,7 +4293,7 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
-          "pausaS": 3,
+          "pausaS": 4,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -4292,29 +4303,30 @@
           }
         },
         {
-          "ancora": "Pode, porque tem carrinho na caixa.",
-          "alvo": "carrinhos",
-          "mecanismo": "contorno",
-          "detalhe": "Os carrinhos dentro da caixa ganham contorno, ligados ao cartão."
+          "ancora": "A mão dele pode pegar este carrinho, ou este aqui.",
+          "alvo": "mao",
+          "mecanismo": "mover",
+          "detalhe": "O cartão ganha o sinal de certo do cesto do jogo. A mão entra na caixa e para em cima de cada carrinho.",
+          "manterOrigemVisivel": true
         },
         {
-          "ancora": "Pode, porque tem carrinho na caixa.",
+          "ancora": "A mão dele pode pegar este carrinho, ou este aqui.",
           "alvo": "helena",
-          "pose": "apontar-d",
+          "pose": "repouso",
           "expressao": "descoberta"
         },
         {
           "ancora": "E uma boneca, pode sair?",
           "alvo": "cartao-boneca",
           "mecanismo": "aparecer",
-          "detalhe": "O Zappy aparece junto de um cartão de boneca, ao lado da caixa, e fala. pausa de 3 s"
+          "detalhe": "O Zappy aparece junto do cartão de boneca, ao lado da caixa, e fala. pausa de 4 s"
         },
         {
           "ancora": "E uma boneca, pode sair?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
-          "pausaS": 3,
+          "pausaS": 4,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -4330,29 +4342,78 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Não pode, Zappy: não tem nenhuma boneca lá dentro.",
-          "alvo": "cartao-boneca",
-          "mecanismo": "troca-estado",
-          "detalhe": "O cartão da boneca ganha contorno tracejado e fica de fora (forma e posição, não só cor)."
+          "ancora": "não tem nenhuma boneca",
+          "alvo": "caixa",
+          "mecanismo": "contorno",
+          "detalhe": "Um realce percorre os quatro brinquedos da caixa."
         },
         {
-          "ancora": "Não pode, Zappy: não tem nenhuma boneca lá dentro.",
+          "ancora": "não tem nenhuma boneca",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "O que não está lá dentro não pode sair.",
+          "alvo": "cartao-boneca",
+          "mecanismo": "troca-estado",
+          "detalhe": "O cartão da boneca ganha o xis do cesto do jogo e fica do lado de fora."
+        },
+        {
+          "ancora": "O que não está lá dentro não pode sair.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Ele tirou um carrinho!",
+          "alvo": "carrinho",
+          "mecanismo": "mover",
+          "detalhe": "Dedé, de olhos fechados, ergue um carrinho.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Ele tirou um carrinho!",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Ele tirou um carrinho!",
+          "alvo": "dede-crianca",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Depois, guardou de volta na caixa.",
+          "alvo": "carrinho",
+          "mecanismo": "mover",
+          "detalhe": "Dedé abre os olhos e põe o carrinho de volta na caixa.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Depois, guardou de volta na caixa.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Depois, guardou de volta na caixa.",
+          "alvo": "dede-crianca",
+          "pose": "repouso",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Responda com a cabeça, sim ou não",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "O que não está lá dentro não pode sair.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Responda com a cabeça, sim ou não: pode sair uma bola?",
+          "ancora": "agora pode sair uma bola?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3,
+          "pausaS": 4,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -4362,7 +4423,7 @@
           }
         }
       ],
-      "terminaEm": "a caixa em corte e o cartão da bola esperando a resposta da criança",
+      "terminaEm": "o Dedé pensando ao lado da caixa, com um balão que mostra só bolas",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
       "direcao": "Mostrar um corte da caixa com o conteúdo parado. Fechar antes da previsão, mantendo o cartão do lado de fora.",
       "locutor": "helena"
@@ -4371,12 +4432,12 @@
       "clipe": "video-11-exemplo",
       "aula": 11,
       "titulo": "Quando só tem um tipo",
-      "duracaoEstimadaS": 51,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
-      "cenario": "sala-tapete",
+      "cenario": "quarto-de-brinquedos",
       "objetos": [
         "saco-em-corte",
         "bola-lisa",
@@ -4389,39 +4450,57 @@
       ],
       "planos": [
         {
-          "ancora": "Agora o Dedé guardou só bolas num saco.",
-          "plano": "conjunto",
-          "alvo": "saco",
+          "ancora": "Na caixa do Dedé tinha carrinho e bola.",
+          "plano": "medio-da-professora",
+          "alvo": "caixa",
           "transicao": "continuidade"
         },
         {
-          "ancora": "O que vai sair?",
+          "ancora": "Agora ele guardou só bolas num saco.",
+          "plano": "conjunto",
+          "alvo": "bolas",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Eu vou pegar uma coisa sem olhar!",
+          "plano": "proximo",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O que vai sair do saco?",
           "plano": "detalhe",
           "alvo": "saco",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Quando só tem um tipo, vai sair esse tipo, com certeza.",
+          "ancora": "Uma bola, com certeza!",
           "plano": "medio-da-professora",
+          "alvo": "bola",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Se só tem bola, vai sair bola.",
+          "plano": "detalhe",
           "alvo": "saco",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Mas na caixa misturada",
+          "ancora": "E na caixa misturada, vai sair bola?",
           "plano": "comparacao",
           "alvo": "saco-e-caixa",
           "transicao": "corte"
         },
         {
-          "ancora": "Olhe dentro desta sacola.",
-          "plano": "medio-da-professora",
+          "ancora": "Agora olhe dentro desta sacola.",
+          "plano": "detalhe",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
         },
         {
-          "ancora": "A sacola tem três estrelas.",
+          "ancora": "Este cesto é para o que pode sair da sacola.",
           "plano": "conjunto",
-          "alvo": "sacola-e-cestos",
+          "alvo": "cestos",
           "transicao": "continuidade"
         },
         {
@@ -4433,21 +4512,34 @@
       ],
       "eventos": [
         {
-          "ancora": "Agora o Dedé guardou só bolas num saco.",
-          "alvo": "saco",
-          "mecanismo": "aparecer",
-          "detalhe": "O saco em corte mostra só bolas."
+          "ancora": "Na caixa do Dedé tinha carrinho e bola.",
+          "alvo": "caixa",
+          "mecanismo": "contorno",
+          "detalhe": "Helena ao lado da caixa da primeira parte. O carrinho e a bola se destacam, um de cada vez."
         },
         {
-          "ancora": "Agora o Dedé guardou só bolas num saco.",
+          "ancora": "Na caixa do Dedé tinha carrinho e bola.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Agora o Dedé guardou só bolas num saco.",
+          "ancora": "Agora ele guardou só bolas num saco.",
+          "alvo": "bolas",
+          "mecanismo": "mover",
+          "detalhe": "Três bolas entram no saco de frente transparente.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Agora ele guardou só bolas num saco.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Agora ele guardou só bolas num saco.",
           "alvo": "dede-crianca",
-          "pose": "sentado"
+          "pose": "apresentar"
         },
         {
           "ancora": "Eu vou pegar uma coisa sem olhar!",
@@ -4462,11 +4554,11 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "O que vai sair?",
+          "ancora": "O que vai sair do saco?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
-          "pausaS": 3,
+          "pausaS": 4,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -4476,88 +4568,114 @@
           }
         },
         {
-          "ancora": "O que vai sair?",
+          "ancora": "O que vai sair do saco?",
           "alvo": "dede-crianca",
           "pose": "olhos-fechados"
         },
         {
-          "ancora": "Uma bola, com certeza, porque só tem bola.",
+          "ancora": "Uma bola, com certeza!",
           "alvo": "bola",
           "mecanismo": "mover",
-          "detalhe": "Sai uma bola.",
+          "detalhe": "Sai uma bola na mão do Dedé.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Uma bola, com certeza, porque só tem bola.",
+          "ancora": "Uma bola, com certeza!",
           "alvo": "helena",
-          "pose": "apresentar",
+          "pose": "repouso",
           "expressao": "descoberta"
         },
         {
-          "ancora": "Uma bola, com certeza, porque só tem bola.",
+          "ancora": "Uma bola, com certeza!",
           "alvo": "dede-crianca",
           "pose": "comemorar"
         },
         {
-          "ancora": "Quando só tem um tipo, vai sair esse tipo, com certeza.",
+          "ancora": "Se só tem bola, vai sair bola.",
+          "alvo": "saco",
+          "mecanismo": "aparecer",
+          "detalhe": "A bola fora do saco ganha o sinal de dois certos do segundo desafio."
+        },
+        {
+          "ancora": "Se só tem bola, vai sair bola.",
           "alvo": "helena",
-          "pose": "apresentar",
+          "pose": "repouso",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Mas na caixa misturada",
+          "ancora": "E na caixa misturada, vai sair bola?",
           "alvo": "saco-e-caixa",
           "mecanismo": "comparar",
-          "detalhe": "Lado a lado: o saco só com bolas e a caixa misturada da parte anterior, no mesmo tamanho."
+          "detalhe": "Lado a lado, o saco só com bolas e a caixa misturada. pausa de 4 s"
         },
         {
-          "ancora": "Mas na caixa misturada",
+          "ancora": "E na caixa misturada, vai sair bola?",
           "alvo": "helena",
-          "pose": "apontar-e",
-          "expressao": "atencao"
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 4,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         },
         {
-          "ancora": "é um talvez",
+          "ancora": "Talvez!",
           "alvo": "caixa",
-          "mecanismo": "troca-estado",
-          "detalhe": "Na caixa misturada, uma bola e um carrinho acendem alternados."
+          "mecanismo": "aparecer",
+          "detalhe": "A caixa ganha o ponto de interrogação do segundo desafio."
         },
         {
-          "ancora": "é um talvez",
+          "ancora": "Talvez!",
           "alvo": "helena",
-          "pose": "apresentar",
+          "pose": "repouso",
           "expressao": "duvida"
         },
         {
-          "ancora": "Olhe dentro desta sacola.",
+          "ancora": "Agora olhe dentro desta sacola.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 11."
+          "detalhe": "A sacola do jogo, de perto, ainda sem cestos nem cartões."
         },
         {
-          "ancora": "Olhe dentro desta sacola.",
+          "ancora": "Agora olhe dentro desta sacola.",
           "alvo": "helena",
-          "pose": "apresentar",
+          "pose": "repouso",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A sacola tem três estrelas.",
-          "alvo": "sacola-e-cestos",
-          "mecanismo": "aparecer",
-          "detalhe": "A sacola em corte com três estrelas e os dois cestos vazios."
+          "ancora": "Ela tem três estrelas.",
+          "alvo": "sacola",
+          "mecanismo": "contorno",
+          "detalhe": "Cada estrela se destaca, uma por vez."
         },
         {
-          "ancora": "A sacola tem três estrelas.",
+          "ancora": "Ela tem três estrelas.",
           "alvo": "helena",
-          "pose": "apontar-d",
+          "pose": "repouso",
           "expressao": "atencao"
         },
         {
-          "ancora": "O que pode sair dela, e o que não pode?",
+          "ancora": "Este cesto é para o que pode sair da sacola.",
+          "alvo": "cestos",
+          "mecanismo": "contorno",
+          "detalhe": "O cesto do sinal de certo aparece. O do xis só aparece quando a Helena fala dele."
+        },
+        {
+          "ancora": "Este cesto é para o que pode sair da sacola.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Qual destas figuras pode sair?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
-          "pausaS": 3,
+          "pausaS": 4,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -4573,7 +4691,7 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "a sacola com três estrelas e os dois cestos vazios, com a Helena em plano médio ao lado do desafio",
+      "terminaEm": "a sacola com três estrelas, os dois cartões e os dois cestos vazios, com a Helena em plano médio ao lado do desafio",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
       "direcao": "Repetir a observação da mesma sacola, sem trocar as peças. Dar às duas cestas o mesmo destaque.",
       "locutor": "helena"

@@ -476,5 +476,6 @@ def exemplo():
     k.fechar('video-6-exemplo')
 
 
-ideia()
-exemplo()
+if __name__ == '__main__':
+    ideia()
+    exemplo()

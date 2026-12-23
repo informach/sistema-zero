@@ -1,0 +1,2373 @@
+{
+  "versao": 1,
+  "cenario": "faisca-mat-sacola-quarto",
+  "marca": false,
+  "som": {
+    "efeitos": [
+      {
+        "em": {
+          "fala": "guardou",
+          "offset": 0.57,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "carrinhos",
+          "offset": 0.57,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "carrinhos e bolas",
+          "offset": 1.29,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "nesta caixa",
+          "offset": 0.55,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "porque tem carrinho",
+          "offset": 0.13,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.45
+      },
+      {
+        "em": {
+          "fala": "a mão dele pode",
+          "offset": 0.2,
+          "vez": 1
+        },
+        "efeito": "tecido",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "dentro da caixa",
+          "offset": 0.1,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "da caixa não",
+          "offset": 0.42,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "não tem nenhuma",
+          "offset": 0.22,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "nenhuma boneca",
+          "offset": 0.3,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "não está lá",
+          "offset": 0.15,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.45
+      },
+      {
+        "em": {
+          "fala": "vamos ver",
+          "offset": 0.1,
+          "vez": 1
+        },
+        "efeito": "tecido",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "dedé ele tirou",
+          "offset": 0.08,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "depois guardou",
+          "offset": 1.38,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.6
+      },
+      {
+        "em": {
+          "fala": "um carrinho depois",
+          "offset": 0.05,
+          "vez": 1
+        },
+        "efeito": "motivo-tres-notas",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "pode sim tem",
+          "offset": 0.17,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.45
+      },
+      {
+        "em": {
+          "fala": "guardar só bolas",
+          "offset": 0.1,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.4
+      }
+    ]
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 430,
+      "y": 96,
+      "escala": 1.3
+    },
+    {
+      "id": "dede-crianca",
+      "x": 960,
+      "y": 36,
+      "escala": 1.5
+    },
+    {
+      "id": "zappy",
+      "x": 1480,
+      "y": 84,
+      "escala": 1.12,
+      "de": {
+        "fala": "e uma boneca",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olhe dentro da caixa",
+        "offset": 0.25,
+        "vez": 1
+      }
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "E uma boneca, pode sair?",
+      "tomada": "fala-zappy-matematica-11"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Guardar carrinhos e bolas na caixa",
+      "ilustracao": "carro1-1"
+    },
+    {
+      "acao": "Procurar a boneca dentro da caixa",
+      "ilustracao": "cartao-6"
+    },
+    {
+      "acao": "Tirar um brinquedo da caixa sem olhar",
+      "ilustracao": "braco-7"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "fundo-3",
+      "arte": "faisca-mat-sacola-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "pode sair um carrinho",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e uma boneca",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "fundoIntegral": true
+    },
+    {
+      "id": "fundo-4",
+      "arte": "faisca-mat-sacola-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e uma boneca",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "não pode zappy",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "fundoIntegral": true
+    },
+    {
+      "id": "fundo-5",
+      "arte": "faisca-mat-sacola-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "uma boneca",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olhe dentro da caixa",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "fundoIntegral": true
+    },
+    {
+      "id": "fundo-6",
+      "arte": "faisca-mat-sacola-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "olhe dentro da caixa",
+        "offset": -0.36,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos ver",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "fundoIntegral": true
+    },
+    {
+      "id": "fundo-7",
+      "arte": "faisca-mat-sacola-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "vamos ver",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ele tirou um",
+        "offset": 0.26,
+        "vez": 1
+      },
+      "fundoIntegral": true
+    },
+    {
+      "id": "fundo-10",
+      "arte": "faisca-mat-sacola-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "agora pode sair",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e se ele guardar",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "fundoIntegral": true
+    },
+    {
+      "id": "fundo-11",
+      "arte": "faisca-mat-sacola-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e se ele guardar",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "fundoIntegral": true
+    },
+    {
+      "id": "mesa",
+      "arte": "faisca-mat-sacola-mesa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "frente": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "caixa-dentro",
+      "arte": "faisca-mat-sacola-caixa-fundo",
+      "x": 620,
+      "y": 510,
+      "escala": 1,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "carro1-1",
+      "arte": "faisca-mat-sacola-carro-vermelho",
+      "x": 440,
+      "y": 792.72,
+      "escala": 0.72,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "agora ele vai",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "guardou",
+            "offset": 0.02,
+            "vez": 1
+          },
+          "x": 468.0,
+          "y": 642.13,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "guardou",
+            "offset": 0.09,
+            "vez": 1
+          },
+          "x": 496.0,
+          "y": 532.79,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "guardou",
+            "offset": 0.16,
+            "vez": 1
+          },
+          "x": 524.0,
+          "y": 464.7,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "guardou",
+            "offset": 0.23,
+            "vez": 1
+          },
+          "x": 552.0,
+          "y": 437.86,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "guardou",
+            "offset": 0.3,
+            "vez": 1
+          },
+          "x": 580.0,
+          "y": 452.27,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "guardou",
+            "offset": 0.37,
+            "vez": 1
+          },
+          "x": 608.0,
+          "y": 507.93,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "guardou",
+            "offset": 0.44,
+            "vez": 1
+          },
+          "x": 636.0,
+          "y": 604.84,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "guardou",
+            "offset": 0.51,
+            "vez": 1
+          },
+          "x": 664.0,
+          "y": 743.0,
+          "duracao": 0.0692,
+          "arco": 0
+        }
+      ],
+      "ajustarAoRitmoDaFala": true
+    },
+    {
+      "id": "carro2-1",
+      "arte": "faisca-mat-sacola-carro-verde",
+      "x": 1312,
+      "y": 792.72,
+      "escala": 0.72,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "agora ele vai",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "carrinhos",
+            "offset": 0.02,
+            "vez": 1
+          },
+          "x": 1267.38,
+          "y": 642.13,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "carrinhos",
+            "offset": 0.09,
+            "vez": 1
+          },
+          "x": 1222.75,
+          "y": 532.79,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "carrinhos",
+            "offset": 0.16,
+            "vez": 1
+          },
+          "x": 1178.12,
+          "y": 464.7,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "carrinhos",
+            "offset": 0.23,
+            "vez": 1
+          },
+          "x": 1133.5,
+          "y": 437.86,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "carrinhos",
+            "offset": 0.3,
+            "vez": 1
+          },
+          "x": 1088.88,
+          "y": 452.27,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "carrinhos",
+            "offset": 0.37,
+            "vez": 1
+          },
+          "x": 1044.25,
+          "y": 507.93,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "carrinhos",
+            "offset": 0.44,
+            "vez": 1
+          },
+          "x": 999.62,
+          "y": 604.84,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "carrinhos",
+            "offset": 0.51,
+            "vez": 1
+          },
+          "x": 955.0,
+          "y": 743.0,
+          "duracao": 0.0692,
+          "arco": 0
+        }
+      ],
+      "ajustarAoRitmoDaFala": true
+    },
+    {
+      "id": "carro1-2",
+      "arte": "faisca-mat-sacola-carro-vermelho",
+      "x": 664,
+      "y": 743,
+      "escala": 0.72,
+      "entrada": "fixa",
+      "de": {
+        "fala": "agora ele vai",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "pode sair um carrinho",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "carro2-2",
+      "arte": "faisca-mat-sacola-carro-verde",
+      "x": 955,
+      "y": 743,
+      "escala": 0.72,
+      "entrada": "fixa",
+      "de": {
+        "fala": "agora ele vai",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "pode sair um carrinho",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "carro1-3",
+      "arte": "faisca-mat-sacola-carro-vermelho",
+      "x": 664,
+      "y": 743,
+      "escala": 0.72,
+      "entrada": "fixa",
+      "de": {
+        "fala": "pode sair um carrinho",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e uma boneca",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "este carrinho",
+          "offset": 0.2,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "carro2-3",
+      "arte": "faisca-mat-sacola-carro-verde",
+      "x": 955,
+      "y": 743,
+      "escala": 0.72,
+      "entrada": "fixa",
+      "de": {
+        "fala": "pode sair um carrinho",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e uma boneca",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "este aqui",
+          "offset": 0.24,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "carro1-4",
+      "arte": "faisca-mat-sacola-carro-vermelho",
+      "x": 664,
+      "y": 743,
+      "escala": 0.72,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e uma boneca",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "não pode zappy",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "carro2-4",
+      "arte": "faisca-mat-sacola-carro-verde",
+      "x": 955,
+      "y": 743,
+      "escala": 0.72,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e uma boneca",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "não pode zappy",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "carro1-6",
+      "arte": "faisca-mat-sacola-carro-vermelho",
+      "x": 664,
+      "y": 743,
+      "escala": 0.72,
+      "entrada": "fixa",
+      "de": {
+        "fala": "olhe dentro da caixa",
+        "offset": -0.36,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos ver",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "dentro da caixa",
+          "offset": 0.1,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "carro2-6",
+      "arte": "faisca-mat-sacola-carro-verde",
+      "x": 955,
+      "y": 743,
+      "escala": 0.72,
+      "entrada": "fixa",
+      "de": {
+        "fala": "olhe dentro da caixa",
+        "offset": -0.36,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos ver",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "não tem nenhuma",
+          "offset": 0.22,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "carro1-7",
+      "arte": "faisca-mat-sacola-carro-vermelho",
+      "x": 664,
+      "y": 743,
+      "escala": 0.72,
+      "entrada": "fixa",
+      "de": {
+        "fala": "vamos ver",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ele tirou um",
+        "offset": 0.26,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "carro2-7",
+      "arte": "faisca-mat-sacola-carro-verde",
+      "x": 955,
+      "y": 743,
+      "escala": 0.72,
+      "entrada": "fixa",
+      "de": {
+        "fala": "vamos ver",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ele tirou um",
+        "offset": 0.26,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "dedé ele tirou",
+            "offset": 0.06,
+            "vez": 1
+          },
+          "x": 955,
+          "y": 303.57,
+          "duracao": 0.62,
+          "arco": 0
+        }
+      ],
+      "ajustarAoRitmoDaFala": true
+    },
+    {
+      "id": "carro1-8",
+      "arte": "faisca-mat-sacola-carro-vermelho",
+      "x": 664,
+      "y": 743,
+      "escala": 0.72,
+      "entrada": "fixa",
+      "de": {
+        "fala": "ele tirou um",
+        "offset": -0.34,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "responda com",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "carro2-8",
+      "arte": "faisca-mat-sacola-carro-verde",
+      "x": 861,
+      "y": 420,
+      "escala": 0.72,
+      "entrada": "fixa",
+      "de": {
+        "fala": "ele tirou um",
+        "offset": -0.34,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "responda com",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "depois guardou",
+            "offset": 0.62,
+            "vez": 1
+          },
+          "x": 1032,
+          "y": 466,
+          "duracao": 0.42,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois guardou",
+            "offset": 1.05,
+            "vez": 1
+          },
+          "x": 955,
+          "y": 743,
+          "duracao": 0.34,
+          "arco": 0
+        }
+      ],
+      "ajustarAoRitmoDaFala": true
+    },
+    {
+      "id": "carro1-10",
+      "arte": "faisca-mat-sacola-carro-vermelho",
+      "x": 664,
+      "y": 743,
+      "escala": 0.72,
+      "entrada": "fixa",
+      "de": {
+        "fala": "agora pode sair",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e se ele guardar",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "carro2-10",
+      "arte": "faisca-mat-sacola-carro-verde",
+      "x": 955,
+      "y": 743,
+      "escala": 0.72,
+      "entrada": "fixa",
+      "de": {
+        "fala": "agora pode sair",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e se ele guardar",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "carro1-11",
+      "arte": "faisca-mat-sacola-carro-vermelho",
+      "x": 664,
+      "y": 743,
+      "escala": 0.72,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e se ele guardar",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "carro2-11",
+      "arte": "faisca-mat-sacola-carro-verde",
+      "x": 955,
+      "y": 743,
+      "escala": 0.72,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e se ele guardar",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "bola1-1",
+      "arte": "faisca-mat-sacola-bola",
+      "x": 335,
+      "y": 796.44,
+      "escala": 0.46,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "agora ele vai",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "carrinhos e bolas",
+            "offset": 0.74,
+            "vez": 1
+          },
+          "x": 399.38,
+          "y": 645.01,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "carrinhos e bolas",
+            "offset": 0.81,
+            "vez": 1
+          },
+          "x": 463.75,
+          "y": 534.83,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "carrinhos e bolas",
+            "offset": 0.88,
+            "vez": 1
+          },
+          "x": 528.12,
+          "y": 465.9,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "carrinhos e bolas",
+            "offset": 0.95,
+            "vez": 1
+          },
+          "x": 592.5,
+          "y": 438.22,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "carrinhos e bolas",
+            "offset": 1.02,
+            "vez": 1
+          },
+          "x": 656.88,
+          "y": 451.79,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "carrinhos e bolas",
+            "offset": 1.09,
+            "vez": 1
+          },
+          "x": 721.25,
+          "y": 506.61,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "carrinhos e bolas",
+            "offset": 1.16,
+            "vez": 1
+          },
+          "x": 785.62,
+          "y": 602.68,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "carrinhos e bolas",
+            "offset": 1.23,
+            "vez": 1
+          },
+          "x": 850.0,
+          "y": 740.0,
+          "duracao": 0.0692,
+          "arco": 0
+        }
+      ],
+      "ajustarAoRitmoDaFala": true
+    },
+    {
+      "id": "bola2-1",
+      "arte": "faisca-mat-sacola-bola",
+      "x": 1500,
+      "y": 796.44,
+      "escala": 0.46,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "agora ele vai",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "nesta caixa",
+            "offset": 0.0,
+            "vez": 1
+          },
+          "x": 1455.12,
+          "y": 645.01,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "nesta caixa",
+            "offset": 0.07,
+            "vez": 1
+          },
+          "x": 1410.25,
+          "y": 534.83,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "nesta caixa",
+            "offset": 0.14,
+            "vez": 1
+          },
+          "x": 1365.38,
+          "y": 465.9,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "nesta caixa",
+            "offset": 0.21,
+            "vez": 1
+          },
+          "x": 1320.5,
+          "y": 438.22,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "nesta caixa",
+            "offset": 0.28,
+            "vez": 1
+          },
+          "x": 1275.62,
+          "y": 451.79,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "nesta caixa",
+            "offset": 0.35,
+            "vez": 1
+          },
+          "x": 1230.75,
+          "y": 506.61,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "nesta caixa",
+            "offset": 0.42,
+            "vez": 1
+          },
+          "x": 1185.88,
+          "y": 602.68,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "nesta caixa",
+            "offset": 0.49,
+            "vez": 1
+          },
+          "x": 1141.0,
+          "y": 740.0,
+          "duracao": 0.0692,
+          "arco": 0
+        }
+      ],
+      "ajustarAoRitmoDaFala": true
+    },
+    {
+      "id": "bola1-2",
+      "arte": "faisca-mat-sacola-bola",
+      "x": 850,
+      "y": 740,
+      "escala": 0.46,
+      "entrada": "fixa",
+      "de": {
+        "fala": "agora ele vai",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "pode sair um carrinho",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "bola2-2",
+      "arte": "faisca-mat-sacola-bola",
+      "x": 1141,
+      "y": 740,
+      "escala": 0.46,
+      "entrada": "fixa",
+      "de": {
+        "fala": "agora ele vai",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "pode sair um carrinho",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "bola1-3",
+      "arte": "faisca-mat-sacola-bola",
+      "x": 850,
+      "y": 740,
+      "escala": 0.46,
+      "entrada": "fixa",
+      "de": {
+        "fala": "pode sair um carrinho",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e uma boneca",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "bola2-3",
+      "arte": "faisca-mat-sacola-bola",
+      "x": 1141,
+      "y": 740,
+      "escala": 0.46,
+      "entrada": "fixa",
+      "de": {
+        "fala": "pode sair um carrinho",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e uma boneca",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "bola1-4",
+      "arte": "faisca-mat-sacola-bola",
+      "x": 850,
+      "y": 740,
+      "escala": 0.46,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e uma boneca",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "não pode zappy",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "bola2-4",
+      "arte": "faisca-mat-sacola-bola",
+      "x": 1141,
+      "y": 740,
+      "escala": 0.46,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e uma boneca",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "não pode zappy",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "bola1-6",
+      "arte": "faisca-mat-sacola-bola",
+      "x": 850,
+      "y": 740,
+      "escala": 0.46,
+      "entrada": "fixa",
+      "de": {
+        "fala": "olhe dentro da caixa",
+        "offset": -0.36,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos ver",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "da caixa não",
+          "offset": 0.42,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "bola2-6",
+      "arte": "faisca-mat-sacola-bola",
+      "x": 1141,
+      "y": 740,
+      "escala": 0.46,
+      "entrada": "fixa",
+      "de": {
+        "fala": "olhe dentro da caixa",
+        "offset": -0.36,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos ver",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "nenhuma boneca",
+          "offset": 0.3,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "bola1-7",
+      "arte": "faisca-mat-sacola-bola",
+      "x": 850,
+      "y": 740,
+      "escala": 0.46,
+      "entrada": "fixa",
+      "de": {
+        "fala": "vamos ver",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ele tirou um",
+        "offset": 0.26,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "bola2-7",
+      "arte": "faisca-mat-sacola-bola",
+      "x": 1141,
+      "y": 740,
+      "escala": 0.46,
+      "entrada": "fixa",
+      "de": {
+        "fala": "vamos ver",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ele tirou um",
+        "offset": 0.26,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "bola1-8",
+      "arte": "faisca-mat-sacola-bola",
+      "x": 850,
+      "y": 740,
+      "escala": 0.46,
+      "entrada": "fixa",
+      "de": {
+        "fala": "ele tirou um",
+        "offset": -0.34,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "responda com",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "bola2-8",
+      "arte": "faisca-mat-sacola-bola",
+      "x": 1141,
+      "y": 740,
+      "escala": 0.46,
+      "entrada": "fixa",
+      "de": {
+        "fala": "ele tirou um",
+        "offset": -0.34,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "responda com",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "bola1-10",
+      "arte": "faisca-mat-sacola-bola",
+      "x": 850,
+      "y": 740,
+      "escala": 0.46,
+      "entrada": "fixa",
+      "de": {
+        "fala": "agora pode sair",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e se ele guardar",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "tem bola na",
+          "offset": 0.2,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "bola2-10",
+      "arte": "faisca-mat-sacola-bola",
+      "x": 1141,
+      "y": 740,
+      "escala": 0.46,
+      "entrada": "fixa",
+      "de": {
+        "fala": "agora pode sair",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e se ele guardar",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "na caixa e se",
+          "offset": 0.1,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "bola1-11",
+      "arte": "faisca-mat-sacola-bola",
+      "x": 850,
+      "y": 740,
+      "escala": 0.46,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e se ele guardar",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "bola2-11",
+      "arte": "faisca-mat-sacola-bola",
+      "x": 1141,
+      "y": 740,
+      "escala": 0.46,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e se ele guardar",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "braco-3",
+      "arte": "faisca-mat-sacola-braco",
+      "x": 100.8,
+      "y": 0.0,
+      "escala": 0.45,
+      "entrada": "fixa",
+      "de": {
+        "fala": "pode sair um carrinho",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e uma boneca",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "a mão dele pode",
+            "offset": 0.1,
+            "vez": 1
+          },
+          "x": 100.8,
+          "y": 348.68,
+          "duracao": 0.75,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ou este",
+            "offset": 0.02,
+            "vez": 1
+          },
+          "x": 292.86,
+          "y": 348.68,
+          "duracao": 0.42,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "aqui",
+            "offset": 0.22,
+            "vez": 1
+          },
+          "x": 292.86,
+          "y": 0.0,
+          "duracao": 0.42,
+          "arco": 0
+        }
+      ],
+      "ajustarAoRitmoDaFala": true
+    },
+    {
+      "id": "braco-7",
+      "arte": "faisca-mat-sacola-braco-pega",
+      "x": 484.7,
+      "y": 0.0,
+      "escala": 0.45,
+      "entrada": "fixa",
+      "de": {
+        "fala": "vamos ver",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ele tirou um",
+        "offset": 0.26,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos ver",
+            "offset": 0.04,
+            "vez": 1
+          },
+          "x": 484.7,
+          "y": 377.6,
+          "duracao": 0.72,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dedé ele tirou",
+            "offset": 0.06,
+            "vez": 1
+          },
+          "x": 484.7,
+          "y": 70.0,
+          "duracao": 0.62,
+          "arco": 0
+        }
+      ],
+      "ajustarAoRitmoDaFala": true
+    },
+    {
+      "id": "caixa-frente",
+      "arte": "faisca-mat-sacola-caixa-frente",
+      "x": 620,
+      "y": 510,
+      "escala": 1,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "cartao-3",
+      "arte": "faisca-mat-sacola-cartao-carrinho",
+      "x": 1240,
+      "y": 470,
+      "escala": 1.25,
+      "entrada": "fixa",
+      "de": {
+        "fala": "pode sair um carrinho",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e uma boneca",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "cartao-4",
+      "arte": "faisca-mat-sacola-cartao-boneca",
+      "x": 832,
+      "y": 556,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e uma boneca",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "não pode zappy",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "cartao-6",
+      "arte": "faisca-mat-sacola-cartao-boneca",
+      "x": 1240,
+      "y": 470,
+      "escala": 1.25,
+      "entrada": "fixa",
+      "de": {
+        "fala": "olhe dentro da caixa",
+        "offset": -0.36,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos ver",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "cartao-10",
+      "arte": "faisca-mat-sacola-cartao-bola",
+      "x": 1240,
+      "y": 470,
+      "escala": 1.25,
+      "entrada": "fixa",
+      "de": {
+        "fala": "agora pode sair",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e se ele guardar",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "sinal-3",
+      "arte": "faisca-mat-sacola-sinal-pode",
+      "x": 1530,
+      "y": 420,
+      "escala": 1.5,
+      "entrada": "crescer",
+      "de": {
+        "fala": "porque tem carrinho",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e uma boneca",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "sinal-6",
+      "arte": "faisca-mat-sacola-sinal-nao",
+      "x": 1530,
+      "y": 420,
+      "escala": 1.5,
+      "entrada": "crescer",
+      "de": {
+        "fala": "não está lá",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos ver",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "sinal-10",
+      "arte": "faisca-mat-sacola-sinal-pode",
+      "x": 1530,
+      "y": 420,
+      "escala": 1.5,
+      "entrada": "crescer",
+      "de": {
+        "fala": "pode sim tem",
+        "offset": 0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e se ele guardar",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "balao-11",
+      "arte": "faisca-mat-sacola-balao",
+      "x": 1040,
+      "y": 96,
+      "escala": 1.06,
+      "entrada": "crescer",
+      "de": {
+        "fala": "ele guardar só",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "mao",
+      "arte": "faisca-mat-sacola-mao",
+      "x": 1130,
+      "y": 526,
+      "escala": 1.5,
+      "entrada": "fixa",
+      "frente": true,
+      "pegada": {
+        "ator": "dede-crianca",
+        "x": 34,
+        "y": 21
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "dedé ele tirou",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 989,
+          "y": 432,
+          "duracao": 0.3,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois guardou",
+            "offset": 0.62,
+            "vez": 1
+          },
+          "x": 1160,
+          "y": 478,
+          "duracao": 0.42,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois guardou",
+            "offset": 1.12,
+            "vez": 1
+          },
+          "x": 1130,
+          "y": 526,
+          "duracao": 0.35,
+          "arco": 0
+        }
+      ],
+      "ajustarAoRitmoDaFala": true
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.3,
+      "pose": "apresentar",
+      "segundos": 2.1
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "fechar os olhos",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "pose": "piscar",
+      "segundos": 3.6
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "zappy olhe",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 0.85
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "dedé ele tirou",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pose": "piscar",
+      "segundos": 1.5
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "carrinho depois",
+        "offset": 0.34,
+        "vez": 1
+      },
+      "pose": "surpresa",
+      "segundos": 0.9
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "responda com",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "e se ele guardar",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "pose": "pensar",
+      "segundos": 1.6
+    }
+  ],
+  "camera": [
+    {
+      "plano": "conjunto",
+      "alvo": "caixa-frente",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["carro1-2", "bola1-2", "carro2-2", "bola2-2", "zappy"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -23.231,
+          "dy": -2.954,
+          "escala": 1.0308
+        },
+        {
+          "ids": [
+            "caixa-dentro",
+            "caixa-frente",
+            "carro1-1",
+            "bola1-1",
+            "carro2-1",
+            "bola2-1",
+            "dede-crianca",
+            "mao"
+          ],
+          "dx": 562.0,
+          "dy": 176.0,
+          "escala": 0.8
+        }
+      ],
+      "ate": {
+        "fala": "agora ele vai",
+        "offset": -0.12,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "medio",
+      "alvo": "dede-crianca",
+      "zoom": 1.24,
+      "centroX": 960,
+      "centroY": 482,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "carro1-1",
+            "bola1-1",
+            "carro2-1",
+            "bola2-1",
+            "fundo-3",
+            "carro1-3",
+            "bola1-3",
+            "carro2-3",
+            "bola2-3",
+            "cartao-3",
+            "sinal-3",
+            "braco-3",
+            "helena",
+            "zappy"
+          ],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "agora ele vai",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "pode sair um carrinho",
+        "offset": -0.12,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "caixa-frente",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "carro1-2",
+            "bola1-2",
+            "carro2-2",
+            "bola2-2",
+            "fundo-4",
+            "carro1-4",
+            "bola1-4",
+            "carro2-4",
+            "bola2-4",
+            "cartao-4",
+            "helena",
+            "dede-crianca",
+            "zappy",
+            "mao"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["caixa-dentro", "caixa-frente", "carro1-3", "bola1-3", "carro2-3", "bola2-3"],
+          "dx": -698.4,
+          "dy": -264.4,
+          "escala": 1.32
+        },
+        {
+          "ids": ["braco-3"],
+          "dx": 0,
+          "dy": -900,
+          "escala": 2
+        }
+      ],
+      "de": {
+        "fala": "pode sair um carrinho",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e uma boneca",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "zappy",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "fundo-3",
+            "carro1-3",
+            "bola1-3",
+            "carro2-3",
+            "bola2-3",
+            "cartao-3",
+            "sinal-3",
+            "braco-3",
+            "fundo-5",
+            "helena",
+            "dede-crianca",
+            "mao"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["zappy"],
+          "dx": -224.286,
+          "dy": 71.0,
+          "escala": 1.1786
+        },
+        {
+          "ids": ["caixa-dentro", "caixa-frente", "carro1-4", "bola1-4", "carro2-4", "bola2-4"],
+          "dx": -542.4,
+          "dy": -3.4,
+          "escala": 1.02
+        }
+      ],
+      "de": {
+        "fala": "e uma boneca",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "não pode zappy",
+        "offset": 0.02,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "zoom": 1.12,
+      "centroX": 960,
+      "centroY": 500,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "fundo-4",
+            "carro1-4",
+            "bola1-4",
+            "carro2-4",
+            "bola2-4",
+            "cartao-4",
+            "fundo-6",
+            "carro1-6",
+            "bola1-6",
+            "carro2-6",
+            "bola2-6",
+            "cartao-6",
+            "sinal-6",
+            "dede-crianca",
+            "caixa-dentro",
+            "caixa-frente",
+            "mao"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 104.154,
+          "dy": -45.631,
+          "escala": 1.2462
+        },
+        {
+          "ids": ["zappy"],
+          "dx": -251.786,
+          "dy": 96.25,
+          "escala": 1.1161
+        }
+      ],
+      "de": {
+        "fala": "não pode zappy",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olhe dentro da caixa",
+        "offset": -0.06,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "caixa-frente",
+      "zoom": 1.6,
+      "centroX": 600,
+      "centroY": 700,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["fundo-5", "helena", "dede-crianca", "zappy", "mao"],
+          "ocultar": true
+        },
+        {
+          "ids": ["caixa-dentro", "caixa-frente", "carro1-6", "bola1-6", "carro2-6", "bola2-6"],
+          "dx": -698.4,
+          "dy": -264.4,
+          "escala": 1.32
+        }
+      ],
+      "de": {
+        "fala": "olhe dentro da caixa",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o que não está",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "caixa-frente",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "fundo-7",
+            "carro1-7",
+            "bola1-7",
+            "carro2-7",
+            "bola2-7",
+            "braco-7",
+            "helena",
+            "dede-crianca",
+            "zappy",
+            "mao"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["caixa-dentro", "caixa-frente", "carro1-6", "bola1-6", "carro2-6", "bola2-6"],
+          "dx": -698.4,
+          "dy": -264.4,
+          "escala": 1.32
+        }
+      ],
+      "de": {
+        "fala": "o que não está",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos ver",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "caixa-frente",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "fundo-6",
+            "carro1-6",
+            "bola1-6",
+            "carro2-6",
+            "bola2-6",
+            "cartao-6",
+            "sinal-6",
+            "carro1-8",
+            "bola1-8",
+            "carro2-8",
+            "bola2-8",
+            "helena",
+            "dede-crianca",
+            "zappy",
+            "mao"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["caixa-dentro", "caixa-frente", "carro1-7", "bola1-7", "carro2-7", "bola2-7"],
+          "dx": -388.0,
+          "dy": -322.0,
+          "escala": 1.4
+        },
+        {
+          "ids": ["braco-7"],
+          "dx": 0,
+          "dy": -900,
+          "escala": 2
+        }
+      ],
+      "de": {
+        "fala": "vamos ver",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ele tirou um",
+        "offset": -0.04,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "medio",
+      "alvo": "dede-crianca",
+      "zoom": 1.24,
+      "centroX": 960,
+      "centroY": 482,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "fundo-7",
+            "carro1-7",
+            "bola1-7",
+            "carro2-7",
+            "bola2-7",
+            "braco-7",
+            "helena",
+            "zappy"
+          ],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "ele tirou um",
+        "offset": -0.04,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "responda com",
+        "offset": -0.12,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "zoom": 1.4,
+      "centroX": 960,
+      "centroY": 440,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "carro1-8",
+            "bola1-8",
+            "carro2-8",
+            "bola2-8",
+            "fundo-10",
+            "carro1-10",
+            "bola1-10",
+            "carro2-10",
+            "bola2-10",
+            "cartao-10",
+            "sinal-10",
+            "dede-crianca",
+            "zappy",
+            "caixa-dentro",
+            "caixa-frente",
+            "mao"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 463.846,
+          "dy": -50.769,
+          "escala": 1.1538
+        }
+      ],
+      "de": {
+        "fala": "responda com",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora pode sair",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "caixa-frente",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "fundo-11",
+            "carro1-11",
+            "bola1-11",
+            "carro2-11",
+            "bola2-11",
+            "balao-11",
+            "helena",
+            "dede-crianca",
+            "zappy",
+            "mao"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["caixa-dentro", "caixa-frente", "carro1-10", "bola1-10", "carro2-10", "bola2-10"],
+          "dx": -698.4,
+          "dy": -264.4,
+          "escala": 1.32
+        }
+      ],
+      "de": {
+        "fala": "agora pode sair",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e se ele guardar",
+        "offset": -0.12,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "dede-crianca",
+      "zoom": 1.04,
+      "centroX": 960,
+      "centroY": 520,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "fundo-10",
+            "carro1-10",
+            "bola1-10",
+            "carro2-10",
+            "bola2-10",
+            "cartao-10",
+            "sinal-10",
+            "helena",
+            "zappy"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": [
+            "caixa-dentro",
+            "caixa-frente",
+            "carro1-11",
+            "bola1-11",
+            "carro2-11",
+            "bola2-11",
+            "dede-crianca",
+            "mao"
+          ],
+          "dx": -427.6,
+          "dy": -38.2,
+          "escala": 1.06
+        }
+      ],
+      "de": {
+        "fala": "e se ele guardar",
+        "offset": -0.12,
+        "vez": 1
+      }
+    }
+  ]
+}

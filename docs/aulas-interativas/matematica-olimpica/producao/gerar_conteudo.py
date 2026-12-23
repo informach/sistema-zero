@@ -205,8 +205,8 @@ def export_course(c,so_aulas=False):
         index.append(f'- {number}. [{lesson["titulo"]}]({ref}.roteiro.md)')
         script=[f'# Aula {number} · {lesson["titulo"]}\n',f'**Objetivo observável:** {lesson["objetivo"]}\n',f'**Pré-requisitos e apoio:** {lesson["prerequisitos"]} {c["apoio"]}\n','**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.\n','**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.\n']
         if faisca:
-            # Só a Faísca tem tomadas gravadas (aulas 1 a 5); as outras faixas em flat 2D ainda não.
-            situacao_voz = 'A equipe guarda as tomadas e o projeto editável no acervo de produção.' if c['band'] == 'faisca' and number in (1, 2, 3, 4, 5, 6, 7, 8, 9) else 'Nenhuma voz ou gravação está pronta.'
+            # Informe o acervo apenas para as aulas da Faísca já gravadas.
+            situacao_voz = 'A equipe guarda as tomadas e o projeto editável no acervo de produção.' if c['band'] == 'faisca' and number in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11) else 'Nenhuma voz ou gravação está pronta.'
             script[3:5]=[f'**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-{number:02d}.storyboard.md) e `producao-flat2d/cenas.json`. {situacao_voz}\n','**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.\n','**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.\n']
         if c['band']=='inventor' and faisca:
             # Inventor em flat 2D: a versão Inventor (11 e 12 anos) do acervo, e a vez é de quem assiste.
@@ -241,6 +241,8 @@ def export_course(c,so_aulas=False):
         if faisca and game:
             # O "Faça você" é o jogo do catálogo do core (AULAS_FAISCA ou AULAS_EXPLORADOR), posto no manifesto pelo faca-voce-<faixa>.ts.
             antes='Depois do vídeo 2, o jogo da '+('Faísca' if c['band']=='faisca' else 'aula')+', acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois.'
+            if c['band']=='faisca' and number==10:
+                antes='Depois do vídeo 2, a criança toca na peça que combina com a pista. Na segunda rodada, a peça precisa atender às duas pistas. O vídeo mostra as peças em suas posições iniciais sem indicar a resposta.'
             if c['band']=='faisca' and number==9:
                 antes='Depois do vídeo 2, o Zappy acompanha o jogo na página. O vídeo mostra as duas tarefas da semente, com as figuras misturadas e o calendário sem marcas. A criança decide a ordem e conta quantos dias passaram até o broto aparecer.'
             if c['band']=='construtor':antes+=' Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos.'
