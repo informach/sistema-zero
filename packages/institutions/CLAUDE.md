@@ -1,5 +1,33 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## As salas de jogo da turma (Multiplayer na escola, 23/12/2026, migration 0044)
+
+Contrato aprovado `@sistemazero/core/multiplayer/school-rooms`; recibo em
+`docs/qa/multiplayer/ESCOLA-MULTIPLAYER-20261223.md`. `InstitutionSchoolGameRoomsService` é a autoridade
+da escola (a turma, o combinado e o papel); as salas e o registro moram no serviço de salas.
+- **Coluna:** `classes.multiplayer_enabled` (padrão falso, o combinado "Os alunos jogam juntos
+  online"). Fica no `SchoolClassRecord`, NÃO na vista da turma do core: as telas leem pela aba.
+- **Quem age:** o professor só nas turmas em que dá aula (a de outra é 404) e a coordenação em todas
+  (`SchoolAccess.readAs`/`actAs`, que filtram os papéis do cabeçalho pelos de `STAFF`: a gestão que
+  também dá aula entra como professora); a gestão sozinha é 403 e só lê a Visão da unidade e o
+  registro em Relatórios. Encerrar, tirar e desligar conferem o vínculo no Auth na hora e valem com
+  a escola pausada (só tiram). O registro leva o papel conferido e o primeiro nome (`x-auth-user-name`).
+- **Rotas do espaço** (`school-game-rooms.routes.ts`): `GET …/classes/:classId/game-rooms`, `POST
+  …/game-rooms/:roomId/close` e `…/players/:profileId/remove` (`{reason, text?}`, a régua do core;
+  sem motivo, 400), `PUT …/game-rooms/switch` (`{enabled}`; desligar encerra as salas abertas da
+  turma; com o serviço de salas fora, grava e devolve `closedRooms: null`: a reconferência fecha em
+  até 5 min), `GET …/game-rooms/log?de=&ate=` (Relatórios) e `GET …/school/game-rooms` (o cartão).
+- **A pergunta do serviço de salas** (`POST /institutions/internal/multiplayer/school-standing`, sem
+  a borda, só com o token do par `MULTIPLAYER_SCHOOL_TOKEN` em `x-multiplayer-school-token`, sem
+  `Authorization` nem `x-auth-*`): a matrícula ATIVA numa turma vigente desta escola (a régua do
+  ranking), o combinado e a sessão do crachá no Auth (`schoolPlaySession`, rota
+  `/auth/internal/school/sessions/standing` pela borda). Devolve a turma, o apelido do crachá e o fim
+  do tempo do tablet, ou `not_enrolled`/`switched_off`/`session_ended`. Auth fora: 502 (nunca liberado).
+- **Cliente do serviço de salas:** `MultiplayerSchoolClient` (`MULTIPLAYER_SCHOOL_URL`); 404 vira
+  `SCHOOL_GAME_ROOM_GONE`, o resto `SCHOOL_GAME_ROOMS_UNAVAILABLE` (503).
+- Provas: `tests/application/institution-school-game-rooms.service.test.ts` e
+  `tests/integration/school-game-rooms-routes.test.ts` (o fake `gameRoomsTenant` do mundo das atividades).
+
 ## O "Para fazer" de casa lê a escola (12/12/2026, Marco B, B3, sem migration)
 
 - `GET /institutions/learner/school-activities` (`activities.routes.ts`, `homeLearner` em `auth.ts`):

@@ -2,6 +2,20 @@
 
 > **Orientação de entrada em 19/12/2026.** O aviso montado no aplicativo é `PlatformRenovationNotice`. O componente `ChildGuide` descrito no histórico não está montado. Para alterar a experiência atual, confira também `/ajuda/entrar`, `/como-fazer` e os tutoriais de [Como fazer](../../docs/como-fazer/README.md). O conteúdo editorial precisa de publicação própria.
 
+## A sala da turma no tablet (Multiplayer na escola, 23/12/2026)
+
+- **Início do tablet:** o cartão "Salas da turma" só com o combinado da turma ligado
+  (`readSchoolClassRooms`, `{enabled: false}` esconde). **`/escola/salas`** (`(tablet)`): "Salas da
+  turma <turma>", cada sala com "Pedir para entrar" ou "Sala cheia", relida a cada 5 s; desligado,
+  volta ao Início (`school-class-rooms-view.tsx`).
+- **`/escola/sala/[roomId]?g=`** (grupo `(sala-de-jogo)`, tela cheia, com a sessão do crachá e o
+  relógio do tablet): `SalaDeJogo escola` (as rotas `/api/escola/salas`, a volta às salas da turma,
+  "A escola encerrou esta sala." e "A escola tirou você desta sala." pelo `outcome`, nunca o motivo).
+  O relógio do tablet manda o fim da sessão (`sz:usage-tempo`) e a sala avisa 2 minutos antes.
+- BFF: `/api/escola/salas/*` e `/api/escola/pedidos/[requestId]` (atalhos de `schoolMultiplayer`).
+- O Estúdio do tablet ainda NÃO mostra "Jogar com a turma": abrir sala espera a origem da escola.
+- Testes: `tests/school-class-rooms.test.tsx` e `tests/school-game-room.test.tsx`.
+
 ## A sala de jogo da criança e o convidado (MP-45 e MP-46, 23/12/2026)
 
 - Tudo atrás de `MULTIPLAYER_FAMILY_CONTROLS=on` (`server/multiplayer-kids.ts`, a mesma chave do
