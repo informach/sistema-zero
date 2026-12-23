@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'fddc51bece167183fb954586c7874fbdc64d7f59'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '2b1222f741cc0a8245691d6c7aaf2424b188f3fa'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -36,7 +36,14 @@ jobs:
             /docs/aulas-interativas/**/*.manifesto.json
             /docs/aulas-interativas/**/*.biblioteca.json
       - uses: ./.github/actions/setup-railway
-      - name: capasCurso
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - name: Preparar adaptador privado do Admin
+        run: |
+          bun install --frozen-lockfile --ignore-scripts
+          bun build packages/admin/src/server/r2.ts --target node --format cjs --conditions react-server --minify --outfile /tmp/admin-catalogo.cjs
+      - name: piloto
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
