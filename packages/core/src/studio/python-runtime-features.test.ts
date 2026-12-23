@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import {
   PYTHON_MOLDA_SCENE_FEATURE,
+  PYTHON_MULTIPLAYER_PGZERO_FEATURE,
   PYTHON_MULTIPLAYER_TURTLE_FEATURE,
   PYTHON_PINTA_WORLD_FEATURE,
   PYTHON_PROJECT_MISSION_FEATURE,
@@ -39,5 +40,23 @@ test('Turtle Multiplayer support is explicit and does not require old releases t
   ])
   expect(
     StudioPythonRuntimeFeaturesSchema.safeParse(['python-multiplayer-pygame-v1']).success,
+  ).toBe(false)
+})
+
+test('Pygame Zero Multiplayer support is its own explicit mark, independent of the Turtle one', () => {
+  expect(StudioPythonRuntimeFeaturesSchema.parse([PYTHON_MULTIPLAYER_PGZERO_FEATURE])).toEqual([
+    'python-multiplayer-pgzero-v1',
+  ])
+  expect(
+    StudioPythonRuntimeFeaturesSchema.parse([
+      PYTHON_MULTIPLAYER_TURTLE_FEATURE,
+      PYTHON_MULTIPLAYER_PGZERO_FEATURE,
+    ]),
+  ).toEqual(['python-multiplayer-turtle-v1', 'python-multiplayer-pgzero-v1'])
+  expect(
+    StudioPythonRuntimeFeaturesSchema.safeParse([
+      PYTHON_MULTIPLAYER_PGZERO_FEATURE,
+      PYTHON_MULTIPLAYER_PGZERO_FEATURE,
+    ]).success,
   ).toBe(false)
 })
