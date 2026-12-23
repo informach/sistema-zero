@@ -1,0 +1,37 @@
+name: Conferir nove hosts do plano Python sem alterar staging
+on:
+  push:
+    branches: ['ops/catalogo-staging-20dez']
+    paths: ['.github/workflows/catalogo-staging-20dez.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: operacao-catalogo-staging-20dez
+  cancel-in-progress: false
+jobs:
+  catalogo:
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '3fc067042a744859d458544ffe54cb448ff39b73'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: objectives-python-promotion-51403556274
+          run-id: 51403556274
+          github-token: ${{ github.token }}
+          path: plan
+      - name: Verificar somente o plano de staging pelo hash aprovado
+        run: |
+          node --input-type=module <<'NODE'
+          import {createHash} from 'node:crypto'
+          import {readFileSync} from 'node:fs'
+          import assert from 'node:assert/strict'
+          const {planSha256,...rest}=JSON.parse(readFileSync('plan/staging-plan.json','utf8'))
+          const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x
+          const hash=x=>createHash('sha256').update(JSON.stringify(canonical(x))).digest('hex')
+          assert(planSha256==='abd8dbd401530be81d809437e7d5e256cec916dc8dbfd0c923c93f38137feb6e'&&hash(rest)===planSha256)
+          const {hosts}=rest.configuration
+          assert(hosts.length===9&&hosts.every(h=>h.origin==='https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev'))
+          console.log('PLANO_VALIDADO',hash(hosts),hash(hosts.slice().sort((a,b)=>a.runtime.releaseId.localeCompare(b.runtime.releaseId))))
+          NODE
