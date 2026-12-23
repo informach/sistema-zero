@@ -10,13 +10,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'af5c2c54c6e4cd571c74da7d3b5ca57c06852992'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '519e9cad1cdb983453592f3c09a6e54c307fac7c'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: c1aaa059ce7e9c31aed9c001eca637a670ef0d4d
+          ref: 729ed0e111f0d6a852fd6f92af3cfdd130d97f1f
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-railway
@@ -26,13 +26,13 @@ jobs:
             docs/aulas-interativas
       - uses: actions/checkout@v5
         with:
-          ref: 24dc70f3a7211dc7bc6d22f52355ada18c6873bd
+          ref: fc5c9723bc4bfc7cba22381d74ce0d8d20b0b81d
           persist-credentials: false
           path: anterior
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /docs/aulas-interativas/**/*.manifesto.json
-            /docs/aulas-interativas/**/*.biblioteca.json
+            /docs/aulas-interativas/faisca/*/publicacao-staging.json
       - uses: ./.github/actions/setup-railway
       - name: dez23matNova
         env:
@@ -73,7 +73,7 @@ jobs:
           const dir='docs/aulas-interativas/'
           const operator=readFileSync(dir+'educacao-financeira/_producao/cadastro-remoto.mjs','utf8')
           const math=dir+'matematica-olimpica/producao/'
-          const mail=execFileSync('git',['show','-s','--format=%ae','c1aaa059ce7e9c31aed9c001eca637a670ef0d4d'],{encoding:'utf8'}).trim().toLowerCase()
+          const mail=execFileSync('git',['show','-s','--format=%ae','729ed0e111f0d6a852fd6f92af3cfdd130d97f1f'],{encoding:'utf8'}).trim().toLowerCase()
           if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
           const comp=['basico','intermediario','avancado'].map(n=>read(dir+'faisca/computacao/bibliotecas/'+n+'.json'))
           async function verified(email){
@@ -98,7 +98,7 @@ jobs:
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
 
           import {createHash} from 'node:crypto'
-          const root=dir+'faisca/matematica-olimpica/'
+          const root='anterior/'+dir+'faisca/matematica-olimpica/'
           const data=read(root+'publicacao-staging.json')
           if(data.environment!=='staging'||data.courseSlug!=='matematica-olimpica-faisca'||data.lessons.length!==12)throw Error('origem')
           for(const l of data.lessons){
