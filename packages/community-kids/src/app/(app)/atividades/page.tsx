@@ -1,7 +1,7 @@
-import { ArrowLeft } from 'lucide-react'
-import Link from 'next/link'
 import { redirect } from 'next/navigation'
+import { KidsBackButton } from '@/components/kids/back-button'
 import { KidsBand } from '@/components/kids/kids-band'
+import { backToSection } from '@/components/kids/nav'
 import { type ParaFazerLook, ParaFazerPagina } from '@/components/kids/para-fazer/para-fazer'
 import { bandTheme, bandVisual } from '@/lib/band-visual'
 import { readKidsParaFazer, readMyCourseSlugs } from '@/server/para-fazer'
@@ -19,6 +19,8 @@ export const dynamic = 'force-dynamic'
 export default async function ParaFazerPage() {
   const session = await getSession()
   if (!session) redirect('/login')
+  const back = backToSection('/atividades')
+  const voltar = back && <KidsBackButton {...back} showLabel />
   const platform = await getKidsPlatformContext()
   const adulto = platform.presentationBand === 'realizador'
   const [view, courseSlugs] = await Promise.all([
@@ -35,14 +37,7 @@ export default async function ParaFazerPage() {
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
       <header className="flex flex-col gap-2">
-        <Link
-          href="/trilhas"
-          prefetch={false}
-          className="inline-flex min-h-11 w-fit items-center gap-2 font-extrabold text-(--sz-action)"
-        >
-          <ArrowLeft className="size-5" aria-hidden />
-          Aprender
-        </Link>
+        {voltar}
         <h1 className="sz-display text-[2.375rem] leading-tight">Para fazer</h1>
         <p className="m-0 font-bold text-(--sz-ink-muted) text-[1.0625rem]">
           {adulto
