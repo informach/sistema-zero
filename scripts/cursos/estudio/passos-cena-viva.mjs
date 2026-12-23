@@ -2,8 +2,8 @@
  * Faz, só com toques, o que a Helena manda em “Agora é a sua vez!” e guarda o projeto de cada parte.
  * Quem confere os objetivos é o `conferir-passos-cena-viva.ts`, que chama este arquivo.
  *
- * As partes seguem na mesma mesa, como na aula. O bloco vai sozinho para o lugar; o único arraste é o
- * do sino, em De novo, de novo!, porque a fala manda levar com o dedo.
+ * As partes seguem na mesma mesa, como na aula. O bloco vai sozinho para o lugar; só se arrasta o
+ * que a fala manda levar com o dedo: a segunda peça de um Repetir, que o toque põe do lado de fora.
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -12,6 +12,8 @@ import { resolve } from 'node:path'
 const { chromium } = createRequire(resolve('packages/studio/package.json'))('@playwright/test')
 const base = process.env.PLAYGROUND ?? 'http://127.0.0.1:5193'
 const [pasta, ...so] = process.argv.slice(2)
+/** O passo em que cada aula do curso começa (vem de `conferir-passos-cena-viva.ts`). */
+const AULAS = JSON.parse(process.env.AULAS)
 const MESA = '.blocklyWorkspace .blocklyBlockCanvas'
 
 const gaveta = (nome, bloco) => ['gaveta', nome, bloco]
@@ -41,29 +43,62 @@ export const PASSOS = {
     [['bloco', 'sz_cv_som'], gaveta('Jeito', /Carinha/), bandeira],
   ],
   'de-novo-de-novo': [
-    [gaveta('Repetir e decidir', /Repetir/), gaveta('Mover', /Pular/), bandeira],
-    [['campo', 'sz_cv_repetir', 0, 0, 'três'], bandeira],
+    [['fantasma'], gaveta('Repetir e decidir', /Repetir/), gaveta('Mover', /Pular/), bandeira],
+    [['campo', 'sz_cv_repetir', 0, 0, 'sempre'], bandeira],
+    // A segunda aula começa por quem deixou o sapo pulando sem parar.
     [
       ['parar'],
+      ['campo', 'sz_cv_repetir', 0, 0, 'três'],
       gaveta('Som', /Tocar/),
       bandeira,
       ['espera', 3000],
-      ['levar', 'sz_cv_nota', 'sz_cv_pular'],
-      bandeira,
     ],
+    [['levar', 'sz_cv_nota', 'sz_cv_pular'], bandeira],
   ],
   'acende-e-apaga': [
-    [gaveta('Quando', /tocar/i), gaveta('Jeito', /acend|acesa|luz/i), bandeira],
+    [['fantasma'], gaveta('Jeito', /acend/i), ['campo', 'sz_cv_luz', 0, 0, 'apaga'], bandeira],
+    [gaveta('Quando', /tocar/i), gaveta('Jeito', /acend/i), bandeira],
     [['personagem', 'gato'], gaveta('Quando', /acender/i), gaveta('Mover', /Pular/), bandeira],
-    [['bloco', 'sz_frame_cv_acender'], gaveta('Jeito', /Carinha/), bandeira],
+    [['bloco', 'sz_cv_pular'], gaveta('Jeito', /Carinha/), bandeira],
   ],
   'pega-tres-estrelas': [
-    [['bloco', 'sz_frame_cv_encostar'], gaveta('Cena', /estrela/i), bandeira],
-    [['bloco', 'sz_frame_cv_encostar'], gaveta('Som', /Som/), bandeira],
+    [['fantasma'], gaveta('Repetir e decidir', /Repetir/), gaveta('Mover', /Andar/), bandeira],
+    [
+      gaveta('Mover', /Pular/),
+      ['levar', 'sz_cv_pular', 'sz_cv_andar'],
+      ['campo', 'sz_cv_repetir', 0, 0, 'três'],
+      bandeira,
+      ['espera', 2500],
+    ],
+    [
+      ['personagem', 'estrela'],
+      gaveta('Quando', /Encost/),
+      gaveta('Mover', /Andar/),
+      bandeira,
+      ['espera', 3000],
+    ],
+    [['bloco', 'sz_cv_andar', 1], gaveta('Cena', /estrela/i), bandeira, ['espera', 3000]],
+    [['bloco', 'sz_cv_estrela'], gaveta('Som', /Som/), bandeira, ['espera', 3000]],
+    [
+      ['personagem', 'gato'],
+      gaveta('Quando', /Juntar/),
+      gaveta('Cena', /Fim/),
+      bandeira,
+      ['campo', 'sz_frame_cv_juntar', 0, 1, 'três'],
+      bandeira,
+      ['espera', 4000],
+    ],
     [['cenario', 'praia'], bandeira],
   ],
   'meu-jogo-na-mesa-3d': [
-    [gaveta('Quando', /Começar/), gaveta('Mover', /Andar/), gaveta('Mover', /Andar/), bandeira],
+    [
+      ['fantasma'],
+      gaveta('Mover', /Andar/),
+      bandeira,
+      ['campo', 'sz_cv_andar', 0, 1, 'duas'],
+      bandeira,
+    ],
+    [gaveta('Quando', /Encost/), gaveta('Cena', /estrela/i), gaveta('Som', /Som/), bandeira],
     [gaveta('Quando', /tocar/i), gaveta('Mover', /Pular/), bandeira],
     [bandeira],
   ],
@@ -93,10 +128,10 @@ async function percorrer(slug) {
       if (!(await alvo.count())) throw Error(`gaveta ${nome} sem ${bloco}: ${nomes}`)
       await alvo.tap({ position: { x: 36, y: 32 } })
     },
-    bloco: (tipo) =>
+    bloco: (tipo, qual = 0) =>
       p
         .locator(`${MESA} g.${tipo}`)
-        .first()
+        .nth(qual)
         .tap({ position: { x: 36, y: 32 } }),
     campo: async (tipo, qual, campo, opcao) => {
       const blocos = p.locator(`${MESA} g.${tipo}:not(.blocklyFlyout *)`)
@@ -160,7 +195,8 @@ async function percorrer(slug) {
     await abrir(1)
     for (const [i, toques] of PASSOS[slug].entries()) {
       // Conferir também a entrada independente, sem histórico da aula anterior.
-      if (slug === 'o-caminho-da-estrela' && i === 2) await abrir(2)
+      const aula = AULAS[slug].indexOf(i) + 1
+      if (aula > 1) await abrir(aula)
       for (const [acao, ...dados] of toques) {
         try {
           await fazer[acao](...dados)

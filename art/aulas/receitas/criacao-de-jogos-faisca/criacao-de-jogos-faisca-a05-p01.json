@@ -1,0 +1,736 @@
+{
+  "versao": 1,
+  "cenario": "faisca-fin-quarto",
+  "marca": false,
+  "som": {
+    "efeitos": [
+      {
+        "em": 12.87,
+        "efeito": "clique",
+        "volume": 0.68
+      },
+      {
+        "em": 20.97,
+        "efeito": "sinal",
+        "volume": 0.38
+      },
+      {
+        "em": 37.58,
+        "efeito": "clique",
+        "volume": 0.55
+      },
+      {
+        "em": 42.64,
+        "efeito": "clique",
+        "volume": 0.55
+      }
+    ]
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 295,
+      "y": 78,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 712,
+      "y": 187,
+      "escala": 0.99
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Cadê o meu chinelo neste escuro?",
+      "tomada": "fala-debinha-luz-1"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Encontrar o chinelo junto à cama depois de acender a luz",
+      "ilustracao": "painel-chinelo-1"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "fundo-1",
+      "arte": "faisca-cv-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "ate": 0.61,
+      "frente": false,
+      "fundoIntegral": true,
+      "seca": true
+    },
+    {
+      "id": "fundo-quarto-1",
+      "arte": "faisca-cv-luz-quarto",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": 0.61,
+      "ate": 31.51,
+      "frente": false,
+      "fundoIntegral": true,
+      "seca": true
+    },
+    {
+      "id": "fundo-2",
+      "arte": "faisca-cv-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": 30.91,
+      "frente": false,
+      "fundoIntegral": true
+    },
+    {
+      "id": "painel-chinelo-1",
+      "arte": "faisca-cv-luz-chinelo",
+      "x": 1072,
+      "y": 798,
+      "escala": 1,
+      "entrada": "fixa",
+      "ate": 31.51,
+      "frente": false
+    },
+    {
+      "id": "painel-noite0-1",
+      "arte": "faisca-cv-luz-noite",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": 0.61,
+      "ate": 12.87,
+      "frente": false,
+      "fundoIntegral": true,
+      "seca": true
+    },
+    {
+      "id": "painel-noite1-1",
+      "arte": "faisca-cv-luz-noite",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": 26.42,
+      "ate": 27.57,
+      "frente": false,
+      "fundoIntegral": true,
+      "seca": true
+    },
+    {
+      "id": "painel-botao0-1",
+      "arte": "faisca-cv-luz-botao0",
+      "x": 881,
+      "y": 464,
+      "escala": 0.82,
+      "entrada": "fixa",
+      "de": 0.61,
+      "ate": 12.87,
+      "frente": false,
+      "seca": true
+    },
+    {
+      "id": "painel-clara1-1",
+      "arte": "faisca-cv-luz-clara",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": 12.87,
+      "ate": 26.42,
+      "frente": false,
+      "fundoIntegral": true,
+      "seca": true
+    },
+    {
+      "id": "painel-botao1-1",
+      "arte": "faisca-cv-luz-botao1",
+      "x": 881,
+      "y": 464,
+      "escala": 0.82,
+      "entrada": "fixa",
+      "de": 12.87,
+      "ate": 26.42,
+      "frente": false,
+      "seca": true
+    },
+    {
+      "id": "painel-botao2-1",
+      "arte": "faisca-cv-luz-botao0",
+      "x": 881,
+      "y": 464,
+      "escala": 0.82,
+      "entrada": "fixa",
+      "de": 26.42,
+      "ate": 27.57,
+      "frente": false,
+      "seca": true
+    },
+    {
+      "id": "painel-clara3-1",
+      "arte": "faisca-cv-luz-clara",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": 27.57,
+      "ate": 31.21,
+      "frente": false,
+      "fundoIntegral": true,
+      "seca": true
+    },
+    {
+      "id": "painel-botao3-1",
+      "arte": "faisca-cv-luz-botao1",
+      "x": 881,
+      "y": 464,
+      "escala": 0.82,
+      "entrada": "fixa",
+      "de": 27.57,
+      "ate": 31.21,
+      "frente": false,
+      "seca": true
+    },
+    {
+      "id": "jogo-pronto-2",
+      "arte": "faisca-cv-luz-pronto",
+      "x": 676,
+      "y": 116,
+      "escala": 1.2,
+      "entrada": "fixa",
+      "de": 30.91,
+      "frente": true
+    },
+    {
+      "id": "ator-lampada-2",
+      "arte": "faisca-cv-ator-lampada",
+      "x": 1462.87,
+      "y": 422.65,
+      "escala": 0.8786440677966102,
+      "entrada": "fixa",
+      "de": 30.91,
+      "frente": true
+    },
+    {
+      "id": "ator-gato-2",
+      "arte": "faisca-cv-ator-gato",
+      "x": 944.47,
+      "y": 554.45,
+      "escala": 0.8786440677966102,
+      "entrada": "fixa",
+      "de": 30.91,
+      "frente": true,
+      "mover": [
+        {
+          "em": 43.66,
+          "x": 944.47,
+          "y": 518.58,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": 43.73,
+          "x": 944.47,
+          "y": 492.95,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": 43.8,
+          "x": 944.47,
+          "y": 477.58,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": 43.87,
+          "x": 944.47,
+          "y": 472.45,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": 43.94,
+          "x": 944.47,
+          "y": 477.58,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": 44.01,
+          "x": 944.47,
+          "y": 492.95,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": 44.08,
+          "x": 944.47,
+          "y": 518.58,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": 44.15,
+          "x": 944.47,
+          "y": 554.45,
+          "duracao": 0.0692,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "ator-escuro-2",
+      "arte": "faisca-cv-luz-escuro",
+      "x": 733.6,
+      "y": 272.41,
+      "escala": 0.8786440677966102,
+      "entrada": "fixa",
+      "de": 37.58,
+      "ate": 42.64,
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-achou-1",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 1033,
+      "y": 710,
+      "escala": 2.4,
+      "entrada": "fixa",
+      "de": 20.85,
+      "ate": 24.11,
+      "frente": true,
+      "seca": true,
+      "bordaLivre": true
+    },
+    {
+      "id": "contorno-bandeira-2",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 683,
+      "y": 116,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": 36.24,
+      "ate": 37.78,
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-lampada-2",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 1440.2,
+      "y": 399.1,
+      "escala": 1.18,
+      "entrada": "fixa",
+      "de": 39.93,
+      "ate": 42.84,
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "toque7-2",
+      "arte": "faisca-cv-toque",
+      "x": 701,
+      "y": 134,
+      "escala": 0.7,
+      "entrada": "fixa",
+      "de": 37.58,
+      "ate": 37.88,
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "toque8-2",
+      "arte": "faisca-cv-toque",
+      "x": 1469.2,
+      "y": 428.1,
+      "escala": 0.7,
+      "entrada": "fixa",
+      "de": 42.64,
+      "ate": 42.94,
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "mao-2",
+      "arte": "faisca-cv-mao",
+      "x": 1461.56,
+      "y": 1105.12,
+      "escala": 0.62,
+      "entrada": "fixa",
+      "de": 36.22,
+      "frente": true,
+      "mover": [
+        {
+          "em": 37.03,
+          "x": 704.56,
+          "y": 161.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 37.85,
+          "x": 391.56,
+          "y": 905.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 42.09,
+          "x": 1472.76,
+          "y": 455.22,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 42.83,
+          "x": 1461.56,
+          "y": 1105.12,
+          "duracao": 0.5,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.1,
+      "pose": "aceno",
+      "segundos": 0.81
+    },
+    {
+      "ator": "helena",
+      "em": 1.2,
+      "pose": "apresentar",
+      "segundos": 1.25
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": 0.81,
+      "pose": "cara-preocupada",
+      "segundos": 11.91
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": 4.37,
+      "pose": "olhar",
+      "segundos": 1.66,
+      "alvo": "painel-chinelo-1"
+    },
+    {
+      "ator": "helena",
+      "em": 7.13,
+      "pose": "cara-curiosa",
+      "segundos": 2.78
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": 12.65,
+      "pose": "pressionar",
+      "segundos": 0.74,
+      "alvo": "painel-botao0-1"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": 13.34,
+      "pose": "cara-surpresa",
+      "segundos": 1.41
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": 15.23,
+      "pose": "cara-curiosa",
+      "segundos": 5.56
+    },
+    {
+      "ator": "helena",
+      "em": 17.83,
+      "pose": "e-agora",
+      "segundos": 1.32,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": 19.21,
+      "pose": "cara-curiosa",
+      "segundos": 1.42,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": 22.42,
+      "pose": "cara-feliz",
+      "segundos": 1.89
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": 22.85,
+      "pose": "pular",
+      "segundos": 0.7
+    },
+    {
+      "ator": "helena",
+      "em": 28.99,
+      "pose": "apresentar",
+      "segundos": 1.56
+    },
+    {
+      "ator": "helena",
+      "em": 32.08,
+      "pose": "apontar-d",
+      "segundos": 1.38,
+      "alvo": "ator-lampada-2"
+    },
+    {
+      "ator": "helena",
+      "em": 45.11,
+      "pose": "apresentar",
+      "segundos": 1.35
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 1.91,
+      "centroX": 960,
+      "centroY": 325,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 659.825,
+          "dy": -29.368,
+          "escala": 1.0175
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 1048.0,
+          "dy": 0.0,
+          "escala": 1.0
+        }
+      ],
+      "ate": 0.61
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [],
+      "de": 0.61,
+      "ate": 4.04
+    },
+    {
+      "plano": "proximo",
+      "alvo": "debinha-crianca",
+      "zoom": 3.41,
+      "centroX": 710,
+      "centroY": 360,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -170.0,
+          "dy": 0.0,
+          "escala": 1.0
+        }
+      ],
+      "de": 4.04,
+      "ate": 6.81
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1.6,
+      "centroX": 602,
+      "centroY": 431,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [],
+      "de": 6.81,
+      "ate": 10.52
+    },
+    {
+      "plano": "proximo",
+      "alvo": "debinha-crianca",
+      "zoom": 2.365,
+      "centroX": 810,
+      "centroY": 448,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -170.0,
+          "dy": 0.0,
+          "escala": 1.0
+        }
+      ],
+      "de": 10.52,
+      "ate": 13.36
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [],
+      "de": 13.36,
+      "ate": 20.81
+    },
+    {
+      "plano": "proximo",
+      "alvo": "painel-chinelo-1",
+      "zoom": 2.299,
+      "centroX": 1219,
+      "centroY": 788,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [],
+      "de": 20.81,
+      "ate": 22.41
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "debinha-crianca",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [],
+      "de": 22.41,
+      "ate": 24.5
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "debinha-crianca",
+      "zoom": 1.28,
+      "centroX": 1108,
+      "centroY": 465,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [],
+      "de": 24.5,
+      "ate": 28.77
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "fundo-2",
+            "jogo-pronto-2",
+            "ator-lampada-2",
+            "ator-gato-2",
+            "ator-escuro-2",
+            "contorno-bandeira-2",
+            "contorno-lampada-2",
+            "toque7-2",
+            "toque8-2",
+            "mao-2"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 28.77,
+      "ate": 31.21
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "fundo-1",
+            "fundo-quarto-1",
+            "painel-chinelo-1",
+            "painel-noite0-1",
+            "painel-noite1-1",
+            "painel-botao0-1",
+            "painel-clara1-1",
+            "painel-botao1-1",
+            "painel-botao2-1",
+            "painel-clara3-1",
+            "painel-botao3-1",
+            "contorno-achou-1",
+            "debinha-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 31.21,
+      "ate": 36.02
+    },
+    {
+      "plano": "proximo",
+      "alvo": "jogo-pronto-2",
+      "zoom": 1.391,
+      "centroX": 1212,
+      "centroY": 478,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 36.02,
+      "ate": 44.63
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 44.63
+    }
+  ],
+  "esperaViva": true
+}

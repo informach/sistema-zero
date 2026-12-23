@@ -1025,6 +1025,34 @@
       "bordaLivre": true
     },
     {
+      "id": "mao-mostra-1",
+      "arte": "faisca-cv-mao",
+      "x": 1141.56,
+      "y": 1095.12,
+      "escala": 0.62,
+      "entrada": "fixa",
+      "de": 41.05,
+      "ate": 48.53,
+      "frente": true,
+      "mover": [
+        {
+          "em": 41.05,
+          "x": 1527.66,
+          "y": 489.74,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 42.8,
+          "x": 1141.56,
+          "y": 1095.12,
+          "duracao": 0.5,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
       "id": "mao-2",
       "arte": "faisca-cv-mao",
       "x": 926.56,
@@ -1352,6 +1380,7 @@
             "contorno-reteste-1",
             "contorno-falta-1",
             "ator-gato-1",
+            "mao-mostra-1",
             "ator-rastro1-1",
             "ator-rastro2-1"
           ],

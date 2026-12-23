@@ -115,15 +115,31 @@ def parte1():
     c.peca('contorno-bola','contorno-redondo',1466,312,1.64,de=t(2.85),ate=t(4.55),seca=True)
     k.gesto('helena',.04,'aceno',.81)
     k.gesto('helena',t(2.55),'apresentar',1.55)
+    # A bola está longe; na hora de contar o plano, ela já está animada.
+    k.gesto(D,t(2.3),'cara-preocupada',2.85)
     k.gesto(D,t(5.84),'apresentar',1.53)
     k.gesto('helena',t(8.78),'apresentar',1.68)
     k.som(t(3.24),'passarinho',.28)
-    c=k.cena(a,b)
+    c=k.cena(a,b,elenco=['helena',D])
     quintal(c)
     trilha(c,False,[11.71,13.28,22.62])
-    c.plano('conjunto','ator-passos',*quadro(k,1194,530,1440),ate=t(15.00))
-    c.plano('proximo','cartao-bola',*quadro(k,1330,532,1148),de=t(15.00),ate=t(21.52))
+    def some(*quem):
+        c.planos[-1]['compor'].append(dict(ids=[*quem],ocultar=True))
+    # Na pergunta, a Debinha de verdade fica no lugar da figura do tabuleiro.
+    viva=(D,1480,500.58,.46)
+    c.plano('conjunto','ator-passos',*quadro(k,1194,530,1440),ate=t(14.62))
+    some('helena',D)
+    c.plano('conjunto','helena',de=t(14.62),ate=t(17.42),atores=[('helena',312,150,1.06),viva])
+    some('ator-passos-2')
+    c.plano('proximo','cartao-bola',*quadro(k,1330,532,1148),de=t(17.42),ate=t(21.52),atores=[viva])
+    some('helena','ator-passos-2')
     c.plano('conjunto','ator-passos',*quadro(k,1194,527,1440),de=t(21.52))
+    some('helena',D)
+    k.r['esperaViva']=True
+    k.gesto('helena',t(14.95),'apontar-d',2.1,'ator-passos-2')
+    k.gesto(D,t(17.5),'cara-curiosa',3.9,junto=True)
+    for em in (18.3,20):
+        k.gesto(D,t(em),'e-agora',1.05,junto=True)
     k.som(t(23.32),'sinal',.45)
     for i,(em,x,y) in enumerate([(26.4,1140,812),(27.18,1480,812),(28,1480,472)]):
         c.anel(f'contorno-passo{i}',x,y,.74,t(em),[])
@@ -274,6 +290,9 @@ def parte2():
     anel(c,'reteste',765,199,37.16,38.23,.67)
     anel(c,'falta',*alvo(c,3,2),29.58,32.61,.61)
     percurso(c,[(27.6,2,2),(38.91,1,2),(40.81,2,2),(41.45,3,2)])
+    # A mão mostra como se aponta, com a ponta do dedo embaixo do gato, e sai antes da segunda pergunta.
+    x,y=alvo(c,3,2)
+    c.mao(t(42.55),(t(43.1),c.p(x,y+26),False),sai=t(44.3),fora=(1180,1110),id='mao-mostra')
     rastro(c,1,41.2)
     rastro(c,2,41.86)
     c=editor(k,2,inicio=49.73)

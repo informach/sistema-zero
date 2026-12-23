@@ -59,7 +59,7 @@ Duração estimada: 47 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Tocou, pulou!” | conjunto | O Estúdio com Ao tocar e Pular. A mão toca no gato, e ele pula. | Helena `comemorar` | blocos | retomar |
-| 2 | “uma… duas!” | médio da professora | A Helena bate palma duas vezes, no ritmo da fala, e para. **Pausa de 3 s** para a criança bater. | Helena `palma`; Helena `escuta` | fundo | ouvir o som com o corpo |
+| 2 | “uma… duas!” | médio da professora | A Helena bate palma duas vezes, no ritmo da fala. Na **pausa de 3 s na fala**, ela bate as duas de novo, devagar, com o som e os números 1 e 2: a criança bate com ela. | Helena `palma`; Helena `escuta` | fundo | ouvir o som com o corpo |
 | 3 | “Os sons moram na gaveta rosa,” | conjunto | A mão toca na gaveta rosa, e ela abre. | só a voz da Helena | blocos | onde procurar |
 | 4 | “ele encaixa embaixo do Pular.” | próximo | A mão toca no Som. Ele encaixa embaixo do Pular e ganha um contorno. | só a voz da Helena | Ao tocar e Pular | encaixe |
 | 5 | “agora são duas coisas.” | detalhe | O Pular acende e fica aceso; depois o Som acende. Contados um a um. | só a voz da Helena | bloco Ao tocar | um toque, duas respostas |
@@ -81,10 +81,10 @@ Duração estimada: 61 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estu
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Mostra para mim a cara que você faz!” | médio da professora | A Helena se aproxima da câmera e espera. **Pausa de 4 s.** | Helena `escuta` | fundo | reconhecer o que sente |
-| 2 | “Eu faço assim: surpresa!” | médio da professora | A Helena abre os olhos e a boca. | Helena `surpresa` | fundo | mostrar um jeito |
+| 1 | “Mostra para mim a cara que você faz!” | médio da professora | A Helena se aproxima da câmera e espera com cara de curiosa: uma sobrancelha sobe. **Pausa de 4 s.** Ela só mostra a dela depois. | Helena `escuta` | fundo | reconhecer o que sente |
+| 2 | “Eu faço assim: surpresa!” | médio da professora | Cara de surpresa: sobrancelhas no alto, olhos grandes e boca redonda. | Helena `surpresa` | fundo | mostrar um jeito |
 | 3 | “As carinhas moram na gaveta roxa.” | conjunto | O Estúdio entra. A mão toca na gaveta roxa, e o bloco da Carinha aparece. | só a voz da Helena | blocos | onde procurar |
-| 4 | “Tem feliz, triste, brava e surpresa.” | detalhe | O bloco da Carinha já está na mesa, com o menu aberto. Cada carinha ganha um contorno quando é falada. Nenhuma fica escolhida. | só a voz da Helena | menu | conhecer as opções |
+| 4 | “Tem feliz, triste, brava e surpresa.” | detalhe | O bloco da Carinha já está na mesa, com o menu aberto, e a Helena aparece de perto, ao lado. Cada carinha ganha um contorno quando é falada, e a Helena faz a mesma cara. Nenhuma fica escolhida. | só a voz da Helena | menu | conhecer as opções |
 | 5 | “aparecem outros sons: o sino e o bicho.” | detalhe | A mão toca na palma do Som e o menu abre. O sino e o bicho ganham um contorno, um por vez. Nenhum som toca. | só a voz da Helena | menu | conhecer as opções |
 | 6 | “Posso escolher qualquer um?” | conjunto | O Estúdio sai. O Zappy chega voando perto da Helena e pergunta. | Zappy fala | menus | a pergunta que a criança faria |
 | 7 | “como vai ficar quando você tocar nele?” | conjunto | A Helena ao lado do Estúdio. O gato parado no palco, sem carinha nova. **Pausa de 3 s.** | Helena `escuta` | tudo | escolher |

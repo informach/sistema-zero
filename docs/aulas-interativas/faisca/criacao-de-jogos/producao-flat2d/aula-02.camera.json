@@ -27,27 +27,36 @@
   },
   "criacao-de-jogos-faisca-a02-p03": {
     "Tocou, pulou!": "Helena ao lado do Estúdio. A mão toca e o gato pula, sem som.",
-    "uma… duas!": "Helena em plano médio. As duas palmas acabam antes da pausa de três segundos.",
-    "Os sons moram na gaveta rosa": "Aproximar gavetas e mesa. A mão abre a gaveta da música.",
+    "uma… duas!": "A Helena bate palma duas vezes, no ritmo da fala. Na pausa de 3 s na fala, ela bate as duas de novo, devagar, com o som e os números 1 e 2: a criança bate com ela.",
+    "Os sons moram na gaveta rosa,": "A mão toca na gaveta rosa, e ela abre.",
     "ele encaixa embaixo do Pular.": "O Som sai da gaveta e encaixa.",
     "agora são duas coisas.": "Contornar o Pular e, depois, o Som.",
-    "Que duas coisas": "Abrir para o palco. Três segundos sem contorno e sem som.",
+    "Que duas coisas o gato vai fazer quando você tocar nele?": "Os destaques apagam e o gato espera. Pausa de 3 s. Nenhum som toca.",
     "Ele pula e faz um som!": "Só depois da pausa, contornar um bloco em cada palavra.",
     "Agora é a sua vez!": "Ao tocar e Pular já estão na mesa. A mão abre a gaveta rosa e toca no Som.",
+    "Ponha o Som embaixo do Pular.": "A mão toca a gaveta rosa e o Som, que encaixa embaixo do Pular.",
+    "Toque na bandeira verde e, depois,": "A mão toca a bandeira verde, em cima do jogo. O gato continua parado, esperando.",
     "no gato. Funcionou?": "Palco de perto: o gato pula e, em seguida, a palma toca.",
-    "Toque em Verificar projeto.": "Ir até a faixa Objetivos do projeto sem deslocar o botão."
+    "Toque em Verificar projeto.": "Ir até a faixa Objetivos do projeto sem deslocar o botão.",
+    "Os sons moram na gaveta rosa": "Aproximar gavetas e mesa. A mão abre a gaveta da música.",
+    "Que duas coisas": "Abrir para o palco. Três segundos sem contorno e sem som."
   },
   "criacao-de-jogos-faisca-a02-p04": {
-    "Mostra para mim a cara que você faz!": "Aproximar da Helena. Quatro segundos parados.",
-    "surpresa!": "O rosto da Helena de perto.",
+    "Mostra para mim a cara que você faz!": "A Helena se aproxima da câmera e espera com cara de curiosa: uma sobrancelha sobe. Pausa de 4 s. Ela só mostra a dela depois.",
+    "Eu faço assim: surpresa!": "Cara de surpresa: sobrancelhas no alto, olhos grandes e boca redonda.",
     "As carinhas moram na gaveta roxa.": "Do Estúdio inteiro para as gavetas.",
-    "Tem feliz, triste, brava e surpresa.": "O menu ocupa o quadro. Só a carinha falada ganha contorno.",
-    "aparecem outros sons": "Mesmo quadro. A mão abre o menu e sai antes do sino e do bicho.",
+    "Tem feliz, triste, brava e surpresa.": "O bloco da Carinha já está na mesa, com o menu aberto, e a Helena aparece de perto, ao lado. Cada carinha ganha um contorno quando é falada, e a Helena faz a mesma cara. Nenhuma fica escolhida.",
+    "aparecem outros sons: o sino e o bicho.": "A mão toca na palma do Som e o menu abre. O sino e o bicho ganham um contorno, um por vez. Nenhum som toca.",
     "Posso escolher qualquer um?": "Helena e Zappy, sem o Estúdio.",
     "como vai ficar quando você tocar nele?": "Helena ao lado do Estúdio. Três segundos parados.",
+    "Agora é a sua vez!": "A Helena volta. A mesa tem o Ao tocar, o Pular e o Som, como no jogo da criança.",
     "experimente outro som ou uma carinha.": "A mão abre e fecha o menu do Som e, depois, a gaveta roxa. Nada fica escolhido.",
+    "Toque na bandeira verde e, depois,": "A mão toca a bandeira verde, em cima do jogo. O gato continua parado, esperando.",
+    "no gato. Quando ficar do seu jeito,": "A mão toca o gato do palco. Ele pula e o som toca.",
     "toque em Enviar meu projeto.": "Aproximar a barra de cima, com Recomeçar e Reduzir à vista.",
     "conte como foi montar o seu jogo.": "A janela inteira. O contorno fica na pergunta e o botão Falar não ganha destaque.",
-    "Depois, toque em Enviar.": "Destacar e tocar o Enviar da janela, com a caixinha vazia."
+    "Depois, toque em Enviar.": "Destacar e tocar o Enviar da janela, com a caixinha vazia.",
+    "surpresa!": "O rosto da Helena de perto.",
+    "aparecem outros sons": "Mesmo quadro. A mão abre o menu e sai antes do sino e do bicho."
   }
 }

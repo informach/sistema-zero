@@ -488,8 +488,23 @@ const AULAS = [
     slug: 'de-novo-de-novo',
     gavetas: ['Mover', 'Som', 'Repetir e decidir'],
     menus: [['sz_cv_repetir', 0, 'vezes']],
+    // O Repetir muda de número e cresce com o que está dentro: [nome, vezes, blocos de dentro, bloco de fora].
+    variacoes: [
+      ['vazio', '2', [], null],
+      ['dois', '2', ['sz_cv_pular'], null],
+      ['tres', '3', ['sz_cv_pular'], 'sz_cv_nota'],
+      ['sempre', 'sempre', ['sz_cv_pular'], null],
+      ['cheio', '3', ['sz_cv_pular', 'sz_cv_nota'], null],
+    ],
   },
-  { slug: 'acende-e-apaga', gavetas: ['Quando', 'Mover', 'Jeito'], menus: [] },
+  {
+    slug: 'acende-e-apaga',
+    gavetas: ['Quando', 'Mover', 'Jeito'],
+    menus: [
+      ['sz_cv_luz', 0, 'luz'],
+      ['sz_cv_cara', 0, 'caras'],
+    ],
+  },
   { slug: 'pega-tres-estrelas', gavetas: ['Som', 'Cena'], menus: [] },
   { slug: 'meu-jogo-na-mesa-3d', gavetas: ['Quando', 'Mover'], menus: [] },
 ]
@@ -508,7 +523,7 @@ const FORA_DA_BASE = [
 ]
 
 const navegador = await chromium.launch()
-async function capturar({ slug, gavetas, menus }) {
+async function capturar({ slug, gavetas, menus, variacoes = [] }) {
   const p = await navegador.newPage({ viewport: { width: 1280, height: 800 }, hasTouch: true })
   const abrir = async () => {
     await p.goto(`${base}/aula?faixa=faisca&aula=${slug}/aula-1`, { timeout: 60000 })
@@ -534,6 +549,23 @@ async function capturar({ slug, gavetas, menus }) {
     fora: [...FORA_DA_BASE, '.sz-cv-fantasma', '.sz-pro-pill', '.blocklyTrash'],
   })
   pecas.fantasma = await ler({ seletor: '.sz-cv-fantasma', fora: ['.sz-cv-fantasma__mao'] })
+  if (slug === 'acende-e-apaga') {
+    await p.getByRole('button', { name: 'gato', exact: true }).tap()
+    await p.waitForTimeout(450)
+    pecas['base-gato'] = await ler({
+      seletor: 'body',
+      fora: [...FORA_DA_BASE, '.sz-cv-fantasma', '.sz-pro-pill', '.blocklyTrash'],
+    })
+    await p.getByRole('treeitem', { name: 'Quando', exact: true }).tap()
+    await p.waitForTimeout(450)
+    const indice = await p
+      .locator('.blocklyFlyout')
+      .evaluateAll((l) => l.findIndex((el) => el.getBoundingClientRect().width > 0))
+    pecas['gaveta-gato'] = await ler({ seletor: '.blocklyFlyout', indice })
+    await p.touchscreen.tap(560, 740)
+    await p.touchscreen.tap(757, 603)
+    await p.waitForTimeout(450)
+  }
   const quadro = quadroDoJogo()
   const moldura = await p.locator('iframe').first().boundingBox()
   pecas.palco = await quadro.evaluate(desenhar, { seletor: 'body' })
@@ -608,6 +640,42 @@ async function capturar({ slug, gavetas, menus }) {
     pecas[`menu-${nome}`] = await ler({ seletor: '.blocklyDropDownDiv' })
     await p.keyboard.press('Escape')
     await p.waitForTimeout(250)
+  }
+  const projeto = manifesto.blocks.find((b) => b.key === 'projeto').content.initialProject
+  for (const [nome, vezes, dentro, fora] of variacoes) {
+    const fila = (tipos) =>
+      tipos.reduceRight(
+        (next, type) => ({
+          block: {
+            type,
+            ...(type === 'sz_cv_nota' && { fields: { NOTA: 'do' } }),
+            ...(next && { next }),
+          },
+        }),
+        undefined,
+      )
+    const comecar = projeto.blocksState.blocks.blocks[0]
+    comecar.next = {
+      block: {
+        type: 'sz_cv_repetir',
+        fields: { VEZES: vezes },
+        ...(dentro.length && { inputs: { FAZER: fila(dentro) } }),
+        ...(fora && { next: fila([fora]) }),
+      },
+    }
+    await abrir()
+    await parar()
+    const tipos = ['sz_cv_repetir', ...(nome === 'dois' ? ['sz_cv_pular'] : []), 'sz_cv_nota']
+    for (const tipo of tipos) {
+      const alvo = p.locator(`${MESA} g.${tipo}`).first()
+      if (!(await alvo.count())) continue
+      await alvo.evaluate((el) => el.setAttribute('data-captura', ''))
+      pecas[`variacao-${nome}-${tipo}`] = await ler({
+        seletor: '[data-captura]',
+        fora: ['[data-captura] .blocklyDraggable'],
+      })
+      await alvo.evaluate((el) => el.removeAttribute('data-captura'))
+    }
   }
   await p.close()
   return [slug, pecas]

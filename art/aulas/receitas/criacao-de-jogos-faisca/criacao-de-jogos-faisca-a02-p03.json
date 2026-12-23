@@ -1146,6 +1146,48 @@
       "seca": true
     },
     {
+      "id": "sai-junto-1-2",
+      "arte": "faisca-cv-conta-1",
+      "x": 1290,
+      "y": 190,
+      "escala": 0.82,
+      "entrada": "fixa",
+      "de": {
+        "fala": "duas os sons",
+        "offset": 0.9,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "duas os sons",
+        "offset": 1.88,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true,
+      "junto": true
+    },
+    {
+      "id": "sai-junto-2-2",
+      "arte": "faisca-cv-conta-2",
+      "x": 1290,
+      "y": 190,
+      "escala": 0.82,
+      "entrada": "fixa",
+      "de": {
+        "fala": "duas os sons",
+        "offset": 1.9,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "duas os sons",
+        "offset": 2.88,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true,
+      "junto": true
+    },
+    {
       "id": "sai-som-3",
       "arte": "faisca-cv-toca-que-eu-pulo-som-palma",
       "x": 440.25,
@@ -1619,11 +1661,43 @@
     {
       "ator": "helena",
       "em": {
-        "fala": "os sons moram",
-        "offset": 0.6,
+        "fala": "duas os sons",
+        "offset": 0.95,
         "vez": 1
       },
-      "pose": "repouso"
+      "pose": "palma",
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "duas os sons",
+        "offset": 1.95,
+        "vez": 1
+      },
+      "pose": "palma",
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "duas os sons",
+        "offset": 2.65,
+        "vez": 1
+      },
+      "pose": "repouso",
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "duas os sons",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "pose": "cara-feliz",
+      "segundos": 2.85,
+      "junto": true
     },
     {
       "ator": "helena",
@@ -1645,7 +1719,13 @@
       "centroY": 540,
       "entradaS": 0,
       "saidaS": 0,
-      "compor": [],
+      "compor": [
+        {
+          "ids": ["sai-junto-1-2", "sai-junto-2-2"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
       "ate": {
         "fala": "bate palma comigo",
         "offset": -0.12,
@@ -1730,7 +1810,7 @@
       "saidaS": 0,
       "compor": [
         {
-          "ids": ["helena"],
+          "ids": ["sai-junto-1-2", "sai-junto-2-2", "helena"],
           "ocultar": true,
           "firme": true
         }
@@ -1911,5 +1991,6 @@
         "vez": 1
       }
     }
-  ]
+  ],
+  "esperaViva": true
 }

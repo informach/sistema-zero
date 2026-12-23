@@ -8,7 +8,7 @@ from arte_barra_estudio import CONFIRMAR, ENVIAR, VERIFICAR, gerar_barras
 from arte_cena_viva import CASA
 from arte_oi_gato import BANDEIRA, CENA_EM, K
 from arte_toca_que_eu_pulo import gerar
-from receita_cena_viva import AO_LADO, CHEIA, GUIA, ClipeJogo, T, lisa, mais, quadro, salto
+from receita_cena_viva import AO_LADO, CHEIA, GUIA, ClipeJogo, T, lisa, mais, quadro, salto, Tela
 
 AULA = 'toca-que-eu-pulo'
 ID = 'criacao-de-jogos-faisca-a02-p0'
@@ -276,7 +276,14 @@ def p03():
     c.plano('medio-da-professora', 'helena', 1.72, 960, 350, atores=[('helena', 960, 70, 1.16)])
     k.gesto('helena', T('uma duas', .06), 'palma')
     k.gesto('helena', T('duas os sons', -.06), 'palma')
-    k.gesto('helena', T('os sons moram', .6), 'repouso')
+    # Na pausa, ela bate as duas palmas de novo, devagar, com a criança.
+    k.r['esperaViva'] = True
+    juntas = [T('duas os sons', .95), T('duas os sons', 1.95)]
+    for i, em in enumerate(juntas, 1):
+        k.gesto('helena', em, 'palma', junto=True)
+        c.peca(f'sai-junto-{i}', f'conta-{i}', 1290, 190, .82, de=mais(em, -.05), ate=mais(em, .93), seca=True, junto=True)
+    k.gesto('helena', T('duas os sons', 2.65), 'repouso', junto=True)
+    k.gesto('helena', T('duas os sons', .3), 'cara-feliz', 2.85, junto=True)
 
     d = T('agora é a sua vez', -.06)
     c = k.cena(b, d, antes=T('uma duas', -.6)).montar(AULA, CHEIA, 'praia')
@@ -327,7 +334,7 @@ def p04():
     k = ClipeJogo('faisca-fin-quarto', [dict(id='helena', x=330, y=70, escala=1.16),
                                         dict(id='zappy', x=1230, y=120, escala=1.1, de=T('posso escolher qualquer', -.55), ate=T('e o seu gato', .2))])
     k.r['dialogos'] = [dict(ator='zappy', fala='Posso escolher qualquer um?', tomada='fala-zappy-toca-1')]
-    k.r['situacoes'] = [dict(acao='escolher a carinha do gato', ilustracao='gaveta-carinhas-2'), dict(acao='escolher outro som', ilustracao='gaveta-sons-2')]
+    k.r['situacoes'] = [dict(acao='escolher a carinha do gato', ilustracao='gaveta-carinhas-9'), dict(acao='escolher outro som', ilustracao='gaveta-sons-2')]
 
     def pilha(c):
         lisa(c)
@@ -341,12 +348,14 @@ def p04():
     c.plano('medio-da-professora', 'helena', 1.97, 960, 324, de=perto, entra=.6, atores=[('helena', 960, 62, 1.16)])
     k.gesto('helena', T('imagina que alguém', .4), 'pensar', 1.6)
     k.gesto('helena', T('mostra para mim', .3), 'apresentar', 1.05)
-    k.gesto('helena', T('surpresa o gato', .02), 'surpresa', 1.1, boca='O')
+    k.r['esperaViva'] = True
+    k.gesto('helena', T('você faz eu', .5), 'cara-curiosa', 4.1, junto=True)
+    k.gesto('helena', T('surpresa o gato', -.05), 'cara-surpresa', 1.25, boca_apos=.32)
 
     # Uma tela só para as três explicações: o motor aceita até 2.000 objetos por filme.
     b, d = T('tem feliz triste', -.03), T('e no bloco do', -.05)
     f = T('posso escolher qualquer', -.1)
-    c = k.cena(a, f).montar(AULA, CHEIA, 'praia')
+    c = k.cena(a, f, elenco=['helena']).montar(AULA, CHEIA, 'praia')
     pilha(c)
     gato(c)
     roda(c, 'gato', (GATO[0], GATO[1] - 26), .8, T('o gato também pode', .06), T('as carinhas moram', 0))
@@ -357,10 +366,19 @@ def p04():
 
     # No corte, a Carinha já está na mesa, com o menu aberto. Só a palavra falada acende; ninguém escolhe pela criança.
     bloco(c, 'cara', de=b)
-    c.peca('gaveta-carinhas', f'{AULA}-escolha-carinhas', *c.p(102, 403), c.e, de=b, ate=d, seca=True)
+    # A Helena faz cada carinha ao lado do menu, na palavra em que ela acende.
+    rosto = Tela(k, 9, b, d, True, b, ['helena'])
+    rosto.sai = d
+    rosto.montar(AULA, AO_LADO, 'praia')
+    pilha(rosto)
+    bloco(rosto, 'cara')
+    rosto.peca('gaveta-carinhas', f'{AULA}-escolha-carinhas', *rosto.p(102, 403), rosto.e, seca=True)
     falas = [T('feliz triste brava', .02), T('triste brava e', .02), T('brava e surpresa', .02), T('surpresa e no', .02)]
-    for (nome, x), de, ate in zip(CARINHAS, falas, [*falas[1:], mais(d, -.07)]):
-        contorno(c, nome, 'opcao', x, 417, de, ate)
+    caras = ['cara-feliz', 'cara-triste', 'cara-brava', 'cara-surpresa']
+    segundos = [.92, .7, .82, 1.06]
+    for (nome, x), de, ate, cara, s in zip(CARINHAS, falas, [*falas[1:], mais(d, -.07)], caras, segundos):
+        contorno(rosto, nome, 'opcao', x, 417, de, ate)
+        k.gesto('helena', de, cara, s, boca_apos=.42)
 
     palma = T('na palma e', .42)
     no_bloco(c, 'bloco-som', 'som', T('no bloco do som', .02), T('eu toco na palma', .1))
@@ -373,8 +391,16 @@ def p04():
     detalhe = quadro(k, *c.p(330, 320), 860)
     c.plano('conjunto', 'moldura', ate=T('as carinhas moram', -.12))
     c.plano('proximo', 'bloco-tocar', *quadro(k, *c.p(400, 330), 1130), de=T('as carinhas moram', .4), ate=b, entra=.52)
-    c.plano('detalhe', 'gaveta-carinhas', *detalhe, de=b, ate=d)
+    for p in k.r['pecas']:
+        if p['id'] in rosto.ids:
+            p['seca'] = True          # entra e sai no corte
+    so_o_estudio = c.planos[:]
+    rosto.plano('detalhe', 'gaveta-carinhas', *quadro(k, 720, 430, 1032), atores=[('helena', 420, 158, 1.55)])
+    rosto.planos[0]['compor'].append(dict(ids=[*c.ids], ocultar=True))
+    c.planos += rosto.planos
     c.plano('detalhe', 'bloco-som', *detalhe, de=d)
+    for p in [*so_o_estudio, c.planos[-1]]:
+        p['compor'].append(dict(ids=['helena'], ocultar=True, firme=True))
 
     g = T('e o seu gato', -.1)
     c = k.cena(f, g, elenco=['helena', 'zappy'])
@@ -385,6 +411,7 @@ def p04():
     c = k.cena(g, None, elenco=['helena']).montar(AULA, GUIA, 'praia', parte='dois-envio')
     pilha(c)
     k.gesto('helena', T('e o seu gato', .3), 'escuta')
+    k.gesto('helena', T('tocar nele', .75), 'cara-curiosa', 3, junto=True)
     k.gesto('helena', T('agora é a sua vez', .3), 'apresentar', 1.2)
     abre, fecha = T('outro som ou', -.12), T('ou uma carinha', -.3)
     roxa, solta = T('ou uma carinha', .3), T('toque na bandeira', -.12)
