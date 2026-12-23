@@ -73,6 +73,20 @@ jobs:
           if-no-files-found: error
           overwrite: true
           retention-days: 7
+      # Fonte do kernel nova com o kernel versionado antigo: o build reproduzível desta revisão fica
+      # guardado para versionar (kernel/, compatibility.lock.json e committedKernel.ts) sem Docker na
+      # máquina de quem mudou o Rust. Nunca é o artefato que os testes consomem.
+      - name: Guardar o kernel candidato quando a conferência reprova
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-kernel-candidato-${{ github.sha }}
+          path: |
+            .cache/multiplayer-sim/multiplayer_sim.wasm
+            .cache/multiplayer-sim/build-report.json
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
 
 
   typecheck:
