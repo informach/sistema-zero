@@ -5,7 +5,7 @@
  * confere o hash antes de compilar. Trocar o kernel é gerar de novo, qualificar e atualizar os três.
  */
 export const COMMITTED_KERNEL_HASH =
-  'c10a1c5186323f3a1cd22d8810d0d3872519254af9347916c6f775a8361c56c6'
+  '8d3671312581272abae87319061a9b45574074bbf82a8fa6331c4453e0a32480'
 
 export const COMMITTED_KERNEL_FILE = `multiplayer_sim-${COMMITTED_KERNEL_HASH}.wasm`
 
