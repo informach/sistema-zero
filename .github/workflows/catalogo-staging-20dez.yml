@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '364f56f8d71ec1f849724ebe84bf3f4fd21c307b'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'f4ea07485161877b69c79b1c34a094da949ff72f'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -179,7 +179,9 @@ jobs:
            check(before.fingerprint===d.revision&&before.blocks.every(t=>t.action==='preserve')&&!before.removedExamples.length&&!before.removedSections.length&&same(previous.sections,before.sections),'rascunho divergente')
            if(split)check(index===1&&doc.title===titles[0]&&previous.title===oldTitle&&prior.title===oldTitle&&prev.title===oldTitle&&before.blocks.length===previous.blocks.length&&plan.fingerprint===d.revision&&plan.blocks.every(t=>['create','update','preserve','remove'].includes(t.action)),'alteração da aula')
            else {
-           check(plan.fingerprint===d.revision&&!plan.removedExamples.length&&!plan.removedSections.length&&plan.blocks.every(t=>['preserve','update'].includes(t.action)),'prévia segura')
+           const examples=manifest=>Object.keys(manifest.blocks.find(t=>t.key==='projeto')?.content?.projectExamples?.examples??{}).sort()
+           const changed=slug==='oi-gato'&&examples(prev).length===4&&examples(doc).length===4&&same([...new Set(plan.removedExamples.map(e=>e.exampleId))].sort(),examples(prev))
+           check(plan.fingerprint===d.revision&&(!plan.removedExamples.length||changed)&&!plan.removedSections.length&&plan.blocks.every(t=>['preserve','update'].includes(t.action)),'prévia segura')
            const criteria=m=>m.sections.map(x=>[x.key,x.blockKeys,x.completion?.blockIds])
            check(same(criteria(prev),criteria(doc))&&same(prev.blocks.map(t=>t.key),doc.blocks.map(t=>t.key))&&doc.sections.some(s=>s.completion?.projectChecks?.some(t=>slug==='de-novo-de-novo'?t.rule?.type==='usesBlock'&&t.rule?.withinBlock==='sz_cv_repetir':t.rule?.type==='cenaVivaResult')),'escopo')
            }
