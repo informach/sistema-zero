@@ -61,27 +61,18 @@ Matcher de status é helper de teste definido no rig, comparando `Response.statu
 - [ ] Persistir pin de artefato por sala e remover idempotentemente no encerramento. GC só apaga revisão sem sala, export/rollback retido ou publicação ativa; recibo e fontes seguem sua política própria. R2/worker não expõem bucket executável público como caminho alternativo.
 - [ ] Rodar `publications`, `classic-publications`, `python-publications` e novo teste; invalidar cache após direito/visibilidade e validar corrida close/GC/restore. Gerar e conferir `validation-profile` se formato admitido mudou. Registrar MP-27 e comitar.
 
-## MP-28 · Migração do legado sem apagar ou adormecer retroativamente
+## MP-28 · Regra de hospedagem sem transição (sem clientes reais)
 
-**Depende de:** MP-10 a MP-13, MP-26, MP-27. **Produz:** plano de migração idempotente, dry-run e aplicação condicionada ao hash do plano.
+**Decisão da dona (23/12/2026):** a plataforma não tem pagantes reais. Só existem contas de teste (a dona e o marido), e as crianças são testadoras convidadas que não pagaram nada. Não há legado a migrar, ninguém a avisar e nenhuma decisão comercial ou comunicação a preparar. O Multiplayer nunca foi para produção. Esta MP trata só dos jogos INDIVIDUAIS já publicados no Mural diante da regra de hospedagem (T + 12 meses).
 
-**Arquivos:** criar `scripts/multiplayer/{plan-legacy-hosting,apply-legacy-hosting,verify-legacy-hosting}.ts`, `packages/members/tests/db/legacy-hosting-migration.test.ts`, `docs/operacao/multiplayer/transicao-legado.md`; consumir inventário MP-10, sem reescrever contratos anteriores.
+**Depende de:** MP-10 a MP-13, MP-26, MP-27. **Produz:** prévia (dry-run) do que a regra muda nas contas existentes e a ligação direta da regra na staging.
 
-- [ ] Testar reexecução preservando data original:
+**Arquivos:** criar `scripts/multiplayer/preview-hosting-rule.ts` e `docs/qa/multiplayer/MP-28-*.md`; consumir o inventário da MP-10, sem reescrever contratos anteriores.
 
-```ts
-test('rodar a migração novamente não reinicia os doze meses', async () => {
-  await applyLegacyHosting(approvedPlan)
-  const first = await readLegacyGraceEnd('old-play')
-  await applyLegacyHosting(approvedPlan)
-  expect(await readLegacyGraceEnd('old-play')).toBe(first)
-})
-```
-
-`approvedPlan` é fixture assinada/hashada, com política, lista de IDs, activationAt e decisão comercial registradas.
-- [ ] Rodar teste protegido; implementar fases inventário/prova de autoria/política/aviso/backfill/verificação. Casos ambíguos não recebem prazo fabricado. Plano não pode alterar acesso comprado ou apagar publicação. Guardar recibo por linha e checkpoint do lote, com concorrência limitada.
-- [ ] Atualizar textos comerciais/termos de visita ao Mural, separando ver acervo, jogar jogos disponíveis e hospedar criações próprias. A data de início da transição e comunicação ao legado precisam da decisão comercial documentada; não usar este plano como permissão automática de alteração retroativa.
-- [ ] Ensaiar base representativa descartável com duplicados, contas sem perfil, publicações órfãs e direitos sobrepostos. Comparar contagem/hashes/fontes/URLs; exigir zero perda e relatório de exceções com responsável antes de habilitar política. Registrar MP-28 e comitar.
+- [ ] Prévia somente leitura: listar, por conta e por publicação, o que ficaria no ar, o que adormeceria e por quê (fonte e T). Caso ambíguo (sem fonte, sem dono comprovado) aparece como ambíguo, sem prazo fabricado.
+- [ ] Nada é apagado: publicação adormecida guarda fonte, capa e endereço e volta igual ao renovar (mesmo hash e URL).
+- [ ] Mostrar a prévia da staging à dona antes de ligar a regra lá; produção só quando ela pedir.
+- [ ] Registrar MP-28 e comitar.
 
 ## MP-29 · Paleta, blocos e ida/volta JavaScript
 

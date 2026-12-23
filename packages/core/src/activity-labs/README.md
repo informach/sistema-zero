@@ -67,7 +67,7 @@ bun --no-env-file scripts/missao-saber/generate-labs.ts --activity=L01.agrupar-e
 bun --no-env-file scripts/missao-saber/capture-labs.ts --source=/caminho/informach-apps --check
 ```
 
-Os arquivos ficam em `docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios`.
+Os arquivos ficam em `docs/aulas-interativas-tecnico/manifestos-bibliotecas/expansao-missao-saber/laboratorios`.
 O índice conserva todos os vínculos da fonte; o acompanhamento da atividade registra apenas a
 habilidade principal escolhida e a identifica como prática guiada.
 

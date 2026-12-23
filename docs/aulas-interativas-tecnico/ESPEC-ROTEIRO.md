@@ -201,7 +201,7 @@ Conferir, frase por frase, a diferença entre adicionar/retirar um comando, pres
 O **Na tela** de cada parte é lido por duas pessoas: quem grava à mão e o robô de gravação do
 EdiAula. Para quem grava, é a descrição do que aparece. Para o robô, são os gestos entre
 colchetes, cada um preso a uma frase da fala. O padrão de referência é o Cadê Todo Mundo
-(`docs/aulas-interativas/faisca/cade-todo-mundo/`, Aula 1, Aula 2 e certificado).
+(`docs/aulas-interativas/arquivados/cade-todo-mundo/`, Aula 1, Aula 2 e certificado).
 
 ### 9.1 A fala manda
 

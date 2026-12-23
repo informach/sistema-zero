@@ -7,19 +7,51 @@ import {
 import type {
   LocalEntityHandle,
   ParticipantState,
+  Unsubscribe,
 } from '../../../official-extensions/multiplayer/adapter-runtime-contract'
 import { PresentationError } from '../../../official-extensions/multiplayer/adapter-runtime-contract'
 import type { PythonTurtleRuntimeHost } from '../../../official-extensions/multiplayer/adapters/pythonTurtleRuntimeBridge'
-import type { TurtleNativeBinding } from '../turtle/nativeAdoption'
+import { PgzeroNativeAppearanceError, readPgzeroNativeAppearance } from '../pgzero/nativeAppearance'
 import { readTurtleNativeAppearance, TurtleNativeAppearanceError } from '../turtle/nativeAppearance'
 import type { TurtleRenderer } from '../turtle/renderer'
 import type { TurtleNativeCommand, TurtleNativeResult } from './nativeProtocol'
+
+/** The renderer's local adoption receipt (Turtle items or the Pygame Zero Actor image). */
+export interface NativeFrameBinding {
+  replace(raw: string): void
+  release(): void
+  preserve(): void
+  retire(): void
+}
+/** What the Frame owner needs from an engine's presentation bridge (MP-39/MP-40). */
+export interface NativeFrameBase {
+  validateState(state: ParticipantState): void
+  findBoundEntity(entityId: number): LocalEntityHandle | null
+  removeReplica(handle: LocalEntityHandle): void
+  acquirePlayerControls(handle: LocalEntityHandle): Unsubscribe
+  followPlayer(handle: LocalEntityHandle): Unsubscribe
+  counts(): { readonly layer: number }
+  flush(): Promise<void>
+  restart(): void
+  clear(): void
+  dispose(): void
+}
+/** The engine's adoption port in its renderer and the reader of its native model. */
+export interface NativeFrameEngine {
+  readonly native: {
+    epoch(): number
+    adopt(epoch: number, layer: number, spriteId: number, raw: string): NativeFrameBinding
+  }
+  readonly readModel: (raw: string) => { readonly actorId: number }
+  readonly isModelError: (error: unknown) => boolean
+  readonly tokenPrefix: string
+}
 
 interface Bound {
   readonly entity: EntityStateView
   readonly handle: LocalEntityHandle
   readonly layer: number
-  readonly receipt: TurtleNativeBinding
+  readonly receipt: NativeFrameBinding
 }
 interface Capture {
   readonly token: string
@@ -46,7 +78,56 @@ export function createTurtleFrameOwner(options: {
   readonly playerSlot: PlayerSlot
   readonly seatEpoch: number
 }) {
-  const { base, native, playerSlot, seatEpoch } = options
+  return createNativeFrameOwner(options.base, {
+    playerSlot: options.playerSlot,
+    seatEpoch: options.seatEpoch,
+    engine: {
+      native: options.native,
+      readModel: readTurtleNativeAppearance,
+      isModelError: (error) => error instanceof TurtleNativeAppearanceError,
+      tokenPrefix: 'turtle',
+    },
+  })
+}
+
+/**
+ * Pygame Zero (MP-40 layer): the renderer adopts the child's Actor image for a layer actor. The
+ * Pygame Zero screen is never replaced inside one execution, so its source epoch is constant.
+ */
+export function createPgzeroFrameOwner<H extends NativeFrameBase>(options: {
+  readonly base: H
+  readonly presentation: {
+    adopt(layer: number, id: number, raw: string): NativeFrameBinding
+  }
+  readonly playerSlot: PlayerSlot
+  readonly seatEpoch: number
+}) {
+  const adopt = options.presentation.adopt.bind(options.presentation)
+  return createNativeFrameOwner(options.base, {
+    playerSlot: options.playerSlot,
+    seatEpoch: options.seatEpoch,
+    engine: {
+      native: {
+        epoch: () => 1,
+        adopt: (_epoch, layer, spriteId, raw) => adopt(layer, spriteId, raw),
+      },
+      readModel: readPgzeroNativeAppearance,
+      isModelError: (error) => error instanceof PgzeroNativeAppearanceError,
+      tokenPrefix: 'pgzero',
+    },
+  })
+}
+
+export function createNativeFrameOwner<H extends NativeFrameBase>(
+  base: H,
+  options: {
+    readonly engine: NativeFrameEngine
+    readonly playerSlot: PlayerSlot
+    readonly seatEpoch: number
+  },
+) {
+  const { playerSlot, seatEpoch } = options
+  const { native, readModel, isModelError, tokenPrefix } = options.engine
   if (!Number.isSafeInteger(seatEpoch) || seatEpoch < 1)
     throw new PresentationError('STATE_INVALID', 'A participação desta execução não confere.')
   const epoch = native.epoch.bind(native)
@@ -135,7 +216,7 @@ export function createTurtleFrameOwner(options: {
     if (errors.length)
       throw new AggregateError(errors, 'Não foi possível liberar as referências da partida.')
   }
-  const runtime: PythonTurtleRuntimeHost = {
+  const runtime: H = {
     ...base,
     validateState(next) {
       if (disposed) throw new PresentationError('DETACHED', 'Esta apresentação já terminou.')
@@ -222,11 +303,11 @@ export function createTurtleFrameOwner(options: {
       }
       if (command.op === 'capture') {
         for (const previous of [...captures.values()]) liveCapture(previous.token)
-        const model = readTurtleNativeAppearance(command.source)
+        const model = readModel(command.source)
         // Never recycle a token for a reused Python id or turn a capture into an implicit rebind.
         if (actors.has(model.actorId) || captures.size >= MULTIPLAYER_LIMITS_V1.maxEntities)
           return invalid
-        const token = `turtle_${++serial}`
+        const token = `${tokenPrefix}_${++serial}`
         const capture: Capture = {
           token,
           actorId: model.actorId,
@@ -247,7 +328,7 @@ export function createTurtleFrameOwner(options: {
         return done
       }
       if (command.op === 'refresh') {
-        const model = readTurtleNativeAppearance(command.source)
+        const model = readModel(command.source)
         if (model.actorId !== capture.actorId) return invalid
         capture.bound?.receipt.replace(command.source)
         capture.source = command.source
@@ -304,8 +385,7 @@ export function createTurtleFrameOwner(options: {
       }
       return done
     } catch (error) {
-      if (error instanceof PresentationError || error instanceof TurtleNativeAppearanceError)
-        return invalid
+      if (error instanceof PresentationError || isModelError(error)) return invalid
       throw error
     }
   }

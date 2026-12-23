@@ -7,51 +7,56 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Sem texto escrito na cena: números, objetos e símbolos fazem o trabalho.
 
 ## Clipe olitef-faisca-fundamentos-a02-p01 · O que ajuda agora?
-Duração estimada: 56 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança, Zappy · Cenário: mesa de desenho
+Duração estimada: 95 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança, Zappy · Cenário: mesa de desenho
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Debinha está desenhando uma casa” | conjunto | Mesa com a folha: casa sem telhado. Debinha desenha; a ponta do lápis quebra com um estalo. | Debinha `surpresa`; Helena `apresentar` | folha | situação |
-| 2 | “Ela tem três fichas” | detalhe | As três fichas de Debinha aparecem ao lado da folha. | Debinha mostra as fichas na mão aberta | folha | recurso disponível |
-| 3 | “Na loja tem um lápis por três fichas” | comparação | Corte para o balcão: lápis e bola lado a lado, cada um com três contornos de ficha embaixo. | Helena fora do quadro | fichas de Debinha no canto | opções |
-| 4 | “Então não dá para levar os dois” | comparação | As três fichas de Debinha vão até os contornos e só cobrem os de um item; os três do outro item ficam vazios. | Debinha `pensar`, expressão `duvida` | lápis e bola | restrição |
-| 5 | “O que ajuda Debinha a terminar a casa agora?” | comparação | À esquerda, a casa sem telhado em miniatura; à direita, lápis e bola. **Pausa de 3 s.** | Helena volta em plano médio, `escuta` | tudo | participação: apontar |
-| 6 | “É o lápis!” | conjunto | As três fichas vão para o balcão e o lápis para Debinha; um contorno progressivo traça o telhado da casa. | Debinha `comemorar`, expressão `satisfeita` | bola | confirmar e mostrar o efeito |
-| 7 | “Ué, com a bola eu não consigo desenhar!” | detalhe | Quadro de humor de 2 s: o Zappy empurra a bola por cima de um papel em branco nenhum traço aparece e ele fala. | Zappy fala, sem graça; Helena `apresentar`, sorrindo | casa | contraste com humor |
-| 8 | “No outro dia, Debinha volta à loja” | conjunto | Íris para o quintal: Dedé espera com os braços abertos; Debinha chega com três fichas novas. | Dedé `maos-ao-alto` chamando; Debinha `apresentar` | quintal | nova situação |
-| 9 | “Repare: o que ela quer fazer mudou” | comparação | A casa pronta em miniatura à esquerda e o quintal com Dedé à direita. | Helena `apontar-e` para a casa e depois `apontar-d` para o quintal | fichas | nomear a ideia |
-| 10 | “E agora, o que ajuda mais, o lápis ou a bola?” | comparação | Lápis e bola de novo lado a lado no balcão, nenhum escolhido. **Pausa de 3 s.** | Helena `escuta` | tudo | passar a vez |
+| 1 | “Oi! Você pode ajudar a Debinha?” | médio | Helena acena e convida a criança a ajudar. | Helena acena | sala | acolher |
+| 2 | “Ela está desenhando uma casa” | conjunto | Debinha diante da folha com a casa sem telhado. | Debinha observa | casa | objetivo |
+| 3 | “a ponta do lápis quebrou” | detalhe | A ponta se solta com um estalo. | Debinha se surpreende | folha | problema |
+| 4 | “A Debinha tem cinco fichas” | próximo | Cinco fichas na carteira. | Helena apresenta | carteira | recurso |
+| 5 | “Na loja tem um lápis” | comparação | Lápis e bola com três lugares cada. Um destaque para cada lugar na contagem. | Helena conta | produtos | preços |
+| 6 | “São seis lugares” | comparação | Alinhar as cinco fichas acima dos seis lugares sem fazer compra. Evidenciar a falta de uma ficha. | Helena compara | produtos | restrição |
+| 7 | “Pra terminar o desenho, o que ajuda agora? O lápis ou a bola? Aponte com o dedo.” | comparação | Casa sem telhado e duas opções sem destaque. **Pausa de 3 s.** | Helena em escuta | tudo | escolher |
+| 8 | “É o lápis!” | conjunto | Levar três fichas ao lápis. Duas ficam com Debinha. | Helena confirma | bola | compra |
+| 9 | “Com o lápis novo” | detalhe | A ponta acompanha o telhado até a cumeeira e desce pelo outro lado. | Debinha comemora | casa | resultado |
+| 10 | “Ué, com a bola eu não consigo desenhar!” | conjunto | A bola rola no papel e não deixa traço. | Zappy fala | papel | humor |
+| 11 | “Agora a Debinha quer brincar” | conjunto | Dedé e Debinha no quintal diante do gol. | Dedé acena | gol | novo objetivo |
+| 12 | “E agora, o que você escolheria pra chutar a gol? Aponte pra sua escolha.” | comparação | Mesmo preço e as duas opções. **Pausa de 3 s.** | Helena em escuta | tudo | nova escolha |
+| 13 | “A bola! Lá vai o chute” | conjunto | A bola entra na rede. | Dedé e Debinha comemoram | gol | confirmar |
+| 14 | “Pra desenhar, o lápis” | comparação | Retomar a casa e o gol com os respectivos objetos. | Helena resume | objetos | comparar |
 
 **Voz do Zappy:** “Ué, com a bola eu não consigo desenhar!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 6 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** Lápis e bola lado a lado no balcão, Debinha com três fichas e Dedé esperando no quintal, sem nenhuma escolha feita.
+**Último quadro:** Lápis e casa de um lado, bola e gol do outro.
 
 **Acervo usado:** elenco `helena`, `debinha-crianca`, `dede-crianca`, `zappy`; cenário `mesa-desenho`; objetos `folha-casa`, `lapis-quebrado`, `lapis`, `bola`, `ficha`, `balcao-lugares`, `meme-bola-sem-traco`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-faisca-fundamentos-a02-p02 · O que saiu e o que ficou
-Duração estimada: 56 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: loja de brincadeira (balcão modular)
+Duração estimada: 103 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: loja de brincadeira (balcão modular)
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A Debinha precisou escolher” | conjunto | Mostrar o lápis e a bola ao lado da carteira fechada. | Helena `apresentar` | fundo | retomar a ideia |
-| 2 | “Para comprar o lápis” | conjunto | O último estado da aula 1: carteira com duas fichas e balcão com três. | Helena `apresentar` | tudo | retomar |
-| 3 | “Vou guardar uma foto dessa carteira” | conjunto | A carteira com duas fichas encolhe para uma moldura de foto no canto superior esquerdo, onde fica até o fim do clipe. | Helena `apontar-e` para a foto | resto da cena | guardar a referência |
-| 4 | “Hoje Debinha começa de novo com cinco fichas” | conjunto | Carteira nova com cinco fichas; o picolé no balcão. | Debinha `apresentar` a carteira; Helena sai do quadro | foto | nova rodada |
-| 5 | “Eu quero um picolé!” | conjunto | Debinha fala, olhando o picolé no balcão. | Debinha fala | carteira | mostrar o que ela quer |
-| 6 | “o picolé custa duas fichas” | detalhe | Dois contornos de ficha ao lado do picolé. | Debinha olha o picolé | carteira | preço |
-| 7 | “Repare: da outra vez ela usou três” | comparação | Ao lado da foto, três contornos de ficha (o que saiu da outra vez); ao lado da carteira de hoje, os dois contornos do picolé. Nenhuma ficha se move. | Helena volta, `apontar-e` e depois `apontar-d` | fotos e carteira | comparar o que sai |
-| 8 | “Então, o que você acha” | comparação | Foto e carteira de hoje lado a lado; um ponto de interrogação aparece sobre a carteira de hoje. | Helena `pensar` | tudo | pergunta |
-| 9 | “Mão para cima é mais” | médio | Ícone de mão para cima ao lado de Helena. | Helena levanta uma mão (variante de uma mão de `maos-ao-alto`) | foto e carteira | ensinar o gesto |
-| 10 | “mão para baixo é menos” | médio | Ícone de mão para baixo ao lado do primeiro. | Helena abaixa a outra mão, palma para baixo | foto e carteira | ensinar o gesto |
-| 11 | “Mostre com a mão!” | comparação | Foto e carteira de hoje lado a lado, sem nenhuma ficha se mover. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | participação: gesto |
-| 12 | “Guarde a sua ideia” | comparação | Nada muda; o ponto de interrogação pulsa uma vez. | Helena `apresentar` e termina em `escuta` | tudo | passar a vez |
+| 1 | “A Debinha escolheu o lápis” | conjunto | Reapresentar as duas escolhas com a casa e o gol. | Helena apresenta | objetos | retomar |
+| 2 | “A Debinha tinha cinco fichas” | comparação | Mostrar cinco fichas e mover três para pagar o lápis. | Helena conta | lápis | retomar compra |
+| 3 | “Uma, duas!” | detalhe | Contar as duas restantes e conservar a imagem em uma moldura. | Helena conta | loja | referência |
+| 4 | “Agora começa outra rodada” | conjunto | Carteira nova com cinco fichas e a foto anterior. | Debinha observa | foto | nova rodada |
+| 5 | “Eu quero um picolé!” | médio | Debinha fala e aparece o picolé. | Debinha fala | foto | escolha |
+| 6 | “O lápis custou três” | comparação | Três lugares para o lápis e dois para o picolé. | Helena compara | produtos | preços |
+| 7 | “Depois de pagar o picolé” | comparação | Exibir a foto do saldo e a carteira nova com o preço do picolé. | Helena pergunta | carteiras | prever |
+| 8 | “Pra cima se você acha” | médio | Mostrar os dois gestos na ordem da fala. | Helena demonstra | carteiras | imitar |
+| 9 | “Pra baixo se acha que vai sobrar menos.” | médio | Voltar ao repouso. **Pausa de 3 s.** | Helena em escuta | tudo | prever |
+| 10 | “Agora é a sua vez!” | conjunto | Mostrar a casa sem telhado e depois o gol, com as duas escolhas. | Helena apresenta | opções | iniciar jogo |
+| 11 | “Depois, na lojinha” | comparação | Cinco fichas, picolé e duas vagas. A marca de certo aparece depois. | Helena orienta | fichas | pagar |
+| 12 | “Vão aparecer duas carteiras” | comparação | Identificar cada uma pelo produto. Manter o resultado da segunda em aberto. | Helena orienta | produtos | comparar as sobras |
+| 13 | “Vamos começar pelo desenho?” | médio | Helena ao lado do primeiro desafio sem resposta marcada. | Helena convida | casa | passar a vez |
 
 **Voz da Debinha:** “Eu quero um picolé!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Pausas de participação:** 1, somando 3 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** Foto da carteira com duas fichas ao lado da carteira de hoje com cinco fichas intactas e um ponto de interrogação; nenhuma ficha se move.
+**Último quadro:** Debinha, casa sem telhado e opções de lápis e bola ao lado da Helena.
 
-**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `loja-brincadeira`; objetos `carteira`, `ficha`, `lapis`, `picole`, `foto-moldura`, `interrogacao`, `icone-mao-cima`, `icone-mao-baixo`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `loja-brincadeira`; objetos `carteira`, `ficha`, `lapis`, `picole`, `foto-moldura`, `interrogacao`, `icone-mao-cima`, `icone-mao-baixo`, `folha-casa`, `bola`. O que ainda falta desenhar está no [README](README.md).

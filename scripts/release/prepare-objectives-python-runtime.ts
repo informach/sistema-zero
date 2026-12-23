@@ -18,7 +18,12 @@ await mkdir('output/python-runtime-promotion', { recursive: true })
 // A identidade de cada ambiente vem da tabela revisada (a mesma que o deploy confere).
 const releases: Record<
   'staging' | 'production',
-  { releaseId: string; multiplayer?: true; beforePolicySha256: string }
+  {
+    releaseId: string
+    multiplayer?: true
+    multiplayerPgzero?: true
+    beforePolicySha256: string
+  }
 > = JSON.parse(await readFile('scripts/release/objectives-python-releases.json', 'utf8'))
 assert.deepEqual(Object.keys(releases).sort(), ['production', 'staging'])
 // Um SDK qualificado serve a um ambiente por vez: o publicador prepara só o próprio alvo
@@ -39,6 +44,7 @@ for (const environment of environments) {
   const entry = releases[environment]
   assert(/^[a-f0-9]{64}$/.test(entry.beforePolicySha256))
   assert([undefined, true].includes(entry.multiplayer))
+  assert([undefined, true].includes(entry.multiplayerPgzero))
   const baseline = JSON.parse(
     await readFile(`scripts/release/objectives-python-baselines/${environment}.json`, 'utf8'),
   )
@@ -68,6 +74,7 @@ for (const environment of environments) {
       releaseId: entry.releaseId,
       capabilities: previous.deployment.release.manifest.capabilities,
       ...(entry.multiplayer ? { multiplayer: true as const } : {}),
+      ...(entry.multiplayerPgzero ? { multiplayerPgzero: true as const } : {}),
     },
     baseline,
   })

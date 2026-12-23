@@ -31,7 +31,7 @@ const read = (file: string) =>
   readFileSync(
     resolve(
       import.meta.dirname,
-      '../../../docs/aulas-interativas/faisca/computacao/bibliotecas',
+      '../../../docs/aulas-interativas/faisca/bibliotecas/computacao',
       file,
     ),
     'utf8',

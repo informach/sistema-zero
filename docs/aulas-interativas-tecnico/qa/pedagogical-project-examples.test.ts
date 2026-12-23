@@ -25,7 +25,7 @@ function readPilot(course: string, lesson: string) {
     readFileSync(
       resolve(
         import.meta.dir,
-        '../../aulas-interativas/faisca',
+        '../../aulas-interativas/arquivados',
         course,
         `${lesson}.manifesto.json`,
       ),

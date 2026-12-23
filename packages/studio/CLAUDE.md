@@ -1,5 +1,15 @@
 # @sistemazero/studio
 
+## O jogo pronto da aula espera a bandeira verde (23/12/2026)
+
+`StudioProjectPlayer` ganhou `waitForFlag` (só vale em projeto com a extensão `cena-viva`): injeta
+`CENA_VIVA_WAIT_FLAG_HINT` (`cena-viva/stageHint.ts`, `__szCenaVivaParado = "bandeira"`), que o motor lê
+uma vez. O palco abre parado, a bandeira pulsa até o toque, nenhum personagem fica com o quadro amarelo e
+o toque nele não faz nada. O `project-play-activity.tsx` do member-shell liga sempre; o Estúdio, não.
+⚠️ A bandeira pulsa sem parar: no Playwright, `click()` espera o botão parar e nunca clica. Toque no
+ponto da tela (`page.mouse.click`). Prova: `community-kids/e2e-scenes/project-play.spec.ts` (os sete cursos
+da Faísca).
+
 ## A galeria do Estúdio da Faísca (18/12/2026)
 
 Canvas "Galeria do Estúdio da Faísca (5–6 anos): proposta"
@@ -590,6 +600,24 @@ com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo 
   interface de `localExecution.ts`). O bootstrap do iframe não mudou.
 - `@sistemazero/studio/multiplayer-saved-project`: as regras do projeto salvo compiladas no
   servidor (o mesmo compilador, descritor e kernel do laboratório; sem DOM; só JavaScript).
+
+## Pygame Zero na partida: a execução protegida do Actor (23/12/2026)
+
+- A mesma corrente do Turtle (MP-30), com o motor como parâmetro: `nativeProtocol.ts`
+  (`TURTLE_NATIVE`/`PGZERO_NATIVE`), `turtleWorkerOwner.ts` (`preparePythonNativeWorkerOwner`),
+  `turtleFrameOwner.ts` (`createPgzeroFrameOwner`), `turtleFrameSession.ts`
+  (`preparePgzeroFrameSession`) e `frameBootstrap.ts` (`readPythonNativeFrameData`). O motor vem
+  sempre da extensão de tela do snapshot; o Turtle segue com as mesmas entradas e mensagens.
+- Modo imediato: o Actor vinculado sai do desenho da criança no próprio `Actor.draw()`
+  (`_sz._native_draw_guard`) e a camada da partida (`pgzero/hostPresentation.ts`, `adopt`) mostra a
+  imagem dele pelo id do registro; atrasada, vale a aparência da definição. A pose confirmada é
+  escrita direto no rect por `multiplayer/pgzero_native.py` (pixels a partir do centro, y para
+  baixo); `Actor.__setattr__` trava `pos`/`x`/`y`/`angle`/`anchor` e o rect do Actor vinculado.
+- Mexer em `pgzero/py/pgzero/actor.py` ou `_sz.py` muda o Python da distribuição: rode
+  `pgzero/__tests__/module_test.py` e `multiplayer/__tests__/pgzero_*_test.py` (CPython 3.14.2).
+- A distribuição declara `python-multiplayer-pgzero-v1`; a release só abre o Pygame Zero na partida
+  quando a entrada revisada pede `multiplayerPgzero` (`studio-runtime/scripts/python-promotion-plan.ts`).
+  Registro: `docs/qa/multiplayer/PGZERO-EXECUCAO-PROTEGIDA-20261223.md`.
 
 ## Oferta de extensões JavaScript (L0, 08/12/2026)
 

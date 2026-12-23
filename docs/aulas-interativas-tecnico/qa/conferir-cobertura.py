@@ -8,8 +8,9 @@ from pathlib import Path
 
 DOCS = Path(__file__).resolve().parents[2]
 ROOT = DOCS / "aulas-interativas"
-MATH = ROOT / "matematica-olimpica"
-FIN = ROOT / "educacao-financeira"
+TECNICO = DOCS / "aulas-interativas-tecnico"
+MATH = TECNICO / "matematica-olimpica"
+FIN = TECNICO / "educacao-financeira"
 BANDS = {
     "faisca": ("EI03", "EF01"),
     "explorador": ("EF02", "EF03"),
@@ -67,7 +68,7 @@ def bncc():
             require(labels and not labels - official, (path, labels - official))
             lessons.update(labels)
         for tier in LEVELS:
-            path = folder / "bibliotecas" / (tier + ".json")
+            path = ROOT / band / "bibliotecas/computacao" / (tier + ".json")
             for item in read(path)["activities"]:
                 labels = codes(json.dumps(item))
                 require(

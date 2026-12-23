@@ -73,7 +73,7 @@ describe('a história escrita na tela do Faça você', () => {
     for (const caminho of [
       'realizador/computacao/nativo/aula-4.manifesto.json',
       'pais/computacao/nativo/aula-1.manifesto.json',
-      'educadores/computacao/nativo/aula-1.manifesto.json',
+      'professores/computacao/nativo/aula-1.manifesto.json',
     ]) {
       const html = marcacao(caminho)
       // Um botão na linha dos momentos, ao lado do Rever; o texto só abre com ele.

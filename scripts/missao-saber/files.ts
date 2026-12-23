@@ -15,7 +15,7 @@ export const repositoryRoot = fileURLToPath(new URL('../../', import.meta.url))
 export const snapshotRoot = resolve(repositoryRoot, 'packages/core/src/missao-saber/snapshot')
 export const manifestRoot = resolve(
   repositoryRoot,
-  'docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo',
+  'docs/aulas-interativas-tecnico/manifestos-bibliotecas/expansao-missao-saber/acervo',
 )
 export const skillLabelsPath = resolve(
   repositoryRoot,

@@ -460,7 +460,7 @@ fast-forward, sem push.
   run 47869258305). Pedido da Helena: esta frente assume daqui o C7b, os erros de CI e as pendências.
   Desenho e pendências: `docs/implantacao/cena-viva/README.md`.
 - A fazer aqui, depois do lote FC:
-  1. C7b: ligar os 7 cursos (`docs/aulas-interativas/faixa-faisca/<curso>/`: oi-gato,
+  1. C7b: ligar os 7 cursos (`docs/aulas-interativas/faisca/criacao-de-jogos/<curso>/`: oi-gato,
      toca-que-eu-pulo, o-caminho-da-estrela, de-novo-de-novo, acende-e-apaga, pega-tres-estrelas,
      meu-jogo-na-mesa-3d) à trilha Criação de Jogos · Faísca, conforme o Guia de Perfis Pedagógicos.
   2. Trava das falas gravadas antes de qualquer promoção: projeto com voz gravada pela criança
@@ -487,7 +487,7 @@ fast-forward, sem push.
     Explorador ganha as palavras, o "Novo projeto" escolhe "No palco" ou "Na mesa 3D" pela figura e
     a Cena Viva saiu das extensões em construção (studio-runtime, members, hub e apps sobem antes).
     Falta o C7b-b (itens 1, 3 e 4). Detalhes no README da Cena Viva.
-  - **C7b-b feito (07/12):** marcações e ordem dos 7 cursos em `faixa-faisca/trilha.json`
+  - **C7b-b feito (07/12):** marcações e ordem dos 7 cursos em `faisca/criacao-de-jogos/trilha.json`
     (gerador), aplicadas por `scripts/cursos/trilha-por-faixa.ts` (marcar, trilha) em cada
     ambiente; o código da Cena Viva guarda o `auto`; `check-models-ready` espera a mesa 3D (perfil
     de validação novo). O passo `trilha` não muda uma trilha já publicada sem `--trilha-publicada`.

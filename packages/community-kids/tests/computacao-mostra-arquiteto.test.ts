@@ -19,7 +19,7 @@ import { resposta } from '../src/components/kids/computacao/tentativas'
 
 const dir = resolve(
   import.meta.dirname,
-  '../../../docs/aulas-interativas/arquiteto/computacao/bibliotecas',
+  '../../../docs/aulas-interativas/arquiteto/bibliotecas/computacao',
 )
 const library = parseActivityManifestJson(readFileSync(resolve(dir, 'avancado.json'), 'utf8'))
 if (library.kind !== 'library') throw Error()

@@ -30,7 +30,7 @@ AQUI = Path(__file__).resolve().parent
 CURSO = AQUI.parent
 RAIZ = CURSO.parents[3]
 ROTEIROS = CURSO / 'roteiros'
-PRATICAS = RAIZ / 'docs/aulas-interativas/educacao-financeira/_producao/praticas-adultos'
+PRATICAS = RAIZ / 'docs/aulas-interativas-tecnico/educacao-financeira/_producao/praticas-adultos'
 TAGS = set(json.loads((RAIZ / 'docs/aulas-interativas-tecnico/qa/direcoes-voz.json').read_text(encoding='utf-8')))
 POSES = {'repouso', 'apontar-e', 'apontar-d', 'apresentar', 'palma', 'maos-ao-alto', 'escuta', 'pensar', 'contar-dedos', 'surpresa', 'comemorar', 'falando'}
 ELENCO = {'helena', 'julio', 'debinha-crianca', 'dede-inventor', 'dede-visionario'}

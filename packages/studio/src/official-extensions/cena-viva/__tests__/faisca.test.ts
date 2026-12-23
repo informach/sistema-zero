@@ -68,6 +68,22 @@ describe('editor no jeito da faixa Faísca', () => {
     for (const entry of mover.contents) expect('fields' in entry).toBe(false)
     expect(chosenActorOf({ szCenaViva: { escolhido: 'pronta:gato' } })).toBe('pronta:gato')
     expect(chosenActorOf({ szCenaViva: { escolhido: '<b>' } })).toBeUndefined()
+    // Sem escolha guardada, vale o primeiro da fileira: o que o palco mostra marcado ao abrir.
+    const casas = [{ quem: 'pronta:peixe' }, { quem: 'pronta:gato' }]
+    expect(chosenActorOf({ szCenaViva: { casas } })).toBe('pronta:peixe')
+    expect(chosenActorOf({ szCenaViva: { casas, escolhido: 'pronta:gato' } })).toBe('pronta:gato')
+    expect(chosenActorOf({ szCenaViva: { casas: [] } })).toBeUndefined()
+  })
+
+  test('com a estrela escolhida, o Encostar não nasce com ela encostando nela mesma', () => {
+    const encostar = (quem: string) =>
+      faiscaToolbox(quem)
+        .contents.flatMap((category) => category.contents)
+        .find((entry) => 'type' in entry && entry.type === 'sz_frame_cv_encostar')
+    expect(encostar('pronta:estrela')).toMatchObject({
+      fields: { QUEM: 'pronta:estrela', EM: 'pronta:gato' },
+    })
+    expect(encostar('pronta:gato')).toMatchObject({ fields: { QUEM: 'pronta:gato' } })
   })
 
   test('segurar para ouvir: a fala diz a ação com as escolhas e quem faz', () => {

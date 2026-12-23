@@ -228,8 +228,8 @@
     "./pedagogical-guide/indicator-references": "./src/pedagogical-guide/indicator-references.ts"
   },
   "scripts": {
-    "gen:activity-manifests": "bun ../../docs/aulas-interativas/manifestos-bibliotecas/generate.ts",
-    "check:activity-manifests": "bun ../../docs/aulas-interativas/manifestos-bibliotecas/generate.ts --check",
+    "gen:activity-manifests": "bun ../../docs/aulas-interativas-tecnico/manifestos-bibliotecas/generate.ts",
+    "check:activity-manifests": "bun ../../docs/aulas-interativas-tecnico/manifestos-bibliotecas/generate.ts --check",
     "gen:pinta-scene-transform": "bun scripts/gen-pinta-scene-transform.ts",
     "check:pinta-scene-transform": "bun scripts/gen-pinta-scene-transform.ts --check",
     "gen:bncc": "bun scripts/gen-bncc-catalog.ts",

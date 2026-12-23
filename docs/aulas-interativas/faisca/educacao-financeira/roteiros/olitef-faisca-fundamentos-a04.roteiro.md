@@ -8,16 +8,38 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-faisca-fundamentos-a04-p01`
 
-**Na tela:** No "Debinha tem uma caixa de guardar fichas", mostrar a caixa aberta com duas fichas e acender uma de cada vez. No "Agora ela fecha a tampa", fechar a tampa da caixa. No "Quando abrir, vai ter mais fichas?", o Zappy faz a pergunta do lado de fora, olhando a caixa fechada. No "O que você acha?", pausar três segundos com a caixa fechada e Helena em escuta, sem som e sem brilho na caixa. No "Vamos abrir a caixa", abrir a tampa e mostrar as mesmas duas fichas, nos mesmos lugares. No "Siga essa ficha com o dedo até a caixa", mover a terceira ficha da mão de Debinha até a caixa por um trajeto pontilhado que fica visível. No "De onde veio a ficha nova?", pausar três segundos para a criança apontar, com o trajeto ainda à vista e sem duplicar a ficha. No "Agora é a sua vez de guardar uma ficha", voltar ao começo, com duas fichas na caixa e a terceira na mão de Debinha.
+**Na tela:** No "Oi! A Debinha tem uma caixa", mostrar Helena e a Debinha com a caixa na mesa. No "Vamos espiar lá dentro?", abrir a tampa e destacar uma ficha de cada vez. No "ela fecha a tampa", fechar a caixa e escurecer a janela no "A noite chega". No "Quando abrir, vai ter mais fichas?", o Zappy pergunta ao lado da caixa fechada. No "Hum, o que você acha?", fazer pausa de três segundos com a caixa fechada e parada. No "Vamos abrir a caixa!", clarear a janela, abrir a tampa e mostrar as mesmas duas fichas, nos mesmos lugares. No "A Debinha trouxe mais uma ficha", mostrar a terceira ficha na mesa, na frente da Debinha. No "Siga a ficha com o dedo até a caixa", levar a ficha por um trajeto pontilhado que fica visível. No "De onde veio a ficha nova? Aponte.", fazer pausa de três segundos com o trajeto à vista e sem outra ficha na mesa. No "a Debinha fechou a tampa outra vez", fechar a caixa. No "Quantas fichas vão aparecer quando a caixa abrir?", fazer pausa de três segundos, sem mostrar a resposta.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Debinha tem uma caixa de guardar fichas. Espie lá dentro: tem duas fichas. Agora ela fecha a tampa, e a gente espera um pouquinho. Quando abrir, vai ter mais fichas? O que você acha?
+[upbeat, welcoming voice] Oi! A Debinha tem uma caixa de guardar fichas. Vamos espiar lá dentro? Uma, duas. Tem duas fichas!
 
-[pleased, lively voice] Vamos abrir a caixa. Uma, duas. Continuam duas! A caixa guardou, mas não fez ficha nova. Agora olha a mão de Debinha: ela tem mais uma ficha. Siga essa ficha com o dedo até a caixa.
+[warmly] Agora, ela fecha a tampa. A noite chega, e a caixa fica lá, quietinha.
 
-[engaging, energetic, conversational voice] Pronto, agora tem três fichas na caixa. De onde veio a ficha nova? Aponte o lugar onde ela estava antes. A caixa guarda as fichas para depois, e ficha nova só aparece quando alguém coloca. Agora é a sua vez de guardar uma ficha.
+[curious] Quando abrir, vai ter mais fichas?
+
+[curious] Hum, o que você acha?
+
+[pleased, lively voice] Vamos abrir a caixa! Uma, duas. Continuam duas!
+
+[warmly] A caixa guardou as fichas. Ela não faz ficha nova.
+
+[interested, animated voice] Mas olha só! A Debinha trouxe mais uma ficha. Siga a ficha com o dedo até a caixa.
+
+[confident, clear, unhurried voice] Pronto! Agora a caixa tem três fichas.
+
+[curious] De onde veio a ficha nova? Aponte.
+
+[pleased, lively voice] Veio da Debinha! Foi ela que colocou a ficha na caixa.
+
+[warmly] Ficha nova só entra na caixa quando alguém coloca. E a caixa guarda tudo pra depois.
+
+[interested, animated voice] Olha, a Debinha fechou a tampa outra vez!
+
+[curious] Quantas fichas vão aparecer quando a caixa abrir?
+
+[upbeat, encouraging voice] Guarde o seu palpite. Você vai descobrir na brincadeira!
 ```
 
 ## Parte 2. Quando vou precisar?
@@ -26,14 +48,40 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-faisca-fundamentos-a04-p02`
 
-**Na tela:** Mostrar a caixa fechada e as duas fichas que continuam dentro. No "Debinha guardou uma ficha em cada caixa", mostrar as duas caixas iguais, cada uma com uma ficha: a primeira com a tampa solta e a segunda com um cadeado fechado. No "Olha os três sóis no calendário", acender três sóis numa faixa de calendário acima da segunda caixa. No "Agora passou o carrinho de pipoca", o carrinho entra pela direita e para. No "Eu quero uma pipoca hoje!", a Debinha fala. No "Qual caixa ajuda agora?", Helena fica em escuta numa pausa de três segundos. No "A caixa que abre hoje!", Debinha abre a primeira caixa e pega a ficha, e o cadeado continua fechado. No "E quando os três dias passarem", parar a imagem com o cadeado fechado em detalhe e os três sóis à vista, sem abrir nada.
+**Na tela:** No "Lembra da caixa da Debinha?", mostrar a Debinha e a caixa com três fichas. No "agora são duas caixas", mostrar duas caixas abertas; uma ficha entra em cada uma e as tampas fecham. A primeira abre de novo, e a segunda ganha um cadeado. No "Olhe os sóis no calendário", destacar os três sóis do calendário da segunda caixa, um de cada vez. No "E lá vem o carrinho de pipoca!", o carrinho entra pela esquerda e para ao lado da Debinha. No "Eu quero uma pipoca hoje!", a Debinha fala. No "Qual caixa ajuda a Debinha hoje? Aponte.", fazer pausa de três segundos com a Helena ao lado das duas caixas, sem destaque. No "A Debinha pega a ficha", levar a ficha da caixa aberta até o carrinho e trazer a pipoca. No "O cadeado ainda está fechado", aproximar o cadeado e os três sóis. No "Agora é a sua vez!", mostrar a ficha da Debinha fora da caixa, como na atividade, e a marca de certo. No "Toque no cartão", mostrar três cartões sem destacar nenhum. No "a Debinha vai querer um picolé amanhã", mostrar o picolé com um sol e as duas caixas. No "E quando os três dias passarem", mostrar o cadeado fechado e os três sóis, sem abrir nada.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Fechar a caixa não faz aparecer mais fichas. Mas será que dá para abrir a caixa a qualquer hora? Debinha guardou uma ficha em cada caixa. Esta caixa abre hoje mesmo. Esta outra tem um cadeado que só abre daqui a três dias. Olha os três sóis no calendário: um sol para cada dia.
+[warmly] Lembra da caixa da Debinha? Ela guarda as fichas pra depois.
 
-[engaging, energetic, conversational voice] Agora passou o carrinho de pipoca. Eu quero uma pipoca hoje! Qual caixa ajuda agora? Aponte. A caixa que abre hoje! A do cadeado ainda está fechada, e só abre depois dos três sóis.
+[curious] Mas será que dá pra abrir a caixa a qualquer hora?
 
-[thoughtful] Então, para escolher a caixa, a gente olha quando vai precisar da ficha. E quando os três dias passarem, o que vai acontecer com o cadeado? Pense nisso, porque a próxima escolha é sua.
+[interested, animated voice] Olha só, agora são duas caixas! A Debinha guardou uma ficha em cada uma.
+
+[confident, clear, unhurried voice] Esta caixa abre hoje mesmo. Esta outra tem um cadeado. Ele só abre daqui a três dias.
+
+[interested, animated voice] Olhe os sóis no calendário. É um sol pra cada dia. Um, dois, três!
+
+[interested, animated voice] E lá vem o carrinho de pipoca!
+
+[excited] Eu quero uma pipoca hoje!
+
+[curious] Qual caixa ajuda a Debinha hoje? Aponte.
+
+[pleased, lively voice] A caixa que abre hoje! A Debinha pega a ficha e compra a pipoca.
+
+[warmly] E a outra caixa? O cadeado ainda está fechado. Ele só abre depois dos três sóis.
+
+[confident, clear, unhurried voice] Então, antes de escolher a caixa, a gente pensa: quando eu vou precisar da ficha?
+
+[upbeat, welcoming voice] Agora é a sua vez! Primeiro, toque na ficha da Debinha pra guardar na caixa. Depois, toque na marca de certo.
+
+[interested, animated voice] A tampa vai fechar! Toque no cartão que mostra quantas fichas vão aparecer quando a caixa abrir.
+
+[confident, clear, unhurried voice] Depois, a Debinha vai querer um picolé amanhã. Olhe o cadeado e os sóis pra escolher a caixa.
+
+[curious] E quando os três dias passarem, o que vai acontecer com o cadeado?
+
+[upbeat, encouraging voice] Você vai descobrir na brincadeira. Vamos guardar a ficha?
 ```

@@ -42,7 +42,7 @@ export const AULAS_ARQUITETO_BASE: Catalogo = {
  * onde o protótipo repetia o caso de outra faixa com os mesmos números, as dicas e os retornos que
  * entregavam a resposta corrigidos (`qa1-casos.ts` a `qa6-casos.ts`) e o "No vídeo:" que cita os
  * vídeos do Arquiteto (`rever-do-arquiteto.ts`, copiado da fonte dos vídeos pelo
- * `docs/aulas-interativas/matematica-olimpica/producao/arquiteto_video/rever_no_core.py`). Nas
+ * `docs/aulas-interativas-tecnico/matematica-olimpica/producao/arquiteto_video/rever_no_core.py`). Nas
  * aulas 1 a 22 a seção vem antes do vídeo 3; nas aulas 23 a 38, depois do vídeo 2, e fecha a aula.
  */
 export const AULAS_ARQUITETO: Catalogo = comCasosDoArquiteto(

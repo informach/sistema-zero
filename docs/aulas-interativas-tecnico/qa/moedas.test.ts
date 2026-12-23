@@ -150,7 +150,7 @@ describe('manifestos das Moedas', () => {
         readFileSync(
           resolve(
             import.meta.dirname,
-            `../../aulas-interativas/faisca/poder-moedas-no-caminho/moedas-aula-${i + 1}.manifesto.json`,
+            `../../aulas-interativas/arquivados/poder-moedas-no-caminho/moedas-aula-${i + 1}.manifesto.json`,
           ),
           'utf8',
         ),

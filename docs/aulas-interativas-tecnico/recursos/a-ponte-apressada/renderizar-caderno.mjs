@@ -89,7 +89,7 @@ try {
   } else {
     const pdf = resolve(
       root,
-      'docs/aulas-interativas/faisca/poder-a-ponte-apressada/passo-a-passo-do-projeto.pdf',
+      'docs/aulas-interativas/arquivados/poder-a-ponte-apressada/passo-a-passo-do-projeto.pdf',
     )
     await page.pdf({ path: pdf, format: 'A4', printBackground: true, preferCSSPageSize: true })
     console.log(`PDF gerado: ${n} páginas, sem nada fora da folha nem palavra sozinha.`)

@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { destinoDaMissaoSaber } from '../../../scripts/missao-saber/destinos'
 import { toLearnerActivityInteraction } from '../src/activity-interactions'
 import { ACTIVITY_LAB_CATALOG } from '../src/activity-labs/catalog'
 import { individualGuidance } from '../src/activity-labs/individual-guidance'
@@ -115,10 +116,10 @@ test('cada modo suporta atividade avulsa e ciclo de materialização/exportaçã
 test('arquivos gerados cobrem os mesmos 379 modos e cabem no upload de 2 MiB', async () => {
   const base = resolve(
     import.meta.dirname,
-    '../../../docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios',
+    '../../../docs/aulas-interativas-tecnico/manifestos-bibliotecas/expansao-missao-saber/laboratorios',
   )
   for (const file of createActivityLabManifestFiles()) {
-    const text = await readFile(resolve(base, file.path), 'utf8')
+    const text = await readFile(destinoDaMissaoSaber(base, file.path), 'utf8')
     expect(Buffer.byteLength(text, 'utf8')).toBeLessThanOrEqual(ACTIVITY_MANIFEST_MAX_BYTES)
     expect(JSON.parse(text)).toEqual(file.manifest)
   }

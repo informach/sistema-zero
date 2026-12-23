@@ -185,7 +185,7 @@ if (import.meta.main) {
   const queue = await createPedagogicalReviewQueue()
   const root = resolve(
     repositoryRoot,
-    'docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber',
+    'docs/aulas-interativas-tecnico/manifestos-bibliotecas/expansao-missao-saber',
   )
   for (const output of classificationTables(queue)) {
     const path = resolve(root, output.name)

@@ -1,10 +1,10 @@
 # Review pedagógico · Matemática do Visionário
 
-Curso **Matemática para pensar longe** (Visionário, 15 a 17 anos, 1ª a 3ª série do Ensino Médio; OBMEP nível 3, Canguru J na 1ª e na 2ª série e S na 3ª série), 42 aulas, revisado em 22/12/2026 contra as [Diretrizes pedagógicas](../../../../aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md), a [Descoberta guiada](../../../../aulas-interativas-tecnico/DESCOBERTA-GUIADA.md), o [contrato de voz](../../../../aulas-interativas-tecnico/DIRETRIZES-VOZ-ELEVENLABS.md), a [especificação do roteiro](../../../../aulas-interativas-tecnico/ESPEC-ROTEIRO.md), o Guia de Perfis Pedagógicos (Visionário e parte comum), a BNCC do Ensino Médio, os regulamentos da OBMEP e do Canguru ([ALINHAMENTO.md](ALINHAMENTO.md)) e o [contrato de cena](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md), na linguagem Laboratório de ideias. Cada achado traz a evidência e a correção feita. A correção está na fonte: [`visionario_video/`](../../../matematica-olimpica/producao/visionario_video/__init__.py) (a fala e a folha do storyboard, frase a frase, os figurinos, os cenários, a fala do Zappy e o "No vídeo:" de cada momento do jogo, em `m1.py` a `m8.py`), o gerador [`gerar_conteudo.py`](../../../matematica-olimpica/producao/gerar_conteudo.py) (`--faixa visionario`), o [`faca-voce-visionario.ts`](../../../matematica-olimpica/producao/faca-voce-visionario.ts) e o jogo no core: `AULAS_VISIONARIO` em `packages/core/src/activity-games/aulas-visionario.ts`, com os casos próprios em `explorador/wv1-casos.ts` a `wv8-casos.ts` (o `CasoDoVisionario` de `explorador/visionario-casos.ts`) e o "No vídeo:" em `explorador/rever-do-visionario.ts`, copiado da fonte pelo [`rever_no_core.py`](../../../matematica-olimpica/producao/visionario_video/rever_no_core.py). Antes de gerar, o [`checar.py`](../../../matematica-olimpica/producao/visionario_video/checar.py) confere a fonte contra o jogo; depois, o [`conferir.py`](conferir.py) é o verificador único: confere os arquivos gerados, a fonte contra o jogo dos manifestos e contra o do core, os manifestos iguais ao core e o alinhamento. A revisão foi feita por oito módulos, na [orientação comum](../../../matematica-olimpica/producao/visionario_video/registros/ORIENTACAO-DOS-MODULOS.md); as consultas e o retrato de antes estão em [`visionario_video/registros/`](../../../matematica-olimpica/producao/visionario_video/registros/README.md).
+Curso **Matemática para pensar longe** (Visionário, 15 a 17 anos, 1ª a 3ª série do Ensino Médio; OBMEP nível 3, Canguru J na 1ª e na 2ª série e S na 3ª série), 42 aulas, revisado em 22/12/2026 contra as [Diretrizes pedagógicas](../../../../aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md), a [Descoberta guiada](../../../../aulas-interativas-tecnico/DESCOBERTA-GUIADA.md), o [contrato de voz](../../../../aulas-interativas-tecnico/DIRETRIZES-VOZ-ELEVENLABS.md), a [especificação do roteiro](../../../../aulas-interativas-tecnico/ESPEC-ROTEIRO.md), o Guia de Perfis Pedagógicos (Visionário e parte comum), a BNCC do Ensino Médio, os regulamentos da OBMEP e do Canguru ([ALINHAMENTO.md](ALINHAMENTO.md)) e o [contrato de cena](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md), na linguagem Laboratório de ideias. Cada achado traz a evidência e a correção feita. A correção está na fonte: [`visionario_video/`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/__init__.py) (a fala e a folha do storyboard, frase a frase, os figurinos, os cenários, a fala do Zappy e o "No vídeo:" de cada momento do jogo, em `m1.py` a `m8.py`), o gerador [`gerar_conteudo.py`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py) (`--faixa visionario`), o [`faca-voce-visionario.ts`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/faca-voce-visionario.ts) e o jogo no core: `AULAS_VISIONARIO` em `packages/core/src/activity-games/aulas-visionario.ts`, com os casos próprios em `explorador/wv1-casos.ts` a `wv8-casos.ts` (o `CasoDoVisionario` de `explorador/visionario-casos.ts`) e o "No vídeo:" em `explorador/rever-do-visionario.ts`, copiado da fonte pelo [`rever_no_core.py`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/rever_no_core.py). Antes de gerar, o [`checar.py`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/checar.py) confere a fonte contra o jogo; depois, o [`conferir.py`](conferir.py) é o verificador único: confere os arquivos gerados, a fonte contra o jogo dos manifestos e contra o do core, os manifestos iguais ao core e o alinhamento. A revisão foi feita por oito módulos, na [orientação comum](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/registros/ORIENTACAO-DOS-MODULOS.md); as consultas e o retrato de antes estão em [`visionario_video/registros/`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/registros/README.md).
 
 ## O curso inteiro
 
-Os números de antes saem do [`estatisticas_antes.py`](../../../matematica-olimpica/producao/visionario_video/registros/estatisticas_antes.py), que lê o `curso-editorial.json` do commit `396df862dd` e o jogo de antes (`AULAS_VISIONARIO_BASE`).
+Os números de antes saem do [`estatisticas_antes.py`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/registros/estatisticas_antes.py), que lê o `curso-editorial.json` do commit `396df862dd` e o jogo de antes (`AULAS_VISIONARIO_BASE`).
 
 ### 1. Os vídeos não tinham situação, personagem nem vez de quem assiste
 
@@ -32,7 +32,7 @@ Os números de antes saem do [`estatisticas_antes.py`](../../../matematica-olimp
 
 **Correção.** A ideia é ensinada e provada numa situação diferente do jogo; o clipe 2 termina no caso do momento 1, no visual do jogo, parado na previsão que o jogo pede logo depois. O momento 2 é um caso novo que o vídeo não mostra. Os 84 "No vídeo:" citam uma frase dita nos dois vídeos que vêm antes do jogo, nunca o resultado. Os 84 momentos ganharam caso próprio do Visionário (tabelas abaixo, por módulo), com o mesmo brinquedo e a mesma ideia, os números escolhidos para não coincidir com nenhuma outra faixa (inclusive os casos novos do Arquiteto e os do Realizador), com outra aula do Visionário nem com os números que os vídeos dizem, um degrau acima do Arquiteto quando a mecânica deixa, e tudo o que depende dos números recalculado pela mecânica: a fala do começo, as dicas, o registro com os erros e as falas, a previsão (com a opção certa recalculada) e a fronteira (a afirmação, os três casos com a fala de cada um, o caso que testa de verdade e as três condições). O `checar.py` e o `conferir.py` conferem que cada frase do "No vídeo:" é dita nos vídeos antes do jogo, que ele não traz resposta e que o do core é o da fonte, e que nenhum clipe diz uma resposta do jogo de 11 para cima; o `registros/repetidos.ts --falhar` confere que nenhum momento repete o caso de outra faixa nem de outra aula do Visionário. Na aula 2, a barra de frações só aceita 6 a 36 peças, múltiplos de 6, e todos esses tamanhos já são usados por alguma faixa: o caso é próprio pela combinação (36 peças com o registro inteiro em dois algarismos; 18 peças sem as tesouras e só com o "sobram"), que nenhuma faixa usa.
 
-**O Realizador.** Ele parte dos protótipos do Visionário (e do Arquiteto). Para não mudar sem a revisão dele, o core tem agora dois catálogos: `AULAS_VISIONARIO_BASE` (os protótipos de 18/12, de onde o Realizador parte, sem mudança; `rr1-aulas.ts` a `rr4-aulas.ts` passaram a importar dele) e `AULAS_VISIONARIO` (o que o curso usa: os protótipos com o caso próprio e o "No vídeo:" do Visionário, por `comCasosDoVisionario` em `explorador/visionario-casos.ts`). Conferido: o [`catalogos.ts --comparar`](../../../matematica-olimpica/producao/visionario_video/catalogos.ts) contra o retrato de antes (`registros/catalogos-antes.json`) mostra que, dos 470 momentos das sete faixas, só os 84 do Visionário mudaram; os testes do Realizador, do Arquiteto, do Inventor e do Construtor que tocam as mecânicas mudadas passam (três testes de outras faixas mudaram só o que dizia respeito ao Visionário ou ao teto da mecânica: `aulas-arquiteto-casos-3` olha o protótipo do Visionário, `aulas-arquiteto-casos-4` não espera mais que o Visionário 11 repita o Arquiteto 19, e `aulas-construtor-k5` usa 17 lados como exemplo fora do limite).
+**O Realizador.** Ele parte dos protótipos do Visionário (e do Arquiteto). Para não mudar sem a revisão dele, o core tem agora dois catálogos: `AULAS_VISIONARIO_BASE` (os protótipos de 18/12, de onde o Realizador parte, sem mudança; `rr1-aulas.ts` a `rr4-aulas.ts` passaram a importar dele) e `AULAS_VISIONARIO` (o que o curso usa: os protótipos com o caso próprio e o "No vídeo:" do Visionário, por `comCasosDoVisionario` em `explorador/visionario-casos.ts`). Conferido: o [`catalogos.ts --comparar`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/catalogos.ts) contra o retrato de antes (`registros/catalogos-antes.json`) mostra que, dos 470 momentos das sete faixas, só os 84 do Visionário mudaram; os testes do Realizador, do Arquiteto, do Inventor e do Construtor que tocam as mecânicas mudadas passam (três testes de outras faixas mudaram só o que dizia respeito ao Visionário ou ao teto da mecânica: `aulas-arquiteto-casos-3` olha o protótipo do Visionário, `aulas-arquiteto-casos-4` não espera mais que o Visionário 11 repita o Arquiteto 19, e `aulas-construtor-k5` usa 17 lados como exemplo fora do limite).
 
 ### 5. Dicas, retornos e falas fixas que entregavam a resposta
 
@@ -78,14 +78,14 @@ O que fica como estava, de propósito: as mecânicas dos jogos (a não ser o que
 
 **Correção.** O Zappy já estava em 17 aulas e não mudou. O Dedé ou a Debinha, na versão Visionário (15 a 17 anos), dizem uma frase curta com a própria voz, de até catorze palavras, em 31 clipes de 31 aulas, um por aula no máximo (1-conferir, 2-conferir, 3-conferir, 4-conferir, 5-conferir, 7-conferir, 8-conferir, 10-conferir, 11-conferir, 12-conferir, 13-conferir, 14-conferir, 15-conferir, 16-ideia, 17-conferir, 18-conferir, 19-ideia, 20-ideia, 21-conferir, 22-conferir, 23-conferir, 25-ideia, 27-ideia, 29-ideia, 30-ideia, 31-ideia, 34-aplicar, 36-ideia, 38-ideia, 41-aplicar, 42-ideia), nunca no clipe do Zappy, na abertura nem na pausa: é a aposta, o plano ou a objeção de quase adulto que a cena confere; no clipe 3, a aposta de quem vai escrever o argumento em linhas (“Se vale para dois números, tenho certeza que vale para três.”). Nunca é a resposta do vídeo nem do Faça você. Onde a Helena contava o que a criança disse (“o Dedé disse…”, “ela pensou…”), a frase passou a ser da criança e a narração saiu, sem a Helena repetir. A Helena continua gravando o clipe inteiro, com as frases, para dar o tempo, e a montagem troca cada uma pela tomada de quem fala (`../vozes/zappy-videos.elevenlabs.txt`, `dede-videos` e `debinha-videos`). Nenhum `rever` do jogo mudou. A lista com a função de cada fala está no [README](README.md#onde-o-zappy-o-dedé-e-a-debinha-falam).
 
-**Conferência.** As regras comuns estão no `zappy_no_video.py` (`conferir_zappy`, `conferir_criancas`) e no novo [`vozes_no_video.py`](../../../matematica-olimpica/producao/vozes_no_video.py) (a Helena responde ao Zappy pelo nome, o Zappy fora da pausa e do palco do jogo, um clipe por aula para cada voz, a abertura do curso); o `checar.py` roda as regras na fonte, e o `conferir.py` confere o `cenas.json` e os lotes de voz. O tom de cada frase no lote de voz é a pergunta (`[curious]`) ou a alegria (`[pleased, lively voice]`), a não ser onde a fonte pede outro (`tom`, da lista da casa, no evento do `cenas.json`): `[thoughtful]` na objeção ou no desânimo, `[confident, clear, unhurried voice]` na aposta, no plano ou na afirmação de adolescente. Um clipe com voz ganha 10 s no teto de tempo (`VOZ_S`), e a abertura, 35 s. Antes de gravar o curso, ouvir um teste da voz do Dedé e da Debinha na idade da faixa: se soar como adulto imitando adolescente, a frase volta para a narração da Helena.
+**Conferência.** As regras comuns estão no `zappy_no_video.py` (`conferir_zappy`, `conferir_criancas`) e no novo [`vozes_no_video.py`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/vozes_no_video.py) (a Helena responde ao Zappy pelo nome, o Zappy fora da pausa e do palco do jogo, um clipe por aula para cada voz, a abertura do curso); o `checar.py` roda as regras na fonte, e o `conferir.py` confere o `cenas.json` e os lotes de voz. O tom de cada frase no lote de voz é a pergunta (`[curious]`) ou a alegria (`[pleased, lively voice]`), a não ser onde a fonte pede outro (`tom`, da lista da casa, no evento do `cenas.json`): `[thoughtful]` na objeção ou no desânimo, `[confident, clear, unhurried voice]` na aposta, no plano ou na afirmação de adolescente. Um clipe com voz ganha 10 s no teto de tempo (`VOZ_S`), e a abertura, 35 s. Antes de gravar o curso, ouvir um teste da voz do Dedé e da Debinha na idade da faixa: se soar como adulto imitando adolescente, a frase volta para a narração da Helena.
 
 ## Aula a aula
 
 ### Módulo 1 · aulas 1 a 5
 
-Revisão de 22/12/2026, na orientação de `docs/aulas-interativas/matematica-olimpica/producao/visionario_video/registros/ORIENTACAO-DOS-MODULOS.md`.
-Fonte dos vídeos: `docs/aulas-interativas/matematica-olimpica/producao/visionario_video/m1.py`. Casos do jogo:
+Revisão de 22/12/2026, na orientação de `docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/registros/ORIENTACAO-DOS-MODULOS.md`.
+Fonte dos vídeos: `docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/m1.py`. Casos do jogo:
 `packages/core/src/activity-games/explorador/wv1-casos.ts`. Testes: `packages/core/tests/aulas-visionario-casos-1.test.ts`,
 `packages/member-shell/tests/aulas-visionario-casos-1.test.ts` e `packages/member-shell/tests/fixtures/aulas-visionario-casos-1-dom.fixture.tsx`.
 `checar.py 1-5 --sem-core`: zero problemas; 15 clipes, 3.276 palavras, cerca de 24 minutos e meio com as pausas
@@ -103,8 +103,8 @@ Fonte dos vídeos: `docs/aulas-interativas/matematica-olimpica/producao/visionar
 
 ### Módulo 2 · aulas 6 a 10
 
-Revisão de 22/12/2026, na orientação de `docs/aulas-interativas/matematica-olimpica/producao/visionario_video/registros/ORIENTACAO-DOS-MODULOS.md`.
-Fonte dos vídeos: `docs/aulas-interativas/matematica-olimpica/producao/visionario_video/m2.py`. Casos do jogo:
+Revisão de 22/12/2026, na orientação de `docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/registros/ORIENTACAO-DOS-MODULOS.md`.
+Fonte dos vídeos: `docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/m2.py`. Casos do jogo:
 `packages/core/src/activity-games/explorador/wv2-casos.ts`. Testes: `packages/core/tests/aulas-visionario-casos-2.test.ts`,
 `packages/member-shell/tests/aulas-visionario-casos-2.test.ts` e `packages/member-shell/tests/fixtures/aulas-visionario-casos-2-dom.fixture.tsx`.
 `checar.py 6-10 --sem-core`: zero problemas; 15 clipes, 3.587 palavras, cerca de 26 minutos com as pausas
@@ -122,8 +122,8 @@ Fonte dos vídeos: `docs/aulas-interativas/matematica-olimpica/producao/visionar
 
 ### Módulo 3 · aulas 11 a 15
 
-Revisão de 22/12/2026, na orientação de `docs/aulas-interativas/matematica-olimpica/producao/visionario_video/registros/ORIENTACAO-DOS-MODULOS.md`.
-Fonte dos vídeos: `docs/aulas-interativas/matematica-olimpica/producao/visionario_video/m3.py`. Casos do jogo:
+Revisão de 22/12/2026, na orientação de `docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/registros/ORIENTACAO-DOS-MODULOS.md`.
+Fonte dos vídeos: `docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/m3.py`. Casos do jogo:
 `packages/core/src/activity-games/explorador/wv3-casos.ts`. Testes: `packages/core/tests/aulas-visionario-casos-3.test.ts`,
 `packages/member-shell/tests/aulas-visionario-casos-3.test.ts` e `packages/member-shell/tests/fixtures/aulas-visionario-casos-3-dom.fixture.tsx`.
 `checar.py 11-15 --sem-core`: zero problemas; 15 clipes, 3.149 palavras, cerca de 23 minutos com as pausas (1.401 s
@@ -142,8 +142,8 @@ estimados), o clipe mais longo com 111 s. Cenários novos, só deste módulo: `m
 
 ### Módulo 4 · aulas 16 a 19
 
-Revisão de 22/12/2026, na orientação de `docs/aulas-interativas/matematica-olimpica/producao/visionario_video/registros/ORIENTACAO-DOS-MODULOS.md`.
-Fonte dos vídeos: `docs/aulas-interativas/matematica-olimpica/producao/visionario_video/m4.py`. Casos do jogo:
+Revisão de 22/12/2026, na orientação de `docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/registros/ORIENTACAO-DOS-MODULOS.md`.
+Fonte dos vídeos: `docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/m4.py`. Casos do jogo:
 `packages/core/src/activity-games/explorador/wv4-casos.ts`. Testes: `packages/core/tests/aulas-visionario-casos-4.test.ts`,
 `packages/member-shell/tests/aulas-visionario-casos-4.test.ts` e `packages/member-shell/tests/fixtures/aulas-visionario-casos-4-dom.fixture.tsx`.
 `checar.py 16-19 --sem-core`: zero problemas; 12 clipes, 2.862 palavras, cerca de 21 minutos com as pausas
@@ -162,8 +162,8 @@ novo (os quatro do Visionário em `__init__.py`).
 
 ### Módulo 5 · aulas 20 a 23
 
-Revisão de 22/12/2026, na orientação de `docs/aulas-interativas/matematica-olimpica/producao/visionario_video/registros/ORIENTACAO-DOS-MODULOS.md`.
-Fonte dos vídeos: `docs/aulas-interativas/matematica-olimpica/producao/visionario_video/m5.py`. Casos do jogo:
+Revisão de 22/12/2026, na orientação de `docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/registros/ORIENTACAO-DOS-MODULOS.md`.
+Fonte dos vídeos: `docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/m5.py`. Casos do jogo:
 `packages/core/src/activity-games/explorador/wv5-casos.ts`. Testes: `packages/core/tests/aulas-visionario-casos-5.test.ts`,
 `packages/member-shell/tests/aulas-visionario-casos-5.test.ts` e `packages/member-shell/tests/fixtures/aulas-visionario-casos-5-dom.fixture.tsx`.
 `checar.py 20-23 --sem-core`: zero problemas; 12 clipes, 2.612 palavras, cerca de 19 minutos com as pausas
@@ -179,8 +179,8 @@ Fonte dos vídeos: `docs/aulas-interativas/matematica-olimpica/producao/visionar
 
 ### Módulo 6 · aulas 24 a 29
 
-Revisão de 22/12/2026, na orientação de `docs/aulas-interativas/matematica-olimpica/producao/visionario_video/registros/ORIENTACAO-DOS-MODULOS.md`.
-Fonte dos vídeos: `docs/aulas-interativas/matematica-olimpica/producao/visionario_video/m6.py`. Casos do jogo:
+Revisão de 22/12/2026, na orientação de `docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/registros/ORIENTACAO-DOS-MODULOS.md`.
+Fonte dos vídeos: `docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/m6.py`. Casos do jogo:
 `packages/core/src/activity-games/explorador/wv6-casos.ts`. Testes: `packages/core/tests/aulas-visionario-casos-6.test.ts`,
 `packages/member-shell/tests/aulas-visionario-casos-6.test.ts` e `packages/member-shell/tests/fixtures/aulas-visionario-casos-6-dom.fixture.tsx`.
 `checar.py 24-29 --sem-core`: zero problemas; 12 clipes, 2.763 palavras, cerca de 20 minutos com as pausas
@@ -200,8 +200,8 @@ Fonte dos vídeos: `docs/aulas-interativas/matematica-olimpica/producao/visionar
 
 ### Módulo 7 · aulas 30 a 35
 
-Revisão de 22/12/2026, na orientação de `docs/aulas-interativas/matematica-olimpica/producao/visionario_video/registros/ORIENTACAO-DOS-MODULOS.md`.
-Fonte dos vídeos: `docs/aulas-interativas/matematica-olimpica/producao/visionario_video/m7.py`. Casos do jogo:
+Revisão de 22/12/2026, na orientação de `docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/registros/ORIENTACAO-DOS-MODULOS.md`.
+Fonte dos vídeos: `docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/m7.py`. Casos do jogo:
 `packages/core/src/activity-games/explorador/wv7-casos.ts`. Testes: `packages/core/tests/aulas-visionario-casos-7.test.ts`,
 `packages/member-shell/tests/aulas-visionario-casos-7.test.ts` e `packages/member-shell/tests/fixtures/aulas-visionario-casos-7-dom.fixture.tsx`.
 `checar.py 30-35 --sem-core`: zero problemas; 12 clipes, 2.538 palavras, cerca de 19 minutos com as pausas
@@ -221,8 +221,8 @@ Fonte dos vídeos: `docs/aulas-interativas/matematica-olimpica/producao/visionar
 
 ### Módulo 8 · aulas 36 a 42
 
-Revisão de 22/12/2026, na orientação de `docs/aulas-interativas/matematica-olimpica/producao/visionario_video/registros/ORIENTACAO-DOS-MODULOS.md`.
-Fonte dos vídeos: `docs/aulas-interativas/matematica-olimpica/producao/visionario_video/m8.py`. Casos do jogo:
+Revisão de 22/12/2026, na orientação de `docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/registros/ORIENTACAO-DOS-MODULOS.md`.
+Fonte dos vídeos: `docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/m8.py`. Casos do jogo:
 `packages/core/src/activity-games/explorador/wv8-casos.ts`. Testes: `packages/core/tests/aulas-visionario-casos-8.test.ts`,
 `packages/member-shell/tests/aulas-visionario-casos-8.test.ts` e `packages/member-shell/tests/fixtures/aulas-visionario-casos-8-dom.fixture.tsx`.
 `checar.py 36-42 --sem-core`: zero problemas; 14 clipes, 3.450 palavras, cerca de 25 minutos com as pausas

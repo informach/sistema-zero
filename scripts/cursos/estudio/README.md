@@ -86,11 +86,12 @@ Cada aula tem duas partes. Abra a segunda sozinha antes de aprovar. Uma criança
 
 - **Edição**. Nos três cursos do Faísca, cada projeto reserva 45 quadros antes da narração e 45 depois, a 30 fps. Entre dois trechos há 3 s de margem, além das respirações. A borda entre clipes é o corte. A imagem continua visível. Evite inserir uma segunda pausa ou quadro preto. As pausas para a criança responder são independentes.
 - **Sincronia**. Na receita, indique o tempo em segundos desde o início da tomada ou prefira a frase exata. O Estúdio desloca as ações, legendas e bocas com a fala. Os tempos do projeto aberto no EdiSVG já incluem as margens. Na edição final confira a primeira e a última sílaba de cada parte e deixe a imagem em repouso antes de cortar.
+- **Troca de quadro**. Uma peça com `seca: true` aparece e some em um quadro, sem transparência. Use em sequências curtas, como a placa que vira na aula 3 de Educação Financeira. Sem essa opção, a peça precisa durar pelo menos 0,42 s.
 - **Transição opcional**. Em Peças, use Adicionar retomada visual para escolher um fundo inicial de 1920 × 1080, a frase em que começa a fusão e a duração de 0,2 a 2 s. O fundo aparece atrás dos objetos e personagens. Na segunda parte de Computação, o jardim é substituído pelo céu em 1 s quando a Helena pergunta “E quando escurece?”. Mantenha a pergunta e a pausa de resposta livres de pistas novas.
 - **Esboço**. Onde ainda falta receita, use Ensaiar esboço. Confira o storyboard, a lista de peças, quantidades, posições, alvos, enquadramentos e gestos aproximados. Ajuste os movimentos, relacione as situações às ilustrações e salve a direção. Uma fala de personagem vai para Falas e precisa de uma tomada própria. O ZIP exige uma direção salva sem avisos.
 - **Revisão de roteiro**. Atualize as fontes dos geradores, rode o `conferir.py` de cada curso e use Reler roteiros. Compare a fala com a gravação antes de reutilizá-la. Pilotos antigos e pacotes já enviados conservam o texto e o tempo da época.
 
-As aulas com direção própria nesta revisão são Computação 1 a 9, Matemática 1 a 12 e Educação Financeira 1. As demais têm esboços de partida. Cada uma das 27 segundas partes começa com uma fala de retomada. Confira a correspondência entre o áudio e o roteiro vigente antes de gravar.
+As aulas com direção própria nesta revisão são Computação 1 a 9, Matemática 1 a 12 e Educação Financeira 1 a 5. As demais têm esboços de partida. Cada uma das 27 segundas partes começa com uma fala de retomada. Confira a correspondência entre o áudio e o roteiro vigente antes de gravar.
 
 Na contagem da pipa da aula 5, a peça `guia` usa `ajustarAoRitmoDaFala`. Cada lado começa na palavra correspondente. Quando o intervalo até a próxima palavra ou o fim da cena é curto, o Estúdio encurta os passos desse lado na mesma proporção. Os outros movimentos mantêm os tempos da receita. Confira os quatro lados no ensaio e na gravação.
 
@@ -136,6 +137,10 @@ bun scripts/cursos/estudio/editavel.ts ensaio olitef-faisca-fundamentos 1
 4. Para uma fala nova, use o pedido de estimativa no MCP do ElevenLabs. Importe o MP3 e o identificador da geração. O painel calcula os tempos localmente. O painel não compra vozes. Uma intervenção pede a gravação isolada das palavras exatas do personagem. Preserve a gravação integral da narração. Se trocar o texto ou a voz de uma intervenção, escolha um novo nome de tomada iniciado por fala-.
 5. Use **Montar com voz**. Em **Conferir trecho**, escolha até 30 segundos. Confira cortes, respirações, visemas e gestos em velocidade normal e lenta. Para uma conferência opcional, **MP4 para conferência** gera um filme do clipe.
 6. Entregue o ZIP editável. **Copiar para Projetos** também guarda uma cópia local com arquivos de apoio. O kit de design contém ilustrações, personagens e paleta. Ele não contém a montagem da aula.
+
+## Vídeos que se passam no Estúdio da Cena Viva
+
+Para os cursos de Criação de Jogos da Faísca, a tela do editor existe em peças SVG extraídas dele. O passo a passo, as regras e os dois clipes de modelo estão em [Criação de Jogos · produção](../../../docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/README.md). O comando `filme-mudo` gera um vídeo do ensaio sem voz, para conferir gesto e câmera antes de gravar.
 
 ## Revisão 9
 

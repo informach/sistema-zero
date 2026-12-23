@@ -17,15 +17,7 @@ const manifesto = ManifestoDeDesafiosSchema.parse(
  * Faísca, Construtor(a), Inventor(a), Explorador(a), Mestre, Arquiteto(a) e Gênio. Curso novo
  * nessas pastas só pode AMPLIAR o que vale aqui, nunca tirar um bloco que o pacote já usa.
  */
-const POSTOS_ATE_AS_NUVENS = [
-  'faisca',
-  'construtor',
-  'inventor',
-  'explorador',
-  'mestre',
-  'arquiteto',
-  'genio',
-]
+const POSTOS_ATE_AS_NUVENS = ['arquivados', 'construtor', 'inventor', 'explorador', 'arquiteto']
 const aulas = fileURLToPath(new URL('../../../docs/aulas-interativas/', import.meta.url))
 const cursos: string[] = []
 const blocos = new Set<string>()

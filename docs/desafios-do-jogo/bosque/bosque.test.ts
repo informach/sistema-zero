@@ -28,9 +28,9 @@ test('a noite pede publicação opcional nos dois públicos sem conceder cor ou 
 })
 const raiz = new URL('../../aulas-interativas/', import.meta.url)
 const cursos = [
-  'faisca/cade-todo-mundo',
-  'faisca/desafio-primeiro-jogo',
-  'faisca/o-jardim-secreto',
+  'arquivados/cade-todo-mundo',
+  'arquivados/desafio-primeiro-jogo',
+  'arquivados/o-jardim-secreto',
   'construtor/nave-contra-asteroides',
   'construtor/o-jogo-do-meu-jeito',
 ]

@@ -1,13 +1,42 @@
-/** Local, transient Turtle Frame/Worker commands. Never a room-admission or project format. */
+/**
+ * Local, transient Frame/Worker commands of the protected Python engines (Turtle and Pygame
+ * Zero). Never a room-admission or project format. Each engine has its own message types and
+ * its own reader of the native model, so a Turtle command is never a Pygame Zero one.
+ */
 import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer'
 import type { StudioExecutionIdentity } from '../../types'
 import { readPythonExecutionIdentity, samePythonExecutionIdentity } from '../frameProtocol'
+import { PGZERO_NATIVE_MODEL_LIMITS, readPgzeroNativeAppearance } from '../pgzero/nativeAppearance'
 import { readTurtleNativeAppearance, TURTLE_NATIVE_MODEL_LIMITS } from '../turtle/nativeAppearance'
 
 export const TURTLE_NATIVE_PROTOCOL = 1
 // The source is already a bounded, validated JSON model. Escaping it for the envelope
 // doubles quotes/backslashes at most; the remainder holds identity and bounded scalar fields.
 export const TURTLE_NATIVE_WIRE_CHARS = TURTLE_NATIVE_MODEL_LIMITS.chars * 2 + 4096
+
+/** One protected engine: its message names, its native model reader and its wire bound. */
+export interface PythonNativeProtocol {
+  readonly engine: 'turtle' | 'pgzero'
+  readonly request: string
+  readonly result: string
+  readonly wireChars: number
+  /** Throws on anything but the engine's bounded JSON model. */
+  readonly readSource: (raw: string) => unknown
+}
+export const TURTLE_NATIVE: PythonNativeProtocol = Object.freeze({
+  engine: 'turtle',
+  request: 'turtle-native-request',
+  result: 'turtle-native-result',
+  wireChars: TURTLE_NATIVE_WIRE_CHARS,
+  readSource: readTurtleNativeAppearance,
+})
+export const PGZERO_NATIVE: PythonNativeProtocol = Object.freeze({
+  engine: 'pgzero',
+  request: 'pgzero-native-request',
+  result: 'pgzero-native-result',
+  wireChars: PGZERO_NATIVE_MODEL_LIMITS.chars * 2 + 4096,
+  readSource: readPgzeroNativeAppearance,
+})
 const parse = JSON.parse
 const stringify = JSON.stringify
 const descriptors = Object.getOwnPropertyDescriptors
@@ -39,7 +68,7 @@ export type TurtleNativeCommand =
     }
   | { readonly op: 'use-controls' | 'follow-player' | 'release'; readonly token: string }
 export interface TurtleNativeRequest {
-  readonly type: 'turtle-native-request'
+  readonly type: 'turtle-native-request' | 'pgzero-native-request'
   readonly version: 1
   readonly identity: StudioExecutionIdentity
   readonly sequence: number
@@ -49,7 +78,7 @@ export type TurtleNativeResult =
   | { readonly ok: true; readonly token: string | null }
   | { readonly ok: false; readonly reason: 'invalid' | 'unavailable' }
 export interface TurtleNativeReply {
-  readonly type: 'turtle-native-result'
+  readonly type: 'turtle-native-result' | 'pgzero-native-result'
   readonly version: 1
   readonly identity: StudioExecutionIdentity
   readonly sequence: number
@@ -94,7 +123,7 @@ function tagged(value: unknown, tag: string) {
   if (!value || typeof value !== 'object' || Array.isArray(value) || !own(value, tag)) fail()
   return value as Record<string, unknown>
 }
-function command(value: unknown): TurtleNativeCommand {
+function command(value: unknown, protocol: PythonNativeProtocol): TurtleNativeCommand {
   // Input here came only from JSON.parse, never an author object or accessor.
   const head = tagged(value, 'op')
   if (head.op === 'prepare') {
@@ -105,7 +134,7 @@ function command(value: unknown): TurtleNativeCommand {
     const data = record(head, ['op', 'source'])
     if (typeof data.source !== 'string') fail()
     try {
-      readTurtleNativeAppearance(data.source)
+      protocol.readSource(data.source)
     } catch {
       fail()
     }
@@ -115,7 +144,7 @@ function command(value: unknown): TurtleNativeCommand {
     const data = record(head, ['op', 'token', 'source'])
     if (typeof data.source !== 'string') fail()
     try {
-      readTurtleNativeAppearance(data.source)
+      protocol.readSource(data.source)
     } catch {
       fail()
     }
@@ -143,8 +172,9 @@ function envelope(
   expectedIdentity: StudioExecutionIdentity,
   type: string,
   payload: string,
+  protocol: PythonNativeProtocol,
 ) {
-  if (typeof raw !== 'string' || raw.length > TURTLE_NATIVE_WIRE_CHARS) fail()
+  if (typeof raw !== 'string' || raw.length > protocol.wireChars) fail()
   let parsed: unknown
   try {
     parsed = parse(raw)
@@ -162,37 +192,41 @@ function envelope(
 export function readTurtleNativeRequest(
   raw: unknown,
   expectedIdentity: StudioExecutionIdentity,
+  protocol: PythonNativeProtocol = TURTLE_NATIVE,
 ): TurtleNativeRequest {
   const { data, identity, sequence } = envelope(
     raw,
     expectedIdentity,
-    'turtle-native-request',
+    protocol.request,
     'command',
+    protocol,
   )
   return seal({
-    type: 'turtle-native-request',
+    type: protocol.request as TurtleNativeRequest['type'],
     version: TURTLE_NATIVE_PROTOCOL,
     identity,
     sequence,
-    command: command(data.command),
+    command: command(data.command, protocol),
   })
 }
 export function readTurtleNativeReply(
   raw: unknown,
   expectedIdentity: StudioExecutionIdentity,
+  protocol: PythonNativeProtocol = TURTLE_NATIVE,
 ): TurtleNativeReply {
   const { data, identity, sequence } = envelope(
     raw,
     expectedIdentity,
-    'turtle-native-result',
+    protocol.result,
     'result',
+    protocol,
   )
   const result = data.result
   const head = tagged(result, 'ok')
   if (head.ok === true) {
     const body = record(head, ['ok', 'token'])
     return seal({
-      type: 'turtle-native-result',
+      type: protocol.result as TurtleNativeReply['type'],
       version: TURTLE_NATIVE_PROTOCOL,
       identity,
       sequence,
@@ -204,7 +238,7 @@ export function readTurtleNativeReply(
     if (body.reason !== 'invalid' && body.reason !== 'unavailable') fail()
     const result: TurtleNativeResult = { ok: false, reason: body.reason }
     return seal({
-      type: 'turtle-native-result',
+      type: protocol.result as TurtleNativeReply['type'],
       version: TURTLE_NATIVE_PROTOCOL,
       identity,
       sequence,
@@ -237,16 +271,18 @@ export function writeTurtleNativeRequest(
   rawCommand: string,
   identity: StudioExecutionIdentity,
   sequence: number,
+  protocol: PythonNativeProtocol = TURTLE_NATIVE,
 ): string {
   const owned = captureTurtleNativeIdentity(identity)
   const header = stringify(owned)
-  const raw = `{"type":"turtle-native-request","version":1,"identity":${header},"sequence":${integer(sequence, 2 ** 31 - 1)},"command":${rawCommand}}`
-  return stringify(readTurtleNativeRequest(raw, owned))
+  const raw = `{"type":${stringify(protocol.request)},"version":1,"identity":${header},"sequence":${integer(sequence, 2 ** 31 - 1)},"command":${rawCommand}}`
+  return stringify(readTurtleNativeRequest(raw, owned, protocol))
 }
 export function writeTurtleNativeReply(
   rawResult: TurtleNativeResult,
   identity: StudioExecutionIdentity,
   sequence: number,
+  protocol: PythonNativeProtocol = TURTLE_NATIVE,
 ): string {
   const owned = captureTurtleNativeIdentity(identity)
   const tag = Object.getOwnPropertyDescriptor(rawResult, 'ok')
@@ -256,7 +292,7 @@ export function writeTurtleNativeReply(
     readTurtleNativeReply(
       stringify(
         seal({
-          type: 'turtle-native-result',
+          type: protocol.result,
           version: TURTLE_NATIVE_PROTOCOL,
           identity: owned,
           sequence,
@@ -264,6 +300,7 @@ export function writeTurtleNativeReply(
         }),
       ),
       owned,
+      protocol,
     ),
   )
 }

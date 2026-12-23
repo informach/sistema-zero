@@ -6,6 +6,11 @@ import { pythonReleaseConfigurationTransition } from './runtime-python-release-c
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
 const objectives = { releaseId: '2026-12-12-objectives-1' }
 const multiplayerRelease = { releaseId: '2026-12-22-multiplayer-1', multiplayer: true }
+const pgzeroRelease = {
+  releaseId: '2026-12-23-multiplayer-pgzero-1',
+  multiplayer: true,
+  multiplayerPgzero: true,
+}
 function fixture(release = objectives) {
   const old = {
     version: 1,
@@ -45,6 +50,7 @@ function fixture(release = objectives) {
               'python-bound-member-evidence-v1',
               'python-project-module-probes-v1',
               ...(release.multiplayer ? ['python-multiplayer-turtle-v1'] : []),
+              ...(release.multiplayerPgzero ? ['python-multiplayer-pgzero-v1'] : []),
             ],
           },
         },
@@ -155,4 +161,20 @@ test('Multiplayer is declared exactly when the entry asks, over the Python bridg
     versions: ['1.0.0'],
   })
   assert.throws(() => prove(quiet))
+})
+
+test('Pygame Zero opens in the match exactly when the reviewed entry asks, per engine', () => {
+  assert.deepEqual(Object.keys(prove(fixture(pgzeroRelease), 'production', false, pgzeroRelease)), [
+    'STUDIO_PYTHON_DISTRIBUTIONS_SHA256',
+  ])
+  // Bytes with the Pygame Zero execution under an entry that did not ask for it.
+  assert.throws(() => prove(fixture(pgzeroRelease), 'production', false, multiplayerRelease))
+  // An entry that asks for it over bytes without it.
+  const missing = fixture(pgzeroRelease)
+  missing.current.deployments[2].deployment.release.manifest.python.features.pop()
+  assert.throws(() => prove(missing, 'production', false, pgzeroRelease))
+  // Pygame Zero never opens without the Multiplayer itself.
+  assert.throws(() =>
+    prove(fixture(objectives), 'production', false, { ...objectives, multiplayerPgzero: true }),
+  )
 })

@@ -23,7 +23,7 @@ Uma verificação pode revelar dificuldade de leitura, de operação da interfac
 O ensino completo está planejado nos vídeos; a apostila serve para consultar e relembrar. A prática principal é interativa no computador. Os arquivos PDF/Word são apoios opcionais, inclusive para quem quiser imprimir. Nenhuma etapa exige papel.
 
 - [Curso e roteiros](README.md).
-- [Composição das três bibliotecas interativas](bibliotecas/composicao.json).
+- [Composição das três bibliotecas interativas](../bibliotecas/matematica-olimpica/composicao.json).
 - [Apoio opcional de atividades em PDF](materiais/atividades.pdf) e [Word](materiais/atividades.docx).
 - [Resoluções para mediação](materiais/resolucoes.pdf).
 - [Oficinas nativas de peças](experiencias/nativas/).

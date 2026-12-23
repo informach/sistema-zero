@@ -41,7 +41,7 @@
       "id": "par-adolescente",
       "personagem": "Dedé e Debinha",
       "idadeRepresentada": "adolescente",
-      "path": "docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adolescentes.png",
+      "path": "docs/aulas-interativas-tecnico/educacao-financeira/ilustracoes/personagens-adolescentes.png",
       "bytes": 1786730,
       "sha256": "4715520386797acadca6c8b40974ef2a8b994fc7677f7f444ef75822f913537a",
       "uso": "Evolucoes ja produzidas; briefing de aproximadamente 14-16 anos.",
@@ -57,7 +57,7 @@
       "id": "par-adulto",
       "personagem": "André e Débora",
       "idadeRepresentada": "adulto",
-      "path": "docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adultos.png",
+      "path": "docs/aulas-interativas-tecnico/educacao-financeira/ilustracoes/personagens-adultos.png",
       "bytes": 848944,
       "sha256": "c5c84c4e865c8f6b153d6162fc698f7a946da5973a810045302286e486d0d350",
       "uso": "Evolucoes adultas ja produzidas.",
@@ -73,7 +73,7 @@
       "id": "prancha-evolucao",
       "personagem": "Dedé/André e Debinha/Débora",
       "idadeRepresentada": "comparacao",
-      "path": "docs/aulas-interativas/matematica-olimpica/assets/personagens/evolucao-adolescente-adulta-v1.png",
+      "path": "docs/aulas-interativas-tecnico/matematica-olimpica/assets/personagens/evolucao-adolescente-adulta-v1.png",
       "bytes": 1847656,
       "sha256": "ac1cc8b78a476216eb3b17b4d82568983dbdf0aba91566192144c59f224654b4",
       "uso": "Referencia lado a lado de continuidade.",
@@ -168,7 +168,7 @@
     }
   ],
   "apoios": {
-    "identidade": "docs/aulas-interativas/matematica-olimpica/IDENTIDADE-E-PERSONAGENS.md",
+    "identidade": "docs/aulas-interativas-tecnico/matematica-olimpica/IDENTIDADE-E-PERSONAGENS.md",
     "fontes": [
       "packages/community-kids/public/computacao-faisca/Baloo2.woff2",
       "packages/community-kids/public/computacao-faisca/Nunito.woff2"

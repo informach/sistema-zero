@@ -5,7 +5,7 @@
  * (caderno-visual/arte/capa-o-jardim-secreto.jpg), e as fontes são as do Estúdio e do caderno.
  *
  * Gera um HTML por capa em tmp/capas-jardim; `renderizar-capas.py` fotografa cada um em 1672 × 941 e
- * grava os PNG em docs/aulas-interativas/faisca/o-jardim-secreto/capas-das-aulas.
+ * grava os PNG em docs/aulas-interativas/arquivados/o-jardim-secreto/capas-das-aulas.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'

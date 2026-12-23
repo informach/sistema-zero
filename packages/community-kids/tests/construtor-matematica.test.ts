@@ -21,7 +21,7 @@ import { PLAYER_IDS, playerView } from './fixtures/activity-player-view'
 
 const docs = resolve(
   import.meta.dirname,
-  '../../../docs/aulas-interativas/construtor/matematica-olimpica/bibliotecas',
+  '../../../docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica',
 )
 test('Matemática do Construtor só troca a lista pelo mapa quando os 120 títulos estão presentes', () => {
   const items = Array.from(new Set(cases.map((c) => c.atividade)), (title) => ({

@@ -26,7 +26,7 @@
 // rodadas e só a apontada muda. Rodar de novo só confirma que o texto novo está no lugar ("já aplicado").
 // Uso, na raiz: bun docs/aulas-interativas/inventor/educacao-financeira/producao-flat2d/jogos_dicas_20261222.ts --dry
 // Sem --dry, grava. Depois de aplicar, regere com
-// bun docs/aulas-interativas/inventor/educacao-financeira/bibliotecas/gerar-jogos.ts (e --check) e rode
+// bun docs/aulas-interativas/inventor/bibliotecas/educacao-financeira/gerar-jogos.ts (e --check) e rode
 // packages/core/tests/activity-games-inventor-financas.test.ts, activity-games-inventor-intermediario.test.ts,
 // activity-games-inventor-avancado.test.ts e packages/community-kids/tests/inventor-financeira.test.ts.
 import { readFileSync, writeFileSync } from 'node:fs'

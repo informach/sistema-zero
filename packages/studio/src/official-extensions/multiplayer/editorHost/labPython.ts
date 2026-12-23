@@ -14,6 +14,7 @@ import {
 import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/compiler-contract'
 import type { StudioRuntimeSelection } from '@sistemazero/core/studio/project-environment'
 import {
+  PYTHON_MULTIPLAYER_PGZERO_FEATURE,
   PYTHON_MULTIPLAYER_TURTLE_FEATURE,
   type StudioPythonRuntimeFeature,
 } from '@sistemazero/core/studio/python-runtime-features'
@@ -32,15 +33,15 @@ import { LabProblem, type LabPythonEngineId } from './labInputs'
  * com a partida. A extensão `multiplayer` declarada na release não basta: sem o recurso do motor,
  * a execução recusaria a partida depois de a sala abrir.
  *
- * Pygame Zero: `null` até a distribuição trazer o quadro, o Worker e o vínculo nativo do Actor
- * (o recurso `python-multiplayer-pgzero-v1` do Core, ainda não aprovado). Enquanto for `null`, o
- * laboratório e a sala online recusam o Pygame Zero com `python-runtime`.
+ * Pygame Zero: `python-multiplayer-pgzero-v1`, que a distribuição declara junto do quadro, do
+ * Worker e do vínculo nativo do Actor. Uma release sem ele (todas as anteriores) continua recusando
+ * o Pygame Zero com `python-runtime`, antes de abrir sala ou quadro.
  */
 export const PYTHON_MULTIPLAYER_ENGINE_FEATURES: Readonly<
   Record<LabPythonEngineId, StudioPythonRuntimeFeature | null>
 > = Object.freeze({
   'python-turtle': PYTHON_MULTIPLAYER_TURTLE_FEATURE,
-  'python-pgzero': null,
+  'python-pgzero': PYTHON_MULTIPLAYER_PGZERO_FEATURE,
 })
 
 /**

@@ -30,8 +30,8 @@ REFERENCES={
  'julio':'packages/funnel/public/img/desafio-primeiro-jogo/familia-helena-julio-kids.webp',
  'dede-crianca':'packages/funnel/public/img/desafio-primeiro-jogo/dede-fala.webp',
  'debinha-crianca':'packages/funnel/public/img/desafio-primeiro-jogo/debinha-fala.webp',
- 'adolescente':'docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adolescentes.png',
- 'adulto':'docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adultos.png',
+ 'adolescente':'docs/aulas-interativas-tecnico/educacao-financeira/ilustracoes/personagens-adolescentes.png',
+ 'adulto':'docs/aulas-interativas-tecnico/educacao-financeira/ilustracoes/personagens-adultos.png',
  'zappy':'art/edisvg/derived/zappy-falando.edisvg'
 }
 

@@ -22,7 +22,7 @@ const aulas = [
     ['caminho', 2, 2],
   ],
   [
-    ['guardar', 1, 1],
+    ['guardar', 1, 3],
     ['prazo', 1, 2],
   ],
   [
@@ -67,14 +67,11 @@ for (const [i, casos] of aulas.entries()) {
       const parcial = testar({ fim: null })
       expect(parcial.passed).toBe(false)
       expect(parcial.momento?.marks).toContain('etapa-2')
-      if (cena === 'prazo') expect(testar({ fim: 1 }).passed).toBe(true)
-      else {
-        const errada = testar({
-          fim: fim === 2 ? (cena === 'loja' || cena === 'caminho' ? 3 : 1) : 2,
-        })
-        expect(errada.momento?.result).toBe('not_yet')
-        expect(errada.momento?.marks).toContain('ajustar')
-      }
+      const errada = testar({
+        fim: fim === 2 ? (cena === 'loja' || cena === 'caminho' ? 3 : 1) : 2,
+      })
+      expect(errada.momento?.result).toBe('not_yet')
+      expect(errada.momento?.marks).toContain('ajustar')
       if (movidas.length) {
         expect(testar({ movidas: [] }).momento?.result).not.toBe('passed')
         expect(testar({ movidas: [0, 0] }).momento?.result).not.toBe('passed')
@@ -93,3 +90,29 @@ for (const [i, casos] of aulas.entries()) {
     ).toBe(false)
   })
 }
+
+test('aula 4 publicada antes da contagem continua aceitando a origem e as duas caixas abertas', () => {
+  const file = `${import.meta.dir}/../../../docs/aulas-interativas/faisca/educacao-financeira/nativo/aula-4.manifesto.json`
+  const manifesto = JSON.parse(readFileSync(file, 'utf8'))
+  const block = manifesto.blocks.at(-1).content
+  const [guardar, prazo] = block.activity.momentos.map(
+    (m: { interaction: unknown }) => m.interaction,
+  )
+  delete guardar.config.versaoCaixas
+  delete prazo.config.versaoCaixas
+  guardar.solution.fim = [1]
+  prazo.solution.fim = [1, 2]
+  expect(isLearningManifest(manifesto)).toBe(true)
+  expect(isFaiscaGameActivityCompleta(block.activity)).toBe(true)
+  const responder = (config: typeof guardar.config, movidas: number[], fim: number) => {
+    const state = createFaiscaGameState(config)
+    return JSON.stringify({ ...state, play: { ...state.play, inicio: 1, movidas, fim } })
+  }
+  const estado0 = responder(guardar.config, [0], 1)
+  for (const fim of [1, 2]) {
+    const estado1 = responder(prazo.config, [], fim)
+    expect(evaluateLearningNoServidor(block, { momento: 1, estado0, estado1 }).passed).toBe(true)
+  }
+  prazo.config.versaoCaixas = 2
+  expect(isFaiscaGameActivityCompleta(block.activity)).toBe(false)
+})

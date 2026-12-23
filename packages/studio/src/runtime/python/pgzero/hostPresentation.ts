@@ -11,6 +11,11 @@
  * (`snap`, teleporte); o que vale para a partida é sempre a pose que o anfitrião mandou.
  */
 import {
+  PGZERO_NATIVE_MODEL_LIMITS,
+  PgzeroNativeAppearanceError,
+  readPgzeroNativeAppearance,
+} from './nativeAppearance'
+import {
   isPgzeroPresentationKey,
   PGZERO_PRESENTATION_LIMITS as LIMITS,
   type PgzeroPresentationBatch,
@@ -30,6 +35,8 @@ export interface PgzeroHostPresentationCounts {
   readonly gliding: number
   /** Quem ouve a entrada da partida (a ponte da execução atual). */
   readonly listeners: number
+  /** Atores da camada atual que mostram o Actor vinculado da criança. */
+  readonly adopted: number
 }
 
 /** O que a camada mostra agora (só para quem hospeda: o Python nunca recebe isto). */
@@ -49,6 +56,21 @@ export interface PgzeroHostImage {
 }
 
 export type PgzeroHostInputListener = (input: PgzeroPresentationInput) => void
+
+/**
+ * O recibo local da adoção de um Actor real da criança por um ator da camada. Não é permissão de
+ * sala: quem adota já conferiu a entidade, a geração e a vaga no estado confirmado.
+ */
+export interface PgzeroNativeBinding {
+  /** O mesmo Actor com outra imagem (`actor.image = ...`). */
+  replace(raw: string): void
+  /** A referência foi solta: o ator volta à aparência da definição. */
+  release(): void
+  /** A execução acabou: a imagem confirmada fica, sem aceitar troca. */
+  preserve(): void
+  /** A entidade ou a geração acabou: a adoção sai e não volta. */
+  retire(): void
+}
 
 export interface PgzeroHostPresentation {
   /** Aplica um lote já validado. Uma camada menor que a atual é de uma ponte antiga: `stale`. */
@@ -85,6 +107,12 @@ export interface PgzeroHostPresentation {
   /** Solta as teclas e o ponteiro presos (perda de foco, aba escondida, parada). */
   release(): void
   subscribeInput(listener: PgzeroHostInputListener): () => void
+  /**
+   * O ator `id` da camada `layer` passa a mostrar a imagem do Actor vinculado da criança (o modelo
+   * de `pgzero/nativeAppearance.ts`). A camada tem de ser a atual e o ator tem de estar nela; um
+   * Actor e um ator da camada pertencem a uma adoção só.
+   */
+  adopt(layer: number, id: number, raw: string): PgzeroNativeBinding
   dispose(): void
 }
 
@@ -93,6 +121,8 @@ export interface PgzeroHostPresentationOptions {
   onChange(): void
   /** A imagem já carregada pelo jogo da criança naquele caminho, se houver. */
   image?(path: string): PgzeroHostImage | null
+  /** A imagem já carregada pelo jogo da criança com esse id do registro, se houver. */
+  imageById?(id: number): PgzeroHostImage | null
   now?(): number
   setTimer?(run: () => void, ms: number): unknown
   clearTimer?(timer: unknown): void
@@ -137,6 +167,27 @@ export function createPgzeroHostPresentation(
   let pointerAt = Number.NEGATIVE_INFINITY
   let pendingPointer: { x: number; y: number } | null = null
   let pointerTimer: unknown
+  interface Adoption {
+    readonly layer: number
+    readonly id: number
+    readonly actorId: number
+    imageId: number
+    state: 'live' | 'preserved' | 'ended'
+  }
+  /** Ator da camada → adoção; o Actor da criança aparece numa só. */
+  const adoptions = new Map<number, Adoption>()
+  const adoptedActors = new Map<number, Adoption>()
+  function adoptionOf(id: number) {
+    const adoption = adoptions.get(id)
+    return adoption && adoption.layer === layer && actors.has(id) ? adoption : undefined
+  }
+  function endAdoption(adoption: Adoption) {
+    if (adoption.state === 'ended') return
+    adoption.state = 'ended'
+    if (adoptions.get(adoption.id) === adoption) adoptions.delete(adoption.id)
+    if (adoptedActors.get(adoption.actorId) === adoption) adoptedActors.delete(adoption.actorId)
+    if (!disposed) options.onChange()
+  }
 
   function emit(input: PgzeroPresentationInput) {
     for (const listener of [...listeners]) {
@@ -222,7 +273,11 @@ export function createPgzeroHostPresentation(
       }
       // Na tela do jogo o y desce: o giro anti-horário vira negativo aqui, como no Actor.
       ctx.rotate((-pose.angle * Math.PI) / 180)
-      const picture = actor.image ? (options.image?.(actor.image) ?? null) : null
+      // O Actor vinculado da criança mostra a imagem dele; atrasada, vale a da definição.
+      const adopted = adoptionOf(actor.id)
+      const picture =
+        (adopted ? (options.imageById?.(adopted.imageId) ?? null) : null) ??
+        (actor.image ? (options.image?.(actor.image) ?? null) : null)
       if (picture) {
         // Só aparência: a imagem cabe no tamanho do collider, seja qual for o tamanho dela. Com
         // a mesma imagem para todos, o contorno na cor e no traço da vaga diz de quem é a nave.
@@ -316,6 +371,7 @@ export function createPgzeroHostPresentation(
       actors: actors.size,
       gliding: glides.size,
       listeners: listeners.size,
+      adopted: [...adoptions.keys()].filter((id) => adoptionOf(id)).length,
     }),
     inspect: () => ({
       layer,
@@ -467,6 +523,53 @@ export function createPgzeroHostPresentation(
     release() {
       if (!disposed) releaseHeld()
     },
+    adopt(at, id, raw) {
+      const fail = (): never => {
+        throw new PgzeroNativeAppearanceError()
+      }
+      if (
+        disposed ||
+        at !== layer ||
+        !layer ||
+        !actors.has(id) ||
+        adoptions.get(id)?.layer === layer
+      )
+        fail()
+      // Adoções de uma camada antiga não valem mais (a ponte recomeçou): quem adotou já as retirou.
+      for (const [key, previous] of adoptions)
+        if (previous.layer !== layer) {
+          adoptions.delete(key)
+          if (adoptedActors.get(previous.actorId) === previous)
+            adoptedActors.delete(previous.actorId)
+        }
+      if (adoptions.size >= PGZERO_NATIVE_MODEL_LIMITS.models) fail()
+      const model = readPgzeroNativeAppearance(raw)
+      if (adoptedActors.has(model.actorId)) fail()
+      const adoption: Adoption = {
+        layer: at,
+        id,
+        actorId: model.actorId,
+        imageId: model.imageId,
+        state: 'live',
+      }
+      adoptions.set(id, adoption)
+      adoptedActors.set(model.actorId, adoption)
+      options.onChange()
+      return Object.freeze({
+        replace(next: string) {
+          if (adoption.state !== 'live' || disposed || adoption.layer !== layer) fail()
+          const replacement = readPgzeroNativeAppearance(next)
+          if (replacement.actorId !== adoption.actorId) fail()
+          adoption.imageId = replacement.imageId
+          options.onChange()
+        },
+        release: () => endAdoption(adoption),
+        retire: () => endAdoption(adoption),
+        preserve() {
+          if (adoption.state === 'live') adoption.state = 'preserved'
+        },
+      })
+    },
     subscribeInput(listener) {
       if (disposed) return () => {}
       listeners.add(listener)
@@ -485,6 +588,9 @@ export function createPgzeroHostPresentation(
       pointerDown = false
       actors = new Map()
       glides = new Map()
+      for (const adoption of adoptions.values()) adoption.state = 'ended'
+      adoptions.clear()
+      adoptedActors.clear()
       hud = []
       notice = null
     },

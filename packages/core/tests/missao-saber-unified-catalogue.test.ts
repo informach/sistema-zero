@@ -47,7 +47,7 @@ test('o inventário conserva 896 revisões editoriais e os 28 bancos com 336 que
   const stored = JSON.parse(
     await readFile(
       new URL(
-        '../../../docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/revisao-pedagogica.json',
+        '../../../docs/aulas-interativas-tecnico/manifestos-bibliotecas/expansao-missao-saber/revisao-pedagogica.json',
         import.meta.url,
       ),
       'utf8',

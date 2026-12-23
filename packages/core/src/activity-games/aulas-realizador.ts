@@ -49,7 +49,7 @@ export const AULAS_REALIZADOR_BASE: Catalogo = {
  * onde o protótipo repetia o caso de outra faixa com os mesmos números, as dicas e os retornos que
  * entregavam a resposta corrigidos (`rv1-casos.ts` a `rv11-casos.ts`) e o "No vídeo:" que cita os
  * vídeos do Realizador (`rever-do-realizador.ts`, copiado da fonte dos vídeos pelo
- * `docs/aulas-interativas/matematica-olimpica/producao/realizador_video/rever_no_core.py`). Nas
+ * `docs/aulas-interativas-tecnico/matematica-olimpica/producao/realizador_video/rever_no_core.py`). Nas
  * aulas 1 a 47 a seção vem antes do vídeo 3; nas aulas 48 a 68, depois do vídeo 2, e fecha a aula.
  */
 export const AULAS_REALIZADOR: Catalogo = comCasosDoRealizador(

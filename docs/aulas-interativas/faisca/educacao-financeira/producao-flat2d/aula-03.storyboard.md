@@ -1,53 +1,60 @@
 # Aula 3 · Olhar preços e esperar
 
-**Objetivo observável:** Comparar preços do mesmo lápis por pares de fichas e mostrar quanto falta para uma meta pelos lugares vazios. · **BNCC:** EF01MA03, EF01MA08, EI03ET07 · **Faça você:** Como no vídeo: escolher a barraca que pede menos fichas e escolher de novo quando a placa vira. Agora outro caso: guardar duas fichas na trilha e mostrar quantos lugares faltam até seis.
+**Objetivo observável:** Comparar preços do mesmo lápis por pares de fichas e mostrar quanto falta para uma meta pelos lugares vazios. · **BNCC:** EF01MA03, EF01MA08, EI03ET07 · **Faça você:** Como no vídeo: escolher a barraca que pede menos fichas e escolher de novo quando a placa vira. Agora outro caso: guardar duas fichas na trilha e contar os lugares que ficaram vazios.
 
 **Base para a OLITEF:** MA01/MT02 e MT04 da matriz do curso, como preparação de base: a olimpíada ainda não recebe esta idade. [Alinhamento da faixa](../../ALINHAMENTO.md)
 
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Sem texto escrito na cena: números, objetos e símbolos fazem o trabalho.
 
 ## Clipe olitef-faisca-fundamentos-a03-p01 · O mesmo item com dois preços
-Duração estimada: 55 s (pela fala, com 5 s de pausas) · Elenco: Helena, Debinha criança · Cenário: pracinha com as barracas do Sol e da Lua
+Duração estimada: 84 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha criança · Cenário: pracinha com as barracas do Sol e da Lua
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Na pracinha tem duas barracas” | conjunto | Duas barracas lado a lado, com um sol no toldo da esquerda e uma lua no da direita; o mesmo lápis em cada uma e nada mais à venda. Debinha no meio. | Debinha `pensar`, olha de um lado para o outro; Helena `apresentar` | barracas | situar |
-| 2 | “os dois lápis são iguaizinhos” | comparação | Os dois lápis se aproximam, se sobrepõem por um instante e voltam ao lugar. | Helena sai do quadro | barracas | mesmo item |
-| 3 | “Na barraca do Sol, o lápis custa duas fichas” | comparação | Duas fichas aparecem em fila sob o Sol, na parte de cima do quadro. | sem personagem no quadro | lápis | preço do Sol |
-| 4 | “Na barraca da Lua, custa três” | comparação | Três fichas em fila sob a Lua, embaixo, alinhadas pela esquerda e na mesma escala das do Sol. | sem personagem no quadro | fichas do Sol | preço da Lua |
-| 5 | “Vamos fazer pares” | detalhe | Um arco liga a primeira ficha do Sol à primeira da Lua; em “mais um par”, o segundo arco. | sem personagem no quadro | fichas | correspondência um a um |
-| 6 | “E uma ficha ficou sozinha, sem par” | detalhe | A terceira ficha da Lua fica sem arco e balança de leve uma vez. | sem personagem no quadro | arcos | diferença |
-| 7 | “De que lado ela ficou?” | comparação | Imagem parada com os dois pares e a ficha sem par. **Pausa de 3 s.** | Helena volta em plano médio, `escuta` | tudo | participação: apontar |
-| 8 | “Ficou do lado da Lua” | comparação | Contorno na ficha sem par; em seguida, Debinha caminha até a barraca do Sol. | Helena `apontar-d` | barracas | conclusão |
-| 9 | “Mas espera aí: a placa do preço está virando!” | detalhe | As placas de preço das duas barracas começam a girar e param na metade, de lado, sem mostrar nenhum número. | Helena e Debinha `surpresa` | tudo | surpresa |
-| 10 | “Se o preço mudar, será que o Sol continua pedindo menos?” | conjunto | Imagem parada com as placas a meio giro. | Helena `pensar` e termina em `escuta` | tudo | passar a vez |
+| 1 | “Oi! Hoje a Debinha veio à pracinha” | médio | Helena e Debinha na pracinha. | Helena acena | pracinha | acolher |
+| 2 | “Olha só, tem duas barracas!” | conjunto | As barracas do Sol e da Lua, com o símbolo no toldo e o mesmo lápis em cada uma. Debinha no meio. | Debinha observa | barracas | situar |
+| 3 | “Olhe bem os dois lápis” | comparação | Os dois lápis chegam grandes, lado a lado, com o símbolo da barraca de cada um. | sem personagem no quadro | barracas | mesmo item |
+| 4 | “O preço! A Debinha quer gastar menos fichas.” | médio | Helena conclui e, no “A Debinha quer”, a Debinha aparece. | Helena explica | pracinha | critério |
+| 5 | “Na barraca do Sol, o lápis custa duas fichas” | comparação | Duas fichas em pé na placa do Sol; depois, três na placa da Lua, na mesma altura. | sem personagem no quadro | lápis | preços |
+| 6 | “Um par!” | detalhe | Uma linha liga a primeira ficha de cada placa. Em “Dois pares!”, a segunda linha. | sem personagem no quadro | fichas | correspondência um a um |
+| 7 | “De que lado ela ficou? Aponte.” | comparação | Dois pares ligados e uma ficha sem linha, sem destaque. **Pausa de 4 s.** | Helena em escuta | tudo | participação: apontar |
+| 8 | “Ficou do lado da Lua!” | comparação | Um anel marca a ficha sem par. | Helena confirma | pares | diferença |
+| 9 | “Ela paga duas fichas” | próximo | Duas fichas vão ao balcão do Sol e o lápis vai para Debinha. | Debinha comemora | barraca do Sol | efeito da escolha |
+| 10 | “as placas começaram a virar” | comparação | As duas placas giram juntas e param no verso, com um ponto de interrogação. | sem personagem no quadro | lápis | surpresa |
+| 11 | “O que você acha?” | médio | Helena ao lado das barracas com as placas no verso. **Pausa de 3 s.** | Helena em escuta | tudo | prever |
+| 12 | “Guarde o seu palpite” | médio | As placas continuam no verso. | Helena convida | placas | passar a vez |
 
-**Pausas de participação:** 2, somando 5 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
+**Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** As duas placas de preço paradas a meio giro, sem número visível, com as barracas do Sol e da Lua lado a lado.
+**Último quadro:** Helena ao lado das barracas do Sol e da Lua, com as duas placas no verso e nenhum preço à vista.
 
-**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `pracinha-barracas`; objetos `barraca-sol`, `barraca-lua`, `lapis`, `ficha`, `arco-par`, `placa-preco`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `pracinha-barracas`; objetos `barraca-sol`, `barraca-lua`, `lapis`, `ficha`, `linha-de-par`, `placa-preco`, `verso-da-placa`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-faisca-fundamentos-a03-p02 · Um pouco de cada vez
-Duração estimada: 64 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: mesa com a trilha de seis lugares (vista de cima)
+Duração estimada: 104 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: mesa com a trilha de seis lugares (vista de cima)
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Nas barracas, a gente olhou o preço” | conjunto | Mostrar as barracas e as duas etiquetas de preço. | Helena `apresentar` | fundo | retomar a ideia |
-| 2 | “Debinha quer comprar uma bola que custa seis fichas” | conjunto | Debinha olha uma bola na vitrine; seis contornos de ficha embaixo da bola. Debinha tem duas fichas na mão. | Debinha `apontar-d` para a bola, expressão `curiosa`; Helena `apresentar` | vitrine | situação e meta |
-| 3 | “Então ela desenhou uma trilha com seis lugares” | superior | Vista de cima da mesa: a trilha é desenhada lugar por lugar, seis círculos tracejados, com a bola no fim. | Helena sai do quadro | mesa | representar a meta |
-| 4 | “As duas fichas que ela já guardou” | superior | As duas fichas entram nos dois primeiros lugares. | mão de Debinha entra pela borda | lugares vazios | ponto de partida |
-| 5 | “Hoje chegaram mais duas fichas para Debinha” | superior | Duas fichas novas entram pela borda da mesa e param fora da trilha. | mão de Debinha | trilha | chegada |
-| 6 | “Ela guarda uma no próximo lugar da trilha” | superior | A primeira ficha nova vai para o terceiro lugar; em “e a outra também”, a segunda vai para o quarto. | mão de Debinha | resto da trilha | guardar |
-| 7 | “Vamos contar juntos” | superior | As quatro fichas acendem, uma por número falado. | sem personagem no quadro | lugares vazios | contar junto |
-| 8 | “Já dá para levar a bola?” | conjunto | O Zappy aparece no canto da mesa, longe da trilha. Os lugares vazios continuam à vista, sem destaque. | Zappy fala, olhando a bola; Helena volta em plano médio | trilha | pressa do Zappy |
-| 9 | “Guardar um pouco de cada vez” | conjunto | A bola no fim da trilha brilha de leve; nenhum lugar é preenchido. | Helena `apresentar` | trilha | nomear a ideia |
-| 10 | “Então, quantos lugares ainda estão vazios até a bola?” | superior | Os dois lugares vazios pulsam devagar, sem número escrito. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | trilha | participação: apontar e passar a vez |
+| 1 | “Lembra da pracinha?” | conjunto | Debinha atrás da mesinha com o lápis, ao lado da barraca do Sol. | Debinha contente | barraca | retomar a ideia |
+| 2 | “Mas e quando as fichas ainda não dão” | médio | Helena fala com quem assiste. | Helena pergunta | mesa | problema |
+| 3 | “Olha só essa bola!” | próximo | Debinha olha a bola, com seis lugares de ficha embaixo. Em “só tem duas”, as duas fichas dela. | Debinha admira a bola | bola | meta e recurso |
+| 4 | “Desenhou uma trilha com seis lugares” | superior | O caminho é traçado, os seis lugares aparecem em ordem e a bola surge no fim. | sem personagem no quadro | papel | representar a meta |
+| 5 | “As duas fichas que ela tem” | superior | As duas fichas vão para os dois primeiros lugares. | sem personagem no quadro | lugares vazios | ponto de partida |
+| 6 | “Já dá pra levar a bola?” | conjunto | O Zappy pergunta ao lado da trilha, que está em pé num cavalete. | Zappy fala | trilha | pressa do Zappy |
+| 7 | “Olhe a trilha.” | superior | Trilha inteira, com duas fichas e quatro lugares vazios, sem destaque. **Pausa de 3 s.** | Helena em escuta | tudo | participação: decidir |
+| 8 | “Aponte um por um.” | superior | A mesma trilha parada. **Pausa de 4 s.** | Helena em escuta | tudo | participação: contar os vazios |
+| 9 | “Um, dois, três, quatro!” | superior | Cada lugar vazio recebe um anel com o número falado. | sem personagem no quadro | fichas guardadas | contar o que falta |
+| 10 | “Ela vai guardando um pouco de cada vez” | conjunto | Debinha ao lado da trilha no cavalete. | Debinha comemora | trilha | nomear a ideia |
+| 11 | “chegaram mais duas fichas!” | superior | Duas fichas novas aparecem ao lado da trilha e ficam fora dela. | sem personagem no quadro | trilha | novo caso |
+| 12 | “Agora é a sua vez!” | comparação | As duas barracas com os preços do primeiro desafio. Em “Quando as placas virarem”, elas mostram o verso. | Helena apresenta | lápis | iniciar o jogo |
+| 13 | “Depois, ajude a Debinha” | superior | A trilha com duas fichas guardadas e as duas novas ao lado. Depois aparece a marca de certo. | Helena orienta | trilha | guardar |
+| 14 | “Toque no cartão” | comparação | Três cartões, com duas, três e quatro fichas, sem destaque. | Helena orienta | tudo | responder |
+| 15 | “Vamos começar pelas barracas?” | médio | Helena ao lado das duas barracas, sem escolha marcada. | Helena convida | barracas | passar a vez |
 
-**Voz do Zappy:** “Já dá para levar a bola?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+**Voz do Zappy:** “Já dá pra levar a bola?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
+**Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** Trilha vista de cima com quatro fichas, dois lugares vazios pulsando e a bola no fim.
+**Último quadro:** Helena ao lado das barracas do Sol e da Lua, com os preços do primeiro desafio e nenhuma escolha marcada.
 
-**Acervo usado:** elenco `helena`, `debinha-crianca`, `zappy`; cenário `mesa-trilha`; objetos `bola`, `ficha`, `trilha-seis`, `lugar-vazio`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-crianca`, `zappy`; cenário `mesa-trilha`; objetos `barraca-sol`, `lapis`, `bola`, `ficha`, `trilha-seis`, `lugar-vazio`, `marca-de-certo`, `cartoes-de-quantidade`. O que ainda falta desenhar está no [README](README.md).

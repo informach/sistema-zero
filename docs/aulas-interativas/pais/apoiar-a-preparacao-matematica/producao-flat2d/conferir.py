@@ -42,7 +42,7 @@ CURSO = storyboards.CURSO
 ROOT = storyboards.ROOT
 SLUG = storyboards.SLUG
 QUEM_ID = {'h': H, 'j': J, 'b': B, 'd': D, 'z': 'zappy'}
-PRATICAS = ROOT / 'docs/aulas-interativas/matematica-olimpica/producao/praticas-adultos/pais.txt'
+PRATICAS = ROOT / 'docs/aulas-interativas-tecnico/matematica-olimpica/producao/praticas-adultos/pais.txt'
 SIMULADO = ROOT / 'docs/aulas-interativas-tecnico/avaliacoes-adultas/matematica-responsaveis.txt'
 erros = []
 

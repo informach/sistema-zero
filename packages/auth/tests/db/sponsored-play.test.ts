@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import { eq } from 'drizzle-orm'
@@ -39,12 +39,14 @@ suite('convidados gratuitos (5.4) no PostgreSQL', () => {
   let conn: DbConnection
   let repository: DrizzleSponsoredPlayRepository
   let users: DrizzleUserRepository
-  // O relógio do serviço parte de agora: o token do convidado é conferido pelo jose no relógio de
-  // verdade, e um dia fixo virava bomba de tempo (falhou a partir de 23/12/2026 12h UTC).
-  const start = new Date(Math.floor(Date.now() / 60_000) * 60_000)
-  let now = start
+  let now: Date
   const notices: unknown[] = []
   let service: SponsoredPlayService
+
+  beforeEach(() => {
+    // O JWT usa o relógio real e precisão de segundos. Cada caso avança só o próprio relógio.
+    now = new Date(Math.floor(Date.now() / 1000) * 1000)
+  })
 
   async function adult() {
     const user = UserAggregate.register({
@@ -127,6 +129,7 @@ suite('convidados gratuitos (5.4) no PostgreSQL', () => {
     const session = await service.exchange(second.code)
     expect(session.guest).toEqual({ id: guest.id, nickname: 'Coruja Dourada 9' })
     expect(session.expiresAt).toBe(second.expiresAt)
+    expect(await service.validate(session.accessToken)).not.toBeNull()
     // Usado: o código é de uso único.
     expect(await failure(service.exchange(second.code))).toBeInstanceOf(GuestCodeInvalidError)
     // Vencido.
@@ -135,7 +138,6 @@ suite('convidados gratuitos (5.4) no PostgreSQL', () => {
     expect(await failure(service.exchange(third.code))).toBeInstanceOf(GuestCodeInvalidError)
     // A sessão também acabou no fim do código.
     expect(await service.validate(session.accessToken)).toBeNull()
-    now = start
     const [row] = await conn.db
       .select({ hash: sponsoredPlayGuestCodes.tokenHash })
       .from(sponsoredPlayGuestCodes)

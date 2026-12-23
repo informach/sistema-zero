@@ -6,7 +6,7 @@ import {
   requestLessonMediaFocus,
 } from '@sistemazero/member-shell/lib/lesson-media-focus'
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
-import manifest from '../../../docs/aulas-interativas/faisca/poder-a-ponte-apressada/ponte-aula-1.manifesto.json'
+import manifest from '../../../docs/aulas-interativas/arquivados/poder-a-ponte-apressada/ponte-aula-1.manifesto.json'
 
 test('Ponte: vídeo pausa o relógio; gesto retoma; fala do Zappy não interrompe', async () => {
   const content = manifest.blocks.find((b) => b.key === 'experiencia')?.content

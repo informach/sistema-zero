@@ -24,7 +24,7 @@ import {
 } from '../../../../../packages/core/src/activity-library/learner'
 import { materializeActivityManifestContent } from '../../../../../packages/core/src/activity-manifests/conversion'
 import { ActivityManifestSchema } from '../../../../../packages/core/src/activity-manifests/schemas'
-import { registroDoSimulado } from '../../../matematica-olimpica/producao/registro-simulado'
+import { registroDoSimulado } from '../../../../aulas-interativas-tecnico/matematica-olimpica/producao/registro-simulado'
 import { ADAPTADO_CANGURU_E } from './provas/adaptado-canguru-e'
 import { CANGURU_P } from './provas/canguru-p'
 import { MIRIM_2_FASE_1 } from './provas/mirim-2-fase-1'

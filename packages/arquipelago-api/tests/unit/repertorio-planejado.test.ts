@@ -12,7 +12,7 @@ test('fontes planejadas são listas reais de bases e missão, com hash semântic
     expect(['base2d', 'base3d', 'mission']).toContain(fonte.papel)
     expect(POSTOS_DA_JORNADA as readonly string[]).toContain(fonte.posto)
     expect(fonte.origem).toMatch(
-      /^docs\/aulas-interativas\/(faisca|construtor|inventor)\/[^/]+\/blocos\.json$/,
+      /^docs\/aulas-interativas\/(arquivados|faisca|construtor|inventor)\/[^/]+\/blocos\.json$/,
     )
     const data = JSON.parse(
       readFileSync(new URL(`../../../../${fonte.origem}`, import.meta.url), 'utf8'),

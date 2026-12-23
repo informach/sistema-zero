@@ -15,7 +15,7 @@ import { parseActivityManifestJson } from '../src/activity-manifests/schemas'
 
 const file = resolve(
   import.meta.dirname,
-  '../../../docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-basico-04.json',
+  '../../../docs/aulas-interativas/explorador/bibliotecas/matematica-olimpica/importacao/matematica-explorador-basico-04.json',
 )
 
 test('o manifesto 04 do Explorador básico está em dia com o catálogo dos jogos', async () => {

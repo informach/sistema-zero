@@ -10,7 +10,7 @@ from fontTools.pens.roundingPen import RoundingPen
 root=Path(__file__).resolve().parents[3]
 dest=Path.home()/'Videos'/'Sistema Zero - Estudio SVG'/'Elenco'
 dest.mkdir(exist_ok=True, parents=True)
-font=TTFont(root/'docs/aulas-interativas/educacao-financeira/_producao/fontes/Nunito-Bold.ttf')
+font=TTFont(root/'docs/aulas-interativas-tecnico/educacao-financeira/_producao/fontes/Nunito-Bold.ttf')
 glyphs=font.getGlyphSet()
 cast=[('helena','Helena',205,1),('julio','Júlio',533,1.045),
       ('dede-crianca','Dedé',848,.81),('debinha-crianca','Debinha',1111,.768),

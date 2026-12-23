@@ -1,7 +1,7 @@
 {
   "fontes": [
     {
-      "pasta": "faisca/desafio-primeiro-jogo",
+      "pasta": "arquivados/desafio-primeiro-jogo",
       "posto": 1,
       "papel": "base2d",
       "blocos": [
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "pasta": "faisca/a-ilha-do-farol",
+      "pasta": "arquivados/a-ilha-do-farol",
       "posto": 1,
       "papel": "base3d",
       "blocos": [
@@ -71,7 +71,7 @@
       ]
     },
     {
-      "pasta": "faisca/o-jardim-secreto",
+      "pasta": "arquivados/o-jardim-secreto",
       "posto": 1,
       "papel": "mission",
       "blocos": [
@@ -234,7 +234,7 @@
       ]
     },
     {
-      "pasta": "faisca/cade-todo-mundo",
+      "pasta": "arquivados/cade-todo-mundo",
       "posto": 1,
       "papel": "extra",
       "blocos": [
@@ -322,13 +322,13 @@
       ]
     },
     {
-      "pasta": "faisca/meu-primeiro-desenho-no-pinta",
+      "pasta": "arquivados/meu-primeiro-desenho-no-pinta",
       "posto": 1,
       "papel": "extra",
       "blocos": []
     },
     {
-      "pasta": "faisca/poder-o-segredo-da-cabana",
+      "pasta": "arquivados/poder-o-segredo-da-cabana",
       "posto": 1,
       "papel": "power",
       "blocos": [
@@ -395,7 +395,7 @@
       ]
     },
     {
-      "pasta": "faisca/poder-o-bau-dos-simbolos",
+      "pasta": "arquivados/poder-o-bau-dos-simbolos",
       "posto": 1,
       "papel": "power",
       "blocos": [
@@ -461,7 +461,7 @@
       ]
     },
     {
-      "pasta": "faisca/poder-moedas-no-caminho",
+      "pasta": "arquivados/poder-moedas-no-caminho",
       "posto": 1,
       "papel": "power",
       "blocos": [
@@ -539,7 +539,7 @@
       ]
     },
     {
-      "pasta": "faisca/poder-a-ponte-apressada",
+      "pasta": "arquivados/poder-a-ponte-apressada",
       "posto": 1,
       "papel": "power",
       "blocos": [

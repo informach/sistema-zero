@@ -245,6 +245,8 @@ export function ProjectPlayActivityView({
                 project={project}
                 originAdapter={presentation.projectOriginAdapter}
                 title={project.name}
+                // A aula manda tocar na bandeira verde: antes do toque, nada acontece.
+                waitForFlag
                 onError={() => setFailed(true)}
                 onReady={() => setReady(true)}
               />

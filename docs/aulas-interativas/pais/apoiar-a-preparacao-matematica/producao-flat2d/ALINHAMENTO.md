@@ -1,6 +1,6 @@
 # Como acompanhar a preparação matemática · alinhamento com o Guia, as provas e o que o curso prepara
 
-Curso para pais e responsáveis, 8 aulas, revisto em 22/12/2026 ([REVIEW.md](REVIEW.md)). O contrato de cena é o [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a fonte da fala é `docs/aulas-interativas/matematica-olimpica/producao/pais_video/`.
+Curso para pais e responsáveis, 8 aulas, revisto em 22/12/2026 ([REVIEW.md](REVIEW.md)). O contrato de cena é o [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a fonte da fala é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/pais_video/`.
 
 ## Para quem é e o que o curso prepara
 

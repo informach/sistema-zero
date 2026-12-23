@@ -23,6 +23,8 @@ const config = z
     mechanic,
     cena,
     depois: xshortText,
+    // Sem versão, a aula publicada pergunta pela origem da ficha e aceita ambas as caixas.
+    versaoCaixas: z.literal(2).optional(),
     card: card.optional(),
   })
   .readonly()
@@ -54,9 +56,11 @@ const soltas = { loja: 5, celular: 5, sobrou: 5, caminho: 2, guardar: 1 } as con
 function quantidade(c: z.infer<typeof cena>) {
   return c in soltas ? soltas[c as keyof typeof soltas] : 0
 }
-function opcoes(c: z.infer<typeof cena>) {
+function opcoes({ cena: c, versaoCaixas }: z.infer<typeof config>) {
   if (c === 'celular') return [1, 2, 3]
-  return c === 'loja' || c === 'caminho' ? [2, 3, 4] : [1, 2]
+  return c === 'loja' || c === 'caminho' || (c === 'guardar' && versaoCaixas === 2)
+    ? [2, 3, 4]
+    : [1, 2]
 }
 const logica = defineExplorador(
   { config, play, solution },
@@ -66,18 +70,22 @@ const logica = defineExplorador(
       skill: 'Observar o que muda depois de uma escolha.',
       home: 'Brinquem com tampinhas. Peça para apontar o que mudou e o que ficou igual.',
     },
-    configIssue: (c) => (c.card ? [['card'], 'A prática não usa cartão de prova.'] : null),
+    configIssue(c) {
+      if (c.card) return [['card'], 'A prática não usa cartão de prova.']
+      if (c.versaoCaixas && c.cena !== 'guardar' && c.cena !== 'prazo')
+        return [['versaoCaixas'], 'Versão exclusiva da aula de caixas.']
+      return null
+    },
     solutionIssue(c, s) {
       const n = quantidade(c.cena)
       if (
         s.cena !== c.cena ||
         s.card ||
+        (s.fim.length > 1 && (c.cena !== 'prazo' || c.versaoCaixas === 2)) ||
         s.inicio > (n || 2) ||
-        s.fim.some((v) => !opcoes(c.cena).includes(v))
+        s.fim.some((v) => !opcoes(c).includes(v))
       )
         return 'Confira os gestos possíveis nesta cena.'
-      if (s.fim.length > 1 && c.cena !== 'prazo')
-        return 'Apenas a segunda data admite as duas caixas.'
       return null
     },
     initialPlay: (c) => ({
@@ -92,7 +100,7 @@ const logica = defineExplorador(
       if (p.cena !== c.cena || p.movidas.some((v) => v >= n)) return 'Ficha ou cena desconhecida.'
       if (p.inicio !== null && (n ? p.inicio !== p.movidas.length : ![1, 2].includes(p.inicio)))
         return 'A escolha não corresponde à cena.'
-      if (p.fim !== null && (p.inicio === null || !opcoes(c.cena).includes(p.fim)))
+      if (p.fim !== null && (p.inicio === null || !opcoes(c).includes(p.fim)))
         return 'Confira primeiro a primeira parte.'
       return null
     },

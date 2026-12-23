@@ -60,7 +60,23 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
     for (const [s, n] of points)
       tracks.get(ref)!.points.set(Math.max(0, Math.min(frames, Math.round(fps * s))), n)
   }
-  function show(target: string, start: number, end = duration, move = true) {
+  function show(target: string, start: number, end = duration, move = true, seca = false) {
+    // Os quadros de uma troca no lugar aparecem e somem inteiros, sem transparência entre um e outro.
+    if (seca) {
+      if (start > 0)
+        key(target, 'opacity', [
+          [0, 0],
+          [start - 1 / fps, 0],
+          [start, 100],
+        ])
+      if (end < duration)
+        key(target, 'opacity', [
+          [end - 1 / fps, 100],
+          [end, 0],
+        ])
+      return
+    }
+    if (end - start < 0.42) throw Error('Peça curta demais para surgir e sumir: ' + target)
     if (start > 0) {
       key(target, 'opacity', [
         [0, 0],
@@ -149,9 +165,9 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
       gesture,
       key,
       shots,
-      draw(name, xml, x, y, s, start, end, deslizar = true, tracarS) {
+      draw(name, xml, x, y, s, start, end, deslizar = true, tracarS, seca) {
         const id = scene.svg(name, xml, { x, y, escala: s, ancora: [0, 0] })
-        show(id, start, end, deslizar)
+        show(id, start, end, deslizar, seca)
         if (tracarS) tracados.push({ name, start, span: tracarS })
         return id
       },

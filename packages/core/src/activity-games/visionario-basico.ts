@@ -1,6 +1,6 @@
 /**
  * O Básico da Matemática do Visionário (15 a 17 anos) visto pelo simulado: os 25 jogos do mapa
- * (`docs/aulas-interativas/visionario/matematica-olimpica/bibliotecas/mapa-basico.json`), a tabela
+ * (`docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/mapa-basico.json`), a tabela
  * que leva cada aula do curso (42 aulas, `visionario-aula-NN`) ao jogo que treina o mesmo tema (pelas
  * chaves das rodadas de cada jogo) e uma ideia para casa por jogo, que o relatório do responsável
  * mostra em "O que fazer agora".

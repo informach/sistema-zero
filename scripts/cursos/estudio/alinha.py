@@ -1,4 +1,10 @@
-"""Alinhamento local de uma tomada. Usar o ambiente MFA 3.3.7."""
+"""Alinhamento local de uma tomada. Usar o ambiente MFA 3.3.7.
+
+    alinha.py TOMADA [SEGUNDOS:PALAVRAS ...]
+
+Quando o alinhamento põe uma palavra dentro da pausa, corte a tomada nas pausas de verdade (`silencedetect` do ffmpeg):
+`21.1:39` alinha as 39 primeiras palavras até 21,1 s e o resto dali em diante.
+"""
 from pathlib import Path
 import hashlib, json, re, os, subprocess, sys, unicodedata
 root=Path(__file__).resolve().parents[3]
@@ -14,7 +20,9 @@ def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 ac=work/'acoustic-portuguese_mfa.zip'
 dictionary=work/'dictionary-portuguese_brazil_mfa.dict'
 g2p=work/'g2p-portuguese_brazil_mfa.zip'
-key=hashlib.sha256((text+digest(voice)+digest(ac)+digest(dictionary)+digest(g2p)).encode()).hexdigest()
+cuts=[(float(a),int(b)) for a,b in (c.split(':') for c in sys.argv[2:])]
+if cuts!=sorted(cuts) or any(not 0<n<len(words) for _,n in cuts):raise ValueError(cuts)
+key=hashlib.sha256((text+digest(voice)+digest(ac)+digest(dictionary)+digest(g2p)+(json.dumps(cuts) if cuts else '')).encode()).hexdigest()
 folder=work/name/key
 folder.mkdir(exist_ok=True,parents=True)
 os.environ.update(MFA_ROOT_DIR=str(work/'local'),OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',PYTHONUTF8='1')
@@ -35,9 +43,27 @@ if not result.exists():
   if set(missing)-{row.split()[0] for row in extra}:raise ValueError(missing)
  lex=folder/'pt.dict'
  lex.write_text('\n'.join([row.split()[0]+'\t'+' '.join(row.split()[5:]) for row in lines if row and row.split()[0] in words]+extra)+'\n',encoding='utf8')
- run('mfa','align_one',audio,folder/'voz.lab',lex,ac,folder/'tmp.json','--output_format','json','--clean')
- data=json.loads((folder/'tmp.json').read_text(encoding='utf8'))
- if not data.get('tiers'):raise ValueError('Sem fonemas')
+ def align(sound,script,out):
+  run('mfa','align_one',sound,script,lex,ac,out,'--output_format','json','--clean')
+  data=json.loads(out.read_text(encoding='utf8'))
+  if not data.get('tiers'):raise ValueError('Sem fonemas')
+  return data
+ if not cuts:align(audio,folder/'voz.lab',folder/'tmp.json')
+ else:
+  whole=None
+  limits=[(0,0),*cuts,(None,len(words))]
+  for i,((a,m),(b,n)) in enumerate(zip(limits,limits[1:])):
+   part=folder/f'parte{i}.wav'
+   run('ffmpeg','-loglevel','error','-y','-i',audio,'-ss',a,*(['-to',b] if b else []),part)
+   part.with_suffix('.lab').write_text(' '.join(words[m:n]),encoding='utf8')
+   data=align(part,part.with_suffix('.lab'),folder/f'parte{i}.json')
+   for tier in data['tiers'].values():
+    tier['entries']=[[round(s+a,4),round(e+a,4),*rest] for s,e,*rest in tier['entries'] if e-s>.0005]
+   if whole is None:whole=data
+   else:
+    whole['end']=round(data['end']+a,4)
+    for tier_name,tier in data['tiers'].items():whole['tiers'][tier_name]['entries']+=tier['entries']
+  (folder/'tmp.json').write_text(json.dumps(whole,ensure_ascii=False),encoding='utf8')
  (folder/'tmp.json').replace(result)
 (work/(name+'.json')).write_text(json.dumps(dict(json.loads(result.read_text(encoding='utf8')),source=key,voice=digest(voice),script=hashlib.sha256(text.encode()).hexdigest()),ensure_ascii=False),encoding='utf8')
 print(name,key)

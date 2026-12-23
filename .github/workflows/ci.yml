@@ -3,7 +3,7 @@
 # alcança mais de dez pacotes e exige a bateria completa antes da integração).
 # O passo global roda sem a variável dos bancos descartáveis, então os tests/db
 # usam passos explícitos no Postgres dedicado para provar invariantes críticas.
-# O Studio executa a suíte Chromium completa em três shards contra build de
+# O Studio executa a suíte Chromium completa em quatro shards contra build de
 # produção, prova CSP/SRI também no Firefox e a gravação de saída (recarregar
 # ou esconder a aba logo depois de uma mudança) no WebKit, o motor do iPad.
 # Sem `.env` aqui — testes não podem depender de env local (handlers recebem tudo por deps).
@@ -1362,10 +1362,10 @@ jobs:
     needs: [multiplayer-kernel]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
-    # Run 48950853543 reached only 191/201 cases in shard 2 before its 40m budget.
-    # Distribute the complete suite across four isolated runners, keeping one browser worker
-    # per runner and the existing test/step deadlines and assertions.
-    timeout-minutes: 40
+    # A execução 51314097972 atingiu 40 min após 155/156 casos na parte 3.
+    # Reservar margem para instalação, build e variação dos runners. Manter um
+    # worker por parte e os prazos individuais do Playwright.
+    timeout-minutes: 50
     strategy:
       fail-fast: false
       matrix:
@@ -1658,7 +1658,8 @@ jobs:
     needs: [multiplayer-kernel]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
-    # O Turtle (MP-22) monta a distribuição Python das provas e roda em dois navegadores.
+    # O Turtle e o Pygame Zero (MP-22) montam a distribuição Python das provas e rodam em dois
+    # navegadores.
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
@@ -1754,6 +1755,14 @@ jobs:
           STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
         run: bunx playwright test --config playwright.python-turtle-online.config.ts
 
+      # A mesma sala com o Pygame Zero: o Actor da criança vinculado (execução protegida), com a
+      # release de QA que traz `python-multiplayer-pgzero-v1`.
+      - name: Sala online do Pygame Zero com duas pessoas e o Python de verdade
+        working-directory: packages/studio
+        env:
+          STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
+        run: bunx playwright test --config playwright.python-pgzero-online.config.ts
+
       - name: Publicar diagnóstico Playwright
         if: failure()
         uses: actions/upload-artifact@v4
@@ -1762,6 +1771,7 @@ jobs:
           path: |
             packages/studio/.cache/multiplayer-online-results
             packages/studio/.cache/python-turtle-online-results
+            packages/studio/.cache/python-pgzero-online-results
             packages/familia/.cache/multiplayer-supervisao-results
           retention-days: 7
           include-hidden-files: true

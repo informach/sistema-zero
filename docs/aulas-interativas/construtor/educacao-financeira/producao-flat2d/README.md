@@ -150,13 +150,13 @@ O momento Como no vídeo refaz o que o primeiro clipe modela, e a segunda etapa 
 A fonte é `roteiros/curso.json` (fala em `script`, direção de voz em `voiceTags`, Na tela em `screenDirection`) e `roteiros/faca-voce.json`. Depois de editar, na raiz do repositório:
 
 ```bash
-python docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais/faisca_derivados.py --faixa construtor
-(cd docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais && python faisca_pratica.py --construtor)
+python docs/aulas-interativas-tecnico/educacao-financeira/_producao/fontes-editoriais/faisca_derivados.py --faixa construtor
+(cd docs/aulas-interativas-tecnico/educacao-financeira/_producao/fontes-editoriais && python faisca_pratica.py --construtor)
 node_modules/.bin/biome format --write docs/aulas-interativas/construtor/educacao-financeira/nativo/aula-*.manifesto.json
 python docs/aulas-interativas/construtor/educacao-financeira/producao-flat2d/gerar_storyboards.py
 python docs/aulas-interativas/construtor/educacao-financeira/producao-flat2d/conferir.py
 python docs/aulas-interativas/construtor/educacao-financeira/producao-flat2d/alinhar_prerequisitos.py
-bun docs/aulas-interativas/construtor/educacao-financeira/bibliotecas/gerar-jogos.ts
+bun docs/aulas-interativas/construtor/bibliotecas/educacao-financeira/gerar-jogos.ts
 bun test packages/core/tests/aulas-construtor-financas.test.ts
 ```
 

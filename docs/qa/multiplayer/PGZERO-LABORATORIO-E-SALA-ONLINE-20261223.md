@@ -50,3 +50,7 @@ o `interpreter.ts` recusa motor de canvas com o Multiplayer fora do Turtle):
 
 Sem os itens 1 a 4, ligar o recurso faria a sala abrir e a tela falhar; por isso o recurso fica
 `null` e o motor fica recusado com frase clara.
+
+**Atualização (23/12/2026):** os itens 1 a 5 e 7 foram feitos na branch
+`feat/multiplayer-pgzero-execucao-20261223`; ver `PGZERO-EXECUCAO-PROTEGIDA-20261223.md`. O item 6
+(a release Python nova) continua com a dona.

@@ -13,7 +13,7 @@ import { PASTA_CURSOS } from './caminhos'
 
 const PASTA_PAIS = resolve(PASTA_CURSOS, 'pais')
 const cursos = readdirSync(PASTA_PAIS, { withFileTypes: true })
-  .filter((entrada) => entrada.isDirectory())
+  .filter((entrada) => entrada.isDirectory() && entrada.name !== 'bibliotecas')
   .map((entrada) => entrada.name)
 
 /** Cursos apresentados pela Vivianne Lima, psicóloga da Laopa. */

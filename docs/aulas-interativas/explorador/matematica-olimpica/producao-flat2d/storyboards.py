@@ -1,7 +1,7 @@
 """Storyboards da Matemática do Explorador em flat 2D (contrato: docs/propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 
 A fala e a folha nascem juntas, frase a frase, na fonte do curso:
-`docs/aulas-interativas/matematica-olimpica/producao/explorador_video/` (cada segmento `F` é um trecho da fala
+`docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/` (cada segmento `F` é um trecho da fala
 com a sua linha: plano, imagem, atuação, o que fica parado, função, mecanismo, alvo e pausa). Este script só
 lê essa fonte e a fala já gerada (`curso-editorial.json`) e escreve os storyboards, o `cenas.json` e as falas do
 Zappy, do Dedé e da Debinha, cada uma na voz de quem fala, em `../vozes/` (`zappy-videos`, `dede-videos` e
@@ -20,7 +20,7 @@ from pathlib import Path
 PASTA = Path(__file__).resolve().parent
 CURSO = PASTA.parent
 ROOT = CURSO.parents[3]
-PRODUCAO = CURSO.parents[1] / 'matematica-olimpica' / 'producao'
+PRODUCAO = CURSO.parents[2] / 'aulas-interativas-tecnico' / 'matematica-olimpica' / 'producao'
 sys.path.insert(0, str(PRODUCAO))
 from explorador_video import EXPLORADOR_VIDEO, chaves, montar  # noqa: E402
 sys.path.insert(0, str(ROOT / 'docs/propostas/aulas-animadas-2026-12-21'))

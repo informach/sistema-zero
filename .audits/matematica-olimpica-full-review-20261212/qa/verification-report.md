@@ -2,7 +2,7 @@
 
 **Claim:** conteúdo, formatos de publicação e código desta frente revisados; correções integradas à branch staging local e remota. Este relatório não certifica deploy nem publicação dos cursos para alunos.
 
-**Executed:** 12/12/2026, verificações finais entre 13h26 e 13h30 BRT. Consulta final de Git e CI: 16:30:36 UTC. Evidências anteriores da produção estão versionadas em `docs/aulas-interativas/matematica-olimpica/pesquisa/`.
+**Executed:** 12/12/2026, verificações finais entre 13h26 e 13h30 BRT. Consulta final de Git e CI: 16:30:36 UTC. Evidências anteriores da produção estão versionadas em `docs/aulas-interativas-tecnico/matematica-olimpica/pesquisa/`.
 
 **Verdict: PASS para a integração Git e as verificações específicas da entrega.** A homologação remota continua pendente do CI. A suíte local completa das aulas tem uma falha ainda aberta fora desta frente; portanto não há declaração de aprovação integral do monorepo.
 
@@ -55,7 +55,7 @@ Os quatro grupos finais somam **81 testes aprovados, nenhum reprovado**. A quant
 - 128 arquivos nativos, 2.849 entradas de importação, 54 montagens com peças incluindo repetições de distribuição, arquivo máximo de 1.740.660 bytes; todos os rascunhos materializados passam pelo contrato real de publicação. As entradas incluem oficinas distribuídas em mais de um lugar; não equivalem a atividades distintas.
 - Bancos e relatórios ligados por hashes: o QA final confere que a matemática validada corresponde aos arquivos atuais.
 - Relatórios versionados: `pesquisa/validacao-nativa.json`, `validacao-cursos.json`, `verificacao-editorial.json`, `verificacao-documentos.json`, `verificacao-representacoes.json`, `verificacao-experiencias.json`.
-- A revisão detalhada de autoria, didática, segurança e materiais está em `docs/aulas-interativas/matematica-olimpica/REVISAO-E-INTEGRACAO.md`. Reprodutibilidade e limitações estão em `PRODUCAO-E-VALIDACAO.md`.
+- A revisão detalhada de autoria, didática, segurança e materiais está em `docs/aulas-interativas-tecnico/matematica-olimpica/REVISAO-E-INTEGRACAO.md`. Reprodutibilidade e limitações estão em `PRODUCAO-E-VALIDACAO.md`.
 
 ## Warnings e Errors
 
@@ -90,8 +90,8 @@ Os quatro grupos finais somam **81 testes aprovados, nenhum reprovado**. A quant
 
 | Fluxo / entrada e saída | Verdict | Evidência no workspace de autoria |
 |---|---|---|
-| `/docs/aulas-interativas/matematica-olimpica/experiencias/representacao.html`: adicionar cinco peças em fila; recusar colisão; mover/girar/desfazer; arrasto e teclado; retomada/registro; falha real de armazenamento. A URL permanece a mesma. | PASS, seis verificações | `tmp/matematica-olimpica/inspecao/representacao-desktop.png`, `representacao-mobile.png`; `pesquisa/verificacao-representacoes.json` |
-| `/docs/aulas-interativas/matematica-olimpica/experiencias/index.html?faixa=faisca`: planificações válidas/inválidas, contagem de caminhos, percurso adulto e quatro oficinas sem rolagem horizontal. Mudança de faixa na própria página. | PASS, quatro verificações | `tmp/matematica-olimpica/inspecao/laboratorio-desktop.png`, `laboratorio-faces.png`, `laboratorio-mobile.png`; `pesquisa/verificacao-experiencias.json` |
+| `/docs/aulas-interativas-tecnico/matematica-olimpica/experiencias/representacao.html`: adicionar cinco peças em fila; recusar colisão; mover/girar/desfazer; arrasto e teclado; retomada/registro; falha real de armazenamento. A URL permanece a mesma. | PASS, seis verificações | `tmp/matematica-olimpica/inspecao/representacao-desktop.png`, `representacao-mobile.png`; `pesquisa/verificacao-representacoes.json` |
+| `/docs/aulas-interativas-tecnico/matematica-olimpica/experiencias/index.html?faixa=faisca`: planificações válidas/inválidas, contagem de caminhos, percurso adulto e quatro oficinas sem rolagem horizontal. Mudança de faixa na própria página. | PASS, quatro verificações | `tmp/matematica-olimpica/inspecao/laboratorio-desktop.png`, `laboratorio-faces.png`, `laboratorio-mobile.png`; `pesquisa/verificacao-experiencias.json` |
 | `https://community-kids-staging.up.railway.app/`: painel autenticado abre; `/bibliotecas` redireciona para `/trilhas` do perfil Explorador. | PASS somente para a versão anterior implantada | Snapshot da sessão Playwright; sem alteração de projetos, matrículas ou atividades |
 
 **Viewports tested:** representação 1.200×1.100 e 390×844; oficinas 1.440×1.100 e 390×844. A versão remota foi consultada no viewport padrão.

@@ -27,7 +27,7 @@ Bun.serve({
         Bun.file(
           resolve(
             app,
-            '../../docs/aulas-interativas/faisca/o-jardim-secreto/passo-a-passo-do-projeto.pdf',
+            '../../docs/aulas-interativas/arquivados/o-jardim-secreto/passo-a-passo-do-projeto.pdf',
           ),
         ),
         { headers: { 'Content-Type': 'application/pdf' } },

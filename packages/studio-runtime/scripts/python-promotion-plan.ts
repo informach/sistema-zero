@@ -15,6 +15,7 @@ import {
 import {
   PYTHON_BINDING_EVIDENCE_FEATURE,
   PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE,
+  PYTHON_MULTIPLAYER_PGZERO_FEATURE,
   PYTHON_MULTIPLAYER_TURTLE_FEATURE,
   PYTHON_PUBLIC_NAMESPACE_FEATURE,
   PYTHON_SOURCE_ANALYSIS_FEATURE,
@@ -122,6 +123,12 @@ export const PythonPromotionInputSchema = z
        * entrada, o manifesto e o plano ficam exatamente como antes (produção não muda).
        */
       multiplayer: z.literal(true).optional(),
+      /**
+       * A entrada revisada pede que a release abra também o Pygame Zero com o Multiplayer: os
+       * bytes precisam trazer a execução protegida dele. Só com `multiplayer`; sem o campo, uma
+       * distribuição que traga o recurso é recusada (o motor abriria sem a revisão pedir).
+       */
+      multiplayerPgzero: z.literal(true).optional(),
     }),
     baseline: configurationSchema,
   })
@@ -140,6 +147,10 @@ export const PythonPromotionInputSchema = z
   .refine(({ purpose, release }) => !(purpose === 'source-analysis' && release.multiplayer), {
     path: ['release', 'multiplayer'],
     message: 'O compilador privado não declara o Multiplayer.',
+  })
+  .refine(({ release }) => !release.multiplayerPgzero || release.multiplayer, {
+    path: ['release', 'multiplayerPgzero'],
+    message: 'O Pygame Zero só abre na partida de uma release que declara o Multiplayer.',
   })
   .refine(
     ({ environment, target }) =>
@@ -234,11 +245,23 @@ export async function preparePythonPromotion(raw: unknown, baseDirectory = proce
     ].some((feature) => !distribution.features.includes(feature))
   )
     throw new Error('A distribuição não contém todos os recursos de análise privada.')
-  const { multiplayer, ...releaseIdentity } = input.release
+  const { multiplayer, multiplayerPgzero, ...releaseIdentity } = input.release
   // O complemento só é declarado sobre bytes que trazem a ponte Python do Multiplayer.
   if (multiplayer && !distribution.features.includes(PYTHON_MULTIPLAYER_TURTLE_FEATURE))
     throw new Error(
       `A distribuição não contém o recurso Python do Multiplayer (${PYTHON_MULTIPLAYER_TURTLE_FEATURE}).`,
+    )
+  // Conferência por motor: com o Multiplayer declarado, cada motor abre pelo recurso dos bytes
+  // (`pythonReleaseOpensMultiplayer`). O Pygame Zero abre só quando a entrada revisada pede e os
+  // bytes trazem a execução protegida dele; nunca um sem o outro.
+  const pgzeroBytes = distribution.features.includes(PYTHON_MULTIPLAYER_PGZERO_FEATURE)
+  if (multiplayerPgzero && !pgzeroBytes)
+    throw new Error(
+      `A distribuição não contém o recurso Python do Multiplayer do Pygame Zero (${PYTHON_MULTIPLAYER_PGZERO_FEATURE}).`,
+    )
+  if (multiplayer && pgzeroBytes && !multiplayerPgzero)
+    throw new Error(
+      'A distribuição abriria o Pygame Zero na partida, mas a entrada revisada não pede (multiplayerPgzero).',
     )
   const distributedPaths = new Set(distribution.files.map(({ path }) => path))
   for (const path of PYGAME_MODULE_FILES)

@@ -8,16 +8,38 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-faisca-fundamentos-a06-p01`
 
-**Na tela:** No "Dedé montou uma barraca de limonada", mostrar a barraca com Dedé de avental e Debinha ao lado. No "Por isso ela ganhou este cartão com uma estrela", o cartão aparece na mão de Debinha e a câmera se aproxima dele. No "Hoje, o cartão vale cinco fichas", alinhar cinco fichas ao lado do cartão. No "Só que o valor do cartão pode mudar", abrir dois caminhos a partir do cartão: em cima, um sol com seis fichas; embaixo, uma nuvem de chuva com quatro fichas, na mesma escala das cinco. No "Mostre o caminho em que o cartão vale menos", pausar três segundos com os dois caminhos parados. No "E amanhã, vai fazer sol ou vai chover?", o Zappy olha para o céu, do lado de fora dos caminhos, e faz a pergunta; voltar à bifurcação com um ponto de interrogação no céu e os dois caminhos com o mesmo destaque, sem marcar nenhum como certo.
+**Na tela:** No "Oi!", aproximar Helena. No "Olha a nossa barraca de limonada!", Dedé fala. No "Uma parte é dele", mostrar os dois sócios. No "Viu a estrela?", destacar o cartão da Debinha. No "Conte comigo", entrar uma ficha por vez. No "dois caminhos", abrir duas possibilidades lado a lado. No "faz sol", mostrar a limonada e acrescentar uma ficha às cinco. No "chove", retirar a quinta ficha do outro grupo. No "Aponte pra fileira que tem menos fichas", pausar três segundos. No "A da chuva!", destacar quatro. No "Agora aponte pra fileira que tem mais fichas", retirar a marca e esperar três segundos. No "A do sol!", destacar seis. No "E aí, Zappy?", voltar à professora com o mascote. No "Só amanhã", manter a dúvida.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Dedé montou uma barraca de limonada, e Debinha ajudou. Por isso ela ganhou este cartão com uma estrela, que mostra que um pedacinho da barraca é dela. Hoje, o cartão vale cinco fichas.
+[upbeat, welcoming voice] Oi! Hoje eu trouxe uma surpresa. Escuta o Dedé!
 
-[interested, animated voice] Só que o valor do cartão pode mudar. Num dia de sol, todo mundo quer limonada, e o cartão passa a valer seis fichas. Num dia de chuva, quase ninguém compra, e ele passa a valer quatro. Mostre o caminho em que o cartão vale menos.
+[excited] Olha a nossa barraca de limonada!
 
-[thoughtful] E amanhã, vai fazer sol ou vai chover? Ninguém sabe com certeza, Zappy. Por isso o valor do cartão é um talvez: talvez suba, talvez desça. E aí, dá para prometer que amanhã o cartão vai valer mais?
+[warmly] O Dedé e a Debinha montaram a barraca juntos. Uma parte é dele e a outra é dela.
+
+[interested, animated voice] Viu a estrela? Esse cartão mostra que a Debinha é dona de uma parte da barraca. É a participação dela.
+
+[engaging, energetic, conversational voice] Na nossa brincadeira, quanto vale o cartão hoje? Conte comigo. Uma, duas, três, quatro, cinco fichas!
+
+[curious] E amanhã? Vamos imaginar dois caminhos.
+
+[interested, animated voice] De um lado, faz sol. Muita gente quer limonada. Nesse caminho, o cartão pode valer uma ficha a mais. Cinco e mais uma... seis!
+
+[thoughtful] Do outro lado, chove. Pouca gente vem comprar. Nesse caminho, o cartão pode valer uma ficha a menos. Tira uma das cinco... ficam quatro!
+
+[curious] Olhe as duas fileiras. Aponte pra fileira que tem menos fichas.
+
+[pleased, lively voice] A da chuva! Quatro é menos que cinco.
+
+[curious] Agora aponte pra fileira que tem mais fichas.
+
+[pleased, lively voice] A do sol! Seis é mais que cinco.
+
+[curious] E aí, Zappy? Dá pra prometer que amanhã o cartão vai valer mais?
+
+[warmly] Não dá. Pode valer mais, pode valer menos, ou até continuar valendo cinco. Só amanhã a gente vai descobrir!
 ```
 
 ## Parte 2. O lugar da negociação
@@ -26,14 +48,36 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-faisca-fundamentos-a06-p02`
 
-**Na tela:** Retomar a barraca de limonada e o cartão com a estrela. No "Você já foi a uma feira", mostrar uma feira de rua com três barracas e uma pessoa comprando laranjas. No "As laranjas são o que se vende", contornar as laranjas. No "E a feira é o lugar", contornar a feira inteira com outro traço e manter os dois contornos por um instante. No "Agora imagine uma feira diferente", fazer fusão para uma feira de cartões com estrela, com Debinha segurando o cartão de um lado e Dedé chegando do outro. No "Os dois se encontram ali", Debinha e Dedé param frente a frente no meio da feira. No "o que está à venda?", pausar três segundos sem contorno nenhum. No "qual é o lugar onde os dois se encontraram?", pausar outros três segundos, ainda sem contorno.
+**Na tela:** No "Lembra da barraca de limonada?", apresentar os irmãos e o cartão. No "Eu quero vender o meu cartão!", Debinha fala. No "Vamos dar uma volta na feira?", abrir a feira. No "Tem uma cheia de laranjas", aproximar a fruta. No "A laranja!", mostrar uma laranja indo para a sacola enquanto a feira permanece no lugar. No "Agora imagine uma feira de cartões", trocar as frutas por cartões. No "Eles se encontram", mostrar os irmãos e a feira. No "Aponte pro que a Debinha quer vender", pausar três segundos. No "O cartão com a estrela!", destacar o cartão. No "Agora mostre o lugar", tirar o destaque e esperar três segundos após a pergunta. No "A feira!", destacar o lugar. No "Sua vez de brincar!", apresentar as escolhas na ordem da atividade. No "Vamos começar pelas fichas?", voltar ao primeiro desafio.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Na barraca do Dedé, a Debinha ganhou um cartão com uma estrela. Onde será que dá para trocar esse cartão? Você já foi a uma feira, com barraca de fruta e de pastel? As laranjas são o que se vende. E a feira é o lugar onde quem vende encontra quem compra. Uma coisa é o que se vende, e outra coisa é o lugar.
+[warmly] Lembra da barraca de limonada? O Dedé e a Debinha são os donos. O cartão com a estrela mostra a parte da Debinha.
 
-[engaging, energetic, conversational voice] Agora imagine uma feira diferente, onde as pessoas vendem e compram cartões com estrela, como o de Debinha. Debinha leva o cartão dela para vender, e Dedé chega querendo comprar. Os dois se encontram ali, no meio da feira.
+[interested, animated voice] Hoje ela tem uma ideia.
 
-[upbeat, encouraging voice] Então, nessa feira, o que está à venda? E qual é o lugar onde os dois se encontraram? Aponte uma coisa de cada vez. Depois é a sua vez de mostrar.
+[excited] Eu quero vender o meu cartão!
+
+[curious] Mas onde? Vamos dar uma volta na feira?
+
+[engaging, energetic, conversational voice] Olha as barracas! Tem uma cheia de laranjas. Se eu comprar uma laranja, o que eu levo pra casa?
+
+[pleased, lively voice] A laranja! E a feira fica lá. A laranja é o que eu comprei. A feira é o lugar onde eu comprei.
+
+[interested, animated voice] Agora imagine uma feira de cartões. A Debinha leva o cartão dela pra vender. O Dedé quer comprar. Eles se encontram nessa feira.
+
+[curious] Aqui estão os dois desenhos. Aponte pro que a Debinha quer vender.
+
+[pleased, lively voice] O cartão com a estrela!
+
+[curious] Agora mostre o lugar onde a Debinha encontrou o Dedé.
+
+[pleased, lively voice] A feira! É lá que quem vende encontra quem quer comprar.
+
+[upbeat, encouraging voice] Sua vez de brincar! Quando vir as fichas, toque primeiro na fileira que tem menos. Depois, na que tem mais.
+
+[engaging, energetic, conversational voice] Quando aparecerem os desenhos do cartão e da feira, toque no que a Debinha quer vender. Depois, toque no lugar do encontro.
+
+[warmly] Vamos começar pelas fichas?
 ```

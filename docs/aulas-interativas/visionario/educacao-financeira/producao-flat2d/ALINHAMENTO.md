@@ -1,6 +1,6 @@
 # Alinhamento · Educação financeira · Visionário (15 a 17 anos)
 
-Vale para o curso **Decidir com números e contexto**, preparatório da OLITEF, depois da revisão de 22/12/2026. O contrato de cena é o [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a matriz do curso é a do [documento 02](../../../educacao-financeira/orientacoes/02-Matriz-de-conteudos.md); os códigos da BNCC foram conferidos no catálogo do repositório ([`docs/referencias/bncc-habilidades.json`](../../../../referencias/bncc-habilidades.json), extraído do anexo do Guia de Perfis Pedagógicos).
+Vale para o curso **Decidir com números e contexto**, preparatório da OLITEF, depois da revisão de 22/12/2026. O contrato de cena é o [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a matriz do curso é a do [documento 02](../../../../aulas-interativas-tecnico/educacao-financeira/orientacoes/02-Matriz-de-conteudos.md); os códigos da BNCC foram conferidos no catálogo do repositório ([`docs/referencias/bncc-habilidades.json`](../../../../referencias/bncc-habilidades.json), extraído do anexo do Guia de Perfis Pedagógicos).
 
 A faixa corresponde ao Ensino Médio. A BNCC não distribui os códigos EM13 por série nem por idade, e o Guia do Visionário avisa que eles não determinam domínio aos 15 anos. **Principal** é o que o estudante faz no vídeo e no Faça você. **Em parte** quer dizer que a aula trabalha um pedaço da habilidade; o resto está escrito ao lado.
 

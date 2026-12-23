@@ -406,3 +406,12 @@ mensagem para disfarçar ou mexer no motor para ignorar o pedido repetido.
   Passo a passo). No 2D a troca de imagem para a mesma imagem não muda nada na tela, e o Jardim
   2D fica como está. Nos Poderes 3D (Moedas, Cabana, Ponte e Baú) o farol já vem com a guarda, e
   os gatilhos próprios deles ficam sem guarda, pela regra acima.
+
+## Faísca: vídeo de montagem no Estúdio, direção de 23/12/2026
+
+- **O vídeo para antes do resultado.** Ele mostra o gesto, pergunta o que vai acontecer e espera. A criança toca na bandeira verde e descobre. Motivo: ver o final antes tira dela a única parte que é descoberta.
+- **Um bloco novo por parte**, sempre com a cor da gaveta e o desenho do bloco na fala ("a gaveta azul", "o bloco com as pegadas"), porque ela ainda não lê.
+- **Toque primeiro.** Um toque escolhe e o bloco encaixa sozinho. Arrastar só entra quando a ideia da aula depende disso, como pôr um bloco dentro do Repetir.
+- **O objetivo confere a causa, não só o efeito.** "Quando tocar, pula" exige o Pular embaixo do Ao tocar. O mesmo bloco em outro "Quando" não cumpre.
+- **O bloco "Conheça a aula" entra quando a coisa aparece pela primeira vez**, um tema por vez. Ele não vira curso separado, porque a criança pequena não guarda uma instrução para usar depois.
+- **A tela do vídeo é a da atividade.** As peças saem do editor e o último plano mostra o que ela vai encontrar.

@@ -17,7 +17,7 @@ test('Finanças do Construtor · mapa reconhece os três níveis e rejeita mistu
   for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
     const file = resolve(
       import.meta.dirname,
-      '../../../docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-' +
+      '../../../docs/aulas-interativas/construtor/bibliotecas/educacao-financeira/importacao/educacao-financeira-construtor-' +
         tier +
         '-jogos-03.biblioteca.json',
     )

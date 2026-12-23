@@ -1,7 +1,7 @@
 """Regera as aulas de fundação dos cursos de Educação financeira para pais e para educadores.
 
 Os cursos `realizador-responsaveis` (docs/aulas-interativas/pais/educacao-financeira) e `realizador-educadores`
-(docs/aulas-interativas/educadores/educacao-financeira) reaproveitam as 14 aulas do Realizador como módulo de
+(docs/aulas-interativas/professores/educacao-financeira) reaproveitam as 14 aulas do Realizador como módulo de
 fundação (`foundationModule`, `sharedVideoReuse`): os vídeos, os títulos e os objetivos das aulas 1 a 14 deles são
 os do Realizador. Quando a fonte do Realizador muda (roteiros/curso.json), as duas formações precisam ser
 regeradas pelo mesmo caminho do gerador oficial, em duas etapas:
@@ -12,7 +12,7 @@ regeradas pelo mesmo caminho do gerador oficial, em duas etapas:
 3. _producao/praticas-adultos/gerar.ts: as práticas "Faça você" de cada aula e o certificado separado.
 Nas duas formações, cada aula de fundação tem ainda um terceiro vídeo próprio (foundationModule.homeParts do
 curso.json de cada uma): Em casa, nos pais (pais/educacao-financeira/producao-flat2d/gerar.py), e Na sala, nos
-educadores (educadores/educacao-financeira/producao-flat2d/gerar.py).
+educadores (professores/educacao-financeira/producao-flat2d/gerar.py).
 
 Uso, na raiz do repositório:
     python docs/aulas-interativas/realizador/educacao-financeira/producao-flat2d/regerar_pais_educadores.py [--check]
@@ -25,7 +25,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[5]
-FONTES = RAIZ / 'docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais'
+FONTES = RAIZ / 'docs/aulas-interativas-tecnico/educacao-financeira/_producao/fontes-editoriais'
 sys.path.insert(0, str(FONTES))
 import shutil  # noqa: E402
 
@@ -121,9 +121,9 @@ if not biome.exists():
 jsons = [f for f in fora if f.endswith('.json')]
 if jsons and biome.exists():
     subprocess.run([str(biome), 'format', '--write', *jsons], cwd=RAIZ, check=True, capture_output=True, shell=sys.platform == 'win32')
-subprocess.run([sys.executable, 'docs/aulas-interativas/educacao-financeira/_producao/praticas-adultos/fundamentos.py', *(['--check'] if CHECK else [])],
+subprocess.run([sys.executable, 'docs/aulas-interativas-tecnico/educacao-financeira/_producao/praticas-adultos/fundamentos.py', *(['--check'] if CHECK else [])],
                cwd=RAIZ, check=True)
-pratica = ['bun', 'docs/aulas-interativas/educacao-financeira/_producao/praticas-adultos/gerar.ts', *(['--check'] if CHECK else [])]
+pratica = ['bun', 'docs/aulas-interativas-tecnico/educacao-financeira/_producao/praticas-adultos/gerar.ts', *(['--check'] if CHECK else [])]
 subprocess.run(pratica, cwd=RAIZ, check=True, shell=sys.platform == 'win32')
 print('Fundação das formações em dia com o Realizador.' if CHECK else f'{len(fora)} arquivo(s) da fundação atualizado(s).')
 for f in fora:

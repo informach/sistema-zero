@@ -165,10 +165,10 @@ Seções, blocos, critérios e identificadores não mudaram. No Admin: importar 
 
 | Aula | Seções | Resultado |
 | --- | --- | --- |
-| [O personagem ganha movimento](../aulas-interativas/faisca/desafio-primeiro-jogo/desafio-dia-1.md) | 6 | Jogar a versão pronta e conhecer o caderno. Depois, experimentar e montar o movimento a cada quadro e o limite da tela. |
-| [A chave muda a aventura](../aulas-interativas/faisca/desafio-primeiro-jogo/desafio-dia-2.md) | 4 | Experimentar a memória e montar a coleta em três partes: recolher, guardar e avisar. |
-| [A luz do farol](../aulas-interativas/faisca/desafio-primeiro-jogo/desafio-dia-3.md) | 8 | Comparar a condição, montar as respostas, trocar as imagens (com o par do farol), escrever os avisos, experimentar a posição da chave e publicar o mesmo jogo. |
-| [Seu certificado](../aulas-interativas/faisca/desafio-primeiro-jogo/desafio-certificado.md) | 2 | Rever as regras no quiz, reconhecer a autoria e guardar a conquista. |
+| [O personagem ganha movimento](../aulas-interativas/arquivados/desafio-primeiro-jogo/desafio-dia-1.md) | 6 | Jogar a versão pronta e conhecer o caderno. Depois, experimentar e montar o movimento a cada quadro e o limite da tela. |
+| [A chave muda a aventura](../aulas-interativas/arquivados/desafio-primeiro-jogo/desafio-dia-2.md) | 4 | Experimentar a memória e montar a coleta em três partes: recolher, guardar e avisar. |
+| [A luz do farol](../aulas-interativas/arquivados/desafio-primeiro-jogo/desafio-dia-3.md) | 8 | Comparar a condição, montar as respostas, trocar as imagens (com o par do farol), escrever os avisos, experimentar a posição da chave e publicar o mesmo jogo. |
+| [Seu certificado](../aulas-interativas/arquivados/desafio-primeiro-jogo/desafio-certificado.md) | 2 | Rever as regras no quiz, reconhecer a autoria e guardar a conquista. |
 
 São quatro aulas, vinte seções e dezenove vídeos. Cada conceito novo tem uma experiência antes de virar bloco. No Dia 1, `quadro` e `limite` usam `lighthouse-walk`. No Dia 2, a memória é experimentada antes da coleta. No Dia 3, `lighthouse-key` compara as respostas da porta, e `lighthouse-position` apresenta x/y antes da escolha do lugar da chave. A versão pronta e o caderno abrem o Dia 1, como na Aula 1 do Cadê Todo Mundo?. As montagens intermediárias verificam sem enviar; cada dia tem um envio na última montagem obrigatória. No Dia 3, a personalização vem antes do único envio, e a publicação usa esse mesmo projeto. A seção comercial obrigatória continua retirada do certificado.
 
@@ -190,7 +190,7 @@ No Dia 1, as experiências `quadro` e `limite` antecedem `andar` e `borda`; só 
 
 A experiência de posição exige as metas `mover-horizontal` e `mover-vertical`. As escolhas visuais, textuais e do lugar da chave não viram critério de preferência. Conferir manualmente visibilidade, alcance e reinício, incluindo todos os pontos sugeridos.
 
-O inventário [blocos-desafio-primeiro-jogo.json](../aulas-interativas/faisca/desafio-primeiro-jogo/blocos.json) é gerado junto dos manifestos e descreve os blocos disponíveis para este Farol, incluindo os preparados. O inventário do jogo antigo de nave permanece no acervo legado.
+O inventário [blocos-desafio-primeiro-jogo.json](../aulas-interativas/arquivados/desafio-primeiro-jogo/blocos.json) é gerado junto dos manifestos e descreve os blocos disponíveis para este Farol, incluindo os preparados. O inventário do jogo antigo de nave permanece no acervo legado.
 
 O projeto preparado e a paleta usam somente **Programação e Jogo 2D**. As áreas Ao iniciar, Quando acontecer e Enquanto estiver rodando organizam esses blocos. A tela é criada pelo facilitador Jogo 2D; não liberar HTML, CSS ou Canvas nem embutir blocos dessas categorias no projeto inicial.
 
@@ -200,7 +200,7 @@ No Dia 3, a seção de publicação usa o mesmo Estúdio da montagem. **Comparti
 
 ## Materiais de consulta
 
-- **Mapa da Aventura (o caderno):** [Passo a passo do projeto (versão atual)](../aulas-interativas/faisca/desafio-primeiro-jogo/passo-a-passo-do-projeto.pdf). PDF único com passos de montagem, testes, entrega, publicação e ajuda. Anexar em `materiais-farol`, com `bookPreview: true`.
+- **Mapa da Aventura (o caderno):** [Passo a passo do projeto (versão atual)](../aulas-interativas/arquivados/desafio-primeiro-jogo/passo-a-passo-do-projeto.pdf). PDF único com passos de montagem, testes, entrega, publicação e ajuda. Anexar em `materiais-farol`, com `bookPreview: true`.
 - **Como Fazer:** links contextuais na parte Seu Mapa da Aventura do Dia 1 e na publicação. Abrem na mesma aba e permitem voltar à aula. Não exigir consulta, impressão ou download para concluir.
 
 O [gerador do caderno](recursos/desafio-farol/gerar-materiais.py) usa o conteúdo de `caderno-conteudo.json` e a composição de `gerar-caderno.ts`, com o mesmo CSS, fontes locais e blocos desenhados do Cadê Todo Mundo. O PDF tem 29 páginas, incluindo capa, montagens ilustradas, galerias por tipo, pares de faróis, posição da chave, testes, publicação e certificado. O caderno deve ser anexado antes da gravação que o apresenta.

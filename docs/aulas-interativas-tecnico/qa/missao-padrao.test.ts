@@ -36,7 +36,7 @@ const aulasInterativas = resolve(import.meta.dirname, '../../aulas-interativas')
 const MISSOES: Missao[] = [
   {
     nome: 'O Jardim Secreto',
-    trilha: 'faisca',
+    trilha: 'arquivados',
     pasta: 'o-jardim-secreto',
     arquivo: (s) => s,
     aulas: jardimAulas,

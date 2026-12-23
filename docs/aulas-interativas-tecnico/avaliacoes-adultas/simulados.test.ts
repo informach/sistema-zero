@@ -12,9 +12,9 @@ import {
   toMemberFacingQuizContent,
   validateQuizAuthoring,
 } from '../../../packages/members/src/domain/course/quiz'
-import computacao from '../../aulas-interativas/computacao/_producao/catalogo-nativo.json'
-import financeiro from '../../aulas-interativas/educacao-financeira/_producao/catalogo-nativo.json'
-import matematica from '../../aulas-interativas/matematica-olimpica/producao/catalogo-staging.json'
+import computacao from '../computacao/_producao/catalogo-nativo.json'
+import financeiro from '../educacao-financeira/_producao/catalogo-nativo.json'
+import matematica from '../matematica-olimpica/producao/catalogo-staging.json'
 
 const raiz = resolve(import.meta.dir, '../../..')
 const cursos = [

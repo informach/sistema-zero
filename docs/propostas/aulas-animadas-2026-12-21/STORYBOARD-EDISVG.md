@@ -52,7 +52,8 @@ A coluna **Função** do storyboard diz qual desses papéis a linha cumpre. Um c
 
 - O vídeo explica a ideia e passa a vez. Nunca mostrar a resposta do Faça você, os controles da atividade ou a ordem dos testes.
 - A duração nasce da fala e das pausas. Não se corta explicação para caber num tempo.
-- Procedimento na plataforma usa captura real da tela. O desenho entra para mostrar uma relação, não para imitar a interface.
+- Procedimento na plataforma usa a tela de verdade: captura do site ou peças extraídas do editor em SVG, com as posições medidas nele, como o [Estúdio da Cena Viva](../../aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/README.md). Interface inventada ou redesenhada de memória não entra.
+- Vídeo de montagem mostra o gesto e para antes do resultado. A criança testa e descobre.
 
 ## Regras de cena
 
