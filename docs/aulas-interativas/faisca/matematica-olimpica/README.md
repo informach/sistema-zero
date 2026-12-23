@@ -13,6 +13,14 @@ Formação de base; sem prova oficial correspondente por escolaridade usual.
 Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação.
 Mostrar, construir, comparar ou prever, sem exigir escrita convencional nem rapidez.
 
+## Capas
+
+[Galeria das 25 capas](capas/index.html) · [Arquivos SVG editáveis](capas/svg/)
+
+A capa do curso é uma ilustração sem texto em JPG de 1920 × 1152. Cada parte tem um PNG de 1920 × 1080 com apenas o título sobre a ilustração. Os títulos ficam um pouco mais altos para dar espaço aos controles do player.
+
+Para gerar as capas novamente, execute `node scripts/cursos/estudio/capas-matematica-faisca.ts` na raiz do repositório com as dependências instaladas e Chromium ou Chrome disponível. O gerador confere os títulos com os roteiros, os manifestos e a direção de arte.
+
 ## Aulas
 
 - 1. [Um lugar para cada peça](aulas/01-um-a-um.roteiro.md)
