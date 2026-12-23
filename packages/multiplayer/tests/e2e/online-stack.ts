@@ -143,6 +143,14 @@ async function shutdown(code: number): Promise<never> {
 }
 process.on('SIGTERM', () => void shutdown(0))
 process.on('SIGINT', () => void shutdown(0))
+// Uma falha AO SUBIR encerra o ensaio (e apaga o que já subiu): a espera do Playwright não corre à
+// toa. Pronto o ensaio, os ouvintes saem (o comportamento de sempre do Bun volta).
+const failedToStart = (error: unknown) => {
+  console.error('[ensaio online] não subiu:', error)
+  void shutdown(1)
+}
+process.on('uncaughtException', failedToStart)
+process.on('unhandledRejection', failedToStart)
 
 if (!process.env.MP_TEST_DATABASE_URL) {
   const services = await createDisposableServices()
@@ -1082,6 +1090,8 @@ const server = Bun.serve({
 cleanups.push(async () => {
   server.stop(true)
 })
+process.off('uncaughtException', failedToStart)
+process.off('unhandledRejection', failedToStart)
 console.log(
   `[ensaio online] BFF em http://127.0.0.1:${port}, borda em ${gateway.url}${kids ? `, app Kids em ${kids.origin}` : ''}`,
 )
