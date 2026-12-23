@@ -304,6 +304,9 @@ async function members(raw: unknown, game: Awaited<ReturnType<typeof sealedGame>
       context: unknown
     }
   }
+  const subjectSha256 = await sha256Hex(canonicalJson(body.request.subject))
+  // A janela máxima é de 30 s. Duas leituras podem cair em milissegundos diferentes.
+  const issuedAt = Date.now()
   return StudioSchoolWallRuntimeDecisionSchema.parse({
     version: 1,
     actor: {
@@ -319,7 +322,7 @@ async function members(raw: unknown, game: Awaited<ReturnType<typeof sealedGame>
     context: body.request.context,
     projectId: body.request.subject.id,
     revision: body.request.revision,
-    subjectSha256: await sha256Hex(canonicalJson(body.request.subject)),
+    subjectSha256,
     runtime: body.request.subject.runtime,
     releaseStatus: 'active',
     operation: 'execute',
@@ -332,8 +335,8 @@ async function members(raw: unknown, game: Awaited<ReturnType<typeof sealedGame>
       url: `https://runtime.test/v1/runtimes/${(body.request.subject.runtime as { manifestSha256: string }).manifestSha256}/frame.html`,
       allowedOrigins: ['https://runtime.test'],
     },
-    issuedAt: Date.now(),
-    expiresAt: Date.now() + 30_000,
+    issuedAt,
+    expiresAt: issuedAt + 30_000,
   })
 }
 
@@ -444,6 +447,7 @@ describe('D2: Python e Pro no mural da escola, no BFF do tablet', () => {
       }),
       (d: Record<string, unknown>) => ({ ...d, revision: 'f'.repeat(64) }),
       (d: Record<string, unknown>) => ({ ...d, subjectSha256: 'f'.repeat(64) }),
+      (d: Record<string, unknown>) => ({ ...d, expiresAt: Number(d.issuedAt) + 30_001 }),
       (d: Record<string, unknown>) => ({ ...d, expiresAt: Date.now() + 60_000 }),
       (d: Record<string, unknown>) => ({ ...d, capabilities: ['pause'] }),
     ]) {
