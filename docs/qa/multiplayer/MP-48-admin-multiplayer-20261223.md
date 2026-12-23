@@ -8,7 +8,11 @@ Vem depois da MP-47 ([`MP-47-salas-da-crianca-no-familia-20261223.md`](MP-47-sal
 - **Onde:** branch `feat/multiplayer-familia-admin-20261223`, worktree `D:/sz-mp-mundo3d-20261223`.
 - **Commits:** `28e44bab3f` (contratos no Core), `4f130857d4` (serviço e migration),
   `7c14ea6de5` (Biome fora das pranchas geradas), `0cc1a15073` (borda), `d66f5552d1` (BFF do
-  Admin), `dfc1e678d5` (tela do Admin).
+  Admin), `dfc1e678d5` (tela do Admin), `e997e10b66` (recibo), `e3230ea9ec` e `a056071073`
+  (tipos que o typecheck do CI apontou no Admin).
+- **Fora do Multiplayer, para o CI ficar verde:** `9a9b42e3b0` conserta a bomba de tempo do teste
+  `packages/auth/tests/db/sponsored-play.test.ts` (dia fixo 22/12; o token do convidado é
+  conferido no relógio de verdade e o teste falhava desde 23/12/2026 12h UTC, também na staging).
 - **Core (aprovado por ela):** arquivo novo `core/src/multiplayer/admin-rooms.ts`, subpath
   `@sistemazero/core/multiplayer/admin-rooms`. Nenhum outro contrato novo. O editor não importa.
 - **Migration:** `packages/multiplayer/migrations/0019_moderation_decisions.sql`, gerada pelo
@@ -100,4 +104,7 @@ e o convidado não alcançam as rotas do Admin.
 
 ## CI completo
 
-Pendente: registrado no relatório final (ref de QA, SHA, run e resultado por job).
+O run da versão anterior (`-b`) passou em `ci-multiplayer` (com os testes de banco desta entrega:
+`guardian-rooms.test.ts` 8 pass e `admin-rooms.test.ts` 5 pass no PostgreSQL real), `ci-pacotes`,
+`ci-demais` e nos e2e; o `typecheck-1` apontou os tipos do Admin e o `ci-banco` a bomba de tempo do
+Auth, os dois consertados. O run do SHA final da ref de QA fica no relatório da entrega.

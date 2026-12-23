@@ -6,7 +6,9 @@ Segue a proposta aprovada `docs/propostas/multiplayer-mp45-48-2026-12-23/` (pran
 
 - **Onde:** branch `feat/multiplayer-familia-admin-20261223`, worktree `D:/sz-mp-mundo3d-20261223`.
 - **Commits:** `28e44bab3f` (contratos no Core), `bd36abf8db` (serviço de salas), `9055bc96eb`
-  (borda), `dc559f2fc4` (BFF), `b7a9bc4d19` (tela do Família).
+  (borda), `dc559f2fc4` (BFF), `b7a9bc4d19` (tela do Família), `c752b0216d` (recibo) e
+  `2c9398b35f` (a sala em que a criança joga leva o apelido de quem a abriu, o autor, e não o de
+  quem tem a vez de anfitrião agora).
 - **Core (aprovado por ela):** arquivo novo `core/src/multiplayer/guardian-rooms.ts`, subpath
   `@sistemazero/core/multiplayer/guardian-rooms`. Nenhum outro contrato novo. O editor não importa.
 - **Migration:** nenhuma. **Variável nova:** nenhuma. A tela continua atrás de
