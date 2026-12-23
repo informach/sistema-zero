@@ -22,6 +22,7 @@ import { RevocationService } from './application/rooms/revocation.service'
 import { RoomService } from './application/rooms/room.service'
 import { RoomRightsService } from './application/rooms/room-rights.service'
 import { RoomRuntimeStore } from './application/rooms/room-runtime.store'
+import { GuardianRoomsService } from './application/supervision/guardian-rooms.service'
 import { type CheckpointBlobStore, canListBlobs } from './domain/ports/checkpoint-blob-store.port'
 import type { HostingPolicy } from './domain/ports/hosting-policy.port'
 import type { PresenceStore } from './domain/ports/presence-store.port'
@@ -64,6 +65,7 @@ import { R2CheckpointStore } from './infrastructure/storage/r2-checkpoint-store'
 import { StudioRuntimeWorldMapClient } from './infrastructure/world3d/studio-runtime-world-map.client'
 import { World3dMapPreparation } from './infrastructure/world3d/world3d-map-preparation'
 import { createHttpApi, FORWARDED_HEADER } from './interfaces/http/api'
+import { createSupervisionApi } from './interfaces/http/supervision-api'
 
 /** A varredura devolve slots de salas reservadas cujo processo dono nunca chegou. */
 const SWEEP_INTERVAL_MS = 5_000
@@ -337,7 +339,58 @@ export function createApplication(
     },
     log,
   })
-  const handle = createHttpApi({
+  /** Avisa a sala aberta que ela fechou: aqui, ou no nó dono (conferido antes de fechar). */
+  const onRoomClosed = async (roomId: string, owner: 'self' | TrustedNodeRoute) => {
+    if (owner === 'self') return gateway?.shutdown(roomId, 'host-closed')
+    // O dono é outro nó: o aviso vai a ele (a sala de lá também perceberia na renovação).
+    await peerRequest(owner, {
+      method: 'POST',
+      path: `/internal/v1/rooms/${roomId.toLowerCase()}/shutdown`,
+      token: env.INTERNAL_API_TOKEN,
+      body: {},
+    })
+  }
+  /** Avisa a sala aberta (aqui ou no nó dono) que uma pessoa saiu por decisão de outra. */
+  const onParticipantRemoved = async (
+    roomId: string,
+    profileId: string,
+    owner: 'self' | TrustedNodeRoute,
+  ) => {
+    if (owner === 'self') return gateway?.remove(roomId, profileId)
+    // A sala é de outro nó: o aviso vai a ele (o lugar já saiu no banco e a varredura confirma).
+    await peerRequest(owner, {
+      method: 'POST',
+      path: `/internal/v1/rooms/${roomId.toLowerCase()}/remove`,
+      token: env.INTERNAL_API_TOKEN,
+      body: { profileId },
+    })
+  }
+  // MP-47: as salas da criança para o responsável dela (a guarda pelo Members, como os pedidos de
+  // outra família). Encerrar e tirar avisam a sala aberta pelo mesmo caminho de quem hospeda.
+  const guardianRooms = new GuardianRoomsService({
+    db,
+    clock: overrides.clock ?? (() => new Date()),
+    ...(people ? { people } : {}),
+    notify: {
+      locate: async (roomId) => {
+        const decision = await routing.owner(roomId)
+        const owner = decision.ok ? decision.owner : 'self'
+        return {
+          closed: () => onRoomClosed(roomId, owner),
+          removed: (profileId) => onParticipantRemoved(roomId, profileId, owner),
+        }
+      },
+    },
+    onNotifyFailed: (error) =>
+      log('supervision.notify_failed', { name: error instanceof Error ? error.name : 'unknown' }),
+  })
+  const supervision = createSupervisionApi({
+    internalToken: env.INTERNAL_API_TOKEN,
+    guardianRooms,
+    onError: (error) =>
+      log('supervision.failed', { name: error instanceof Error ? error.name : 'unknown' }),
+  })
+  const roomsHttp = createHttpApi({
     rooms,
     invitations,
     revocations: { token: env.MP_REVOCATION_TOKEN, service: revocations },
@@ -356,26 +409,8 @@ export function createApplication(
         }),
       }
     },
-    onRoomClosed: async (roomId, owner) => {
-      if (owner === 'self') return gateway?.shutdown(roomId, 'host-closed')
-      // O dono é outro nó: o aviso vai a ele (a sala de lá também perceberia na renovação).
-      await peerRequest(owner, {
-        method: 'POST',
-        path: `/internal/v1/rooms/${roomId.toLowerCase()}/shutdown`,
-        token: env.INTERNAL_API_TOKEN,
-        body: {},
-      })
-    },
-    onParticipantRemoved: async (roomId, profileId, owner) => {
-      if (owner === 'self') return gateway?.remove(roomId, profileId)
-      // A sala é de outro nó: o aviso vai a ele (o lugar já saiu no banco e a varredura confirma).
-      await peerRequest(owner, {
-        method: 'POST',
-        path: `/internal/v1/rooms/${roomId.toLowerCase()}/remove`,
-        token: env.INTERNAL_API_TOKEN,
-        body: { profileId },
-      })
-    },
+    onRoomClosed,
+    onParticipantRemoved,
     routing: {
       owner: (roomId) => routing.owner(roomId),
       socketRoute: (input) => routing.socketRoute(input),
@@ -455,7 +490,10 @@ export function createApplication(
       log('http.unexpected_error', {
         name: error instanceof Error ? error.name : 'unknown',
       }),
-  })
+  }) /** As rotas da supervisão primeiro; o resto é o HTTP das salas. */
+  const handle = async (request: Request): Promise<Response> =>
+    (await supervision(request)) ?? roomsHttp(request)
+
   /** O que este nó anuncia, relido a cada batida (capacidade livre reconstruída do que existe). */
   async function describe(state: NodeState): Promise<NodeAnnouncement> {
     if (!pool || !gateway || !binding || !env.MP_NODE_ADDRESS)
