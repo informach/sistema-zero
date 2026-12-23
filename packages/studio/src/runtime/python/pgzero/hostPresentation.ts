@@ -116,8 +116,9 @@ export interface PgzeroHostPresentation {
     space?: PgzeroHostSpace,
   ): boolean
   /**
-   * Raylib 3D: com a vista "seguir" (a escolha desta tela ou a concessão do dono), o ponto do mundo
-   * do próprio ator, para a câmera do jogo acompanhá-lo. `null` sem seguir ou sem o próprio ator.
+   * Raylib: com a vista "seguir" (a escolha desta tela ou a concessão do dono), o ponto do próprio
+   * ator, para a câmera do jogo acompanhá-lo (no 2D, pixels a partir do centro e `z` 0; no 3D, o
+   * ponto do mundo). `null` sem seguir ou sem o próprio ator.
    */
   follow(now: number): { readonly x: number; readonly y: number; readonly z: number } | null
   /** O placar e o aviso, em texto (para leitores de tela). */
@@ -497,10 +498,14 @@ export function createPgzeroHostPresentation(
       try {
         if (!project) {
           // A Camera2D do jogo (Raylib 2D) leva o mundo do jogo para a tela, como no desenho dele.
+          // Com o espaço do jogo, a vista "seguir" é a câmera do jogo (`follow`), não um zoom só
+          // da camada: o personagem que o jogo desenha e o anel dele andam juntos.
           if (space && 'matrix' in space) ctx.transform(...space.matrix)
           ctx.translate(width / 2, height / 2)
-          if (view.zoom !== 1) ctx.scale(view.zoom, view.zoom)
-          ctx.translate(-view.x, -view.y)
+          if (!space) {
+            if (view.zoom !== 1) ctx.scale(view.zoom, view.zoom)
+            ctx.translate(-view.x, -view.y)
+          }
         }
         const ordered = [...actors.values()].sort((a, b) => a.id - b.id)
         const poses = new Map<number, Pose>()
@@ -592,7 +597,7 @@ export function createPgzeroHostPresentation(
     follow(at) {
       if (disposed || !layer || view.zoom !== 2) return null
       for (const actor of actors.values())
-        if (actor.ring !== null && actor.visible && actor.z !== undefined) {
+        if (actor.ring !== null && actor.visible) {
           const pose = poseOf(actor.id, actor, at)
           return { x: pose.x, y: pose.y, z: pose.z }
         }

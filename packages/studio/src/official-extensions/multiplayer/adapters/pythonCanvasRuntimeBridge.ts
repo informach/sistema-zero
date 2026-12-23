@@ -481,8 +481,11 @@ export function createPythonCanvasRuntimeBridge<E extends PythonCanvasEngineId>(
         }
       } else if (pointer && own) {
         // O toque é na tela (y para baixo, câmera desta tela); a direção vai ao kernel (y para cima).
-        const zoom = follows ? 2 : 1
-        const center = follows ? canvasPoint((cameraLease?.replica ?? own).view) : { x: 0, y: 0 }
+        // No Raylib 2D o toque já chega no mundo do jogo (a câmera dele desfeita pela tela) e a vista
+        // "seguir" é a câmera do jogo: não há zoom da camada a desfazer aqui.
+        const layerView = follows && engineId !== 'python-raylib-2d'
+        const zoom = layerView ? 2 : 1
+        const center = layerView ? canvasPoint((cameraLease?.replica ?? own).view) : { x: 0, y: 0 }
         const at = canvasPoint(own.view)
         const dx = center.x + pointer.x / zoom - at.x
         const dy = center.y + pointer.y / zoom - at.y

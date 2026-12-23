@@ -247,6 +247,18 @@ describe('ponte de canvas com os motores do Raylib: a camada', () => {
     expect(ground).toMatchObject({ z: 0, visible: false })
   })
 
+  test('Raylib 2D: o toque chega no mundo do jogo e a vista seguir não o desfaz como zoom', () => {
+    const { bridge, inputs, pointer } = setup(false)
+    const own = bridge.createReplica(view(1))
+    bridge.acquirePlayerControls(own)
+    bridge.followPlayer(own)
+    // O próprio ator está em (64, −96) do mundo; o dedo em (0, −96): a direção é para a esquerda.
+    pointer(0, -96)
+    expect(inputs.at(-1)?.values.slice(0, 2)).toEqual([-1, 0])
+    pointer(0, -96, false)
+    expect(inputs.at(-1)?.values.slice(0, 2)).toEqual([0, 0])
+  })
+
   test('Raylib 3D: as setas e o toque saem como a direção do mundo (para cima é −z)', () => {
     const { bridge, inputs, key, pointer } = setup(true)
     bridge.acquirePlayerControls(bridge.createReplica(view(1, { kind: KIND_3D.hero })))

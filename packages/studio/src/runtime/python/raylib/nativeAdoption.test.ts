@@ -183,9 +183,20 @@ describe('o espaço do jogo em que a camada desenha', () => {
       operations: [{ op: 'view', zoom: 2, x: 0, y: 0 }],
     })
     expect(presentation.follow(0)).toEqual({ x: 4, y: 1, z: -2 })
-    // Uma tela 2D (sem z) nunca move a câmera 3D.
-    const flat = setup([actor(1, { ring: '#facc15' }), { op: 'view', zoom: 2, x: 0, y: 0 }])
-    expect(flat.follow(0)).toBeNull()
+  })
+
+  test('Raylib 2D: a vista "seguir" é a câmera do jogo, nunca um zoom só da camada', () => {
+    const flat = setup([
+      actor(1, { x: 30, y: -20, ring: '#facc15' }),
+      { op: 'view', zoom: 2, x: 30, y: -20 },
+    ])
+    // A câmera do jogo centraliza o próprio ator (pixels a partir do centro da janela).
+    expect(flat.follow(0)).toEqual({ x: 30, y: -20, z: 0 })
+    // Com o espaço do jogo, a camada não aproxima por conta própria: o anel fica com o personagem.
+    const calls = drawn(flat, { matrix: [1, 0, 0, 1, 0, 0] })
+    expect(calls.some((call) => call.name === 'scale')).toBe(false)
+    // Sem o espaço do jogo (Pygame Zero e pygame-ce), a vista continua o zoom da camada.
+    expect(drawn(flat).some((call) => call.name === 'scale')).toBe(true)
   })
 
   test('o protocolo aceita z e o tamanho em unidades só no mundo 3D', () => {

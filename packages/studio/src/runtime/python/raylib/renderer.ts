@@ -49,6 +49,8 @@ const MAX_ATLAS_SIDE = 4096
 const DEG2RAD = Math.PI / 180
 const SMOOTH_CIRCLE_ERROR_RATE = 0.5
 const SPLINE_SEGMENT_DIVISIONS = 24
+/** A Camera2D neutra (sem `begin_mode_2d` no quadro): a camada fica nos pixels da janela. */
+const IDENTITY_2D = Object.freeze([1, 0, 0, 1, 0, 0] as const)
 
 export interface RaylibRenderer {
   exchange(
@@ -418,11 +420,10 @@ export function createRaylibRenderer(
     hostContext.setTransform(1, 0, 0, 1, 0, 0)
     hostContext.clearRect(0, 0, width, height)
     const camera3d = frameCamera3d
-    const space: PgzeroHostSpace | undefined = camera3d
+    // Sempre o espaço do jogo: a vista "seguir" é a câmera do jogo, nunca um zoom só da camada.
+    const space: PgzeroHostSpace = camera3d
       ? { project: projector(camera3d) }
-      : frameCamera2d
-        ? { matrix: frameCamera2d }
-        : undefined
+      : { matrix: frameCamera2d ?? IDENTITY_2D }
     const gliding = host.draw(hostContext, width, height, time, fit, space)
     hostPaints++
     if (hostStatus) {
@@ -435,6 +436,25 @@ export function createRaylibRenderer(
   function followPoint(): readonly [number, number, number] | null {
     const point = host?.follow(performance.now())
     return point ? [point.x, point.y, point.z] : null
+  }
+  /**
+   * O toque da partida em pixels do mundo do jogo a partir do centro da janela (as coordenadas da
+   * camada 2D): a Camera2D do último quadro é desfeita. No 3D, o toque fica na tela (um controle).
+   */
+  function hostPointer(screenX: number, screenY: number, down: boolean) {
+    if (!host) return
+    let x = screenX
+    let y = screenY
+    const camera = frameCamera3d ? null : frameCamera2d
+    if (camera) {
+      const [a, b, c, d, e, f] = camera
+      const determinant = a * d - b * c
+      if (determinant) {
+        x = (d * (screenX - e) - c * (screenY - f)) / determinant
+        y = (a * (screenY - f) - b * (screenX - e)) / determinant
+      }
+    }
+    host.pointer(x - width / 2, y - height / 2, down)
   }
 
   function active() {
@@ -723,9 +743,8 @@ export function createRaylibRenderer(
         }
         pressed.set(event.pointerId, button(event.button))
         push(['md', button(event.button), pos[0]!, pos[1]!])
-        // O toque da partida: pixels do jogo a partir do centro da janela.
-        if (host && event.button === 0)
-          host.pointer(pos[0]! - width / 2, pos[1]! - height / 2, true)
+        // O toque da partida: pixels do mundo do jogo a partir do centro da janela.
+        if (event.button === 0) hostPointer(pos[0]!, pos[1]!, true)
         event.preventDefault()
       },
       settings,
@@ -735,12 +754,7 @@ export function createRaylibRenderer(
       (event) => {
         const pos = locked() ? [virtualX, virtualY] : position(event)
         pressed.delete(event.pointerId)
-        if (host && event.button === 0)
-          host.pointer(
-            (pos?.[0] ?? width / 2) - width / 2,
-            (pos?.[1] ?? height / 2) - height / 2,
-            false,
-          )
+        if (event.button === 0) hostPointer(pos?.[0] ?? width / 2, pos?.[1] ?? height / 2, false)
         if (!pos || event.button > 2) return
         push(['mu', button(event.button), pos[0]!, pos[1]!])
       },
@@ -754,7 +768,7 @@ export function createRaylibRenderer(
           const held = pressed.get(event.pointerId)
           if (held === undefined || locked()) return
           pressed.delete(event.pointerId)
-          if (held === 0) host?.pointer(virtualX - width / 2, virtualY - height / 2, false)
+          if (held === 0) hostPointer(virtualX, virtualY, false)
           push(['mu', held, virtualX, virtualY])
         },
         settings,
@@ -787,8 +801,8 @@ export function createRaylibRenderer(
       virtualY = pos[1]
       push(['mm', pos[0], pos[1], dx, dy])
       // O arrasto do toque da partida (a camada limita a 30 por segundo).
-      if (host && pressed.get((event as PointerEvent).pointerId ?? -1) === 0)
-        host.pointer(pos[0] - width / 2, pos[1] - height / 2, true)
+      if (pressed.get((event as PointerEvent).pointerId ?? -1) === 0)
+        hostPointer(pos[0], pos[1], true)
     }
     element.addEventListener('pointermove', move, settings)
     // With the lock the canvas gets its pointermove and the same mousemove bubbles up: the
@@ -1937,13 +1951,22 @@ export function createRaylibRenderer(
           break
         case RAYLIB_OP.BEGIN_2D: {
           endBatch()
-          view = cameraMatrix2D(r[at]!, r[at + 1]!, r[at + 2]!, r[at + 3]!, r[at + 4]!, r[at + 5]!)
+          let ox = r[at]!
+          let oy = r[at + 1]!
+          let tx = r[at + 2]!
+          let ty = r[at + 3]!
+          // The "follow" view of this screen: the game's world camera centers the own character
+          // (the match layer draws in this same camera). Never inside a render texture.
+          const followed = renderingTexture ? null : host?.follow(performance.now())
+          if (followed) {
+            ox = width / 2
+            oy = height / 2
+            tx = width / 2 + followed.x
+            ty = height / 2 + followed.y
+          }
+          view = cameraMatrix2D(ox, oy, tx, ty, r[at + 4]!, r[at + 5]!)
           if (!renderingTexture) {
             // The game's Camera2D as a canvas transform, for the match layer.
-            const ox = r[at]!
-            const oy = r[at + 1]!
-            const tx = r[at + 2]!
-            const ty = r[at + 3]!
             const cos = Math.cos(r[at + 4]! * DEG2RAD) * r[at + 5]!
             const sin = Math.sin(r[at + 4]! * DEG2RAD) * r[at + 5]!
             paintingCamera2d = [
