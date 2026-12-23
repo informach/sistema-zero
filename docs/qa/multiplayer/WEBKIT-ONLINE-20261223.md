@@ -13,6 +13,7 @@ a sala do ensaio sobe Postgres e Redis em contêiner.
 | Pygame Zero com o Python de verdade | `studio/playwright.python-pgzero-online.config.ts` | Chromium, Firefox, WebKit |
 | pygame-ce com o Python de verdade | `studio/playwright.python-pygame-online.config.ts` | Chromium, Firefox, WebKit |
 | A criança e o convidado pelo app Kids | `studio/playwright.multiplayer-online-kids.config.ts` | Chromium, WebKit |
+| O jogo Python da sala pelo app Kids (Turtle e Pygame Zero) | `studio/playwright.python-online-kids.config.ts` | Chromium, WebKit |
 | Telas do responsável e do Admin | `familia/playwright.multiplayer-supervisao.config.ts` | Chromium, WebKit |
 
 - Os três jogos 3D (Jogo 3D, 3D Avançado e Mundo 3D) também deixaram de pular o Firefox no CI: o
@@ -102,7 +103,10 @@ O ensaio da criança e do convidado servia o app Kids (o build de produção) em
 Correção: a porta única do ensaio serve o app Kids em HTTPS, como em produção, com um certificado
 do próprio ensaio (`openssl`, só para 127.0.0.1, sorteado a cada ensaio). Os navegadores do teste o
 aceitam com `ignoreHTTPSErrors`, e o build do app no CI usa `APP_PUBLIC_URL=https://127.0.0.1:5420`.
-Nada mudou no app. Uma primeira tentativa tirava `upgrade-insecure-requests` dos builds em HTTP;
+No ensaio Python do app Kids, que já tinha o executor Python em HTTPS com um certificado de teste
+(`MP_ONLINE_STACK_PYTHON_TLS_*`), o app Kids usa o mesmo certificado: o Chromium confia só nele, pela
+chave pública. O WebKit não tem essa confiança e aceita o certificado de teste nas janelas do app
+Kids (`ignoreHTTPSErrors`). Nada mudou no app. Uma primeira tentativa tirava `upgrade-insecure-requests` dos builds em HTTP;
 ela foi desfeita, porque com o ensaio em HTTPS a regra não atrapalha.
 
 No mesmo ensaio, o título do convite aparece antes de a página tirar o código do endereço (o efeito
