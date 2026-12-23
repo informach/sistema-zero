@@ -887,8 +887,8 @@ export const CURSOS: readonly CursoCenaViva[] = [
     ],
     inicio: mesa(),
     jogo: mesa(
-      [comecar('gato', [umaCasa]), chegouGanhou, tocar('gato', ['eu.pular();'])],
-      ator('gato', 2, 2),
+      [comecar('gato', ['eu.andar("direita", 3);']), chegouGanhou, tocar('gato', ['eu.pular();'])],
+      ator('gato', 0, 2),
       ator('estrela', 3, 2),
     ),
     jogoPronto: {
@@ -896,7 +896,7 @@ export const CURSOS: readonly CursoCenaViva[] = [
       instrucoes: 'Toque na bandeira verde. Depois, toque no gato. Ele chegou perto da estrela?',
     },
     ponteAbertura:
-      'Sua vez! Toque na bandeira verde e, depois, no gato. Ele ficou perto ou longe da estrela?',
+      'Sua vez! Toque na bandeira verde e, depois, no gato. Ele chegou perto da estrela?',
     passos: [
       {
         titulo: 'O gato chega à estrela',

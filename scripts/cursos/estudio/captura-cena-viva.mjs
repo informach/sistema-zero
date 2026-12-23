@@ -510,7 +510,14 @@ const AULAS = [
     gavetas: ['Quando', 'Mover', 'Som', 'Repetir e decidir', 'Cena'],
     menus: [['sz_frame_cv_juntar', 1, 'juntar']],
   },
-  { slug: 'meu-jogo-na-mesa-3d', gavetas: ['Quando', 'Mover'], menus: [] },
+  {
+    slug: 'meu-jogo-na-mesa-3d',
+    gavetas: ['Quando', 'Mover', 'Jeito', 'Som', 'Cena'],
+    menus: [
+      ['sz_cv_andar', 1, 'casas'],
+      ['sz_cv_som', 0, 'sons'],
+    ],
+  },
 ]
 const MESA = '.blocklyWorkspace .blocklyBlockCanvas'
 const FORA_DA_BASE = [
@@ -668,6 +675,26 @@ async function capturar({ slug, gavetas, menus, variacoes = [] }) {
       seletor: '[data-captura]',
       fora: ['[data-captura] .blocklyDraggable'],
     })
+  }
+  if (slug === 'meu-jogo-na-mesa-3d') {
+    // O Andar sai da gaveta com uma casa, e na mesa 3D a seta dele é inclinada.
+    const projeto = manifesto.blocks.find((b) => b.key === 'projeto').content.initialProject
+    const andar = projeto.blocksState.blocks.blocks
+      .flatMap((b) => [b, b.next?.block])
+      .find((b) => b?.type === 'sz_cv_andar')
+    const casas = andar.fields.CASAS
+    andar.fields.CASAS = '1'
+    await abrir()
+    await parar()
+    const alvo = p.locator(`${MESA} g.sz_cv_andar`).first()
+    await alvo.evaluate((el) => el.setAttribute('data-captura', ''))
+    pecas['variacao-um-andar'] = await ler({
+      seletor: '[data-captura]',
+      fora: ['[data-captura] .blocklyDraggable'],
+    })
+    andar.fields.CASAS = casas
+    await abrir()
+    await parar()
   }
   for (const [tipo, campo, nome] of menus) {
     // O bloco de baixo mora dentro do de cima: vale só o campo que é do próprio bloco.

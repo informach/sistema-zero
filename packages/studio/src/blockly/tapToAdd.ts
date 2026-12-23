@@ -25,6 +25,25 @@ const TAP_SLOP_PX = 10
 const TAP_WINDOW_MS = 4000
 const GAP = 40
 
+/**
+ * A peça tocada na gaveta nasce onde estava na gaveta, por cima do que já está na bancada, e o Blockly
+ * afasta os vizinhos dela antes de o toque levá-la ao lugar certo. Com o ímã largo da Faísca, o grupo
+ * pronto escorregava a cada toque e acabava embaixo de outro. Entre o toque e o encaixe, ninguém é
+ * afastado: a bancada só se mexe quando a criança mexe nela.
+ */
+const awaitingPlace = new WeakSet<Blockly.Workspace>()
+let bumpHookInstalled = false
+
+function installBumpHook(): void {
+  if (bumpHookInstalled) return
+  bumpHookInstalled = true
+  const proto = Blockly.BlockSvg.prototype
+  const { bumpNeighbours } = proto
+  proto.bumpNeighbours = function (this: Blockly.BlockSvg) {
+    if (!awaitingPlace.has(this.workspace)) bumpNeighbours.call(this)
+  }
+}
+
 function rootOf(block: Blockly.Block | null): Blockly.Block | null {
   return block?.getRootBlock() ?? null
 }
@@ -165,6 +184,7 @@ export function attachTapToAdd(
   workspace: Blockly.WorkspaceSvg,
   options: TapToAddOptions,
 ): () => void {
+  installBumpHook()
   const root = workspace.getInjectionDiv()
   let lastRoot: Blockly.Block | null = null
   let press: { x: number; y: number; type: string; id: number } | null = null
@@ -178,13 +198,17 @@ export function attachTapToAdd(
   }
   const onDown = (event: PointerEvent) => {
     tap = null
+    awaitingPlace.delete(workspace)
     const type = flyoutBlockType(event.target)
     press = type ? { x: event.clientX, y: event.clientY, type, id: event.pointerId } : null
   }
   const onUp = (event: PointerEvent) => {
     if (!press || event.pointerId !== press.id) return
     const moved = Math.hypot(event.clientX - press.x, event.clientY - press.y)
-    if (moved <= TAP_SLOP_PX) tap = { type: press.type, at: Date.now() }
+    if (moved <= TAP_SLOP_PX) {
+      tap = { type: press.type, at: Date.now() }
+      awaitingPlace.add(workspace)
+    }
     press = null
   }
 
@@ -236,6 +260,7 @@ export function attachTapToAdd(
     )
       return
     tap = null
+    awaitingPlace.delete(workspace)
     const previousGroup = Blockly.Events.getGroup()
     Blockly.Events.setGroup(created.group || true)
     try {
@@ -249,6 +274,7 @@ export function attachTapToAdd(
   window.addEventListener('pointerup', onUp, true)
   workspace.addChangeListener(listener)
   return () => {
+    awaitingPlace.delete(workspace)
     root.removeEventListener('pointerdown', onDown, true)
     window.removeEventListener('pointerup', onUp, true)
     workspace.removeChangeListener(listener)

@@ -15,3 +15,7 @@
 [long pause]
 
 [curious] Na praia, ainda precisa de três estrelas?
+
+[long pause]
+
+[curious] E se eu quiser outro som?

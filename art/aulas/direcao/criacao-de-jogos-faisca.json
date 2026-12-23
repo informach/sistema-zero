@@ -10,9 +10,20 @@
       "aula": 1,
       "titulo": "Primeiro e depois",
       "duracaoEstimadaS": 61,
-      "elenco": ["helena", "zappy"],
+      "elenco": [
+        "helena",
+        "zappy"
+      ],
       "cenario": "quarto-claro",
-      "objetos": ["tablet", "palco-praia", "gato", "pe", "meia", "tenis", "bandeira-verde"],
+      "objetos": [
+        "tablet",
+        "palco-praia",
+        "gato",
+        "pe",
+        "meia",
+        "tenis",
+        "bandeira-verde"
+      ],
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena,",
@@ -244,7 +255,9 @@
       "aula": 1,
       "titulo": "O gato anda",
       "duracaoEstimadaS": 64,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-quando",
@@ -501,7 +514,9 @@
       "aula": 1,
       "titulo": "E depois, pula",
       "duracaoEstimadaS": 54,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-mover",
@@ -668,7 +683,9 @@
       "aula": 1,
       "titulo": "O gato do seu jeito",
       "duracaoEstimadaS": 60,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "bloco-comecar",
@@ -803,9 +820,17 @@
       "aula": 2,
       "titulo": "Estátua!",
       "duracaoEstimadaS": 40,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "cenario": "quintal",
-      "objetos": ["palco-praia", "gato", "bandeira-verde"],
+      "objetos": [
+        "palco-praia",
+        "gato",
+        "bandeira-verde"
+      ],
       "planos": [
         {
           "ancora": "Oi! O Dedé e a Debinha estão brincando de estátua.",
@@ -955,7 +980,9 @@
       "aula": 2,
       "titulo": "Tocou, pulou",
       "duracaoEstimadaS": 63,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-quando",
@@ -1186,7 +1213,9 @@
       "aula": 2,
       "titulo": "Tocou, fez um som",
       "duracaoEstimadaS": 47,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-som",
@@ -1391,7 +1420,10 @@
       "aula": 2,
       "titulo": "A resposta é sua",
       "duracaoEstimadaS": 61,
-      "elenco": ["helena", "zappy"],
+      "elenco": [
+        "helena",
+        "zappy"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-jeito",
@@ -1604,7 +1636,10 @@
       "aula": 3,
       "titulo": "Um passo de cada vez",
       "duracaoEstimadaS": 42,
-      "elenco": ["helena", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "cenario": "quintal-quadrados",
       "objetos": [
         "chao-de-quadrados",
@@ -1759,7 +1794,9 @@
       "aula": 3,
       "titulo": "Duas casas para a direita",
       "duracaoEstimadaS": 67,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco",
@@ -1978,7 +2015,9 @@
       "aula": 3,
       "titulo": "Uma casa para cima",
       "duracaoEstimadaS": 64,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "bloco-andar",
@@ -2197,7 +2236,9 @@
       "aula": 3,
       "titulo": "O som da estrela",
       "duracaoEstimadaS": 64,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco",
@@ -2403,7 +2444,9 @@
       "aula": 3,
       "titulo": "O sorriso do gato",
       "duracaoEstimadaS": 61,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco",
@@ -2608,9 +2651,16 @@
       "aula": 4,
       "titulo": "Faz de novo",
       "duracaoEstimadaS": 39,
-      "elenco": ["helena", "dede-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "cenario": "sala-de-dancar",
-      "objetos": ["palco-lagoa", "sapo", "bandeira-verde"],
+      "objetos": [
+        "palco-lagoa",
+        "sapo",
+        "bandeira-verde"
+      ],
       "planos": [
         {
           "ancora": "Oi! Levanta daí,",
@@ -2741,7 +2791,9 @@
       "aula": 4,
       "titulo": "Dentro do Repetir",
       "duracaoEstimadaS": 75,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-repetir",
@@ -2989,7 +3041,9 @@
       "aula": 4,
       "titulo": "Mais vezes",
       "duracaoEstimadaS": 39,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "bloco-comecar",
@@ -3168,7 +3222,9 @@
       "aula": 4,
       "titulo": "O sino no fim",
       "duracaoEstimadaS": 56,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-som",
@@ -3389,7 +3445,10 @@
       "aula": 4,
       "titulo": "A música da dança",
       "duracaoEstimadaS": 61,
-      "elenco": ["helena", "zappy"],
+      "elenco": [
+        "helena",
+        "zappy"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-som",
@@ -3599,7 +3658,10 @@
       "aula": 5,
       "titulo": "No escuro e no claro",
       "duracaoEstimadaS": 51,
-      "elenco": ["helena", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "cenario": "quarto-escuro",
       "objetos": [
         "interruptor",
@@ -3760,7 +3822,9 @@
       "aula": 5,
       "titulo": "Começa no escuro",
       "duracaoEstimadaS": 68,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco",
@@ -3966,7 +4030,9 @@
       "aula": 5,
       "titulo": "O toque acende",
       "duracaoEstimadaS": 61,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco",
@@ -4173,7 +4239,9 @@
       "aula": 5,
       "titulo": "O gato espera a luz",
       "duracaoEstimadaS": 74,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco",
@@ -4442,7 +4510,11 @@
       "aula": 5,
       "titulo": "A carinha no claro",
       "duracaoEstimadaS": 80,
-      "elenco": ["helena", "zappy", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "zappy",
+        "debinha-crianca"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "luz-do-zappy",
@@ -4720,7 +4792,11 @@
       "aula": 6,
       "titulo": "O combinado do jogo",
       "duracaoEstimadaS": 48,
-      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "dede-crianca"
+      ],
       "cenario": "quintal",
       "objetos": [
         "estrela-de-papel",
@@ -4907,7 +4983,9 @@
       "aula": 6,
       "titulo": "Anda de novo",
       "duracaoEstimadaS": 77,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco",
@@ -5113,7 +5191,9 @@
       "aula": 6,
       "titulo": "Anda e pula",
       "duracaoEstimadaS": 71,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco",
@@ -5331,7 +5411,9 @@
       "aula": 6,
       "titulo": "A estrela foge",
       "duracaoEstimadaS": 72,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco",
@@ -5549,7 +5631,9 @@
       "aula": 6,
       "titulo": "Encostou, ganhou",
       "duracaoEstimadaS": 60,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "placar-de-estrelas",
@@ -5731,7 +5815,9 @@
       "aula": 6,
       "titulo": "Um som para cada estrela",
       "duracaoEstimadaS": 54,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gato",
@@ -5920,7 +6006,9 @@
       "aula": 6,
       "titulo": "Três estrelas, festa!",
       "duracaoEstimadaS": 75,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "mesa",
@@ -6188,7 +6276,10 @@
       "aula": 6,
       "titulo": "O lugar do seu jogo",
       "duracaoEstimadaS": 59,
-      "elenco": ["helena", "zappy"],
+      "elenco": [
+        "helena",
+        "zappy"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "fileira-de-cenarios",
@@ -6385,8 +6476,10 @@
       "clipe": "criacao-de-jogos-faisca-a07-p01",
       "aula": 7,
       "titulo": "Perto, longe e em cima",
-      "duracaoEstimadaS": 51,
-      "elenco": ["helena"],
+      "duracaoEstimadaS": 61,
+      "elenco": [
+        "helena"
+      ],
       "cenario": "mesa-de-brinquedos",
       "objetos": [
         "mesa",
@@ -6400,6 +6493,12 @@
         "bandeira-verde"
       ],
       "planos": [
+        {
+          "ancora": "Oi!",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "continuidade"
+        },
         {
           "ancora": "Olha a minha mesa:",
           "plano": "conjunto",
@@ -6430,7 +6529,19 @@
           "transicao": "continuidade"
         },
         {
+          "ancora": "bem perto... e bem longe!",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "continuidade"
+        },
+        {
           "ancora": "É o mesmo gato, a mesma estrela e os mesmos blocos.",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "ele está longe da estrela.",
           "plano": "proximo",
           "alvo": "palco",
           "transicao": "continuidade"
@@ -6448,13 +6559,18 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Descubra se ele fica perto ou longe da estrela.",
+          "ancora": "Será que ele chega perto dela?",
           "plano": "proximo",
           "alvo": "palco",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
+        {
+          "ancora": "Oi!",
+          "alvo": "helena",
+          "pose": "aceno"
+        },
         {
           "ancora": "Olha a minha mesa:",
           "alvo": "helena",
@@ -6504,16 +6620,36 @@
           "detalhe": "Um contorno passa pelo ursinho, no mesmo lugar."
         },
         {
+          "ancora": "bem perto... e bem longe!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
           "ancora": "É o mesmo gato, a mesma estrela e os mesmos blocos.",
           "alvo": "palco",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Corte para o palco da mesa 3D, com a câmera do jogo: o gato e a estrela nas casas."
+          "detalhe": "Corte para o palco da mesa 3D, com a câmera do jogo: o gato e a estrela nas casas. Em “os mesmos blocos”, o Começar e o Andar aparecem no canto."
+        },
+        {
+          "ancora": "ele está longe da estrela.",
+          "alvo": "gato",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O gato e, depois, a estrela ganham um contorno. Ela fica três casas à frente dele."
         },
         {
           "ancora": "Toque na bandeira verde e, depois,",
           "alvo": "bandeira-verde",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A bandeira verde, em cima do jogo, ganha um contorno e pulsa."
+          "detalhe": "A bandeira verde, em cima do jogo, ganha um contorno. A mão aponta para ela sem apertar: quem começa o jogo é a criança."
         },
         {
           "ancora": "toque no gato.",
@@ -6522,7 +6658,7 @@
           "detalhe": "O contorno sai da bandeira e passa para o gato, na mesa 3D."
         },
         {
-          "ancora": "Descubra se ele fica perto ou longe da estrela.",
+          "ancora": "Será que ele chega perto dela?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 2,
@@ -6545,7 +6681,9 @@
       "aula": 7,
       "titulo": "O gato chega à estrela",
       "duracaoEstimadaS": 64,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco",
@@ -6764,7 +6902,9 @@
       "aula": 7,
       "titulo": "Encostou, ganhou",
       "duracaoEstimadaS": 58,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gato",
@@ -6959,8 +7099,10 @@
       "clipe": "criacao-de-jogos-faisca-a07-p04",
       "aula": 7,
       "titulo": "O pulo na mesa",
-      "duracaoEstimadaS": 60,
-      "elenco": ["helena"],
+      "duracaoEstimadaS": 65,
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "mesa",
@@ -7034,6 +7176,11 @@
           "ancora": "Agora, eu toco nele.",
           "plano": "proximo",
           "alvo": "gato",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "pula comigo, igual ao gato!",
+          "plano": "conjunto",
           "transicao": "continuidade"
         },
         {
@@ -7144,6 +7291,20 @@
           "manterOrigemVisivel": true
         },
         {
+          "ancora": "pula comigo, igual ao gato!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
           "ancora": "Agora é a sua vez!",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
@@ -7189,8 +7350,13 @@
       "clipe": "criacao-de-jogos-faisca-a07-p05",
       "aula": 7,
       "titulo": "O jogo é seu",
-      "duracaoEstimadaS": 70,
-      "elenco": ["helena"],
+      "duracaoEstimadaS": 74,
+      "elenco": [
+        "helena",
+        "zappy",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "grupo-comecar",
@@ -7198,7 +7364,9 @@
         "grupo-ao-tocar",
         "bloco-pular",
         "gaveta-jeito",
-        "gavetas",
+        "bloco-som",
+        "menu-de-sons",
+        "gaveta-mover",
         "gato",
         "mesa",
         "bandeira-verde",
@@ -7238,9 +7406,20 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Você também pode trocar o som",
+          "ancora": "E se eu quiser outro som?",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "É só tocar na palma e escolher outro.",
           "plano": "detalhe",
-          "alvo": "gavetas",
+          "alvo": "bloco-som",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ou pôr mais um Pular!",
+          "plano": "detalhe",
+          "alvo": "gaveta-mover",
           "transicao": "continuidade"
         },
         {
@@ -7281,7 +7460,6 @@
         {
           "ancora": "Este jogo quem fez foi você!",
           "plano": "conjunto",
-          "alvo": "palco",
           "transicao": "continuidade"
         }
       ],
@@ -7323,10 +7501,26 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Você também pode trocar o som",
-          "alvo": "gavetas",
+          "ancora": "E se eu quiser outro som?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "E se eu quiser outro som?",
+          "alvo": "helena",
+          "pose": "olhar"
+        },
+        {
+          "ancora": "É só tocar na palma e escolher outro.",
+          "alvo": "bloco-som",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O Som e, depois, a gaveta laranja ganham um contorno, um em cada ideia. Nada é escolhido."
+          "detalhe": "A mão toca na palma, dentro do bloco Som, e o menu abre com os outros sons. Ela toca no sino, e ele entra no lugar da palma."
+        },
+        {
+          "ancora": "Ou pôr mais um Pular!",
+          "alvo": "gaveta-mover",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A gaveta azul abre, e o Pular ganha um contorno."
         },
         {
           "ancora": "o que você quer mudar no seu jogo?",
@@ -7345,13 +7539,13 @@
           "ancora": "Mude uma coisa de cada vez",
           "alvo": "bandeira-verde",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A bandeira verde pulsa, ao lado dos blocos."
+          "detalhe": "A mão toca na bandeira verde. O gato anda, ganha a estrela, e agora quem toca na chegada é o sino."
         },
         {
           "ancora": "Agora é a sua vez!",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A Carinha some. Ficam os três grupos da criança."
+          "detalhe": "A mesa volta a ter só os três grupos da criança, sem a Carinha e com a palma."
         },
         {
           "ancora": "toque em Enviar meu projeto.",
@@ -7378,14 +7572,23 @@
         },
         {
           "ancora": "Este jogo quem fez foi você!",
-          "alvo": "palco",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "A janela fecha. O palco da mesa 3D fica grande ao lado da Helena, que comemora."
+          "alvo": "zappy",
+          "pose": "celebrando"
+        },
+        {
+          "ancora": "Este jogo quem fez foi você!",
+          "alvo": "dede-crianca",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Este jogo quem fez foi você!",
+          "alvo": "debinha-crianca",
+          "pose": "comemorar"
         }
       ],
-      "terminaEm": "o jogo da mesa 3D ao lado da Helena, sorrindo para a câmera",
+      "terminaEm": "a Helena, o Zappy, o Dedé e a Debinha comemorando, de frente para a câmera",
       "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
-      "direcao": "o jogo da mesa 3D ao lado da Helena, sorrindo para a câmera",
+      "direcao": "a Helena, o Zappy, o Dedé e a Debinha comemorando, de frente para a câmera",
       "locutor": "helena"
     }
   ]

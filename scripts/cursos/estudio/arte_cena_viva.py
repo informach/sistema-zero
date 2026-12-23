@@ -1,7 +1,9 @@
 """O Estúdio da Cena Viva em peças de SVG, para os vídeos dos cursos de criação de jogos da Faísca.
 
     node scripts/cursos/estudio/captura-cena-viva.mjs .cache/estudio-aulas/cena-viva.json   (com o playground no ar)
-    python scripts/cursos/estudio/arte_cena_viva.py [.cache/estudio-aulas/cena-viva.json]
+    python scripts/cursos/estudio/arte_cena_viva.py [.cache/estudio-aulas/cena-viva.json [curso]]
+
+Com o nome de um curso, só as peças da tela dele mudam: use quando a captura tem só esse curso em dia.
 
 Cada peça vem do editor de verdade, no tamanho da tela de 1280 × 800: a base de cada aula, as gavetas abertas, os blocos
 soltos, os menus, os botões do palco, os cenários e os personagens. As letras viram curvas, com as fontes do próprio editor.
@@ -229,9 +231,13 @@ def da_cena():
 
 def main():
     captura = json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else RAIZ / '.cache/estudio-aulas/cena-viva.json').read_text(encoding='utf8'))
-    for velho in SAIDA.glob('faisca-cv-*.svg'):
+    so = sys.argv[2] if len(sys.argv) > 2 else None
+    for velho in SAIDA.glob(f'faisca-cv-{so}-*.svg' if so else 'faisca-cv-*.svg'):
         velho.unlink()
     medidas = {}
+    if so:
+        captura = {so: captura[so]}
+        medidas = json.loads(MEDIDAS.read_text(encoding='utf8'))
     for slug, pecas in captura.items():
         m = medidas[slug] = {}
         for nome, c in pecas.items():
@@ -265,6 +271,12 @@ def main():
                 da_tela(f'{slug}-{nome}', c, m, caixa=(0, 0, *TELA), depois=LIXEIRA)
             else:
                 da_tela(f'{slug}-{simples(nome)}', c, m)
+    if so:
+        if so == 'meu-jogo-na-mesa-3d':
+            import arte_mesa_3d
+            arte_mesa_3d.gerar()
+        MEDIDAS.write_text(json.dumps(medidas, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
+        return
     do_palco()
     da_cena()
     import arte_oi_gato
@@ -281,6 +293,8 @@ def main():
     arte_acende_e_apaga.gerar()
     import arte_pega_tres
     arte_pega_tres.gerar()
+    import arte_mesa_3d
+    arte_mesa_3d.gerar()
     MEDIDAS.write_text(json.dumps(medidas, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
     print(len(list(SAIDA.glob('faisca-cv-*.svg'))), 'peças')
 
