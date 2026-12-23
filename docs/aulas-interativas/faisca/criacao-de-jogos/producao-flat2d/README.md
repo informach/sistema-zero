@@ -1,6 +1,6 @@
 # Criação de Jogos · Faísca · produção em flat 2D
 
-São sete cursos curtos, com 36 clipes em 12 aulas, 464 planos e cerca de 35 minutos (tempo estimado pela fala). Eles seguem o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). A revisão que deu forma a esta versão está em [REVIEW.md](REVIEW.md).
+São sete cursos curtos, com 36 clipes em 12 aulas, 469 planos e cerca de 35 minutos (tempo estimado pela fala). Eles seguem o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). A revisão que deu forma a esta versão está em [REVIEW.md](REVIEW.md).
 
 | Ordem | Curso | A ideia | Vídeos | Tempo | Storyboard |
 | --- | --- | --- | --- | --- | --- |
@@ -111,7 +111,7 @@ Aula 2 retoma o caminho na mesma cadeia de projeto. O exemplo de entrada sem his
 | 2 | 00:38.833 | 1165 | `voz-e44117c034a2cd0cb7b3b7d2` |
 | 3 | 01:40.900 | 3027 | `voz-383f88963a3abbf8881d8dc6` |
 
-**Aula 2 · A festa da chegada** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T18-31-53-858Z-1fb795.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T18-31-53-858Z-1fb795.pt-BR.vtt) · [Manifesto](../o-caminho-da-estrela/aula-2.manifesto.json)
+**Aula 2 · A festa da chegada** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T18-53-16-957Z-70f789.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T18-53-16-957Z-70f789.pt-BR.vtt) · [Manifesto](../o-caminho-da-estrela/aula-2.manifesto.json)
 
 | Parte | Início no MP4 | Quadro a 30 fps | Voz da Helena |
 | --- | --- | --- | --- |
@@ -142,7 +142,7 @@ A mesa começa vazia, só com o sapo no palco. Na aula 1, a criança põe Começ
 | 2 | 00:38.633 | 1159 | `voz-f2a879cf4ec325427363d3f7` |
 | 3 | 01:48.033 | 3241 | `voz-f5941d96e98c6fc96149a37f` |
 
-**Aula 2 · A música da dança** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-4-2026-12-23T18-41-31-158Z-02d619.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-4-2026-12-23T18-41-31-158Z-02d619.pt-BR.vtt) · [Manifesto](../de-novo-de-novo/aula-2.manifesto.json)
+**Aula 2 · A música da dança** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-4-2026-12-23T18-58-49-536Z-dd5850.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-4-2026-12-23T18-58-49-536Z-dd5850.pt-BR.vtt) · [Manifesto](../de-novo-de-novo/aula-2.manifesto.json)
 
 | Parte | Início no MP4 | Quadro a 30 fps | Voz da Helena |
 | --- | --- | --- | --- |
@@ -169,6 +169,10 @@ bun scripts/cursos/estudio/producao.ts filme-mudo criacao-de-jogos-faisca/criaca
 ```
 
 ## Regras dos vídeos de montagem
+
+Quando a aula começar com uma saudação, mostrar quem fala desde o primeiro quadro. Enquadrar a professora no centro em plano médio e ocultar a mesa, os blocos e os personagens do jogo durante o aceno. Depois, abrir para o plano conjunto. Conferir o primeiro quadro, o instante do “Oi!” e a troca de plano no MP4 pronto. As camadas da frente podem cobrir a professora mesmo com a câmera apontada para ela.
+
+Na pasta de entrega, manter apenas a versão atual de cada MP4 e a legenda correspondente. Guardar versões substituídas e suas revisões fora da lista de entrega.
 
 1. **Só prometer o que o curso faz.** A abertura anuncia o jogo daquela aula, com as ações que a criança vai montar. Nada de outro curso. Compare com o projeto final.
 2. **A pergunta vem antes do resultado.** A Helena monta, pergunta o que vai acontecer e espera. O resultado só aparece depois, na vez da criança.

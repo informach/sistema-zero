@@ -14,7 +14,7 @@ const PRODUTO = 'Desafio do Primeiro Jogo'
 export const TERMOS_DESAFIO: LegalDoc = {
   titulo: 'Termos de Uso do Desafio do Primeiro Jogo',
   descricao: `Condições para a contratação e o uso do ${PRODUTO}, da ${EMPRESA.razaoSocial}. A compra e o aceite são feitos por um adulto responsável.`,
-  atualizadoEm: '27 de novembro de 2026',
+  atualizadoEm: '23 de dezembro de 2026',
   secoes: [
     {
       titulo: '1. Das definições',
@@ -75,7 +75,7 @@ export const TERMOS_DESAFIO: LegalDoc = {
         'O prazo de 6 (seis) meses começa somente com a aprovação do pagamento. Uma cobrança criada, mas ainda pendente, não inicia a contagem. A data e a hora finais são calculadas a partir da aprovação e exibidas na página de confirmação e na área de membros.',
         'Depois do prazo, o acesso às aulas do Desafio termina. Permanece o acesso de visitante ao Mural, para ver e jogar os jogos disponíveis, sem novas publicações, comentários ou reações por esse acesso. O link do jogo já publicado continua funcionando enquanto a publicação estiver disponível.',
         'O progresso e os projetos permanecem armazenados conforme a Política de Privacidade e podem voltar a ficar disponíveis caso o Responsável adquira uma nova condição de acesso válida, inclusive uma assinatura da Comunidade dos Criadores Kids que inclua o Desafio.',
-        'Compras vitalícias realizadas sob ofertas anteriores permanecem vitalícias nos termos contratados na época. A condição de 6 meses do Desafio não reduz nem substitui direitos de acesso já adquiridos.',
+        'A compra avulsa deste curso tem prazo de 6 meses. Se houver também uma assinatura ativa, o catálogo completo continua disponível durante a vigência do plano.',
       ],
     },
     {

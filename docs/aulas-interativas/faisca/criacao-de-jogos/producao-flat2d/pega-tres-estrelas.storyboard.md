@@ -83,20 +83,21 @@ Duração estimada: 70 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Vamos lembrar do jogo” | detalhe | O grupo do gato, montado na outra aula. A Helena ao lado do Estúdio. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 2 | “Bandeira verde: o gato anda e pula,” | próximo | A mão toca na bandeira verde. O gato anda e pula três vezes e passa pela estrela, que fica parada. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 3 | “eu toco na estrela,” | detalhe | A câmera aproxima da fileira, embaixo do palco. A mão toca na estrela, e a moldura amarela passa do gato para ela. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 4 | “Abra a gaveta amarela” | detalhe | A gaveta amarela abre. A mão toca em Encostar, que vai para o espaço livre da mesa. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 5 | “Ele veio com a estrela e o gato.” | detalhe | As figuras da estrela e do gato, dentro do bloco, acendem uma depois da outra. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 6 | “Agora, abra a gaveta azul” | detalhe | A gaveta azul abre. A mão toca em Andar, que encaixa embaixo do Encostar. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 7 | “O que a estrela vai fazer quando o gato encostar nela?” | conjunto | O gato e a estrela no começo, com o jogo parado. **Pausa de 3 s.** | Helena `escuta` | Estúdio | dar tempo de pensar |
-| 8 | “Olha o palco!” | próximo | Só depois da pausa, a mão toca na bandeira verde. Em cada encontro, a estrela anda uma casa e o gato vai atrás. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 9 | “Agora é a sua vez!” | detalhe | O grupo da estrela some, e a moldura amarela volta para o gato. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 10 | “Toque na estrela, embaixo do palco.” | detalhe | A mão toca na estrela da fileira, e a moldura passa para ela. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 11 | “Na gaveta amarela, pegue” | detalhe | A mão abre a gaveta amarela e toca em Encostar. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 12 | “Na azul, pegue” | detalhe | A mão abre a gaveta azul e toca em Andar. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 13 | “Toque na bandeira verde.” | detalhe | A mão toca na bandeira verde, em cima do jogo. A estrela foge três vezes. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 14 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 1 | “Oi!” | médio da professora | A Helena sozinha, no centro, desde o primeiro quadro. Ela acena. A mesa e o palco só entram na fala seguinte. | Helena `aceno` | parede | cumprimentar a criança antes de retomar o jogo |
+| 2 | “Vamos lembrar do jogo” | detalhe | O grupo do gato, montado na outra aula. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 3 | “Bandeira verde: o gato anda e pula,” | próximo | A mão toca na bandeira verde. O gato anda e pula três vezes e passa pela estrela, que fica parada. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 4 | “eu toco na estrela,” | detalhe | A câmera aproxima da fileira, embaixo do palco. A mão toca na estrela, e a moldura amarela passa do gato para ela. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 5 | “Abra a gaveta amarela” | detalhe | A gaveta amarela abre. A mão toca em Encostar, que vai para o espaço livre da mesa. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 6 | “Ele veio com a estrela e o gato.” | detalhe | As figuras da estrela e do gato, dentro do bloco, acendem uma depois da outra. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 7 | “Agora, abra a gaveta azul” | detalhe | A gaveta azul abre. A mão toca em Andar, que encaixa embaixo do Encostar. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 8 | “O que a estrela vai fazer quando o gato encostar nela?” | conjunto | O gato e a estrela no começo, com o jogo parado. **Pausa de 3 s.** | Helena `escuta` | Estúdio | dar tempo de pensar |
+| 9 | “Olha o palco!” | próximo | Só depois da pausa, a mão toca na bandeira verde. Em cada encontro, a estrela anda uma casa e o gato vai atrás. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 10 | “Agora é a sua vez!” | detalhe | O grupo da estrela some, e a moldura amarela volta para o gato. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 11 | “Toque na estrela, embaixo do palco.” | detalhe | A mão toca na estrela da fileira, e a moldura passa para ela. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 12 | “Na gaveta amarela, pegue” | detalhe | A mão abre a gaveta amarela e toca em Encostar. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 13 | “Na azul, pegue” | detalhe | A mão abre a gaveta azul e toca em Andar. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 14 | “Toque na bandeira verde.” | detalhe | A mão toca na bandeira verde, em cima do jogo. A estrela foge três vezes. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 15 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Termina em:** a estrela à frente do gato e Verificar projeto em destaque, à direita na faixa Objetivos do projeto.
 
@@ -153,24 +154,25 @@ Duração estimada: 70 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Vamos lembrar do seu jogo.” | detalhe | Os dois grupos das outras aulas. A Helena ao lado do Estúdio. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 2 | “Bandeira verde: uma estrela,” | próximo | A mão toca na bandeira verde. O placar se enche, com as palmas, e o jogo só para. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 3 | “eu toco no gato,” | detalhe | A câmera aproxima da fileira, embaixo do palco. A mão toca no gato, e ele fica com a moldura amarela. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 4 | “Abra a gaveta amarela” | detalhe | A gaveta amarela abre. A mão toca em Juntar, que vai para o espaço livre da mesa. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 5 | “Ele tem o gato, a estrela e o número um.” | detalhe | O gato, a estrela e o número acendem, um por um, quando são falados. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 6 | “Agora, abra a gaveta verde” | detalhe | A gaveta verde abre. A mão toca em Fim, que encaixa embaixo do Juntar. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 7 | “Vamos testar com o um.” | próximo | A mão toca na bandeira verde. O gato ganha uma estrela, e a festa começa ali, com dois lugares vazios. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 8 | “Que número eu ponho para a festa esperar as três estrelas?” | conjunto | O grupo do Juntar, com o 1 à vista e o menu fechado. **Pausa de 3 s.** | Helena `escuta` | Estúdio | dar tempo de pensar |
-| 9 | “Eu toco no um e escolho o três.” | detalhe | Só depois da pausa, a mão toca no número, o menu abre, e ela toca no 3. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 10 | “Bandeira verde de novo!” | próximo | A mão toca na bandeira verde. O placar se enche e, na terceira estrela, a festa começa. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 11 | “Agora é a sua vez!” | detalhe | O grupo do Juntar some, e o placar volta a ficar vazio. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 12 | “Toque no gato, embaixo do palco.” | detalhe | A mão toca no gato da fileira. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 13 | “Na gaveta amarela, pegue” | detalhe | A mão abre a gaveta amarela e toca em Juntar. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 14 | “Na verde, pegue” | detalhe | A mão abre a gaveta verde e toca em Fim. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 15 | “Toque no número um do Juntar.” | detalhe | A mão toca no número do Juntar, e o menu abre. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 16 | “Escolha o três.” | detalhe | A mão toca no 3. O número do bloco troca. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 17 | “Toque na bandeira verde.” | detalhe | A mão toca na bandeira verde, em cima do jogo. Três estrelas e a festa. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 18 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 1 | “Oi!” | médio da professora | A Helena sozinha, no centro, desde o primeiro quadro. Ela acena. A mesa e o palco só entram na fala seguinte. | Helena `aceno` | parede | cumprimentar a criança antes de retomar o jogo |
+| 2 | “Vamos lembrar do seu jogo.” | detalhe | Os dois grupos das outras aulas. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 3 | “Bandeira verde: uma estrela,” | próximo | A mão toca na bandeira verde. O placar se enche, com as palmas, e o jogo só para. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 4 | “eu toco no gato,” | detalhe | A câmera aproxima da fileira, embaixo do palco. A mão toca no gato, e ele fica com a moldura amarela. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 5 | “Abra a gaveta amarela” | detalhe | A gaveta amarela abre. A mão toca em Juntar, que vai para o espaço livre da mesa. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 6 | “Ele tem o gato, a estrela e o número um.” | detalhe | O gato, a estrela e o número acendem, um por um, quando são falados. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 7 | “Agora, abra a gaveta verde” | detalhe | A gaveta verde abre. A mão toca em Fim, que encaixa embaixo do Juntar. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 8 | “Vamos testar com o um.” | próximo | A mão toca na bandeira verde. O gato ganha uma estrela, e a festa começa ali, com dois lugares vazios. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 9 | “Que número eu ponho para a festa esperar as três estrelas?” | conjunto | O grupo do Juntar, com o 1 à vista e o menu fechado. **Pausa de 3 s.** | Helena `escuta` | Estúdio | dar tempo de pensar |
+| 10 | “Eu toco no um e escolho o três.” | detalhe | Só depois da pausa, a mão toca no número, o menu abre, e ela toca no 3. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 11 | “Bandeira verde de novo!” | próximo | A mão toca na bandeira verde. O placar se enche e, na terceira estrela, a festa começa. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 12 | “Agora é a sua vez!” | detalhe | O grupo do Juntar some, e o placar volta a ficar vazio. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 13 | “Toque no gato, embaixo do palco.” | detalhe | A mão toca no gato da fileira. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 14 | “Na gaveta amarela, pegue” | detalhe | A mão abre a gaveta amarela e toca em Juntar. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 15 | “Na verde, pegue” | detalhe | A mão abre a gaveta verde e toca em Fim. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 16 | “Toque no número um do Juntar.” | detalhe | A mão toca no número do Juntar, e o menu abre. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 17 | “Escolha o três.” | detalhe | A mão toca no 3. O número do bloco troca. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 18 | “Toque na bandeira verde.” | detalhe | A mão toca na bandeira verde, em cima do jogo. Três estrelas e a festa. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 19 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Termina em:** a festa no palco e Verificar projeto em destaque, à direita na faixa Objetivos do projeto.
 

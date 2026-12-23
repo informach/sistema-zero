@@ -104,6 +104,18 @@ const etapa = (
     alvo,
   )
 
+/** A aula que continua um jogo abre com a professora sozinha; o Estúdio só entra depois do "Oi!". */
+const OI = l(
+  'Oi!',
+  'médio da professora',
+  'A Helena sozinha, no centro, desde o primeiro quadro. Ela acena. A mesa e o palco só entram na fala seguinte.',
+  [h('aceno')],
+  'parede',
+  'cumprimentar a criança antes de retomar o jogo',
+  undefined,
+  HELENA,
+)
+
 const VERIFICAR = verificar('Toque em Verificar projeto.')
 /** O envio, igual em todos os cursos. A pergunta da janela é opcional e aceita a fala, com autorização da família. */
 const ENVIO = [
@@ -1577,7 +1589,16 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [upbeat, encouraging voice] Agora é a sua vez! Na gaveta amarela, pegue o Encostar. Na rosa, pegue o Som. Toque na bandeira verde. Toque em Verificar projeto.`,
         linhas: [
-          etapa('Oi! Hoje', 'palco', 'Gato e estrela no início.'),
+          l(
+            'Oi! Hoje',
+            'médio da professora',
+            'Mostrar a Helena sozinha no centro desde o primeiro quadro. Depois do aceno, abrir o plano para mostrar o Estúdio ao lado dela.',
+            [h('aceno')],
+            'parede',
+            'cumprimentar a criança antes de retomar o caminho',
+            undefined,
+            HELENA,
+          ),
           etapa('Vamos lembrar', 'mesa', 'Retomar os dois Andar da aula anterior.'),
           etapa(
             'Vou tocar na bandeira verde.',
@@ -2107,8 +2128,9 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [upbeat, encouraging voice] Agora é a sua vez! Ponha o sino embaixo do Repetir. Toque na bandeira verde e escute. O sino tocou no fim? Toque em Verificar projeto.`,
         linhas: [
+          { ...OI, ancora: 'Oi! Lembra' },
           l(
-            'Lembra do sapo que dança?',
+            'do sapo que dança?',
             'conjunto',
             'A Helena ao lado do Estúdio. O jogo da outra aula continua na mesa: Começar, Repetir com o oito deitado e o Pular dentro. O sapo pula.',
             [h('apresentar')],
@@ -2730,11 +2752,8 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [upbeat, encouraging voice] Agora é a sua vez! Toque no gato, embaixo do palco. Na gaveta amarela, pegue o Ao acender. Na azul, pegue o Pular. Toque na bandeira verde. Depois, toque na lâmpada do palco. O gato pulou? Toque em Verificar projeto.`,
         linhas: [
-          etapa(
-            'Vamos lembrar do jogo',
-            'mesa',
-            'Os dois grupos da outra aula na mesa. A Helena ao lado do Estúdio.',
-          ),
+          OI,
+          etapa('Vamos lembrar do jogo', 'mesa', 'Os dois grupos da outra aula na mesa.'),
           etapa(
             'Bandeira verde: fica escuro.',
             'palco',
@@ -3322,11 +3341,8 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [upbeat, encouraging voice] Agora é a sua vez! Toque na estrela, embaixo do palco. Na gaveta amarela, pegue o Encostar. Na azul, pegue o Andar. Toque na bandeira verde. A estrela fugiu? Toque em Verificar projeto.`,
         linhas: [
-          etapa(
-            'Vamos lembrar do jogo',
-            'mesa',
-            'O grupo do gato, montado na outra aula. A Helena ao lado do Estúdio.',
-          ),
+          OI,
+          etapa('Vamos lembrar do jogo', 'mesa', 'O grupo do gato, montado na outra aula.'),
           etapa(
             'Bandeira verde: o gato anda e pula,',
             'gato',
@@ -3605,11 +3621,8 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [upbeat, encouraging voice] Agora é a sua vez! Toque no gato, embaixo do palco. Na gaveta amarela, pegue o Juntar. Na verde, pegue o Fim. Toque no número um do Juntar. Escolha o três. Toque na bandeira verde. Teve festa com três estrelas? Toque em Verificar projeto.`,
         linhas: [
-          etapa(
-            'Vamos lembrar do seu jogo.',
-            'mesa',
-            'Os dois grupos das outras aulas. A Helena ao lado do Estúdio.',
-          ),
+          OI,
+          etapa('Vamos lembrar do seu jogo.', 'mesa', 'Os dois grupos das outras aulas.'),
           etapa(
             'Bandeira verde: uma estrela,',
             'gato',
@@ -4181,11 +4194,8 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [upbeat, encouraging voice] Agora é a sua vez! Na gaveta amarela, pegue a mãozinha. Na azul, pegue o Pular. Toque na bandeira verde. Depois, toque no gato. Ele pulou? Toque em Verificar projeto.`,
         linhas: [
-          etapa(
-            'Vamos lembrar do seu jogo na mesa.',
-            'mesa',
-            'Os dois grupos da outra aula. A Helena ao lado do Estúdio.',
-          ),
+          OI,
+          etapa('Vamos lembrar do seu jogo na mesa.', 'mesa', 'Os dois grupos da outra aula.'),
           etapa(
             'Bandeira verde: o gato anda duas casas,',
             'gato',

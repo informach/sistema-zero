@@ -1,3 +1,4 @@
+import { isCourseSale, STANDALONE_COURSE_ACCESS } from '@sistemazero/core/course/standalone'
 import type { Logger } from '@sistemazero/core/logging'
 import type { AccessDurationUnit, AccessMode } from '../../domain/offer/access-policy'
 import {
@@ -70,6 +71,13 @@ export class CreateOfferService {
     const items = normalizeItems(command.items)
     await assertItemsExist(this.products, items, product.audience)
 
+    const defaults =
+      command.accessMode === undefined &&
+      command.accessDurationValue === undefined &&
+      command.accessDurationUnit === undefined &&
+      isCourseSale(product.kind, command.pricingMode ?? 'one_time', slug.value)
+        ? STANDALONE_COURSE_ACCESS
+        : undefined
     const offer = OfferAggregate.create({
       id: crypto.randomUUID(),
       productId: command.productId,
@@ -80,9 +88,15 @@ export class CreateOfferService {
       compareAtPriceCents: command.compareAtPriceCents,
       currency: command.currency,
       pricingMode: command.pricingMode,
-      accessMode: command.accessMode,
-      accessDurationValue: command.accessDurationValue,
-      accessDurationUnit: command.accessDurationUnit,
+      accessMode: command.accessMode === undefined ? defaults?.accessMode : command.accessMode,
+      accessDurationValue:
+        command.accessDurationValue === undefined
+          ? defaults?.accessDurationValue
+          : command.accessDurationValue,
+      accessDurationUnit:
+        command.accessDurationUnit === undefined
+          ? defaults?.accessDurationUnit
+          : command.accessDurationUnit,
       billingIntervalMonths: command.billingIntervalMonths,
       installmentsMax: command.installmentsMax,
       trialDays: command.trialDays,
@@ -132,6 +146,16 @@ export async function assertActiveOfferDeliverable(
   product: ProductAggregate,
   resolver: ResolveOfferEntitlementsService,
 ): Promise<ResolvedEntitlement[]> {
+  if (
+    offer.status !== 'archived' &&
+    offer.status !== 'paused' &&
+    isCourseSale(product.kind, offer.pricingMode, offer.slug) &&
+    (offer.accessMode !== STANDALONE_COURSE_ACCESS.accessMode ||
+      offer.accessDurationValue !== STANDALONE_COURSE_ACCESS.accessDurationValue ||
+      offer.accessDurationUnit !== STANDALONE_COURSE_ACCESS.accessDurationUnit)
+  ) {
+    throw new ValidationError('A compra avulsa de curso exige acesso por 6 meses.')
+  }
   const resolved = await resolver.execute(offer)
   if (offer.status !== 'active') return resolved
 

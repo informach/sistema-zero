@@ -3,13 +3,22 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { clipesDoCurso, CURSO_DOS_VIDEOS as curso } from './faixa-faisca-cena-viva-videos'
 
-type Peca = { id: string; arte: string; x: number; y: number; escala: number }
+type Peca = { id: string; arte: string; x: number; y: number; escala: number; de?: unknown }
 type Tempo = { fala: string; offset: number; vez: number }
-type Plano = { de: Tempo; ate: Tempo; entradaS: number; saidaS: number; alvo: string }
+type Plano = {
+  de: Tempo
+  ate: Tempo
+  entradaS: number
+  saidaS: number
+  alvo: string
+  plano: string
+  compor: { ids: string[]; ocultar?: boolean; firme?: boolean }[]
+}
 type Receita = {
   pecas: Peca[]
   som: { efeitos: { efeito: string; em: Tempo }[] }
   camera: Plano[]
+  gestos: { em: Tempo; pose: string }[]
 }
 
 const artes = resolve(import.meta.dir, '../../../art/aulas')
@@ -68,6 +77,20 @@ describe('De novo, de novo! · da narração até o toque no player', () => {
       })
       expect(acertos).toEqual(ordem)
     })
+
+  test('a aula 2 abre com a Helena acenando sozinha, e o Estúdio só entra depois', () => {
+    const { camera, gestos, pecas } = receita(4)
+    const [oi, conjunto] = camera
+    expect([oi!.plano, oi!.alvo, conjunto!.plano]).toEqual([
+      'medio-da-professora',
+      'helena',
+      'conjunto',
+    ])
+    // As peças das cenas seguintes têm hora de entrar (`de`); as outras já estariam na tela.
+    const escondidas = new Set(oi!.compor.filter((g) => g.ocultar && g.firme).flatMap((g) => g.ids))
+    expect(pecas.filter((p) => !p.de && !escondidas.has(p.id)).map((p) => p.id)).toEqual([])
+    expect(gestos[0]).toMatchObject({ pose: 'aceno', em: { fala: 'oi lembra do' } })
+  })
 
   test('o sino toca uma vez do lado de fora e três do lado de dentro', () => {
     const vezes = (parte: number, fala: string) =>

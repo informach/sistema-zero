@@ -80,21 +80,22 @@ Duração estimada: 60 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Vamos lembrar do seu jogo na mesa.” | detalhe | Os dois grupos da outra aula. A Helena ao lado do Estúdio. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 2 | “Bandeira verde: o gato anda duas casas,” | próximo | A mão toca na bandeira verde. O gato anda, encosta na estrela, ganha e a palma toca. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 3 | “E se eu tocar no gato, o que ele faz?” | conjunto | O gato parado ao lado do placar com uma estrela. **Pausa de 3 s.** | Helena `escuta` | Estúdio | dar tempo de pensar |
-| 4 | “Toquei, e ele nem se mexeu.” | detalhe | Só depois da pausa, a mão toca no gato da mesa. Ele continua parado. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 5 | “Abra a gaveta amarela” | detalhe | A gaveta amarela abre. A mão toca na mãozinha, e o Ao tocar vai para o espaço livre, com o gato. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 6 | “Ele espera o seu dedo.” | detalhe | A mãozinha e o gato, dentro do bloco, ganham um contorno. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 7 | “Agora, abra a gaveta azul” | detalhe | A gaveta azul abre. A mão toca em Pular, que encaixa embaixo do Ao tocar. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 8 | “Primeiro, a bandeira verde.” | próximo | A mão toca na bandeira verde. O gato anda e ganha a estrela. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 9 | “Agora, eu toco nele.” | próximo | A mão toca no gato duas vezes. Ele pula em cada toque, e o Ao tocar brilha. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 10 | “Agora é a sua vez!” | detalhe | O grupo do Ao tocar some, e o gato volta ao começo. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 11 | “Na gaveta amarela, pegue” | detalhe | A mão abre a gaveta amarela e toca na mãozinha. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 12 | “Na azul, pegue” | detalhe | A mão abre a gaveta azul e toca em Pular. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 13 | “Toque na bandeira verde.” | detalhe | A mão toca na bandeira verde, em cima do jogo. O gato anda e ganha a estrela. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 14 | “Depois, toque no gato.” | detalhe | A mão toca no gato da mesa, e ele pula. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 15 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 1 | “Oi!” | médio da professora | A Helena sozinha, no centro, desde o primeiro quadro. Ela acena. A mesa e o palco só entram na fala seguinte. | Helena `aceno` | parede | cumprimentar a criança antes de retomar o jogo |
+| 2 | “Vamos lembrar do seu jogo na mesa.” | detalhe | Os dois grupos da outra aula. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 3 | “Bandeira verde: o gato anda duas casas,” | próximo | A mão toca na bandeira verde. O gato anda, encosta na estrela, ganha e a palma toca. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 4 | “E se eu tocar no gato, o que ele faz?” | conjunto | O gato parado ao lado do placar com uma estrela. **Pausa de 3 s.** | Helena `escuta` | Estúdio | dar tempo de pensar |
+| 5 | “Toquei, e ele nem se mexeu.” | detalhe | Só depois da pausa, a mão toca no gato da mesa. Ele continua parado. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 6 | “Abra a gaveta amarela” | detalhe | A gaveta amarela abre. A mão toca na mãozinha, e o Ao tocar vai para o espaço livre, com o gato. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 7 | “Ele espera o seu dedo.” | detalhe | A mãozinha e o gato, dentro do bloco, ganham um contorno. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 8 | “Agora, abra a gaveta azul” | detalhe | A gaveta azul abre. A mão toca em Pular, que encaixa embaixo do Ao tocar. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 9 | “Primeiro, a bandeira verde.” | próximo | A mão toca na bandeira verde. O gato anda e ganha a estrela. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 10 | “Agora, eu toco nele.” | próximo | A mão toca no gato duas vezes. Ele pula em cada toque, e o Ao tocar brilha. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 11 | “Agora é a sua vez!” | detalhe | O grupo do Ao tocar some, e o gato volta ao começo. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 12 | “Na gaveta amarela, pegue” | detalhe | A mão abre a gaveta amarela e toca na mãozinha. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 13 | “Na azul, pegue” | detalhe | A mão abre a gaveta azul e toca em Pular. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 14 | “Toque na bandeira verde.” | detalhe | A mão toca na bandeira verde, em cima do jogo. O gato anda e ganha a estrela. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 15 | “Depois, toque no gato.” | detalhe | A mão toca no gato da mesa, e ele pula. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 16 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Termina em:** o gato na mesa 3D e Verificar projeto em destaque, à direita na faixa Objetivos do projeto.
 

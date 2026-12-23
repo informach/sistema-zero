@@ -2202,8 +2202,8 @@
       "planos": [
         {
           "ancora": "Oi! Hoje",
-          "plano": "detalhe",
-          "alvo": "palco",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
           "transicao": "continuidade"
         },
         {
@@ -2288,9 +2288,8 @@
       "eventos": [
         {
           "ancora": "Oi! Hoje",
-          "alvo": "palco",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "Gato e estrela no início."
+          "alvo": "helena",
+          "pose": "aceno"
         },
         {
           "ancora": "Vamos lembrar",
@@ -3171,7 +3170,13 @@
       ],
       "planos": [
         {
-          "ancora": "Lembra do sapo que dança?",
+          "ancora": "Oi! Lembra",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "do sapo que dança?",
           "plano": "conjunto",
           "alvo": "palco",
           "transicao": "continuidade"
@@ -3250,12 +3255,17 @@
       ],
       "eventos": [
         {
-          "ancora": "Lembra do sapo que dança?",
+          "ancora": "Oi! Lembra",
+          "alvo": "helena",
+          "pose": "aceno"
+        },
+        {
+          "ancora": "do sapo que dança?",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Lembra do sapo que dança?",
+          "ancora": "do sapo que dança?",
           "alvo": "sapo",
           "mecanismo": "mover",
           "detalhe": "A Helena ao lado do Estúdio. O jogo da outra aula continua na mesa: Começar, Repetir com o oito deitado e o Pular dentro. O sapo pula.",
@@ -4174,6 +4184,12 @@
       ],
       "planos": [
         {
+          "ancora": "Oi!",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "continuidade"
+        },
+        {
           "ancora": "Vamos lembrar do jogo",
           "plano": "detalhe",
           "alvo": "mesa",
@@ -4284,10 +4300,15 @@
       ],
       "eventos": [
         {
+          "ancora": "Oi!",
+          "alvo": "helena",
+          "pose": "aceno"
+        },
+        {
           "ancora": "Vamos lembrar do jogo",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Os dois grupos da outra aula na mesa. A Helena ao lado do Estúdio."
+          "detalhe": "Os dois grupos da outra aula na mesa."
         },
         {
           "ancora": "Bandeira verde: fica escuro.",
@@ -5304,6 +5325,12 @@
       ],
       "planos": [
         {
+          "ancora": "Oi!",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "continuidade"
+        },
+        {
           "ancora": "Vamos lembrar do jogo",
           "plano": "detalhe",
           "alvo": "mesa",
@@ -5390,10 +5417,15 @@
       ],
       "eventos": [
         {
+          "ancora": "Oi!",
+          "alvo": "helena",
+          "pose": "aceno"
+        },
+        {
           "ancora": "Vamos lembrar do jogo",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O grupo do gato, montado na outra aula. A Helena ao lado do Estúdio."
+          "detalhe": "O grupo do gato, montado na outra aula."
         },
         {
           "ancora": "Bandeira verde: o gato anda e pula,",
@@ -5864,6 +5896,12 @@
       ],
       "planos": [
         {
+          "ancora": "Oi!",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "continuidade"
+        },
+        {
           "ancora": "Vamos lembrar do seu jogo.",
           "plano": "detalhe",
           "alvo": "mesa",
@@ -5974,10 +6012,15 @@
       ],
       "eventos": [
         {
+          "ancora": "Oi!",
+          "alvo": "helena",
+          "pose": "aceno"
+        },
+        {
           "ancora": "Vamos lembrar do seu jogo.",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Os dois grupos das outras aulas. A Helena ao lado do Estúdio."
+          "detalhe": "Os dois grupos das outras aulas."
         },
         {
           "ancora": "Bandeira verde: uma estrela,",
@@ -6891,6 +6934,12 @@
       ],
       "planos": [
         {
+          "ancora": "Oi!",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "continuidade"
+        },
+        {
           "ancora": "Vamos lembrar do seu jogo na mesa.",
           "plano": "detalhe",
           "alvo": "mesa",
@@ -6983,10 +7032,15 @@
       ],
       "eventos": [
         {
+          "ancora": "Oi!",
+          "alvo": "helena",
+          "pose": "aceno"
+        },
+        {
           "ancora": "Vamos lembrar do seu jogo na mesa.",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Os dois grupos da outra aula. A Helena ao lado do Estúdio."
+          "detalhe": "Os dois grupos da outra aula."
         },
         {
           "ancora": "Bandeira verde: o gato anda duas casas,",

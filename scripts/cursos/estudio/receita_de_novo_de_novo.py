@@ -412,21 +412,27 @@ def p03():
 # ── Parte 4 · O sino no fim ────────────────────────────────────────────────────────────────
 def p04():
     k = quarto()
-    k.r['situacoes'] = [dict(acao='o botão vermelho para o jogo que não tem fim', ilustracao='bloco-sempre-2'), dict(acao='o sino fora do Repetir toca uma vez só, no fim', ilustracao='bloco-sino-2')]
+    k.r['situacoes'] = [dict(acao='o botão vermelho para o jogo que não tem fim', ilustracao='bloco-sempre-3'), dict(acao='o sino fora do Repetir toca uma vez só, no fim', ilustracao='bloco-sino-3')]
+
+    # No cumprimento, só a Helena. O Estúdio entra na fala seguinte.
+    oi = T('do sapo que', -.06)
+    c = k.cena(None, oi, elenco=['helena'])
+    c.plano('medio-da-professora', 'helena', 1.9, 960, 325, atores=[('helena', 960, 51, 1.16)])
+    k.gesto('helena', T('oi lembra do', -.2), 'aceno', .95)
 
     # O jogo da outra aula, do jeito que ficou: o sapo pula sem parar.
     a = T('se o seu sapo', -.12)
-    c = k.cena(None, a, elenco=['helena']).montar(AULA, AO_LADO, 'lagoa', rodando=True)
+    c = k.cena(oi, a, elenco=['helena']).montar(AULA, AO_LADO, 'lagoa', rodando=True)
     lisa(c)
     for nome in ('comecar', 'sempre', 'pular'):
         bloco(c, nome)
-    sapo(c, *[T('oi lembra do', round(.05 + .56 * i, 3)) for i in range(4)], *[T('toda dança fica', round(-.24 + .56 * i, 3)) for i in range(4)], *[T('vamos pôr um', round(-.12 + .56 * i, 3)) for i in range(2)])
+    sapo(c, *[T('do sapo que', round(.1 + .56 * i, 3)) for i in range(2)], *[T('toda dança fica', round(-.24 + .56 * i, 3)) for i in range(4)], *[T('vamos pôr um', round(-.12 + .56 * i, 3)) for i in range(2)])
     bate = T('pôr um sino', .36)
     c.peca('sai-sino-grande', 'sino', *c.p(452, 330), round(.86 * c.e, 4), de=T('vamos pôr um', .02), seca=True, oscilar=dict(em=bate, ciclos=1, periodo=.42, graus=11))
     k.som(bate, 'sino-do-jogo', .9)
     c.plano('conjunto', 'helena')
-    k.gesto('helena', T('oi lembra do', .1), 'apresentar', 1.5)
-    k.gesto('helena', T('vamos pôr um', .1), 'apontar-d', 1, 'sai-sino-grande-1')
+    k.gesto('helena', T('do sapo que', .1), 'apresentar', 1.2)
+    k.gesto('helena', T('vamos pôr um', .1), 'apontar-d', 1, 'sai-sino-grande-2')
 
     f = T('agora é a sua vez', -.1)
     c = k.cena(a, f).montar(AULA, CHEIA, 'lagoa')

@@ -82,24 +82,25 @@ Duração estimada: 73 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Vamos lembrar do jogo” | detalhe | Os dois grupos da outra aula na mesa. A Helena ao lado do Estúdio. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 2 | “Bandeira verde: fica escuro.” | próximo | A mão toca na bandeira verde, e o palco escurece. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 3 | “Um toque na lâmpada,” | próximo | A mão toca na lâmpada do palco, e a luz acende. O gato continua parado. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 4 | “eu toco no gato,” | detalhe | A câmera aproxima da fileira, embaixo do palco. A mão toca no gato, e a moldura amarela passa da lâmpada para ele. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 5 | “Este bloco, com a lâmpada brilhando,” | detalhe | A gaveta amarela aberta. O Ao acender ganha um contorno. A mão toca nele. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 6 | “ele vem com o gato.” | detalhe | O Ao acender na mesa, com a figura do gato em destaque. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 7 | “Agora, abra a gaveta azul” | detalhe | A gaveta azul abre. A mão toca em Pular, que encaixa embaixo do Ao acender. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 8 | “A lâmpada espera” | detalhe | O grupo do Ao tocar acende na primeira frase; o do Ao acender, na segunda. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 9 | “Enquanto estiver escuro, o gato pula ou fica parado?” | conjunto | A tela inteira, com o jogo parado. **Pausa de 3 s.** | Helena `escuta` | Estúdio | dar tempo de pensar |
-| 10 | “Bandeira verde: tudo escuro,” | próximo | Só depois da pausa, a mão toca na bandeira verde. O palco escurece e o gato fica parado. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 11 | “Agora, a lâmpada.” | próximo | A mão toca na lâmpada do palco. A luz acende e o gato pula. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 12 | “Agora é a sua vez!” | detalhe | O grupo do gato some, e a moldura amarela volta para a lâmpada. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 13 | “Toque no gato, embaixo do palco.” | detalhe | A mão toca no gato da fileira, e a moldura passa para ele. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 14 | “Na gaveta amarela, pegue” | detalhe | A mão abre a gaveta amarela e toca no Ao acender. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 15 | “Na azul, pegue” | detalhe | A mão abre a gaveta azul e toca em Pular. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 16 | “Toque na bandeira verde.” | detalhe | A mão toca na bandeira verde, em cima do jogo. O palco escurece. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 17 | “Depois, toque na lâmpada do palco.” | detalhe | A mão toca na lâmpada do palco. A luz acende e o gato pula. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 18 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 1 | “Oi!” | médio da professora | A Helena sozinha, no centro, desde o primeiro quadro. Ela acena. A mesa e o palco só entram na fala seguinte. | Helena `aceno` | parede | cumprimentar a criança antes de retomar o jogo |
+| 2 | “Vamos lembrar do jogo” | detalhe | Os dois grupos da outra aula na mesa. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 3 | “Bandeira verde: fica escuro.” | próximo | A mão toca na bandeira verde, e o palco escurece. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 4 | “Um toque na lâmpada,” | próximo | A mão toca na lâmpada do palco, e a luz acende. O gato continua parado. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 5 | “eu toco no gato,” | detalhe | A câmera aproxima da fileira, embaixo do palco. A mão toca no gato, e a moldura amarela passa da lâmpada para ele. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 6 | “Este bloco, com a lâmpada brilhando,” | detalhe | A gaveta amarela aberta. O Ao acender ganha um contorno. A mão toca nele. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 7 | “ele vem com o gato.” | detalhe | O Ao acender na mesa, com a figura do gato em destaque. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 8 | “Agora, abra a gaveta azul” | detalhe | A gaveta azul abre. A mão toca em Pular, que encaixa embaixo do Ao acender. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 9 | “A lâmpada espera” | detalhe | O grupo do Ao tocar acende na primeira frase; o do Ao acender, na segunda. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 10 | “Enquanto estiver escuro, o gato pula ou fica parado?” | conjunto | A tela inteira, com o jogo parado. **Pausa de 3 s.** | Helena `escuta` | Estúdio | dar tempo de pensar |
+| 11 | “Bandeira verde: tudo escuro,” | próximo | Só depois da pausa, a mão toca na bandeira verde. O palco escurece e o gato fica parado. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 12 | “Agora, a lâmpada.” | próximo | A mão toca na lâmpada do palco. A luz acende e o gato pula. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 13 | “Agora é a sua vez!” | detalhe | O grupo do gato some, e a moldura amarela volta para a lâmpada. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 14 | “Toque no gato, embaixo do palco.” | detalhe | A mão toca no gato da fileira, e a moldura passa para ele. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 15 | “Na gaveta amarela, pegue” | detalhe | A mão abre a gaveta amarela e toca no Ao acender. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 16 | “Na azul, pegue” | detalhe | A mão abre a gaveta azul e toca em Pular. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 17 | “Toque na bandeira verde.” | detalhe | A mão toca na bandeira verde, em cima do jogo. O palco escurece. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 18 | “Depois, toque na lâmpada do palco.” | detalhe | A mão toca na lâmpada do palco. A luz acende e o gato pula. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 19 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Termina em:** o palco claro e Verificar projeto em destaque, à direita na faixa Objetivos do projeto.
 

@@ -98,7 +98,7 @@ const barra = cartao
           <h3 class="c9-plano__nome">{venda.oferta.selo}</h3>
           <PrecoDoCartao de={preco.precoCheio} valor={preco.preco} sufixo={venda.oferta.sufixo} desconto={preco.precoCheio && preco.descontoPct ? `${preco.descontoPct}% de desconto` : null} classeDesconto="c9-tag c9-cor--rosa" />
           <p class="c9-plano__texto">{venda.oferta.texto}</p>
-          <p class="c9-plano__texto">A compra avulsa dá acesso permanente. Já assina o pacote da família? Abra a Escola de Pais em Aprender, sem pagar de novo.</p>
+          <p class="c9-plano__texto">A compra avulsa dá acesso por 6 meses. A assinatura dá acesso a todo o catálogo enquanto estiver ativa. Já assina? Abra a Escola de Pais em Aprender.</p>
           <button type="button" class="c9-plano__btn" data-checkout-cta data-analytics-id="curso-autismo-oferta-comprar">{venda.oferta.cta}</button>
           {venda.oferta.garantia && <p class="c9-plano__texto">{venda.oferta.garantia}</p>}
         </article>
