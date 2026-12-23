@@ -242,6 +242,13 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
 - `bun --no-env-file scripts/multiplayer/test-foundation.ts` (o passo do CI): sobe Postgres e Redis
   descartáveis em containers desta execução, exige o kernel qualificado e roda tudo, sem pular.
 - `bun run test:db`: o mesmo, sem a exigência do kernel.
+- Ensaio das telas da criança no navegador (`studio/playwright.multiplayer-online-kids.config.ts`,
+  job `multiplayer-online-browser`): `tests/e2e/online-stack.ts` com `MP_ONLINE_STACK_KIDS=1` sobe
+  o Auth de verdade (banco próprio, RS256; todas as sessões saem dele), a borda com o JWKS e as
+  conferências no Auth, o serviço com `MP_HOSTING_POLICY=members` (rotas, serviços e provas do
+  Members em `tests/e2e/kids-family.ts`; de mentira só o direito do editor, as chaves dos pais e o
+  tempo do dia) e o build de produção do Kids atrás de uma porta única (páginas e socket na mesma
+  origem: a CSP do Kids só deixa o socket sair por `'self'` ou `wss:`). O CI compila o Kids antes.
 
 ## Em aberto
 
