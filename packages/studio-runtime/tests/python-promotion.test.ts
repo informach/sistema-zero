@@ -8,6 +8,7 @@ import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/com
 import {
   PYTHON_BINDING_EVIDENCE_FEATURE,
   PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE,
+  PYTHON_MULTIPLAYER_PGZERO_FEATURE,
   PYTHON_MULTIPLAYER_TURTLE_FEATURE,
   PYTHON_PINTA_REGIONS_FEATURE,
   PYTHON_PINTA_SCENE_MODULE_PATHS,
@@ -361,6 +362,64 @@ test('a release that asks for Multiplayer declares it and approves exactly its b
     ),
   ).toBe(false)
   expect(await verifyPythonPromotionPlan(plan, plan.planSha256)).toEqual(plan)
+})
+
+test('Pygame Zero opens in the match only when the reviewed entry asks and the bytes carry it', async () => {
+  const features = [
+    'turtle-compound-shapes',
+    PYTHON_MULTIPLAYER_TURTLE_FEATURE,
+    PYTHON_MULTIPLAYER_PGZERO_FEATURE,
+  ] as const
+  const f = await fixture('staging', features)
+  const plan = await preparePythonPromotion({
+    ...f.input,
+    release: { ...f.input.release, multiplayer: true, multiplayerPgzero: true },
+  })
+  const runtime = plan.configuration.members.releases[0]!.runtime
+  for (const engine of ['python-turtle', 'python-pgzero'] as const)
+    expect(pythonReleaseOpensMultiplayer(plan.configuration.members.catalog, runtime, engine)).toBe(
+      true,
+    )
+  // O pedido do motor não entra na identidade da release: o manifesto é o mesmo do Multiplayer.
+  expect(plan.deployment.release.releaseId).toBe(f.input.release.releaseId)
+  expect(plan.input.release).toMatchObject({
+    releaseId: f.input.release.releaseId,
+    multiplayer: true,
+    multiplayerPgzero: true,
+  })
+  expect(await verifyPythonPromotionPlan(plan, plan.planSha256)).toEqual(plan)
+  // Bytes com o Pygame Zero, entrada que não pediu: recusado.
+  await expect(
+    preparePythonPromotion({ ...f.input, release: { ...f.input.release, multiplayer: true } }),
+  ).rejects.toThrow('a entrada revisada não pede (multiplayerPgzero)')
+  // Entrada que pede, bytes sem a execução protegida dele: recusado.
+  const turtleOnly = await fixture('staging', [
+    'turtle-compound-shapes',
+    PYTHON_MULTIPLAYER_TURTLE_FEATURE,
+  ])
+  await expect(
+    preparePythonPromotion({
+      ...turtleOnly.input,
+      release: { ...turtleOnly.input.release, multiplayer: true, multiplayerPgzero: true },
+    }),
+  ).rejects.toThrow(
+    `A distribuição não contém o recurso Python do Multiplayer do Pygame Zero (${PYTHON_MULTIPLAYER_PGZERO_FEATURE}).`,
+  )
+  // O Pygame Zero nunca abre sem o Multiplayer; sem o Multiplayer o recurso não abre nada.
+  await expect(
+    preparePythonPromotion({
+      ...f.input,
+      release: { ...f.input.release, multiplayerPgzero: true },
+    }),
+  ).rejects.toThrow()
+  const quiet = await preparePythonPromotion(f.input)
+  expect(
+    pythonReleaseOpensMultiplayer(
+      quiet.configuration.members.catalog,
+      quiet.configuration.members.releases[0]!.runtime,
+      'python-pgzero',
+    ),
+  ).toBe(false)
 })
 
 test('Multiplayer is refused on bytes without the Python bridge and in the private compiler', async () => {

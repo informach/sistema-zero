@@ -690,16 +690,28 @@ class _StudioExecution:
                 del sys.modules['turtle']
             raise
 
-    def install_pgzero(self, directory, exchange, decode):
+    def install_pgzero(self, directory, exchange, decode, native=None, reference_source=None,
+                       controller_source=None, native_limits_json=None):
         # Pygame Zero runs like `pgzrun main.py`: the program's top level runs first with the
         # built-in names already present, then the game loop starts. `import pgzrun` and
         # `pgzrun.go()` stay valid (runner mode). Author modules keep precedence.
         if self._main is None or 'pgzero' in sys.modules:
             raise RuntimeError('O Pygame Zero não pode ser preparado nesta execução.')
+        if self._multiplayer_requested and native is None:
+            raise RuntimeError('O executor não forneceu as referências reais desta partida.')
+        if native is not None and (not self._multiplayer_requested or self._started or
+                                   self._multiplayer_native is not None):
+            raise RuntimeError('As referências desta partida não podem ser substituídas.')
         sys.path.insert(1, directory)
         sys.meta_path.insert(0, _NoPygameFinder())
         sys._pgzrun = True
+        if native is not None:
+            self._check_pgzero_origin(directory)
         from pgzero import _sz, runner
+        owner = None
+        if native is not None:
+            owner = self._multiplayer_native = self._install_pgzero_native(
+                native, reference_source, controller_source, native_limits_json)
 
         def transport(header, payload):
             # A Uint8Array copy crosses the boundary: no PyProxy for the browser to keep or free.
@@ -714,9 +726,51 @@ class _StudioExecution:
             return run_sync(decode(path)).to_bytes()
 
         _sz.configure(transport, decoder, str(Path.cwd()),
-                      checkpoint=self._checkpoint if self._mission is not None or self._multiplayer_requested else None)
+                      checkpoint=self._checkpoint if self._mission is not None or self._multiplayer_requested else None,
+                      mission=self._mission is not None, native=owner)
         runner.prepare_mod(self._main)
         self._after_main = lambda: runner.run_mod(self._main)
+
+    @staticmethod
+    def _check_pgzero_origin(directory):
+        # Preserve the normal import priority. A learner's pgzero.py/package wins in solo;
+        # multiplayer refuses it before evaluating the learner module, never overrides it.
+        from importlib.util import find_spec
+        spec = find_spec('pgzero')
+        expected = (Path(directory) / 'pgzero' / '__init__.py').resolve()
+        if (spec is None or type(spec.origin) is not str or
+                Path(spec.origin).resolve() != expected or
+                type(spec.loader) is not SourceFileLoader or
+                list(spec.submodule_search_locations or ()) != [str(expected.parent)]):
+            raise RuntimeError('O arquivo pgzero do projeto não pode substituir o motor desta partida.')
+
+    def _install_pgzero_native(self, native, reference_source, controller_source, limits_json):
+        # Sources/capability are supplied only by the admitted Worker owner. Never read them
+        # from a project file or accept a replacement for a source that was already installed.
+        if (any(type(source) is not str or not 0 < len(source) <= 262144
+                for source in (reference_source, controller_source)) or
+                type(limits_json) is not str or len(limits_json) > 16384):
+            raise TypeError('O executor não forneceu o controlador completo da partida.')
+        actor, game, screen = (sys.modules.get(name) for name in
+                               ('pgzero.actor', 'pgzero.game', 'pgzero.screen'))
+        from pgzero import _sz
+        if actor is None:
+            from pgzero import actor
+        if game is None or screen is None:
+            from pgzero import game, screen
+        references = {'__name__': '_sz_pgzero_execution_references'}
+        controller = {'__name__': '_sz_pgzero_execution_controller'}
+        exec(compile(reference_source, '<referências Pygame Zero do Estúdio>', 'exec', dont_inherit=True), references)
+        exec(compile(controller_source, '<controlador Pygame Zero do Estúdio>', 'exec', dont_inherit=True), controller)
+        limits = json.loads(limits_json)
+        engine = references['PgzeroNativeEngine'](actor, _sz, game, screen, self._main,
+                  coordinate_limit=limits['coordinate'], binding_limit=limits['models'])
+        owner = controller['PgzeroNativeController'](engine, request=native.request,
+                  status=native.status, wait=run_sync, limits=limits)
+        if not owner.ready():
+            owner.revoke()
+            raise RuntimeError('A partida ainda não confirmou as referências desta execução.')
+        return owner
 
     def install_pygame(self, directory, exchange, decode):
         # The real pygame-ce (extracted into this directory with its host bridge) draws; the

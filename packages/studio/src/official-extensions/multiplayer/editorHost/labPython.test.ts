@@ -16,6 +16,7 @@ import {
   labPythonDescriptor,
   labPythonPresentation,
   labTurtlePresentation,
+  PYTHON_MULTIPLAYER_ENGINE_FEATURES,
   pythonReleaseOpensMultiplayer,
 } from './labPython'
 
@@ -187,6 +188,51 @@ describe('laboratório do Multiplayer: Turtle', () => {
     // A mesma release abre o Turtle, mas o recurso do Turtle não serve ao Pygame Zero.
     expect(pythonReleaseOpensMultiplayer(catalog, runtime, 'python-turtle')).toBe(true)
     expect(pythonReleaseOpensMultiplayer(catalog, runtime, 'python-pgzero')).toBe(false)
+    // Com o recurso do Pygame Zero nos bytes, ele abre; o Turtle continua com o dele.
+    const both = await createStudioRuntimeRelease({
+      manifestVersion: 1,
+      profileId: 'python-lab',
+      releaseId: 'r2',
+      programmingLanguage: 'python',
+      kinds: ['classic'],
+      modes: ['blocks', 'bridge'],
+      capabilities: ['edit', 'execute'],
+      extensions: [
+        { id: 'python-turtle', versions: ['1.0.0'] },
+        { id: 'python-pgzero', versions: ['1.0.0'] },
+        { id: 'multiplayer', versions: [MULTIPLAYER_AUTHORING_VERSION] },
+      ],
+      sourceTargets: ['browser'],
+      requiredBrowserFeatures: [],
+      artifacts: [{ path: 'frame.html', sha256: 'a'.repeat(64) }],
+      python: {
+        version: '3.14.2',
+        packages: [],
+        providedModules: [],
+        features: ['python-multiplayer-turtle-v1', 'python-multiplayer-pgzero-v1'],
+      },
+    } as never)
+    const second = await createStudioRuntimeCatalog({
+      releases: [both],
+      profiles: [
+        {
+          id: 'python-lab',
+          languages: ['python'],
+          kinds: ['classic'],
+          modes: ['blocks', 'bridge'],
+          levels: [],
+          releases: [{ id: 'r2', manifestSha256: both.manifestSha256 }],
+        },
+      ],
+    })
+    const current = {
+      profileId: 'python-lab',
+      releaseId: 'r2',
+      manifestSha256: both.manifestSha256,
+    }
+    expect(pythonReleaseOpensMultiplayer(second, current, 'python-pgzero')).toBe(true)
+    expect(pythonReleaseOpensMultiplayer(second, current, 'python-turtle')).toBe(true)
+    expect(PYTHON_MULTIPLAYER_ENGINE_FEATURES['python-pgzero']).toBe('python-multiplayer-pgzero-v1')
   })
 })
 

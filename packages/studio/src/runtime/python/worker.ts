@@ -2,11 +2,20 @@ import './configureProtectedSchemas'
 
 import { StudioPythonActivitySchema } from '@sistemazero/core/studio/python-activity'
 import { BRIDGE_DEADLINE_MS } from '@sistemazero/multiplayer-client/bridge'
-import { isPythonCanvasExtension, type PythonCanvasExtension } from './canvasExtension'
+import {
+  isPythonCanvasExtension,
+  type PythonCanvasExtension,
+  pythonCanvasExtension,
+} from './canvasExtension'
 import { createPythonConsoleBuffer } from './consoleBuffer'
 import { createPythonInterpreter, PYODIDE_VERSION, PYTHON_VERSION } from './interpreter'
 import { createPythonMultiplayerIdleDispatcher } from './multiplayer/idleDispatcher'
-import { prepareTurtleWorkerOwner } from './multiplayer/turtleWorkerOwner'
+import {
+  PGZERO_WORKER_ENGINE,
+  type PythonNativeWorkerOwner,
+  preparePythonNativeWorkerOwner,
+  TURTLE_WORKER_ENGINE,
+} from './multiplayer/turtleWorkerOwner'
 import { closePythonBootstrapPorts, readPythonWorkerBootstrap } from './multiplayer/workerBootstrap'
 import {
   PYTHON_CONSOLE_LIMITS,
@@ -91,7 +100,7 @@ function failure(error: unknown) {
   })
 }
 
-let multiplayer: ReturnType<typeof prepareTurtleWorkerOwner> | undefined
+let multiplayer: PythonNativeWorkerOwner | undefined
 let idle: ReturnType<typeof createPythonMultiplayerIdleDispatcher> | undefined
 const multiplayerScope = new AbortController()
 let multiplayerPaused = false,
@@ -372,6 +381,11 @@ export async function startPythonWorker(options: { canvas?: PythonCanvasExtensio
           if ('mission' in message && message.mission !== undefined && message.mission !== true)
             throw new Error('Modo de observação Python inválido.')
           const snapshot = readPythonWireSnapshot(message.snapshot)
+          // The engine of the protected execution comes only from the snapshot's canvas.
+          const nativeEngine =
+            pythonCanvasExtension(snapshot.configuration.extensions) === 'python-pgzero'
+              ? PGZERO_WORKER_ENGINE
+              : TURTLE_WORKER_ENGINE
           const bootstrap = readPythonWorkerBootstrap(
             'multiplayer' in message ? message.multiplayer : undefined,
             event.ports,
@@ -380,9 +394,10 @@ export async function startPythonWorker(options: { canvas?: PythonCanvasExtensio
               revision: snapshot.revision,
               runtimeManifestSha256: snapshot.configuration.runtime.manifestSha256,
             },
+            nativeEngine.engineId,
           )
           if (bootstrap) {
-            multiplayer = prepareTurtleWorkerOwner({
+            multiplayer = preparePythonNativeWorkerOwner(nativeEngine, {
               ...bootstrap,
               signal: multiplayerScope.signal,
               onError: failure,

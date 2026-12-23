@@ -8,9 +8,10 @@ import {
 import type { StudioExecutionIdentity } from '../../types'
 import {
   captureTurtleNativeIdentity,
+  type PythonNativeProtocol,
   readTurtleNativeReply,
   readTurtleNativeRequest,
-  TURTLE_NATIVE_WIRE_CHARS,
+  TURTLE_NATIVE,
   type TurtleNativeCommand,
   TurtleNativeProtocolError,
   type TurtleNativeRequest,
@@ -54,18 +55,21 @@ interface Options {
   readonly signal: AbortSignal
   /** Revoke the associated native/controller capability on protocol or transport failure. */
   readonly onFailure: () => void
+  /** The engine of this execution (Turtle when absent). */
+  readonly protocol?: PythonNativeProtocol
 }
-function bytes(raw: string) {
+function bytes(raw: string, protocol: PythonNativeProtocol) {
   const value = encode(raw)
-  if (value.byteLength > TURTLE_NATIVE_WIRE_CHARS) throw new TurtleNativeProtocolError()
+  if (value.byteLength > protocol.wireChars) throw new TurtleNativeProtocolError()
   return value
 }
-function text(raw: unknown) {
-  if (!(raw instanceof Uint8Array) || raw.byteLength > TURTLE_NATIVE_WIRE_CHARS)
+function text(raw: unknown, protocol: PythonNativeProtocol) {
+  if (!(raw instanceof Uint8Array) || raw.byteLength > protocol.wireChars)
     throw new TurtleNativeProtocolError()
   return decode(raw)
 }
 function link(options: Options, receive: (raw: string) => void, ended: () => void) {
+  const protocol = options.protocol ?? TURTLE_NATIVE
   const port = capturePort(options.port)
   const signal = options.signal
   if (typeof signalAborted !== 'function') {
@@ -98,7 +102,7 @@ function link(options: Options, receive: (raw: string) => void, ended: () => voi
   const message = (event: { data: unknown }) => {
     if (closed) return
     try {
-      receive(text(event.data))
+      receive(text(event.data, protocol))
     } catch {
       close(true)
     }
@@ -116,7 +120,7 @@ function link(options: Options, receive: (raw: string) => void, ended: () => voi
     send(raw: string) {
       if (closed || aborted()) throw new TurtleNativeProtocolError()
       try {
-        port.postMessage(bytes(raw))
+        port.postMessage(bytes(raw, protocol))
       } catch (error) {
         close(true)
         throw error
@@ -128,6 +132,7 @@ function link(options: Options, receive: (raw: string) => void, ended: () => voi
 /** Receiving this object is not admission: the owner must already own a verified execution port. */
 export function createTurtleNativeRequester(options: Options) {
   const identity = ownedIdentity(options)
+  const protocol = options.protocol ?? TURTLE_NATIVE
   const pending = new Map<
     number,
     {
@@ -153,7 +158,7 @@ export function createTurtleNativeRequester(options: Options) {
   const connection = link(
     options,
     (raw) => {
-      const reply = readTurtleNativeReply(raw, identity)
+      const reply = readTurtleNativeReply(raw, identity, protocol)
       const request = get(reply.sequence)
       if (
         !request ||
@@ -180,8 +185,8 @@ export function createTurtleNativeRequester(options: Options) {
       const next = sequence + 1
       let raw: string, command: TurtleNativeCommand
       try {
-        raw = writeTurtleNativeRequest(rawCommand, identity, next)
-        command = readTurtleNativeRequest(raw, identity).command
+        raw = writeTurtleNativeRequest(rawCommand, identity, next, protocol)
+        command = readTurtleNativeRequest(raw, identity, protocol).command
       } catch {
         return rejectPromise(new TurtleNativeProtocolError())
       }
@@ -211,6 +216,7 @@ export interface TurtleNativeReceiverOptions extends Options {
 }
 export function createTurtleNativeReceiver(options: TurtleNativeReceiverOptions) {
   const identity = ownedIdentity(options)
+  const protocol = options.protocol ?? TURTLE_NATIVE
   const operations = new AbortController()
   const handle = options.handle
   const queue: TurtleNativeRequest[] = []
@@ -220,7 +226,7 @@ export function createTurtleNativeReceiver(options: TurtleNativeReceiverOptions)
   const connection = link(
     options,
     (raw) => {
-      const request = readTurtleNativeRequest(raw, identity)
+      const request = readTurtleNativeRequest(raw, identity, protocol)
       if (request.sequence !== lastSequence + 1 || queue.length + Number(pumping) >= maxPending)
         throw new TurtleNativeProtocolError()
       lastSequence = request.sequence
@@ -244,7 +250,7 @@ export function createTurtleNativeReceiver(options: TurtleNativeReceiverOptions)
         cancelTimer(timer)
         timer = undefined
         if (!connection.live() || operations.signal.aborted) return
-        connection.send(writeTurtleNativeReply(result, identity, request.sequence))
+        connection.send(writeTurtleNativeReply(result, identity, request.sequence, protocol))
       }
     } catch {
       connection.close(true)

@@ -3,6 +3,7 @@ import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer'
 import type { StudioExecutionIdentity } from '../../types'
 import { pythonCanvasExtension } from '../canvasExtension'
 import type { PythonExecutionSnapshot } from '../protocol'
+import { readPgzeroFramePresentation } from './pgzeroFramePresentation'
 import { readPythonMultiplayerInitialization } from './protocol'
 import { readTurtleFramePresentation } from './turtleFramePresentation'
 
@@ -10,17 +11,32 @@ export interface PythonTurtleFrameData {
   readonly initialization: ReturnType<typeof readPythonMultiplayerInitialization>
   readonly presentation: string
 }
-export function readPythonTurtleFrameData(
+/** The engines whose protected execution exists (the native Actor/turtle binding). */
+export type PythonNativeFrameEngine = 'python-turtle' | 'python-pgzero'
+export interface PythonNativeFrameData extends PythonTurtleFrameData {
+  readonly engineId: PythonNativeFrameEngine
+}
+
+const NEEDS: Record<PythonNativeFrameEngine, string> = {
+  'python-turtle': 'Esta partida precisa do Turtle e do Multiplayer disponíveis neste ambiente.',
+  'python-pgzero':
+    'Esta partida precisa do Pygame Zero e do Multiplayer disponíveis neste ambiente.',
+}
+
+function read(
   raw: unknown,
   ports: number,
   identity: StudioExecutionIdentity,
   snapshot: PythonExecutionSnapshot,
-): PythonTurtleFrameData | undefined {
+  accepted: readonly PythonNativeFrameEngine[],
+): PythonNativeFrameData | undefined {
   if (raw === undefined && ports === 2) return undefined
   if (ports !== 3 || !raw || typeof raw !== 'object' || Array.isArray(raw))
     throw new Error('Não foi possível preparar esta partida no jogo.')
   const keys = Reflect.ownKeys(raw),
     fields = Object.getOwnPropertyDescriptors(raw)
+  const canvas = pythonCanvasExtension(snapshot.configuration.extensions)
+  const engineId = accepted.find((engine) => engine === canvas)
   if (
     keys.length !== 2 ||
     keys.some((key) => key !== 'initialization' && key !== 'presentation') ||
@@ -28,16 +44,45 @@ export function readPythonTurtleFrameData(
     !('value' in fields.initialization) ||
     !fields.presentation ||
     !('value' in fields.presentation) ||
-    pythonCanvasExtension(snapshot.configuration.extensions) !== 'python-turtle' ||
+    !engineId ||
     !snapshot.configuration.extensions.some(
       (entry) => entry.id === 'multiplayer' && entry.version === MULTIPLAYER_AUTHORING_VERSION,
     )
   )
-    throw new Error('Esta partida precisa do Turtle e do Multiplayer disponíveis neste ambiente.')
+    throw new Error(NEEDS[engineId ?? accepted[0] ?? 'python-turtle'])
   const initialization = readPythonMultiplayerInitialization(fields.initialization.value, {
     identity,
-    engineId: 'python-turtle',
+    engineId,
   })
-  const presentation = readTurtleFramePresentation(fields.presentation.value, initialization.rules)
-  return Object.freeze({ initialization, presentation: JSON.stringify(presentation) })
+  const presentation =
+    engineId === 'python-pgzero'
+      ? readPgzeroFramePresentation(fields.presentation.value, initialization.rules)
+      : readTurtleFramePresentation(fields.presentation.value, initialization.rules)
+  return Object.freeze({ engineId, initialization, presentation: JSON.stringify(presentation) })
+}
+
+/** Turtle only (the MP-30 composition): the result keeps its original two fields. */
+export function readPythonTurtleFrameData(
+  raw: unknown,
+  ports: number,
+  identity: StudioExecutionIdentity,
+  snapshot: PythonExecutionSnapshot,
+): PythonTurtleFrameData | undefined {
+  const data = read(raw, ports, identity, snapshot, ['python-turtle'])
+  return data
+    ? Object.freeze({ initialization: data.initialization, presentation: data.presentation })
+    : undefined
+}
+
+/**
+ * The protected engines (Turtle and Pygame Zero). The engine comes only from the validated
+ * snapshot's canvas extension; the transient initialization must name that same engine.
+ */
+export function readPythonNativeFrameData(
+  raw: unknown,
+  ports: number,
+  identity: StudioExecutionIdentity,
+  snapshot: PythonExecutionSnapshot,
+): PythonNativeFrameData | undefined {
+  return read(raw, ports, identity, snapshot, ['python-turtle', 'python-pgzero'])
 }

@@ -227,6 +227,7 @@ function Transferir({
   cena: keyof typeof grupos
 }) {
   const { play, disabled, onPlay, onDecide } = props
+  const origemDaFicha = cena === 'guardar' && !props.config.versaoCaixas
   const [total, base, alvo, fonte, destino, verbo] = grupos[cena]
   const [demo, setDemo] = useState(0)
   const { quadro, lembrar } = useMoverFicha()
@@ -365,12 +366,12 @@ function Transferir({
             data-fg-drop="destino"
             role="group"
             aria-label={
-              segunda && !feito
+              segunda && !feito && !origemDaFicha
                 ? `${destino}, com a tampa fechada`
                 : `${destino}, ${base + moved.length} de ${alvo} fichas`
             }
           >
-            <Caixa aberta={!segunda || feito}>
+            <Caixa aberta={!segunda || feito || origemDaFicha}>
               {numeros.slice(0, base).map((i) => (
                 <Vaga de={3} i={i} key={`b${i}`}>
                   <Arte nome="ficha" />
@@ -453,20 +454,36 @@ function Transferir({
         </div>
       ) : (
         <div className="ef-pair" data-compact="true">
-          {(cena === 'celular' ? [1, 2, 3] : [2, 3, 4]).map((n) =>
-            escolha(
-              n,
-              String(n),
-              cena === 'celular' ? (
-                <span className="ef-minis">
-                  {numeros.slice(0, n).map((i) => (
-                    <span key={i} className="ef-mark" />
-                  ))}
-                </span>
-              ) : (
-                <Fichas n={n} doVideo={cena === 'caminho' || cena === 'guardar'} />
+          {origemDaFicha ? (
+            <>
+              {escolha(1, 'Debinha', <Pessoa rosto />)}
+              {escolha(
+                2,
+                'Caixa',
+                <img
+                  className="ef-picture"
+                  src="/ilustra/fin-guardar.webp"
+                  alt=""
+                  draggable={false}
+                />,
+              )}
+            </>
+          ) : (
+            (cena === 'celular' ? [1, 2, 3] : [2, 3, 4]).map((n) =>
+              escolha(
+                n,
+                String(n),
+                cena === 'celular' ? (
+                  <span className="ef-minis">
+                    {numeros.slice(0, n).map((i) => (
+                      <span key={i} className="ef-mark" />
+                    ))}
+                  </span>
+                ) : (
+                  <Fichas n={n} doVideo={cena === 'caminho' || cena === 'guardar'} />
+                ),
               ),
-            ),
+            )
           )}
         </div>
       )}
@@ -712,7 +729,7 @@ export function AulaFinancas(props: Props) {
                 ? v === 1
                   ? 'Lápis. Sobraram duas fichas.'
                   : 'Picolé. Sobraram três fichas.'
-                : cena === 'prazo'
+                : cena === 'prazo' && config.versaoCaixas === 2
                   ? v === 1
                     ? segunda
                       ? 'Caixa aberta, sem ficha.'
@@ -748,6 +765,18 @@ export function AulaFinancas(props: Props) {
       cena === 'guardar' ||
       cena === 'sobrou' ? (
         <Transferir props={props} cena={cena} segunda={segunda} feito={feito} escolha={escolha} />
+      ) : cena === 'prazo' && !config.versaoCaixas ? (
+        <>
+          <div className="ef-summary">{segunda ? 'Passaram três dias' : 'Preciso amanhã'}</div>
+          <div className="ef-pair" key={segunda ? 'depois' : 'antes'}>
+            {escolha(1, segunda ? 'Aberta desde o início' : 'Abre hoje', <Caixa aberta />)}
+            {escolha(
+              2,
+              segunda ? 'Já abriu' : 'Em três dias',
+              <Caixa aberta={segunda} tranca="fechada" />,
+            )}
+          </div>
+        </>
       ) : (
         <Comparar cena={cena} segunda={segunda} feito={feito} escolha={escolha} />
       )}

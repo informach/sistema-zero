@@ -95,6 +95,13 @@ export interface PythonPgzeroBridgeOptions {
   readonly teams?: Readonly<Record<string, string>>
   /** O campo privado do dono que aparece no placar dele (sem `private.`), e como chamá-lo. */
   readonly privateField?: { readonly id: string; readonly label: string }
+  /**
+   * Execução protegida (o Actor da criança vinculado): teclas, toque e botões começam desligados e
+   * só valem com a concessão do dono (`acquirePlayerControls`) de um ator próprio e vivo.
+   */
+  readonly authoringControls?: boolean
+  /** O placar do simulador é separado da interface que o jogo da criança desenha. */
+  readonly systemHud?: boolean
   /** Falha ao entregar um lote (a camada fica como estava; a ponte avisa e segue). */
   onError?(error: unknown): void
   /** Relógio da entrada (testes). */
@@ -108,6 +115,9 @@ export interface PythonPgzeroBridgeOptions {
 /** O lado do anfitrião: a prévia/harness para, reinicia, limpa ou descarta a execução. */
 export interface PythonPgzeroRuntimeHost extends PythonPgzeroBridge {
   validateState(state: ParticipantState): void
+  /** Concessões só do dono. Soltar uma concessão antiga nunca mexe na que a substituiu. */
+  acquirePlayerControls(handle: LocalEntityHandle): Unsubscribe
+  followPlayer(handle: LocalEntityHandle): Unsubscribe
   /** Pausa da prévia: solta as teclas e o toque e avisa `stop`. */
   stop(): void
   resume(): void
@@ -301,6 +311,11 @@ export function createPythonPgzeroRuntimeBridge(
   const buttonsWaiting: string[] = []
   let intents = 0
   let camera: 'quadro' | 'seguir' = 'quadro'
+  const authoringControls = options.authoringControls === true
+  let controlLease: { replica: Replica } | null = null
+  let cameraLease: { replica: Replica } | null = null
+  /** Com a execução protegida, a entrada só vale com a concessão do dono. */
+  const controlling = () => !authoringControls || controlLease !== null
   /**
    * O placar sai do estado confirmado (times, objetivo, vez e fim), não da soma de efeitos: uma tela
    * que entra, volta ou recebe o mesmo estado de novo mostra o mesmo placar, uma vez só.
@@ -376,18 +391,22 @@ export function createPythonPgzeroRuntimeBridge(
     return null
   }
 
+  /** A câmera segue: a concessão do dono ou a escolha pessoal desta tela. */
+  const following = () => cameraLease !== null || camera === 'seguir'
+
   /** A direção pedida agora: o toque vence o teclado; parado, nada. */
   function currentMovement() {
     const movement = controls.movement
     if (!movement) return null
     let x = 0
     let y = 0
-    if (!stopped) {
-      const own = ownPlayer()
+    if (!stopped && controlling()) {
+      const own = controlLease?.replica ?? ownPlayer()
+      const follows = following()
       if (pointer && own) {
         // O toque é na tela (y para baixo, câmera desta tela); a direção vai ao kernel (y para cima).
-        const zoom = camera === 'seguir' ? 2 : 1
-        const center = camera === 'seguir' ? canvasPoint(own.view) : { x: 0, y: 0 }
+        const zoom = follows ? 2 : 1
+        const center = follows ? canvasPoint((cameraLease?.replica ?? own).view) : { x: 0, y: 0 }
         const at = canvasPoint(own.view)
         const dx = center.x + pointer.x / zoom - at.x
         const dy = center.y + pointer.y / zoom - at.y
@@ -475,7 +494,7 @@ export function createPythonPgzeroRuntimeBridge(
         if (!pointer) return
         pointer = null
       } else {
-        if (stopped) return
+        if (stopped || !controlling()) return
         pointer = { x: input.x, y: input.y }
       }
       requestMovement()
@@ -489,6 +508,7 @@ export function createPythonPgzeroRuntimeBridge(
     }
     if (stopped) return
     if (MOVE_KEYS[key]) {
+      if (!controlling()) return
       held.add(key)
       requestMovement()
       return
@@ -502,6 +522,7 @@ export function createPythonPgzeroRuntimeBridge(
     const action = buttons[key] ?? buttons[raw]
     if (
       action &&
+      controlling() &&
       controls.buttons.includes(action) &&
       !buttonsWaiting.includes(action) &&
       buttonsWaiting.length < PENDING_BUTTONS
@@ -599,7 +620,36 @@ export function createPythonPgzeroRuntimeBridge(
     return options.teams?.[id] ?? id
   }
 
+  function releaseNativeControl() {
+    controlLease = null
+    releaseNow()
+  }
+
+  function releaseNative(replica?: Replica) {
+    if (controlLease && (!replica || controlLease.replica === replica)) releaseNativeControl()
+    if (cameraLease && (!replica || cameraLease.replica === replica)) {
+      cameraLease = null
+      schedule()
+    }
+  }
+
+  function nativeOwn(handle: LocalEntityHandle) {
+    const replica = resolve(handle)
+    if (
+      !authoringControls ||
+      !playerKinds.has(replica.kind) ||
+      replica.view.ownerSlot === null ||
+      replica.view.presentation.owned !== true
+    )
+      throw new PresentationError('UNKNOWN_HANDLE', 'Escolha o seu personagem atual da partida.')
+    return replica
+  }
+
   function refreshHud() {
+    if (options.systemHud === false) {
+      enqueue({ op: 'hud', lines: [] })
+      return
+    }
     const own = ownPlayer()
     const field = options.privateField
     const secret = field ? own?.view.presentation[`private.${field.id}`] : undefined
@@ -628,7 +678,7 @@ export function createPythonPgzeroRuntimeBridge(
         .filter(Boolean)
         .join(' · ') || null,
       field && privateValue !== null ? `${field.label}: ${privateValue}` : null,
-      `Câmera: ${camera}`,
+      `Câmera: ${following() ? 'seguir' : 'quadro'}`,
     ].filter((line): line is string => line !== null)
     enqueue({
       op: 'hud',
@@ -639,9 +689,10 @@ export function createPythonPgzeroRuntimeBridge(
   }
 
   function enqueueView() {
-    const own = ownPlayer()
-    const center = camera === 'seguir' && own ? canvasPoint(own.view) : { x: 0, y: 0 }
-    enqueue({ op: 'view', zoom: camera === 'seguir' && own ? 2 : 1, x: center.x, y: center.y })
+    const own = cameraLease?.replica ?? ownPlayer()
+    const follows = following() && own !== null
+    const center = follows ? canvasPoint(own.view) : { x: 0, y: 0 }
+    enqueue({ op: 'view', zoom: follows ? 2 : 1, x: center.x, y: center.y })
   }
 
   function resultText() {
@@ -728,6 +779,7 @@ export function createPythonPgzeroRuntimeBridge(
    * nova (`clear`) o placar e a vaga também recomeçam; numa nova execução (`restart`) continuam.
    */
   function renew(room: 'same' | 'new') {
+    releaseNative()
     replicas.clear()
     byEntity.clear()
     outbox.clear()
@@ -759,7 +811,9 @@ export function createPythonPgzeroRuntimeBridge(
     commitHud()
     const before = replica.view.position
     const jump = Math.hypot(view.position[0] - before[0], view.position[1] - before[1])
+    if (view.ownerSlot !== replica.view.ownerSlot) releaseNative(replica)
     replica.view = view
+    if (view.presentation.owned !== true || view.ownerSlot === null) releaseNative(replica)
     if (view.presentation.owned === true && playerKinds.has(replica.kind)) {
       ownSlot = view.ownerSlot
       // O dedo continua apontando para o mesmo lugar: a direção acompanha o próprio ator.
@@ -771,6 +825,28 @@ export function createPythonPgzeroRuntimeBridge(
 
   const host: PythonPgzeroRuntimeHost = {
     engineId: 'python-pgzero',
+    acquirePlayerControls(handle) {
+      const replica = nativeOwn(handle)
+      // Sempre uma concessão nova, mesmo para o mesmo ator: a limpeza antiga não faz mal.
+      releaseNativeControl()
+      const lease = { replica }
+      controlLease = lease
+      return () => {
+        if (controlLease !== lease) return
+        releaseNativeControl()
+      }
+    },
+    followPlayer(handle) {
+      const replica = nativeOwn(handle)
+      const lease = { replica }
+      cameraLease = lease
+      schedule()
+      return () => {
+        if (cameraLease !== lease) return
+        cameraLease = null
+        schedule()
+      }
+    },
     findBoundEntity(entityId) {
       alive()
       const localId = byEntity.get(entityId)
@@ -806,6 +882,7 @@ export function createPythonPgzeroRuntimeBridge(
     },
     removeReplica(handle) {
       const replica = resolve(handle)
+      releaseNative(replica)
       replicas.delete(handle.localId)
       byEntity.delete(replica.entityId)
       enqueue({ op: 'actor-remove', id: handle.localId })
@@ -946,10 +1023,10 @@ export function createPythonPgzeroRuntimeBridge(
       for (const replica of replicas.values()) if (playerKinds.has(replica.kind)) players++
       return { layer, replicas: replicas.size, players, intents }
     },
-    personal: () => ({ camera }),
+    personal: () => ({ camera: following() ? 'seguir' : 'quadro' }),
     press(action) {
       alive()
-      if (stopped || !controls.buttons.includes(action)) return false
+      if (stopped || !controlling() || !controls.buttons.includes(action)) return false
       if (!buttonsWaiting.includes(action) && buttonsWaiting.length < PENDING_BUTTONS) {
         buttonsWaiting.push(action)
         pumpIntents()

@@ -28,11 +28,14 @@ import bridgeSource from './interpreter.py'
 import missionSource from './mission-observer.py'
 import moduleRegistrySource from './module-registry.py'
 import multiplayerSource from './multiplayer/authoring.py'
+import pgzeroControllerSource from './multiplayer/pgzero_controller.py'
+import pgzeroReferenceSource from './multiplayer/pgzero_native.py'
 import turtleControllerSource from './multiplayer/turtle_controller.py'
 import turtleReferenceSource from './multiplayer/turtle_native.py'
-import type { prepareTurtleWorkerOwner } from './multiplayer/turtleWorkerOwner'
+import type { PythonNativeWorkerOwner } from './multiplayer/turtleWorkerOwner'
 import { PGZERO_EXTENSION } from './pgzero/contract'
 import { loadPgzeroModuleSources } from './pgzero/moduleSources'
+import { PGZERO_NATIVE_MODEL_LIMITS } from './pgzero/nativeAppearance'
 import { isPintaTextureRequest, pintaTextureAttachments } from './pintaRegionProtocol'
 import {
   installablePintaScenesSources,
@@ -378,13 +381,13 @@ export async function createPythonInterpreter(options: {
   let running = false
   let started = false
   let disposed = false
-  let multiplayerOwner: ReturnType<typeof prepareTurtleWorkerOwner> | undefined
+  let multiplayerOwner: PythonNativeWorkerOwner | undefined
   return {
     async prepare(
       snapshot: PythonExecutionSnapshot,
       rawActivity?: StudioPythonActivity,
       mission = false,
-      admittedOwner?: ReturnType<typeof prepareTurtleWorkerOwner>,
+      admittedOwner?: PythonNativeWorkerOwner,
     ): Promise<void> {
       if (disposed || prepared || preparing) {
         if (admittedOwner && admittedOwner !== multiplayerOwner) admittedOwner.dispose()
@@ -406,7 +409,7 @@ export async function createPythonInterpreter(options: {
         )
         if (
           Boolean(admittedOwner) !== companion ||
-          (admittedOwner && canvas !== 'python-turtle') ||
+          (admittedOwner && canvas !== 'python-turtle' && canvas !== 'python-pgzero') ||
           snapshot.configuration.python.dependencyLock.packages.length ||
           snapshot.configuration.extensions.length > (canvas ? 1 : 0) + (companion ? 1 : 0)
         )
@@ -630,88 +633,112 @@ export async function createPythonInterpreter(options: {
             const inProject = (path: string) =>
               path.startsWith(`${PROJECT_ROOT}/`) && !path.split('/').includes('..')
             let sentFont = false
-            const installCanvas = resources.kind === 'python-pygame' ? installPygame : installPgzero
-            installCanvas(
-              directory,
-              (raw: unknown, payload: unknown) => {
-                // O pedido curto de quem espera com o programa pausado (aba Investigar) não é um
-                // quadro: vai ao quadro da página como veio, sem dados (framePause.ts).
-                if (raw === PYTHON_HOLD_REQUEST) return options.graphics!(raw, []).then(pythonReply)
-                if (!pygame && isPintaTextureRequest(raw)) {
-                  return options.graphics!(
-                    raw,
-                    pintaTextureAttachments(raw, payload, PGZERO_LIMITS.images),
-                  ).then(pythonReply)
-                }
-                const header = readPgzeroFrameHeader(raw)
-                const attachments: { id: number; bytes: Uint8Array<ArrayBuffer> }[] = []
-                // Python hands over a Uint8Array copy (to_js), never a proxy to free here. That
-                // copy owns its buffer, which is transferred as is: no third copy of the list.
-                if (!header.keep) {
-                  if (
-                    !(payload instanceof Uint8Array) ||
-                    !(payload.buffer instanceof ArrayBuffer) ||
-                    payload.byteLength > PGZERO_LIMITS.listBytes
-                  )
-                    throw new Error('Quadro do Pygame Zero acima do limite.')
-                  attachments.push({
-                    id: PGZERO_LIST_ATTACHMENT,
-                    bytes:
-                      payload.byteOffset === 0 && payload.byteLength === payload.buffer.byteLength
-                        ? (payload as Uint8Array<ArrayBuffer>)
-                        : new Uint8Array(payload),
-                  })
-                }
-                // pygame-ce renders its own text: the screen arrives as pixels.
-                if (screen && !header.keep)
-                  attachments.push({
-                    id: PGZERO_PIXELS_ATTACHMENT,
-                    bytes: takeScreenPixels(screen, header.w, header.h),
-                  })
-                if (!sentFont && !screen) {
-                  sentFont = true
-                  attachments.push({
-                    id: PGZERO_DEFAULT_FONT_ATTACHMENT,
-                    bytes: new Uint8Array(runtime.FS.readFile(`${directory}/freesansbold.ttf`)),
-                  })
-                }
-                // The draw list, images and fonts of one frame share one budget (Python keeps it).
-                let total = header.keep ? 0 : (payload as Uint8Array).byteLength
-                for (const [id, path] of header.images) {
-                  if (!inProject(path)) throw new Error('A imagem precisa estar dentro do projeto.')
-                  const source = runtime.FS.readFile(path)
-                  total += source.byteLength
-                  // _sz.present keeps each frame within this budget; more is a broken module.
-                  if (
-                    source.byteLength > PGZERO_LIMITS.imageBytes ||
-                    total > PGZERO_LIMITS.frameAttachmentBytes
-                  )
-                    throw new Error('As imagens do jogo passaram do limite de bytes.')
-                  attachments.push({ id, bytes: new Uint8Array(source) })
-                }
-                for (const [id, path] of header.fonts) {
-                  if (!inProject(path)) throw new Error('A fonte precisa estar dentro do projeto.')
-                  const source = runtime.FS.readFile(path)
-                  total += source.byteLength
-                  if (
-                    source.byteLength > PGZERO_LIMITS.fontBytes ||
-                    total > PGZERO_LIMITS.frameAttachmentBytes
-                  )
-                    throw new Error('A fonte é grande demais.')
-                  attachments.push({
-                    id: PGZERO_FONT_ATTACHMENT_BASE + id,
-                    bytes: new Uint8Array(source),
-                  })
-                }
-                // A reply with bytes (pixels) reaches Python as [text, bytes].
-                return options.graphics!(raw as string, attachments).then(pythonReply)
-              },
-              (path: unknown) => {
-                if (typeof path !== 'string' || !inProject(path))
-                  throw new Error('A imagem precisa estar dentro do projeto.')
-                return decodeProjectImage(new Uint8Array(runtime.FS.readFile(path)), path)
-              },
-            )
+            const exchange = (raw: unknown, payload: unknown) => {
+              // O pedido curto de quem espera com o programa pausado (aba Investigar) não é um
+              // quadro: vai ao quadro da página como veio, sem dados (framePause.ts).
+              if (raw === PYTHON_HOLD_REQUEST) return options.graphics!(raw, []).then(pythonReply)
+              if (!pygame && isPintaTextureRequest(raw)) {
+                return options.graphics!(
+                  raw,
+                  pintaTextureAttachments(raw, payload, PGZERO_LIMITS.images),
+                ).then(pythonReply)
+              }
+              const header = readPgzeroFrameHeader(raw)
+              const attachments: { id: number; bytes: Uint8Array<ArrayBuffer> }[] = []
+              // Python hands over a Uint8Array copy (to_js), never a proxy to free here. That
+              // copy owns its buffer, which is transferred as is: no third copy of the list.
+              if (!header.keep) {
+                if (
+                  !(payload instanceof Uint8Array) ||
+                  !(payload.buffer instanceof ArrayBuffer) ||
+                  payload.byteLength > PGZERO_LIMITS.listBytes
+                )
+                  throw new Error('Quadro do Pygame Zero acima do limite.')
+                attachments.push({
+                  id: PGZERO_LIST_ATTACHMENT,
+                  bytes:
+                    payload.byteOffset === 0 && payload.byteLength === payload.buffer.byteLength
+                      ? (payload as Uint8Array<ArrayBuffer>)
+                      : new Uint8Array(payload),
+                })
+              }
+              // pygame-ce renders its own text: the screen arrives as pixels.
+              if (screen && !header.keep)
+                attachments.push({
+                  id: PGZERO_PIXELS_ATTACHMENT,
+                  bytes: takeScreenPixels(screen, header.w, header.h),
+                })
+              if (!sentFont && !screen) {
+                sentFont = true
+                attachments.push({
+                  id: PGZERO_DEFAULT_FONT_ATTACHMENT,
+                  bytes: new Uint8Array(runtime.FS.readFile(`${directory}/freesansbold.ttf`)),
+                })
+              }
+              // The draw list, images and fonts of one frame share one budget (Python keeps it).
+              let total = header.keep ? 0 : (payload as Uint8Array).byteLength
+              for (const [id, path] of header.images) {
+                if (!inProject(path)) throw new Error('A imagem precisa estar dentro do projeto.')
+                const source = runtime.FS.readFile(path)
+                total += source.byteLength
+                // _sz.present keeps each frame within this budget; more is a broken module.
+                if (
+                  source.byteLength > PGZERO_LIMITS.imageBytes ||
+                  total > PGZERO_LIMITS.frameAttachmentBytes
+                )
+                  throw new Error('As imagens do jogo passaram do limite de bytes.')
+                attachments.push({ id, bytes: new Uint8Array(source) })
+              }
+              for (const [id, path] of header.fonts) {
+                if (!inProject(path)) throw new Error('A fonte precisa estar dentro do projeto.')
+                const source = runtime.FS.readFile(path)
+                total += source.byteLength
+                if (
+                  source.byteLength > PGZERO_LIMITS.fontBytes ||
+                  total > PGZERO_LIMITS.frameAttachmentBytes
+                )
+                  throw new Error('A fonte é grande demais.')
+                attachments.push({
+                  id: PGZERO_FONT_ATTACHMENT_BASE + id,
+                  bytes: new Uint8Array(source),
+                })
+              }
+              // A reply with bytes (pixels) reaches Python as [text, bytes].
+              return options.graphics!(raw as string, attachments).then(pythonReply)
+            }
+            const decode = (path: unknown) => {
+              if (typeof path !== 'string' || !inProject(path))
+                throw new Error('A imagem precisa estar dentro do projeto.')
+              return decodeProjectImage(new Uint8Array(runtime.FS.readFile(path)), path)
+            }
+            if (resources.kind === 'python-pygame') installPygame(directory, exchange, decode)
+            else if (admittedOwner) {
+              // The protected execution: the real Actor controller is installed before the
+              // program, only after the Frame and the room confirmed this execution.
+              await awaitWithSignal(() => admittedOwner.ready, resourceScope.signal)
+              resourceScope.signal.throwIfAborted()
+              prepareMultiplayer()
+              installPgzero(
+                directory,
+                exchange,
+                decode,
+                admittedOwner.native,
+                pgzeroReferenceSource,
+                pgzeroControllerSource,
+                JSON.stringify({
+                  models: PGZERO_NATIVE_MODEL_LIMITS.models,
+                  chars: PGZERO_NATIVE_MODEL_LIMITS.chars,
+                  coordinate: PGZERO_NATIVE_MODEL_LIMITS.coordinate,
+                }),
+              )
+              installMultiplayer(
+                multiplayerSource,
+                admittedOwner.backend,
+                JSON.stringify(admittedOwner.limits),
+                admittedOwner.dispose,
+              )
+              admittedOwner.start()
+            } else installPgzero(directory, exchange, decode)
           } else {
             const { protocol } = resources.value
             const { readRaylibFrameHeader, RAYLIB_LIMITS, RAYLIB_FONT_ATTACHMENT_BASE } = protocol

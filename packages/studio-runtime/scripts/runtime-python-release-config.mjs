@@ -24,6 +24,8 @@ export function pythonReleaseConfigurationTransition(
 ) {
   assert(typeof release?.releaseId === 'string' && release.releaseId.length > 0)
   assert([undefined, true].includes(release.multiplayer))
+  assert([undefined, true].includes(release.multiplayerPgzero))
+  assert(!release.multiplayerPgzero || release.multiplayer)
   assert.equal(descriptor.version, 1)
   assert.equal(descriptor.environment, environment)
   for (const key of [
@@ -90,6 +92,14 @@ export function pythonReleaseConfigurationTransition(
   )
   if (release.multiplayer)
     assert(manifest.manifest.python.features.includes('python-multiplayer-turtle-v1'))
+  // Por motor: o Pygame Zero abre na partida só quando a entrada revisada pede e os bytes trazem
+  // a execução protegida dele (sem o Multiplayer declarado, o recurso não abre nada).
+  if (release.multiplayer)
+    assert.equal(
+      manifest.manifest.python.features.includes('python-multiplayer-pgzero-v1'),
+      release.multiplayerPgzero === true,
+      'Pygame Zero Multiplayer differs from the reviewed release entry',
+    )
   assert.equal(
     after.deployments.filter(
       (entry) =>

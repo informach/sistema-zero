@@ -21,6 +21,7 @@ import { StudioStoresContext } from '../../../src/state/storesContext'
 import { createStudioStores } from '../../../src/state/studioStores'
 import { StudioMultiplayerOnlineProvider } from '../../../src/studio/multiplayer-online'
 import { StudioRuntimeEnvironmentProvider } from '../../../src/studio/runtime-environment'
+import { PYTHON_PGZERO_AUTHORING_ASSETS } from '../multiplayer-python-authoring/program'
 import source from './source.json'
 import '../../../playground/styles.css'
 
@@ -42,6 +43,8 @@ async function main() {
   ])
   const query = new URL(location.href).searchParams
   const mode = query.get('mode') ?? 'bridge'
+  // `?engine=pgzero`: o projeto clássico do Pygame Zero (o esqueleto vem do spec) com as naves.
+  const pgzero = query.get('engine') === 'pgzero'
   // A sala online (MP-22): `?online=<sala do ensaio>&pessoa=a` liga o painel ao BFF do ensaio,
   // como o host da equipe liga às rotas do app.
   const onlineBase = query.get('online')
@@ -98,7 +101,7 @@ async function main() {
   }
   const project = await refinePythonProjectDocument({
     ...skeleton,
-    id: 'multiplayer-lab-turtle',
+    id: pgzero ? 'multiplayer-lab-pgzero' : 'multiplayer-lab-turtle',
     mode,
     installedExtensions: [
       ...skeleton.installedExtensions,
@@ -108,8 +111,8 @@ async function main() {
         installedAt: skeleton.createdAt,
       },
     ],
-    files: { 'main.py': source['main.py'] },
-    assets: [],
+    files: { 'main.py': pgzero ? source.pgzero : source['main.py'] },
+    assets: pgzero ? PYTHON_PGZERO_AUTHORING_ASSETS : [],
   })
   const stores = createStudioStores()
   stores.project.getState().setProject(project as never)
