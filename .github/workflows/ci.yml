@@ -1027,6 +1027,12 @@ jobs:
         run: |
           python -I -B -X utf8 packages/studio/src/runtime/python/multiplayer/__tests__/pygame_native_test.py
           python -I -B -X utf8 packages/studio/src/runtime/python/multiplayer/__tests__/pygame_installer_test.py
+      # MP-42/MP-43: o Vector2/Rectangle (2D) e o Vector3 (3D) da criança na partida, com o Raylib
+      # do Estúdio (Python puro) no CPython 3.14.2: referências, controlador e a instalação.
+      - name: Multiplayer do Raylib 2D e 3D com o Raylib do Estúdio
+        run: |
+          python -I -B -X utf8 packages/studio/src/runtime/python/multiplayer/__tests__/raylib_native_test.py
+          python -I -B -X utf8 packages/studio/src/runtime/python/multiplayer/__tests__/raylib_installer_test.py
       - name: Conferir o PNG de cenário e o projeto Pygame portátil do Pinta com pygame-ce real
         env:
           PYTHON: python
@@ -1848,6 +1854,15 @@ jobs:
           STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
         run: bunx playwright test --config playwright.python-pygame-online.config.ts
 
+      # A mesma sala com o Raylib 2D e o 3D: o Vector2 e o Vector3 da criança vinculados (execução
+      # protegida), com a release de QA que traz `python-multiplayer-raylib2d-v1` e
+      # `python-multiplayer-raylib3d-v1`; a prova é de pixels no WebGL do Raylib.
+      - name: Sala online do Raylib 2D e 3D com duas pessoas e o Python de verdade
+        working-directory: packages/studio
+        env:
+          STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
+        run: bunx playwright test --config playwright.python-raylib-online.config.ts
+
       - name: Publicar diagnóstico Playwright
         if: failure()
         uses: actions/upload-artifact@v4
@@ -1860,6 +1875,7 @@ jobs:
             packages/studio/.cache/python-pgzero-online-results
             packages/studio/.cache/python-online-kids-results
             packages/studio/.cache/python-pygame-online-results
+            packages/studio/.cache/python-raylib-online-results
             packages/familia/.cache/multiplayer-supervisao-results
           retention-days: 7
           include-hidden-files: true

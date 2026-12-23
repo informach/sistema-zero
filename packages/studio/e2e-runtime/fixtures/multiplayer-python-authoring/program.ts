@@ -148,6 +148,107 @@ while True:
     relogio.tick(60)
 `
 
+/**
+ * Raylib 2D (MP-42, o mesmo programa autoral): cada pessoa da partida ganha um `Vector2` da criança
+ * vinculado ao personagem confirmado. O jogo desenha a nave dela a partir dele (um quadrado da cor
+ * da vaga, a mesma das naves do Pygame Zero) no WebGL do Raylib; com o vínculo, o `Vector2` está na
+ * pose confirmada, então a cor aparece nos pixels do jogo e nunca na camada da partida.
+ */
+export const PYTHON_RAYLIB2D_AUTHORING_PROGRAM = `import json
+from pyray import *
+
+init_window(640, 480, "Naves da família")
+set_target_fps(60)
+cores = {1: Color(171, 18, 52, 255), 2: Color(220, 18, 85, 255),
+         3: Color(17, 34, 170, 255), 4: Color(17, 170, 34, 255)}
+naves = {}
+recusou_outro = False
+
+
+def fatos():
+    print("MP_FACTS", json.dumps({"slot": sz.my_player(), "players": sz.player_count(),
+        "refusedForeign": recusou_outro,
+        "positions": {str(j): [n.x, n.y] for j, n in naves.items()}}), flush=True)
+
+
+@sz.when_started()
+def preparar():
+    global recusou_outro
+    for jogador in sz.for_each_player():
+        nave = Vector2(320, 240)
+        naves[jogador] = nave
+        sz.bind_player(nave, jogador)
+    outro = 2 if sz.my_player() != 2 else 1
+    try:
+        sz.use_player_controls(naves[outro])
+    except Exception:
+        recusou_outro = True
+    sz.use_player_controls(naves[sz.my_player()])
+    fatos()
+
+
+while not window_should_close():
+    if is_key_pressed(KEY_P):
+        fatos()
+    begin_drawing()
+    clear_background(Color(20, 24, 60, 255))
+    for jogador, nave in naves.items():
+        draw_rectangle(int(nave.x) - 12, int(nave.y) - 12, 24, 24, cores[jogador])
+    end_drawing()
+close_window()
+`
+
+/**
+ * Raylib 3D (MP-43): cada pessoa ganha um `Vector3` vinculado; o jogo desenha um cubo da cor da
+ * vaga a partir dele, com a câmera 3D dele. O cubo do raylib não tem luz: a cor sai igual nos pixels.
+ */
+export const PYTHON_RAYLIB3D_AUTHORING_PROGRAM = `import json
+from pyray import *
+
+init_window(640, 480, "Parque da família")
+set_target_fps(60)
+camera = Camera3D(Vector3(0, 12, 14), Vector3(0, 0, 0), Vector3(0, 1, 0), 45, CAMERA_PERSPECTIVE)
+cores = {1: Color(171, 18, 52, 255), 2: Color(220, 18, 85, 255),
+         3: Color(17, 34, 170, 255), 4: Color(17, 170, 34, 255)}
+herois = {}
+recusou_outro = False
+
+
+def fatos():
+    print("MP_FACTS", json.dumps({"slot": sz.my_player(), "players": sz.player_count(),
+        "refusedForeign": recusou_outro,
+        "positions": {str(j): [h.x, h.y, h.z] for j, h in herois.items()}}), flush=True)
+
+
+@sz.when_started()
+def preparar():
+    global recusou_outro
+    for jogador in sz.for_each_player():
+        heroi = Vector3(0, 0, 0)
+        herois[jogador] = heroi
+        sz.bind_player(heroi, jogador)
+    outro = 2 if sz.my_player() != 2 else 1
+    try:
+        sz.use_player_controls(herois[outro])
+    except Exception:
+        recusou_outro = True
+    sz.use_player_controls(herois[sz.my_player()])
+    fatos()
+
+
+while not window_should_close():
+    if is_key_pressed(KEY_P):
+        fatos()
+    begin_drawing()
+    clear_background(Color(20, 24, 60, 255))
+    begin_mode_3d(camera)
+    for jogador, heroi in herois.items():
+        draw_cube(heroi, 0.7, 1.5, 0.7, cores[jogador])
+    end_mode_3d()
+    end_drawing()
+close_window()
+`
+
 /** As imagens das naves (16 × 16, uma cor só por vaga), como artes enviadas do projeto clássico. */
 export const PYTHON_PGZERO_AUTHORING_COLORS: Readonly<Record<number, [number, number, number]>> = {
   1: [171, 18, 52],
