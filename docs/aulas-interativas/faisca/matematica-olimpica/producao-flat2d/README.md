@@ -172,7 +172,7 @@ O [pacote editável da aula 11](https://github.com/informach/sistema-zero-aulas-
 
 ## Aula 12 · Mostre como você descobriu
 
-O [pacote editável da aula 12](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-12-2026-12-23T11-11-36-168Z-b6aee3.zip) contém o EdiAula com os dois EdiSVG. Consulte as [notas de câmera](aula-12.camera.json). São 3.767 quadros a 30 fps. Corte no quadro 1.781 (00:59,367).
+O [pacote editável da aula 12](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-12-2026-12-23T12-11-02-453Z-99c49e.zip) contém o EdiAula com os dois EdiSVG. Consulte as [notas de câmera](aula-12.camera.json). São 3.767 quadros a 30 fps. Corte no quadro 1.781 (00:59,367).
 
 - **Fila comprida engana**. O Dedé dá o palpite errado com a própria voz. Espere a criança responder antes de mostrar qualquer linha. Cada par ganha a linha quando a Helena fala o número. As setas nos espaços vazios mostram por que a fila ficou comprida.
 - **Mostrar como descobriu**. As mesmas quatro bonecas viram uma roda, se espalham e fazem um montinho. Os carrinhos não saem do lugar. Os três cartões mostram jeitos de explicar: apontar, contar nos dedos e falar. A Debinha dá um exemplo com a própria voz.
