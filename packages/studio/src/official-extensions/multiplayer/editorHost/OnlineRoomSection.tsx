@@ -200,7 +200,7 @@ export function OnlineRoomSection({
         if ('unavailable' in result || !result.execution) throw new OnlineRoomRefusal('loading')
         const made = result.execution
         await mountFrame(target, result.document, made)
-        return { close: (reason) => made.close(reason) }
+        return { close: (reason) => made.close(reason), closed: made.closed }
       },
       unmount: () => screen.current?.replaceChildren(),
       onChange: setState,
@@ -289,11 +289,17 @@ export function OnlineRoomSection({
         await controller.dispose().catch(() => undefined)
         throw error
       }
+      const execution = made as LocalMultiplayerExecution | null
+      if (!execution) {
+        await controller.dispose().catch(() => undefined)
+        throw new OnlineRoomRefusal('loading')
+      }
       return {
         async close(reason) {
-          await (made as LocalMultiplayerExecution | null)?.close(reason)
+          await execution.close(reason)
           await controller.dispose()
         },
+        closed: execution.closed,
       }
     }
   }, [stores, online])

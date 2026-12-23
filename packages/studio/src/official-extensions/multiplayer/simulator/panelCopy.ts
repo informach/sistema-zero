@@ -171,6 +171,8 @@ const ptBR = {
     'O ambiente Python deste projeto ainda não abre a sala online. Seu projeto foi preservado.',
   'online.problem.loading': 'O editor ainda está carregando. Tente de novo em alguns segundos.',
   'online.problem.screen': 'A tela da sala não está aberta.',
+  'online.problem.screen-closed':
+    'A tela do jogo parou de responder e saiu da partida. Seu projeto foi preservado. Entre de novo com o código.',
   'online.problem.OWNERSHIP_UNRESOLVED':
     'Não foi possível conferir a cópia do projeto guardada na sua conta. Salve, espere subir e tente de novo.',
   'online.problem.HOSTING_UNAVAILABLE': 'Só quem fez o projeto, e só a equipe, abre a sala dele.',
