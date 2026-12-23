@@ -156,7 +156,8 @@ export function pessoaNaSala(
 ): string {
   const real = people[person.profileId]
   const shown = person.label ?? real?.name ?? 'sem nome'
-  const family = real?.family ?? (person.accountId ? people[person.accountId]?.family : null)
+  const family =
+    real?.family ?? (person.accountId ? (people[person.accountId]?.family ?? null) : null)
   const sameFamily = person.accountId === authorAccountId || person.entry.via === 'host'
   let detail: string | null
   if (sameFamily || person.entry.via === 'same_family') detail = family
