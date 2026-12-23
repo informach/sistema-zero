@@ -58,19 +58,42 @@ Segue a proposta aprovada `docs/propostas/multiplayer-mp45-48-2026-12-23/` (pran
   jogando na sala de outra pessoa agora.", "Quem está na sala sai da partida agora." (uma pessoa),
   "A sala fecha agora." (ninguém), "outro responsável aprovou o pedido", "amigo de jogo", "sala da
   família", "Na sala de alguém da família" e os avisos "Pronto: …".
-- **Sala de alguém da família:** a resposta traz o perfil de quem abriu, mas o cartão ainda mostra
-  "alguém da família", porque a aba Limites não recebe os ids dos irmãos.
+- **Sem pronome no cadastro.** Conferi o Auth (`schema.ts`) e o Members: nenhum dos dois guarda
+  como tratar a pessoa (pronome ou gênero). O nome continua, como já estava aceito.
 
-## Fica de fora
+## Fechamento das pendências (23/12/2026, pedido dela: nenhuma pendência)
 
-- **Anfitriã na sala de outra pessoa:** se a criança recebeu a vez de anfitriã (quem abriu saiu),
-  "Tirar" responde `RULES_INVALID` e a tela mostra a frase de erro. A saída do anfitrião passa pela
-  troca de vez dentro da sala, e tirar pelo banco sem ela não foi provado.
-- **E2E Playwright:** o e2e do Família só roda com uma comunidade local isolada e uma conta
-  sintética logada; não há serviço de salas nesse ambiente. A tela tem teste de componente
-  (happy-dom) com as duas janelas, a recusa e o 404.
-- **Escola:** o aceite escolar próprio da MP-47 não entra (a Escola continua desligada no
-  Multiplayer).
+- **Nome do jogo.** A sala guarda o nome do projeto conferido na criação (`rooms.title`, até 60,
+  limpo como o Estúdio guarda; ver a MP-48). O cartão usa o nome de agora, da lista de jogos do
+  Estúdio (o responsável pode ter renomeado); sem ele, o nome guardado; sem os dois, "Um jogo de Ana".
+- **Irmãos.** A aba Limites recebe os irmãos com o perfil (`irmaosComId`, da leitura da família que
+  já existia). A sala de alguém da família diz o nome: "Na sala de Leo".
+- **Tirar a criança anfitriã.** Liberado. O banco tira o lugar, revoga os pedidos e bloqueia; a sala
+  aberta (`AuthoritativeRoom.remove`) passa a vez pelo mesmo caminho da saída de quem hospeda, também
+  quando a criança estava caída esperando voltar (o único trecho novo na sala: 4 linhas). Provado no
+  serviço (`tests/db/guardian-rooms.test.ts`) e na sala de verdade com o Colyseus
+  (`tests/integration/guardian-remove-host.test.ts`: conectada e caída).
+- **Ensaio no navegador.** `familia/e2e-multiplayer/supervisao.spec.ts`
+  (`playwright.multiplayer-supervisao.config.ts`), no job `multiplayer-online-browser`, com o
+  servidor `multiplayer/tests/e2e/supervision-stack.ts`: serviço de salas, borda e BFFs de verdade,
+  gente jogando por socket, e as telas de verdade empacotadas numa página simples. Encerra a sala de
+  Ana, tira Leo da sala de Tigre Azul 12, decide a denúncia e busca pelo nome no Admin; o banco
+  confirma cada passo.
+
+## Fica de fora (decisão de produto e contrato novo)
+
+- **Aceite escolar da MP-47.** Li o plano (`11-adequacao-familia-kids-escola.md`, seção 11, e a MP-47
+  do subplano 07): o painel da Escola é "somente em sua etapa e contrato próprios". Antes de abrir,
+  o plano exige contrato, vagas e funções da escola, autoridade escolar separada da guarda, aparelhos
+  escolares e isolamento por turma. Hoje o Multiplayer recusa a sessão da escola de propósito
+  (Etapa 5, decisão 5). Para implementar falta:
+  - **decisão de produto:** se o aluno joga online na escola, com quem (só a turma? a escola
+    inteira?) e qual função da equipe escolar encerra e tira (professora da turma, coordenação);
+  - **contrato novo no Core:** a visão e as ações da equipe escolar sobre as salas de uma turma
+    (`core/multiplayer/school-rooms`, por exemplo), com o escopo da instituição e da turma, além
+    dos dois contratos aprovados.
+  Parei aqui, como pedido. O teste do plano ("staff não encerra sala de perfil de outra escola") só
+  faz sentido com esse contrato.
 
 ## Testes
 
@@ -86,6 +109,8 @@ Aqui, um arquivo por vez (sandbox desligado):
 | `packages/familia/tests/salas-de-jogo.test.tsx` | 7 pass |
 | `packages/familia/tests/child-limits.test.tsx` | 19 pass |
 | `packages/familia/tests/multiplayer-responsavel.test.tsx` | 17 pass |
+| `packages/multiplayer/tests/integration/guardian-remove-host.test.ts` | só no CI (`ci-multiplayer`, Colyseus e banco reais) |
+| `packages/familia/e2e-multiplayer/supervisao.spec.ts` | só no CI (`multiplayer-online-browser`) |
 
 Negativos cobertos: responsável de outra família não vê, não encerra nem tira (banco real);
 responsável de verdade de outra criança apontando a sala dela, nada; a criança, o perfil dentro da

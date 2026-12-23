@@ -15,10 +15,12 @@ Vem depois da MP-47 ([`MP-47-salas-da-crianca-no-familia-20261223.md`](MP-47-sal
   conferido no relógio de verdade e o teste falhava desde 23/12/2026 12h UTC, também na staging).
 - **Core (aprovado por ela):** arquivo novo `core/src/multiplayer/admin-rooms.ts`, subpath
   `@sistemazero/core/multiplayer/admin-rooms`. Nenhum outro contrato novo. O editor não importa.
-- **Migration:** `packages/multiplayer/migrations/0019_moderation_decisions.sql`, gerada pelo
-  `db:generate` oficial (tabela num arquivo próprio, `schema-moderation.ts`, somado ao
-  `drizzle.config.ts`). ⚠️ A branch `feat/multiplayer-telas-crianca-20261223` também cria migration
-  no mesmo journal: quem integrar por último regenera a sua com o `db:generate`, sem `when` à mão.
+- **Migration (uma só):** `packages/multiplayer/migrations/0019_supervisao_e_admin.sql`, gerada
+  pelo `db:generate` oficial: a tabela `moderation_decisions` (arquivo próprio,
+  `schema-moderation.ts`, somado ao `drizzle.config.ts`), a coluna `rooms.title` e o índice
+  `rooms_created_at_idx` (as duas últimas em 4 linhas do `schema.ts`). ⚠️ A branch
+  `feat/multiplayer-telas-crianca-20261223` também cria migration no mesmo journal: a integração
+  regenera depois que as telas da criança entrarem na staging, sem `when` à mão.
 - **Variável nova:** nenhuma.
 
 ## O que funciona
@@ -58,28 +60,39 @@ Vem depois da MP-47 ([`MP-47-salas-da-crianca-no-familia-20261223.md`](MP-47-sal
 
 ## Diferenças conscientes da prancha
 
-- **O nome do jogo.** A sala guarda só o id do projeto salvo, e o Admin não tem rota para ler o
-  nome do projeto de uma criança. A coluna "Jogo" mostra "Jogo de Ana" e o motor embaixo. Para o
-  nome de verdade, falta a sala guardar o título na criação ou uma rota de leitura no Members
-  (fora do escopo; nenhuma das duas sem aprovação).
-- **"pela responsável" virou "por Marta Prado, responsável".** A tela não sabe o gênero de quem
-  aprovou. O nome real da criança de outra família entra entre parênteses depois do apelido
-  ("3 Coruja Verde 7 (Bia, criança da Família Prado, …)"), porque a equipe vê os nomes reais.
-- **A busca** filtra a página carregada (até 100 salas, ou as 50 denúncias mais novas, com os
-  filtros do servidor). Os nomes moram no Auth, não no serviço de salas.
+- **"pela responsável" virou "por Marta Prado, responsável".** Conferi o Auth e o Members: nenhum
+  guarda como tratar a pessoa. O nome real da criança de outra família entra entre parênteses depois
+  do apelido ("3 Coruja Verde 7 (Bia, criança da Família Prado, …)"), porque a equipe vê os nomes.
 - **Frases que a prancha não mostra:** os estados "Voltando" (sala retomando depois de uma queda),
-  "Decidida", "Encerrada", as frases de vazio e de decisão gravada, e as caixas de confirmação.
+  "Decidida", "Encerrada", as frases de vazio e de decisão gravada, "Muita gente com esse nome…",
+  "Os números não contam as N contas de teste marcadas." e as caixas de confirmação.
+
+## Fechamento das pendências (23/12/2026, pedido dela: nenhuma pendência)
+
+- **Nome do jogo: guardado na sala, na criação.** Escolhi a raiz no próprio serviço: ele já lê e
+  confere a cópia selada do projeto para compilar as regras, então o nome sai da mesma leitura
+  (`SavedProjectResolver` → `ResolvedRoomOrigin.title` → `rooms.title`), sem confiar no navegador
+  nem no BFF e sem rota nova no Members. Uma rota S2S no Members custaria uma ida por sala a cada
+  lista (e nomes de projetos de crianças circulando por mais um caminho), e o Admin ainda precisaria
+  saber o dono de cada projeto. O nome é só exibição (nada decide por ele); sala de publicação e
+  salas de antes ficam sem nome e a tela diz "Jogo de Ana".
+- **Busca no servidor, em todas as páginas.** A tela manda `q`; o BFF acha no Auth as contas e os
+  perfis pelo nome (a busca unificada de perfis, que já acha a criança e a família pelo
+  responsável, e a de contas), até 100 de cada, e manda ao serviço só os ids (`people`), o pedaço
+  do nome do jogo (`title`, com `%` e `_` como letras) e o começo do código. O serviço filtra em SQL
+  (OU entre os três) com o cursor de sempre. Mais de 100 achados: a tela pede para escrever mais.
+  Auth fora do ar: 503, nunca uma lista sem filtro.
+- **Uso sem as contas de teste.** As contas de teste da plataforma são as marcadas em Negócio (a
+  lista de exclusões do Payments, `listMetricsExclusions`; as marcadas só pelo e-mail são achadas no
+  Auth), a mesma régua dos Indicadores (`testAccountIds`). O BFF manda os ids
+  (`excludeAccountIds`, até 200) e o serviço tira as salas abertas por essas contas e quem jogava
+  nelas. Sem conferir a lista, o Uso não sai (503).
+- **Índice `rooms_created_at_idx`** para o Uso e a lista pelo intervalo de criação.
+- **Ensaio no navegador** com a sala de verdade: ver a MP-47.
 
 ## Fica de fora
 
-- **Fixtures de QA no Uso.** O serviço de salas não sabe quais contas são de teste; os números
-  contam todas as salas.
-- **Índice por `created_at` nas salas.** O uso varre as salas do intervalo pelo `created_at` sem
-  índice próprio. Criar o índice mexe em `schema.ts`, que a outra branch também muda; fica para a
-  integração, se a medição pedir.
 - **Custos em dinheiro** (MP-54), como diz o post-it.
-- **E2E Playwright:** o Admin não tem e2e no repositório e precisa da sessão da equipe e do serviço
-  de salas. A tela tem teste de componente (happy-dom) com a decisão, o motivo e o só leitura.
 
 ## Testes
 
@@ -95,6 +108,8 @@ Aqui, um arquivo por vez (sandbox desligado):
 | `packages/admin/tests/multiplayer-admin-bff.test.ts` | 8 pass |
 | `packages/admin/tests/multiplayer-admin-tela.test.tsx` | 4 pass |
 | `packages/admin/tests/nav.test.ts` | 23 pass |
+| `packages/multiplayer/tests/unit/room-title.test.ts` | 1 pass |
+| `packages/multiplayer/tests/db/admin-rooms.test.ts` (busca e uso) | só no CI (`ci-multiplayer`) |
 
 Negativos cobertos: Admin sem papel (cliente, professor, estudante) recusado no BFF, na borda e no
 serviço (antes de tocar o banco); a equipe sem administração lê e não age; sessão em nome de outro
@@ -104,7 +119,5 @@ e o convidado não alcançam as rotas do Admin.
 
 ## CI completo
 
-O run da versão anterior (`-b`) passou em `ci-multiplayer` (com os testes de banco desta entrega:
-`guardian-rooms.test.ts` 8 pass e `admin-rooms.test.ts` 5 pass no PostgreSQL real), `ci-pacotes`,
-`ci-demais` e nos e2e; o `typecheck-1` apontou os tipos do Admin e o `ci-banco` a bomba de tempo do
-Auth, os dois consertados. O run do SHA final da ref de QA fica no relatório da entrega.
+O run do SHA final da ref de QA (`qa/multiplayer-familia-admin-20261223-e`) fica no relatório da
+entrega.
