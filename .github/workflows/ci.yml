@@ -1774,6 +1774,14 @@ jobs:
           STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
         run: bunx playwright test --config playwright.python-pgzero-online.config.ts
 
+      # A mesma sala com o pygame-ce: o Sprite da criança vinculado (execução protegida), com a
+      # release de QA que traz `python-multiplayer-pygame-v1`.
+      - name: Sala online do pygame-ce com duas pessoas e o Python de verdade
+        working-directory: packages/studio
+        env:
+          STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
+        run: bunx playwright test --config playwright.python-pygame-online.config.ts
+
       - name: Publicar diagnóstico Playwright
         if: failure()
         uses: actions/upload-artifact@v4
@@ -1783,6 +1791,7 @@ jobs:
             packages/studio/.cache/multiplayer-online-results
             packages/studio/.cache/python-turtle-online-results
             packages/studio/.cache/python-pgzero-online-results
+            packages/studio/.cache/python-pygame-online-results
           retention-days: 7
           include-hidden-files: true
 

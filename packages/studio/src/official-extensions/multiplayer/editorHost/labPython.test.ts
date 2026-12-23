@@ -297,7 +297,7 @@ describe('laboratório do Multiplayer: pygame-ce', () => {
     return checked.value
   }
 
-  test('sem a marca do Core, nenhuma release abre o pygame-ce, nem a que declara tudo', async () => {
+  test('só a release com a marca do pygame-ce abre o pygame-ce, nunca a do Pygame Zero', async () => {
     const { createStudioRuntimeCatalog, createStudioRuntimeRelease } = await import(
       '@sistemazero/core/studio/runtime-catalog'
     )
@@ -348,7 +348,7 @@ describe('laboratório do Multiplayer: pygame-ce', () => {
     // O recurso do Pygame Zero não serve ao pygame-ce: cada motor exige a execução protegida dele.
     expect(pythonReleaseOpensMultiplayer(catalog, runtime, 'python-pgzero')).toBe(true)
     expect(pythonReleaseOpensMultiplayer(catalog, runtime, 'python-pygame')).toBe(false)
-    expect(PYTHON_MULTIPLAYER_ENGINE_FEATURES['python-pygame']).toBeNull()
+    expect(PYTHON_MULTIPLAYER_ENGINE_FEATURES['python-pygame']).toBe('python-multiplayer-pygame-v1')
   })
 
   test('a apresentação sai das regras, sem imagem, e passa na conferência do quadro protegido', () => {

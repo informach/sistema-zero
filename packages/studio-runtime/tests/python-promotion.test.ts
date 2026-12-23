@@ -422,7 +422,7 @@ test('Pygame Zero opens in the match only when the reviewed entry asks and the b
   ).toBe(false)
 })
 
-test('pygame-ce never opens in the match while the Core has no mark for its protected Sprite', async () => {
+test('pygame-ce opens in the match only over bytes that carry its protected Sprite', async () => {
   const f = await fixture('staging', [
     'turtle-compound-shapes',
     PYTHON_MULTIPLAYER_TURTLE_FEATURE,
@@ -439,7 +439,9 @@ test('pygame-ce never opens in the match while the Core has no mark for its prot
         multiplayerPygame: true,
       },
     }),
-  ).rejects.toThrow('O Core ainda não tem a marca da execução protegida do pygame-ce')
+  ).rejects.toThrow(
+    'A distribuição não contém o recurso Python do Multiplayer do pygame-ce (python-multiplayer-pygame-v1).',
+  )
   // E nunca sem o Multiplayer.
   await expect(
     preparePythonPromotion({

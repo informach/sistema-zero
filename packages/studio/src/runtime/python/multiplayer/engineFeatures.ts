@@ -14,6 +14,7 @@
  */
 import {
   PYTHON_MULTIPLAYER_PGZERO_FEATURE,
+  PYTHON_MULTIPLAYER_PYGAME_FEATURE,
   PYTHON_MULTIPLAYER_TURTLE_FEATURE,
   type StudioPythonRuntimeFeature,
 } from '@sistemazero/core/studio/python-runtime-features'
@@ -24,7 +25,7 @@ export const PYTHON_MULTIPLAYER_ENGINE_FEATURES: Readonly<
 > = Object.freeze({
   'python-turtle': PYTHON_MULTIPLAYER_TURTLE_FEATURE,
   'python-pgzero': PYTHON_MULTIPLAYER_PGZERO_FEATURE,
-  'python-pygame': null,
+  'python-pygame': PYTHON_MULTIPLAYER_PYGAME_FEATURE,
 })
 
 /** O nome do motor na frase que pede para atualizar o ambiente Python. */
