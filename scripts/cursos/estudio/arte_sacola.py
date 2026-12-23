@@ -186,7 +186,7 @@ def ficha(figura):
     """Ficha de 100 × 100."""
     if figura == 'estrela':
         s = bola_(50, 53, 45, '#c98a08') + bola_(50, 48, 45, '#ffd257') + bola_(50, 48, 36, '#fff3c4')
-        return s + [(estrela_d(50, 50, 28, .52), '#ffb020', '#c98a08', 4)] 
+        return s + [(estrela_d(50, 50, 28, .52), '#ffb020', '#c98a08', 4)]
     s = bola_(50, 53, 45, '#2747a8') + bola_(50, 48, 45, '#7f9bff') + bola_(50, 48, 36, '#e6ecff')
     return s + [(lua_d(48, 48, 25), '#5b7cfa', '#2747a8', 4)]
 
