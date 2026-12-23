@@ -38,7 +38,8 @@
                 "config": {
                   "mechanic": "aula_financas",
                   "cena": "guardar",
-                  "depois": "A tampa fechou. Quantas fichas vão aparecer quando a caixa abrir?"
+                  "depois": "A tampa fechou. Quantas fichas vão aparecer quando a caixa abrir?",
+                  "versaoCaixas": 2
                 },
                 "solution": {
                   "mechanic": "aula_financas",
@@ -66,7 +67,8 @@
                 "config": {
                   "mechanic": "aula_financas",
                   "cena": "prazo",
-                  "depois": "A Debinha comprou o picolé. Três dias depois, ela quer um suco. Qual caixa ajuda?"
+                  "depois": "A Debinha comprou o picolé. Três dias depois, ela quer um suco. Qual caixa ajuda?",
+                  "versaoCaixas": 2
                 },
                 "solution": {
                   "mechanic": "aula_financas",

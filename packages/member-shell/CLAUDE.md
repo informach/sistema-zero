@@ -129,8 +129,10 @@ investigação do avançado no índice do gabarito).
 - Educação financeira 4 (23/12/2026): a `Caixa` do `aula-financas.tsx` é a do vídeo, em camadas (fundo,
   fichas, frente e tampa; `aula-financas-caixas-arte.ts`, gerado por `scripts/cursos/estudio/arte_caixas.py`).
   Fechada, ela não desenha as fichas nem diz a quantidade no `aria-label`: a quantidade é a resposta.
-  `guardar` responde 2, 3 ou 4 (antes, quem trouxe a ficha) e nenhuma cena aceita mais de uma resposta:
-  o manifesto antigo da aula 4 deixa de valer, então importe o novo junto com o deploy. Tela:
+  Com `config.versaoCaixas = 2`, a criança escolhe entre 2, 3 e 4 fichas e, depois da compra,
+  só a caixa com cadeado ainda tem uma ficha. Publique o manifesto após atualizar o avaliador e a tela.
+  Nas tentativas sem esse campo, mantenha a pergunta sobre quem trouxe a ficha e as duas caixas válidas
+  depois de três dias. Confira a versão nova em
   `community-kids/e2e-scenes/faisca-caixas.spec.ts`.
 - Para ver as 27 aulas: `e2e-scenes/fixtures/serve.ts` do community-kids, `/faca-voce?aula=N`
   (Matemática) ou `?manifesto=computacao/N` e `?manifesto=educacao-financeira/N`, com `&momento=2`.
