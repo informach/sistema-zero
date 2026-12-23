@@ -64,10 +64,34 @@ export const PLAYGROUND_MULTIPLAYER_LAB = initialQuery.get('multiplayer-lab') ==
 // `?multiplayer-online=http://127.0.0.1:<porta>&pessoa=a` (junto com o laboratório): o ensaio da
 // sala online no navegador liga o editor ao BFF de teste (`multiplayer/tests/e2e/online-stack.ts`)
 // no lugar das rotas do app, como uma pessoa da equipe. Só endereços desta máquina.
+/**
+ * `?multiplayer-escola=<aula>.<bloco>&multiplayer-online=…&pessoa=a` (sem o laboratório): o ensaio do
+ * Multiplayer na escola. O editor faz o papel do Estúdio da aula do tablet, com a aba "Jogar com a
+ * turma" (`multiplayerRooms: 'school'`), e abre a sala pelo BFF do tablet do ensaio
+ * (`/api/escola/salas`) com o rascunho daquele bloco da aula.
+ */
+function playgroundMultiplayerSchool(): {
+  readonly lessonId: string
+  readonly blockId: string
+} | null {
+  const raw = initialQuery.get('multiplayer-escola') ?? ''
+  const match =
+    /^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/.exec(
+      raw,
+    )
+  return match?.[1] && match[2] ? { lessonId: match[1], blockId: match[2] } : null
+}
+export const PLAYGROUND_MULTIPLAYER_SCHOOL = playgroundMultiplayerSchool()
+
 function playgroundMultiplayerOnline(): { readonly base: string; readonly person: string } | null {
   const raw = initialQuery.get('multiplayer-online')
   const person = initialQuery.get('pessoa') ?? ''
-  if (!PLAYGROUND_MULTIPLAYER_LAB || !raw || !/^[a-z]$/.test(person)) return null
+  if (
+    !(PLAYGROUND_MULTIPLAYER_LAB || PLAYGROUND_MULTIPLAYER_SCHOOL) ||
+    !raw ||
+    !/^[a-z]$/.test(person)
+  )
+    return null
   let url: URL
   try {
     url = new URL(raw)

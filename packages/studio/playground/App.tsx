@@ -23,6 +23,7 @@ import {
   PLAYGROUND_ALL_BLOCKS,
   PLAYGROUND_MULTIPLAYER_LAB,
   PLAYGROUND_MULTIPLAYER_ONLINE,
+  PLAYGROUND_MULTIPLAYER_SCHOOL,
   PLAYGROUND_PEDAGOGICAL_BAND,
   PLAYGROUND_PREVIEW_SHELL_URL,
 } from './initialQuery'
@@ -32,7 +33,10 @@ import { createPlaygroundMultiplayerOnline } from './multiplayerOnline'
 
 /** A sala online do ensaio no navegador (`?multiplayer-online`), só com o laboratório ligado. */
 const PLAYGROUND_ONLINE = PLAYGROUND_MULTIPLAYER_ONLINE
-  ? createPlaygroundMultiplayerOnline(PLAYGROUND_MULTIPLAYER_ONLINE)
+  ? createPlaygroundMultiplayerOnline({
+      ...PLAYGROUND_MULTIPLAYER_ONLINE,
+      school: PLAYGROUND_MULTIPLAYER_SCHOOL,
+    })
   : undefined
 
 // Só para os e2e da gravação de SAÍDA (`?autosave-ms=600000`): segura o autosave do editor
@@ -429,6 +433,10 @@ function EditorScreen({
         showExamples
         multiplayerLab={PLAYGROUND_MULTIPLAYER_LAB}
         multiplayerOnline={PLAYGROUND_ONLINE}
+        // O ensaio do Multiplayer na escola: a aba "Jogar com a turma" do Estúdio da aula do tablet.
+        {...(PLAYGROUND_MULTIPLAYER_SCHOOL && PLAYGROUND_ONLINE
+          ? { multiplayerRooms: 'school' as const }
+          : {})}
         // Experiência completa no playground (defaults embarcados: terminal/IA OFF).
         // Projeto profissional força terminal + allowedModes:['code'] via a flag.
         features={
