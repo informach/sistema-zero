@@ -2,7 +2,7 @@
 
 Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md). Entregue os vídeos em `Vídeos/Sistema Zero - Estudio SVG/Faísca/Criação de Jogos/NN - Nome do jogo/` e mantenha os editáveis no acervo privado.
 
-São sete cursos curtos, com 36 clipes em 12 aulas, 474 planos e cerca de 35 minutos (tempo estimado pela fala). Eles seguem o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). A revisão que deu forma a esta versão está em [REVIEW.md](REVIEW.md).
+São sete cursos curtos, com 36 clipes em 12 aulas, 480 planos e cerca de 36 minutos (tempo estimado pela fala). Eles seguem o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). A revisão que deu forma a esta versão está em [REVIEW.md](REVIEW.md).
 
 | Ordem | Curso | A ideia | Vídeos | Tempo | Storyboard |
 | --- | --- | --- | --- | --- | --- |
@@ -12,7 +12,7 @@ São sete cursos curtos, com 36 clipes em 12 aulas, 474 planos e cerca de 35 min
 | 4 | De novo, de novo! | O que está dentro do bloco se repete | a04-p01 a p05 | 2 min 28 s + 1 min 49 s | [abrir](de-novo-de-novo.storyboard.md) |
 | 5 | Acende e apaga | A luz está apagada ou acesa | a05-p01 a p05 | 2 min 52 s + 2 min 30 s | [abrir](acende-e-apaga.storyboard.md) |
 | 6 | Pega três estrelas! | Encostou, ganhou. Juntou três, acabou | a06-p01 a p08 | 3 min 14 s + 3 min 08 s + 2 min 17 s | [abrir](pega-tres-estrelas.storyboard.md) |
-| 7 | Meu jogo na mesa 3D | Juntar o que já sabe | a07-p01 a p05 | 2 min 53 s + 2 min 10 s | [abrir](meu-jogo-na-mesa-3d.storyboard.md) |
+| 7 | Meu jogo na mesa 3D | Juntar o que já sabe | a07-p01 a p05 | 3 min 02 s + 2 min 09 s | [abrir](meu-jogo-na-mesa-3d.storyboard.md) |
 
 No estúdio de vídeo os sete formam um curso só, `criacao-de-jogos-faisca`, e cada curso tem um número de produção de 1 a 7. Os números 3, 4, 5 e 7 geram duas aulas para a criança; o 6 gera três. As falas para gravar estão em [vozes](../vozes/), uma por pessoa: Helena, Zappy, Dedé e Debinha.
 
@@ -242,6 +242,42 @@ bun scripts/cursos/estudio/unidade.ts lote criacao-de-jogos-faisca 6
 bun scripts/cursos/estudio/entregar-cena-viva.ts pega-tres-estrelas
 ```
 
+### Meu jogo na mesa 3D · duas aulas (a07-p01 a p05)
+
+O gato e a estrela passam para uma mesa 3D, e a criança junta o que já sabe: começar, encostar e tocar. Na aula 1, ela compara perto e longe, conta as casas até a estrela, leva o gato e faz a chegada valer um ponto com palma. Na aula 2, liga o toque ao pulo, muda uma coisa e envia o jogo. A pergunta do Zappy está em `fala-zappy-mesa-1`.
+
+**Aula 1 · O gato ganha a estrela** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-7-2026-12-23T22-21-28-189Z-eb6070.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-7-2026-12-23T22-21-28-189Z-eb6070.pt-BR.vtt) · [Manifesto](../meu-jogo-na-mesa-3d/aula-1.manifesto.json)
+
+| Parte | Início no MP4 | Quadro a 30 fps | Voz da Helena |
+| --- | --- | --- | --- |
+| 1 | 00:00.000 | 0 | `voz-e147e1294ace514252066cf2` |
+| 2 | 00:58.033 | 1741 | `voz-3139e05472009ead137462ab` |
+| 3 | 02:03.100 | 3693 | `voz-025273ef3a5f6c9c26385316` |
+
+**Aula 2 · O jogo do seu jeito** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-7-2026-12-23T22-22-05-640Z-6e2ec1.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-7-2026-12-23T22-22-05-640Z-6e2ec1.pt-BR.vtt) · [Manifesto](../meu-jogo-na-mesa-3d/aula-2.manifesto.json)
+
+| Parte | Início no MP4 | Quadro a 30 fps | Voz da Helena |
+| --- | --- | --- | --- |
+| 4 | 00:00.000 | 0 | `voz-9ede7290b1d3d4c9f2285dd5` |
+| 5 | 01:03.567 | 1907 | `voz-5cf3550d821c8e12e36c6895` |
+
+Os quadros contam a partir de zero em cada MP4. As partes têm 45 quadros de margem de cada lado. Veja as [notas de câmera](aula-07.camera.json) e o [roteiro](../roteiros/meu-jogo-na-mesa-3d.md).
+
+- A mesa de brinquedos e a mesa do jogo saem de [`arte_mesa_3d.py`](../../../../../scripts/cursos/estudio/arte_mesa_3d.py). O chão, as casas e as figuras usam as medidas do palco de verdade.
+- Na parte 1, a mão aponta a bandeira e o gato sem apertar. Quem começa o jogo é a criança. No jogo pronto, a estrela fica a três casas, e o Andar mostra 3.
+- Na parte 2, o primeiro teste anda uma casa e para antes da estrela. Só depois a criança troca o número. O gato chega e o placar continua vazio, porque ganhar é assunto da parte 3.
+- Na parte 5, o sino é escolhido, toca na chegada, e só então a mesa volta ao jogo da criança, com a palma e sem a Carinha.
+- As cinco tomadas têm as marcas de palavra corrigidas pelo som em `VOZES`. Ao trocar uma gravação, confira de novo.
+- Um filme aceita até 2.000 objetos SVG. "Objeto SVG inválido ou ID duplicado" quer dizer que passou disso. A receita usa uma mesa e um conjunto de blocos para a parte inteira (`persistir`).
+
+```bash
+python -B scripts/cursos/estudio/insumos.py
+python -B scripts/cursos/estudio/receita_mesa_3d.py          # ou só uma parte: ... 3
+bun test docs/aulas-interativas-tecnico/qa/meu-jogo-na-mesa-3d-producao.test.ts
+bun scripts/cursos/estudio/unidade.ts lote criacao-de-jogos-faisca 7
+bun scripts/cursos/estudio/entregar-cena-viva.ts meu-jogo-na-mesa-3d
+```
+
 ## Ensaio antes da voz
 
 O ensaio monta o clipe com o tempo estimado da fala. O filme dele é mudo e serve para conferir desenho, gesto e câmera antes de gastar uma gravação.
@@ -334,16 +370,18 @@ Use os minutos da edição de 23/12/2026 como referência. Após trocar uma toma
 | 06 · O gato corre e pula | 00:15, 00:37 e 02:48 | A Debinha inicia “Hoje quem começa sou eu!” sozinha. Acompanhar os encontros no palco, depois os três passos com três pulos. |
 | 06 · Encostou, ganhou | 00:15, 01:55, 02:17 e 02:41 | Comparar a estrela fugindo sem ponto, o placar mudando, a rodada sem som e a rodada com palmas. O estado acompanha o jogo. |
 | 06 · A festa das três estrelas | 00:38, 00:54 e 01:38 | Conferir o erro de fazer a festa no primeiro ponto, a correção para três e a pergunta do Zappy na troca de cenário. |
+| 07 · O gato ganha a estrela | 00:34, 01:34, 01:45 e 02:39 | Fazer perto e longe com os braços. Ver o gato parar uma casa antes, depois chegar sem ponto e, na parte 3, chegar com ponto e palma. |
+| 07 · O jogo do seu jeito | 00:12, 00:40, 00:47, 01:31 e 01:51 | Tocar no gato sem resposta, ver os dois pulos inteiros, pular junto, ouvir o Zappy sozinho e o sino depois do ponto. |
 
 ## Conferir
 
 ```bash
 python docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/conferir.py
 bun docs/aulas-interativas-tecnico/qa/gerar-faixa-faisca-cena-viva.ts     # storyboards, manifestos, roteiros e vozes
-bun test docs/aulas-interativas-tecnico/qa/faixa-faisca-cena-viva.test.ts docs/aulas-interativas-tecnico/qa/oi-gato-producao.test.ts docs/aulas-interativas-tecnico/qa/toca-que-eu-pulo-producao.test.ts docs/aulas-interativas-tecnico/qa/o-caminho-da-estrela-producao.test.ts docs/aulas-interativas-tecnico/qa/de-novo-de-novo-producao.test.ts
+bun test docs/aulas-interativas-tecnico/qa/faixa-faisca-cena-viva.test.ts docs/aulas-interativas-tecnico/qa/oi-gato-producao.test.ts docs/aulas-interativas-tecnico/qa/toca-que-eu-pulo-producao.test.ts docs/aulas-interativas-tecnico/qa/o-caminho-da-estrela-producao.test.ts docs/aulas-interativas-tecnico/qa/de-novo-de-novo-producao.test.ts docs/aulas-interativas-tecnico/qa/pega-tres-estrelas-producao.test.ts docs/aulas-interativas-tecnico/qa/meu-jogo-na-mesa-3d-producao.test.ts
 ```
 
-O teste dos passos leva cerca de dois minutos com os sete cursos (dá para dividir por curso) e guarda uma foto de cada parte em `.cache/estudio-aulas/passos-cena-viva`:
+O teste dos passos leva cerca de dois minutos com os sete cursos (dá para dividir por curso) e guarda uma foto de cada parte em `.cache/estudio-aulas/passos-cena-viva`. Ele também acusa se um grupo de blocos sair do lugar quando a criança toca em outro bloco da gaveta:
 
 ```bash
 bun run --cwd packages/studio dev -- --port 5193 --host 127.0.0.1 --strictPort

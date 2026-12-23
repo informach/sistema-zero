@@ -5,7 +5,7 @@ COLUNA e LINHA são o passo de uma casa. O `arte_cena_viva.py` chama este arquiv
 """
 import re
 
-from arte_cena_viva import grava, n
+from arte_cena_viva import SAIDA, grava, n
 from arte_oi_gato import dentro
 
 A = 'faisca-cv-meu-jogo-na-mesa-3d-'
@@ -131,7 +131,27 @@ def brinquedos():
     grava('mesa-lugar', '<ellipse cx="110" cy="26" rx="102" ry="20" fill="#ffffff" fill-opacity=".45" stroke="#d1803f" stroke-width="6" stroke-dasharray="17 13" stroke-linecap="round"/>', 220, 52)
 
 
+def andar_tres():
+    """O Andar com 3 casas, como no jogo pronto: a largura cresce do 1 para o 2 o mesmo tanto que do 2 para o 3."""
+    base = SAIDA / 'faisca-cv-meu-jogo-na-mesa-3d-bloco-01-andar.svg'
+    um, dois, menu = (base.with_name(base.name.replace('bloco-01-andar', n)).read_text('utf8') for n in ('um-andar', 'bloco-01-andar', 'menu-casas'))
+    algarismo = r'<path transform="translate\(1\.8 36\.22\)" d="[^"]*"'
+    casa = '<rect x="48" y="17"'
+    a = re.sub(algarismo, '@', um)
+    b = re.sub(algarismo, '@', re.sub(casa + '[^>]*/>', '', dois))
+    num = r'-?\d*\.?\d+'
+    na, nb = re.findall(num, a), re.findall(num, b)
+    assert len(na) == len(nb) and re.sub(num, '', a) == re.sub(num, '', b)
+    fila = iter(f'{2 * float(y) - float(x):.4f}'.rstrip('0').rstrip('.') if x != y else y for x, y in zip(na, nb))
+    s = re.sub(num, lambda _: next(fila), b)
+    s = s.replace('@', re.findall(algarismo, menu)[2])
+    primeira = re.search('<rect x="30" y="17"[^>]*/>', s)[0]
+    s = s.replace(primeira, primeira + ''.join(primeira.replace('x="30"', f'x="{x}"') for x in (48, 66)))
+    (SAIDA / 'faisca-cv-mesa-andar-tres.svg').write_text(s, 'utf8', newline='\n')
+
+
 def gerar():
+    andar_tres()
     palco()
     jogo_pronto()
     editor()

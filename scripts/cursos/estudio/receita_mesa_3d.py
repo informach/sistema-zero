@@ -319,7 +319,7 @@ def parte1():
     for i, (a, b, x, y, r) in enumerate([(42.45, 43.0, gx, gy - 62, 1.72), (43.4, 44.2, ex, ey - 62, 1.3), (46.1, 47.0, gx, gy - 62, 1.72), (48.0, 48.8, ex, ey - 62, 1.3),
                                          (49.4, 51.4, jx + 56 * jk, jy + 50 * jk, .98), (51.55, 54.4, gx, gy - 62, 1.72)]):
         c.peca('contorno-pista' + str(i), 'contorno-redondo', x - r * 60, y - r * 60, r, de=t(a), ate=t(b), seca=True)
-    for i, arte in enumerate((COMECAR, ANDAR)):
+    for i, arte in enumerate((COMECAR, 'mesa-andar-tres')):
         c.peca(f'bloco-mesmo{i}', arte, 698, 698 + 59.5 * i, .85, de=t(44.35), ate=t(46.0))
     c.mao(t(49.0), (t(49.75), (jx + 56 * jk, jy + 56 * jk), False), (t(51.75), (gx + 4, gy - 40), False), sai=t(52.5), fora=(jx + 420, 1120))
     c.plano('conjunto', H, de=t(38.42), ate=t(41.7))
