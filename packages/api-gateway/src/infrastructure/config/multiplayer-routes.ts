@@ -211,6 +211,21 @@ export function multiplayerGatewayFromEnv(
         pathPattern: '/multiplayer/v1/admissions/:requestId',
         rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
       },
+      {
+        // MP-45: quem pediu cancela o próprio pedido que ainda espera (o serviço confere o dono).
+        ...room,
+        id: 'multiplayer-admission-cancel',
+        pathPattern: '/multiplayer/v1/admissions/:requestId/cancel',
+        rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        // MP-45: os lugares da sala (número, rótulo, quem abriu, você), só para quem tem lugar.
+        ...room,
+        id: 'multiplayer-room-roster',
+        methods: ['GET'],
+        pathPattern: '/multiplayer/v1/rooms/:roomId/roster',
+        rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      },
       // O responsável da criança de outra família (Etapa 5.3b): os pedidos que esperam por ele e
       // os vínculos de confiança de uma criança, a decisão de um pedido e o desfazer de um
       // vínculo. Quem confere a guarda é o serviço (pelo Members); a trava da equipe vale aqui

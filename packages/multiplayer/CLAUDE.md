@@ -96,6 +96,15 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   hospeda: `MembersHostingPolicy.authorizeRoom` recusa sem perguntar, a construção recusa a sessão
   delegada e `transferHost` pula o lugar de convidado. Apagar o convidado (Auth) manda o aviso
   `profile_archived` pelo convidado e a reconferência do lugar o tira.
+- **Telas da criança (MP-45, migration 0019).** `POST /v1/admissions/:id/cancel`: quem pediu
+  cancela o próprio pedido que ainda espera (`cancelled`; o já decidido volta como está; de outra
+  pessoa, `INVITE_INVALID`). `GET /v1/rooms/:id/roster`: os lugares para quem TEM lugar (número,
+  rótulo, quem abriu, você), com nomes só para a família da sala (`rooms.host_label`, gravado na
+  criação pela sessão, e os rótulos dos pedidos) e apelidos públicos (`PlayPeople`) para quem é de
+  fora ou convidado; sem a fonte dos apelidos, indisponível. Reações (`mp.react` → `mp.reaction`,
+  `@sistemazero/core/multiplayer/reactions`): seis prontas, uma a cada 2 s por PESSOA (o mapa
+  `#lastReaction` sobrevive à troca de conexão), repassadas a todos com o lugar; não passam pelo
+  kernel nem pelo diário. Rotas novas também em `ROOMS_HTTP_ROUTES` (o roteador do Colyseus).
 - **Quem pode jogar** é só a porta `HostingPolicy`. Na construção, `ConstructionTeamPolicy` (só a
   equipe, falando por si mesma). Não espalhe regra de direito pelos serviços.
 - **Identidade** só dos `x-auth-*` da borda e do `x-internal-token`. Na sessão de perfil,

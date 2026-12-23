@@ -135,6 +135,44 @@ dbTest(
 )
 
 dbTest(
+  'MP-45: reação pronta vai a todos com o número do lugar, uma a cada 2 s por pessoa, sem texto livre',
+  async () => {
+    const harness = await rooms()
+    const { host, roomId, generation } = await openRoom(harness, race2d)
+    const players = [host, new Player(harness), new Player(harness)]
+    for (const player of players) await player.join(roomId, generation)
+    const second = players[1]!
+    second.send(ROOM_CLIENT_MESSAGES.react, { reaction: 'boa' })
+    await until(
+      () => players.every((player) => player.reactions.length === 1),
+      'a reação chegou a todos',
+    )
+    for (const player of players)
+      expect(player.reactions).toEqual([{ slot: second.slot, reaction: 'boa' }])
+    // Logo em seguida: recusada pelo limite, e ninguém recebe.
+    second.send(ROOM_CLIENT_MESSAGES.react, { reaction: 'haha' })
+    await until(() => second.refused.some((r) => r.code === 'RATE_LIMITED'), 'limite de 2 s')
+    // Texto livre, reação fora da lista ou campo a mais: fora do protocolo.
+    host.send(ROOM_CLIENT_MESSAGES.react, { reaction: 'oi, me chama' })
+    host.send(ROOM_CLIENT_MESSAGES.react, { reaction: 'boa', text: 'oi' })
+    await until(
+      () => host.refused.filter((r) => r.code === 'PROTOCOL_MISMATCH').length >= 2,
+      'recusas de formato',
+    )
+    // Outra pessoa reage na hora: o limite é por pessoa.
+    players[2]!.send(ROOM_CLIENT_MESSAGES.react, { reaction: 'uau' })
+    await until(() => host.reactions.length === 2, 'a reação de outra pessoa')
+    expect(host.reactions[1]).toEqual({ slot: players[2]!.slot, reaction: 'uau' })
+    // Passados os 2 s, a mesma pessoa reage de novo.
+    await new Promise((resolve) => setTimeout(resolve, limits.reactionIntervalMs + 50))
+    second.send(ROOM_CLIENT_MESSAGES.react, { reaction: 'valeu' })
+    await until(() => host.reactions.length === 3, 'a segunda reação depois do intervalo')
+    expect(players.every((player) => player.closedWith === null)).toBe(true)
+  },
+  60_000,
+)
+
+dbTest(
   'reconexão dentro do prazo conserva lugar e época; quem não volta sai da partida',
   async () => {
     const harness = await rooms()

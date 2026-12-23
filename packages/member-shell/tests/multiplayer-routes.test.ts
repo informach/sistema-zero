@@ -985,6 +985,47 @@ describe('BFF dos convites (Etapa 5.3a, só a equipe)', () => {
   })
 })
 
+describe('BFF da criança chamada (MP-45): cancelar o pedido e ver os lugares', () => {
+  const requestId = 'b0000000-0000-4000-8000-0000000000bb'
+  test('cancelar e os lugares seguem para a borda pela sessão de quem pede, sem corpo', async () => {
+    const s = setup()
+    const cancelled = await s.routes.cancelAdmission.POST(post({ profileId: 'outro' }), {
+      params: Promise.resolve({ requestId }),
+    })
+    expect(cancelled.status < 400).toBe(true)
+    await s.routes.roster.GET(post({}), ctx)
+    expect(s.calls.map((call) => [call.kind, call.opts.method, call.path, call.opts.body])).toEqual(
+      [
+        ['jwt', 'POST', `/multiplayer/v1/admissions/${requestId}/cancel`, {}],
+        ['jwt', 'GET', `/multiplayer/v1/rooms/${roomId}/roster`, undefined],
+      ],
+    )
+  })
+  test('id inválido não chega à borda; sem sessão, 401', async () => {
+    const s = setup()
+    expect(
+      (
+        await s.routes.cancelAdmission.POST(post({}), {
+          params: Promise.resolve({ requestId: 'x' }),
+        })
+      ).status,
+    ).toBe(400)
+    expect(
+      (await s.routes.roster.GET(post({}), { params: Promise.resolve({ roomId: 'x' }) })).status,
+    ).toBe(400)
+    expect(s.calls).toEqual([])
+    const anonymous = setup({ session: null })
+    expect(
+      (
+        await anonymous.routes.cancelAdmission.POST(post({}), {
+          params: Promise.resolve({ requestId }),
+        })
+      ).status,
+    ).toBe(401)
+    expect(anonymous.calls).toEqual([])
+  })
+})
+
 describe('BFF da expulsão (Etapa 5.3c, só a equipe)', () => {
   const profileId = 'c0000000-0000-4000-8000-0000000000cc'
   const kickCtx = (room = roomId, person = profileId) => ({

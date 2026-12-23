@@ -39,6 +39,7 @@ export type InvitationResolved = z.infer<typeof InvitationResolvedSchema>
 /**
  * `guardian_pending` (5.3b): o pedido de uma criança de OUTRA família espera o responsável DELA
  * aprovar antes de chegar a quem hospeda (aí vira `pending`). O prazo do pedido continua o mesmo.
+ * `cancelled` (MP-45, 23/12/2026): quem pediu desistiu ("Cancelar o pedido") enquanto esperava.
  */
 export const ADMISSION_STATUSES = [
   'pending',
@@ -47,7 +48,16 @@ export const ADMISSION_STATUSES = [
   'revoked',
   'expired',
   'guardian_pending',
+  'cancelled',
 ] as const
+
+/**
+ * Quem pediu cancela o próprio pedido (MP-45): `POST /v1/admissions/:id/cancel`, sem corpo, pela
+ * sessão de quem pediu (a identidade nunca vem do corpo). Só o pedido que ainda espera
+ * (`pending` ou `guardian_pending`) vira `cancelled`; o que já tem situação final volta como
+ * está. A resposta é a mesma `AdmissionRequestView` da consulta.
+ */
+export const ADMISSION_CANCEL_ACTION = 'cancel'
 
 /**
  * O pedido visto por quem pediu. A sala (id e geração) só aparece depois de aprovado: antes disso,

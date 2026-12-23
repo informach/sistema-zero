@@ -333,6 +333,28 @@ describe('host do navegador (MP-21): a sala online pela borda', () => {
     expect(session.control('start')).toBe(false)
   })
 
+  test('MP-45: a reação pronta sai pelo protocolo, e as dos outros chegam a quem assina', async () => {
+    const r = rig()
+    const session = await createHostSession(r.config)
+    const room = r.connections[0]!
+    const seen: unknown[] = []
+    const stop = session.subscribeReactions((event) => seen.push(event))
+    expect(session.react('boa')).toBe(true)
+    expect(room.ofType(ROOM_CLIENT_MESSAGES.react)).toEqual([{ reaction: 'boa' }])
+    // Fora da lista não sai (nada de texto livre).
+    expect(session.react('oi' as never)).toBe(false)
+    expect(room.ofType(ROOM_CLIENT_MESSAGES.react)).toHaveLength(1)
+    room.emit(ROOM_SERVER_MESSAGES.reaction, { slot: 2, reaction: 'valeu' })
+    // Formato errado não vira reação.
+    room.emit(ROOM_SERVER_MESSAGES.reaction, { slot: 2, reaction: 'valeu', name: 'Ana' })
+    room.emit(ROOM_SERVER_MESSAGES.reaction, { slot: 9, reaction: 'valeu' })
+    stop()
+    room.emit(ROOM_SERVER_MESSAGES.reaction, { slot: 3, reaction: 'uau' })
+    expect(seen).toEqual([{ slot: 2, reaction: 'valeu' }])
+    await session.close()
+    expect(session.react('boa')).toBe(false)
+  })
+
   test('mensagem fora do formato da sala é ignorada, sem virar estado', async () => {
     const r = rig()
     const session = await createHostSession(r.config)

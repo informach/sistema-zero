@@ -12,9 +12,7 @@ import {
 // verdade roda num DOM próprio, em `fixtures/multiplayer-pedido.fixture.tsx`.
 
 const janela = (tipo: Parameters<typeof JanelaDoPedidoDeJogo>[0]['janela']) =>
-  renderToStaticMarkup(
-    <JanelaDoPedidoDeJogo janela={tipo} hostLabel="Tigre Azul 12" onBotao={() => {}} />,
-  )
+  renderToStaticMarkup(<JanelaDoPedidoDeJogo janela={tipo} onBotao={() => {}} />)
 
 describe('a janela de cada situação do pedido', () => {
   test('a situação escolhe a janela; aprovado não tem janela', () => {
@@ -23,15 +21,18 @@ describe('a janela de cada situação do pedido', () => {
     expect(janelaDoPedido('approved')).toBeNull()
     for (const status of ['denied', 'expired', 'revoked'] as const)
       expect(janelaDoPedido(status)).toBe('nao-deu')
+    // MP-45: o pedido que a própria criança cancelou não abre janela nenhuma.
+    expect(janelaDoPedido('cancelled')).toBeNull()
     expect(situacaoFinal('pending')).toBe(false)
     expect(situacaoFinal('expired')).toBe(true)
+    expect(situacaoFinal('cancelled')).toBe(true)
   })
 
   test('esperando o responsável: "Pedido enviado"', () => {
     const html = janela('esperando-responsavel')
     expect(html).toContain('Pedido enviado')
     expect(html).toContain(
-      'Quem cuida de você na sua conta precisa deixar você jogar com Tigre Azul 12. Avisamos agora.',
+      'Quem cuida de você na sua conta precisa deixar você jogar com quem abriu a sala. Avisamos agora.',
     )
     expect(html).toContain('Pode continuar criando enquanto espera. Você vê a resposta aqui.')
     expect(html).toContain('Cancelar o pedido')
@@ -42,7 +43,7 @@ describe('a janela de cada situação do pedido', () => {
     const html = janela('esperando-sala')
     expect(html).toContain('Seu responsável deixou')
     expect(html).toContain(
-      'Agora Tigre Azul 12 precisa abrir a porta da sala. Quando abrir, o jogo começa aqui.',
+      'Agora quem abriu a sala precisa abrir a porta da sala. Quando abrir, o jogo começa aqui.',
     )
     expect(html).toContain('Na sala, você conversa com reações prontas.')
     expect(html).toContain('Cancelar o pedido')
@@ -56,7 +57,7 @@ describe('a janela de cada situação do pedido', () => {
     )
     expect(html).toContain('Se quiser, peça outro convite mais tarde.')
     expect(html).toContain('Voltar para o meu jogo')
-    expect(html).not.toContain('Tigre Azul 12')
+    expect(html).not.toContain('quem abriu a sala')
     expect(html).not.toMatch(/responsável/)
   })
 })
@@ -78,7 +79,7 @@ test('acompanha o pedido de verdade (DOM próprio)', async () => {
       new Response(child.stderr).text(),
     ])
     expect(code, out + err).toBe(0)
-    expect(out + err).toMatch(/5 pass/)
+    expect(out + err).toMatch(/7 pass/)
   } finally {
     clearTimeout(timer)
     if (child.exitCode === null) child.kill()

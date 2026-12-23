@@ -279,6 +279,8 @@ export class Player {
   /** Quando cada estado chegou (relógio do processo do teste). */
   snapshotTimes: number[] = []
   refused: RoomRefusedMessage[] = []
+  /** MP-45: as reações que a sala repassou a este jogador. */
+  reactions: unknown[] = []
   acks: string[] = []
   closedWith: number | null = null
   slot: number | null = null
@@ -328,6 +330,9 @@ export class Player {
     room.onMessage(ROOM_SERVER_MESSAGES.snapshot, (snapshot: ConfirmedSnapshot) => {
       this.snapshots.push(snapshot)
       this.snapshotTimes.push(performance.now())
+    })
+    room.onMessage(ROOM_SERVER_MESSAGES.reaction, (reaction: unknown) => {
+      this.reactions.push(reaction)
     })
     room.onMessage(ROOM_SERVER_MESSAGES.refused, (refused: RoomRefusedMessage) => {
       this.refused.push(refused)

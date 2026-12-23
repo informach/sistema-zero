@@ -39,6 +39,10 @@ const KICK_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/participants\/([0-9a-f-]{36})
 /** Quem está na sala (o "Na sala" de quem hospeda): só leitura do banco. */
 const PARTICIPANTS_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/participants$/i
 const ADMISSION_ROUTE = /^\/v1\/admissions\/([0-9a-f-]{36})$/i
+/** Quem pediu cancela o próprio pedido que ainda espera (MP-45). */
+const ADMISSION_CANCEL_ROUTE = /^\/v1\/admissions\/([0-9a-f-]{36})\/cancel$/i
+/** Os lugares da sala para quem tem lugar nela (MP-45): o número, o rótulo, quem abriu, você. */
+const ROSTER_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/roster$/i
 /**
  * O responsável da criança de outra família (5.3b): os pedidos que esperam por ele e os vínculos
  * de confiança de uma criança, a decisão de um pedido e o desfazer de um vínculo.
@@ -386,6 +390,16 @@ export function createHttpApi(deps: HttpApiDeps) {
           .catch(() => undefined)
         return json(200, result)
       }
+      const cancelled = ADMISSION_CANCEL_ROUTE.exec(url.pathname)
+      if (cancelled) {
+        if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+        return json(200, await service.cancel(actor, cancelled[1] as string))
+      }
+      const roster = ROSTER_ROUTE.exec(url.pathname)
+      if (roster) {
+        if (request.method !== 'GET') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+        return json(200, await service.roster(actor, roster[1] as string))
+      }
       const admission = ADMISSION_ROUTE.exec(url.pathname)
       if (admission) {
         if (request.method !== 'GET') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
@@ -443,6 +457,8 @@ export function createHttpApi(deps: HttpApiDeps) {
       PARTICIPANTS_ROUTE.exec(url.pathname) ??
       INVITE_ROUTE.exec(url.pathname) ??
       ADMISSION_ROUTE.exec(url.pathname) ??
+      ADMISSION_CANCEL_ROUTE.exec(url.pathname) ??
+      ROSTER_ROUTE.exec(url.pathname) ??
       KICK_ROUTE.exec(url.pathname) ??
       REPORT_ROUTE.exec(url.pathname) ??
       GUARDIAN_CHILD_ROUTE.exec(url.pathname) ??

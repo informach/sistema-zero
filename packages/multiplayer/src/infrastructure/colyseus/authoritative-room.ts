@@ -4,6 +4,7 @@ import {
   type MultiplayerErrorCode,
   type PlayerSlot,
 } from '@sistemazero/core/multiplayer'
+import { type RoomReactionEvent, reactionAllowedAt } from '@sistemazero/core/multiplayer/reactions'
 import { roomOriginAuthor } from '@sistemazero/core/multiplayer/room-origin'
 import {
   parseRoomClientMessage,
@@ -163,6 +164,11 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     readonly #bindings = new Map<string, Binding>()
     readonly #bySession = new Map<string, string>()
     readonly #ready = new Set<PlayerSlot>()
+    /**
+     * MP-45: a última reação ACEITA de cada pessoa (perfil), no relógio da sala. Por pessoa, não por
+     * conexão: voltar de uma queda não abre outra reação antes dos 2 segundos.
+     */
+    readonly #lastReaction = new Map<string, number>()
     /** Contador de conexões consumidas por perfil: a queda de uma conexão antiga não vale. */
     readonly #connections = new Map<string, number>()
     /** Quando cada perfil consumiu a última reserva (a conexão ainda pode estar entrando). */
@@ -550,6 +556,20 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
           authority.receiveInput(seat.slot, seat.seatEpoch, message.value)
           return
         }
+        if (message.type === ROOM_CLIENT_MESSAGES.react) {
+          // Uma reação a cada 2 s por pessoa (MP-45); a recusa não conta como reação.
+          const last = this.#lastReaction.get(binding.seat.profileId) ?? null
+          if (!binding.budget.action(at) || !reactionAllowedAt(last, at)) {
+            this.#refuse(client, 'RATE_LIMITED')
+            return
+          }
+          this.#lastReaction.set(binding.seat.profileId, at)
+          this.#broadcastReaction({
+            slot: binding.seat.slot as RoomReactionEvent['slot'],
+            reaction: message.value.reaction,
+          })
+          return
+        }
         if (!binding.budget.action(at)) {
           this.#refuse(client, 'RATE_LIMITED', operationId)
           return
@@ -806,6 +826,18 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         }
         binding.client.send(ROOM_SERVER_MESSAGES.snapshot, delivery.snapshot)
         binding.needsSnapshot = false
+      }
+    }
+
+    /**
+     * A reação vai a todos os jogadores conectados (inclusive quem reagiu), só com o número do
+     * lugar. Não passa pelo kernel nem pelo diário: é conversa da sala, não estado do jogo. Quem
+     * desligou "Mostrar as reações dos outros" esconde na própria tela.
+     */
+    #broadcastReaction(event: RoomReactionEvent) {
+      for (const binding of this.#bindings.values()) {
+        if (!this.#bySession.has(binding.client.sessionId)) continue
+        binding.client.send(ROOM_SERVER_MESSAGES.reaction, event)
       }
     }
 

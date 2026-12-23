@@ -59,6 +59,8 @@ function fakeSession() {
       controls.push(type)
       return true
     },
+    react: () => true,
+    subscribeReactions: () => () => {},
     closed,
     async close() {
       closes++

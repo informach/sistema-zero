@@ -684,6 +684,40 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
         )
       },
     },
+    /**
+     * Quem pediu cancela o próprio pedido que ainda espera (MP-45, "Cancelar o pedido"). Sem corpo:
+     * a identidade é a da sessão, e o serviço confere que o pedido é de quem cancela.
+     */
+    cancelAdmission: {
+      async POST(_request: Request, context: RequestContext) {
+        const session = await deliverySession()
+        if (session instanceof Response) return session
+        const { requestId } = await context.params
+        const parsed = RoomId.safeParse(requestId)
+        if (!parsed.success) return invalid()
+        return passthrough(
+          await deps.gateway.gatewayFetch(
+            `/multiplayer/v1/admissions/${parsed.data.toLowerCase()}/cancel`,
+            { method: 'POST', body: {} },
+          ),
+        )
+      },
+    },
+    /**
+     * Os lugares da sala para quem tem lugar nela (MP-45): o número, o rótulo, quem abriu e você.
+     * Quem é de fora da família da sala só recebe apelidos (o serviço decide).
+     */
+    roster: {
+      async GET(_request: Request, context: RoomContext) {
+        const session = await deliverySession()
+        if (session instanceof Response) return session
+        const roomId = await roomOf(context)
+        if (!roomId) return invalid()
+        return passthrough(
+          await deps.gateway.gatewayFetch(room(roomId, 'roster'), { method: 'GET' }),
+        )
+      },
+    },
     /** Os pedidos da criança que esperam o responsável (5.3b). */
     guardianAdmissions: {
       async GET(_request: Request, context: ChildContext) {

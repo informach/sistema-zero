@@ -63,6 +63,19 @@ test('a lista de quem hospeda tem no máximo oito pedidos e só o nome de exibi�
   ).toBe(false)
 })
 
+test('o pedido cancelado por quem pediu (MP-45) nunca mostra a sala', () => {
+  const id = '11111111-1111-4111-a111-111111111111'
+  expect(
+    AdmissionRequestViewSchema.safeParse({ request: { id, status: 'cancelled', room: null } })
+      .success,
+  ).toBe(true)
+  expect(
+    AdmissionRequestViewSchema.safeParse({
+      request: { id, status: 'cancelled', room: { roomId: id, generation: 1 } },
+    }).success,
+  ).toBe(false)
+})
+
 // Etapa 5.3b: outra família, a decisão do responsável e o vínculo de confiança.
 test('o pedido de outra família espera o responsável antes de quem hospeda', () => {
   const id = '11111111-1111-4111-a111-111111111111'

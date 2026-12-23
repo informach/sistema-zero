@@ -375,6 +375,9 @@ describe('HTTP das salas', () => {
       ['/v1/invitations/resolve', 'POST'],
       ['/v1/invitations/request', 'POST'],
       ['/v1/admissions/:requestId', 'GET'],
+      // MP-45: quem pediu cancela; quem tem lugar vê os lugares.
+      ['/v1/admissions/:requestId/cancel', 'POST'],
+      ['/v1/rooms/:roomId/roster', 'GET'],
       // 5.3b: o responsável da criança de outra família.
       ['/v1/guardian/children/:profileId/admissions', 'GET'],
       ['/v1/guardian/children/:profileId/trusted-links', 'GET'],
@@ -598,6 +601,14 @@ describe('HTTP dos convites (5.3a)', () => {
         calls.push(['decide', roomId, id, verdict])
         return { request: { id, status: 'approved', room: null } }
       },
+      cancel: async (actor: { subjectId: string }, id: string) => {
+        calls.push(['cancel', actor.subjectId, id])
+        return { request: { id, status: 'cancelled', room: null } }
+      },
+      roster: async (actor: { subjectId: string }, roomId: string) => {
+        calls.push(['roster', actor.subjectId, roomId])
+        return { players: [] }
+      },
     } as unknown as NonNullable<HttpApiDeps['invitations']>
   }
   const send = (handle: ReturnType<typeof api>, method: string, path: string, body?: unknown) =>
@@ -631,6 +642,26 @@ describe('HTTP dos convites (5.3a)', () => {
       ['status', REQUEST],
       ['pending', ROOM],
       ['decide', ROOM, REQUEST, 'approve'],
+    ])
+  })
+
+  test('MP-45: cancelar o próprio pedido e ver os lugares, com a identidade da borda', async () => {
+    const calls: unknown[] = []
+    const handle = api({}, { invitations: invitations(calls) })
+    const cancelled = await send(handle, 'POST', `/v1/admissions/${REQUEST}/cancel`, {})
+    expect(cancelled.status).toBe(200)
+    expect(await cancelled.json()).toEqual({
+      request: { id: REQUEST, status: 'cancelled', room: null },
+    })
+    expect((await send(handle, 'GET', `/v1/rooms/${ROOM}/roster`)).status).toBe(200)
+    // Método errado não chama nada.
+    expect((await send(handle, 'GET', `/v1/admissions/${REQUEST}/cancel`)).status).toBe(405)
+    expect((await send(handle, 'POST', `/v1/rooms/${ROOM}/roster`, {})).status).toBe(405)
+    // Outra grafia não é a rota.
+    expect((await send(handle, 'POST', `/v1/admissions/${REQUEST}/Cancelar`, {})).status).toBe(404)
+    expect(calls).toEqual([
+      ['cancel', USER, REQUEST],
+      ['roster', USER, ROOM],
     ])
   })
 
