@@ -7,6 +7,7 @@ import {
   PYTHON_RELEASE_BUILD_OPTIONS,
 } from '../../../scripts/build-python-runtime'
 import { PGZERO_EXTENSION } from '../../../src/runtime/python/pgzero/contract'
+import { PYGAME_EXTENSION } from '../../../src/runtime/python/pygame/contract'
 import { TURTLE_EXTENSION } from '../../../src/runtime/python/turtle/contract'
 
 const distribution = await buildPythonRuntimeDistribution(PYTHON_RELEASE_BUILD_OPTIONS)
@@ -22,6 +23,8 @@ const release = await createStudioRuntimeRelease({
     { id: TURTLE_EXTENSION.id, versions: [TURTLE_EXTENSION.version] },
     // O Pygame Zero online: abre só porque a distribuição traz `python-multiplayer-pgzero-v1`.
     { id: PGZERO_EXTENSION.id, versions: [PGZERO_EXTENSION.version] },
+    // O pygame-ce online: abre só quando a distribuição traz a marca da execução protegida do Sprite.
+    { id: PYGAME_EXTENSION.id, versions: [PYGAME_EXTENSION.version] },
     { id: 'multiplayer', versions: [MULTIPLAYER_AUTHORING_VERSION] },
   ],
   sourceTargets: ['browser', 'desktop'],
