@@ -19,8 +19,17 @@ const text = (value: unknown): value is string => typeof value === 'string' && v
 
 const BASE = '/api/multiplayer/salas'
 
+/**
+ * MP-45: o link do convite da criança, no app em que ela está (`/sala#<código>`). O código vai
+ * depois do `#`: o navegador não o manda ao servidor nem aos registros de acesso.
+ */
+export function kidsInvitationLink(code: string): string {
+  return `${window.location.origin}/sala#${encodeURIComponent(code)}`
+}
+
 export function createMultiplayerOnlineAdapter(
   request: (input: string, init: RequestInit) => Promise<Response> = sessionFetch,
+  invitationLink?: (code: string) => string,
 ): StudioMultiplayerOnline {
   async function call(path: string, init: RequestInit, signal: AbortSignal): Promise<unknown> {
     const response = await request(path, { ...init, signal, cache: 'no-store' })
@@ -42,6 +51,7 @@ export function createMultiplayerOnlineAdapter(
   const room = (roomId: string, action: string) => `${BASE}/${encodeURIComponent(roomId)}/${action}`
 
   return {
+    ...(invitationLink ? { invitationLink } : {}),
     async createRoom({ projectId, idempotencyKey, signal }) {
       const body = await call(
         BASE,
@@ -105,7 +115,14 @@ export function createMultiplayerOnlineAdapter(
       if (!requests) throw new MultiplayerOnlineError('UPSTREAM_INCOMPATIBLE')
       return requests.flatMap((item: unknown) =>
         record(item) && text(item.id) && text(item.label) && text(item.createdAt)
-          ? [{ id: item.id, label: item.label, createdAt: item.createdAt }]
+          ? [
+              {
+                id: item.id,
+                label: item.label,
+                createdAt: item.createdAt,
+                otherFamily: item.otherFamily === true,
+              },
+            ]
           : [],
       )
     },

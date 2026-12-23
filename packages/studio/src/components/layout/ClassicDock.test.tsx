@@ -15,7 +15,14 @@ import { StudioStoresContext } from '../../state/storesContext'
 import { createStudioStores } from '../../state/studioStores'
 import { STANDALONE_CONFIG, StudioConfigProvider } from '../../studio/config'
 import { StudioLayoutProvider } from '../../studio/layoutContext'
-import { StudioMultiplayerLabProvider } from '../../studio/multiplayer-lab'
+import {
+  StudioMultiplayerChildProvider,
+  StudioMultiplayerLabProvider,
+} from '../../studio/multiplayer-lab'
+import {
+  type StudioMultiplayerOnline,
+  StudioMultiplayerOnlineProvider,
+} from '../../studio/multiplayer-online'
 import { ClassicStage } from '../preview/ClassicStage'
 import { ClassicDock } from './ClassicDock'
 
@@ -746,6 +753,62 @@ describe('a aba Quatro jogadores (laboratório do Multiplayer, só a equipe)', (
     const open = await screen.findByRole('button', { name: 'Abrir as quatro telas' })
     expect(open.hasAttribute('disabled')).toBe(false)
     expect(screen.getByText(/Só a equipe vê este teste/)).toBeTruthy()
+  })
+})
+
+describe('a aba Jogar junto da criança (MP-45)', () => {
+  const online = {} as StudioMultiplayerOnline
+  function withMultiplayer(stores: ReturnType<typeof setup>['stores']) {
+    const project = stores.project.getState().project
+    if (!project) throw new Error('Projeto ausente.')
+    stores.project.setState({
+      project: {
+        ...project,
+        installedExtensions: [
+          { id: 'game-2d', version: '2.1.0', installedAt: 1 },
+          { id: 'multiplayer', version: '1.0.0', installedAt: 1 },
+        ],
+      },
+    })
+  }
+  const tabNames = () => screen.getAllByRole('tab').map((tab) => tab.textContent)
+
+  it('sem as salas da criança, nada aparece (projetos antigos e quem não usa: nada muda)', () => {
+    const { stores, wrap } = setup()
+    withMultiplayer(stores)
+    render(wrap(<ClassicDock />))
+    expect(tabNames().includes('Jogar junto')).toBe(false)
+  })
+
+  it('com as salas da criança, só aparece quando o projeto tem o Multiplayer', () => {
+    const { wrap } = setup()
+    render(
+      wrap(
+        <StudioMultiplayerChildProvider value>
+          <ClassicDock />
+        </StudioMultiplayerChildProvider>,
+      ),
+    )
+    expect(tabNames().includes('Jogar junto')).toBe(false)
+  })
+
+  it('a aba "Jogar junto" abre só a sala online, sem o laboratório das quatro telas', async () => {
+    const { stores, wrap } = setup()
+    withMultiplayer(stores)
+    render(
+      wrap(
+        <StudioMultiplayerChildProvider value>
+          <StudioMultiplayerOnlineProvider value={online}>
+            <ClassicDock />
+          </StudioMultiplayerOnlineProvider>
+        </StudioMultiplayerChildProvider>,
+      ),
+    )
+    expect(tabNames().at(-1)).toBe('Jogar junto')
+    expect(tabNames().includes('Quatro jogadores')).toBe(false)
+    fireEvent.click(screen.getByRole('tab', { name: 'Jogar junto' }))
+    expect(await screen.findByRole('heading', { name: 'Jogar com amigos' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Abrir as quatro telas' }) === null).toBe(true)
   })
 })
 

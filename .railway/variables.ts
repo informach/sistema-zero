@@ -748,6 +748,9 @@ const extra: Record<string, Record<string, string[]>> = {
       'STUDIO_EXAMPLES_ORIGIN',
       // Proposta Família (07/12/2026): criadas só no staging; produção quando a direção pedir.
       'COMMUNITY_URL',
+      // Multiplayer, MP-45 (23/12/2026): `on` mostra à criança a aba "Jogar junto" e a sala de
+      // jogo, a mesma chave do Família. Só quando o Multiplayer abrir para as famílias.
+      'MULTIPLAYER_FAMILY_CONTROLS',
     ],
     'palco-gravacao': [],
     institutions: [],

@@ -40,16 +40,61 @@ function adapter(overrides: Partial<StudioMultiplayerOnline> = {}) {
   return { online, created }
 }
 
-function mount(online: StudioMultiplayerOnline, supported = true) {
+function mount(
+  online: StudioMultiplayerOnline,
+  supported = true,
+  variant: 'team' | 'child' = 'team',
+) {
   const stores = createStudioStores({ persistence: 'none' })
   stores.project.setState({ project: createEmptyProject('projeto-online', 'Jogo') })
   render(
     <StudioStoresContext.Provider value={stores}>
-      <OnlineRoomSection online={online} supported={supported} />
+      <OnlineRoomSection online={online} supported={supported} variant={variant} />
     </StudioStoresContext.Provider>,
   )
   return stores
 }
+
+describe('a aba "Jogar junto" da criança (MP-45)', () => {
+  it('o texto da criança, sem o código da sala da equipe nem a entrada pelo código', () => {
+    const { online } = adapter()
+    mount(online, true, 'child')
+    expect(screen.getByRole('region', { name: 'Jogar junto' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Jogar com amigos' })).toBeTruthy()
+    expect(
+      screen.getByText(
+        'Abra uma sala com este jogo e chame até 3 pessoas. Cada uma joga no próprio aparelho. A sala usa a última versão salva do seu projeto.',
+      ),
+    ).toBeTruthy()
+    expect(screen.queryByRole('textbox') === null).toBe(true)
+    expect(screen.queryByRole('button', { name: 'Entrar na sala' }) === null).toBe(true)
+    expect(document.body.textContent?.includes('equipe')).toBe(false)
+  })
+
+  it('a recusa da chave do responsável vira a frase da criança, sem falar da equipe', async () => {
+    const { online, created } = adapter({
+      async createRoom(input) {
+        created.push(input.projectId)
+        throw new OnlineRoomRefusal('PARENT_PERMISSION_REQUIRED')
+      },
+    })
+    mount(online, true, 'child')
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir a sala online' }))
+    await waitFor(() => {
+      expect(screen.getByRole('status').textContent).toBe(
+        'Quem cuida de você ainda não deixou abrir salas com os seus jogos. Peça para olharem em Limites, no app Família.',
+      )
+    })
+    expect(created).toEqual(['projeto-online'])
+  })
+
+  it('o link do convite mostra só o começo do código', async () => {
+    const { shortInvitationLink } = await import('./playTogetherCopy')
+    expect(shortInvitationLink(`https://kids.sistemazero.com.br/sala#${'k'.repeat(43)}`)).toBe(
+      'kids.sistemazero.com.br/sala#kkkkkkkk…',
+    )
+  })
+})
 
 describe('a sala online no painel "Quatro jogadores" (só a equipe)', () => {
   it('abrir pede a sala do projeto aberto e a recusa do servidor vira a frase dela', async () => {

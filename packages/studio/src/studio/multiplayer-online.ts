@@ -63,6 +63,11 @@ export interface StudioMultiplayerOnline {
     readonly approve: boolean
     readonly signal: AbortSignal
   }): Promise<void>
+  /**
+   * MP-45: o link do convite que a criança manda (`…/sala#<código>`). O código vai depois do `#`,
+   * que não chega ao servidor nem aos registros. Sem ele, a tela mostra o código (sala da equipe).
+   */
+  invitationLink?(code: string): string
 }
 
 /** O convite da sala: o código (só quem hospeda vê) e até quando vale. */
@@ -85,6 +90,8 @@ export interface OnlineAdmissionRequest {
   readonly id: string
   readonly label: string
   readonly createdAt: string
+  /** O pedido é de outra família (o rótulo é o apelido público). Ausente: não se sabe. */
+  readonly otherFamily?: boolean
 }
 
 /** Recusa do host ou do servidor, no código que veio (a tela escolhe a frase). */
