@@ -912,88 +912,141 @@
     {
       "clipe": "olitef-faisca-fundamentos-a03-p01",
       "aula": 3,
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 84,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "pracinha-barracas",
-      "objetos": ["barraca-sol", "barraca-lua", "lapis", "ficha", "arco-par", "placa-preco"],
+      "objetos": [
+        "barraca-sol",
+        "barraca-lua",
+        "lapis",
+        "ficha",
+        "linha-de-par",
+        "placa-preco",
+        "verso-da-placa"
+      ],
       "planos": [
         {
-          "ancora": "Na pracinha tem duas barracas",
+          "ancora": "Oi! Hoje a Debinha veio à pracinha",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Olha só, tem duas barracas!",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
         {
-          "ancora": "os dois lápis são iguaizinhos",
+          "ancora": "Olhe bem os dois lápis",
           "plano": "comparacao",
           "transicao": "corte"
         },
         {
-          "ancora": "Vamos fazer pares",
+          "ancora": "O preço! A Debinha quer gastar menos fichas.",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Na barraca do Sol, o lápis custa duas fichas",
+          "plano": "comparacao",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Um par!",
           "plano": "detalhe",
           "alvo": "fichas",
           "transicao": "continuidade"
         },
         {
-          "ancora": "De que lado ela ficou?",
+          "ancora": "De que lado ela ficou? Aponte.",
           "plano": "comparacao",
           "transicao": "corte"
         },
         {
-          "ancora": "Mas espera aí: a placa do preço está virando!",
-          "plano": "detalhe",
-          "alvo": "placas",
+          "ancora": "Ela paga duas fichas",
+          "plano": "proximo",
+          "alvo": "barraca do Sol",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Se o preço mudar, será que o Sol continua pedindo menos?",
-          "plano": "conjunto",
+          "ancora": "as placas começaram a virar",
+          "plano": "comparacao",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "O que você acha?",
+          "plano": "medio-da-professora",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Na pracinha tem duas barracas",
-          "alvo": "cena",
-          "mecanismo": "aparecer",
-          "detalhe": "Duas barracas lado a lado, com um sol no toldo da esquerda e uma lua no da direita; o mesmo lápis em cada uma e nada mais à venda. Debinha no meio."
-        },
-        {
-          "ancora": "Na pracinha tem duas barracas",
+          "ancora": "Oi! Hoje a Debinha veio à pracinha",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "os dois lápis são iguaizinhos",
+          "ancora": "Olha só, tem duas barracas!",
+          "alvo": "barraca-sol",
+          "mecanismo": "aparecer",
+          "detalhe": "As barracas do Sol e da Lua, com o símbolo no toldo e o mesmo lápis em cada uma. Debinha no meio."
+        },
+        {
+          "ancora": "Olhe bem os dois lápis",
           "alvo": "lapis",
           "mecanismo": "comparar lado a lado",
-          "detalhe": "Os dois lápis se aproximam, se sobrepõem por um instante e voltam ao lugar."
+          "detalhe": "Os dois lápis chegam grandes, lado a lado, com o símbolo da barraca de cada um."
+        },
+        {
+          "ancora": "O preço! A Debinha quer gastar menos fichas.",
+          "alvo": "helena",
+          "pose": "apresentar"
         },
         {
           "ancora": "Na barraca do Sol, o lápis custa duas fichas",
           "alvo": "fichas",
           "mecanismo": "aparecer",
-          "detalhe": "Duas fichas aparecem em fila sob o Sol, na parte de cima do quadro."
+          "detalhe": "Duas fichas em pé na placa do Sol; depois, três na placa da Lua, na mesma altura."
         },
         {
-          "ancora": "Na barraca da Lua, custa três",
-          "alvo": "fichas",
-          "mecanismo": "aparecer",
-          "detalhe": "Três fichas em fila sob a Lua, embaixo, alinhadas pela esquerda e na mesma escala das do Sol."
-        },
-        {
-          "ancora": "Vamos fazer pares",
-          "alvo": "arco-par",
+          "ancora": "Um par!",
+          "alvo": "linha-de-par",
           "mecanismo": "contorno progressivo",
-          "detalhe": "Um arco liga a primeira ficha do Sol à primeira da Lua; em “mais um par”, o segundo arco."
+          "detalhe": "Uma linha liga a primeira ficha de cada placa. Em “Dois pares!”, a segunda linha."
         },
         {
-          "ancora": "E uma ficha ficou sozinha, sem par",
+          "ancora": "De que lado ela ficou? Aponte.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Ficou do lado da Lua!",
           "alvo": "fichas",
-          "mecanismo": "troca de estado",
-          "detalhe": "A terceira ficha da Lua fica sem arco e balança de leve uma vez."
+          "mecanismo": "contorno progressivo",
+          "detalhe": "Um anel marca a ficha sem par."
         },
         {
-          "ancora": "De que lado ela ficou?",
+          "ancora": "Ela paga duas fichas",
+          "alvo": "fichas",
+          "mecanismo": "mover",
+          "detalhe": "Duas fichas vão ao balcão do Sol e o lápis vai para Debinha.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "as placas começaram a virar",
+          "alvo": "placa-preco",
+          "mecanismo": "troca de estado",
+          "detalhe": "As duas placas giram juntas e param no verso, com um ponto de interrogação."
+        },
+        {
+          "ancora": "O que você acha?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3,
@@ -1006,32 +1059,147 @@
           }
         },
         {
-          "ancora": "Ficou do lado da Lua",
-          "alvo": "barraca-sol",
+          "ancora": "Guarde o seu palpite",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Helena ao lado das barracas do Sol e da Lua, com as duas placas no verso e nenhum preço à vista.",
+      "titulo": "O mesmo item com dois preços",
+      "origem": "docs/aulas-interativas/faisca/educacao-financeira/producao-flat2d/cenas.json",
+      "direcao": "Mostrar as fichas do preço em pé, na mesma altura, para ligar os pares de um lado ao outro. Girar as placas ao mesmo tempo e parar no verso.",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "olitef-faisca-fundamentos-a03-p02",
+      "aula": 3,
+      "duracaoEstimadaS": 104,
+      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "cenario": "mesa-trilha",
+      "objetos": [
+        "barraca-sol",
+        "lapis",
+        "bola",
+        "ficha",
+        "trilha-seis",
+        "lugar-vazio",
+        "marca-de-certo",
+        "cartoes-de-quantidade"
+      ],
+      "planos": [
+        {
+          "ancora": "Lembra da pracinha?",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Mas e quando as fichas ainda não dão",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Olha só essa bola!",
+          "plano": "proximo",
+          "alvo": "bola",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Desenhou uma trilha com seis lugares",
+          "plano": "superior",
+          "alvo": "trilha",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Já dá pra levar a bola?",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Olhe a trilha.",
+          "plano": "superior",
+          "alvo": "trilha",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Ela vai guardando um pouco de cada vez",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "chegaram mais duas fichas!",
+          "plano": "superior",
+          "alvo": "trilha",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "comparacao",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Depois, ajude a Debinha",
+          "plano": "superior",
+          "alvo": "trilha",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Toque no cartão",
+          "plano": "comparacao",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Vamos começar pelas barracas?",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Lembra da pracinha?",
+          "alvo": "retomada",
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha atrás da mesinha com o lápis, ao lado da barraca do Sol."
+        },
+        {
+          "ancora": "Mas e quando as fichas ainda não dão",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Olha só essa bola!",
+          "alvo": "bola",
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha olha a bola, com seis lugares de ficha embaixo. Em “só tem duas”, as duas fichas dela."
+        },
+        {
+          "ancora": "Desenhou uma trilha com seis lugares",
+          "alvo": "trilha-seis",
           "mecanismo": "contorno progressivo",
-          "detalhe": "Contorno na ficha sem par; em seguida, Debinha caminha até a barraca do Sol."
+          "detalhe": "O caminho é traçado, os seis lugares aparecem em ordem e a bola surge no fim."
         },
         {
-          "ancora": "Ficou do lado da Lua",
-          "alvo": "helena",
-          "pose": "apontar-d"
+          "ancora": "As duas fichas que ela tem",
+          "alvo": "fichas",
+          "mecanismo": "mover",
+          "detalhe": "As duas fichas vão para os dois primeiros lugares.",
+          "manterOrigemVisivel": true
         },
         {
-          "ancora": "Mas espera aí: a placa do preço está virando!",
-          "alvo": "placa-preco",
-          "mecanismo": "troca de estado",
-          "detalhe": "As placas de preço das duas barracas começam a girar e param na metade, de lado, sem mostrar nenhum número."
+          "ancora": "Já dá pra levar a bola?",
+          "alvo": "trilha-seis",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy pergunta ao lado da trilha, que está em pé num cavalete."
         },
         {
-          "ancora": "Mas espera aí: a placa do preço está virando!",
-          "alvo": "helena",
-          "pose": "surpresa"
+          "ancora": "Já dá pra levar a bola?",
+          "alvo": "zappy",
+          "pose": "falando"
         },
         {
-          "ancora": "Se o preço mudar, será que o Sol continua pedindo menos?",
+          "ancora": "Olhe a trilha.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2,
+          "pausaS": 3,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -1039,136 +1207,9 @@
             "revelar": false,
             "somDeResposta": false
           }
-        }
-      ],
-      "terminaEm": "As duas placas de preço paradas a meio giro, sem número visível, com as barracas do Sol e da Lua lado a lado.",
-      "titulo": "O mesmo item com dois preços",
-      "origem": "docs/aulas-interativas/faisca/educacao-financeira/producao-flat2d/cenas.json",
-      "direcao": "Girar as placas ao mesmo tempo. Preservar o produto em cada lado para que a diferença seja de preço.",
-      "locutor": "helena"
-    },
-    {
-      "clipe": "olitef-faisca-fundamentos-a03-p02",
-      "aula": 3,
-      "duracaoEstimadaS": 64,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
-      "cenario": "mesa-trilha",
-      "objetos": ["bola", "ficha", "trilha-seis", "lugar-vazio"],
-      "planos": [
-        {
-          "ancora": "Nas barracas, a gente olhou o preço",
-          "plano": "conjunto",
-          "transicao": "continuidade"
         },
         {
-          "ancora": "Então ela desenhou uma trilha com seis lugares",
-          "plano": "superior",
-          "alvo": "trilha",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Já dá para levar a bola?",
-          "plano": "conjunto",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Então, quantos lugares ainda estão vazios até a bola?",
-          "plano": "superior",
-          "alvo": "trilha",
-          "transicao": "corte"
-        }
-      ],
-      "eventos": [
-        {
-          "ancora": "Nas barracas, a gente olhou o preço",
-          "alvo": "retomada",
-          "mecanismo": "aparecer",
-          "detalhe": "Mostrar as barracas e as duas etiquetas de preço."
-        },
-        {
-          "ancora": "Nas barracas, a gente olhou o preço",
-          "alvo": "helena",
-          "pose": "apresentar"
-        },
-        {
-          "ancora": "Debinha quer comprar uma bola que custa seis fichas",
-          "alvo": "bola",
-          "mecanismo": "aparecer",
-          "detalhe": "Debinha olha uma bola na vitrine; seis contornos de ficha embaixo da bola. Debinha tem duas fichas na mão."
-        },
-        {
-          "ancora": "Debinha quer comprar uma bola que custa seis fichas",
-          "alvo": "helena",
-          "pose": "apresentar"
-        },
-        {
-          "ancora": "Então ela desenhou uma trilha com seis lugares",
-          "alvo": "trilha-seis",
-          "mecanismo": "contorno progressivo",
-          "detalhe": "Vista de cima da mesa: a trilha é desenhada lugar por lugar, seis círculos tracejados, com a bola no fim."
-        },
-        {
-          "ancora": "As duas fichas que ela já guardou",
-          "alvo": "fichas",
-          "mecanismo": "mover",
-          "detalhe": "As duas fichas entram nos dois primeiros lugares.",
-          "manterOrigemVisivel": true
-        },
-        {
-          "ancora": "Hoje chegaram mais duas fichas para Debinha",
-          "alvo": "fichas",
-          "mecanismo": "aparecer",
-          "detalhe": "Duas fichas novas entram pela borda da mesa e param fora da trilha."
-        },
-        {
-          "ancora": "Ela guarda uma no próximo lugar da trilha",
-          "alvo": "fichas",
-          "mecanismo": "mover",
-          "detalhe": "A primeira ficha nova vai para o terceiro lugar; em “e a outra também”, a segunda vai para o quarto.",
-          "manterOrigemVisivel": true
-        },
-        {
-          "ancora": "Vamos contar juntos",
-          "alvo": "fichas",
-          "mecanismo": "contar",
-          "detalhe": "As quatro fichas acendem, uma por número falado.",
-          "manterOrigemVisivel": true
-        },
-        {
-          "ancora": "Já dá para levar a bola?",
-          "alvo": "trilha-seis",
-          "mecanismo": "aparecer",
-          "detalhe": "O Zappy aparece no canto da mesa, longe da trilha. Os lugares vazios continuam à vista, sem destaque."
-        },
-        {
-          "ancora": "Já dá para levar a bola?",
-          "alvo": "zappy",
-          "pose": "falando"
-        },
-        {
-          "ancora": "Já dá para levar a bola?",
-          "alvo": "helena",
-          "pose": "repouso"
-        },
-        {
-          "ancora": "Guardar um pouco de cada vez",
-          "alvo": "bola",
-          "mecanismo": "troca de estado",
-          "detalhe": "A bola no fim da trilha brilha de leve; nenhum lugar é preenchido."
-        },
-        {
-          "ancora": "Guardar um pouco de cada vez",
-          "alvo": "helena",
-          "pose": "apresentar"
-        },
-        {
-          "ancora": "Então, quantos lugares ainda estão vazios até a bola?",
-          "alvo": "lugar-vazio",
-          "mecanismo": "lugar vazio pulsando",
-          "detalhe": "Os dois lugares vazios pulsam devagar, sem número escrito. Pausa de 4 s."
-        },
-        {
-          "ancora": "Então, quantos lugares ainda estão vazios até a bola?",
+          "ancora": "Aponte um por um.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4,
@@ -1179,12 +1220,64 @@
             "revelar": false,
             "somDeResposta": false
           }
+        },
+        {
+          "ancora": "Um, dois, três, quatro!",
+          "alvo": "lugar-vazio",
+          "mecanismo": "contar",
+          "detalhe": "Cada lugar vazio recebe um anel com o número falado.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Ela vai guardando um pouco de cada vez",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "chegaram mais duas fichas!",
+          "alvo": "fichas",
+          "mecanismo": "aparecer",
+          "detalhe": "Duas fichas novas aparecem ao lado da trilha e ficam fora dela."
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "alvo": "placa-preco",
+          "mecanismo": "aparecer",
+          "detalhe": "As duas barracas com os preços do primeiro desafio. Em “Quando as placas virarem”, elas mostram o verso."
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Depois, ajude a Debinha",
+          "alvo": "fichas",
+          "mecanismo": "aparecer",
+          "detalhe": "A trilha com duas fichas guardadas e as duas novas ao lado. Depois aparece a marca de certo."
+        },
+        {
+          "ancora": "Toque no cartão",
+          "alvo": "cartoes-de-quantidade",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Três cartões, com duas, três e quatro fichas, sem destaque."
+        },
+        {
+          "ancora": "Vamos começar pelas barracas?",
+          "alvo": "barraca-sol",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena ao lado das duas barracas, sem escolha marcada."
+        },
+        {
+          "ancora": "Vamos começar pelas barracas?",
+          "alvo": "helena",
+          "pose": "escuta"
         }
       ],
-      "terminaEm": "Trilha vista de cima com quatro fichas, dois lugares vazios pulsando e a bola no fim.",
+      "terminaEm": "Helena ao lado das barracas do Sol e da Lua, com os preços do primeiro desafio e nenhuma escolha marcada.",
       "titulo": "Um pouco de cada vez",
       "origem": "docs/aulas-interativas/faisca/educacao-financeira/producao-flat2d/cenas.json",
-      "direcao": "Ver de cima a trilha completa. Contar apenas chegadas e manter os destinos visíveis durante a escolha.",
+      "direcao": "Ver a trilha inteira de cima. Contar os quatro lugares vazios, depois da pausa, e deixar as fichas novas fora da trilha para a criança guardar.",
       "locutor": "helena"
     },
     {

@@ -78,13 +78,13 @@ No Sol, o lápis custava duas fichas. Na Lua, três. Os lápis eram iguais.
 
 A Lua pede três fichas. Compare com o Sol.
 
-A placa virou e os preços mudaram! Qual barraca pede menos agora?
+As placas viraram! Qual barraca pede menos fichas agora?
 
 O preço mudou. Faça os pares de novo.
 
 Desta vez, a Lua pede menos: três é menos que quatro. Vale olhar de novo!
 
-Debinha já guardou duas fichas. Guarde as duas que chegaram.
+A Debinha já guardou duas fichas. Guarde as duas que chegaram.
 
 Leve cada ficha nova a um lugar vazio.
 
@@ -94,11 +94,11 @@ A trilha começou com duas fichas. Chegaram mais duas.
 
 Ainda tem uma ficha para guardar.
 
-Já são quatro! Quantos lugares faltam para completar seis?
+Já são quatro! Quantos lugares ainda estão vazios?
 
 Não conte as fichas guardadas. Quantos lugares estão vazios?
 
-Faltam duas. Com mais duas fichas, a trilha fica completa!
+Faltam dois lugares. Com mais duas fichas, a bola é da Debinha!
 
 Leve a ficha de Debinha para a caixa.
 

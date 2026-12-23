@@ -144,9 +144,14 @@ PELE, CONTORNO = '#edb38b', '#c98a63'
 
 def braco_vindo(x, y, giro, k, manga):
     """Mão que aponta com o indicador. A ponta do dedo fica em (0, 0) e o braço vem de baixo."""
-    s = linha('M0 16V112', PELE, 32) + forma('M-24 96Q-40 150 -30 206L-22 250H64L74 200Q90 150 74 112Z', PELE)
-    s += linha('M28 104V160M58 112V164', PELE, 34) + linha('M12 118V158M44 122V162', CONTORNO, 4)
-    s += linha('M-22 176Q-52 140 -34 112', PELE, 30) + caixa(-34, 240, 110, 96, 16, manga) + caixa(-40, 236, 122, 28, 13, '#a4ebe5')
+    # Dorso da mão direita. O polegar fica recolhido atrás da palma.
+    # O indicador forma a borda externa, com os três dedos dobrados do mesmo lado.
+    s = forma('M-17 17C-17 -5 16 -6 17 16L19 99'
+              'C22 79 48 79 50 103C55 86 79 91 80 116C86 102 106 110 106 129'
+              'L104 156C103 184 78 198 69 218Q64 229 64 250H-22'
+              'Q-21 221 -27 205C-36 175 -34 154 -26 128Q-20 106 -19 86Z', PELE)
+    s += linha('M19 99L19 129M50 103L50 133M80 116L79 142', CONTORNO, 4)
+    s += caixa(-34, 240, 110, 96, 16, manga) + caixa(-40, 236, 122, 28, 13, '#a4ebe5')
     return f'<g transform="translate({n(x)} {n(y)}) rotate({giro}) scale({k})">{svg(s)}</g>'
 
 
@@ -164,7 +169,7 @@ def mao_quatro():
 def cartao_jeito(nome):
     if nome == 'apontar':
         s = svg(linha('M210 236V318', '#ffffff', 22) + linha('M210 236V318', PAR[1], 13)) + carro('verde', 210, 158, 1.16) + em(boneca(), 210 - 110 * .94, 316, .94)
-        return cartao() + s + braco_vindo(254, 288, -38, .9, '#0fb8b0')
+        return cartao() + s + braco_vindo(235, 283, -48, .88, '#0fb8b0')
     if nome == 'dedos':
         return cartao() + mao_quatro()
     # Falar: a Debinha de boca aberta, com o balão dos quatro pares.

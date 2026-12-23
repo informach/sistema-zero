@@ -201,6 +201,7 @@
     padding: 7px 2px;
     gap: 0;
   }
+  .ef-minis .ef-ficha,
   .ef-pair[data-compact] .ef-minis svg {
     width: clamp(16px, 5.6cqw, 34px);
   }
@@ -249,18 +250,114 @@
     width: 100%;
     object-fit: contain;
   }
-  .ef-awning {
-    width: 98%;
-    height: 25px;
-    background: repeating-linear-gradient(90deg, #f77466 0 12.5%, #fff 12.5% 25%);
-    border-radius: 20px 20px 8px 8px;
-    border: 2px solid #142747;
+  /* Aula 3: as barracas e a trilha têm as medidas de arte_barracas.py (760 × 860 e 800 × 480). */
+  .ef-desenho {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
-  .ef-choice:nth-child(2) .ef-awning {
-    background: repeating-linear-gradient(90deg, #5290ed 0 12.5%, #fff 12.5% 25%);
+  .ef-barraca {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 330px;
+    aspect-ratio: 760 / 860;
+    container-type: inline-size;
   }
-  .ef-scene[data-cena="precos"] .ef-picture {
-    height: 85px;
+  .ef-lapis {
+    position: absolute;
+    left: 18.5%;
+    top: 37.5%;
+    height: 40%;
+    width: auto;
+  }
+  .ef-barraca[data-qual="lua"] .ef-lapis {
+    left: 44.5%;
+  }
+  .ef-placa {
+    position: absolute;
+    left: 65.5%;
+    top: 23.2%;
+    width: 24%;
+    height: 56.5%;
+    transform-style: preserve-3d;
+  }
+  .ef-barraca[data-qual="lua"] .ef-placa {
+    left: 10.5%;
+  }
+  .ef-frente,
+  .ef-verso {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8cqw;
+    padding-top: 2cqw;
+    border-radius: 3.4cqw;
+    background: #fff;
+    box-shadow: 0 0.8cqw 0 #b8c3d9;
+    backface-visibility: hidden;
+  }
+  .ef-frente .ef-ficha {
+    width: 14.2cqw;
+    height: auto;
+  }
+  .ef-verso {
+    justify-content: center;
+    padding: 0;
+    background: #7a4bd6;
+    box-shadow: 0 0.8cqw 0 #4b2fa3;
+    color: #fff;
+    font-size: 26cqw;
+    line-height: 1;
+    transform: rotateY(180deg);
+  }
+  .ef-scene[data-cena="precos"] .ef-choice {
+    max-width: 380px;
+    justify-content: flex-start;
+  }
+  .ef-scene[data-cena="caminho"] .ef-trays {
+    align-items: center;
+  }
+  .ef-scene[data-cena="caminho"] .ef-bin {
+    flex: 0 0 27%;
+  }
+  .ef-trilha {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    max-width: 640px;
+    aspect-ratio: 800 / 480;
+  }
+  .ef-lugar {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 12.8%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+  }
+  .ef-lugar > .ef-coin {
+    width: 100%;
+    height: 100%;
+  }
+  .ef-coin > .ef-ficha,
+  .ef-lugar > .ef-ficha {
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+  .ef-chegada {
+    position: absolute;
+    left: 17.5%;
+    top: 76.25%;
+    width: 16%;
+    translate: -50% -50%;
+  }
+  .ef-chegada > .ef-bola {
+    width: 100%;
+    height: auto;
   }
   .ef-scene[data-cena="devolver"] .ef-choice {
     justify-content: flex-start;
@@ -277,26 +374,6 @@
   .ef-scene[data-cena="valor"] .ef-choice .ef-minis[data-n="4"] {
     grid-template-columns: repeat(2, 1fr);
   }
-  .ef-scene[data-cena="caminho"] .ef-bin:nth-child(2) .ef-slots {
-    max-width: 200px;
-  }
-  .ef-premio {
-    display: grid;
-    padding: 4px;
-    border: 3px dashed #ab7830;
-    border-radius: 50%;
-    opacity: 0.6;
-    transition: opacity 0.3s;
-  }
-  .ef-label .ef-premio svg {
-    width: 42px;
-    height: 42px;
-  }
-  .ef-premio[data-chegou="true"] {
-    border: 3px solid #138254;
-    background: #dcfce7;
-    opacity: 1;
-  }
   .ef-scene[data-cena="valor"] .ef-choice .ef-minis svg {
     width: clamp(32px, 7cqw, 44px);
   }
@@ -304,6 +381,17 @@
     .ef-trays {
       flex-direction: column;
       gap: 14px;
+    }
+    .ef-scene[data-cena="caminho"] .ef-bin {
+      flex: none;
+      width: 100%;
+      flex-direction: row;
+      justify-content: center;
+      gap: 14px;
+    }
+    .ef-trilha {
+      flex: none;
+      width: 100%;
     }
     .ef-bin {
       max-width: none;
@@ -358,7 +446,30 @@
       height: 54px;
     }
   }
+  @keyframes ef-vira {
+    0%,
+    45% {
+      transform: rotateY(180deg);
+    }
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes ef-chegou {
+    40% {
+      transform: translateY(-34%) rotate(-18deg);
+    }
+    75% {
+      transform: translateY(0) rotate(12deg);
+    }
+  }
   @media (prefers-reduced-motion: no-preference) {
+    .ef-placa[data-virou="true"] {
+      animation: ef-vira 1.5s ease-in-out both;
+    }
+    .ef-chegada[data-chegou="true"] > .ef-bola {
+      animation: ef-chegou 0.7s ease-out 0.3s 2;
+    }
     .ef-choice[data-erro="true"] {
       animation: fg-shake 0.4s;
     }

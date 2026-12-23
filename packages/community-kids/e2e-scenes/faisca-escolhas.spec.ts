@@ -17,7 +17,7 @@ for (const [width, height] of [
       for (const [missao, certo, errado] of [
         ['Desenho de uma casa sem telhado', 'Lápis', 'Bola'],
         ['Gol no quintal', 'Bola', 'Lápis'],
-      ]) {
+      ] as const) {
         await expect(page.getByAltText(missao)).toBeVisible()
         await botao(errado).tap()
         await expect(botao(errado)).toHaveAttribute('data-erro', 'true')

@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_financas",
                   "cena": "precos",
-                  "depois": "A placa virou e os preços mudaram! Qual barraca pede menos agora?"
+                  "depois": "As placas viraram! Qual barraca pede menos fichas agora?"
                 },
                 "solution": {
                   "mechanic": "aula_financas",
@@ -58,7 +58,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Debinha já guardou duas fichas. Guarde as duas que chegaram.",
+                "prompt": "A Debinha já guardou duas fichas. Guarde as duas que chegaram.",
                 "hints": [
                   "Leve cada ficha nova a um lugar vazio.",
                   "Agora conte só os lugares que ficaram vazios."
@@ -66,7 +66,7 @@
                 "config": {
                   "mechanic": "aula_financas",
                   "cena": "caminho",
-                  "depois": "Já são quatro! Quantos lugares faltam para completar seis?"
+                  "depois": "Já são quatro! Quantos lugares ainda estão vazios?"
                 },
                 "solution": {
                   "mechanic": "aula_financas",
@@ -75,7 +75,7 @@
                   "fim": [2],
                   "ajuste": "Ainda tem uma ficha para guardar.",
                   "tente": "Não conte as fichas guardadas. Quantos lugares estão vazios?",
-                  "explanation": "Faltam duas. Com mais duas fichas, a trilha fica completa!"
+                  "explanation": "Faltam dois lugares. Com mais duas fichas, a bola é da Debinha!"
                 }
               }
             }

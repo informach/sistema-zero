@@ -103,9 +103,9 @@ Todas as correções abaixo já estão na fonte e nos derivados regenerados. Os 
 
 ### Aula 3 · Olhar preços e esperar
 
-- **Clipe 1, O mesmo item com dois preços.** O pareamento já era bom; faltava a pausa, os nomes das barracas e a surpresa. Agora são a barraca do Sol e a da Lua, a criança aponta o lado da ficha sem par (3 s) e a placa do preço vira até a metade sem mostrar o número novo, que é a segunda etapa do momento "Como no vídeo".
-- **Clipe 2, Um pouco de cada vez.** A meta era abstrata e o clipe completava a trilha. Agora a trilha leva a uma bola de seis fichas, a contagem vai até quatro e o clipe termina com os dois lugares vazios pulsando, 4 s para apontar.
-- **Faça você.** "Quantas faltam para chegar a seis?" virou "Quantos lugares faltam para completar seis?", com a mesma pista visual do vídeo.
+- **O mesmo item com dois preços.** A criança primeiro confere que os dois lápis são iguais. Só então olha o preço. As fichas ficam em pé nas duas placas, na mesma altura, e os pares ligam uma de cada lado. Sobra uma ficha sem par, e a criança tem quatro segundos para apontar o lado dela. A Debinha compra na barraca que pede menos. No fim, as placas viram e a criança tem três segundos para dar um palpite. O preço novo só aparece no jogo.
+- **Um pouco de cada vez.** A bola custa seis fichas e a Debinha tem duas. A trilha mostra o preço com seis lugares e a bola no fim. O Zappy pergunta se já dá para levar a bola. A criança olha a trilha por três segundos e responde. Depois tem quatro segundos para contar os lugares vazios, e a Helena confere um por um. Chegam mais duas fichas, que ficam para a criança guardar.
+- **Faça você.** As barracas, as placas e a trilha são as mesmas do vídeo. As fichas dos dois preços ficam na mesma linha, para a criança formar os pares com os olhos ou com o dedo. As placas viram na tela antes da segunda escolha. Na trilha, cada ficha ocupa um lugar do desenho e os cartões do fim usam as mesmas fichas. A carteira, o cofrinho e o aviso "Novos preços" saíram. O teste de interface cobre preço maior, virada das placas, arraste, devolução, cartão errado e conclusão.
 
 ### Aula 4 · Guardar e poder usar
 

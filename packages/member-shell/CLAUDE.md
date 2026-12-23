@@ -122,6 +122,10 @@ investigação do avançado no índice do gabarito).
   no jogo com Conferir (três controles) eles seguem embaixo e o palco encolhe.
 - `faisca-game-stage.tsx`: `avancou` põe borda verde e o Zappy falando quando só a primeira parte
   está certa (`aula_computacao` e `aula_financas`).
+- Educação financeira 3 (23/12/2026): `aula-financas.tsx` desenha as barracas e a trilha com a arte
+  do vídeo (`aula-financas-arte.ts`, gerado por `scripts/cursos/estudio/arte_barracas.py`: mude a arte
+  lá). As placas viram (`ef-vira`) antes da segunda escolha. Tela:
+  `community-kids/e2e-scenes/faisca-barracas.spec.ts`.
 - Para ver as 27 aulas: `e2e-scenes/fixtures/serve.ts` do community-kids, `/faca-voce?aula=N`
   (Matemática) ou `?manifesto=computacao/N` e `?manifesto=educacao-financeira/N`, com `&momento=2`.
 - **As outras faixas (22/12/2026, a mesma régua):** a "história" (a fala inteira do vídeo) saiu

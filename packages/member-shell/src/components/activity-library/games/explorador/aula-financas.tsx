@@ -12,6 +12,8 @@ import {
 import { type ReactNode, useEffect, useState } from 'react'
 import { FaiscaFinArt } from '../faisca-fin-art'
 import { useFaiscaDrag } from '../faisca-game-kit'
+import { type Traco, Tracos } from './a3-comum'
+import { BARRACA_LUA, BARRACA_SOL, LUGARES_DA_TRILHA, TRILHA_DA_BOLA } from './aula-financas-arte'
 import type { ExploradorGameProps } from './tipos'
 import { useMoverFicha } from './use-mover-ficha'
 
@@ -117,7 +119,7 @@ function Icone({
     </svg>
   )
 }
-function Fichas({ n }: { n: number }) {
+function Fichas({ n, doVideo = false }: { n: number; doVideo?: boolean }) {
   return (
     <span
       className="ef-minis"
@@ -125,9 +127,41 @@ function Fichas({ n }: { n: number }) {
       role="img"
       aria-label={n === 1 ? 'Uma ficha' : `${n} fichas`}
     >
-      {numeros.slice(0, n).map((i) => (
-        <FaiscaFinArt name="moeda" key={i} />
-      ))}
+      {numeros
+        .slice(0, n)
+        .map((i) =>
+          doVideo ? <Arte nome="ficha" key={i} /> : <FaiscaFinArt name="moeda" key={i} />,
+        )}
+    </span>
+  )
+}
+
+/** O desenho do vídeo da aula 3. O fundo fica atrás do que a criança toca. */
+function Desenho({ tracos, w, h }: { tracos: readonly Traco[]; w: number; h: number }) {
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} aria-hidden="true" className="ef-desenho">
+      <Tracos tracos={tracos} />
+    </svg>
+  )
+}
+const Arte = ({ nome }: { nome: 'lapis' | 'ficha' | 'bola' }) => (
+  <img className={`ef-${nome}`} src={`/ilustra/fin-${nome}.webp`} alt="" draggable={false} />
+)
+
+/** A barraca com o preço em pé. Na segunda rodada a placa começa virada e mostra o preço novo. */
+function Barraca({ qual, preco, virou }: { qual: 'sol' | 'lua'; preco: number; virou: boolean }) {
+  return (
+    <span className="ef-barraca" data-qual={qual}>
+      <Desenho tracos={qual === 'sol' ? BARRACA_SOL : BARRACA_LUA} w={760} h={860} />
+      <Arte nome="lapis" />
+      <span className="ef-placa" data-virou={virou}>
+        <span className="ef-frente">
+          {numeros.slice(0, preco).map((i) => (
+            <Arte nome="ficha" key={i} />
+          ))}
+        </span>
+        {virou && <span className="ef-verso">?</span>}
+      </span>
     </span>
   )
 }
@@ -136,7 +170,7 @@ const grupos = {
   loja: [5, 0, 3, 'Carteira', 'Loja', 'Pagar'],
   celular: [5, 0, 2, 'Celular', 'Loja', 'Enviar'],
   sobrou: [5, 0, 2, 'Carteira', 'Loja', 'Comparar'],
-  caminho: [2, 2, 6, 'Chegaram', 'Meta', 'Conferir'],
+  caminho: [2, 2, 6, 'Chegaram', 'Trilha da bola', 'Conferir'],
   guardar: [1, 2, 3, 'Debinha', 'Na caixa', 'Guardar'],
 } as const
 
@@ -200,7 +234,13 @@ function Transferir({
         {...drag.bind(String(id), bloqueado)}
         onClick={drag.tap(() => mover(id))}
       >
-        {cena === 'celular' ? <span className="ef-dot" /> : <FaiscaFinArt name="moeda" />}
+        {cena === 'celular' ? (
+          <span className="ef-dot" />
+        ) : cena === 'caminho' ? (
+          <Arte nome="ficha" />
+        ) : (
+          <FaiscaFinArt name="moeda" />
+        )}
       </button>
     )
   }
@@ -222,12 +262,21 @@ function Transferir({
     )
   }
   const extra = feito && cena === 'caminho' ? 2 : 0
+  const naTrilha = [
+    ...numeros
+      .slice(0, base)
+      .map((i) => ({ id: `b${i}`, arte: <Arte nome="ficha" />, nova: false })),
+    ...moved.map((i) => ({ id: `m${i}`, arte: ficha(i), nova: false })),
+    ...numeros
+      .slice(0, extra)
+      .map((i) => ({ id: `n${i}`, arte: <Arte nome="ficha" />, nova: true })),
+  ]
   return (
     <>
       <div ref={quadro} className="ef-trays" data-demonstracao={demo}>
         <div className="ef-bin" data-fg-drop="fonte">
           <div className="ef-label">
-            {cena === 'guardar' ? (
+            {cena === 'guardar' || cena === 'caminho' ? (
               <Pessoa rosto />
             ) : cena === 'celular' ? (
               <Icone tipo="celular" />
@@ -247,49 +296,63 @@ function Transferir({
             {!soltas.length && <span className="ef-empty">0</span>}
           </div>
         </div>
-        <div className="ef-bin" data-fg-drop="destino">
-          <div className="ef-label">
-            {cena === 'loja' && !segunda ? (
-              <Icone tipo="lapis" />
-            ) : cena === 'celular' && !segunda ? (
-              <Icone tipo="picole" />
-            ) : cena === 'guardar' ? (
-              <Icone tipo="caixa" />
-            ) : cena === 'caminho' ? (
-              <FaiscaFinArt name="cofrinho" />
-            ) : cena === 'sobrou' ? (
-              <Icone tipo="picole" />
-            ) : (
-              <Icone tipo="loja" />
-            )}
-            {destino}
-            {cena === 'caminho' && (
-              <span className="ef-premio" data-chegou={feito}>
-                <FaiscaFinArt name="bola" />
-              </span>
-            )}
-          </div>
+        {cena === 'caminho' ? (
           <div
-            className="ef-slots"
+            className="ef-trilha"
+            data-fg-drop="destino"
             role="group"
-            aria-label={`${destino}, ${base + moved.length + extra} de ${alvo} ${cena === 'celular' ? 'bolinhas' : 'fichas'}`}
+            aria-label={`${destino}, ${naTrilha.length} de ${alvo} fichas`}
           >
-            {numeros.slice(0, base).map((i) => (
-              <span className="ef-saved" key={`b${i}`}>
-                <FaiscaFinArt name="moeda" />
-              </span>
-            ))}
-            {moved.map(ficha)}
-            {numeros.slice(0, extra).map((i) => (
-              <span className="ef-saved fg-pop" key={`n${i}`}>
-                <FaiscaFinArt name="moeda" />
-              </span>
-            ))}
-            {numeros.slice(0, Math.max(0, alvo - moved.length - base - extra)).map((i) => (
-              <span key={`v${i}`} className="ef-hole" />
-            ))}
+            <Desenho tracos={TRILHA_DA_BOLA} w={800} h={480} />
+            {naTrilha.map(({ id, arte, nova }, i) => {
+              const [x, y] = LUGARES_DA_TRILHA[i] ?? [0, 0]
+              return (
+                <span
+                  key={id}
+                  className={nova ? 'ef-lugar fg-pop' : 'ef-lugar'}
+                  style={{ left: `${x / 8}%`, top: `${y / 4.8}%` }}
+                >
+                  {arte}
+                </span>
+              )
+            })}
+            <span className="ef-chegada" data-chegou={feito}>
+              <Arte nome="bola" />
+            </span>
           </div>
-        </div>
+        ) : (
+          <div className="ef-bin" data-fg-drop="destino">
+            <div className="ef-label">
+              {cena === 'loja' && !segunda ? (
+                <Icone tipo="lapis" />
+              ) : cena === 'celular' && !segunda ? (
+                <Icone tipo="picole" />
+              ) : cena === 'guardar' ? (
+                <Icone tipo="caixa" />
+              ) : cena === 'sobrou' ? (
+                <Icone tipo="picole" />
+              ) : (
+                <Icone tipo="loja" />
+              )}
+              {destino}
+            </div>
+            <div
+              className="ef-slots"
+              role="group"
+              aria-label={`${destino}, ${base + moved.length} de ${alvo} ${cena === 'celular' ? 'bolinhas' : 'fichas'}`}
+            >
+              {numeros.slice(0, base).map((i) => (
+                <span className="ef-saved" key={`b${i}`}>
+                  <FaiscaFinArt name="moeda" />
+                </span>
+              ))}
+              {moved.map(ficha)}
+              {numeros.slice(0, Math.max(0, alvo - moved.length - base)).map((i) => (
+                <span key={`v${i}`} className="ef-hole" />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
       {!segunda ? (
         <div className="ef-actions">
@@ -348,7 +411,7 @@ function Transferir({
                     ))}
                   </span>
                 ) : (
-                  <Fichas n={n} />
+                  <Fichas n={n} doVideo={cena === 'caminho'} />
                 ),
               ),
             )
@@ -384,15 +447,11 @@ function Comparar({
       {direita}
     </div>
   )
-  const barraca = (id: number, nome: string, preco: number) =>
+  const barraca = (id: number, nome: 'Sol' | 'Lua', preco: number) =>
     escolha(
       id,
       nome,
-      <>
-        <div className="ef-awning" />
-        {lapis}
-        <Fichas n={preco} />
-      </>,
+      <Barraca qual={nome === 'Sol' ? 'sol' : 'lua'} preco={preco} virou={segunda} />,
     )
   const seta = (volta: boolean) => (volta ? <ArrowLeft size={40} /> : <ArrowRight size={40} />)
   switch (cena) {
@@ -418,12 +477,7 @@ function Comparar({
         </>
       )
     case 'precos':
-      return (
-        <>
-          {segunda && <div className="ef-summary">Novos preços</div>}
-          {dupla(barraca(1, 'Sol', segunda ? 4 : 2), barraca(2, 'Lua', 3))}
-        </>
-      )
+      return dupla(barraca(1, 'Sol', segunda ? 4 : 2), barraca(2, 'Lua', 3))
     case 'prazo':
       return (
         <>
