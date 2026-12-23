@@ -81,6 +81,50 @@ export class RegisteredPublications implements RoomOriginResolver {
   }
 }
 
+/**
+ * Fonte de TESTE do rascunho da aula da escola (Multiplayer na escola): devolve o rascunho do aluno
+ * da sessão do crachá, como a fonte confiável faria depois de conferir as chaves e os bytes. Fora
+ * da sessão do crachá, recusa como a fonte real.
+ */
+export class RegisteredSchoolDrafts implements RoomOriginResolver {
+  request(overrides: { lessonId?: string; blockId?: string; revision?: number } = {}) {
+    return {
+      kind: 'school-lesson-draft' as const,
+      lessonId: overrides.lessonId ?? randomUUID(),
+      blockId: overrides.blockId ?? randomUUID(),
+      revision: overrides.revision ?? 1,
+      generationCreatedAt: '2026-12-05T12:00:00.123456Z',
+      source: { url: 'https://ugc.test/rascunho' },
+      parts: [],
+    }
+  }
+  async resolve(input: {
+    actor: MultiplayerActor
+    origin: { kind: string; lessonId?: string; blockId?: string; revision?: number }
+  }): Promise<RoomOriginResolution> {
+    const { actor, origin } = input
+    if (origin.kind !== 'school-lesson-draft' || !origin.lessonId || !origin.blockId)
+      return { ok: false, reason: 'OWNERSHIP_UNRESOLVED' }
+    if (!actor.school) return { ok: false, reason: 'HOSTING_UNAVAILABLE' }
+    return {
+      ok: true,
+      room: {
+        origin: {
+          kind: 'school-lesson-draft',
+          institutionId: actor.school.institutionId,
+          lessonId: origin.lessonId.toLowerCase(),
+          blockId: origin.blockId.toLowerCase(),
+          revision: origin.revision ?? 1,
+          sourceHash: 'e'.repeat(64),
+          profileId: actor.subjectId.toLowerCase(),
+        },
+        ownershipReceiptHash: null,
+        manifest,
+      },
+    }
+  }
+}
+
 export function roomService(
   rig: MultiplayerRig,
   options: {

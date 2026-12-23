@@ -22,6 +22,24 @@ export function roomOriginOf(room: Room): RoomOrigin {
       audience: room.audience,
     }
   }
+  if (room.originKind === 'school-lesson-draft') {
+    if (
+      !room.schoolLessonId ||
+      !room.schoolBlockId ||
+      !room.schoolInstitutionId ||
+      !room.sourceHash
+    )
+      throw new Error('Sala do rascunho da aula sem a escola, a aula, o bloco ou a cópia.')
+    return {
+      kind: 'school-lesson-draft',
+      institutionId: room.schoolInstitutionId,
+      lessonId: room.schoolLessonId,
+      blockId: room.schoolBlockId,
+      revision: Number(room.revision),
+      sourceHash: room.sourceHash,
+      profileId: room.authorProfileId,
+    }
+  }
   if (!room.publicationId || room.ownershipVersion === null || !room.spaceKind)
     throw new Error('Sala de publicação sem o vínculo da publicação.')
   const spaceId = room.spaceId
@@ -43,7 +61,10 @@ export function roomOriginOf(room: Room): RoomOrigin {
   }
 }
 
-/** As colunas da origem para gravar a sala (as do outro tipo ficam nulas). */
+/**
+ * As colunas da origem para gravar a sala (as dos outros tipos ficam nulas). A escola do rascunho da
+ * aula é a da turma da sala (`school_institution_id`, gravada com a decisão da regra).
+ */
 export function roomOriginColumns(origin: RoomOrigin, ownershipReceiptHash: string | null) {
   if (origin.kind === 'saved-project')
     return {
@@ -56,6 +77,22 @@ export function roomOriginColumns(origin: RoomOrigin, ownershipReceiptHash: stri
       ownershipReceiptHash: null,
       spaceKind: null,
       spaceId: null,
+      schoolLessonId: null,
+      schoolBlockId: null,
+    }
+  if (origin.kind === 'school-lesson-draft')
+    return {
+      originKind: 'school-lesson-draft' as const,
+      publicationId: null,
+      projectId: null,
+      sourceHash: origin.sourceHash,
+      revision: String(origin.revision),
+      ownershipVersion: null,
+      ownershipReceiptHash: null,
+      spaceKind: null,
+      spaceId: null,
+      schoolLessonId: origin.lessonId,
+      schoolBlockId: origin.blockId,
     }
   const { binding } = origin
   return {
@@ -68,20 +105,32 @@ export function roomOriginColumns(origin: RoomOrigin, ownershipReceiptHash: stri
     ownershipReceiptHash,
     spaceKind: binding.space.kind,
     spaceId: binding.space.id,
+    schoolLessonId: null,
+    schoolBlockId: null,
   }
 }
 
-/** A chave estável de uma origem (a mesma cópia ou a mesma revisão publicada). */
+/** A chave estável de uma origem (a mesma cópia, o mesmo rascunho ou a mesma revisão publicada). */
 export function roomOriginKey(origin: RoomOrigin): string {
-  return origin.kind === 'saved-project'
-    ? JSON.stringify([
-        'saved-project',
-        origin.profileId,
-        origin.projectId,
-        origin.revision,
-        origin.sourceHash,
-      ])
-    : JSON.stringify(['publication', origin.binding.publicationId, origin.binding.revision])
+  if (origin.kind === 'saved-project')
+    return JSON.stringify([
+      'saved-project',
+      origin.profileId,
+      origin.projectId,
+      origin.revision,
+      origin.sourceHash,
+    ])
+  if (origin.kind === 'school-lesson-draft')
+    return JSON.stringify([
+      'school-lesson-draft',
+      origin.institutionId,
+      origin.profileId,
+      origin.lessonId,
+      origin.blockId,
+      origin.revision,
+      origin.sourceHash,
+    ])
+  return JSON.stringify(['publication', origin.binding.publicationId, origin.binding.revision])
 }
 
 /** Multiplayer na escola: a turma da sala (`null` na sala da família). */

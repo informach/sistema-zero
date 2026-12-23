@@ -4,6 +4,21 @@ import type { RoomArtifactSource } from '../../domain/ports/room-artifact-source
 import type { RoomOriginHold } from '../../domain/ports/room-origin-resolver.port'
 import { roomOriginKey } from '../persistence/drizzle/room-origin'
 
+/**
+ * As origens lidas de uma cópia selada, cujo projeto e regras ficam na memória do processo: o projeto
+ * salvo na conta e o rascunho da aula da escola. A publicação não tem nada aqui (MP-27).
+ */
+export function sealedCopyOrigin(origin: RoomOrigin): boolean {
+  return origin.kind === 'saved-project' || origin.kind === 'school-lesson-draft'
+}
+
+/** O id do projeto que a cópia selada da origem tem de ter (no rascunho da aula, o bloco). */
+export function sealedCopyProjectId(origin: RoomOrigin): string | null {
+  if (origin.kind === 'saved-project') return origin.projectId
+  if (origin.kind === 'school-lesson-draft') return origin.blockId
+  return null
+}
+
 /** O que o servidor conferiu e compilou de uma cópia selada: o que a sala roda e os jogadores abrem. */
 export interface SavedProjectArtifact {
   readonly project: { readonly id: string } & Record<string, unknown>
@@ -86,7 +101,7 @@ export class SavedProjectArtifacts implements RoomArtifactSource {
     artifact: SavedProjectArtifact,
     bytes: number,
   ): RoomOriginHold | null {
-    if (origin.kind !== 'saved-project') return null
+    if (!sealedCopyOrigin(origin)) return null
     const key = roomOriginKey(origin)
     const stored = this.#items.has(key)
     let entries = this.#items.size
@@ -117,7 +132,7 @@ export class SavedProjectArtifacts implements RoomArtifactSource {
   }
 
   artifact(origin: RoomOrigin): SavedProjectArtifact | null {
-    if (origin.kind !== 'saved-project') return null
+    if (!sealedCopyOrigin(origin)) return null
     const entry = this.#items.get(roomOriginKey(origin))
     return entry
       ? {

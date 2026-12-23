@@ -162,6 +162,20 @@
       "when": 1798049013866,
       "tag": "0022_escola_sala_da_turma_imutavel",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1798062489899,
+      "tag": "0023_escola_rascunho_da_aula",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1798062547647,
+      "tag": "0024_escola_rascunho_imutavel",
+      "breakpoints": true
     }
   ]
 }

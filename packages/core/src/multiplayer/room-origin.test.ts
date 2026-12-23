@@ -21,7 +21,7 @@ const binding = {
   space: { kind: 'public', id: null },
 } as const
 
-test('a origem é um dos dois tipos explícitos, sem tipo implícito nem campo a mais', () => {
+test('a origem é um dos tipos explícitos, sem tipo implícito nem campo a mais', () => {
   expect(RoomOriginSchema.safeParse(saved).success).toBe(true)
   expect(RoomOriginSchema.safeParse({ kind: 'publication', binding }).success).toBe(true)
   const { kind: _kind, ...withoutKind } = saved
@@ -56,5 +56,41 @@ test('o autor sai da origem nos dois tipos, com os ids normalizados', () => {
     accountId: binding.accountId,
     profileId: binding.profileId,
     audience: 'adult',
+  })
+})
+
+const draft = {
+  kind: 'school-lesson-draft',
+  institutionId: '44444444-4444-4444-a444-444444444444',
+  lessonId: '55555555-5555-4555-a555-555555555555',
+  blockId: '66666666-6666-4666-a666-666666666666',
+  revision: 3,
+  sourceHash: 'c'.repeat(64),
+  profileId: '33333333-3333-4333-a333-333333333333',
+} as const
+
+test('o rascunho da aula da escola recusa campo a mais, conta, público e revisão fora da forma', () => {
+  expect(RoomOriginSchema.safeParse(draft).success).toBe(true)
+  // O aluno da escola não tem conta nem público: o perfil é o autor, sempre no Kids.
+  expect(RoomOriginSchema.safeParse({ ...draft, accountId: draft.profileId }).success).toBe(false)
+  expect(RoomOriginSchema.safeParse({ ...draft, audience: 'kids' }).success).toBe(false)
+  expect(RoomOriginSchema.safeParse({ ...draft, projectId: 'abc' }).success).toBe(false)
+  for (const field of ['institutionId', 'lessonId', 'blockId', 'profileId'] as const) {
+    expect(RoomOriginSchema.safeParse({ ...draft, [field]: 'não-é-uuid' }).success).toBe(false)
+    const { [field]: _gone, ...without } = draft
+    expect(RoomOriginSchema.safeParse(without).success).toBe(false)
+  }
+  for (const revision of [0, -1, 1.5, '3'])
+    expect(RoomOriginSchema.safeParse({ ...draft, revision }).success).toBe(false)
+  for (const sourceHash of ['C'.repeat(64), 'c'.repeat(63), ''])
+    expect(RoomOriginSchema.safeParse({ ...draft, sourceHash }).success).toBe(false)
+})
+
+test('no rascunho da aula o perfil do aluno é o autor e a conta do slot, no público Kids', () => {
+  const parsed = RoomOriginSchema.parse({ ...draft, profileId: draft.profileId.toUpperCase() })
+  expect(roomOriginAuthor(parsed)).toEqual({
+    accountId: draft.profileId,
+    profileId: draft.profileId,
+    audience: 'kids',
   })
 })

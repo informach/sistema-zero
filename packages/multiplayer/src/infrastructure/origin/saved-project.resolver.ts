@@ -4,7 +4,7 @@ import {
 } from '@sistemazero/core/creations/studio-sealed-storage'
 import { materializeStudioGallerySnapshot } from '@sistemazero/core/learning'
 import type { MultiplayerErrorCode } from '@sistemazero/core/multiplayer'
-import type { SavedProjectRoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
+import type { RoomOrigin, SavedProjectRoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
 import { studioGameName } from '@sistemazero/core/parent-controls/guardian-studio-games'
 import type { SavedProjectRoomRequest } from '@sistemazero/multiplayer-client/room-protocol'
 import type { SavedProjectRules } from '@sistemazero/studio/multiplayer-saved-project'
@@ -156,28 +156,6 @@ export class SavedProjectResolver {
       return unresolved
     }
 
-    const compiled = await this.deps.compile(document, this.deps.kernelHash, signal)
-    if (signal.aborted) return unresolved
-    // O mapa do Mundo 3D (studio-runtime): em preparo, a criação é repetida depois; fora do ar,
-    // falha fechada; o mundo recusado é das regras, com a dica para a tela.
-    if (!compiled.ok && compiled.reason === 'world-map')
-      return compiled.state === 'world'
-        ? { ok: false, reason: 'RULES_INVALID', ...(compiled.hint ? { hint: compiled.hint } : {}) }
-        : {
-            ok: false,
-            reason: 'OWNERSHIP_UNRESOLVED',
-            ...(compiled.state === 'preparing' && compiled.retryAfterMs !== undefined
-              ? { retryAfterMs: compiled.retryAfterMs }
-              : {}),
-          }
-    if (!compiled.ok)
-      return compiled.reason === 'rules'
-        ? refused('RULES_INVALID')
-        : compiled.reason === 'document'
-          ? unresolved
-          : refused('ADAPTER_UNSUPPORTED')
-    if (compiled.project.id !== request.projectId) return unresolved
-    if (compiled.manifest.kernelHash !== this.deps.kernelHash) return refused('PROTOCOL_MISMATCH')
     const origin: SavedProjectRoomOrigin = {
       kind: 'saved-project',
       projectId: request.projectId,
@@ -187,31 +165,82 @@ export class SavedProjectResolver {
       profileId: owner,
       audience: request.audience,
     }
-    // Só a reserva do espaço: as regras ficam quando a sala nascer (quem cria confirma depois da
-    // transação). Sem espaço sem tirar a sala aberta de ninguém, a origem nova espera.
-    const hold = this.deps.artifacts.reserve(
+    return compileSealedOrigin(this.deps, {
+      document,
+      jsonBytes,
       origin,
-      {
-        project: compiled.project,
-        rules: compiled.rules,
-        declarationRules: compiled.declarationRules,
-        rulesHash: compiled.manifest.rulesHash,
-        ...(compiled.world3dMap ? { engineData: compiled.world3dMap } : {}),
-      },
-      // O mapa publicado do Mundo 3D também fica na memória da sala.
-      jsonBytes + (compiled.world3dMap ? JSON.stringify(compiled.world3dMap).length : 0),
-    )
-    if (!hold) return refused('CAPACITY_REACHED')
-    return {
-      ok: true,
-      room: {
-        origin,
-        ownershipReceiptHash: null,
-        manifest: compiled.manifest,
-        hold,
-        title: roomTitleOf(compiled.project.name),
-      },
-    }
+      projectId: request.projectId,
+      signal,
+    })
+  }
+}
+
+/**
+ * A parte comum das origens lidas de uma cópia selada (o projeto salvo e o rascunho da aula da
+ * escola): compila o documento conferido, prende o projeto ao id esperado e ao kernel desta
+ * versão, e reserva o espaço das regras na memória do processo (a sala confirma quando nascer).
+ */
+export async function compileSealedOrigin(
+  deps: {
+    kernelHash: string
+    compile: (raw: unknown, kernelHash: string, signal: AbortSignal) => Promise<SavedProjectRules>
+    artifacts: SavedProjectArtifacts
+  },
+  input: {
+    document: unknown
+    jsonBytes: number
+    origin: RoomOrigin
+    projectId: string
+    signal: AbortSignal
+  },
+): Promise<RoomOriginResolution> {
+  const { signal, origin } = input
+  const compiled = await deps.compile(input.document, deps.kernelHash, signal)
+  if (signal.aborted) return unresolved
+  // O mapa do Mundo 3D (studio-runtime): em preparo, a criação é repetida depois; fora do ar,
+  // falha fechada; o mundo recusado é das regras, com a dica para a tela.
+  if (!compiled.ok && compiled.reason === 'world-map')
+    return compiled.state === 'world'
+      ? { ok: false, reason: 'RULES_INVALID', ...(compiled.hint ? { hint: compiled.hint } : {}) }
+      : {
+          ok: false,
+          reason: 'OWNERSHIP_UNRESOLVED',
+          ...(compiled.state === 'preparing' && compiled.retryAfterMs !== undefined
+            ? { retryAfterMs: compiled.retryAfterMs }
+            : {}),
+        }
+  if (!compiled.ok)
+    return compiled.reason === 'rules'
+      ? refused('RULES_INVALID')
+      : compiled.reason === 'document'
+        ? unresolved
+        : refused('ADAPTER_UNSUPPORTED')
+  if (compiled.project.id !== input.projectId) return unresolved
+  if (compiled.manifest.kernelHash !== deps.kernelHash) return refused('PROTOCOL_MISMATCH')
+  // Só a reserva do espaço: as regras ficam quando a sala nascer (quem cria confirma depois da
+  // transação). Sem espaço sem tirar a sala aberta de ninguém, a origem nova espera.
+  const hold = deps.artifacts.reserve(
+    origin,
+    {
+      project: compiled.project,
+      rules: compiled.rules,
+      declarationRules: compiled.declarationRules,
+      rulesHash: compiled.manifest.rulesHash,
+      ...(compiled.world3dMap ? { engineData: compiled.world3dMap } : {}),
+    },
+    // O mapa publicado do Mundo 3D também fica na memória da sala.
+    input.jsonBytes + (compiled.world3dMap ? JSON.stringify(compiled.world3dMap).length : 0),
+  )
+  if (!hold) return refused('CAPACITY_REACHED')
+  return {
+    ok: true,
+    room: {
+      origin,
+      ownershipReceiptHash: null,
+      manifest: compiled.manifest,
+      hold,
+      title: roomTitleOf(compiled.project.name),
+    },
   }
 }
 

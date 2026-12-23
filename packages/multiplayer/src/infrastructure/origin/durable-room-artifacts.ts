@@ -5,7 +5,11 @@ import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
 import type { CheckpointBlobStore } from '../../domain/ports/checkpoint-blob-store.port'
 import { roomOriginKey } from '../persistence/drizzle/room-origin'
 import { type JournalCipher, SealedBlobRefused } from '../storage/journal-cipher'
-import type { SavedProjectArtifact, SavedProjectArtifacts } from './saved-project-artifacts'
+import {
+  type SavedProjectArtifact,
+  type SavedProjectArtifacts,
+  sealedCopyProjectId,
+} from './saved-project-artifacts'
 
 /** O projeto salvo inteiro cabe (o Estúdio admite até ~32 MiB de materiais); com folga. */
 const MAX_INFLATED_BYTES = 160 * 1024 * 1024
@@ -104,13 +108,10 @@ export class DurableRoomArtifacts {
       hash !== input.rulesHash
     )
       throw new RoomArtifactUnavailable('mismatch')
-    if (input.origin.kind === 'saved-project') {
+    const projectId = sealedCopyProjectId(input.origin)
+    if (projectId !== null) {
       const saved = content.saved
-      if (
-        !saved ||
-        saved.rulesHash !== input.rulesHash ||
-        saved.project?.id !== input.origin.projectId
-      )
+      if (!saved || saved.rulesHash !== input.rulesHash || saved.project?.id !== projectId)
         throw new RoomArtifactUnavailable('mismatch')
       const hold = this.deps.saved.reserve(
         input.origin,

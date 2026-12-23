@@ -31,12 +31,16 @@ export const rooms = multiplayer.table(
     id: uuid('id').primaryKey(),
     /**
      * De onde vem o jogo (`@sistemazero/core/multiplayer/room-origin`): `publication` (vínculo da
-     * publicação, a MP-27) ou `saved-project` (a cópia selada do projeto salvo, Etapa 6.4). Cada
-     * tipo tem só os seus campos (`rooms_origin_shape`); nenhum finge o outro.
+     * publicação, a MP-27), `saved-project` (a cópia selada do projeto salvo, Etapa 6.4) ou
+     * `school-lesson-draft` (o rascunho do bloco do Estúdio da aula no tablet da escola, 23/12/2026).
+     * Cada tipo tem só os seus campos (`rooms_origin_shape`); nenhum finge o outro. Só o rascunho da
+     * aula abre a sala da turma, e ele só abre a sala da turma.
      */
     // O padrão só vale para as salas que já existiam (todas de publicação); o serviço sempre grava
     // o tipo, e um projeto salvo sem ele cai no `rooms_origin_shape`.
-    originKind: text('origin_kind', { enum: ['publication', 'saved-project'] })
+    originKind: text('origin_kind', {
+      enum: ['publication', 'saved-project', 'school-lesson-draft'],
+    })
       .notNull()
       .default('publication'),
     publicationId: uuid('publication_id'),
@@ -68,6 +72,12 @@ export const rooms = multiplayer.table(
      */
     schoolInstitutionId: uuid('school_institution_id'),
     schoolClassId: uuid('school_class_id'),
+    /**
+     * Origem `school-lesson-draft`: a aula e o bloco do Estúdio do rascunho (a revisão confirmada
+     * fica em `revision` e o SHA-256 do manifesto em `source_hash`). Nulos nas outras origens.
+     */
+    schoolLessonId: uuid('school_lesson_id'),
+    schoolBlockId: uuid('school_block_id'),
     status: text('status', {
       enum: ['reserved', 'lobby', 'running', 'recovering', 'draining', 'closed'],
     })
@@ -113,7 +123,7 @@ export const rooms = multiplayer.table(
     ),
     strictCheck(
       'rooms_origin_shape',
-      sql`(${t.originKind} = 'publication' and ${t.publicationId} is not null and ${t.ownershipVersion} is not null and ${t.ownershipReceiptHash} is not null and ${t.spaceKind} is not null and ${t.projectId} is null and ${t.sourceHash} is null) or (${t.originKind} = 'saved-project' and ${t.projectId} ~ '^[A-Za-z0-9_-]{1,64}$' and ${t.sourceHash} ~ '^[a-f0-9]{64}$' and ${t.revision} ~ '^[1-9][0-9]{0,15}$' and ${t.publicationId} is null and ${t.ownershipVersion} is null and ${t.ownershipReceiptHash} is null and ${t.spaceKind} is null and ${t.spaceId} is null)`,
+      sql`(${t.originKind} = 'publication' and ${t.publicationId} is not null and ${t.ownershipVersion} is not null and ${t.ownershipReceiptHash} is not null and ${t.spaceKind} is not null and ${t.projectId} is null and ${t.sourceHash} is null and ${t.schoolLessonId} is null and ${t.schoolBlockId} is null and ${t.schoolInstitutionId} is null) or (${t.originKind} = 'saved-project' and ${t.projectId} ~ '^[A-Za-z0-9_-]{1,64}$' and ${t.sourceHash} ~ '^[a-f0-9]{64}$' and ${t.revision} ~ '^[1-9][0-9]{0,15}$' and ${t.publicationId} is null and ${t.ownershipVersion} is null and ${t.ownershipReceiptHash} is null and ${t.spaceKind} is null and ${t.spaceId} is null and ${t.schoolLessonId} is null and ${t.schoolBlockId} is null and ${t.schoolInstitutionId} is null) or (${t.originKind} = 'school-lesson-draft' and ${t.schoolLessonId} is not null and ${t.schoolBlockId} is not null and ${t.schoolInstitutionId} is not null and ${t.schoolClassId} is not null and ${t.sourceHash} ~ '^[a-f0-9]{64}$' and ${t.revision} ~ '^[1-9][0-9]{0,15}$' and ${t.authorAccountId} = ${t.authorProfileId} and ${t.audience} = 'kids' and ${t.projectId} is null and ${t.publicationId} is null and ${t.ownershipVersion} is null and ${t.ownershipReceiptHash} is null and ${t.spaceKind} is null and ${t.spaceId} is null)`,
     ),
     strictCheck(
       'rooms_tick_cursor_range',
