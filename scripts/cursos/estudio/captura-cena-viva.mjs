@@ -154,7 +154,8 @@ function desenhar({ seletor, fora = [], indice = 0, naoEntrar = [] }) {
       ? new TextDecoder().decode(Uint8Array.from(atob(corpo), (c) => c.charCodeAt(0)))
       : decodeURIComponent(corpo)
   }
-  const deUrl = (v) => /url\("?(data:image\/svg(?:\\"|[^"])*)"?\)/.exec(v ?? '')?.[1]?.replace(/\\"/g, '"')
+  const deUrl = (v) =>
+    /url\("?(data:image\/svg(?:\\"|[^"])*)"?\)/.exec(v ?? '')?.[1]?.replace(/\\"/g, '"')
   function letras(no, c, svg) {
     const faixa = document.createRange()
     faixa.selectNodeContents(no)
@@ -190,7 +191,12 @@ function desenhar({ seletor, fora = [], indice = 0, naoEntrar = [] }) {
       r.height / 2,
     )
     const lado = (v) => Math.min(num(v), r.width / 2, r.height / 2)
-    const quatro = [c.borderTopLeftRadius, c.borderTopRightRadius, c.borderBottomRightRadius, c.borderBottomLeftRadius].map(lado)
+    const quatro = [
+      c.borderTopLeftRadius,
+      c.borderTopRightRadius,
+      c.borderBottomRightRadius,
+      c.borderBottomLeftRadius,
+    ].map(lado)
     const cantos = new Set(quatro).size > 1 ? quatro : null
     const inicio = saida.length
     if (f)
@@ -259,7 +265,8 @@ function desenhar({ seletor, fora = [], indice = 0, naoEntrar = [] }) {
         w: r.width,
         h: r.height,
         r: raio,
-        sw: lados[0], cantos,
+        sw: lados[0],
+        cantos,
         stroke: b.c,
         op: b.a,
         tracejada: c.borderTopStyle === 'dashed',
@@ -390,8 +397,18 @@ function desenhar({ seletor, fora = [], indice = 0, naoEntrar = [] }) {
         const seta = cor(pc.borderLeftColor)
         if (!cor(pc.borderTopColor) && num(pc.borderTopWidth) && num(pc.borderLeftWidth) && seta) {
           const [l, a] = [num(pc.borderLeftWidth), num(pc.borderTopWidth)]
-          const [x, y] = [r.right - num(c.borderRightWidth) - num(c.paddingRight) - l, r.y + r.height / 2]
-          saida.push({ t: 'path', a: { d: `M${x} ${y - a}L${x + l} ${y}L${x} ${y + a}Z` }, fill: seta.c, stroke: 'none', op: num(pc.opacity), m: [1, 0, 0, 1, 0, 0] })
+          const [x, y] = [
+            r.right - num(c.borderRightWidth) - num(c.paddingRight) - l,
+            r.y + r.height / 2,
+          ]
+          saida.push({
+            t: 'path',
+            a: { d: `M${x} ${y - a}L${x + l} ${y}L${x} ${y + a}Z` },
+            fill: seta.c,
+            stroke: 'none',
+            op: num(pc.opacity),
+            m: [1, 0, 0, 1, 0, 0],
+          })
         }
         const bola = cor(pc.backgroundColor)
         if (bola && w && w === h && num(pc.borderTopLeftRadius) && pc.maskImage === 'none') {

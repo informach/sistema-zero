@@ -19,7 +19,13 @@ for (const band of Object.keys(questoes) as (keyof typeof questoes)[]) {
   test('encerramento de Computação · ' + band, () => {
     const faisca = band === 'faisca'
     const slug = 'computacao-' + band + (faisca ? '-desafio-final' : '-simulado-final')
-    const file = resolve(import.meta.dir, '../../../aulas-interativas', band, 'computacao/avaliacoes', slug + '.json')
+    const file = resolve(
+      import.meta.dir,
+      '../../../aulas-interativas',
+      band,
+      'computacao/avaliacoes',
+      slug + '.json',
+    )
     const manifest = parseActivityManifestJson(readFileSync(file, 'utf8'))
     if (manifest.kind !== 'library') throw Error('Manifesto precisa conter uma biblioteca')
     expect(manifest.library.slug).toBe(slug)

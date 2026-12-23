@@ -59,7 +59,10 @@ const voices = `${EXPLORADOR_BASICO_ACTIVITIES.flatMap((activity) =>
   ]),
 ).join('\n\n')}\n`
 const voicesTarget = fileURLToPath(
-  new URL('../../matematica-olimpica/vozes/jogos-explorador-basico.elevenlabs.txt', import.meta.url),
+  new URL(
+    '../../matematica-olimpica/vozes/jogos-explorador-basico.elevenlabs.txt',
+    import.meta.url,
+  ),
 )
 
 /**

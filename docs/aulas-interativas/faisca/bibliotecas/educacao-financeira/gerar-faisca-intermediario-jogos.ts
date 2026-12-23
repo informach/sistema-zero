@@ -50,7 +50,10 @@ const voices = `${PLANOS_FINANCEIROS.flatMap((activity) => [
   ]),
 ]).join('\n\n')}\n`
 const voicesTarget = fileURLToPath(
-  new URL('../../educacao-financeira/vozes/jogos-faisca-intermediario.elevenlabs.txt', import.meta.url),
+  new URL(
+    '../../educacao-financeira/vozes/jogos-faisca-intermediario.elevenlabs.txt',
+    import.meta.url,
+  ),
 )
 if (check) {
   if ((await readFile(target, 'utf8').catch(() => null)) !== text)

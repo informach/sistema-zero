@@ -31,7 +31,10 @@ import {
   VAGA_CHAVE,
 } from './meu-desenho-projeto'
 
-const dir = resolve(import.meta.dir, '../../aulas-interativas/arquivados/meu-primeiro-desenho-no-pinta')
+const dir = resolve(
+  import.meta.dir,
+  '../../aulas-interativas/arquivados/meu-primeiro-desenho-no-pinta',
+)
 
 function manifesto(): LearningManifest {
   const value = JSON.parse(readFileSync(resolve(dir, 'meu-desenho-aula-1.manifesto.json'), 'utf8'))

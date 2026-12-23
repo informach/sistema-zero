@@ -6,11 +6,7 @@ import {
 } from '../../../../../packages/core/src/learning'
 import { separarCertificado } from '../../../avaliacoes-adultas/certificados'
 import { formatarJson } from '../../../qa/formatar-json'
-import {
-  blocoDePratica,
-  type Caso,
-  lerCasos,
-} from '../../../qa/pratica-guiada'
+import { blocoDePratica, type Caso, lerCasos } from '../../../qa/pratica-guiada'
 
 const raiz = resolve(import.meta.dir, '../../../../aulas-interativas')
 const secao = 'faca-voce'

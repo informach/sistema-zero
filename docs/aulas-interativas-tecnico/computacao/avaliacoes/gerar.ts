@@ -221,7 +221,13 @@ for (const band of Object.keys(niveis) as (keyof typeof niveis)[]) {
       },
     ],
   })
-  const path = resolve(import.meta.dir, '../../../aulas-interativas', band, 'computacao/avaliacoes', slug + '.json')
+  const path = resolve(
+    import.meta.dir,
+    '../../../aulas-interativas',
+    band,
+    'computacao/avaliacoes',
+    slug + '.json',
+  )
   const text = formatarJson(manifest)
   if (check) {
     if (readFileSync(path, 'utf8') !== text) throw Error('Manifesto divergente: ' + path)

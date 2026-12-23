@@ -755,7 +755,10 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
           obj.pegada)
       )
         throw Error('O fundo integral precisa ser uma camada fixa de 1920 × 1080 em ' + obj.id)
-      if (!obj.bordaLivre && (b.x < 0 || b.y < 0 || b.x + b.width > 1920 || b.y + b.height > (fundo ? 1080 : 950)))
+      if (
+        !obj.bordaLivre &&
+        (b.x < 0 || b.y < 0 || b.x + b.width > 1920 || b.y + b.height > (fundo ? 1080 : 950))
+      )
         warnings.push(obj.id + ': fora da área protegida')
       if (obj.textoPx && (obj.textoPx * obj.escala * 360) / 1920 < 12)
         warnings.push(obj.id + ': texto menor que 12 px no celular')

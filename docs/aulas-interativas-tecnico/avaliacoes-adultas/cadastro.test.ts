@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test'
 import { defaultLessonSection, type LessonSection } from '../../../packages/core/src/learning'
-import teacherFinance from '../../aulas-interativas/professores/educacao-financeira/nativo/simulado-final-formacao.manifesto.json'
-import { runUsingAdmin } from '../matematica-olimpica/producao/staging-remoto.mjs'
 import parentMath from '../../aulas-interativas/pais/apoiar-a-preparacao-matematica/avaliacao/simulado-final-formacao.manifesto.json'
 import sample from '../../aulas-interativas/pais/educacao-financeira/nativo/simulado-final-formacao.manifesto.json'
+import teacherFinance from '../../aulas-interativas/professores/educacao-financeira/nativo/simulado-final-formacao.manifesto.json'
 import teacherMath from '../../aulas-interativas/professores/ensinar-matematica-olimpica/avaliacao/simulado-final-formacao.manifesto.json'
+import { runUsingAdmin } from '../matematica-olimpica/producao/staging-remoto.mjs'
 
 const slug = sample.courseSlug
 const request = {

@@ -20,7 +20,10 @@ import {
 } from '../../../../packages/core/src/activity-games/aulas-faisca'
 import { isLearningManifest } from '../../../../packages/core/src/learning'
 
-const AULAS = resolve(import.meta.dir, '../../../aulas-interativas/faisca/matematica-olimpica/aulas')
+const AULAS = resolve(
+  import.meta.dir,
+  '../../../aulas-interativas/faisca/matematica-olimpica/aulas',
+)
 const BLOCO = 'faca-voce'
 const PERGUNTA_ANTIGA = 'verificacao'
 

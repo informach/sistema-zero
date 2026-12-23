@@ -21,7 +21,10 @@ import {
 } from '../../../../packages/core/src/activity-games/aulas-construtor'
 import { isLearningManifest } from '../../../../packages/core/src/learning'
 
-const AULAS = resolve(import.meta.dir, '../../../aulas-interativas/construtor/matematica-olimpica/aulas')
+const AULAS = resolve(
+  import.meta.dir,
+  '../../../aulas-interativas/construtor/matematica-olimpica/aulas',
+)
 const BLOCO = 'faca-voce'
 const PERGUNTA_ANTIGA = 'verificacao'
 /** A seção do vídeo 3 (aulas 1 a 15): o "Faça você" vem logo antes dela. */

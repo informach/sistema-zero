@@ -4,11 +4,7 @@ import { resolve } from 'node:path'
 import { isLearningManifest } from '../../../../../packages/core/src/learning'
 import { separarCertificado } from '../../../avaliacoes-adultas/certificados'
 import { formatarJson } from '../../../qa/formatar-json'
-import {
-  blocoDePratica,
-  type Caso,
-  lerCasos,
-} from '../../../qa/pratica-guiada'
+import { blocoDePratica, type Caso, lerCasos } from '../../../qa/pratica-guiada'
 import catalogo from '../catalogo-nativo.json'
 
 const raiz = resolve(import.meta.dir, '../../../../..')

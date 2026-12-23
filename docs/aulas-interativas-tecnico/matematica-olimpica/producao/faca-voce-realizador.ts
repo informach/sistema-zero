@@ -24,7 +24,10 @@ import { isLearningManifest } from '../../../../packages/core/src/learning'
 
 import { formatarJson } from '../../qa/formatar-json'
 
-const AULAS = resolve(import.meta.dir, '../../../aulas-interativas/realizador/matematica-olimpica/aulas')
+const AULAS = resolve(
+  import.meta.dir,
+  '../../../aulas-interativas/realizador/matematica-olimpica/aulas',
+)
 const BLOCO = 'faca-voce'
 const PERGUNTA_ANTIGA = 'verificacao'
 const PRATICAS_ANTERIORES = ['faca-voce-explorar', 'faca-voce-aplicar']
