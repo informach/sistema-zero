@@ -414,6 +414,11 @@ function bff(team: TeamSession) {
         tool === 'studio' && reader === STUDIO_SEALED_STORAGE_READER
           ? { status: 200, body: ticketOf(itemId, savedCopy(actor, itemId)) }
           : { status: 404, body: { error: { code: 'NOT_FOUND' } } },
+      // O editor da equipe não usa o ambiente Python da sala (só a página de quem entra).
+      authorizeMultiplayerRoomRuntime: async () => ({
+        status: 503,
+        body: { error: { code: 'SERVICE_UNAVAILABLE' } },
+      }),
     },
     presignGet: async (storageKey) => signed(storageKey),
     socketUrl: () => gateway.url,

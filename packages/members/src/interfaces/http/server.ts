@@ -26,6 +26,7 @@ import type { LivePublicationService } from '../../application/live/live-publica
 import type { LiveWorkspaceService } from '../../application/live/live-workspace.service'
 import type { AuthorizeLivePublicationRuntimeService } from '../../application/studio/authorize-live-publication-runtime.service'
 import type { AuthorizeLiveRuntimeService } from '../../application/studio/authorize-live-runtime.service'
+import type { AuthorizeMultiplayerRoomRuntimeService } from '../../application/studio/authorize-multiplayer-room-runtime.service'
 import type { AuthorizePublicRuntimeService } from '../../application/studio/authorize-public-runtime.service'
 import type { AuthorizePythonAnalysisService } from '../../application/studio/authorize-python-analysis.service'
 import type { LiveBenefitsPort } from '../../domain/ports/live-benefits.port'
@@ -188,6 +189,7 @@ import {
 import { studioAiAccountRoutes } from './routes/studio-ai-account.routes'
 import { studioAiUsageRoutes } from './routes/studio-ai-usage.routes'
 import { studioBuilderRoutes } from './routes/studio-builder.routes'
+import { studioMultiplayerRoomRuntimeRoutes } from './routes/studio-multiplayer-room-runtime.routes'
 import { studioPublicRuntimeRoutes } from './routes/studio-public-runtime.routes'
 import { studioPythonAnalysisRoutes } from './routes/studio-python-analysis.routes'
 import { studioSealedWriteRoutes } from './routes/studio-sealed-writes.routes'
@@ -261,6 +263,8 @@ export interface HttpDeps {
   liveRuntime?: AuthorizeLiveRuntimeService
   livePublicationRuntime?: AuthorizeLivePublicationRuntimeService
   publicRuntime?: AuthorizePublicRuntimeService
+  /** MP-45: o jogo Python da sala de jogo de quem entra. */
+  multiplayerRoomRuntime?: AuthorizeMultiplayerRoomRuntimeService
   pythonAnalysis?: AuthorizePythonAnalysisService
   liveMedia?: CloudflareSfuMediaProvider
   liveRecording?: OwnRecordingProvider
@@ -415,6 +419,7 @@ function bodyLimitForPath(pathname: string, env: Env): number {
     /^\/members\/activity-attempts\/[^/]+\/verifications$/.test(pathname) ||
     pathname === '/members/studio/python-analysis' ||
     pathname === '/members/internal/studio/public-runtime' ||
+    pathname === '/members/internal/studio/multiplayer-room-runtime' ||
     /^\/members\/live\/workspaces\/[^/]+\/publication-runtime$/.test(pathname) ||
     /^\/members\/live\/workspaces\/[^/]+\/runtime$/.test(pathname) ||
     ADMIN_BLOCK_CREATE_PATH.test(pathname) ||
@@ -638,6 +643,12 @@ export function createServer(deps: HttpDeps) {
   app.use(
     studioPublicRuntimeRoutes({
       service: deps.publicRuntime,
+      internalToken: deps.env.INTERNAL_API_TOKEN,
+    }),
+  )
+  app.use(
+    studioMultiplayerRoomRuntimeRoutes({
+      service: deps.multiplayerRoomRuntime,
       internalToken: deps.env.INTERNAL_API_TOKEN,
     }),
   )

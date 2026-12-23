@@ -487,10 +487,12 @@ export function createApplication(
     },
     // O jogo da sala do projeto salvo, só para quem tem lugar (o projeto e as regras conferidos).
     artifact: async (actor, roomId) => {
-      const origin = await rooms.seatedOrigin(actor, roomId)
+      const { origin, generation } = await rooms.seatedRoom(actor, roomId)
       const artifact = savedArtifacts.artifact(origin)
       if (!artifact) throw new RoomRefusal('OWNERSHIP_UNRESOLVED')
       return {
+        // MP-45: a geração da sala; a página de quem entra a confere antes do ambiente Python.
+        generation,
         project: artifact.project,
         rules: artifact.rules,
         declarationRules: artifact.declarationRules,

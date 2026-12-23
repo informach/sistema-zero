@@ -22,7 +22,9 @@ const KIDS_MULTIPLAYER_ROUTES: readonly { method: string; pattern: RegExp }[] = 
   { method: 'POST', pattern: /^\/api\/multiplayer\/salas$/ },
   {
     method: 'POST',
-    pattern: new RegExp(`^/api/multiplayer/salas/${MP_UUID}/(entrada|fim|convite|denuncia)$`),
+    pattern: new RegExp(
+      `^/api/multiplayer/salas/${MP_UUID}/(entrada|fim|convite|denuncia|ambiente-python)$`,
+    ),
   },
   {
     method: 'GET',

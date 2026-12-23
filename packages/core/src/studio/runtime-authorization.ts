@@ -228,6 +228,46 @@ export const StudioPublicRuntimeDecisionSchema = StudioLessonRuntimeDecisionSche
 })
 export type StudioPublicRuntimeDecision = z.infer<typeof StudioPublicRuntimeDecisionSchema>
 
+/**
+ * MP-45 (aprovado em 23/12/2026): o jogo Python da sala de jogo, na página de quem ENTRA (a criança
+ * chamada e o convidado). O BFF lê o jogo DA SALA pela borda (só quem tem lugar consegue), confere
+ * a geração e atesta o projeto; o Members autoriza só esse ambiente, como no jogo publicado: sem
+ * ator, só rodar e pausar, sem paleta de blocos, por no máximo 30 segundos.
+ */
+export const STUDIO_MULTIPLAYER_ROOM_RUNTIME_TTL_MS = 30_000
+export const StudioMultiplayerRoomRuntimeContextSchema = z.strictObject({
+  kind: z.literal('multiplayer-room'),
+  roomId: z.uuid(),
+  generation: z.number().int().min(1).max(4_294_967_295),
+})
+export type StudioMultiplayerRoomRuntimeContext = z.infer<
+  typeof StudioMultiplayerRoomRuntimeContextSchema
+>
+export const StudioMultiplayerRoomRuntimeRequestSchema = StudioLessonRuntimeRequestSchema.omit({
+  baselineId: true,
+}).extend({
+  operation: z.literal('execute'),
+  context: StudioMultiplayerRoomRuntimeContextSchema,
+})
+export type StudioMultiplayerRoomRuntimeRequest = z.infer<
+  typeof StudioMultiplayerRoomRuntimeRequestSchema
+>
+export const StudioMultiplayerRoomRuntimeDecisionSchema = StudioLessonRuntimeDecisionSchema.extend({
+  actor: z.null(),
+  context: StudioMultiplayerRoomRuntimeContextSchema,
+  operation: z.literal('execute'),
+  capabilities: z.array(z.enum(['execute', 'pause'])).max(2),
+  blockIds: z.array(z.never()).length(0),
+}).refine(
+  (decision) =>
+    decision.expiresAt > decision.issuedAt &&
+    decision.expiresAt - decision.issuedAt <= STUDIO_MULTIPLAYER_ROOM_RUNTIME_TTL_MS,
+  { message: 'A autorização da sala vale no máximo 30 segundos.' },
+)
+export type StudioMultiplayerRoomRuntimeDecision = z.infer<
+  typeof StudioMultiplayerRoomRuntimeDecisionSchema
+>
+
 /** A saved owner revision may be published after the room closes; this is not
  * an editor writer lease and never grants free Pro or REPL capabilities.
  * `publish` appears only when the selected release declares it; the BFF requires it.
@@ -302,6 +342,7 @@ export const StudioRuntimeDecisionSchema = z.union([
   StudioPublicRuntimeDecisionSchema,
   StudioArquipelagoRuntimeDecisionSchema,
   StudioSchoolWallRuntimeDecisionSchema,
+  StudioMultiplayerRoomRuntimeDecisionSchema,
 ])
 export type StudioRuntimeDecision = z.infer<typeof StudioRuntimeDecisionSchema>
 export type StudioRuntimeCandidate = Omit<StudioLessonRuntimeRequest, 'baselineId'>

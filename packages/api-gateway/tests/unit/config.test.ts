@@ -1313,6 +1313,26 @@ describe('gateway.config.ts (configuração real)', () => {
     })
   })
 
+  test('MP-45: o ambiente Python da sala de jogo é só do BFF assinado, com cota por sala', () => {
+    expect(
+      realConfig.routes.find((route) => route.id === 'members-studio-multiplayer-room-runtime'),
+    ).toMatchObject({
+      methods: ['POST'],
+      pathPattern: '/members/internal/studio/multiplayer-room-runtime',
+      service: 'members',
+      auth: { required: true, strategies: ['hmac'], allowedConsumers: ['member-shell'] },
+      maxBodyBytes: 2_000_000,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'json-field', field: 'context.roomId' },
+    })
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    // Por GET, ou com outro caminho, não existe.
+    expect(
+      registry.resolve('GET', '/members/internal/studio/multiplayer-room-runtime', 'v1')?.route.id,
+    ).not.toBe('members-studio-multiplayer-room-runtime')
+  })
+
   test('cover reconciliation is a signed member-shell route, separate from public play', () => {
     const registry = new RouteRegistry(
       realConfig.routes.map((route) => routeConfigSchema.parse(route)),
