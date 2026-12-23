@@ -240,9 +240,9 @@ def p02():
     c.mao(T('eu pego o pular', -.02), (abre2, p2, True), *leva, sai=mais(solta, .22), fora=(1300, 1110), id='mao-leva')
     perto = quadro(k, *c.p(400, 330), 1130)
     c.plano('conjunto', 'moldura', ate=T('ele mora na gaveta', .1))
-    c.plano('proximo', 'bloco-comecar', *perto, de=T('ele mora na gaveta', .62), ate=T('olha o repetir com', -.08), entra=.5)
-    c.plano('detalhe', 'bloco-comecar', *quadro(k, *c.p(380, 270), 780), de=T('olha o repetir com', .44), ate=T('eu pego o pular', -.36), entra=.5)
-    c.plano('proximo', 'bloco-comecar', *perto, de=T('eu pego o pular', .1), entra=.44)
+    c.plano('proximo', 'bloco-comecar', *perto, de=T('ele mora na gaveta', .62), ate=T('olha o repetir com', -.08), entra=.52)
+    c.plano('detalhe', 'bloco-comecar', *quadro(k, *c.p(380, 270), 780), de=T('olha o repetir com', .44), ate=T('eu pego o pular', -.36), entra=.52)
+    c.plano('proximo', 'bloco-comecar', *perto, de=T('eu pego o pular', .1), entra=.46)
 
     # O outro gesto: só tocar. O Repetir está vazio de novo e a gaveta azul já está aberta.
     d = T('agora é a sua vez', -.1)
@@ -268,8 +268,8 @@ def p02():
         no_bloco(c, f'vez-{i}', 'pular', de, ate)
     c.plano('proximo', 'bloco-comecar', *quadro(k, *c.p(400, 330), 1130), ate=T('e este número', -.1))
     detalhe = quadro(k, *c.p(380, 270), 780)
-    c.plano('detalhe', 'bloco-comecar', *detalhe, de=T('e este número', .42), ate=T('então quantos pulos', -.08), entra=.5)
-    c.plano('conjunto', 'moldura', de=T('então quantos pulos', .44), ate=T('dois o repetir faz', .0), entra=.5)
+    c.plano('detalhe', 'bloco-comecar', *detalhe, de=T('e este número', .42), ate=T('então quantos pulos', -.084), entra=.52)
+    c.plano('conjunto', 'moldura', de=T('então quantos pulos', .44), ate=T('dois o repetir faz', 0), entra=.52)
     c.plano('detalhe', 'bloco-comecar', *detalhe, de=T('dois o repetir faz', 0))
 
     c = k.cena(d, None, elenco=['helena']).montar(AULA, GUIA, 'lagoa', parte=2)
@@ -457,10 +457,10 @@ def p04():
     c.plano('proximo', 'palco', *palco, de=T('sem parar toque', .2), ate=b, entra=.5)
     c.plano('conjunto', 'moldura', de=b, ate=T('na gaveta rosa', .1))
     c.plano('proximo', 'bloco-comecar', *perto, de=T('na gaveta rosa', .54), ate=T('o sapo dá três', -.75), entra=.44)
-    c.plano('conjunto', 'moldura', de=T('o sapo dá três', -.25), ate=T('eu seguro o sino', -.12), entra=.48)
-    c.plano('proximo', 'bloco-comecar', *perto, de=T('eu seguro o sino', .36), ate=mais(solta, .12), entra=.46)
-    c.plano('conjunto', 'moldura', de=mais(solta, .6), ate=T('para ouvir o sino', -.2), entra=.46)
-    c.plano('proximo', 'bloco-comecar', *perto, de=T('para ouvir o sino', .26), entra=.44)
+    c.plano('conjunto', 'moldura', de=T('o sapo dá três', -.25), ate=T('eu seguro o sino', -.12), entra=.5)
+    c.plano('proximo', 'bloco-comecar', *perto, de=T('eu seguro o sino', .36), ate=mais(solta, .12), entra=.48)
+    c.plano('conjunto', 'moldura', de=mais(solta, .6), ate=T('para ouvir o sino', -.2), entra=.48)
+    c.plano('proximo', 'bloco-comecar', *perto, de=T('para ouvir o sino', .26), entra=.46)
 
     g = T('agora é a sua vez', .02)
     c = k.cena(f, g)

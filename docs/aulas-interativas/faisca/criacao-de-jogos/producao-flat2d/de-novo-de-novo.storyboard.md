@@ -11,7 +11,7 @@ Duração estimada: 39 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Oi! Levanta daí,” | médio da professora | A Helena no centro, animada, chama com as duas mãos. | Helena `maos-ao-alto` | sala | convite |
-| 2 | “Essa dança eu faço o dia inteiro!” | conjunto | O Dedé entra pela direita e fala. | Dedé criança fala | Helena | vontade dele |
+| 2 | “Essa dança eu faço o dia inteiro!” | conjunto | O Dedé e a Helena, lado a lado na sala. Ele fala. | Dedé criança fala | Helena | vontade dele |
 | 3 | “braços para cima! De novo:” | conjunto | O Dedé levanta os braços e volta ao repouso, uma vez em cada fala, sempre igual. | Dedé criança `maos-ao-alto` | Helena e sala | observar a repetição |
 | 4 | “O passo é sempre igual.” | comparação | Três desenhos do Dedé com os braços para cima, um ao lado do outro, idênticos. | Helena `apontar-d` | os três desenhos | o que se repete |
 | 5 | “Braços para cima, três vezes. Valendo!” | conjunto | O Dedé e a Helena em repouso. **Pausa de 5 s** para a criança dançar. | Helena `escuta` | todos | sentir no corpo |
@@ -77,7 +77,7 @@ Duração estimada: 74 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estu
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “toque no botão vermelho, do quadradinho,” | próximo | O sapo pula sem parar. A mão toca no botão vermelho, ao lado da bandeira verde, e ele para. | só a voz da Helena | mesa de montar | parar antes de mudar o jogo |
-| 2 | “Vamos pôr um sino!” | médio da professora | A Helena faz o gesto de balançar um sininho. | Helena `apresentar` | Estúdio | convite |
+| 2 | “Vamos pôr um sino!” | próximo | Um sino grande aparece ao lado do sapo, balança e toca uma vez. O jogo está parado. | só a voz da Helena | sapo | ouvir o som antes de procurar o bloco |
 | 3 | “Na gaveta rosa, este bloco tem um sino.” | conjunto | A mão toca na gaveta rosa; o bloco do sino aparece. | só a voz da Helena | blocos | onde procurar |
 | 4 | “ele encaixa depois do Repetir.” | próximo | A mão toca; o bloco do sino encaixa embaixo do Repetir, do lado de fora. | só a voz da Helena | Repetir e Pular | encaixe |
 | 5 | “o sino toca uma vez só.” | detalhe | O Repetir está no 3. O contorno passa em volta dele e, depois, em volta do sino. No palco: três pulos e um sino. | só a voz da Helena | blocos | dentro e fora |

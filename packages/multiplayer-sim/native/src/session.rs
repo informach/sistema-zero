@@ -84,7 +84,7 @@ impl Simulation {
             &init.kernel_hash,
             &program.hash,
         )?;
-        let data = program.initial(&init.seed, players, init.host_slot.0 as u8)?;
+        let mut data = program.initial(&init.seed, players, init.host_slot.0 as u8)?;
         let mut physics = World::new(*program.rules.dimension);
         for asset in &program.rules.assets {
             let id = match asset.as_ref() {
@@ -98,6 +98,7 @@ impl Simulation {
         }
         physics.sync(&program, &data)?;
         physics.detect_collisions();
+        data.contacts_measured();
         let mut simulation = Self {
             program,
             data,
@@ -170,7 +171,21 @@ impl Simulation {
                     false,
                 ) {
                     Ok(_) | Err(Error::Stale) => {}
-                    Err(e) => return Err(e),
+                    // Only the room's own limits end the room.
+                    Err(Error::Runtime | Error::Budget) => return Err(Error::Runtime),
+                    // An automatic rule the author wrote that cannot apply now (an objective past
+                    // its target, a result after the end, a target that is gone) is refused for
+                    // this tick: `run` already discarded its staged effects. It is reported once to
+                    // the operator, like the player-left rules, and the prediction already skips it.
+                    // Before, any such refusal ended the whole live room as RUNTIME_BUDGET_EXCEEDED.
+                    Err(error) => {
+                        if self.data.reported_actions.insert(action.id.to_string()) {
+                            self.data.diagnostics.push(super::model::Diagnostic {
+                                action: action.id.to_string(),
+                                code: error.code(),
+                            });
+                        }
+                    }
                 }
             }
         }
@@ -648,6 +663,9 @@ impl Simulation {
         self.physics.sync(&self.program, &self.data)?;
         self.physics.advance();
         self.physics.read(&self.program, &mut self.data)?;
+        // Os contatos da física agora são das poses atuais: até aqui, um `transform` (da regra de
+        // tick anterior ou de uma entrada deste) deixava a entidade fora dos contatos medidos.
+        self.data.contacts_measured();
         self.automatic(b::ActionDefinitionTrigger::Tick, None, &mut budget)?;
         {
             let mut e = Evaluator {

@@ -1372,8 +1372,8 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'siga o caminho dele com o dedo.',
             'próximo',
-            'O contorno passa para o gato, no começo do caminho. Ele não anda. **Pausa de 2 s.**',
-            [h('escuta', 2)],
+            'O contorno passa para o gato, no começo do caminho. Ele fica parado até a troca de parte.',
+            [h('escuta')],
             'estrela',
             'o que observar',
             ['gato', 'contorno-progressivo'],
@@ -1791,7 +1791,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Eu toco em uma setinha e escolho outra.',
             'detalhe',
-            'A mão toca na seta do primeiro bloco; o menu abre e fica aberto, sem escolha.',
+            'A mão toca na seta do primeiro bloco e escolhe a seta para cima.',
             [],
             'os outros blocos',
             'lembrar o gesto sem entregar o caminho',
@@ -1801,7 +1801,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Agora é a sua vez!',
             'conjunto',
-            'O menu fecha sem escolha. A mesa tem os três Andar da criança. A Helena volta.',
+            'O menu fecha. Os três blocos ficam à vista.',
             [h('apresentar')],
             'palco',
             'passar a vez',
@@ -1811,7 +1811,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'mude as setas e',
             'detalhe',
-            'A mão toca a setinha do primeiro Andar: o menu abre e fecha. Depois faz o mesmo na do último. Nada fica escolhido.',
+            'A mão sai da frente. As setas mostram a tentativa para cima, para a direita e para cima.',
             [],
             'palco',
             'onde se muda o caminho',
@@ -1821,7 +1821,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'toque na bandeira verde. Se ele não chegar,',
             'conjunto',
-            'A mão toca a bandeira verde, em cima do jogo. O gato anda uma casa para o lado e para.',
+            'A mão toca a bandeira verde, em cima do jogo. O gato sobe, anda para a direita e sobe de novo. Ele para acima e à esquerda da estrela.',
             [],
             'mesa',
             'testar o caminho',
@@ -1831,7 +1831,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'olhe onde parou e mude mais uma.',
             'conjunto',
-            'Um contorno marca a casa onde o gato parou. Depois, a mão aponta a setinha do bloco seguinte.',
+            'Um contorno marca a casa onde o gato parou. A mão troca a última seta pela da direita e toca de novo na bandeira verde. O gato sobe e anda duas casas para a direita.',
             [],
             'estrela',
             'tentar de novo com calma',

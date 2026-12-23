@@ -2570,7 +2570,7 @@
       "zoom": 1.699,
       "centroX": 708.0,
       "centroY": 391.5,
-      "entradaS": 0.5,
+      "entradaS": 0.52,
       "saidaS": 0,
       "compor": [
         {
@@ -2596,7 +2596,7 @@
       "zoom": 2.462,
       "centroX": 687.0,
       "centroY": 328.5,
-      "entradaS": 0.5,
+      "entradaS": 0.52,
       "saidaS": 0,
       "compor": [
         {
@@ -2622,7 +2622,7 @@
       "zoom": 1.699,
       "centroX": 708.0,
       "centroY": 391.5,
-      "entradaS": 0.44,
+      "entradaS": 0.46,
       "saidaS": 0,
       "compor": [
         {
@@ -2732,7 +2732,7 @@
       "zoom": 2.462,
       "centroX": 687.0,
       "centroY": 328.5,
-      "entradaS": 0.5,
+      "entradaS": 0.52,
       "saidaS": 0,
       "compor": [
         {
@@ -2748,7 +2748,7 @@
       },
       "ate": {
         "fala": "então quantos pulos",
-        "offset": -0.08,
+        "offset": -0.084,
         "vez": 1
       }
     },
@@ -2758,7 +2758,7 @@
       "zoom": 1,
       "centroX": 960,
       "centroY": 540,
-      "entradaS": 0.5,
+      "entradaS": 0.52,
       "saidaS": 0,
       "compor": [
         {
@@ -2774,7 +2774,7 @@
       },
       "ate": {
         "fala": "dois o repetir faz",
-        "offset": 0.0,
+        "offset": 0,
         "vez": 1
       }
     },

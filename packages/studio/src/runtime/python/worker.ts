@@ -12,6 +12,7 @@ import { createPythonInterpreter, PYODIDE_VERSION, PYTHON_VERSION } from './inte
 import { createPythonMultiplayerIdleDispatcher } from './multiplayer/idleDispatcher'
 import {
   PGZERO_WORKER_ENGINE,
+  PYGAME_WORKER_ENGINE,
   type PythonNativeWorkerOwner,
   preparePythonNativeWorkerOwner,
   TURTLE_WORKER_ENGINE,
@@ -382,10 +383,13 @@ export async function startPythonWorker(options: { canvas?: PythonCanvasExtensio
             throw new Error('Modo de observação Python inválido.')
           const snapshot = readPythonWireSnapshot(message.snapshot)
           // The engine of the protected execution comes only from the snapshot's canvas.
+          const nativeCanvas = pythonCanvasExtension(snapshot.configuration.extensions)
           const nativeEngine =
-            pythonCanvasExtension(snapshot.configuration.extensions) === 'python-pgzero'
+            nativeCanvas === 'python-pgzero'
               ? PGZERO_WORKER_ENGINE
-              : TURTLE_WORKER_ENGINE
+              : nativeCanvas === 'python-pygame'
+                ? PYGAME_WORKER_ENGINE
+                : TURTLE_WORKER_ENGINE
           const bootstrap = readPythonWorkerBootstrap(
             'multiplayer' in message ? message.multiplayer : undefined,
             event.ports,

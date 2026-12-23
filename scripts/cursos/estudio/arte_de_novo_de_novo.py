@@ -50,6 +50,8 @@ def passo_do_dede():
     w, h = 340, 560
     fundo = (f'<rect y="10" width="{w}" height="{h - 10}" rx="40" fill="#e0b878"/><rect width="{w}" height="{h - 10}" rx="40" fill="#ffffff"/>'
              f'<rect x="14" y="14" width="{w - 28}" height="{h - 38}" rx="30" fill="#d5f3ff"/><ellipse cx="170" cy="510" rx="118" ry="17" fill="#7fd6c2"/>')
+    # O cartão é outra figura: com os nomes do avatar, a boca do Dedé que fala mexeria nele.
+    s = s.replace('"dede-crianca-', '"cartao-dede-').replace('#dede-crianca-', '#cartao-dede-')
     grava('dede-passo', fundo + f'<g transform="translate(8 48) scale(.675)">{s}</g>', w, h)
     c = f'x="7" y="7" width="{w}" height="{h - 10}" rx="40" fill="none"'
     grava('contorno-cartao-do-passo', f'<rect {c} stroke="#ffffff" stroke-width="13"/><rect {c} stroke="{AMARELO}" stroke-width="8"/>', w + 14, h + 4)

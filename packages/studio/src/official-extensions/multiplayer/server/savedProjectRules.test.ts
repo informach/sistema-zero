@@ -8,6 +8,7 @@ import {
 import { prepareEditableStudioProject } from '../../../state/editableProjectValidation'
 import { flatWorld3dMap } from '../__tests__/world3dMap'
 import { pgzeroProjectSource } from '../adapters/__fixtures__/pgzero/rules'
+import { pygameProjectSource } from '../adapters/__fixtures__/pygame/rules'
 import { turtleProjectSource } from '../adapters/__fixtures__/turtle/rules'
 import { compileForLab } from '../editorHost/labCompile'
 import { LAB_WORLD_CAPTURE_MESSAGE } from '../world3dCapture'
@@ -231,11 +232,33 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
         pythonParser,
       }),
     ).toMatchObject({ ok: false, reason: 'rules' })
-    const pygame = pythonDocument(turtleProjectSource('cooperative'), 'python-pygame', 'bridge')
+    const raylib = pythonDocument(turtleProjectSource('cooperative'), 'python-raylib-2d', 'bridge')
     expect(
-      await compileSavedMultiplayerProject(pygame, COMMITTED_KERNEL_HASH, signal(), {
+      await compileSavedMultiplayerProject(raylib, COMMITTED_KERNEL_HASH, signal(), {
         pythonParser,
       }),
+    ).toMatchObject({ ok: false, reason: 'python' })
+  })
+
+  test('o pygame-ce salvo compila no servidor com o analisador confiável e o mesmo resultado do laboratório', async () => {
+    const raw = pythonDocument(pygameProjectSource('cooperative'), 'python-pygame', 'bridge')
+    const result = await compileSavedMultiplayerProject(raw, COMMITTED_KERNEL_HASH, signal(), {
+      pythonParser,
+    })
+    if (!result.ok) throw new Error(`recusado: ${result.reason} ${result.detail ?? ''}`)
+    const lab = await compileForLab(
+      await prepareEditableStudioProject(raw),
+      COMMITTED_KERNEL_HASH,
+      signal(),
+      undefined,
+      pythonParser,
+    )
+    expect(result.manifest.rulesHash).toBe(lab.rulesHash)
+    expect(result.manifest.engine).toMatchObject({ engineId: 'python-pygame', language: 'python' })
+    expect(result.rules.entities.map((entity) => entity.id)).toEqual(['nave', 'estrela', 'perigo'])
+    // Sem o analisador do serviço, recusa como os outros motores Python.
+    expect(
+      await compileSavedMultiplayerProject(raw, COMMITTED_KERNEL_HASH, signal()),
     ).toMatchObject({ ok: false, reason: 'python' })
   })
 

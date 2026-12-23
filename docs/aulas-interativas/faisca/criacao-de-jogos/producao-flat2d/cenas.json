@@ -1344,7 +1344,7 @@
       "clipe": "criacao-de-jogos-faisca-a03-p01",
       "aula": 3,
       "titulo": "Um passo de cada vez",
-      "duracaoEstimadaS": 44,
+      "duracaoEstimadaS": 42,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "quintal-quadrados",
       "objetos": [
@@ -1461,14 +1461,13 @@
         {
           "ancora": "siga o caminho dele com o dedo.",
           "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2
+          "pose": "escuta"
         },
         {
           "ancora": "siga o caminho dele com o dedo.",
           "alvo": "gato",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O contorno passa para o gato, no começo do caminho. Ele não anda. Pausa de 2 s."
+          "detalhe": "O contorno passa para o gato, no começo do caminho. Ele fica parado até a troca de parte."
         }
       ],
       "terminaEm": "gato e estrela parados na floresta e bandeira verde pulsando"
@@ -1983,7 +1982,7 @@
           "ancora": "Eu toco em uma setinha e escolho outra.",
           "alvo": "menu-de-setas",
           "mecanismo": "aparecer",
-          "detalhe": "A mão toca na seta do primeiro bloco; o menu abre e fica aberto, sem escolha."
+          "detalhe": "A mão toca na seta do primeiro bloco e escolhe a seta para cima."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -1994,25 +1993,25 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "menu-de-setas",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O menu fecha sem escolha. A mesa tem os três Andar da criança. A Helena volta."
+          "detalhe": "O menu fecha. Os três blocos ficam à vista."
         },
         {
           "ancora": "mude as setas e",
           "alvo": "setas-dos-blocos",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca a setinha do primeiro Andar: o menu abre e fecha. Depois faz o mesmo na do último. Nada fica escolhido."
+          "detalhe": "A mão sai da frente. As setas mostram a tentativa para cima, para a direita e para cima."
         },
         {
           "ancora": "toque na bandeira verde. Se ele não chegar,",
           "alvo": "bandeira-verde",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca a bandeira verde, em cima do jogo. O gato anda uma casa para o lado e para."
+          "detalhe": "A mão toca a bandeira verde, em cima do jogo. O gato sobe, anda para a direita e sobe de novo. Ele para acima e à esquerda da estrela."
         },
         {
           "ancora": "olhe onde parou e mude mais uma.",
           "alvo": "casa-do-gato",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Um contorno marca a casa onde o gato parou. Depois, a mão aponta a setinha do bloco seguinte."
+          "detalhe": "Um contorno marca a casa onde o gato parou. A mão troca a última seta pela da direita e toca de novo na bandeira verde. O gato sobe e anda duas casas para a direita."
         },
         {
           "ancora": "Quando ouvir o sino,",
@@ -2519,7 +2518,8 @@
         },
         {
           "ancora": "Vamos pôr um sino!",
-          "plano": "medio-da-professora"
+          "plano": "proximo",
+          "alvo": "palco"
         },
         {
           "ancora": "Na gaveta rosa, este bloco tem um sino.",
@@ -2600,8 +2600,9 @@
         },
         {
           "ancora": "Vamos pôr um sino!",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "alvo": "bloco-sino",
+          "mecanismo": "aparecer",
+          "detalhe": "Um sino grande aparece ao lado do sapo, balança e toca uma vez. O jogo está parado."
         },
         {
           "ancora": "Na gaveta rosa, este bloco tem um sino.",

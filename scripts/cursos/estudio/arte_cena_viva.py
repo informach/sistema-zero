@@ -267,6 +267,8 @@ def main():
     arte_oi_gato_final.gerar()
     import arte_toca_que_eu_pulo
     arte_toca_que_eu_pulo.gerar()
+    import arte_estrela
+    arte_estrela.gerar()
     import arte_de_novo_de_novo
     arte_de_novo_de_novo.gerar()
     MEDIDAS.write_text(json.dumps(medidas, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')

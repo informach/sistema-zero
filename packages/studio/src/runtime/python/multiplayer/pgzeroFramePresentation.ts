@@ -1,6 +1,7 @@
 /**
- * Transient Pygame Zero presentation only (MP-40 layer): the appearance of each rule definition
- * and the controls, written by the editor (`labPgzeroPresentation`) and read again here with the
+ * Transient Pygame Zero and pygame-ce presentation only (the MP-40 layer, shared by both canvas
+ * engines): the appearance of each rule definition and the controls, written by the editor
+ * (`labPgzeroPresentation`, `labPygamePresentation`) and read again here with the
  * already-validated rules before any presentation batch exists. It never opens a bridge or grants
  * room admission, and nothing here reaches the project document.
  */
@@ -11,7 +12,7 @@ import {
   type RulesArtifact,
 } from '@sistemazero/core/multiplayer'
 import { z } from 'zod'
-import { pythonPgzeroShapes } from '../../../official-extensions/multiplayer/adapters/pythonPgzeroRuntimeBridge'
+import { pythonCanvasShapes } from '../../../official-extensions/multiplayer/adapters/pythonCanvasRuntimeBridge'
 import {
   isPgzeroPresentationImage,
   isPgzeroPresentationKey,
@@ -126,6 +127,26 @@ export function readPgzeroFramePresentation(
   raw: unknown,
   rules: RulesArtifact,
 ): PgzeroFramePresentation {
+  return readCanvasFramePresentation(raw, rules, 'python-pgzero')
+}
+
+/**
+ * pygame-ce: the same layer and controls. Its screen arrives as pixels and the layer never
+ * receives the game's images, so an appearance with `image` is refused here (the bridge would
+ * refuse it after the room opened).
+ */
+export function readPygameFramePresentation(
+  raw: unknown,
+  rules: RulesArtifact,
+): PgzeroFramePresentation {
+  return readCanvasFramePresentation(raw, rules, 'python-pygame')
+}
+
+function readCanvasFramePresentation(
+  raw: unknown,
+  rules: RulesArtifact,
+  engine: 'python-pgzero' | 'python-pygame',
+): PgzeroFramePresentation {
   if (typeof raw !== 'string' || raw.length > limits.maxRulesBytes || rules.dimension !== '2d')
     invalid()
   let input: unknown
@@ -144,11 +165,12 @@ export function readPgzeroFramePresentation(
     invalid()
   // The layer sizes every actor by its declared collider, never by an image: without one the
   // bridge would refuse the presentation after the room had already opened.
-  const shapes = pythonPgzeroShapes(rules)
+  const shapes = pythonCanvasShapes(rules)
   for (let index = 0; index < data.appearance.length; index++) {
     const item = data.appearance[index],
       definition = rules.entities[index]
     if (!item || !definition || !shapes[index]) invalid()
+    if (engine === 'python-pygame' && item.image !== undefined) invalid()
     if (item.role === 'player') {
       if (definition.owner !== 'player') invalid()
     } else if (
