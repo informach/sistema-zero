@@ -14,15 +14,33 @@
  * de cada pessoa é o mesmo projeto que o editor importa (`labProject`), selada com o id que o
  * editor deu.
  *
+ * Mundo 3D: o studio-runtime fica de mentira só no que é da Cloudflare (o Worker e o contêiner). A
+ * foto do mundo roda no driver REAL da imagem (`studio-runtime/runtime/world3d-map.mjs`, Chromium
+ * sem internet, com as dependências de `npm ci --prefix packages/studio-runtime/runtime`), e o mapa
+ * é assinado pelo assinador REAL do runtime com uma chave de teste deste ensaio.
+ *
  * Uso: `bun --no-env-file packages/multiplayer/tests/e2e/online-stack.ts`, com
  * `MP_ONLINE_STACK_PORT` (porta do BFF) e `MP_ONLINE_STACK_ORIGIN` (a origem do editor). Sem
  * `MP_TEST_DATABASE_URL`, sobe Postgres e Redis descartáveis (Docker) e os apaga ao sair.
  */
 
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { STUDIO_SEALED_STORAGE_READER } from '@sistemazero/core/creations/studio-sealed-storage'
 import { createDisposableServices } from '../../../../scripts/multiplayer/disposable-services'
 import type { CallOpts, GatewayResponse } from '../../../member-shell/src/server/gateway'
 import { labProject } from '../../../studio/e2e/fixtures/multiplayer-editor-lab/labProject'
+import {
+  parseWorld3dMapRequest,
+  readWorld3dMapReport,
+  sha256Hex,
+  signWorld3dMap,
+  WORLD3D_MAP_LIMITS,
+  WORLD3D_MAP_ROUTE,
+  world3dMapRequestToken,
+} from '../../../studio-runtime/src/world3d-map'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import { jwtFor, memberShellProof, startGateway } from '../helpers/gateway-process'
 import { teamActor } from '../helpers/room-service'
@@ -63,13 +81,89 @@ if (!process.env.MP_TEST_DATABASE_URL) {
   process.env.MP_TEST_NAMESPACE = services.namespace
 }
 
+/**
+ * O studio-runtime do ensaio (Mundo 3D): a mesma régua da rota do Worker, o driver real da foto e o
+ * assinador real, com uma chave de teste sorteada a cada ensaio.
+ */
+const WORLD_MAP_SECRET = `segredo-do-ensaio-${crypto.randomUUID()}`
+const worldDriver = fileURLToPath(
+  new URL('../../../studio-runtime/runtime/world3d-map.mjs', import.meta.url),
+)
+const worldRuntime = Bun.serve({
+  port: 0,
+  hostname: '127.0.0.1',
+  idleTimeout: 120,
+  async fetch(request) {
+    const url = new URL(request.url)
+    if (url.pathname !== WORLD3D_MAP_ROUTE || request.method !== 'POST')
+      return new Response('rota', { status: 404 })
+    if (
+      request.headers.get('authorization') !==
+      `Bearer ${await world3dMapRequestToken(WORLD_MAP_SECRET)}`
+    )
+      return Response.json({ ok: false, code: 'INVALID_REQUEST' }, { status: 401 })
+    let input: ReturnType<typeof parseWorld3dMapRequest>
+    try {
+      input = parseWorld3dMapRequest(await request.json())
+    } catch {
+      return Response.json({ ok: false, code: 'INVALID_REQUEST' }, { status: 400 })
+    }
+    const dir = await mkdtemp(join(tmpdir(), 'sz-ensaio-mundo3d-'))
+    try {
+      await writeFile(join(dir, 'world.html'), input.document)
+      await writeFile(
+        join(dir, 'world3d-options.json'),
+        JSON.stringify({
+          nonce: input.nonce,
+          worldReadyMs: WORLD3D_MAP_LIMITS.worldReadyMs,
+          deadlineMs: WORLD3D_MAP_LIMITS.runTimeoutMs - 5_000,
+        }),
+      )
+      const started = performance.now()
+      const driver = Bun.spawn(['node', worldDriver], {
+        cwd: dir,
+        stdout: 'inherit',
+        stderr: 'inherit',
+      })
+      const code = await driver.exited
+      const report =
+        code === 0
+          ? readWorld3dMapReport(await readFile(join(dir, 'world3d-result.json'), 'utf8'))
+          : null
+      console.log(
+        `[ensaio online] foto do mundo: ${report ? (report.ok ? 'mapa' : report.code) : 'falhou'} em ${Math.round(performance.now() - started)} ms`,
+      )
+      if (!report) return Response.json({ ok: false, code: 'WORLD_MAP_FAILED' }, { status: 500 })
+      if (!report.ok) return Response.json({ ok: false, code: report.code }, { status: 422 })
+      return Response.json(
+        await signWorld3dMap(WORLD_MAP_SECRET, {
+          projectHash: input.projectHash,
+          documentSha256: await sha256Hex(input.document),
+          nonce: input.nonce,
+          map: report.map,
+          now: new Date(),
+        }),
+      )
+    } finally {
+      await rm(dir, { recursive: true, force: true })
+    }
+  },
+})
+cleanups.push(async () => {
+  worldRuntime.stop(true)
+})
+
 /** O R2 de mentira: as cópias seladas entram aqui quando o editor pede a sala. */
 const objects = new Map<string, Uint8Array>()
 const storage = startSealedStorage(objects)
 cleanups.push(() => storage.stop())
 // O Python do analisador (MP-22), quando o ensaio é de um projeto Python.
 const pythonExecutable = process.env.STUDIO_MULTIPLAYER_PYTHON || undefined
-const rooms = await startRooms({ savedProjectStorageBaseUrl: storage.base, pythonExecutable })
+const rooms = await startRooms({
+  savedProjectStorageBaseUrl: storage.base,
+  pythonExecutable,
+  worldMap: { runtimeUrl: worldRuntime.url.href, secret: WORLD_MAP_SECRET },
+})
 cleanups.push(() => rooms.dispose())
 let gateway = await startGateway(rooms.endpoint, { socketOrigins: [editorOrigin] })
 cleanups.push(() => gateway.stop())

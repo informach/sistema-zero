@@ -25,6 +25,11 @@ o documento (texto) e confere a resposta.
    porta, e só ela vale: o código da criança roda depois e não alcança nem a porta nem a página de
    cima. Toda rede fica bloqueada; só os módulos oficiais do `three` saem da imagem, como no
    `/v1/check`. O Worker assina e responde.
+   - O Chromium sobe com `--disable-features=IsolateSandboxedIframes`. Com o quadro `sandbox` num
+     processo próprio (o padrão), os pedidos dele NÃO passam pelo `context.route` do Playwright:
+     sairiam para a rede e o `three` oficial não chegaria (medido: o `fetch` do quadro levou 9 s até
+     falhar na rede, sem passar pela rota). Sem essa separação, o quadro continua com origem
+     opaca e todo pedido dele passa pela rota (o `fetch` bloqueado falha em 38 ms).
 3. **Serviço de salas** confere a assinatura e o envelope, junta o mapa às regras
    (`withWorld3dMap`) e guarda o mapa publicado com as regras da sala. As telas recebem o mapa no
    jogo da sala (`engineData` do `GET /v1/rooms/:id/artifact`) e cada uma confere o próprio mundo
@@ -117,12 +122,21 @@ preparar este jogo agora. Tente novamente daqui a pouco." e nada é publicado. A
 
 - studio-runtime: `tests/world3d-map.test.ts` (rota: sem token, com o token do Members, sem
   segredo, corpo fora da régua, mapa assinado que confere, recusas do mundo, mapa grande demais) e
-  `tests/world3d-map-driver.test.ts` (o driver no Chromium de verdade, quando há Chromium).
+  `tests/world3d-map-driver.test.ts` (o driver num Chromium de verdade com documentos sintéticos:
+  a porta, outro `nonce`, a criança escrevendo na página de cima, rede bloqueada, recusas; roda com
+  `SZ_CHECK_CHROMIUM`, como as outras provas de navegador do executor).
 - serviço de salas: `tests/unit/world3d-map.test.ts` (assinatura, adulterado, projeto diferente,
-  documento diferente, outro `nonce`, mapa velho, runtime fora do ar, preparação, espera e
-  recusa com `retryAfterMs`) e o contrato com o assinador real do runtime.
-- Estúdio: `savedProjectRules.test.ts` (o Mundo 3D abre com o mapa conferido e falha fechada sem
-  ele) e `labOnline.test.ts` (repete a criação enquanto o mapa é preparado).
+  documento diferente, outro `nonce`, mapa velho, runtime fora do ar, recusas do mundo, código na
+  página, preparação, espera, teto de preparações e recusa com `retryAfterMs`), assinando com o
+  código REAL do runtime (o contrato entre os dois pacotes); `saved-project-origin.test.ts` e
+  `http-api.test.ts` (a recusa com `retryAfterMs` e `hint`).
+- Estúdio: `compiler/world3d.test.ts` (a falha da porta sobe tipada, nunca vira diagnóstico),
+  `savedProjectRules.test.ts` (o Mundo 3D abre com o mapa conferido, com o mesmo resultado do
+  laboratório; falha fechada sem ele; o documento da foto do servidor) e `labOnline.test.ts`
+  (repete a mesma criação enquanto o mapa é preparado, com teto; o mundo recusado diz o motivo).
 - Navegador: `multiplayer-editor-online.spec.ts` ganha o Mundo 3D (Chromium; Firefox pulado pelo
-  WebGL, como o 3D). No ensaio, o studio-runtime é de mentira e ASSINA com a mesma chave de teste
-  a foto do mundo tirada sem navegador (`photographHeadless`), como o R2 de mentira.
+  WebGL, como o 3D). No ensaio, só o que é da Cloudflare fica de mentira: o studio-runtime do
+  `online-stack.ts` roda o driver REAL da foto (`world3d-map.mjs`, com o `npm ci` do executor) e
+  assina com o assinador REAL do runtime e uma chave de teste sorteada. Medido aqui com o documento
+  real do projeto do ensaio: o driver devolve o mapa do mundo (65 x 65 alturas, limites de
+  -58,5 a 58,5).
