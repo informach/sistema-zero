@@ -51,6 +51,7 @@ function fixture(release = objectives) {
               'python-project-module-probes-v1',
               ...(release.multiplayer ? ['python-multiplayer-turtle-v1'] : []),
               ...(release.multiplayerPgzero ? ['python-multiplayer-pgzero-v1'] : []),
+              ...(release.multiplayerPygame ? ['python-multiplayer-pygame-v1'] : []),
             ],
           },
         },
@@ -177,4 +178,24 @@ test('Pygame Zero opens in the match exactly when the reviewed entry asks, per e
   assert.throws(() =>
     prove(fixture(objectives), 'production', false, { ...objectives, multiplayerPgzero: true }),
   )
+})
+
+test('pygame-ce opens in the match exactly when the reviewed entry asks, per engine', () => {
+  const pygameRelease = {
+    releaseId: '2026-12-23-multiplayer-pygame-1',
+    multiplayer: true,
+    multiplayerPygame: true,
+  }
+  assert.deepEqual(Object.keys(prove(fixture(pygameRelease), 'production', false, pygameRelease)), [
+    'STUDIO_PYTHON_DISTRIBUTIONS_SHA256',
+  ])
+  // Bytes with the pygame-ce execution under an entry that did not ask for it.
+  assert.throws(() => prove(fixture(pygameRelease), 'production', false, multiplayerRelease))
+  // An entry that asks for it over bytes without it.
+  assert.throws(() => prove(fixture(multiplayerRelease), 'production', false, pygameRelease))
+  // pygame-ce never opens without the Multiplayer itself, and one engine's mark is not another's.
+  assert.throws(() =>
+    prove(fixture(objectives), 'production', false, { ...objectives, multiplayerPygame: true }),
+  )
+  assert.throws(() => prove(fixture(pgzeroRelease), 'production', false, pygameRelease))
 })

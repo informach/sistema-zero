@@ -422,6 +422,45 @@ test('Pygame Zero opens in the match only when the reviewed entry asks and the b
   ).toBe(false)
 })
 
+test('pygame-ce never opens in the match while the Core has no mark for its protected Sprite', async () => {
+  const f = await fixture('staging', [
+    'turtle-compound-shapes',
+    PYTHON_MULTIPLAYER_TURTLE_FEATURE,
+    PYTHON_MULTIPLAYER_PGZERO_FEATURE,
+  ])
+  // O pedido do pygame-ce é recusado sem a marca (nenhum byte pode trazê-la ainda).
+  await expect(
+    preparePythonPromotion({
+      ...f.input,
+      release: {
+        ...f.input.release,
+        multiplayer: true,
+        multiplayerPgzero: true,
+        multiplayerPygame: true,
+      },
+    }),
+  ).rejects.toThrow('O Core ainda não tem a marca da execução protegida do pygame-ce')
+  // E nunca sem o Multiplayer.
+  await expect(
+    preparePythonPromotion({
+      ...f.input,
+      release: { ...f.input.release, multiplayerPygame: true },
+    }),
+  ).rejects.toThrow()
+  // A release do Multiplayer com o Pygame Zero continua igual, e não abre o pygame-ce.
+  const plan = await preparePythonPromotion({
+    ...f.input,
+    release: { ...f.input.release, multiplayer: true, multiplayerPgzero: true },
+  })
+  expect(
+    pythonReleaseOpensMultiplayer(
+      plan.configuration.members.catalog,
+      plan.configuration.members.releases[0]!.runtime,
+      'python-pygame',
+    ),
+  ).toBe(false)
+})
+
 test('Multiplayer is refused on bytes without the Python bridge and in the private compiler', async () => {
   const f = await fixture()
   await expect(

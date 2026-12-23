@@ -22,6 +22,7 @@ const releases: Record<
     releaseId: string
     multiplayer?: true
     multiplayerPgzero?: true
+    multiplayerPygame?: true
     beforePolicySha256: string
   }
 > = JSON.parse(await readFile('scripts/release/objectives-python-releases.json', 'utf8'))
@@ -45,6 +46,7 @@ for (const environment of environments) {
   assert(/^[a-f0-9]{64}$/.test(entry.beforePolicySha256))
   assert([undefined, true].includes(entry.multiplayer))
   assert([undefined, true].includes(entry.multiplayerPgzero))
+  assert([undefined, true].includes(entry.multiplayerPygame))
   const baseline = JSON.parse(
     await readFile(`scripts/release/objectives-python-baselines/${environment}.json`, 'utf8'),
   )
@@ -75,6 +77,7 @@ for (const environment of environments) {
       capabilities: previous.deployment.release.manifest.capabilities,
       ...(entry.multiplayer ? { multiplayer: true as const } : {}),
       ...(entry.multiplayerPgzero ? { multiplayerPgzero: true as const } : {}),
+      ...(entry.multiplayerPygame ? { multiplayerPygame: true as const } : {}),
     },
     baseline,
   })
