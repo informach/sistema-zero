@@ -144,6 +144,7 @@ export const recipe = z.strictObject({
               'caixinha',
               'vento',
               'palma-do-jogo',
+              'sino-do-jogo',
             ]),
             volume: z.number().min(0).max(1),
           }),

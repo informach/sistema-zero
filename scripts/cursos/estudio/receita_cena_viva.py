@@ -77,13 +77,14 @@ class Tela(Cena):
         self.peca(id, 'contorno-redondo', x - 60 * k, y - 60 * k, k, de=de, seca=True, mover=mover)
 
     def mao(self, entra, *paradas, sai=None, fora=(1500, 1120), id='mao', ate=None):
-        """A mão chega, toca e segue. `paradas`: (instante da chegada, (x, y), toca?)."""
+        """A mão chega, toca e segue. `paradas`: (instante da chegada, (x, y), toca?, segundos do trajeto = .5)."""
         canto = lambda p: (p[0] - DEDO[0] * MAO, p[1] - DEDO[1] * MAO)
         x, y = canto(fora)
         passos = []
-        for em, ponto, toca in paradas:
+        for em, ponto, toca, *leva in paradas:
             a, b = canto(ponto)
-            passos.append(dict(em=mais(em, -.55), x=round(a, 2), y=round(b, 2), duracao=.5, arco=0))
+            leva = leva[0] if leva else .5
+            passos.append(dict(em=mais(em, -leva - .05), x=round(a, 2), y=round(b, 2), duracao=leva, arco=0))
             if toca:
                 self.peca(f'toque{len(self.ids)}', 'toque', ponto[0] - 42, ponto[1] - 42, .7, de=em, ate=mais(em, .3), seca=True)
                 self.k.som(em, 'clique', .55)

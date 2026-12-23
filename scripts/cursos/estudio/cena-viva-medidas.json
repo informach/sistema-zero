@@ -69,7 +69,15 @@
     "de-novo-de-novo-bloco-01-repetir": [153.0, 181.0, 258.88, 181.0],
     "de-novo-de-novo-bloco-02-pular": [169.0, 255.0, 140.19, 75.0],
     "de-novo-de-novo-bloco-03-nota": [153.0, 352.0, 269.69, 84.0],
-    "de-novo-de-novo-menu-vezes": [198, 435, 312, 116]
+    "de-novo-de-novo-menu-vezes": [155, 264, 410, 116],
+    "de-novo-de-novo-vazio-repetir": [153.0, 181.0, 258.88, 140.0],
+    "de-novo-de-novo-dois-repetir": [153.0, 181.0, 258.88, 181.0],
+    "de-novo-de-novo-dois-pular": [169.0, 255.0, 140.19, 75.0],
+    "de-novo-de-novo-tres-repetir": [153.0, 181.0, 258.88, 181.0],
+    "de-novo-de-novo-tres-nota": [153.0, 352.0, 263.69, 84.0],
+    "de-novo-de-novo-sempre-repetir": [153.0, 181.0, 254.88, 181.0],
+    "de-novo-de-novo-cheio-repetir": [153.0, 181.0, 258.88, 255.0],
+    "de-novo-de-novo-cheio-nota": [169.0, 320.0, 263.69, 84.0]
   },
   "acende-e-apaga": {
     "acende-e-apaga-selo-rodando": [803.05, 101, 108.14, 34],

@@ -2045,7 +2045,7 @@
       "clipe": "criacao-de-jogos-faisca-a04-p01",
       "aula": 4,
       "titulo": "Faz de novo",
-      "duracaoEstimadaS": 41,
+      "duracaoEstimadaS": 39,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "sala-de-dancar",
       "objetos": ["palco-lagoa", "sapo", "bandeira-verde"],
@@ -2142,14 +2142,13 @@
         {
           "ancora": "conte os pulos dele.",
           "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2
+          "pose": "escuta"
         },
         {
           "ancora": "conte os pulos dele.",
           "alvo": "sapo",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O contorno passa para o sapo, que fica parado. Pausa de 2 s."
+          "detalhe": "O contorno passa para o sapo, que fica parado."
         }
       ],
       "terminaEm": "sapo parado na lagoa e bandeira verde pulsando"

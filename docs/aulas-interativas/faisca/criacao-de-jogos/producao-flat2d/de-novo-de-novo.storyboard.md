@@ -6,7 +6,7 @@ Fala: [roteiro](../roteiros/de-novo-de-novo.md). Voz da Helena: [helena-videos.e
 
 ## Clipe criacao-de-jogos-faisca-a04-p01 · Faz de novo
 
-Duração estimada: 41 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `sala-de-dancar`
+Duração estimada: 39 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `sala-de-dancar`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ Duração estimada: 41 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | 5 | “Braços para cima, três vezes. Valendo!” | conjunto | O Dedé e a Helena em repouso. **Pausa de 5 s** para a criança dançar. | Helena `escuta` | todos | sentir no corpo |
 | 6 | “O sapo do jogo também repete.” | próximo | Corte para o palco: a lagoa, com o sapo na margem. | só a voz da Helena | sapo | levar a ideia para o jogo |
 | 7 | “Toque na bandeira verde” | próximo | A bandeira verde, em cima do jogo, ganha um contorno e pulsa. | só a voz da Helena | sapo | como o jogo começa |
-| 8 | “conte os pulos dele.” | próximo | O contorno passa para o sapo, que fica parado. **Pausa de 2 s.** | Helena `escuta` | lagoa | o que observar |
+| 8 | “conte os pulos dele.” | próximo | O contorno passa para o sapo, que fica parado. | Helena `escuta` | lagoa | o que observar |
 
 **Voz do Dedé:** “Essa dança eu faço o dia inteiro!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

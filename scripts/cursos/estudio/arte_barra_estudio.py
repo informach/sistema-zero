@@ -59,7 +59,7 @@ def moldura(nome, n, envio=False):
 
 
 def gerar_barras():
-    for nome, n, envio in [('p2', 1, False), ('p3', 3, False), ('p4', 3, True), ('dois', 2, False), ('dois-envio', 2, True)]:
+    for nome, n, envio in [('p2', 1, False), ('p3', 3, False), ('p4', 3, True), ('dois', 2, False), ('dois-envio', 2, True), ('um-envio', 1, True)]:
         moldura(nome, n, envio)
     for nome, (x, y, w, h) in [('verificar', VERIFICAR), ('enviar', ENVIAR), ('confirmar', CONFIRMAR)]:
         anel = caixa(6, 6, w+16, h+19, 23, 'none', '#fff', 10) + caixa(6, 6, w+16, h+19, 23, 'none', '#ffac0a', 6)

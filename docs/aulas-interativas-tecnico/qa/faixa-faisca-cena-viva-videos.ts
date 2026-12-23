@@ -1887,7 +1887,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Essa dança eu faço o dia inteiro!',
             'conjunto',
-            'O Dedé entra pela direita e fala.',
+            'O Dedé e a Helena, lado a lado na sala. Ele fala.',
             [[DEDE, 'falando']],
             'Helena',
             'vontade dele',
@@ -1943,8 +1943,8 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'conte os pulos dele.',
             'próximo',
-            'O contorno passa para o sapo, que fica parado. **Pausa de 2 s.**',
-            [h('escuta', 2)],
+            'O contorno passa para o sapo, que fica parado.',
+            [h('escuta')],
             'lagoa',
             'o que observar',
             ['sapo', 'contorno-progressivo'],
@@ -2276,11 +2276,13 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           ),
           l(
             'Vamos pôr um sino!',
-            'médio da professora',
-            'A Helena faz o gesto de balançar um sininho.',
-            [h('apresentar')],
-            'Estúdio',
-            'convite',
+            'próximo',
+            'Um sino grande aparece ao lado do sapo, balança e toca uma vez. O jogo está parado.',
+            [],
+            'sapo',
+            'ouvir o som antes de procurar o bloco',
+            ['bloco-sino', 'aparecer'],
+            'palco',
           ),
           l(
             'Na gaveta rosa, este bloco tem um sino.',
