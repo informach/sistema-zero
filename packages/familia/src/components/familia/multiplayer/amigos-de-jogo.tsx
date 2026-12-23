@@ -166,8 +166,8 @@ export function AmigosDeJogo({ profileId, name }: { profileId: string; name: str
         </p>
       ) : null}
       <p className="text-[0.85rem] text-muted-foreground">
-        Desfazer vale na hora. Se {name} estiver jogando com essa criança, {name} sai da sala em até
-        5 minutos.
+        Desfazer vale na hora. Se {name} estiver jogando com essa criança, {name} sai da sala na
+        hora.
       </p>
     </section>
   )
