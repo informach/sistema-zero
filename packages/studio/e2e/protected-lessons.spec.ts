@@ -145,6 +145,8 @@ for (const { curso, arquivo } of AULAS) {
     await page.goto(`/aula?aula=${curso}/${arquivo}`)
     await page.locator('.blocklyToolbox').waitFor({ timeout: 60_000 })
     await page.locator('iframe[title="Pré-visualização"]').waitFor({ timeout: 60_000 })
+    // O Estúdio recompila a prévia ao abrir a aula. Espere a leitura dos blocos antes do primeiro gesto.
+    await projetoAssentado(page)
     await instalarRobo(page, jogos)
 
     let feitos = 0
@@ -163,7 +165,9 @@ for (const { curso, arquivo } of AULAS) {
           try {
             await gesto(page, verbo)
           } catch (erro) {
-            await page.screenshot({ path: resolve(pasta, `${parte.key}-falhou.png`) })
+            await page
+              .screenshot({ path: resolve(pasta, `${parte.key}-falhou.png`), timeout: 5000 })
+              .catch((cause) => console.warn('Falha ao registrar a imagem do gesto', cause))
             throw new Error(
               `${arquivo} › ${parte.key} › gesto ${indice + 1} [${verbo}]: ${
                 erro instanceof Error ? erro.message : String(erro)
