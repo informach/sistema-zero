@@ -1,12 +1,15 @@
 """Alinhamento local de uma tomada. Usar o ambiente MFA 3.3.7.
 
-    alinha.py TOMADA [SEGUNDOS:PALAVRAS ...]
+    alinha.py TOMADA [SEGUNDOS:PALAVRAS ...] [--soltar]
 
 Quando o alinhamento põe uma palavra dentro da pausa, corte a tomada nas pausas de verdade (`silencedetect` do ffmpeg):
 `21.1:39` alinha as 39 primeiras palavras até 21,1 s e o resto dali em diante.
+
+`--soltar` devolve às palavras a fala que o alinhador marcou como silêncio (`solta_fala.py`).
 """
 from pathlib import Path
 import hashlib, json, re, os, subprocess, sys, unicodedata
+from solta_fala import solta
 root=Path(__file__).resolve().parents[3]
 work=root/'.cache/estudio-aulas'
 name=sys.argv[1]
@@ -20,9 +23,10 @@ def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 ac=work/'acoustic-portuguese_mfa.zip'
 dictionary=work/'dictionary-portuguese_brazil_mfa.dict'
 g2p=work/'g2p-portuguese_brazil_mfa.zip'
-cuts=[(float(a),int(b)) for a,b in (c.split(':') for c in sys.argv[2:])]
+cuts=[(float(a),int(b)) for a,b in (c.split(':') for c in sys.argv[2:] if c!='--soltar')]
+soltar='--soltar' in sys.argv[2:]
 if cuts!=sorted(cuts) or any(not 0<n<len(words) for _,n in cuts):raise ValueError(cuts)
-key=hashlib.sha256((text+digest(voice)+digest(ac)+digest(dictionary)+digest(g2p)+(json.dumps(cuts) if cuts else '')).encode()).hexdigest()
+key=hashlib.sha256((text+digest(voice)+digest(ac)+digest(dictionary)+digest(g2p)+(json.dumps(cuts) if cuts else '')+('soltar' if soltar else '')).encode()).hexdigest()
 folder=work/name/key
 folder.mkdir(exist_ok=True,parents=True)
 os.environ.update(MFA_ROOT_DIR=str(work/'local'),OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',PYTHONUTF8='1')
@@ -64,6 +68,10 @@ if not result.exists():
     whole['end']=round(data['end']+a,4)
     for tier_name,tier in data['tiers'].items():whole['tiers'][tier_name]['entries']+=tier['entries']
   (folder/'tmp.json').write_text(json.dumps(whole,ensure_ascii=False),encoding='utf8')
+ if soltar:
+  data=json.loads((folder/'tmp.json').read_text(encoding='utf8'))
+  print('trechos soltos:',solta(data,audio))
+  (folder/'tmp.json').write_text(json.dumps(data,ensure_ascii=False),encoding='utf8')
  (folder/'tmp.json').replace(result)
 (work/(name+'.json')).write_text(json.dumps(dict(json.loads(result.read_text(encoding='utf8')),source=key,voice=digest(voice),script=hashlib.sha256(text.encode()).hexdigest()),ensure_ascii=False),encoding='utf8')
 print(name,key)

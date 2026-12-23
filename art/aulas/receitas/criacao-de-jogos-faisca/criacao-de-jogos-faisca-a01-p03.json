@@ -801,11 +801,11 @@
       "ator": "helena",
       "em": {
         "fala": "um pulo",
-        "offset": 0.1,
+        "offset": -0.22,
         "vez": 1
       },
-      "pose": "comemorar",
-      "segundos": 0.7
+      "pose": "pular",
+      "segundos": 0.57
     },
     {
       "ator": "helena",

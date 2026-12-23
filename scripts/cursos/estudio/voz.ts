@@ -266,6 +266,30 @@ function finalize(
   const speaker = (index: number) =>
     quotes.find((q) => v.words[index]!.start >= q.start && v.words[index]!.end <= q.end)?.ator
   const tokens = [...clean.matchAll(/[\p{L}\p{N}]+/gu)]
+  // Uma ou duas palavras não ficam sozinhas na tela: a frase se divide perto do meio,
+  // de preferência na pontuação e nunca depois de um artigo ou de uma preposição.
+  const semPalavraSolta = (from: number, cut: number) => {
+    const between = (k: number) => clean.slice(tokens[k]!.index, tokens[k + 1]!.index)
+    let last = cut
+    while (
+      last + 1 < v.words.length &&
+      last - cut < 3 &&
+      speaker(last + 1) === speaker(from) &&
+      v.words[last + 1]!.start - v.words[last]!.end < 0.65 &&
+      !/[.?!]/.test(between(last))
+    )
+      last++
+    const left = last - cut
+    if (left < 1 || left > 2 || cut - from < 3) return cut
+    const middle = (from + last - 1) / 2
+    const cost = (k: number) =>
+      Math.abs(k - middle) -
+      (/[,;:…]/.test(between(k)) ? 1.5 : 0) +
+      (/^(e|o|a|os|as|um|uma|de|do|da|no|na|em|com|para|que)$/iu.test(tokens[k]![0]) ? 9 : 0)
+    let best = cut
+    for (let k = from + 1; k < cut; k++) if (cost(k) < cost(best)) best = k
+    return best
+  }
   let i = 0
   while (i < v.words.length) {
     let j = i
@@ -278,6 +302,7 @@ function finalize(
       !/[.?!]/.test(clean.slice(tokens[j]!.index, tokens[j + 1]!.index))
     )
       j++
+    j = semPalavraSolta(i, j)
     const who = speaker(i)
     const label = who?.startsWith('dede-')
       ? 'Dedé'

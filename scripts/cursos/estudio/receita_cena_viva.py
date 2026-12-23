@@ -267,7 +267,7 @@ def a01_p02():
           (T('olha a bandeira piscando', .75), c.meio(f'{aula}-fantasma', .62, .75), False),
           (toca, c.meio(f'{aula}-fantasma', .62, .75), True),
           (abre, c.p(bx + bw * .6, by + bh * .7), True),
-          (T('com as pegadas é', .5), (na_gaveta[0] + 60, na_gaveta[1]), False),
+          (T('com as pegadas é', .5), (na_gaveta[0] + 235, na_gaveta[1] - 6), False),
           (pega, (na_gaveta[0] + 60, na_gaveta[1]), True),
           sai=mais(pega, .35))
     x, y = c.p(430, 330)
@@ -321,7 +321,8 @@ def a01_p03():
     c = k.cena(a, b, elenco=['helena'])
     c.plano('conjunto', 'helena', atores=[('helena', 960, 60, 1.16)])
     k.gesto('helena', T('um passinho e depois', .1), 'dedos-andando', 1)
-    k.gesto('helena', T('um pulo', .1), 'comemorar', .7)
+    # A criança imita: os pés da Helena saem do chão em "pulo", e ela já pousou quando a pausa começa.
+    k.gesto('helena', T('um pulo', -.22), 'pular', .57)
 
     d = T('agora é a sua vez', .02)
     c = k.cena(b, d, antes=T('e depois um pulo', .6)).montar(aula, CHEIA, 'praia')

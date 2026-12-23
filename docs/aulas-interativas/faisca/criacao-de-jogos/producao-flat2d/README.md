@@ -42,6 +42,20 @@ A arte própria sai de [`arte_oi_gato.py`](../../../../../scripts/cursos/estudio
 
 O jogo da atividade fica parado até a criança tocar na bandeira verde, nos sete cursos. Antes, ele começava sozinho e entregava a resposta. O [teste da aula](../../../../../packages/community-kids/e2e-scenes/project-play.spec.ts) confere os sete; para ver um deles, abra `/project-play?oi-gato` na prévia local do Kids.
 
+### Oi, Gato! · parte 2 · O gato anda (a01-p02)
+
+[Pacote editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p02-2026-12-23T16-14-57-414Z-135c71.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p02-2026-12-23T16-14-57-414Z-135c71.pt-BR.vtt) · [Notas de câmera](aula-01.camera.json) · [Receita](../../../../../art/aulas/receitas/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p02.json)
+
+São 59 segundos (1.776 quadros), com a Helena. Preserve as pausas: 2 s em 00:11,6, depois de “Como a gente faz o gato andar?”, e 3 s em 00:41,5, antes de a criança tocar na bandeira verde. A mão mostra o Andar pela direita, sem tapar o Pular. O gato não anda na montagem: o resultado é da criança. A voz é a tomada `voz-870e572d04ff8a56f36b6e27`.
+
+### Oi, Gato! · parte 3 · E depois, pula (a01-p03)
+
+[Pacote editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p03-2026-12-23T16-14-57-409Z-c7cb73.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p03-2026-12-23T16-14-57-409Z-c7cb73.pt-BR.vtt) · [Notas de câmera](aula-01.camera.json) · [Receita](../../../../../art/aulas/receitas/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p03.json)
+
+São 46 segundos (1.393 quadros), com a Helena. No convite “um passinho… e, depois, um pulo!”, ela anda com os dedos e depois pula, com os pés fora do chão. Ela pousa antes da pausa de 4 s em 00:09,9, que é a vez da criança. A outra pausa, de 3 s, fica em 00:31,7, depois de “o que o gato faz por último?”. A voz é a tomada `voz-bb65530533b8e56d8ed1e9ad`.
+
+As duas partes têm 45 quadros de margem em cada ponta e o volume dos outros cursos (−18 LUFS). Elas são o modelo dos outros dezoito clipes que se passam no Estúdio.
+
 ### Oi, Gato! · parte 4 · O gato do seu jeito (a01-p04)
 
 [Pacote editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p04-2026-12-23T16-10-53-172Z-bf4d71.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p04-2026-12-23T16-10-53-172Z-bf4d71.pt-BR.vtt) · [Receita](../../../../../art/aulas/receitas/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p04.json)
@@ -64,8 +78,6 @@ python scripts/cursos/estudio/receita_cena_viva.py
 bun scripts/cursos/estudio/producao.ts ensaio criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p02 1
 bun scripts/cursos/estudio/producao.ts filme-mudo criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p02 1
 ```
-
-Mais dois clipes do Oi, Gato! já têm receita e ensaio: **O gato anda** (a01-p02) e **E depois, pula** (a01-p03). Eles são o modelo dos outros dezoito clipes que se passam no Estúdio.
 
 ## Regras dos vídeos de montagem
 

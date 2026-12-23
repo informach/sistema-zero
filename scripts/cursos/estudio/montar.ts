@@ -127,6 +127,13 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
         return tag
       })
     }
+    if (plan?.r.gestos.some((g) => g.ator === who && g.pose === 'pular')) {
+      // O corpo sobe e a sombra fica no chão: ela é a primeira elipse do personagem.
+      const body = source.match(/<g[^>]*data-character[^>]*>\s*<ellipse[^>]*\/>/)?.[0]
+      if (!body) throw Error('Sem sombra separada em ' + who)
+      source = source.replace(body, () => body + '<g data-part="salto">')
+      source = source.replace(/<\/g>(\s*<\/svg>)/, '</g></g>$1')
+    }
     const svg = source
       .replace(/<g([^>]*)>/g, (a, attrs) => {
         const role = attrs.match(/data-part="([^"]+)"/)?.[1]
@@ -348,6 +355,19 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
         ...(event.seconds ? ([[t + event.seconds, 0.05]] as Key[]) : []),
         [t + (event.seconds ?? 0) + 0.115, 1],
       ])
+    if (event.pose === 'pular') {
+      // Parábola em trechos de dois quadros, como o pulo do gato: ninguém para no alto.
+      const air = 0.5,
+        steps = Math.round((air * fps) / 2)
+      key(
+        node(who + '-salto').id,
+        'y',
+        Array.from({ length: steps + 1 }, (_, i): Key => {
+          const u = i / steps
+          return [t - 0.05 + air * u, -56 * 4 * u * (1 - u)]
+        }),
+      )
+    }
     for (const side of ['d', 'e']) {
       const animate = (id: string, prop: string, value: number) =>
         key(id, prop, [
@@ -366,10 +386,13 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
         animate(pupil.id, 'y', Math.sin(bearing) * 2.8)
       }
       const expression = (
-        { surpresa: -6, pensar: side === 'e' ? -4 : 1.5, comemorar: -4, escuta: -2 } as Record<
-          string,
-          number
-        >
+        {
+          surpresa: -6,
+          pensar: side === 'e' ? -4 : 1.5,
+          comemorar: -4,
+          pular: -4,
+          escuta: -2,
+        } as Record<string, number>
       )[event.pose]
       if (expression) animate(node(who + '-sobrancelha-' + side).id, 'y', expression)
     }
@@ -528,7 +551,7 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
           continue
         }
         const pose = armPose(
-          event.pose === 'comemorar'
+          event.pose === 'comemorar' || event.pose === 'pular'
             ? 'maos-ao-alto'
             : event.pose === 'dar-mao-d'
               ? 'apontar-e'
@@ -537,7 +560,7 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
           arm.transform.px,
           person,
         )
-        const lifting = event.pose === 'maos-ao-alto' || event.pose === 'comemorar'
+        const lifting = ['maos-ao-alto', 'comemorar', 'pular'].includes(event.pose)
         const thumb = side === 'd' && event.pose.startsWith('joinha-')
         let hand = thumb ? event.pose : pose.hand
         let { shoulder, elbow } = pose

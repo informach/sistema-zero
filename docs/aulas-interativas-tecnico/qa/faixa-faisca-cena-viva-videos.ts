@@ -470,7 +470,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'um passinho… e, depois, um pulo!',
             'médio da professora',
-            'A Helena dá um passo para o lado e pula. Depois para e olha. **Pausa de 4 s** para a criança fazer.',
+            'A Helena mostra o passinho com os dedos e depois pula: os pés saem do chão. Ela pousa, para e olha. **Pausa de 4 s** para a criança fazer.',
             [h('maos-ao-alto'), h('escuta', 4)],
             'fundo',
             'sentir a ordem no corpo',
