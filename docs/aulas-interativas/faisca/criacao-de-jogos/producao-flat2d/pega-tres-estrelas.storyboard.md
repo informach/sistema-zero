@@ -16,7 +16,9 @@ Duração estimada: 40 s (pela fala) · Elenco: Helena, Debinha criança, Dedé 
 | 4 | “Encostou… uma!” | conjunto | A Debinha encosta em uma estrela, e ela vai para o primeiro lugar da caixa. Depois, a segunda. | Debinha criança `apontar-d` | a terceira estrela e Dedé | contato e contagem |
 | 5 | “Mostra nos dedos!” | detalhe | A caixa com duas estrelas e um lugar vazio pulsando. **Pausa de 3 s.** | Helena `escuta` | tudo | comparar com a quantidade combinada |
 | 6 | “Encostou… três! Festa!” | conjunto | A terceira estrela enche a caixa. A Debinha e o Dedé comemoram juntos. | Debinha criança `comemorar`; Dedé criança `comemorar` | caixa | o fim combinado |
-| 7 | “conte as estrelas que ele ganha.” | próximo | Corte para o palco: gato, estrela e os três lugares do placar, vazios. A bandeira pulsa. **Pausa de 2 s.** | Helena `escuta` | gato e placar | passar a vez |
+| 7 | “O jogo do gato tem o mesmo combinado.” | próximo | Corte para o palco: o gato, a estrela e os três lugares do placar, vazios. | só a voz da Helena | gato e estrela | ligar a ideia ao jogo |
+| 8 | “Toque na bandeira verde” | próximo | A bandeira verde, em cima do jogo, ganha um contorno e pulsa. | só a voz da Helena | gato | como o jogo começa |
+| 9 | “conte as estrelas que ele ganha.” | próximo | O contorno passa para os três lugares do placar, ainda vazios. **Pausa de 2 s.** | Helena `escuta` | gato | o que observar |
 
 **Voz da Debinha:** “Hoje quem começa sou eu!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
@@ -37,15 +39,19 @@ Duração estimada: 60 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 5 | “Eu toco nele primeiro.” | próximo | A mão toca no Encostar; o espaço no fim do grupo pulsa. | só a voz da Helena | os outros grupos | destino antes da peça |
 | 6 | “Ele encaixa no fim da fila do Encostar.” | próximo | A gaveta verde abre, a mão toca em Ganhar estrela e o bloco encaixa. | só a voz da Helena | os outros grupos | encaixe |
 | 7 | “O que vai mudar lá em cima quando o gato encostar?” | conjunto | Blocos prontos, gato no começo e placar vazio. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
-| 8 | “Agora é a sua vez!” | conjunto | O bloco Ganhar estrela some da mesa. A Helena volta. | Helena `apresentar` | palco | passar a vez |
+| 8 | “Agora é a sua vez!” | conjunto | O bloco Ganhar estrela some da mesa, como no jogo da criança. A Helena volta. | Helena `apresentar` | palco | passar a vez |
+| 9 | “Toque no Encostar e” | próximo | A mão toca o Encostar, na mesa, e o bloco ganha um contorno. | só a voz da Helena | os outros blocos | escolher o grupo certo |
+| 10 | “ponha a estrela.” | conjunto | A mão toca a gaveta verde e o Ganhar estrela, que encaixa no fim do grupo do Encostar. | só a voz da Helena | palco | o bloco no lugar |
+| 11 | “Depois, toque na bandeira verde e conte.” | conjunto | A mão toca a bandeira verde, em cima do jogo. O gato encosta três vezes, e os três lugares do placar enchem, um por vez. | só a voz da Helena | mesa | como o jogo começa |
+| 12 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
-**Termina em:** grupo do Encostar com o espaço no fim pulsando e placar vazio.
+**Termina em:** a faixa Objetivos do projeto, embaixo do editor, com Verificar projeto em destaque à direita.
 
-**Acervo usado:** `gaveta-cena`, `bloco-encostar`, `bloco-estrela`, `mao-crianca`, `palco-floresta`, `gato`, `estrela`, `placar-de-estrelas`.
+**Acervo usado:** `gaveta-cena`, `bloco-encostar`, `bloco-estrela`, `mao-crianca`, `palco-floresta`, `gato`, `estrela`, `placar-de-estrelas`, `botao-verificar`, `bandeira-verde`.
 
 ## Clipe criacao-de-jogos-faisca-a06-p03 · Um som para cada estrela
 
-Duração estimada: 50 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 51 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,11 +63,15 @@ Duração estimada: 50 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 6 | “eu toco no Som.” | próximo | A gaveta rosa abre, a mão toca no Som e ele encaixa embaixo do Ganhar estrela. | só a voz da Helena | os outros grupos | encaixe |
 | 7 | “acontece tudo o que está ali.” | detalhe | Os blocos do grupo acendem de cima para baixo, um por vez. | só a voz da Helena | os outros grupos | síntese |
 | 8 | “Quantas vezes o som vai tocar no jogo inteiro?” | conjunto | Blocos prontos e placar vazio. Nenhum som. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
-| 9 | “Agora é a sua vez!” | conjunto | O Som some da mesa. A Helena volta. | Helena `apresentar` | palco | passar a vez |
+| 9 | “Agora é a sua vez!” | conjunto | O Som some da mesa, como no jogo da criança. A Helena volta. | Helena `apresentar` | palco | passar a vez |
+| 10 | “Toque no Encostar e” | próximo | A mão toca o Encostar, na mesa, e o bloco ganha um contorno. | só a voz da Helena | os outros blocos | escolher o grupo certo |
+| 11 | “ponha o Som.” | conjunto | A mão toca a gaveta rosa e o Som, que encaixa embaixo do Ganhar estrela. | só a voz da Helena | palco | o bloco no lugar |
+| 12 | “Depois, toque na bandeira verde.” | conjunto | A mão toca a bandeira verde, em cima do jogo. O gato encosta três vezes. Em cada uma, a palma toca e uma estrela entra no placar. | só a voz da Helena | mesa | como o jogo começa |
+| 13 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
-**Termina em:** grupo do Encostar com o espaço no fim pulsando e gato no começo.
+**Termina em:** a faixa Objetivos do projeto, embaixo do editor, com Verificar projeto em destaque à direita.
 
-**Acervo usado:** `gaveta-som`, `bloco-encostar`, `bloco-estrela`, `bloco-som`, `menu-de-sons`, `mao-crianca`, `palco-floresta`, `gato`, `estrela`, `placar-de-estrelas`.
+**Acervo usado:** `gaveta-som`, `bloco-encostar`, `bloco-estrela`, `bloco-som`, `menu-de-sons`, `mao-crianca`, `palco-floresta`, `gato`, `estrela`, `placar-de-estrelas`, `botao-verificar`, `bandeira-verde`.
 
 ## Clipe criacao-de-jogos-faisca-a06-p04 · O lugar do seu jogo
 
@@ -74,11 +84,14 @@ Duração estimada: 46 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estu
 | 3 | “o jogo muda de lugar.” | próximo | A mão toca na praia. O fundo do palco troca; o gato, a estrela e o placar continuam onde estavam. | só a voz da Helena | gato, estrela e placar | mudar uma coisa só |
 | 4 | “Na praia, ainda precisa de três estrelas?” | conjunto | O Zappy chega pelo lado da Helena, longe do placar, e pergunta. | Zappy fala | palco | a dúvida que a criança teria |
 | 5 | “o combinado mudou ou continua igual?” | conjunto | O jogo parado na praia, com o placar vazio. **Pausa de 3 s.** | Helena `escuta`; Zappy `pensando` | tudo | prever |
-| 6 | “Agora é a sua vez!” | conjunto | O palco volta à floresta; a fileira de cenários pulsa. | Helena `apresentar` | blocos | passar a vez |
-| 7 | “uma vez cada um!” | médio da professora | A Helena abre as mãos, para um lado e para o outro. | Helena `apresentar` | Estúdio | jogar junto e esperar a vez |
+| 6 | “Agora é a sua vez!” | conjunto | O palco volta à floresta, como no jogo da criança. A Helena volta. | Helena `apresentar` | palco | passar a vez |
+| 7 | “Escolha o lugar e” | próximo | A mão passa pela fileira de cenários, embaixo do palco, e toca na praia, como exemplo. O fundo troca. | só a voz da Helena | blocos | onde se escolhe o lugar |
+| 8 | “toque na bandeira verde para descobrir.” | conjunto | A mão toca a bandeira verde, em cima do jogo. O gato encosta três vezes e o placar enche, igual a antes. | só a voz da Helena | mesa | como o jogo começa |
+| 9 | “toque em Enviar meu projeto” | próximo | A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. Na janela de confirmação, toca Enviar. | só a voz da Helena | Estúdio | como terminar a aula |
+| 10 | “uma vez cada um!” | médio da professora | A janela fecha. A Helena abre as mãos, para um lado e para o outro. | Helena `apresentar` | Estúdio | jogar junto e esperar a vez |
 
 **Voz do Zappy:** “Na praia, ainda precisa de três estrelas?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** jogo na floresta, fileira de cenários à vista e botão Enviar meu projeto.
+**Termina em:** a Helena com as mãos abertas, ao lado do jogo na praia.
 
-**Acervo usado:** `fileira-de-cenarios`, `mao-crianca`, `palco-floresta`, `palco-praia`, `gato`, `estrela`, `placar-de-estrelas`, `botao-enviar`.
+**Acervo usado:** `fileira-de-cenarios`, `mao-crianca`, `palco-floresta`, `palco-praia`, `gato`, `estrela`, `placar-de-estrelas`, `botao-enviar`, `bandeira-verde`.

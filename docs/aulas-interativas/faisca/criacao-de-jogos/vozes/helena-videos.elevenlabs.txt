@@ -180,7 +180,7 @@
 
 [confident, clear, unhurried voice] No seu jogo, dá para tentar outro caminho só trocando as setas. Eu toco em uma setinha e escolho outra.
 
-[upbeat, encouraging voice] Agora é a sua vez! Se quiser, experimente outro caminho: mude as setas e toque na bandeira verde. O gato não chegou? Olhe onde ele parou e mude mais uma. Quando ouvir o sino, toque em Enviar meu projeto e, depois, em Enviar.
+[upbeat, encouraging voice] Agora é a sua vez! Se quiser, mude as setas e toque na bandeira verde. O gato não chegou? Olhe onde ele parou e mude mais uma. Quando ouvir o sino, toque em Enviar meu projeto e, depois, em Enviar.
 
 [long pause]
 
@@ -302,7 +302,7 @@
 
 [curious] O que o seu gato vai fazer quando a luz chegar?
 
-[upbeat, encouraging voice] Agora é a sua vez! Se quiser, experimente mais uma coisa. Toque na bandeira verde e acenda a luz. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
+[upbeat, encouraging voice] Agora é a sua vez! Se quiser, toque no Ao acender e ponha mais uma coisa. Toque na bandeira verde e, depois, na lâmpada do palco. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
 
 [long pause]
 
@@ -352,7 +352,7 @@
 
 [curious] Quantas vezes o som vai tocar no jogo inteiro?
 
-[upbeat, encouraging voice] Agora é a sua vez! Toque no Encostar, ponha o Som e jogue de novo. Funcionou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Toque no Encostar e ponha o Som. Depois, toque na bandeira verde. Funcionou? Toque em Verificar projeto.
 
 [long pause]
 
@@ -394,7 +394,7 @@
 
 [reassuring, encouraging voice] Se errar a conta, não tem problema: toque na bandeira verde, olhe onde ele parou e ponha mais um.
 
-[upbeat, encouraging voice] Agora é a sua vez! Ponha o Começar e leve o gato até a estrela. Funcionou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Ponha o Começar e leve o gato até a estrela. Toque na bandeira verde para ver. Funcionou? Toque em Verificar projeto.
 
 [long pause]
 
@@ -422,4 +422,4 @@
 
 [upbeat, encouraging voice] Agora é a sua vez! Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
 
-[pleased, lively voice] E sabe de uma coisa? Você já fez sete jogos!
+[pleased, lively voice] E sabe de uma coisa? Este jogo quem fez foi você!

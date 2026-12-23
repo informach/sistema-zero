@@ -1,6 +1,6 @@
 # Criação de Jogos · Faísca · produção em flat 2D
 
-São sete cursos curtos, com quatro vídeos cada: 28 clipes, 234 planos e pouco mais de 24 minutos (tempo estimado pela fala). Eles seguem o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). A revisão que deu forma a esta versão está em [REVIEW.md](REVIEW.md).
+São sete cursos curtos, com quatro vídeos cada: 28 clipes, 309 planos e pouco mais de 24 minutos (tempo estimado pela fala). Eles seguem o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). A revisão que deu forma a esta versão está em [REVIEW.md](REVIEW.md).
 
 | Ordem | Curso | A ideia | Vídeos | Tempo | Storyboard |
 | --- | --- | --- | --- | --- | --- |
@@ -8,9 +8,9 @@ São sete cursos curtos, com quatro vídeos cada: 28 clipes, 234 planos e pouco 
 | 2 | Toca que eu pulo | Nada acontece até alguém tocar | a02-p01 a p04 | 3 min 25 s | [abrir](toca-que-eu-pulo.storyboard.md) |
 | 3 | O caminho da estrela | Uma casa de cada vez, por mais de um caminho | a03-p01 a p04 | 3 min 27 s | [abrir](o-caminho-da-estrela.storyboard.md) |
 | 4 | De novo, de novo! | O que está dentro do bloco se repete | a04-p01 a p04 | 3 min 33 s | [abrir](de-novo-de-novo.storyboard.md) |
-| 5 | Acende e apaga | A luz está apagada ou acesa | a05-p01 a p04 | 3 min 23 s | [abrir](acende-e-apaga.storyboard.md) |
-| 6 | Pega três estrelas! | Encostou, ganhou. Juntou três, acabou | a06-p01 a p04 | 3 min 16 s | [abrir](pega-tres-estrelas.storyboard.md) |
-| 7 | Meu jogo na mesa 3D | Juntar o que já sabe | a07-p01 a p04 | 3 min 22 s | [abrir](meu-jogo-na-mesa-3d.storyboard.md) |
+| 5 | Acende e apaga | A luz está apagada ou acesa | a05-p01 a p04 | 3 min 26 s | [abrir](acende-e-apaga.storyboard.md) |
+| 6 | Pega três estrelas! | Encostou, ganhou. Juntou três, acabou | a06-p01 a p04 | 3 min 17 s | [abrir](pega-tres-estrelas.storyboard.md) |
+| 7 | Meu jogo na mesa 3D | Juntar o que já sabe | a07-p01 a p04 | 3 min 26 s | [abrir](meu-jogo-na-mesa-3d.storyboard.md) |
 
 No estúdio de vídeo os sete formam um curso só, `criacao-de-jogos-faisca`, e cada um é uma aula de 1 a 7. As falas para gravar estão em [vozes](../vozes/), uma por pessoa: Helena, Zappy, Dedé e Debinha.
 
@@ -81,12 +81,17 @@ bun scripts/cursos/estudio/producao.ts filme-mudo criacao-de-jogos-faisca/criaca
 
 ## Regras dos vídeos de montagem
 
-1. **O vídeo para antes do resultado.** A Helena monta, pergunta o que vai acontecer e espera. Quem toca na bandeira verde e descobre é a criança.
-2. **O toque é o gesto principal.** Um toque na gaveta, outro no bloco, e ele encaixa sozinho. A mão só arrasta em De novo, de novo!: na parte 2, o Pular entra no Repetir, e na parte 4, o sino.
-3. **A mão chega antes da palavra que nomeia** e toca junto dela. Depois sai de cima, para o bloco encaixado ficar à vista.
-4. **A tela começa inteira**, a câmera aproxima para o gesto e volta para o palco na hora da pergunta.
-5. **A tela final é a da atividade.** O último plano mostra o Estúdio como a criança vai encontrar, com o botão Verificar projeto.
-6. **Quem está escondido some num corte** (`firme` na composição), mesmo quando a câmera anda devagar.
+1. **Só prometer o que o curso faz.** A abertura anuncia o jogo daquela aula, com as ações que a criança vai montar. Nada de outro curso.
+2. **A pergunta vem antes do resultado.** A Helena monta, pergunta o que vai acontecer e espera. O resultado só aparece depois, na vez da criança.
+3. **Na vez da criança, cada instrução tem um sinal.** A mão toca o controle na palavra que manda tocar: primeiro aqui, depois ali. Um destaque por vez, até o botão do fim. A Helena nunca fala os passos com a tela parada.
+4. **O botão fica no lugar dele.** Verificar projeto está à direita na faixa Objetivos do projeto, embaixo do editor. Enviar meu projeto está na barra superior, ao lado de Reduzir, e abre a janela com Enviar. A câmera pode aproximar; o botão nunca aparece solto.
+5. **O que a fala manda fazer funciona na tela.** Antes de gravar a voz, rode o teste dos passos (veja Conferir). Ele toca no Estúdio de verdade e usa a régua do Verificar projeto.
+6. **O toque é o gesto principal.** Um toque na gaveta, outro no bloco, e ele encaixa sozinho. A mão só arrasta em De novo, de novo!: na parte 2, o Pular entra no Repetir (e também entra com um toque), e na parte 4, o sino.
+7. **A mão chega antes da palavra que nomeia** e toca junto dela. Se os toques não couberem na frase, a montagem abre um silêncio; o gesto não acelera. Depois sai de cima, para o bloco encaixado ficar à vista.
+8. **A tela começa inteira**, a câmera aproxima para o gesto e volta para o palco na hora da pergunta.
+9. **Quem está escondido some num corte** (`firme` na composição), mesmo quando a câmera anda devagar.
+
+As regras 1 a 5 vieram da revisão de Oi, Gato! em 23/12/2026. Problema achado num vídeo é conferido em todos os outros.
 
 ## Acervo
 
@@ -100,7 +105,7 @@ bun scripts/cursos/estudio/producao.ts filme-mudo criacao-de-jogos-faisca/criaca
 | `pe`, `meia`, `tenis` | `faisca-ordem-pe`, `faisca-ordem-meia`, `faisca-ordem-tenis` |
 | `lampada`, `bola`, `livro`, `copo`, `ursinho`, `tablet` | `faisca-lampada`, `faisca-bola`, `faisca-livro`, `faisca-ordem-copo`, `urso-mel`, `faisca-tablet` |
 
-Peças para desenhar junto do clipe que as usa: os quadrados no chão do quintal e a linha do trajeto (a03-p01 e a03-p04), o interruptor, a lâmpada do teto e o chinelo (a05-p01), a estrela de papel e a caixa com três lugares (a06-p01) e os cartões dos jogos (a07-p04).
+Peças para desenhar junto do clipe que as usa: os quadrados no chão do quintal e a linha do trajeto (a03-p01 e a03-p04), o interruptor, a lâmpada do teto e o chinelo (a05-p01) e a estrela de papel e a caixa com três lugares (a06-p01).
 
 ## "Conheça a aula"
 
@@ -119,6 +124,13 @@ O bloco ensina a usar a página no momento em que a criança encontra cada coisa
 python docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/conferir.py
 bun docs/aulas-interativas-tecnico/qa/gerar-faixa-faisca-cena-viva.ts     # storyboards, manifestos, roteiros e vozes
 bun test docs/aulas-interativas-tecnico/qa/faixa-faisca-cena-viva.test.ts
+```
+
+O teste dos passos leva cerca de um minuto e guarda uma foto de cada parte em `.cache/estudio-aulas/passos-cena-viva`:
+
+```bash
+bun run --cwd packages/studio dev -- --port 5193 --host 127.0.0.1 --strictPort
+bun scripts/cursos/estudio/conferir-passos-cena-viva.ts            # ou só um curso: ... acende-e-apaga
 ```
 
 Os manifestos novos usam a conferência "embaixo de um Quando". Importe-os no Admin depois que essa versão da plataforma estiver no ar.

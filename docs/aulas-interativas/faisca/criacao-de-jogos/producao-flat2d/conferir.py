@@ -9,8 +9,11 @@ Confere que:
 - a fala dos roteiros é a de helena-videos.elevenlabs.txt e a do vídeo planejado no manifesto;
 - as falas usam só as tags de voz do contrato e não têm travessão;
 - cada vídeo tem pausa de participação e termina na vez da criança;
-- o vídeo de montagem nunca mostra o resultado depois da pergunta de previsão;
+- entre a pergunta de previsão e a vez da criança, o vídeo de montagem não mostra o resultado;
+- cada instrução da vez da criança tem o próprio plano, com o sinal na tela, na palavra que a manda;
+- Verificar projeto e Enviar meu projeto aparecem onde ficam na tela, nunca soltos;
 - o Zappy, o Dedé e a Debinha seguem o contrato (zappy_no_video.py), com uma voz convidada por aula, no máximo.
+O que a fala manda tocar é testado no Estúdio por scripts/cursos/estudio/conferir-passos-cena-viva.ts.
 Só usa a biblioteca padrão.
 """
 
@@ -29,6 +32,12 @@ TAGS = {
     '[upbeat, welcoming voice]', '[engaging, energetic, conversational voice]', '[upbeat, encouraging voice]', '[curious]', '[thoughtful]',
     '[pleased, lively voice]', '[interested, animated voice]', '[confident, clear, unhurried voice]', '[reassuring, encouraging voice]', '[short pause]',
 }
+# O lugar de cada botão na tela da criança: o que o plano precisa dizer.
+LUGAR = {
+    'botao-verificar': ('direita', 'Objetivos do projeto', 'embaixo do editor'),
+    'botao-enviar': ('barra superior', 'ao lado de Reduzir', 'janela de confirmação'),
+}
+INSTRUCAO = re.compile(r'\b(ponha|toque|mude|escolha|experimente|leve|siga)\b', re.I)
 sys.path.insert(0, str(RAIZ / 'docs/propostas/aulas-animadas-2026-12-21'))
 from zappy_no_video import conferir_criancas, conferir_zappy, falas_do_elenco, lotes  # noqa: E402
 
@@ -100,8 +109,27 @@ for c in clipes:
         # Depois da última pergunta, o vídeo não mostra o personagem fazendo o que a criança vai descobrir.
         ultima = max(fala.index(e['ancora']) for e in pausas if fala.count(e['ancora']) == 1)
         for e in c['eventos']:
-            if fala.index(e['ancora']) > ultima and e.get('mecanismo') == 'mover' and e['alvo'] in ('gato', 'sapo', 'luz-do-palco'):
+            if ultima < fala.index(e['ancora']) < fala.find('Agora é a sua vez!') and e.get('mecanismo') == 'mover' and e['alvo'] in ('gato', 'sapo', 'luz-do-palco'):
                 falha(f"{cid}: o resultado aparece depois da pergunta ({e['detalhe']})")
+    # Oi, Gato! segue a revisão dele (REVISAO-DE-PRODUCAO.md); os outros seis cursos seguem estas regras.
+    if c['aula'] > 1:
+        vez = fala.find('Agora é a sua vez!') if not cid.endswith('p01') else len(fala) - len(limpa(bruta.strip().split('\n\n')[-1]))
+        ancoras = [p['ancora'] for p in c['planos']]
+        inicios = [fala.find(a) for a in ancoras] + [len(fala)]
+        com_sinal = {e['ancora'] for e in c['eventos'] if e.get('mecanismo')}
+        for a, de, ate in zip(ancoras, inicios, inicios[1:]):
+            verbos = [v for v in INSTRUCAO.finditer(fala, max(de, vez), ate)] if ate > vez else []
+            if len(verbos) > 1:
+                falha(f"{cid}: o plano “{a}” cobre mais de uma instrução ({', '.join(v[0] for v in verbos)})")
+            elif verbos and (a not in com_sinal or verbos[0].start() >= de + len(a)):
+                falha(f'{cid}: a instrução “{fala[verbos[0].start():][:40]}” passa sem sinal na tela')
+        for botao, frase in (('botao-verificar', 'em Verificar projeto'), ('botao-enviar', 'em Enviar meu projeto')):
+            onde = [e for e in c['eventos'] if e['alvo'] == botao]
+            if frase in fala and not onde:
+                falha(f'{cid}: a fala pede {frase[3:]}, e o botão não aparece')
+            for e in onde:
+                if e['mecanismo'] == 'aparecer' or any(t not in e['detalhe'] for t in LUGAR[botao]):
+                    falha(f'{cid}: {botao} sem o lugar que tem na tela')
     for erro in conferir_zappy(c, fala) + conferir_criancas(c, fala):
         falha(f'{cid}: {erro}')
     for quem, _ in falas_do_elenco(c['eventos']):

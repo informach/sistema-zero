@@ -17,7 +17,9 @@ Duração estimada: 43 s (pela fala) · Elenco: Helena, Dedé criança, Debinha 
 | 5 | “O que ele faz?” | conjunto | A Debinha dá um passo para trás. Ninguém toca em ninguém. **Pausa de 3 s.** | Helena `escuta` | todos | prever |
 | 6 | “Fica parado, esperando.” | conjunto | O Dedé segue parado e pisca. | Helena `apresentar` | quintal | síntese |
 | 7 | “O gato do jogo também está esperando um toque.” | próximo | Corte para o palco do jogo: o gato parado na praia. | só a voz da Helena | gato | levar a ideia para o jogo |
-| 8 | “O que será que ele faz?” | próximo | A bandeira verde pulsa e, depois, o gato pulsa. Ele não se mexe. **Pausa de 2 s.** | Helena `escuta` | gato | passar a vez |
+| 8 | “Toque na bandeira verde para o jogo começar.” | próximo | A bandeira verde, em cima do jogo, ganha um contorno e pulsa. O gato continua parado. | só a voz da Helena | gato | como o jogo começa |
+| 9 | “Depois, toque no gato.” | próximo | O contorno sai da bandeira e passa para o gato. | só a voz da Helena | bandeira | o segundo toque |
+| 10 | “O que será que ele faz?” | próximo | O gato continua parado. **Pausa de 2 s.** | Helena `escuta` | palco | prever |
 
 **Voz do Dedé:** “Aqui eu só pulo quando alguém toca!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -40,11 +42,14 @@ Duração estimada: 60 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 7 | “Ele encaixa embaixo da mãozinha.” | próximo | A gaveta azul abre, a mão toca no Pular e ele encaixa embaixo do Ao tocar. | só a voz da Helena | bloco Ao tocar | encaixe |
 | 8 | “O gato vai pular agora ou vai esperar?” | conjunto | Blocos montados e gato parado. Nada se mexe. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
 | 9 | “Agora é a sua vez!” | conjunto | A Helena volta ao lado do Estúdio; a mesa fica vazia, como no jogo da criança. | Helena `apresentar` | palco | passar a vez |
-| 10 | “Toque na bandeira verde e, depois,” | conjunto | A bandeira verde pulsa. Quando a fala diz o gato, ela para e o gato pulsa. | só a voz da Helena | mesa | os dois toques na ordem |
+| 10 | “Ponha a mãozinha e, embaixo dela, o Pular.” | conjunto | A mão toca a gaveta amarela e o bloco da mãozinha, que vai para a mesa. Depois, toca a gaveta azul e o Pular, que encaixa embaixo. Um destaque por vez, no controle real. | só a voz da Helena | palco | os blocos na ordem |
+| 11 | “Toque na bandeira verde e, depois,” | conjunto | A mão toca a bandeira verde, em cima do jogo. O gato continua parado, esperando. | só a voz da Helena | mesa | como o jogo começa |
+| 12 | “toque no gato.” | próximo | A mão toca o gato do palco, e ele pula. | só a voz da Helena | mesa | o toque que faz o gato pular |
+| 13 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
-**Termina em:** mesa vazia, bandeira verde à vista e gato parado.
+**Termina em:** a faixa Objetivos do projeto, embaixo do editor, com Verificar projeto em destaque à direita.
 
-**Acervo usado:** `gaveta-quando`, `gaveta-mover`, `bloco-ao-tocar`, `bloco-pular`, `mao-crianca`, `palco-praia`, `gato`, `bandeira-verde`.
+**Acervo usado:** `gaveta-quando`, `gaveta-mover`, `bloco-ao-tocar`, `bloco-pular`, `mao-crianca`, `palco-praia`, `gato`, `bandeira-verde`, `botao-verificar`.
 
 ## Clipe criacao-de-jogos-faisca-a02-p03 · Tocou, fez um som
 
@@ -58,12 +63,15 @@ Duração estimada: 45 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 4 | “ele encaixa embaixo do Pular.” | próximo | O espaço embaixo do Pular pulsa. A mão toca no Som, e ele encaixa ali. | só a voz da Helena | Ao tocar e Pular | encaixe |
 | 5 | “agora são duas coisas.” | detalhe | O Pular acende e fica aceso; depois o Som acende. Contados um a um. | só a voz da Helena | bloco Ao tocar | um toque, duas respostas |
 | 6 | “Que duas coisas o gato vai fazer quando você tocar nele?” | conjunto | Os destaques apagam e o gato espera. **Pausa de 3 s.** Nenhum som toca. | Helena `escuta` | tudo | prever |
-| 7 | “Agora é a sua vez!” | conjunto | A Helena volta. O Som some da mesa: ficam o Ao tocar e o Pular. | Helena `apresentar` | palco | passar a vez |
-| 8 | “Toque na bandeira verde e, depois,” | conjunto | A bandeira verde pulsa. Quando a fala diz o gato, ela para e o gato pulsa. | só a voz da Helena | mesa | os dois toques na ordem |
+| 7 | “Agora é a sua vez!” | conjunto | A Helena volta. O Som some da mesa: ficam o Ao tocar e o Pular, como no jogo da criança. | Helena `apresentar` | palco | passar a vez |
+| 8 | “Ponha o Som embaixo do Pular.” | conjunto | A mão toca a gaveta rosa e o Som, que encaixa embaixo do Pular. | só a voz da Helena | palco | o bloco novo no lugar |
+| 9 | “Toque na bandeira verde e, depois,” | conjunto | A mão toca a bandeira verde, em cima do jogo. O gato continua parado, esperando. | só a voz da Helena | mesa | como o jogo começa |
+| 10 | “no gato. Funcionou?” | próximo | A mão toca o gato do palco. Ele pula e a palma toca. | só a voz da Helena | mesa | o toque que faz as duas coisas |
+| 11 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
-**Termina em:** Ao tocar e Pular na mesa, bandeira verde à vista e gato parado.
+**Termina em:** a faixa Objetivos do projeto, embaixo do editor, com Verificar projeto em destaque à direita.
 
-**Acervo usado:** `gaveta-som`, `bloco-ao-tocar`, `bloco-pular`, `bloco-som`, `mao-crianca`, `palco-praia`, `gato`.
+**Acervo usado:** `gaveta-som`, `bloco-ao-tocar`, `bloco-pular`, `bloco-som`, `mao-crianca`, `palco-praia`, `gato`, `botao-verificar`, `bandeira-verde`.
 
 ## Clipe criacao-de-jogos-faisca-a02-p04 · A resposta é sua
 
@@ -78,10 +86,14 @@ Duração estimada: 57 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estu
 | 5 | “aparecem outros sons: o sino e o bicho.” | detalhe | O menu dos sons; a palma, o sino e o bicho, com o desenho de cada um. Nenhum som toca. | só a voz da Helena | menu | conhecer as opções |
 | 6 | “Posso escolher qualquer um?” | conjunto | O Zappy chega voando perto da Helena, longe dos menus, e pergunta. | Zappy fala | menus | a pergunta que a criança faria |
 | 7 | “como vai ficar quando você tocar nele?” | conjunto | O gato parado no palco, sem carinha nova. **Pausa de 3 s.** | Helena `escuta`; Zappy `pensando` | tudo | escolher |
-| 8 | “Agora é a sua vez!” | conjunto | As gavetas rosa e roxa pulsam, uma de cada vez. | Helena `apresentar` | blocos | passar a vez |
+| 8 | “Agora é a sua vez!” | conjunto | A Helena volta. A mesa tem o Ao tocar, o Pular e o Som, como no jogo da criança. | Helena `apresentar` | palco | passar a vez |
+| 9 | “experimente outro som ou uma carinha.” | conjunto | A mão toca o desenho do Som, no bloco: o menu abre e fecha. Depois, toca a gaveta roxa, e o bloco da Carinha ganha um contorno. Nada fica escolhido. | só a voz da Helena | palco | onde ficam as duas escolhas |
+| 10 | “Toque na bandeira verde e, depois,” | conjunto | A mão toca a bandeira verde, em cima do jogo. O gato continua parado, esperando. | só a voz da Helena | mesa | como o jogo começa |
+| 11 | “no gato. Quando ficar do seu jeito,” | próximo | A mão toca o gato do palco. Ele pula e o som toca. | só a voz da Helena | mesa | ouvir como ficou |
+| 12 | “toque em Enviar meu projeto” | próximo | A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. Na janela de confirmação, toca Enviar. | só a voz da Helena | Estúdio | como terminar a aula |
 
 **Voz do Zappy:** “Posso escolher qualquer um?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** gavetas rosa e roxa à vista, nenhum som nem carinha escolhidos e gato parado.
+**Termina em:** a janela de confirmação sobre o Estúdio, com o botão Enviar em destaque.
 
-**Acervo usado:** `gaveta-jeito`, `bloco-ao-tocar`, `bloco-pular`, `bloco-som`, `bloco-carinha`, `menu-de-sons`, `menu-de-carinhas`, `mao-crianca`, `gato`.
+**Acervo usado:** `gaveta-jeito`, `bloco-ao-tocar`, `bloco-pular`, `bloco-som`, `bloco-carinha`, `menu-de-sons`, `menu-de-carinhas`, `mao-crianca`, `gato`, `botao-enviar`, `bandeira-verde`.
