@@ -22,8 +22,11 @@ import {
   readPythonExecutionIdentity,
   samePythonExecutionIdentity,
 } from './frameProtocol'
-import { readPythonTurtleFrameData } from './multiplayer/frameBootstrap'
-import { prepareTurtleFrameSession } from './multiplayer/turtleFrameSession'
+import { readPythonNativeFrameData } from './multiplayer/frameBootstrap'
+import {
+  preparePgzeroFrameSession,
+  prepareTurtleFrameSession,
+} from './multiplayer/turtleFrameSession'
 import { closePythonBootstrapPorts } from './multiplayer/workerBootstrap'
 import { createPgzeroAudioQueue } from './pgzero/audioQueue'
 import {
@@ -83,15 +86,14 @@ async function initialize(event: MessageEvent<unknown>) {
   const resources = event.ports[1]!
   const roomPort = event.ports[2]
   const roomScope = new AbortController()
-  let multiplayer: ReturnType<typeof prepareTurtleFrameSession> | undefined
-  let resolveNative: (session: ReturnType<typeof prepareTurtleFrameSession>) => void = () => {}
+  type NativeSession = ReturnType<typeof prepareTurtleFrameSession>
+  let multiplayer: NativeSession | undefined
+  let resolveNative: (session: NativeSession) => void = () => {}
   let rejectNative: (error: unknown) => void = () => {}
-  const nativeReady = new Promise<ReturnType<typeof prepareTurtleFrameSession>>(
-    (resolve, reject) => {
-      resolveNative = resolve
-      rejectNative = reject
-    },
-  )
+  const nativeReady = new Promise<NativeSession>((resolve, reject) => {
+    resolveNative = resolve
+    rejectNative = reject
+  })
   // Renderer loading may fail before the Worker asks for this private capability.
   void observeBridgePromise(nativeReady, null, (error) => {
     if (!closed) fail(error instanceof Error ? error.message : 'Não foi possível iniciar o jogo.')
@@ -358,6 +360,7 @@ async function initialize(event: MessageEvent<unknown>) {
           throw new Error('A partida compartilhada exige o Turtle.')
         layer.apply(readTurtlePresentationBatch('batch' in command ? command.batch : undefined))
       } else if (command.type === 'pgzero-presentation') {
+        if (roomPort) throw new Error('A apresentação desta partida já tem um dono.')
         // A partida compartilhada no Pygame Zero (MP-40), validada de novo aqui e aplicada na
         // camada própria do renderizador. O Python não recebe nada dela.
         const layer =
@@ -488,7 +491,7 @@ async function initialize(event: MessageEvent<unknown>) {
       snapshot.configuration.runtime.manifestSha256 !== identity.runtimeManifestSha256
     )
       throw new Error('O snapshot pertence a outra execução.')
-    const multiplayerData = readPythonTurtleFrameData(
+    const multiplayerData = readPythonNativeFrameData(
       'multiplayer' in value ? value.multiplayer : undefined,
       event.ports.length,
       identity,
@@ -527,7 +530,8 @@ async function initialize(event: MessageEvent<unknown>) {
           renderer = turtle
           // As teclas da partida voltam ao anfitrião; o renderizador só as solta com a camada viva.
           if (multiplayerData) {
-            if (!roomPort) throw new Error('Não foi possível abrir os controles desta partida.')
+            if (!roomPort || multiplayerData.engineId !== 'python-turtle')
+              throw new Error('Não foi possível abrir os controles desta partida.')
             multiplayer = prepareTurtleFrameSession({
               initialization: multiplayerData.initialization,
               presentation: multiplayerData.presentation,
@@ -569,10 +573,30 @@ async function initialize(event: MessageEvent<unknown>) {
             },
           })
           renderer = pgzero
+          if (multiplayerData) {
+            // A execução protegida: o quadro é o dono da camada e da partida; nada vai ao
+            // anfitrião além da porta da sala.
+            if (!roomPort || multiplayerData.engineId !== 'python-pgzero')
+              throw new Error('Não foi possível abrir os controles desta partida.')
+            multiplayer = preparePgzeroFrameSession({
+              initialization: multiplayerData.initialization,
+              presentation: multiplayerData.presentation,
+              identity,
+              outerPort: roomPort,
+              renderer: pgzero,
+              signal: roomScope.signal,
+              onError: rendererFailed,
+              onExecutionEnded() {
+                supervisor?.endMultiplayer()
+              },
+            })
+            resolveNative(multiplayer)
+          }
           // A entrada da partida volta ao anfitrião; a camada só a solta com a camada viva.
-          pgzero.presentation?.subscribeInput((input) =>
-            send({ type: 'pgzero-presentation-input', input }),
-          )
+          else
+            pgzero.presentation?.subscribeInput((input) =>
+              send({ type: 'pgzero-presentation-input', input }),
+            )
           ready()
         })
         .catch(rendererFailed)

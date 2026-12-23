@@ -14,6 +14,7 @@ import {
 } from '@sistemazero/core/studio/python-mission-observation'
 import {
   PYTHON_BACKGROUND_FOCUS_FEATURE,
+  PYTHON_MULTIPLAYER_PGZERO_FEATURE,
   PYTHON_MULTIPLAYER_TURTLE_FEATURE,
   PYTHON_PROJECT_SPRITE_FRAME_FEATURE,
   supportsPythonSpriteDrawEvidence,
@@ -44,7 +45,7 @@ import {
   samePythonExecutionIdentity,
 } from './frameProtocol'
 import type { PythonMultiplayerAdmission } from './multiplayer/admission'
-import { readPythonTurtleFrameData } from './multiplayer/frameBootstrap'
+import { readPythonNativeFrameData } from './multiplayer/frameBootstrap'
 import {
   type PgzeroPresentationBatch,
   type PgzeroPresentationInput,
@@ -221,7 +222,9 @@ export function preparePythonFrameSession(options: {
     !options.multiplayer &&
     pythonCanvasExtension(options.snapshot.configuration.extensions) === 'python-turtle'
   const presentationKeys = new Set<(key: string, down: boolean) => void>()
+  // With the protected execution the Frame owns the match layer: no host presentation port.
   const pgzero =
+    !options.multiplayer &&
     pythonCanvasExtension(options.snapshot.configuration.extensions) === 'python-pgzero'
   const presentationInputs = new Set<(input: PgzeroPresentationInput) => void>()
   let activityControlsApplied = false
@@ -574,17 +577,27 @@ export function preparePythonFrameSession(options: {
           channel.port2.close()
           return
         }
-        let multiplayerData: ReturnType<typeof readPythonTurtleFrameData>
+        let multiplayerData: ReturnType<typeof readPythonNativeFrameData>
         if (options.multiplayer) {
-          if (!host.features.includes(PYTHON_MULTIPLAYER_TURTLE_FEATURE))
+          // The engine comes from the validated snapshot; each one needs its own protected
+          // execution in this distribution (the mark never opens an engine without it).
+          const engine = pythonCanvasExtension(options.snapshot.configuration.extensions)
+          if (engine !== 'python-turtle' && engine !== 'python-pgzero')
             throw new StudioRuntimeUnavailableError(
               'multiplayer-unsupported',
-              'Atualize o ambiente Python para jogar esta partida com o Turtle.',
+              'Esta partida precisa do Turtle ou do Pygame Zero neste ambiente Python.',
             )
-          if (pythonCanvasExtension(options.snapshot.configuration.extensions) !== 'python-turtle')
+          const pgzeroEngine = engine === 'python-pgzero'
+          if (
+            !host.features.includes(
+              pgzeroEngine ? PYTHON_MULTIPLAYER_PGZERO_FEATURE : PYTHON_MULTIPLAYER_TURTLE_FEATURE,
+            )
+          )
             throw new StudioRuntimeUnavailableError(
               'multiplayer-unsupported',
-              'Esta partida precisa do Turtle neste ambiente Python.',
+              pgzeroEngine
+                ? 'Atualize o ambiente Python para jogar esta partida com o Pygame Zero.'
+                : 'Atualize o ambiente Python para jogar esta partida com o Turtle.',
             )
           const prepared = await options.multiplayer.prepare(options.snapshot, identity, bootSignal)
           multiplayer = prepared.execution
@@ -593,12 +606,12 @@ export function preparePythonFrameSession(options: {
             channel.port2.close()
             return
           }
-          multiplayerData = readPythonTurtleFrameData(
+          multiplayerData = readPythonNativeFrameData(
             {
               initialization: {
                 version: 1,
                 identity,
-                engineId: 'python-turtle',
+                engineId: engine,
                 rules: multiplayer.rules,
                 declarationRules: prepared.declarationRules,
                 context: multiplayer.context,
@@ -663,7 +676,15 @@ export function preparePythonFrameSession(options: {
             ...(options.mission ? { mission: true } : {}),
             ...(background ? { background: true } : {}),
             bootResources: 1,
-            ...(multiplayerData ? { multiplayer: multiplayerData } : {}),
+            // The Frame reads the engine again from the snapshot: only the two transient fields.
+            ...(multiplayerData
+              ? {
+                  multiplayer: {
+                    initialization: multiplayerData.initialization,
+                    presentation: multiplayerData.presentation,
+                  },
+                }
+              : {}),
           },
           '*',
           [channel.port2, resourcePort, ...(roomPort ? [roomPort] : [])],

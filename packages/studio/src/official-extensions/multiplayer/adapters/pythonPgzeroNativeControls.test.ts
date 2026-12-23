@@ -226,7 +226,9 @@ describe('controles nativos do dono do Pygame Zero', () => {
       old()
       expect(bridge.personal().camera).toBe('seguir')
       await bridge.flush()
-      const last = batches.at(-1)?.operations.findLast((operation) => operation.op === 'view')
+      const last = [...(batches.at(-1)?.operations ?? [])]
+        .reverse()
+        .find((operation) => operation.op === 'view')
       expect(last).toMatchObject({ op: 'view', zoom: 2 })
       current()
       expect(bridge.personal().camera).toBe('quadro')

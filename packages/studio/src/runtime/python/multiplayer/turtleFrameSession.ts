@@ -1,5 +1,10 @@
 /** The protected Frame owns presentation and the outer bridge; the Worker never receives them. */
-import { type ConfirmedSnapshot, multiplayerActionChannel } from '@sistemazero/core/multiplayer'
+
+import {
+  type ConfirmedSnapshot,
+  type EngineId,
+  multiplayerActionChannel,
+} from '@sistemazero/core/multiplayer'
 import { prepareConfirmedAuthoringView } from '@sistemazero/multiplayer-client/authoring'
 import {
   BRIDGE_DEADLINE_MS,
@@ -10,15 +15,31 @@ import {
   observeBridgePromise,
   type SandboxBridge,
 } from '@sistemazero/multiplayer-client/bridge'
+import type {
+  AdapterPresentationDescriptor,
+  EngineRuntimeBridge,
+  ParticipantState,
+} from '../../../official-extensions/multiplayer/adapter-runtime-contract'
+import { PYTHON_PGZERO_PRESENTATION } from '../../../official-extensions/multiplayer/adapters/pythonPgzeroPresentation'
+import {
+  createPythonPgzeroRuntimeBridge,
+  pythonPgzeroShapes,
+} from '../../../official-extensions/multiplayer/adapters/pythonPgzeroRuntimeBridge'
 import { PYTHON_TURTLE_PRESENTATION } from '../../../official-extensions/multiplayer/adapters/pythonTurtlePresentation'
 import { createPythonTurtleRuntimeBridge } from '../../../official-extensions/multiplayer/adapters/pythonTurtleRuntimeBridge'
-import { createReplicaAdapter } from '../../../official-extensions/multiplayer/adapters/replicaAdapter'
+import {
+  createReplicaAdapter,
+  type MovementLayout,
+} from '../../../official-extensions/multiplayer/adapters/replicaAdapter'
 import { simulatorControls } from '../../../official-extensions/multiplayer/simulator/rulesControls'
 import type { StudioExecutionIdentity } from '../../types'
+import type { PgzeroRenderer } from '../pgzero/renderer'
 import type { TurtleRenderer } from '../turtle/renderer'
 import { createTurtleNativeReceiver } from './nativeChannel'
+import { PGZERO_NATIVE, type PythonNativeProtocol, TURTLE_NATIVE } from './nativeProtocol'
+import { readPgzeroFramePresentation } from './pgzeroFramePresentation'
 import { readPythonMultiplayerInitialization } from './protocol'
-import { createTurtleFrameOwner } from './turtleFrameOwner'
+import { createPgzeroFrameOwner, createTurtleFrameOwner } from './turtleFrameOwner'
 import { readTurtleFramePresentation } from './turtleFramePresentation'
 
 const capturePort = captureNativeBridgePortFactory(MessagePort.prototype)
@@ -31,17 +52,131 @@ export interface TurtleWorkerBootstrap {
   readonly nativePort: MessagePort
 }
 
-export function prepareTurtleFrameSession(options: {
+interface FrameSessionOptions {
   readonly initialization: unknown
   readonly presentation: unknown
   readonly identity: StudioExecutionIdentity
   readonly outerPort: MessagePort
-  readonly renderer: TurtleRenderer
   readonly signal: AbortSignal
   readonly onError: (error: unknown) => void
   /** Revoke in the Worker before resolving a source-ending graphics reply. No authority grant. */
   readonly onExecutionEnded: () => void
-}) {
+}
+/** The owner pieces of one engine, built from the already-validated rules and presentation. */
+interface FrameSessionParts {
+  readonly owner: {
+    readonly runtime: EngineRuntimeBridge<EngineId> & {
+      validateState(state: ParticipantState): void
+      stop(): void
+      resume(): void
+      dispose(): void
+    }
+    handle: ReturnType<typeof createTurtleFrameOwner>['handle']
+    endExecution(): void
+    hasLiveBinding(): boolean
+  }
+  readonly movement: MovementLayout | null
+}
+interface FrameSessionEngine {
+  readonly engineId: 'python-turtle' | 'python-pgzero'
+  readonly protocol: PythonNativeProtocol
+  readonly descriptor: AdapterPresentationDescriptor
+  build(
+    initialization: ReturnType<typeof readPythonMultiplayerInitialization>,
+    presentation: unknown,
+    fail: (error: unknown) => void,
+  ): FrameSessionParts
+  /** Turtle only: a replaced child screen ends the binding (`graphicsSettled`). */
+  readonly sourceEpoch?: () => number
+  readonly onSourceEnding?: (listener: () => void) => () => void
+}
+
+export function prepareTurtleFrameSession(
+  options: FrameSessionOptions & { readonly renderer: TurtleRenderer },
+) {
+  const renderer = options.renderer
+  return prepareNativeFrameSession(options, {
+    engineId: 'python-turtle',
+    protocol: TURTLE_NATIVE,
+    descriptor: PYTHON_TURTLE_PRESENTATION,
+    sourceEpoch: () => renderer.native.epoch(),
+    onSourceEnding: (listener) => renderer.native.onSourceEnding(listener),
+    build(initialization, raw, fail) {
+      const presentation = readTurtleFramePresentation(raw, initialization.rules)
+      const base = createPythonTurtleRuntimeBridge({
+        target: renderer.presentation,
+        definitions: initialization.rules.entities.map((entity) => entity.id),
+        appearance: presentation.appearance,
+        palette: presentation.palette,
+        drawingBudget: presentation.drawingBudget,
+        descriptor: PYTHON_TURTLE_PRESENTATION,
+        controls: {
+          dimension: '2d',
+          movement: presentation.controls.movement,
+          buttons: presentation.controls.buttons,
+          choiceLabel: simulatorControls(initialization.rules).choiceLabel,
+        },
+        buttons: presentation.controls.keys,
+        authoringControls: true,
+        systemHud: false,
+        onError: fail,
+      })
+      const owner = createTurtleFrameOwner({
+        base,
+        native: renderer.native,
+        playerSlot: initialization.context.playerSlot,
+        seatEpoch: initialization.context.seatEpoch,
+      })
+      return { owner, movement: presentation.controls.movement }
+    },
+  })
+}
+
+/**
+ * Pygame Zero: the same protected composition as the Turtle, with the MP-40 layer of the Pygame
+ * Zero renderer and the child's real Actor adopted by its own layer actor.
+ */
+export function preparePgzeroFrameSession(
+  options: FrameSessionOptions & { readonly renderer: PgzeroRenderer },
+) {
+  const layer = options.renderer.presentation
+  if (!layer) throw new Error('A camada da partida não está disponível neste jogo.')
+  return prepareNativeFrameSession(options, {
+    engineId: 'python-pgzero',
+    protocol: PGZERO_NATIVE,
+    descriptor: PYTHON_PGZERO_PRESENTATION,
+    build(initialization, raw, fail) {
+      const presentation = readPgzeroFramePresentation(raw, initialization.rules)
+      const base = createPythonPgzeroRuntimeBridge({
+        target: layer,
+        definitions: initialization.rules.entities.map((entity) => entity.id),
+        appearance: presentation.appearance,
+        shapes: pythonPgzeroShapes(initialization.rules),
+        palette: presentation.palette,
+        descriptor: PYTHON_PGZERO_PRESENTATION,
+        controls: {
+          dimension: '2d',
+          movement: presentation.controls.movement,
+          buttons: presentation.controls.buttons,
+          choiceLabel: simulatorControls(initialization.rules).choiceLabel,
+        },
+        buttons: presentation.controls.keys,
+        authoringControls: true,
+        systemHud: false,
+        onError: fail,
+      })
+      const owner = createPgzeroFrameOwner({
+        base,
+        presentation: layer,
+        playerSlot: initialization.context.playerSlot,
+        seatEpoch: initialization.context.seatEpoch,
+      })
+      return { owner, movement: presentation.controls.movement }
+    },
+  })
+}
+
+function prepareNativeFrameSession(options: FrameSessionOptions, engine: FrameSessionEngine) {
   const physical = capturePort(options.outerPort)
   const frame = new AbortController(),
     execution = new AbortController()
@@ -53,7 +188,7 @@ export function prepareTurtleFrameSession(options: {
   let stopState: (() => void) | null = null
   let stopSource: (() => void) | null = null
   let receiver: ReturnType<typeof createTurtleNativeReceiver> | null = null
-  let owner: ReturnType<typeof createTurtleFrameOwner> | null = null
+  let owner: FrameSessionParts['owner'] | null = null
   let adapter: ReturnType<typeof createReplicaAdapter> | null = null
   let view: ReturnType<typeof prepareConfirmedAuthoringView> | null = null
   let held: MessagePort[] = []
@@ -141,42 +276,17 @@ export function prepareTurtleFrameSession(options: {
   try {
     initialization = readPythonMultiplayerInitialization(options.initialization, {
       identity: options.identity,
-      engineId: 'python-turtle',
+      engineId: engine.engineId,
     })
-    const presentation = readTurtleFramePresentation(options.presentation, initialization.rules)
-    movementAction = presentation.controls.movement?.action ?? null
-    const base = createPythonTurtleRuntimeBridge({
-      target: options.renderer.presentation,
-      definitions: initialization.rules.entities.map((entity) => entity.id),
-      appearance: presentation.appearance,
-      palette: presentation.palette,
-      drawingBudget: presentation.drawingBudget,
-      descriptor: PYTHON_TURTLE_PRESENTATION,
-      controls: {
-        dimension: '2d',
-        movement: presentation.controls.movement,
-        buttons: presentation.controls.buttons,
-        choiceLabel: simulatorControls(initialization.rules).choiceLabel,
-      },
-      buttons: presentation.controls.keys,
-      authoringControls: true,
-      systemHud: false,
-      onError: fail,
-    })
-    owner = createTurtleFrameOwner({
-      base,
-      native: options.renderer.native,
-      playerSlot: initialization.context.playerSlot,
-      seatEpoch: initialization.context.seatEpoch,
-    })
-    stopSource = options.renderer.native.onSourceEnding(() => {
-      if (owner?.hasLiveBinding()) endExecution()
-    })
-    adapter = createReplicaAdapter(
-      owner.runtime,
-      PYTHON_TURTLE_PRESENTATION,
-      () => presentation.controls.movement,
-    )
+    const parts = engine.build(initialization, options.presentation, fail)
+    owner = parts.owner
+    const movement = parts.movement
+    movementAction = movement?.action ?? null
+    if (engine.onSourceEnding)
+      stopSource = engine.onSourceEnding(() => {
+        if (owner?.hasLiveBinding()) endExecution()
+      })
+    adapter = createReplicaAdapter(owner.runtime, engine.descriptor, () => movement)
     adapter.prepare({ playerSlot: initialization.context.playerSlot, rules: initialization.rules })
     view = prepareConfirmedAuthoringView({
       rules: initialization.rules,
@@ -228,13 +338,14 @@ export function prepareTurtleFrameSession(options: {
     )
     options.signal.addEventListener('abort', dispose, { once: true })
     if (options.signal.aborted) dispose()
-    let sourceEpoch = options.renderer.native.epoch()
+    const readEpoch = engine.sourceEpoch
+    let sourceEpoch = readEpoch ? readEpoch() : 0
     return Object.freeze({
       ready,
       /** Checked after each graphics exchange, before its reply can resume Python. */
       graphicsSettled() {
-        if (ended || !owner || !latest) return
-        const next = options.renderer.native.epoch()
+        if (ended || !owner || !latest || !readEpoch) return
+        const next = readEpoch()
         if (next !== sourceEpoch) {
           sourceEpoch = next
           if (owner.hasLiveBinding()) endExecution()
@@ -256,6 +367,7 @@ export function prepareTurtleFrameSession(options: {
             port: nativePorts.port1,
             identity: initialization.identity,
             signal: execution.signal,
+            protocol: engine.protocol,
             onFailure: endExecution,
             handle: (command, signal) => {
               if (!owner) throw new Error('As referências desta execução foram encerradas.')
