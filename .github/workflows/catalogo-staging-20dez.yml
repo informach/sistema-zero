@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'c5254a955acd3cef7dd258aaa8790fcc63ad38c5'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '2e4c5b97cc76c4c171fa5a1ca170c4629e2b14b7'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -34,7 +34,7 @@ jobs:
             /docs/aulas-interativas/**/*.manifesto.json
             /docs/aulas-interativas/**/*.biblioteca.json
       - uses: ./.github/actions/setup-railway
-      - name: capasCenaInventario
+      - name: capasCenaCurso
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -98,24 +98,112 @@ jobs:
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
 
           async function assess(p,call){
-          const arr=[]
-          for(let at=0;at<5000;at+=100){
-          const pag=await call('/courses?audience=kids&limit=100&offset='+at)
-          arr.push(...pag.items)
-          if(pag.items.length<100)break
+          const {meta,doc,mark,module,phase,scope}=p.payload
+          let stage='início'
+          try{
+          const check=(value,code)=>{if(!value)throw Error('controle '+code)}
+          const clean=obj=>JSON.stringify(obj,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
+          const same=(a,b)=>clean(a)===clean(b)
+          const {slug}=meta
+          check(scope.includes(slug)&&doc.courseSlug===slug&&doc.lessonSlug==='aula-1'&&mark.ageBand==='faisca'&&mark.primaryArea==='criacao-de-jogos'&&meta.audience==='kids'&&meta.distribution==='kids'&&meta.status==='draft','escopo')
+          const bySlug=async s=>(await call('/courses?q='+s+'&limit=100&offset=0')).items.filter(c=>c.slug===s)
+          const find=async s=>{const cs=await bySlug(s);check(cs.length===1,'curso');return call('/courses/'+cs[0].id)}
+          const vids=d=>d.blocks.filter(t=>t.content.kind==='video')
+          const fin=await find('educacao-financeira-faisca')
+          const reference=fin.modules.flatMap(m=>m.lessons).find(l=>l.isPublished)
+          const control=vids((await call('/lessons/'+reference.id+'/draft/published')).document)
+          check(control.length>0&&control.every(t=>t.content.durationSeconds===2&&t.content.provider==='vimeo'&&/^https:\/\/player\.vimeo\.com\/video\/\d+(?:\?|$)/.test(t.content.src)&&t.content.src===control[0].content.src),'referencia')
+          const src=control[0].content.src,videoId=new URL(src).pathname.split('/').at(-1)
+          const existing=await bySlug(slug)
+          if(phase==='draft'&&!existing.length){
+           stage='criar curso'
+           await call('/courses','POST',meta)
           }
-          const norm=s=>s.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'')
-          const targets=p.payload.cursos.flatMap(c=>[norm(c.titulo),norm(c.slug)])
-          const related=arr.filter(c=>[c.title,c.slug].some(s=>targets.includes(norm(s))||/gato|tocaque|estrela|denovodenovo|acendeeapaga|mesa3d|cenaviva|jornadafaisca/.test(norm(s))))
-          const m=await call('/band-tracks')
-          const tracks=[]
-          for(const t of m.tracks.filter(t=>!t.archived&&t.audience==='kids'&&t.ageBand==='faisca'&&t.areaSlug==='criacao-de-jogos')){
-           const v=await call('/band-tracks/'+t.id)
-           tracks.push({name:v.name,status:v.status,items:v.items.map(i=>arr.find(c=>c.id===i.courseId)?.slug??i.kind)})
+          let c=await find(slug)
+          const matching=c=>Object.entries(meta).every(([k,v])=>k==='status'||(k==='studioUnlockBlocks'?same([...v].sort(),[...c[k]].sort()):same(c[k],v)))
+          check(matching(c),'metadados '+Object.keys(meta).filter(k=>k!=='status'&&!same(c[k],meta[k])).join(','))
+          stage='módulo'
+          if(phase==='draft'&&c.status==='draft'&&!c.modules.length){
+           await call('/courses/'+c.id+'/modules','POST',module);c=await find(slug)
           }
-          return {total:arr.length,related:related.map(c=>[c.slug,c.status,c.title]),tracks}
+          check(c.modules.length===1&&c.modules[0].title===module.title&&c.modules[0].summary===module.summary,'módulo')
+          if(phase==='draft'&&c.status==='draft'&&!c.modules[0].lessons.length){
+           stage='aula'
+           await call('/modules/'+c.modules[0].id+'/lessons','POST',{title:doc.title,slug:doc.lessonSlug})
+           c=await find(slug)
           }
+          const [lesson]=c.modules[0].lessons
+          check(c.modules[0].lessons.length===1&&lesson.slug===doc.lessonSlug&&lesson.title===doc.title,'aula')
+          stage='marcar'
+          const path='/lessons/'+lesson.id,edit=path+'/draft'
+          const markings=async()=>{const v=await call('/courses/'+c.id+'/band-markings');return {...v,supportCourseId:v.supportCourse?.id??null,bnccCodes:v.bncc.filter(b=>b.from==='course').map(b=>b.code)}}
+          const matchMark=v=>Object.entries(mark).every(([k,x])=>Array.isArray(x)?same([...x].sort(),[...v[k]].sort()):x===v[k])
+          let marks=await markings()
+          if(phase==='draft'&&c.status==='draft'&&!lesson.isPublished&&!matchMark(marks)){
+           check(!marks.ageBand&&!marks.primaryArea&&!marks.supportCourseId&&!marks.bnccCodes.length&&!marks.socioSkills.length,'marcações')
+           await call('/courses/'+c.id+'/band-markings','PUT',mark);marks=await markings()
+          }
+          check(matchMark(marks),'marcações')
+          let d=await call(edit)
+          const preview=async()=>call(path+'/import-preview','POST',{document:doc,mode:'preserve'})
+          stage='prévia'
+          let plan=await preview()
+          if(phase==='draft'&&c.status==='draft'&&!lesson.isPublished&&d.document.blocks.length===0&&!d.document.attachments.length&&!d.canUndoRestore){
+           check(d.revision===plan.fingerprint&&!plan.removedExamples.length&&!plan.removedSections.length,'revisão')
+           stage='importar'
+           await call(path+'/import-learning','POST',{document:doc,mode:'preserve',expectedFingerprint:plan.fingerprint,operationId:crypto.randomUUID()})
+           d=await call(edit);plan=await preview()
+          }
+          const base=d.document
+          check(!d.canUndoRestore&&!base.attachments.length&&d.revision===plan.fingerprint&&plan.blocks.every(b=>b.action==='preserve')&&same(plan.sections,base.sections),'prévia '+plan.blocks.map(t=>t.action[0]).join('')+' b'+base.blocks.length)
+          check(vids(base).length===4&&base.sections.length===4&&vids(base).every(t=>!t.content.src)&&base.plannedVideos.every(v=>!v.videoId)&&same(base.plannedVideos.map(v=>v.instructions),doc.blocks.filter(b=>b.plannedVideo).map(b=>b.plannedVideo)),'roteiros')
+          const verify=t=>same(t.sections,base.sections)&&same(t.blocks.filter(b=>b.content.kind!=='video'),base.blocks.filter(b=>b.content.kind!=='video'))&&vids(t).length===4&&vids(t).every(v=>v.content.src===src&&v.content.durationSeconds===2)&&t.plannedVideos.every(v=>v.videoId===videoId)
+          if(phase==='draft')return {draft:1,planned:4,blocks:base.blocks.length,marked:true}
+          if(phase==='publish'&&c.status==='draft'&&!lesson.isPublished){
+           const patch=async change=>{d=await call(edit,'PATCH',{change,expectedRevision:d.revision,operationId:crypto.randomUUID()});check(d.revision,'revisao')}
+           const command=()=>({readyVideoIds:[videoId],operationId:crypto.randomUUID(),expectedRevision:d.revision})
+           stage='vídeos'
+           try{
+           for(const v of vids(base))await patch({type:'block',block:{...v,content:{...v.content,src,durationSeconds:2}}})
+           await patch({type:'planned-videos',plannedVideos:base.plannedVideos.map(v=>({...v,videoId}))})
+           check(verify(d.document),'edição')
+           stage='validar'
+           const issues=await call(edit+'/validate','POST',command())
+           check(!issues.length,'validação '+issues.map(x=>x.code).join(','))
+           stage='publicar aula'
+           d=await call(edit+'/publish','POST',command())
+           }finally{
+           const last=stage
+           stage='restaurar'
+           for(const block of vids(base))await patch({type:'block',block})
+           await patch({type:'planned-videos',plannedVideos:base.plannedVideos})
+           check(same((await call(edit)).document,base),'rascunho')
+           stage=last
+           }
+          }
+          stage='conferir aula'
+          check(verify((await call(edit+'/published')).document),'publicação')
+          if(phase==='publish'&&c.status==='draft'){
+           stage='publicar curso'
+           const updated=await find(slug)
+           check(updated.status==='draft'&&matching(updated)&&updated.modules[0].lessons[0].isPublished,'curso')
+           await call('/courses/'+c.id,'PATCH',{...meta,version:updated.version,status:'published'})
+          }
+          const after=await find(slug)
+          check(after.status==='published'&&after.modules[0].lessons[0].isPublished&&matching(after)&&same((await call(edit)).document,base),'releitura')
+          return {published:1,parts:4,restored:1,marked:1}
+          }catch(e){
+          const code=e.message.match(/: (\d{3}) /)?.[1]
+          return {error:stage,info:e.message.startsWith('controle ')?e.message.slice(0,96):[code,e.message.match(/"code":"([A-Za-z_0-9-]+)"/)?.[1],e.message.match(/"property":"([/\w-]+)"/)?.[1]]}
+          }
+          }
+
           const source=original.replace('return perform(p, call)','return assess(p,call)')+'\n'+assess.toString()
-          const result=request(source,async(p,payload)=>run({...p,payload}),{"versao": 1, "publico": "kids", "faixa": "faisca", "area": "criacao-de-jogos", "nome": "Cria\u00e7\u00e3o de Jogos \u00b7 Fa\u00edsca", "objetivo": "Criar os primeiros jogos com blocos de figura, sem precisar ler: o personagem anda, reage ao toque, repete, acende a luz e junta estrelas, no palco e na mesa 3D.", "metas": ["Fazer o personagem andar e pular", "Fazer o personagem reagir ao toque", "Levar o personagem at\u00e9 a estrela", "Repetir passos e criar um padr\u00e3o", "Acender e apagar a luz da cena", "Juntar tr\u00eas estrelas e terminar o jogo", "Montar o mesmo jogo na mesa 3D"], "cursos": [{"slug": "oi-gato", "titulo": "Oi, Gato!", "bncc": ["EI03CO02", "EF01CO02"], "competencias": ["rever-uma-decisao"]}, {"slug": "toca-que-eu-pulo", "titulo": "Toca que eu pulo", "bncc": ["EI03CO08", "EI03CO09"], "competencias": ["reconhecer-o-que-sente"]}, {"slug": "o-caminho-da-estrela", "titulo": "O caminho da estrela", "bncc": ["EI03CO04", "EI03CO05", "EF01CO03"], "competencias": ["persistir-diante-do-erro", "rever-uma-decisao"]}, {"slug": "de-novo-de-novo", "titulo": "De novo, de novo!", "bncc": ["EI03CO01"], "competencias": ["persistir-diante-do-erro"]}, {"slug": "acende-e-apaga", "titulo": "Acende e apaga", "bncc": ["EI03CO06", "EI03CO07"], "competencias": ["rever-uma-decisao"]}, {"slug": "pega-tres-estrelas", "titulo": "Pega tr\u00eas estrelas!", "bncc": ["EI03CO04", "EI03ET07"], "competencias": ["esperar-a-vez", "persistir-diante-do-erro"]}, {"slug": "meu-jogo-na-mesa-3d", "titulo": "Meu jogo na mesa 3D", "bncc": ["EI03CO04", "EF01MA12"], "competencias": ["rever-uma-decisao"]}]})
-          console.log('CATALOGO cursos '+JSON.stringify(result))
+          for(const data of [{"phase": "draft", "scope": ["oi-gato", "toca-que-eu-pulo", "o-caminho-da-estrela", "de-novo-de-novo", "acende-e-apaga", "pega-tres-estrelas", "meu-jogo-na-mesa-3d"], "meta": {"slug": "oi-gato", "title": "Oi, Gato!", "subtitle": "Seu primeiro jogo: o gato anda e, depois, pula.", "description": "Voc\u00ea monta o primeiro jogo tocando em blocos com figuras. Quando a bandeira verde \u00e9 tocada, o gato anda e, depois, pula. No fim, voc\u00ea escolhe quantas casas ele anda.", "level": "iniciante", "track": "2d", "learner": "child", "audience": "kids", "distribution": "kids", "status": "draft", "studioUnlockBlocks": ["sz_cv_andar", "sz_cv_pular", "sz_frame_cv_comecar"]}, "mark": {"ageBand": "faisca", "allAges": false, "primaryArea": "criacao-de-jogos", "supportCourseId": null, "bnccCodes": ["EI03CO02", "EF01CO02"], "socioSkills": ["rever-uma-decisao"]}, "module": {"title": "Oi, Gato!", "summary": "Faz o gato andar e, depois, pular quando toca na bandeira. Blocos novos: Come\u00e7ar, Andar, Pular."}}]){
+          const slug=data.meta.slug
+          const doc=read('anterior/docs/aulas-interativas/faisca/criacao-de-jogos/'+slug+'/aula-1.manifesto.json')
+          const out=request(source,async(p,payload)=>run({...p,payload}),{...data,doc})
+          console.log('CATALOGO '+slug+' '+JSON.stringify(out))
+          if(out.error)throw Error('Operação interrompida')
+          }
           NODE
