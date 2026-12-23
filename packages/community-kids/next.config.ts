@@ -24,6 +24,14 @@ const threePackageRoot = path.dirname(path.dirname(resolveFromKids.resolve('thre
 
 const isDev = process.env.NODE_ENV !== 'production'
 const pythonFrameOrigins = studioPythonCspOrigins(process.env.STUDIO_PYTHON_FRAME_ORIGINS, isDev)
+/**
+ * `upgrade-insecure-requests` só faz sentido com o app servido em HTTPS. Um build de produção
+ * declarado em HTTP (o app Kids do ensaio da sala online, em `http://127.0.0.1`) fica sem ela: o
+ * WebKit sobe para HTTPS até os pedidos ao endereço local, e a página não carrega os próprios
+ * scripts (o Chromium e o Firefox poupam o endereço local). Sem `APP_PUBLIC_URL`, ou com HTTPS, a
+ * regra fica.
+ */
+const servedOverHttp = process.env.APP_PUBLIC_URL?.startsWith('http://') === true
 
 /**
  * CSP da área do aluno (defesa em profundidade — não há sink de HTML cru: o
@@ -89,7 +97,7 @@ function buildCsp({ pro }: { pro: boolean }): string {
       scriptSrc,
       "connect-src 'self' https:",
       "worker-src 'self' blob:",
-      ...(isDev ? [] : ['upgrade-insecure-requests']),
+      ...(isDev || servedOverHttp ? [] : ['upgrade-insecure-requests']),
     ].join('; '),
     pythonFrameOrigins,
   )
