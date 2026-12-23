@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '29bf42b88bad4992ae3035017935e7165631cc94'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '6f3c1568e028cd4485ca5ced852de5669cffc695'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -26,15 +26,31 @@ jobs:
             docs/aulas-interativas
       - uses: actions/checkout@v5
         with:
-          ref: 447cea4cabd69e760ea831b7b992f6ef954b6510
+          ref: 53c65507734288c6180336d51ef488a440e9d3bc
           persist-credentials: false
           path: anterior
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /docs/aulas-interativas/**/*.manifesto.json
             /docs/aulas-interativas/**/*.biblioteca.json
+      - uses: actions/checkout@v5
+        with:
+          ref: fee87a9f139dc0adf6e450822c6cca888ff57b2f
+          persist-credentials: false
+          path: estrela
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/aulas-interativas/faisca/criacao-de-jogos/*/*.manifesto.json
+      - uses: actions/checkout@v5
+        with:
+          ref: 7e894db92a63bdb5711eb27fd6ac2618e4141921
+          persist-credentials: false
+          path: anteriores
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/aulas-interativas/faisca/criacao-de-jogos/*/*.manifesto.json
       - uses: ./.github/actions/setup-railway
-      - name: capasPrazo
+      - name: capasCenaCurso
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -67,8 +83,15 @@ jobs:
             return JSON.parse(result.slice(12))
            }finally{ssh.dispose()}
           }
+          import {readFileSync} from 'node:fs'
+          import {gzipSync,gunzipSync} from 'node:zlib'
+          const read=f=>JSON.parse(readFileSync(f,'utf8'))
+          const dir='docs/aulas-interativas/'
+          const operator=readFileSync(dir+'educacao-financeira/_producao/cadastro-remoto.mjs','utf8')
+          const math=dir+'matematica-olimpica/producao/'
           const mail=execFileSync('git',['show','-s','--format=%ae','18f2b5b16e9e35ec52fcd47f34f31c36c7484149'],{encoding:'utf8'}).trim().toLowerCase()
           if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
+          const comp=['basico','intermediario','avancado'].map(n=>read(dir+'faisca/computacao/bibliotecas/'+n+'.json'))
           async function verified(email){
            const e=process.env
            if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
@@ -79,28 +102,155 @@ jobs:
            return {environmentId:e.RAILWAY_ENVIRONMENT_ID,actorId:row.id}
            }finally{await sql.close()}
           }
-          async function inventory(email){
-           await verified(email)
-           const sql=new Bun.SQL(process.env.DATABASE_URL)
-           try{return await sql.begin('isolation level serializable', async tx=>{
-           const list=()=>tx`select e.id,e.version,o.slug, e.expires_at is null as unlimited, e.expires_at is not distinct from ((e.granted_at at time zone 'UTC' + interval '6 months') at time zone 'UTC') as correct, ((e.granted_at at time zone 'UTC'+ interval '6 months') at time zone 'UTC') > now() as future, exists(select 1 from members.access_grant_sources s where s.id=e.id and s.kind='legacy') or exists(select 1 from members.access_grants g where g.source_id=e.id and g.source_kind='legacy') as dependent
-           from members.entitlements e
-           join catalog.offers o on o.id=e.offer_id and o.product_id=e.product_id
-           join payments.payments p on p.id::text=e.source_id and p.status='PAID' and p.amount_in_cents>0
-           where e.product_kind='course' and e.access_type='course' and e.source_kind='payment' and e.subscription_id is null and e.status='active' and e.revoked_at is null and e.snapshot->'accessPolicy'->>'mode'='lifetime'
-           and o.status='active' and o.pricing_mode='one_time' and o.access_mode='fixed' and o.access_duration_value=6 and o.access_duration_unit='months'
-           order by e.id for update of e`
-           const rows=await list()
-           if(rows.length!==4||rows.filter(t=>t.slug==='pensar-tambem-se-treina-avulso').length!==3||rows.filter(t=>t.slug==='transformando-o-vilao-em-aliado-1-ano').length!==1||rows.some(t=>!t.future||t.dependent)||!(rows.every(t=>t.unlimited)||rows.every(t=>t.correct)))throw Error('Lote de staging divergente')
-           for(const row of rows.filter(t=>t.unlimited)){
-           const result=await tx`update members.entitlements set expires_at=((granted_at at time zone 'UTC'+ interval '6 months') at time zone 'UTC'),version=version+1,updated_at=now() where id=${row.id} and version=${row.version} and expires_at is null returning version`
-           if(result.length!==1||result[0].version!==row.version+1)throw Error('Versão de matrícula')
+          function request(source,fn,payload){
+           const body=JSON.stringify({payload,mail})
+           const cmd=source+'\n'+verified.toString()+'\nconst data=JSON.parse(new TextDecoder().decode(Bun.gunzipSync(Buffer.from("'+gzipSync(body).toString('base64')+'","base64"))));try{const p=await verified(data.mail);const result=await ('+fn.toString()+')(p,data.payload);console.log("SZ_CATALOGO="+JSON.stringify(result))}catch(e){console.log("SZ_FALHA="+(e.message==="Sem administrador ativo correspondente"?e.message:"Operacao recusada "+(e.code||"")));process.exitCode=1}'
+           if(Buffer.byteLength(cmd)>82000){
+             const b64=gzipSync(body).toString('base64')
+             return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)
            }
-           const after=await list()
-           if(after.length!==4||after.some((t,i)=>!t.correct||t.id!==rows[i].id||t.version!==rows[i].version+Number(rows[i].unlimited)))throw Error('Releitura')
-           return {prazo:[{months:6,previous:rows.filter(t=>t.unlimited).length,expected:4,correct:after.length,pending:after.filter(t=>!t.correct).length}]}
-           })}finally{await sql.close()}
+           return remote(cmd)
           }
-          const data=remote(verified.toString()+'\n'+inventory.toString()+'\nconsole.log("SZ_CATALOGO="+JSON.stringify(await inventory('+JSON.stringify(mail)+')))')
-          for(const [k,v] of Object.entries(data))for(const row of v)console.log('CATALOGO '+k+' '+JSON.stringify(row))
+          const original=readFileSync(math+'staging-remoto.mjs','utf8')
+
+          async function assess(p,call){
+          const {meta,doc,mark,module,phase,scope}=p.payload
+          let stage='início'
+          try{
+          const check=(value,code)=>{if(!value)throw Error('controle '+code)}
+          const clean=obj=>JSON.stringify(obj,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
+          const same=(a,b)=>clean(a)===clean(b)
+          const {slug}=meta
+          const {index,prior,titles,sizes,originalMeta,originalModule}=p.payload
+          const split=sizes.length>1
+          const parts=sizes[index-1]
+          const last=index===sizes.length
+          check(doc.title===titles[index-1]&&doc.blocks.filter(b=>b.plannedVideo).length===parts&&doc.sections.length===parts,'partes do manifesto')
+          check(scope.includes(slug)&&doc.courseSlug===slug&&doc.lessonSlug==='aula-'+index&&mark.ageBand==='faisca'&&mark.primaryArea==='criacao-de-jogos'&&meta.audience==='kids'&&meta.distribution==='kids'&&meta.status==='draft','escopo')
+          const bySlug=async s=>(await call('/courses?q='+s+'&limit=100&offset=0')).items.filter(c=>c.slug===s)
+          const find=async s=>{const cs=await bySlug(s);check(cs.length===1,'curso');return call('/courses/'+cs[0].id)}
+          const vids=d=>d.blocks.filter(t=>t.content.kind==='video')
+          const fin=await find('computacao-explorador')
+          const reference=fin.modules.flatMap(m=>m.lessons).find(l=>l.isPublished&&l.slug==='computacao-explorador-aula-1')
+          const control=vids((await call('/lessons/'+reference.id+'/draft/published')).document)
+          check(control.length>0&&control.every(t=>t.content.durationSeconds===2&&t.content.provider==='vimeo'&&/^https:\/\/player\.vimeo\.com\/video\/\d+(?:\?|$)/.test(t.content.src)&&t.content.src===control[0].content.src),'referencia')
+          const src=control[0].content.src,videoId=new URL(src).pathname.split('/').at(-1)
+          const existing=await bySlug(slug)
+          check(existing.length===1,'existente');let c=await find(slug)
+          const matching=(c,expected=meta)=>Object.entries(expected).every(([k,v])=>k==='status'||(k==='distribution'&&c.origin==='app_specific'&&c.destination==='kids')||(k==='studioUnlockBlocks'?same([...v].sort(),[...c[k]].sort()):same(c[k],v)))
+          const oldTitle=prior.title
+          check(c.modules.length===1&&c.modules[0].title===module.title&&c.modules[0].lessons.length>0,'modulo')
+          if(split&&c.status==='draft'&&phase==='draft'){
+           const mod=c.modules[0]
+           check(mod.lessons.length<=sizes.length&&mod.lessons.every((l,i)=>!l.isPublished&&l.slug==='aula-'+(i+1)),'aulas em rascunho')
+           check(matching(c,originalMeta)||matching(c),'origem')
+           check([module.summary,originalModule.summary].includes(mod.summary),'resumo')
+           if(index>1&&mod.lessons.length===index-1){
+            const first=await call('/lessons/'+mod.lessons[index-2].id+'/draft')
+            check(first.document.title===titles[index-2]&&vids(first.document).length===sizes[index-2],'primeira')
+            await call('/modules/'+mod.id+'/lessons','POST',{title:doc.title,slug:doc.lessonSlug})
+            c=await find(slug)
+           }
+          }else check(matching(c),'metadados')
+          const lesson=c.modules[0].lessons[index-1]
+          check((split||c.modules[0].lessons.length===1)&&lesson?.slug===doc.lessonSlug&&(lesson.title===doc.title||split&&index===1&&lesson.title===oldTitle&&!lesson.isPublished),'aula')
+          stage='marcar'
+          const path='/lessons/'+lesson.id,edit=path+'/draft'
+          const markings=async()=>{const v=await call('/courses/'+c.id+'/band-markings');return {...v,supportCourseId:v.supportCourse?.id??null,bnccCodes:v.bncc.filter(b=>b.from==='course').map(b=>b.code)}}
+          const matchMark=v=>Object.entries(mark).every(([k,x])=>Array.isArray(x)?same([...x].sort(),[...v[k]].sort()):x===v[k])
+          let marks=await markings()
+          check(matchMark(marks),'marcações')
+          let d=await call(edit)
+          const preview=async()=>call(path+'/import-preview','POST',{document:doc,mode:'preserve'})
+          stage='prévia'
+          let plan=await preview()
+          if(split&&index>1&&phase==='draft'&&c.status==='draft'&&!lesson.isPublished&&!d.document.blocks.length){
+           check(d.document.title===doc.title&&!d.canUndoRestore&&!d.document.attachments.length&&!d.document.plannedVideos.length&&d.revision===plan.fingerprint&&plan.blocks.every(b=>b.action==='create')&&!plan.removedExamples.length&&plan.removedSections.length<=1&&d.document.sections.every(t=>!t.blockIds.length&&!t.completion?.projectChecks?.length),'segunda vazia')
+           await call(path+'/import-learning','POST',{document:doc,mode:'preserve',expectedFingerprint:plan.fingerprint,operationId:crypto.randomUUID()})
+           d=await call(edit);plan=await preview()
+          }
+          if(phase==='draft'&&c.status==='draft'&&!lesson.isPublished&&(!plan.blocks.every(b=>b.action==='preserve')||!same(plan.sections,d.document.sections)||!same(d.document.plannedVideos.map(t=>t.instructions),doc.blocks.filter(t=>t.plannedVideo).map(t=>t.plannedVideo)))){
+           stage='revisão da prática'
+           const prev=p.payload.prev
+           const before=await call(path+'/import-preview','POST',{document:prev,mode:'preserve'})
+           const previous=d.document
+           const script=m=>m.blocks.filter(t=>t.plannedVideo).map(t=>t.plannedVideo)
+           check(!d.canUndoRestore&&!previous.attachments.length&&previous.plannedVideos.every(t=>!t.videoId)&&vids(previous).every(t=>!t.content.src)&&same(previous.plannedVideos.map(t=>t.instructions),script(prior)),'versão anterior')
+           check(before.fingerprint===d.revision&&before.blocks.every(t=>t.action==='preserve')&&!before.removedExamples.length&&!before.removedSections.length&&same(previous.sections,before.sections),'rascunho divergente')
+           if(split)check(index===1&&doc.title===titles[0]&&previous.title===oldTitle&&prior.title===oldTitle&&prev.title===oldTitle&&before.blocks.length===previous.blocks.length&&plan.fingerprint===d.revision&&plan.blocks.every(t=>['create','update','preserve','remove'].includes(t.action)),'alteração da aula')
+           else {
+           check(plan.fingerprint===d.revision&&!plan.removedExamples.length&&!plan.removedSections.length&&plan.blocks.every(t=>['preserve','update'].includes(t.action)),'prévia segura')
+           const criteria=m=>m.sections.map(x=>[x.key,x.blockKeys,x.completion?.blockIds])
+           check(same(criteria(prev),criteria(doc))&&same(prev.blocks.map(t=>t.key),doc.blocks.map(t=>t.key))&&doc.sections.some(s=>s.completion?.projectChecks?.some(t=>slug==='de-novo-de-novo'?t.rule?.type==='usesBlock'&&t.rule?.withinBlock==='sz_cv_repetir':t.rule?.type==='cenaVivaResult')),'escopo')
+           }
+           await call(path+'/import-learning','POST',{document:doc,mode:'preserve',expectedFingerprint:plan.fingerprint,operationId:crypto.randomUUID()})
+           d=await call(edit);plan=await preview()
+           if(!split)check(same(previous.blocks.map(b=>b.id),d.document.blocks.map(b=>b.id)),'blocos')
+          }
+          const base=d.document
+          check(base.title===doc.title&&!d.canUndoRestore&&!base.attachments.length&&d.revision===plan.fingerprint&&plan.blocks.every(b=>b.action==='preserve')&&same(plan.sections,base.sections),'prévia '+plan.blocks.map(t=>t.action[0]).join('')+' b'+base.blocks.length)
+          check(vids(base).length===parts&&base.sections.length===parts&&vids(base).every(t=>!t.content.src)&&base.plannedVideos.every(v=>!v.videoId)&&same(base.plannedVideos.map(v=>v.instructions),doc.blocks.filter(b=>b.plannedVideo).map(b=>b.plannedVideo)),'roteiros')
+          const verify=t=>same(t.sections,base.sections)&&same(t.blocks.filter(b=>b.content.kind!=='video'),base.blocks.filter(b=>b.content.kind!=='video'))&&vids(t).length===parts&&vids(t).every(v=>v.content.src===src&&v.content.durationSeconds===2)&&(t.plannedVideos??[]).every(v=>v.videoId===videoId)
+          if(phase==='draft')check(!lesson.isPublished&&c.status==='draft','origem');
+          if(['publish','draft'].includes(phase)&&c.status==='draft'&&!lesson.isPublished){
+           const patch=async change=>{d=await call(edit,'PATCH',{change,expectedRevision:d.revision,operationId:crypto.randomUUID()});check(d.revision,'revisao')}
+           const command=()=>({readyVideoIds:[videoId],operationId:crypto.randomUUID(),expectedRevision:d.revision})
+           stage='vídeos'
+           try{
+           for(const v of vids(base))await patch({type:'block',block:{...v,content:{...v.content,src,durationSeconds:2}}})
+           await patch({type:'planned-videos',plannedVideos:base.plannedVideos.map(v=>({...v,videoId}))})
+           stage='prévia atualizada';const temp=await call(edit);check(temp.revision===d.revision&&verify(temp.document),'edição')
+           stage='validar'
+           const issues=await call(edit+'/validate','POST',command())
+           check(!issues.length,'validação '+issues.map(x=>x.message.replace(/[^a-zA-ZÀ-ÿ .,-]/g,'').slice(0,108)).join(','))
+           if(phase==='draft'){
+            if(split&&last){
+             const mod=c.modules[0]
+             if(mod.summary!==module.summary)await call('/modules/'+mod.id,'PATCH',{...module,animation:mod.animation??null})
+             const updated=await find(slug)
+             check((matching(updated,originalMeta)||matching(updated))&&updated.status==='draft'&&updated.modules[0].summary===module.summary,'resumo')
+             if(!matching(updated))await call('/courses/'+c.id,'PATCH',{...meta,version:updated.version})
+             check(matching(await find(slug)),'metadados atualizados')
+            }
+            return {validated:1,parts,reviewed:1}
+           }
+           stage='publicar aula'
+           d=await call(edit+'/publish','POST',command())
+           }finally{
+           const last=stage
+           stage='restaurar'
+           for(const block of vids(base))await patch({type:'block',block})
+           await patch({type:'planned-videos',plannedVideos:base.plannedVideos})
+           check(same((await call(edit)).document,base),'rascunho')
+           stage=last
+           }
+          }
+          stage='conferir aula'
+          check(verify((await call(edit+'/published')).document),'publicação')
+          if(last&&phase==='publish'&&c.status==='draft'){
+           stage='publicar curso'
+           const updated=await find(slug)
+           check(updated.status==='draft'&&matching(updated)&&updated.modules[0].lessons.length===index&&updated.modules[0].lessons.every(l=>l.isPublished),'curso')
+           await call('/courses/'+c.id,'PATCH',{...meta,version:updated.version,status:'published'})
+          }
+          const after=await find(slug)
+          check((!last||after.status==='published')&&after.modules[0].lessons[index-1].isPublished&&after.modules[0].lessons[index-1].title===doc.title&&matching(after)&&same((await call(edit)).document,base),'releitura')
+          return {published:1,parts,restored:1,marked:1}
+          }catch(e){
+          const code=e.message.match(/: (\d{3}) /)?.[1]
+          return {error:stage,type:e.name,source:e.stack?.match(/:(\d+):(\d+)\)?(?:\n|$)/)?.slice(1),info:e.message.startsWith('controle ')?e.message.slice(0,238):[code,e.message.match(/"code":"([A-Za-z_0-9-]+)"/)?.[1],e.message.match(/"property":"([/\w-]+)"/)?.[1]]}
+          }
+          }
+
+          const source=original.replace('return perform(p, call)','return assess(p,call)')+'\n'+assess.toString()
+          for(const data of [{"phase": "draft", "originalMeta": {"slug": "oi-gato", "title": "Oi, Gato!", "subtitle": "Seu primeiro jogo: o gato anda e, depois, pula.", "description": "Voc\u00ea monta o primeiro jogo tocando em blocos com figuras. Quando a bandeira verde \u00e9 tocada, o gato anda e, depois, pula. No fim, voc\u00ea escolhe quantas casas ele anda.", "level": "iniciante", "track": "2d", "learner": "child", "audience": "kids", "distribution": "kids", "status": "draft", "studioUnlockBlocks": ["sz_cv_andar", "sz_cv_pular", "sz_frame_cv_comecar"]}, "originalModule": {"title": "Oi, Gato!", "summary": "Faz o gato andar e, depois, pular quando toca na bandeira. Blocos novos: Come\u00e7ar, Andar, Pular."}, "titles": ["Oi, Gato!"], "sizes": [4], "scope": ["oi-gato", "toca-que-eu-pulo", "o-caminho-da-estrela", "de-novo-de-novo", "acende-e-apaga", "pega-tres-estrelas", "meu-jogo-na-mesa-3d"], "meta": {"slug": "oi-gato", "title": "Oi, Gato!", "subtitle": "Seu primeiro jogo: o gato anda e, depois, pula.", "description": "Voc\u00ea monta o primeiro jogo tocando em blocos com figuras. Quando a bandeira verde \u00e9 tocada, o gato anda e, depois, pula. No fim, voc\u00ea escolhe quantas casas ele anda.", "level": "iniciante", "track": "2d", "learner": "child", "audience": "kids", "distribution": "kids", "status": "draft", "studioUnlockBlocks": ["sz_cv_andar", "sz_cv_pular", "sz_frame_cv_comecar"]}, "mark": {"ageBand": "faisca", "allAges": false, "primaryArea": "criacao-de-jogos", "supportCourseId": null, "bnccCodes": ["EI03CO02", "EF01CO02"], "socioSkills": ["rever-uma-decisao"]}, "module": {"title": "Oi, Gato!", "summary": "Faz o gato andar e, depois, pular quando toca na bandeira. Blocos novos: Come\u00e7ar, Andar, Pular."}}, {"phase": "draft", "originalMeta": {"slug": "toca-que-eu-pulo", "title": "Toca que eu pulo", "subtitle": "Voc\u00ea toca no gato, e ele responde.", "description": "O gato fica esperando o seu toque. Tocou, ele pula e faz um som. No fim, voc\u00ea escolhe a resposta: outro som ou uma carinha.", "level": "iniciante", "track": "2d", "learner": "child", "audience": "kids", "distribution": "kids", "status": "draft", "studioUnlockBlocks": ["sz_cv_cara", "sz_cv_pular", "sz_cv_som", "sz_frame_cv_tocar"]}, "originalModule": {"title": "Toca que eu pulo", "summary": "Toca no gato, e ele pula e faz um som. Blocos novos: Ao tocar, Som, Carinha."}, "titles": ["Toca que eu pulo"], "sizes": [4], "scope": ["oi-gato", "toca-que-eu-pulo", "o-caminho-da-estrela", "de-novo-de-novo", "acende-e-apaga", "pega-tres-estrelas", "meu-jogo-na-mesa-3d"], "meta": {"slug": "toca-que-eu-pulo", "title": "Toca que eu pulo", "subtitle": "Voc\u00ea toca no gato, e ele responde.", "description": "O gato fica esperando o seu toque. Tocou, ele pula e faz um som. No fim, voc\u00ea escolhe a resposta: outro som ou uma carinha.", "level": "iniciante", "track": "2d", "learner": "child", "audience": "kids", "distribution": "kids", "status": "draft", "studioUnlockBlocks": ["sz_cv_cara", "sz_cv_pular", "sz_cv_som", "sz_frame_cv_tocar"]}, "mark": {"ageBand": "faisca", "allAges": false, "primaryArea": "criacao-de-jogos", "supportCourseId": null, "bnccCodes": ["EI03CO08", "EI03CO09"], "socioSkills": ["reconhecer-o-que-sente"]}, "module": {"title": "Toca que eu pulo", "summary": "Toca no gato, e ele pula e faz um som. Blocos novos: Ao tocar, Som, Carinha."}}, {"phase": "draft", "originalMeta": {"slug": "o-caminho-da-estrela", "title": "O caminho da estrela", "subtitle": "Leve o gato at\u00e9 a estrela, uma casa de cada vez.", "description": "O gato quer chegar at\u00e9 a estrela. Voc\u00ea escolhe as setas, v\u00ea onde ele para e muda o que precisar. Depois, descobre que outro caminho tamb\u00e9m chega.", "level": "iniciante", "track": "2d", "learner": "child", "audience": "kids", "distribution": "kids", "status": "draft", "studioUnlockBlocks": ["sz_cv_andar", "sz_cv_cara", "sz_cv_som", "sz_frame_cv_comecar", "sz_frame_cv_encostar"]}, "originalModule": {"title": "O caminho da estrela", "summary": "Leva o gato at\u00e9 a estrela e tenta outro caminho. Blocos novos: as setas do Andar."}, "titles": ["O caminho do gato", "A festa da chegada"], "sizes": [3, 2], "scope": ["oi-gato", "toca-que-eu-pulo", "o-caminho-da-estrela", "de-novo-de-novo", "acende-e-apaga", "pega-tres-estrelas", "meu-jogo-na-mesa-3d"], "meta": {"slug": "o-caminho-da-estrela", "title": "O caminho da estrela", "subtitle": "Leve o gato at\u00e9 a estrela e fa\u00e7a a chegada ter som e sorriso.", "description": "Escolha quantas casas andar e para onde ir. Quando o gato alcan\u00e7ar a estrela, fa\u00e7a tocar um som e mude a carinha dele.", "level": "iniciante", "track": "2d", "learner": "child", "audience": "kids", "distribution": "kids", "status": "draft", "studioUnlockBlocks": ["sz_cv_andar", "sz_cv_cara", "sz_cv_som", "sz_frame_cv_comecar", "sz_frame_cv_encostar"]}, "mark": {"ageBand": "faisca", "allAges": false, "primaryArea": "criacao-de-jogos", "supportCourseId": null, "bnccCodes": ["EI03CO04", "EI03CO05", "EF01CO03"], "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]}, "module": {"title": "O caminho da estrela", "summary": "Monta o caminho e programa o que acontece na chegada. Blocos novos: a seta do Andar e o evento Encostar."}}, {"phase": "draft", "originalMeta": {"slug": "de-novo-de-novo", "title": "De novo, de novo!", "subtitle": "Um sapo que pula de novo, e de novo.", "description": "Com um bloco s\u00f3, o sapo pula de novo quantas vezes voc\u00ea quiser. No fim, a dan\u00e7a dele ganha um sino.", "level": "iniciante", "track": "2d", "learner": "child", "audience": "kids", "distribution": "kids", "status": "draft", "studioUnlockBlocks": ["sz_cv_nota", "sz_cv_pular", "sz_cv_repetir", "sz_frame_cv_comecar"]}, "originalModule": {"title": "De novo, de novo!", "summary": "Faz o sapo repetir o pulo e escolhe quantas vezes. Blocos novos: Repetir, Tocar (nota)."}, "titles": ["O sapo pula de novo", "A m\u00fasica da dan\u00e7a"], "sizes": [3, 2], "scope": ["oi-gato", "toca-que-eu-pulo", "o-caminho-da-estrela", "de-novo-de-novo", "acende-e-apaga", "pega-tres-estrelas", "meu-jogo-na-mesa-3d"], "meta": {"slug": "de-novo-de-novo", "title": "De novo, de novo!", "subtitle": "Um sapo que pula de novo, e de novo.", "description": "Com um bloco s\u00f3, o sapo pula de novo quantas vezes voc\u00ea quiser. Depois, a dan\u00e7a ganha um sino: uma vez no fim ou junto de cada pulo.", "level": "iniciante", "track": "2d", "learner": "child", "audience": "kids", "distribution": "kids", "status": "draft", "studioUnlockBlocks": ["sz_cv_nota", "sz_cv_pular", "sz_cv_repetir", "sz_frame_cv_comecar"]}, "mark": {"ageBand": "faisca", "allAges": false, "primaryArea": "criacao-de-jogos", "supportCourseId": null, "bnccCodes": ["EI03CO01"], "socioSkills": ["persistir-diante-do-erro"]}, "module": {"title": "De novo, de novo!", "summary": "Faz o sapo repetir o pulo, escolhe quantas vezes e p\u00f5e um sino na dan\u00e7a. Blocos novos: Repetir, Tocar (nota)."}}, {"phase": "draft", "originalMeta": {"slug": "acende-e-apaga", "title": "Acende e apaga", "subtitle": "No escuro, uma l\u00e2mpada. Quem acorda quando ela acende?", "description": "O jogo come\u00e7a no escuro. Voc\u00ea faz a l\u00e2mpada acender com um toque e escolhe o que o gato faz quando a luz chega.", "level": "iniciante", "track": "2d", "learner": "child", "audience": "kids", "distribution": "kids", "status": "draft", "studioUnlockBlocks": ["sz_cv_cara", "sz_cv_luz", "sz_cv_pular", "sz_frame_cv_acender", "sz_frame_cv_comecar", "sz_frame_cv_tocar"]}, "originalModule": {"title": "Acende e apaga", "summary": "Acende a l\u00e2mpada com um toque e faz o gato responder \u00e0 luz. Blocos novos: Acender, Ao acender."}, "titles": ["A luz da l\u00e2mpada", "O gato acorda no claro"], "sizes": [3, 2], "scope": ["oi-gato", "toca-que-eu-pulo", "o-caminho-da-estrela", "de-novo-de-novo", "acende-e-apaga", "pega-tres-estrelas", "meu-jogo-na-mesa-3d"], "meta": {"slug": "acende-e-apaga", "title": "Acende e apaga", "subtitle": "No escuro, uma l\u00e2mpada. Quem acorda quando ela acende?", "description": "Voc\u00ea apaga a luz quando o jogo come\u00e7a e faz a l\u00e2mpada acender com um toque. Depois, o gato acorda no claro: pula e muda de carinha.", "level": "iniciante", "track": "2d", "learner": "child", "audience": "kids", "distribution": "kids", "status": "draft", "studioUnlockBlocks": ["sz_cv_cara", "sz_cv_luz", "sz_cv_pular", "sz_frame_cv_acender", "sz_frame_cv_comecar", "sz_frame_cv_tocar"]}, "mark": {"ageBand": "faisca", "allAges": false, "primaryArea": "criacao-de-jogos", "supportCourseId": null, "bnccCodes": ["EI03CO06", "EI03CO07"], "socioSkills": ["rever-uma-decisao"]}, "module": {"title": "Acende e apaga", "summary": "Apaga e acende a l\u00e2mpada e faz o gato responder \u00e0 luz. Blocos novos: Acender, Ao acender."}}, {"phase": "draft", "originalMeta": {"slug": "pega-tres-estrelas", "title": "Pega tr\u00eas estrelas!", "subtitle": "Encostou, ganhou! Com tr\u00eas estrelas, tem festa.", "description": "Este jogo tem um combinado: cada vez que o gato encosta na estrela, voc\u00ea ganha uma. Com tr\u00eas, ele faz festa. Voc\u00ea monta o ponto, p\u00f5e um som e escolhe o lugar do jogo.", "level": "iniciante", "track": "2d", "learner": "child", "audience": "kids", "distribution": "kids", "status": "draft", "studioUnlockBlocks": ["sz_cv_andar", "sz_cv_cara", "sz_cv_estrela", "sz_cv_fim", "sz_cv_pular", "sz_cv_repetir", "sz_cv_som", "sz_frame_cv_comecar", "sz_frame_cv_encostar", "sz_frame_cv_juntar"]}, "originalModule": {"title": "Pega tr\u00eas estrelas!", "summary": "Faz o gato ganhar tr\u00eas estrelas e comemorar. Blocos novos: Ganhar estrela (Encostar, Juntar e Fim j\u00e1 v\u00eam prontos)."}, "titles": ["O gato corre e pula", "Encostou, ganhou", "A festa das tr\u00eas estrelas"], "sizes": [3, 3, 2], "scope": ["oi-gato", "toca-que-eu-pulo", "o-caminho-da-estrela", "de-novo-de-novo", "acende-e-apaga", "pega-tres-estrelas", "meu-jogo-na-mesa-3d"], "meta": {"slug": "pega-tres-estrelas", "title": "Pega tr\u00eas estrelas!", "subtitle": "Encostou, ganhou! Com tr\u00eas estrelas, tem festa.", "description": "Este jogo tem um combinado: cada vez que o gato encosta na estrela, voc\u00ea ganha uma. Com tr\u00eas, tem festa. Voc\u00ea monta tudo, um peda\u00e7o em cada aula: o gato corre, a estrela conta e o jogo acaba.", "level": "iniciante", "track": "2d", "learner": "child", "audience": "kids", "distribution": "kids", "status": "draft", "studioUnlockBlocks": ["sz_cv_andar", "sz_cv_estrela", "sz_cv_fim", "sz_cv_pular", "sz_cv_repetir", "sz_cv_som", "sz_frame_cv_comecar", "sz_frame_cv_encostar", "sz_frame_cv_juntar"]}, "mark": {"ageBand": "faisca", "allAges": false, "primaryArea": "criacao-de-jogos", "supportCourseId": null, "bnccCodes": ["EI03CO04", "EI03ET07"], "socioSkills": ["esperar-a-vez", "persistir-diante-do-erro"]}, "module": {"title": "Pega tr\u00eas estrelas!", "summary": "Faz o gato ganhar tr\u00eas estrelas e comemorar. Blocos novos: Ganhar estrela, Juntar, Fim."}}, {"phase": "draft", "originalMeta": {"slug": "meu-jogo-na-mesa-3d", "title": "Meu jogo na mesa 3D", "subtitle": "Um jogo em cima da mesa, com tudo o que voc\u00ea j\u00e1 sabe fazer.", "description": "O gato e a estrela agora ficam numa mesa 3D. Voc\u00ea junta o que j\u00e1 sabe: o gato anda, ganha a estrela e pula quando voc\u00ea toca nele. O resto \u00e9 voc\u00ea quem inventa.", "level": "iniciante", "track": "3d", "learner": "child", "audience": "kids", "distribution": "kids", "status": "draft", "studioUnlockBlocks": ["sz_cv_andar", "sz_cv_cara", "sz_cv_estrela", "sz_cv_pular", "sz_cv_repetir", "sz_cv_som", "sz_frame_cv_comecar", "sz_frame_cv_encostar", "sz_frame_cv_tocar"]}, "originalModule": {"title": "Meu jogo na mesa 3D", "summary": "Monta um jogo na mesa 3D com o que aprendeu nas outras aulas. Blocos novos: nenhum: os mesmos blocos, na mesa."}, "titles": ["O gato ganha a estrela", "O jogo do seu jeito"], "sizes": [3, 2], "scope": ["oi-gato", "toca-que-eu-pulo", "o-caminho-da-estrela", "de-novo-de-novo", "acende-e-apaga", "pega-tres-estrelas", "meu-jogo-na-mesa-3d"], "meta": {"slug": "meu-jogo-na-mesa-3d", "title": "Meu jogo na mesa 3D", "subtitle": "Um jogo em cima da mesa, com tudo o que voc\u00ea j\u00e1 sabe fazer.", "description": "O gato e a estrela agora ficam numa mesa 3D. Voc\u00ea junta o que j\u00e1 sabe: o gato anda, ganha a estrela e pula quando voc\u00ea toca nele. O resto \u00e9 voc\u00ea quem inventa.", "level": "iniciante", "track": "3d", "learner": "child", "audience": "kids", "distribution": "kids", "status": "draft", "studioUnlockBlocks": ["sz_cv_andar", "sz_cv_cara", "sz_cv_estrela", "sz_cv_pular", "sz_cv_som", "sz_frame_cv_comecar", "sz_frame_cv_encostar", "sz_frame_cv_tocar"]}, "mark": {"ageBand": "faisca", "allAges": false, "primaryArea": "criacao-de-jogos", "supportCourseId": null, "bnccCodes": ["EI03CO04", "EF01MA12"], "socioSkills": ["rever-uma-decisao"]}, "module": {"title": "Meu jogo na mesa 3D", "summary": "Monta um jogo na mesa 3D com o que aprendeu nas outras aulas. Blocos novos: nenhum: os mesmos blocos, na mesa."}}]){
+          const slug=data.meta.slug
+          const prior=read('anterior/docs/aulas-interativas/faisca/criacao-de-jogos/'+slug+'/aula-1.manifesto.json')
+          for(let index=1;index<=data.sizes.length;index++){
+          const doc=read('estrela/docs/aulas-interativas/faisca/criacao-de-jogos/'+slug+'/aula-'+index+'.manifesto.json')
+          const out=request(source,async(p,payload)=>run({...p,payload}),{...data,doc,index,prior,prev:read('anteriores/docs/aulas-interativas/faisca/criacao-de-jogos/'+slug+'/aula-1.manifesto.json')})
+          console.log('CATALOGO '+slug+' aula-'+index+' '+JSON.stringify(out))
+          if(out.error)throw Error('Operação interrompida')
+          }
+          }
           NODE
