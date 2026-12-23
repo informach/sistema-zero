@@ -134,13 +134,6 @@
       "when": 1797957271414,
       "tag": "0018_sponsored_play_guests",
       "breakpoints": true
-    },
-    {
-      "idx": 19,
-      "version": "7",
-      "when": 1798020068365,
-      "tag": "0019_admission_cancel_and_host_label",
-      "breakpoints": true
     }
   ]
 }
