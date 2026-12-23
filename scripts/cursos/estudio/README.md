@@ -87,6 +87,8 @@ Cada aula tem duas partes. Abra a segunda sozinha antes de aprovar. Uma criança
 
 As aulas com direção própria nesta revisão são Computação 1 a 9, Matemática 1 a 5 e Educação Financeira 1. As demais têm esboços de partida. Cada uma das 27 segundas partes começa com uma fala de retomada. Confira a correspondência entre o áudio e o roteiro vigente antes de gravar.
 
+Na contagem da pipa da aula 5, a peça `guia` usa `ajustarAoRitmoDaFala`. Cada lado começa na palavra correspondente. Quando o intervalo até a próxima palavra ou o fim da cena é curto, o Estúdio encurta os passos desse lado na mesma proporção. Os outros movimentos mantêm os tempos da receita. Confira os quatro lados no ensaio e na gravação.
+
 ### Padrão para as próximas produções do Faísca
 
 Use a aula 1 de Computação como referência para o ritmo, os enquadramentos e a participação da família. Confira o [convite da aula 4 de Matemática](../../../docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/aula-04.camera.json). O mesmo padrão vale para Educação Financeira e os próximos cursos do Faísca.

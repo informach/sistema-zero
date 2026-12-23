@@ -527,6 +527,7 @@
     },
     {
       "id": "guia",
+      "ajustarAoRitmoDaFala": true,
       "arte": "faisca-mat-pipa-guia",
       "x": 709,
       "y": 242.99999999999997,
