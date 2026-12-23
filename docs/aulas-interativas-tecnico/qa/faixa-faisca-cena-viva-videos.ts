@@ -1597,7 +1597,16 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [upbeat, encouraging voice] Agora é a sua vez! Na gaveta amarela, pegue o Encostar. Na rosa, pegue o Som. Toque na bandeira verde. Toque em Verificar projeto.`,
         linhas: [
-          etapaEstrela('Oi! Hoje', 'palco', 'Gato e estrela no início.'),
+          l(
+            'Oi! Hoje',
+            'médio da professora',
+            'Mostrar a Helena sozinha no centro desde o primeiro quadro. Depois do aceno, abrir o plano para mostrar o Estúdio ao lado dela.',
+            [h('aceno')],
+            'parede',
+            'cumprimentar a criança antes de retomar o caminho',
+            undefined,
+            HELENA,
+          ),
           etapaEstrela('Vamos lembrar', 'mesa', 'Retomar os dois Andar da aula anterior.'),
           etapaEstrela(
             'Vou tocar na bandeira verde.',

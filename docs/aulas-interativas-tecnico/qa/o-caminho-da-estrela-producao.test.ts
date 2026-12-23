@@ -30,6 +30,7 @@ type Peca = {
   x: number
   y: number
   escala: number
+  frente?: boolean
   mover?: { em: number; duracao: number; x: number; y: number }[]
   de?: number
   ate?: number
@@ -41,9 +42,13 @@ type Plano = {
   saidaS: number
   zoom: number
   alvo: string
+  centroX: number
+  plano: string
+  compor: { ids: string[]; ocultar?: boolean; firme?: boolean; dx?: number }[]
 }
 
 function receita(parte: number): {
+  atores: { id: string; x: number }[]
   pecas: Peca[]
   camera: Plano[]
   som: { efeitos: { em: number; efeito: string }[] }
@@ -88,6 +93,32 @@ describe('O caminho da estrela', () => {
     expect(originais.has('debinha-crianca-boca-rest')).toBe(true)
     expect([...copia].filter((id) => originais.has(id))).toEqual([])
     for (const [, ref] of figura.matchAll(/url\(#([^)]+)\)/g)) expect(copia.has(ref)).toBe(true)
+  })
+  test('aula 2 abre com a Helena no centro e só revela a mesa depois do oi', () => {
+    const { atores, camera, pecas } = receita(4)
+    const oi = camera[0]!
+    const conjunto = camera[1]!
+    expect(oi.plano).toBe('medio-da-professora')
+    expect(oi.alvo).toBe('helena')
+    expect(oi.de ?? 0).toBe(0)
+    expect(oi.ate).toBeGreaterThan(1.95 - 1.5)
+    const helena = atores.find((a) => a.id === 'helena')!
+    const pose = oi.compor.find((g) => g.ids.includes('helena'))!
+    expect(helena.x + (pose.dx ?? 0)).toBe(oi.centroX)
+    expect(oi.zoom).toBeGreaterThan(conjunto.zoom)
+    expect(conjunto.plano).toBe('conjunto')
+    const mesa = pecas.filter((p) => p.frente && (p.de ?? 0) < oi.ate)
+    expect(mesa.some((p) => p.id.startsWith('bloco-'))).toBe(true)
+    for (const p of mesa) {
+      expect(
+        oi.compor.some((g) => g.ocultar && g.firme && g.ids.includes(p.id)),
+        p.id,
+      ).toBe(true)
+      expect(
+        conjunto.compor.some((g) => g.ocultar && g.ids.includes(p.id)),
+        p.id,
+      ).toBe(false)
+    }
   })
   test('nenhuma volta ao plano geral entre dois enquadramentos', () => {
     for (const parte of [1, 2, 3, 4, 5]) {

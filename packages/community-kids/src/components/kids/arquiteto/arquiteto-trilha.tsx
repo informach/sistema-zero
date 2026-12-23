@@ -5,14 +5,14 @@ import {
   type LearnerTrackItemView,
   type LearnerTrackView,
 } from '@sistemazero/core/band-tracks'
-import { Check, Play } from 'lucide-react'
-import Link from 'next/link'
+import { Play } from 'lucide-react'
 import { Fragment, type ReactNode, useState } from 'react'
 import { itemHref, itemStatus, nextItem, unitStartingAt } from '@/lib/band-tracks'
 import { cn } from '@/lib/cn'
 import { fromTrack } from '@/lib/course-return'
 import { savePlatformPreference } from '@/lib/save-platform-preference'
 import { TrackChestList } from '../band-tracks/track-chest'
+import { TrailItemLink, TrailSeal, TrailSwitch } from '../band-tracks/trail-step'
 import { UnitAnimationThumb } from '../band-tracks/unit-animation'
 
 type Vista = 'path' | 'list'
@@ -36,7 +36,7 @@ export function ArquitetoTrilha({
   viewerId: string
   initialView: Vista | undefined
   readOnly: boolean
-  /** O título e a frase da trilha (o seletor Mapa/Lista vai ao lado no mapa). */
+  /** O título e a frase da trilha. */
   cabecalho: ReactNode
   /** O cartão "3 de 9 cursos · +100 XP" (só na lista). */
   progresso: ReactNode
@@ -55,14 +55,13 @@ export function ArquitetoTrilha({
       setAviso('A vista mudou nesta página. Não conseguimos guardar a escolha agora.')
     }
   }
-  const seletor = <Seletor vista={vista} onEscolher={(valor) => void escolher(valor)} />
   return (
     <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_21.25rem]">
       <div className="flex min-w-0 flex-col gap-5">
         <div className="flex flex-wrap items-end gap-4">
           <div className="min-w-0 flex-1">{cabecalho}</div>
-          {vista === 'path' ? seletor : null}
         </div>
+        <TrailSwitch view={vista} choose={escolher} />
         {aviso ? <p role="status">{aviso}</p> : null}
         {vista === 'list' ? progresso : null}
         {!track.items.length ? (
@@ -75,7 +74,6 @@ export function ArquitetoTrilha({
               <h2 id="aq-etapas" className="sz-display text-[1.3125rem]">
                 Etapas do percurso
               </h2>
-              <span className="ml-auto">{seletor}</span>
             </div>
             <ol className="m-0 flex list-none flex-col gap-1.5 p-0">
               {track.items.map((item, index) => {
@@ -102,7 +100,6 @@ export function ArquitetoTrilha({
                     ) : null}
                     <LinhaDaEtapa
                       item={item}
-                      numero={index + 1}
                       agora={agora?.id === item.id && agora.kind === item.kind}
                       href={itemHref(item, fromTrack(track.id))}
                     />
@@ -127,37 +124,12 @@ export function ArquitetoTrilha({
   )
 }
 
-function Seletor({ vista, onEscolher }: { vista: Vista; onEscolher: (valor: Vista) => void }) {
-  return (
-    <div role="group" aria-label="Vista da trilha" className="flex rounded-xl bg-(--chao-alt) p-1">
-      {(['path', 'list'] as const).map((valor) => (
-        <button
-          key={valor}
-          type="button"
-          aria-pressed={vista === valor}
-          onClick={() => onEscolher(valor)}
-          className={cn(
-            'min-h-10 rounded-[0.625rem] px-4 font-extrabold text-[0.9375rem]',
-            vista === valor
-              ? 'bg-(--card) text-(--sz-ink) shadow-[0_2px_0_var(--pen-degrau-cartao)]'
-              : 'text-(--sz-ink-muted)',
-          )}
-        >
-          {valor === 'path' ? 'Mapa' : 'Lista'}
-        </button>
-      ))}
-    </div>
-  )
-}
-
 function LinhaDaEtapa({
   item,
-  numero,
   agora,
   href,
 }: {
   item: LearnerTrackItemView
-  numero: number
   agora: boolean
   href: string | null
 }) {
@@ -167,7 +139,8 @@ function LinhaDaEtapa({
       Concluído
     </span>
   ) : agora && href ? (
-    <Link
+    <TrailItemLink
+      item={item}
       href={href}
       prefetch={false}
       aria-label={`${status.action}: ${item.title}`}
@@ -175,7 +148,7 @@ function LinhaDaEtapa({
     >
       <Play className="size-4" fill="currentColor" aria-hidden />
       {status.action}
-    </Link>
+    </TrailItemLink>
   ) : item.lessons ? (
     <span className="aq-etq">
       {item.lessons.total} {item.lessons.total === 1 ? 'aula' : 'aulas'}
@@ -185,19 +158,7 @@ function LinhaDaEtapa({
   )
   const corpo = (
     <>
-      <span
-        aria-hidden
-        className={cn(
-          'grid size-9 shrink-0 place-items-center rounded-full font-black',
-          item.done
-            ? 'bg-[#2fbf71] text-white shadow-[0_3px_0_#0b7a54]'
-            : agora
-              ? 'bg-(--sz-action) text-white shadow-[0_3px_0_var(--sz-action-step)]'
-              : 'bg-(--card) text-(--sz-ink) shadow-[inset_0_0_0_2px_var(--pen-linha)]',
-        )}
-      >
-        {item.done ? <Check className="size-4" strokeWidth={3} /> : numero}
-      </span>
+      <TrailSeal item={item} current={agora} />
       <span className="min-w-0 flex-1">
         <b className="block font-extrabold">{item.title}</b>
         <span className="font-bold text-(--sz-ink-muted) text-sm">
@@ -217,14 +178,15 @@ function LinhaDaEtapa({
       )}
     >
       {href && !agora ? (
-        <Link
+        <TrailItemLink
+          item={item}
           href={href}
           prefetch={false}
           aria-label={`${status.action}: ${item.title}`}
           className="flex min-w-0 flex-1 items-center gap-3.5"
         >
           {corpo}
-        </Link>
+        </TrailItemLink>
       ) : (
         <span className="flex min-w-0 flex-1 items-center gap-3.5">{corpo}</span>
       )}
@@ -277,19 +239,7 @@ function Mapa({ track, agora }: { track: LearnerTrackView; agora: LearnerTrackIt
             const href = itemHref(item, fromTrack(track.id))
             const conteudo = (
               <>
-                <span
-                  aria-hidden
-                  className={cn(
-                    'grid size-16 shrink-0 place-items-center rounded-full font-black text-xl',
-                    item.done
-                      ? 'bg-[#2fbf71] text-white shadow-[0_5px_0_#0b7a54]'
-                      : atual
-                        ? 'bg-(--sz-action) text-white shadow-[0_5px_0_var(--sz-action-step),0_0_0_8px_color-mix(in_oklab,var(--sz-action)_18%,transparent)]'
-                        : 'bg-(--card) text-(--sz-ink) shadow-[inset_0_0_0_2px_var(--pen-linha),0_5px_0_var(--pen-degrau-cartao)]',
-                  )}
-                >
-                  {item.done ? <Check className="size-6" strokeWidth={3} /> : index + 1}
-                </span>
+                <TrailSeal item={item} current={item === agora} size="mapa" />
                 <span className="rounded-xl bg-(--card) px-3 py-2 font-extrabold text-[0.9375rem] shadow-[inset_0_0_0_2px_var(--pen-linha)]">
                   {item.title}
                   <span className="sr-only">
@@ -306,9 +256,14 @@ function Mapa({ track, agora }: { track: LearnerTrackView; agora: LearnerTrackIt
                 style={{ left: `${ponto.x}%`, top: ponto.y }}
               >
                 {href ? (
-                  <Link href={href} prefetch={false} className="flex items-center gap-3">
+                  <TrailItemLink
+                    item={item}
+                    href={href}
+                    prefetch={false}
+                    className="flex items-center gap-3"
+                  >
                     {conteudo}
-                  </Link>
+                  </TrailItemLink>
                 ) : (
                   conteudo
                 )}
@@ -335,10 +290,15 @@ function ProximaSugestao({ item, href }: { item: LearnerTrackItemView; href: str
           : ''}
       </p>
       {href ? (
-        <Link href={href} prefetch={false} className="aq-botao aq-botao--verde">
+        <TrailItemLink
+          item={item}
+          href={href}
+          prefetch={false}
+          className="aq-botao aq-botao--verde"
+        >
           <Play className="size-5" fill="currentColor" aria-hidden />
           {status.action}
-        </Link>
+        </TrailItemLink>
       ) : null}
     </section>
   )

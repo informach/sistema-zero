@@ -11,6 +11,7 @@ import { Field } from '@sistemazero/ui/label'
 import { Select } from '@sistemazero/ui/select'
 import { Textarea } from '@sistemazero/ui/textarea'
 import { Plus, Trash2 } from 'lucide-react'
+import { TrailBadgeField } from '@/components/media/trail-badge-field'
 import { addInteractiveVariant } from '@/lib/activity-interactive'
 import {
   addCriterion,
@@ -60,6 +61,18 @@ export function DraftContentEditor({
           <CardDescription>O que a atividade é e como a criança começa.</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4">
+          <TrailBadgeField
+            kind="activity"
+            title={content.title}
+            value={content.trailBadge}
+            disabled={disabled}
+            onChange={(badge) =>
+              edit((next) => {
+                if (badge) next.trailBadge = badge
+                else delete next.trailBadge
+              })
+            }
+          />
           <Field label="Título" htmlFor="draft-title">
             <Input
               id="draft-title"

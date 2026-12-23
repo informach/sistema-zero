@@ -154,6 +154,7 @@ export interface OpenableTrackItem {
   readonly title: string
   readonly subtitle: string | null
   readonly coverImageUrl: string | null
+  readonly trailBadge?: string | null
   /** Quem apresenta o curso (Mesa da família, lote 4); só o adulto o vê. Opcional nos fakes. */
   readonly presenterName?: string | null
   readonly ageBand: AgeBand | null

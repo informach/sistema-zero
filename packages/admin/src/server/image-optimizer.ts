@@ -1,8 +1,8 @@
 import 'server-only'
 import sharp from 'sharp'
 
-/** Presets: capa de curso (16:9 cover) e imagem de bloco (limita a largura). */
-export type ImagePreset = 'course-thumb' | 'block-image'
+/** Capa de curso (16:9), selo da trilha (quadrado) e imagem de bloco (limite de largura). */
+export type ImagePreset = 'course-thumb' | 'block-image' | 'trail-badge'
 
 interface PresetConfig {
   width: number
@@ -13,6 +13,7 @@ interface PresetConfig {
 
 const PRESETS: Record<ImagePreset, PresetConfig> = {
   'course-thumb': { width: 1280, height: 720, fit: 'cover', quality: 82 },
+  'trail-badge': { width: 320, height: 320, fit: 'cover', quality: 85 },
   'block-image': { width: 1600, fit: 'inside', quality: 82 },
 }
 

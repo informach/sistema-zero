@@ -329,10 +329,14 @@ function Fixture() {
                         }}
                       />
                     ) : location.pathname === '/trilhas' &&
-                      (band === 'faisca' || band === 'explorador' || band === 'construtor') ? (
+                      (band === 'faisca' ||
+                        band === 'explorador' ||
+                        band === 'construtor' ||
+                        band === 'inventor') ? (
                       <FaiscaTrilha
                         track={learningTrack()}
                         viewerId={viewerId}
+                        inventor={band === 'inventor'}
                         compacta={band !== 'faisca'}
                         passos={
                           band === 'construtor'

@@ -370,6 +370,10 @@ def parte4():
     mao(c,p+q[:2]+[(26.28,573,530,False),(31.79,202,511,False)]+q[2:]+[
         (37.58,553,550,False),(42.34,765,199)],42.57)
     percurso(c,[*caminho(10.41,11.17,12.42),(42.49,1,2),*caminho(43.16,43.82,44.55)],'som')
+    # Só depois de montar o percurso temos todas as camadas, inclusive o gato.
+    # No cumprimento ficam apenas a parede e a Helena.
+    mesa = [p['id'] for p in k.r['pecas'] if p.get('frente') and not p.get('de')]
+    c.planos[0]['compor'].append(dict(ids=mesa, ocultar=True, firme=True))
     corte(c,'bloco-comecar',302,222,578,5.91,8.39)
     corte(c,'palco',981,344,723,8.39,10.31)
     corte(c,'ator-estrela',982,391,519,10.31,16.48)

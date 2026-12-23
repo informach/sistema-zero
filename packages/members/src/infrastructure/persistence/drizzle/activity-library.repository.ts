@@ -235,6 +235,7 @@ export class DrizzleActivityLibraryRepository {
       slug: row.slug,
       title: row.title,
       description: row.description,
+      ...(row.trailBadge ? { trailBadge: row.trailBadge } : {}),
       curriculumFramework: row.curriculumFramework,
       state: row.state as ActivityLibraryView['state'],
       version: row.version,
@@ -330,6 +331,7 @@ export class DrizzleActivityLibraryRepository {
             slug: command.slug,
             title: command.title,
             description: command.description,
+            trailBadge: command.trailBadge,
             curriculumFramework: command.curriculumFramework,
             state: 'draft',
             version: 1,
@@ -356,6 +358,7 @@ export class DrizzleActivityLibraryRepository {
           .set({
             title: command.title,
             description: command.description,
+            trailBadge: command.trailBadge,
             curriculumFramework: command.curriculumFramework,
             version: current.version + 1,
             updatedBy: actorId,
