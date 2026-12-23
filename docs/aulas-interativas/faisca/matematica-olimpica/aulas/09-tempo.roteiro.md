@@ -33,19 +33,19 @@
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé vai lanchar e precisa lavar as mãos. [curious] E se a gente usar a toalha primeiro e a água depois? [short pause] [engaging, energetic, conversational voice] Não dá certo, né, Zappy? A mão fica molhada no fim! Algumas coisas têm uma ordem certa: o que vem antes e o que vem depois. [confident, clear, unhurried voice] Primeiro o sabão. Depois a água. Por último, a toalha. [upbeat, encouraging voice] Mostre nos dedos: um, o sabão. Dois, a água. Três, a toalha. [short pause] Agora toque em Próxima parte.
+[upbeat, welcoming voice] O Dedé vai lanchar e precisa lavar as mãos. [curious] E se a gente usar a toalha primeiro e a água depois? [short pause] [engaging, energetic, conversational voice] Não dá certo, né, Zappy? A mão fica molhada no fim! Algumas coisas têm uma ordem certa: o que vem antes e o que vem depois. [confident, clear, unhurried voice] Primeiro o sabão. Depois a água. Por último, a toalha. [upbeat, encouraging voice] Mostre nos dedos: um, o sabão. Dois, a água. Três, a toalha. [short pause] E quando uma mudança demora vários dias?
 ```
 
 ## Parte 2 · Os dias que passaram
 
 **Clipe:** `video-9-exemplo`
 
-**Na tela:** No "Olha, eu achei um casulo!", o Dedé fala, no jardim, olhando o casulo. No "Isso foi no dia um", ao lado, uma fileira de dias com figuras, o dia um com um adesivo de casulo. No "A borboleta saiu no dia três.", o dia três ganha um adesivo de borboleta. No "Quantos dias passaram?", pausa com os dois adesivos. No "o dia do começo ainda não passou", o dia um fica cinza. No "Um risquinho, dois risquinhos.", o dia dois e o dia três ganham um risquinho cada um, quando é falado. No "As figuras estão misturadas.", troca para o visual do jogo: três figuras da sementinha embaralhadas e três lugares vazios. No "O que acontece primeiro?", pausa final; o primeiro lugar pulsa.
+**Na tela:** No "Olha, eu achei um casulo!", o Dedé fala, no jardim, olhando o casulo. No "Isso foi no dia um", ao lado, uma fileira de dias com figuras, o dia um com um adesivo de casulo. No "A borboleta saiu no dia três.", o dia três ganha um adesivo de borboleta. No "Quantos dias passaram?", pausa com os dois adesivos. No "o dia do começo ainda não passou", o dia um fica cinza. No "Um risquinho, dois risquinhos.", o dia dois e o dia três ganham um risquinho cada um, quando é falado. No "As figuras estão misturadas.", troca para o visual do jogo: três figuras da sementinha embaralhadas e três lugares vazios. No "O que acontece primeiro?", pausa final; o primeiro lugar pulsa. No "Agora é a sua vez!", Helena em plano médio ao lado das figuras embaralhadas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Primeiro a gente lava as mãos, depois seca. Na natureza também tem coisas que acontecem numa ordem. No jardim, o Dedé fez uma descoberta. [pleased, lively voice] Olha, eu achei um casulo! [engaging, energetic, conversational voice] Isso foi no dia um, e ele marcou no calendário. A borboleta saiu no dia três. [curious] Quantos dias passaram? [short pause] [engaging, energetic, conversational voice] Repare: o dia do começo ainda não passou. Então a gente faz um risquinho em cada dia que veio depois. [confident, clear, unhurried voice] Um risquinho, dois risquinhos. [pleased, lively voice] Passaram dois dias até a borboleta sair. [upbeat, encouraging voice] Agora é a sua vez, com uma sementinha. As figuras estão misturadas. O que acontece primeiro? [short pause] Para descobrir, toque em Próxima parte.
+[engaging, energetic, conversational voice] Primeiro a gente lava as mãos, depois seca. Na natureza também tem coisas que acontecem numa ordem. No jardim, o Dedé fez uma descoberta. [pleased, lively voice] Olha, eu achei um casulo! [engaging, energetic, conversational voice] Isso foi no dia um, e ele marcou no calendário. A borboleta saiu no dia três. [curious] Quantos dias passaram? [short pause] [engaging, energetic, conversational voice] Repare: o dia do começo ainda não passou. Então a gente faz um risquinho em cada dia que veio depois. [confident, clear, unhurried voice] Um risquinho, dois risquinhos. [pleased, lively voice] Passaram dois dias até a borboleta sair. [upbeat, encouraging voice] Vamos ver como cresce uma sementinha? As figuras estão misturadas. O que acontece primeiro? [short pause] [upbeat, encouraging voice] Agora é a sua vez! Coloque as figuras na ordem e conte a história da sementinha.
 ```
 
 ## Faça você

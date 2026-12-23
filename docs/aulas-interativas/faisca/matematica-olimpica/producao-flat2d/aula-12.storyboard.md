@@ -8,7 +8,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/12-mostrar.roteiro.md). As �
 
 ## Clipe video-12-ideia · Fila comprida engana
 
-Duração estimada: 41 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 43 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Duração estimada: 41 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-12-exemplo · Mostrar como descobriu
 
-Duração estimada: 48 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-tapete` · Figurino: Debinha criança `debinha-casa`
+Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-tapete` · Figurino: Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,10 +38,11 @@ Duração estimada: 48 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 3 | “Como você mostra que dois grupos têm o mesmo tanto?” | conjunto | Tudo parado. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
 | 4 | “apontando os pares, contando nos dedos ou falando o que você viu” | comparacao | Três pequenos quadros entram um a um: a mão apontando um par, os dedos levantados e Debinha falando. | Helena `apresentar` (atencao) | quadros já postos | mostrar jeitos de explicar |
 | 5 | “Mostrar como descobriu ajuda todo mundo a entender a sua ideia.” | medio | Os três quadros parados. | Helena `apresentar` (satisfeita); Debinha `comemorar` | tudo | nomear a ideia |
-| 6 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 12. | Helena `apresentar` (curiosa) | palco | ponte |
+| 6 | “Vamos comparar estas duas filas?” | medio (fusao) | Fusão para o palco do jogo da aula 12. | Helena `apresentar` (curiosa) | palco | ponte |
 | 7 | “A fila de cima é mais comprida.” | conjunto | Cinco peças em cima, em fila comprida, e cinco embaixo, juntinhas. | Helena `apontar-d` (atencao) | peças | apresentar o caso |
 | 8 | “Faça pares para descobrir.” | conjunto | Nenhuma linha liga as peças. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “Agora é a sua vez!” | medio | Helena em plano médio ao lado das duas filas sem pares marcados | Helena `apresentar` (satisfeita) | desafio | convidar |
 
-**Último quadro:** as duas filas de cinco peças, sem nenhum par ligado.
+**Último quadro:** as duas filas de cinco peças, sem nenhum par ligado, com a Helena em plano médio ao lado do desafio.
 
 **Acervo usado:** `helena`, `debinha-crianca`, cenário `sala-tapete`, objetos `boneca`, `carrinho-de-brinquedo`, `quadro-mao-apontando`, `quadro-dedos`, `quadro-fala`, `peca-colorida`. O que falta desenhar está no [README](README.md).

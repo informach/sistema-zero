@@ -32,7 +32,7 @@ Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-4-exemplo · Um ritmo com o corpo
 
-Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-casa`
+Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,9 +48,10 @@ Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 10 | “Falar e fazer junto ajuda a sentir o pedacinho que volta.” | medio | voltar à professora e preparar a fila | Helena `apresentar` | fundo | orientar |
 | 11 | “Palma. Toque na mesa. Palma. Toque na mesa.” | detalhe | montar a fila com uma carta e um som por gesto | Helena `repouso` | cartas anteriores | marcar o ritmo |
 | 12 | “E agora, qual é o próximo gesto?” | detalhe | mostrar os quatro gestos e a quinta carta com interrogação até o fim. **pausa de 4 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 13 | “Agora é a sua vez!” | medio | Helena em plano médio ao lado das cinco cartas com a última em aberto | Helena `apresentar` (satisfeita) | desafio | convidar |
 
 **Voz da Debinha:** “Eu inventei um ritmo com o corpo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** a fila palma, toque, palma, toque com a interrogação até o fim, também durante "Guarde o seu palpite".
+**Último quadro:** a fila palma, toque, palma, toque e a interrogação no quinto lugar, com a Helena em plano médio ao lado do desafio.
 
 **Acervo usado:** `helena`, `debinha-crianca`, cenário `mesa-da-cozinha`, objetos `figura-palma`, `figura-toque`, `lugar-tracejado`. O que falta desenhar está no [README](README.md).

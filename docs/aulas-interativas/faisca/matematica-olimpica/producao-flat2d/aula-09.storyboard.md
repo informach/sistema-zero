@@ -8,7 +8,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/09-tempo.roteiro.md). As ân
 
 ## Clipe video-9-ideia · Primeiro o sabão, depois a água
 
-Duração estimada: 37 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `pia-do-banheiro` · Figurino: Dedé criança `dede-casa`
+Duração estimada: 38 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `pia-do-banheiro` · Figurino: Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Duração estimada: 37 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-9-exemplo · Os dias que passaram
 
-Duração estimada: 48 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `jardim` · Figurino: Dedé criança `dede-sair`
+Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `jardim` · Figurino: Dedé criança `dede-sair`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,12 +38,13 @@ Duração estimada: 48 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “o dia do começo ainda não passou” | detalhe | O dia um fica cinza. | Helena `apontar-d` (atencao) | fileira | nomear a ideia |
 | 6 | “Um risquinho, dois risquinhos.” | detalhe | O dia dois ganha um risquinho e depois o dia três ganha outro, quando a fala diz. | Helena `contar-dedos` (atencao) | dias já marcados | contar |
 | 7 | “Passaram dois dias até a borboleta sair.” | detalhe | Os dois risquinhos ganham contorno. | Helena `apresentar` (satisfeita); Dedé `comemorar` | tudo | mostrar o resultado |
-| 8 | “Agora é a sua vez, com uma sementinha.” | medio (fusao) | Fusão para o palco do jogo da aula 9. | Helena `apresentar` (curiosa) | palco | ponte |
+| 8 | “Vamos ver como cresce uma sementinha?” | medio (fusao) | Fusão para o palco do jogo da aula 9. | Helena `apresentar` (curiosa) | palco | ponte |
 | 9 | “As figuras estão misturadas.” | conjunto | Três figuras da sementinha embaralhadas e três lugares vazios em fila. | Helena `apontar-d` (atencao) | figuras | apresentar o caso |
 | 10 | “O que acontece primeiro?” | conjunto | O primeiro lugar pulsa; nenhuma figura se mexe. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 11 | “Agora é a sua vez!” | medio | Helena em plano médio ao lado das figuras embaralhadas | Helena `apresentar` (satisfeita) | desafio | convidar |
 
 **Voz do Dedé:** “Olha, eu achei um casulo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** as três figuras da sementinha embaralhadas e o primeiro lugar vazio pulsando.
+**Último quadro:** as três figuras da sementinha embaralhadas e o primeiro lugar vazio pulsando, com a Helena em plano médio ao lado do desafio.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `jardim`, objetos `casulo`, `borboleta`, `fileira-de-dias`, `adesivo-casulo`, `adesivo-borboleta`, `risquinho`, `figura-plantar`, `figura-regar`, `figura-broto`. O que falta desenhar está no [README](README.md).

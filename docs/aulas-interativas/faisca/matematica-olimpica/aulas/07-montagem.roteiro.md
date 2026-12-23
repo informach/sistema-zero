@@ -33,19 +33,19 @@
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé está montando o tapete de encaixe do quarto. Ele quer cobrir o cantinho todo com as peças. [engaging, energetic, conversational voice] Ele encaixou uma peça aqui e outra ali. [curious] Ficou bom? [short pause] [engaging, energetic, conversational voice] Repare: ficou um buraco no meio, dá para ver o chão. Então ele empurra a peça até encostar. [curious] E se uma peça ficar em cima da outra? [engaging, energetic, conversational voice] Também não vale, Zappy, porque sobra um pedaço sem cobrir. [pleased, lively voice] Pronto: o cantinho ficou todo coberto. Para cobrir direitinho: nenhum buraco e nenhuma peça em cima da outra. [upbeat, encouraging voice] Aponte onde estava o buraco. [short pause] Agora toque em Próxima parte.
+[upbeat, welcoming voice] O Dedé está montando o tapete de encaixe do quarto. Ele quer cobrir o cantinho todo com as peças. [engaging, energetic, conversational voice] Ele encaixou uma peça aqui e outra ali. [curious] Ficou bom? [short pause] [engaging, energetic, conversational voice] Repare: ficou um buraco no meio, dá para ver o chão. Então ele empurra a peça até encostar. [curious] E se uma peça ficar em cima da outra? [engaging, energetic, conversational voice] Também não vale, Zappy, porque sobra um pedaço sem cobrir. [pleased, lively voice] Pronto: o cantinho ficou todo coberto. Para cobrir direitinho: nenhum buraco e nenhuma peça em cima da outra. [upbeat, encouraging voice] Aponte onde estava o buraco. [short pause] E se a peça só couber quando a gente virar?
 ```
 
 ## Parte 2 · Girar para caber
 
 **Clipe:** `video-7-exemplo`
 
-**Na tela:** No "No tapete de encaixe do Dedé, sobrou um lugar comprido em pé", o lugar vazio, alto e estreito, pulsa; a peça deitada espera ao lado. No "Ela cabe assim?", pausa com a peça deitada sobre o lugar, sobrando para fora. No "Ih, não coube!", o Dedé fala. No "Então o Dedé gira a peça", a peça gira um quarto de volta em torno do centro. No "Em pé, ela encaixa certinho!", a peça desce no lugar. No "Tem um quadrado tracejado e duas peças.", troca para o visual do jogo: o quadrado tracejado na grade e as duas peças fora dele. No "Será que as duas cobrem o quadrado, sem buraco?", pausa final; as peças não se mexem.
+**Na tela:** No "No tapete de encaixe do Dedé, sobrou um lugar comprido em pé", o lugar vazio, alto e estreito, pulsa; a peça deitada espera ao lado. No "Ela cabe assim?", pausa com a peça deitada sobre o lugar, sobrando para fora. No "Ih, não coube!", o Dedé fala. No "Então o Dedé gira a peça", a peça gira um quarto de volta em torno do centro. No "Em pé, ela encaixa certinho!", a peça desce no lugar. No "Tem um quadrado tracejado e duas peças.", troca para o visual do jogo: o quadrado tracejado na grade e as duas peças fora dele. No "Será que as duas cobrem o quadrado, sem buraco?", pausa final; as peças não se mexem. No "Agora é a sua vez!", Helena em plano médio ao lado das peças fora do quadrado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] No tapete de encaixe do Dedé, sobrou um lugar comprido em pé, e a última peça estava deitada. [curious] Ela cabe assim? [short pause] [thoughtful] Ih, não coube! [engaging, energetic, conversational voice] Deitada, ela fica sobrando para fora. Então o Dedé gira a peça e testa de novo. [pleased, lively voice] Em pé, ela encaixa certinho! Quando a peça não cabe deitada, dá para girar e testar em pé. [upbeat, encouraging voice] Agora é a sua vez. Tem um quadrado tracejado e duas peças. Será que as duas cobrem o quadrado, sem buraco? [short pause] Para descobrir, toque em Próxima parte.
+[engaging, energetic, conversational voice] No tapete de encaixe do Dedé, sobrou um lugar comprido em pé, e a última peça estava deitada. [curious] Ela cabe assim? [short pause] [thoughtful] Ih, não coube! [engaging, energetic, conversational voice] Deitada, ela fica sobrando para fora. Então o Dedé gira a peça e testa de novo. [pleased, lively voice] Em pé, ela encaixa certinho! Quando a peça não cabe deitada, dá para girar e testar em pé. [upbeat, encouraging voice] Vamos experimentar outro encaixe? Tem um quadrado tracejado e duas peças. Será que as duas cobrem o quadrado, sem buraco? [short pause] [upbeat, encouraging voice] Agora é a sua vez! Encaixe as duas peças para cobrir o quadrado.
 ```
 
 ## Faça você

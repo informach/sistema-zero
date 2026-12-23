@@ -33,19 +33,19 @@
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] A Debinha está jogando um jogo de trilha. O pino dela está na casa do começo, e ela tirou três no dado. [curious] Até onde o pino vai? [short pause] [curious] Posso contar a casa do começo? [engaging, energetic, conversational voice] Repare, Zappy: a casa onde o pino está não conta. Ela é o começo, e ali ainda não teve nenhum passo. Cada pulo para a casa vizinha é um passo. [confident, clear, unhurried voice] Um, dois, três. [pleased, lively voice] Olha só onde o pino parou: três pulos, três passos. [upbeat, encouraging voice] Mostre com o dedo: pule de casa em casa e conte junto, um, dois, três. [short pause] Agora toque em Próxima parte.
+[upbeat, welcoming voice] A Debinha está jogando um jogo de trilha. O pino dela está na casa do começo, e ela tirou três no dado. [curious] Até onde o pino vai? [short pause] [curious] Posso contar a casa do começo? [engaging, energetic, conversational voice] Repare, Zappy: a casa onde o pino está não conta. Ela é o começo, e ali ainda não teve nenhum passo. Cada pulo para a casa vizinha é um passo. [confident, clear, unhurried voice] Um, dois, três. [pleased, lively voice] Olha só onde o pino parou: três pulos, três passos. [upbeat, encouraging voice] Mostre com o dedo: pule de casa em casa e conte junto, um, dois, três. [short pause] Agora imagine que o caminho é feito de pedras.
 ```
 
 ## Parte 2 · Pedra por pedra
 
 **Clipe:** `video-6-exemplo`
 
-**Na tela:** No "No jardim, tem uma fila de pedras", visual do jogo: a fila de pedras no jardim, com Debinha na pedra do começo. No "dá para pular com o dedo", a mão de Helena aparece ao lado da fila, sem pular. No "Onde o último pulo para", a pedra do começo continua marcada como começo. No "A Debinha vai avançar dois espaços.", as pedras ficam paradas; nenhuma ganha número. No "Até onde ela chega?", pausa final com Debinha na pedra do começo.
+**Na tela:** No "No jardim, tem uma fila de pedras", visual do jogo: a fila de pedras no jardim, com Debinha na pedra do começo. No "dá para pular com o dedo", a mão de Helena aparece ao lado da fila, sem pular. No "Onde o último pulo para", a pedra do começo continua marcada como começo. No "A Debinha vai avançar dois espaços.", as pedras ficam paradas; nenhuma ganha número. No "Até onde ela chega?", pausa final com Debinha na pedra do começo. No "Agora é a sua vez!", Helena em plano médio ao lado da trilha com a Debinha no começo.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] No jogo de trilha, o pino só conta um passo quando sai do lugar. Vamos brincar de ser o pino? No jardim, tem uma fila de pedras, e a Debinha está na primeira, a pedra do começo. Ela vai avançar pulando de pedra em pedra. Para não se perder, dá para pular com o dedo e contar cada pulo. Onde o último pulo para, é ali que ela chega. [upbeat, encouraging voice] Agora é a sua vez. A Debinha vai avançar dois espaços. [curious] Até onde ela chega? Mostre com o dedo. [short pause] Para descobrir, toque em Próxima parte.
+[engaging, energetic, conversational voice] No jogo de trilha, o pino só conta um passo quando sai do lugar. Vamos brincar de ser o pino? No jardim, tem uma fila de pedras, e a Debinha está na primeira, a pedra do começo. Ela vai avançar pulando de pedra em pedra. Para não se perder, dá para pular com o dedo e contar cada pulo. Onde o último pulo para, é ali que ela chega. [upbeat, encouraging voice] Olhe o caminho da Debinha. A Debinha vai avançar dois espaços. [curious] Até onde ela chega? Mostre com o dedo. [short pause] [upbeat, encouraging voice] Agora é a sua vez! Leve a Debinha dois pulos adiante.
 ```
 
 ## Faça você

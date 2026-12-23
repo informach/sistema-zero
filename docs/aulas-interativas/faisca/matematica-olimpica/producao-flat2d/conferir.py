@@ -5,8 +5,8 @@
 1. Todo clipe dos roteiros está no cenas.json, e o cenas.json não tem clipe que os roteiros não têm.
 2. Toda âncora do cenas.json (planos e eventos) e do storyboard existe literalmente na fala do clipe.
 3. A fala de cada roteiro é igual ao .elevenlabs.txt (partes separadas por [long pause]).
-4. Cada [short pause] da fala tem uma pausa de participação marcada (pausaS) no clipe, e o último
-   momento de cada clipe é uma pausa: o vídeo termina com a vez da criança.
+4. Cada [short pause] da fala tem uma pausa de participação marcada (pausaS) no clipe, com uma espera final
+   antes da entrega do desafio à criança.
 5. Cada citação do Na tela existe na fala da parte.
 6. Cada "rever" do Faça você (o botão Rever do jogo, catálogo do core) cita frases ditas na aula.
 7. Elenco Helena, Dedé, Debinha e, quando tem função, o Zappy (regras em zappy_no_video.py); poses, planos e
@@ -120,9 +120,18 @@ def main():
             depois = fala[fala.index(ancora) + len(ancora):]
             if '[short pause]' not in depois:
                 erro(f'{chave}: a pausa marcada em "{ancora}" não tem [short pause] depois dela')
-        ultima = c['eventos'][-1]['ancora'] if c['eventos'] else None
-        if ultima not in com_pausa:
-            erro(f'{chave}: o último momento não é uma pausa de participação')
+        if re.search(r'\b(?:toque|clique|aperte|pressione)\s+(?:em|na|no)\s+(?:o botão |botão )?[“"]?próxima parte', fala, re.I):
+            erro(f'{chave}: deixe a navegação para a plataforma')
+        momentos = list(dict.fromkeys(e['ancora'] for e in c['eventos']))
+        if rot['aula'] >= 4 and chave.endswith('-exemplo'):
+            convite = 'Agora é a sua vez!'
+            if (fala.count(convite) != 1 or convite not in fala.rsplit('[short pause]', 1)[-1]
+                    or not momentos or momentos.pop() != convite
+                    or not c['planos'] or c['planos'][-1]['ancora'] != convite
+                    or c['planos'][-1]['plano'] != 'medio'):
+                erro(f'{chave}: após a espera, encerrar com a professora em plano médio e “{convite}”')
+        if not momentos or momentos[-1] not in com_pausa:
+            erro(f'{chave}: falta a pausa de participação antes do encerramento')
         if not c.get('terminaEm'):
             erro(f'{chave}: sem terminaEm')
         # 7. vocabulário

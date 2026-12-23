@@ -8,7 +8,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/11-chance.roteiro.md). As â
 
 ## Clipe video-11-ideia · O que está lá dentro
 
-Duração estimada: 42 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`
+Duração estimada: 45 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Duração estimada: 42 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-11-exemplo · Quando só tem um tipo
 
-Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`
+Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -40,12 +40,13 @@ Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Quando só tem um tipo, vai sair esse tipo, com certeza.” | medio | Saco parado. | Helena `apresentar` (satisfeita) | tudo | nomear a ideia |
 | 6 | “Mas na caixa misturada” | comparacao | Lado a lado: o saco só com bolas e a caixa misturada da parte anterior, no mesmo tamanho. | Helena `apontar-e` (atencao) | os dois recipientes | comparar |
 | 7 | “é um talvez” | comparacao | Na caixa misturada, uma bola e um carrinho acendem alternados. | Helena `apresentar` (duvida) | saco | nomear a ideia |
-| 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 11. | Helena `apresentar` (curiosa) | palco | ponte |
+| 8 | “Olhe dentro desta sacola.” | medio (fusao) | Fusão para o palco do jogo da aula 11. | Helena `apresentar` (curiosa) | palco | ponte |
 | 9 | “A sacola tem três estrelas.” | conjunto | A sacola em corte com três estrelas e os dois cestos vazios. | Helena `apontar-d` (atencao) | cestos | apresentar o caso |
 | 10 | “O que pode sair dela, e o que não pode?” | conjunto | Nenhum cartão vai para os cestos. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 11 | “Agora é a sua vez!” | medio | Helena em plano médio ao lado dos cestos vazios e da sacola | Helena `apresentar` (satisfeita) | desafio | convidar |
 
 **Voz do Dedé:** “Eu vou pegar uma coisa sem olhar!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** a sacola com três estrelas e os dois cestos vazios.
+**Último quadro:** a sacola com três estrelas e os dois cestos vazios, com a Helena em plano médio ao lado do desafio.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `sala-tapete`, objetos `saco-em-corte`, `bola-lisa`, `caixa-em-corte`, `carrinho-de-brinquedo`, `sacola-do-jogo`, `estrela`, `cesto-pode`, `cesto-nao-pode`. O que falta desenhar está no [README](README.md).

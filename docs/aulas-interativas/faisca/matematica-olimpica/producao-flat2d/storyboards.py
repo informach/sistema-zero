@@ -180,8 +180,9 @@ CLIPES = {
    L('Falar e fazer junto ajuda a sentir o pedacinho que volta.', 'medio', 'voltar à professora e preparar a fila', 'h:apresentar', 'fundo', 'orientar', 'nenhum', 'cena'),
    L('Palma. Toque na mesa. Palma. Toque na mesa.', 'detalhe', 'montar a fila com uma carta e um som por gesto', 'h:repouso', 'cartas anteriores', 'marcar o ritmo', 'aparecer', 'fila-de-gestos'),
    L('E agora, qual é o próximo gesto?', 'detalhe', 'mostrar os quatro gestos e a quinta carta com interrogação até o fim. **pausa de 4 s**', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'fila-de-gestos', 4),
+   L('Agora é a sua vez!', 'medio', 'Helena em plano médio ao lado das cinco cartas com a última em aberto', 'h:apresentar/satisfeita', 'desafio', 'convidar', 'nenhum', 'cena'),
   ],
-  terminaEm='a fila palma, toque, palma, toque com a interrogação até o fim, também durante "Guarde o seu palpite"'),
+  terminaEm='a fila palma, toque, palma, toque e a interrogação no quinto lugar, com a Helena em plano médio ao lado do desafio'),
 
  # ───────────── Aula 5 · A forma continua quando gira (Dedé)
  'video-5-ideia': dict(
@@ -207,10 +208,11 @@ CLIPES = {
    L('Vamos contar de novo: um, dois, três, quatro lados', 'detalhe', 'Os lados acendem de novo, um a cada número.', 'h:contar-dedos/atencao', 'lados já contados', 'conferir', 'contar', 'lados'),
    L('A ponta mudou de lugar, mas a forma continua a mesma', 'comparacao', 'Lado a lado, no mesmo tamanho: o quadrado deitado e o girado.', 'h:apresentar/descoberta', 'os dois quadrados', 'nomear a ideia', 'comparar', 'quadrados'),
    L('É como você dando uma cambalhota', 'proximo', 'Desenho de 2 a 3 s: Dedé de cabeça para baixo na cambalhota, sorrindo.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', None, 'corte'),
-   L('Agora é a sua vez, com um triângulo.', 'medio', 'Fusão para o palco do jogo da aula 5: um triângulo grande, sem números.', 'h:apresentar/curiosa', 'triângulo', 'ponte', 'troca-estado', 'palco-do-jogo', None, 'fusao'),
+   L('Olhe este triângulo.', 'medio', 'Fusão para o palco do jogo da aula 5: um triângulo grande, sem números.', 'h:apresentar/curiosa', 'triângulo', 'ponte', 'troca-estado', 'palco-do-jogo', None, 'fusao'),
    L('Quantos lados ele tem? E se ele girar?', 'conjunto', 'O triângulo parado, nenhum lado aceso. **pausa de 3 s**', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'nenhum', 'triangulo', 3),
+   L('Agora é a sua vez!', 'medio', 'Helena em plano médio ao lado do triângulo sem marcações', 'h:apresentar/satisfeita', 'desafio', 'convidar', 'nenhum', 'cena'),
   ],
-  terminaEm='o triângulo do jogo parado, sem lados acesos nem números'),
+  terminaEm='o triângulo do jogo parado, sem lados acesos nem números, com a Helena em plano médio ao lado do desafio'),
 
  # ───────────── Aula 6 · Do começo até o destino (Debinha)
  'video-6-ideia': dict(
@@ -237,8 +239,9 @@ CLIPES = {
    L('Onde o último pulo para, é ali que ela chega.', 'conjunto', 'A pedra do começo continua marcada como começo; nenhuma outra ganha número.', 'h:apresentar/atencao', 'pedras', 'nomear a ideia', 'nenhum', 'fila-de-pedras'),
    L('A Debinha vai avançar dois espaços.', 'conjunto', 'As pedras paradas.', 'h:apontar-d/atencao b:repouso', 'tudo', 'apresentar o caso', 'nenhum', 'fila-de-pedras'),
    L('Até onde ela chega? Mostre com o dedo.', 'conjunto', 'Debinha parada na pedra do começo. **pausa de 3 s**', 'h:escuta/curiosa b:pensar', 'tudo', 'passar a vez', 'nenhum', 'fila-de-pedras', 3),
+   L('Agora é a sua vez!', 'medio', 'Helena em plano médio ao lado da trilha com a Debinha no começo', 'h:apresentar/satisfeita', 'desafio', 'convidar', 'nenhum', 'cena'),
   ],
-  terminaEm='Debinha na pedra do começo, nenhuma pedra numerada'),
+  terminaEm='Debinha na pedra do começo, nenhuma pedra numerada, com a Helena em plano médio ao lado do desafio'),
 
  # ───────────── Aula 7 · Peças que formam outra figura (Dedé)
  'video-7-ideia': dict(
@@ -265,11 +268,12 @@ CLIPES = {
    L('Ih, não coube!', 'superior', 'Dedé fala; a peça volta para o lado do lugar.', 'd:falando/duvida', 'o resto do tapete', 'reagir ao teste', 'mover', 'peca'),
    L('Então o Dedé gira a peça e testa de novo.', 'superior', 'A peça gira um quarto de volta em torno do próprio centro.', 'h:apresentar/atencao d:agachado', 'o resto do tapete', 'mostrar a estratégia', 'mover', 'peca'),
    L('Em pé, ela encaixa certinho!', 'superior', 'A peça desce no lugar.', 'h:apresentar/satisfeita d:comemorar', 'tapete', 'mostrar o resultado', 'mover', 'peca'),
-   L('Agora é a sua vez.', 'medio', 'Fusão para o palco do jogo da aula 7.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', None, 'fusao'),
+   L('Vamos experimentar outro encaixe?', 'medio', 'Fusão para o palco do jogo da aula 7.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', None, 'fusao'),
    L('Tem um quadrado tracejado e duas peças.', 'superior', 'A grade do jogo com o quadrado tracejado e as duas peças fora dele.', 'h:apontar-d/atencao', 'grade', 'apresentar o caso', 'aparecer', 'quadrado-e-pecas'),
    L('Será que as duas cobrem o quadrado, sem buraco?', 'superior', 'As peças não se mexem. **pausa de 3 s**', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'nenhum', 'quadrado-e-pecas', 3),
+   L('Agora é a sua vez!', 'medio', 'Helena em plano médio ao lado das peças fora do quadrado', 'h:apresentar/satisfeita', 'desafio', 'convidar', 'nenhum', 'cena'),
   ],
-  terminaEm='o quadrado tracejado vazio e as duas peças fora dele'),
+  terminaEm='o quadrado tracejado vazio e as duas peças fora dele, com a Helena em plano médio ao lado do desafio'),
 
  # ───────────── Aula 8 · Comparar com o mesmo começo (Debinha, com o Dedé)
  'video-8-ideia': dict(
@@ -298,11 +302,12 @@ CLIPES = {
    L('Um, dois, três, quatro.', 'superior', 'Os blocos da azul acendem quando o número é falado.', 'h:contar-dedos/atencao', 'blocos da rosa', 'contar', 'contar', 'blocos-azul'),
    L('a do Dedé tem um bloco a mais', 'comparacao', 'As duas barras de blocos lado a lado, na mesma escala; o quarto bloco ganha contorno.', 'h:apontar-d/descoberta d:comemorar', 'as duas barras', 'mostrar o resultado', 'comparar', 'bloco-a-mais'),
    L('Blocos iguais, um do lado do outro, sem espaço', 'superior', 'Barras paradas.', 'h:apresentar/satisfeita', 'tudo', 'nomear a ideia', 'nenhum', 'blocos'),
-   L('Agora é a sua vez.', 'medio', 'Fusão para o palco do jogo da aula 8.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', None, 'fusao'),
+   L('Olhe estas fitas.', 'medio', 'Fusão para o palco do jogo da aula 8.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', None, 'fusao'),
    L('Tem duas fitas, cada uma começando num lugar.', 'superior', 'As duas fitas com começos diferentes e a linha de partida.', 'h:apontar-d/atencao', 'fitas', 'apresentar o caso', 'aparecer', 'fitas'),
    L('Qual é a mais comprida?', 'superior', 'As fitas não se mexem. **pausa de 3 s**', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'nenhum', 'fitas', 3),
+   L('Agora é a sua vez!', 'medio', 'Helena em plano médio ao lado das fitas ainda desalinhadas', 'h:apresentar/satisfeita', 'desafio', 'convidar', 'nenhum', 'cena'),
   ],
-  terminaEm='as duas fitas desalinhadas e a linha de partida vazia'),
+  terminaEm='as duas fitas desalinhadas e a linha de partida vazia, com a Helena em plano médio ao lado do desafio'),
 
  # ───────────── Aula 9 · Antes, depois e o que se repete no dia (Dedé)
  'video-9-ideia': dict(
@@ -328,11 +333,12 @@ CLIPES = {
    L('o dia do começo ainda não passou', 'detalhe', 'O dia um fica cinza.', 'h:apontar-d/atencao', 'fileira', 'nomear a ideia', 'troca-estado', 'dia-um'),
    L('Um risquinho, dois risquinhos.', 'detalhe', 'O dia dois ganha um risquinho e depois o dia três ganha outro, quando a fala diz.', 'h:contar-dedos/atencao', 'dias já marcados', 'contar', 'contar', 'dias'),
    L('Passaram dois dias até a borboleta sair.', 'detalhe', 'Os dois risquinhos ganham contorno.', 'h:apresentar/satisfeita d:comemorar', 'tudo', 'mostrar o resultado', 'contorno', 'risquinhos'),
-   L('Agora é a sua vez, com uma sementinha.', 'medio', 'Fusão para o palco do jogo da aula 9.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', None, 'fusao'),
+   L('Vamos ver como cresce uma sementinha?', 'medio', 'Fusão para o palco do jogo da aula 9.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', None, 'fusao'),
    L('As figuras estão misturadas.', 'conjunto', 'Três figuras da sementinha embaralhadas e três lugares vazios em fila.', 'h:apontar-d/atencao', 'figuras', 'apresentar o caso', 'aparecer', 'figuras-e-lugares'),
    L('O que acontece primeiro?', 'conjunto', 'O primeiro lugar pulsa; nenhuma figura se mexe. **pausa de 3 s**', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'primeiro-lugar', 3),
+   L('Agora é a sua vez!', 'medio', 'Helena em plano médio ao lado das figuras embaralhadas', 'h:apresentar/satisfeita', 'desafio', 'convidar', 'nenhum', 'cena'),
   ],
-  terminaEm='as três figuras da sementinha embaralhadas e o primeiro lugar vazio pulsando'),
+  terminaEm='as três figuras da sementinha embaralhadas e o primeiro lugar vazio pulsando, com a Helena em plano médio ao lado do desafio'),
 
  # ───────────── Aula 10 · O que as pistas deixam escolher (Debinha, com o Dedé)
  'video-10-ideia': dict(
@@ -360,11 +366,12 @@ CLIPES = {
    L('A bola listrada combina com as duas pistas!', 'detalhe', 'A bola listrada fica com contorno forte, ligada aos dois cartões.', 'h:apresentar/satisfeita b:comemorar', 'tudo', 'mostrar o resultado', 'contorno', 'bola-listrada'),
    L('E o dado, não serve?', 'detalhe', 'O Zappy aparece do lado oposto à bola listrada, olha o dado e fala.', 'h:escuta/curiosa z:falando/duvida', 'bola listrada', 'dúvida curta do Zappy', 'aparecer', 'zappy'),
    L('o dado tem listras, mas não é redondo.', 'detalhe', 'O dado acende só com o cartão das listras e apaga.', 'h:apontar-d/duvida', 'bola listrada', 'mostrar o erro comum', 'troca-estado', 'dado-listrado'),
-   L('Agora é a sua vez.', 'medio', 'Fusão para o palco do jogo da aula 10.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', None, 'fusao'),
+   L('Aqui vai outra pista.', 'medio', 'Fusão para o palco do jogo da aula 10.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', None, 'fusao'),
    L('A pista diz: tem três lados.', 'conjunto', 'O cartão da pista e as três peças do jogo: círculo, quadrado e triângulo.', 'h:apontar-d/atencao', 'peças', 'apresentar o caso', 'aparecer', 'pista-e-pecas'),
    L('Qual peça combina?', 'conjunto', 'Nada acende. **pausa de 3 s**', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'nenhum', 'pista-e-pecas', 3),
+   L('Agora é a sua vez!', 'medio', 'Helena em plano médio ao lado das três peças sem destaque', 'h:apresentar/satisfeita', 'desafio', 'convidar', 'nenhum', 'cena'),
   ],
-  terminaEm='o cartão "três lados" e as três peças, nenhuma em destaque'),
+  terminaEm='o cartão "três lados" e as três peças, nenhuma em destaque, com a Helena em plano médio ao lado do desafio'),
 
  # ───────────── Aula 11 · Pode, não pode, vai acontecer (Dedé)
  'video-11-ideia': dict(
@@ -392,11 +399,12 @@ CLIPES = {
    L('Quando só tem um tipo, vai sair esse tipo, com certeza.', 'medio', 'Saco parado.', 'h:apresentar/satisfeita', 'tudo', 'nomear a ideia', 'nenhum', 'saco'),
    L('Mas na caixa misturada', 'comparacao', 'Lado a lado: o saco só com bolas e a caixa misturada da parte anterior, no mesmo tamanho.', 'h:apontar-e/atencao', 'os dois recipientes', 'comparar', 'comparar', 'saco-e-caixa'),
    L('é um talvez', 'comparacao', 'Na caixa misturada, uma bola e um carrinho acendem alternados.', 'h:apresentar/duvida', 'saco', 'nomear a ideia', 'troca-estado', 'caixa'),
-   L('Agora é a sua vez.', 'medio', 'Fusão para o palco do jogo da aula 11.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', None, 'fusao'),
+   L('Olhe dentro desta sacola.', 'medio', 'Fusão para o palco do jogo da aula 11.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', None, 'fusao'),
    L('A sacola tem três estrelas.', 'conjunto', 'A sacola em corte com três estrelas e os dois cestos vazios.', 'h:apontar-d/atencao', 'cestos', 'apresentar o caso', 'aparecer', 'sacola-e-cestos'),
    L('O que pode sair dela, e o que não pode?', 'conjunto', 'Nenhum cartão vai para os cestos. **pausa de 3 s**', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'nenhum', 'sacola-e-cestos', 3),
+   L('Agora é a sua vez!', 'medio', 'Helena em plano médio ao lado dos cestos vazios e da sacola', 'h:apresentar/satisfeita', 'desafio', 'convidar', 'nenhum', 'cena'),
   ],
-  terminaEm='a sacola com três estrelas e os dois cestos vazios'),
+  terminaEm='a sacola com três estrelas e os dois cestos vazios, com a Helena em plano médio ao lado do desafio'),
 
  # ───────────── Aula 12 · Mostre como você descobriu (Debinha e Dedé)
  'video-12-ideia': dict(
@@ -422,11 +430,12 @@ CLIPES = {
    L('Como você mostra que dois grupos têm o mesmo tanto?', 'conjunto', 'Tudo parado. **pausa de 3 s**', 'h:escuta/curiosa b:pensar', 'tudo', 'prever', 'nenhum', 'cena', 3),
    L('apontando os pares, contando nos dedos ou falando o que você viu', 'comparacao', 'Três pequenos quadros entram um a um: a mão apontando um par, os dedos levantados e Debinha falando.', 'h:apresentar/atencao', 'quadros já postos', 'mostrar jeitos de explicar', 'aparecer', 'tres-quadros'),
    L('Mostrar como descobriu ajuda todo mundo a entender a sua ideia.', 'medio', 'Os três quadros parados.', 'h:apresentar/satisfeita b:comemorar', 'tudo', 'nomear a ideia', 'nenhum', 'tres-quadros'),
-   L('Agora é a sua vez.', 'medio', 'Fusão para o palco do jogo da aula 12.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', None, 'fusao'),
+   L('Vamos comparar estas duas filas?', 'medio', 'Fusão para o palco do jogo da aula 12.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', None, 'fusao'),
    L('A fila de cima é mais comprida.', 'conjunto', 'Cinco peças em cima, em fila comprida, e cinco embaixo, juntinhas.', 'h:apontar-d/atencao', 'peças', 'apresentar o caso', 'aparecer', 'duas-filas'),
    L('Faça pares para descobrir.', 'conjunto', 'Nenhuma linha liga as peças. **pausa de 3 s**', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'nenhum', 'duas-filas', 3),
+   L('Agora é a sua vez!', 'medio', 'Helena em plano médio ao lado das duas filas sem pares marcados', 'h:apresentar/satisfeita', 'desafio', 'convidar', 'nenhum', 'cena'),
   ],
-  terminaEm='as duas filas de cinco peças, sem nenhum par ligado'),
+  terminaEm='as duas filas de cinco peças, sem nenhum par ligado, com a Helena em plano médio ao lado do desafio'),
 }
 
 # BNCC (Educação Infantil e 1º ano) e o que cada aula prepara para as olimpíadas. O texto das habilidades,

@@ -8,7 +8,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/05-formas.roteiro.md). As â
 
 ## Clipe video-5-ideia · Contar os lados com o dedo
 
-Duração estimada: 39 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Dedé criança `dede-casa`
+Duração estimada: 42 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Duração estimada: 39 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-5-exemplo · Girou e continua quadrado
 
-Duração estimada: 43 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Dedé criança `dede-casa`
+Duração estimada: 45 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,11 +38,12 @@ Duração estimada: 43 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “Vamos contar de novo: um, dois, três, quatro lados” | detalhe | Os lados acendem de novo, um a cada número. | Helena `contar-dedos` (atencao) | lados já contados | conferir |
 | 5 | “A ponta mudou de lugar, mas a forma continua a mesma” | comparacao | Lado a lado, no mesmo tamanho: o quadrado deitado e o girado. | Helena `apresentar` (descoberta) | os dois quadrados | nomear a ideia |
 | 6 | “É como você dando uma cambalhota” | proximo (corte) | Desenho de 2 a 3 s: Dedé de cabeça para baixo na cambalhota, sorrindo. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 7 | “Agora é a sua vez, com um triângulo.” | medio (fusao) | Fusão para o palco do jogo da aula 5: um triângulo grande, sem números. | Helena `apresentar` (curiosa) | triângulo | ponte |
+| 7 | “Olhe este triângulo.” | medio (fusao) | Fusão para o palco do jogo da aula 5: um triângulo grande, sem números. | Helena `apresentar` (curiosa) | triângulo | ponte |
 | 8 | “Quantos lados ele tem? E se ele girar?” | conjunto | O triângulo parado, nenhum lado aceso. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “Agora é a sua vez!” | medio | Helena em plano médio ao lado do triângulo sem marcações | Helena `apresentar` (satisfeita) | desafio | convidar |
 
 **Voz do Zappy:** “Olha, virou outra forma!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** o triângulo do jogo parado, sem lados acesos nem números.
+**Último quadro:** o triângulo do jogo parado, sem lados acesos nem números, com a Helena em plano médio ao lado do desafio.
 
 **Acervo usado:** `helena`, `dede-crianca`, `zappy`, cenário `mesa-da-cozinha`, objetos `quadrado-de-papel`, `numeral-grande`, `analogia-cambalhota`, `triangulo-do-jogo`. O que falta desenhar está no [README](README.md).

@@ -849,8 +849,8 @@
         "vez": 1
       },
       "ate": {
-        "fala": "guarde o seu",
-        "offset": 0.12,
+        "fala": "agora é a sua vez",
+        "offset": 0.05,
         "vez": 1
       },
       "zoom": 1.35,
@@ -866,20 +866,35 @@
       "saidaS": 0
     },
     {
-      "plano": "detalhe",
-      "alvo": "carta-4",
+      "plano": "medio",
+      "alvo": "helena",
       "de": {
-        "fala": "guarde o seu",
-        "offset": 0.12,
+        "fala": "agora é a sua vez",
+        "offset": 0.05,
         "vez": 1
       },
-      "zoom": 1.43,
-      "centroX": 1158,
-      "centroY": 474,
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
       "compor": [
         {
-          "ids": ["helena", "debinha-crianca"],
+          "ids": ["debinha-crianca"],
           "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -2,
+          "dy": -101,
+          "escala": 1.75
+        },
+        {
+          "ids": ["cartolina"],
+          "ocultar": true
+        },
+        {
+          "ids": ["carta-0", "carta-1", "carta-2", "carta-3", "carta-4"],
+          "dx": 48,
+          "dy": -32
         }
       ],
       "entradaS": 0,
@@ -962,6 +977,16 @@
       },
       "pose": "palma",
       "segundos": 0.42
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "agora é a sua vez",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.85
     }
   ],
   "som": {
