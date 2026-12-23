@@ -6,7 +6,6 @@ import {
   normalizeExtraFileName,
   normalizeProPath,
   type Project,
-  preloadCourseModels,
   soundManifest,
 } from '#core'
 import {
@@ -18,6 +17,7 @@ import { findExtension } from '#official-extensions'
 import { hasRegionalPintaReference } from '../core/pintaRegionalReference'
 import { buildProAssetBundle } from '../core/proAssets'
 import { criarTransporteDeCenas3D } from '../core/scene3d/transporte'
+import { preloadPlayModels } from '../official-extensions/cena-viva/readyModels'
 import { gameUiFontBootstrapScript, loadGameUiFont } from '../official-extensions/gameUiFont'
 import { resolveGameUiFontId } from '../official-extensions/gameUiFonts/resolve'
 import { buildAssetsRuntime } from '../preview/assetsBridge'
@@ -80,7 +80,7 @@ export async function buildClassicFileMap(
   if (regional && !regionalEngine)
     throw new Error('Este cenário precisa de um só motor: Jogo 2D ou Jogo 2D Avançado.')
   // O site exportado leva o modelo de verdade, não a referência da biblioteca dos cursos.
-  await preloadCourseModels(project.assets, project.files['script.js'])
+  const models = await preloadPlayModels(project.assets, project.files['script.js'])
 
   let rawHtml = project.files['index.html'] ?? ''
   const rawCss = project.files['style.css'] ?? ''
@@ -298,7 +298,7 @@ export async function buildClassicFileMap(
   // nada e gastaria tempo mastigando megabytes de base64.
   const manifest = exportManifest
   const soundsExport = soundManifest(project.assets)
-  const models3dExport = asset3DManifest(project.assets)
+  const models3dExport = asset3DManifest(models)
   let assetsScriptSrc: string | undefined
   if (
     Object.keys(manifest).length > 0 ||
