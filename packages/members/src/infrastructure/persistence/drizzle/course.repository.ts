@@ -39,6 +39,7 @@ function toCourse(row: typeof courses.$inferSelect): Course {
     title: row.title,
     subtitle: row.subtitle,
     description: row.description,
+    trailBadge: row.trailBadge,
     coverImageUrl: row.coverImageUrl,
     presenterName: row.presenterName ?? null,
     presenterPhotoUrl: row.presenterPhotoUrl ?? null,

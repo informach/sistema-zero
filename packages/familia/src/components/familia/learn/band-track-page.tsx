@@ -5,6 +5,7 @@ import type {
   LearnerTracksView,
   LearnerTrackView,
 } from '@sistemazero/core/band-tracks'
+import { TrailBadgeArt } from '@sistemazero/ui/trail-badge'
 import { Check } from 'lucide-react'
 import Link from 'next/link'
 import {
@@ -100,7 +101,7 @@ const TAG_DO_ESTADO: Record<EstadoDoPasso, string> = {
 /**
  * Uma trilha por dentro (Mesa da família, lote 4, prancha Trilha): o caminho "Aprender › Trilhas",
  * o cabeçalho na cor da área com o selo da faixa, "Sugerida, não obrigatória" e "Seu andamento"
- * com "Continuar a trilha"; "O caminho sugerido" numerado, com o estado de cada passo por extenso
+ * com "Continuar a trilha"; "O caminho sugerido" com selos, com o estado de cada passo por extenso
  * (Feito, Em andamento, A seguir, A fazer), misturando cursos e atividades da Biblioteca; ao lado,
  * "Como usar esta trilha" e "Outras trilhas". O curso que a conta não tem leva ao pacote.
  */
@@ -173,7 +174,7 @@ export function BandTrackPage({
             O caminho sugerido
           </h2>
           <ol className="m-0 flex list-none flex-col gap-3 p-0">
-            {passos.map((passo, index) => {
+            {passos.map((passo) => {
               const { kicker, linha } = linhasDoPasso(passo.item)
               const feito = passo.estado === 'feito'
               return (
@@ -189,7 +190,7 @@ export function BandTrackPage({
                   <span
                     aria-hidden
                     className={cn(
-                      'sz-av sz-av-sm',
+                      'relative grid size-12 shrink-0 place-items-center rounded-full',
                       feito
                         ? 'bg-(--ok)'
                         : passo.atual
@@ -197,7 +198,12 @@ export function BandTrackPage({
                           : 'border-2 border-(--linha-forte) bg-card text-muted-foreground',
                     )}
                   >
-                    {feito ? <Check className="size-4" /> : index + 1}
+                    <span className="grid size-10 place-items-center overflow-hidden rounded-full bg-white">
+                      <TrailBadgeArt item={passo.item} />
+                    </span>
+                    {feito ? (
+                      <Check className="absolute right-0 bottom-0 size-4 rounded-full bg-(--ok) text-white" />
+                    ) : null}
                   </span>
                   <span className="flex min-w-0 flex-[1_1_14rem] flex-col gap-0.5">
                     <span className="font-bold text-[0.85rem] text-muted-foreground">{kicker}</span>

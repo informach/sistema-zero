@@ -238,7 +238,7 @@
 
 [interested, animated voice] O sapo quer pular e pular de novo. Tem um bloco que faz isso!
 
-[confident, clear, unhurried voice] Ele mora na gaveta laranja, a das setinhas que dão a volta. É o Repetir. Eu toco nele, e ele encaixa embaixo do Começar.
+[confident, clear, unhurried voice] A mesa está vazia. Primeiro, eu toco na bandeira que pisca, e o Começar entra. Agora, a gaveta laranja, a das setinhas que dão a volta. Este é o Repetir. Eu toco nele, e ele encaixa embaixo do Começar.
 
 [curious] Olha o Repetir com atenção. Tem um espaço vazio dentro dele. O que será que vai ali?
 
@@ -250,7 +250,7 @@
 
 [pleased, lively voice] Dois! O Repetir faz o Pular duas vezes.
 
-[upbeat, encouraging voice] Agora é a sua vez! Ponha o Repetir e, dentro dele, o Pular. Toque na bandeira verde e conte. Funcionou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Toque na bandeira que pisca na mesa. Ponha o Repetir e, dentro dele, o Pular. Toque na bandeira verde, em cima do jogo, e conte. Funcionou? Toque em Verificar projeto.
 
 [long pause]
 
@@ -268,21 +268,33 @@
 
 [long pause]
 
-[interested, animated voice] Se o seu sapo estiver pulando sem parar, toque no botão vermelho, do quadradinho, e ele para.
+[upbeat, welcoming voice] Oi! Lembra do sapo que dança? Toda dança fica melhor com música. Vamos pôr um sino!
 
-[engaging, energetic, conversational voice] Toda dança fica melhor com música. Vamos pôr um sino!
+[confident, clear, unhurried voice] Se o seu sapo estiver pulando sem parar, toque no botão vermelho, do quadradinho. Ele para. Depois, toque no número do Repetir e escolha o três. Assim a dança tem um fim.
 
-[confident, clear, unhurried voice] Na gaveta rosa, este bloco tem um sino. Eu toco nele, e ele encaixa depois do Repetir.
+[interested, animated voice] Na gaveta rosa, este bloco tem um sino. Eu toco nele, e ele encaixa embaixo do Repetir. Olha onde ele ficou: do lado de fora!
 
-[thoughtful] Olha onde ele ficou: do lado de fora. O sapo dá três pulos e, no fim, o sino toca uma vez só.
+[curious] Quando será que o sino vai tocar?
 
-[curious] E se o sino ficar lá dentro? [short pause] Que ideia, Zappy! Eu seguro o sino, levo com o dedo e solto embaixo do Pular. Agora são três pulos e três sinos.
+[pleased, lively voice] Olha o palco! Um pulo, dois pulos, três pulos… e o sino! Ele tocou uma vez só, no fim.
 
-[interested, animated voice] Só um segredo: se o sapo pula sem parar, o final nunca chega. Para ouvir o sino no fim, escolha um número.
+[upbeat, encouraging voice] Agora é a sua vez! Ponha o sino embaixo do Repetir. Toque na bandeira verde e escute. O sino tocou no fim? Toque em Verificar projeto.
 
-[curious] E a sua dança, vai ter o sino dentro ou no fim?
+[long pause]
 
-[upbeat, encouraging voice] Agora é a sua vez! Se quiser, experimente o sino. Toque na bandeira verde e escute. Quando ficar do seu jeito, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
+[pleased, lively voice] O sino tocou no fim da dança. [short pause] E se o sino ficar lá dentro? [short pause] Que ideia, Zappy!
+
+[confident, clear, unhurried voice] Eu seguro o sino, levo com o dedo e solto dentro do Repetir, embaixo do Pular.
+
+[curious] Quantas vezes ele vai tocar agora?
+
+[pleased, lively voice] Olha o palco! Pula e toca, pula e toca, pula e toca! Três pulos e três sinos.
+
+[thoughtful] O que está dentro do Repetir acontece de novo. O que está fora acontece uma vez só.
+
+[curious] E a sua dança, vai ter o sino dentro ou fora?
+
+[upbeat, encouraging voice] Agora é a sua vez! Leve o sino com o dedo e solte onde você quiser. Toque na bandeira verde e escute. Quando ficar do seu jeito, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
 
 [long pause]
 
@@ -298,53 +310,81 @@
 
 [thoughtful] A luz fica de dois jeitos: apagada ou acesa. E cada jeito muda o que a gente faz.
 
-[upbeat, encouraging voice] No jogo também tem uma lâmpada, e ela está apagada. Toque na bandeira verde. Depois, toque na lâmpada e olhe o gato!
+[upbeat, encouraging voice] No jogo também tem uma lâmpada. Toque na bandeira verde, e fica tudo escuro. Depois, toque na lâmpada e olhe o gato!
 
 [long pause]
 
-[interested, animated voice] O jogo começa no escuro. Estes blocos já estão prontos: eles apagam a luz no começo.
+[upbeat, welcoming voice] Vamos montar o jogo da lâmpada! A lâmpada e o gato já estão no palco. A mesa está vazia, e está tudo claro.
 
-[thoughtful] Falta o jeito de acender. Quem vai receber o toque é a lâmpada. Olha: ela está marcada aqui, embaixo do palco.
+[confident, clear, unhurried voice] Toque na bandeirinha clarinha da mesa. Apareceu o Começar, com a lâmpada. O que fica embaixo dele acontece quando o jogo começa.
 
-[confident, clear, unhurried voice] Na gaveta amarela, eu toco no bloco da mãozinha. Ele já vem com a lâmpada.
+[interested, animated voice] Abra a gaveta roxa e toque em Acender. Ele entra embaixo do Começar.
 
-[confident, clear, unhurried voice] Agora, na gaveta roxa, eu toco na lâmpada acesa. Ela encaixa embaixo da mãozinha.
+[thoughtful] Olha o desenho dele: uma lâmpada brilhando. Assim, a luz fica acesa. Só que este jogo começa no escuro!
 
-[curious] O palco ainda está escuro. O que precisa acontecer para a luz acender?
+[confident, clear, unhurried voice] Então, eu toco no desenho da lâmpada. Aparecem duas: a acesa e a apagada. Eu escolho a apagada.
 
-[pleased, lively voice] Alguém precisa tocar na lâmpada!
+[curious] O que vai acontecer com o palco quando eu tocar na bandeira verde?
 
-[upbeat, encouraging voice] Agora é a sua vez! Ponha a mãozinha e, embaixo dela, a lâmpada acesa. Toque na bandeira verde e, depois, na lâmpada do palco. Funcionou? Toque em Verificar projeto.
+[pleased, lively voice] Olha! Ficou tudo escuro. A lâmpada apagou!
+
+[upbeat, encouraging voice] Agora é a sua vez! Toque na bandeirinha da mesa. Na gaveta roxa, pegue o Acender. Toque no desenho da lâmpada. Escolha a apagada. Toque na bandeira verde. Ficou escuro? Toque em Verificar projeto.
 
 [long pause]
 
-[pleased, lively voice] A luz acendeu! Só que o gato nem ligou. Vamos fazer ele acordar!
+[pleased, lively voice] O jogo já começa no escuro. Agora, o seu toque vai acender a luz!
 
-[confident, clear, unhurried voice] Agora quem vai fazer alguma coisa é o gato. Então, primeiro, eu toco no gato, embaixo do palco. Ele ficou marcado.
+[thoughtful] Este grupo aqui apaga a luz quando o jogo começa. Para acender com o toque, a gente faz outro grupo.
 
-[confident, clear, unhurried voice] Na gaveta amarela tem um bloco com a lâmpada brilhando. É o Ao acender. Eu toco nele. E, da gaveta azul, eu ponho o Pular.
+[confident, clear, unhurried voice] Abra a gaveta amarela e toque na mãozinha. É o Ao tocar, e ele veio com a lâmpada. Este bloco espera alguém tocar nela.
+
+[interested, animated voice] Agora, abra a gaveta roxa e toque em Acender. A lâmpada dele já vem acesa. Ele entra embaixo da mãozinha.
+
+[curious] Se ninguém tocar na lâmpada, o palco fica claro ou escuro?
+
+[engaging, energetic, conversational voice] Vamos ver! Bandeira verde: ficou escuro. E continua escuro, esperando. Agora, eu toco na lâmpada. Acendeu!
+
+[upbeat, encouraging voice] Agora é a sua vez! Na gaveta amarela, pegue a mãozinha. Na roxa, pegue o Acender. Toque na bandeira verde. Depois, toque na lâmpada do palco. A luz acendeu? Toque em Verificar projeto.
+
+[long pause]
+
+[upbeat, welcoming voice] Oi! Vamos lembrar do jogo que você montou. Bandeira verde: fica escuro. Um toque na lâmpada, e a luz acende! Só que o gato nem ligou.
+
+[interested, animated voice] Hoje, ele vai acordar quando a luz acender!
+
+[confident, clear, unhurried voice] Quem vai pular é o gato. Então, primeiro, eu toco no gato, aqui embaixo do palco. Ele ficou marcado.
+
+[confident, clear, unhurried voice] Abra a gaveta amarela. Este bloco, com a lâmpada brilhando, é o Ao acender. Eu toco nele, e ele vem com o gato.
+
+[interested, animated voice] Agora, abra a gaveta azul e toque em Pular. Ele entra embaixo do Ao acender.
 
 [thoughtful] A lâmpada espera o seu toque. O gato espera a luz.
 
-[curious] E se a luz ficar apagada, o gato pula?
+[curious] Enquanto estiver escuro, o gato pula ou fica parado?
 
-[pleased, lively voice] Não pula! Ele espera a luz acender.
+[engaging, energetic, conversational voice] Vamos testar! Bandeira verde: tudo escuro, e o gato quietinho. Agora, a lâmpada. Acendeu, e ele pulou!
 
-[upbeat, encouraging voice] Agora é a sua vez! Toque no gato, embaixo do palco. Ponha o Ao acender e, embaixo dele, o Pular. Depois, toque na bandeira verde: fica escuro outra vez. Agora toque na lâmpada do palco. O gato pulou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Toque no gato, embaixo do palco. Na gaveta amarela, pegue o Ao acender. Na azul, pegue o Pular. Toque na bandeira verde. Depois, toque na lâmpada do palco. O gato pulou? Toque em Verificar projeto.
 
 [long pause]
 
 [pleased, lively voice] Eu também acendo, olha só! [short pause] Que luz bonita, Zappy!
 
-[curious] Mostra com o corpo uma coisa que você faz quando o dia clareia!
+[curious] Mostra a carinha que você faz quando o dia clareia!
 
-[interested, animated voice] O gato também pode fazer mais uma coisa no claro. Pode ser uma carinha, ou outro pulo.
+[interested, animated voice] O gato também vai mudar de carinha no claro. Olha os grupos: este apaga, este acende, e este aqui é o do gato.
 
-[confident, clear, unhurried voice] Primeiro, eu toco no bloco Ao acender. Assim, o bloco novo vai para o lugar certo. Depois, eu abro uma gaveta e escolho.
+[confident, clear, unhurried voice] Eu toco no Pular, no grupo do gato. Assim, a próxima peça entra embaixo dele.
 
-[curious] O que o seu gato vai fazer quando a luz chegar?
+[interested, animated voice] Agora, abra a gaveta roxa e toque em Carinha. Ela já vem com um sorriso!
 
-[upbeat, encouraging voice] Agora é a sua vez! Se quiser, toque no Ao acender e ponha mais uma coisa. Toque na bandeira verde e, depois, na lâmpada do palco. Quando ficar do seu jeito, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
+[engaging, energetic, conversational voice] Vamos testar! Bandeira verde: escuro. Um toque na lâmpada. Ele pulou e sorriu!
+
+[confident, clear, unhurried voice] Para trocar o sorriso, eu toco no desenho da carinha. Tem feliz, triste, bravo e surpreso.
+
+[curious] Qual carinha o seu gato vai fazer quando a luz acender?
+
+[upbeat, encouraging voice] Agora é a sua vez! Toque no Pular, no grupo do gato. Na gaveta roxa, pegue a Carinha. Se quiser, escolha outra. Toque na bandeira verde. Depois, toque na lâmpada do palco. Quando ficar do seu jeito, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
 
 [long pause]
 
@@ -364,41 +404,111 @@
 
 [long pause]
 
-[interested, animated voice] Olha o seu jogo: o gato anda, encosta na estrela, e ela foge para a frente. Encostou de novo… e fugiu!
+[upbeat, welcoming voice] Vamos montar o jogo das três estrelas, um pedaço de cada vez! O gato e a estrela já estão no palco. A mesa está vazia.
 
-[curious] E os três lugares aqui de cima, encheram?
+[interested, animated voice] Primeiro, o gato precisa correr. Uma casa, e mais uma.
 
-[thoughtful] Continuam vazios. O jogo ainda não sabe guardar as estrelas.
+[confident, clear, unhurried voice] Toque na bandeirinha clarinha da mesa. Apareceu o Começar, com o gato.
 
-[interested, animated voice] É a mesma estrela. Cada vez que o gato encosta nela, você ganha mais uma lá em cima.
+[confident, clear, unhurried voice] Abra a gaveta laranja e toque em Repetir. Você já conhece este bloco. O que fica dentro dele acontece de novo. E o número dois diz quantas vezes.
 
-[confident, clear, unhurried voice] Este bloco já está pronto. É o Encostar: ele percebe quando o gato chega na estrela. Eu toco nele primeiro.
+[interested, animated voice] Agora, abra a gaveta azul e toque em Andar. Ele entra dentro do Repetir. A seta aponta para a estrela, e o número um é uma casa.
 
-[confident, clear, unhurried voice] Agora, na gaveta verde, eu toco em Ganhar estrela. Ele encaixa no fim da fila do Encostar.
+[curious] Uma casa, repetida duas vezes. Até onde o gato vai?
 
-[curious] O que vai mudar lá em cima quando o gato encostar?
+[pleased, lively voice] Vamos contar no palco! Uma... duas! Ele passou pela estrela, e não aconteceu nada. Por enquanto!
 
-[pleased, lively voice] Vai entrar uma estrela de cada vez!
-
-[upbeat, encouraging voice] Agora é a sua vez! Toque no Encostar e ponha a estrela. Depois, toque na bandeira verde e conte. Funcionou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Toque na bandeirinha da mesa. Na gaveta laranja, pegue o Repetir. Na azul, pegue o Andar. Toque na bandeira verde. O gato andou duas casas? Toque em Verificar projeto.
 
 [long pause]
 
-[pleased, lively voice] Uma, duas, três estrelas… e festa! O seu jogo tem um combinado e tem um final.
+[pleased, lively voice] O gato já anda de novo. Agora ele vai correr do jeito dele: anda e pula, anda e pula!
 
-[curious] Agora fecha os olhos e escuta. [short pause] Quantas palmas eu bati?
+[confident, clear, unhurried voice] Abra a gaveta azul e toque em Pular. Olha onde ele ficou: do lado de fora do Repetir.
 
-[interested, animated voice] Foram três! O som também ajuda a contar.
+[curious] Com o Pular aqui fora, quantos pulos o gato vai dar?
 
-[confident, clear, unhurried voice] Então, cada estrela vai ganhar um som. Eu toco no Encostar. Depois, na gaveta rosa, eu toco no Som.
+[engaging, energetic, conversational voice] Vamos ver! Andou, andou... e pulou uma vez só, no fim.
 
-[thoughtful] Ele ficou no mesmo grupo da estrela. Encostou, acontece tudo o que está ali.
+[interested, animated voice] Eu quero um pulo em cada casa. Então, seguro o Pular, levo com o dedo e solto dentro do Repetir, embaixo do Andar.
 
-[curious] Quantas vezes o som vai tocar no jogo inteiro?
+[confident, clear, unhurried voice] E quero mais uma volta. Eu toco no número dois e escolho o três.
 
-[pleased, lively voice] Três! Um som para cada estrela.
+[pleased, lively voice] Bandeira verde de novo! Anda e pula, um. Anda e pula, dois. Anda e pula, três!
 
-[upbeat, encouraging voice] Agora é a sua vez! Toque no Encostar e ponha o Som. Depois, toque na bandeira verde. Funcionou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Na gaveta azul, pegue o Pular. Leve o Pular com o dedo para dentro do Repetir. Toque no número dois. Escolha o três. Toque na bandeira verde. O gato pulou três vezes? Toque em Verificar projeto.
+
+[long pause]
+
+[upbeat, welcoming voice] Oi! Vamos lembrar do jogo que você montou. Bandeira verde: o gato anda e pula, três vezes. Ele passa pela estrela, e ela nem se mexe.
+
+[interested, animated voice] Hoje, a estrela entra na brincadeira. Quando o gato encostar, ela foge!
+
+[confident, clear, unhurried voice] Quem vai fugir é a estrela. Então, primeiro, eu toco na estrela, aqui embaixo do palco. Ela ficou marcada.
+
+[confident, clear, unhurried voice] Abra a gaveta amarela e toque em Encostar. Ele veio com a estrela e o gato. Este grupo espera os dois se encontrarem.
+
+[interested, animated voice] Agora, abra a gaveta azul e toque em Andar. Ele entra embaixo do Encostar. Este Andar é da estrela: ela vai uma casa para a frente.
+
+[curious] O que a estrela vai fazer quando o gato encostar nela?
+
+[pleased, lively voice] Olha o palco! Encostou, fugiu! Encostou, fugiu! Encostou, fugiu outra vez!
+
+[upbeat, encouraging voice] Agora é a sua vez! Toque na estrela, embaixo do palco. Na gaveta amarela, pegue o Encostar. Na azul, pegue o Andar. Toque na bandeira verde. A estrela fugiu? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] O gato encosta, e a estrela foge. Falta o prêmio!
+
+[interested, animated voice] Olha os três lugares vazios, em cima do jogo. Cada estrela que o gato ganhar aparece ali.
+
+[thoughtful] O prêmio vem quando os dois se encontram. Então, ele fica neste grupo, o do Encostar.
+
+[confident, clear, unhurried voice] Eu toco no Andar deste grupo. Assim, a próxima peça entra embaixo dele.
+
+[interested, animated voice] Agora, abra a gaveta verde e toque em Ganhar estrela. Entrou no lugar certo!
+
+[curious] Mostra nos dedos: quantas estrelas o gato vai ganhar?
+
+[engaging, energetic, conversational voice] Vamos contar no palco! Encostou, uma! Encostou, duas! Encostou, três!
+
+[upbeat, encouraging voice] Agora é a sua vez! Toque no Andar, embaixo do Encostar. Na gaveta verde, pegue o Ganhar estrela. Toque na bandeira verde. Apareceram três estrelas? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] O gato ganha três estrelas! Só que está tudo em silêncio. Vamos pôr um som em cada uma.
+
+[confident, clear, unhurried voice] Eu toco no Ganhar estrela, no grupo do Encostar. A próxima peça entra embaixo dele.
+
+[interested, animated voice] Agora, abra a gaveta rosa e toque em Som. Ele já vem com a palma!
+
+[curious] Quantas palmas você vai ouvir?
+
+[engaging, energetic, conversational voice] Escuta e olha o palco! Uma estrela, uma palma. Duas estrelas, duas palmas. Três estrelas, três palmas!
+
+[thoughtful] As duas peças ficam no mesmo grupo. Por isso, cada estrela vem com a palma dela.
+
+[upbeat, encouraging voice] Agora é a sua vez! Toque no Ganhar estrela. Na gaveta rosa, pegue o Som. Toque na bandeira verde. Ouviu três palmas? Toque em Verificar projeto.
+
+[long pause]
+
+[upbeat, welcoming voice] Oi! Vamos lembrar do seu jogo. Bandeira verde: uma estrela, duas, três! E depois... nada. Falta a festa!
+
+[interested, animated voice] O combinado é assim: juntou três, tem festa. Quem vai comemorar é o gato.
+
+[confident, clear, unhurried voice] Então, primeiro, eu toco no gato, aqui embaixo do palco.
+
+[confident, clear, unhurried voice] Abra a gaveta amarela e toque em Juntar. Ele tem o gato, a estrela e o número um.
+
+[interested, animated voice] Agora, abra a gaveta verde e toque em Fim. Ele entra embaixo do Juntar.
+
+[engaging, energetic, conversational voice] Vamos testar com o um. Encostou, ganhou uma... e já acabou! Foi cedo demais.
+
+[curious] Que número eu ponho para a festa esperar as três estrelas?
+
+[pleased, lively voice] O três! Eu toco no um e escolho o três. Bandeira verde de novo! Uma... duas... três! Festa!
+
+[upbeat, encouraging voice] Agora é a sua vez! Toque no gato, embaixo do palco. Na gaveta amarela, pegue o Juntar. Na verde, pegue o Fim. Toque no número um do Juntar. Escolha o três. Toque na bandeira verde. Teve festa com três estrelas? Toque em Verificar projeto.
 
 [long pause]
 
@@ -410,7 +520,7 @@
 
 [curious] O que você acha: o combinado mudou ou continua igual?
 
-[pleased, lively voice] Continua igual! Só o lugar mudou.
+[pleased, lively voice] Continua igual! Olha o palco: uma, duas, três... festa! Só o lugar mudou.
 
 [upbeat, encouraging voice] Agora é a sua vez! Escolha o lugar e toque na bandeira verde para ver.
 
@@ -432,43 +542,71 @@
 
 [long pause]
 
-[interested, animated voice] Este pedaço do jogo já está pronto: encostou na estrela, ganhou. Só que o gato está parado lá longe!
+[upbeat, welcoming voice] Olha o palco! Agora o gato e a estrela ficam em cima de uma mesa. E aqui do lado, o lugar dos blocos está vazio.
 
-[thoughtful] Você já sabe fazer ele andar. Qual bloco vem primeiro?
+[curious] A estrela está perto ou longe do gato?
 
-[confident, clear, unhurried voice] É o Começar, da gaveta amarela, o da bandeira. Eu toco nele, e ele vai para a mesa de montar. Embaixo dele vai o Andar, da gaveta azul.
+[pleased, lively voice] Está longe! Conta as casas comigo. Uma... duas.
 
-[curious] Comece no gato. Conte cada casa em que ele vai pisar, até a da estrela. De quantos Andar ele precisa?
+[confident, clear, unhurried voice] Toque na bandeirinha clarinha, no lugar dos blocos. Apareceu o Começar, com o gato.
 
-[reassuring, encouraging voice] Dois! Uma casa e, depois, a da estrela. Se ele parar antes, tudo bem: é só pôr mais um Andar.
+[interested, animated voice] Abra a gaveta azul e toque em Andar. A seta aponta para o lado da estrela. O número um é uma casa.
 
-[upbeat, encouraging voice] Agora é a sua vez! Ponha o Começar e leve o gato até a estrela. Toque na bandeira verde para ver. Funcionou? Toque em Verificar projeto.
+[engaging, energetic, conversational voice] Vou testar assim. Bandeira verde: andou uma casa. Chegou mais perto, mas ainda falta uma!
+
+[confident, clear, unhurried voice] Então, eu toco no um e escolho o dois.
+
+[pleased, lively voice] Bandeira verde de novo! Uma... duas! Chegou à estrela!
+
+[upbeat, encouraging voice] Agora é a sua vez! Toque na bandeirinha clarinha que pisca. Na gaveta azul, pegue o Andar. Mude o um para dois. Toque na bandeira verde. O gato chegou à estrela? Toque em Verificar projeto.
 
 [long pause]
 
-[pleased, lively voice] O gato chegou na estrela! Agora ele vai responder ao seu toque.
+[pleased, lively voice] O gato chega à estrela! E depois... nada. Vamos fazer essa chegada valer!
 
-[curious] Na mesa, ele também sabe pular? [short pause] Vamos descobrir, Zappy!
+[confident, clear, unhurried voice] Abra a gaveta amarela e toque em Encostar. Ele veio com o gato e a estrela. Este grupo espera os dois se encontrarem.
 
-[confident, clear, unhurried voice] Na gaveta amarela, o bloco da mãozinha: Ao tocar. E, embaixo dele, o Pular, da gaveta azul. São os mesmos blocos de antes.
+[interested, animated voice] Agora, abra a gaveta verde e toque em Ganhar estrela. Ele entra embaixo do Encostar.
 
-[curious] Quando o gato pula, ele sai de cima da mesa. Aponta para onde ele vai!
+[interested, animated voice] Na gaveta rosa, eu toco em Som. Ele entra logo depois, e já vem com a palma.
 
-[pleased, lively voice] Para cima! Depois, ele volta para a mesa.
+[curious] Quando é que a palma vai tocar: no começo ou na chegada?
 
-[upbeat, encouraging voice] Agora é a sua vez! Ponha a mãozinha e, embaixo dela, o Pular. Toque na bandeira verde e, depois, no gato. Funcionou? Toque em Verificar projeto.
+[engaging, energetic, conversational voice] Vamos testar! Uma casa, duas casas... encostou! Ganhou a estrela, e a palma tocou na chegada!
+
+[upbeat, encouraging voice] Agora é a sua vez! Na gaveta amarela, pegue o Encostar. Na verde, pegue o Ganhar estrela. Na rosa, pegue o Som. Toque na bandeira verde. O gato ganhou a estrela? Toque em Verificar projeto.
+
+[long pause]
+
+[upbeat, welcoming voice] Oi! Vamos lembrar do seu jogo na mesa. Bandeira verde: o gato anda duas casas, encosta na estrela e ganha!
+
+[curious] E se eu tocar no gato, o que ele faz?
+
+[thoughtful] Nada! Toquei, e ele nem se mexeu. É que ainda não tem bloco para isso. Vamos pôr!
+
+[confident, clear, unhurried voice] Abra a gaveta amarela e toque na mãozinha. É o Ao tocar, com o gato. Ele espera o seu dedo.
+
+[interested, animated voice] Agora, abra a gaveta azul e toque em Pular. Ele entra embaixo da mãozinha.
+
+[engaging, energetic, conversational voice] Vamos testar! Primeiro, a bandeira verde. O gato anda e ganha a estrela. Agora, eu toco nele. Pulou! Toco de novo. Pulou outra vez!
+
+[upbeat, encouraging voice] Agora é a sua vez! Na gaveta amarela, pegue a mãozinha. Na azul, pegue o Pular. Toque na bandeira verde. Depois, toque no gato. Ele pulou? Toque em Verificar projeto.
 
 [long pause]
 
 [pleased, lively voice] Olha tudo o que o seu jogo já faz! Quando começa, o gato anda. Quando encosta, ele ganha a estrela. Quando você toca, ele pula.
 
-[engaging, energetic, conversational voice] Você fez o gato andar até a estrela e pular com o seu toque! Agora, quem decide o resto é você!
+[engaging, energetic, conversational voice] Agora, quem decide o resto é você! Vou mudar uma coisa só, para você ver como é.
 
-[interested, animated voice] Dá para trocar o som, pôr uma carinha ou fazer o gato pular de novo.
+[confident, clear, unhurried voice] Eu toco no Pular, para a próxima peça entrar embaixo dele. Abro a gaveta roxa e toco em Carinha.
 
-[curious] Conta para quem está perto de você o que você quer mudar no seu jogo!
+[pleased, lively voice] Bandeira verde. E agora, um toque no gato. Pulou e sorriu!
 
-[reassuring, encouraging voice] Mude uma coisa de cada vez e veja como ficou. Se gostou, deixa assim. Se não gostou, muda de novo!
+[interested, animated voice] Você também pode trocar o som ou fazer o gato pular de novo.
+
+[curious] Conta para quem está perto de você: o que você quer mudar no seu jogo?
+
+[reassuring, encouraging voice] Mude uma coisa de cada vez e veja como ficou. Se não gostou, muda de novo!
 
 [upbeat, encouraging voice] Agora é a sua vez! Quando ficar do seu jeito, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
 

@@ -244,6 +244,8 @@ def main():
             if tipo == 'bloco':
                 ordem, _, cv = resto.partition('-')
                 da_tela(f'{slug}-bloco-{ordem}-{cv.replace("sz_frame_cv_", "").replace("sz_cv_", "")}', c, m, contorno(c['d'][0]))
+            elif tipo == 'variacao':
+                da_tela(f'{slug}-{resto.replace("-sz_cv_", "-")}', c, m, contorno(c['d'][0]))
             elif nome == 'palco':
                 fundo = [q for q in c['d'] if q['t'] == 'caixa' and q['w'] > 500]
                 c['d'] = [*fundo[:1], fundo[-1], *[q for q in c['d'] if q not in fundo]]
@@ -267,6 +269,8 @@ def main():
     arte_toca_que_eu_pulo.gerar()
     import arte_estrela
     arte_estrela.gerar()
+    import arte_de_novo_de_novo
+    arte_de_novo_de_novo.gerar()
     MEDIDAS.write_text(json.dumps(medidas, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
     print(len(list(SAIDA.glob('faisca-cv-*.svg'))), 'peças')
 

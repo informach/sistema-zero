@@ -45,7 +45,8 @@ export async function POST(req: Request) {
         { status: 400 },
       )
     }
-    const preset = scope === 'course' ? 'course-thumb' : 'block-image'
+    const preset =
+      scope === 'badge' ? 'trail-badge' : scope === 'course' ? 'course-thumb' : 'block-image'
     const stored = await optimizeAndStoreImage(file, preset)
     return NextResponse.json(stored)
   } catch (error) {

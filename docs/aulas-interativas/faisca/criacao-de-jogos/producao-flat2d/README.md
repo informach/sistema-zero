@@ -1,18 +1,18 @@
 # Criação de Jogos · Faísca · produção em flat 2D
 
-São sete cursos curtos, com 29 clipes em oito aulas, 348 planos e pouco mais de 26 minutos (tempo estimado pela fala). Eles seguem o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). A revisão que deu forma a esta versão está em [REVIEW.md](REVIEW.md).
+São sete cursos curtos, com 36 clipes em 12 aulas, 469 planos e cerca de 35 minutos (tempo estimado pela fala). Eles seguem o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). A revisão que deu forma a esta versão está em [REVIEW.md](REVIEW.md).
 
 | Ordem | Curso | A ideia | Vídeos | Tempo | Storyboard |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Oi, Gato! | Uma coisa acontece primeiro, a outra depois | a01-p01 a p04 | 3 min 59 s | [abrir](oi-gato.storyboard.md) |
 | 2 | Toca que eu pulo | Nada acontece até alguém tocar | a02-p01 a p04 | 3 min 33 s | [abrir](toca-que-eu-pulo.storyboard.md) |
 | 3 | O caminho da estrela | O caminho e a reação na chegada | a03-p01 a p05 | 2 min 44 s + 1 min 59 s | [abrir](o-caminho-da-estrela.storyboard.md) |
-| 4 | De novo, de novo! | O que está dentro do bloco se repete | a04-p01 a p04 | 3 min 38 s | [abrir](de-novo-de-novo.storyboard.md) |
-| 5 | Acende e apaga | A luz está apagada ou acesa | a05-p01 a p04 | 3 min 32 s | [abrir](acende-e-apaga.storyboard.md) |
-| 6 | Pega três estrelas! | Encostou, ganhou. Juntou três, acabou | a06-p01 a p04 | 3 min 28 s | [abrir](pega-tres-estrelas.storyboard.md) |
-| 7 | Meu jogo na mesa 3D | Juntar o que já sabe | a07-p01 a p04 | 3 min 34 s | [abrir](meu-jogo-na-mesa-3d.storyboard.md) |
+| 4 | De novo, de novo! | O que está dentro do bloco se repete | a04-p01 a p05 | 2 min 28 s + 1 min 49 s | [abrir](de-novo-de-novo.storyboard.md) |
+| 5 | Acende e apaga | A luz está apagada ou acesa | a05-p01 a p05 | 2 min 52 s + 2 min 30 s | [abrir](acende-e-apaga.storyboard.md) |
+| 6 | Pega três estrelas! | Encostou, ganhou. Juntou três, acabou | a06-p01 a p08 | 2 min 58 s + 2 min 54 s + 2 min 5 s | [abrir](pega-tres-estrelas.storyboard.md) |
+| 7 | Meu jogo na mesa 3D | Juntar o que já sabe | a07-p01 a p05 | 2 min 53 s + 2 min 10 s | [abrir](meu-jogo-na-mesa-3d.storyboard.md) |
 
-No estúdio de vídeo os sete formam um curso só, `criacao-de-jogos-faisca`, e cada curso tem um número de produção de 1 a 7. O número 3 gera duas aulas para a criança. As falas para gravar estão em [vozes](../vozes/), uma por pessoa: Helena, Zappy, Dedé e Debinha.
+No estúdio de vídeo os sete formam um curso só, `criacao-de-jogos-faisca`, e cada curso tem um número de produção de 1 a 7. Os números 3, 4, 5 e 7 geram duas aulas para a criança; o 6 gera três. As falas para gravar estão em [vozes](../vozes/), uma por pessoa: Helena, Zappy, Dedé e Debinha.
 
 ## O Estúdio dentro do vídeo
 
@@ -111,7 +111,7 @@ Aula 2 retoma o caminho na mesma cadeia de projeto. O exemplo de entrada sem his
 | 2 | 00:38.833 | 1165 | `voz-e44117c034a2cd0cb7b3b7d2` |
 | 3 | 01:40.900 | 3027 | `voz-383f88963a3abbf8881d8dc6` |
 
-**Aula 2 · A festa da chegada** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T18-31-53-858Z-1fb795.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T18-31-53-858Z-1fb795.pt-BR.vtt) · [Manifesto](../o-caminho-da-estrela/aula-2.manifesto.json)
+**Aula 2 · A festa da chegada** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T18-53-16-957Z-70f789.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T18-53-16-957Z-70f789.pt-BR.vtt) · [Manifesto](../o-caminho-da-estrela/aula-2.manifesto.json)
 
 | Parte | Início no MP4 | Quadro a 30 fps | Voz da Helena |
 | --- | --- | --- | --- |
@@ -130,6 +130,34 @@ bun scripts/cursos/estudio/unidade.ts lote criacao-de-jogos-faisca 3
 bun scripts/cursos/estudio/entregar-cena-viva.ts o-caminho-da-estrela
 ```
 
+### De novo, de novo! · duas aulas (a04-p01 a p05)
+
+A mesa começa vazia, só com o sapo no palco. Na aula 1, a criança põe Começar, Repetir e Pular, vê dois pulos e troca o número. Na aula 2, ela retoma o jogo, põe o Sino e descobre que ele ficou do lado de fora do Repetir: o sino toca uma vez só, no fim. Depois, leva o bloco com o dedo para dentro e envia o jogo.
+
+**Aula 1 · O sapo pula de novo** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-4-2026-12-23T18-41-04-316Z-2a961d.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-4-2026-12-23T18-41-04-316Z-2a961d.pt-BR.vtt) · [Manifesto](../de-novo-de-novo/aula-1.manifesto.json)
+
+| Parte | Início no MP4 | Quadro a 30 fps | Voz da Helena |
+| --- | --- | --- | --- |
+| 1 | 00:00.000 | 0 | `voz-d9c24786bb00d91912b1f81f` |
+| 2 | 00:38.633 | 1159 | `voz-f2a879cf4ec325427363d3f7` |
+| 3 | 01:48.033 | 3241 | `voz-f5941d96e98c6fc96149a37f` |
+
+**Aula 2 · A música da dança** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-4-2026-12-23T18-58-49-536Z-dd5850.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-4-2026-12-23T18-58-49-536Z-dd5850.pt-BR.vtt) · [Manifesto](../de-novo-de-novo/aula-2.manifesto.json)
+
+| Parte | Início no MP4 | Quadro a 30 fps | Voz da Helena |
+| --- | --- | --- | --- |
+| 4 | 00:00.000 | 0 | `voz-ac989e7d2fb551af9014bac0` |
+| 5 | 00:52.167 | 1565 | `voz-ecbb51b3fb6eedbf1df49f93` |
+
+O Dedé fala na parte 1 (`fala-dede-de-novo-1`) e o Zappy, na parte 5 (`fala-zappy-de-novo-1`). Há 45 quadros de margem de cada lado da troca de parte. As indicações por fala estão nas [notas de câmera](aula-04.camera.json).
+
+```bash
+python -B scripts/cursos/estudio/receita_de_novo_de_novo.py          # ou só uma parte: ... 3
+bun test docs/aulas-interativas-tecnico/qa/de-novo-de-novo-producao.test.ts
+bun scripts/cursos/estudio/unidade.ts lote criacao-de-jogos-faisca 4
+bun scripts/cursos/estudio/entregar-cena-viva.ts de-novo-de-novo
+```
+
 ## Ensaio antes da voz
 
 O ensaio monta o clipe com o tempo estimado da fala. O filme dele é mudo e serve para conferir desenho, gesto e câmera antes de gastar uma gravação.
@@ -142,6 +170,10 @@ bun scripts/cursos/estudio/producao.ts filme-mudo criacao-de-jogos-faisca/criaca
 
 ## Regras dos vídeos de montagem
 
+Quando a aula começar com uma saudação, mostrar quem fala desde o primeiro quadro. Enquadrar a professora no centro em plano médio e ocultar a mesa, os blocos e os personagens do jogo durante o aceno. Depois, abrir para o plano conjunto. Conferir o primeiro quadro, o instante do “Oi!” e a troca de plano no MP4 pronto. As camadas da frente podem cobrir a professora mesmo com a câmera apontada para ela.
+
+Na pasta de entrega, manter apenas a versão atual de cada MP4 e a legenda correspondente. Guardar versões substituídas e suas revisões fora da lista de entrega.
+
 1. **Só prometer o que o curso faz.** A abertura anuncia o jogo daquela aula, com as ações que a criança vai montar. Nada de outro curso. Compare com o projeto final.
 2. **A pergunta vem antes do resultado.** A Helena monta, pergunta o que vai acontecer e espera. O resultado só aparece depois, na vez da criança.
 3. **Na vez da criança, cada instrução tem um sinal.** A mão toca o controle na palavra que manda tocar: primeiro aqui, depois ali. Um destaque por vez, até o botão do fim. Comece pela mesa que a criança recebe naquela parte: não repita peças que já vieram da anterior. A Helena nunca fala os passos com a tela parada.
@@ -153,6 +185,11 @@ bun scripts/cursos/estudio/producao.ts filme-mudo criacao-de-jogos-faisca/criaca
 9. **Uma pergunta por vez, e a resposta depois da pausa.** Nada entra entre a pergunta e a pausa: outra ordem ali parece ser a resposta. O gesto da criança vai dentro do pedido (“Aponta para onde ele precisa ir!”). Se existe uma resposta certa, a Helena diz qual é depois da pausa, com o destaque na tela. Se a pergunta fecha o vídeo, a troca de parte já é a pausa. Na tomada de voz, confira se a pergunta soa como pergunta.
 10. **O envio funciona com e sem voz.** A janela pergunta “Como foi montar o seu jogo?”, e a resposta é opcional. O botão Falar só existe com autorização da família: não prometa o microfone. A legenda e o desenho distinguem Enviar meu projeto do Enviar da janela.
 11. **Quem está escondido some num corte** (`firme` na composição), mesmo quando a câmera anda devagar.
+12. **Nada vem pronto na mesa.** O projeto inicial tem só o cenário e os personagens. A criança põe cada bloco, incluindo o Começar, e o vídeo explica cada um antes de usar. Jogo maior vira mais aulas, e a aula seguinte continua o mesmo projeto.
+13. **Número no lugar de bloco repetido.** Para andar duas casas, um Andar com o 2. Primeiro, o jogo roda com o número que veio; depois, a criança troca e compara.
+14. **Falou do palco, mostra o palco.** “Dois!” aparece com o sapo pulando duas vezes, não só com o número no bloco.
+15. **A segunda peça do Repetir é levada com o dedo.** Tocada na gaveta, ela fica do lado de fora. O vídeo mostra isso e ensina o gesto.
+16. **Antes de abrir a gaveta, a criança toca no grupo certo.** A peça nova entra embaixo do último bloco tocado.
 
 As regras 1 a 5 e a 9 vieram da revisão de Oi, Gato! em 23/12/2026. Problema achado num vídeo é conferido em todos os outros.
 
@@ -186,10 +223,10 @@ O bloco ensina a usar a página no momento em que a criança encontra cada coisa
 ```bash
 python docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/conferir.py
 bun docs/aulas-interativas-tecnico/qa/gerar-faixa-faisca-cena-viva.ts     # storyboards, manifestos, roteiros e vozes
-bun test docs/aulas-interativas-tecnico/qa/faixa-faisca-cena-viva.test.ts docs/aulas-interativas-tecnico/qa/oi-gato-producao.test.ts docs/aulas-interativas-tecnico/qa/toca-que-eu-pulo-producao.test.ts
+bun test docs/aulas-interativas-tecnico/qa/faixa-faisca-cena-viva.test.ts docs/aulas-interativas-tecnico/qa/oi-gato-producao.test.ts docs/aulas-interativas-tecnico/qa/toca-que-eu-pulo-producao.test.ts docs/aulas-interativas-tecnico/qa/o-caminho-da-estrela-producao.test.ts docs/aulas-interativas-tecnico/qa/de-novo-de-novo-producao.test.ts
 ```
 
-O teste dos passos leva cerca de um minuto e guarda uma foto de cada parte em `.cache/estudio-aulas/passos-cena-viva`:
+O teste dos passos leva cerca de dois minutos com os sete cursos (dá para dividir por curso) e guarda uma foto de cada parte em `.cache/estudio-aulas/passos-cena-viva`:
 
 ```bash
 bun run --cwd packages/studio dev -- --port 5193 --host 127.0.0.1 --strictPort

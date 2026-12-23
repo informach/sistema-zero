@@ -10,12 +10,16 @@
 
 **Resumo:** Monta um jogo na mesa 3D com o que aprendeu nas outras aulas. Blocos novos: nenhum: os mesmos blocos, na mesa.
 
-### Aula 1. Meu jogo na mesa 3D
+### Aula 1. O gato ganha a estrela
 
 1. Perto, longe e em cima (vídeo, recado do Zappy e o jogo para experimentar).
 2. O gato chega à estrela (vídeo, recado do Zappy e o Estúdio).
-3. O pulo na mesa (vídeo, recado do Zappy e o Estúdio).
-4. O jogo é seu (vídeo, recado do Zappy e o Estúdio, com o envio).
+3. Encostou, ganhou (vídeo, recado do Zappy e o Estúdio).
+
+### Aula 2. O jogo do seu jeito
+
+4. O pulo na mesa (vídeo, recado do Zappy e o Estúdio).
+5. O jogo é seu (vídeo, recado do Zappy e o Estúdio, com o envio).
 
 ## Notas de produção
 

@@ -31,7 +31,7 @@ const trilha = (items: ReturnType<typeof item>[]) =>
     items,
   }) as unknown as LearnerTrackView
 
-test('Inventor: banner roxo e a etapa de agora com o cartão ao lado', () => {
+test('Inventor: banner roxo e a etapa de agora com o anel e o selo', () => {
   const view = render(
     <FaiscaTrilha
       track={trilha([item('um', true), item('dois'), item('tres')])}
@@ -46,7 +46,9 @@ test('Inventor: banner roxo e a etapa de agora com o cartão ao lado', () => {
   expect(banner.getAttribute('style')?.includes('#6b3fd1')).toBe(true)
   const agora = view.getByRole('link', { name: /Curso dois/ })
   expect(agora.getAttribute('aria-current')).toBe('step')
-  expect(agora.textContent).toContain('Etapa 2 · agora')
+  expect(agora.querySelector('.trilha-selo.jogando [data-anel-atual]')).toBeTruthy()
+  expect(agora.textContent).not.toContain('Etapa 2')
+  expect(agora.getAttribute('aria-haspopup')).toBe('dialog')
 })
 
 test('sem unidades na leitura, nenhum baú de enfeite (o baú é sempre o da unidade)', () => {

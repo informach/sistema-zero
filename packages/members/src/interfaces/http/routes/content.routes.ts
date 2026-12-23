@@ -65,6 +65,7 @@ const courseFields = (b: CourseInput | CourseUpdateInput): CourseFields => ({
   title: b.title,
   subtitle: b.subtitle ?? null,
   description: b.description ?? null,
+  trailBadge: b.trailBadge,
   coverImageUrl: b.coverImageUrl ?? null,
   // Quem apresenta: ausente preserva no PATCH; vazio ou null limpa.
   presenterName: Object.hasOwn(b, 'presenterName')

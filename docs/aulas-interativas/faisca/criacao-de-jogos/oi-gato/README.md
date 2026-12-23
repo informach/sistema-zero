@@ -34,11 +34,11 @@ O projeto é o mesmo nas partes 2, 3 e 4. Cada parte termina com um resultado no
   modo "Atualizar pelo manifesto".
 - `blocos.json`: os blocos que o curso libera (sz_cv_andar, sz_cv_pular, sz_frame_cv_comecar).
 - `oi-gato-inicio.szproject.json` e `oi-gato.szproject.json`: o projeto inicial e um final possível.
-- [Roteiro](../roteiros/oi-gato.md) e [storyboard](../producao-flat2d/oi-gato.storyboard.md) dos quatro vídeos.
+- [Roteiro](../roteiros/oi-gato.md) e [storyboard](../producao-flat2d/oi-gato.storyboard.md) dos 4 vídeos.
 
 ## Para publicar
 
-- Produzir os quatro vídeos em flat 2D e trocar no Admin (`docs/operations/cursos-passo-a-passo.md`).
+- Produzir os 4 vídeos em flat 2D e trocar no Admin (`docs/operations/cursos-passo-a-passo.md`).
 - As marcações do curso e o lugar na trilha, em cada ambiente: `bun scripts/cursos/trilha-por-faixa.ts`
   com `--trilha docs/aulas-interativas/faisca/criacao-de-jogos/trilha.json` (passos `marcar` e `trilha`).
 - O ensaio com crianças da faixa num tablet de verdade.

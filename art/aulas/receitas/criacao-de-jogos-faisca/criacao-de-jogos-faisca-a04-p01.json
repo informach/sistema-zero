@@ -1,0 +1,628 @@
+{
+  "versao": 1,
+  "cenario": "faisca-licenca-sala",
+  "marca": false,
+  "som": {
+    "efeitos": [
+      {
+        "em": {
+          "fala": "braços para cima de",
+          "offset": 0.04,
+          "vez": 1
+        },
+        "efeito": "tecido",
+        "volume": 0.7
+      },
+      {
+        "em": {
+          "fala": "braços para cima e",
+          "offset": 0.04,
+          "vez": 1
+        },
+        "efeito": "tecido",
+        "volume": 0.7
+      },
+      {
+        "em": {
+          "fala": "e de novo o",
+          "offset": 0.1,
+          "vez": 1
+        },
+        "efeito": "tecido",
+        "volume": 0.7
+      }
+    ]
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 420,
+      "y": 86,
+      "escala": 1.2
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1190,
+      "y": 130,
+      "escala": 1.16
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Essa dança eu faço o dia inteiro!",
+      "tomada": "fala-dede-de-novo-1"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "o mesmo passo, três vezes",
+      "ilustracao": "cartao-passo-1-4"
+    },
+    {
+      "acao": "o sapo do jogo também repete",
+      "ilustracao": "ator-sapo-6"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "cartao-passo-1-4",
+      "arte": "faisca-cv-dede-passo",
+      "x": 716,
+      "y": 250,
+      "escala": 1.02,
+      "entrada": "fixa",
+      "de": {
+        "fala": "o passo é sempre igual",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é você",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "cartao-passo-2-4",
+      "arte": "faisca-cv-dede-passo",
+      "x": 1096,
+      "y": 250,
+      "escala": 1.02,
+      "entrada": "fixa",
+      "de": {
+        "fala": "o passo é sempre igual",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é você",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "cartao-passo-3-4",
+      "arte": "faisca-cv-dede-passo",
+      "x": 1476,
+      "y": 250,
+      "escala": 1.02,
+      "entrada": "fixa",
+      "de": {
+        "fala": "o passo é sempre igual",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é você",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "jogo-pronto-6",
+      "arte": "faisca-cv-jogo-pronto-lagoa",
+      "x": 676,
+      "y": 116,
+      "escala": 1.2,
+      "entrada": "fixa",
+      "de": {
+        "fala": "o sapo do jogo",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "ator-sapo-6",
+      "arte": "faisca-cv-ator-sapo",
+      "x": 1290.07,
+      "y": 554.45,
+      "escala": 0.8786440677966102,
+      "entrada": "fixa",
+      "de": {
+        "fala": "o sapo do jogo",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "contorno-1-4",
+      "arte": "faisca-cv-contorno-cartao-do-passo",
+      "x": 709,
+      "y": 243,
+      "escala": 1.02,
+      "entrada": "fixa",
+      "de": {
+        "fala": "o passo é sempre",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ele só faz mais",
+        "offset": -0.02,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-2-4",
+      "arte": "faisca-cv-contorno-cartao-do-passo",
+      "x": 1089,
+      "y": 243,
+      "escala": 1.02,
+      "entrada": "fixa",
+      "de": {
+        "fala": "ele só faz mais",
+        "offset": -0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "mais uma vez",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-3-4",
+      "arte": "faisca-cv-contorno-cartao-do-passo",
+      "x": 1469,
+      "y": 243,
+      "escala": 1.02,
+      "entrada": "fixa",
+      "de": {
+        "fala": "mais uma vez",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é você",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-bandeira-6",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 676.2,
+      "y": 109.0,
+      "escala": 1.12,
+      "entrada": "fixa",
+      "de": {
+        "fala": "na bandeira verde e",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "conte os pulos",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-sapo-6",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 1242.4,
+      "y": 505.9,
+      "escala": 1.6,
+      "entrada": "fixa",
+      "de": {
+        "fala": "conte os pulos",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "sai-vez-1-3",
+      "arte": "faisca-cv-conta-1",
+      "x": 1450,
+      "y": 190,
+      "escala": 1.25,
+      "entrada": "fixa",
+      "de": {
+        "fala": "braços para cima de",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "braços para cima e",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "sai-vez-2-3",
+      "arte": "faisca-cv-conta-2",
+      "x": 1450,
+      "y": 190,
+      "escala": 1.25,
+      "entrada": "fixa",
+      "de": {
+        "fala": "braços para cima e",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e de novo o",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "sai-vez-3-3",
+      "arte": "faisca-cv-conta-3",
+      "x": 1450,
+      "y": 190,
+      "escala": 1.25,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e de novo o",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o passo é sempre igual",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "levanta daí",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "pose": "maos-ao-alto",
+      "segundos": 1.5
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "o dedé inventou",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pose": "apontar-d",
+      "segundos": 1.5,
+      "alvo": "dede-crianca"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "essa dança eu",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.5
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "braços para cima de",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "pose": "maos-ao-alto",
+      "segundos": 0.82
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "braços para cima e",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "pose": "maos-ao-alto",
+      "segundos": 0.82
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "e de novo o",
+        "offset": -0.02,
+        "vez": 1
+      },
+      "pose": "maos-ao-alto",
+      "segundos": 0.8
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "o passo é sempre igual",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pose": "apontar-d",
+      "segundos": 2.4,
+      "alvo": "cartao-passo-1-4"
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "agora é você",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "ufa você repetiu",
+        "offset": 0.7,
+        "vez": 1
+      },
+      "pose": "comemorar",
+      "segundos": 1.5
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "ufa você repetiu",
+        "offset": 0.8,
+        "vez": 1
+      },
+      "pose": "maos-ao-alto",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "o sapo do jogo",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.3
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 1.42,
+      "centroX": 960,
+      "centroY": 392,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 554.0,
+          "dy": 2.867,
+          "escala": 0.9667
+        }
+      ],
+      "ate": {
+        "fala": "o dedé inventou",
+        "offset": -0.12,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["sai-vez-1-3", "sai-vez-2-3", "sai-vez-3-3"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "o dedé inventou",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olha o passo dele",
+        "offset": -0.12,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "dede-crianca",
+      "zoom": 1.28,
+      "centroX": 1170.0,
+      "centroY": 560,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "cartao-passo-1-4",
+            "cartao-passo-2-4",
+            "cartao-passo-3-4",
+            "contorno-1-4",
+            "contorno-2-4",
+            "contorno-3-4",
+            "helena"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "olha o passo dele",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o passo é sempre igual",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["sai-vez-1-3", "sai-vez-2-3", "sai-vez-3-3", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -60.0,
+          "dy": 0.0,
+          "escala": 1.0
+        }
+      ],
+      "de": {
+        "fala": "o passo é sempre igual",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é você",
+        "offset": -0.12,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "cartao-passo-1-4",
+            "cartao-passo-2-4",
+            "cartao-passo-3-4",
+            "contorno-1-4",
+            "contorno-2-4",
+            "contorno-3-4",
+            "jogo-pronto-6",
+            "ator-sapo-6",
+            "contorno-bandeira-6",
+            "contorno-sapo-6"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "agora é você",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o sapo do jogo",
+        "offset": -0.12,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "jogo-pronto-6",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "o sapo do jogo",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toque na bandeira",
+        "offset": -0.4,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "jogo-pronto-6",
+      "zoom": 1.412,
+      "centroX": 1240.0,
+      "centroY": 461,
+      "entradaS": 0.5,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "toque na bandeira",
+        "offset": 0.1,
+        "vez": 1
+      }
+    }
+  ]
+}

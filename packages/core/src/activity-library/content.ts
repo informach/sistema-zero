@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { ActivityInteractionDefinitionSchema } from '../activity-interactions'
 import { ContentRefSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
+import { TrailBadgeSchema } from '../trail-badge'
 import { ActivityCriterionSchema, INTERACTIVE_CRITERION_RULE_REF } from './criteria'
 import {
   ActivityInteractionPolicySchema,
@@ -334,6 +335,7 @@ export const ActivityPublicationContentSchema = z
     variants: z.array(ActivityVariantSchema).min(1).max(24).readonly(),
     /** Ficha: nível, idade sugerida e áreas. Opcional (revisões anteriores não têm). */
     record: ActivityRecordSchema.optional(),
+    trailBadge: TrailBadgeSchema,
     learning: ActivityLearningSchema.optional(),
   })
   .superRefine((content, ctx) => {

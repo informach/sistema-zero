@@ -2,11 +2,13 @@ import { Check, Sparkles, Zap } from 'lucide-react'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { ArquitetoDesafio } from '@/components/kids/arquiteto/arquiteto-desafio'
+import { KidsBackButton } from '@/components/kids/back-button'
 import { Thumb } from '@/components/kids/band-tracks/track-parts'
 import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
 import { corDa, FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { FaixaCartao, FaixaSecao } from '@/components/kids/faixa/aprender-faixa'
 import { KidsBand } from '@/components/kids/kids-band'
+import { backToSection } from '@/components/kids/nav'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
 import { areaName, challengeGroups, itemHref, itemStatus } from '@/lib/band-tracks'
 import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
@@ -36,6 +38,8 @@ export default async function DesafioPage({
     getKidsPlatformContext(),
   ])
   if (!view) throw new Error('Não foi possível abrir os desafios agora. Tente de novo.')
+  const back = backToSection('/trilhas/desafio')
+  const voltar = back && <KidsBackButton {...back} showLabel />
   const groups = challengeGroups(view)
   const current = groups.find((group) => group.trackId === trilha) ?? groups[0]
   if (!current) redirect('/trilhas')
@@ -56,7 +60,7 @@ export default async function DesafioPage({
       return (
         <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
           <ArquitetoDesafio
-            voltar={{ href: '/trilhas', label: 'Aprender' }}
+            voltar={voltar}
             destaque={destaque}
             situacoes={situacoes}
             outros={groups.flatMap((group) => group.items).filter((item) => item !== destaque)}
@@ -76,13 +80,7 @@ export default async function DesafioPage({
     ]
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-        <Link
-          href="/trilhas"
-          prefetch={false}
-          className="fx-botao fx-botao--branco w-fit min-h-12 px-5 text-lg"
-        >
-          ‹ Aprender
-        </Link>
+        {voltar}
         {jeitoDeProjeto(visual) ? (
           <ConstrutorTopo titulo="Para quem quer ir além" frase={`Desafio · ${area}`} />
         ) : (
@@ -182,9 +180,7 @@ export default async function DesafioPage({
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
       <header className="flex min-w-0 flex-col gap-2">
-        <Link href="/trilhas" className="font-bold text-muted-foreground text-sm">
-          ‹ Aprender
-        </Link>
+        {voltar}
         <span className="w-fit rounded-full bg-(--sz-kids-amarelo) px-3 py-0.5 font-extrabold text-sm">
           Desafio · {area}
         </span>

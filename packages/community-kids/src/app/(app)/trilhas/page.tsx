@@ -88,7 +88,7 @@ export default async function TrilhasPage() {
               numeros
             ) : (
               // No celular, só o ícone (o nome "Apoios" fica para o leitor de tela).
-              <FaiscaApoios className="max-sm:[&>button]:size-[3.25rem] max-sm:[&>button]:justify-center max-sm:[&>button]:p-0 max-sm:[&>button>span]:sr-only" />
+              <FaiscaApoios compactoNoCelular />
             )
           }
         />

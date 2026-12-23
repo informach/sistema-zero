@@ -2430,6 +2430,13 @@
       "when": 1797758455239,
       "tag": "0346_family_trials",
       "breakpoints": true
+    },
+    {
+      "idx": 347,
+      "version": "7",
+      "when": 1798049198065,
+      "tag": "0347_trail_badges",
+      "breakpoints": true
     }
   ]
 }

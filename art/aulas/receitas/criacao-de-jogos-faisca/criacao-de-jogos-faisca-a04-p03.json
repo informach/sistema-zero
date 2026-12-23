@@ -1,0 +1,2873 @@
+{
+  "versao": 1,
+  "cenario": "faisca-fin-quarto",
+  "marca": false,
+  "som": {
+    "efeitos": [
+      {
+        "em": {
+          "fala": "pulou e pulou",
+          "offset": 0.57,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "pulou de novo",
+          "offset": 0.49,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "pulou e pulou",
+          "offset": -0.28,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "outro pular e",
+          "offset": 0.06,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "e outro e",
+          "offset": 0.2,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "e outro que",
+          "offset": 0.24,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "que fila comprida",
+          "offset": 0.02,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "que fila comprida",
+          "offset": 0.15,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "que fila comprida",
+          "offset": 0.28,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "que fila comprida",
+          "offset": 0.41,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "que fila comprida",
+          "offset": 0.54,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "no número do repetir",
+          "offset": 0.52,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "na bandeira verde funcionou",
+          "offset": 1.23,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "na bandeira verde funcionou",
+          "offset": 1.83,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "na bandeira verde funcionou",
+          "offset": 2.43,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "toque no número escolha",
+          "offset": 0.5,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "escolha outro e",
+          "offset": 0.5,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "na bandeira verde funcionou",
+          "offset": 0.46,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "toque em verificar projeto",
+          "offset": 1.72,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.55
+      }
+    ]
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 330,
+      "y": 70,
+      "escala": 1.16
+    }
+  ],
+  "dialogos": [],
+  "situacoes": [
+    {
+      "acao": "repetir com blocos iguais faz uma fila comprida",
+      "ilustracao": "bloco-fila-1-2"
+    },
+    {
+      "acao": "o número do Repetir muda quantas vezes",
+      "ilustracao": "gaveta-vezes-3"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "fundo-1",
+      "arte": "faisca-cv-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "eu podia pôr",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": false,
+      "fundoIntegral": true
+    },
+    {
+      "id": "fundo-2",
+      "arte": "faisca-cv-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "eu podia pôr",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "tem um jeito mais",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": false,
+      "fundoIntegral": true
+    },
+    {
+      "id": "fundo-3",
+      "arte": "faisca-cv-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tem um jeito mais",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": false,
+      "fundoIntegral": true
+    },
+    {
+      "id": "fundo-4",
+      "arte": "faisca-cv-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "quantas vezes você",
+        "offset": 0,
+        "vez": 1
+      },
+      "frente": false,
+      "fundoIntegral": true
+    },
+    {
+      "id": "painel-2",
+      "arte": "faisca-cv-balao",
+      "x": 800,
+      "y": 44,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "eu podia pôr",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "tem um jeito mais",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "moldura-1",
+      "arte": "faisca-cv-moldura",
+      "x": 627.44,
+      "y": 47.44,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "eu podia pôr",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "moldura-3",
+      "arte": "faisca-cv-moldura",
+      "x": 262.8,
+      "y": 19.8,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tem um jeito mais",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "moldura-4",
+      "arte": "faisca-cv-estudio-dois",
+      "x": 638.18,
+      "y": 51.78,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": {
+        "fala": "quantas vezes você",
+        "offset": 0,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "base-1",
+      "arte": "faisca-cv-de-novo-de-novo-base",
+      "x": 650.0,
+      "y": 70.0,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "eu podia pôr",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "base-3",
+      "arte": "faisca-cv-de-novo-de-novo-base",
+      "x": 288.0,
+      "y": 45.0,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tem um jeito mais",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "base-4",
+      "arte": "faisca-cv-de-novo-de-novo-base",
+      "x": 670.0,
+      "y": 118.0,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": {
+        "fala": "quantas vezes você",
+        "offset": 0,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "selo-1",
+      "arte": "faisca-cv-de-novo-de-novo-selo-parado",
+      "x": 1404.87,
+      "y": 164.94,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "eu podia pôr",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "selo-rodando-1",
+      "arte": "faisca-cv-de-novo-de-novo-selo-rodando",
+      "x": 1404.87,
+      "y": 164.94,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "de": {
+        "fala": "pulou e pulou",
+        "offset": -0.28,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "eu podia pôr",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "selo-3",
+      "arte": "faisca-cv-de-novo-de-novo-selo-parado",
+      "x": 1131.2,
+      "y": 151.05,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tem um jeito mais",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "selo-4",
+      "arte": "faisca-cv-de-novo-de-novo-selo-parado",
+      "x": 1360.62,
+      "y": 204.86,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": {
+        "fala": "quantas vezes você",
+        "offset": 0,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "selo-rodando-4",
+      "arte": "faisca-cv-de-novo-de-novo-selo-rodando",
+      "x": 1360.62,
+      "y": 204.86,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": {
+        "fala": "na bandeira verde funcionou",
+        "offset": 0.46,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "palco-1",
+      "arte": "faisca-cv-de-novo-de-novo-palco",
+      "x": 1326.27,
+      "y": 210.06,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "eu podia pôr",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "palco-3",
+      "arte": "faisca-cv-de-novo-de-novo-palco",
+      "x": 1043.41,
+      "y": 201.45,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tem um jeito mais",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "palco-4",
+      "arte": "faisca-cv-de-novo-de-novo-palco",
+      "x": 1288.72,
+      "y": 246.14,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": {
+        "fala": "quantas vezes você",
+        "offset": 0,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "cena-1",
+      "arte": "faisca-cv-cenario-lagoa",
+      "x": 1352.86,
+      "y": 317.45,
+      "escala": 0.40185,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "eu podia pôr",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "cena-3",
+      "arte": "faisca-cv-cenario-lagoa",
+      "x": 1073.11,
+      "y": 321.41,
+      "escala": 0.44888,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tem um jeito mais",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "cena-4",
+      "arte": "faisca-cv-cenario-lagoa",
+      "x": 1313.04,
+      "y": 344.39,
+      "escala": 0.36765,
+      "entrada": "fixa",
+      "de": {
+        "fala": "quantas vezes você",
+        "offset": 0,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "ator-sapo-1",
+      "arte": "faisca-cv-ator-sapo",
+      "x": 1607.36,
+      "y": 446.45,
+      "escala": 0.40185,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "eu podia pôr",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "pulou e pulou",
+            "offset": 0.1,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 422.6,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "pulou e pulou",
+            "offset": 0.1625,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 405.56,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "pulou e pulou",
+            "offset": 0.225,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 395.34,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "pulou e pulou",
+            "offset": 0.2875,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 391.93,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "pulou e pulou",
+            "offset": 0.35,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 395.34,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "pulou e pulou",
+            "offset": 0.4125,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 405.56,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "pulou e pulou",
+            "offset": 0.475,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 422.6,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "pulou e pulou",
+            "offset": 0.5375,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 446.45,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "pulou de novo",
+            "offset": 0.02,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 422.6,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "pulou de novo",
+            "offset": 0.0825,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 405.56,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "pulou de novo",
+            "offset": 0.145,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 395.34,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "pulou de novo",
+            "offset": 0.2075,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 391.93,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "pulou de novo",
+            "offset": 0.27,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 395.34,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "pulou de novo",
+            "offset": 0.3325,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 405.56,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "pulou de novo",
+            "offset": 0.395,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 422.6,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "pulou de novo",
+            "offset": 0.4575,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 446.45,
+          "duracao": 0.0617,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "ator-sapo-3",
+      "arte": "faisca-cv-ator-sapo",
+      "x": 1357.39,
+      "y": 465.5,
+      "escala": 0.44888,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tem um jeito mais",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "ator-sapo-4",
+      "arte": "faisca-cv-ator-sapo",
+      "x": 1545.88,
+      "y": 462.41,
+      "escala": 0.36765,
+      "entrada": "fixa",
+      "de": {
+        "fala": "quantas vezes você",
+        "offset": 0,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 0.76,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 440.59,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 0.8225,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 425.0,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 0.885,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 415.65,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 0.9475,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 412.53,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 1.01,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 415.65,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 1.0725,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 425.0,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 1.135,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 440.59,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 1.1975,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 462.41,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 1.36,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 440.59,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 1.4225,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 425.0,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 1.485,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 415.65,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 1.5475,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 412.53,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 1.61,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 415.65,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 1.6725,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 425.0,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 1.735,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 440.59,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 1.7975,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 462.41,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 1.96,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 440.59,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 2.0225,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 425.0,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 2.085,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 415.65,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 2.1475,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 412.53,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 2.21,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 415.65,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 2.2725,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 425.0,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 2.335,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 440.59,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 2.3975,
+            "vez": 1
+          },
+          "x": 1545.88,
+          "y": 462.41,
+          "duracao": 0.0617,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "bloco-comecar-1",
+      "arte": "faisca-cv-de-novo-de-novo-bloco-00-comecar",
+      "x": 793.82,
+      "y": 174.34,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "eu podia pôr",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-dois-1",
+      "arte": "faisca-cv-de-novo-de-novo-dois-repetir",
+      "x": 793.82,
+      "y": 240.14,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "eu podia pôr",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-pular-1",
+      "arte": "faisca-cv-de-novo-de-novo-dois-pular",
+      "x": 808.86,
+      "y": 309.7,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "eu podia pôr",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-fila-1-2",
+      "arte": "faisca-cv-de-novo-de-novo-dois-pular",
+      "x": 1104,
+      "y": 78.0,
+      "escala": 1.34,
+      "entrada": "fixa",
+      "de": {
+        "fala": "eu podia pôr",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "tem um jeito mais",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-fila-2-2",
+      "arte": "faisca-cv-de-novo-de-novo-dois-pular",
+      "x": 1104,
+      "y": 165.1,
+      "escala": 1.34,
+      "entrada": "fixa",
+      "de": {
+        "fala": "outro pular e",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "tem um jeito mais",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-fila-3-2",
+      "arte": "faisca-cv-de-novo-de-novo-dois-pular",
+      "x": 1104,
+      "y": 252.2,
+      "escala": 1.34,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e outro e",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "tem um jeito mais",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-fila-4-2",
+      "arte": "faisca-cv-de-novo-de-novo-dois-pular",
+      "x": 1104,
+      "y": 339.3,
+      "escala": 1.34,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e outro que",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "tem um jeito mais",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-fila-5-2",
+      "arte": "faisca-cv-de-novo-de-novo-dois-pular",
+      "x": 1104,
+      "y": 426.4,
+      "escala": 1.34,
+      "entrada": "fixa",
+      "de": {
+        "fala": "que fila comprida",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "tem um jeito mais",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-fila-6-2",
+      "arte": "faisca-cv-de-novo-de-novo-dois-pular",
+      "x": 1104,
+      "y": 513.5,
+      "escala": 1.34,
+      "entrada": "fixa",
+      "de": {
+        "fala": "que fila comprida",
+        "offset": 0.15,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "tem um jeito mais",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-fila-7-2",
+      "arte": "faisca-cv-de-novo-de-novo-dois-pular",
+      "x": 1104,
+      "y": 600.6,
+      "escala": 1.34,
+      "entrada": "fixa",
+      "de": {
+        "fala": "que fila comprida",
+        "offset": 0.28,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "tem um jeito mais",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-fila-8-2",
+      "arte": "faisca-cv-de-novo-de-novo-dois-pular",
+      "x": 1104,
+      "y": 687.7,
+      "escala": 1.34,
+      "entrada": "fixa",
+      "de": {
+        "fala": "que fila comprida",
+        "offset": 0.41,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "tem um jeito mais",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-fila-9-2",
+      "arte": "faisca-cv-de-novo-de-novo-dois-pular",
+      "x": 1104,
+      "y": 774.8,
+      "escala": 1.34,
+      "entrada": "fixa",
+      "de": {
+        "fala": "que fila comprida",
+        "offset": 0.54,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "tem um jeito mais",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-comecar-3",
+      "arte": "faisca-cv-de-novo-de-novo-bloco-00-comecar",
+      "x": 448.65,
+      "y": 161.55,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tem um jeito mais",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-dois-3",
+      "arte": "faisca-cv-de-novo-de-novo-dois-repetir",
+      "x": 448.65,
+      "y": 235.05,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tem um jeito mais",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-pular-3",
+      "arte": "faisca-cv-de-novo-de-novo-dois-pular",
+      "x": 465.45,
+      "y": 312.75,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tem um jeito mais",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-comecar-4",
+      "arte": "faisca-cv-de-novo-de-novo-bloco-00-comecar",
+      "x": 801.58,
+      "y": 213.46,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": {
+        "fala": "quantas vezes você",
+        "offset": 0,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-dois-4",
+      "arte": "faisca-cv-de-novo-de-novo-dois-repetir",
+      "x": 801.58,
+      "y": 273.66,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": {
+        "fala": "quantas vezes você",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "escolha outro e",
+        "offset": 0.5,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-tres-4",
+      "arte": "faisca-cv-de-novo-de-novo-tres-repetir",
+      "x": 801.58,
+      "y": 273.66,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": {
+        "fala": "escolha outro e",
+        "offset": 0.5,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-pular-4",
+      "arte": "faisca-cv-de-novo-de-novo-dois-pular",
+      "x": 815.34,
+      "y": 337.3,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": {
+        "fala": "quantas vezes você",
+        "offset": 0,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "gaveta-vezes-3",
+      "arte": "faisca-cv-de-novo-de-novo-escolha-vezes",
+      "x": 450.75,
+      "y": 322.2,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "no número do repetir",
+        "offset": 0.52,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "gaveta-vezes-4",
+      "arte": "faisca-cv-de-novo-de-novo-escolha-vezes",
+      "x": 803.3,
+      "y": 345.04,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": {
+        "fala": "toque no número escolha",
+        "offset": 0.5,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "escolha outro e",
+        "offset": 0.56,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-numero-3",
+      "arte": "faisca-cv-contorno-campo",
+      "x": 616.65,
+      "y": 236.1,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "eu toco no número",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "no número do repetir",
+        "offset": 0.52,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-tres-3",
+      "arte": "faisca-cv-contorno-opcao",
+      "x": 561.0,
+      "y": 329.55,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "o três e o",
+        "offset": 0.03,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o quatro e este",
+        "offset": 0.03,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-quatro-3",
+      "arte": "faisca-cv-contorno-opcao",
+      "x": 663.9,
+      "y": 329.55,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "o quatro e este",
+        "offset": 0.03,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e este desenho",
+        "offset": 0.04,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-sempre-3",
+      "arte": "faisca-cv-contorno-opcao",
+      "x": 766.8,
+      "y": 329.55,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e este desenho",
+        "offset": 0.04,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quantas vezes você",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-tres-2-3",
+      "arte": "faisca-cv-contorno-opcao",
+      "x": 561.0,
+      "y": 329.55,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "três quatro ou",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quatro ou sem",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-quatro-2-3",
+      "arte": "faisca-cv-contorno-opcao",
+      "x": 663.9,
+      "y": 329.55,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "quatro ou sem",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ou sem parar",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-sempre-2-3",
+      "arte": "faisca-cv-contorno-opcao",
+      "x": 766.8,
+      "y": 329.55,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "ou sem parar",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "parar agora",
+        "offset": 0.44,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-numero-4",
+      "arte": "faisca-cv-contorno-campo",
+      "x": 939.18,
+      "y": 274.52,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": {
+        "fala": "toque no número escolha",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toque no número escolha",
+        "offset": 0.5,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-tres-4",
+      "arte": "faisca-cv-contorno-opcao",
+      "x": 893.6,
+      "y": 351.06,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": {
+        "fala": "toque no número escolha",
+        "offset": 0.6,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "escolha outro e",
+        "offset": 0.56,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-verde-4",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 1294.88,
+      "y": 256.12,
+      "escala": 0.5504,
+      "entrada": "fixa",
+      "de": {
+        "fala": "na bandeira verde funcionou",
+        "offset": -0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "na bandeira verde funcionou",
+        "offset": 0.64,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-verificar-4",
+      "arte": "faisca-cv-foco-verificar",
+      "x": 1629.76,
+      "y": 818.9,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": {
+        "fala": "toque em verificar projeto",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "sai-cartao-oito-3",
+      "arte": "faisca-cv-cartao-do-oito",
+      "x": 773.1,
+      "y": 145.8,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "que parece um oito",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quantas vezes você",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "sai-oito-3",
+      "arte": "faisca-cv-oito",
+      "x": 832.74,
+      "y": 152.84,
+      "escala": 0.777,
+      "entrada": "fixa",
+      "de": {
+        "fala": "que parece um oito",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quantas vezes você",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "oito deitado",
+            "offset": 0.28,
+            "vez": 1
+          },
+          "x": 877.98,
+          "y": 131.64,
+          "duracao": 0.158,
+          "arco": 0,
+          "graus": 30
+        },
+        {
+          "em": {
+            "fala": "oito deitado",
+            "offset": 0.44,
+            "vez": 1
+          },
+          "x": 927.75,
+          "y": 135.91,
+          "duracao": 0.158,
+          "arco": 0,
+          "graus": 60
+        },
+        {
+          "em": {
+            "fala": "oito deitado",
+            "offset": 0.6,
+            "vez": 1
+          },
+          "x": 968.71,
+          "y": 164.49,
+          "duracao": 0.158,
+          "arco": 0,
+          "graus": 90
+        }
+      ]
+    },
+    {
+      "id": "sai-ponto-3",
+      "arte": "faisca-cv-ponto",
+      "x": 883.98,
+      "y": 215.73,
+      "escala": 0.84,
+      "entrada": "fixa",
+      "de": {
+        "fala": "quer dizer sem",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quer dizer sem",
+        "offset": 1.72,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.12,
+            "vez": 1
+          },
+          "x": 897.91,
+          "y": 233.08,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.159,
+            "vez": 1
+          },
+          "x": 910.47,
+          "y": 243.81,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.198,
+            "vez": 1
+          },
+          "x": 920.44,
+          "y": 243.81,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.237,
+            "vez": 1
+          },
+          "x": 926.84,
+          "y": 233.08,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.276,
+            "vez": 1
+          },
+          "x": 929.05,
+          "y": 215.73,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.315,
+            "vez": 1
+          },
+          "x": 926.84,
+          "y": 198.38,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.354,
+            "vez": 1
+          },
+          "x": 920.44,
+          "y": 187.65,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.393,
+            "vez": 1
+          },
+          "x": 910.47,
+          "y": 187.65,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.432,
+            "vez": 1
+          },
+          "x": 897.91,
+          "y": 198.38,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.471,
+            "vez": 1
+          },
+          "x": 883.98,
+          "y": 215.73,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.51,
+            "vez": 1
+          },
+          "x": 870.05,
+          "y": 233.08,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.549,
+            "vez": 1
+          },
+          "x": 857.49,
+          "y": 243.81,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.588,
+            "vez": 1
+          },
+          "x": 847.52,
+          "y": 243.81,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.627,
+            "vez": 1
+          },
+          "x": 841.12,
+          "y": 233.08,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.666,
+            "vez": 1
+          },
+          "x": 838.91,
+          "y": 215.73,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.705,
+            "vez": 1
+          },
+          "x": 841.12,
+          "y": 198.38,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.744,
+            "vez": 1
+          },
+          "x": 847.52,
+          "y": 187.65,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.783,
+            "vez": 1
+          },
+          "x": 857.49,
+          "y": 187.65,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.822,
+            "vez": 1
+          },
+          "x": 870.05,
+          "y": 198.38,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.861,
+            "vez": 1
+          },
+          "x": 883.98,
+          "y": 215.73,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.9,
+            "vez": 1
+          },
+          "x": 897.91,
+          "y": 233.08,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.939,
+            "vez": 1
+          },
+          "x": 910.47,
+          "y": 243.81,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 0.978,
+            "vez": 1
+          },
+          "x": 920.44,
+          "y": 243.81,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 1.017,
+            "vez": 1
+          },
+          "x": 926.84,
+          "y": 233.08,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 1.056,
+            "vez": 1
+          },
+          "x": 929.05,
+          "y": 215.73,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 1.095,
+            "vez": 1
+          },
+          "x": 926.84,
+          "y": 198.38,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 1.134,
+            "vez": 1
+          },
+          "x": 920.44,
+          "y": 187.65,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 1.173,
+            "vez": 1
+          },
+          "x": 910.47,
+          "y": 187.65,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 1.212,
+            "vez": 1
+          },
+          "x": 897.91,
+          "y": 198.38,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 1.251,
+            "vez": 1
+          },
+          "x": 883.98,
+          "y": 215.73,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 1.29,
+            "vez": 1
+          },
+          "x": 870.05,
+          "y": 233.08,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 1.329,
+            "vez": 1
+          },
+          "x": 857.49,
+          "y": 243.81,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 1.368,
+            "vez": 1
+          },
+          "x": 847.52,
+          "y": 243.81,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 1.407,
+            "vez": 1
+          },
+          "x": 841.12,
+          "y": 233.08,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 1.446,
+            "vez": 1
+          },
+          "x": 838.91,
+          "y": 215.73,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 1.485,
+            "vez": 1
+          },
+          "x": 841.12,
+          "y": 198.38,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 1.524,
+            "vez": 1
+          },
+          "x": 847.52,
+          "y": 187.65,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 1.563,
+            "vez": 1
+          },
+          "x": 857.49,
+          "y": 187.65,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 1.602,
+            "vez": 1
+          },
+          "x": 870.05,
+          "y": 198.38,
+          "duracao": 0.0382,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quer dizer sem",
+            "offset": 1.641,
+            "vez": 1
+          },
+          "x": 883.98,
+          "y": 215.73,
+          "duracao": 0.0382,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "sai-conta-1-4",
+      "arte": "faisca-cv-conta-1",
+      "x": 1619.44,
+      "y": 400.08,
+      "escala": 0.5332,
+      "entrada": "fixa",
+      "de": {
+        "fala": "na bandeira verde funcionou",
+        "offset": 0.82,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "na bandeira verde funcionou",
+        "offset": 1.42,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "sai-conta-2-4",
+      "arte": "faisca-cv-conta-2",
+      "x": 1619.44,
+      "y": 400.08,
+      "escala": 0.5332,
+      "entrada": "fixa",
+      "de": {
+        "fala": "na bandeira verde funcionou",
+        "offset": 1.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "na bandeira verde funcionou",
+        "offset": 2.02,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "sai-conta-3-4",
+      "arte": "faisca-cv-conta-3",
+      "x": 1619.44,
+      "y": 400.08,
+      "escala": 0.5332,
+      "entrada": "fixa",
+      "de": {
+        "fala": "na bandeira verde funcionou",
+        "offset": 2.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "na bandeira verde funcionou",
+        "offset": 3.26,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "toque11-1",
+      "arte": "faisca-cv-toque",
+      "x": 1327.1,
+      "y": 215.06,
+      "escala": 0.7,
+      "entrada": "fixa",
+      "de": {
+        "fala": "pulou e pulou",
+        "offset": -0.28,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "pulou e pulou",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "toque21-3",
+      "arte": "faisca-cv-toque",
+      "x": 636.6,
+      "y": 243.45,
+      "escala": 0.7,
+      "entrada": "fixa",
+      "de": {
+        "fala": "no número do repetir",
+        "offset": 0.52,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "no número do repetir",
+        "offset": 0.82,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "toque20-4",
+      "arte": "faisca-cv-toque",
+      "x": 947.92,
+      "y": 272.94,
+      "escala": 0.7,
+      "entrada": "fixa",
+      "de": {
+        "fala": "toque no número escolha",
+        "offset": 0.5,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toque no número escolha",
+        "offset": 0.8,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "toque21-4",
+      "arte": "faisca-cv-toque",
+      "x": 905.78,
+      "y": 368.4,
+      "escala": 0.7,
+      "entrada": "fixa",
+      "de": {
+        "fala": "escolha outro e",
+        "offset": 0.5,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "escolha outro e",
+        "offset": 0.8,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "toque22-4",
+      "arte": "faisca-cv-toque",
+      "x": 1285.9,
+      "y": 247.14,
+      "escala": 0.7,
+      "entrada": "fixa",
+      "de": {
+        "fala": "na bandeira verde funcionou",
+        "offset": 0.46,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "na bandeira verde funcionou",
+        "offset": 0.76,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "toque23-4",
+      "arte": "faisca-cv-toque",
+      "x": 1688.69,
+      "y": 808.75,
+      "escala": 0.7,
+      "entrada": "fixa",
+      "de": {
+        "fala": "toque em verificar projeto",
+        "offset": 1.72,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toque em verificar projeto",
+        "offset": 2.02,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "mao-1",
+      "arte": "faisca-cv-mao",
+      "x": 1461.56,
+      "y": 1095.12,
+      "escala": 0.62,
+      "entrada": "fixa",
+      "de": {
+        "fala": "pulou e pulou",
+        "offset": -1.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "eu podia pôr",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "pulou e pulou",
+            "offset": -0.83,
+            "vez": 1
+          },
+          "x": 1330.66,
+          "y": 242.18,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "pulou e pulou",
+            "offset": 0.02,
+            "vez": 1
+          },
+          "x": 1461.56,
+          "y": 1095.12,
+          "duracao": 0.5,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "mao-3",
+      "arte": "faisca-cv-mao",
+      "x": 1261.56,
+      "y": 1095.12,
+      "escala": 0.62,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tem um jeito mais",
+        "offset": 0.5,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "no número do repetir",
+            "offset": -0.03,
+            "vez": 1
+          },
+          "x": 640.16,
+          "y": 270.57,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "no número do repetir",
+            "offset": 0.82,
+            "vez": 1
+          },
+          "x": 1261.56,
+          "y": 1095.12,
+          "duracao": 0.5,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "mao-4",
+      "arte": "faisca-cv-mao",
+      "x": 835.56,
+      "y": 1085.12,
+      "escala": 0.62,
+      "entrada": "fixa",
+      "de": {
+        "fala": "agora é a sua vez",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "toque no número escolha",
+            "offset": -0.05,
+            "vez": 1
+          },
+          "x": 951.48,
+          "y": 300.06,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "escolha outro e",
+            "offset": -0.05,
+            "vez": 1
+          },
+          "x": 909.34,
+          "y": 395.52,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": -0.09,
+            "vez": 1
+          },
+          "x": 1289.46,
+          "y": 274.26,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na bandeira verde funcionou",
+            "offset": 0.53,
+            "vez": 1
+          },
+          "x": 1233.56,
+          "y": 730.92,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque em verificar projeto",
+            "offset": 1.17,
+            "vez": 1
+          },
+          "x": 1692.25,
+          "y": 835.87,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque em verificar projeto",
+            "offset": 2.04,
+            "vez": 1
+          },
+          "x": 835.56,
+          "y": 1085.12,
+          "duracao": 0.5,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "agora ele quer pular",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pose": "comemorar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "eu podia pôr",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pose": "pensar",
+      "segundos": 2.6
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "que fila comprida",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pose": "surpresa",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "agora é a sua vez",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    }
+  ],
+  "camera": [
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "fundo-2",
+            "painel-2",
+            "bloco-fila-1-2",
+            "bloco-fila-2-2",
+            "bloco-fila-3-2",
+            "bloco-fila-4-2",
+            "bloco-fila-5-2",
+            "bloco-fila-6-2",
+            "bloco-fila-7-2",
+            "bloco-fila-8-2",
+            "bloco-fila-9-2"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "ate": {
+        "fala": "eu podia pôr",
+        "offset": -0.12,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "moldura-1",
+            "base-1",
+            "selo-1",
+            "palco-1",
+            "cena-1",
+            "fundo-1",
+            "bloco-comecar-1",
+            "bloco-dois-1",
+            "bloco-pular-1",
+            "selo-rodando-1",
+            "ator-sapo-1",
+            "toque11-1",
+            "mao-1",
+            "moldura-3",
+            "base-3",
+            "selo-3",
+            "palco-3",
+            "cena-3",
+            "fundo-3",
+            "ator-sapo-3",
+            "bloco-comecar-3",
+            "bloco-dois-3",
+            "bloco-pular-3",
+            "contorno-numero-3",
+            "gaveta-vezes-3",
+            "contorno-tres-3",
+            "contorno-quatro-3",
+            "contorno-sempre-3",
+            "contorno-tres-2-3",
+            "contorno-quatro-2-3",
+            "contorno-sempre-2-3",
+            "sai-cartao-oito-3",
+            "sai-oito-3",
+            "sai-ponto-3",
+            "toque21-3",
+            "mao-3"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "eu podia pôr",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "tem um jeito mais",
+        "offset": -0.12,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "bloco-comecar-3",
+      "zoom": 1.699,
+      "centroX": 708.0,
+      "centroY": 391.5,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "fundo-2",
+            "painel-2",
+            "bloco-fila-1-2",
+            "bloco-fila-2-2",
+            "bloco-fila-3-2",
+            "bloco-fila-4-2",
+            "bloco-fila-5-2",
+            "bloco-fila-6-2",
+            "bloco-fila-7-2",
+            "bloco-fila-8-2",
+            "bloco-fila-9-2",
+            "helena"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "tem um jeito mais",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "eu toco no número",
+        "offset": -0.04,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "bloco-comecar-3",
+      "zoom": 2.233,
+      "centroX": 708.0,
+      "centroY": 318.0,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "moldura-4",
+            "base-4",
+            "selo-4",
+            "palco-4",
+            "cena-4",
+            "fundo-4",
+            "bloco-comecar-4",
+            "bloco-dois-4",
+            "bloco-tres-4",
+            "bloco-pular-4",
+            "contorno-numero-4",
+            "gaveta-vezes-4",
+            "contorno-tres-4",
+            "contorno-verde-4",
+            "selo-rodando-4",
+            "ator-sapo-4",
+            "sai-conta-1-4",
+            "sai-conta-2-4",
+            "sai-conta-3-4",
+            "contorno-verificar-4",
+            "toque20-4",
+            "toque21-4",
+            "toque22-4",
+            "toque23-4",
+            "mao-4",
+            "helena"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "eu toco no número",
+        "offset": -0.04,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.02,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "moldura-3",
+            "base-3",
+            "selo-3",
+            "palco-3",
+            "cena-3",
+            "fundo-3",
+            "ator-sapo-3",
+            "bloco-comecar-3",
+            "bloco-dois-3",
+            "bloco-pular-3",
+            "contorno-numero-3",
+            "gaveta-vezes-3",
+            "contorno-tres-3",
+            "contorno-quatro-3",
+            "contorno-sempre-3",
+            "contorno-tres-2-3",
+            "contorno-quatro-2-3",
+            "contorno-sempre-2-3",
+            "sai-cartao-oito-3",
+            "sai-oito-3",
+            "sai-ponto-3",
+            "toque21-3",
+            "mao-3"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "agora é a sua vez",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "na bandeira verde funcionou",
+        "offset": -0.16,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "palco-4",
+      "zoom": 2.0,
+      "centroX": 1440.0,
+      "centroY": 410.4,
+      "entradaS": 0.5,
+      "saidaS": 0,
+      "compor": [],
+      "de": {
+        "fala": "na bandeira verde funcionou",
+        "offset": 0.34,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toque em verificar projeto",
+        "offset": -0.25,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "contorno-verificar-4",
+      "zoom": 3.0,
+      "centroX": 1598.8,
+      "centroY": 796.5,
+      "entradaS": 0.55,
+      "saidaS": 0,
+      "compor": [],
+      "de": {
+        "fala": "toque em verificar projeto",
+        "offset": 0.3,
+        "vez": 1
+      }
+    }
+  ]
+}

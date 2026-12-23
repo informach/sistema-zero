@@ -1162,6 +1162,22 @@
           "dx": 632.0,
           "dy": -27.0,
           "escala": 1.0
+        },
+        {
+          "ids": [
+            "moldura-1",
+            "base-1",
+            "selo-1",
+            "palco-1",
+            "cena-1",
+            "ator-estrela-1",
+            "bloco-comecar-1",
+            "bloco-dois-1",
+            "bloco-cima-1",
+            "ator-gato-1"
+          ],
+          "ocultar": true,
+          "firme": true
         }
       ],
       "ate": 1.97

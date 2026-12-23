@@ -21,6 +21,7 @@
     "./learning-difficulty": "./src/learning-difficulty/index.ts",
     "./band-authoring": "./src/band-authoring/index.ts",
     "./band-tracks": "./src/band-tracks/index.ts",
+    "./trail-badge": "./src/trail-badge.ts",
     "./bncc": "./src/bncc/index.ts",
     "./creator-tools": "./src/creator-tools/index.ts",
     "./creator-tools/band-visual": "./src/creator-tools/band-visual.ts",
