@@ -109,18 +109,19 @@ describe('venda do guia', () => {
   const venda = comPreco(guiaPaisVenda(7), 'R$ 47')
   const textoVenda = JSON.stringify(venda)
 
-  test('o funil do guia é registrado com a página pública, acesso permanente e Termo próprio', () => {
+  test('o funil do guia é registrado com a página pública, acesso por 6 meses e Termo próprio', () => {
     expect(getFunnelByKey('kids/vilao-em-aliado')).toBe(VILAO_EM_ALIADO)
     expect(VILAO_EM_ALIADO.basePath).toBe(CURSO_PAIS_VILAO_PATH)
     expect(VILAO_EM_ALIADO.offerContract).toMatchObject({
       pricingMode: 'one_time',
-      accessMode: 'lifetime',
-      accessDurationValue: null,
-      accessDurationUnit: null,
+      accessMode: 'fixed',
+      accessDurationValue: 6,
+      accessDurationUnit: 'months',
     })
-    expect(VILAO_EM_ALIADO.lifetimeAccess).toBe(true)
-    expect(JSON.stringify(VILAO_EM_ALIADO.legal.termos)).toContain('permanente na compra avulsa')
-    expect(textoVenda).not.toMatch(/6 meses/)
+    expect(VILAO_EM_ALIADO.lifetimeAccess).toBe(false)
+    expect(JSON.stringify(VILAO_EM_ALIADO.legal.termos)).toContain('6 meses na compra avulsa')
+    expect(textoVenda).toContain('6 meses')
+    expect(textoVenda).not.toMatch(/permanente|sem prazo de expiração/i)
     expect(VILAO_EM_ALIADO.legal.termos.titulo).toContain('Transformando o vilão em aliado')
     expect(VILAO_EM_ALIADO.productSku).toBe(CURSO_PAIS_VILAO_SLUG)
   })
@@ -134,7 +135,7 @@ describe('venda do guia', () => {
     expect(venda.oferta.garantia).toContain('7 dias de garantia')
     expect(venda.hero.cta).toBe('Quero o guia')
     expect(venda.compra.texto).not.toMatch(/R\$|6 meses|pagamento/)
-    expect(venda.formato.itens.at(-1)?.texto).toContain('sem prazo de expiração')
+    expect(venda.formato.itens.at(-1)?.texto).toContain('por 6 meses')
     expect(comPreco(guiaPaisVenda(null), 'R$ 47').oferta.garantia).toBeNull()
   })
 

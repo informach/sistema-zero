@@ -1,3 +1,4 @@
+import { STANDALONE_COURSE_ACCESS } from '@sistemazero/core/course/standalone'
 // Oferta avulsa da Escola de Pais. A campanha mantém a validade própria.
 import { TERMOS_GUIA_PAIS } from '../../content/legal/termos-guia-pais'
 import type {
@@ -76,18 +77,16 @@ export const VILAO_EM_ALIADO: FunnelDef = {
   seoDescription:
     'Guia para pais, em 7 aulas curtas em vídeo. A Helena mostra como a tela que hoje vira briga em casa pode ser sua aliada no desenvolvimento do seu filho.',
   theme: 'kids',
-  lifetimeAccess: true,
+  lifetimeAccess: false,
   offerContract: {
     pricingMode: 'one_time',
-    accessMode: 'lifetime',
-    accessDurationValue: null,
-    accessDurationUnit: null,
+    ...STANDALONE_COURSE_ACCESS,
     guaranteeDays: null,
     anyGuarantee: true,
   },
   steps: { quiz: false, resultado: false, upsell: false, downsell: false },
   giftCourses: ['transformando-o-vilao-em-aliado'],
-  legal: { termos: TERMOS_GUIA_PAIS, termsVersion: 'guia-pais-2026-12-20' },
+  legal: { termos: TERMOS_GUIA_PAIS, termsVersion: 'guia-pais-2026-12-23' },
   content: {
     copy: GUIA_PRODUTO,
     landing: GUIA_LANDING,

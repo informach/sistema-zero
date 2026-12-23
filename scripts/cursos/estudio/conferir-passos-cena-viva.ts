@@ -14,6 +14,12 @@ import { evaluateStudioProjectStructure } from '../../../packages/studio/src/blo
 
 /** O que a fala promete e os objetivos da parte não olham. */
 const PROMESSAS: Record<string, [parte: number, oQue: string, codigo: RegExp][]> = {
+  'o-caminho-da-estrela': [
+    [2, 'Uma única peça com duas casas.', /andar\("direita", 2\);\s*}/],
+    [3, 'Duas casas e uma subida.', /andar\("direita", 2\);\s*eu\.andar\("cima", 1\);/],
+    [4, 'Palma ao encostar.', /"encostar"[\s\S]*som\("palma"\);/],
+    [5, 'Palma e sorriso ao encostar.', /"encostar"[\s\S]*som\("palma"\);\s*eu\.cara\("feliz"\);/],
+  ],
   'de-novo-de-novo': [[4, 'O sino levado com o dedo entra no Repetir.', /pular\(\);\s*eu\.nota\(/]],
   'toca-que-eu-pulo': [[4, 'A carinha entra no grupo do toque.', /som\([^)]*\);\s*eu\.cara\(/]],
   'acende-e-apaga': [

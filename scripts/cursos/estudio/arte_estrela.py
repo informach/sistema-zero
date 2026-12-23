@@ -48,6 +48,9 @@ def quintal():
             grava(f'estrela-{nome}-{eixo}',linha,w,h)
     boneca=dentro('../flat-2d/prototipos/debinha-crianca')
     boneca=re.sub(r'<title.*?</desc>','',boneca,flags=re.S)
+    # A figura do tabuleiro é independente do avatar que fala. Renomear também
+    # as referências url(#...) para que o cenário não assuma o controle do rosto.
+    boneca=boneca.replace('debinha-crianca-', 'estrela-passos-')
     boneca=boneca.replace('translate(184 270.44) rotate(10)','translate(184 270.44) rotate(34)').replace('translate(296 270.44) rotate(-10)','translate(296 270.44) rotate(-34)')
     boneca=boneca.replace('translate(214.0 417)','translate(214.0 417) rotate(6)').replace('translate(266.0 417)','translate(266.0 417) rotate(-6)')
     raiz=ET.fromstring('<svg>'+boneca+'</svg>')
@@ -61,13 +64,32 @@ def quintal():
     grava('estrela-debinha',''.join(ET.tostring(g,encoding='unicode') for g in raiz),480,760)
 
 
+def bola():
+    # Gomos que se encontram fora do centro e sombra de contato no piso.
+    grava('estrela-bola', '''<ellipse cx="101" cy="193" rx="74" ry="10" fill="#d99455" opacity=".40"/>
+    <circle cx="100" cy="100" r="93" fill="#fff8dc"/>
+    <path d="M7 100C7 56 37 19 79 9C52 25 44 52 55 77C31 88 23 111 20 148C11 134 7 118 7 100Z" fill="#159cce"/>
+    <path d="M79 9C113 1 148 15 170 39C130 22 84 35 55 77C44 52 52 25 79 9Z" fill="#ffbf2b"/>
+    <path d="M55 77C95 44 157 54 192 85C197 113 187 146 165 167C147 119 105 87 55 77Z" fill="#fa5456"/>
+    <path d="M55 77C102 103 128 146 118 191C88 198 56 184 39 170C33 136 39 103 55 77Z" fill="#11b8c8"/>
+    <path d="M55 77C39 103 33 136 39 170Q27 160 20 148C23 111 31 88 55 77Z" fill="#ffbe2d"/>
+    <path d="M55 77C82 36 129 22 170 39Q186 57 192 85C153 63 107 53 55 77Z" fill="#fff6d5"/>
+    <path d="M16 140C61 199 160 172 184 62C216 134 148 210 74 189Q33 178 16 140Z" fill="#48245e" opacity=".15"/>
+    <path d="M25 77Q35 46 65 32" fill="none" stroke="#fffbe1" stroke-width="9" stroke-linecap="round" opacity=".72"/>
+    <circle cx="100" cy="100" r="93" fill="none" stroke="#83385c" stroke-width="3.5"/>''',200,212)
+
+
 def gerar():
     quintal()
+    bola()
     jogo=dentro('faisca-cv-jogo-pronto')
     fundo=dentro('faisca-cv-cenario-praia')
     assert fundo in jogo
     grava('estrela-pronto',jogo.replace(fundo,dentro('faisca-cv-cenario-floresta')),960,600)
-    grava('estrela-direita','<path d="M6 19H46L33 6M46 19L33 32" fill="none" stroke="#1b56f5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>',52,38)
+    # A ponta chega ao centro da próxima casa. A borda clara separa a seta do gramado.
+    seta='<path d="M4 16H37V5L57 23L37 41V30H4Z" fill="#1459e8" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>'
+    grava('estrela-direita',seta,62,46)
+    grava('estrela-cima','<g transform="translate(0 62) rotate(-90)">'+seta+'</g>',46,62)
     grava('estrela-rastro','<path d="M6 6H90" stroke="#1b56f5" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/><circle cx="6" cy="6" r="5" fill="#1b56f5"/>',96,12)
     # Mesmo menu. O foco marca a seta selecionada.
     menu=dentro('faisca-cv-oi-gato-menu-setas')

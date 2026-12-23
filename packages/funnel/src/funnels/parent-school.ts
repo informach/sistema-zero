@@ -23,18 +23,18 @@ export const schoolFunnels: Record<string, FunnelDef> = Object.fromEntries(
       seoTitle: `${title} | Escola de Pais`,
       seoDescription: intro,
       theme: 'kids',
-      lifetimeAccess: true,
+      lifetimeAccess: false,
       offerContract: VILAO_EM_ALIADO.offerContract,
       steps: { quiz: false, resultado: false, upsell: false, downsell: false },
       giftCourses: [slug],
-      legal: { termos: termosEscolaDePais(title), termsVersion: `${slug}-2026-12-20` },
+      legal: { termos: termosEscolaDePais(title), termsVersion: `${slug}-2026-12-23` },
       content: {
         copy: { nome: title, precoLabel: `R$ ${price}`, artigo: 'o' },
         landing: { h1: title, subtitulo: intro, tempo: '' },
         checkout: {
           titulo: 'Seu curso na Escola de Pais',
           paragrafos: [
-            'Compra avulsa com acesso permanente. Quem já assina o pacote da família encontra este curso em Aprender.',
+            'Compra avulsa com acesso por 6 meses. A assinatura dá acesso a todo o catálogo enquanto estiver ativa.',
           ],
         },
         obrigado: {
@@ -43,7 +43,7 @@ export const schoolFunnels: Record<string, FunnelDef> = Object.fromEntries(
           acesso: 'O curso fica disponível no Sistema Zero Família após a aprovação do pagamento.',
           passosTitulo: 'Como começar',
           botao: 'Abrir o Família',
-          entrega: ['Acesso permanente ao curso adquirido.', 'Pagamento único, sem renovação.'],
+          entrega: ['Acesso por 6 meses ao curso adquirido.', 'Pagamento único, sem renovação.'],
           passos: [
             {
               titulo: 'Entre no Família',
