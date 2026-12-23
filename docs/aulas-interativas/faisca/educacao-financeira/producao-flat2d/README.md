@@ -52,6 +52,16 @@ Na loja, a primeira ficha paga o suco. Helena dá uma nova ficha ao Dedé no dia
 
 Na prévia local do Kids, abra `/faca-voce?manifesto=educacao-financeira/5`. Confira se a ficha acompanha a carteira correta na ida e na volta. Ao chegar à cidade, mantenha a seta do empréstimo durante as duas perguntas. O [teste da aula](../../../../../packages/community-kids/e2e-scenes/faisca-combinado.spec.ts) cobre os dois momentos. As três imagens da prática saem dos SVGs de produção pelo [gerador de ilustrações](../../../../../scripts/cursos/estudio/ilustra-das-atividades.ts).
 
+## Aula 6 · Conhecer uma participação
+
+[Abrir o pacote editável no acervo privado](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/olitef-faisca-fundamentos/olitef-faisca-fundamentos-aula-6-2026-12-23T12-50-05-770Z-5c6f26.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/olitef-faisca-fundamentos/olitef-faisca-fundamentos-aula-6-2026-12-23T12-50-05-770Z-5c6f26.pt-BR.vtt) · [Notas de câmera](aula-06.camera.json) · [Receitas de animação](../../../../../art/aulas/receitas/olitef-faisca-fundamentos/)
+
+O MP4 reúne **Um valor que pode mudar** e **O lugar da negociação**. São 4.780 quadros em 1920 × 1080 a 30 fps. Corte em **01:21,667**, após 2.450 quadros. A segunda parte tem 2.330 quadros. Cada clipe inclui 45 quadros de margem nas duas pontas e duas pausas de três segundos.
+
+Mantenha a gravação da Helena e as intervenções do Dedé e da Debinha com os alinhamentos do acervo. Ao revisar a primeira parte, confira a contagem em voz alta e a saída da quinta ficha na chuva. Na segunda, veja se a fruta entra na sacola e se o contorno da resposta só aparece depois da pausa.
+
+Para conferir a atividade, abra `/faca-voce?manifesto=educacao-financeira/6` no ambiente de teste do Kids. O [teste em três telas](../../../../../packages/community-kids/e2e-scenes/faisca-caminhos.spec.ts) cobre as quatro escolhas. Ao alterar os SVGs do cartão, da feira, do sol ou da chuva, regenere os WebPs de Kids e Admin com `bun scripts/cursos/estudio/ilustra-das-atividades.ts`.
+
 ## Arquivos de produção
 
 | Arquivo | Para que serve |
@@ -70,8 +80,8 @@ A família vem do acervo canônico ([`art/aulas/flat-2d/prototipos.json`](../../
 | Personagem | ID | Figurino neste curso | Papel nas cenas |
 | --- | --- | --- | --- |
 | Helena | `helena` | Professora: figurino de professora do acervo, definido em `art/aulas/flat-2d` (chave `helena`). | Voz de todas as aulas. Entra no começo de cada clipe, sai quando a cena precisa da tela inteira e volta para a pergunta e o convite. Nas pausas fica em `escuta`, com a boca em repouso. |
-| Debinha criança | `debinha-crianca` | Vestido rosa de gola clara, legging, sapatilha rosa e óculos magenta, como no acervo. Na barraca de limonada, segura a jarra. | Protagonista das histórias: paga, escolhe, guarda, empresta, ganha o cartão. Fala uma frase curta em 2.2, 4.2 e 5.2. |
-| Dedé criança | `dede-crianca` | Camiseta azul-marinho com estrela, calça escura, tênis vermelho e óculos pretos, como no acervo. Figurinos de cena: meio avental amarelo-claro de vendedor na barraca de limonada (aula 6, a estrela da camiseta continua à vista) e bolsos da calça virados para fora quando está sem fichas (aula 5). | Brinca no quintal, pede emprestado, devolve, vende limonada, quer comprar o cartão. Sem voz própria. |
+| Debinha criança | `debinha-crianca` | Vestido rosa de gola clara, legging, sapatilha rosa e óculos magenta, como no acervo. | Protagonista das histórias: paga, escolhe, guarda, empresta, ganha o cartão. Fala uma frase curta em 2.2, 4.2, 5.2 e 6.2. |
+| Dedé criança | `dede-crianca` | Camiseta azul-marinho com estrela, calça escura, tênis vermelho e óculos pretos, como no acervo. | Brinca no quintal, pede emprestado, devolve, vende limonada, quer comprar o cartão. O Dedé fala em 5.1 e 6.1. |
 | Figurantes | `figurante-pipoqueiro`, `figurantes-fila`, `figurantes-feira` | Adultos e crianças de fundo no mesmo traço, sem rosto detalhado: pipoqueiro de boné e avental, fila de clientes, feirante e cliente com sacola. Não são da família. | Só ambientam; nunca recebem destaque nem gesto que concorra com o conteúdo. |
 
 A Debinha diz uma frase curta com a própria voz em três clipes: 2.2, 4.2 e 5.2 ([debinha-videos.elevenlabs.txt](../vozes/debinha-videos.elevenlabs.txt)). O Dedé atua sem falar neste curso.

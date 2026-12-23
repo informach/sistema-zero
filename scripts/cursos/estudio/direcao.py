@@ -30,8 +30,8 @@ infantil={
 'Acender um sol por dia, com o cadeado imóvel. Levar a ficha da caixa aberta ao carrinho e terminar sem abrir o cadeado.',
 'Mostrar o pagamento do suco, a nova ficha que vem da Helena no dia seguinte e a devolução depois da pausa.',
 'A seta indica quem recebeu. Repetir os pares na ordem do jogo e voltar aos irmãos no convite final.',
-'Abrir a bifurcação inteira no mesmo plano. Variar o céu e manter o personagem no ponto de decisão.',
-'Enquadrar as duas crianças e seus cartões em igualdade. Esperar cada escolha sem concluir a troca.'],
+'Comparar as duas possibilidades lado a lado. Mostrar uma ficha a mais e uma a menos, sem prever o valor de amanhã.',
+'Separar o objeto da feira. Uma laranja vai para a sacola e a feira fica no lugar. Repetir com cartão e feira.'],
 'matematica-olimpica':[
 'Ligar um urso a cada cadeira. Manter o urso restante visível e sem vínculo.',
 'Acender uma peça por contagem. Manter a marca das que já passaram para impedir a dupla contagem.',

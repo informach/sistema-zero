@@ -10,7 +10,15 @@ Curso em vídeo com apostila ilustrada opcional. Os roteiros são arquivos da eq
 
 6 aulas e 12 partes, com fala integral para gravação.
 
-Apresentação dos vídeos: Helena, em flat 2D; storyboards em [producao-flat2d](producao-flat2d/README.md); [aula 1](producao-flat2d/README.md#aula-1--o-dinheiro-nas-trocas), [aula 2](producao-flat2d/README.md#aula-2--escolhas-que-cabem), [aula 3](producao-flat2d/README.md#aula-3--olhar-preços-e-esperar), [aula 4](producao-flat2d/README.md#aula-4--guardar-e-poder-usar) e [aula 5](producao-flat2d/README.md#aula-5--conhecer-um-combinado) gravadas e disponíveis para revisão. Nas atividades nativas, Zappy usa o controle Ouvir da plataforma. Os protótipos locais usam a voz do navegador. Os lotes editoriais de ElevenLabs não indicam MP3 já produzidos e escutados. Consulte o [estado da revisão e da integração](../../educacao-financeira/revisao/REVISAO-COMPLETA.md).
+Apresentação dos vídeos: Helena, em flat 2D; storyboards em [producao-flat2d](producao-flat2d/README.md); [aula 1](producao-flat2d/README.md#aula-1--o-dinheiro-nas-trocas), [aula 2](producao-flat2d/README.md#aula-2--escolhas-que-cabem), [aula 3](producao-flat2d/README.md#aula-3--olhar-preços-e-esperar), [aula 4](producao-flat2d/README.md#aula-4--guardar-e-poder-usar), [aula 5](producao-flat2d/README.md#aula-5--conhecer-um-combinado) e [aula 6](producao-flat2d/README.md#aula-6--conhecer-uma-participação) gravadas e disponíveis para revisão. Nas atividades nativas, Zappy usa o controle Ouvir da plataforma. Os protótipos locais usam a voz do navegador. Os lotes editoriais de ElevenLabs não indicam MP3 já produzidos e escutados. Consulte o [estado da revisão e da integração](../../educacao-financeira/revisao/REVISAO-COMPLETA.md).
+
+## Capas
+
+[Galeria das 13 capas](capas/index.html) · [Capa do curso](capas/capa-do-curso.jpg) · [Arquivos SVG editáveis](capas/svg/)
+
+A capa do curso é uma ilustração sem texto em JPG de 1920 × 1152. Os 12 vídeos têm capas em PNG de 1920 × 1080. Cada capa traz apenas o título da parte sobre a ilustração, com espaço embaixo para os controles do Vimeo.
+
+Para gerar as capas novamente, execute `node scripts/cursos/estudio/capas-financas-faisca.ts` na raiz do repositório com as dependências instaladas e Chromium ou Chrome disponível. O gerador confere os títulos nos roteiros, nos manifestos e na direção de arte.
 
 ## Prática nas seis aulas
 

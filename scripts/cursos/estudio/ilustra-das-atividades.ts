@@ -11,6 +11,10 @@ import sharp from 'sharp'
 const raiz = resolve(import.meta.dir, '../../..')
 const ARTES: { svg: string; nome: string; altura: number; rosto?: string; costas?: true }[] = [
   // Educação Financeira 5. Os cartões usam o mesmo prédio e a mesma caixa do vídeo.
+  { svg: 'art/aulas/estudio/faisca-fin-feira.svg', nome: 'fin-feira', altura: 300 },
+  { svg: 'art/aulas/estudio/faisca-fin-estrela.svg', nome: 'fin-estrela', altura: 300 },
+  { svg: 'art/aulas/estudio/faisca-fin-solzinho.svg', nome: 'fin-solzinho', altura: 300 },
+  { svg: 'art/aulas/estudio/faisca-fin-chuvinha.svg', nome: 'fin-chuvinha', altura: 300 },
   { svg: 'art/aulas/estudio/faisca-fin-governo.svg', nome: 'fin-governo', altura: 300 },
   { svg: 'art/aulas/estudio/faisca-fin-guardar.svg', nome: 'fin-guardar', altura: 300 },
   { svg: 'art/aulas/estudio/faisca-fin-vazia.svg', nome: 'fin-vazia', altura: 250 },

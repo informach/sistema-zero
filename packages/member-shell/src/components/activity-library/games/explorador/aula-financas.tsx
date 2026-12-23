@@ -35,7 +35,7 @@ function Pessoa({ dede = false, rosto = false }: { dede?: boolean; rosto?: boole
     />
   )
 }
-function Icone({ tipo }: { tipo: 'lapis' | 'picole' | 'loja' | 'cartao' | 'celular' }) {
+function Icone({ tipo }: { tipo: 'lapis' | 'picole' | 'loja' | 'celular' }) {
   return (
     <svg
       viewBox="0 0 120 110"
@@ -80,13 +80,6 @@ function Icone({ tipo }: { tipo: 'lapis' | 'picole' | 'loja' | 'cartao' | 'celul
             />
           ))}
         </>
-      )}
-      {tipo === 'cartao' && (
-        <g transform="rotate(-10 60 55)">
-          <rect x="9" y="21" width="102" height="70" rx="11" fill="#77c9ff" />
-          <path d="m41 34 7 13 15 2-11 10 3 15-14-7-13 7 3-15-11-10 15-2z" fill="#ffcf42" />
-          <path d="M73 43h23M73 55h17M73 67h11" strokeWidth="6" stroke="white" />
-        </g>
       )}
       {tipo === 'celular' && (
         <>
@@ -526,8 +519,11 @@ function Comparar({
   const lapis = <Icone tipo="lapis" />
   const pessoa = <Pessoa />
   const rosto = <Pessoa rosto />
-  const cartao = <Icone tipo="cartao" />
-  const feira = <Icone tipo="loja" />
+  const desenho = (nome: 'estrela' | 'feira' | 'solzinho' | 'chuvinha', alt: string) => (
+    <img className="ef-picture" src={`/ilustra/fin-${nome}.webp`} draggable={false} alt={alt} />
+  )
+  const cartao = desenho('estrela', 'Cartão com estrela')
+  const feira = desenho('feira', 'Feira dos cartões')
 
   const dupla = (esquerda: ReactNode, direita: ReactNode) => (
     <div className="ef-pair" key={segunda ? 'depois' : 'antes'}>
@@ -673,23 +669,23 @@ function Comparar({
         <>
           <div className="ef-summary">
             Antes{cartao}
-            <Fichas n={5} />
+            <Fichas n={5} doVideo />
           </div>
           {dupla(
             escolha(
               1,
               '6',
               <>
-                {cartao}
-                <Fichas n={6} />
+                {desenho('solzinho', 'Sol')}
+                <Fichas n={6} doVideo />
               </>,
             ),
             escolha(
               2,
               '4',
               <>
-                {cartao}
-                <Fichas n={4} />
+                {desenho('chuvinha', 'Chuva')}
+                <Fichas n={4} doVideo />
               </>,
             ),
           )}
@@ -700,7 +696,7 @@ function Comparar({
         <>
           <div className="ef-summary">
             {rosto}
-            {feito ? cartao : feira}
+            {feira}
             <Pessoa dede rosto />
           </div>
           {dupla(escolha(1, 'Cartão', cartao), escolha(2, 'Feira', feira))}
@@ -723,21 +719,25 @@ export function AulaFinancas(props: Props) {
         disabled={disabled}
         aria-label={nome}
         aria-description={
-          cena === 'precos'
-            ? `Lápis por ${v === 2 ? 3 : segunda ? 4 : 2} fichas`
-            : cena === 'sobrou'
-              ? v === 1
-                ? 'Lápis. Sobraram duas fichas.'
-                : 'Picolé. Sobraram três fichas.'
-              : cena === 'prazo' && config.versaoCaixas === 2
+          cena === 'valor'
+            ? v === 1
+              ? 'Sol, seis fichas'
+              : 'Chuva, quatro fichas'
+            : cena === 'precos'
+              ? `Lápis por ${v === 2 ? 3 : segunda ? 4 : 2} fichas`
+              : cena === 'sobrou'
                 ? v === 1
-                  ? segunda
-                    ? 'Caixa aberta, sem ficha.'
-                    : 'Caixa aberta, com uma ficha.'
-                  : segunda
-                    ? 'Os três sóis passaram.'
-                    : 'Caixa com cadeado. Abre depois de três sóis.'
-                : undefined
+                  ? 'Lápis. Sobraram duas fichas.'
+                  : 'Picolé. Sobraram três fichas.'
+                : cena === 'prazo' && config.versaoCaixas === 2
+                  ? v === 1
+                    ? segunda
+                      ? 'Caixa aberta, sem ficha.'
+                      : 'Caixa aberta, com uma ficha.'
+                    : segunda
+                      ? 'Os três sóis passaram.'
+                      : 'Caixa com cadeado. Abre depois de três sóis.'
+                  : undefined
         }
         aria-pressed={marcado}
         className="ef-choice"
