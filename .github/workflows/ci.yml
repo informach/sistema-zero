@@ -1854,6 +1854,12 @@ jobs:
           STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
         run: bunx playwright test --config playwright.python-pygame-online.config.ts
 
+      # O Raylib desenha em WebGL2. O runner não tem placa de vídeo: o Firefox só cria o WebGL por
+      # software com o Mesa e uma tela (virtual), como no job `studio-e2e-firefox-webgl`; sem tela,
+      # "Exhausted GL driver options". Os dois ensaios do Raylib rodam com janela, sob o xvfb.
+      - name: GL por software e tela virtual para o WebGL do Raylib no Firefox
+        run: sudo apt-get install -y --no-install-recommends libgl1 libegl1 libegl-mesa0 libglx-mesa0 libgl1-mesa-dri libgbm1 xvfb
+
       # A mesma sala com o Raylib 2D e o 3D: o Vector2 e o Vector3 da criança vinculados (execução
       # protegida), com a release de QA que traz `python-multiplayer-raylib2d-v1` e
       # `python-multiplayer-raylib3d-v1`; a prova é de pixels no WebGL do Raylib.
@@ -1861,13 +1867,13 @@ jobs:
         working-directory: packages/studio
         env:
           STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
-        run: bunx playwright test --config playwright.python-raylib-online.config.ts
+        run: xvfb-run -a -s "-screen 0 1440x1900x24" bunx playwright test --config playwright.python-raylib-online.config.ts --headed
 
       # O simulador de quatro telas do editor com o Raylib 2D e o 3D (a aba "Quatro jogadores"):
       # quatro quadros protegidos com Pyodide e o WebGL do Raylib, a mesma release de QA.
       - name: Simulador de quatro telas do Raylib 2D e 3D com o Python de verdade
         working-directory: packages/studio
-        run: bunx playwright test --config playwright.python-raylib-lab.config.ts
+        run: xvfb-run -a -s "-screen 0 1440x1900x24" bunx playwright test --config playwright.python-raylib-lab.config.ts --headed
 
       - name: Publicar diagnóstico Playwright
         if: failure()

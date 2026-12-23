@@ -42,8 +42,10 @@ export default defineConfig({
         ...devices['Desktop Firefox'],
         viewport: { width: 1280, height: 1800 },
         // O isolamento de site do Firefox de mesa e o WebGL por software do runner sem placa de
-        // vídeo (`playwright.config.ts`): sem `webgl.force-enabled`, o Firefox sem tela recusa o
-        // WebGL2 que o Raylib precisa ("AllowWebgl2:false"), e o jogo não desenha nada.
+        // vídeo (`playwright.config.ts`): sem `webgl.force-enabled` o Firefox recusa o WebGL2 que o
+        // Raylib precisa ("AllowWebgl2:false"), e sem tela não acha driver ("Exhausted GL driver
+        // options"); no CI o ensaio roda com janela, sob o xvfb e o Mesa (job
+        // `multiplayer-online-browser`).
         launchOptions: {
           firefoxUserPrefs: {
             'fission.webContentIsolationStrategy': 1,
