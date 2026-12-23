@@ -28,6 +28,11 @@
         "em": 21.82,
         "efeito": "sinal",
         "volume": 0.45
+      },
+      {
+        "em": 33.76,
+        "efeito": "clique",
+        "volume": 0.45
       }
     ]
   },
@@ -195,16 +200,6 @@
       ]
     },
     {
-      "id": "ator-gato-3",
-      "arte": "faisca-cv-ator-gato",
-      "x": 944.47,
-      "y": 554.45,
-      "escala": 0.8786440677966102,
-      "entrada": "fixa",
-      "de": 28.42,
-      "frente": true
-    },
-    {
       "id": "ator-estrela-3",
       "arte": "faisca-cv-ator-estrela",
       "x": 1290.07,
@@ -213,6 +208,39 @@
       "entrada": "fixa",
       "de": 28.42,
       "frente": true
+    },
+    {
+      "id": "ator-gato-3",
+      "arte": "faisca-cv-ator-gato",
+      "x": 944.47,
+      "y": 554.45,
+      "escala": 0.8786440677966102,
+      "entrada": "fixa",
+      "de": 28.42,
+      "frente": true,
+      "mover": [
+        {
+          "em": 33.86,
+          "x": 1117.27,
+          "y": 554.45,
+          "duracao": 0.42,
+          "arco": 0
+        },
+        {
+          "em": 34.48,
+          "x": 1290.07,
+          "y": 554.45,
+          "duracao": 0.42,
+          "arco": 0
+        },
+        {
+          "em": 35.08,
+          "x": 1290.07,
+          "y": 422.65,
+          "duracao": 0.42,
+          "arco": 0
+        }
+      ]
     },
     {
       "id": "contorno-bola-1",
@@ -307,18 +335,18 @@
     {
       "id": "contorno-gato-3",
       "arte": "faisca-cv-contorno-redondo",
-      "x": 917.8,
-      "y": 526.9,
+      "x": 1263.4,
+      "y": 395.1,
       "escala": 1.25,
       "entrada": "fixa",
-      "de": 33.89,
+      "de": 35.54,
       "frente": true,
       "seca": true,
       "mover": [
         {
-          "em": 33.99,
-          "x": 927.17,
-          "y": 536.27,
+          "em": 35.64,
+          "x": 1272.78,
+          "y": 404.48,
           "duracao": 0.24,
           "arco": 0,
           "proporcao": 0.875
@@ -511,8 +539,8 @@
           "ids": [
             "fundo-3",
             "jogo-pronto-3",
-            "ator-gato-3",
             "ator-estrela-3",
+            "ator-gato-3",
             "contorno-bandeira-3",
             "contorno-gato-3",
             "helena",

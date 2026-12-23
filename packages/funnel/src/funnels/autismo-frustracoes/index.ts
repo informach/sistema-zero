@@ -1,3 +1,4 @@
+import { STANDALONE_COURSE_ACCESS } from '@sistemazero/core/course/standalone'
 // Oferta avulsa da Escola de Pais. A campanha mantém a validade própria.
 import {
   CURSO_PAIS_AUTISMO_SLUG,
@@ -80,18 +81,16 @@ export const AUTISMO_FRUSTRACOES: FunnelDef = {
   seoDescription:
     'Curso para pais, em 5 aulas curtas em vídeo. A psicóloga Vivianne Lima mostra o que fazer antes, durante e depois de uma crise, com exemplos do dia a dia da sua casa.',
   theme: 'kids',
-  lifetimeAccess: true,
+  lifetimeAccess: false,
   offerContract: {
     pricingMode: 'one_time',
-    accessMode: 'lifetime',
-    accessDurationValue: null,
-    accessDurationUnit: null,
+    ...STANDALONE_COURSE_ACCESS,
     guaranteeDays: null,
     anyGuarantee: true,
   },
   steps: { quiz: false, resultado: false, upsell: false, downsell: false },
   giftCourses: [CURSO_PAIS_AUTISMO_SLUG],
-  legal: { termos: TERMOS_CURSO_AUTISMO, termsVersion: 'curso-autismo-2026-12-20' },
+  legal: { termos: TERMOS_CURSO_AUTISMO, termsVersion: 'curso-autismo-2026-12-23' },
   content: {
     copy: PRODUTO,
     landing: LANDING,

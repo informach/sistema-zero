@@ -1,18 +1,18 @@
 # Criação de Jogos · Faísca · produção em flat 2D
 
-São sete cursos curtos, com quatro vídeos cada: 28 clipes, 333 planos e pouco mais de 25 minutos (tempo estimado pela fala). Eles seguem o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). A revisão que deu forma a esta versão está em [REVIEW.md](REVIEW.md).
+São sete cursos curtos, com 29 clipes em oito aulas, 348 planos e pouco mais de 26 minutos (tempo estimado pela fala). Eles seguem o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). A revisão que deu forma a esta versão está em [REVIEW.md](REVIEW.md).
 
 | Ordem | Curso | A ideia | Vídeos | Tempo | Storyboard |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Oi, Gato! | Uma coisa acontece primeiro, a outra depois | a01-p01 a p04 | 3 min 59 s | [abrir](oi-gato.storyboard.md) |
 | 2 | Toca que eu pulo | Nada acontece até alguém tocar | a02-p01 a p04 | 3 min 33 s | [abrir](toca-que-eu-pulo.storyboard.md) |
-| 3 | O caminho da estrela | Uma casa de cada vez, por mais de um caminho | a03-p01 a p04 | 3 min 26 s | [abrir](o-caminho-da-estrela.storyboard.md) |
+| 3 | O caminho da estrela | O caminho e a reação na chegada | a03-p01 a p05 | 2 min 44 s + 1 min 59 s | [abrir](o-caminho-da-estrela.storyboard.md) |
 | 4 | De novo, de novo! | O que está dentro do bloco se repete | a04-p01 a p04 | 3 min 38 s | [abrir](de-novo-de-novo.storyboard.md) |
 | 5 | Acende e apaga | A luz está apagada ou acesa | a05-p01 a p04 | 3 min 32 s | [abrir](acende-e-apaga.storyboard.md) |
 | 6 | Pega três estrelas! | Encostou, ganhou. Juntou três, acabou | a06-p01 a p04 | 3 min 28 s | [abrir](pega-tres-estrelas.storyboard.md) |
 | 7 | Meu jogo na mesa 3D | Juntar o que já sabe | a07-p01 a p04 | 3 min 34 s | [abrir](meu-jogo-na-mesa-3d.storyboard.md) |
 
-No estúdio de vídeo os sete formam um curso só, `criacao-de-jogos-faisca`, e cada um é uma aula de 1 a 7. As falas para gravar estão em [vozes](../vozes/), uma por pessoa: Helena, Zappy, Dedé e Debinha.
+No estúdio de vídeo os sete formam um curso só, `criacao-de-jogos-faisca`, e cada curso tem um número de produção de 1 a 7. O número 3 gera duas aulas para a criança. As falas para gravar estão em [vozes](../vozes/), uma por pessoa: Helena, Zappy, Dedé e Debinha.
 
 ## O Estúdio dentro do vídeo
 
@@ -95,31 +95,39 @@ bun scripts/cursos/estudio/unidade.ts unir criacao-de-jogos-faisca 2   # as quat
 
 Feche o roteiro e rode o gerador antes de filmar: mudar uma linha dele pede os quatro filmes de novo.
 
-### O caminho da estrela · aula única (a03-p01 a p04)
+### O caminho da estrela · duas aulas (a03-p01 a p05)
 
-[Pacote editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T18-02-54-637Z-dfb412.zip) · [Legendas revisadas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T18-02-54-637Z-dfb412.pt-BR.vtt) · [Notas de câmera](aula-03.camera.json) · [Receita](../../../../../scripts/cursos/estudio/receita_estrela.py)
+Cada aula tem seu manifesto, MP4 e pacote EdiAula. Os códigos das partes seguem a ordem do curso inteiro. O número 3 dos arquivos é o índice do curso no catálogo de produção. Para revisar uma parte, abra o ZIP no EdiAula e use **Editar no EdiSVG**.
 
-Na revisão, a figura da Debinha no quintal tem identificadores próprios, inclusive nos olhos e na boca. Se reutilizar um avatar como peça, mantenha os identificadores e as referências internas dessa cópia separados do personagem que fala. Confira a boca durante a fala em 00:05,60 e a indicação de direção em 00:52. A mão acompanha a seta azul no palco sem clicar. A câmera mantém a casa seguinte visível e só revela a resposta de cada pergunta depois da pausa.
+Aula 1 começa com o exemplo da Debinha e o jogo para observar. No editor, só o cenário e os personagens vêm prontos. A criança cria Começar e compara um e dois passos no mesmo Andar. Um segundo Andar muda a direção. A chegada ainda é silenciosa.
 
-O MP4 reúne 5.652 quadros a 30 fps (03:08,400). Para separar as partes, corte na troca de imagem indicada abaixo. Os 45 quadros de margem em cada lado do corte já somam os três segundos pedidos.
+Aula 2 retoma o caminho na mesma cadeia de projeto. O exemplo de entrada sem histórico contém apenas o caminho da primeira aula. A criança monta Encostar com gato e estrela, acrescenta Som e depois Carinha. Só o último trecho mostra o envio. O recado é opcional.
 
-| Parte | Início no MP4 | Quadro inicial (base zero) | Tomada da Helena | Esperas para responder na parte |
-| --- | --- | --- | --- | --- |
-| 1 · Um passo de cada vez | 00:00,000 | 0 | `voz-8842ffda80ff86645f7b95b1` | 3 s em 00:18,36 |
-| 2 · Uma casa de cada vez | 00:38,833 | 1165 | `voz-a61c5f5927ae0546467237b5` | 3 s em 00:23,71 |
-| 3 · A seta que sobe | 01:28,367 | 2651 | `voz-6e6171b763d253952c6df431` | 3 s em 00:08,07 e 2 s em 00:33,16 |
-| 4 · Outro caminho | 02:18,700 | 4161 | `voz-9b42aeebd42c9d6763e24a1a` | 3 s em 00:13,09 |
+**Aula 1 · O caminho do gato** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T18-34-28-964Z-22d5db.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T18-34-28-964Z-22d5db.pt-BR.vtt) · [Manifesto](../o-caminho-da-estrela/aula-1.manifesto.json)
 
-A Debinha fala na primeira parte (`fala-debinha-estrela-1`). O caminho azul é direita, direita, cima. Na quarta parte ela mostra o outro caminho em laranja pontilhado. No jogo, trocar só a primeira seta deixa o gato acima e à esquerda da estrela. Depois de observar onde ele parou, a criança vê a troca da última seta e o novo teste. Cima, direita, direita também funciona. O recado no envio é opcional.
+| Parte | Início no MP4 | Quadro a 30 fps | Voz da Helena |
+| --- | --- | --- | --- |
+| 1 | 00:00.000 | 0 | `voz-8842ffda80ff86645f7b95b1` |
+| 2 | 00:38.833 | 1165 | `voz-e44117c034a2cd0cb7b3b7d2` |
+| 3 | 01:40.900 | 3027 | `voz-383f88963a3abbf8881d8dc6` |
 
-Abra o ZIP pelo EdiAula e use **Editar no EdiSVG** para ajustar cada uma das quatro cenas. Para reproduzir a gravação em outra máquina, atualize também o repositório privado de produção. A receita usa os tempos dessas tomadas. Ao trocar uma fala, confira os tempos de toques e de câmera antes de renderizar.
+**Aula 2 · A festa da chegada** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T18-31-53-858Z-1fb795.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T18-31-53-858Z-1fb795.pt-BR.vtt) · [Manifesto](../o-caminho-da-estrela/aula-2.manifesto.json)
+
+| Parte | Início no MP4 | Quadro a 30 fps | Voz da Helena |
+| --- | --- | --- | --- |
+| 4 | 00:00.000 | 0 | `voz-204a5f0afb0e1f5f6690511d` |
+| 5 | 01:01.700 | 1851 | `voz-622aed00baf130802d1e5b48` |
+
+A fala da Debinha usa `fala-debinha-estrela-1`. Há 45 quadros de margem de cada lado da troca de parte. Os tempos de corte começam do zero em cada MP4. Confira as [notas de câmera](aula-03.camera.json) ao ajustar as falas.
+
+Para reproduzir, atualize o repositório privado de produção e rode na raiz do Sistema Zero. A última linha separa os dois pacotes pelos manifestos. Para montar só uma aula, acrescente 1 ou 2 ao final dela.
 
 ```bash
 python -B scripts/cursos/estudio/insumos.py
 python -B scripts/cursos/estudio/receita_estrela.py
 bun test docs/aulas-interativas-tecnico/qa/o-caminho-da-estrela-producao.test.ts
 bun scripts/cursos/estudio/unidade.ts lote criacao-de-jogos-faisca 3
-bun scripts/cursos/estudio/unidade.ts unir criacao-de-jogos-faisca 3
+bun scripts/cursos/estudio/entregar-cena-viva.ts o-caminho-da-estrela
 ```
 
 ## Ensaio antes da voz
@@ -160,7 +168,7 @@ As regras 1 a 5 e a 9 vieram da revisão de Oi, Gato! em 23/12/2026. Problema ac
 | `pe`, `meia`, `tenis` | `faisca-ordem-pe`, `faisca-ordem-meia`, `faisca-ordem-tenis` |
 | `lampada`, `bola`, `livro`, `copo`, `ursinho`, `tablet` | `faisca-lampada`, `faisca-bola`, `faisca-livro`, `faisca-ordem-copo`, `urso-mel`, `faisca-tablet` |
 
-Peças para desenhar junto do clipe que as usa: os quadrados no chão do quintal e a linha do trajeto (a03-p01 e a03-p04), o interruptor, a lâmpada do teto e o chinelo (a05-p01) e a estrela de papel e a caixa com três lugares (a06-p01).
+Peças para desenhar junto do clipe que as usa: os quadrados no chão do quintal e a linha do trajeto (a03-p01), o interruptor, a lâmpada do teto e o chinelo (a05-p01) e a estrela de papel e a caixa com três lugares (a06-p01).
 
 ## "Conheça a aula"
 

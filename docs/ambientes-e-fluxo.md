@@ -47,6 +47,12 @@ Regras práticas:
 
 ## Preservação das funcionalidades existentes em toda promoção
 
+**Antes da primeira promoção com a regra de 23/12/2026**, executar e registrar o
+[checklist de cursos avulsos](cursos-avulsos.md). A venda vale por seis meses e a decisão
+inclui compras passadas. O deploy do Catálogo não corrige sozinho as matrículas antigas.
+Conferir os termos já aceitos e a continuidade do acesso por assinatura.
+
+
 Toda promoção de funcionalidade ou correção deve comprovar que os fluxos existentes continuam
 funcionando. Esta exigência vale para todas as entregas, inclusive hotfixes. CI verde, build pronto
 e healthcheck aprovado são necessários, mas não substituem a verificação dos fluxos do produto.

@@ -75,7 +75,7 @@ for slug in SLUGS:
         m = re.match(rf'(.+?)\n\n({CURSO}-a\d\d-p\d\d)\n\n(.+?)\n\n\*\*Na tela\.\*\*', parte, flags=re.S)
         if m:
             titulos[m[2]], falas[m[2]] = m[1], m[3]
-ids = [f'{CURSO}-a{a:02d}-p{p:02d}' for a in range(1, 8) for p in range(1, 5)]
+ids = [f'{CURSO}-a{a:02d}-p{p:02d}' for a in range(1, 8) for p in range(1, 6 if a == 3 else 5)]
 if list(falas) != ids or [c['clipe'] for c in clipes] != ids or cenas['curso'] != CURSO:
     falha('os clipes dos roteiros e do cenas.json não são os 28 esperados, na ordem')
 
@@ -163,8 +163,12 @@ for (aula, quem), onde in convidados.items():
 
 # Manifestos e storyboards.
 for n, slug in enumerate(SLUGS, 1):
-    da_aula = ids[(n - 1) * 4:n * 4]
+    da_aula = [cid for cid in ids if f'-a{n:02d}-' in cid]
     m = json.loads((FAIXA / slug / 'aula-1.manifesto.json').read_text(encoding='utf-8'))
+    if slug == 'o-caminho-da-estrela':
+        segunda = json.loads((FAIXA / slug / 'aula-2.manifesto.json').read_text(encoding='utf-8'))
+        for chave in ('blocks', 'sections'):
+            m[chave].extend(segunda[chave])
     videos = {b['key']: b['plannedVideo'] for b in m['blocks'] if 'plannedVideo' in b}
     texto = (AQUI / f'{slug}.storyboard.md').read_text(encoding='utf-8')
     secoes = re.split(r'^## Clipe ', texto, flags=re.M)[1:]

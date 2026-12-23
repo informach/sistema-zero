@@ -28,7 +28,7 @@ export function cursoAutismoVenda(
   const contado = prazo && /^1 /.test(prazo) ? 'contado' : 'contados'
   const naConta = prazo
     ? `o curso fica na sua conta por ${prazo}`
-    : 'a compra avulsa garante acesso permanente ao curso'
+    : 'o prazo do curso consta na oferta antes do pagamento'
   return {
     ...P,
     seoTitle: `${CURSO_PAIS_AUTISMO_TITULO}: curso para pais | Sistema Zero`,
@@ -57,7 +57,7 @@ export function cursoAutismoVenda(
               ...item,
               resposta: prazo
                 ? `Por ${prazo}, ${contado} da aprovação do pagamento. Nesse tempo, você pode rever as aulas e consultar a apostila sempre que quiser.`
-                : 'A compra avulsa dá acesso permanente. Com o plano mensal ou anual, o catálogo fica disponível enquanto a assinatura estiver ativa.',
+                : 'Confira o prazo na oferta antes de pagar. Com o plano mensal ou anual, o catálogo fica disponível enquanto a assinatura estiver ativa.',
             }
           if (item.pergunta === 'Já tenho conta no Sistema Zero. Preciso de outra?')
             return {

@@ -1,5 +1,5 @@
 /**
- * Os 28 vídeos em flat 2D dos sete cursos da Cena Viva na Faísca (revisão de 23/12/2026): a fala e o
+ * Os 29 vídeos em flat 2D dos sete cursos da Cena Viva na Faísca (revisão de 23/12/2026): a fala e o
  * que acontece na tela, frase por frase. É a fonte única: o gerador
  * (`gerar-faixa-faisca-cena-viva.ts`) tira daqui os roteiros, os textos para voz, o `cenas.json` e os
  * storyboards, e o manifesto leva a mesma fala.
@@ -87,8 +87,24 @@ const verificar = (ancora: string) =>
     ['botao-verificar', 'contorno-progressivo'],
     'botao-verificar',
   )
+const etapaEstrela = (
+  ancora: string,
+  alvo: string,
+  imagem: string,
+  acao: 'movimento' | 'escuta' | 'mostrar' = 'mostrar',
+) =>
+  l(
+    ancora,
+    acao === 'movimento' ? 'próximo' : acao === 'escuta' ? 'conjunto' : 'detalhe',
+    imagem,
+    acao === 'escuta' ? [h('escuta', 3)] : [],
+    'Estúdio',
+    acao === 'escuta' ? 'dar tempo de pensar' : 'ligar a fala ao gesto no Estúdio',
+    acao === 'escuta' ? undefined : [alvo, acao === 'movimento' ? 'mover' : 'contorno-progressivo'],
+    alvo,
+  )
+
 const VERIFICAR = verificar('Toque em Verificar projeto.')
-const VERIFICAR_NO_FIM = verificar('toque em Verificar projeto.')
 /** O envio, igual em todos os cursos. A pergunta da janela é opcional e aceita a fala, com autorização da família. */
 const ENVIO = [
   l(
@@ -1372,485 +1388,327 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'siga o caminho dele com o dedo.',
             'próximo',
-            'O contorno passa para o gato, no começo do caminho. Ele fica parado até a troca de parte.',
+            'Acompanhar o gato andando duas casas para a direita e uma para cima. O contorno marca a chegada à estrela.',
             [h('escuta')],
             'estrela',
             'o que observar',
-            ['gato', 'contorno-progressivo'],
+            ['gato', 'mover'],
             'palco',
           ),
         ],
         terminaEm: 'gato e estrela parados na floresta e bandeira verde pulsando',
       },
       {
-        titulo: 'Uma casa de cada vez',
+        titulo: 'Duas casas para a direita',
         elenco: [HELENA],
         cenario: ESTUDIO,
         objetos: [
+          'palco',
+          'bandeira-da-mesa',
           'gaveta-mover',
-          'bloco-comecar',
           'bloco-andar',
-          'bloco-encostar-pronto',
+          'gato',
+          'numero',
+          'estrela',
+          'mesa',
+          'bandeira-verde',
           'mao-crianca',
           'palco-floresta',
-          'gato',
-          'estrela',
-          'bandeira-verde',
           'botao-verificar',
         ],
-        fala: `[interested, animated voice] A estrela está ali, e o gato está aqui. Você vai levar o gato até ela!
+        fala: `[upbeat, welcoming voice] Agora vamos montar o caminho do gato! O gato e a estrela já estão no palco. A mesa está vazia.
 
-[confident, clear, unhurried voice] O Começar já está na mesa. Na gaveta azul, eu toco no Andar. A setinha aponta para este lado, e é para lá que o gato vai.
+[confident, clear, unhurried voice] Toque na bandeirinha clarinha da mesa. Apareceu o Começar, com o gato. Ele vai obedecer quando a gente tocar na bandeira verde.
 
-[engaging, energetic, conversational voice] Vou tocar na bandeira verde para ver. Uma casa… e parou.
+[interested, animated voice] Abra a gaveta azul e toque em Andar. A seta aponta pra direita, pro lado da estrela. O número um é uma casa.
 
-[curious] Olha onde ele está. Já chegou embaixo da estrela?
+[engaging, energetic, conversational voice] Vou tocar na bandeira verde. Olha o gato! Andou uma casa. Ainda falta uma pra ficar bem embaixo da estrela.
 
-[thoughtful] Ainda não! Falta mais um pouquinho. Tudo bem: agora eu sei onde ele parou. Quando eu tocar na bandeira de novo, ele volta para o começo e tenta outra vez.
+[thoughtful] Em vez de pegar outro bloco, toque no um e escolha o dois.
 
-[upbeat, encouraging voice] Agora é a sua vez! Ponha um Andar e toque na bandeira verde. Se faltar, ponha mais um. Quando o gato parar embaixo da estrela, toque em Verificar projeto.`,
+[pleased, lively voice] Bandeira verde de novo! Ele volta pro começo e anda... uma, duas casas!
+
+[curious] Aponta onde o gato parou. O que tem bem em cima dele?
+
+[upbeat, encouraging voice] Agora é a sua vez! Toque na bandeirinha da mesa. Na gaveta azul, pegue o Andar. Mude o um pra dois. Toque na bandeira verde. Toque em Verificar projeto.`,
         linhas: [
-          l(
-            'A estrela está ali, e o gato está aqui.',
-            'próximo',
-            'O palco com as casas marcadas. A estrela acende quando é falada; depois, o gato.',
-            [h('apontar-d')],
-            'floresta',
-            'situar',
-            ['estrela-e-gato', 'contorno-progressivo'],
-            'palco',
+          etapaEstrela('Agora vamos', 'palco', 'Gato e estrela no palco, sem código na mesa.'),
+          etapaEstrela(
+            'Toque na bandeirinha clarinha',
+            'bandeira-da-mesa',
+            'Tocar a bandeira tracejada e ver Começar com o gato.',
           ),
-          l(
-            'O Começar já está na mesa.',
-            'conjunto',
-            'O Estúdio inteiro. O Começar ganha um contorno; o outro grupo de blocos, já pronto, fica apagado ao lado.',
-            [],
-            'gavetas',
-            'mostrar o que já veio pronto',
-            ['bloco-comecar', 'contorno-progressivo'],
-            'estudio',
+          etapaEstrela(
+            'Abra a gaveta azul',
+            'gaveta-mover',
+            'Mover e o encaixe de Andar sob Começar.',
           ),
-          l(
-            'eu toco no Andar.',
-            'próximo',
-            'A gaveta azul abre, a mão toca no Andar e ele encaixa embaixo do Começar.',
-            [],
-            'grupo pronto',
-            'encaixe',
-            ['bloco-andar', 'mover'],
-            'bloco-comecar',
-          ),
-          l(
-            'A setinha aponta para este lado,',
-            'detalhe',
-            'A seta do bloco pulsa. No palco, uma seta igual aparece ao lado do gato, para o mesmo lado.',
-            [],
-            'blocos',
-            'seta e direção',
-            ['seta-do-andar', 'copiar'],
+          etapaEstrela(
+            'A seta aponta',
             'bloco-andar',
+            'Ligar a seta para a direita ao trajeto de uma casa no palco.',
           ),
-          l(
-            'Uma casa… e parou.',
-            'próximo',
-            'A mão toca na bandeira verde. O gato anda uma casa e para. O rastro fica à vista.',
-            [],
-            'estrela',
-            'testar',
-            ['gato', 'mover'],
-            'palco',
-          ),
-          l(
-            'Já chegou embaixo da estrela?',
-            'próximo',
-            'O gato, a casa vazia ao lado e a estrela em cima dela. **Pausa de 3 s.**',
-            [h('escuta', 3)],
-            'tudo',
-            'comparar com o que queria',
-            undefined,
-            'palco',
-          ),
-          l(
-            'Tudo bem: agora eu sei onde ele parou.',
-            'próximo',
-            'Um contorno marca a casa onde o gato parou.',
-            [h('apresentar')],
-            'gato e estrela',
-            'tratar a falta como informação',
-            ['casa-do-gato', 'contorno-progressivo'],
-            'palco',
-          ),
-          l(
-            'ele volta para o começo e tenta outra vez.',
-            'próximo',
-            'A bandeira verde acende e o gato aparece na casa do começo. A cena para aí, antes de ele tentar.',
-            [],
-            'estrela',
-            'a tentativa recomeça sempre igual',
-            ['gato', 'troca-de-estado'],
-            'palco',
-          ),
-          l(
-            'Agora é a sua vez!',
-            'conjunto',
-            'A Helena volta. O gato está no começo e o Andar some da mesa: fica o Começar, como no jogo da criança.',
-            [h('apresentar')],
-            'palco',
-            'passar a vez',
-            ['mesa-de-montar', 'troca-de-estado'],
-            'estudio',
-          ),
-          l(
-            'Ponha um Andar e',
-            'conjunto',
-            'A mão toca a gaveta azul e o Andar, que encaixa embaixo do Começar.',
-            [],
-            'palco',
-            'o primeiro passo',
-            ['bloco-andar', 'mover'],
-            'mesa-de-montar',
-          ),
-          l(
-            'toque na bandeira verde. Se faltar,',
-            'conjunto',
-            'A mão toca a bandeira verde, em cima do jogo. O gato anda uma casa e para antes da estrela.',
-            [],
-            'mesa',
-            'ver onde ele parou',
-            ['bandeira-verde', 'contorno-progressivo'],
-            'palco',
-          ),
-          l(
-            'ponha mais um.',
-            'conjunto',
-            'A mão volta à gaveta azul e toca o Andar: ele encaixa embaixo do primeiro. A bandeira verde acende de novo, e o gato anda duas casas.',
-            [],
-            'estrela',
-            'pôr o passo que falta',
-            ['bloco-andar', 'mover'],
-            'mesa-de-montar',
-          ),
-          l(
-            'Quando o gato parar embaixo da estrela,',
-            'próximo',
-            'O gato parado bem embaixo da estrela. A casa dele ganha um contorno.',
-            [],
-            'estrela',
-            'como saber que deu certo',
-            ['casa-do-gato', 'contorno-progressivo'],
-            'palco',
-          ),
-          VERIFICAR_NO_FIM,
-        ],
-        terminaEm:
-          'a faixa Objetivos do projeto, embaixo do editor, com Verificar projeto em destaque à direita',
-      },
-      {
-        titulo: 'A seta que sobe',
-        elenco: [HELENA],
-        cenario: ESTUDIO,
-        objetos: [
-          'gaveta-mover',
-          'bloco-comecar',
-          'bloco-andar',
-          'menu-de-setas',
-          'mao-crianca',
-          'palco-floresta',
-          'gato',
-          'estrela',
-          'botao-verificar',
-          'bandeira-verde',
-        ],
-        fala: `[pleased, lively voice] O gato está bem embaixo da estrela. Falta tão pouco!
-
-[curious] Aponta para onde ele precisa ir agora!
-
-[confident, clear, unhurried voice] Para cima! Primeiro, eu ponho mais um Andar no fim da fila.
-
-[confident, clear, unhurried voice] Só que a setinha dele aponta para o lado. Eu toco na setinha, e aparecem as outras. Escolho a que aponta para cima.
-
-[interested, animated voice] Repare: eu mudei só um bloco. Os outros continuam iguais.
-
-[curious] Quando ele chega na estrela, fica feliz e toca um sino. Será que agora ele chega?
-
-[pleased, lively voice] Chega! Só faltava subir uma casa.
-
-[upbeat, encouraging voice] Agora é a sua vez! Ponha mais um Andar e mude a setinha dele. Depois, toque na bandeira verde. O gato chegou e ficou feliz? Toque em Verificar projeto.`,
-        linhas: [
-          l(
-            'O gato está bem embaixo da estrela.',
-            'próximo',
-            'O palco: o gato na casa embaixo da estrela. O rastro dos dois passos fica à vista.',
-            [h('apontar-d')],
-            'floresta',
-            'situar',
-            undefined,
-            'palco',
-          ),
-          l(
-            'Aponta para onde ele precisa ir agora!',
-            'próximo',
-            'Nada muda; nenhuma seta aparece. **Pausa de 3 s.**',
-            [h('escuta', 3)],
-            'gato e estrela',
-            'prever',
-            undefined,
-            'palco',
-          ),
-          l(
-            'eu ponho mais um Andar no fim da fila.',
-            'próximo',
-            'O espaço no fim da fila pulsa. A mão toca no Andar da gaveta azul, e ele encaixa ali.',
-            [],
-            'os outros blocos',
-            'encaixe',
-            ['bloco-andar', 'mover'],
-            'fila-de-blocos',
-          ),
-          l(
-            'Eu toco na setinha, e aparecem as outras.',
-            'detalhe',
-            'A mão toca na seta do último Andar; o menu abre com as quatro setas.',
-            [],
-            'os outros blocos',
-            'um gesto',
-            ['menu-de-setas', 'aparecer'],
-            'bloco-andar',
-          ),
-          l(
-            'Escolho a que aponta para cima.',
-            'detalhe',
-            'A mão toca na seta para cima; o menu fecha e o bloco fica com ela.',
-            [],
-            'os outros blocos',
-            'mudar uma coisa só',
-            ['seta-do-andar', 'troca-de-estado'],
-            'bloco-andar',
-          ),
-          l(
-            'eu mudei só um bloco.',
-            'detalhe',
-            'O último Andar acende; os dois de cima ficam como estavam.',
-            [],
-            'fila de blocos',
-            'síntese',
-            ['bloco-andar', 'contorno-progressivo'],
-            'fila-de-blocos',
-          ),
-          l(
-            'Será que agora ele chega?',
-            'conjunto',
-            'Blocos prontos e gato no começo. Ninguém toca na bandeira. **Pausa de 2 s.**',
-            [h('escuta', 2)],
-            'tudo',
-            'prever',
-            undefined,
-            'estudio',
-          ),
-          l(
-            'Chega!',
-            'próximo',
-            'Só depois da pausa, a casa da estrela ganha um contorno, em cima da casa do gato. Ele ainda não anda.',
-            [],
+          etapaEstrela(
+            'Vou tocar',
             'gato',
-            'confirmar a resposta',
-            ['casa-do-gato', 'contorno-progressivo'],
-            'palco',
+            'Bandeira e uma casa para a direita. Mostrar o espaço que falta.',
+            'movimento',
           ),
-          l(
-            'Agora é a sua vez!',
-            'conjunto',
-            'A Helena volta. O último Andar some da mesa: ficam os dois de antes, como no jogo da criança.',
-            [h('apresentar')],
-            'palco',
-            'passar a vez',
-            ['bloco-andar', 'troca-de-estado'],
-            'estudio',
+          etapaEstrela(
+            'Em vez de pegar',
+            'numero',
+            'Abrir a lista no 1 e tocar o 2. Um único Andar.',
           ),
-          l(
-            'Ponha mais um Andar e',
-            'conjunto',
-            'A mão toca a gaveta azul e o Andar, que encaixa no fim da fila.',
-            [],
-            'palco',
-            'o bloco que falta',
-            ['bloco-andar', 'mover'],
-            'mesa-de-montar',
+          etapaEstrela(
+            'Bandeira verde de novo',
+            'gato',
+            'Reinício e duas casas no palco, com a contagem.',
+            'movimento',
           ),
-          l(
-            'mude a setinha dele.',
-            'detalhe',
-            'A mão toca a setinha desse último Andar. O menu abre, ela toca a seta para cima e o menu fecha.',
-            [],
-            'os outros dois Andar',
-            'mudar a direção no bloco certo',
-            ['seta-do-andar', 'troca-de-estado'],
-            'bloco-andar',
+          etapaEstrela(
+            'O que tem bem em cima dele?',
+            'estrela',
+            'Manter o gato embaixo da estrela.',
+            'escuta',
           ),
-          l(
-            'Depois, toque na bandeira verde.',
-            'conjunto',
-            'A mão toca a bandeira verde, em cima do jogo. O gato anda duas casas, sobe uma, fica feliz e o sino toca.',
-            [],
-            'mesa',
-            'como o jogo começa',
-            ['bandeira-verde', 'contorno-progressivo'],
-            'palco',
+          etapaEstrela('Agora é a sua vez!', 'mesa', 'Voltar à mesa vazia.'),
+          etapaEstrela(
+            'Toque na bandeirinha da mesa.',
+            'bandeira-da-mesa',
+            'Indicar a bandeira na mesa.',
+          ),
+          etapaEstrela('Na gaveta azul, pegue', 'gaveta-mover', 'Mostrar Andar na gaveta azul.'),
+          etapaEstrela('Mude o um pra dois.', 'numero', 'Abrir o menu e selecionar dois.'),
+          etapaEstrela(
+            'Toque na bandeira verde.',
+            'bandeira-verde',
+            'Testar e acompanhar no palco.',
           ),
           VERIFICAR,
         ],
-        terminaEm:
-          'a faixa Objetivos do projeto, embaixo do editor, com Verificar projeto em destaque à direita',
+        terminaEm: 'Testar as duas casas e verificar.',
       },
       {
-        titulo: 'Outro caminho',
-        elenco: [HELENA, DEBINHA],
-        cenario: 'quintal-quadrados',
+        titulo: 'Uma casa para cima',
+        elenco: [HELENA],
+        cenario: ESTUDIO,
         objetos: [
-          'chao-de-quadrados',
-          'bola',
-          'trajeto',
           'bloco-andar',
-          'menu-de-setas',
-          'mao-crianca',
-          'botao-enviar',
+          'gato',
+          'estrela',
+          'gaveta-mover',
+          'seta',
+          'mesa',
           'bandeira-verde',
+          'mao-crianca',
+          'palco-floresta',
+          'botao-verificar',
         ],
-        fala: `[curious] Vamos procurar outro caminho até a bola da Debinha!
+        fala: `[upbeat, welcoming voice] Vamos buscar a estrela! Veja o caminho que você já montou. Um Andar com o dois.
 
-[interested, animated voice] Antes, ela foi para o lado, para o lado e para a frente. Agora ela vai primeiro para a frente. Para onde ela vai depois?
+[interested, animated voice] Na bandeira verde, o gato anda duas casas pra direita. Uma, duas. A estrela está uma casa acima dele.
 
-[engaging, energetic, conversational voice] Para o lado… e para o lado. Chegou também!
+[confident, clear, unhurried voice] Agora vamos mudar de direção. Abra a gaveta azul e toque em Andar mais uma vez. Ele entra embaixo do primeiro.
 
-[thoughtful] São dois caminhos diferentes, e os dois chegam na bola.
+[thoughtful] Cuidado pra mudar só o de baixo. Toque na seta dele. Escolha a seta que aponta pra cima. Deixe o um. É só uma casa!
 
-[confident, clear, unhurried voice] No seu jogo, dá para tentar outro caminho só trocando as setas. Eu toco em uma setinha e escolho outra.
+[engaging, energetic, conversational voice] Vamos testar na bandeira verde. Olha no palco! Pra direita... um, dois. Pra cima... um!
 
-[upbeat, encouraging voice] Agora é a sua vez! Se quiser, mude as setas e toque na bandeira verde. Se ele não chegar, olhe onde parou e mude mais uma. Quando ouvir o sino, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.`,
+[pleased, lively voice] Chegou! Repara que o gato parou na estrela, bem quietinho.
+
+[curious] Qual das duas setas fez o gato subir?
+
+[upbeat, encouraging voice] Agora é a sua vez! Na gaveta azul, pegue mais um Andar. No bloco de baixo, toque na seta. Escolha pra cima. Toque na bandeira verde. Toque em Verificar projeto.`,
         linhas: [
-          l(
-            'Vamos procurar outro caminho até a bola da Debinha!',
-            'superior',
-            'O chão de quadrados visto de cima, com o rastro do primeiro caminho marcado em azul.',
-            [h('pensar')],
-            'Debinha e bola',
-            'abrir a questão',
-            undefined,
-            'chao-de-quadrados',
+          etapaEstrela('Vamos buscar', 'bloco-andar', 'Retomar o Andar com o dois.'),
+          etapaEstrela(
+            'Na bandeira verde,',
+            'gato',
+            'Mostrar a largada e as duas casas no palco.',
+            'movimento',
           ),
-          l(
-            'Agora ela vai primeiro para a frente.',
-            'superior',
-            'O rastro azul fica. A Debinha volta ao começo e anda um quadrado para a frente, com um rastro laranja.',
-            [],
-            'rastro azul e bola',
-            'mudar a ordem',
-            ['trajeto', 'mover'],
-            'chao-de-quadrados',
+          etapaEstrela('A estrela está', 'estrela', 'Sinalizar uma casa para cima no palco.'),
+          etapaEstrela('Agora vamos mudar', 'gaveta-mover', 'Abrir Mover e encaixar outro Andar.'),
+          etapaEstrela('Cuidado pra mudar', 'bloco-andar', 'Destacar apenas o bloco de baixo.'),
+          etapaEstrela(
+            'Toque na seta dele.',
+            'seta',
+            'Abrir o menu de direções e selecionar a seta de cima com uma casa.',
           ),
-          l(
-            'Para onde ela vai depois?',
-            'superior',
-            'A Debinha para. **Pausa de 3 s.**',
-            [h('escuta', 3)],
-            'tudo',
-            'prever',
-            undefined,
-            'chao-de-quadrados',
+          etapaEstrela(
+            'Vamos testar',
+            'gato',
+            'Bandeira e caminho inteiro, duas para a direita e uma para cima.',
+            'movimento',
           ),
-          l(
-            'Para o lado… e para o lado.',
-            'superior',
-            'Ela anda os dois quadrados, um em cada fala, e chega à bola.',
-            [[DEBINHA, 'comemorar']],
-            'rastro azul',
-            'confirmar',
-            ['trajeto', 'contar'],
-            'chao-de-quadrados',
-          ),
-          l(
-            'os dois chegam na bola.',
-            'comparação',
-            'Os dois rastros ficam à vista, com pontilhados diferentes, por 2 s.',
-            [h('apresentar')],
-            'tudo',
-            'síntese',
-            ['trajeto', 'comparar-lado-a-lado'],
-            'chao-de-quadrados',
-          ),
-          l(
-            'dá para tentar outro caminho só trocando as setas.',
-            'conjunto',
-            'O Estúdio com os três Andar da criança. As três setas pulsam, uma por vez.',
-            [],
-            'palco',
-            'levar para o jogo',
-            ['setas-dos-blocos', 'contorno-progressivo'],
-            'estudio',
-          ),
-          l(
-            'Eu toco em uma setinha e escolho outra.',
-            'detalhe',
-            'A mão toca na seta do primeiro bloco e escolhe a seta para cima.',
-            [],
-            'os outros blocos',
-            'lembrar o gesto sem entregar o caminho',
-            ['menu-de-setas', 'aparecer'],
-            'bloco-andar',
-          ),
-          l(
-            'Agora é a sua vez!',
-            'conjunto',
-            'O menu fecha. Os três blocos ficam à vista.',
-            [h('apresentar')],
-            'palco',
-            'passar a vez',
-            ['menu-de-setas', 'troca-de-estado'],
-            'estudio',
-          ),
-          l(
-            'mude as setas e',
-            'detalhe',
-            'A mão sai da frente. As setas mostram a tentativa para cima, para a direita e para cima.',
-            [],
-            'palco',
-            'onde se muda o caminho',
-            ['setas-dos-blocos', 'contorno-progressivo'],
-            'fila-de-blocos',
-          ),
-          l(
-            'toque na bandeira verde. Se ele não chegar,',
-            'conjunto',
-            'A mão toca a bandeira verde, em cima do jogo. O gato sobe, anda para a direita e sobe de novo. Ele para acima e à esquerda da estrela.',
-            [],
+          etapaEstrela('Chegou!', 'estrela', 'Mostrar a chegada silenciosa.'),
+          etapaEstrela(
+            'Qual das duas setas fez o gato subir?',
             'mesa',
-            'testar o caminho',
-            ['bandeira-verde', 'contorno-progressivo'],
-            'palco',
+            'Mostrar os dois blocos sem destacar a resposta.',
+            'escuta',
           ),
-          l(
-            'olhe onde parou e mude mais uma.',
-            'conjunto',
-            'Um contorno marca a casa onde o gato parou. A mão troca a última seta pela da direita e toca de novo na bandeira verde. O gato sobe e anda duas casas para a direita.',
-            [],
-            'estrela',
-            'tentar de novo com calma',
-            ['casa-do-gato', 'contorno-progressivo'],
-            'estudio',
+          etapaEstrela('Agora é a sua vez!', 'mesa', 'Retomar o primeiro Andar.'),
+          etapaEstrela('Na gaveta azul, pegue', 'gaveta-mover', 'Abrir Mover e indicar Andar.'),
+          etapaEstrela(
+            'No bloco de baixo, toque na seta.',
+            'seta',
+            'Abrir a direção no segundo Andar.',
           ),
-          l(
-            'Quando ouvir o sino,',
-            'próximo',
-            'O gato na casa da estrela, feliz, e o sino tocando.',
-            [],
+          etapaEstrela('Escolha pra cima.', 'seta', 'Indicar a seta superior.'),
+          etapaEstrela('Toque na bandeira verde.', 'bandeira-verde', 'Mostrar o teste no palco.'),
+          VERIFICAR,
+        ],
+        terminaEm: 'Chegar à estrela e verificar.',
+      },
+      {
+        titulo: 'O som da estrela',
+        elenco: [HELENA],
+        cenario: ESTUDIO,
+        objetos: [
+          'palco',
+          'mesa',
+          'gato',
+          'bloco-comecar',
+          'gaveta-quando',
+          'bloco-encostar',
+          'gaveta-som',
+          'estrela',
+          'bandeira-verde',
+          'mao-crianca',
+          'palco-floresta',
+          'botao-verificar',
+        ],
+        fala: `[upbeat, welcoming voice] Oi! Hoje vamos fazer uma festa quando o gato chegar à estrela!
+
+[interested, animated voice] Vamos lembrar do caminho que você montou. Vou tocar na bandeira verde. Duas casas pra direita, uma pra cima. Chegou... e ficou tudo em silêncio.
+
+[thoughtful] O Começar manda o gato andar. Mas eu quero ouvir uma palma só quando ele encostar na estrela.
+
+[confident, clear, unhurried voice] Abra a gaveta amarela. Toque em Encostar, o bloco com o gato e a estrela.
+
+[interested, animated voice] Olha onde ele ficou! Separado do Começar. É aqui embaixo que vai a surpresa da chegada.
+
+[engaging, energetic, conversational voice] Abra a gaveta rosa e toque em Som. Ele entra embaixo do Encostar. Já vem com a palma!
+
+[pleased, lively voice] Vamos testar na bandeira verde. Olha o gato e escuta bem. [short pause] Aí!
+
+[curious] Quando você ouviu a palma?
+
+[upbeat, encouraging voice] Agora é a sua vez! Na gaveta amarela, pegue o Encostar. Na rosa, pegue o Som. Toque na bandeira verde. Toque em Verificar projeto.`,
+        linhas: [
+          etapaEstrela('Oi! Hoje', 'palco', 'Gato e estrela no início.'),
+          etapaEstrela('Vamos lembrar', 'mesa', 'Retomar os dois Andar da aula anterior.'),
+          etapaEstrela(
+            'Vou tocar na bandeira verde.',
+            'gato',
+            'Percorrer as três casas e esperar em silêncio.',
+            'movimento',
+          ),
+          etapaEstrela(
+            'O Começar manda',
+            'bloco-comecar',
+            'Mostrar o grupo de movimento separado do espaço para a reação.',
+          ),
+          etapaEstrela(
+            'Abra a gaveta amarela.',
+            'gaveta-quando',
+            'Tocar Quando e Encostar com gato e estrela.',
+          ),
+          etapaEstrela(
+            'Olha onde ele ficou!',
+            'bloco-encostar',
+            'Mostrar a separação dos grupos e o destino do Som.',
+          ),
+          etapaEstrela(
+            'Abra a gaveta rosa',
+            'gaveta-som',
+            'Tocar em Som e mostrar o encaixe e a palma.',
+          ),
+          etapaEstrela(
+            'Vamos testar',
+            'gato',
+            'Percorrer o caminho completo no palco. Palma no contato.',
+            'movimento',
+          ),
+          etapaEstrela('Quando você ouviu a palma?', 'estrela', 'Pausa na chegada.', 'escuta'),
+          etapaEstrela('Agora é a sua vez!', 'mesa', 'Retomar o caminho.'),
+          etapaEstrela('Na gaveta amarela, pegue', 'gaveta-quando', 'Mostrar Encostar.'),
+          etapaEstrela('Na rosa, pegue', 'gaveta-som', 'Mostrar Som no grupo de chegada.'),
+          etapaEstrela('Toque na bandeira verde.', 'bandeira-verde', 'Testar no palco.'),
+          VERIFICAR,
+        ],
+        terminaEm: 'Ouvir a palma na chegada e verificar.',
+      },
+      {
+        titulo: 'O sorriso do gato',
+        elenco: [HELENA],
+        cenario: ESTUDIO,
+        objetos: [
+          'palco',
+          'mesa',
+          'bloco-som',
+          'gaveta-jeito',
+          'gato',
+          'estrela',
+          'bandeira-verde',
+          'mao-crianca',
+          'palco-floresta',
+          'botao-enviar',
+          'janela-do-envio',
+        ],
+        fala: `[upbeat, welcoming voice] Já fizemos o gato bater palma quando encontra a estrela. Agora ele também vai sorrir!
+
+[thoughtful] Olha os dois grupos. Aqui está o caminho. E aqui, o que acontece na chegada.
+
+[confident, clear, unhurried voice] Toque no bloco Som, embaixo do Encostar. Assim a próxima peça vai entrar logo depois do Som.
+
+[interested, animated voice] Abra a gaveta roxa e toque em Carinha. Olha o sorriso que veio no bloco!
+
+[engaging, energetic, conversational voice] Vamos testar na bandeira verde. Fica de olho no rostinho do gato. [short pause] Lá vai ele!
+
+[pleased, lively voice] Chegou! Ouvi a palma e vi o sorriso!
+
+[curious] Se a gente quiser trocar o sorriso, em qual bloco mexe?
+
+[upbeat, encouraging voice] Agora é a sua vez! Toque no Som. Na gaveta roxa, pegue a Carinha. Toque na bandeira verde. Quando estiver do seu jeito, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.`,
+        linhas: [
+          etapaEstrela('Já fizemos', 'palco', 'Retomar o palco e os dois grupos.'),
+          etapaEstrela(
+            'Olha os dois grupos.',
             'mesa',
-            'como saber que ele chegou',
-            ['gato', 'troca-de-estado'],
-            'palco',
+            'Comparar o grupo do caminho com o da chegada.',
+          ),
+          etapaEstrela('Toque no bloco Som', 'bloco-som', 'Selecionar o Som no grupo Encostar.'),
+          etapaEstrela(
+            'Abra a gaveta roxa',
+            'gaveta-jeito',
+            'Tocar Carinha em Jeito. Mostrar o sorriso embaixo de Som.',
+          ),
+          etapaEstrela(
+            'Vamos testar',
+            'gato',
+            'Mostrar as três casas, a palma e o sorriso no contato.',
+            'movimento',
+          ),
+          etapaEstrela('Chegou!', 'estrela', 'Manter o sorriso no palco.'),
+          etapaEstrela(
+            'Se a gente quiser trocar o sorriso, em qual bloco mexe?',
+            'mesa',
+            'Pausa com o grupo da chegada em quadro.',
+            'escuta',
+          ),
+          etapaEstrela('Agora é a sua vez!', 'mesa', 'Retomar o grupo antes de Carinha.'),
+          etapaEstrela('Toque no Som.', 'bloco-som', 'Selecionar Som.'),
+          etapaEstrela('Na gaveta roxa, pegue', 'gaveta-jeito', 'Mostrar Carinha e o encaixe.'),
+          etapaEstrela(
+            'Toque na bandeira verde.',
+            'bandeira-verde',
+            'Testar no palco antes de enviar.',
           ),
           ...ENVIO,
         ],
-        terminaEm: 'a janela de confirmação sobre o Estúdio, com o botão Enviar em destaque',
+        terminaEm: 'Testar a carinha e enviar o jogo.',
       },
     ],
   },
@@ -4057,7 +3915,7 @@ export const CLIPES: readonly ClipeDaAula[] = AULAS.flatMap(({ slug, clipes }, i
 
 export function clipesDoCurso(slug: string): ClipeDaAula[] {
   const clipes = CLIPES.filter((clipe) => clipe.slug === slug)
-  if (clipes.length !== 4) throw new Error(`${slug}: esperava 4 vídeos, achei ${clipes.length}`)
+  if (!clipes.length) throw new Error(slug)
   return clipes
 }
 

@@ -1,5 +1,5 @@
 /**
- * Os arquivos de produção dos 28 vídeos (roteiros, `cenas.json` e storyboards), tirados de
+ * Os arquivos de produção dos 29 vídeos (roteiros, `cenas.json` e storyboards), tirados de
  * `faixa-faisca-cena-viva-videos.ts`. Os textos para voz do Zappy, do Dedé e da Debinha saem do
  * `cenas.json` pelas regras comuns (`zappy_no_video.py`), com o `conferir.py --vozes` da pasta.
  */
@@ -137,7 +137,7 @@ ${clipe.fala}
   })
   return `# ${curso.titulo}
 
-Quatro vídeos curtos, um para cada parte da aula. Cada um termina na vez da criança. Gerado por \`gerar-faixa-faisca-cena-viva.ts\`; não editar à mão.
+${curso.continuacao ? 'Aula 1 · O caminho do gato (partes 1 a 3). Aula 2 · A festa da chegada (partes 4 e 5).' : 'Quatro vídeos curtos, um para cada parte da aula.'} Cada um termina na vez da criança. Gerado por \`gerar-faixa-faisca-cena-viva.ts\`; não editar à mão.
 
 ${partes.join('\n')}
 ## Para observar
