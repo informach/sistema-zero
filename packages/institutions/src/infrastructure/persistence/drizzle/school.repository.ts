@@ -285,6 +285,7 @@ function classRecord(row: ClassRow, teacherIds: string[]): SchoolClassRecord {
     zappyRule: row.zappyRule,
     ageBand: row.ageBand,
     rankingEnabled: row.rankingEnabled,
+    multiplayerEnabled: row.multiplayerEnabled,
     status: row.status,
     endedAt: iso(row.endedAt),
     createdAt: row.createdAt.toISOString(),

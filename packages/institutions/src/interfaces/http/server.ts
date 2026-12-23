@@ -24,6 +24,7 @@ import type { InstitutionSchoolAccessService } from '../../application/instituti
 import type { InstitutionSchoolActivitiesService } from '../../application/institution-school-activities.service'
 import type { InstitutionSchoolAdminService } from '../../application/institution-school-admin.service'
 import type { InstitutionSchoolClassRankingService } from '../../application/institution-school-class-ranking.service'
+import type { InstitutionSchoolGameRoomsService } from '../../application/institution-school-game-rooms.service'
 import type { InstitutionSchoolPeopleService } from '../../application/institution-school-people.service'
 import type { InstitutionSchoolStudentsService } from '../../application/institution-school-students.service'
 import type { InstitutionSchoolWallService } from '../../application/institution-school-wall.service'
@@ -75,6 +76,10 @@ import {
   SchoolProfileNotInClassError,
 } from '../../domain/school-activities'
 import { SchoolClassRankingUnavailableError } from '../../domain/school-class-ranking'
+import {
+  SchoolGameRoomGoneError,
+  SchoolGameRoomsUnavailableError,
+} from '../../domain/school-game-rooms'
 import { SchoolCapacityError } from '../../domain/school-students'
 import { SchoolWallError } from '../../domain/school-wall'
 import { InvalidInstitutionIdError } from '../../infrastructure/persistence/drizzle/tenant'
@@ -94,6 +99,10 @@ import {
   schoolStudentRoutes,
 } from './school-access.routes'
 import { schoolAdminRoutes } from './school-admin.routes'
+import {
+  schoolGameRoomsInternalRoutes,
+  schoolGameRoomsSpaceRoutes,
+} from './school-game-rooms.routes'
 import { schoolPeopleRoutes } from './school-people.routes'
 import { schoolWallSpaceRoutes, schoolWallStudentRoutes } from './school-wall.routes'
 import { schoolWorkshopsRoutes } from './school-workshops.routes'
@@ -160,6 +169,12 @@ export interface HttpDeps {
    * `schoolAccess`). Sem ele (testes de antes), essas rotas não existem.
    */
   classRanking?: InstitutionSchoolClassRankingService
+  /**
+   * Multiplayer na escola: as salas de jogo da turma no app Escola e a pergunta do serviço de
+   * salas (`gameRoomsToken`, o token do par). Sem ele, essas rotas não existem.
+   */
+  gameRooms?: InstitutionSchoolGameRoomsService
+  gameRoomsToken?: string
   requireAdminEnabled?: boolean
   internalToken?: string
   /** Token do `/metrics`. Sem ele, a rota não existe (nunca aberta). */
@@ -322,6 +337,15 @@ export function createServer(deps: HttpDeps) {
       if (schoolError) {
         set.status = schoolError.status
         return envelope(schoolError.code, (error as Error).message)
+      }
+      // Multiplayer na escola: o serviço de salas fora (503) ou a sala que já fechou (404).
+      if (error instanceof SchoolGameRoomsUnavailableError) {
+        set.status = 503
+        return envelope('SCHOOL_GAME_ROOMS_UNAVAILABLE', error.message)
+      }
+      if (error instanceof SchoolGameRoomGoneError) {
+        set.status = 404
+        return envelope('SCHOOL_GAME_ROOM_GONE', error.message)
       }
       // G1b: o Members não deu o ranking da turma (fora, lento ou torto): indisponível.
       if (error instanceof SchoolClassRankingUnavailableError) {
@@ -487,6 +511,12 @@ export function createServer(deps: HttpDeps) {
           internalToken: deps.internalToken,
         }),
       )
+  }
+  if (deps.gameRooms) {
+    app.use(
+      schoolGameRoomsSpaceRoutes({ rooms: deps.gameRooms, internalToken: deps.internalToken }),
+    )
+    app.use(schoolGameRoomsInternalRoutes({ rooms: deps.gameRooms, token: deps.gameRoomsToken }))
   }
   if (deps.schoolAdmin) {
     app.use(
