@@ -11,7 +11,11 @@ import { useProRun, useProRunApi } from '../../state/proRun'
 import { type ClassicDockTab, useUIStore } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
-import { useStudioMultiplayerChild, useStudioMultiplayerLab } from '../../studio/multiplayer-lab'
+import {
+  useStudioMultiplayerChild,
+  useStudioMultiplayerLab,
+  useStudioMultiplayerSchool,
+} from '../../studio/multiplayer-lab'
 import { useStudioTutor } from '../../studio/tutor'
 import { ConsolePanel } from '../console/ConsolePanel'
 import { SectionErrorFallback } from './ErrorViews'
@@ -62,6 +66,9 @@ export function ClassicDock({
   const multiplayerLab = useStudioMultiplayerLab()
   // MP-45: a criança que pode abrir salas vê a aba "Jogar junto" (sem o laboratório).
   const multiplayerChild = useStudioMultiplayerChild() && !multiplayerLab
+  // Multiplayer na escola: a mesma aba, como "Jogar com a turma" (Estúdio da aula do tablet).
+  const multiplayerSchool = useStudioMultiplayerSchool() && multiplayerChild
+  const playTogetherKey = multiplayerSchool ? 'pro.dock.playWithClass' : 'pro.dock.playTogether'
   const multiplayerInstalled = useProjectStore((s) =>
     Boolean(s.project?.installedExtensions?.some((extension) => extension.id === 'multiplayer')),
   )
@@ -118,7 +125,10 @@ export function ClassicDock({
     'investigate',
     'performance',
     'tests',
-    ...((multiplayerLab || multiplayerChild) && multiplayerInstalled
+    // Na escola, o jogo JavaScript sem o Multiplayer também vê a aba: ela oferece pôr o Multiplayer
+    // (o Estúdio da aula não tem a loja de extensões).
+    ...((multiplayerLab || multiplayerChild) &&
+    (multiplayerInstalled || (multiplayerSchool && !python))
       ? (['multiplayer'] as const)
       : []),
   ]
@@ -151,7 +161,7 @@ export function ClassicDock({
     construtor && tab === 'investigate'
       ? t('pro.dock.values')
       : multiplayerChild && tab === 'multiplayer'
-        ? t('pro.dock.playTogether')
+        ? t(playTogetherKey)
         : t(tab === 'console' ? `pro.dock.messages.${subject}` : `pro.dock.${tab}`)
   const abriuOsValores = useRef(false)
   useEffect(() => {
@@ -361,7 +371,7 @@ export function ClassicDock({
               fallback={(props) => (
                 <SectionErrorFallback
                   {...props}
-                  title={t(multiplayerChild ? 'pro.dock.playTogether' : 'pro.dock.multiplayer')}
+                  title={t(multiplayerChild ? playTogetherKey : 'pro.dock.multiplayer')}
                 />
               )}
             >

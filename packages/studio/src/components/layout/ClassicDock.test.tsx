@@ -18,6 +18,7 @@ import { StudioLayoutProvider } from '../../studio/layoutContext'
 import {
   StudioMultiplayerChildProvider,
   StudioMultiplayerLabProvider,
+  StudioMultiplayerSchoolProvider,
 } from '../../studio/multiplayer-lab'
 import {
   type StudioMultiplayerOnline,
@@ -809,6 +810,55 @@ describe('a aba Jogar junto da criança (MP-45)', () => {
     fireEvent.click(screen.getByRole('tab', { name: 'Jogar junto' }))
     expect(await screen.findByRole('heading', { name: 'Jogar com amigos' })).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Abrir as quatro telas' }) === null).toBe(true)
+  })
+})
+
+describe('a aba Jogar com a turma do tablet da escola (Multiplayer na escola)', () => {
+  const online = { classroom: { className: '5º A' } } as StudioMultiplayerOnline
+  const tabNames = () => screen.getAllByRole('tab').map((tab) => tab.textContent)
+  const school = (node: ReactElement) => (
+    <StudioMultiplayerChildProvider value>
+      <StudioMultiplayerSchoolProvider value>
+        <StudioMultiplayerOnlineProvider value={online}>{node}</StudioMultiplayerOnlineProvider>
+      </StudioMultiplayerSchoolProvider>
+    </StudioMultiplayerChildProvider>
+  )
+  function withEngine(
+    stores: ReturnType<typeof setup>['stores'],
+    extensions: { id: string; version: string; installedAt: number }[],
+  ) {
+    const project = stores.project.getState().project
+    if (!project) throw new Error('Projeto ausente.')
+    stores.project.setState({ project: { ...project, installedExtensions: extensions } })
+  }
+
+  it('o jogo sem motor que abre a sala online diz isso e não oferece o Multiplayer', async () => {
+    const { wrap } = setup()
+    render(wrap(school(<ClassicDock />)))
+    expect(tabNames().at(-1)).toBe('Jogar com a turma')
+    fireEvent.click(screen.getByRole('tab', { name: 'Jogar com a turma' }))
+    // O painel é baixado só ao abrir a aba (a primeira importação demora no bun test).
+    expect(
+      await screen.findByText('Este motor ainda não abre a sala online.', {}, { timeout: 30_000 }),
+    ).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Pôr o Multiplayer' }) === null).toBe(true)
+  })
+
+  it('sem a loja na aula, a aba põe o Multiplayer no jogo e então mostra a sala da turma', async () => {
+    const { stores, wrap } = setup()
+    withEngine(stores, [{ id: 'game-2d', version: '2.1.0', installedAt: 1 }])
+    render(wrap(school(<ClassicDock />)))
+    expect(tabNames().includes('Jogar junto')).toBe(false)
+    fireEvent.click(screen.getByRole('tab', { name: 'Jogar com a turma' }))
+    expect(
+      await screen.findByText('Para jogar com a turma, este jogo precisa do Multiplayer.'),
+    ).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Pôr o Multiplayer' }))
+    expect(
+      stores.project.getState().project?.installedExtensions?.map((extension) => extension.id),
+    ).toEqual(['game-2d', 'multiplayer'])
+    expect(await screen.findByRole('region', { name: 'Jogar com a turma' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Abrir a sala online' })).toBeTruthy()
   })
 })
 

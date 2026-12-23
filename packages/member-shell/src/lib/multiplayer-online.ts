@@ -58,9 +58,14 @@ export function createMultiplayerOnlineAdapter(
     readonly invitationLink?: (code: string) => string
     /** A base das rotas da sala: a do app (padrão) ou a do convidado (`/api/convidado/salas`). */
     readonly base?: string
+    /**
+     * Multiplayer na escola: a sala da turma abre com o rascunho do bloco do Estúdio da aula (o
+     * projeto aberto é o bloco). A turma vai para a tela ("para os colegas do 5º A").
+     */
+    readonly school?: { readonly lessonId: string; readonly className: string }
   } = {},
 ): StudioMultiplayerOnline {
-  const { invitationLink } = options
+  const { invitationLink, school } = options
   const base = options.base ?? BASE
   async function call(path: string, init: RequestInit, signal: AbortSignal): Promise<unknown> {
     const response = await request(path, { ...init, signal, cache: 'no-store' })
@@ -83,11 +88,16 @@ export function createMultiplayerOnlineAdapter(
 
   return {
     ...(invitationLink ? { invitationLink } : {}),
+    ...(school ? { classroom: { className: school.className } } : {}),
     async createRoom({ projectId, idempotencyKey, signal }) {
       const body = await call(
         base,
         {
-          ...json({ origin: { kind: 'saved-project', projectId } }),
+          ...json(
+            school
+              ? { lessonId: school.lessonId, blockId: projectId }
+              : { origin: { kind: 'saved-project', projectId } },
+          ),
           // A chave é do PEDIDO (o Estúdio repete a mesma depois de um 504): o servidor devolve a
           // sala que já criou em vez de prender outra vaga.
           headers: { 'content-type': 'application/json', 'idempotency-key': idempotencyKey },

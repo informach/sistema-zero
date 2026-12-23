@@ -28,15 +28,22 @@ import {
 } from './labOnline'
 import { presentOnlineRoomGame } from './onlinePresentation'
 import { PlayerSeal } from './PlayerSeal'
-import { isPlayTogetherKey, playTogetherText, shortInvitationLink } from './playTogetherCopy'
+import {
+  isPlayTogetherKey,
+  isPlayWithClassKey,
+  playTogetherText,
+  playWithClassText,
+  shortInvitationLink,
+} from './playTogetherCopy'
 
 const t = simulatorCopy('pt-BR')
 const KNOWN = new Set(simulatorCopyKeys('pt-BR'))
 
 const isCopyKey = (key: string): key is SimulatorCopyKey => KNOWN.has(key)
 
-function problemText(code: string, child: boolean): string {
+function problemText(code: string, child: boolean, school: boolean): string {
   const own = `problem.${code}`
+  if (school && isPlayWithClassKey(own)) return playWithClassText(own)
   if (child && isPlayTogetherKey(own)) return playTogetherText(own)
   const key = `online.problem.${code}`
   return isCopyKey(key) ? t(key) : t('online.problem.other', { code })
@@ -87,11 +94,14 @@ export function OnlineRoomSection({
   supported: boolean
   /**
    * `child` (MP-45, aba "Jogar junto"): o texto da criança, o convite como link e sem o código da
-   * sala da equipe (nem "Entrar na sala" pelo código). `team`: a sala da equipe, como sempre.
+   * sala da equipe (nem "Entrar na sala" pelo código). `school` (Multiplayer na escola, aba "Jogar
+   * com a turma"): como a da criança, sem convite nenhum; a sala aparece para os colegas da turma.
+   * `team`: a sala da equipe, como sempre.
    */
-  variant?: 'team' | 'child'
+  variant?: 'team' | 'child' | 'school'
 }): JSX.Element {
-  const child = variant === 'child'
+  const school = variant === 'school'
+  const child = variant === 'child' || school
   const stores = useContext(StudioStoresContext)
   const { previewSecurity } = useStudioConfig()
   const execution = useStudioExecution()
@@ -156,11 +166,11 @@ export function OnlineRoomSection({
   const autoInvited = useRef<string | null>(null)
   const roomKey = state.room?.roomId ?? null
   useEffect(() => {
-    if (!child || !session || !hosting || !roomKey || state.invitation) return
+    if (!child || school || !session || !hosting || !roomKey || state.invitation) return
     if (autoInvited.current === roomKey) return
     autoInvited.current = roomKey
     void session.invite()
-  }, [child, session, hosting, roomKey, state.invitation])
+  }, [child, school, session, hosting, roomKey, state.invitation])
   const invitationLink = state.invitation
     ? (online.invitationLink?.(state.invitation.code) ?? state.invitation.code)
     : null
@@ -195,16 +205,30 @@ export function OnlineRoomSection({
   return (
     <section
       className="flex flex-col gap-2 rounded-2xl border-2 border-sz-border p-3"
-      aria-label={child ? playTogetherText('section') : t('online.title')}
+      aria-label={
+        school
+          ? playWithClassText('section')
+          : child
+            ? playTogetherText('section')
+            : t('online.title')
+      }
       data-multiplayer-online=""
       data-variant={variant}
       data-phase={state.phase}
     >
       <h3 className="m-0 text-sm font-bold text-sz-fg">
-        {child ? playTogetherText('title') : t('online.title')}
+        {school
+          ? playWithClassText('title')
+          : child
+            ? playTogetherText('title')
+            : t('online.title')}
       </h3>
       <p className="m-0 text-xs leading-snug">
-        {child ? playTogetherText('intro') : t('online.intro')}
+        {school
+          ? playWithClassText('intro')
+          : child
+            ? playTogetherText('intro')
+            : t('online.intro')}
       </p>
       {inRoom ? null : (
         <div className="flex flex-col gap-2">
@@ -259,71 +283,85 @@ export function OnlineRoomSection({
       ) : null}
       {hosting && inRoom ? (
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          <div
-            className="flex flex-col gap-2 rounded-xl border-2 border-sz-border p-3"
-            data-online-invitation=""
-          >
-            <strong className="text-sm text-sz-fg">{t('online.invite.title')}</strong>
-            <p className="m-0 text-xs leading-snug text-sz-fg-soft">
-              {child ? playTogetherText('invite.intro') : t('online.invite.intro')}
-            </p>
-            {state.invitation ? (
-              <>
-                <div className="flex flex-wrap items-center gap-2">
-                  {child && invitationLink ? (
-                    <output
-                      className="max-w-[18rem] truncate rounded-lg bg-sz-surface-2 px-2 py-1 font-mono text-xs text-sz-fg"
-                      aria-label={playTogetherText('invite.link')}
-                      data-online-invitation-link={invitationLink}
+          {school ? (
+            <div
+              className="flex flex-col gap-2 rounded-xl border-2 border-sz-border p-3"
+              data-online-classroom=""
+            >
+              <strong className="text-sm text-sz-fg">{playWithClassText('class.title')}</strong>
+              <p className="m-0 text-xs leading-snug text-sz-fg-soft">
+                {online.classroom?.className
+                  ? playWithClassText('class.text', { className: online.classroom.className })
+                  : playWithClassText('class.textNoName')}
+              </p>
+            </div>
+          ) : (
+            <div
+              className="flex flex-col gap-2 rounded-xl border-2 border-sz-border p-3"
+              data-online-invitation=""
+            >
+              <strong className="text-sm text-sz-fg">{t('online.invite.title')}</strong>
+              <p className="m-0 text-xs leading-snug text-sz-fg-soft">
+                {child ? playTogetherText('invite.intro') : t('online.invite.intro')}
+              </p>
+              {state.invitation ? (
+                <>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {child && invitationLink ? (
+                      <output
+                        className="max-w-[18rem] truncate rounded-lg bg-sz-surface-2 px-2 py-1 font-mono text-xs text-sz-fg"
+                        aria-label={playTogetherText('invite.link')}
+                        data-online-invitation-link={invitationLink}
+                      >
+                        {shortInvitationLink(invitationLink)}
+                      </output>
+                    ) : (
+                      <output
+                        className="max-w-[14rem] truncate rounded-lg bg-sz-surface-2 px-2 py-1 font-mono text-xs text-sz-fg"
+                        data-online-invitation-code=""
+                      >
+                        {state.invitation.code}
+                      </output>
+                    )}
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => {
+                        const value = child ? invitationLink : state.invitation?.code
+                        if (!value) return
+                        void navigator.clipboard?.writeText(value).then(() => setCopied(true))
+                      }}
                     >
-                      {shortInvitationLink(invitationLink)}
-                    </output>
-                  ) : (
-                    <output
-                      className="max-w-[14rem] truncate rounded-lg bg-sz-surface-2 px-2 py-1 font-mono text-xs text-sz-fg"
-                      data-online-invitation-code=""
+                      {copied
+                        ? t('online.invite.copied')
+                        : child
+                          ? playTogetherText('invite.copy')
+                          : t('online.invite.copy')}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => {
+                        setCopied(false)
+                        void session?.invite()
+                      }}
                     >
-                      {state.invitation.code}
-                    </output>
-                  )}
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() => {
-                      const value = child ? invitationLink : state.invitation?.code
-                      if (!value) return
-                      void navigator.clipboard?.writeText(value).then(() => setCopied(true))
-                    }}
-                  >
-                    {copied
-                      ? t('online.invite.copied')
-                      : child
-                        ? playTogetherText('invite.copy')
-                        : t('online.invite.copy')}
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() => {
-                      setCopied(false)
-                      void session?.invite()
-                    }}
-                  >
-                    {t('online.invite.again')}
+                      {t('online.invite.again')}
+                    </Button>
+                  </div>
+                  <span className="text-xs text-sz-fg-soft">
+                    {t('online.invite.expires', { when: untilText(state.invitation.expiresAt) })}
+                  </span>
+                </>
+              ) : (
+                <div>
+                  <Button size="sm" variant="ghost" onClick={() => void session?.invite()}>
+                    {t('online.invite.create')}
                   </Button>
                 </div>
-                <span className="text-xs text-sz-fg-soft">
-                  {t('online.invite.expires', { when: untilText(state.invitation.expiresAt) })}
-                </span>
-              </>
-            ) : (
-              <div>
-                <Button size="sm" variant="ghost" onClick={() => void session?.invite()}>
-                  {t('online.invite.create')}
-                </Button>
-              </div>
-            )}
-          </div>
+              )}
+            </div>
+          )}
           <div
             className="flex flex-col gap-2 rounded-xl border-2 border-sz-border p-3"
             data-online-requests=""
@@ -339,9 +377,13 @@ export function OnlineRoomSection({
                   <span className="flex-1">
                     <strong>{request.label}</strong>{' '}
                     <span className="text-sz-fg-soft">
-                      {child && request.otherFamily === false
-                        ? playTogetherText('requests.family', { ago: askedText(request.createdAt) })
-                        : askedText(request.createdAt)}
+                      {school
+                        ? playWithClassText('requests.class', { ago: askedText(request.createdAt) })
+                        : child && request.otherFamily === false
+                          ? playTogetherText('requests.family', {
+                              ago: askedText(request.createdAt),
+                            })
+                          : askedText(request.createdAt)}
                     </span>
                   </span>
                   <Button size="sm" onClick={() => void session?.decide(request.id, true)}>
@@ -405,7 +447,7 @@ export function OnlineRoomSection({
         </div>
       ) : null}
       <p role="status" className="m-0 font-bold text-sz-fg" data-online-status="">
-        {state.problem ? problemText(state.problem.code, child) : status}
+        {state.problem ? problemText(state.problem.code, child, school) : status}
       </p>
       {state.problem?.detail ? (
         <details className="text-xs">

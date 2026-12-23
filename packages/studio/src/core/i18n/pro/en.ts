@@ -51,6 +51,7 @@ export const en: Record<string, string> = {
   'pro.dock.tests': 'My tests',
   'pro.dock.multiplayer': 'Four players',
   'pro.dock.playTogether': 'Play together',
+  'pro.dock.playWithClass': 'Play with the class',
   'pro.dock.terminal': 'Terminal',
   'pro.dock.advanced': 'advanced',
   'pro.dock.repl': 'Try commands',
