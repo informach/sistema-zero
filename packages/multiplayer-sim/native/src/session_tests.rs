@@ -410,3 +410,154 @@ fn voxel_chunks_keep_512_colliders_and_local_poses_after_checkpoint() {
     assert!((a.data.entity(42).unwrap().position[1] - 0.3).abs() < 0.01);
     assert_eq!(a.checkpoint().unwrap(), b.checkpoint().unwrap());
 }
+
+/// A nave de uma vaga, como a regra do Estúdio a escreve.
+fn nave(slot: u32) -> Value {
+    json!({"kind":"player","definitionId":"nave","player":{"kind":"literal","value":{"kind":"player-ref","slot":slot}}})
+}
+/// A partida de naves do Pygame Zero com a regra "natural" de estrela (sem marca de já pega):
+/// para cada vaga, em cada estrela que a nave encosta, a estrela vai para o lado espelhado
+/// (`transform`), a nave ganha uma estrela e a família, um ponto no objetivo e no placar. As naves
+/// 1 e 2 começam encostadas na mesma estrela; `pegar` (entrada) pontua se a nave encosta nela e
+/// `trazer` (entrada) devolve a estrela ao lugar de partida.
+fn same_star_rules() -> String {
+    let estrela = json!({"kind":"iterated","iteratorId":"estrela"});
+    let espelho = |axis: u32| json!({"kind":"unary","op":"negate","value":{"kind":"position","target":{"kind":"iterated","iteratorId":"estrela"},"axis":axis}});
+    let mais_uma = |slot: u32| json!({"kind":"binary","op":"add","left":{"kind":"entity-field","target":nave(slot),"fieldId":"estrelas"},"right":{"kind":"literal","value":1}});
+    let toca = |slot: u32| {
+        json!({"kind":"for-entities","iteratorId":"estrela","definitionId":"estrela","maxIterations":1,"body":[
+            {"kind":"if","condition":{"kind":"touching","a":nave(slot),"b":estrela},"onTrue":[
+                {"kind":"transform","target":estrela,"position":[espelho(0),espelho(1),{"kind":"literal","value":0}]},
+                {"kind":"set-entity","target":nave(slot),"fieldId":"estrelas","value":mais_uma(slot)},
+                {"kind":"objective","objectiveId":"estrelas","value":{"kind":"literal","value":1}},
+                {"kind":"score","teamId":"familia","value":{"kind":"literal","value":1}}
+            ],"onFalse":[]}
+        ]})
+    };
+    let corpo = |sensor: bool| json!({"sensor":sensor,"gravityScale":0,"friction":0,"restitution":0,"linearDamping":0,"angularDamping":0,"moveSpeed":4,"jumpSpeed":0,"maxSpeed":8});
+    let colisor = |asset: &str| json!([{"id":"corpo","assetId":asset,"position":[0,0,0],"rotation":[0,0,0,1]}]);
+    let instancia = |id: u32, definition: &str, x: f64, y: f64, owner: Option<u32>| {
+        json!({"entityId":id,"generation":1,"definitionId":definition,"ownerSlot":owner,"position":[x,y,0],"rotation":[0,0,0,1],"fields":[],"playerBinding":owner.is_some()})
+    };
+    let estrela_fixa = json!({"kind":"fixed","entityId":22,"generation":1});
+    // Em pedaços: um `json!` grande demais passa do limite de recursão das macros.
+    let nave_def = json!({"id":"nave","owner":"player","bodyKind":"dynamic","controller":"top-down","maxInstances":4,
+        "fields":[{"id":"estrelas","scope":"public","valueType":{"kind":"number","minimum":0,"maximum":1_000_000},"initialValue":0}],
+        "physics":corpo(false),"colliders":colisor("nave-corpo")});
+    let estrela_def = json!({"id":"estrela","owner":"world","bodyKind":"kinematic","controller":"none","maxInstances":1,
+        "fields":[],"physics":corpo(true),"colliders":colisor("estrela-corpo")});
+    let colisoes = json!({"id":"colisoes","trigger":"tick","allowedRoles":[],"phaseIds":[],"arguments":[],
+        "condition":{"kind":"literal","value":true},"effects":[toca(1),toca(2),toca(3),toca(4)]});
+    let pegou = json!({"kind":"if","condition":{"kind":"touching","a":{"kind":"actor","definitionId":"nave"},"b":estrela_fixa},
+        "onTrue":[{"kind":"score","teamId":"familia","value":{"kind":"literal","value":10}}],"onFalse":[]});
+    let pegar = json!({"id":"pegar","trigger":"input","allowedRoles":["player"],"phaseIds":[],"arguments":[],
+        "condition":{"kind":"literal","value":true},"effects":[pegou]});
+    let partida = json!([{"kind":"literal","value":0},{"kind":"literal","value":6},{"kind":"literal","value":0}]);
+    let trazer = json!({"id":"trazer","trigger":"input","allowedRoles":["player"],"phaseIds":[],"arguments":[],
+        "condition":{"kind":"literal","value":true},"effects":[{"kind":"transform","target":estrela_fixa,"position":partida}]});
+    let fase = json!({"id":"play","mode":"cooperative","turnDurationTicks":null,"joinPolicy":"safe-checkpoint","nextPhaseId":null,
+        "transition":{"kind":"literal","value":false}});
+    let instancias = json!([
+        instancia(1, "nave", -0.8, 6.0, Some(1)),
+        instancia(2, "nave", 0.8, 6.0, Some(2)),
+        instancia(3, "nave", -6.0, -3.0, Some(3)),
+        instancia(4, "nave", 6.0, -3.0, Some(4)),
+        instancia(22, "estrela", 0.0, 6.0, None)
+    ]);
+    let assets = json!([
+        {"kind":"box","id":"nave-corpo","halfExtents":[0.5,0.375,0]},
+        {"kind":"sphere","id":"estrela-corpo","radius":0.4}
+    ]);
+    let rules = json!({
+        "version":1,"abiVersion":1,"protocolVersion":1,"limitsVersion":1,"compilerVersion":"1.0.0",
+        "dimension":"2d","mode":"cooperative","enabledModes":["cooperative"],
+        "phases":[fase],"initialPhaseId":"play",
+        "entities":[nave_def,estrela_def],
+        "globals":[],
+        "teams":[{"id":"familia","players":[1,2,3,4],"initialScore":0}],
+        "objectives":[{"id":"estrelas","target":6,"initialProgress":0}],
+        "actions":[colisoes,pegar,trazer],
+        "initialState":{"entities":instancias,"globals":[]},
+        "assets":assets
+    });
+    serde_json::to_string(&rules).unwrap()
+}
+
+#[test]
+fn an_entity_teleported_after_the_contact_measurement_touches_nothing_until_measured_again() {
+    use super::model::Atom;
+    let source = same_star_rules();
+    let mut a = game(&source, 33);
+    let teleports = |r: &b::KernelStepResult| {
+        r.effects
+            .iter()
+            .filter(|e| e.kind == b::KernelEffectKind::Teleport)
+            .count()
+    };
+    let estrelas = |g: &Simulation, id: u32| g.data.entity(id).unwrap().fields["estrelas"].clone();
+
+    // Tick 1: as naves 1 e 2 encostam na estrela 22 na mesma medição. A vaga 1 leva a estrela para
+    // o outro lado; para a vaga 2 o contato medido é da pose antiga e não vale mais. Antes, a vaga
+    // 2 também pontuava e espelhava a estrela de volta ao mesmo lugar: as duas naves continuavam
+    // encostadas, o objetivo subia 2 por tick e, no quarto tick, passava do alvo (6) e derrubava a
+    // sala com RUNTIME_BUDGET_EXCEEDED.
+    let first = a.step(frame(1, json!([]), json!([]), json!([]))).unwrap();
+    assert_eq!(a.data.objectives["estrelas"], 1.0);
+    assert_eq!(a.data.teams["familia"].score, 1.0);
+    assert_eq!(estrelas(&a, 1), Atom::Number(1.0));
+    assert_eq!(estrelas(&a, 2), Atom::Number(0.0));
+    let star = a.data.entity(22).unwrap();
+    assert_eq!(star.position, [0.0, -6.0, 0.0]);
+    assert_eq!(star.transform_epoch, 2);
+    assert_eq!(teleports(&first), 1);
+
+    // A medição viaja no checkpoint: a cópia restaurada decide igual.
+    let mut restored = game(&source, 33);
+    restored.restore(&a.checkpoint().unwrap()).unwrap();
+
+    // Tick 2: a entrada da vaga 2 chega antes de a física medir de novo. O contato guardado ainda é
+    // o da estrela na pose antiga; a estrela teleportada não encosta na nave 2.
+    let pegar = json!([{"playerSlot":2,"seatEpoch":1,"seq":2,"tick":2,"action":"pegar","values":[]}]);
+    let x = a.step(frame(2, pegar.clone(), json!([]), json!([]))).unwrap();
+    let y = restored.step(frame(2, pegar, json!([]), json!([]))).unwrap();
+    assert_eq!(canonical::json(&x).unwrap(), canonical::json(&y).unwrap());
+    assert!(x.outcomes[0].accepted);
+    assert_eq!(a.data.teams["familia"].score, 1.0);
+
+    for tick in 3..=4 {
+        let x = a.step(frame(tick, json!([]), json!([]), json!([]))).unwrap();
+        let y = restored
+            .step(frame(tick, json!([]), json!([]), json!([])))
+            .unwrap();
+        assert_eq!(canonical::json(&x).unwrap(), canonical::json(&y).unwrap());
+    }
+    assert_eq!(a.data.objectives["estrelas"], 1.0);
+
+    // Tick 5: teleportada na fase de entrada, a estrela é medida na pose nova antes das regras de
+    // tick: as duas naves encostam de novo, e de novo um ponto só, com a estrela movida uma vez.
+    let trazer = json!([{"playerSlot":1,"seatEpoch":1,"seq":5,"tick":5,"action":"trazer","values":[]}]);
+    let x = a.step(frame(5, trazer.clone(), json!([]), json!([]))).unwrap();
+    let y = restored.step(frame(5, trazer, json!([]), json!([]))).unwrap();
+    assert_eq!(canonical::json(&x).unwrap(), canonical::json(&y).unwrap());
+    assert_eq!(teleports(&x), 2);
+    assert_eq!(a.data.objectives["estrelas"], 2.0);
+    assert_eq!(a.data.teams["familia"].score, 2.0);
+    assert_eq!(estrelas(&a, 1), Atom::Number(2.0));
+    assert_eq!(estrelas(&a, 2), Atom::Number(0.0));
+    let star = a.data.entity(22).unwrap();
+    assert_eq!(star.position, [0.0, -6.0, 0.0]);
+    assert_eq!(star.transform_epoch, 4);
+
+    // A sala segue viva e o placar para: ninguém encosta mais na estrela.
+    for tick in 6..=40 {
+        let x = a.step(frame(tick, json!([]), json!([]), json!([]))).unwrap();
+        let y = restored
+            .step(frame(tick, json!([]), json!([]), json!([])))
+            .unwrap();
+        assert_eq!(x.public_hash, y.public_hash);
+        assert_eq!(teleports(&x), 0);
+    }
+    assert_eq!(a.data.objectives["estrelas"], 2.0);
+    assert_eq!(a.data.teams["familia"].score, 2.0);
+    assert_eq!(a.checkpoint().unwrap(), restored.checkpoint().unwrap());
+}

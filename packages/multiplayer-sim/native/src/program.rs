@@ -747,6 +747,8 @@ impl Program {
         }
         Ok(Entity {
             transform_epoch: 1,
+            // Ainda fora da física: só encosta em algo depois da primeira medição.
+            measured_epoch: 0,
             handle: Handle { id, generation },
             definition: d.id.to_string(),
             owner,
@@ -866,7 +868,7 @@ impl Program {
                     && (!slot.exhausted || (slot.entity.is_none() && slot.generation == u32::MAX)),
             )?;
             if let Some(e) = &slot.entity {
-                ensure(e.transform_epoch > 0)?;
+                ensure(e.transform_epoch > 0 && e.measured_epoch <= e.transform_epoch)?;
                 ensure(e.handle.id == slot.id && e.handle.generation == slot.generation)?;
                 let d = self.definition(&e.definition)?;
                 ensure(

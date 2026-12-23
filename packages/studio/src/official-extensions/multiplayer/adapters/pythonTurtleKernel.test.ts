@@ -400,7 +400,7 @@ describe('Turtle · compilador real e kernel qualificado', () => {
     }
   }, 120_000)
 
-  test('achado do kernel (registrado, não alterado): o resultado repetido por um tick derruba a sala', async () => {
+  test('a regra de tick que declara o resultado de novo é recusada naquele tick e a sala segue viva', async () => {
     const kernel = await qualifiedKernel()
     const lit = (value: unknown) => ({ kind: 'literal', value })
     const { declared } = await setup('competitive-action')
@@ -431,13 +431,12 @@ describe('Turtle · compilador real e kernel qualificado', () => {
     try {
       for (const slot of [1, 2, 3, 4]) await room.join(slot)
       await room.start()
-      let failure: unknown = null
-      for (let tick = 0; tick < 20 && !failure; tick++)
-        await room.step().catch((error: unknown) => {
-          failure = error
-        })
-      expect(String(failure)).toContain('RUNTIME_BUDGET_EXCEEDED')
-      expect(room.stats().failure).toBe('RUNTIME_BUDGET_EXCEEDED')
+      // Antes, o segundo resultado (partida já terminada) derrubava a sala inteira com
+      // RUNTIME_BUDGET_EXCEEDED. Agora a regra automática que não pode valer é recusada naquele
+      // tick, com os efeitos descartados, e informada uma vez ao operador; o resultado fica.
+      for (let tick = 0; tick < 20; tick++) await room.step()
+      expect(room.stats().failure).toBeNull()
+      expect(room.view(1).current().confirmed?.publicState.winner).toBe(3)
     } finally {
       await room.dispose().catch(() => {})
     }
