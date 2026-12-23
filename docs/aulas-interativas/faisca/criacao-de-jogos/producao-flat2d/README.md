@@ -211,13 +211,13 @@ A mesma estrela foge a cada encontro. As três estrelas do alto contam pontos. N
 | 2 | 00:50.233 | 1507 | `voz-33aa4571feca0b4acca33845` |
 | 3 | 02:07.167 | 3815 | `voz-c06fcb3786ece6783aebebce` |
 
-**Aula 2 · Encostou, ganhou** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-6-2026-12-23T21-54-38-669Z-3749ff.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-6-2026-12-23T21-54-38-669Z-3749ff.pt-BR.vtt) · [Manifesto](../pega-tres-estrelas/aula-2.manifesto.json)
+**Aula 2 · Encostou, ganhou** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-6-2026-12-23T22-19-52-618Z-63eacc.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-6-2026-12-23T22-19-52-618Z-63eacc.pt-BR.vtt) · [Manifesto](../pega-tres-estrelas/aula-2.manifesto.json)
 
 | Parte | Início no MP4 | Quadro a 30 fps | Voz da Helena |
 | --- | --- | --- | --- |
 | 4 | 00:00.000 | 0 | `voz-75506c354d70dddff99bbe3b` |
-| 5 | 01:13.967 | 2219 | `voz-bdad07198525afa75ce9516a` |
-| 6 | 02:15.533 | 4066 | `voz-b6a3aa58d1fb50879943b281` |
+| 5 | 01:14.467 | 2234 | `voz-bdad07198525afa75ce9516a` |
+| 6 | 02:16.033 | 4081 | `voz-b6a3aa58d1fb50879943b281` |
 
 **Aula 3 · A festa das três estrelas** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-6-2026-12-23T20-16-22-642Z-d87fa7.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-6-2026-12-23T20-16-22-642Z-d87fa7.pt-BR.vtt) · [Manifesto](../pega-tres-estrelas/aula-3.manifesto.json)
 
@@ -332,6 +332,7 @@ Use os minutos da edição de 23/12/2026 como referência. Após trocar uma toma
 | 04 · A música da dança | 00:54 a 01:00 e 01:12 | O sino termina, o Zappy faz a pergunta sozinho e a Helena responde. Dentro do Repetir, conferir o som em cada pouso. |
 | 05 · O gato acorda no claro | 01:14 a 01:18 | Depois de “Olha só!” do Zappy, verificar se a transição para a Helena ficou limpa. |
 | 06 · O gato corre e pula | 00:15, 00:37 e 02:48 | A Debinha inicia “Hoje quem começa sou eu!” sozinha. Acompanhar os encontros no palco, depois os três passos com três pulos. |
+| 06 · Encostou, ganhou | 00:44 a 00:53 | Deixe a pergunta terminar. Confira se a voz silencia de 00:46,82 a 00:49,82 e se “Olha o palco!” começa com a palavra inteira depois da espera. O toque na bandeira acompanha a fala seguinte. |
 | 06 · Encostou, ganhou | 00:15, 01:55, 02:17 e 02:41 | Comparar a estrela fugindo sem ponto, o placar mudando, a rodada sem som e a rodada com palmas. O estado acompanha o jogo. |
 | 06 · A festa das três estrelas | 00:38, 00:54 e 01:38 | Conferir o erro de fazer a festa no primeiro ponto, a correção para três e a pergunta do Zappy na troca de cenário. |
 
