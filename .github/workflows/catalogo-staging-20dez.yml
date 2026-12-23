@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'ca01a00c5107c90fb4b91e877435408b685f0c10'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '7abc7e3aa20354e5305df642f715ca6039ffcbb9'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -149,7 +149,7 @@ jobs:
           stage='prévia'
           let plan=await preview()
           if(phase==='draft'&&c.status==='draft'&&!lesson.isPublished&&d.document.blocks.length===0&&!d.document.attachments.length&&!d.canUndoRestore){
-           check(d.revision===plan.fingerprint&&!plan.removedExamples.length&&!plan.removedSections.length,'revisão')
+           check(d.revision===plan.fingerprint&&!plan.removedExamples.length&&plan.removedSections.length<=1&&!d.document.plannedVideos.length&&d.document.sections.every(s=>!s.blockIds.length&&!s.completion?.blockIds?.length),'revisão ')
            stage='importar'
            await call(path+'/import-learning','POST',{document:doc,mode:'preserve',expectedFingerprint:plan.fingerprint,operationId:crypto.randomUUID()})
            d=await call(edit);plan=await preview()
