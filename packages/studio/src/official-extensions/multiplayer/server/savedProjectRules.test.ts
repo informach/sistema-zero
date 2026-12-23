@@ -84,7 +84,7 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
     expect(result.manifest.rulesHash).toBe(lab.rulesHash)
     expect(result.manifest.engine).toMatchObject({ engineId: 'world-3d' })
     // O mapa publicado vai às telas com as regras (os dados do motor).
-    expect(result.world3dMap).toEqual(lab.world3dMap)
+    expect<unknown>(result.world3dMap).toEqual(lab.world3dMap)
     // A porta recebe o projeto que o compilador conferiu: é dele o hash que o runtime assina.
     expect(seen).toHaveLength(1)
     expect(world3dCaptureProjectHash(seen[0])).toBe(
