@@ -25,6 +25,38 @@ export interface MultiplayerActor {
    * conta e prévia da equipe no Kids (sem sessão própria, a reconferência nega).
    */
   readonly session?: HostingSession
+  /**
+   * Multiplayer na escola (23/12/2026): o aluno na sessão do crachá do tablet. A escola é a da claim
+   * (`x-auth-kids-institution-id`), nunca do corpo nem da URL; a turma de agora quem diz é o serviço
+   * das escolas (`SchoolPlay`). Ausente fora da sessão do crachá.
+   */
+  readonly school?: SchoolActorSession
+}
+
+/** A sessão do crachá de quem pede (a escola da claim e a sessão no Auth). */
+export interface SchoolActorSession {
+  readonly institutionId: string
+  readonly sessionId: string
+}
+
+/**
+ * A sessão que um lugar guarda (5.5): as da família e do convidado, ou a do crachá da escola
+ * (`school`, com o próprio perfil no lugar da conta: o aluno da escola não tem conta). A
+ * reconferência a prova na fonte de cada uma (o Members, ou o serviço das escolas para o crachá).
+ */
+export type SeatSession =
+  | HostingSession
+  | { readonly kind: 'school'; readonly sessionId: string; readonly accountId: string }
+
+/** A sessão que o lugar de quem pede vai guardar. */
+export function seatSessionOf(actor: MultiplayerActor): SeatSession | null {
+  if (actor.school)
+    return {
+      kind: 'school',
+      sessionId: actor.school.sessionId,
+      accountId: actor.subjectId.toLowerCase(),
+    }
+  return actor.session ?? null
 }
 
 /**

@@ -945,6 +945,10 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
       '/multiplayer/v1/rooms/:roomId/reports',
       '/multiplayer/v1/rooms/:roomId/roster',
       '/multiplayer/v1/rooms/:roomId/seats',
+      // Multiplayer na escola: a lista da turma, o pedido sem convite e como a sala acabou.
+      '/multiplayer/v1/school/class-rooms',
+      '/multiplayer/v1/school/rooms/:roomId/outcome',
+      '/multiplayer/v1/school/rooms/:roomId/requests',
     ])
     for (const route of multiplayer.routes) {
       // Sem a trava da equipe (22/12/2026): a borda exige conta ativa; quem joga é o serviço.
@@ -1080,50 +1084,59 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
       expect(kidsMayAccess(support, path, method, room)).toBe(false)
   })
 
-  test('o crachá da escola não alcança nenhuma rota do Multiplayer', () => {
-    const claims: KidsSessionClaim[] = [
-      {
-        kind: 'school',
-        sessionId: randomUUID(),
-        deviceId: randomUUID(),
-        institutionId: randomUUID(),
-        badgeId: randomUUID(),
-      },
-    ]
+  test('o crachá da escola alcança só a sala da turma, cada rota com o seu método', () => {
+    // Multiplayer na escola (23/12/2026): antes o crachá não alcançava nada; agora só a sala da
+    // turma (a lista, o pedido sem convite, o fim, o lugar e a sala). Abrir sala, convites, a
+    // supervisão do responsável e o socket por HTTP continuam fechados.
+    const claim: KidsSessionClaim = {
+      kind: 'school',
+      sessionId: randomUUID(),
+      deviceId: randomUUID(),
+      institutionId: randomUUID(),
+      badgeId: randomUUID(),
+    }
     const room = randomUUID()
-    for (const claim of claims)
-      for (const path of [
-        '/multiplayer/v1/rooms',
-        `/multiplayer/v1/rooms/${room}/seats`,
-        `/multiplayer/v1/rooms/${room}/connect`,
-        `/multiplayer/v1/rooms/${room}/close`,
-        `/multiplayer/v1/rooms/${room}/artifact`,
-        `/multiplayer/v1/rooms/${room}/invitations`,
-        `/multiplayer/v1/rooms/${room}/admissions`,
-        `/multiplayer/v1/rooms/${room}/admissions/${room}/approve`,
-        `/multiplayer/v1/rooms/${room}/participants/${room}/kick`,
-        `/multiplayer/v1/rooms/${room}/reports`,
-        '/multiplayer/v1/invitations/resolve',
-        '/multiplayer/v1/invitations/request',
-        `/multiplayer/v1/admissions/${room}`,
-        `/multiplayer/v1/guardian/children/${room}/admissions`,
-        `/multiplayer/v1/guardian/children/${room}/trusted-links`,
-        `/multiplayer/v1/guardian/admissions/${room}/approve`,
-        `/multiplayer/v1/guardian/trusted-links/${room}/revoke`,
-        `${MULTIPLAYER_SOCKET_PATH_PREFIX}/${NODE}/${room}`,
-      ])
-        for (const method of ['GET', 'POST'])
-          expect({
-            kind: claim.kind,
-            path,
-            method,
-            ok: kidsMayAccess(claim, path, method, room),
-          }).toEqual({
-            kind: claim.kind,
-            path,
-            method,
-            ok: false,
-          })
+    const allowed = [
+      ['GET', '/multiplayer/v1/school/class-rooms'],
+      ['POST', `/multiplayer/v1/school/rooms/${room}/requests`],
+      ['GET', `/multiplayer/v1/school/rooms/${room}/outcome`],
+      ['POST', `/multiplayer/v1/rooms/${room}/seats`],
+      ['POST', `/multiplayer/v1/rooms/${room}/connect`],
+      ['POST', `/multiplayer/v1/rooms/${room}/close`],
+      ['GET', `/multiplayer/v1/rooms/${room}/artifact`],
+      ['GET', `/multiplayer/v1/rooms/${room}/admissions`],
+      ['POST', `/multiplayer/v1/rooms/${room}/admissions/${room}/approve`],
+      ['POST', `/multiplayer/v1/rooms/${room}/participants/${room}/kick`],
+      ['POST', `/multiplayer/v1/rooms/${room}/reports`],
+      ['GET', `/multiplayer/v1/admissions/${room}`],
+      ['POST', `/multiplayer/v1/admissions/${room}/cancel`],
+    ] as const
+    for (const [method, path] of allowed)
+      expect({ path, method, ok: kidsMayAccess(claim, path, method, room) }).toEqual({
+        path,
+        method,
+        ok: true,
+      })
+    for (const path of [
+      '/multiplayer/v1/rooms',
+      `/multiplayer/v1/rooms/${room}/invitations`,
+      '/multiplayer/v1/invitations/resolve',
+      '/multiplayer/v1/invitations/request',
+      `/multiplayer/v1/guardian/children/${room}/admissions`,
+      `/multiplayer/v1/guardian/children/${room}/trusted-links`,
+      `/multiplayer/v1/guardian/admissions/${room}/approve`,
+      `/multiplayer/v1/guardian/trusted-links/${room}/revoke`,
+      `${MULTIPLAYER_SOCKET_PATH_PREFIX}/${NODE}/${room}`,
+    ])
+      for (const method of ['GET', 'POST'])
+        expect({ path, method, ok: kidsMayAccess(claim, path, method, room) }).toEqual({
+          path,
+          method,
+          ok: false,
+        })
+    // O método trocado também fecha.
+    for (const [method, path] of allowed)
+      expect(kidsMayAccess(claim, path, method === 'GET' ? 'POST' : 'GET', room)).toBe(false)
   })
 
   test('socket com serviço inexistente ou origem curinga não sobe', async () => {

@@ -440,13 +440,22 @@ export class AdminRoomsService {
                     approval?.accountId ??
                     seat.sessionAccountId ??
                     (author ? room.authorAccountId : null),
-                  audience: approval?.audience ?? (author ? room.audience : null),
+                  // O aluno da escola (`school`) é criança para o Admin; o pedido do colega da
+                  // turma entra como `other` (a visão do Admin não muda com a sala da turma).
+                  audience:
+                    approval?.audience === 'school'
+                      ? 'kids'
+                      : (approval?.audience ?? (author ? room.audience : null)),
                   label: approval?.label ?? null,
                   author,
                   host: seat.profileId === room.hostProfileId,
                   present: room.status !== 'closed' && seatCounts(seat, now),
                   entry: {
-                    via: author ? 'host' : (approval?.via ?? 'other'),
+                    via: author
+                      ? 'host'
+                      : approval?.via === 'school_class'
+                        ? 'other'
+                        : (approval?.via ?? 'other'),
                     guardianAccountId:
                       approval?.via === 'guardian' ? (approval.guardianAccountId ?? null) : null,
                   },

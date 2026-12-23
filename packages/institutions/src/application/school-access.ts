@@ -103,6 +103,35 @@ export class SchoolAccess<Tx extends SchoolAccessTx = SchoolTenantTx> {
   }
 
   /**
+   * Multiplayer na escola: a leitura só pelos papéis de `allowed` (o mais alto deles ainda aceito
+   * no banco). Quem também tem outro papel fora da lista (a gestão que dá aula) entra pelo da lista.
+   */
+  readAs<T>(
+    institutionId: string,
+    actor: SchoolActor,
+    allowed: readonly SchoolStaffRole[],
+    work: SchoolWork<T, Tx>,
+  ): Promise<T> {
+    const candidates = actor.roles.filter((role) => allowed.includes(role))
+    if (!candidates.length) throw this.forbidden(allowed)
+    return this.run(institutionId, actor, candidates, allowed, work)
+  }
+
+  /**
+   * Multiplayer na escola: a escrita só pelos papéis de `allowed`, conferidos NA HORA no Auth (como
+   * as outras escritas). `whilePaused` deixa a escola pausada passar (só para o que tira).
+   */
+  actAs<T>(
+    institutionId: string,
+    actor: SchoolActor,
+    allowed: readonly SchoolStaffRole[],
+    work: SchoolWork<T, Tx>,
+    options: { whilePaused?: boolean } = {},
+  ): Promise<T> {
+    return this.writeAs(institutionId, actor, allowed, work, options)
+  }
+
+  /**
    * As escritas (gestão e coordenação): os papéis de organizar do cabeçalho conferidos NA HORA no
    * auth (fora da transação); dentro dela, vale o mais alto desses que o auth confirmou e que ainda
    * tem o convite aceito no banco, e a escola em uso (pausada ou encerrada só lê).

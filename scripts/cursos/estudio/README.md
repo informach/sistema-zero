@@ -1,6 +1,30 @@
 # Estúdio de aulas do Sistema Zero
 
+Antes de gravar, abra o [guia de produção e revisão das aulas animadas](REVISAO-DAS-AULAS.md). Use a ficha do fim do guia para registrar o que foi conferido no jogo e no MP4.
+
 **A entrega entre computadores é o ZIP editável do EdiAula.** Ele leva `aula.ediaula`, um projeto `.edisvg` por trecho, a imagem provisória de cada cena e uma faixa de áudio com as falas e efeitos sincronizados. O ensaio sem voz leva apenas os projetos e as imagens. Só a pessoa que fecha a revisão exporta o vídeo final.
+
+## Onde salvar os vídeos para validação
+
+Para o Faísca, use `Vídeos/Sistema Zero - Estudio SVG/Faísca/` e escolha a pasta do curso. Em `Computação`, `Matemática` e `Educação Financeira`, cada aula fica junto da sua legenda e da revisão. Em `Criação de Jogos`, use uma subpasta numerada por jogo.
+
+| Pasta | Curso |
+| --- | --- |
+| 01 - Oi, Gato! | oi-gato |
+| 02 - Toca que eu pulo | toca-que-eu-pulo |
+| 03 - O caminho da estrela | o-caminho-da-estrela |
+| 04 - De novo, de novo! | de-novo-de-novo |
+| 05 - Acende e apaga | acende-e-apaga |
+| 06 - Pega três estrelas! | pega-tres-estrelas |
+| 07 - Meu jogo na mesa 3D | meu-jogo-na-mesa-3d |
+
+Mantenha na pasta uma única versão final de cada MP4. Use o mesmo nome de arquivo na legenda `.pt-BR.vtt` e links relativos na revisão. Preserve os projetos em `Projetos` e os pacotes em `Editaveis`. Ao substituir um vídeo, compare o arquivo entregue com a montagem, abra o ZIP e teste a reprodução no destino.
+
+### Conferência do palco
+
+- Reveja as frases que descrevem movimento, inclusive a primeira demonstração, as retomadas e a vez da criança. Quando a narração descreve a ação, confira o começo, o ponto alto e a chegada no MP4. Exiba primeiro o controle tocado e aproxime o palco para acompanhar o efeito inteiro.
+- Se a aula começa com uma demonstração antes de montar os blocos, mostre o jogo em detalhe. Volte à mesa no estado real de partida. Nas perguntas de previsão, deixe a criança pensar antes de mostrar o resultado.
+- Conte na imagem os passos, os pulos, os encontros e as mudanças no placar. Confira se cada som chega junto com a ação correspondente. Verifique a regra na atividade com o roteiro correto e com um erro plausível.
 
 ## Recebi uma aula para revisar
 
@@ -158,6 +182,7 @@ Na sala de pilotos, abra **Conferir os gestos dos 13 avatares**. O recorte mostr
 Antes da gravação, abra o [guia de câmera e revisão por fala](CAMERA.md). Confira cada plano do storyboard no ensaio. Depois da montagem, gere a comparação com o MP4 e confira os cortes em movimento. Uma câmera fixa é adequada para ler, contar e comparar. Na apresentação, aproxime a pessoa e dê espaço ao gesto.
 
 - Em todas as faixas, use o quadro inteiro para a explicação. Deixe logo, curso, faixa, nome e número da aula, parte e progresso na interface do player e no catálogo. A identidade vem da paleta, tipografia, cenários e personagens. Mantenha no vídeo as perguntas, exemplos, valores e demais textos que ajudem a resolver a atividade. Confira abertura, cortes, capturas de tela e encerramento, inclusive quando importar material de terceiros.
+- Em cada troca de voz, ouça o MP4 desde a última palavra de quem narra até a primeira frase depois da participação. Confira a entrada e a saída em velocidade normal e a 0,75×. A fala do convidado substitui o trecho correspondente da narração. O Estúdio silencia os resíduos nas bordas quando encontra uma pausa segura, preservando a duração. Se ainda ouvir uma sílaba repetida, confira o alinhamento do áudio original e ajuste os limites antes de exportar. Confira também se só a boca de quem fala se move.
 - Nos vídeos de família atual, Helena narra como mãe, Júlio participa da cena, Debinha tem oito anos e Dedé tem doze. Usar debinha-crianca e dede-inventor. Para histórias dos cursos por faixa, escolher as versões próprias daquela idade. O Zappy vem do SVG oficial. Ele entra em `atores` com `de` e `ate`, e aparece e some nesses tempos. Quando ele fala, a frase entra em `dialogos` com uma tomada `fala-…`: o Estúdio troca o trecho da narração pela voz dele e move a boca e as asas. O Estúdio anima a entrada curta do Zappy quando há espaço antes da pausa. Ajuste os demais voos no EdiSVG.
 - Quando a fala é indireta, mostrar o acontecimento e a reação. Na fala direta, usar a tomada do personagem. Dedé usa AndrePro e Debinha usa DeboraPro. No quadro da fala, só a boca de quem fala recebe visemas. Conferir o começo e o fim de cada palavra. O campo opcional retiming relaciona instantes do alinhador aos instantes conferidos na gravação.
 - Salvar a pose em gestos. Uma indicação visual precisa de alvo, lado correto e indicador estendido. Apresentar sem alvo abre a mão. Apresentar com alvo seleciona o apontar para o lado da peça. O alcance do braço é limitado para manter as proporções. Um alvo distante recebe a indicação na sua direção.

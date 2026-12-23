@@ -4501,17 +4501,17 @@
       },
       "ate": {
         "fala": "olha o palco",
-        "offset": 0.7,
+        "offset": 0.49,
         "vez": 1
       }
     },
     {
       "plano": "proximo",
       "alvo": "palco-3",
-      "zoom": 2.0,
+      "zoom": 2.28,
       "centroX": 1338.0,
-      "centroY": 402.0,
-      "entradaS": 0.5,
+      "centroY": 403.1,
+      "entradaS": 0,
       "saidaS": 0,
       "compor": [
         {
@@ -4522,22 +4522,48 @@
       ],
       "de": {
         "fala": "olha o palco",
-        "offset": 1.2,
+        "offset": 0.49,
         "vez": 1
       },
       "ate": {
-        "fala": "três pulos e",
-        "offset": 0.6,
+        "fala": "olha o palco",
+        "offset": 0.99,
         "vez": 1
       }
     },
     {
-      "plano": "conjunto",
-      "alvo": "moldura-3",
-      "zoom": 1,
-      "centroX": 960,
-      "centroY": 540,
-      "entradaS": 0.45,
+      "plano": "proximo",
+      "alvo": "ator-sapo-3",
+      "zoom": 3.81,
+      "centroX": 1380.0,
+      "centroY": 454.5,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "olha o palco",
+        "offset": 0.99,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e o sino ele",
+        "offset": 1.17,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "bloco-sino-3",
+      "zoom": 2.918,
+      "centroX": 612.5,
+      "centroY": 376.8,
+      "entradaS": 0,
       "saidaS": 0,
       "compor": [
         {
@@ -4577,8 +4603,8 @@
         }
       ],
       "de": {
-        "fala": "três pulos e",
-        "offset": 1.05,
+        "fala": "e o sino ele",
+        "offset": 1.17,
         "vez": 1
       },
       "ate": {
@@ -4662,9 +4688,9 @@
     {
       "plano": "proximo",
       "alvo": "palco-4",
-      "zoom": 2.0,
-      "centroX": 1440.0,
-      "centroY": 410.4,
+      "zoom": 2.693,
+      "centroX": 1530.0,
+      "centroY": 411.3,
       "entradaS": 0.5,
       "saidaS": 0,
       "compor": [],
@@ -4694,5 +4720,9 @@
         "vez": 1
       }
     }
-  ]
+  ],
+  "tratamentoVoz": {
+    "sha256": "afd14664ffa4a98ccb493fcf40579cd2e042924ac4bfc9c9c7177bd300f1703e",
+    "tempos": [[29.44, 29.44], [30.38, 29.88], [30.48, 30.26], [30.53, 30.53]]
+  }
 }

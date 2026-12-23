@@ -219,6 +219,29 @@ export function multiplayerGatewayFromEnv(
         pathPattern: '/multiplayer/v1/admissions/:requestId/cancel',
         rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
       },
+      // Multiplayer na escola (23/12/2026): o aluno do crachá vê as salas da turma, pede para entrar
+      // (sem convite) e, depois, se foi a escola que encerrou a sala ou o tirou. Quem é da turma
+      // decide o serviço (pelo serviço das escolas); a escola vem da claim, nunca da URL.
+      {
+        ...room,
+        id: 'multiplayer-school-class-rooms',
+        methods: ['GET'],
+        pathPattern: '/multiplayer/v1/school/class-rooms',
+        rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...room,
+        id: 'multiplayer-school-room-request',
+        pathPattern: '/multiplayer/v1/school/rooms/:roomId/requests',
+        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...room,
+        id: 'multiplayer-school-room-outcome',
+        methods: ['GET'],
+        pathPattern: '/multiplayer/v1/school/rooms/:roomId/outcome',
+        rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      },
       {
         // MP-45: os lugares da sala (número, rótulo, quem abriu, você), só para quem tem lugar.
         ...room,

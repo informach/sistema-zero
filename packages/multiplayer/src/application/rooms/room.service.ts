@@ -3,7 +3,7 @@ import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer'
 import { type RoomOrigin, roomOriginAuthor } from '@sistemazero/core/multiplayer/room-origin'
 import { and, asc, eq, inArray, lte, ne } from 'drizzle-orm'
 import { z } from 'zod'
-import { actorDisplayLabel, type MultiplayerActor } from '../../domain/actor'
+import { actorDisplayLabel, type MultiplayerActor, seatSessionOf } from '../../domain/actor'
 import type { HostingPolicy } from '../../domain/ports/hosting-policy.port'
 import type {
   ResolvedRoomOrigin,
@@ -16,6 +16,7 @@ import { RoomRepository } from '../../infrastructure/persistence/drizzle/room.re
 import {
   roomOriginColumns,
   roomOriginOf,
+  roomSchoolOf,
 } from '../../infrastructure/persistence/drizzle/room-origin'
 import {
   admissionRequests,
@@ -294,7 +295,11 @@ export class RoomService {
           authorSlot: slot.slot,
           audience: author.audience,
           hostProfileId: host,
-          hostLabel: actorDisplayLabel(actor),
+          // Na escola, o apelido do crachá (a sessão do crachá não tem nome de exibição) e a turma
+          // de agora do aluno: só entra quem é dela.
+          hostLabel: decision.school?.label ?? actorDisplayLabel(actor),
+          schoolInstitutionId: decision.school?.institutionId ?? null,
+          schoolClassId: decision.school?.classId ?? null,
           status: 'reserved',
           generation: 1,
           processId: this.deps.processId,
@@ -380,7 +385,12 @@ export class RoomService {
         if (await blockedIn(context.db, room.id, profileId)) return refuse('SPACE_FORBIDDEN')
         const decision = await this.deps.policy.authorizeSeat({
           actor,
-          room: { roomId: room.id, origin: roomOriginOf(room), hostProfileId: room.hostProfileId },
+          room: {
+            roomId: room.id,
+            origin: roomOriginOf(room),
+            hostProfileId: room.hostProfileId,
+            school: roomSchoolOf(room),
+          },
           admitted: await admittedIn(context.db, room.id, profileId),
           now,
         })
@@ -408,7 +418,7 @@ export class RoomService {
             current: mine.status,
             reservationId,
             reservationUntil,
-            session: actor.session ?? null,
+            session: seatSessionOf(actor),
           })
           return grantView(row.slot, reservationId, reservationUntil, room.generation)
         }
@@ -423,7 +433,7 @@ export class RoomService {
           reservationId,
           reservationUntil,
           now,
-          session: actor.session ?? null,
+          session: seatSessionOf(actor),
         })
         return grantView(slot, reservationId, reservationUntil, room.generation)
       },
@@ -435,6 +445,17 @@ export class RoomService {
    * servidor). Sem lugar ativo, sala fechada ou sem direito pela `HostingPolicy`, nada sai.
    */
   async seatedOrigin(actor: MultiplayerActor, rawRoomId: string): Promise<RoomOrigin> {
+    return (await this.seatedRoom(actor, rawRoomId)).origin
+  }
+
+  /**
+   * MP-45: a origem e a geração da sala para quem tem lugar nela (a página de quem entra confere a
+   * geração antes de pedir o ambiente Python do jogo da sala).
+   */
+  async seatedRoom(
+    actor: MultiplayerActor,
+    rawRoomId: string,
+  ): Promise<{ origin: RoomOrigin; generation: number }> {
     const parsed = uuid.safeParse(rawRoomId)
     if (!parsed.success) return refuse('RULES_INVALID')
     const roomId = parsed.data.toLowerCase()
@@ -470,12 +491,12 @@ export class RoomService {
       return refuse('SPACE_FORBIDDEN')
     const decision = await this.deps.policy.authorizeSeat({
       actor,
-      room: { roomId, origin, hostProfileId: room.hostProfileId },
+      room: { roomId, origin, hostProfileId: room.hostProfileId, school: roomSchoolOf(room) },
       admitted: await admittedIn(this.deps.db, roomId, actor.subjectId.toLowerCase()),
       now,
     })
     if (!decision.allowed) return refuse(decision.reason)
-    return origin
+    return { origin, generation: room.generation }
   }
 
   /** As origens "projeto salvo" das salas abertas deste processo (as regras que ficam na memória). */

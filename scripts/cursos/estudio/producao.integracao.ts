@@ -8,6 +8,7 @@ import { read, sha, work } from './kit'
 import { paths, published } from './producao'
 import { available, catalog, inspect, recipe } from './receita'
 import { reconcile } from './reconciliar'
+import { limparEmenda, tratarTomada } from './voz'
 
 const load = (s: string) => import(pathToFileURL(join(EDISVG_APP, s + '.ts')).href)
 const { parseProject } = await load('src/shared/project')
@@ -232,3 +233,74 @@ test.skipIf(!paths(abertura, false).folder)(
     }
   },
 )
+
+for (const lado of ['antes', 'depois'] as const) {
+  test(`Diálogo · limpa o resto de voz ${lado} da participação sem cortar a fala vizinha`, () => {
+    const ms = 48
+    const pcm = Buffer.alloc(2 * 500 * ms)
+    const borda = (inicio: number, fim: number) =>
+      lado === 'antes'
+        ? pcm.subarray(pcm.length - 2 * fim * ms, pcm.length - 2 * inicio * ms)
+        : pcm.subarray(2 * inicio * ms, 2 * fim * ms)
+    borda(0, 75).fill(31)
+    borda(100, 170).fill(18)
+    borda(260, 500).fill(22)
+    const protegido = Buffer.from(borda(260, 500))
+    const tamanho = pcm.length
+    expect(limparEmenda(pcm, lado, 0.28)).toBe(200 * ms)
+    expect(borda(0, 170).every((b) => b === 0)).toBe(true)
+    expect(borda(260, 500).equals(protegido)).toBe(true)
+    expect(pcm.length).toBe(tamanho)
+  })
+  test(`Diálogo · se não há silêncio seguro ${lado}, preserva as palavras`, () => {
+    const pcm = Buffer.alloc(48000, 64)
+    const original = Buffer.from(pcm)
+    expect(limparEmenda(pcm, lado, 0.4)).toBe(0)
+    expect(pcm.equals(original)).toBe(true)
+    expect(limparEmenda(Buffer.alloc(48000), lado, 0.05)).toBe(0)
+    expect(limparEmenda(Buffer.alloc(0), lado, 0.3)).toBe(0)
+  })
+}
+
+test('Diálogo · remove o bip na pausa e mantém a palavra inteira para depois da espera', () => {
+  const raw = Buffer.alloc(96000, 17)
+  const words = [
+    { start: 0.15, end: 0.25, text: 'tocar' },
+    { start: 0.8, end: 0.9, text: 'olha' },
+  ]
+  const phones = [
+    { start: 0.25, end: 0.8, text: 'sil' },
+    { start: 0.8, end: 0.85, text: 'ɔ' },
+  ]
+  const take = { raw, phones, words }
+  tratarTomada(take, 'atual', {
+    sha256: 'atual',
+    tempos: [
+      [0.25, 0.25],
+      [0.8, 0.5],
+      [0.9, 0.9],
+    ],
+    silenciar: [[0.3, 0.4]],
+  })
+  expect(words[1]?.start).toBeCloseTo(0.5)
+  expect(phones[0]?.end).toBeCloseTo(0.5)
+  expect(phones[1]?.start).toBeCloseTo(0.5)
+  expect(phones[1]?.end).toBeCloseTo(0.7)
+  expect(raw.readInt16LE(33600)).toBe(0)
+  expect(raw.readInt16LE(48000)).toBe(4369)
+  expect(raw.length).toBe(96000)
+  expect(() => tratarTomada(take, 'outra', { sha256: 'atual' })).toThrow('nova gravação')
+  expect(() => tratarTomada(take, 'atual', { sha256: 'atual', silenciar: [[0.45, 0.6]] })).toThrow(
+    'entre palavras',
+  )
+  expect(() =>
+    tratarTomada(take, 'atual', {
+      sha256: 'atual',
+      tempos: [
+        [0, 0],
+        [0.4, 0.55],
+        [0.5, 0.5],
+      ],
+    }),
+  ).toThrow('inválidas')
+})

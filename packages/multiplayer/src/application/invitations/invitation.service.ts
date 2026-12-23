@@ -1,7 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { parseSponsoredGuestNickname } from '@sistemazero/core/family-identity/sponsored-play'
 import { TEAM_ROLES } from '@sistemazero/core/identity'
-import type { HostingSession } from '@sistemazero/core/multiplayer/hosting-decision'
 import {
   ADMISSION_REQUEST_TTL_MS,
   type AdmissionRequestView,
@@ -20,12 +19,15 @@ import {
   type TrustedPlayLinks,
 } from '@sistemazero/core/multiplayer/invitation'
 import type { ProfileRevocation } from '@sistemazero/core/multiplayer/profile-revocation'
+import { schoolRoomAdmits } from '@sistemazero/core/multiplayer/school-rooms'
 import { and, asc, desc, eq, gt, inArray, isNull, lte, ne, or, sql } from 'drizzle-orm'
 import { z } from 'zod'
-import { actorDisplayLabel, type MultiplayerActor } from '../../domain/actor'
-import type { HostingPolicy } from '../../domain/ports/hosting-policy.port'
+import { actorDisplayLabel, type MultiplayerActor, type SeatSession } from '../../domain/actor'
+import type { HostingPolicy, SeatParticipant } from '../../domain/ports/hosting-policy.port'
 import { type PlayPeople, PlayPeopleUnavailable } from '../../domain/ports/play-people.port'
+import { SchoolPlayUnavailable } from '../../domain/ports/school-play.port'
 import { RoomRefusal } from '../../domain/room-refusal'
+import { roomSchoolOf } from '../../infrastructure/persistence/drizzle/room-origin'
 import {
   admissionRequests,
   reports,
@@ -41,6 +43,7 @@ import {
   type RoomTransaction,
   withRoomTransaction,
 } from '../../infrastructure/persistence/drizzle/transaction'
+import type { SchoolHostingPolicy } from '../../infrastructure/policy/school-hosting.policy'
 
 const TEAM = new Set<string>(TEAM_ROLES)
 const MAX_OPEN_REPORTS_PER_ROOM = 3
@@ -114,6 +117,11 @@ export class InvitationService {
        * vínculo de confiança; falha só registra (a reconferência periódica continua valendo).
        */
       recheck?: (notice: ProfileRevocation) => Promise<unknown>
+      /**
+       * Multiplayer na escola: a turma de agora do aluno da sessão do crachá (o serviço das
+       * escolas). Sem ela, o aluno da escola não pede para entrar.
+       */
+      school?: Pick<SchoolHostingPolicy, 'pupil'>
     },
   ) {}
 
@@ -123,6 +131,8 @@ export class InvitationService {
     return this.inRoom(roomId, async (context, room) => {
       const now = this.deps.clock()
       this.assertHost(actor, room)
+      // A sala da turma não tem link: os colegas veem a sala em "Salas da turma".
+      if (room.schoolClassId !== null) return refuse('SPACE_FORBIDDEN')
       if (!this.open(room, now)) return refuse('STALE_GENERATION')
       await context.db
         .update(roomInvitations)
@@ -167,7 +177,11 @@ export class InvitationService {
    * anterior espera devolve o mesmo pedido.
    */
   async request(actor: MultiplayerActor, rawCode: unknown): Promise<AdmissionRequestView> {
+    // O aluno da escola pede só pela turma (`requestInClass`), nunca por um convite.
+    if (actor.school) return refuse('SPACE_FORBIDDEN')
     const found = await this.validInvitation(rawCode)
+    // A sala da turma não recebe ninguém por convite (nem existe convite dela).
+    if (found.room.schoolClassId !== null) return refuse('INVITE_INVALID')
     const profileId = actor.subjectId.toLowerCase()
     // Quem hospeda não pede para entrar na própria sala.
     if (profileId === found.room.hostProfileId) return refuse('INVITE_INVALID')
@@ -294,6 +308,84 @@ export class InvitationService {
     })
   }
 
+  /**
+   * Multiplayer na escola: o aluno pede para entrar na sala de um colega pela página "Salas da
+   * turma" (sem convite nem link). A regra de entrada (`schoolRoomAdmits`): só a sala aberta da
+   * MESMA escola e da MESMA turma de agora do aluno (o serviço das escolas diz qual é, com o
+   * combinado ligado e a sessão do crachá aberta). Outra turma, outra escola, sala da família ou
+   * sala fechada recebem o mesmo que uma sala que não existe. O pedido nasce esperando quem abriu a
+   * sala (colega da turma não espera responsável), com o apelido do crachá. Repetir enquanto o
+   * anterior espera devolve o mesmo pedido.
+   */
+  async requestInClass(actor: MultiplayerActor, rawRoomId: string): Promise<AdmissionRequestView> {
+    const roomId = this.roomIdOf(rawRoomId)
+    if (!actor.school || !this.deps.school) return refuse('SPACE_FORBIDDEN')
+    let pupil: Awaited<ReturnType<SchoolHostingPolicy['pupil']>>
+    try {
+      pupil = await this.deps.school.pupil(actor)
+    } catch (error) {
+      if (error instanceof SchoolPlayUnavailable) return refuse('SERVICE_UNAVAILABLE')
+      throw error
+    }
+    if (!pupil.ok)
+      return refuse(pupil.reason === 'session_ended' ? 'ACCESS_ENDED' : 'SPACE_FORBIDDEN')
+    const { scope, label } = pupil
+    const profileId = actor.subjectId.toLowerCase()
+    return this.inRoom(roomId, async (context, room) => {
+      const at = this.deps.clock()
+      if (!schoolRoomAdmits(roomSchoolOf(room), scope)) return refuse('INVITE_INVALID')
+      if (!this.open(room, at)) return refuse('INVITE_INVALID')
+      // Quem abriu (ou tem a vez de anfitrião) não pede para entrar na própria sala.
+      if (profileId === room.hostProfileId || profileId === room.authorProfileId)
+        return refuse('INVITE_INVALID')
+      const [blocked] = await context.db
+        .select({ profileId: roomBlocks.profileId })
+        .from(roomBlocks)
+        .where(and(eq(roomBlocks.roomId, room.id), eq(roomBlocks.profileId, profileId)))
+      if (blocked) return refuse('INVITE_INVALID')
+      await this.expirePending(context, room.id, at)
+      const [existing] = await context.db
+        .select()
+        .from(admissionRequests)
+        .where(
+          and(
+            eq(admissionRequests.roomId, room.id),
+            eq(admissionRequests.profileId, profileId),
+            inArray(admissionRequests.status, [...WAITING, 'approved']),
+          ),
+        )
+        .orderBy(desc(admissionRequests.createdAt))
+        .limit(1)
+      if (existing) return this.view(existing, room)
+      const waiting = await context.db
+        .select({ id: admissionRequests.id })
+        .from(admissionRequests)
+        .where(and(eq(admissionRequests.roomId, room.id), eq(admissionRequests.status, 'pending')))
+      if (waiting.length >= MAX_PENDING_ADMISSIONS_PER_ROOM) return refuse('RATE_LIMITED')
+      const [created] = await context.db
+        .insert(admissionRequests)
+        .values({
+          id: randomUUID(),
+          roomId: room.id,
+          profileId,
+          invitationId: null,
+          status: 'pending',
+          displayLabel: label,
+          // O aluno da escola não tem conta: a conta é o próprio perfil (a sessão é a do crachá).
+          participantAccountId: profileId,
+          participantAudience: 'school',
+          participantTeam: false,
+          hostProfileId: room.hostProfileId,
+          guardianVia: 'school_class',
+          trustedLinkId: null,
+          createdAt: at,
+          expiresAt: new Date(at.getTime() + ADMISSION_REQUEST_TTL_MS),
+        })
+        .returning()
+      return this.view(created as typeof admissionRequests.$inferSelect, room)
+    })
+  }
+
   /** O pedido visto por quem pediu (e só por quem pediu). */
   async status(actor: MultiplayerActor, rawRequestId: string): Promise<AdmissionRequestView> {
     const parsed = uuid.safeParse(rawRequestId)
@@ -408,6 +500,23 @@ export class InvitationService {
             row.guardianVia === 'guardian' ||
             row.guardianVia === 'trusted_link',
         })
+    // A sala da turma: todo mundo é colega da mesma turma e vê o apelido do crachá de cada um.
+    if (room.schoolClassId !== null)
+      return {
+        players: present.map((row) => {
+          const you = row.profileId === self
+          const label =
+            row.profileId === room.authorProfileId
+              ? room.hostLabel
+              : (admitted.get(row.profileId)?.label ?? null)
+          return {
+            slot: row.slot,
+            label: you ? null : label,
+            host: row.profileId === room.hostProfileId,
+            you,
+          }
+        }),
+      }
     const family =
       actor.session?.kind !== 'guest' && actor.accountId.toLowerCase() === room.authorAccountId
     const others = present.filter((row) => row.profileId !== self)
@@ -552,19 +661,24 @@ export class InvitationService {
       if (!request) return refuse('INVITE_INVALID')
       // Decisão repetida devolve o resultado guardado; um pedido já fechado não muda.
       if (request.status !== 'pending') return this.view(request, room)
+      // Multiplayer na escola: o pedido do colega da turma não tem convite (a sala da turma não
+      // tem link); a regra de entrada é conferida de novo no lugar.
+      const classmate = room.schoolClassId !== null && request.guardianVia === 'school_class'
       // O convite do pedido precisa valer ainda (girado ou vencido: o pedido cai).
-      const [invitation] = request.invitationId
-        ? await context.db
-            .select({ id: roomInvitations.id })
-            .from(roomInvitations)
-            .where(
-              and(
-                eq(roomInvitations.id, request.invitationId),
-                isNull(roomInvitations.revokedAt),
-                gt(roomInvitations.expiresAt, now),
-              ),
-            )
-        : []
+      const [invitation] = classmate
+        ? [{ id: null }]
+        : request.invitationId
+          ? await context.db
+              .select({ id: roomInvitations.id })
+              .from(roomInvitations)
+              .where(
+                and(
+                  eq(roomInvitations.id, request.invitationId),
+                  isNull(roomInvitations.revokedAt),
+                  gt(roomInvitations.expiresAt, now),
+                ),
+              )
+          : []
       if (!invitation) {
         const [revoked] = await context.db
           .update(admissionRequests)
@@ -675,9 +789,9 @@ export class InvitationService {
     | { state: 'exempt' }
     | {
         state: 'participant'
-        participant: { accountId: string; profileId: string; audience: 'kids' | 'adult' | 'guest' }
+        participant: SeatParticipant
         /** A sessão com que a pessoa reservou o lugar pela última vez (5.5). */
-        session: HostingSession | null
+        session: SeatSession | null
       }
   > {
     const room = roomId.toLowerCase()
@@ -730,6 +844,29 @@ export class InvitationService {
           ? { kind: seat.kind, sessionId: seat.id, accountId: seat.account }
           : null,
     }
+  }
+
+  /**
+   * A sessão que o lugar desta pessoa guardou por último (também depois de sair do lugar): a sala
+   * da turma reconfere o autor com ela (o tempo do tablet).
+   */
+  async seatSession(roomId: string, profileId: string): Promise<SeatSession | null> {
+    const [seat] = await this.deps.db
+      .select({
+        kind: roomParticipants.sessionKind,
+        id: roomParticipants.sessionId,
+        account: roomParticipants.sessionAccountId,
+      })
+      .from(roomParticipants)
+      .where(
+        and(
+          eq(roomParticipants.roomId, roomId.toLowerCase()),
+          eq(roomParticipants.profileId, profileId.toLowerCase()),
+        ),
+      )
+    return seat?.kind && seat.id && seat.account
+      ? { kind: seat.kind, sessionId: seat.id, accountId: seat.account }
+      : null
   }
 
   /**

@@ -86,6 +86,7 @@ function turma(world: InMemorySchoolWorld, institutionId: string, name: string):
     zappyRule: null,
     ageBand: 'construtor',
     rankingEnabled: false,
+    multiplayerEnabled: false,
     status: 'ativa',
     endedAt: null,
     createdAt: world.now(),

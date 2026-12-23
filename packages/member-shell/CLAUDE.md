@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A sala da turma no tablet (Multiplayer na escola, 23/12/2026)
+
+- `routes/school-multiplayer.ts` (`shell.routes.schoolMultiplayer.*`): o BFF da sala da turma pela
+  sessão do crachá (`tablet.gatewayFetch`, o Bearer do tablet), com a prova `x-sz-session` nas
+  mutações. A lista da turma e `outcome` são conferidos pelo contrato do core. Não há abrir sala nem
+  convite (a origem da escola espera aprovação). Teste: `tests/school-multiplayer-bff.test.ts`.
+- `components/multiplayer-pedido.tsx` ganhou `escola`: "Pedido enviado" (colega da turma não espera
+  responsável) e "Desta vez não deu" com a volta às salas da turma.
+- A renovação do tablet (`schoolTabletRenew`) devolve também `session.endsAt` (o teto de 4 horas do
+  Auth), para a sala de jogo avisar 2 minutos antes do fim do tempo do tablet.
+
 ## O Faça você de Matemática, Explorador ao Realizador, no tablet deitado (22/12/2026)
 
 Régua: `docs/aulas-interativas/REVISAO-DAS-EXPERIENCIAS.md`; os dados e as falas moram no core (seção de mesmo

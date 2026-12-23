@@ -44,7 +44,60 @@ export function nivelarVoz(raw: Buffer) {
   if (result.length !== raw.length) throw Error('O ajuste de volume alterou a duração da tomada')
   return result
 }
-function part(name: string, nivelar: boolean) {
+type Tratamento = {
+  sha256: string
+  tempos?: [number, number][]
+  silenciar?: [number, number][]
+}
+
+// Tempos em segundos da tomada original, antes das substituições e das pausas.
+// Os pontos corrigem o alinhamento de boca e texto, sem esticar a gravação.
+export function tratarTomada(
+  take: { raw: Buffer; phones: Interval[]; words: Interval[] },
+  digest: string,
+  ajuste: Tratamento,
+) {
+  if (digest !== ajuste.sha256) throw Error('Reconfira os cortes para a nova gravação')
+  const { raw, phones, words } = take
+  const pontos = ajuste.tempos ?? []
+  for (const [i, [a, b]] of pontos.entries()) {
+    const anterior = pontos[i - 1]
+    if (
+      Math.min(a, b) < 0 ||
+      Math.max(a, b) > raw.length / hz ||
+      (anterior && (a <= anterior[0] || b <= anterior[1])) ||
+      ((!i || i === pontos.length - 1) && a !== b)
+    )
+      throw Error('Marcas de tempo inválidas')
+  }
+  function tempo(t: number) {
+    const i = pontos.findIndex(([x]) => x >= t)
+    if (i < 1) return t
+    const [a, b] = pontos[i - 1]!,
+      [c, d] = pontos[i]!
+    return b + ((t - a) / (c - a)) * (d - b)
+  }
+  for (const w of [...phones, ...words]) {
+    w.start = tempo(w.start)
+    w.end = tempo(w.end)
+  }
+  for (const [a, b] of ajuste.silenciar ?? []) {
+    const lo = Math.round(a * 48000),
+      hi = Math.round(b * 48000)
+    if (
+      lo < 0 ||
+      hi * 2 > raw.length ||
+      hi - lo < 480 ||
+      words.some((w) => w.start < b && w.end > a)
+    )
+      throw Error('Silêncio fora da pausa entre palavras')
+    for (let i = lo; i < hi; i++) {
+      const gain = Math.max(0, 1 - Math.min(i - lo, hi - i - 1) / 240)
+      raw.writeInt16LE(Math.round(raw.readInt16LE(i * 2) * gain), i * 2)
+    }
+  }
+}
+function part(name: string, nivelar: boolean, ajuste?: Tratamento) {
   const base = join(work, name),
     source = JSON.parse(read(base + '.json')),
     text = read(base + '.txt').trim()
@@ -59,6 +112,7 @@ function part(name: string, nivelar: boolean) {
     ['-v', 'error', '-i', base + '.mp3', '-ar', '48000', '-ac', '1', '-f', 's16le', '-'],
     { maxBuffer: 64e6 },
   )
+  if (ajuste) tratarTomada({ raw, phones, words }, source.voice, ajuste)
   return { text, raw: nivelar ? nivelarVoz(raw) : raw, phones, words }
 }
 const hz = 96000
@@ -75,6 +129,29 @@ type Line = {
   tomada: string
   vez?: number
   retiming?: [number, number][]
+}
+// O alinhador pode atribuir o ataque ou a cauda da citação à pausa vizinha.
+// Da emenda em direção à palavra preservada, pare no primeiro silêncio seguro.
+// Nunca atravesse a palavra vizinha nem desloque o áudio, as âncoras ou a boca.
+export function limparEmenda(pcm: Buffer, lado: 'antes' | 'depois', intervalo: number) {
+  const passo = 240 // 5 ms em PCM mono de 48 kHz
+  const limite = Math.min(pcm.length / 2, Math.floor(intervalo * 48000), 14400)
+  const pos = (i: number) => (lado === 'antes' ? pcm.length - 2 - i * 2 : i * 2)
+  let quietos = 0
+  for (let i = 0; i + passo <= limite; i += passo) {
+    let energia = 0
+    for (let k = i; k < i + passo; k++) energia += pcm.readInt16LE(pos(k)) ** 2
+    quietos = energia <= 128 ** 2 * passo ? quietos + 1 : 0
+    if (quietos < 12) continue
+    const n = i + passo - 6 * passo
+    for (let k = 0; k < n; k++) pcm.writeInt16LE(0, pos(k))
+    for (let k = 0; k < passo; k++) {
+      const j = pos(n + k)
+      pcm.writeInt16LE(Math.round((pcm.readInt16LE(j) * k) / passo), j)
+    }
+    return n
+  }
+  return 0
 }
 function replaceLines(take: ReturnType<typeof part>, lines: Line[], nivelar: boolean) {
   const cuts = lines
@@ -116,6 +193,8 @@ function replaceLines(take: ReturnType<typeof part>, lines: Line[], nivelar: boo
     const shift = (guest.raw.length - j + i) / hz
     const tail = take.raw.subarray(j)
     const head = take.raw.subarray(0, i)
+    limparEmenda(head, 'antes', start - previous)
+    limparEmenda(tail, 'depois', following - end)
     for (let k = 0; k < 240; k++) {
       if (head.length >= 2 * (k + 1)) {
         const pos = head.length - 2 * (k + 1)
@@ -154,9 +233,10 @@ export function narrar(
   estimateIncludesPauses = false,
   margin = 0,
   nivelar = false,
+  ajuste?: Tratamento,
 ) {
   if (estimate === undefined) {
-    const take = part(name, nivelar)
+    const take = part(name, nivelar, ajuste)
     if (take.text !== text.trim()) throw Error('Voz e roteiro divergentes')
     replaceLines(take, lines, nivelar)
     return finalize(take, text, stops, out, lines, margin)

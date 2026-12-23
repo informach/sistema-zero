@@ -23,6 +23,7 @@ import { RevocationService } from './application/rooms/revocation.service'
 import { RoomService } from './application/rooms/room.service'
 import { RoomRightsService } from './application/rooms/room-rights.service'
 import { RoomRuntimeStore } from './application/rooms/room-runtime.store'
+import { SchoolRoomsService } from './application/school/school-rooms.service'
 import { GuardianRoomsService } from './application/supervision/guardian-rooms.service'
 import { type CheckpointBlobStore, canListBlobs } from './domain/ports/checkpoint-blob-store.port'
 import type { HostingPolicy } from './domain/ports/hosting-policy.port'
@@ -30,6 +31,7 @@ import type { PlayPeople } from './domain/ports/play-people.port'
 import type { PresenceStore } from './domain/ports/presence-store.port'
 import type { RoomArtifactSource } from './domain/ports/room-artifact-source.port'
 import type { RoomOriginResolver } from './domain/ports/room-origin-resolver.port'
+import type { SchoolPlay } from './domain/ports/school-play.port'
 import { RoomRefusal } from './domain/room-refusal'
 import {
   type RoomRecoveryStorage,
@@ -44,11 +46,13 @@ import { SavedProjectArtifacts } from './infrastructure/origin/saved-project-art
 import { roomOriginKey } from './infrastructure/persistence/drizzle/room-origin'
 import type { MultiplayerDatabase } from './infrastructure/persistence/drizzle/transaction'
 import { ConstructionTeamPolicy } from './infrastructure/policy/construction-team.policy'
+import { InstitutionsSchoolPlay } from './infrastructure/policy/institutions-school-play'
 import {
   HostOrTeamSeats,
   MembersHostingPolicy,
 } from './infrastructure/policy/members-hosting.policy'
 import { MembersPlayPeople } from './infrastructure/policy/members-play-people'
+import { SchoolHostingPolicy } from './infrastructure/policy/school-hosting.policy'
 import { NodeHeartbeat } from './infrastructure/presence/node-heartbeat'
 import {
   advertisedNodeAddress,
@@ -67,6 +71,7 @@ import { R2CheckpointStore } from './infrastructure/storage/r2-checkpoint-store'
 import { StudioRuntimeWorldMapClient } from './infrastructure/world3d/studio-runtime-world-map.client'
 import { World3dMapPreparation } from './infrastructure/world3d/world3d-map-preparation'
 import { createHttpApi, FORWARDED_HEADER } from './interfaces/http/api'
+import { createSchoolApi } from './interfaces/http/school-api'
 import { createSupervisionApi } from './interfaces/http/supervision-api'
 
 /** A varredura devolve slots de salas reservadas cujo processo dono nunca chegou. */
@@ -122,6 +127,8 @@ export interface MultiplayerOverrides {
   presence?: PresenceStore
   /** Só testes: o apelido e a guarda (a de produção pergunta ao Members). */
   people?: PlayPeople
+  /** Só testes: a turma de agora do aluno da escola (a de produção pergunta ao serviço das escolas). */
+  school?: SchoolPlay
 }
 
 /** Pedido entre os nós: só o token interno; a identidade da borda vai quando é repasse. */
@@ -253,7 +260,22 @@ export function createApplication(
         onUnavailable: (name) => log('origin.saved_project_unavailable', { name }),
       })
     : undefined
-  const policy = overrides.policy ?? hostingPolicyOf(env, log)
+  // Multiplayer na escola (23/12/2026): a regra da escola por cima da da família. A turma de agora do
+  // aluno do crachá vem do serviço das escolas (token do par); sem ele, o aluno da escola não joga.
+  const schoolPlay =
+    overrides.school ??
+    (env.MP_INSTITUTIONS_URL && env.MP_SCHOOL_TOKEN
+      ? new InstitutionsSchoolPlay({
+          institutionsUrl: new URL(env.MP_INSTITUTIONS_URL),
+          token: env.MP_SCHOOL_TOKEN,
+          onUnavailable: (name) => log('policy.institutions_unavailable', { name }),
+        })
+      : undefined)
+  const schoolPolicy = new SchoolHostingPolicy({
+    base: overrides.policy ?? hostingPolicyOf(env, log),
+    ...(schoolPlay ? { school: schoolPlay } : {}),
+  })
+  const policy: HostingPolicy = schoolPolicy
   const rooms = new RoomService({
     db,
     policy,
@@ -321,6 +343,7 @@ export function createApplication(
     clock: overrides.clock ?? (() => new Date()),
     ...(people ? { people } : {}),
     recheck: (notice) => revocations.notify(notice),
+    school: schoolPolicy,
   })
   // Aviso imediato (5.5c): o Members e o Auth avisam; a sala dona reconfere na hora.
   const revocations = new RevocationService({
@@ -401,6 +424,33 @@ export function createApplication(
     },
     onNotifyFailed: (error) =>
       log('admin.notify_failed', { name: error instanceof Error ? error.name : 'unknown' }),
+  })
+  // Multiplayer na escola: a sala da turma para o aluno (pela borda) e para a equipe da escola (só
+  // pelo serviço das escolas, token do par). Encerrar e tirar avisam a sala aberta como o responsável.
+  const schoolRooms = new SchoolRoomsService({
+    db,
+    clock: overrides.clock ?? (() => new Date()),
+    school: schoolPolicy,
+    notify: {
+      locate: async (roomId) => {
+        const decision = await routing.owner(roomId)
+        const owner = decision.ok ? decision.owner : 'self'
+        return {
+          closed: () => onRoomClosed(roomId, owner),
+          removed: (profileId) => onParticipantRemoved(roomId, profileId, owner),
+        }
+      },
+    },
+    onNotifyFailed: (error) =>
+      log('school.notify_failed', { name: error instanceof Error ? error.name : 'unknown' }),
+  })
+  const school = createSchoolApi({
+    internalToken: env.INTERNAL_API_TOKEN,
+    schoolToken: schoolPlay ? env.MP_SCHOOL_TOKEN : undefined,
+    school: schoolRooms,
+    invitations,
+    onError: (error) =>
+      log('school.failed', { name: error instanceof Error ? error.name : 'unknown' }),
   })
   const supervision = createSupervisionApi({
     internalToken: env.INTERNAL_API_TOKEN,
@@ -487,10 +537,12 @@ export function createApplication(
     },
     // O jogo da sala do projeto salvo, só para quem tem lugar (o projeto e as regras conferidos).
     artifact: async (actor, roomId) => {
-      const origin = await rooms.seatedOrigin(actor, roomId)
+      const { origin, generation } = await rooms.seatedRoom(actor, roomId)
       const artifact = savedArtifacts.artifact(origin)
       if (!artifact) throw new RoomRefusal('OWNERSHIP_UNRESOLVED')
       return {
+        // MP-45: a geração da sala; a página de quem entra a confere antes do ambiente Python.
+        generation,
         project: artifact.project,
         rules: artifact.rules,
         declarationRules: artifact.declarationRules,
@@ -511,7 +563,7 @@ export function createApplication(
       }),
   }) /** As rotas da supervisão primeiro; o resto é o HTTP das salas. */
   const handle = async (request: Request): Promise<Response> =>
-    (await supervision(request)) ?? roomsHttp(request)
+    (await supervision(request)) ?? (await school(request)) ?? roomsHttp(request)
 
   /** O que este nó anuncia, relido a cada batida (capacidade livre reconstruída do que existe). */
   async function describe(state: NodeState): Promise<NodeAnnouncement> {

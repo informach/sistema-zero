@@ -3,7 +3,7 @@ import { defaultPeriod, reportPeriods } from '@/lib/school-report'
 import { readBandCatalog } from '@/server/band-catalog'
 import { requireEscolaSection } from '@/server/escola'
 import { loadSchoolReport, readPeriod } from '@/server/report'
-import { currentYear, readClasses, readYears } from '@/server/school-reads'
+import { currentYear, readClasses, readClassGameRoomsLog, readYears } from '@/server/school-reads'
 import { shell } from '@/server/shell-context'
 import { isUuid } from '@/server/space-bff'
 
@@ -44,9 +44,13 @@ export default async function RelatoriosPage({ searchParams }: { searchParams: P
   const period =
     readPeriod(text(params.de), text(params.ate)) ??
     defaultPeriod(new Date(), year?.startsOn ?? null)
-  const read = classId
-    ? await loadSchoolReport(shell.gateway.gatewayFetchReadonly, id, { classId, ...period })
-    : null
+  const [read, rooms] = classId
+    ? await Promise.all([
+        loadSchoolReport(shell.gateway.gatewayFetchReadonly, id, { classId, ...period }),
+        // Multiplayer na escola: o registro completo das salas de jogo da turma no período.
+        readClassGameRoomsLog(id, classId, period.from, period.to),
+      ])
+    : [null, null]
   return (
     <RelatoriosView
       data={{
@@ -57,6 +61,7 @@ export default async function RelatoriosPage({ searchParams }: { searchParams: P
         bandCatalog,
         periods: year ? reportPeriods(new Date(), year.startsOn) : null,
         report: read?.ok ? read.report : null,
+        ...(rooms ? { gameRoomsLog: rooms.ok ? rooms.data : null } : {}),
         error:
           read && !read.ok
             ? 'O relatório não carregou agora. Recarregue a página em instantes.'

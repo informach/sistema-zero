@@ -20,6 +20,10 @@ import type { CreationDownloadTicketView, SessionUser } from '../lib/types'
 import { StudioStorageDownloadError, signCreationDownload } from '../server/creation-download'
 import type { CallOpts, GatewayModule, GatewayResponse } from '../server/gateway'
 import {
+  authorizeMultiplayerRoomPython,
+  MultiplayerRoomPythonError,
+} from '../server/multiplayer-room-python'
+import {
   NativeCreationReferenceError,
   signNativeCreationDownload,
 } from '../server/native-creation-download'
@@ -97,6 +101,10 @@ export interface MultiplayerRoutesDeps {
       itemId: string,
       studioReader?: string,
     ): Promise<GatewayResponse<unknown>>
+    /** MP-45: o ambiente Python do jogo da sala (o contexto `multiplayer-room`). */
+    authorizeMultiplayerRoomRuntime: Parameters<
+      typeof authorizeMultiplayerRoomPython
+    >[0]['members']['authorizeMultiplayerRoomRuntime']
   }
   presignGet: typeof r2PresignGetUgc
   /** O endereço público da borda (`MULTIPLAYER_SOCKET_URL`); vazio, a sala online não abre. */
@@ -706,6 +714,37 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
      * Os lugares da sala para quem tem lugar nela (MP-45): o número, o rótulo, quem abriu e você.
      * Quem é de fora da família da sala só recebe apelidos (o serviço decide).
      */
+    /**
+     * MP-45: o ambiente Python do jogo da sala, na página de quem entra. O jogo é lido pela borda
+     * com a sessão de quem pede (só quem tem lugar o recebe), na geração que a página conhece; o
+     * Members autoriza só rodar e pausar, por 30 s, e o BFF confere a decisão inteira.
+     */
+    roomPython: {
+      async POST(request: Request, context: RoomContext) {
+        const session = await deliverySession()
+        if (session instanceof Response) return session
+        const roomId = await roomOf(context)
+        const parsed = GenerationInput.safeParse(await readJson(request))
+        if (!roomId || !parsed.success) return invalid()
+        try {
+          return json(
+            await authorizeMultiplayerRoomPython({
+              roomId,
+              generation: parsed.data.generation,
+              readArtifact: () =>
+                deps.gateway.gatewayFetch(room(roomId, 'artifact'), { method: 'GET' }),
+              members: deps.members,
+              signal: request.signal,
+            }),
+            200,
+          )
+        } catch (error) {
+          if (error instanceof MultiplayerRoomPythonError)
+            return json({ error: { code: error.code } }, error.status)
+          return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
+        }
+      },
+    },
     roster: {
       async GET(_request: Request, context: RoomContext) {
         const session = await deliverySession()

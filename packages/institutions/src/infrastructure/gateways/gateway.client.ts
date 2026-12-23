@@ -1,9 +1,11 @@
+import { SCHOOL_PLAY_SESSION_PATH } from '@sistemazero/core/multiplayer/school-rooms'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import type { GatewayResult, InstitutionsGateway, SendEmailInput } from '../../domain/invitation'
 import type { ProfileMergePurposeGateway } from '../../domain/profile-merge'
 import type { SchoolAccessGateway } from '../../domain/school-access'
 import type { FamilyGuardianGateway, SchoolContentGateway } from '../../domain/school-activities'
 import type { SchoolClassRankingGateway } from '../../domain/school-class-ranking'
+import type { SchoolPlaySessionGateway } from '../../domain/school-game-rooms'
 import type { SchoolLicenseGateway } from '../../domain/school-licenses'
 import type { SchoolWallGateway } from '../../domain/school-wall'
 import type {
@@ -20,6 +22,7 @@ export type InstitutionsGatewayClient = InstitutionsGateway &
   SchoolContentGateway &
   FamilyGuardianGateway &
   SchoolAccessGateway &
+  SchoolPlaySessionGateway &
   SchoolLicenseGateway &
   SchoolWallGateway &
   SchoolWorkshopContentGateway &
@@ -297,6 +300,15 @@ export function createInstitutionsGatewayClient(
       })
     },
 
+    // Multiplayer na escola: a sessão do crachá ainda aberta e o tempo do tablet.
+    schoolPlaySession(input) {
+      return post(SCHOOL_PLAY_SESSION_PATH, {
+        institutionId: input.institutionId,
+        profileId: input.profileId,
+        sessionId: input.sessionId,
+      })
+    },
+
     profileMergePurpose(input) {
       return post('/auth/internal/profile-merge-purpose', {
         purpose: input.purpose,
@@ -478,6 +490,7 @@ export function createNullInstitutionsGateway(): InstitutionsGatewayClient {
     createSchoolDeviceCode: async () => unavailable,
     listSchoolDevices: async () => unavailable,
     revokeSchoolDevice: async () => unavailable,
+    schoolPlaySession: async () => unavailable,
     putSchoolContract: async () => unavailable,
     putSchoolSeats: async () => unavailable,
     putSchoolStaff: async () => unavailable,

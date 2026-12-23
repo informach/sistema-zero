@@ -177,6 +177,19 @@ export const recipe = z.strictObject({
       }),
     )
     .min(1),
+  tratamentoVoz: z
+    .strictObject({
+      sha256: z.string().regex(/^[a-f0-9]{64}$/),
+      tempos: z
+        .array(z.tuple([z.number().nonnegative(), z.number().nonnegative()]))
+        .min(3)
+        .optional(),
+      silenciar: z
+        .array(z.tuple([z.number().nonnegative(), z.number().positive()]))
+        .min(1)
+        .optional(),
+    })
+    .optional(),
   dialogos: z
     .array(
       z.strictObject({
@@ -428,6 +441,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
     e.curso === 'olitef-faisca-fundamentos' ||
       e.curso === 'criacao-de-jogos-faisca' ||
       (e.curso === 'matematica-olimpica-faisca' && e.c.aula >= 3),
+    r.tratamentoVoz,
   )
   const { at, duration } = voice
   // As pausas saem na ordem da fala; `junto` marca aquelas em que a criança faz com os personagens.

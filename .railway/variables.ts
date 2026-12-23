@@ -549,6 +549,12 @@ const common: Record<string, string[]> = {
     // fica na lista até sair do painel do staging (sobrar no painel não quebra o boot).
     'KIDS_COMMUNITY_URL',
     'METRICS_TOKEN',
+    // Multiplayer na escola (23/12/2026): o endereço privado do serviço de salas e o token PRÓPRIO
+    // do par (o mesmo valor de `MP_SCHOOL_TOKEN` do multiplayer). Criar no painel do staging (com
+    // `pendente` até o valor real, que conta como ausente) antes de esta lista chegar à origin; sem
+    // os dois, as salas de jogo da escola ficam indisponíveis.
+    'MULTIPLAYER_SCHOOL_TOKEN',
+    'MULTIPLAYER_SCHOOL_URL',
     'NODE_ENV',
     'PORT',
   ],
@@ -609,11 +615,17 @@ const common: Record<string, string[]> = {
     // Etapa 5.1 (direitos): a regra de quem abre sala (`construction` ou `members`), o endereço
     // interno do Members e o token exclusivo da pergunta (`${{members.MEMBERS_MULTIPLAYER_HOSTING_TOKEN}}`).
     'MP_HOSTING_POLICY',
+    // Multiplayer na escola (23/12/2026): o endereço privado do serviço das escolas (a turma de agora
+    // do aluno do crachá) e o token PRÓPRIO do par (o mesmo valor de `MULTIPLAYER_SCHOOL_TOKEN` do
+    // institutions), usado nos dois sentidos. Criar no painel com `pendente` antes de esta lista
+    // chegar à origin; sem os dois, o aluno da escola não joga.
+    'MP_INSTITUTIONS_URL',
     'MP_MEMBERS_HOSTING_TOKEN',
     'MP_MEMBERS_URL',
     // Etapa 5.5c: o token exclusivo do aviso imediato que o Members e o Auth mandam ao serviço
     // (`MULTIPLAYER_REVOCATION_TOKEN` dos dois). Sem ele, a rota do aviso não existe.
     'MP_REVOCATION_TOKEN',
+    'MP_SCHOOL_TOKEN',
     // Etapa 6.4: a base dos endereços assinados das cópias seladas dos projetos salvos (a mesma
     // origem do `STUDIO_GALLERY_STORAGE_BASE_URL` do Members). Sem ela, a sala do projeto salvo
     // não abre.

@@ -15,7 +15,6 @@ import {
   restoreFromPublished,
   validateLessonSections,
 } from '@sistemazero/core/learning'
-import { studioSectionCompletionIssues } from '@sistemazero/studio/server-project-checks'
 import { and, eq, inArray, isNull, notInArray, sql } from 'drizzle-orm'
 import {
   assertBlockCoherent,
@@ -25,6 +24,7 @@ import {
   guardArtSlots,
   startArtSlotGuard,
 } from '../../../application/content-admin/content-admin.service'
+import { lessonDraftSectionIssues } from '../../../application/content-admin/lesson-draft-section-issues'
 import { draftArtSlotIssues, hasArtSlots } from '../../../domain/course/art-slot-course'
 import { blockRevisionFingerprint } from '../../../domain/course/block-revision'
 import { certificateLessonIssues } from '../../../domain/course/certificate-lesson'
@@ -47,7 +47,6 @@ import type {
 import { stableJson } from '../../../domain/shared/stable-json'
 import type { StudioAuthoringPolicy } from '../../../domain/studio/authoring-policy'
 import { studioChainCandidate } from '../../../domain/studio/chain-environment'
-import { studioCheckpointIssues } from '../../../domain/studio/lesson-project-assets'
 import { DrizzleContentAdminRepository, quizGateFingerprint } from './content-admin.repository'
 import { DrizzleCourseRepository } from './course.repository'
 import type { Database } from './db'
@@ -609,8 +608,7 @@ export class DrizzleLessonDraftRepository implements LessonDraftRepository {
           message: 'Envie o vídeo planejado e aguarde a confirmação do processamento no Vimeo.',
         })
     }
-    issues.push(...studioCheckpointIssues(document.sections, blocks))
-    issues.push(...studioSectionCompletionIssues(document.sections, blocks))
+    issues.push(...lessonDraftSectionIssues(document, blocks))
     return { issues, blocks }
   }
 

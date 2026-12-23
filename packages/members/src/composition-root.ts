@@ -178,6 +178,7 @@ import { AuthorizeAuthoringRuntimeService } from './application/studio/authorize
 import { AuthorizeFreeRuntimeService } from './application/studio/authorize-free-runtime.service'
 import { AuthorizeLivePublicationRuntimeService } from './application/studio/authorize-live-publication-runtime.service'
 import { AuthorizeLiveRuntimeService } from './application/studio/authorize-live-runtime.service'
+import { AuthorizeMultiplayerRoomRuntimeService } from './application/studio/authorize-multiplayer-room-runtime.service'
 import { AuthorizePublicRuntimeService } from './application/studio/authorize-public-runtime.service'
 import { AuthorizePythonAnalysisService } from './application/studio/authorize-python-analysis.service'
 import { FreeStudioAccessService } from './application/studio/free-studio-access.service'
@@ -2397,6 +2398,7 @@ export async function createApplication(env: Env): Promise<Application> {
     liveBenefits,
     liveWorkspace,
     publicRuntime: new AuthorizePublicRuntimeService(studioRuntimePolicy),
+    multiplayerRoomRuntime: new AuthorizeMultiplayerRoomRuntimeService(studioRuntimePolicy),
     pythonAnalysis: new AuthorizePythonAnalysisService({
       authoring: authorizeAuthoringRuntime,
       free: authorizeFreeRuntime,

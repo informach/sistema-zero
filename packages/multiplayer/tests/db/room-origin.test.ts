@@ -121,11 +121,14 @@ dbTest(
         .sql`update multiplayer.room_participants set status = 'reconnecting', reconnect_until = ${'2026-12-08T12:00:20.000Z'}::timestamptz where room_id = ${room.roomId} and profile_id = ${returning.subjectId}`
       for (const player of [reserved, returning])
         expect((await rooms.seatedOrigin(player, room.roomId)).kind).toBe('publication')
+      // MP-45: quem tem lugar recebe também a geração da sala (a página confere antes do Python).
+      expect((await rooms.seatedRoom(reserved, room.roomId)).generation).toBe(room.generation)
       // Passados os prazos (reserva de 30 s, volta até 12:00:20), ninguém reservou de novo: as
       // linhas ainda não dizem `left`, mas o lugar já não é de ninguém.
       rig.clock.set('2026-12-08T12:00:31.000Z')
       for (const player of [reserved, returning])
         expect(await refusalCode(rooms.seatedOrigin(player, room.roomId))).toBe('SPACE_FORBIDDEN')
+      expect(await refusalCode(rooms.seatedRoom(reserved, room.roomId))).toBe('SPACE_FORBIDDEN')
       const rows = await rig.db.sql<
         { status: string }[]
       >`select status from multiplayer.room_participants where room_id = ${room.roomId} order by status`

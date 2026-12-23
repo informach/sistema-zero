@@ -13,7 +13,6 @@ import {
   validateLessonSections,
 } from '@sistemazero/core/learning'
 import { studioProjectContinuityReference } from '@sistemazero/core/studio/project-continuity'
-import { studioSectionCompletionIssues } from '@sistemazero/studio/server-project-checks'
 import {
   assertBlockCoherent,
   assertPintaChainTypeMatches,
@@ -21,6 +20,7 @@ import {
   guardArtSlots,
   startArtSlotGuard,
 } from '../../src/application/content-admin/content-admin.service'
+import { lessonDraftSectionIssues } from '../../src/application/content-admin/lesson-draft-section-issues'
 import { draftArtSlotIssues, hasArtSlots } from '../../src/domain/course/art-slot-course'
 import { blockRevisionFingerprint } from '../../src/domain/course/block-revision'
 import { certificateLessonIssues } from '../../src/domain/course/certificate-lesson'
@@ -39,7 +39,6 @@ import type {
 } from '../../src/domain/ports/lesson-draft-repository.port'
 import type { StudioAuthoringPolicy } from '../../src/domain/studio/authoring-policy'
 import { studioChainCandidate } from '../../src/domain/studio/chain-environment'
-import { studioCheckpointIssues } from '../../src/domain/studio/lesson-project-assets'
 import { parsePublishedLessonBlock } from '../../src/interfaces/http/lesson-draft.dtos'
 import type { InMemoryCourseRepository } from './in-memory'
 import type { InMemoryLearningRepository } from './learning-in-memory'
@@ -312,8 +311,7 @@ export class InMemoryLessonDraftRepository implements LessonDraftRepository {
     for (const video of draft.document.plannedVideos)
       if (!video.videoId || !readyVideoIds.includes(video.videoId))
         issues.push({ blockId: video.blockId, message: 'Vídeo pendente' })
-    issues.push(...studioCheckpointIssues(draft.document.sections, blocks))
-    issues.push(...studioSectionCompletionIssues(draft.document.sections, blocks))
+    issues.push(...lessonDraftSectionIssues(draft.document, blocks))
     return issues
   }
   async publish(

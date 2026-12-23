@@ -2324,10 +2324,10 @@
           "ancora": "conte os pulos dele.",
           "alvo": "sapo",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O contorno passa para o sapo, que fica parado."
+          "detalhe": "Depois do toque, a câmera acompanha os três pulos do sapo na lagoa. Cada pouso tem som. A criança conta."
         }
       ],
-      "terminaEm": "sapo parado na lagoa e bandeira verde pulsando"
+      "terminaEm": "sapo de volta à margem após o terceiro pulo"
     },
     {
       "clipe": "criacao-de-jogos-faisca-a04-p02",
@@ -2495,7 +2495,7 @@
           "ancora": "Dois!",
           "alvo": "sapo",
           "mecanismo": "mover",
-          "detalhe": "Só depois da pausa, a mão toca na bandeira verde. O sapo pula duas vezes, com os números 1 e 2 ao lado, e o Pular acende em cada pulo."
+          "detalhe": "Só depois da pausa, a mão toca na bandeira verde. A câmera mostra o sapo dando dois pulos, com os números 1 e 2 ao lado."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -2615,7 +2615,7 @@
           "ancora": "Pulou, e pulou de novo!",
           "alvo": "sapo",
           "mecanismo": "contar",
-          "detalhe": "O Estúdio com Repetir 2 e Pular. O sapo dá dois pulos."
+          "detalhe": "A mão toca na bandeira e a câmera mostra os dois pulos de perto antes de voltar à Helena."
         },
         {
           "ancora": "Que fila comprida!",
@@ -2996,7 +2996,7 @@
           "ancora": "Pula e toca, pula e toca, pula e toca!",
           "alvo": "sapo",
           "mecanismo": "contar",
-          "detalhe": "A mão toca na bandeira verde. No palco, cada pulo vem com um sino: três de cada. Na mesa, o bloco que está acontecendo acende."
+          "detalhe": "A mão toca na bandeira verde. A câmera aproxima o sapo. Uma nota musical aparece e o sino toca a cada pouso. São três pulos e três sons."
         },
         {
           "ancora": "O que está dentro do Repetir acontece de novo.",
@@ -4174,7 +4174,7 @@
           "ancora": "O jogo do gato tem o mesmo combinado.",
           "alvo": "palco",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Corte para o palco: o gato, a estrela e os três lugares do placar, vazios."
+          "detalhe": "O gato encosta na estrela. Ela foge uma casa e o primeiro ponto se acende no alto. O jogo volta ao início para a criança contar."
         },
         {
           "ancora": "Toque na bandeira verde",
@@ -4186,16 +4186,17 @@
           "ancora": "conte as estrelas que ele ganha.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2
+          "pausaS": 2,
+          "junto": true
         },
         {
           "ancora": "conte as estrelas que ele ganha.",
           "alvo": "placar-de-estrelas",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O contorno passa para os três lugares do placar, ainda vazios. Pausa de 2 s."
+          "detalhe": "Após o toque, o gato corre e pula, a estrela foge a cada encontro e o placar se enche. A festa vem no terceiro ponto. Pausa de 2 s na fala."
         }
       ],
-      "terminaEm": "gato e estrela parados e os três lugares do placar vazios"
+      "terminaEm": "festa do gato com três pontos no placar"
     },
     {
       "clipe": "criacao-de-jogos-faisca-a06-p02",
@@ -4301,7 +4302,7 @@
           "ancora": "Uma casa, e mais uma.",
           "alvo": "gato",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Duas setinhas tracejadas saem do gato, uma para cada casa. Ele ainda não anda."
+          "detalhe": "A câmera aproxima o palco. O gato anda uma casa a cada seta. A mesa volta vazia para montar o caminho."
         },
         {
           "ancora": "Toque na bandeirinha clarinha",
@@ -4480,7 +4481,7 @@
           "ancora": "O gato já anda duas casas.",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O Começar, o Repetir com o 2 e o Andar dentro dele. O gato no começo do palco."
+          "detalhe": "O gato anda duas casas. A prévia da dança mostra o que a criança vai programar, um pulo depois de cada passo. A mesa volta ao programa que só anda."
         },
         {
           "ancora": "Abra a gaveta azul",

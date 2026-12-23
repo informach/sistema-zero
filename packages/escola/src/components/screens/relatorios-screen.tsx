@@ -1,6 +1,8 @@
 import { type AgeBandsCatalog, bandNamesFrom } from '@sistemazero/core/band-authoring'
 import type { SchoolClassAgeBand } from '@sistemazero/core/institutions'
+import type { SchoolClassGameRoomsLog } from '@sistemazero/core/multiplayer/school-rooms'
 import { formatDay } from '@/lib/escola-format'
+import { logDetail, logTitle } from '@/lib/school-game-rooms'
 import { reportNotice, type SchoolReport } from '@/lib/school-report'
 import { EmptyCard, ErrorCard, PageHead, Tip } from '../escola-ui'
 import { ReportDownloads } from './relatorios-actions'
@@ -28,6 +30,11 @@ export interface ReportsData {
   error: string | null
   /** As faixas como a autoria editou (`null`: os padrões do core). */
   bandCatalog?: AgeBandsCatalog | null
+  /**
+   * Multiplayer na escola: o registro das salas de jogo da turma no período (`null`: não carregou;
+   * ausente sem turma).
+   */
+  gameRoomsLog?: SchoolClassGameRoomsLog | null
 }
 
 function href(
@@ -147,7 +154,41 @@ export function RelatoriosView({ data }: { data: ReportsData }) {
       </details>
       {data.error ? <ErrorCard title={data.error} /> : null}
       {report ? <ReportBody data={data} report={report} /> : null}
+      {data.gameRoomsLog === undefined ? null : <GameRoomsLogCard log={data.gameRoomsLog} />}
     </>
+  )
+}
+
+/**
+ * Multiplayer na escola: o registro completo das salas de jogo da turma no período (encerrar e
+ * tirar, com quem fez e o motivo). Só leitura; quem encerra e tira é o professor da turma e a
+ * coordenação, na aba "Salas de jogo" da turma.
+ */
+export function GameRoomsLogCard({ log }: { log: SchoolClassGameRoomsLog | null }) {
+  return (
+    <section className="escola-card" aria-labelledby="relatorio-salas-de-jogo">
+      <h2 id="relatorio-salas-de-jogo">Salas de jogo encerradas pela escola</h2>
+      {log === null ? (
+        <p className="escola-sub">O registro das salas de jogo não carregou agora.</p>
+      ) : log.entries.length === 0 ? (
+        <p className="escola-sub">Nenhuma sala encerrada e nenhum aluno tirado no período.</p>
+      ) : (
+        log.entries.map((entry) => (
+          <div className="escola-row" key={entry.id}>
+            <div className="escola-grow">
+              <p className="escola-b">{`${formatDay(entry.at)} · ${logTitle(entry)}`}</p>
+              <p className="escola-sm escola-sub">{logDetail(entry)}</p>
+            </div>
+          </div>
+        ))
+      )}
+      {log?.truncated ? (
+        <p className="escola-xs escola-sub">
+          O período tem mais registros. Aqui aparecem os mais recentes; escolha um período menor
+          para ver os outros.
+        </p>
+      ) : null}
+    </section>
   )
 }
 

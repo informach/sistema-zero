@@ -60,9 +60,20 @@ export function SchoolTabletWatch({
     setWarning(step === 'warn')
     if (step !== 'renew' || !renew) return
     busy.current = true
-    const renewed = await call('/api/escola/sessao/renovar', { method: 'POST' })
+    const renewed = await call<{ session?: { endsAt?: string } }>('/api/escola/sessao/renovar', {
+      method: 'POST',
+    })
     busy.current = false
-    if (renewed.status === 200) lastRenew.current = now()
+    if (renewed.status === 200) {
+      lastRenew.current = now()
+      // Multiplayer na escola: o fim do tempo do tablet vai para a sala de jogo (aviso 2 minutos
+      // antes, como o tempo do dia na família).
+      const endsAt = Date.parse(renewed.body?.session?.endsAt ?? '')
+      if (Number.isFinite(endsAt))
+        window.dispatchEvent(
+          new CustomEvent('sz:usage-tempo', { detail: { deadline: endsAt, blocked: false } }),
+        )
+    }
     // A sessão acabou no servidor (encerrada pela escola, ou outro crachá entrou neste tablet).
     else if (renewed.status === 401 || renewed.code === 'SESSION_CHANGED') await leave('fim')
   }, [call, leave, now, renew])
