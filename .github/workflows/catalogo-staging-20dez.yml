@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '5a016e70e2f00d0182f03b215f01da474e30c219'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'a06e76092f570698bbf7a144fef3c14692bfebf6'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -169,7 +169,7 @@ jobs:
            stage='prévia atualizada';const temp=await call(edit);check(temp.revision===d.revision&&verify(temp.document),'edição')
            stage='validar'
            const issues=await call(edit+'/validate','POST',command())
-           check(!issues.length,'validação '+issues.map(x=>x.code).join(','))
+           check(!issues.length,'validação '+issues.map(x=>x.message.replace(/[^a-zA-ZÀ-ÿ .,-]/g,'').slice(0,108)).join(','))
            }finally{
            const last=stage
            stage='restaurar'
@@ -182,7 +182,7 @@ jobs:
           return {validated:1,parts:4,restored:1}
           }catch(e){
           const code=e.message.match(/: (\d{3}) /)?.[1]
-          return {error:stage,type:e.name,source:e.stack?.match(/:(\d+):(\d+)\)?(?:\n|$)/)?.slice(1),info:e.message.startsWith('controle ')?e.message.slice(0,96):[code,e.message.match(/"code":"([A-Za-z_0-9-]+)"/)?.[1],e.message.match(/"property":"([/\w-]+)"/)?.[1]]}
+          return {error:stage,type:e.name,source:e.stack?.match(/:(\d+):(\d+)\)?(?:\n|$)/)?.slice(1),info:e.message.startsWith('controle ')?e.message.slice(0,238):[code,e.message.match(/"code":"([A-Za-z_0-9-]+)"/)?.[1],e.message.match(/"property":"([/\w-]+)"/)?.[1]]}
           }
           }
 
