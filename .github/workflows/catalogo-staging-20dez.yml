@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '519e9cad1cdb983453592f3c09a6e54c307fac7c'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '83f680206ba512e205a888deb7ccf752b6e806b7'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -34,7 +34,7 @@ jobs:
             /docs/aulas-interativas/**/*.manifesto.json
             /docs/aulas-interativas/faisca/*/publicacao-staging.json
       - uses: ./.github/actions/setup-railway
-      - name: dez23matNova
+      - name: dez23finNova
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -72,7 +72,7 @@ jobs:
           const read=f=>JSON.parse(readFileSync(f,'utf8'))
           const dir='docs/aulas-interativas/'
           const operator=readFileSync(dir+'educacao-financeira/_producao/cadastro-remoto.mjs','utf8')
-          const math=dir+'matematica-olimpica/producao/'
+          const math=dir+'educacao-financeira/producao/'
           const mail=execFileSync('git',['show','-s','--format=%ae','729ed0e111f0d6a852fd6f92af3cfdd130d97f1f'],{encoding:'utf8'}).trim().toLowerCase()
           if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
           const comp=['basico','intermediario','avancado'].map(n=>read(dir+'faisca/computacao/bibliotecas/'+n+'.json'))
@@ -98,9 +98,9 @@ jobs:
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
 
           import {createHash} from 'node:crypto'
-          const root='anterior/'+dir+'faisca/matematica-olimpica/'
+          const root='anterior/'+dir+'faisca/educacao-financeira/'
           const data=read(root+'publicacao-staging.json')
-          if(data.environment!=='staging'||data.courseSlug!=='matematica-olimpica-faisca'||data.lessons.length!==12)throw Error('origem')
+          if(data.environment!=='staging'||data.courseSlug!=='educacao-financeira-faisca'||data.lessons.length!==6)throw Error('origem')
           for(const l of data.lessons){
            if(l.manifestSha256!==createHash('sha256').update(readFileSync(root+l.manifest)).digest('hex'))throw Error('manifesto')
            l.doc=read(root+l.manifest)
@@ -130,7 +130,7 @@ jobs:
           const res=request(source,async(p,payload)=>run({...p,payload}),data)
           for(const [i,r] of res.entries()){
            console.log('CATALOGO faisca '+i+' '+JSON.stringify(r))
-           if(!r.title||!r.practice||r.parts!==2||r.attachments||!r.required||r.courseItems!==12)process.exitCode=1
+           if(!r.title||!r.practice||r.parts!==2||r.attachments||!r.required||r.courseItems!==6)process.exitCode=1
           }
           async function readTotals(){
            const e=process.env
