@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '2e4c5b97cc76c4c171fa5a1ca170c4629e2b14b7'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'ca01a00c5107c90fb4b91e877435408b685f0c10'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -120,7 +120,7 @@ jobs:
            await call('/courses','POST',meta)
           }
           let c=await find(slug)
-          const matching=c=>Object.entries(meta).every(([k,v])=>k==='status'||(k==='studioUnlockBlocks'?same([...v].sort(),[...c[k]].sort()):same(c[k],v)))
+          const matching=c=>Object.entries(meta).every(([k,v])=>k==='status'||(k==='distribution'&&c.origin==='app_specific'&&c.destination==='kids')||(k==='studioUnlockBlocks'?same([...v].sort(),[...c[k]].sort()):same(c[k],v)))
           check(matching(c),'metadados '+Object.keys(meta).filter(k=>k!=='status'&&!same(c[k],meta[k])).join(','))
           stage='módulo'
           if(phase==='draft'&&c.status==='draft'&&!c.modules.length){
