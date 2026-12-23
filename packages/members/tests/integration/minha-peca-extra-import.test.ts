@@ -108,6 +108,8 @@ for (const audience of ['kids', 'adult'] as const)
       })
       expect(res.status).toBe(200)
       const issues = (await res.json()) as { message: string }[]
+      expect(issues.some((issue) => /vídeo pendente/i.test(issue.message))).toBe(true)
+      expect(issues.some((issue) => issue.message.includes('Em Material do curso'))).toBe(false)
       const vaga = issues.filter((i) => /vaga de arte "minha-peca"/.test(i.message))
       expect(vaga.map((i) => /nenhum .* preenche essa vaga/.test(i.message))).toEqual(
         lessonSlug === 'aula-2' ? [true] : [],

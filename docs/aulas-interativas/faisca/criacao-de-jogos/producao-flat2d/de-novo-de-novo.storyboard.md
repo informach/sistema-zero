@@ -17,11 +17,11 @@ Duração estimada: 39 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | 5 | “Braços para cima, três vezes. Valendo!” | conjunto | O Dedé e a Helena levantam e abaixam os braços três vezes, no ritmo, com os números 1, 2 e 3 na tela e um sorriso grande. **Pausa de 5 s na fala**: a criança dança com eles. No “ufa!”, o Dedé faz cara de cansado e volta a rir. | Helena `escuta` | todos | sentir no corpo |
 | 6 | “O sapo do jogo também repete.” | próximo | Corte para o palco: a lagoa, com o sapo na margem. | só a voz da Helena | sapo | levar a ideia para o jogo |
 | 7 | “Toque na bandeira verde” | próximo | A bandeira verde, em cima do jogo, ganha um contorno e pulsa. | só a voz da Helena | sapo | como o jogo começa |
-| 8 | “conte os pulos dele.” | próximo | O contorno passa para o sapo, que fica parado. | Helena `escuta` | lagoa | o que observar |
+| 8 | “conte os pulos dele.” | próximo | Depois do toque, a câmera acompanha os três pulos do sapo na lagoa. Cada pouso tem som. A criança conta. | Helena `escuta` | lagoa | o que observar |
 
 **Voz do Dedé:** “Essa dança eu faço o dia inteiro!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** sapo parado na lagoa e bandeira verde pulsando.
+**Termina em:** sapo de volta à margem após o terceiro pulo.
 
 **Acervo usado:** `palco-lagoa`, `sapo`, `bandeira-verde`.
 
@@ -31,7 +31,7 @@ Duração estimada: 75 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O sapo quer pular e pular de novo.” | próximo | O palco com o sapo parado na margem da lagoa. A Helena ao lado. | Helena `apontar-d` | lagoa | situar |
+| 1 | “O sapo quer pular e pular de novo.” | próximo | A câmera mostra os dois pulos de perto. A Helena volta ao lado do Estúdio, com a mesa ainda vazia. | Helena `apontar-d` | lagoa | situar |
 | 2 | “eu toco na bandeira que pisca,” | conjunto | O Estúdio, com a mesa vazia. A mão toca na bandeira tracejada, e o Começar do sapo entra na mesa. | só a voz da Helena | mesa vazia | montar desde o primeiro bloco |
 | 3 | “a gaveta laranja,” | próximo | A mão toca na gaveta laranja, e o Repetir aparece. | só a voz da Helena | bloco Começar | onde procurar |
 | 4 | “ele encaixa embaixo do Começar.” | próximo | A mão toca; o Repetir encaixa embaixo do Começar. | só a voz da Helena | bloco Começar | encaixe |
@@ -40,7 +40,7 @@ Duração estimada: 75 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 7 | “Se você só tocar no Pular, ele também entra.” | próximo | De novo, mais rápido: o Pular está na gaveta, a mão só toca nele e ele vai para dentro. | só a voz da Helena | Repetir | outro gesto para quem prefere tocar |
 | 8 | “O que está dentro acontece de novo.” | detalhe | O Pular, dentro do Repetir, acende e apaga duas vezes. No palco, nada se mexe. | só a voz da Helena | número | síntese |
 | 9 | “quantos pulos o sapo vai dar?” | detalhe | O número com as duas bolinhas ganha um contorno. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
-| 10 | “Dois!” | conjunto | Só depois da pausa, a mão toca na bandeira verde. O sapo pula duas vezes, com os números 1 e 2 ao lado, e o Pular acende em cada pulo. | só a voz da Helena | mesa | a resposta vem do palco |
+| 10 | “Dois!” | conjunto | Só depois da pausa, a mão toca na bandeira verde. A câmera mostra o sapo dando dois pulos, com os números 1 e 2 ao lado. | só a voz da Helena | mesa | a resposta vem do palco |
 | 11 | “Agora é a sua vez!” | conjunto | A mesa volta a ficar vazia, como no jogo da criança. A Helena volta ao lado do Estúdio. | Helena `apresentar` | palco | passar a vez |
 | 12 | “Toque na bandeira que pisca na mesa.” | conjunto | A mão toca na bandeira tracejada, e o Começar entra na mesa. | só a voz da Helena | palco | o primeiro bloco, com um toque |
 | 13 | “Ponha o Repetir e, dentro dele, o Pular.” | conjunto | A mão toca a gaveta laranja e o Repetir, que encaixa embaixo do Começar. Depois, toca a gaveta azul e o Pular, que entra sozinho no Repetir. | só a voz da Helena | palco | os blocos na ordem, só com toques |
@@ -57,7 +57,7 @@ Duração estimada: 39 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Pulou, e pulou de novo!” | conjunto | O Estúdio com Repetir 2 e Pular. O sapo dá dois pulos. | Helena `comemorar` | blocos | retomar |
+| 1 | “Pulou, e pulou de novo!” | conjunto | A mão toca na bandeira e a câmera mostra os dois pulos de perto antes de voltar à Helena. | Helena `comemorar` | blocos | retomar |
 | 2 | “Que fila comprida!” | detalhe | Só como ideia, num balão: uma fila de muitos blocos Pular que cresce até sair do quadro. O balão some. | Helena `surpresa` | mesa | ver por que o Repetir ajuda |
 | 3 | “Eu toco no número do Repetir,” | detalhe | A mão toca no número; o menu abre com 2, 3, 4 e o oito deitado. | só a voz da Helena | blocos | um gesto |
 | 4 | “quer dizer sem parar!” | detalhe | O oito deitado acende, e um pontinho corre por ele, dando voltas. | só a voz da Helena | os outros números | conhecer o símbolo |
@@ -107,7 +107,7 @@ Duração estimada: 61 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estu
 | 2 | “E se o sino ficar lá dentro?” | conjunto | O Zappy entra pelo lado do palco, longe dos blocos, e pergunta. | Zappy fala | blocos | uma ideia para experimentar |
 | 3 | “levo com o dedo e solto dentro do Repetir,” | próximo | A mão segura o sino, leva devagar para dentro do Repetir e solta embaixo do Pular. O Repetir cresce para abraçar os dois. | só a voz da Helena | Começar | arrastar com o destino à vista |
 | 4 | “Quantas vezes ele vai tocar agora?” | conjunto | A tela inteira, sem destaque e com o jogo parado. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
-| 5 | “Pula e toca, pula e toca, pula e toca!” | conjunto | A mão toca na bandeira verde. No palco, cada pulo vem com um sino: três de cada. Na mesa, o bloco que está acontecendo acende. | só a voz da Helena | os outros blocos | ver e ouvir a diferença |
+| 5 | “Pula e toca, pula e toca, pula e toca!” | conjunto | A mão toca na bandeira verde. A câmera aproxima o sapo. Uma nota musical aparece e o sino toca a cada pouso. São três pulos e três sons. | só a voz da Helena | os outros blocos | ver e ouvir a diferença |
 | 6 | “O que está dentro do Repetir acontece de novo.” | comparação | As duas montagens lado a lado: numa, o sino está dentro; na outra, está fora. Cada uma acende na sua frase. | só a voz da Helena | tudo | síntese |
 | 7 | “vai ter o sino dentro ou fora?” | comparação | Cada montagem acende quando é falada e apaga. Nenhuma fica escolhida. **Pausa de 3 s.** | Helena `escuta` | as duas montagens | escolher |
 | 8 | “Agora é a sua vez!” | conjunto | A mesa volta ao sino do lado de fora, como no jogo da criança. A Helena volta. | Helena `apresentar` | palco | passar a vez |

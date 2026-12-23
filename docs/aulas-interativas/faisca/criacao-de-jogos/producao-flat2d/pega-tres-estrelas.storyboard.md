@@ -11,19 +11,19 @@ Duração estimada: 48 s (pela fala) · Elenco: Helena, Debinha criança, Dedé 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Oi!” | médio da professora | A Helena sozinha, no centro, desde o primeiro quadro. Ela acena. A mesa e o palco só entram na fala seguinte. | Helena `aceno` | parede | cumprimentar a criança antes de retomar o jogo |
-| 2 | “uma brincadeira com estrelas de papel.” | conjunto | Quintal com três estrelas de papel penduradas e uma caixa com três lugares marcados. O Dedé e a Debinha ao lado. | Helena `apresentar` | quintal | situar |
+| 2 | “uma brincadeira com estrelas de papel.” | conjunto | Quintal com três estrelas de papel e uma caixa com um coração. O Dedé e a Debinha ao lado. | Helena `apresentar` | quintal | situar |
 | 3 | “encostou na estrela, guarda na caixa.” | próximo | Um contorno passa pela estrela e, depois, pelos três lugares da caixa. | Helena `apontar-d` | crianças | o combinado |
 | 4 | “Hoje quem começa sou eu!” | conjunto | A Debinha fala e dá um passo; o Dedé fica parado, esperando. | Debinha criança fala; Dedé criança `repouso` | estrelas | a vez de cada um |
 | 5 | “Encostou… uma!” | conjunto | A Debinha encosta em uma estrela, e ela vai para o primeiro lugar da caixa. Depois, a segunda. | Debinha criança `apontar-d` | a terceira estrela e Dedé | contato e contagem |
 | 6 | “Já temos duas. Quantas faltam para completar três?” | conjunto | A caixa tem duas estrelas. A Helena e as crianças esperam com expressão curiosa, sem apontar. **Pausa de 3 s.** | Helena `escuta` | tudo | comparar com a quantidade combinada |
 | 7 | “Encostou… três! Festa!” | conjunto | A terceira estrela enche a caixa. A Debinha e o Dedé comemoram juntos. | Debinha criança `comemorar`; Dedé criança `comemorar` | caixa | o fim combinado |
-| 8 | “O jogo do gato tem o mesmo combinado.” | próximo | Corte para o palco: o gato, a estrela e os três lugares do placar, vazios. | só a voz da Helena | gato e estrela | ligar a ideia ao jogo |
+| 8 | “O jogo do gato tem o mesmo combinado.” | próximo | O gato encosta na estrela. Ela foge uma casa e o primeiro ponto se acende no alto. O jogo volta ao início para a criança contar. | só a voz da Helena | gato e estrela | ligar a ideia ao jogo |
 | 9 | “Toque na bandeira verde” | próximo | A bandeira verde, em cima do jogo, ganha um contorno e pulsa. | só a voz da Helena | gato | como o jogo começa |
-| 10 | “conte as estrelas que ele ganha.” | próximo | O contorno passa para os três lugares do placar, ainda vazios. **Pausa de 2 s.** | Helena `escuta` | gato | o que observar |
+| 10 | “conte as estrelas que ele ganha.” | próximo | Após o toque, o gato corre e pula, a estrela foge a cada encontro e o placar se enche. A festa vem no terceiro ponto. **Pausa de 2 s na fala.** | Helena `escuta` | gato | o que observar |
 
 **Voz da Debinha:** “Hoje quem começa sou eu!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Termina em:** gato e estrela parados e os três lugares do placar vazios.
+**Termina em:** festa do gato com três pontos no placar.
 
 **Acervo usado:** `estrela-de-papel`, `caixa-com-tres-lugares`, `palco-floresta`, `gato`, `estrela`, `placar-de-estrelas`, `bandeira-verde`.
 
@@ -34,7 +34,7 @@ Duração estimada: 77 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Vamos montar o jogo das três estrelas,” | detalhe | O gato e a estrela na floresta. A mesa sem nenhum bloco. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 2 | “Uma casa, e mais uma.” | detalhe | Duas setinhas tracejadas saem do gato, uma para cada casa. Ele ainda não anda. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 2 | “Uma casa, e mais uma.” | detalhe | A câmera aproxima o palco. O gato anda uma casa a cada seta. A mesa volta vazia para montar o caminho. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 3 | “Toque na bandeirinha clarinha” | detalhe | A mão toca na bandeira tracejada, e o Começar entra com o gato. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 4 | “Abra a gaveta laranja” | detalhe | A gaveta laranja abre. A mão toca em Repetir, que encaixa embaixo do Começar. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 5 | “O que fica dentro dele” | detalhe | O espaço vazio de dentro pulsa. Depois, o número 2 ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
@@ -58,7 +58,7 @@ Duração estimada: 71 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O gato já anda duas casas.” | detalhe | O Começar, o Repetir com o 2 e o Andar dentro dele. O gato no começo do palco. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 1 | “O gato já anda duas casas.” | detalhe | O gato anda duas casas. A prévia da dança mostra o que a criança vai programar, um pulo depois de cada passo. A mesa volta ao programa que só anda. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 2 | “Abra a gaveta azul” | detalhe | A gaveta azul abre. A mão toca em Pular. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 3 | “Olha onde ele ficou:” | detalhe | O Pular embaixo do Repetir, do lado de fora, com um contorno. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 4 | “Com o Pular aqui fora, quantos pulos o gato vai dar?” | conjunto | A tela inteira, com o jogo parado. **Pausa de 3 s.** | Helena `escuta` | Estúdio | dar tempo de pensar |

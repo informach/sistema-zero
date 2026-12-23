@@ -117,11 +117,11 @@ def comecar(c, toca, pulsos=()):
     return c.p(*DEDO_NA_BANDEIRA)
 
 
-def sinos(c, *toques):
+def sinos(c, *toques, prefixo='sai-nota-'):
     """O som e o sinal que o jogo mostra em cima do sapo."""
     for i, em in enumerate(toques, 1):
         c.k.som(em, 'sino-do-jogo', 1)
-        c.peca(f'sai-nota-{i}', 'sinal-da-nota', *c.p(SAPO[0] - 35, SAPO[1] - 60), c.e, de=em, ate=mais(em, .42 if len(toques) > 1 else .9), seca=True)
+        c.peca(f'{prefixo}{i}', 'sinal-da-nota', *c.p(SAPO[0] - 35, SAPO[1] - 60), c.e, de=em, ate=mais(em, .42 if len(toques) > 1 else .9), seca=True)
 
 
 def pula_e_toca(c, voltas, bloco_do_sino='sinodentro'):
@@ -137,15 +137,15 @@ def verificar(c, ver):
     return mais(ver, 1.42), (x, y)
 
 
-def perto_do_palco(c):
-    return quadro(c.k, *c.p(1000, 340), 960)
+def perto_do_palco(c, proximo=False):
+    return quadro(c.k, *c.p(1000, 341), 713) if proximo else quadro(c.k, *c.p(1000, 340), 960)
 
 
-def guiar(c, comeca, palco, ver, clique, paradas):
+def guiar(c, comeca, palco, ver, clique, paradas, proximo=False):
     """A câmera mostra a mesa inteira, chega no jogo e termina no botão, sem tirar nada do lugar."""
     c.mao(comeca, *paradas, sai=mais(clique, .32), fora=(874, 1100))
     c.plano('conjunto', 'helena', ate=mais(palco, -.5))
-    c.plano('proximo', 'palco', *perto_do_palco(c), de=palco, ate=mais(ver, -.55), entra=.5)
+    c.plano('proximo', 'palco', *perto_do_palco(c, proximo), de=palco, ate=mais(ver, -.55), entra=.5)
     c.plano('proximo', 'contorno-verificar', *quadro(c.k, *c.p(1080, 789), 640), de=ver, entra=.55)
     c.k.gesto('helena', T('agora é a sua vez', .3), 'apresentar', 1.2)
 
@@ -212,20 +212,27 @@ def p01():
     k.gesto('helena', T('ufa você repetiu', .7), 'comemorar', 1.5)
     k.gesto('dede-crianca', T('ufa você repetiu', .8), 'maos-ao-alto', 1.3)
 
-    # O jogo pronto, igual ao que fica embaixo do vídeo. O sapo espera a bandeira.
+    # Mesmas três voltas do jogo pronto. O toque precede o primeiro pulo.
     c = k.cena(f, None, elenco=['helena'])
     jx, jy, jk = 676, 116, 1.2
     c.peca('jogo-pronto', 'jogo-pronto-lagoa', jx, jy, jk)
     s = jk * K
     gx, gy = jx + jk * CENA_EM[0] + s * CASA[0] * 3.5, jy + jk * CENA_EM[1] + s * CASA[1] * 2.5
-    c.peca('ator-sapo', 'ator-sapo', gx - 55 * s, gy - 54 * s, s)
     bx, by = jx + jk * BANDEIRA[0], jy + jk * BANDEIRA[1]
-    fala, troca = T('na bandeira verde e', .02), T('conte os pulos', .02)
-    c.peca('contorno-bandeira', 'contorno-redondo', bx - 67, by - 67, 1.12, de=fala, ate=troca, seca=True)
-    c.peca('contorno-sapo', 'contorno-redondo', gx - 96, gy - 96, 1.6, de=troca, seca=True)
+    toca = T('toque na bandeira', .54)
+    c.peca('contorno-bandeira', 'contorno-redondo', bx - 67, by - 67, 1.12,
+           de=mais(toca, -.68), ate=mais(toca, .15), seca=True)
+    c.mao(mais(toca, -.68), (toca, (bx, by), True), sai=mais(toca, .1), fora=(572, 1120))
+    x, y = gx - 55 * s, gy - 54 * s
+    pulos = [mais(toca, .17 + i * .64) for i in range(3)]
+    c.peca('ator-sapo', 'ator-sapo', x, y, s,
+           mover=[m for em in pulos for m in salto(x, y, x, y, 123, em, .49)])
+    for em in pulos:
+        k.som(mais(em, .46), 'passo', .49)
     chega = T('toque na bandeira', .1)
     c.plano('conjunto', 'jogo-pronto', ate=mais(chega, -.5))
-    c.plano('proximo', 'jogo-pronto', *quadro(k, jx + 576, jy + 345, 1360), de=chega, entra=.5)
+    c.plano('proximo', 'jogo-pronto', *quadro(k, jx + 576, jy + 345, 1360), de=chega, entra=.5, ate=mais(toca, .15))
+    c.plano('proximo', 'ator-sapo', *quadro(k, gx, gy - 48, 761), de=mais(toca, .15))
     k.gesto('helena', T('o sapo do jogo', .3), 'apresentar', 1.3)
     k.fechar(ID + '1')
 
@@ -239,10 +246,11 @@ def p02():
     c = k.cena(None, a, elenco=['helena']).montar(AULA, AO_LADO, 'lagoa')
     lisa(c)
     c.peca('fantasma', 'fantasma-sapo', *c.p(*FANTASMA), c.e, seca=True)
-    sapo(c)
-    roda(c, 'sapo', (SAPO[0], SAPO[1] - 4), .8, T('o sapo quer', .3), T('tem um bloco', -.1))
-    c.plano('conjunto', 'helena')
-    k.gesto('helena', T('o sapo quer pular', .2), 'apontar-d', 1.7, 'palco-1')
+    # A demonstração fica isolada da mesa vazia, que ainda não tem comandos.
+    sapo(c, T('o sapo quer', .67), T('o sapo quer', 1.49))
+    volta = T('tem um bloco', -.04)
+    c.plano('proximo', 'ator-sapo', *quadro(k, *c.p(1037, 390), 481), ate=volta)
+    c.plano('conjunto', 'helena', de=volta)
     k.gesto('helena', T('tem um bloco que', .15), 'apresentar', 1.2)
 
     b = T('se você só tocar', -.14)
@@ -304,7 +312,9 @@ def p02():
     c.plano('proximo', 'bloco-comecar', *quadro(k, *c.p(400, 330), 1130), ate=T('e este número', -.1))
     detalhe = quadro(k, *c.p(380, 270), 780)
     c.plano('detalhe', 'bloco-comecar', *detalhe, de=T('e este número', .42), ate=T('então quantos pulos', -.084), entra=.52)
-    c.plano('conjunto', 'moldura', de=T('então quantos pulos', .44), entra=.52)
+    c.plano('conjunto', 'moldura', de=T('então quantos pulos', .44), entra=.52, ate=mais(verde, -.58))
+    c.plano('proximo', 'palco', *quadro(k, *c.p(1000, 341), 842), de=mais(verde, -.58), ate=mais(verde, .26))
+    c.plano('proximo', 'ator-sapo', *quadro(k, *c.p(1044, 393), 510), de=mais(verde, .26))
 
     c = k.cena(d, None, elenco=['helena']).montar(AULA, GUIA, 'lagoa', parte='dois')
     lisa(c)
@@ -331,6 +341,9 @@ def p02():
 # ── Parte 3 · Mais vezes ───────────────────────────────────────────────────────────────────
 def p03():
     k = quarto()
+    # Bip da própria tomada entre "Funcionou?" e "Toque". Preservar o T inteiro.
+    k.r['tratamentoVoz'] = dict(sha256='585a533208fc1a1f1885eeee05caa8d62a768620004285dd4c6ce2a1a9dfdac7',
+                                tempos=[[31.69, 31.69], [32.34, 32.22], [32.49, 32.49]], silenciar=[[32.03, 32.21]])
     k.r['situacoes'] = [dict(acao='repetir com blocos iguais faz uma fila comprida', ilustracao='bloco-fila-1-2'), dict(acao='o número do Repetir muda quantas vezes', ilustracao='gaveta-vezes-3')]
 
     a = T('eu podia pôr', -.12)
@@ -342,7 +355,10 @@ def p03():
     c.parte('selo-rodando', f'{AULA}-selo-rodando', de=verde)
     sapo(c, T('pulou e pulou', .1), T('pulou de novo', .02))
     c.mao(T('pulou e pulou', -1.4), (verde, c.p(*VERDE), True), sai=mais(verde, .3), fora=(1500, 1110))
-    c.plano('conjunto', 'helena')
+    volta = T('agora ele quer pular', .01)
+    c.plano('proximo', 'palco', *quadro(k, *c.p(1000, 341), 721), ate=mais(verde, .24))
+    c.plano('proximo', 'ator-sapo', *quadro(k, *c.p(1037, 390), 483), de=mais(verde, .24), ate=volta)
+    c.plano('conjunto', 'helena', de=volta)
     k.gesto('helena', T('agora ele quer pular', .1), 'comemorar', 1.2)
 
     # A fila é só uma ideia da Helena: ela cresce até sair do quadro.
@@ -425,6 +441,9 @@ def p03():
 # ── Parte 4 · O sino no fim ────────────────────────────────────────────────────────────────
 def p04():
     k = quarto()
+    # "Olha" já começa aos 29,88 s. A pausa precisa vir antes da vogal.
+    k.r['tratamentoVoz'] = dict(sha256='afd14664ffa4a98ccb493fcf40579cd2e042924ac4bfc9c9c7177bd300f1703e',
+                                tempos=[[29.44, 29.44], [30.38, 29.88], [30.48, 30.26], [30.53, 30.53]])
     k.r['situacoes'] = [dict(acao='o botão vermelho para o jogo que não tem fim', ilustracao='bloco-sempre-3'), dict(acao='o sino fora do Repetir toca uma vez só, no fim', ilustracao='bloco-sino-3')]
 
     # No cumprimento, só a Helena. O Estúdio entra na fala seguinte.
@@ -490,9 +509,10 @@ def p04():
     c.plano('conjunto', 'moldura', ate=T('sem parar toque', .4))
     c.plano('proximo', 'palco', *palco, de=T('sem parar toque', .9), ate=T('depois toque no', -.3), entra=.5)
     c.plano('proximo', 'bloco-comecar', *perto, de=T('depois toque no', .2), ate=T('quando será que', -.3), entra=.5)
-    c.plano('conjunto', 'moldura', de=T('quando será que', .2), ate=T('olha o palco', .7), entra=.5)
-    c.plano('proximo', 'palco', *palco, de=T('olha o palco', 1.2), ate=T('três pulos e', .6), entra=.5)
-    c.plano('conjunto', 'moldura', de=T('três pulos e', 1.05), entra=.45)
+    c.plano('conjunto', 'moldura', de=T('quando será que', .2), ate=mais(verde, -.16), entra=.5)
+    c.plano('proximo', 'palco', *quadro(k, *c.p(1000, 341), 842), de=mais(verde, -.16), ate=mais(verde, .34))
+    c.plano('proximo', 'ator-sapo', *quadro(k, *c.p(1040, 390), 504), de=mais(verde, .34), ate=mais(toca, 1.01))
+    c.plano('proximo', 'bloco-sino', *quadro(k, *c.p(309, 316), 658), de=mais(toca, 1.01))
 
     c = k.cena(f, None, elenco=['helena']).montar(AULA, GUIA, 'lagoa', parte='dois')
     lisa(c)
@@ -506,7 +526,7 @@ def p04():
     jogo, acaba = rodar(c, verde, 3, depois=.2)
     sinos(c, mais(acaba, .1))
     clique, botao = verificar(c, ver)
-    guiar(c, T('agora é a sua vez', .1), mais(verde, -.3), ver, clique, [(abre, p, True), (pega, t, True), *jogo, (clique, botao, True)])
+    guiar(c, T('agora é a sua vez', .1), mais(verde, -.3), ver, clique, [(abre, p, True), (pega, t, True), *jogo, (clique, botao, True)], proximo=True)
     k.fechar(ID + '4')
 
 
@@ -534,15 +554,22 @@ def p05():
     voltas = [T('pula e toca', .03, i) for i in (1, 2, 3)]
     roda(c, 'verde', VERDE, .64, T('olha o palco', .02), mais(verde, .18))
     c.parte('selo-rodando', f'{AULA}-selo-rodando', de=verde, ate=mais(voltas[2], .95))
-    sapo(c, *voltas)
+    # Retomada antes da pergunta do Zappy. Só o último pulo recebe o sino.
+    antes = [T('o sino tocou', .03 + .58 * i) for i in range(3)]
+    sapo(c, *antes, *voltas)
+    sinos(c, mais(antes[-1], .51), prefixo='sai-retomada-')
     pula_e_toca(c, voltas)
     no_bloco(c, 'tres-pulos', 'pular', T('três pulos e', .25), T('três sinos o', -.03))
     no_bloco(c, 'tres-sinos', 'sinodentro', T('três sinos o', 0))
     c.mao(T('eu seguro o sino', -.15), *leva, sai=mais(solta, .3), fora=(1300, 1110), id='mao-leva')
     c.mao(T('olha o palco', .02), (verde, c.p(*VERDE), True), sai=mais(verde, .3), fora=(1500, 1110))
-    c.plano('conjunto', 'moldura', ate=T('eu seguro o sino', -.12))
+    c.plano('proximo', 'ator-sapo', *quadro(k, *c.p(1040, 389), 527), ate=T('o sino tocou', 2.5))
+    c.plano('conjunto', 'moldura', de=T('o sino tocou', 2.5), ate=T('eu seguro o sino', -.12))
     c.plano('proximo', 'bloco-comecar', *quadro(k, *c.p(400, 330), 1130), de=T('eu seguro o sino', .36), ate=T('quantas vezes ele', -.35), entra=.48)
-    c.plano('conjunto', 'moldura', de=T('quantas vezes ele', .15), entra=.5)
+    c.plano('conjunto', 'moldura', de=T('quantas vezes ele', .15), ate=mais(verde, -.12), entra=.5)
+    c.plano('proximo', 'palco', *quadro(k, *c.p(1000, 341), 842), de=mais(verde, -.12), ate=mais(verde, .45))
+    c.plano('proximo', 'ator-sapo', *quadro(k, *c.p(1040, 389), 511), de=mais(verde, .45), ate=T('três pulos e', .16))
+    c.plano('proximo', 'bloco-sinodentro', *quadro(k, *c.p(315, 287), 654), de=T('três pulos e', .16))
 
     b = T('agora é a sua vez', .02)
     c = k.cena(a, b)
@@ -587,7 +614,7 @@ def p05():
           (fim, c.p(x + w * .76, y + z * .72), True), sai=mais(fim, .3), fora=(1410, 1110))
     palco = mais(verde, -.3)
     c.plano('conjunto', 'helena', ate=mais(palco, -.5))
-    c.plano('proximo', 'palco', *perto_do_palco(c), de=palco, ate=mais(envia, -.63), entra=.5)
+    c.plano('proximo', 'palco', *perto_do_palco(c, True), de=palco, ate=mais(envia, -.63), entra=.5)
     c.plano('proximo', 'contorno-enviar', *quadro(k, *c.p(1058, 74), 640), de=envia, ate=confirma, entra=.63)
     c.plano('proximo', 'verificar-janela', *quadro(k, *c.p(640, 414), 808), de=confirma)
     k.fechar(ID + '5')

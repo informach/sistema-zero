@@ -259,6 +259,8 @@ export const cenaView3DSource = `
     grid.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
     var lines = new THREE.Mesh(grid, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
     lines.raycast = function () {};
+    // A grade é do chão: sem isto ela entrava depois das figuras e riscava o rosto delas.
+    lines.renderOrder = -1;
     return lines;
   }
 

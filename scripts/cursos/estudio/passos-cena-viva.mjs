@@ -111,6 +111,19 @@ async function percorrer(slug) {
   const jogo = () =>
     p.frames().find((f) => f !== p.mainFrame() && f.url() !== 'about:blank') ?? p.frames().at(-1)
   const espera = (ms = 450) => p.waitForTimeout(ms)
+  /** Onde está cada grupo solto na mesa, na medida da própria mesa (rolar a tela não muda). */
+  const grupos = () =>
+    p.locator(`${MESA} > g.blocklyDraggable`).evaluateAll((l) =>
+      Object.fromEntries(
+        l
+          .filter((g) => !g.closest('.blocklyFlyout'))
+          .map((g) => {
+            const { e: x, f: y } = g.transform.baseVal.consolidate().matrix
+            const tipo = [...g.classList].find((c) => c.startsWith('sz_'))
+            return [g.dataset.id, { tipo, x, y }]
+          }),
+      ),
+    )
   const fazer = {
     fantasma: () => p.locator('.sz-cv-fantasma').first().tap({ force: true }),
     bandeira: async () => {
@@ -126,7 +139,18 @@ async function percorrer(slug) {
       const nomes = (await naGaveta.allTextContents()).join(' | ')
       const alvo = naGaveta.filter({ hasText: bloco }).first()
       if (!(await alvo.count())) throw Error(`gaveta ${nome} sem ${bloco}: ${nomes}`)
+      const antes = await grupos()
       await alvo.tap({ position: { x: 36, y: 32 } })
+      await espera(700)
+      // O bloco novo encaixa, e quem já estava na mesa não sai do lugar.
+      const depois = await grupos()
+      for (const [id, { tipo, x, y }] of Object.entries(antes)) {
+        const g = depois[id]
+        if (g && Math.hypot(g.x - x, g.y - y) > 1)
+          throw Error(
+            `${tipo} escorregou de ${[x, y].map(Math.round)} para ${[g.x, g.y].map(Math.round)}`,
+          )
+      }
     },
     bloco: (tipo, qual = 0) =>
       p

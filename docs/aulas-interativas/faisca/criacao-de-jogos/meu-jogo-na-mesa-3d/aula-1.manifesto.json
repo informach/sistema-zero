@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: Perto, longe e em cima\n\nOi! Olha a minha mesa: tem um ursinho, uma bola, um copo e um livro. O ursinho está em cima do livro. O copo está bem perto dele. E a bola está longe, lá na ponta. Vou mudar uma coisa. Olha a bola andando… Agora ela está perto ou longe do ursinho? Ficou perto! Eu mudei a bola de lugar, e o ursinho nem saiu dali. Hoje o seu jogo também vai ficar em cima de uma mesa. É o mesmo gato, a mesma estrela e os mesmos blocos. Toque na bandeira verde e, depois, toque no gato. Descubra se ele fica perto ou longe da estrela.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a07-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/meu-jogo-na-mesa-3d.storyboard.md."
+      "plannedVideo": "Título: Perto, longe e em cima\n\nOi! Olha a minha mesa: tem um ursinho, uma bola, um copo e um livro. O ursinho está em cima do livro. O copo está bem perto dele. E a bola está longe, lá na ponta. Vou mudar uma coisa. Olha a bola andando… Agora ela está perto ou longe do ursinho? Ficou perto! Eu mudei a bola de lugar, e o ursinho nem saiu dali. Agora, mostra com os braços comigo: bem perto... e bem longe! Hoje o seu jogo também vai ficar em cima de uma mesa. É o mesmo gato, a mesma estrela e os mesmos blocos. Olha o gato: ele está longe da estrela. Toque na bandeira verde e, depois, toque no gato. Será que ele chega perto dela?\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a07-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/meu-jogo-na-mesa-3d.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Sua vez! Toque na bandeira verde e, depois, no gato. Ele ficou perto ou longe da estrela?"
+        "text": "Sua vez! Toque na bandeira verde e, depois, no gato. Ele chegou perto da estrela?"
       }
     },
     {
@@ -45,7 +45,7 @@
             "files": {
               "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Meu jogo na mesa 3D</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
               "style.css": "",
-              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 2, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 1);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:gato\",\n        com: [\"pronta:estrela\"],\n        fazer: function (eu) {\n          eu.estrela();\n          eu.som(\"palma\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 0, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 3);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:gato\",\n        com: [\"pronta:estrela\"],\n        fazer: function (eu) {\n          eu.estrela();\n          eu.som(\"palma\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
             },
             "extraFiles": [],
             "assets": [],
@@ -63,7 +63,7 @@
                       "elenco": [
                         {
                           "quem": "pronta:gato",
-                          "coluna": 2,
+                          "coluna": 0,
                           "linha": 2
                         },
                         {
@@ -82,7 +82,7 @@
                           {
                             "type": "cv:command",
                             "method": "andar",
-                            "args": ["direita", "1"]
+                            "args": ["direita", "3"]
                           }
                         ]
                       },
@@ -134,7 +134,7 @@
                 "casas": [
                   {
                     "quem": "pronta:gato",
-                    "coluna": 2,
+                    "coluna": 0,
                     "linha": 2
                   },
                   {
@@ -157,7 +157,7 @@
                         "type": "sz_cv_andar",
                         "fields": {
                           "SETA": "direita",
-                          "CASAS": "1"
+                          "CASAS": "3"
                         }
                       }
                     },
