@@ -46,7 +46,7 @@ Todas as correções abaixo já estão na fonte e nos derivados regenerados. Os 
 **Correção.** Os temas da OLITEF e as cenas da atividade ficam (elas estão no código e no avaliador), mas cada ideia agora parte do que a criança conhece e do repertório do Guia:
 - emprestar é tratado como **combinado** entre amigos (Dedé sem fichas para o suco), com o contraste "emprestar não é dar de presente" e a passagem concreta do dia (o sol se põe e nasce de novo);
 - o governo é **quem cuida da praça, das ruas e das escolas** e pede fichas emprestadas para consertar o parquinho; a criança só segue a seta e diz onde as fichas chegaram, e a regra vem da aula 4: a caixa só guarda, quem recebe emprestado combina devolver;
-- o cartão é **um pedacinho da barraca de limonada** que Debinha ajudou a montar; ele vale mais num dia de sol e menos num dia de chuva, e amanhã "é um talvez", na linguagem de certeza e possibilidade da Matemática da faixa (EF01MA20);
+- o cartão representa **a parte da Debinha na barraca de limonada**. Na brincadeira, seu valor pode subir, cair ou continuar igual, na linguagem de certeza e possibilidade da Matemática da faixa (EF01MA20);
 - o lugar da negociação começa pela **feira de laranjas** (o que se vende e o lugar onde quem vende encontra quem compra) e só depois passa à feira de cartões.
 
 ### 4. Faltavam situação, motivo e surpresa em vários clipes
@@ -121,8 +121,9 @@ Todas as correções abaixo já estão na fonte e nos derivados regenerados. Os 
 
 ### Aula 6 · Conhecer uma participação
 
-- **Clipe 1, Um valor que pode mudar.** Ver o achado 3. O "talvez" ganha um motivo que a criança entende (sol e chuva) e o clipe termina em "dá para prometer que amanhã o cartão vai valer mais?".
-- **Clipe 2, O lugar da negociação.** Ver o achado 3. A feira de laranjas ensina a distinção; a feira de cartões fica com a criança, com duas pausas de 3 s e nenhum contorno.
+- **Um valor que pode mudar.** O Dedé apresenta a barraca. A estrela identifica o cartão que representa a parte da Debinha. Cinco fichas ficam à vista como referência. No caminho do sol, entra uma. No da chuva, sai uma. A criança aponta primeiro a fileira com menos e depois a com mais. Helena também explica que o valor pode continuar igual. O tempo é um recurso da brincadeira.
+- **O lugar da negociação.** Retomar os donos e a barraca antes da fala da Debinha. Quando a laranja vai para a sacola, a feira fica no mesmo lugar. A criança aplica essa distinção ao cartão e à feira de cartões, com uma pausa para cada escolha.
+- **Faça você.** Conferir os grupos em uma fileira cada, todos com fichas na mesma escala. Manter a ordem das alternativas do vídeo. Os dois momentos preservam os critérios de correção do manifesto. Testar respostas incorretas, nova tentativa e conclusão em celular, tablet e computador.
 
 ## Coerência entre os materiais
 
@@ -145,7 +146,7 @@ A escuta da voz gerada (as direções são ponto de partida de ensaio), a duraç
 
 A BNCC não tem Educação financeira como matéria. O que cada aula cobre, e até onde, está em [ALINHAMENTO.md](../../ALINHAMENTO.md). A OLITEF ainda não recebe esta idade: cada storyboard mostra a linha da matriz do curso como preparação de base.
 
-O Zappy entrou em um clipe de cada aula. Na 2.1 ele tenta desenhar com a bola; na 5.1 observa o presente e deixa o pedido de empréstimo para o Dedé. Nas demais, faz a pergunta que a criança faria.
+O Zappy entrou em um clipe de cada aula. Na 2.1 ele tenta desenhar com a bola; na 5.1 observa o presente e deixa o pedido de empréstimo para o Dedé. Na 6.1, Helena pergunta ao Zappy se dá para garantir o valor de amanhã. Nas demais, ele faz a pergunta que a criança faria.
 
 **Fica para depois.** Os títulos "O lugar da negociação" e "Conhecer uma participação" soam adultos para a faixa. Eles também estão na apostila, nas bibliotecas e nos roteiros de áudio já gerados, então a troca precisa ser feita em todos de uma vez, pelo workflow completo do curso.
 
