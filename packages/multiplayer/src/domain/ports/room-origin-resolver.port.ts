@@ -2,6 +2,7 @@ import type { MultiplayerErrorCode, MultiplayerManifest } from '@sistemazero/cor
 import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
 import type { RoomOriginRequest } from '@sistemazero/multiplayer-client/room-protocol'
 import type { MultiplayerActor } from '../actor'
+import type { SchoolStandingProof } from './school-play.port'
 
 /**
  * O espaço que a fonte reservou para o que a sala vai usar (no projeto salvo, as regras e o projeto
@@ -30,6 +31,11 @@ export interface ResolvedRoomOrigin {
    * sala). Só exibição: nada decide por ele. Ausente na publicação (o nome mora no Mural).
    */
   readonly title?: string | null
+  /**
+   * Multiplayer na escola: a turma de agora do aluno que a fonte do rascunho da aula perguntou
+   * antes de ler a cópia. A regra de abrir usa a MESMA resposta (uma consulta só por abertura).
+   */
+  readonly schoolStanding?: SchoolStandingProof
 }
 
 export type RoomOriginResolution =

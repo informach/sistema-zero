@@ -8,7 +8,11 @@ import type {
   SeatParticipant,
   SeatPolicyRoom,
 } from '../../domain/ports/hosting-policy.port'
-import { type SchoolPlay, SchoolPlayUnavailable } from '../../domain/ports/school-play.port'
+import {
+  type SchoolPlay,
+  SchoolPlayUnavailable,
+  type SchoolStandingProof,
+} from '../../domain/ports/school-play.port'
 
 /** A prova da turma vale no máximo isto (como a da criança): sem reconferir, o lugar acaba. */
 export const SCHOOL_PROOF_TTL_MS = 15 * 60_000
@@ -53,6 +57,7 @@ export class SchoolHostingPolicy implements HostingPolicy {
     origin: SeatPolicyRoom['origin']
     language: 'javascript' | 'python'
     now: Date
+    schoolStanding?: SchoolStandingProof
   }): Promise<HostingDecision> {
     const { actor, origin } = input
     if (!actor.school) {
@@ -68,13 +73,19 @@ export class SchoolHostingPolicy implements HostingPolicy {
     )
       return refused('HOSTING_UNAVAILABLE')
     // A sala nasce com a turma da cópia, que tem de ser a turma de agora do aluno (quem é dela
-    // entra; o resto, não).
-    return this.standing(
-      { institutionId: actor.school.institutionId, profileId: actor.subjectId },
-      actor.school.sessionId,
-      { institutionId: origin.institutionId, classId: origin.classId },
-      input.now,
+    // entra; o resto, não). A resposta que a fonte da cópia obteve nesta abertura vale se for da
+    // MESMA escola, aluno e sessão; senão, pergunta de novo.
+    const who = { institutionId: actor.school.institutionId, profileId: actor.subjectId }
+    const room = { institutionId: origin.institutionId, classId: origin.classId }
+    const proof = input.schoolStanding
+    if (
+      proof &&
+      proof.institutionId === actor.school.institutionId.toLowerCase() &&
+      proof.profileId === actor.subjectId.toLowerCase() &&
+      proof.sessionId === actor.school.sessionId.toLowerCase()
     )
+      return this.decide(who, proof.standing, room, input.now)
+    return this.standing(who, actor.school.sessionId, room, input.now)
   }
 
   async authorizeContinuation(input: {
@@ -198,6 +209,16 @@ export class SchoolHostingPolicy implements HostingPolicy {
       if (error instanceof SchoolPlayUnavailable) return refused('SERVICE_UNAVAILABLE')
       throw error
     }
+    return this.decide(who, standing, room, now)
+  }
+
+  /** A decisão sobre uma resposta do serviço das escolas: a turma da sala e o tempo do tablet. */
+  private decide(
+    who: { institutionId: string; profileId: string },
+    standing: Awaited<ReturnType<SchoolPlay['standing']>>,
+    room: SchoolRoomScope,
+    now: Date,
+  ): HostingDecision {
     if (!standing.allowed)
       return refused(standing.reason === 'session_ended' ? 'ACCESS_ENDED' : 'SPACE_FORBIDDEN')
     const mine = { institutionId: who.institutionId.toLowerCase(), classId: standing.classId }

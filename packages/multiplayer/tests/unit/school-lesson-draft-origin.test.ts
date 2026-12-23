@@ -263,6 +263,12 @@ describe('origem "rascunho da aula da escola": só o do próprio aluno, conferid
       profileId: s.actor.subjectId,
     })
     expect(result.room.manifest.kernelHash).toBe(COMMITTED_KERNEL_HASH)
+    // A resposta do serviço das escolas vai junto, para a regra de abrir não perguntar de novo.
+    expect(result.room.schoolStanding).toMatchObject({
+      institutionId: SCHOOL,
+      profileId: s.actor.subjectId,
+      standing: { allowed: true, classId: CLASS_A },
+    })
     expect(s.storage.reads.sort()).toEqual(
       [s.draft.manifestKey, ...s.draft.parts.map((part) => part.storageKey)].sort(),
     )

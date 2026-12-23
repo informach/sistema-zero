@@ -81,8 +81,9 @@ export class SchoolLessonDraftResolver {
     // A turma de agora do aluno, ANTES de ler qualquer byte: a cópia é da turma dele.
     if (!this.deps.school) return { ok: false, reason: 'SERVICE_UNAVAILABLE' }
     let classId: string
+    let standing: Awaited<ReturnType<SchoolPlay['standing']>>
     try {
-      const standing = await this.deps.school.standing({
+      standing = await this.deps.school.standing({
         institutionId: school.institutionId,
         profileId,
         sessionId: school.sessionId,
@@ -177,12 +178,27 @@ export class SchoolLessonDraftResolver {
       sourceHash,
       profileId,
     }
-    return compileSealedOrigin(this.deps, {
+    const resolution = await compileSealedOrigin(this.deps, {
       document,
       jsonBytes,
       origin,
       projectId: blockId,
       signal,
     })
+    // A regra de abrir usa a MESMA resposta do serviço das escolas (uma consulta só).
+    return resolution.ok
+      ? {
+          ok: true,
+          room: {
+            ...resolution.room,
+            schoolStanding: {
+              institutionId: school.institutionId,
+              profileId,
+              sessionId: school.sessionId.toLowerCase(),
+              standing,
+            },
+          },
+        }
+      : resolution
   }
 }

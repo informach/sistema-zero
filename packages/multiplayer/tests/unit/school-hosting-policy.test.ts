@@ -446,6 +446,51 @@ describe('a regra de entrada na sala da turma', () => {
   })
 })
 
+describe('abrir a sala da turma com uma consulta só', () => {
+  test('a resposta que a fonte da cópia obteve vale só para a mesma sessão, e decide igual', async () => {
+    const proof = {
+      institutionId: SCHOOL,
+      profileId: BRUNO,
+      sessionId: SESSION,
+      standing: allowed(CLASS_A),
+    }
+    const { play, asked } = playWith(allowed(CLASS_A))
+    const policy = new SchoolHostingPolicy({ base: familyPolicy(), school: play })
+    const open = (schoolStanding: typeof proof, origin = draftOrigin(BRUNO)) =>
+      policy.authorizeRoom({
+        actor: schoolActor(BRUNO),
+        origin,
+        language: 'javascript',
+        now: NOW,
+        schoolStanding,
+      })
+    expect(await open(proof)).toMatchObject({ allowed: true, school: { classId: CLASS_A } })
+    expect(asked).toEqual([])
+    // A mesma resposta não abre a cópia de outra turma nem com o tempo do tablet acabado.
+    expect(await open(proof, draftOrigin(BRUNO, SCHOOL, CLASS_B))).toEqual({
+      allowed: false,
+      reason: 'SPACE_FORBIDDEN',
+    })
+    expect(await open({ ...proof, standing: allowed(CLASS_A, -1) })).toEqual({
+      allowed: false,
+      reason: 'ACCESS_ENDED',
+    })
+    expect(await open({ ...proof, standing: { allowed: false, reason: 'switched_off' } })).toEqual({
+      allowed: false,
+      reason: 'SPACE_FORBIDDEN',
+    })
+    expect(asked).toEqual([])
+    // De outra sessão, outro aluno ou outra escola: a regra pergunta de novo.
+    for (const other of [
+      { ...proof, sessionId: JULIA },
+      { ...proof, profileId: JULIA },
+      { ...proof, institutionId: OTHER_SCHOOL },
+    ])
+      await open(other)
+    expect(asked).toHaveLength(3)
+  })
+})
+
 describe('a reconferência da sala da turma', () => {
   const opened = (school: OpenedRoom['school']): OpenedRoom => ({
     roomId: '77777777-7777-4777-a777-777777777777',

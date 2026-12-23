@@ -250,6 +250,7 @@ export class RoomService {
       origin,
       language: manifest.engine.language,
       now,
+      ...(resolved.schoolStanding ? { schoolStanding: resolved.schoolStanding } : {}),
     })
     if (!decision.allowed) return refuse(decision.reason)
     // Só o rascunho da aula abre a sala da turma, e ele só abre a sala da turma da mesma escola.
