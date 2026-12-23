@@ -82,22 +82,12 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         titulo: 'Primeiro e depois',
         elenco: [HELENA, ZAPPY],
         cenario: 'quarto-claro',
-        objetos: [
-          'tablet',
-          'palco-praia',
-          'gato',
-          'lampada',
-          'estrela',
-          'pe',
-          'meia',
-          'tenis',
-          'bandeira-verde',
-        ],
+        objetos: ['tablet', 'palco-praia', 'gato', 'pe', 'meia', 'tenis', 'bandeira-verde'],
         fala: `[upbeat, welcoming voice] Oi! Eu sou a Helena, e aqui a gente faz jogos de verdade.
 
 [pleased, lively voice] Este é o Zappy, o vaga-lume. Eu também quero fazer um jogo! [short pause] Vai fazer, Zappy!
 
-[engaging, energetic, conversational voice] Nestas aulas, você vai fazer um gato pular, acender uma luz e pegar estrelas. Primeiro a gente assiste, e depois é você quem brinca.
+[engaging, energetic, conversational voice] Hoje você vai montar um jogo com este gatinho! Ele sabe andar e pular. E você escolhe quantos passos ele dá! Primeiro a gente assiste, e depois é você quem brinca.
 
 [upbeat, encouraging voice] Vamos começar?
 
@@ -135,28 +125,28 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'convite',
           ),
           l(
-            'você vai fazer um gato pular,',
+            'Hoje você vai montar um jogo',
             'conjunto',
-            'Três cartões entram, um em cada frase: o gato no ar, a lâmpada acesa e a estrela.',
+            'Só o gatinho do jogo na praia. A câmera se aproxima dele, sem revelar a ordem das ações.',
             [h('apresentar')],
-            'cartões que já entraram',
+            'praia',
             'mostrar o que ela vai fazer',
-            ['cartoes-do-curso', 'aparecer'],
+            ['palco-praia', 'aparecer'],
           ),
           l(
             'depois é você quem brinca.',
             'próximo',
-            'Uma mão de criança toca no cartão do gato, e o gato dá um pulo.',
+            'O gatinho dá um pulo no lugar. Ainda não mostramos a partida.',
             [h('apresentar')],
-            'os outros cartões',
+            'Helena',
             'explicar como é a aula',
             ['gato', 'mover'],
-            'cartao-gato',
+            'palco-praia',
           ),
           l(
             'Olha o meu pé.',
             'detalhe',
-            'Os cartões saem. O pé da Helena, descalço, no centro; a meia e o tênis ao lado, separados.',
+            'A praia sai. O pé da Helena, descalço, no centro; a meia e o tênis ao lado, separados.',
             [h('apontar-d')],
             'pé',
             'situar',
@@ -399,7 +389,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Toque na bandeira que pisca na mesa.',
             'conjunto',
-            'Só a bandeira tracejada pisca. Um alvo por vez: ela, a gaveta azul e a bandeira verde, na ordem da fala.',
+            'A mão toca a bandeira tracejada e aparece o Começar. Ela abre a gaveta azul e toca nas pegadas. O Andar encaixa. Um destaque por vez, no controle real.',
             [],
             'Helena e palco',
             'os toques na ordem',
@@ -409,7 +399,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Agora toque na bandeira verde, em cima do jogo.',
             'conjunto',
-            'O anel passa para a bandeira verde. O gato continua parado.',
+            'A mão toca a bandeira verde sobre o palco. O gato anda uma casa.',
             [],
             'mesa e gato',
             'como o jogo começa',
@@ -419,7 +409,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Toque em Verificar projeto.',
             'próximo',
-            'O botão Verificar projeto, igual ao da aula, aparece embaixo do Estúdio e pulsa uma vez.',
+            'A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, abaixo do editor. A faixa permanece presa à tela.',
             [h('apontar-d')],
             'Estúdio',
             'como terminar a parte',
@@ -428,7 +418,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           ),
         ],
         terminaEm:
-          'mesa vazia com a bandeira tracejada, gato parado na primeira casa e botão Verificar projeto à vista',
+          'Começar e Andar encaixados e Verificar projeto em destaque na faixa de objetivos',
       },
       {
         titulo: 'E depois, pula',
@@ -453,7 +443,9 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [interested, animated voice] Olha a fila de blocos. O de cima acontece primeiro. O de baixo vem depois.
 
-[curious] Então, o que o gato faz por último? Aponta para o bloco!
+[curious] Qual dos dois blocos azuis mostra o que o gato faz por último?
+
+[pleased, lively voice] É o Pular! Olha a setinha pra cima. O gato anda e, por último, pula!
 
 [upbeat, encouraging voice] Agora é a sua vez! Ponha o Pular embaixo do Andar e toque na bandeira verde. Funcionou? Toque em Verificar projeto.`,
         linhas: [
@@ -526,9 +518,19 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'fila-de-blocos',
           ),
           l(
+            'É o Pular!',
+            'detalhe',
+            'Só depois da pausa, o contorno acende na seta para cima do Pular, embaixo do Andar.',
+            [],
+            'fila de blocos',
+            'confirmar a resposta',
+            ['bloco-pular', 'contorno-progressivo'],
+            'fila-de-blocos',
+          ),
+          l(
             'Agora é a sua vez!',
             'conjunto',
-            'A Helena volta. O Pular some da mesa: ficam o Começar e o Andar, como no jogo da criança.',
+            'A Helena volta. A mão abre a gaveta azul, toca na seta para cima e o Pular encaixa sob o Andar. A mão toca a bandeira verde. O gato anda e pula. A câmera acompanha a mão até Verificar projeto na faixa Objetivos do projeto.',
             [h('apresentar')],
             'palco',
             'passar a vez',
@@ -536,7 +538,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'estudio',
           ),
         ],
-        terminaEm: 'Começar e Andar na mesa, espaço vazio embaixo pulsando de leve e gato parado',
+        terminaEm: 'os três blocos e Verificar projeto à direita na faixa de objetivos do Estúdio',
       },
       {
         titulo: 'O gato do seu jeito',
@@ -564,7 +566,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [upbeat, encouraging voice] Agora é a sua vez! Escolha o número e toque na bandeira verde. Mudou de ideia? Pode trocar de novo.
 
-[pleased, lively voice] Quando ficar do seu jeito, toque em Enviar meu projeto. Vai aparecer uma pergunta, e aí você toca em Enviar.`,
+[pleased, lively voice] Quando ficar do seu jeito, toque em Enviar meu projeto. Como foi montar o seu jogo? Se quiser, conte pra gente! Se aparecer o microfone, toque em Falar. Conte do seu jeito e toque em Parar. O que você falou vira texto. [short pause] Você também pode deixar a caixinha vazia. Pra mandar o jogo, toque em Enviar.`,
         linhas: [
           l(
             'O gato anda e pula, e foi você quem montou!',
@@ -617,7 +619,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Mudou de ideia? Pode trocar de novo.',
             'conjunto',
-            'O menu dos números abre e fica aberto, sem nenhum escolhido.',
+            'A mão mostra o número do Andar e a bandeira verde. O menu reabre e fecha antes do envio.',
             [h('apresentar')],
             'palco',
             'dar segurança para mudar',
@@ -627,7 +629,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'toque em Enviar meu projeto.',
             'próximo',
-            'O botão Enviar meu projeto aparece embaixo do Estúdio e pulsa. Depois, a janela com o botão Enviar.',
+            'A câmera aproxima a barra superior do Estúdio, mantendo os controles vizinhos. A mão toca em Enviar meu projeto, ao lado de Reduzir. A janela de confirmação abre com a pergunta opcional sobre a brincadeira. Quando há permissão, a mão indica Falar e Parar e o texto aparece. A câmera mostra onde enviar mesmo sem escrever.',
             [h('apontar-d')],
             'Estúdio',
             'como terminar a aula',
@@ -635,8 +637,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'botao-enviar',
           ),
         ],
-        terminaEm:
-          'o Estúdio com o menu dos números aberto e o botão Enviar meu projeto à vista; Helena olhando para a câmera',
+        terminaEm: 'a confirmação com Enviar em destaque, sobre o Estúdio',
       },
     ],
   },

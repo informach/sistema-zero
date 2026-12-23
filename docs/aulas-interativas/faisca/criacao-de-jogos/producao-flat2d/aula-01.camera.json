@@ -2,9 +2,8 @@
   "criacao-de-jogos-faisca-a01-p01": {
     "Oi! Eu sou a Helena,": "Helena no centro, da cintura para cima, e acena.",
     "Este é o Zappy, o vaga-lume.": "Abrir para o quarto. O Zappy entra entre a janela e a estante, longe da mão da Helena.",
-    "Nestas aulas,": "Parede lisa, sem janela nem estante, para os cartões ficarem sozinhos.",
-    "você vai fazer um gato pular,": "Um cartão por frase. O gato pula em “pular”, a lâmpada acende em “acender uma luz” e a estrela entra em “pegar estrelas”.",
-    "depois é você quem brinca.": "Aproximar dos três cartões, com a Helena fora do quadro. O dedo toca o lado do gato, sem cobrir o rosto, e ele pula.",
+    "Hoje você vai montar um jogo": "Mostrar apenas o gato do jogo na praia. Aproximar quando a Helena fala da escolha dos passos.",
+    "depois é você quem brinca.": "O gato dá um pulo no lugar na praia, sem mostrar a sequência do jogo.",
     "Vamos começar?": "Voltar à Helena. Os braços descem antes do corte.",
     "Olha o meu pé.": "O pé descalço no painel, com a meia e o tênis afastados dele.",
     "a meia ou o tênis?": "Cada peça dá um pulinho quando é falada. Depois, três segundos sem nada se mexer.",
@@ -22,7 +21,9 @@
     "Este bloco, com as pegadas, é o Andar.": "A mão para embaixo do número do Andar, à direita do Pular. Nenhum bloco fica tapado.",
     "e ele encaixa sozinho!": "O toque, o encaixe e a saída da mão, com os dois blocos à vista.",
     "O que vai acontecer quando a gente tocar nela?": "Blocos, bandeira verde e gato no mesmo quadro. Três segundos parados.",
-    "Agora é a sua vez!": "A mesa volta vazia, com a bandeira tracejada piscando."
+    "Agora é a sua vez!": "A mesa volta vazia, com a bandeira tracejada piscando.",
+    "Abra a gaveta azul e toque nas pegadas.": "Depois do toque na bandeira tracejada, a mão abre Mover e toca no Andar. O bloco encaixa. A mão toca a bandeira verde do palco.",
+    "Toque em Verificar projeto.": "Aproximar a faixa Objetivos do projeto sem deslocar o botão. A mão toca à direita em Verificar projeto."
   },
   "criacao-de-jogos-faisca-a01-p03": {
     "O seu gato já anda!": "O gato anda uma casa, com a Helena ao lado.",
@@ -32,6 +33,17 @@
     "ele encaixa embaixo do Andar.": "O Pular sai da gaveta e encaixa. A mão sai de cima.",
     "O de cima acontece primeiro.": "O Andar acende sozinho; em “o de baixo”, é a vez do Pular.",
     "o que o gato faz por último?": "Nenhum bloco em destaque por três segundos.",
-    "Agora é a sua vez!": "O Pular some da mesa: ficam o Começar e o Andar, como no jogo da criança."
+    "Agora é a sua vez!": "Começar e Andar já estão na mesa. A mão abre a gaveta azul, toca no Pular e depois na bandeira verde.",
+    "É o Pular!": "Só depois dos três segundos, contornar o Pular com a seta para cima. Repassar os blocos na ordem da fala.",
+    "Toque em Verificar projeto.": "Aproximar a faixa Objetivos do projeto sem deslocar o botão. A mão toca à direita em Verificar projeto."
+  },
+  "criacao-de-jogos-faisca-a01-p04": {
+    "Olha este número, no bloco Andar.": "Aproximar o campo de quantidade e tocar no dois.",
+    "Conta comigo": "Mostrar a bandeira verde, o avanço em duas casas e o pulo.",
+    "Mostra nos dedos!": "Helena em plano médio. Três segundos para a criança escolher.",
+    "Escolha o número": "Mostrar campo, menu, escolha e bandeira, um alvo por vez.",
+    "toque em Enviar meu projeto.": "Aproximar a barra superior com Recomeçar, Reduzir e o botão azul com avião.",
+    "Como foi montar o seu jogo?": "Manter o enquadramento durante a gravação opcional. Mostrar Falar, Parar, exemplo de texto e a opção de enviar em branco.",
+    "Pra mandar o jogo, toque em Enviar.": "Destacar e tocar o botão Enviar da janela, ao lado de Cancelar."
   }
 }
