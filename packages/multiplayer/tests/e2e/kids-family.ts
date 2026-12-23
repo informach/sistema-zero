@@ -43,6 +43,7 @@ import { multiplayerHostingRoutes } from '../../../members/src/interfaces/http/r
 import { studioMultiplayerRoomRuntimeRoutes } from '../../../members/src/interfaces/http/routes/studio-multiplayer-room-runtime.routes'
 import { multiplayerSessionProof } from '../../../members/src/multiplayer-session-proof.composition'
 import { availablePort, type GatewayAuth } from '../helpers/gateway-process'
+import type { S3Storage } from './s3-storage'
 
 export const AUTH_ISSUER = 'sz-ensaio-auth'
 export const AUTH_AUDIENCE = 'sz-ensaio'
@@ -305,6 +306,12 @@ export async function startKidsApp(input: {
    * política do app é montada no `next build`: o CI compila com as mesmas origens.
    */
   readonly pythonFrameOrigins?: readonly string[]
+  /**
+   * O bucket UGC do R2 (a aula do tablet): o armazenamento S3 do ensaio atrás da porta única, no
+   * caminho `/<bucket>/` (path-style, o `R2_S3_ENDPOINT` de QA). O Estúdio da aula grava o rascunho
+   * por PUT assinado nele, e o BFF lê e assina a cópia da sala.
+   */
+  readonly storage?: S3Storage
 }): Promise<KidsApp> {
   const origin = `http://127.0.0.1:${input.publicPort}`
   const port = await availablePort()
@@ -331,6 +338,15 @@ export async function startKidsApp(input: {
       MULTIPLAYER_FAMILY_CONTROLS: 'on',
       // O socket sai pela porta única (a mesma origem das páginas).
       MULTIPLAYER_SOCKET_URL: origin,
+      ...(input.storage
+        ? {
+            R2_ACCOUNT_ID: 'ensaio',
+            R2_ACCESS_KEY_ID: input.storage.accessKeyId,
+            R2_SECRET_ACCESS_KEY: input.storage.secretAccessKey,
+            R2_UGC_BUCKET: input.storage.bucket,
+            R2_S3_ENDPOINT: origin,
+          }
+        : {}),
       ...(input.pythonFrameOrigins?.length
         ? { STUDIO_PYTHON_FRAME_ORIGINS: JSON.stringify(input.pythonFrameOrigins) }
         : {}),
@@ -347,6 +363,9 @@ export async function startKidsApp(input: {
     idleTimeout: 120,
     async fetch(request, server) {
       const url = new URL(request.url)
+      // O bucket UGC (path-style): vai ao armazenamento com o `Host` que foi assinado.
+      if (input.storage && url.pathname.startsWith(`/${input.storage.bucket}/`))
+        return input.storage.proxy(request, url)
       if (url.pathname.startsWith('/multiplayer/v1/socket/')) {
         if (request.headers.get('upgrade')?.toLowerCase() !== 'websocket')
           return new Response('upgrade', { status: 426 })

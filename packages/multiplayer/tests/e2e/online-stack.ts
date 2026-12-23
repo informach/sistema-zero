@@ -49,12 +49,9 @@ import { studioContentFingerprint } from '@sistemazero/core/creations'
 import { STUDIO_SEALED_STORAGE_READER } from '@sistemazero/core/creations/studio-sealed-storage'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { createDisposableServices } from '../../../../scripts/multiplayer/disposable-services'
-import {
-  encodeSchoolNickname,
-  schoolTabletCookieNames,
-} from '../../../member-shell/src/lib/school-tablet'
 import type { CallOpts, GatewayResponse } from '../../../member-shell/src/server/gateway'
 import { labProject } from '../../../studio/e2e/fixtures/multiplayer-editor-lab/labProject'
+import { gameTwoDManifest } from '../../../studio/src/official-extensions/game-2d/manifest'
 import {
   parseWorld3dMapRequest,
   readWorld3dMapReport,
@@ -66,6 +63,7 @@ import {
 } from '../../../studio-runtime/src/world3d-map'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import {
+  availablePort,
   type GatewayAuth,
   jwtFor,
   MEMBER_SHELL_SECRET,
@@ -92,12 +90,15 @@ import {
   studyCode,
 } from './kids-family'
 import { kidsPythonInputs, startKidsPythonRuntime } from './kids-python'
+import { startS3Storage } from './s3-storage'
 import {
   type SchoolInstitutions,
   type SchoolPupil,
+  schoolDeviceCode,
   schoolPupil,
   startSchoolInstitutions,
 } from './school-class'
+import { grantSchoolSeats, startLessonMembers } from './school-lesson'
 
 // As rotas do BFF são do servidor do Next (`server-only`); aqui o processo já é o servidor.
 Bun.plugin({
@@ -123,6 +124,17 @@ const SCHOOL = KIDS && process.env.MP_ONLINE_STACK_SCHOOL === '1'
 /** A aula e o bloco do Estúdio do rascunho da autora (o editor do ensaio os recebe na URL). */
 const SCHOOL_LESSON = 'a1000000-0000-4000-8000-0000000000a1'
 const SCHOOL_BLOCK = 'b1000000-0000-4000-8000-0000000000b1'
+/**
+ * A aula do tablet (`MP_ONLINE_STACK_SCHOOL_LESSON=1`, `school-lesson.ts`): a autora abre a sala pela
+ * página real do Estúdio da aula, com o Members real das aulas, o armazenamento S3 do ensaio no
+ * lugar do R2 e a atividade que a professora mandou. O curso, a primeira aula e a atividade.
+ */
+const LESSON = SCHOOL && process.env.MP_ONLINE_STACK_SCHOOL_LESSON === '1'
+const SCHOOL_COURSE = 'c1000000-0000-4000-8000-0000000000c1'
+const SCHOOL_FIRST_LESSON = 'a0000000-0000-4000-8000-0000000000a0'
+const SCHOOL_ACTIVITY = 'd1000000-0000-4000-8000-0000000000d1'
+/** O segredo HMAC do consumidor `institutions` na borda (a vaga da escola no Members). */
+const INSTITUTIONS_SECRET = `segredo-hmac-da-escola-do-ensaio-${crypto.randomUUID()}`
 
 const cleanups: (() => Promise<void>)[] = []
 async function shutdown(code: number): Promise<never> {
@@ -248,8 +260,35 @@ if (schoolInstitutions) {
   const institutions = schoolInstitutions
   cleanups.push(() => institutions.stop())
 }
+// A aula do tablet: o bucket UGC é o armazenamento S3 do ensaio, atrás da porta única do app Kids.
+const s3 = LESSON ? await startS3Storage() : null
+if (s3) {
+  const started = s3
+  cleanups.push(() => started.stop())
+}
+// A borda sobe depois do Members das aulas, que já precisa do endereço dela.
+const reservedGatewayPort = LESSON ? await availablePort() : undefined
+const lessonMembers =
+  LESSON && auth && process.env.MP_TEST_DATABASE_URL
+    ? await startLessonMembers({
+        adminDatabaseUrl: process.env.MP_TEST_DATABASE_URL,
+        auth,
+        gatewayUrl: `http://127.0.0.1:${reservedGatewayPort}`,
+        kidsOrigin,
+        courseId: SCHOOL_COURSE,
+        firstLessonId: SCHOOL_FIRST_LESSON,
+        lessonId: SCHOOL_LESSON,
+        blockId: SCHOOL_BLOCK,
+        initialProject: lessonGame(),
+      })
+    : null
+if (LESSON && !lessonMembers) throw new Error('A aula do tablet precisa do Auth e do Postgres.')
+if (lessonMembers) {
+  const started = lessonMembers
+  cleanups.push(() => started.stop())
+}
 const rooms = await startRooms({
-  savedProjectStorageBaseUrl: storage.base,
+  savedProjectStorageBaseUrl: s3 ? `${kidsOrigin}/${s3.bucket}/` : storage.base,
   ...(schoolInstitutions
     ? { school: { institutionsUrl: schoolInstitutions.url, token: schoolInstitutions.token } }
     : {}),
@@ -263,7 +302,22 @@ const gatewayAuth: GatewayAuth | undefined = auth ?? undefined
 const gatewayOptions = {
   socketOrigins: KIDS ? [editorOrigin, kidsOrigin] : [editorOrigin],
   ...(gatewayAuth ? { auth: gatewayAuth } : {}),
-  ...(members ? { members: { url: members.url, internalToken: members.internalToken } } : {}),
+  // Na aula do tablet, as rotas `/members/*` da borda vão ao Members real das aulas.
+  ...(lessonMembers
+    ? { members: lessonMembers }
+    : members
+      ? { members: { url: members.url, internalToken: members.internalToken } }
+      : {}),
+  ...(LESSON && schoolInstitutions
+    ? {
+        institutions: {
+          url: schoolInstitutions.url,
+          internalToken: schoolInstitutions.internalToken,
+          hmacSecret: INSTITUTIONS_SECRET,
+        },
+      }
+    : {}),
+  ...(reservedGatewayPort ? { port: reservedGatewayPort } : {}),
   // O Python da sala pela página do Kids: o acesso de cada pedido na saída (diagnóstico no CI).
   ...(kidsPython ? { accessLog: true } : {}),
 }
@@ -531,6 +585,7 @@ if (KIDS && auth) {
     auth,
     memberShellSecret: MEMBER_SHELL_SECRET,
     pythonFrameOrigins: kidsPython ? [kidsPython.origin] : [],
+    ...(s3 ? { storage: s3 } : {}),
   })
   const app = kids
   cleanups.push(() => app.stop())
@@ -541,6 +596,49 @@ if (KIDS && auth) {
  * e o rascunho do bloco da aula da autora no armazenamento (a cópia que a sala sela ao abrir).
  */
 const escola = schoolInstitutions && auth ? await seedSchool(auth, schoolInstitutions) : null
+// A aula do tablet: a professora mandou a aula para o 5º A, e cada aluno tem a vaga da escola.
+if (LESSON && escola && schoolInstitutions) {
+  schoolInstitutions.assign({
+    activityId: SCHOOL_ACTIVITY,
+    classId: escola.classA,
+    className: escola.autora.className,
+    courseId: SCHOOL_COURSE,
+    courseTitle: 'Jornada do ensaio',
+    lessonId: SCHOOL_LESSON,
+    lessonTitle: 'A coleta da turma',
+  })
+  await grantSchoolSeats({
+    gatewayUrl: gateway.url,
+    institutionsSecret: INSTITUTIONS_SECRET,
+    institutionId: escola.institutionId,
+    profileIds: [escola.autora.profileId, escola.colega.profileId, escola.outra.profileId],
+  })
+}
+
+/**
+ * O jogo do bloco do Estúdio da aula: o JavaScript do Jogo 2D do laboratório (a coleta), sem o
+ * Multiplayer (o modelo de aula não o traz; a autora o põe na aba "Jogar com a turma").
+ */
+function lessonGame(): Record<string, unknown> {
+  const game = labProject()
+  return {
+    formatVersion: 2,
+    id: SCHOOL_BLOCK,
+    name: 'Coleta da turma',
+    createdAt: 1,
+    updatedAt: 1,
+    kind: 'classic',
+    mode: 'bridge',
+    programmingLanguage: 'javascript',
+    files: game.files,
+    assets: [],
+    ir: null,
+    blocksState: null,
+    installedExtensions: [
+      { id: gameTwoDManifest.id, version: gameTwoDManifest.version, installedAt: 1 },
+    ],
+  }
+}
 async function seedSchool(service: AuthService, institutions: SchoolInstitutions) {
   const institutionId = crypto.randomUUID()
   const classA = crypto.randomUUID()
@@ -741,8 +839,10 @@ async function schoolEditorRoute(request: Request, url: URL): Promise<Response> 
 
 /** As rotas do ensaio da escola (chamadas pelo teste, nunca pelo navegador). */
 async function schoolRoute(url: URL, request: Request): Promise<Response> {
-  if (!escola || !schoolInstitutions || !kids) return new Response('sem a escola', { status: 404 })
+  if (!escola || !schoolInstitutions || !kids || !auth)
+    return new Response('sem a escola', { status: 404 })
   const institutions = schoolInstitutions
+  const service = auth
   try {
     // O rascunho que a autora guardou no Estúdio da aula (a bancada do Python manda o projeto
     // aberto): a próxima revisão confirmada do mesmo bloco.
@@ -766,25 +866,32 @@ async function schoolRoute(url: URL, request: Request): Promise<Response> {
         blockId: SCHOOL_BLOCK,
         nickname: escola.autora.nickname,
         profileId: escola.autora.profileId,
+        // A aula do tablet: a autora entra num tablet novo pela página real e abre a aula pela
+        // atividade que a professora mandou.
+        ...(LESSON
+          ? {
+              origin: kids.origin,
+              activityId: SCHOOL_ACTIVITY,
+              deviceCode: await schoolDeviceCode(service, escola.autora),
+              badgeCode: escola.autora.badgeCode,
+            }
+          : {}),
       })
+    // As perguntas do Members ao serviço das escolas sobre a liberação da aula.
+    if (url.pathname === '/ensaio/escola/liberacoes')
+      return Response.json({ questions: institutions.assignmentQuestions })
     if (url.pathname === '/ensaio/escola/aluno') {
       const who = url.searchParams.get('quem')
       const pupil = who === 'colega' ? escola.colega : who === 'outra' ? escola.outra : null
       if (!pupil) return new Response('quem', { status: 400 })
-      const names = schoolTabletCookieNames('sz_kids', true)
+      // O aluno entra num tablet NOVO do navegador pela página real: o código de preparar o tablet
+      // (gerado agora no Auth, vale 10 minutos) e o código do crachá dele.
       return Response.json({
         origin: kids.origin,
         nickname: pupil.nickname,
         profileId: pupil.profileId,
-        sessionId: pupil.sessionId,
-        cookies: [
-          { name: names.deviceCookie, value: pupil.deviceToken },
-          { name: names.accessCookie, value: pupil.accessToken },
-          {
-            name: names.nicknameCookie,
-            value: encodeSchoolNickname(pupil.sessionId, pupil.nickname),
-          },
-        ],
+        deviceCode: await schoolDeviceCode(service, pupil),
+        badgeCode: pupil.badgeCode,
       })
     }
     // As salas da turma da autora, como a equipe vê no app Escola (o serviço das escolas pergunta).

@@ -4,6 +4,7 @@ import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { type Browser, expect, type Frame, type Page, test } from '@playwright/test'
 import { build, type PreviewServer, preview } from 'vite'
+import { enterSchoolTablet, type SchoolTabletPupil } from '../e2e/fixtures/school-tablet-entry'
 import { PYTHON_PGZERO_AUTHORING_COLORS } from './fixtures/multiplayer-python-authoring/program'
 
 /**
@@ -430,24 +431,11 @@ test('o colega da turma joga pelo tablet a sala do Turtle aberta na aba "Jogar c
   await room.getByRole('button', { name: 'Abrir a sala online' }).click()
   await expect(room).toHaveAttribute('data-phase', 'lobby', { timeout: 120_000 })
 
-  // O colega da turma: as páginas reais do tablet, com a sessão do crachá emitida pelo Auth.
-  const pupil = await ensaio<{
-    origin: string
-    nickname: string
-    cookies: { name: string; value: string }[]
-  }>('/ensaio/escola/aluno?quem=colega')
-  const context = await browser.newContext()
-  await context.addCookies(
-    pupil.cookies.map((cookie) => ({
-      ...cookie,
-      url: pupil.origin,
-      secure: true,
-      httpOnly: true,
-      sameSite: 'Lax' as const,
-    })),
-  )
-  const colega = await context.newPage()
+  // O colega da turma: entra pela entrada real do tablet (o Auth emite a sessão do crachá).
+  const pupil = await ensaio<SchoolTabletPupil>('/ensaio/escola/aluno?quem=colega')
+  const colega = await (await browser.newContext()).newPage()
   const colegaErrors = watch(colega, 'colega')
+  await enterSchoolTablet(colega, pupil)
   await colega.goto(`${pupil.origin}/escola/salas`)
   const card = colega.getByRole('listitem').filter({ hasText: `Sala de ${autora.nickname}` })
   await expect(card).toBeVisible({ timeout: 30_000 })
