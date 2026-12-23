@@ -83,7 +83,7 @@ Duração estimada: 64 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Oi! Hoje” | detalhe | Gato e estrela no início. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 1 | “Oi! Hoje” | médio da professora | Mostrar a Helena sozinha no centro desde o primeiro quadro. Depois do aceno, abrir o plano para mostrar o Estúdio ao lado dela. | Helena `aceno` | parede | cumprimentar a criança antes de retomar o caminho |
 | 2 | “Vamos lembrar” | detalhe | Retomar os dois Andar da aula anterior. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 3 | “Vou tocar na bandeira verde.” | próximo | Percorrer as três casas e esperar em silêncio. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 4 | “O Começar manda” | detalhe | Mostrar o grupo de movimento separado do espaço para a reação. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |

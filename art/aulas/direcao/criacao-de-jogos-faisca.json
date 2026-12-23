@@ -2202,8 +2202,8 @@
       "planos": [
         {
           "ancora": "Oi! Hoje",
-          "plano": "detalhe",
-          "alvo": "palco",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
           "transicao": "continuidade"
         },
         {
@@ -2288,9 +2288,8 @@
       "eventos": [
         {
           "ancora": "Oi! Hoje",
-          "alvo": "palco",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "Gato e estrela no início."
+          "alvo": "helena",
+          "pose": "aceno"
         },
         {
           "ancora": "Vamos lembrar",
