@@ -221,6 +221,16 @@ export interface SchoolAccessRepository {
   }): Promise<{ idleExpiresAt: Date; expiresAt: Date; nickname: string } | null>
   endSessionOfDevice(deviceTokenHash: string, now: Date): Promise<void>
   validateSession(claim: SchoolSessionClaim, profileId: string, now: Date): Promise<boolean>
+  /**
+   * Multiplayer na escola (23/12/2026): a sessão do crachá pelo id, a escola e o perfil (o serviço
+   * de salas guarda só esses). Aberta com as MESMAS regras da borda (`validateSession`): no prazo,
+   * sem ficar parada, o tablet e o crachá em uso, o aluno ainda matriculado. `endsAt` é o teto da
+   * sessão (o tempo do tablet); `null` quando não está aberta.
+   */
+  schoolPlaySession(
+    input: { institutionId: string; profileId: string; sessionId: string },
+    now: Date,
+  ): Promise<{ endsAt: Date } | null>
   checkTicket(input: {
     codeHash: string
     birthDate: string

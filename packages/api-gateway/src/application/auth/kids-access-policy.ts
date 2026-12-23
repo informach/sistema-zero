@@ -141,6 +141,40 @@ const KIDS_MULTIPLAYER_ROUTES: readonly { method: string; pattern: RegExp }[] = 
   { method: 'POST', pattern: new RegExp(`^/multiplayer/v1/admissions/${MP_UUID}/cancel$`) },
 ]
 
+/**
+ * Multiplayer na escola (23/12/2026): a sala da turma no tablet, caminho a caminho. O aluno do
+ * crachá vê as salas da turma, pede para entrar (sem convite: a sala da turma não tem link), vê e
+ * cancela o pedido, entra, joga, denuncia e sai; quem abriu a sala decide os pedidos, vê quem está e
+ * tira da sala. Fora, de propósito: abrir sala (`POST /multiplayer/v1/rooms`, a origem da escola
+ * ainda não existe) e os convites por código (`invitations`). Quem é da turma decide o serviço (pelo
+ * serviço das escolas), nunca a borda.
+ */
+const SCHOOL_MULTIPLAYER_ROUTES: readonly { method: string; pattern: RegExp }[] = [
+  { method: 'GET', pattern: /^\/multiplayer\/v1\/school\/class-rooms$/ },
+  { method: 'POST', pattern: new RegExp(`^/multiplayer/v1/school/rooms/${MP_UUID}/requests$`) },
+  { method: 'GET', pattern: new RegExp(`^/multiplayer/v1/school/rooms/${MP_UUID}/outcome$`) },
+  {
+    method: 'POST',
+    pattern: new RegExp(`^/multiplayer/v1/rooms/${MP_UUID}/(seats|connect|close|reports)$`),
+  },
+  {
+    method: 'GET',
+    pattern: new RegExp(
+      `^/multiplayer/v1/rooms/${MP_UUID}/(artifact|admissions|participants|roster)$`,
+    ),
+  },
+  {
+    method: 'POST',
+    pattern: new RegExp(`^/multiplayer/v1/rooms/${MP_UUID}/admissions/${MP_UUID}/(approve|deny)$`),
+  },
+  {
+    method: 'POST',
+    pattern: new RegExp(`^/multiplayer/v1/rooms/${MP_UUID}/participants/${MP_UUID}/kick$`),
+  },
+  { method: 'GET', pattern: new RegExp(`^/multiplayer/v1/admissions/${MP_UUID}$`) },
+  { method: 'POST', pattern: new RegExp(`^/multiplayer/v1/admissions/${MP_UUID}/cancel$`) },
+]
+
 /** Marco B (B3): as atividades da escola no "Para fazer" de casa (só `GET`). */
 const LEARNER_SCHOOL_ACTIVITIES = '/institutions/learner/school-activities'
 const SCHOOL_ACTIVITY = '/institutions/school-student/activities'
@@ -243,7 +277,8 @@ const SCHOOL_ATTEMPT_ROUTE =
  * E5: as rotas do aluno no tablet da escola, exatas: a lista "Da escola", abrir a atividade, ler os
  * recados e mandar um recado. Lote K: a tentativa da escola na atividade da biblioteca. C2: o player
  * comum da aula pelos caminhos nativos da lista acima (as três rotas da aula do E6 saíram). C4: o
- * mural da escola (`SCHOOL_WALL_ROUTES`). G1b: o ranking da turma (`SCHOOL_CLASS_RANKING`). Nada
+ * mural da escola (`SCHOOL_WALL_ROUTES`). G1b: o ranking da turma (`SCHOOL_CLASS_RANKING`). A sala
+ * de jogo da turma (`SCHOOL_MULTIPLAYER_ROUTES`, Multiplayer na escola). Nada
  * mais do Members (área dos pais, compras, criações livres, Minha lista) nem do Hub, do Helpdesk ou
  * do Arquipélago.
  */
@@ -256,6 +291,12 @@ function schoolStudentMayAccess(pathname: string, method: string): boolean {
   if (SCHOOL_PLAYER_ROUTES.some((route) => route.method === method && route.pattern.test(pathname)))
     return true
   if (SCHOOL_WALL_ROUTES.some((route) => route.method === method && route.pattern.test(pathname)))
+    return true
+  if (
+    SCHOOL_MULTIPLAYER_ROUTES.some(
+      (route) => route.method === method && route.pattern.test(pathname),
+    )
+  )
     return true
   const match = ACTIVITY_ROUTE.exec(pathname)
   if (!match) return false

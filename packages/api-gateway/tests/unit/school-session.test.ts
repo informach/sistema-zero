@@ -42,6 +42,61 @@ const student: KidsSessionClaim = {
 }
 const base = '/institutions/school-student/activities'
 
+describe('Multiplayer na escola: a sala da turma pelo crachá', () => {
+  const ROOM = '6ac2a696-3b2f-4c74-9c4d-5b4dae07a232'
+  const REQUEST = '7bd3b7a7-4c3a-4d85-8d5e-6c5ebf18b343'
+  test('alcança a lista da turma, o pedido, o fim e a sala, cada um com o seu método', () => {
+    const subject = randomUUID()
+    for (const [method, path] of [
+      ['GET', '/multiplayer/v1/school/class-rooms'],
+      ['POST', `/multiplayer/v1/school/rooms/${ROOM}/requests`],
+      ['GET', `/multiplayer/v1/school/rooms/${ROOM}/outcome`],
+      ['POST', `/multiplayer/v1/rooms/${ROOM}/seats`],
+      ['POST', `/multiplayer/v1/rooms/${ROOM}/connect`],
+      ['POST', `/multiplayer/v1/rooms/${ROOM}/close`],
+      ['POST', `/multiplayer/v1/rooms/${ROOM}/reports`],
+      ['GET', `/multiplayer/v1/rooms/${ROOM}/artifact`],
+      ['GET', `/multiplayer/v1/rooms/${ROOM}/roster`],
+      ['GET', `/multiplayer/v1/rooms/${ROOM}/admissions`],
+      ['POST', `/multiplayer/v1/rooms/${ROOM}/admissions/${REQUEST}/approve`],
+      ['POST', `/multiplayer/v1/rooms/${ROOM}/participants/${REQUEST}/kick`],
+      ['GET', `/multiplayer/v1/admissions/${REQUEST}`],
+      ['POST', `/multiplayer/v1/admissions/${REQUEST}/cancel`],
+    ] as const)
+      expect({ method, path, ok: kidsMayAccess(school, path, method, subject) }).toEqual({
+        method,
+        path,
+        ok: true,
+      })
+  })
+
+  test('não abre sala (a origem da escola espera), não usa convite nem a supervisão', () => {
+    const subject = randomUUID()
+    for (const [method, path] of [
+      ['POST', '/multiplayer/v1/rooms'],
+      ['POST', `/multiplayer/v1/rooms/${ROOM}/invitations`],
+      ['POST', '/multiplayer/v1/invitations/resolve'],
+      ['POST', '/multiplayer/v1/invitations/request'],
+      ['POST', '/multiplayer/v1/school/class-rooms'],
+      ['GET', `/multiplayer/v1/school/rooms/${ROOM}/requests`],
+      ['POST', `/multiplayer/v1/school/rooms/nao-e-uuid/requests`],
+      ['GET', `/multiplayer/v1/guardian/children/${subject}/rooms`],
+      ['GET', '/multiplayer/v1/admin/rooms'],
+      ['POST', `/multiplayer/internal/v1/school/rooms/${ROOM}/close`],
+    ] as const)
+      expect({ method, path, ok: kidsMayAccess(school, path, method, subject) }).toEqual({
+        method,
+        path,
+        ok: false,
+      })
+    // A criança da família não alcança as rotas da sala da turma.
+    expect(kidsMayAccess(student, '/multiplayer/v1/school/class-rooms', 'GET', subject)).toBe(false)
+    expect(
+      kidsMayAccess(student, `/multiplayer/v1/school/rooms/${ROOM}/requests`, 'POST', subject),
+    ).toBe(false)
+  })
+})
+
 describe('a política da sessão do crachá (E5)', () => {
   test('alcança só as quatro rotas do aluno, cada uma com o seu método', () => {
     const subject = randomUUID()

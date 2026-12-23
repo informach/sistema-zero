@@ -27,6 +27,8 @@ import { randomBytes, randomUUID } from 'node:crypto'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
+import { HOSTING_DECISIONS_PATH } from '@sistemazero/core/multiplayer/hosting-decision'
+import { PLAY_PEOPLE_PATH } from '@sistemazero/core/multiplayer/invitation'
 import postgres from 'postgres'
 import { migrateAuthDatabase } from '../../../auth/scripts/migrate'
 import { ProfileAggregate } from '../../../auth/src/domain/profile/profile.aggregate'
@@ -36,12 +38,15 @@ import { createDbConnection } from '../../../auth/src/infrastructure/persistence
 import { profiles } from '../../../auth/src/infrastructure/persistence/drizzle/schema'
 import { DrizzleUserRepository } from '../../../auth/src/infrastructure/persistence/drizzle/user.repository'
 import { createBunPasswordHasher } from '../../../auth/src/infrastructure/security/bun-password-hasher'
+import { AuthorizeMultiplayerRoomRuntimeService } from '../../../members/src/application/studio/authorize-multiplayer-room-runtime.service'
 import { MultiplayerHostingService } from '../../../members/src/application/studio/multiplayer-hosting.service'
 import { MultiplayerPlayPeopleService } from '../../../members/src/application/studio/multiplayer-play-people.service'
 import { AccessDeniedError } from '../../../members/src/domain/entitlement/entitlement.errors'
+import type { StudioRuntimePolicy } from '../../../members/src/domain/studio/runtime-policy'
 import type { Env as MembersEnv } from '../../../members/src/infrastructure/config/env'
 import { resolveStudioFreeActor } from '../../../members/src/interfaces/http/auth'
 import { multiplayerHostingRoutes } from '../../../members/src/interfaces/http/routes/multiplayer-hosting.routes'
+import { studioMultiplayerRoomRuntimeRoutes } from '../../../members/src/interfaces/http/routes/studio-multiplayer-room-runtime.routes'
 import { multiplayerSessionProof } from '../../../members/src/multiplayer-session-proof.composition'
 import { availablePort, type GatewayAuth } from '../helpers/gateway-process'
 
@@ -170,15 +175,28 @@ export async function startAuth(adminDatabaseUrl: string): Promise<AuthService> 
 export interface PlayMembers {
   readonly url: string
   readonly token: string
+  /** O token interno que a borda injeta nas rotas `/members/*` (o ambiente do jogo da sala). */
+  readonly internalToken: string
   stop(): Promise<void>
 }
 
 /**
  * O Members da sala: a rota privada, os serviços e as provas no Auth são os do Members; só o
  * direito do editor, as chaves dos pais e o tempo do dia (o banco do Members) ficam de mentira.
+ * Com `runtimePolicy` (o Python do ensaio, `kids-python.ts`), também a rota do ambiente do jogo
+ * Python da sala (`/members/internal/studio/multiplayer-room-runtime`), com o serviço do Members.
  */
-export async function startPlayMembers(auth: AuthService): Promise<PlayMembers> {
+export async function startPlayMembers(
+  auth: AuthService,
+  runtimePolicy?: StudioRuntimePolicy,
+): Promise<PlayMembers> {
   const token = `token-da-regra-do-editor-do-ensaio-${randomUUID()}`
+  const internalToken = `token-interno-do-members-do-ensaio-${randomUUID()}`
+  // Sem política, a rota existe e recusa (como o Members sem catálogo aprovado).
+  const roomRuntime = studioMultiplayerRoomRuntimeRoutes({
+    service: runtimePolicy ? new AuthorizeMultiplayerRoomRuntimeService(runtimePolicy) : undefined,
+    internalToken,
+  })
   const proof = multiplayerSessionProof(
     { AUTH_BASE_URL: auth.url, AUTH_INTERNAL_TOKEN: auth.internalToken } as MembersEnv,
     () => new Date(),
@@ -211,11 +229,38 @@ export async function startPlayMembers(auth: AuthService): Promise<PlayMembers> 
   const server = Bun.serve({
     port: 0,
     hostname: '127.0.0.1',
-    fetch: (request) => routes.handle(request),
+    async fetch(incoming) {
+      // O corpo inteiro é lido ANTES de qualquer resposta. A borda reaproveita a conexão com o
+      // Members: um POST respondido sem ler o corpo (as rotas que este Members não tem, como o
+      // `/members/usage/heartbeat` da página da criança) deixava os bytes na conexão, e o pedido
+      // seguinte nela (o ambiente do jogo da sala) chegava corrompido e voltava 400 (CI 51422059140).
+      const body =
+        incoming.method === 'GET' || incoming.method === 'HEAD'
+          ? undefined
+          : await incoming.arrayBuffer()
+      const request = new Request(incoming.url, {
+        method: incoming.method,
+        headers: incoming.headers,
+        body,
+      })
+      const path = new URL(request.url).pathname
+      if (path === HOSTING_DECISIONS_PATH || path === PLAY_PEOPLE_PATH)
+        return routes.handle(request)
+      if (path !== '/members/internal/studio/multiplayer-room-runtime')
+        return Response.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
+      const response = await roomRuntime.handle(request)
+      // A recusa do ambiente do jogo da sala vai para a saída do ensaio (o BFF só repassa o código).
+      if (response.status !== 200)
+        console.error(
+          `[ensaio online] o Members recusou o ambiente da sala: ${response.status} ${await response.clone().text()}`,
+        )
+      return response
+    },
   })
   return {
     url: server.url.origin,
     token,
+    internalToken,
     async stop() {
       server.stop(true)
     },
@@ -299,6 +344,11 @@ export async function startKidsApp(input: {
   readonly gatewayUrl: string
   readonly auth: AuthService
   readonly memberShellSecret: string
+  /**
+   * As origens do executor Python que a página pode embutir (`STUDIO_PYTHON_FRAME_ORIGINS`). A
+   * política do app é montada no `next build`: o CI compila com as mesmas origens.
+   */
+  readonly pythonFrameOrigins?: readonly string[]
 }): Promise<KidsApp> {
   const origin = `https://127.0.0.1:${input.publicPort}`
   const port = await availablePort()
@@ -325,6 +375,9 @@ export async function startKidsApp(input: {
       MULTIPLAYER_FAMILY_CONTROLS: 'on',
       // O socket sai pela porta única (a mesma origem das páginas).
       MULTIPLAYER_SOCKET_URL: origin,
+      ...(input.pythonFrameOrigins?.length
+        ? { STUDIO_PYTHON_FRAME_ORIGINS: JSON.stringify(input.pythonFrameOrigins) }
+        : {}),
     },
     stdout: 'inherit',
     stderr: 'inherit',

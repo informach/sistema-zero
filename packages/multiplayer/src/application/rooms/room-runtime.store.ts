@@ -1,9 +1,10 @@
 import { MULTIPLAYER_LIMITS_V1, type MultiplayerManifest } from '@sistemazero/core/multiplayer'
 import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
+import type { SchoolRoomScope } from '@sistemazero/core/multiplayer/school-rooms'
 import { and, asc, desc, eq, gt, inArray, isNull, ne, or } from 'drizzle-orm'
 import { RoomRefusal } from '../../domain/room-refusal'
 import { RoomRepository } from '../../infrastructure/persistence/drizzle/room.repository'
-import { roomOriginOf } from '../../infrastructure/persistence/drizzle/room-origin'
+import { roomOriginOf, roomSchoolOf } from '../../infrastructure/persistence/drizzle/room-origin'
 import {
   admissionRequests,
   hostRoomLeases,
@@ -103,6 +104,8 @@ export interface OpenedRoom {
   recheckAt: Date | null
   /** Desde quando a sala está sem anfitrião (5.5); a retomada continua o mesmo prazo. */
   hostlessSince: Date | null
+  /** Multiplayer na escola: a turma da sala (`null`/ausente na sala da família). */
+  school?: SchoolRoomScope | null
 }
 
 export interface ConsumedSeat {
@@ -210,6 +213,7 @@ export class RoomRuntimeStore implements JournalStore {
         accessEnd: room.accessEnd,
         recheckAt: room.rightsRecheckAt,
         hostlessSince: room.hostlessSince,
+        school: roomSchoolOf(room),
       }
     })
   }
@@ -563,6 +567,7 @@ export class RoomRuntimeStore implements JournalStore {
           accessEnd: claimed.accessEnd,
           recheckAt: claimed.rightsRecheckAt,
           hostlessSince: claimed.hostlessSince,
+          school: roomSchoolOf(claimed),
         },
         durableSeq: claimed.durableTick,
         durableCursor: claimed.durableCursor,

@@ -224,6 +224,7 @@
     "./multiplayer/profile-revocation": "./src/multiplayer/profile-revocation.ts",
     "./multiplayer/guardian-rooms": "./src/multiplayer/guardian-rooms.ts",
     "./multiplayer/admin-rooms": "./src/multiplayer/admin-rooms.ts",
+    "./multiplayer/school-rooms": "./src/multiplayer/school-rooms.ts",
     "./creations/content-fingerprint": "./src/creations/content-fingerprint.ts",
     "./http/await-with-signal": "./src/http/await-with-signal.ts",
     "./security/sha256": "./src/security/sha256.ts",

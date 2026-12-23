@@ -118,6 +118,38 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   e as ações com motivo (`moderation_decisions`, só inserção). A busca chega pronta do BFF do
   Admin: `code`, `title` e `people` (ids achados no Auth), em OU; o Uso tira `excludeAccountIds`.
   `rooms.title` é o nome do projeto conferido na criação (`ResolvedRoomOrigin.title`), só exibição.
+- **Multiplayer na escola (23/12/2026, contrato `@sistemazero/core/multiplayer/school-rooms`,
+  migrations 0021 e 0022).** A sessão do crachá (`x-auth-kids-context: school`, a sessão e a escola
+  da claim, sem conta) vira `actor.school`; o lugar guarda `session_kind = 'school'`.
+  - **Regra de entrada:** `SchoolHostingPolicy` (por cima da regra da família) pergunta ao serviço
+    das escolas (`SchoolPlay`, `MP_INSTITUTIONS_URL` + `MP_SCHOOL_TOKEN`, a rota privada
+    `SCHOOL_ROOM_STANDING_PATH`) a turma de agora do aluno (matrícula ativa, o combinado ligado e a
+    sessão do crachá aberta no Auth) e aplica `schoolRoomAdmits`: a sala da turma
+    (`rooms.school_institution_id` + `school_class_id`, imutáveis pela guarda da 0022) só recebe o
+    aluno da MESMA escola e da MESMA turma, e o aluno da escola nunca entra na sala da família. O
+    Members nunca é perguntado pelo crachá. O lugar vale até o tempo do tablet (`sessionEndsAt`) e
+    no máximo 15 min; reconfere a cada 5 min. A sala da turma reconfere pelo AUTOR com a sessão que
+    ele guardou no lugar (`InvitationService.seatSession`): o tempo do tablet dele acabando fecha a sala.
+  - **Abrir sala pelo crachá segue FECHADO** (`authorizeRoom` recusa `HOSTING_UNAVAILABLE`): o tablet
+    não tem o "Guardado na sua conta" e o projeto de casa não vai para a escola. A origem própria (o
+    rascunho da aula) é contrato novo no Core e espera a aprovação da dona. O resto (a coluna, o
+    rótulo do crachá em `host_label` pela `decision.school`) já está pronto para ela.
+  - **O aluno** (`interfaces/http/school-api.ts`, `SCHOOL_HTTP_ROUTES`): `GET /v1/school/class-rooms`
+    (as salas abertas da turma, sem as dele e sem as que o tiraram; combinado desligado:
+    `{enabled: false}`), `POST /v1/school/rooms/:id/requests` (`InvitationService.requestInClass`:
+    sem convite, nasce `pending` com `guardian_via = 'school_class'` e `participant_audience =
+    'school'`; outra turma, outra escola ou sala fechada: `INVITE_INVALID`) e
+    `GET /v1/school/rooms/:id/outcome` (a escola encerrou ou tirou, nunca o motivo). A sala da turma
+    não tem convite (`issue` recusa) e o crachá não usa convite (`request` recusa).
+  - **A equipe** só pelo serviço das escolas (`/internal/v1/school/*`, o token do par, sem
+    `Authorization` nem `x-auth-*`): `rooms/query` (salas e registro por turma, com `until` em
+    Relatórios), `rooms/:id/close` e `rooms/:id/remove` (motivo pela régua do Core; sala de outra
+    turma ou escola: `INVITE_INVALID`) e `classes/switch-off` (o combinado desligado encerra as salas
+    abertas da turma). `SchoolRoomsService` grava o registro (`school_room_actions`, só inserção) na
+    MESMA transação da ação e avisa a sala aberta como o responsável. Fechamentos:
+    `school-closed` e `school-switched-off`.
+  - A sala da turma não aparece ao responsável (`GuardianRoomsService` filtra e recusa) e, no Admin,
+    o pedido do colega entra como `other` (o contrato do Admin não mudou).
 - **Ensaio das telas** (`tests/e2e/supervision-stack.ts`): o Família e o Admin de verdade contra o
   serviço, a borda e os BFFs reais (o `tsconfig.test.json` mapeia o `@/` do Admin para isso).
 - **Quem pode jogar** é só a porta `HostingPolicy`. Na construção, `ConstructionTeamPolicy` (só a

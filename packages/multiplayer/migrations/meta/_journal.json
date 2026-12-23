@@ -148,6 +148,20 @@
       "when": 1798039798600,
       "tag": "0020_admission_cancel_and_host_label",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1798049000253,
+      "tag": "0021_escola_salas_da_turma",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1798049013866,
+      "tag": "0022_escola_sala_da_turma_imutavel",
+      "breakpoints": true
     }
   ]
 }

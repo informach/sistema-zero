@@ -44,3 +44,55 @@ export const moderationDecisions = multiplayer.table(
     index('moderation_decision_time_idx').on(t.createdAt),
   ],
 )
+
+/**
+ * Multiplayer na escola (23/12/2026): o registro da turma. Cada vez que a equipe da escola encerra
+ * uma sala da turma ou tira um aluno dela (e cada sala que o combinado desligado encerra) grava a
+ * escola, a turma, a sala, quem fez (a conta, o papel conferido no serviço das escolas e o primeiro
+ * nome que a tela mostra), o motivo e a hora. Os apelidos do crachá ficam como eram na hora (a sala
+ * fechada some das listas). Só inserção: o registro não muda nem some. A borda grava a mesma ação na
+ * Auditoria do Admin.
+ */
+export const schoolRoomActions = multiplayer.table(
+  'school_room_actions',
+  {
+    id: uuid('id').primaryKey(),
+    kind: text('kind', { enum: ['close', 'remove'] }).notNull(),
+    institutionId: uuid('institution_id').notNull(),
+    classId: uuid('class_id').notNull(),
+    roomId: uuid('room_id').references(() => rooms.id, { onDelete: 'set null' }),
+    roomLabel: text('room_label').notNull(),
+    title: text('title'),
+    targetProfileId: uuid('target_profile_id'),
+    targetLabel: text('target_label'),
+    actorAccountId: uuid('actor_account_id').notNull(),
+    actorRole: text('actor_role', { enum: ['professor', 'coordenacao'] }).notNull(),
+    actorLabel: text('actor_label').notNull(),
+    reason: text('reason', {
+      enum: ['other-activity', 'room-behavior', 'other', 'switched-off'],
+    }).notNull(),
+    reasonText: text('reason_text'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check('school_room_action_kind_allowed', sql`(${t.kind} in ('close','remove')) is true`),
+    check(
+      'school_room_action_role_allowed',
+      sql`(${t.actorRole} in ('professor','coordenacao')) is true`,
+    ),
+    check(
+      'school_room_action_reason_shape',
+      sql`(${t.reason} in ('other-activity','room-behavior','other','switched-off') and (${t.reason} = 'other') = (${t.reasonText} is not null) and (${t.reasonText} is null or char_length(${t.reasonText}) between 1 and 200)) is true`,
+    ),
+    check(
+      'school_room_action_target_shape',
+      sql`((${t.kind} = 'remove') = (${t.targetProfileId} is not null) and (${t.targetProfileId} is null) = (${t.targetLabel} is null)) is true`,
+    ),
+    check(
+      'school_room_action_labels_length',
+      sql`(char_length(${t.roomLabel}) between 1 and 60 and char_length(${t.actorLabel}) between 1 and 60 and (${t.title} is null or char_length(${t.title}) between 1 and 60) and (${t.targetLabel} is null or char_length(${t.targetLabel}) between 1 and 60)) is true`,
+    ),
+    index('school_room_action_class_time_idx').on(t.institutionId, t.classId, t.createdAt),
+    index('school_room_action_room_idx').on(t.roomId),
+  ],
+)

@@ -6,6 +6,7 @@ import { z } from 'zod'
 import type { RoomRuntimeStore } from '../../application/rooms/room-runtime.store'
 import type { MultiplayerActor } from '../../domain/actor'
 import { RoomRefusal } from '../../domain/room-refusal'
+import { SCHOOL_HTTP_ROUTES } from '../../interfaces/http/school-api'
 import { SUPERVISION_HTTP_ROUTES } from '../../interfaces/http/supervision-api'
 import type { SocketAdmission } from '../socket/socket-admission'
 import { type AuthoritativeRoomDeps, createAuthoritativeRoomClass } from './authoritative-room'
@@ -238,8 +239,12 @@ export const ROOMS_HTTP_ROUTES: readonly (readonly [string, 'GET' | 'POST'])[] =
   ['/internal/v1/rooms/:roomId/recheck', 'POST'],
 ] as const)
 
-/** Tudo que o roteador repassa: as rotas das salas e as da supervisão (MP-47, MP-48). */
-export const SERVED_HTTP_ROUTES = Object.freeze([...ROOMS_HTTP_ROUTES, ...SUPERVISION_HTTP_ROUTES])
+/** Tudo que o roteador repassa: as rotas das salas, as da supervisão (MP-47, MP-48) e as da escola. */
+export const SERVED_HTTP_ROUTES = Object.freeze([
+  ...ROOMS_HTTP_ROUTES,
+  ...SUPERVISION_HTTP_ROUTES,
+  ...SCHOOL_HTTP_ROUTES,
+])
 
 /**
  * O servidor do serviço de salas: um único Bun.serve com o Colyseus (sockets das salas) e as rotas

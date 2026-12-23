@@ -4,6 +4,7 @@ import { createPintaLessonDraftCommit } from './routes/pinta-lesson-draft'
 import { createMuralPedidoGate } from './server/mural-pedido-gate'
 import { createShellContext, type ShellConfig, type ShellContext } from './server/shell-context'
 import 'server-only'
+import { getEnv } from './lib/env'
 import { createShellRoutes } from './routes'
 import { createArquipelagoRoutes } from './routes/arquipelago'
 import { createArquipelagoClubeRoutes } from './routes/arquipelago-clube'
@@ -27,6 +28,7 @@ import {
   createSchoolLessonCreationRoutes,
   createSchoolOriginLessonCreationRoutes,
 } from './routes/school-lesson-creations'
+import { createSchoolMultiplayerRoutes } from './routes/school-multiplayer'
 import { createSchoolOriginGalleryDeliveryRoutes } from './routes/school-origin-gallery-delivery'
 import { createSchoolOriginPintaDeliveryRoutes } from './routes/school-origin-pinta-delivery'
 import { createSchoolTabletRoutes } from './routes/school-tablet'
@@ -146,6 +148,11 @@ export function composeShell(context: ShellContext) {
     ...createSchoolPythonLanguageRoutes({ tablet: schoolTablet }),
     // C4: o mural da escola no tablet (o serviço das escolas decide; o BFF lê e confere os bytes).
     ...createSchoolWallRoutes({ tablet: schoolTablet, gateway }),
+    // Multiplayer na escola: a sala de jogo da turma no tablet (a sessão do crachá).
+    ...createSchoolMultiplayerRoutes({
+      tablet: schoolTablet,
+      socketUrl: () => getEnv().MULTIPLAYER_SOCKET_URL,
+    }),
     ...createShellRoutes({
       session,
       gateway,

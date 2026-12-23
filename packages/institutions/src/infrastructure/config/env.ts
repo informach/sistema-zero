@@ -1,5 +1,12 @@
 import { z } from 'zod'
 
+/** Vazia, só com espaços ou `pendente`: ausente (a variável pode existir no painel antes do valor). */
+function pendingAsAbsent(value: unknown): unknown {
+  if (typeof value !== 'string') return value
+  const trimmed = value.trim()
+  return trimmed === '' || trimmed.toLowerCase() === 'pendente' ? undefined : trimmed
+}
+
 /** URL aponta para o próprio computador? Entre serviços em deploy (e num e-mail), é erro. */
 function isLoopbackUrl(value: string): boolean {
   try {
@@ -104,6 +111,14 @@ const EnvSchema = z
     CLASS_SESSION_MAX_MINUTES: z.coerce.number().int().min(15).max(240).default(120),
     /** Entregas duráveis de identidade; produção sempre retoma as alterações de autoridade pendentes. */
     IDENTITY_SYNC_INTERVAL_MS: z.coerce.number().int().min(0).default(30_000),
+    /**
+     * Multiplayer na escola (23/12/2026): o endereço privado do serviço de salas e o token PRÓPRIO do
+     * par (o mesmo valor de `MP_SCHOOL_TOKEN` do `multiplayer`), usado nos dois sentidos. Sem os
+     * dois (vazios ou `pendente` contam como ausentes), as salas de jogo da escola ficam
+     * indisponíveis e a pergunta do serviço de salas não existe.
+     */
+    MULTIPLAYER_SCHOOL_URL: z.preprocess(pendingAsAbsent, z.string().url().optional()),
+    MULTIPLAYER_SCHOOL_TOKEN: z.preprocess(pendingAsAbsent, z.string().min(32).optional()),
   })
   .refine((env) => env.NODE_ENV !== 'production' || env.IDENTITY_SYNC_INTERVAL_MS > 0, {
     message: 'O reconciliador de identidade é obrigatório em produção',

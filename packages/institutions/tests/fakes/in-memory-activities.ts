@@ -12,13 +12,16 @@ import {
 import type { GatewayResult, LessonEvidenceCall } from '../../src/domain/invitation'
 import {
   type ContractRecord,
+  type SchoolClassPatch,
   type SchoolClassRecord,
   SchoolConflictError,
   type SchoolInstitution,
   type SchoolMemberRef,
   type SchoolRowLock,
   type SchoolRun,
+  type SchoolSpaceRepository,
   type SchoolStaffPerson,
+  type SchoolTenantTx,
   type SchoolYearRecord,
 } from '../../src/domain/school'
 import type {
@@ -200,6 +203,7 @@ export class InMemoryActivitiesWorld {
       zappyRule?: SchoolZappyRule | null
       ageBand?: SchoolClassAgeBand
       rankingEnabled?: boolean
+      multiplayerEnabled?: boolean
     } = {},
     teacherIds: string[] = [],
   ): string {
@@ -227,6 +231,7 @@ export class InMemoryActivitiesWorld {
       zappyRule: input.zappyRule ?? null,
       ageBand: input.ageBand ?? suggestedSchoolClassAgeBand(input.grade ?? 'ef5'),
       rankingEnabled: input.rankingEnabled ?? false,
+      multiplayerEnabled: input.multiplayerEnabled ?? false,
       status: 'ativa',
       endedAt: null,
       createdAt: at,
@@ -333,6 +338,38 @@ export class InMemoryActivitiesWorld {
           world.state = before
           throw error
         }
+      },
+    }
+  }
+
+  /**
+   * Multiplayer na escola: o espaço da escola com o que o serviço das salas de jogo usa (as turmas,
+   * o ano, mudar a turma), sobre o mesmo estado das atividades.
+   */
+  gameRoomsTenant(institutionId: string): SchoolSpaceRepository<SchoolTenantTx> {
+    const world = this
+    const base = this.tenant(institutionId)
+    return {
+      run<T>(
+        member: SchoolMemberRef | null,
+        work: (tx: SchoolTenantTx, role: SchoolStaffRole | null) => Promise<T>,
+      ) {
+        return base.run(member, (tx, role) => {
+          const mine = () => world.state.classes.filter((c) => c.institutionId === institutionId)
+          const extended = Object.assign(Object.create(tx), {
+            async classes() {
+              const found = await Promise.all(mine().map((c) => tx.findClass(c.id)))
+              return found.filter((c) => c !== null)
+            },
+            async updateClass(classId: string, patch: SchoolClassPatch) {
+              const row = mine().find((c) => c.id === classId && c.status === 'ativa')
+              if (!row) return null
+              Object.assign(row, patch, { updatedAt: world.stamp() })
+              return tx.findClass(classId)
+            },
+          })
+          return work(extended as unknown as SchoolTenantTx, role)
+        })
       },
     }
   }

@@ -11,6 +11,7 @@ import {
   type SchoolSeatsView,
   type SchoolStaffRole,
 } from '@sistemazero/core/institutions'
+import type { SchoolUnitGameRooms } from '@sistemazero/core/multiplayer/school-rooms'
 import { formatSchoolCents } from '@sistemazero/core/school-pricing'
 import {
   firstName,
@@ -24,6 +25,7 @@ import {
   saoPauloDay,
   schoolWeek,
 } from '@/lib/escola-format'
+import { unitClassLine, unitSummary, unitToday } from '@/lib/school-game-rooms'
 import { TICKET_BEFORE_TABLET } from '@/lib/ticket-copy'
 import {
   activityLabel,
@@ -69,6 +71,11 @@ export interface UnitData {
   /** `false` quando o contrato não pôde ser lido (o cartão diz). */
   contractRead?: boolean
   implantation: SchoolImplantationView | null
+  /**
+   * Multiplayer na escola: o cartão "Salas de jogo agora" (só turmas com o combinado ligado).
+   * `null` quando a leitura não veio; ausente nas provas de antes.
+   */
+  gameRooms?: SchoolUnitGameRooms | null
 }
 
 const PERSON_TONE: Record<InstitutionPersonView['status'], ChipTone> = {
@@ -253,6 +260,7 @@ export function UnidadeView({ data }: { data: UnitData }) {
       <div className="escola-cols">
         <div className="escola-wide">
           <ClassesTable data={data} />
+          <GameRoomsCard data={data} />
           <section className="escola-card" aria-labelledby="unidade-atencao">
             <h2 id="unidade-atencao">Pede sua atenção</h2>
             {attention.length === 0 ? (
@@ -282,6 +290,44 @@ export function UnidadeView({ data }: { data: UnitData }) {
         </div>
       </div>
     </>
+  )
+}
+
+/**
+ * Multiplayer na escola (prancha Escola-Unidade): as salas de jogo abertas agora, por turma, para a
+ * coordenação e a gestão. Só turmas com o combinado ligado e sala aberta; "Ver na turma" leva à aba
+ * "Salas de jogo", onde a coordenação encerra e tira (a gestão só vê). Sem nada aberto nem nada
+ * encerrado hoje, o cartão não aparece.
+ */
+export function GameRoomsCard({ data }: { data: UnitData }) {
+  const rooms = data.gameRooms
+  if (rooms === undefined) return null
+  if (rooms === null) return <ErrorCard title="As salas de jogo não carregaram agora." />
+  if (rooms.classes.length === 0 && rooms.today.closed === 0 && rooms.today.removed === 0)
+    return null
+  const teachersOf = (classId: string) =>
+    (data.classes?.find((klass) => klass.id === classId)?.teachers ?? [])
+      .filter((teacher) => teacher.active && teacher.name)
+      .map((teacher) => firstName(teacher.name))
+  return (
+    <section className="escola-card" aria-labelledby="unidade-salas-de-jogo">
+      <h2 id="unidade-salas-de-jogo">Salas de jogo agora</h2>
+      <p className="escola-sm escola-sub">
+        {rooms.classes.length ? unitSummary(rooms) : 'Nenhuma sala de jogo aberta agora.'}
+      </p>
+      {rooms.classes.map((item) => (
+        <div className="escola-row" key={item.classId}>
+          <div className="escola-grow">
+            <p className="escola-b">{item.className}</p>
+            <p className="escola-sm escola-sub">{unitClassLine(item, teachersOf(item.classId))}</p>
+          </div>
+          <a className="escola-btn2" data-size="sm" href={`/turmas/${item.classId}?parte=salas`}>
+            Ver na turma
+          </a>
+        </div>
+      ))}
+      <p className="escola-sm escola-sub">{unitToday(rooms)}</p>
+    </section>
   )
 }
 

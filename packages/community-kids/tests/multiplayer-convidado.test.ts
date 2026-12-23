@@ -59,6 +59,58 @@ const json = (body: unknown) =>
     body: JSON.stringify(body),
   })
 
+describe('MP-45: o ambiente Python do jogo da sala para o convidado', () => {
+  test('lê o jogo da sala com o Bearer do convidado; sem lugar ou de outra geração, o Members nem é perguntado', async () => {
+    const asked: unknown[] = []
+    const replies: Record<string, { status: number; body: unknown }> = {
+      [`/multiplayer/v1/rooms/${ROOM}/artifact`]: {
+        status: 403,
+        body: { error: { code: 'SPACE_FORBIDDEN' } },
+      },
+    }
+    const calls: string[] = []
+    const routes = createGuestPlayRoutes({
+      readToken: async () => 'token-do-convidado',
+      writeToken: async () => {},
+      clearToken: async () => {},
+      exchange: async () => ({ status: 404, body: null }),
+      gateway: async (path, opts, bearer) => {
+        calls.push(`${opts.method} ${path} ${bearer}`)
+        return replies[path] ?? { status: 503, body: null }
+      },
+      members: {
+        authorizeMultiplayerRoomRuntime: async (input) => {
+          asked.push(input)
+          return { status: 503, body: null }
+        },
+      },
+    })
+    const ask = (body: unknown) =>
+      routes.room.POST(json(body), ctx(['salas', ROOM, 'ambiente-python']))
+    expect((await ask({ generation: 2 })).status).toBe(403)
+    replies[`/multiplayer/v1/rooms/${ROOM}/artifact`] = {
+      status: 200,
+      body: { project: {}, generation: 5 },
+    }
+    expect((await ask({ generation: 2 })).status).toBe(409)
+    expect((await ask({ generation: 'x' })).status).toBe(400)
+    expect(calls).toEqual([
+      `GET /multiplayer/v1/rooms/${ROOM}/artifact token-do-convidado`,
+      `GET /multiplayer/v1/rooms/${ROOM}/artifact token-do-convidado`,
+    ])
+    expect(asked).toEqual([])
+    // Por GET, não existe.
+    expect(
+      (
+        await routes.room.GET(
+          new Request('https://kids.test'),
+          ctx(['salas', ROOM, 'ambiente-python']),
+        )
+      ).status,
+    ).toBe(404)
+  })
+})
+
 describe('a sessão do convidado (só a sala)', () => {
   test('o código de entrada vira o cookie próprio; o token nunca volta ao navegador', async () => {
     const { routes, cookie, calls } = rig(null)
@@ -161,7 +213,7 @@ describe('a sessão do convidado (só a sala)', () => {
   })
 
   test('a lista das rotas é a mesma que a borda deixa o convidado alcançar', () => {
-    expect(GUEST_ROOM_PATHS.length).toBe(8)
+    expect(GUEST_ROOM_PATHS.length).toBe(9)
     expect(guestRoomUpstream('GET', ['salas', ROOM, 'jogo'])).toBe(
       `/multiplayer/v1/rooms/${ROOM}/artifact`,
     )

@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/core
 
+## As salas de jogo da turma: `multiplayer/school-rooms` (23/12/2026)
+
+Contrato APROVADO pela dona (Multiplayer na escola): a regra de entrada (`schoolRoomAdmits`: só a
+mesma escola e a mesma turma; a sala da família nunca recebe o crachá), a lista das salas para a
+equipe por papel (`schoolRoomStaffMayAct`, `SCHOOL_ROOM_OVERVIEW_ROLES`) e encerrar e tirar com motivo
+(`SchoolRoomActionReasonSchema`: três opções; "Outro motivo" com texto de 1 a 200) e o registro de quem
+fez (`SchoolRoomLogEntrySchema`). Também os fios internos entre o serviço de salas, o serviço das
+escolas e o Auth (`SCHOOL_ROOM_STANDING_PATH`, `SCHOOL_PLAY_SESSION_PATH`, `/internal/v1/school/*`).
+Qualquer contrato novo além deste (por exemplo, a origem da sala no rascunho da aula) pede aprovação.
+
 ## O resultado da partida na Cena Viva: `cenaVivaResult` (23/12/2026)
 
 Contar blocos aprovava o gato que pula antes de andar e o jogo que acaba com zero estrelas. A regra

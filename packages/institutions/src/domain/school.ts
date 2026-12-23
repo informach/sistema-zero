@@ -186,6 +186,11 @@ export interface SchoolClassRecord {
   ageBand: SchoolClassAgeBand
   /** O ranking da turma aparece nos tablets. */
   rankingEnabled: boolean
+  /**
+   * Multiplayer na escola: o combinado "Os alunos jogam juntos online" (desligado quando a turma
+   * nasce). Não sai na vista da turma: as telas leem pela aba "Salas de jogo".
+   */
+  multiplayerEnabled: boolean
   status: SchoolClassStatus
   endedAt: string | null
   createdAt: string
@@ -310,6 +315,7 @@ export interface SchoolClassPatch {
   zappyRule?: SchoolZappyRule | null
   ageBand?: SchoolClassAgeBand
   rankingEnabled?: boolean
+  multiplayerEnabled?: boolean
 }
 
 export interface NewContract {

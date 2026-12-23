@@ -164,6 +164,8 @@ describe('Instituições no gateway', () => {
         'auth-internal-school-device-codes',
         'auth-internal-school-devices-list',
         'auth-internal-school-devices-revoke',
+        // Multiplayer na escola: a sessão do crachá ainda aberta e o tempo do tablet.
+        'auth-internal-school-session-standing',
         // E6: as vagas e as licenças da escola no Members.
         'members-internal-school-access-contract',
         'members-internal-school-access-seats',
@@ -1033,6 +1035,22 @@ describe('Instituições no gateway', () => {
       ['PATCH', `${espaco}/classes/${TURMA}`, 'institutions-space-school-class-update'],
       ['POST', `${espaco}/classes/${TURMA}/close`, 'institutions-space-school-class-close'],
       ['PUT', `${espaco}/classes/${TURMA}/ranking`, 'institutions-space-school-class-ranking-set'],
+      // Multiplayer na escola: o combinado, encerrar a sala e tirar o aluno (com trilha).
+      [
+        'PUT',
+        `${espaco}/classes/${TURMA}/game-rooms/switch`,
+        'institutions-space-school-game-rooms-switch',
+      ],
+      [
+        'POST',
+        `${espaco}/classes/${TURMA}/game-rooms/${PESSOA}/close`,
+        'institutions-space-school-game-room-close',
+      ],
+      [
+        'POST',
+        `${espaco}/classes/${TURMA}/game-rooms/${PESSOA}/players/${PESSOA}/remove`,
+        'institutions-space-school-game-room-remove',
+      ],
       [
         'PUT',
         `${espaco}/classes/${TURMA}/teachers/${PESSOA}`,

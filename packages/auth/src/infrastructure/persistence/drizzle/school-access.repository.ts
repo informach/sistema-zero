@@ -663,6 +663,38 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
     return Boolean(row)
   }
 
+  async schoolPlaySession(
+    input: { institutionId: string; profileId: string; sessionId: string },
+    now: Date,
+  ) {
+    // O tablet e o crachá da sessão saem da própria linha; a conferência é a mesma da borda.
+    const [known] = await this.db
+      .select({ deviceId: sessions.deviceId, badgeId: sessions.badgeId })
+      .from(sessions)
+      .where(
+        and(
+          eq(sessions.id, input.sessionId),
+          eq(sessions.institutionId, input.institutionId),
+          eq(sessions.profileId, input.profileId),
+        ),
+      )
+      .limit(1)
+    if (!known) return null
+    const [row] = await currentSession(
+      this.db,
+      {
+        kind: 'school',
+        sessionId: input.sessionId,
+        deviceId: known.deviceId,
+        badgeId: known.badgeId,
+        institutionId: input.institutionId,
+      },
+      input.profileId,
+      now,
+    )
+    return row ? { endsAt: row.expiresAt } : null
+  }
+
   // ── O bilhete (a família resgata) ──────────────────────────────────────────────────────────
 
   async checkTicket(input: {

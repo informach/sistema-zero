@@ -1,5 +1,9 @@
 import { SponsoredGuestSessionSchema } from '@sistemazero/core/family-identity/sponsored-play'
 import { RoomReportSchema } from '@sistemazero/core/multiplayer/invitation'
+import {
+  authorizeMultiplayerRoomPython,
+  MultiplayerRoomPythonError,
+} from '@sistemazero/member-shell/server/multiplayer-room-python'
 import { z } from 'zod'
 
 /**
@@ -30,6 +34,11 @@ export interface GuestPlayDeps {
   gateway(path: string, opts: CallOpts, bearer: string): Promise<GatewayReply>
   /** O endereço público do socket da borda (`MULTIPLAYER_SOCKET_URL`); vazio, a sala não abre. */
   socketUrl?(): string | undefined
+  /**
+   * MP-45: o Members, pelo HMAC do BFF, para o ambiente Python do jogo da sala (o contexto
+   * `multiplayer-room`). Sem ele, o jogo Python não abre para o convidado.
+   */
+  members?: Parameters<typeof authorizeMultiplayerRoomPython>[0]['members']
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -50,6 +59,7 @@ export const GUEST_ROOM_PATHS = [
   ['GET', 'salas/:id/jogo'],
   ['GET', 'salas/:id/lugares'],
   ['POST', 'salas/:id/denuncia'],
+  ['POST', 'salas/:id/ambiente-python'],
 ] as const
 
 /** O caminho da borda de uma rota do convidado (`null` = fora da lista). */
@@ -73,6 +83,8 @@ export function guestRoomUpstream(method: string, parts: readonly string[]): str
     if (c === 'jogo' && method === 'GET') return `/multiplayer/v1/rooms/${id}/artifact`
     if (c === 'lugares' && method === 'GET') return `/multiplayer/v1/rooms/${id}/roster`
     if (c === 'denuncia' && method === 'POST') return `/multiplayer/v1/rooms/${id}/reports`
+    // O ambiente Python lê o jogo da sala (só quem tem lugar) e pergunta ao Members.
+    if (c === 'ambiente-python' && method === 'POST') return `/multiplayer/v1/rooms/${id}/artifact`
   }
   return null
 }
@@ -123,6 +135,27 @@ export function createGuestPlayRoutes(deps: GuestPlayDeps) {
       const parsed = RoomReportSchema.safeParse(raw)
       if (!parsed.success) return invalid()
       return passthrough(await deps.gateway(upstream, { method, body: parsed.data }, token))
+    }
+    if (action === 'ambiente-python') {
+      const parsed = GenerationInput.safeParse(raw)
+      if (!parsed.success) return invalid()
+      if (!deps.members) return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
+      try {
+        return json(
+          await authorizeMultiplayerRoomPython({
+            roomId: (parts[1] as string).toLowerCase(),
+            generation: parsed.data.generation,
+            readArtifact: () => deps.gateway(upstream, { method: 'GET' }, token),
+            members: deps.members,
+            signal: request.signal,
+          }),
+          200,
+        )
+      } catch (error) {
+        if (error instanceof MultiplayerRoomPythonError)
+          return json({ error: { code: error.code } }, error.status)
+        return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
+      }
     }
     if (action === 'entrada') {
       const parsed = GenerationInput.safeParse(raw)

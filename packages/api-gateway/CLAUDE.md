@@ -1,5 +1,19 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## A sala da turma pelo crachá (Multiplayer na escola, 23/12/2026)
+
+- **`kidsMayAccess` (crachá):** `SCHOOL_MULTIPLAYER_ROUTES`, caminho a caminho e com o método: a lista
+  da turma, o pedido sem convite, `outcome`, o lugar, `connect`, o jogo, os lugares, denunciar, sair
+  e, para quem abriu, os pedidos, decidir e tirar. Fora de propósito: `POST /multiplayer/v1/rooms`
+  (a origem da escola espera aprovação), os convites e a supervisão. Antes o crachá não alcançava
+  nada do Multiplayer (o teste de `multiplayer-wss` mudou junto). A criança da família não alcança
+  as rotas `/school/`.
+- **Rotas novas:** `multiplayer-school-class-rooms`, `-room-request` e `-room-outcome`
+  (`multiplayer-routes.ts`); no espaço da escola, `institutions-space-school-game-rooms-switch`,
+  `-game-room-close` e `-game-room-remove` (escrita com auditoria: entram na Auditoria do Admin),
+  `-class-game-rooms`, `-class-game-rooms-log` e `-game-rooms` (leituras); e
+  `auth-internal-school-session-standing` só para o consumidor `institutions`.
+
 ## Convidado gratuito do Multiplayer (22/12/2026, Etapa 5.4)
 
 - **Claim `guest`** (`{sessionId, accountId, nickname}`, `parseGuestSessionClaim` do core): o

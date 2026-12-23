@@ -70,8 +70,11 @@ export async function createContextualRuntimeEnvironmentCore(
   const publicPlay = scope.context.kind === 'public'
   // D2 (Sistema Zero Escola): the school wall plays the approved version, identified by the viewer.
   const wallPlay = scope.context.kind === 'school-wall'
-  const executionOnly = publicPlay || wallPlay
-  if (publicPlay !== (scope.userId === null)) throw new Error('Identidade do contexto inválida.')
+  // MP-45: the multiplayer room's game, played by whoever holds a seat; anonymous like public play.
+  const roomPlay = scope.context.kind === 'multiplayer-room'
+  const executionOnly = publicPlay || wallPlay || roomPlay
+  if ((publicPlay || roomPlay) !== (scope.userId === null))
+    throw new Error('Identidade do contexto inválida.')
   const authority = new AbortController()
   const scopeSignal = AbortSignal.any([options.signal, authority.signal])
   let sequence = 0
@@ -112,7 +115,9 @@ export async function createContextualRuntimeEnvironmentCore(
       throw new Error(
         publicPlay
           ? 'Esta página permite somente jogar a revisão publicada.'
-          : 'O mural da escola permite somente jogar a versão aprovada.',
+          : roomPlay
+            ? 'A sala de jogo permite somente jogar o jogo da sala.'
+            : 'O mural da escola permite somente jogar a versão aprovada.',
       )
     if (project.id !== initialSubject.id || studioProjectContinuityIssue(subject, initialSubject))
       throw new Error('O projeto mudou de ambiente. Reabra o Estúdio para continuar.')
@@ -237,7 +242,8 @@ export async function createContextualRuntimeEnvironmentCore(
         scope.context.kind === 'public' ||
         scope.context.kind === 'live' ||
         scope.context.kind === 'arquipelago' ||
-        scope.context.kind === 'school-wall'
+        scope.context.kind === 'school-wall' ||
+        scope.context.kind === 'multiplayer-room'
       )
         throw new Error('O contexto da análise Python não está disponível.')
       return scope.context
@@ -363,8 +369,7 @@ export async function createContextualRuntimeEnvironmentCore(
       await authorize(project, operation, revision, signal)
     },
     async resolvePythonAnalysis(project, signal) {
-      if (publicPlay || wallPlay)
-        throw new Error('A análise do código não está disponível neste contexto.')
+      if (executionOnly) throw new Error('A análise do código não está disponível neste contexto.')
       const revision = await sha256Hex(canonicalJson(studioRuntimeSubject(project)))
       const current = base
       if (

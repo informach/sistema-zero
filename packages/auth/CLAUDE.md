@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/auth
 
+## A sessão do crachá para a sala de jogo da turma (Multiplayer na escola, 23/12/2026)
+
+`POST /auth/internal/school/sessions/standing` (`SCHOOL_PLAY_SESSION_PATH`, só o HMAC do
+`institutions`): a sessão do crachá pelo id, a escola e o perfil, com as MESMAS regras da borda
+(`currentSchoolSession`, o tablet e o crachá da própria linha). Aberta: `{open: true, endsAt}` (o teto,
+o tempo do tablet); senão `{open: false}`. Prova: `tests/unit/school-access.test.ts`.
+
 ## Convidados gratuitos do Multiplayer (22/12/2026, Etapa 5.4, MP-15)
 
 - Purpose `sponsored-play` (`@sistemazero/core/family-identity/sponsored-play`). Migration `0065`:

@@ -38,6 +38,7 @@ import type {
   StudioFreeRuntimeRequest,
   StudioLessonRuntimeRequest,
   StudioLivePublicationRuntimeRequest,
+  StudioMultiplayerRoomRuntimeRequest,
   StudioPublicRuntimeRequest,
 } from '@sistemazero/core/studio/runtime-authorization'
 import { cache } from 'react'
@@ -1794,6 +1795,15 @@ export function createMembersClient(
     },
     authorizePublicRuntime(input: StudioPublicRuntimeRequest): Promise<GatewayResponse<unknown>> {
       return gw.gatewayFetchHmac('/members/internal/studio/public-runtime', {
+        method: 'POST',
+        body: input,
+      })
+    },
+    /** MP-45: o ambiente Python do jogo da sala de quem entra (o BFF atesta o jogo da sala). */
+    authorizeMultiplayerRoomRuntime(
+      input: StudioMultiplayerRoomRuntimeRequest,
+    ): Promise<GatewayResponse<unknown>> {
+      return gw.gatewayFetchHmac('/members/internal/studio/multiplayer-room-runtime', {
         method: 'POST',
         body: input,
       })
