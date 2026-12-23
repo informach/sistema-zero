@@ -335,50 +335,55 @@ def peca_da_caixa(figura):
     return caixa(3, 5, 34, 34, 8, '#b91f66') + caixa(3, 2, 34, 34, 8, '#f368a6') + caixa(9, 7, 13, 5, 2.5, '#ffc6de')
 
 
-# ── Saída do vídeo ──────────────────────────────────────────────────────────────────────────
-peca('quarto', quarto())
-peca('parede', quarto(False))
-peca('mesa', svg(mesa()))
-peca('bola', svg(bola()), 200, 200)
-peca('boneca', svg(boneca()), 220, 282)
-peca('caixa-fundo', svg(caixa_fundo()), *CAIXA)
-peca('caixa-frente', svg(caixa_frente()), *CAIXA)
-peca('saco-fundo', svg(saco_fundo()), *SACO)
-peca('saco-frente', svg(saco_frente()), *SACO)
-peca('sacola-fundo', svg(sacola_fundo()), *SACOLA)
-peca('sacola-frente', svg(sacola_frente()), *SACOLA)
-for figura in ('estrela', 'lua'):
-    peca(f'ficha-{figura}', svg(ficha(figura)), 100, 100)
-    peca(f'cartao-{figura}', svg(cartao()) + svg(ficha(figura), 'translate(25 25) scale(2.5)'), 300, 310)
-for tipo in SINAL:
-    peca(f'sinal-{tipo}', svg(sinal(tipo)), 100, 108)
-for tipo in ('pode', 'nao'):
-    fundo, frente = cesto(tipo)
-    peca(f'cesto-{tipo}', svg(fundo) + svg(frente), *CESTO)
-for cor in ('vermelho', 'verde'):
-    # O carrinho da aula 5 sem a sombra do chão: aqui ele também sobe na mão do Dedé.
-    peca(f'carro-{cor}', re.sub(r'<ellipse[^>]*/>', '', acervo(f'faisca-mat-carro-{cor}', 0, 0, 1), count=1), 240, 124)
-peca('cartao-carrinho', svg(cartao()) + acervo('faisca-mat-sacola-carro-vermelho', 30, 94, 1), 300, 310)
-peca('cartao-bola', svg(cartao()) + svg(bola(), 'translate(48 48) scale(1.02)'), 300, 310)
-peca('cartao-boneca', svg(cartao()) + svg(boneca(), 'translate(50 20) scale(.92)'), 300, 310)
-peca('braco', svg(braco(False)), 200, 1000, 0, -300)
-peca('braco-pega', svg(braco(True)), 200, 1000, 0, -300)
-peca('mao', svg([(MAO[0], PELE)] + linha(MAO[1], RISCO_PELE, 1.7)), 46, 46, 44, 42)
-saco_cheio = svg(saco_fundo()) + ''.join(svg(bola(), f'translate({x} {y}) scale(.55)') for x, y in ((88, 262), (202, 262), (145, 165))) + svg(saco_frente())
-nuvem = [(150, 260, 130), (260, 130, 120), (420, 110, 105), (560, 170, 125), (600, 320, 125), (470, 420, 120), (270, 410, 125)]
-balao = ''.join(svg(bola_(x, y + 10, r + 6, '#9cc4e6')) for x, y, r in nuvem) + ''.join(svg(bola_(x, y, r, '#ffffff')) for x, y, r in nuvem) + svg(elipse(370, 270, 260, 190, '#ffffff'))
-peca('balao', balao + svg(bola_(112, 512, 38, '#ffffff') + bola_(40, 572, 24, '#ffffff')) + f'<g transform="translate(226 92) scale(.8)">{saco_cheio}</g>', 740, 600)
-peca('prateleira', svg(caixa(40, 18, 26, 34, 6, '#c9834a') + caixa(1084, 18, 26, 34, 6, '#c9834a') + caixa(0, 6, 1150, 26, 13, '#c9834a') + caixa(0, 0, 1150, 24, 12, '#eaa865')), 1150, 54)
-peca('palco', svg(palco(PALCOS['sair']), 'scale(1.66667 1.95652)'))
+# ── Saída do vídeo e módulo da atividade ─────────────────────────────────────────────────────
+def gerar():
+    peca('quarto', quarto())
+    peca('parede', quarto(False))
+    peca('mesa', svg(mesa()))
+    peca('bola', svg(bola()), 200, 200)
+    peca('boneca', svg(boneca()), 220, 282)
+    peca('caixa-fundo', svg(caixa_fundo()), *CAIXA)
+    peca('caixa-frente', svg(caixa_frente()), *CAIXA)
+    peca('saco-fundo', svg(saco_fundo()), *SACO)
+    peca('saco-frente', svg(saco_frente()), *SACO)
+    peca('sacola-fundo', svg(sacola_fundo()), *SACOLA)
+    peca('sacola-frente', svg(sacola_frente()), *SACOLA)
+    for figura in ('estrela', 'lua'):
+        peca(f'ficha-{figura}', svg(ficha(figura)), 100, 100)
+        peca(f'cartao-{figura}', svg(cartao()) + svg(ficha(figura), 'translate(25 25) scale(2.5)'), 300, 310)
+    for tipo in SINAL:
+        peca(f'sinal-{tipo}', svg(sinal(tipo)), 100, 108)
+    for tipo in ('pode', 'nao'):
+        fundo, frente = cesto(tipo)
+        peca(f'cesto-{tipo}', svg(fundo) + svg(frente), *CESTO)
+    for cor in ('vermelho', 'verde'):
+        # O carrinho da aula 5 sem a sombra do chão: aqui ele também sobe na mão do Dedé.
+        peca(f'carro-{cor}', re.sub(r'<ellipse[^>]*/>', '', acervo(f'faisca-mat-carro-{cor}', 0, 0, 1), count=1), 240, 124)
+    peca('cartao-carrinho', svg(cartao()) + acervo('faisca-mat-sacola-carro-vermelho', 30, 94, 1), 300, 310)
+    peca('cartao-bola', svg(cartao()) + svg(bola(), 'translate(48 48) scale(1.02)'), 300, 310)
+    peca('cartao-boneca', svg(cartao()) + svg(boneca(), 'translate(50 20) scale(.92)'), 300, 310)
+    peca('braco', svg(braco(False)), 200, 1000, 0, -300)
+    peca('braco-pega', svg(braco(True)), 200, 1000, 0, -300)
+    peca('mao', svg([(MAO[0], PELE)] + linha(MAO[1], RISCO_PELE, 1.7)), 46, 46, 44, 42)
+    saco_cheio = svg(saco_fundo()) + ''.join(svg(bola(), f'translate({x} {y}) scale(.55)') for x, y in ((88, 262), (202, 262), (145, 165))) + svg(saco_frente())
+    nuvem = [(150, 260, 130), (260, 130, 120), (420, 110, 105), (560, 170, 125), (600, 320, 125), (470, 420, 120), (270, 410, 125)]
+    balao = ''.join(svg(bola_(x, y + 10, r + 6, '#9cc4e6')) for x, y, r in nuvem) + ''.join(svg(bola_(x, y, r, '#ffffff')) for x, y, r in nuvem) + svg(elipse(370, 270, 260, 190, '#ffffff'))
+    peca('balao', balao + svg(bola_(112, 512, 38, '#ffffff') + bola_(40, 572, 24, '#ffffff')) + f'<g transform="translate(226 92) scale(.8)">{saco_cheio}</g>', 740, 600)
+    peca('prateleira', svg(caixa(40, 18, 26, 34, 6, '#c9834a') + caixa(1084, 18, 26, 34, 6, '#c9834a') + caixa(0, 6, 1150, 26, 13, '#c9834a') + caixa(0, 0, 1150, 24, 12, '#eaa865')), 1150, 54)
+    peca('palco', svg(palco(PALCOS['sair']), 'scale(1.66667 1.95652)'))
 
-# ── Módulo da atividade ─────────────────────────────────────────────────────────────────────
-modulo = {'BRINQUEDO': {k: peca_da_caixa(k) for k in ('redonda', 'quadrada')} | {k: ficha(k) for k in ('estrela', 'lua')},
-          'CAIXA_FUNDO': caixa_fundo(), 'CAIXA_FRENTE': caixa_frente(), 'SACOLA_FUNDO': sacola_fundo(), 'SACOLA_FRENTE': sacola_frente(),
-          'CESTO': {k: dict(zip(('fundo', 'frente'), cesto(k))) for k in SINAL}, 'PALCO': {k: palco(v) for k, v in PALCOS.items()}}
-TIPO = {'BRINQUEDO': "Readonly<Record<'redonda' | 'quadrada' | 'estrela' | 'lua', readonly Traco[]>>",
-        'CESTO': "Readonly<Record<'pode' | 'nao' | 'vai' | 'talvez', Readonly<{ fundo: readonly Traco[]; frente: readonly Traco[] }>>>",
-        'PALCO': "Readonly<Record<'sair' | 'acontecer', readonly Traco[]>>"}
-texto = "// Gerado por scripts/cursos/estudio/arte_sacola.py. O vídeo da aula 11 usa os mesmos desenhos.\nimport type { Traco } from './a3-comum'\n\n"
-for nome, valor in modulo.items():
-    texto += f'export const {nome}: {TIPO.get(nome, "readonly Traco[]")} = {json.dumps(valor, ensure_ascii=False)}\n\n'
-MODULO.write_text(texto, encoding='utf8', newline='\n')
+    # ── Módulo da atividade ─────────────────────────────────────────────────────────────────────
+    modulo = {'BRINQUEDO': {k: peca_da_caixa(k) for k in ('redonda', 'quadrada')} | {k: ficha(k) for k in ('estrela', 'lua')},
+              'CAIXA_FUNDO': caixa_fundo(), 'CAIXA_FRENTE': caixa_frente(), 'SACOLA_FUNDO': sacola_fundo(), 'SACOLA_FRENTE': sacola_frente(),
+              'CESTO': {k: dict(zip(('fundo', 'frente'), cesto(k))) for k in SINAL}, 'PALCO': {k: palco(v) for k, v in PALCOS.items()}}
+    TIPO = {'BRINQUEDO': "Readonly<Record<'redonda' | 'quadrada' | 'estrela' | 'lua', readonly Traco[]>>",
+            'CESTO': "Readonly<Record<'pode' | 'nao' | 'vai' | 'talvez', Readonly<{ fundo: readonly Traco[]; frente: readonly Traco[] }>>>",
+            'PALCO': "Readonly<Record<'sair' | 'acontecer', readonly Traco[]>>"}
+    texto = "// Gerado por scripts/cursos/estudio/arte_sacola.py. O vídeo da aula 11 usa os mesmos desenhos.\nimport type { Traco } from './a3-comum'\n\n"
+    for nome, valor in modulo.items():
+        texto += f'export const {nome}: {TIPO.get(nome, "readonly Traco[]")} = {json.dumps(valor, ensure_ascii=False)}\n\n'
+    MODULO.write_text(texto, encoding='utf8', newline='\n')
+
+
+if __name__ == '__main__':
+    gerar()

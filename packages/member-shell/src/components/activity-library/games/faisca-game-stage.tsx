@@ -48,7 +48,7 @@ const BAIXA = {
   controle:
     '[@media(max-height:800px)]:h-16 [@media(max-height:800px)]:w-16 sm:[@media(max-height:800px)]:size-16',
   conferir:
-    '[@media(max-height:800px)]:min-h-16 [@media(max-height:800px)]:text-2xl sm:[@media(max-height:800px)]:min-h-16 sm:[@media(max-height:800px)]:text-3xl',
+    '[@media(max-height:800px)]:min-h-16 [@media(max-height:800px)]:text-2xl max-[480px]:[@media(max-height:800px)]:text-[1.4rem] sm:[@media(max-height:800px)]:min-h-16 sm:[@media(max-height:800px)]:text-3xl',
 } as const
 
 /**
@@ -615,11 +615,15 @@ function GameStage({
               disabled={!canCheck || toy}
               onClick={onCheck}
               className={cn(
-                'sz-display min-h-20 min-w-0 flex-1 rounded-[1.6rem] px-4 text-3xl sm:min-h-24 sm:max-w-[24rem] sm:rounded-[2rem] sm:px-8 sm:text-[2.5rem]',
+                'sz-display min-h-20 min-w-0 flex-1 rounded-[1.6rem] px-4 text-3xl max-[480px]:px-2 max-[480px]:text-[1.4rem] sm:min-h-24 sm:max-w-[24rem] sm:rounded-[2rem] sm:px-8 sm:text-[2.5rem]',
                 preencher && BAIXA.conferir,
               )}
             >
-              <Check className="size-9 shrink-0 sm:size-11" strokeWidth={3} aria-hidden="true" />{' '}
+              <Check
+                className="size-9 shrink-0 max-[480px]:size-7 sm:size-11"
+                strokeWidth={3}
+                aria-hidden="true"
+              />{' '}
               Conferir
             </GameButton>
           ) : null}

@@ -161,27 +161,27 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
   ],
   12: [
     {
-      prompt: 'A fila comprida tem mais? Toque uma de cima e uma de baixo.',
+      prompt: 'Tem mais flores? Faça pares: toque uma flor e uma borboleta.',
       hints: [
-        'Toque numa peça de cima e numa de baixo. Uma linha liga o par.',
-        'Se nenhuma sobrar, os dois grupos são iguais.',
+        'Toque numa flor e numa borboleta. Uma linha liga o par.',
+        'Se nenhuma sobrar sem par, é o mesmo tanto.',
       ],
       rever: 'No vídeo: fila comprida não quer dizer mais.',
       config: { mechanic: 'aula_pares', momento: 1, cima: 5, baixo: 5 },
       solution: {
         mechanic: 'aula_pares',
-        explanation: 'Nenhuma sobrou: são iguais, mesmo a fila sendo comprida.',
+        explanation: 'Nenhuma sobrou: é o mesmo tanto, mesmo com a fila comprida.',
       },
     },
     {
-      prompt: 'Ponha o mesmo tanto nas duas bandejas. Depois toque em Conferir.',
+      prompt: 'Ponha o mesmo tanto de bolachas nas duas bandejas. Depois toque em Conferir.',
       hints: [
-        'Ponha peças nas duas bandejas. Depois toque em Conferir: os pares vão conferir.',
+        'Ponha bolachas nas duas bandejas. Depois toque em Conferir: as linhas mostram os pares.',
         'Duas, três ou quatro em cada bandeja: o mesmo tanto nas duas.',
       ],
       rever: 'No vídeo: o mesmo tanto pode ficar de muitos jeitos.',
       config: { mechanic: 'aula_pares', momento: 2, monte: 8, casas: 4, minimo: 2 },
-      solution: { mechanic: 'aula_pares', explanation: 'Nenhuma sobrou. São iguais!' },
+      solution: { mechanic: 'aula_pares', explanation: 'Nenhuma sobrou. É o mesmo tanto!' },
     },
   ],
 }

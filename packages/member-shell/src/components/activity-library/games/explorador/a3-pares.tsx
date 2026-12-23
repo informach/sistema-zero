@@ -4,19 +4,30 @@ import { paresPalavra } from '@sistemazero/core/activity-games/explorador/a3'
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '../../../../lib/cn'
 import { useFaiscaDrag } from '../faisca-game-kit'
-import { AreaAula, arrastavel, CORES, PISCA, pos, ROXO, TREME } from './a3-comum'
+import {
+  AreaAula,
+  arrastavel,
+  CORES,
+  PISCA,
+  pos,
+  ROXO,
+  TREME,
+  type Traco,
+  Tracos,
+} from './a3-comum'
+import { BOLACHA, BORBOLETA, FLOR, JARDIM, LANCHE, PAR_COR } from './a3-pares-arte'
 import type { ExploradorGameProps } from './tipos'
 
 /**
- * A12 · Mostre como você descobriu (protótipo `A12-Pares`). Momento 1: a fila comprida em cima e
- * as juntinhas embaixo; tocar uma de cima e uma de baixo (ou arrastar de uma até a outra) liga o
- * par com uma linha. Peça que já tem par é recusada pela tela (treme, o Zappy diz). O último par
- * confere sozinho. Momento 2: o montinho e as duas bandejas (em fila, com casas, e espalhada);
+ * A12 · Mostre como você descobriu (protótipo `A12-Pares`). Momento 1: a fila comprida de flores em
+ * cima e as borboletas juntinhas embaixo; tocar uma flor e uma borboleta (ou arrastar de uma até a
+ * outra) liga o par com uma linha. Peça que já tem par é recusada pela tela (treme, o Zappy diz). O último par
+ * confere sozinho. Momento 2: o pote de bolachas (o montinho) e as duas bandejas (em fila, com casas, e espalhada);
  * tocar a peça e depois a bandeja (ou o montinho, para devolver), ou arrastar. O botão Conferir do
  * palco confere: com `pares`, os pares aparecem ligados e, com `sobra`, a que sobrou pisca;
  * `bandejas` faz as bandejas tremerem (falta pôr peças).
+ * Os desenhos vêm de `scripts/cursos/estudio/arte_pares.py`, os mesmos do vídeo.
  */
-const PAR_COR = ['#ff8a3d', '#0f9a55', '#1b5cf3', '#f368a6', '#e8a317'] as const
 const BAIXO: readonly (readonly [number, number])[] = [
   [520, 440],
   [620, 418],
@@ -56,17 +67,53 @@ export function ParesView(props: ExploradorGameProps<'aula_pares'>) {
   return <Bandejas {...props} />
 }
 
-/** A peça redonda do protótipo (com sombra e anel), centrada em (cx, cy). */
-function Bolinha({ cor, anel, grosso }: Readonly<{ cor: string; anel: string; grosso: boolean }>) {
+/** A ficha redonda: o desenho no fundo branco, com o anel na cor do par. */
+function Ficha({
+  figura,
+  anel,
+  grosso,
+}: Readonly<{ figura: readonly Traco[]; anel: string; grosso: boolean }>) {
   return (
     <svg
       viewBox="0 0 100 100"
       aria-hidden="true"
-      style={{ display: 'block', width: '100%', height: '100%' }}
+      style={{ display: 'block', width: '100%', height: '100%', overflow: 'visible' }}
     >
-      <circle cx="50" cy="54" r="42" fill="rgba(15,26,51,.15)" />
-      <circle cx="50" cy="48" r="42" fill={cor} stroke={anel} strokeWidth={grosso ? 9 : 4} />
-      <circle cx="50" cy="48" r="24" fill="none" stroke="#fff" strokeWidth="5" opacity=".45" />
+      <circle cx="50" cy="54" r="42" fill="rgba(15,26,51,.18)" />
+      <circle cx="50" cy="48" r="42" fill="#fff" stroke={anel} strokeWidth={grosso ? 9 : 4} />
+      <Tracos tracos={figura} />
+    </svg>
+  )
+}
+
+/** A bolacha não tem ficha: o anel só aparece quando ela é escolhida, ganha par ou sobra. */
+function Bolacha({ anel }: Readonly<{ anel: string | null }>) {
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      aria-hidden="true"
+      style={{ display: 'block', width: '100%', height: '100%', overflow: 'visible' }}
+    >
+      <Tracos tracos={BOLACHA} />
+      {anel ? (
+        <>
+          <circle cx="50" cy="48" r="46" fill="none" stroke="#fff" strokeWidth="13" />
+          <circle cx="50" cy="48" r="46" fill="none" stroke={anel} strokeWidth="8" />
+        </>
+      ) : null}
+    </svg>
+  )
+}
+
+/** O cenário do desafio, igual ao do vídeo, por baixo das peças. */
+function Cenario({ tracos }: Readonly<{ tracos: readonly Traco[] }>) {
+  return (
+    <svg
+      viewBox="0 0 1152 552"
+      aria-hidden="true"
+      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', borderRadius: 28 }}
+    >
+      <Tracos tracos={tracos} />
     </svg>
   )
 }
@@ -85,16 +132,10 @@ function Linhas({
       style={{ position: 'absolute', left: 0, top: 0, zIndex: 15, pointerEvents: 'none' }}
     >
       {linhas.map(([x1, y1, x2, y2, cor]) => (
-        <line
-          key={`${x1}-${y1}-${x2}-${y2}`}
-          x1={x1}
-          y1={y1}
-          x2={x2}
-          y2={y2}
-          stroke={cor}
-          strokeWidth="8"
-          strokeLinecap="round"
-        />
+        <g key={`${x1}-${y1}-${x2}-${y2}`} strokeLinecap="round">
+          <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#fff" strokeWidth="16" />
+          <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={cor} strokeWidth="9" />
+        </g>
       ))}
     </svg>
   )
@@ -154,9 +195,7 @@ function Ligar({ config, play, disabled, onPlay, onSay }: ExploradorGameProps<'a
     if (sel === null || sel[0] === id[0]) {
       if (sel === id) return setSel(null)
       setSel(id)
-      onSay(
-        id.startsWith('t') ? 'Agora toque numa peça de baixo.' : 'Agora toque numa peça de cima.',
-      )
+      onSay(id.startsWith('t') ? 'Agora toque numa borboleta.' : 'Agora toque numa flor.')
       return
     }
     ligar(sel, id)
@@ -179,26 +218,7 @@ function Ligar({ config, play, disabled, onPlay, onSay }: ExploradorGameProps<'a
   })
   return (
     <AreaAula label="A fila comprida e as juntinhas">
-      <div
-        aria-hidden="true"
-        style={{
-          ...pos(80, 150, 1040, 108),
-          borderRadius: 54,
-          background: '#fff',
-          boxShadow: `0 0 0 3px ${ROXO.bg}`,
-          zIndex: 5,
-        }}
-      />
-      <div
-        aria-hidden="true"
-        style={{
-          ...pos(420, 360, 380, 280),
-          borderRadius: '50%',
-          background: '#fff',
-          boxShadow: `0 0 0 3px ${ROXO.bg}`,
-          zIndex: 5,
-        }}
-      />
+      <Cenario tracos={JARDIM} />
       <Linhas linhas={linhas} />
       {ids.map((id) => {
         const [cx, cy] = centro(id)
@@ -221,7 +241,7 @@ function Ligar({ config, play, disabled, onPlay, onSay }: ExploradorGameProps<'a
           <button
             key={id}
             type="button"
-            aria-label={`Peça de ${deCima ? 'cima' : 'baixo'} ${Number(id.slice(1)) + 1}${cor ? ', com par' : ''}`}
+            aria-label={`${deCima ? 'Flor' : 'Borboleta'} ${Number(id.slice(1)) + 1}${cor ? ', com par' : ''}`}
             aria-pressed={sel === id}
             data-fg-drop={`peca-${id}`}
             data-fg-par={cor ? 'sim' : undefined}
@@ -230,9 +250,9 @@ function Ligar({ config, play, disabled, onPlay, onSay }: ExploradorGameProps<'a
             {...bound}
             onClick={drag.tap(() => tocar(id))}
           >
-            <Bolinha
-              cor={deCima ? '#ff8a3d' : '#14b8a6'}
-              anel={cor ?? (escolhida ? ROXO.deep : deCima ? '#c95f17' : '#0d8a7c')}
+            <Ficha
+              figura={deCima ? FLOR : BORBOLETA}
+              anel={cor ?? (escolhida ? ROXO.deep : '#5c9c7a')}
               grosso={Boolean(cor) || escolhida}
             />
           </button>
@@ -307,7 +327,7 @@ function Bandejas({
       })
     : []
   const bandejasTremem = marks.has('bandejas')
-  const alvo = sel !== null ? `0 0 0 5px ${CORES.amarelo}` : `0 0 0 3px ${ROXO.bg}`
+  const alvo = sel !== null ? `0 0 0 7px ${CORES.amarelo}` : undefined
 
   const pecas = [
     ...Array.from({ length: fila }, (_, k) => ({ id: `fila-${k}`, lugar: 'fila' as const, k })),
@@ -321,6 +341,7 @@ function Bandejas({
 
   return (
     <AreaAula label="O montinho e as duas bandejas">
+      <Cenario tracos={LANCHE} />
       <button
         type="button"
         aria-label={NOME_LUGAR.monte}
@@ -328,11 +349,11 @@ function Bandejas({
         disabled={disabled}
         onClick={() => tocarLugar('monte')}
         style={{
-          ...pos(48, 360, 290, 276),
+          ...pos(48, 344, 290, 290),
           border: 0,
           padding: 0,
-          borderRadius: '50% 50% 40px 40px',
-          background: '#efe8ff',
+          borderRadius: 58,
+          background: 'transparent',
           boxShadow: alvo,
           cursor: 'pointer',
           zIndex: 5,
@@ -346,27 +367,27 @@ function Bandejas({
         onClick={() => tocarLugar('fila')}
         className={cn(bandejasTremem && 'fg-wrong')}
         style={{
-          ...pos(370, 140, 780, 160),
+          ...pos(364, 136, 792, 164),
           border: 0,
           padding: 0,
-          borderRadius: 34,
-          background: '#fff',
+          borderRadius: 44,
+          background: 'transparent',
           boxShadow: alvo,
           cursor: 'pointer',
           zIndex: 5,
           animation: bandejasTremem ? TREME : undefined,
         }}
       >
-        <svg width="780" height="160" viewBox="0 0 780 160" aria-hidden="true">
+        <svg width="792" height="164" viewBox="0 0 792 164" aria-hidden="true">
           {Array.from({ length: casas }, (_, k) => (
             <circle
               // biome-ignore lint/suspicious/noArrayIndexKey: as casas da fila são fixas
               key={k}
-              cx={casa(k)[0] - 370}
-              cy="80"
+              cx={casa(k)[0] - 364}
+              cy="84"
               r="48"
               fill="none"
-              stroke={ROXO.edge}
+              stroke="#d9a765"
               strokeWidth="4"
               strokeDasharray="10 8"
             />
@@ -381,11 +402,11 @@ function Bandejas({
         onClick={() => tocarLugar('espalhada')}
         className={cn(bandejasTremem && 'fg-wrong')}
         style={{
-          ...pos(470, 330, 610, 306),
+          ...pos(464, 326, 622, 312),
           border: 0,
           padding: 0,
-          borderRadius: 120,
-          background: '#fff',
+          borderRadius: 126,
+          background: 'transparent',
           boxShadow: alvo,
           cursor: 'pointer',
           zIndex: 5,
@@ -420,15 +441,14 @@ function Bandejas({
           <button
             key={id}
             type="button"
-            aria-label={`Peça ${lugar === 'monte' ? 'no montinho' : lugar === 'fila' ? 'na fila' : 'na bandeja espalhada'}`}
+            aria-label={`Bolacha ${lugar === 'monte' ? 'no montinho' : lugar === 'fila' ? 'na fila' : 'na bandeja espalhada'}`}
             aria-pressed={escolhida}
             data-fg-sobra={sobrou ? 'sim' : undefined}
             disabled={disabled}
             {...bound}
             onClick={drag.tap(() => tocarPeca(lugar))}
           >
-            <Bolinha
-              cor="#14b8a6"
+            <Bolacha
               anel={
                 sobrou
                   ? CORES.vermelho
@@ -436,9 +456,8 @@ function Bandejas({
                     ? (PAR_COR[k % PAR_COR.length] ?? ROXO.main)
                     : escolhida
                       ? ROXO.deep
-                      : '#0d8a7c'
+                      : null
               }
-              grosso={sobrou || pareada || escolhida}
             />
           </button>
         )
