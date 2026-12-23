@@ -350,6 +350,56 @@
       "fundoIntegral": true
     },
     {
+      "id": "mao",
+      "arte": "faisca-mat-sacola-mao",
+      "x": 1044,
+      "y": 640,
+      "escala": 1.5,
+      "entrada": "fixa",
+      "frente": true,
+      "pegada": {
+        "ator": "dede-crianca",
+        "x": 34,
+        "y": 21
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "dedé ele tirou",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 989,
+          "y": 432,
+          "duracao": 0.3,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois guardou",
+            "offset": 0.62,
+            "vez": 1
+          },
+          "x": 1016,
+          "y": 438,
+          "duracao": 0.42,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois guardou",
+            "offset": 1.64,
+            "vez": 1
+          },
+          "x": 1044,
+          "y": 640,
+          "duracao": 0.45,
+          "arco": 0
+        }
+      ],
+      "ajustarAoRitmoDaFala": true
+    },
+    {
       "id": "caixa-dentro",
       "arte": "faisca-mat-sacola-caixa-fundo",
       "x": 620,
@@ -844,20 +894,20 @@
             "offset": 0.62,
             "vez": 1
           },
-          "x": 1032,
-          "y": 466,
+          "x": 888,
+          "y": 426,
           "duracao": 0.42,
           "arco": 0
         },
         {
           "em": {
             "fala": "depois guardou",
-            "offset": 1.05,
+            "offset": 1.08,
             "vez": 1
           },
           "x": 955,
           "y": 743,
-          "duracao": 0.34,
+          "duracao": 0.3,
           "arco": 0
         }
       ],
@@ -1717,50 +1767,33 @@
       "frente": true
     },
     {
-      "id": "mao",
+      "id": "punho-8",
       "arte": "faisca-mat-sacola-mao",
-      "x": 1130,
-      "y": 526,
+      "x": 989,
+      "y": 432,
       "escala": 1.5,
       "entrada": "fixa",
-      "frente": true,
-      "pegada": {
-        "ator": "dede-crianca",
-        "x": 34,
-        "y": 21
+      "de": {
+        "fala": "ele tirou um",
+        "offset": -0.34,
+        "vez": 1
       },
+      "ate": {
+        "fala": "depois guardou",
+        "offset": 1.42,
+        "vez": 1
+      },
+      "frente": true,
       "mover": [
-        {
-          "em": {
-            "fala": "dedé ele tirou",
-            "offset": 0,
-            "vez": 1
-          },
-          "x": 989,
-          "y": 432,
-          "duracao": 0.3,
-          "arco": 0
-        },
         {
           "em": {
             "fala": "depois guardou",
             "offset": 0.62,
             "vez": 1
           },
-          "x": 1160,
-          "y": 478,
+          "x": 1016,
+          "y": 438,
           "duracao": 0.42,
-          "arco": 0
-        },
-        {
-          "em": {
-            "fala": "depois guardou",
-            "offset": 1.12,
-            "vez": 1
-          },
-          "x": 1130,
-          "y": 526,
-          "duracao": 0.35,
           "arco": 0
         }
       ],
@@ -2169,6 +2202,7 @@
             "bola1-8",
             "carro2-8",
             "bola2-8",
+            "punho-8",
             "helena",
             "dede-crianca",
             "zappy",
@@ -2249,6 +2283,7 @@
             "bola1-8",
             "carro2-8",
             "bola2-8",
+            "punho-8",
             "fundo-10",
             "carro1-10",
             "bola1-10",

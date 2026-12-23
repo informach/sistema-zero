@@ -5,22 +5,23 @@
   "atores": [
     {
       "id": "helena",
-      "x": 204,
-      "y": 144,
-      "escala": 1.12
+      "x": 265,
+      "y": 122,
+      "escala": 1.18
     },
     {
       "id": "debinha-crianca",
-      "x": 1690,
-      "y": 295,
-      "escala": 0.94,
-      "de": "Debinha tem"
+      "x": 1670,
+      "y": 215,
+      "escala": 1.15,
+      "de": "Debinha tem",
+      "ate": "Vamos brincar de loja"
     },
     {
       "id": "zappy",
-      "x": 1635,
-      "y": 128,
-      "escala": 0.78,
+      "x": 1390,
+      "y": 170,
+      "escala": 0.96,
       "de": "encosta o celular",
       "ate": "Olha só"
     }
@@ -34,274 +35,1093 @@
   ],
   "som": {
     "ambiente": "nenhum",
-    "palma": 1,
-    "abelha": 0,
-    "volume": 0.7
+    "volume": 0.7,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "a segunda faz",
+          "offset": 0.59,
+          "vez": 1
+        },
+        "efeito": "vidro",
+        "volume": 0.17
+      },
+      {
+        "em": {
+          "fala": "uma bolinha sai",
+          "offset": 0.59,
+          "vez": 1
+        },
+        "efeito": "vidro",
+        "volume": 0.17
+      },
+      {
+        "em": "lá vem o picolé",
+        "efeito": "sinal",
+        "volume": 0.105
+      },
+      {
+        "em": {
+          "fala": "encosta o celular",
+          "offset": 1.14,
+          "vez": 1
+        },
+        "efeito": "sinal",
+        "volume": 0.11
+      },
+      {
+        "em": {
+          "fala": "Depois toque no botão",
+          "offset": 1.05,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.1
+      }
+    ]
   },
   "pecas": [
     {
-      "id": "lembrar-lapis",
+      "id": "lembrar",
       "arte": "faisca-lapis",
-      "x": 1090,
-      "y": 318,
-      "escala": 1.4,
-      "ate": "A gente pode pagar"
+      "x": 748,
+      "y": 208,
+      "escala": 1.95,
+      "ate": "A gente pode pagar",
+      "frente": false
     },
     {
-      "id": "lembrar-0",
+      "id": "recap-ficha-0",
       "arte": "faisca-ficha",
-      "x": 528,
-      "y": 390,
-      "escala": 0.82,
-      "ate": "A gente pode pagar"
+      "x": 679,
+      "y": 599,
+      "escala": 0.92,
+      "ate": "A gente pode pagar",
+      "frente": false
     },
     {
-      "id": "lembrar-1",
+      "id": "recap-ficha-1",
       "arte": "faisca-ficha",
-      "x": 698,
-      "y": 390,
-      "escala": 0.82,
-      "ate": "A gente pode pagar"
+      "x": 854,
+      "y": 599,
+      "escala": 0.92,
+      "ate": "A gente pode pagar",
+      "frente": false
     },
     {
-      "id": "lembrar-2",
+      "id": "recap-ficha-2",
       "arte": "faisca-ficha",
-      "x": 868,
-      "y": 390,
-      "escala": 0.82,
-      "ate": "A gente pode pagar"
+      "x": 1029,
+      "y": 599,
+      "escala": 0.92,
+      "ate": "A gente pode pagar",
+      "frente": false
     },
     {
-      "id": "moeda",
+      "id": "dinheiro",
       "arte": "faisca-moeda",
-      "x": 555,
-      "y": 315,
-      "escala": 1.12,
+      "x": 571,
+      "y": 302,
+      "escala": 1.6,
+      "de": "A gente pode pagar",
       "ate": "Sabe quando",
-      "de": "A gente pode pagar"
+      "frente": false
     },
     {
       "id": "nota",
       "arte": "faisca-nota",
-      "x": 841,
-      "y": 296,
-      "escala": 1.38,
+      "x": 909,
+      "y": 263,
+      "escala": 1.97,
       "de": "com nota",
-      "ate": "Sabe quando"
-    },
-    {
-      "id": "leitor",
-      "arte": "faisca-maquina",
-      "x": 770,
-      "y": 293,
-      "escala": 1.55,
-      "de": "Sabe quando",
-      "ate": "Olha só"
+      "ate": "Sabe quando",
+      "frente": false
     },
     {
       "id": "aparelho",
       "arte": "faisca-celular",
-      "x": 1130,
-      "y": 257,
-      "escala": 1.5,
+      "x": 1290,
+      "y": 176,
+      "escala": 2.7,
       "de": "também com o celular",
-      "ate": "Debinha tem",
+      "ate": "Sabe quando",
+      "frente": false
+    },
+    {
+      "id": "leitor",
+      "arte": "faisca-maquina",
+      "x": 760,
+      "y": 345,
+      "escala": 2,
+      "de": "Sabe quando",
+      "ate": "Olha só",
+      "frente": false
+    },
+    {
+      "id": "aproximar",
+      "arte": "faisca-celular",
+      "x": 476,
+      "y": 150,
+      "escala": 1.83,
+      "de": "Sabe quando",
+      "ate": "Olha só",
+      "frente": false,
       "mover": [
         {
           "em": "encosta o celular",
-          "x": 968,
-          "y": 225,
-          "arco": 49,
-          "duracao": 0.95
+          "x": 638,
+          "y": 119,
+          "duracao": 1.14,
+          "arco": 36
         }
       ]
     },
     {
-      "id": "magica",
+      "id": "magico",
       "arte": "faisca-cartola",
-      "x": 1538,
-      "y": 134,
-      "escala": 0.95,
-      "de": "Isso é mágica?",
-      "ate": "não, Zappy",
-      "frente": true
+      "x": 1291,
+      "y": 167,
+      "escala": 1.03,
+      "de": "Isso é mágica",
+      "ate": "não zappy",
+      "frente": false
     },
     {
       "id": "origem",
-      "arte": "faisca-tela",
-      "x": 586,
-      "y": 174,
+      "arte": "faisca-fin-celular",
+      "x": 365,
+      "y": 223,
       "escala": 1,
-      "de": "Debinha tem"
+      "de": "Debinha tem",
+      "ate": "Vamos brincar de loja",
+      "frente": false
+    },
+    {
+      "id": "balcao",
+      "arte": "faisca-fin-loja",
+      "x": 1035,
+      "y": 223,
+      "escala": 1,
+      "de": "O picolé custa",
+      "ate": "Vamos brincar de loja",
+      "frente": false
+    },
+    {
+      "id": "loja-paga",
+      "arte": "faisca-fin-venda",
+      "x": 1235,
+      "y": 242,
+      "escala": 1,
+      "de": {
+        "fala": "lá vem o picolé",
+        "offset": 0.55,
+        "vez": 1
+      },
+      "ate": "Vamos brincar de loja",
+      "frente": false
     },
     {
       "id": "produto",
       "arte": "faisca-picole",
-      "x": 848,
-      "y": 440,
-      "escala": 1.16,
-      "de": "O picolé custa"
+      "x": 1231,
+      "y": 228,
+      "escala": 1.14,
+      "de": "O picolé custa",
+      "ate": "Vamos brincar de loja",
+      "frente": false,
+      "mover": [
+        {
+          "em": "lá vem o picolé",
+          "x": 756,
+          "y": 240,
+          "duracao": 0.86,
+          "arco": 107
+        }
+      ]
     },
     {
       "id": "lugar-0",
-      "arte": "vazio",
-      "x": 699,
-      "y": 675,
-      "escala": 0.82,
-      "de": "O picolé custa"
+      "arte": "faisca-fin-lugar",
+      "x": 1227,
+      "y": 460,
+      "escala": 1,
+      "de": "O picolé custa",
+      "ate": "Vamos brincar de loja",
+      "frente": false
     },
     {
       "id": "lugar-1",
-      "arte": "vazio",
-      "x": 1068,
-      "y": 675,
-      "escala": 0.82,
-      "de": "O picolé custa"
+      "arte": "faisca-fin-lugar",
+      "x": 1353,
+      "y": 460,
+      "escala": 1,
+      "de": "O picolé custa",
+      "ate": "Vamos brincar de loja",
+      "frente": false
     },
     {
       "id": "valor-0",
-      "arte": "faisca-bolinha",
-      "x": 631,
-      "y": 237,
-      "escala": 0.51,
-      "de": "na tela dele",
-      "pulsar": [],
+      "arte": "faisca-fin-azul",
+      "x": 389,
+      "y": 455,
+      "escala": 1.09,
+      "de": "Debinha tem",
+      "ate": "Vamos brincar de loja",
+      "frente": false,
       "mover": [
         {
           "em": {
-            "fala": "uma, duas, três",
-            "offset": -0.12,
+            "fala": "uma duas três quatro",
+            "offset": 0,
             "vez": 1
           },
-          "x": 631,
-          "y": 237,
-          "arco": 24,
-          "duracao": 0.4
+          "x": 389,
+          "y": 433,
+          "duracao": 0.12,
+          "arco": 0
         },
         {
-          "em": "uma bolinha sai",
-          "x": 713,
-          "y": 688,
-          "arco": 40,
-          "duracao": 0.63
+          "em": {
+            "fala": "uma duas três quatro",
+            "offset": 0.12,
+            "vez": 1
+          },
+          "x": 389,
+          "y": 455,
+          "duracao": 0.18,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma duas",
+            "offset": 0.18,
+            "vez": 2
+          },
+          "x": 389,
+          "y": 430,
+          "duracao": 0.13,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma duas",
+            "offset": 0.31,
+            "vez": 2
+          },
+          "x": 389,
+          "y": 455,
+          "duracao": 0.19,
+          "arco": 0
         }
-      ]
+      ],
+      "silenciosa": true
     },
     {
       "id": "valor-1",
-      "arte": "faisca-bolinha",
-      "x": 766,
-      "y": 237,
-      "escala": 0.51,
-      "de": "na tela dele",
-      "pulsar": [],
+      "arte": "faisca-fin-azul",
+      "x": 504,
+      "y": 455,
+      "escala": 1.09,
+      "de": "Debinha tem",
+      "ate": "Vamos brincar de loja",
+      "frente": false,
       "mover": [
         {
           "em": {
-            "fala": "duas, três, quatro",
-            "offset": -0.12,
+            "fala": "duas três quatro",
+            "offset": 0,
             "vez": 1
           },
-          "x": 766,
-          "y": 237,
-          "arco": 24,
-          "duracao": 0.4
+          "x": 504,
+          "y": 433,
+          "duracao": 0.12,
+          "arco": 0
         },
         {
-          "em": "A segunda faz",
-          "x": 1082,
-          "y": 688,
-          "arco": 40,
-          "duracao": 0.63
+          "em": {
+            "fala": "duas três quatro",
+            "offset": 0.12,
+            "vez": 1
+          },
+          "x": 504,
+          "y": 455,
+          "duracao": 0.18,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "duas três",
+            "offset": 0.18,
+            "vez": 2
+          },
+          "x": 504,
+          "y": 430,
+          "duracao": 0.13,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "duas três",
+            "offset": 0.31,
+            "vez": 2
+          },
+          "x": 504,
+          "y": 455,
+          "duracao": 0.19,
+          "arco": 0
         }
-      ]
+      ],
+      "silenciosa": true
     },
     {
       "id": "valor-2",
-      "arte": "faisca-bolinha",
-      "x": 901,
-      "y": 237,
-      "escala": 0.51,
-      "de": "na tela dele",
-      "pulsar": ["três, quatro"],
-      "mover": []
+      "arte": "faisca-fin-azul",
+      "x": 619,
+      "y": 455,
+      "escala": 1.09,
+      "de": "Debinha tem",
+      "ate": "Vamos brincar de loja",
+      "frente": false,
+      "mover": [
+        {
+          "em": {
+            "fala": "três quatro cinco",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 619,
+          "y": 433,
+          "duracao": 0.12,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três quatro cinco",
+            "offset": 0.12,
+            "vez": 1
+          },
+          "x": 619,
+          "y": 455,
+          "duracao": 0.18,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três o celular",
+            "offset": 0.18,
+            "vez": 1
+          },
+          "x": 619,
+          "y": 430,
+          "duracao": 0.13,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três o celular",
+            "offset": 0.31,
+            "vez": 1
+          },
+          "x": 619,
+          "y": 455,
+          "duracao": 0.19,
+          "arco": 0
+        }
+      ],
+      "silenciosa": true
     },
     {
       "id": "valor-3",
-      "arte": "faisca-bolinha",
-      "x": 1036,
-      "y": 237,
-      "escala": 0.51,
-      "de": "na tela dele",
-      "pulsar": ["quatro, cinco"],
-      "mover": []
+      "arte": "faisca-fin-azul",
+      "x": 734,
+      "y": 455,
+      "escala": 1.09,
+      "de": "Debinha tem",
+      "ate": "Vamos brincar de loja",
+      "frente": false,
+      "mover": [
+        {
+          "em": {
+            "fala": "quatro cinco",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 734,
+          "y": 433,
+          "duracao": 0.12,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quatro cinco",
+            "offset": 0.12,
+            "vez": 1
+          },
+          "x": 734,
+          "y": 455,
+          "duracao": 0.18,
+          "arco": 0
+        },
+        {
+          "em": "a segunda faz",
+          "x": 1348,
+          "y": 455,
+          "duracao": 0.58,
+          "arco": 112
+        }
+      ],
+      "silenciosa": true
     },
     {
       "id": "valor-4",
-      "arte": "faisca-bolinha",
-      "x": 1171,
-      "y": 237,
-      "escala": 0.51,
-      "de": "na tela dele",
-      "pulsar": ["cinco"],
-      "mover": []
+      "arte": "faisca-fin-azul",
+      "x": 849,
+      "y": 455,
+      "escala": 1.09,
+      "de": "Debinha tem",
+      "ate": "Vamos brincar de loja",
+      "frente": false,
+      "mover": [
+        {
+          "em": {
+            "fala": "cinco",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 849,
+          "y": 433,
+          "duracao": 0.12,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "cinco",
+            "offset": 0.12,
+            "vez": 1
+          },
+          "x": 849,
+          "y": 455,
+          "duracao": 0.18,
+          "arco": 0
+        },
+        {
+          "em": "uma bolinha sai",
+          "x": 1222,
+          "y": 455,
+          "duracao": 0.58,
+          "arco": 112
+        }
+      ],
+      "silenciosa": true
+    },
+    {
+      "id": "jogo-carteira",
+      "arte": "faisca-fin-carteira",
+      "x": 501,
+      "y": 217,
+      "escala": 1,
+      "de": "Primeiro o lápis",
+      "frente": false
+    },
+    {
+      "id": "jogo-loja",
+      "arte": "faisca-fin-loja",
+      "x": 1156,
+      "y": 217,
+      "escala": 1,
+      "de": "Primeiro o lápis",
+      "frente": false
+    },
+    {
+      "id": "jogo-lapis",
+      "arte": "faisca-lapis",
+      "x": 1350,
+      "y": 222,
+      "escala": 1.14,
+      "de": "Primeiro o lápis",
+      "frente": false
+    },
+    {
+      "id": "vaga-0",
+      "arte": "faisca-fin-lugar",
+      "x": 1285,
+      "y": 454,
+      "escala": 1,
+      "de": "Primeiro o lápis",
+      "frente": false
+    },
+    {
+      "id": "vaga-1",
+      "arte": "faisca-fin-lugar",
+      "x": 1411,
+      "y": 454,
+      "escala": 1,
+      "de": "Primeiro o lápis",
+      "frente": false
+    },
+    {
+      "id": "vaga-2",
+      "arte": "faisca-fin-lugar",
+      "x": 1537,
+      "y": 454,
+      "escala": 1,
+      "de": "Primeiro o lápis",
+      "frente": false
+    },
+    {
+      "id": "jogo-0",
+      "arte": "faisca-ficha",
+      "x": 525,
+      "y": 449,
+      "escala": 0.6,
+      "de": "Primeiro o lápis",
+      "frente": false,
+      "pulsar": ["Toque numa ficha"],
+      "silenciosa": true
+    },
+    {
+      "id": "jogo-1",
+      "arte": "faisca-ficha",
+      "x": 640,
+      "y": 449,
+      "escala": 0.6,
+      "de": "Primeiro o lápis",
+      "frente": false,
+      "pulsar": [],
+      "silenciosa": true
+    },
+    {
+      "id": "jogo-2",
+      "arte": "faisca-ficha",
+      "x": 755,
+      "y": 449,
+      "escala": 0.6,
+      "de": "Primeiro o lápis",
+      "frente": false,
+      "pulsar": [],
+      "silenciosa": true
+    },
+    {
+      "id": "jogo-3",
+      "arte": "faisca-ficha",
+      "x": 870,
+      "y": 449,
+      "escala": 0.6,
+      "de": "Primeiro o lápis",
+      "frente": false,
+      "pulsar": [],
+      "silenciosa": true
+    },
+    {
+      "id": "jogo-4",
+      "arte": "faisca-ficha",
+      "x": 985,
+      "y": 449,
+      "escala": 0.6,
+      "de": "Primeiro o lápis",
+      "frente": false,
+      "pulsar": [],
+      "silenciosa": true
+    },
+    {
+      "id": "confirmar",
+      "arte": "faisca-fin-certo",
+      "x": 1025,
+      "y": 677,
+      "escala": 1,
+      "de": "Depois toque no botão",
+      "ate": "Quando aparecerem",
+      "frente": false
+    },
+    {
+      "id": "cartao-0",
+      "arte": "faisca-fin-opcao-2",
+      "x": 675,
+      "y": 675,
+      "escala": 1,
+      "de": "Quando aparecerem",
+      "ate": "Depois faça o mesmo",
+      "frente": false
+    },
+    {
+      "id": "cartao-1",
+      "arte": "faisca-fin-opcao-3",
+      "x": 985,
+      "y": 675,
+      "escala": 1,
+      "de": "Quando aparecerem",
+      "ate": "Depois faça o mesmo",
+      "frente": false
+    },
+    {
+      "id": "cartao-2",
+      "arte": "faisca-fin-opcao-4",
+      "x": 1295,
+      "y": 675,
+      "escala": 1,
+      "de": "Quando aparecerem",
+      "ate": "Depois faça o mesmo",
+      "frente": false
+    },
+    {
+      "id": "lembrete",
+      "arte": "faisca-picole",
+      "x": 1330,
+      "y": 664,
+      "escala": 0.87,
+      "de": "Depois faça o mesmo",
+      "frente": false
+    },
+    {
+      "id": "lembrete-celular",
+      "arte": "faisca-celular",
+      "x": 1136,
+      "y": 659,
+      "escala": 0.89,
+      "de": "Depois faça o mesmo",
+      "frente": false
+    },
+    {
+      "id": "exemplo-lapis",
+      "arte": "faisca-lapis",
+      "x": 890,
+      "y": 242,
+      "escala": 1.12,
+      "de": "Conte só as fichas",
+      "ate": "Depois faça o mesmo",
+      "frente": false
+    },
+    {
+      "id": "exemplo-loja",
+      "arte": "faisca-fin-venda",
+      "x": 1356,
+      "y": 235,
+      "escala": 1,
+      "de": "Conte só as fichas",
+      "ate": "Depois faça o mesmo",
+      "frente": false
+    },
+    {
+      "id": "exemplo-ficha-0",
+      "arte": "faisca-ficha",
+      "x": 1280,
+      "y": 449,
+      "escala": 0.6,
+      "de": "Conte só as fichas",
+      "ate": "Depois faça o mesmo",
+      "frente": false
+    },
+    {
+      "id": "exemplo-ficha-1",
+      "arte": "faisca-ficha",
+      "x": 1406,
+      "y": 449,
+      "escala": 0.6,
+      "de": "Conte só as fichas",
+      "ate": "Depois faça o mesmo",
+      "frente": false
+    },
+    {
+      "id": "exemplo-ficha-2",
+      "arte": "faisca-ficha",
+      "x": 1532,
+      "y": 449,
+      "escala": 0.6,
+      "de": "Conte só as fichas",
+      "ate": "Depois faça o mesmo",
+      "frente": false
     }
   ],
   "gestos": [
     {
       "ator": "helena",
-      "em": 0.4,
+      "em": 0.32,
       "pose": "apresentar",
-      "segundos": 2
+      "segundos": 1.72
     },
     {
       "ator": "helena",
-      "em": "encosta o celular",
+      "em": {
+        "fala": "A gente pode pagar",
+        "offset": 0.25,
+        "vez": 1
+      },
       "pose": "apontar-d",
-      "alvo": "leitor",
-      "segundos": 1.9
+      "segundos": 1.54,
+      "alvo": "dinheiro"
+    },
+    {
+      "ator": "helena",
+      "em": "Não é não Zappy",
+      "pose": "apresentar",
+      "segundos": 1.36
     },
     {
       "ator": "debinha-crianca",
-      "em": "na tela dele",
+      "em": {
+        "fala": "Debinha tem",
+        "offset": 0.67,
+        "vez": 1
+      },
       "pose": "apontar-e",
-      "alvo": "origem",
-      "segundos": 2
+      "segundos": 1.9,
+      "alvo": "origem"
     },
     {
       "ator": "helena",
-      "em": "Debinha paga",
+      "em": "Vamos brincar de loja",
+      "pose": "apresentar",
+      "segundos": 1.48
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 0.88
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Toque numa ficha",
+        "offset": 0.13,
+        "vez": 1
+      },
       "pose": "apontar-d",
-      "alvo": "produto",
-      "segundos": 2.5
+      "segundos": 1.8,
+      "alvo": "jogo-carteira"
     },
     {
       "ator": "helena",
-      "em": "E na tela, quantas",
-      "pose": "escuta"
-    }
-  ],
-  "situacoes": [
-    {
-      "acao": "Mostrar o que saiu e o que ficou depois de pagar",
-      "ilustracao": "valor-0"
-    },
-    {
-      "acao": "Identificar o que se compra",
-      "ilustracao": "produto"
+      "em": "Depois faça o mesmo",
+      "pose": "apresentar",
+      "segundos": 2.5
     }
   ],
   "camera": [
     {
-      "de": "E na tela, quantas",
-      "ate": {
-        "fala": "Conte com o dedo",
-        "offset": 0.15,
-        "vez": 1
-      },
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1.23,
+      "centroX": 951,
+      "centroY": 464,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 110,
+          "dy": -60,
+          "escala": 1.43
+        },
+        {
+          "ids": ["lembrar", "recap-ficha-0", "recap-ficha-1", "recap-ficha-2"],
+          "dx": 302,
+          "dy": -46,
+          "escala": 1
+        }
+      ],
+      "ate": "A gente pode pagar"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "dinheiro",
+      "zoom": 1.07,
+      "centroX": 948,
+      "centroY": 513,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "A gente pode pagar",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -67,
+          "dy": -62,
+          "escala": 1.41
+        }
+      ],
+      "ate": "Sabe quando"
+    },
+    {
+      "plano": "proximo",
+      "alvo": "leitor",
+      "zoom": 1.32,
+      "centroX": 955,
+      "centroY": 422,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Sabe quando",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Isso é mágica"
+    },
+    {
+      "plano": "proximo",
+      "alvo": "zappy",
+      "zoom": 1.4,
+      "centroX": 971,
+      "centroY": 402,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Isso é mágica",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Olha só"
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 2.14,
+      "centroX": 960,
+      "centroY": 313,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Olha só",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 695,
+          "dy": -61,
+          "escala": 1
+        }
+      ],
+      "ate": "Debinha tem"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "debinha-crianca",
+      "zoom": 1.6,
+      "centroX": 903,
+      "centroY": 409,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Debinha tem",
+      "compor": [
+        {
+          "ids": ["debinha-crianca"],
+          "dx": -396,
+          "dy": -111,
+          "escala": 1
+        },
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Conte comigo"
+    },
+    {
+      "plano": "detalhe",
       "alvo": "origem",
-      "zoom": 1.055,
-      "centroX": 960
+      "zoom": 2.03,
+      "centroX": 916,
+      "centroY": 451,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Conte comigo",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["origem", "valor-0", "valor-1", "valor-2", "valor-3", "valor-4"],
+          "dx": 240,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "ate": "O picolé custa"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "balcao",
+      "zoom": 1.33,
+      "centroX": 982,
+      "centroY": 452,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "O picolé custa",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "E na tela quantas"
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "origem",
+      "zoom": 1.29,
+      "centroX": 956,
+      "centroY": 453,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "E na tela quantas",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "O celular não fez"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1.04,
+      "centroX": 958,
+      "centroY": 525,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "O celular não fez",
+      "compor": [
+        {
+          "ids": [
+            "balcao",
+            "produto",
+            "loja-paga",
+            "lugar-0",
+            "lugar-1",
+            "origem",
+            "valor-0",
+            "valor-1",
+            "valor-2",
+            "valor-3",
+            "valor-4"
+          ],
+          "dx": 124,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Vamos brincar de loja"
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 2.03,
+      "centroX": 960,
+      "centroY": 336,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Vamos brincar de loja",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 695,
+          "dy": -53,
+          "escala": 1
+        }
+      ],
+      "ate": "Primeiro o lápis"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "jogo-carteira",
+      "zoom": 1.29,
+      "centroX": 1140,
+      "centroY": 457,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Primeiro o lápis",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 1.04,
+      "centroX": 971,
+      "centroY": 520,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Agora é a sua vez",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -92,
+          "dy": -70,
+          "escala": 1.38
+        }
+      ],
+      "ate": "Conte só as fichas"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "jogo-carteira",
+      "zoom": 1.21,
+      "centroX": 1120,
+      "centroY": 515,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Conte só as fichas",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "jogo-lapis",
+            "jogo-2",
+            "jogo-3",
+            "jogo-4",
+            "vaga-0",
+            "vaga-1",
+            "vaga-2",
+            "confirmar"
+          ],
+          "ocultar": true
+        }
+      ],
+      "ate": "Depois faça o mesmo"
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 1.04,
+      "centroX": 971,
+      "centroY": 520,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Depois faça o mesmo",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -92,
+          "dy": -70,
+          "escala": 1.38
+        }
+      ]
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Mostrar as cinco unidades disponíveis e o que sai ao pagar",
+      "ilustracao": "origem"
+    },
+    {
+      "acao": "Mostrar a compra mudando de lado depois do pagamento",
+      "ilustracao": "produto"
     }
   ]
 }
