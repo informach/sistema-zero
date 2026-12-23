@@ -159,7 +159,7 @@ describe('o funil adulto tem a mesma oferta do Kids', () => {
     expect(JSON.stringify(TERMOS_DESAFIO)).toContain(
       'A criança menor de 9 anos usa o Produto junto com o Responsável',
     )
-    expect(DESAFIO_PRIMEIRO_JOGO.legal?.termsVersion).toBe('desafio-2026-11-27')
+    expect(DESAFIO_PRIMEIRO_JOGO.legal?.termsVersion).toBe('desafio-2026-12-23')
     expect(DESAFIO_PRIMEIRO_JOGO.seoDescription).toContain(
       '5 a 17 anos; abaixo de 9, com acompanhante',
     )

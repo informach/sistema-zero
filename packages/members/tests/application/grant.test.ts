@@ -17,7 +17,7 @@ import {
   ADULT_MURAL_VISITOR_REF,
 } from '../../src/domain/entitlement/mural-visitor'
 import { FakeCatalogGateway, InMemoryEntitlementRepository, silentLogger } from '../fakes/in-memory'
-import { offerWithCourse, offerWithMural } from '../helpers'
+import { offerWithAllCourses, offerWithCourse, offerWithMural } from '../helpers'
 
 const T = (s: string) => new Date(s)
 const DESAFIO_30_DIAS = 'desafio-primeiro-jogo-30-dias'
@@ -400,7 +400,50 @@ describe('GrantEntitlementService', () => {
     expect(entitlements.byId.size).toBe(3)
   })
 
-  test('compra única → matrícula vitalícia com snapshot do catálogo', async () => {
+  test('curso avulso e assinatura vencem independentemente, inclusive em ano bissexto', async () => {
+    const { catalog, entitlements, grant } = setup()
+    const policy = { mode: 'fixed', durationValue: 6, durationUnit: 'months' } as const
+    catalog.set('curso', { ...offerWithCourse('curso', 'pistas'), accessPolicy: policy })
+    catalog.set('assinatura', offerWithAllCourses('assinatura'))
+    for (const userId of ['nova', 'anterior']) {
+      const cmd = {
+        userId,
+        offerRef: 'curso',
+        paymentId: `curso-${userId}`,
+        grantedAt: T('2027-08-31T15:00:00Z'),
+        accessPolicy:
+          userId === 'nova'
+            ? policy
+            : ({ mode: 'lifetime', durationValue: null, durationUnit: null } as const),
+      }
+      await grant.execute(cmd)
+      expect((await grant.execute(cmd)).granted).toBe(0)
+      const [course] = await entitlements.listByUserId(userId)
+      expect(course?.expiresAt?.toISOString()).toBe('2028-02-29T15:00:00.000Z')
+      expect(course?.snapshot.accessPolicy).toEqual(cmd.accessPolicy)
+      await grant.execute({
+        userId,
+        offerRef: 'assinatura',
+        paymentId: `assinatura-${userId}`,
+        grantedAt: T('2027-10-01'),
+        subscription: { subscriptionId: `s-${userId}`, intervalMonths: userId === 'nova' ? 1 : 12 },
+      })
+      const read = (at: string) =>
+        new AccessCheckService(entitlements, () => T(at)).execute(userId, ['pistas'])
+      expect(await read('2027-10-02')).toMatchObject({ grants: ['pistas'], hasMaster: true })
+      expect(await read('2028-02-29T14:59:59Z')).toMatchObject({
+        grants: ['pistas'],
+        hasMaster: userId === 'anterior',
+      })
+      expect(await read('2028-02-29T15:00:00Z')).toMatchObject({
+        grants: [],
+        hasMaster: userId === 'anterior',
+      })
+      expect(await read('2029-01-01')).toMatchObject({ grants: [], hasMaster: false })
+    }
+  })
+
+  test('contrato legado sem política nova conserva a evidência original', async () => {
     const { catalog, entitlements, grant } = setup()
     catalog.set('offer-x', offerWithCourse('offer-x', 'curso-demo'))
     const result = await grant.execute({

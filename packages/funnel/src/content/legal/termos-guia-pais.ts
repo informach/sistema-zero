@@ -5,7 +5,7 @@ export function termosEscolaDePais(PRODUTO: string): LegalDoc {
   return {
     titulo: `Termos de Uso do guia ${PRODUTO}`,
     descricao: `Condições para a contratação e o uso do guia ${PRODUTO}, no Sistema Zero Família, da plataforma da ${EMPRESA.razaoSocial}, contratado por pessoa maior de 18 anos para uso próprio.`,
-    atualizadoEm: '20 de dezembro de 2026',
+    atualizadoEm: '23 de dezembro de 2026',
     secoes: [
       {
         titulo: '1. Das definições',
@@ -21,8 +21,8 @@ export function termosEscolaDePais(PRODUTO: string): LegalDoc {
         titulo: '2. O que é e como funciona o Guia',
         paragrafos: [
           `O guia ${PRODUTO} é um material digital de caráter educacional: aulas curtas em vídeo, com apostila e certificado, para o Usuário assistir no seu ritmo. A compra é feita neste site, com pagamento único via Pix ou cartão de crédito. O mesmo Guia também pode ser recebido de presente, por um link de convite ou de campanha, nas condições informadas na página do presente.`,
-          'Após a aprovação do pagamento, o Guia é liberado no Sistema Zero Família, em Aprender, na Escola de Pais, com acesso permanente na compra avulsa. A entrada é feita com o e-mail informado na compra, que recebe as instruções e o código de acesso. Por isso, é essencial que os dados do checkout estejam corretos.',
-          'As aulas podem ser vistas e revistas a qualquer momento, no computador ou no celular.',
+          'Após a aprovação do pagamento, o Guia é liberado no Sistema Zero Família, em Aprender, na Escola de Pais, com acesso por 6 meses na compra avulsa. A entrada é feita com o e-mail informado na compra, que recebe as instruções e o código de acesso. Por isso, é essencial que os dados do checkout estejam corretos.',
+          'As aulas podem ser vistas e revistas durante o prazo de acesso, no computador ou no celular.',
           'A Empresa pode atualizar o conteúdo, incluir bônus e melhorar a entrega do Produto. Essas mudanças não alteram o preço, a duração nem as demais condições congeladas no momento da compra.',
         ],
       },
@@ -55,7 +55,7 @@ export function termosEscolaDePais(PRODUTO: string): LegalDoc {
         titulo: '6. Prazo de acesso',
         paragrafos: [
           'O acesso começa com a aprovação do pagamento. Uma cobrança criada, mas ainda pendente, não libera o Guia.',
-          'O acesso ao Guia é permanente na compra avulsa. Na assinatura mensal ou anual, o acesso ao catálogo acompanha a vigência do plano. As cortesias seguem as condições da campanha. Durante o acesso, o Usuário pode rever as aulas e consultar a apostila quantas vezes quiser.',
+          'O acesso ao Guia dura 6 meses na compra avulsa, contados da liberação após a aprovação do pagamento. O período termina no mesmo dia e horário do sexto mês seguinte ou, se esse dia não existir, no último dia desse mês. A assinatura mensal ou anual dá acesso a todo o catálogo enquanto estiver ativa. O término de um dos acessos preserva o outro até o seu próprio vencimento. As cortesias seguem as condições da campanha. Durante o acesso, o Usuário pode rever as aulas e consultar a apostila quantas vezes quiser.',
           'O progresso nas aulas permanece armazenado conforme a Política de Privacidade.',
         ],
       },

@@ -235,7 +235,7 @@ describe('POST /api/checkout/pix', () => {
       listPriceCents: 6700,
       discountCents: 0,
       chargedPriceCents: 6700,
-      termsVersion: 'desafio-2026-11-27',
+      termsVersion: 'desafio-2026-12-23',
     } satisfies Partial<PurchasedOfferSnapshotV1>)
 
     gw.setStatus('PAID')

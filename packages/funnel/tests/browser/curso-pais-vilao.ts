@@ -2,7 +2,7 @@
  * Run after `bun run build`: node --import tsx tests/browser/curso-pais-vilao.ts
  *
  * A página do guia para pais (`/kids/vilao-em-aliado`), desde 25/11/2026 a página de VENDA do funil
- * `kids/vilao-em-aliado` (R$ 47, acesso permanente), que abre no modo presente pelos links de campanha e de
+ * `kids/vilao-em-aliado` (R$ 47, acesso por 6 meses), que abre no modo presente pelos links de campanha e de
  * embaixador (`?presente=<código>`). Sobe o build com um catálogo e um referrals falsos (pelo
  * gateway falso, que não confere o HMAC) e confere, a 320, 390, 768 e 1440 px: um h1, tema Kids,
  * página indexável, sem rolagem lateral, imagens carregadas, o bloco de compra no topo com o preço
@@ -96,9 +96,9 @@ const gateway = createServer((req, res) => {
         guaranteeDays: 7,
         pricingMode: 'one_time',
         billingIntervalMonths: null,
-        accessMode: 'lifetime',
-        accessDurationValue: null,
-        accessDurationUnit: null,
+        accessMode: 'fixed',
+        accessDurationValue: 6,
+        accessDurationUnit: 'months',
         product: { name: 'Transformando o vilão em aliado' },
         content: { allowsCoupon: true },
       })
@@ -261,10 +261,10 @@ try {
     assert.equal(await compra.locator('input[name="email"]').count(), 0, `${largura}: sem cadastro`)
     assert.equal(await page.locator('section.c9-fim a[href="#oferta"]').count(), 1)
     const corpo = await page.locator('body').innerText()
-    assert.match(corpo, /acesso permanente/, `${largura}: prazo da venda`)
+    assert.match(corpo, /acesso por 6 meses/, `${largura}: prazo da venda`)
     assert.doesNotMatch(
       corpo,
-      /1 ano|12 meses|183 dias/,
+      /1 ano|12 meses|183 dias|acesso permanente/,
       `${largura}: sem prazo antigo ou dias de calendário`,
     )
     assert.match(
@@ -340,7 +340,7 @@ try {
     assert.match(corpoPresente, /6 meses/, `presente ${largura}: prazo em meses`)
     assert.doesNotMatch(
       corpoPresente,
-      /1 ano|12 meses|183 dias/,
+      /1 ano|12 meses|183 dias|acesso permanente/,
       `presente ${largura}: sem prazo antigo ou dias de calendário`,
     )
     await page.screenshot({ path: resolve(output, `presente-${largura}.png`), fullPage: true })

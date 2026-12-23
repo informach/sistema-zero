@@ -66,7 +66,7 @@ ser vendido por N ofertas sem reconfigurar nada:
 
 ```
 Produto "Acesso Total" (entrega: todos os cursos)   ← configurado UMA vez
-   ├── Oferta "Black Friday"       → R$ 497 vitalício  (compra única)
+   ├── Oferta "Black Friday"       → R$ 497 por 6 meses (compra avulsa)
    ├── Oferta "Assinatura mensal"  → R$ 97/mês   (a validade renova a cada ciclo pago)
    ├── Oferta "Assinatura anual"   → R$ 970/ano  (mesma entrega, cobra de 12 em 12 meses)
    └── Combo "Comunidade Pro"      → componente do combo (futuro)
@@ -113,7 +113,7 @@ compra confirmada (Pix/cartão/boleto)
   → o aluno acessa: checagem local "tem chave do curso OU chave-mestra ativa?"
 ```
 
-- Compra única vitalícia → matrícula **sem validade**.
+- Curso avulso → matrícula por **seis meses de calendário**, inclusive nas compras anteriores.
 - Compra única com prazo fixo → matrícula válida pela duração da oferta (dias ou meses), contada
   a partir da aprovação do pagamento.
 - Assinatura → matrícula com validade = ciclo + carência, **estendida a cada ciclo
@@ -141,19 +141,13 @@ O formulário bloqueia com aviso e o backend valida de novo (defesa em profundid
 
 ## Cobrança e prazo de acesso
 
-Toda oferta tem um **modo de cobrança**, escolhido no cadastro da oferta:
+A [decisão de 23/12/2026 e o checklist de produção](cursos-avulsos.md) substituem as orientações anteriores sobre o prazo dos cursos.
 
-- **Compra única vitalícia** — o cliente paga uma vez e o acesso não vence. Essa opção continua
-  disponível para ofertas atuais e futuras.
-- **Compra única com prazo fixo** — o cliente paga uma vez e acessa pelo número de dias ou meses
-  definido na oferta. O prazo começa na aprovação do pagamento, não no primeiro login.
-- **Assinatura** — cobrança **recorrente**; a matrícula vale por um ciclo e **renova a cada
-  pagamento**. Cancelou, ou a cobrança falhou até o fim da carência → as matrículas daquela
-  assinatura caem juntas (ver "O que acontece na compra").
+- Toda compra avulsa de curso dá seis meses de calendário desde a liberação. A decisão inclui compras anteriores. Preservar os registros de compra e executar a conciliação histórica separadamente.
+- A assinatura cobre o catálogo completo enquanto ativa. Um curso também comprado avulso permanece acessível enquanto pelo menos um dos direitos estiver vigente.
+- O Catálogo continua representando direitos vitalícios para históricos e outros produtos. Presentes, licenças manuais e assinaturas conservam suas políticas próprias.
 
-Preço e acesso são decisões separadas. Alterar apenas o preço não transforma uma oferta vitalícia
-em temporária (nem o contrário). A mudança vale para novas compras; acessos já concedidos conservam
-o snapshot da compra.
+Preço e prazo são independentes. Mudar o preço não altera direitos emitidos.
 
 O mesmo vale para assinaturas: editar o preço no catálogo muda a condição oferecida a **novos
 assinantes**, mas não reajusta em massa os contratos recorrentes que já estão ativos no provedor.
@@ -191,47 +185,11 @@ o funil vende só a oferta-base. Três camadas:
 | QUAL oferta o funil vende | env `FUNNEL_OFFER_<CHAVE_DO_FUNIL>` no host do funil | Restart |
 | Copy/layout/imagens da página de vendas | Código do funil (`src/content/`) | Sim |
 
-Promoção do dia a dia = editar o preço da oferta ou criar **cupom** (quem já comprou mantém o
-acesso — snapshot congelado). Para uma campanha com prazo diferente, prefira outra oferta do mesmo
-produto; assim preço, copy, métricas e promessa não se misturam. Trocar a env é só quando o funil
-muda de **oferta/produto**.
-
-Os funis Kids do **Desafio do Primeiro Jogo** e da **Comunidade dos Criadores** já possuem checkout.
-No Desafio, `FUNNEL_OFFER_KIDS_DESAFIO_PRIMEIRO_JOGO` deve apontar para a oferta pública de 30 dias;
-na Comunidade, `FUNNEL_OFFER_KIDS_COMUNIDADE_DOS_CRIADORES` aponta para a mensal e o alternador
-permite escolher a anual. Produtos Kids sem funil próprio ainda podem ser concedidos manualmente no
-admin.
+Para uma promoção comercial, altere o preço da oferta ou crie um cupom. O prazo da compra avulsa de curso permanece em seis meses. A oferta principal é selecionada no Catálogo.
 
 ### Contrato comercial do Desafio do Primeiro Jogo
 
-- **Oferta pública:** `desafio-primeiro-jogo-30-dias`, compra única, R$ 67. O curso e o Mural
-  completo duram 30 dias exatos desde a aprovação. Na mesma compra, o aluno recebe também acesso
-  permanente de **visitante do Mural**: depois do prazo, pode ver e jogar os jogos, mas não
-  publicar, copiar ou usar as ações exclusivas de membro pleno.
-- **Evento presencial:** a mesma oferta, com um cupom de desconto fixo de R$ 30 e escopo restrito à
-  oferta; o total exibido e cobrado fica em R$ 37.
-- **Oferta histórica:** `desafio-primeiro-jogo`, compra única vitalícia. Ela continua no sistema e
-  não deve ser excluída nem convertida em prazo fixo. Pode permanecer fora do funil público e ser
-  reutilizada no futuro em uma campanha específica. Não recebe a matrícula adicional de visitante,
-  pois seu acesso completo ao Mural já é vitalício.
-- **Comunidade:** mensal e anual continuam sendo assinaturas. Uma matrícula válida da Comunidade
-  que cubra o curso é mais forte que o vencimento do Desafio; o aluno não perde acesso nem recebe
-  avisos de expiração indevidos. Enquanto a assinatura estiver ativa, o Mural também permanece
-  completo. Em um **novo pagamento confirmado** de assinatura cuja oferta inclui o Mural completo,
-  a conta recebe também Mural visitante permanente. Renovar a mesma assinatura não duplica esse
-  direito; cancelar ou deixar a assinatura expirar retira o acesso completo, mas preserva a visita
-  para ver e jogar sem publicar ou copiar.
-
-O visitante permanente é uma regra da **nova compra desta oferta específica**, com política explícita
-de 30 dias e Mural completo entre os itens. Alterar só a duração de outra oferta no painel não
-concede automaticamente esse direito. Matrículas existentes não são alteradas retroativamente.
-Da mesma forma, assinaturas pagas antes da implantação dessa regra não recebem visitante
-retroativamente, inclusive se já estiverem canceladas.
-
-Use **cupom, e não uma segunda oferta de evento**, quando a única diferença for o preço. Assim o
-mesmo contrato de 30 dias, a mesma página e a mesma mensuração servem para todos; o código do evento
-e o cupom identificam a origem e o preço efetivamente pago. Crie outra oferta apenas quando prazo,
-entrega, garantia ou outra promessa comercial também forem diferentes.
+A venda de Kids e adultos dura seis meses. Os slugs com `30-dias` são históricos. O cupom do evento muda somente o preço. A oferta vitalícia antiga permanece pausada. A visita ao Mural é um direito separado. O fim do prazo avulso preserva o catálogo e o Mural cobertos por uma assinatura ativa.
 
 ## A página de vendas do curso (o cadeado do catálogo)
 
