@@ -51,6 +51,7 @@ export function ChildLimits({
   inicial,
   aparelhos,
   arquipelago,
+  irmaos,
 }: {
   profileId: string
   name: string
@@ -63,6 +64,8 @@ export function ChildLimits({
   aparelhos?: ReactNode
   /** O cartão "No Arquipélago" (coluna da esquerda, no fim). */
   arquipelago?: ReactNode
+  /** Os irmãos com o perfil, para as salas de alguém da família dizerem o nome (MP-47). */
+  irmaos?: readonly { id: string; name: string }[]
 }) {
   const chaves = useChaves(profileId, name, readUsage, inicial)
   const { leitura } = chaves
@@ -112,7 +115,9 @@ export function ChildLimits({
           <div className="flex min-w-0 flex-col gap-5">
             <ChavesDaCrianca chaves={chaves} name={name} multiplayer={multiplayerControls} />
             {/* MP-47 (prancha Família-Salas): as salas logo depois de "Criar e jogar". */}
-            {multiplayerControls ? <SalasDeJogo profileId={profileId} name={name} /> : null}
+            {multiplayerControls ? (
+              <SalasDeJogo profileId={profileId} name={name} irmaos={irmaos} />
+            ) : null}
             {multiplayerControls ? <AmigosDeJogo profileId={profileId} name={name} /> : null}
             <div className="flex items-start gap-3.5 rounded-[20px] bg-(--ok-suave) p-5 max-md:p-4">
               <ShieldCheck className="size-7 shrink-0 text-(--ok)" aria-hidden />

@@ -43,6 +43,7 @@ const salas = {
         roomId: COLETA,
         generation: 1,
         projectId: 'coleta',
+        title: 'Coleta na floresta',
         engineId: 'game-2d',
         openedAt: agora.toISOString(),
         players: 3,
@@ -51,6 +52,7 @@ const salas = {
         roomId: CORRIDA,
         generation: 1,
         projectId: 'corrida',
+        title: null,
         engineId: 'game-2d-advanced',
         openedAt: agora.toISOString(),
         players: 1,
@@ -102,6 +104,7 @@ describe('regras das salas de jogo', () => {
     roomId: COLETA,
     generation: 1,
     projectId: null,
+    title: null,
     engineId: 'game-2d' as const,
     openedAt: '2026-12-23T17:10:00.000Z',
     players: 3,
@@ -137,6 +140,14 @@ describe('regras das salas de jogo', () => {
       'As 3 pessoas saem da partida agora. O jogo de Ana continua guardado e Ana pode abrir outra sala depois.',
     )
     expect(regras.nomeDaSala(aberta, new Map(), 'Ana')).toBe('Um jogo de Ana')
+    expect(regras.nomeDaSala({ ...aberta, title: 'Coleta' }, new Map(), 'Ana')).toBe('Coleta')
+    // Da mesma família: o nome do irmão, pelo perfil.
+    const LEO = '22222222-2222-4222-8222-222222222222'
+    const daFamilia = { ...joga, host: { label: null, sameFamilyProfileId: LEO } }
+    expect(regras.tituloDaSalaEmQueJoga(daFamilia)).toBe('Na sala de alguém da família')
+    expect(
+      regras.tituloDaSalaEmQueJoga(daFamilia, regras.irmaosPorPerfil([{ id: LEO, name: 'Leo' }])),
+    ).toBe('Na sala de Leo')
   })
 
   test('resposta de outra criança ou fora do contrato não vira sala', () => {

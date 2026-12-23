@@ -52,13 +52,28 @@ export function lerNomesDosJogos(profileId: string, body: unknown): ReadonlyMap<
   return new Map(parsed.data.items.map((item) => [item.id, item.name]))
 }
 
-/** O nome do jogo da sala aberta: o do Estúdio; sem ele, um rótulo neutro. */
+/**
+ * O nome do jogo da sala aberta: o de agora, da lista de jogos do Estúdio (o responsável pode ter
+ * dado outro nome); sem ele, o que a sala guardou ao abrir; sem os dois, um rótulo neutro.
+ */
 export function nomeDaSala(
   sala: GuardianHostedRoom,
   nomes: ReadonlyMap<string, string>,
   crianca: string,
 ): string {
-  return (sala.projectId ? nomes.get(sala.projectId) : undefined) ?? `Um jogo de ${crianca}`
+  return (
+    (sala.projectId ? nomes.get(sala.projectId) : undefined) ??
+    sala.title ??
+    `Um jogo de ${crianca}`
+  )
+}
+
+/** Os irmãos pelo perfil (em minúsculas). */
+export type IrmaosPorPerfil = ReadonlyMap<string, string>
+export function irmaosPorPerfil(
+  irmaos: readonly { id: string; name: string }[] | undefined,
+): IrmaosPorPerfil {
+  return new Map((irmaos ?? []).map((irmao) => [irmao.id.toLowerCase(), irmao.name]))
 }
 
 /** "Aberta hoje às 14h10 · 3 pessoas jogando" ou "… · esperando pessoas". */
@@ -72,15 +87,25 @@ export function tituloDasAbertas(salas: GuardianRooms, crianca: string): string 
   return `Abertas por ${crianca} (${salas.hosting.rooms.length} de ${salas.hosting.limit})`
 }
 
-/** Quem abriu a sala em que a criança joga: o apelido público, nunca o nome de outra família. */
-export function quemAbriu(sala: GuardianPlayingRoom): string {
+/**
+ * Quem abriu a sala em que a criança joga: da família, o nome do irmão; de outra família, o apelido
+ * público (nunca o nome).
+ */
+export function quemAbriu(sala: GuardianPlayingRoom, irmaos: IrmaosPorPerfil = new Map()): string {
+  const irmao = sala.host.sameFamilyProfileId
+    ? irmaos.get(sala.host.sameFamilyProfileId.toLowerCase())
+    : undefined
+  if (irmao) return irmao
   if (sala.host.label) return sala.host.label
   return sala.host.sameFamilyProfileId ? 'alguém da família' : 'outra criança'
 }
 
 /** "Na sala de Tigre Azul 12". */
-export function tituloDaSalaEmQueJoga(sala: GuardianPlayingRoom): string {
-  return `Na sala de ${quemAbriu(sala)}`
+export function tituloDaSalaEmQueJoga(
+  sala: GuardianPlayingRoom,
+  irmaos: IrmaosPorPerfil = new Map(),
+): string {
+  return `Na sala de ${quemAbriu(sala, irmaos)}`
 }
 
 /** "Entrou hoje às 15h20 · você aprovou o pedido". */

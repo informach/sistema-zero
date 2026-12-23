@@ -7,7 +7,7 @@ import type {
 } from '@sistemazero/core/multiplayer/guardian-rooms'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Gamepad2 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
 import { MesaDialogo } from '@/components/familia/mesa-dialogo'
 import { fraseDaRecusa } from '@/lib/multiplayer-responsavel'
@@ -15,6 +15,8 @@ import {
   detalheDaSalaAberta,
   detalheDaSalaEmQueJoga,
   fraseDoEncerrar,
+  type IrmaosPorPerfil,
+  irmaosPorPerfil,
   lerNomesDosJogos,
   lerSalasDeJogo,
   nomeDaSala,
@@ -40,7 +42,17 @@ type Acao =
  * "Encerrar a sala" e "Tirar <nome> da sala", cada um com a janela de confirmação. O serviço de
  * salas confere a guarda a cada pedido. Só monta com o Multiplayer aberto para as famílias.
  */
-export function SalasDeJogo({ profileId, name }: { profileId: string; name: string }) {
+export function SalasDeJogo({
+  profileId,
+  name,
+  irmaos: lista,
+}: {
+  profileId: string
+  name: string
+  /** Os irmãos com o perfil: a sala de alguém da família diz o nome (MP-47). */
+  irmaos?: readonly { id: string; name: string }[]
+}) {
+  const irmaos = useMemo(() => irmaosPorPerfil(lista), [lista])
   const [leitura, setLeitura] = useState<Leitura>({ state: 'lendo' })
   const [relendo, setRelendo] = useState(false)
   const [acao, setAcao] = useState<Acao | null>(null)
@@ -132,14 +144,14 @@ export function SalasDeJogo({ profileId, name }: { profileId: string; name: stri
           {leitura.salas.playing.length ? (
             <ul className="flex list-none flex-col gap-2 p-0">
               {leitura.salas.playing.map((sala) => {
-                const titulo = tituloDaSalaEmQueJoga(sala)
+                const titulo = tituloDaSalaEmQueJoga(sala, irmaos)
                 return (
                   <LinhaDaSala
                     key={sala.roomId}
                     titulo={titulo}
                     detalhe={detalheDaSalaEmQueJoga(sala)}
                     botao={`Tirar ${name} da sala`}
-                    rotulo={`Tirar ${name} da sala de ${quemAbriu(sala)}`}
+                    rotulo={`Tirar ${name} da sala de ${quemAbriu(sala, irmaos)}`}
                     onClick={() => {
                       setAviso('')
                       setAcao({ kind: 'tirar', sala, titulo })
@@ -168,6 +180,7 @@ export function SalasDeJogo({ profileId, name }: { profileId: string; name: stri
         acao={acao}
         profileId={profileId}
         name={name}
+        irmaos={irmaos}
         onClose={() => setAcao(null)}
         onFeito={(feita) => {
           setAcao(null)
@@ -193,7 +206,7 @@ export function SalasDeJogo({ profileId, name }: { profileId: string; name: stri
           setAviso(
             feita.kind === 'encerrar'
               ? `Pronto: a sala "${feita.titulo}" foi encerrada.`
-              : `Pronto: ${name} saiu da sala de ${quemAbriu(feita.sala)}.`,
+              : `Pronto: ${name} saiu da sala de ${quemAbriu(feita.sala, irmaos)}.`,
           )
         }}
       />
@@ -243,12 +256,14 @@ function ConfirmarAcao({
   acao,
   profileId,
   name,
+  irmaos,
   onClose,
   onFeito,
 }: {
   acao: Acao | null
   profileId: string
   name: string
+  irmaos: IrmaosPorPerfil
   onClose: () => void
   onFeito: (acao: Acao) => void
 }) {
@@ -299,7 +314,7 @@ function ConfirmarAcao({
           ? ''
           : acao.kind === 'encerrar'
             ? `Encerrar a sala "${acao.titulo}"?`
-            : `Tirar ${name} da sala de ${quemAbriu(acao.sala)}?`
+            : `Tirar ${name} da sala de ${quemAbriu(acao.sala, irmaos)}?`
       }
       footer={
         <>

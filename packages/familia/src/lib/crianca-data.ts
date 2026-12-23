@@ -193,6 +193,8 @@ export interface LimitesDaCrianca {
   arquipelago: Read<ArquipelagoDaCrianca> | { state: 'fechado' } | null
   /** Os nomes dos irmãos na conta ("Visitas de Sofia"). */
   irmaos: readonly string[]
+  /** Os irmãos com o perfil (MP-47: "Na sala de Leo" quando a sala é de alguém da família). */
+  irmaosComId?: readonly { id: string; name: string }[]
 }
 
 /** Outro responsável da criança, como "Quem vê o quê" mostra (sem e-mail). */

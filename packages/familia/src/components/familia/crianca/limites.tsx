@@ -81,6 +81,7 @@ export function LimitesAba({ pagina }: { pagina: CriancaPagina }) {
       name={crianca.name}
       readUsage={permissoes.semana}
       multiplayerControls={pagina.multiplayerControls}
+      irmaos={limites.irmaosComId}
       inicial={{ controles: limites.controles, uso: limites.uso }}
       aparelhos={aparelhos}
       arquipelago={arquipelago}
