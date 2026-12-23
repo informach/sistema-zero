@@ -147,10 +147,18 @@ describe('cadastro de curso', () => {
         )
         title.dispatchEvent(new Event('input', { bubbles: true }))
       })
+      const seal = document.querySelector<HTMLButtonElement>('button[aria-label="Foguete"]')
+      await act(async () => seal?.click())
+      expect(seal?.getAttribute('aria-pressed')).toBe('true')
       await act(async () => button('Salvar')?.click())
       await act(async () => new Promise((r) => setTimeout(r, 0)))
       expect(posts).toHaveLength(1)
-      expect(posts[0]).toMatchObject({ audience: 'kids', slug: 'curso-novo', title: 'Curso novo' })
+      expect(posts[0]).toMatchObject({
+        trailBadge: 'rocket',
+        audience: 'kids',
+        slug: 'curso-novo',
+        title: 'Curso novo',
+      })
       expect(posts[0]).not.toHaveProperty('careerSlot')
       expect(posts[0]).not.toHaveProperty('journeyRole')
     } finally {
@@ -199,12 +207,24 @@ describe('cadastro de curso', () => {
       return Response.json({})
     }) as unknown as typeof fetch
     const unmount = await mount(
-      <CourseFormDialog open editing={course()} onClose={() => {}} onSaved={() => {}} />,
+      <CourseFormDialog
+        open
+        editing={course({ trailBadge: 'games' })}
+        onClose={() => {}}
+        onSaved={() => {}}
+      />,
     )
     try {
+      expect(
+        document
+          .querySelector('button[aria-label="Controle de jogo"]')
+          ?.getAttribute('aria-pressed'),
+      ).toBe('true')
+      await act(async () => button('Automático')?.click())
       await act(async () => button('Salvar')?.click())
       await act(async () => new Promise((r) => setTimeout(r, 0)))
       expect(patches).toHaveLength(1)
+      expect(patches[0]?.trailBadge).toBeNull()
       expect(patches[0]).not.toHaveProperty('careerSlot')
       expect(patches[0]).not.toHaveProperty('journeyRole')
     } finally {

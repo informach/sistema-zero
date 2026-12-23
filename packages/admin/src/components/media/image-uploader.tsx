@@ -25,7 +25,7 @@ export function ImageUploader({
 }: {
   value: string
   onChange: (url: string) => void
-  scope: 'course' | 'block'
+  scope: 'course' | 'block' | 'badge'
   /** id p/ o htmlFor do Field externo (aponta p/ o input de URL manual). */
   inputId?: string
   /** `false` esconde o input de URL manual (upload é o único caminho). */

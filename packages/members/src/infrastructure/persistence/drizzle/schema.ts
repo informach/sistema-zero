@@ -648,6 +648,7 @@ export const courses = members.table(
     subtitle: text('subtitle'),
     description: text('description'),
     coverImageUrl: text('cover_image_url'),
+    trailBadge: text('trail_badge'),
     // Quem apresenta o curso (16/12/2026, Mesa da família, lote 4): o nome das capas ("com Helena")
     // e a foto do cabeçalho do curso na área da família. Anuláveis, sem default. Régua no core
     // (`course/presenter`); a foto segue a da capa (URL http(s)). Não viajam na sincronização.
@@ -6998,6 +6999,7 @@ export const activityLibraries = members.table(
     title: varchar('title', { length: 120 }).notNull(),
     description: varchar('description', { length: 2000 }).notNull(),
     curriculumFramework: varchar('curriculum_framework', { length: 200 }),
+    trailBadge: text('trail_badge'),
     state: text('state').notNull(),
     version: integer('version').notNull(),
     publishedAt: timestamp('published_at', { withTimezone: true }),

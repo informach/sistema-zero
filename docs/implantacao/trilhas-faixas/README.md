@@ -45,6 +45,35 @@ fast-forward, sem push.
 - Quem ganhou o Pinta pela Jornada continua com o Pinta completo
   (`LEGACY_JOURNEY_CAPABILITY_IMPLIES`); o Pinta liberado por faixa é o essencial.
 
+## Selos das etapas e acesso livre (23/12/2026)
+
+Nas sete faixas do Kids, a sequência é uma sugestão. O primeiro item por concluir recebe destaque.
+O aluno pode abrir outra etapa disponível, inclusive a última, e alternar entre Caminho e Lista.
+O seletor preserva a preferência do perfil. O suporte em modo de leitura pode alternar sem gravar.
+A posição não dá nem retira acesso. Permanecem os critérios das aulas, os direitos de acesso,
+as regras dos simulados, o progresso por perfil e as condições de abertura dos baús.
+
+No Admin, use **Selo da trilha** nos dados do curso, nos dados da biblioteca ou em Geral no
+rascunho de uma atividade. Escolha uma das 18 ilustrações ou envie PNG, JPEG ou WebP de até
+5 MB. Prefira uma arte quadrada, com o motivo central e sem texto. A prévia mostra o recorte
+redondo. O Admin otimiza o arquivo para WebP de até 320 × 320 no próprio armazenamento de mídia.
+**Automático** remove a escolha manual. A imagem sugerida usa o título e o tipo da etapa.
+A capa do curso continua independente. O botão **Entrar no curso** abre o endereço do curso na
+mesma aba e conserva a origem para o retorno. O Família mantém os controles de acesso do adulto.
+
+- A migração aditiva de Members `0347_trail_badges` cria `trail_badge` em `courses` e
+  `activity_libraries`. O campo da API é `trailBadge`. Ausente preserva a escolha ao editar os
+  dados desses cadastros. O valor nulo restaura o modo automático.
+- Atividades guardam a escolha no conteúdo da revisão. Publicar uma revisão aprovada troca o selo
+  quando a atividade é a etapa. Para simulados agrupados, escolha o selo da biblioteca usada
+  na trilha. A mesma referência é usada em todas as trilhas que apontam para aquele item.
+- A leitura usa a consulta das etapas, sem novas requisições ao Members por imagem. O cliente
+  valida o identificador ou URL de mídia e volta à ilustração automática se a imagem não carregar.
+  O título continua visível e o apoio de leitura usa o texto editorial.
+- Ao validar, conferir no celular e no computador o controle de visualização, títulos longos,
+  etapas concluídas, entrada pelo teclado, retorno com Esc e os destinos do modal. Em uma
+  instalação gradual, atualizar os leitores antes de começar a salvar imagens personalizadas.
+
 ## Lotes
 
 | Lote | O que entra | Estado |
