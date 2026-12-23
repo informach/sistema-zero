@@ -395,7 +395,7 @@ export function MedianaGame({
           </K3Rotulo>
           <K3Linha left={REG_X} top={160} gap={6}>
             <K3Texto tamanho={42} cor={regCor(emOrdem)}>
-              {ordem[0]},
+              {emOrdem ? ordem[0] : '?'},
             </K3Texto>
             <K3Lacuna
               teclado={teclado}
@@ -407,7 +407,7 @@ export function MedianaGame({
               tema={tema}
             />
             <K3Texto tamanho={42} cor={regCor(emOrdem)}>
-              , {ordem[2]}
+              , {emOrdem ? ordem[2] : '?'}
             </K3Texto>
           </K3Linha>
         </>
