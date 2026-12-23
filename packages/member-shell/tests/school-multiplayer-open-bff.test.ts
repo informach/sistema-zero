@@ -312,7 +312,7 @@ describe('abrir a sala da turma com o rascunho da aula', () => {
     h.answerHmac(() => ({ status: 200, body: draft.members }))
     const voz = await read(await h.routes.createRoom.POST(openRequest()))
     expect(voz.status).toBe(409)
-    expect(['SCHOOL_WALL_RECORDED_VOICE', 'SCHOOL_WALL_FILE_INVALID']).toContain(code(voz.body))
+    expect(code(voz.body)).toBe('SCHOOL_WALL_RECORDED_VOICE')
     expect(h.tabletCalls.length).toBe(0)
   })
 

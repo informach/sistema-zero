@@ -5,6 +5,7 @@ import { compileSavedMultiplayerProject } from '@sistemazero/studio/multiplayer-
 import { familyProject } from '../../../studio/tests/multiplayer/fixtures'
 import { RoomOriginRequestSchema } from '../../src/application/rooms/room-origin-request'
 import type { MultiplayerActor } from '../../src/domain/actor'
+import type { RoomOriginResolution } from '../../src/domain/ports/room-origin-resolver.port'
 import type { SchoolPlay } from '../../src/domain/ports/school-play.port'
 import { RoomOriginRouter } from '../../src/infrastructure/origin/room-origin.router'
 import { SavedProjectArtifacts } from '../../src/infrastructure/origin/saved-project-artifacts'
@@ -118,7 +119,7 @@ function setup(
   return { actor, draft, storage, artifacts, resolver, request }
 }
 
-const closed = { ok: false, reason: 'OWNERSHIP_UNRESOLVED' }
+const closed: RoomOriginResolution = { ok: false, reason: 'OWNERSHIP_UNRESOLVED' }
 
 describe('origem "rascunho da aula da escola": só o do próprio aluno, conferido e compilado', () => {
   test('a forma do pedido: sem chave, sem perfil nem escola no corpo, sem parte repetida', () => {

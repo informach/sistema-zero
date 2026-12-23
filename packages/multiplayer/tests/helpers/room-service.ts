@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { type PublicationBinding, parseMultiplayerManifest } from '@sistemazero/core/multiplayer'
+import type { RoomOriginRequest } from '@sistemazero/multiplayer-client/room-protocol'
 import { RoomService } from '../../src/application/rooms/room.service'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import type { HostingPolicy } from '../../src/domain/ports/hosting-policy.port'
@@ -101,12 +102,11 @@ export class RegisteredSchoolDrafts implements RoomOriginResolver {
     }
   }
   async resolve(input: {
-    actor: MultiplayerActor
-    origin: { kind: string; lessonId?: string; blockId?: string; revision?: number }
+    readonly actor: MultiplayerActor
+    readonly origin: RoomOriginRequest
   }): Promise<RoomOriginResolution> {
     const { actor, origin } = input
-    if (origin.kind !== 'school-lesson-draft' || !origin.lessonId || !origin.blockId)
-      return { ok: false, reason: 'OWNERSHIP_UNRESOLVED' }
+    if (origin.kind !== 'school-lesson-draft') return { ok: false, reason: 'OWNERSHIP_UNRESOLVED' }
     if (!actor.school) return { ok: false, reason: 'HOSTING_UNAVAILABLE' }
     const classId = this.classOf(actor.subjectId.toLowerCase())
     if (!classId) return { ok: false, reason: 'SPACE_FORBIDDEN' }
@@ -119,7 +119,7 @@ export class RegisteredSchoolDrafts implements RoomOriginResolver {
           classId,
           lessonId: origin.lessonId.toLowerCase(),
           blockId: origin.blockId.toLowerCase(),
-          revision: origin.revision ?? 1,
+          revision: origin.revision,
           sourceHash: 'e'.repeat(64),
           profileId: actor.subjectId.toLowerCase(),
         },

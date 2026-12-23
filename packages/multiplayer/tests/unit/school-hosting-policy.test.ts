@@ -77,7 +77,10 @@ const classRoom = (classId = CLASS_A, institutionId = SCHOOL) => ({
   school: { institutionId, classId },
 })
 
-const allowed = (classId = CLASS_A, endsInMs = 3 * 3_600_000): SchoolRoomStanding => ({
+const allowed = (
+  classId = CLASS_A,
+  endsInMs = 3 * 3_600_000,
+): Extract<SchoolRoomStanding, { allowed: true }> => ({
   allowed: true,
   classId,
   className: '5º A',
