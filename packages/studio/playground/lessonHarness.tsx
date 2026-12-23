@@ -3,7 +3,11 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { EditableStudioProject as Project } from '../src/core/editableProject'
 import { LESSON_DEFAULT_FEATURES } from '../src/studio/lessonFeatures'
 import type { StudioHandle, StudioLessonProps } from '../src/studio/types'
-import { PLAYGROUND_LESSON, PLAYGROUND_PREVIEW_SHELL_URL } from './initialQuery'
+import {
+  PLAYGROUND_LESSON,
+  PLAYGROUND_PEDAGOGICAL_BAND,
+  PLAYGROUND_PREVIEW_SHELL_URL,
+} from './initialQuery'
 
 /**
  * A aula dentro do playground (`/aula?aula=<curso>/<aula>&bloco=<chave>`): monta o Estúdio da aula
@@ -18,6 +22,7 @@ import { PLAYGROUND_LESSON, PLAYGROUND_PREVIEW_SHELL_URL } from './initialQuery'
 const MANIFESTOS = import.meta.glob<{ default: unknown }>([
   '../../../docs/aulas-interativas/faisca/cade-todo-mundo/*.manifesto.json',
   '../../../docs/aulas-interativas/faisca/desafio-primeiro-jogo/*.manifesto.json',
+  '../../../docs/aulas-interativas/faixa-faisca/*/*.manifesto.json',
 ])
 
 // O `StudioLesson` é o `StudioCore` com os recursos da aula desligados. Aqui a aula entra pela
@@ -275,7 +280,13 @@ export function LessonHarness(): JSX.Element {
           allowedModes={content.allowedModes}
           allowLevelReveal={content.allowLevelReveal}
           // Os mesmos cortes que a página da aula faz para o aluno.
-          features={{ ...LESSON_DEFAULT_FEATURES, extensions: false }}
+          // `&faixa=faisca` abre os cursos da Cena Viva no jeito da Faísca, como `cenaVivaEditorSetup`.
+          features={{
+            ...LESSON_DEFAULT_FEATURES,
+            extensions: false,
+            faisca: PLAYGROUND_PEDAGOGICAL_BAND === 'faisca',
+            blockWords: true,
+          }}
           persistence="none"
           blockUnloadWhenDirty={false}
           previewShellUrl={PLAYGROUND_PREVIEW_SHELL_URL}
