@@ -66,6 +66,24 @@ ensaio online `python-pgzero-online.spec.ts` (Chromium e Firefox, com a distribu
 
 CI completo: ver a seção "Resultado do CI" abaixo.
 
+## Resultado do CI
+
+- `qa/multiplayer-pgzero-execucao-20261223`, CI [51309669133](https://github.com/informach/sistema-zero/actions/runs/51309669133)
+  (fonte `92b8b2abb3`): **`multiplayer-online-browser` verde**, com a sala online do Pygame Zero
+  passando em Chromium (7,7 s) e Firefox (7,2 s) na primeira tentativa, ao lado da do Turtle;
+  `ci-estudio` verde com as provas novas (dono do Worker, sessão do quadro, leitura do quadro e as
+  provas CPython do Actor e do interpretador); `ci-multiplayer` e `ci-sandbox` verdes. Reprovaram
+  só arquivos gerados que empacotam a lista de recursos do Core (carregadores de cenário 3D e
+  player de regiões do Pinta) e o tipo da entrada de release no script de preparação: corrigidos em
+  `4309b9f3c5`, `844b0bcd1a` e `7eadf96959` (regenerados no Bun 1.3.11).
+- `qa/multiplayer-pgzero-execucao-20261223-b`, CI [51317123550](https://github.com/informach/sistema-zero/actions/runs/51317123550)
+  (fonte `5e0048014f`, com a staging `7777bb5214` junta e o contrato dos cenários do Pro
+  regenerado): tudo verde (inclusive `ci-demais`, `ci-estudio`, `ci-pacotes`, `ci-multiplayer`,
+  `ci-sandbox`, `multiplayer-online-browser` e os e2e do Estúdio nos três navegadores), menos
+  `typecheck-0`: o tipo das capacidades na prova nova da promoção (`tests/python-promotion.test.ts`),
+  corrigido em `c262030534` (typecheck do studio-runtime e a prova rodados aqui).
+- A versão final (`-c`, com a staging `9dfbd6aaa2` junta) está no relatório da entrega.
+
 ## O que a release Python nova precisa para o Pygame Zero abrir na staging
 
 1. Construir a distribuição a partir desta branch (ela declara `python-multiplayer-pgzero-v1`).
