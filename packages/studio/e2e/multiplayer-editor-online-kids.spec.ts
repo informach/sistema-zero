@@ -154,7 +154,8 @@ test('a criança e o convidado entram pelo app Kids, jogam e reagem na sala aber
   const child = await ensaio<{ origin: string; nickname: string; code: string }>(
     '/ensaio/kids/crianca',
   )
-  const kid = await (await browser.newContext()).newPage()
+  // O app Kids do ensaio é HTTPS com o certificado do próprio ensaio (`kids-family.ts`).
+  const kid = await (await browser.newContext({ ignoreHTTPSErrors: true })).newPage()
   watch(kid, 'criança')
   await kid.goto(`${child.origin}/sala#${code}`)
   const invited = kid.getByRole('heading', { name: 'Você recebeu um convite para jogar' })
@@ -198,7 +199,7 @@ test('a criança e o convidado entram pelo app Kids, jogam e reagem na sala aber
   const guest = await ensaio<{ origin: string; nickname: string; code: string }>(
     '/ensaio/kids/convidado',
   )
-  const visitor = await (await browser.newContext()).newPage()
+  const visitor = await (await browser.newContext({ ignoreHTTPSErrors: true })).newPage()
   watch(visitor, 'convidado')
   await visitor.goto(`${guest.origin}/convidado#${guest.code}`)
   await expect(visitor.getByRole('heading', { name: 'Entrar como convidado' })).toBeVisible({

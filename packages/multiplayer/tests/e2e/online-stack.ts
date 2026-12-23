@@ -94,7 +94,7 @@ const REVISION = 1
 /** As telas da criança: o Auth, o Members da sala e o app Kids de verdade (`kids-family.ts`). */
 const KIDS = process.env.MP_ONLINE_STACK_KIDS === '1'
 const kidsPort = Number(process.env.MP_ONLINE_STACK_KIDS_PORT ?? 5420)
-const kidsOrigin = `http://127.0.0.1:${kidsPort}`
+const kidsOrigin = `https://127.0.0.1:${kidsPort}`
 
 const cleanups: (() => Promise<void>)[] = []
 async function shutdown(code: number): Promise<never> {

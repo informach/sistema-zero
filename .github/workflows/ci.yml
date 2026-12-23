@@ -1753,7 +1753,7 @@ jobs:
         timeout-minutes: 15
         env:
           NODE_OPTIONS: --max-old-space-size=8192
-          APP_PUBLIC_URL: http://127.0.0.1:5420
+          APP_PUBLIC_URL: https://127.0.0.1:5420
           GATEWAY_URL: http://127.0.0.1:3000
           JWT_ISSUER: sz-ensaio-auth
           JWT_AUDIENCE: sz-ensaio
