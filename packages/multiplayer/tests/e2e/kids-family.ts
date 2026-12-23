@@ -234,6 +234,15 @@ type Tunnel = {
   end: ((code: number, reason: string) => void) | null
 }
 
+/**
+ * O cliente de WebSocket do Bun aceita cabeçalhos no segundo argumento (a origem da página vai à
+ * borda); o tipo do DOM, que este pacote também carrega, só conhece os subprotocolos.
+ */
+const BunWebSocket = WebSocket as unknown as new (
+  url: string,
+  options: { readonly headers: Record<string, string> },
+) => WebSocket
+
 /** Só os códigos que um socket pode mandar ao fechar (os outros viram 1011). */
 const closeCode = (code: number) => (code === 1000 || (code >= 3000 && code <= 4999) ? code : 1011)
 
@@ -289,8 +298,7 @@ export async function startKidsApp(input: {
         if (request.headers.get('upgrade')?.toLowerCase() !== 'websocket')
           return new Response('upgrade', { status: 426 })
         // A borda decide primeiro: só depois de ela aceitar o lado do navegador abre.
-        // O cliente de WebSocket do Bun aceita cabeçalhos: a origem é a da página.
-        const upstream = new WebSocket(`${gatewaySocket}${url.pathname}${url.search}`, {
+        const upstream = new BunWebSocket(`${gatewaySocket}${url.pathname}${url.search}`, {
           headers: { origin: request.headers.get('origin') ?? '' },
         })
         upstream.binaryType = 'arraybuffer'
