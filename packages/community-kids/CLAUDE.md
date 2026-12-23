@@ -2,6 +2,22 @@
 
 > **Orientação de entrada em 19/12/2026.** O aviso montado no aplicativo é `PlatformRenovationNotice`. O componente `ChildGuide` descrito no histórico não está montado. Para alterar a experiência atual, confira também `/ajuda/entrar`, `/como-fazer` e os tutoriais de [Como fazer](../../docs/como-fazer/README.md). O conteúdo editorial precisa de publicação própria.
 
+## A sala de jogo da criança e o convidado (MP-45 e MP-46, 23/12/2026)
+
+- Tudo atrás de `MULTIPLAYER_FAMILY_CONTROLS=on` (`server/multiplayer-kids.ts`, a mesma chave do
+  Família; declarada no staging). A aba "Jogar junto" do Estúdio só com a chave dos pais
+  `multiplayerHost` (lida da gamificação); quem decide de verdade é o servidor das salas.
+- `/sala` (pública só no caminho exato, `publicExactPaths`): lê o `#`, guarda o código só nesta aba
+  (`sessionStorage`) e tira do endereço; o código vai só no corpo. `/sala/<id>?g=` (protegida): a
+  sala e a partida (`components/kids/multiplayer/sala-de-jogo.tsx`) com o jogo da SALA. O tempo
+  do dia chega pelo evento `sz:usage-tempo` da `UsageGuard` (aviso a 2 min; acabou, só a criança
+  sai).
+- Convidado: `/convidado` e `/convidado/sala/<id>`, cookie PRÓPRIO `sz_kids_convidado`
+  (`server/guest-play-routes.ts`) e rotas `/api/convidado/*` (`server/guest-play.ts`, lista
+  fechada; o proxy não pede a prova da sessão do app nelas). Testes:
+  `tests/multiplayer-convidado.test.ts`, `tests/multiplayer-convite-da-sala.test.tsx`.
+- ⚠️ O `typecheck` deste pacote estoura a memória padrão do Node aqui (4 GB): rode no CI.
+
 ## O Simulado do Realizador no Kids (19/12/2026)
 
 - `components/kids/realizador/simulado.ts`: `ehSimuladoDoRealizador(content)` = faixa `realizador`,
