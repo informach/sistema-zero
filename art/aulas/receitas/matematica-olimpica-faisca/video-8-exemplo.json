@@ -197,7 +197,11 @@
       "y": 354,
       "escala": 1,
       "de": "um dois três a rosa",
-      "ate": "olhe onde a rosa",
+      "ate": {
+        "fala": "olhe onde a rosa",
+        "offset": 0.65,
+        "vez": 1
+      },
       "entrada": "crescer"
     },
     {
@@ -221,7 +225,11 @@
       "y": 354,
       "escala": 1,
       "de": "dois três a rosa",
-      "ate": "olhe onde a rosa",
+      "ate": {
+        "fala": "olhe onde a rosa",
+        "offset": 0.65,
+        "vez": 1
+      },
       "entrada": "crescer"
     },
     {
@@ -245,7 +253,11 @@
       "y": 354,
       "escala": 1,
       "de": "três a rosa",
-      "ate": "olhe onde a rosa",
+      "ate": {
+        "fala": "olhe onde a rosa",
+        "offset": 0.65,
+        "vez": 1
+      },
       "entrada": "crescer"
     },
     {
@@ -273,7 +285,11 @@
         "offset": 0.19,
         "vez": 1
       },
-      "ate": "olhe onde a rosa",
+      "ate": {
+        "fala": "olhe onde a rosa",
+        "offset": 0.65,
+        "vez": 1
+      },
       "entrada": "crescer"
     },
     {
@@ -297,7 +313,11 @@
       "y": 713,
       "escala": 1,
       "de": "dois três quatro",
-      "ate": "olhe onde a rosa",
+      "ate": {
+        "fala": "olhe onde a rosa",
+        "offset": 0.65,
+        "vez": 1
+      },
       "entrada": "crescer"
     },
     {
@@ -321,7 +341,11 @@
       "y": 713,
       "escala": 1,
       "de": "três quatro",
-      "ate": "olhe onde a rosa",
+      "ate": {
+        "fala": "olhe onde a rosa",
+        "offset": 0.65,
+        "vez": 1
+      },
       "entrada": "crescer"
     },
     {
@@ -345,7 +369,11 @@
       "y": 713,
       "escala": 1,
       "de": "quatro olhe",
-      "ate": "olhe onde a rosa",
+      "ate": {
+        "fala": "olhe onde a rosa",
+        "offset": 0.65,
+        "vez": 1
+      },
       "entrada": "crescer"
     },
     {
