@@ -591,6 +591,24 @@ com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo 
 - `@sistemazero/studio/multiplayer-saved-project`: as regras do projeto salvo compiladas no
   servidor (o mesmo compilador, descritor e kernel do laboratório; sem DOM; só JavaScript).
 
+## Pygame Zero na partida: a execução protegida do Actor (23/12/2026)
+
+- A mesma corrente do Turtle (MP-30), com o motor como parâmetro: `nativeProtocol.ts`
+  (`TURTLE_NATIVE`/`PGZERO_NATIVE`), `turtleWorkerOwner.ts` (`preparePythonNativeWorkerOwner`),
+  `turtleFrameOwner.ts` (`createPgzeroFrameOwner`), `turtleFrameSession.ts`
+  (`preparePgzeroFrameSession`) e `frameBootstrap.ts` (`readPythonNativeFrameData`). O motor vem
+  sempre da extensão de tela do snapshot; o Turtle segue com as mesmas entradas e mensagens.
+- Modo imediato: o Actor vinculado sai do desenho da criança no próprio `Actor.draw()`
+  (`_sz._native_draw_guard`) e a camada da partida (`pgzero/hostPresentation.ts`, `adopt`) mostra a
+  imagem dele pelo id do registro; atrasada, vale a aparência da definição. A pose confirmada é
+  escrita direto no rect por `multiplayer/pgzero_native.py` (pixels a partir do centro, y para
+  baixo); `Actor.__setattr__` trava `pos`/`x`/`y`/`angle`/`anchor` e o rect do Actor vinculado.
+- Mexer em `pgzero/py/pgzero/actor.py` ou `_sz.py` muda o Python da distribuição: rode
+  `pgzero/__tests__/module_test.py` e `multiplayer/__tests__/pgzero_*_test.py` (CPython 3.14.2).
+- A distribuição declara `python-multiplayer-pgzero-v1`; a release só abre o Pygame Zero na partida
+  quando a entrada revisada pede `multiplayerPgzero` (`studio-runtime/scripts/python-promotion-plan.ts`).
+  Registro: `docs/qa/multiplayer/PGZERO-EXECUCAO-PROTEGIDA-20261223.md`.
+
 ## Oferta de extensões JavaScript (L0, 08/12/2026)
 
 - `extensionPresentation` em `StudioProps`, `LearningConfig` e `ProjectListProps` só organiza
