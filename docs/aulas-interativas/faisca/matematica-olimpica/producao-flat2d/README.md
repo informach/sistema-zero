@@ -1,6 +1,6 @@
 # Matemática da Faísca em flat 2D: o acervo da produção
 
-Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 24 clipes, cerca de 21 minutos (1.283 s estimados com as pausas de participação, antes das margens de corte). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
+Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 24 clipes, cerca de 22 minutos (1.326 s estimados com as pausas de participação, antes das margens de corte). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
 
 | Arquivo | O que tem |
 | --- | --- |
@@ -24,9 +24,9 @@ O `--so-faisca` regera só a Faísca (curso-editorial, roteiros, falas e manifes
 
 ## Como cada clipe funciona
 
-- **Clipe 1 (`video-N-ideia`)**: uma situação de casa ou de brincadeira com Dedé ou Debinha, a pergunta, a pausa para a criança, a resposta mostrada naquela situação, a ideia numa frase e um pedido de gesto (apontar, mostrar nos dedos, passar o dedo no ar). É a ideia do momento 1 do Faça você, num caso diferente do dele.
-- **Clipe 2 (`video-N-exemplo`)**: a ideia do momento 2, noutra situação, e no fim o caso do momento 1, no visual do jogo, parado na pergunta. O vídeo nunca mostra a resposta do Faça você.
-- **Pausa de participação**: cada `[short pause]` da fala é uma pausa de 3 s na edição. A imagem fica parada, a Helena fica em `escuta` com a boca em repouso, e nada se revela antes do fim. Na geração do ElevenLabs a tag marca o lugar; o silêncio de 3 s é ajustado na montagem (contrato de voz, "Pausas e cortes"). Entre os dois clipes, `[long pause]`, com uns 3 s para o corte.
+- **Clipe 1 (`video-N-ideia`)**: uma situação de casa ou de brincadeira com Dedé ou Debinha, a pergunta, a pausa para a criança, a resposta mostrada naquela situação, a ideia numa frase e um pedido de gesto (apontar, mostrar nos dedos, passar o dedo no ar). A brincadeira prepara a primeira ação do Faça você. Se mudar de objetos, mostre o que continua igual.
+- **Clipe 2 (`video-N-exemplo`)**: retome a situação em uma frase e mostre o que a criança precisa saber para brincar. Apresente o desafio inicial do jogo, faça a pergunta e segure a imagem durante a resposta. A partir da aula 4, a Helena volta em plano médio ao lado do desafio e diz “Agora é a sua vez!”. Convide a agir sem revelar a solução ou instruir sobre a navegação. Siga a [receita do Faísca](../../../../../scripts/cursos/estudio/README.md#faísca--assistir-junto-ou-em-dias-diferentes).
+- **Pausa de participação**: cada `[short pause]` da fala usa o tempo indicado por `pausaS` no storyboard, em geral 3 ou 4 s. A imagem fica parada, a Helena fica em `escuta` com a boca em repouso, e nada se revela antes do fim. Na geração do ElevenLabs a tag marca o lugar; o silêncio é ajustado na montagem (contrato de voz, "Pausas e cortes"). Entre os dois clipes, `[long pause]`, com uns 3 s para o corte.
 - **Professora**: Helena em todos os clipes. Entra no começo, sai do quadro quando o conteúdo precisa da tela (planos `detalhe`, `superior` e `comparacao`, em que só a voz conduz) e volta para o convite final.
 - **Crianças**: Dedé e Debinha atuam na cena e, em dez clipes, dizem uma frase curta com a própria voz (`../vozes/dede-videos.elevenlabs.txt` e `../vozes/debinha-videos.elevenlabs.txt`). Eles nunca falam no clipe em que o Zappy fala, e a frase nunca responde à pergunta do vídeo.
 - **Zappy**: entra em 9 dos 24 clipes, com uma dúvida curta ou um engano que a criança desfaz. Ele fala com a própria voz ([zappy-videos.elevenlabs.txt](../vozes/zappy-videos.elevenlabs.txt)), a Helena responde pelo nome, e ele nunca dá a resposta (regras em `zappy_no_video.py`). Na página, continua acompanhando o Faça você.
@@ -101,10 +101,11 @@ ffmpeg -hide_banner -nostats -i aula.mp4 -vn -af ebur128=peak=true:framelog=verb
 
 ## Aula 4 · A parte que recomeça
 
-O [pacote editável da aula 4](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-4-2026-12-22T23-45-42-573Z-9838f1.zip) contém o EdiAula e os dois EdiSVG. Consulte as [notas de câmera](aula-04.camera.json). A montagem tem 4.147 quadros a 30 fps. Corte no quadro 2.167 (01:12,233), dentro dos 3,24 s de silêncio entre as partes.
+O [pacote editável da aula 4](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-4-2026-12-23T00-01-52-008Z-dd72f5.zip) contém o EdiAula e os dois EdiSVG. Consulte as [notas de câmera](aula-04.camera.json). A montagem tem 4.088 quadros a 30 fps. Corte no quadro 2.167 (01:12,233), dentro dos 3,24 s de silêncio entre as partes.
 
 - **O pedacinho que volta**. Mostre seis contas, uma por vez. Espere a criança descobrir o grupo antes de contornar cada trio. O som `motivo-tres-notas` repete a mesma frase musical duas vezes, acompanhando as notas na tela. Só revele a sétima conta depois do palpite.
 - **Um ritmo com o corpo**. Retome o colar para quem voltou em outro dia. A Debinha apresenta o ritmo com a própria voz. Confira a boca na troca de locutora. Sincronize `palma` com o encontro das mãos e `toque-mesa` com o contato no tampo. Mantenha o quinto lugar em aberto para a criança completar a sequência no jogo e indicar a dupla que volta.
+- Na volta ao ateliê, confira a distância entre o cabelo da Helena e a primeira carta. Durante o convite, verifique as cinco cartas, o gesto da professora e a interrogação. Use a tomada montada `voz-fdc19153982c919adc1d9769`. A ficha de origem identifica os trechos da voz da Helena nas aulas 4 e 2 e os pontos de corte.
 - Preserve as seis pausas de participação, três por parte. As duas imitações duram três segundos cada e as outras quatro esperas duram quatro segundos cada.
 
 ## Cenários

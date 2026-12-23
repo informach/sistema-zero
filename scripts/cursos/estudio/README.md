@@ -85,7 +85,19 @@ Cada aula tem duas partes. Abra a segunda sozinha antes de aprovar. Uma criança
 - **Esboço**. Onde ainda falta receita, use Ensaiar esboço. Confira o storyboard, a lista de peças, quantidades, posições, alvos, enquadramentos e gestos aproximados. Ajuste os movimentos, relacione as situações às ilustrações e salve a direção. Uma fala de personagem vai para Falas e precisa de uma tomada própria. O ZIP exige uma direção salva sem avisos.
 - **Revisão de roteiro**. Atualize as fontes dos geradores, rode o `conferir.py` de cada curso e use Reler roteiros. Compare a fala com a gravação antes de reutilizá-la. Pilotos antigos e pacotes já enviados conservam o texto e o tempo da época.
 
-As doze aulas com direção própria nesta revisão são Computação 1 a 9, Matemática 1 e 2 e Educação Financeira 1. As outras 15 têm esboços de partida. Cada uma das 27 segundas partes começa com uma fala de retomada. Confira a correspondência entre o áudio e o roteiro vigente antes de gravar.
+As aulas com direção própria nesta revisão são Computação 1 a 9, Matemática 1 a 4 e Educação Financeira 1. As demais têm esboços de partida. Cada uma das 27 segundas partes começa com uma fala de retomada. Confira a correspondência entre o áudio e o roteiro vigente antes de gravar.
+
+### Padrão para as próximas produções do Faísca
+
+Use a aula 1 de Computação como referência para o ritmo, os enquadramentos e a participação da família. Confira o [convite da aula 4 de Matemática](../../../docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/aula-04.camera.json). O mesmo padrão vale para Educação Financeira e os próximos cursos do Faísca.
+
+1. Comece com uma situação que a criança reconhece. Dê uma intenção ao Dedé ou à Debinha. O Zappy pode perguntar ou experimentar quando isso ajudar. Aproxime a câmera de quem fala e abra o plano para mostrar a consequência da ação.
+2. Convide a criança a prever, apontar ou imitar. Espere, mostre o resultado do exemplo e explique como chegar a ele. Deixe o desafio do jogo para a criança resolver. A segunda parte deve funcionar mesmo em outro dia.
+3. Compare o vídeo com a atividade implementada. Mantenha os objetos da história quando fizer sentido. Se mudar o exemplo, mostre em imagem e fala o que permanece igual. Apresente o estado inicial do desafio com as quantidades, posições e pistas corretas. Confira se é possível reconhecer a brincadeira sem ler.
+4. Faça uma pergunta e preserve o tempo para pensar. Volte ao cenário com Helena ou Júlio em destaque, em plano médio ao lado do desafio. Mantenha as pistas visíveis, inclusive durante gestos. Diga **“Agora é a sua vez!”** e convide a fazer a primeira ação do jogo. Deixe a instrução dos botões de navegação para a plataforma.
+5. Assista aos últimos 15 segundos com som e depois sem som. Confira a transição, a boca, a pausa e o espaço para o gesto. O aluno precisa entender o que vai fazer e ainda ter uma escolha. Verifique o roteiro, o projeto e o MP4.
+
+Mantenha as aulas já aprovadas, incluindo Computação 1 a 9 e Matemática 1 a 3. Reabra uma aula anterior quando houver erro de conteúdo, problema pedagógico ou falha que prejudique a criança. Aplique os refinamentos de estilo nas próximas produções.
 
 ### Referências para a próxima aula de Computação
 

@@ -98,7 +98,7 @@ O curso não dizia qual habilidade da BNCC cada aula trabalha nem o que ela prep
 | 9 | Meia e tênis já era o exemplo da aula 3 de Computação. Aqui virou lavar as mãos. No calendário, um risquinho por dia no lugar de "Dia dois, um dia" |
 | 11 | As três palavras da EF01MA20 aparecem na fala: não pode, talvez, com certeza |
 | 12 | "Achou que tinha mais" ganhou a comparação inteira: mais carrinhos do que bonecas |
-| Todas | O convite do fim diz "toque em Próxima parte", porque a faixa usa tablet |
+| 4 a 12 | Após a pergunta e a pausa, a Helena volta ao lado do desafio e diz “Agora é a sua vez!”. O convite descreve o que fazer no jogo. A plataforma cuida da navegação. |
 
 O Zappy entrou em oito clipes. As aulas 2, 4, 8 e 12 ficaram sem ele porque a cena não precisava.
 

@@ -8,7 +8,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/08-comprimento.roteiro.md). 
 
 ## Clipe video-8-ideia · Começar na mesma linha
 
-Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-avental`, Dedé criança `dede-avental`
+Duração estimada: 47 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-avental`, Dedé criança `dede-avental`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-8-exemplo · Medir com blocos iguais
 
-Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-avental`, Dedé criança `dede-avental`
+Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-avental`, Dedé criança `dede-avental`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -41,10 +41,11 @@ Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Um, dois, três, quatro.” | superior | Os blocos da azul acendem quando o número é falado. | Helena `contar-dedos` (atencao) | blocos da rosa | contar |
 | 6 | “a do Dedé tem um bloco a mais” | comparacao | As duas barras de blocos lado a lado, na mesma escala; o quarto bloco ganha contorno. | Helena `apontar-d` (descoberta); Dedé `comemorar` | as duas barras | mostrar o resultado |
 | 7 | “Blocos iguais, um do lado do outro, sem espaço” | superior | Barras paradas. | Helena `apresentar` (satisfeita) | tudo | nomear a ideia |
-| 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 8. | Helena `apresentar` (curiosa) | palco | ponte |
+| 8 | “Olhe estas fitas.” | medio (fusao) | Fusão para o palco do jogo da aula 8. | Helena `apresentar` (curiosa) | palco | ponte |
 | 9 | “Tem duas fitas, cada uma começando num lugar.” | superior | As duas fitas com começos diferentes e a linha de partida. | Helena `apontar-d` (atencao) | fitas | apresentar o caso |
 | 10 | “Qual é a mais comprida?” | superior | As fitas não se mexem. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 11 | “Agora é a sua vez!” | medio | Helena em plano médio ao lado das fitas ainda desalinhadas | Helena `apresentar` (satisfeita) | desafio | convidar |
 
-**Último quadro:** as duas fitas desalinhadas e a linha de partida vazia.
+**Último quadro:** as duas fitas desalinhadas e a linha de partida vazia, com a Helena em plano médio ao lado do desafio.
 
 **Acervo usado:** `helena`, `debinha-crianca`, `dede-crianca`, cenário `mesa-da-cozinha`, objetos `cobrinha-rosa`, `cobrinha-azul`, `bloco-de-montar`, `numeral-grande`, `fita-do-jogo`, `linha-de-partida`. O que falta desenhar está no [README](README.md).

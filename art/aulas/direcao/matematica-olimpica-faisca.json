@@ -1535,7 +1535,7 @@
       "clipe": "video-4-exemplo",
       "aula": 4,
       "titulo": "Um ritmo com o corpo",
-      "duracaoEstimadaS": 65,
+      "duracaoEstimadaS": 63,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
@@ -1601,6 +1601,12 @@
           "ancora": "Palma. Toque na mesa. Palma. Toque na mesa.",
           "plano": "detalhe",
           "alvo": "fila-de-gestos",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
           "transicao": "continuidade"
         }
       ],
@@ -1732,9 +1738,15 @@
             "revelar": false,
             "somDeResposta": false
           }
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "a fila palma, toque, palma, toque com a interrogação até o fim, também durante \"Guarde o seu palpite\"",
+      "terminaEm": "a fila palma, toque, palma, toque e a interrogação no quinto lugar, com a Helena em plano médio ao lado do desafio",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
       "direcao": "Alternar mão e toque em sincronia. No quinto tempo ficar em escuta e suspender também os efeitos sonoros.",
       "locutor": "helena"
@@ -1743,7 +1755,7 @@
       "clipe": "video-5-ideia",
       "aula": 5,
       "titulo": "Contar os lados com o dedo",
-      "duracaoEstimadaS": 39,
+      "duracaoEstimadaS": 42,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa"
@@ -1881,7 +1893,7 @@
       "clipe": "video-5-exemplo",
       "aula": 5,
       "titulo": "Girou e continua quadrado",
-      "duracaoEstimadaS": 43,
+      "duracaoEstimadaS": 45,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
@@ -1913,7 +1925,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é a sua vez, com um triângulo.",
+          "ancora": "Olhe este triângulo.",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
@@ -1922,6 +1934,12 @@
           "ancora": "Quantos lados ele tem? E se ele girar?",
           "plano": "conjunto",
           "alvo": "triangulo",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
           "transicao": "continuidade"
         }
       ],
@@ -2019,13 +2037,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Agora é a sua vez, com um triângulo.",
+          "ancora": "Olhe este triângulo.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
           "detalhe": "Fusão para o palco do jogo da aula 5: um triângulo grande, sem números."
         },
         {
-          "ancora": "Agora é a sua vez, com um triângulo.",
+          "ancora": "Olhe este triângulo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
@@ -2043,9 +2061,15 @@
             "revelar": false,
             "somDeResposta": false
           }
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "o triângulo do jogo parado, sem lados acesos nem números",
+      "terminaEm": "o triângulo do jogo parado, sem lados acesos nem números, com a Helena em plano médio ao lado do desafio",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
       "direcao": "Girar o quadrado pelo centro, sem mudar o tamanho. Comparar com a forma parada antes de passar ao triângulo.",
       "locutor": "helena"
@@ -2054,7 +2078,7 @@
       "clipe": "video-6-ideia",
       "aula": 6,
       "titulo": "A casa do começo não é passo",
-      "duracaoEstimadaS": 46,
+      "duracaoEstimadaS": 48,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
@@ -2223,7 +2247,7 @@
       "clipe": "video-6-exemplo",
       "aula": 6,
       "titulo": "Pedra por pedra",
-      "duracaoEstimadaS": 42,
+      "duracaoEstimadaS": 44,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-jardim"
@@ -2247,6 +2271,12 @@
           "ancora": "Onde o último pulo para, é ali que ela chega.",
           "plano": "conjunto",
           "alvo": "fila-de-pedras",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
           "transicao": "continuidade"
         }
       ],
@@ -2315,9 +2345,15 @@
           "ancora": "Até onde ela chega? Mostre com o dedo.",
           "alvo": "debinha-crianca",
           "pose": "pensar"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "Debinha na pedra do começo, nenhuma pedra numerada",
+      "terminaEm": "Debinha na pedra do começo, nenhuma pedra numerada, com a Helena em plano médio ao lado do desafio",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
       "direcao": "Mostrar uma pedra de cada vez no exemplo e apagar todos os realces ao devolver a vez à Debinha.",
       "locutor": "helena"
@@ -2326,7 +2362,7 @@
       "clipe": "video-7-ideia",
       "aula": 7,
       "titulo": "Sem buraco e sem peça em cima",
-      "duracaoEstimadaS": 45,
+      "duracaoEstimadaS": 47,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-pijama"
@@ -2492,7 +2528,7 @@
       "clipe": "video-7-exemplo",
       "aula": 7,
       "titulo": "Girar para caber",
-      "duracaoEstimadaS": 41,
+      "duracaoEstimadaS": 44,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-pijama"
@@ -2513,7 +2549,7 @@
           "transicao": "corte"
         },
         {
-          "ancora": "Agora é a sua vez.",
+          "ancora": "Vamos experimentar outro encaixe?",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
@@ -2523,6 +2559,12 @@
           "plano": "superior",
           "alvo": "quadrado-e-pecas",
           "transicao": "corte"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
@@ -2607,13 +2649,13 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Agora é a sua vez.",
+          "ancora": "Vamos experimentar outro encaixe?",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
           "detalhe": "Fusão para o palco do jogo da aula 7."
         },
         {
-          "ancora": "Agora é a sua vez.",
+          "ancora": "Vamos experimentar outro encaixe?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
@@ -2643,9 +2685,15 @@
             "revelar": false,
             "somDeResposta": false
           }
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "o quadrado tracejado vazio e as duas peças fora dele",
+      "terminaEm": "o quadrado tracejado vazio e as duas peças fora dele, com a Helena em plano médio ao lado do desafio",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
       "direcao": "Girar uma peça fora do alvo mantendo suas dimensões. Deixar a criança escolher o encaixe.",
       "locutor": "helena"
@@ -2654,7 +2702,7 @@
       "clipe": "video-8-ideia",
       "aula": 8,
       "titulo": "Começar na mesma linha",
-      "duracaoEstimadaS": 44,
+      "duracaoEstimadaS": 47,
       "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-avental",
@@ -2826,7 +2874,7 @@
       "clipe": "video-8-exemplo",
       "aula": 8,
       "titulo": "Medir com blocos iguais",
-      "duracaoEstimadaS": 51,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-avental",
@@ -2861,7 +2909,7 @@
           "transicao": "corte"
         },
         {
-          "ancora": "Agora é a sua vez.",
+          "ancora": "Olhe estas fitas.",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
@@ -2871,6 +2919,12 @@
           "plano": "superior",
           "alvo": "fitas",
           "transicao": "corte"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
@@ -2967,13 +3021,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Agora é a sua vez.",
+          "ancora": "Olhe estas fitas.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
           "detalhe": "Fusão para o palco do jogo da aula 8."
         },
         {
-          "ancora": "Agora é a sua vez.",
+          "ancora": "Olhe estas fitas.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
@@ -3003,9 +3057,15 @@
             "revelar": false,
             "somDeResposta": false
           }
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "as duas fitas desalinhadas e a linha de partida vazia",
+      "terminaEm": "as duas fitas desalinhadas e a linha de partida vazia, com a Helena em plano médio ao lado do desafio",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
       "direcao": "Marcar a origem e transportar blocos da mesma largura sem intervalos. Manter a outra fita sem medir.",
       "locutor": "helena"
@@ -3014,7 +3074,7 @@
       "clipe": "video-9-ideia",
       "aula": 9,
       "titulo": "Primeiro o sabão, depois a água",
-      "duracaoEstimadaS": 37,
+      "duracaoEstimadaS": 38,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
@@ -3177,7 +3237,7 @@
       "clipe": "video-9-exemplo",
       "aula": 9,
       "titulo": "Os dias que passaram",
-      "duracaoEstimadaS": 48,
+      "duracaoEstimadaS": 51,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-sair"
@@ -3208,7 +3268,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é a sua vez, com uma sementinha.",
+          "ancora": "Vamos ver como cresce uma sementinha?",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
@@ -3217,6 +3277,12 @@
           "ancora": "As figuras estão misturadas.",
           "plano": "conjunto",
           "alvo": "figuras-e-lugares",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
           "transicao": "continuidade"
         }
       ],
@@ -3335,13 +3401,13 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Agora é a sua vez, com uma sementinha.",
+          "ancora": "Vamos ver como cresce uma sementinha?",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
           "detalhe": "Fusão para o palco do jogo da aula 9."
         },
         {
-          "ancora": "Agora é a sua vez, com uma sementinha.",
+          "ancora": "Vamos ver como cresce uma sementinha?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
@@ -3377,9 +3443,15 @@
             "revelar": false,
             "somDeResposta": false
           }
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "as três figuras da sementinha embaralhadas e o primeiro lugar vazio pulsando",
+      "terminaEm": "as três figuras da sementinha embaralhadas e o primeiro lugar vazio pulsando, com a Helena em plano médio ao lado do desafio",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
       "direcao": "Manter o vaso no mesmo lugar e trocar apenas o estágio da planta. Retirar as indicações de ordem no desafio.",
       "locutor": "helena"
@@ -3388,7 +3460,7 @@
       "clipe": "video-10-ideia",
       "aula": 10,
       "titulo": "Uma pista ajuda a escolher",
-      "duracaoEstimadaS": 39,
+      "duracaoEstimadaS": 41,
       "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-casa",
@@ -3529,7 +3601,7 @@
       "clipe": "video-10-exemplo",
       "aula": 10,
       "titulo": "Duas pistas, as duas valem",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
@@ -3554,7 +3626,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é a sua vez.",
+          "ancora": "Aqui vai outra pista.",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
@@ -3563,6 +3635,12 @@
           "ancora": "A pista diz: tem três lados.",
           "plano": "conjunto",
           "alvo": "pista-e-pecas",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
           "transicao": "continuidade"
         }
       ],
@@ -3687,13 +3765,13 @@
           "expressao": "duvida"
         },
         {
-          "ancora": "Agora é a sua vez.",
+          "ancora": "Aqui vai outra pista.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
           "detalhe": "Fusão para o palco do jogo da aula 10."
         },
         {
-          "ancora": "Agora é a sua vez.",
+          "ancora": "Aqui vai outra pista.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
@@ -3723,9 +3801,15 @@
             "revelar": false,
             "somDeResposta": false
           }
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "o cartão \"três lados\" e as três peças, nenhuma em destaque",
+      "terminaEm": "o cartão \"três lados\" e as três peças, nenhuma em destaque, com a Helena em plano médio ao lado do desafio",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
       "direcao": "Exibir ambas as condições simultaneamente. Não excluir peças antes de a criança responder.",
       "locutor": "helena"
@@ -3734,7 +3818,7 @@
       "clipe": "video-11-ideia",
       "aula": 11,
       "titulo": "O que está lá dentro",
-      "duracaoEstimadaS": 42,
+      "duracaoEstimadaS": 45,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
@@ -3909,7 +3993,7 @@
       "clipe": "video-11-exemplo",
       "aula": 11,
       "titulo": "Quando só tem um tipo",
-      "duracaoEstimadaS": 46,
+      "duracaoEstimadaS": 51,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa"
@@ -3951,7 +4035,7 @@
           "transicao": "corte"
         },
         {
-          "ancora": "Agora é a sua vez.",
+          "ancora": "Olhe dentro desta sacola.",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
@@ -3960,6 +4044,12 @@
           "ancora": "A sacola tem três estrelas.",
           "plano": "conjunto",
           "alvo": "sacola-e-cestos",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
           "transicao": "continuidade"
         }
       ],
@@ -4061,13 +4151,13 @@
           "expressao": "duvida"
         },
         {
-          "ancora": "Agora é a sua vez.",
+          "ancora": "Olhe dentro desta sacola.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
           "detalhe": "Fusão para o palco do jogo da aula 11."
         },
         {
-          "ancora": "Agora é a sua vez.",
+          "ancora": "Olhe dentro desta sacola.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
@@ -4097,9 +4187,15 @@
             "revelar": false,
             "somDeResposta": false
           }
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "a sacola com três estrelas e os dois cestos vazios",
+      "terminaEm": "a sacola com três estrelas e os dois cestos vazios, com a Helena em plano médio ao lado do desafio",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
       "direcao": "Repetir a observação da mesma sacola, sem trocar as peças. Dar às duas cestas o mesmo destaque.",
       "locutor": "helena"
@@ -4108,7 +4204,7 @@
       "clipe": "video-12-ideia",
       "aula": 12,
       "titulo": "Fila comprida engana",
-      "duracaoEstimadaS": 41,
+      "duracaoEstimadaS": 43,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa",
@@ -4279,7 +4375,7 @@
       "clipe": "video-12-exemplo",
       "aula": 12,
       "titulo": "Mostrar como descobriu",
-      "duracaoEstimadaS": 48,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
@@ -4313,7 +4409,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é a sua vez.",
+          "ancora": "Vamos comparar estas duas filas?",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
@@ -4322,6 +4418,12 @@
           "ancora": "A fila de cima é mais comprida.",
           "plano": "conjunto",
           "alvo": "duas-filas",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
           "transicao": "continuidade"
         }
       ],
@@ -4392,13 +4494,13 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Agora é a sua vez.",
+          "ancora": "Vamos comparar estas duas filas?",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
           "detalhe": "Fusão para o palco do jogo da aula 12."
         },
         {
-          "ancora": "Agora é a sua vez.",
+          "ancora": "Vamos comparar estas duas filas?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
@@ -4428,9 +4530,15 @@
             "revelar": false,
             "somDeResposta": false
           }
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "as duas filas de cinco peças, sem nenhum par ligado",
+      "terminaEm": "as duas filas de cinco peças, sem nenhum par ligado, com a Helena em plano médio ao lado do desafio",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
       "direcao": "Abrir com a mesma quantidade em duas disposições. Deixar a criança escolher se conta, aproxima ou faz pares.",
       "locutor": "helena"

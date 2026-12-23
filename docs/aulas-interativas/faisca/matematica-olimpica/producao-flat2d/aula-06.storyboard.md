@@ -8,7 +8,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/06-caminho.roteiro.md). As �
 
 ## Clipe video-6-ideia · A casa do começo não é passo
 
-Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `tabuleiro-de-trilha` · Figurino: Debinha criança `debinha-casa`
+Duração estimada: 48 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `tabuleiro-de-trilha` · Figurino: Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-6-exemplo · Pedra por pedra
 
-Duração estimada: 42 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `palco-do-jogo` · Figurino: Debinha criança `debinha-jardim`
+Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `palco-do-jogo` · Figurino: Debinha criança `debinha-jardim`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,7 +39,8 @@ Duração estimada: 42 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 3 | “Onde o último pulo para, é ali que ela chega.” | conjunto | A pedra do começo continua marcada como começo; nenhuma outra ganha número. | Helena `apresentar` (atencao) | pedras | nomear a ideia |
 | 4 | “A Debinha vai avançar dois espaços.” | conjunto | As pedras paradas. | Helena `apontar-d` (atencao); Debinha `repouso` | tudo | apresentar o caso |
 | 5 | “Até onde ela chega? Mostre com o dedo.” | conjunto | Debinha parada na pedra do começo. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | passar a vez |
+| 6 | “Agora é a sua vez!” | medio | Helena em plano médio ao lado da trilha com a Debinha no começo | Helena `apresentar` (satisfeita) | desafio | convidar |
 
-**Último quadro:** Debinha na pedra do começo, nenhuma pedra numerada.
+**Último quadro:** Debinha na pedra do começo, nenhuma pedra numerada, com a Helena em plano médio ao lado do desafio.
 
 **Acervo usado:** `helena`, `debinha-crianca`, cenário `palco-do-jogo`, objetos `pedra-do-jardim`, `mao-de-helena`. O que falta desenhar está no [README](README.md).
