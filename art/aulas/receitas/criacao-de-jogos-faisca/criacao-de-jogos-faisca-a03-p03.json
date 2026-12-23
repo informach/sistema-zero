@@ -245,9 +245,21 @@
       "escala": 0.36765,
       "entrada": "fixa",
       "de": 10.42,
+      "ate": 33.94,
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "ator-retomada-2",
+      "arte": "faisca-cv-ator-gato",
+      "x": 1545.88,
+      "y": 462.41,
+      "escala": 0.36765,
+      "entrada": "fixa",
+      "de": 33.94,
       "ate": 36.7,
       "frente": true,
-      "mover": []
+      "seca": true
     },
     {
       "id": "ator-gato-3",
@@ -524,14 +536,35 @@
     {
       "id": "contorno-cima-1",
       "arte": "faisca-cv-contorno-redondo",
-      "x": 1535.14,
-      "y": 396.16,
-      "escala": 0.516,
+      "x": 1535.66,
+      "y": 396.67,
+      "escala": 0.5074,
       "entrada": "fixa",
       "de": 9.62,
-      "ate": 10.74,
+      "ate": 10.72,
       "frente": true,
       "seca": true
+    },
+    {
+      "id": "contorno-subida-1",
+      "arte": "faisca-cv-estrela-cima",
+      "x": 1593.62,
+      "y": 435.72,
+      "escala": 0.7395999999999999,
+      "entrada": "fixa",
+      "de": 9.62,
+      "ate": 10.72,
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 9.7,
+          "x": 1593.62,
+          "y": 423.68,
+          "duracao": 0.47,
+          "arco": 0
+        }
+      ]
     },
     {
       "id": "contorno-vaga-2",
@@ -594,6 +627,18 @@
       "seca": true
     },
     {
+      "id": "contorno-opcao-cima-2",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 919.92,
+      "y": 477.14,
+      "escala": 0.7223999999999999,
+      "entrada": "fixa",
+      "de": 19.68,
+      "ate": 21.34,
+      "frente": true,
+      "seca": true
+    },
+    {
       "id": "contorno-ultimo-2",
       "arte": "faisca-cv-contorno-andar",
       "x": 795.56,
@@ -606,14 +651,71 @@
       "seca": true
     },
     {
-      "id": "contorno-fim-2",
+      "id": "contorno-cima-2",
       "arte": "faisca-cv-contorno-redondo",
-      "x": 1531.02,
-      "y": 392.03,
+      "x": 1535.66,
+      "y": 396.67,
+      "escala": 0.5074,
+      "entrada": "fixa",
+      "de": 33.98,
+      "ate": 36.36,
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-subida-2",
+      "arte": "faisca-cv-estrela-cima",
+      "x": 1593.62,
+      "y": 435.72,
+      "escala": 0.7395999999999999,
+      "entrada": "fixa",
+      "de": 33.98,
+      "ate": 36.36,
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 34.06,
+          "x": 1593.62,
+          "y": 423.68,
+          "duracao": 0.47,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "contorno-encostar-2",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 1064.74,
+      "y": 564.34,
+      "escala": 0.559,
+      "entrada": "fixa",
+      "de": 26.54,
+      "ate": 27.89,
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-carinha-2",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 889.47,
+      "y": 689.21,
       "escala": 0.5848,
       "entrada": "fixa",
-      "de": 33.88,
-      "ate": 36.36,
+      "de": 27.91,
+      "ate": 28.68,
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-som-2",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 901.51,
+      "y": 629.01,
+      "escala": 0.5848,
+      "entrada": "fixa",
+      "de": 28.69,
+      "ate": 29.82,
       "frente": true,
       "seca": true
     },
@@ -654,6 +756,18 @@
       "seca": true
     },
     {
+      "id": "contorno-opcao-cima-3",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 919.92,
+      "y": 477.14,
+      "escala": 0.7223999999999999,
+      "entrada": "fixa",
+      "de": 39.73,
+      "ate": 40.56,
+      "frente": true,
+      "seca": true
+    },
+    {
       "id": "contorno-verde-3",
       "arte": "faisca-cv-contorno-redondo",
       "x": 1294.36,
@@ -684,7 +798,7 @@
       "y": 818.9,
       "escala": 0.86,
       "entrada": "fixa",
-      "de": 45.3,
+      "de": 45.1,
       "frente": true,
       "seca": true
     },
@@ -779,7 +893,7 @@
       "seca": true
     },
     {
-      "id": "toque28-3",
+      "id": "toque29-3",
       "arte": "faisca-cv-toque",
       "x": 683.9,
       "y": 301.32,
@@ -791,7 +905,7 @@
       "seca": true
     },
     {
-      "id": "toque29-3",
+      "id": "toque30-3",
       "arte": "faisca-cv-toque",
       "x": 784.52,
       "y": 185.22,
@@ -803,7 +917,7 @@
       "seca": true
     },
     {
-      "id": "toque30-3",
+      "id": "toque31-3",
       "arte": "faisca-cv-toque",
       "x": 922.98,
       "y": 391.62,
@@ -815,7 +929,7 @@
       "seca": true
     },
     {
-      "id": "toque31-3",
+      "id": "toque32-3",
       "arte": "faisca-cv-toque",
       "x": 921.26,
       "y": 478.48,
@@ -827,7 +941,7 @@
       "seca": true
     },
     {
-      "id": "toque32-3",
+      "id": "toque33-3",
       "arte": "faisca-cv-toque",
       "x": 1285.9,
       "y": 247.14,
@@ -839,7 +953,7 @@
       "seca": true
     },
     {
-      "id": "toque33-3",
+      "id": "toque34-3",
       "arte": "faisca-cv-toque",
       "x": 1688.69,
       "y": 808.75,
@@ -890,6 +1004,13 @@
           "arco": 0
         },
         {
+          "em": 17.55,
+          "x": 1103.7,
+          "y": 533.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
           "em": 20.79,
           "x": 924.82,
           "y": 505.6,
@@ -897,7 +1018,7 @@
           "arco": 0
         },
         {
-          "em": 21.7,
+          "em": 21.54,
           "x": 926.56,
           "y": 1095.12,
           "duracao": 0.5,
@@ -1000,7 +1121,7 @@
       "entradaS": 0,
       "saidaS": 0,
       "compor": [],
-      "ate": 1.98
+      "ate": 1.99
     },
     {
       "plano": "conjunto",
@@ -1012,7 +1133,7 @@
       "saidaS": 0,
       "compor": [],
       "de": 1.99,
-      "ate": 3.54
+      "ate": 3.55
     },
     {
       "plano": "proximo",
@@ -1044,9 +1165,15 @@
             "toque25-2",
             "toque26-2",
             "mao-2",
+            "contorno-opcao-cima-2",
             "contorno-ultimo-2",
             "ator-gato-2",
-            "contorno-fim-2"
+            "ator-retomada-2",
+            "contorno-cima-2",
+            "contorno-subida-2",
+            "contorno-encostar-2",
+            "contorno-carinha-2",
+            "contorno-som-2"
           ],
           "ocultar": true,
           "firme": true
@@ -1073,6 +1200,7 @@
             "ator-rastro2-1",
             "ator-gato-1",
             "contorno-cima-1",
+            "contorno-subida-1",
             "helena"
           ],
           "ocultar": true,
@@ -1080,7 +1208,7 @@
         }
       ],
       "de": 10.72,
-      "ate": 13.58
+      "ate": 13.59
     },
     {
       "plano": "proximo",
@@ -1098,7 +1226,7 @@
         }
       ],
       "de": 13.59,
-      "ate": 16.72
+      "ate": 16.73
     },
     {
       "plano": "proximo",
@@ -1116,7 +1244,7 @@
         }
       ],
       "de": 16.73,
-      "ate": 21.33
+      "ate": 21.34
     },
     {
       "plano": "proximo",
@@ -1134,14 +1262,14 @@
         }
       ],
       "de": 21.34,
-      "ate": 25.93
+      "ate": 25.94
     },
     {
       "plano": "proximo",
-      "alvo": "palco-1",
-      "zoom": 2.759,
-      "centroX": 1517.1,
-      "centroY": 416.4,
+      "alvo": "bloco-encostar-1",
+      "zoom": 3.184,
+      "centroX": 961.5,
+      "centroY": 665.8,
       "entradaS": 0,
       "saidaS": 0,
       "compor": [
@@ -1152,7 +1280,7 @@
         }
       ],
       "de": 25.94,
-      "ate": 29.42
+      "ate": 29.92
     },
     {
       "plano": "proximo",
@@ -1169,15 +1297,15 @@
           "firme": true
         }
       ],
-      "de": 29.43,
-      "ate": 33.77
+      "de": 29.92,
+      "ate": 33.94
     },
     {
       "plano": "proximo",
       "alvo": "ator-estrela-1",
-      "zoom": 3.2,
-      "centroX": 1514.5,
-      "centroY": 458.6,
+      "zoom": 3.84,
+      "centroX": 1530.0,
+      "centroY": 453.4,
       "entradaS": 0,
       "saidaS": 0,
       "compor": [
@@ -1195,18 +1323,19 @@
             "bloco-2-1-3",
             "gaveta-setas2-3",
             "contorno-seta2-3",
+            "contorno-opcao-cima-3",
             "contorno-verde-3",
             "selo-jogo-3",
             "ator-gato-3",
             "ator-feliz-3",
             "contorno-feliz-3",
             "contorno-verificar-3",
-            "toque28-3",
             "toque29-3",
             "toque30-3",
             "toque31-3",
             "toque32-3",
             "toque33-3",
+            "toque34-3",
             "mao-3",
             "helena"
           ],
@@ -1214,7 +1343,7 @@
           "firme": true
         }
       ],
-      "de": 33.78,
+      "de": 33.94,
       "ate": 36.4
     },
     {
@@ -1247,16 +1376,22 @@
             "toque25-2",
             "toque26-2",
             "mao-2",
+            "contorno-opcao-cima-2",
             "contorno-ultimo-2",
             "ator-gato-2",
-            "contorno-fim-2"
+            "ator-retomada-2",
+            "contorno-cima-2",
+            "contorno-subida-2",
+            "contorno-encostar-2",
+            "contorno-carinha-2",
+            "contorno-som-2"
           ],
           "ocultar": true,
           "firme": true
         }
       ],
       "de": 36.4,
-      "ate": 37.17
+      "ate": 37.18
     },
     {
       "plano": "proximo",
@@ -1268,7 +1403,7 @@
       "saidaS": 0,
       "compor": [],
       "de": 37.18,
-      "ate": 39.05
+      "ate": 39.06
     },
     {
       "plano": "proximo",
@@ -1280,7 +1415,7 @@
       "saidaS": 0,
       "compor": [],
       "de": 39.06,
-      "ate": 40.55
+      "ate": 40.56
     },
     {
       "plano": "proximo",
@@ -1292,7 +1427,7 @@
       "saidaS": 0,
       "compor": [],
       "de": 40.56,
-      "ate": 41.76
+      "ate": 41.77
     },
     {
       "plano": "proximo",
@@ -1304,7 +1439,19 @@
       "saidaS": 0,
       "compor": [],
       "de": 41.77,
-      "ate": 44.75
+      "ate": 42.99
+    },
+    {
+      "plano": "proximo",
+      "alvo": "ator-estrela-1",
+      "zoom": 3.934,
+      "centroX": 1530.0,
+      "centroY": 448.2,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [],
+      "de": 42.99,
+      "ate": 45.1
     },
     {
       "plano": "proximo",
@@ -1312,10 +1459,10 @@
       "zoom": 3.077,
       "centroX": 1598.8,
       "centroY": 793.1,
-      "entradaS": 0.56,
+      "entradaS": 0,
       "saidaS": 0,
       "compor": [],
-      "de": 45.31
+      "de": 45.1
     }
   ]
 }

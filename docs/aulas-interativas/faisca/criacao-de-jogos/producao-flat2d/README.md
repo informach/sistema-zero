@@ -97,7 +97,9 @@ Feche o roteiro e rode o gerador antes de filmar: mudar uma linha dele pede os q
 
 ### O caminho da estrela · aula única (a03-p01 a p04)
 
-[Pacote editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T17-42-30-581Z-d48051.zip) · [Legendas revisadas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T17-42-30-581Z-d48051.pt-BR.vtt) · [Notas de câmera](aula-03.camera.json) · [Receita](../../../../../scripts/cursos/estudio/receita_estrela.py)
+[Pacote editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T18-02-54-637Z-dfb412.zip) · [Legendas revisadas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T18-02-54-637Z-dfb412.pt-BR.vtt) · [Notas de câmera](aula-03.camera.json) · [Receita](../../../../../scripts/cursos/estudio/receita_estrela.py)
+
+Na revisão, a figura da Debinha no quintal tem identificadores próprios, inclusive nos olhos e na boca. Se reutilizar um avatar como peça, mantenha os identificadores e as referências internas dessa cópia separados do personagem que fala. Confira a boca durante a fala em 00:05,60 e a indicação de direção em 00:52. A mão acompanha a seta azul no palco sem clicar. A câmera mantém a casa seguinte visível e só revela a resposta de cada pergunta depois da pausa.
 
 O MP4 reúne 5.652 quadros a 30 fps (03:08,400). Para separar as partes, corte na troca de imagem indicada abaixo. Os 45 quadros de margem em cada lado do corte já somam os três segundos pedidos.
 
