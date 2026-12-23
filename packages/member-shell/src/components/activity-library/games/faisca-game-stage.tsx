@@ -395,7 +395,8 @@ function GameStage({
                 : 'border-sky-200',
           )}
         >
-          <p className="min-w-0 flex-1">
+          {/* A palavra comprida nunca entra embaixo do Ouvir: sem espaço, o botão desce de linha. */}
+          <p className="min-w-min flex-1">
             {config.mechanic === 'aula_ct_financas' && !passed && balloon !== asked && (
               <span className="mb-2 block text-base font-bold text-slate-700">{asked}</span>
             )}

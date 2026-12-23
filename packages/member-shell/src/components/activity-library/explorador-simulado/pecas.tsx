@@ -439,9 +439,9 @@ export function Rotulo({ children, retrato }: Readonly<{ children: ReactNode; re
 export function DedeEDebinha({ altura }: Readonly<{ altura: number }>) {
   return (
     <div className="flex items-end gap-1" aria-hidden="true">
-      <img src="/ilustra/dede.webp" alt="" style={{ height: altura, width: 'auto' }} />
+      <img src="/ilustra/dede-flat.webp" alt="" style={{ height: altura, width: 'auto' }} />
       <img
-        src="/ilustra/debinha.webp"
+        src="/ilustra/debinha-flat.webp"
         alt=""
         style={{ height: Math.round(altura * 0.94), width: 'auto' }}
       />

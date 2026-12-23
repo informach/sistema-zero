@@ -100,7 +100,7 @@ export function V3Rotulo({
         }}
       >
         <img
-          src={`/ilustra/${quem}.webp`}
+          src={`/ilustra/${quem}-flat.webp`}
           alt={nome}
           draggable={false}
           style={{

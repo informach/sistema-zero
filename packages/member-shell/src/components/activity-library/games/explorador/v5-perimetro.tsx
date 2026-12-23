@@ -94,7 +94,7 @@ function Foto({ quem, size }: Readonly<{ quem: 'dede' | 'debinha'; size: number 
       style={{ width: size, height: size, borderRadius: size / 3, background: M5_COR.clara }}
     >
       <img
-        src={`/ilustra/${quem}.webp`}
+        src={`/ilustra/${quem}-flat.webp`}
         alt={nome}
         width={size}
         height={Math.round(size * 1.9)}
