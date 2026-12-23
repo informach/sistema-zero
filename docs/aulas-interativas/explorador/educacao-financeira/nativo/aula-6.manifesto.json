@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. A bicicleta custa 6 fichas à vista ou 3 parcelas de 3.",
+              "rever": "Debinha juntou as parcelas no calendário, semana a semana. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Passe pelas três parcelas e compare o custo final.",
+                "prompt": "Avance parcela por parcela.",
                 "hints": [
                   "A primeira linha acumula os pagamentos.",
                   "Compare os dois números finais."
@@ -64,8 +64,8 @@
                   "cena": 11,
                   "inicio": [2],
                   "fim": 0,
-                  "ajuste": "Na segunda parcela ainda falta pagar a terceira.",
-                  "tente": "Nove é o total. Conte de seis até nove para achar a diferença.",
+                  "ajuste": "Avance até a última parcela e leia o que já foi pago.",
+                  "tente": "Compare o total parcelado com o preço à vista.",
                   "explanation": "Três parcelas de três dão nove. Neste plano, são três a mais que o preço à vista."
                 }
               }
@@ -73,19 +73,16 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. Dedé tem 10 fichas nos dois dias. São as mesmas maçãs.",
+              "rever": "Com as mesmas dez fichas, Dedé separou um grupo de fichas para cada maçã. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Vire o dia e compare o que cabe na cesta.",
-                "hints": [
-                  "Leia a linha de baixo.",
-                  "Pense em uma cesta com muitos produtos e serviços."
-                ],
+                "prompt": "Avance para hoje e compare as maçãs.",
+                "hints": ["Leia a linha de baixo.", "Pense nos outros preços da feira."],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 12,
-                  "depois": "Só essa etiqueta prova que houve inflação em toda a cidade?",
+                  "depois": "Só a maçã mostra que tudo na Vila ficou mais caro?",
                   "leituras": [
                     "Dedé tem 10 fichas nos dois dias. São as mesmas maçãs. Quando as dez fichas compravam mais maçãs? Antes ou Hoje.",
                     "Sim ou É preciso ver mais preços."
@@ -110,7 +107,7 @@
                   "cena": 12,
                   "inicio": [0],
                   "fim": 1,
-                  "ajuste": "Um preço maior pode deixar menos maçãs na cesta.",
+                  "ajuste": "Leia a linha Pode levar nos dois dias.",
                   "tente": "A maçã mostra o que aconteceu com uma fruta. E os outros preços?",
                   "explanation": "Com dez fichas, a compra caiu de cinco para duas maçãs. Para acompanhar a inflação, observamos muitos preços ao longo do tempo."
                 }

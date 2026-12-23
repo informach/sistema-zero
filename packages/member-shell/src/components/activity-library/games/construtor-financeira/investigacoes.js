@@ -50,6 +50,14 @@ export const investigationStyles = `#trail .groupStars{display:block;font:900 14
 .monthly tr:nth-child(even){background:var(--paper)}
 .monthly [aria-current]{background:var(--berry)!important;color:white}
 .monthly caption{font-size:15px;margin-bottom:9px;text-align:left}
+#library:has(.monthly tbody tr:nth-child(9)){padding-block:16px}
+#library .monthly:has(tbody tr:nth-child(9)){margin:6px 0 10px}
+#library .monthly:has(tbody tr:nth-child(9)) :is(th,td){padding-block:3px}
+#library:has(.monthly tbody tr:nth-child(9)) .notepad{padding-block:8px}
+#library:has(.monthly tbody tr:nth-child(9)) button{margin-top:12px}
+#library .cresce{display:grid;gap:12px}
+#library .cresce .monthly{margin:0}
+@media (min-width:900px){#library:has(.cresce){width:min(94%,920px)}#library .cresce{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}}
 #library .wordActions.single{display:flex;justify-content:center}
 #library .keepTwo{font-size:14px;display:block;margin:10px 0;color:#334367}
 #library .notepad{line-height:1.37}
@@ -405,7 +413,12 @@ export function timelineTable({ n, r, S, $, btn, visual }) {
     '</h2><p>' +
     note +
     '</p>' +
-    (compound ? investigationLab(42, 1, 9, { ...visual, both: true }) : '') +
+    // Com a tela deitada, o gráfico e a observação ficam ao lado da tabela: tudo cabe sem rolar.
+    (compound
+      ? '<div class="cresce"><div>' +
+        investigationLab(42, 1, 9, { ...visual, both: true }) +
+        '<div class="notepad">No mês 2, só os compostos rendem sobre os R$ 10 de juros do primeiro mês. Isso explica os dez centavos de diferença.</div></div>'
+      : '') +
     '<table class="monthly"><caption>Valores arredondados só para exibição</caption><thead><tr><th>Mês</th><th>' +
     a +
     '</th><th>' +
@@ -414,11 +427,11 @@ export function timelineTable({ n, r, S, $, btn, visual }) {
     (compound ? 'Diferença' : 'Ganho real') +
     '</th></tr></thead><tbody>' +
     rows +
-    '</tbody></table><div class="notepad">' +
+    '</tbody></table>' +
     (compound
-      ? 'No mês 2, só os compostos rendem sobre os R$ 10 de juros do primeiro mês. Isso explica os dez centavos de diferença.'
-      : 'No mês 1, R$ 101 ÷ R$ 100,50 dá cerca de 1,005 cesta. O ganho real foi de aproximadamente 0,50%.') +
-    '</div><div class="wordActions single">' +
+      ? '</div>'
+      : '<div class="notepad">No mês 1, R$ 101 ÷ R$ 100,50 dá cerca de 1,005 cesta. O ganho real foi de aproximadamente 0,50%.</div>') +
+    '<div class="wordActions single">' +
     btn('close', 'Voltar à atividade', 'primary') +
     '</div>'
   $('library').showModal()

@@ -411,6 +411,12 @@ const entreConfig = z
      * antes (o Realizador continua igual).
      */
     semAntecipar: z.literal(true).optional(),
+    /**
+     * `true` (só o momento 1; o Visionário liga, revisão do Faça você de 22/12/2026): a fala do
+     * começo cabe em duas linhas no balão do tablet (`visEntreFala.comecoCurto`; a do protótipo tem
+     * três). Ausente = como antes.
+     */
+    pedidoCurto: z.literal(true).optional(),
     card: z.never().optional(),
     ...KIT_CONFIG,
   })
@@ -458,14 +464,21 @@ const entreSolution = z
     ...KIT_SOLUCAO,
   })
   .readonly()
-type EntreBase = Readonly<{ momento: 1 | 2; numero: number }>
+type EntreBase = Readonly<{ momento: 1 | 2; numero: number; pedidoCurto?: true }>
 
+/** A fala do começo do momento 1 com `pedidoCurto` (duas linhas no balão do tablet). */
+const entreComecoCurto = (numero: number) =>
+  `Cresça o quadrado até passar de ${numero}: toque em + borda ou arraste o canto.`
 /** As falas do protótipo que a tela também diz. */
 export const visEntreFala = {
   comeco: (config: EntreBase) =>
     config.momento === 1
-      ? `√${config.numero}: cresça o quadrado até passar de ${config.numero} quadradinhos. Toque em + borda, ou arraste o canto.`
+      ? config.pedidoCurto
+        ? entreComecoCurto(config.numero)
+        : `√${config.numero}: cresça o quadrado até passar de ${config.numero} quadradinhos. Toque em + borda, ou arraste o canto.`
       : `Agora ${config.numero} quadradinhos. Cresça até passar e ache o menor inteiro.`,
+  /** A fala do começo do momento 1 com `pedidoCurto` (duas linhas no balão do tablet). */
+  comecoCurto: (numero: number) => entreComecoCurto(numero),
   /** O quadrado foi de `de` a `n` de lado (ainda sem passar do número). */
   borda: (config: EntreBase, de: number, n: number) => {
     const area = n * n
@@ -509,6 +522,8 @@ const entre = defineExplorador(
     configIssue(config) {
       if (visEntreQuadrado(config.numero))
         return [['numero'], 'O número não é um quadrado perfeito: a raiz fica entre dois inteiros.']
+      if (config.momento === 2 && config.pedidoCurto)
+        return [['pedidoCurto'], 'O pedido curto é do momento 1.']
       return null
     },
     solutionIssue(config, solution) {

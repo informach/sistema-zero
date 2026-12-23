@@ -415,7 +415,7 @@ export function SeloPrevisao({ texto, tema }: Readonly<{ texto: string; tema: Te
         color: tema.deep,
       }}
     >
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style={{ flexShrink: 0 }}>
         <circle cx="12" cy="12" r="9" fill="none" stroke={tema.main} strokeWidth="2.4" />
         <path
           d="M12 7v5l3 2"
@@ -425,7 +425,21 @@ export function SeloPrevisao({ texto, tema }: Readonly<{ texto: string; tema: Te
           strokeLinecap="round"
         />
       </svg>
-      <span style={{ color: '#5b6880' }}>Previsão:</span> {texto}
+      {/* A previsão longa (“Só dois a mais, um por passo”) quebra em duas linhas dentro do selo,
+          em vez de ser cortada; a curta fica numa linha só, como sempre. */}
+      <span
+        style={{
+          minWidth: 0,
+          display: '-webkit-box',
+          WebkitBoxOrient: 'vertical',
+          WebkitLineClamp: 2,
+          overflow: 'hidden',
+          whiteSpace: 'normal',
+          lineHeight: 1.12,
+        }}
+      >
+        <span style={{ color: '#5b6880', marginRight: 4 }}>Previsão:</span> {texto}
+      </span>
     </div>
   )
 }
@@ -440,6 +454,9 @@ export function PrevisaoAula({
   tema: TemaAula
   onEscolher: (indice: number) => void
 }>) {
+  // Pergunta de três linhas com três opções passava da borda do tabuleiro no tablet deitado: com
+  // três opções ou pergunta longa, os espaços e os botões ficam mais baixos (revisão do Faça você).
+  const denso = previsao.opcoes.length > 2 || previsao.pergunta.length > 80
   return (
     <div
       className="absolute inset-0 grid place-items-center"
@@ -450,8 +467,8 @@ export function PrevisaoAula({
         className="fg-pop flex flex-col items-center"
         style={{
           width: 880,
-          padding: '30px 36px 36px',
-          gap: 20,
+          padding: denso ? '22px 36px 26px' : '30px 36px 36px',
+          gap: denso ? 14 : 20,
           borderRadius: 32,
           background: '#ffffff',
           boxShadow: `0 0 0 3px ${tema.edge}, 0 10px 0 3px ${tema.edge}`,
@@ -482,7 +499,7 @@ export function PrevisaoAula({
         >
           {previsao.pergunta}
         </strong>
-        <div className="flex flex-wrap justify-center" style={{ gap: 18 }}>
+        <div className="flex flex-wrap justify-center" style={{ gap: denso ? 14 : 18 }}>
           {previsao.opcoes.map((texto, indice) => (
             <button
               key={texto}
@@ -492,7 +509,7 @@ export function PrevisaoAula({
               style={{
                 ...BALOO,
                 minWidth: 220,
-                height: 96,
+                height: denso ? 76 : 96,
                 padding: '0 26px',
                 borderRadius: 26,
                 background: '#ffffff',

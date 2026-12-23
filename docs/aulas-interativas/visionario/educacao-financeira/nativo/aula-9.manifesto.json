@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Três contratos para um ano até o vencimento. A paga 11% combinados na contratação, B segue 100% do CDI e C combina a inflação de 6% do cenário com taxa real de 5%. Ignore custos.",
+              "rever": "Três contratos por um ano: A com taxa combinada, B pelo CDI e C com inflação mais taxa real. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -73,8 +73,8 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 920,
-                  "variacao": "Confira a conta. Com a inflação nova, refaça o fator de C. Os dois pedaços se somam ou se multiplicam?",
-                  "ajuste": "Confira o quadro. Para cada contrato, pergunte: o número final já é conhecido hoje, depende de uma referência ou mistura as duas coisas?",
+                  "variacao": "Teste a sua conta com o caso anterior: com inflação de 6%, ela precisa dar 11,30%.",
+                  "ajuste": "Releia as três categorias. Em qual delas o valor final já está fechado no dia da contratação?",
                   "tente": "Isole a variável que foi alterada entre as simulações.",
                   "explanation": "Com inflação de 6%, C rende 11,30% no modelo. Com 4%, rende 9,20%. A mantém 11%. A regra é conhecida, mas o índice futuro e o risco do emissor precisam ser considerados."
                 }
@@ -83,7 +83,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Use um modelo proporcional de período único. X oferece 120% do CDI e Y, taxa fixa de 12%. No cenário inicial, o CDI acumulado é 9%. Sem custos ou tributos.",
+              "rever": "X paga 120% do CDI e Y, 12% fixos. No começo, o CDI está em 9%. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -130,8 +130,8 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 1000,
-                  "variacao": "Confira a conta. No empate, X rende o mesmo que Y. Que CDI, com o percentual de X, chega lá?",
-                  "ajuste": "Confira o quadro. O percentual de X vale sobre qual taxa? Compare as duas na mesma unidade.",
+                  "variacao": "Teste o seu CDI: aplique a ele os 120% de X. O resultado é igual à taxa de Y?",
+                  "ajuste": "Leia cada espaço: ele pede uma taxa em % ou uma diferença em pontos? Confira a peça escolhida.",
                   "tente": "Identifique as hipóteses que o exercício pediu para ignorar.",
                   "explanation": "Com CDI a 9%, X rende 10,8% e Y rende 12%. No empate, 1,20 vezes 10% dá 12%. Acima de 10%, X ultrapassa Y. Em um contrato real, o método de acumulação e o resultado líquido podem alterar a comparação."
                 }

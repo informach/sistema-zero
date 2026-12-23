@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A caixa de entrega aguenta 7 kg e já tem 6140 g. Primeiro, tudo em gramas: 7 kg são quantos gramas?",
+                "prompt": "Primeiro, tudo em gramas: quantos gramas a caixa aguenta?",
                 "hints": [
                   "Quilo para grama: cada 1 kg vale 1000 g.",
                   "Depois ponha pesos até o ponteiro tocar a linha vermelha."
@@ -136,7 +136,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora aguenta 9 kg e já tem 8655 g. Quantos gramas ainda cabem?",
+                "prompt": "Agora outra caixa. Comece passando o limite para gramas.",
                 "hints": [
                   "Passe os quilos para gramas antes de qualquer conta.",
                   "Depois complete até a linha vermelha."

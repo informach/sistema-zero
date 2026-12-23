@@ -507,7 +507,7 @@ test('A22 M2: prevê “Não dá”; 3 passes; o a passou por 6; 44 volta; 15 e 
     'O a passou por 6, mas o b estava em 9, não em 10. Some a 1ª dupla: 4 + 11.',
   )
   await game.digita(44)
-  expect(game.fala()).toBe('Aqui é somar, não multiplicar: 4 mais 11.')
+  expect(game.fala()).toBe('Aqui é somar, não multiplicar.')
   await game.digita(15)
   await game.digita(16)
   await revisa(

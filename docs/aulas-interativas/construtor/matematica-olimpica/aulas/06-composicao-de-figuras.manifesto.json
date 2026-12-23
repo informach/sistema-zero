@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Um bloco de 6, por 2, por 2. Quantos cubinhos tem uma camada? Use as vistas.",
+                "prompt": "Quantos cubinhos tem uma camada? Use as vistas para ver.",
                 "hints": ["Toque em \"de cima\" para ver uma camada. Depois veja de frente."],
                 "config": {
                   "mechanic": "aula_con_montar",
@@ -52,7 +52,7 @@
                         },
                         {
                           "valor": 8,
-                          "fala": "6 + 2 soma os lados. Conte os quadradinhos de cima."
+                          "fala": "Somar os lados não conta os cubinhos. Conte os quadradinhos de cima."
                         }
                       ],
                       "outro": "Veja de cima e conte os quadradinhos."
@@ -62,7 +62,7 @@
                       "erros": [
                         {
                           "valor": 12,
-                          "fala": "Essa é uma camada só. Olhe de frente: são duas."
+                          "fala": "Essa é uma camada só. Olhe de frente e conte as camadas."
                         },
                         {
                           "valor": 16,
@@ -73,7 +73,7 @@
                           "fala": "Você contou só as faces que aparecem. Tem cubinho escondido."
                         }
                       ],
-                      "outro": "Junte as duas camadas de 12."
+                      "outro": "Veja de frente quantas camadas há e junte todas."
                     }
                   ],
                   "proximos": ["Isso! Uma camada tem 12. Quantas camadas há? Veja de frente."],
@@ -88,7 +88,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Cubra o tabuleiro 4 por 6 com dominós. Toque numa casa para pôr uma peça.",
+                "prompt": "Cubra o tabuleiro todo com dominós, sem deixar buraco.",
                 "hints": ["Toque numa casa para pôr um dominó. Use girar para pôr em pé."],
                 "config": {
                   "mechanic": "aula_con_montar",

@@ -32,7 +32,7 @@
                 "kind": "faisca_game",
                 "prompt": "Guarde as 26 peças. Cabem 5 em cada caixa. Toque numa caixa para encher.",
                 "hints": [
-                  "Toque numa caixa vazia: ela enche com 5. A sobra também precisa de caixa."
+                  "Toque numa caixa vazia: ela enche com 5. Depois olhe o que ficou no montinho."
                 ],
                 "config": {
                   "mechanic": "aula_con_guardar",
@@ -54,7 +54,8 @@
                       "5 caixas guardam 25; a peça que sobra também precisa de caixa.",
                       "Porque 26 termina em 6."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_guardar",
@@ -138,7 +139,8 @@
                       "Porque sobram 2 caixas.",
                       "Porque 38 termina em 8."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_guardar",

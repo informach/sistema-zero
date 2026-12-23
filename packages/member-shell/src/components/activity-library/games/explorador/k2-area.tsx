@@ -47,6 +47,44 @@ const TRAY = { x: 576, y: 328, w: 250, h: 180 } as const
 const LARANJA = '#ff8a3d'
 const LARANJA_ESCURO = '#c95f17'
 
+/**
+ * A largura de um texto do registro em Baloo 800, em “em” (medida no navegador): algarismo 0,667;
+ * + − × = 0,66; espaço 0,34; _ 0,5; letra 0,7.
+ */
+function emBaloo(texto: string): number {
+  let em = 0
+  for (const ch of texto)
+    em += /\d/.test(ch)
+      ? 0.667
+      : '+−×='.includes(ch)
+        ? 0.66
+        : ch === ' '
+          ? 0.34
+          : ch === '_'
+            ? 0.5
+            : 0.7
+  return em
+}
+
+/**
+ * O quadradinho da malha: 60 até 5 linhas e 52 acima (como no protótipo), menor quando a malha não
+ * cabe. A malha começa em (72, 124) e termina antes do registro (com o número de cada linha, 46, à
+ * direita, quando ele pode acender) e, embaixo, antes do contador do contorno (em 472) ou da borda.
+ * Assim cabem todos os tamanhos que o schema aceita (2 a 10 linhas e colunas).
+ */
+function areaCasa(
+  config: Readonly<{ colunas: number; linhas: number; contorno?: true; mede?: 'contorno' }>,
+  regX: number,
+): number {
+  const direita = regX - 12 - (config.mede === 'contorno' ? 0 : 46)
+  const baixo = config.contorno ? 472 - 14 : 552 - 20
+  return Math.min(
+    config.linhas <= 5 ? 60 : 52,
+    Math.floor((direita - OX) / config.colunas),
+    Math.floor((baixo - OY) / config.linhas),
+  )
+}
+
 export function AreaGame({
   config,
   play,
@@ -65,8 +103,11 @@ export function AreaGame({
   const medidas = areaMedidas(config)
   const comTotal = contas.includes('total')
   const medeContorno = config.mede === 'contorno'
-  /** O quadradinho: maior no retângulo menor (como no protótipo, 60 e 52). */
-  const C = linhas <= 5 ? 60 : 52
+  /** A coluna do registro (medindo o contorno, mais à esquerda: a conta é mais longa). */
+  const regX = medeContorno ? 452 : 552
+  const C = areaCasa(config, regX)
+  /** O pedaço fora, na bandeja: do tamanho da malha ou menor, para caber nela. */
+  const CF = Math.min(C, Math.floor((TRAY.w - 20) / pedaco.w), Math.floor((TRAY.h - 40) / pedaco.h))
   const registro = play.registro
   const tirou = play.tirou
 
@@ -106,7 +147,7 @@ export function AreaGame({
       config.contorno
         ? areaFalaTirou(config)
         : comTotal
-          ? `O pedaço saiu: ficou o buraco. Agora ${medidas.total} − ${medidas.pedaco}: quantos sobram?`
+          ? 'O pedaço saiu: ficou o buraco. Quantos quadradinhos sobram?'
           : 'O pedaço saiu. Quantos quadradinhos sobram?',
     )
   }
@@ -121,10 +162,12 @@ export function AreaGame({
 
   const dentro = { x: OX + pedaco.x * C, y: OY + pedaco.y * C }
   const fora = {
-    x: TRAY.x + (TRAY.w - pedaco.w * C) / 2,
-    y: TRAY.y + (TRAY.h - pedaco.h * C) / 2 - 12,
+    x: TRAY.x + (TRAY.w - pedaco.w * CF) / 2,
+    y: TRAY.y + (TRAY.h - pedaco.h * CF) / 2 - 12,
   }
   const lugar = tirou ? fora : dentro
+  /** O quadradinho do pedaço onde ele está (na malha ou na bandeja). */
+  const P = tirou ? CF : C
   const drag = useX3Arrasto((_item, dx, dy) => {
     if (parado || tirou) return
     const cx = lugar.x + dx + (pedaco.w * C) / 2
@@ -153,10 +196,22 @@ export function AreaGame({
       : conta === 'total'
         ? `${linhas} × ${colunas} =`
         : comTotal
-          ? `${medidas.total} − ${medidas.pedaco} =`
+          ? // A área toda só aparece depois de registrada: antes, ela respondia a 1ª lacuna.
+            `${reg.feita(0) ? medidas.total : '__'} − ${medidas.pedaco} =`
           : 'sobram'
-  /** A coluna do registro (medindo o contorno, mais à esquerda: a conta é mais longa). */
-  const regX = medeContorno ? 476 : 552
+  /** As lacunas: em 730, ou mais à esquerda se a de 3 algarismos (10 × 10) passaria do teclado. */
+  const lacunaX = Math.min(730, 856 - 12 - (Math.max(...config.registro) * 60 - 6))
+  /**
+   * O tamanho do registro: 40 (36 medindo o contorno) ou menor, para a conta mais longa (com a área
+   * toda já escrita) terminar antes das lacunas, em 730. Com 476 e 36 fixos, “6 + 4 + 6 + 4 =”
+   * (o Realizador 17) e “sem o canto =” ficavam com o “=” por baixo da lacuna; “10 × 10 =”, também.
+   */
+  const tamanhoReg = Math.min(
+    medeContorno ? 36 : 40,
+    ...contas.map((conta) =>
+      Math.floor((lacunaX - 8 - regX) / emBaloo(texto(conta).replace('__', String(medidas.total)))),
+    ),
+  )
   return (
     <QuadroAula
       config={config}
@@ -348,8 +403,8 @@ export function AreaGame({
           ...em(
             lugar.x + (arrastando ? (drag.arrasto?.dx ?? 0) : 0),
             lugar.y + (arrastando ? (drag.arrasto?.dy ?? 0) : 0),
-            pedaco.w * C,
-            pedaco.h * C,
+            pedaco.w * P,
+            pedaco.h * P,
           ),
           cursor: parado ? 'default' : 'grab',
           touchAction: 'none',
@@ -359,16 +414,16 @@ export function AreaGame({
         }}
       >
         <svg
-          width={pedaco.w * C}
-          height={pedaco.h * C}
-          viewBox={`0 0 ${pedaco.w * C} ${pedaco.h * C}`}
+          width={pedaco.w * P}
+          height={pedaco.h * P}
+          viewBox={`0 0 ${pedaco.w * P} ${pedaco.h * P}`}
           aria-hidden="true"
         >
           <rect
             x="2"
             y="2"
-            width={pedaco.w * C - 4}
-            height={pedaco.h * C - 4}
+            width={pedaco.w * P - 4}
+            height={pedaco.h * P - 4}
             fill={LARANJA}
             stroke={LARANJA_ESCURO}
             strokeWidth="4"
@@ -377,7 +432,7 @@ export function AreaGame({
             <path
               // biome-ignore lint/suspicious/noArrayIndexKey: as linhas do pedaço, fixas
               key={`c${i}`}
-              d={`M${(i + 1) * C} 2V${pedaco.h * C - 2}`}
+              d={`M${(i + 1) * P} 2V${pedaco.h * P - 2}`}
               stroke={LARANJA_ESCURO}
               strokeWidth="2.5"
             />
@@ -386,7 +441,7 @@ export function AreaGame({
             <path
               // biome-ignore lint/suspicious/noArrayIndexKey: as linhas do pedaço, fixas
               key={`l${j}`}
-              d={`M2 ${(j + 1) * C}H${pedaco.w * C - 2}`}
+              d={`M2 ${(j + 1) * P}H${pedaco.w * P - 2}`}
               stroke={LARANJA_ESCURO}
               strokeWidth="2.5"
             />
@@ -429,7 +484,7 @@ export function AreaGame({
               left={regX}
               top={top}
               altura={70}
-              tamanho={medeContorno ? 36 : 40}
+              tamanho={tamanhoReg}
               cor={i > 0 && !reg.feita(i - 1) ? K2_APAGADO : K2_TINTA}
             >
               {texto(conta)}
@@ -442,7 +497,7 @@ export function AreaGame({
               errada={reg.errada}
               marks={marks}
               tema={tema}
-              left={730}
+              left={lacunaX}
               top={top}
               disabled={parado || !liberada}
               rotulo={`${

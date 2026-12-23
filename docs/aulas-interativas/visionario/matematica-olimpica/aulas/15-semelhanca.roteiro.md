@@ -52,7 +52,7 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira. Depois do jogo, o vídeo 3 (“Prova ou contraexemplo”) testa a fronteira de um argumento escrito em linhas e fecha a aula.
 
-1. **Como no vídeo:** O maior é o menor, de área 30, ampliado e girado. Toque num lado do menor e no lado que corresponde a ele no maior. Rever: “No vídeo: se o lado fica k vezes maior, a área fica k vezes k maior, porque a base e a altura crescem juntas.”
+1. **Como no vídeo:** O maior é o menor ampliado e girado. Ligue cada lado do menor ao seu par no maior. Rever: “No vídeo: se o lado fica k vezes maior, a área fica k vezes k maior, porque a base e a altura crescem juntas.”
 2. **Agora outro caso:** Agora o menor tem área 84. Ligue cada lado do menor ao lado correspondente do maior. Rever: “No vídeo: a razão ao quadrado vale para qualquer figura com a mesma forma, até para uma vela de borda curva.”
 
 **Verificação da apostila:** Dois triângulos semelhantes têm razão linear 2. O menor tem área 12. Qual é a área do maior? Referência para quem acompanha: A razão das áreas é 2²=4; área=48.

@@ -359,10 +359,10 @@ const ERRO: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     ],
   ],
   '22-2': [
-    [{ jogadas: [1, 1, 1], registro: [44, null] }, 'Aqui é somar, não multiplicar: 4 mais 11.'],
+    [{ jogadas: [1, 1, 1], registro: [44, null] }, 'Aqui é somar, não multiplicar.'],
     [
       { jogadas: [1, 1, 1], registro: [15, 15] },
-      '15 é a soma do começo. Agora some o alvo: 6 mais 10.',
+      '15 é a soma do começo. Agora some os dois números do alvo.',
     ],
   ],
 }

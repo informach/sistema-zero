@@ -39,7 +39,7 @@
                   "cena": "custo",
                   "historia": "A Débora vai casar e quer achar nomes repetidos na lista de convidados antes de imprimir os convites. Um jeito é comparar cada nome com todos os outros. Com dez nomes, são cem comparações. E se a lista dobrar para vinte nomes? Diga quantas comparações. Quatrocentas: vinte vezes vinte. O dobro de nomes deu quatro vezes o trabalho. Outro jeito, com a lista em ordem alfabética, é passar uma vez só, olhando cada nome ao lado do vizinho: vinte nomes, vinte olhadas. Os dois dão o mesmo resultado, mas gastam recursos bem diferentes, e a diferença cresce com o tamanho da lista. Para uma lista de cinco nomes, vale a pena se preocupar com o jeito mais econômico? E para uma de quinhentos? Guarde essa ideia, porque daqui a pouco é você quem vai escolher a rotina que dá menos trabalho na oficina.",
                   "titulo": "Quando a lista dobra",
-                  "quadro": "Cada comparação ou visita custa 1 operação neste modelo. Compare todas com todas ou faça duas passagens. As duas rotinas já foram verificadas.",
+                  "quadro": "Cada comparação ou visita custa uma operação. As duas rotinas dão o resultado certo.",
                   "grupos": [
                     {
                       "nome": "Rotina",
@@ -60,8 +60,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "custo",
                   "planos": [[1, 1]],
-                  "ajuste": "Comparar cada linha com todas cria uma grade de oito por oito.",
-                  "tente": "Confira a quantidade de vezes que a lista é percorrida.",
+                  "ajuste": "Veja no painel: quantas operações a grade fez com oito linhas?",
+                  "tente": "A rotina está certa. Quantas vezes ela percorre as oito linhas?",
                   "explanation": "Com oito linhas são 16 visitas em duas passagens e 64 comparações na grade."
                 }
               }
@@ -73,7 +73,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Escolha a opção que recupera o trabalho e um teste que comprove isso.",
+                "prompt": "Escolha a ferramenta para uma rede instável e o teste que comprova a escolha.",
                 "hints": [
                   "Quando a rede cai, o que acontece com o que já foi digitado em cada ferramenta?",
                   "Medir só a abertura mostra o retrabalho depois da queda?"
@@ -100,8 +100,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "retomada",
                   "planos": [[1, 0]],
-                  "ajuste": "Qual versão guarda um rascunho?",
-                  "tente": "Sem interromper, a recuperação fica sem teste.",
+                  "ajuste": "Depois da queda, os campos de X voltaram vazios. Abrir um segundo mais rápido compensa refazer tudo?",
+                  "tente": "A ferramenta está certa. O teste que você escolheu chega a mostrar o que acontece na queda?",
                   "explanation": "Y recuperou dois campos. A equipe só precisou concluir o último."
                 }
               }

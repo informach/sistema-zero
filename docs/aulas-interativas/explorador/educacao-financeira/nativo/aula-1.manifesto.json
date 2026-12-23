@@ -35,7 +35,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Toque numa ficha para mudar de lado. Toque de novo para devolver. Livro por 3 fichas. Debinha trouxe 5.",
+              "rever": "Debinha pagou o livro com fichas, uma de cada vez. Toque numa ficha para mudar de lado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -66,8 +66,8 @@
                   "cena": 1,
                   "inicio": [3],
                   "fim": 1,
-                  "ajuste": "Compare o número na livraria com o preço do livro. Toque para devolver ou levar mais.",
-                  "tente": "As três do livro já estão com a loja. Compare a carteira com três.",
+                  "ajuste": "Compare as fichas da livraria com o preço do livro.",
+                  "tente": "As fichas do livro já ficaram na loja. Compare a carteira com o preço do jogo.",
                   "explanation": "As cinco fichas continuam na cena. Três foram para a loja e duas ficaram com Debinha. Falta uma para o jogo."
                 }
               }
@@ -75,12 +75,15 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Toque numa ficha para mudar de lado. Toque de novo para devolver. Conta de brincadeira. Uma ficha vale um real. O Pix sai da conta.",
+              "rever": "O Pix tirou fichas da conta da família e pôs na conta da lanchonete. Toque numa ficha para mudar de lado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Envie 4 reais por Pix na brincadeira.",
-                "hints": ["Passe quatro fichas para o outro lado.", "Olhe o lado da conta."],
+                "prompt": "Pague o lanche de 4 reais com Pix.",
+                "hints": [
+                  "Cada ficha vale um real. Passe uma de cada vez.",
+                  "Conte só as fichas do lado da conta."
+                ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 2,
@@ -103,8 +106,8 @@
                   "cena": 2,
                   "inicio": [4],
                   "fim": 2,
-                  "ajuste": "Confira o valor enviado. O pedido era de quatro reais.",
-                  "tente": "Desligar o aparelho não desfaz o pagamento.",
+                  "ajuste": "Compare as fichas enviadas com o preço do lanche.",
+                  "tente": "Desligar o celular não desfaz o Pix. Olhe as fichas da conta.",
                   "explanation": "O banco registra seis reais. O celular só ajudou a fazer o Pix."
                 }
               }

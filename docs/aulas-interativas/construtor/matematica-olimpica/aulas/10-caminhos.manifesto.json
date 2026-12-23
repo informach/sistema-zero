@@ -72,7 +72,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 4 para a direita e 2 para cima. Só as bordas têm 1. Toque nos pontos da linha 1 para somar.",
+                "prompt": "Toque nos pontos vazios, um de cada vez, e some as entradas.",
                 "hints": ["Some o número de baixo com o da esquerda."],
                 "config": {
                   "mechanic": "aula_con_caminhos",

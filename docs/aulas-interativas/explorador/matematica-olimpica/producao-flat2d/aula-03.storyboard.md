@@ -1,6 +1,6 @@
 # Aula 3 · Reconhecer formas em qualquer posição
 
-Contar os cubinhos de um bloco por camadas e por colunas, lembrando dos que ficam escondidos. · Faça você: O bloco tem duas camadas. Em cada uma há 2 filas de 5 cubinhos. Quantos cubinhos tem uma camada? Depois, outro caso: Três colunas: 4, 5 e 6 cubinhos de altura. Quantos cubinhos há ao todo? · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Contar os cubinhos de um bloco por camadas e por colunas, lembrando dos que ficam escondidos. · Faça você: Quantos cubinhos tem uma camada do bloco? Depois, outro caso: Quantos cubinhos há nas três colunas juntas? · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/03-formas-e-posicoes.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

@@ -17,6 +17,21 @@ import type { CasosDoRealizador } from './realizador-casos'
 const LEIA = 'Leia na ordem das casas: centena, dezena, unidade.'
 const ENTRADAS_DA_ESTRELA = 'Some as duas entradas da estrela: a de baixo e a da esquerda.'
 
+// A revisão do Faça você (22/12/2026): o pedido com uma ação por vez, sem os números que a tela já
+// mostra (o enunciado embaixo do desenho, as colunas, os fios), e retornos sem a conta pronta. Nas
+// mecânicas próprias do Realizador, o pedido novo também vai em `config.comeco` (a fala do começo
+// que a mecânica repete).
+const VISTAS_2 = 'Agora as colunas cresceram. Quantos cubinhos há ao todo? Descubra pelas vistas.'
+const BARRAS_1 = 'Monte o desenho da relação: leve os blocos para baixo do total.'
+const BARRAS_2 = 'Agora monte o desenho da nova relação, embaixo do total.'
+const FIOS_1 = 'Qual é a diferença entre os fios, em cm? Comece trocando os metros por cm.'
+const FIOS_2 = 'Agora outros fios. Qual é a diferença, em cm? Comece pelos metros.'
+const SO_UMA_ENTRADA = 'é só uma entrada. Some as duas: a de baixo e a da esquerda.'
+const SOME_AS_ENTRADAS = 'Some as duas entradas: a de baixo e a da esquerda.'
+/** Sem a conta pronta: o retorno não diz quais números somar. */
+const MULTIPLICAR_ENTRADAS =
+  'Multiplicar as entradas não conta caminhos: cada caminho chega por uma entrada só. Some.'
+
 export const CASOS_RV1: CasosDoRealizador = {
   // ── Aula 1 · Contar, comparar e transformar quantidades (`aula_con_casas`)
   // Antes: 0, 3 e 4 (430) e 0, 4 e 5 (540), os do Construtor 1. Agora: 0, 5 e 7 → 750 (registro
@@ -26,7 +41,7 @@ export const CASOS_RV1: CasosDoRealizador = {
   // situação 2: o boleto de R$ 465 digitado como R$ 475 (10 a mais, pela casa).
   1: [
     {
-      prompt: 'Forme o maior número com 0, 5 e 7. Siga o plano: comece pela centena.',
+      prompt: 'Forme o maior número com os três cartões. Comece pela centena.',
       hints: [
         'A centena vale dez vezes a dezena: comece por ela, com o maior cartão.',
         'Toque num cartão e depois na casa.',
@@ -97,7 +112,7 @@ export const CASOS_RV1: CasosDoRealizador = {
       },
     },
     {
-      prompt: 'Agora sem registro: forme o maior número com 0, 6 e 7.',
+      prompt: 'Agora sem registro: forme o maior número com os novos cartões.',
       hints: [
         'Mudou um cartão só. Veja em que casa ele fica e quanto essa casa vale.',
         'Toque num cartão e depois na casa.',
@@ -158,8 +173,7 @@ export const CASOS_RV1: CasosDoRealizador = {
   // do André (dia 44 → estoque); situação 2: a faxina em rodízio da Débora (36º sábado → sala).
   2: [
     {
-      prompt:
-        'Quadrado, círculo, estrela... Qual fica na posição 41? Primeiro toque no bloco que se repete.',
+      prompt: 'Qual símbolo fica na posição 41? Comece tocando no bloco que se repete.',
       hints: ['Pule de bloco em bloco sem passar do 41. Depois veja quantas posições sobram.'],
       config: { bloco: ['quadrado', 'circulo', 'estrela'], posicao: 41 },
       solution: {
@@ -239,7 +253,7 @@ export const CASOS_RV1: CasosDoRealizador = {
       },
     },
     {
-      prompt: 'Agora a posição 54. O bloco já está marcado: pule blocos e escolha o símbolo.',
+      prompt: 'Agora a posição 54, com o bloco já marcado. Qual símbolo fica nela?',
       hints: [
         'Pule blocos até o 54 e veja se sobra alguma posição. Em que símbolo termina cada bloco?',
       ],
@@ -382,8 +396,8 @@ export const CASOS_RV1: CasosDoRealizador = {
       },
     },
     {
-      prompt: 'Agora colunas de 4, 6 e 3. Quantos cubinhos há ao todo? Use as vistas e o teclado.',
-      config: { alturas: [4, 6, 3] },
+      prompt: VISTAS_2,
+      config: { alturas: [4, 6, 3], comeco: VISTAS_2 },
       solution: {
         registro: [
           {
@@ -433,12 +447,28 @@ export const CASOS_RV1: CasosDoRealizador = {
   // peça vale 3 (menos que os 5 de antes); o banco ainda traz o bloco de 2, o de antes, que a tela
   // recusa. A situação do momento 2 (o colega com R$ 150 a menos) fica.
   4: [
-    null,
     {
-      prompt:
-        'Agora 2 peças iguais e mais 4 somam 10. Monte o desenho, tire as unidades e diga quanto vale cada peça.',
+      prompt: BARRAS_1,
+      config: { comeco: BARRAS_1 },
+      solution: {
+        registro: [
+          {
+            certo: 10,
+            erros: [{ valor: 14, fala: 'Tiramos 2: o total diminui, não aumenta.' }],
+            outro: 'Conte os quadradinhos do total que ficaram sem risco.',
+          },
+          {
+            certo: 5,
+            erros: [{ valor: 8, fala: 'Repartir em 2 não é tirar 2: são 2 partes iguais.' }],
+            outro: 'Reparta o que sobrou em 2 partes iguais: uma para cada peça.',
+          },
+        ],
+      },
+    },
+    {
+      prompt: BARRAS_2,
       hints: ['O desenho precisa dos números da pergunta: 2 peças e o bloco das unidades a mais.'],
-      config: { total: 10 },
+      config: { total: 10, comeco: BARRAS_2 },
       solution: {
         registro: [
           {
@@ -486,6 +516,42 @@ export const CASOS_RV1: CasosDoRealizador = {
   // diminui (o atalho “mais metros, mais diferença” cai). A situação do momento 2 (o piso) fica.
   5: [
     {
+      prompt: FIOS_1,
+      config: { comeco: FIOS_1 },
+      solution: {
+        registro: [
+          {
+            certo: 200,
+            erros: [
+              { valor: 20, fala: '1 m tem 100 cm, não 10. Some os dois blocos.' },
+              { valor: 2, fala: '2 é a medida em metros. Em cm, cada metro vira 100.' },
+            ],
+            outro: 'Some os blocos: 100 cm cada.',
+          },
+          {
+            certo: 35,
+            erros: [
+              {
+                valor: 233,
+                fala: '235 está em cm e 2 em metros: misturou unidades. 2 m = 200 cm.',
+              },
+              {
+                valor: 435,
+                fala: 'Isso soma os dois fios. A diferença é só a sobra além do fio A.',
+              },
+              {
+                valor: 235,
+                fala: '235 é a medida de um fio. A pergunta é a diferença entre eles.',
+              },
+              {
+                valor: 200,
+                fala: '200 é a medida de um fio. A pergunta é a diferença entre eles.',
+              },
+            ],
+            outro: 'Conte a sobra: quanto o fio B passa do fio A.',
+          },
+        ],
+      },
       situacao: {
         contexto:
           'A vaga do fogão na cozinha tem 1 m de largura. O fogão novo mede 76 cm. Quantos centímetros de folga sobram?',
@@ -520,8 +586,8 @@ export const CASOS_RV1: CasosDoRealizador = {
       },
     },
     {
-      prompt: 'Agora 4 m e 432 cm. Troque os metros, alinhe os começos e diga a diferença em cm.',
-      config: { centimetros: 432 },
+      prompt: FIOS_2,
+      config: { centimetros: 432, comeco: FIOS_2 },
       solution: {
         registro: [
           {
@@ -705,6 +771,48 @@ export const CASOS_RV1: CasosDoRealizador = {
       },
     },
     {
+      solution: {
+        lacunas: [
+          {
+            certo: 3,
+            erros: [
+              { valor: 2, fala: `2 ${SO_UMA_ENTRADA}` },
+              { valor: 1, fala: `1 ${SO_UMA_ENTRADA}` },
+            ],
+            outro: SOME_AS_ENTRADAS,
+          },
+          {
+            certo: 6,
+            erros: [
+              { valor: 3, fala: `3 ${SO_UMA_ENTRADA}` },
+              { valor: 9, fala: MULTIPLICAR_ENTRADAS },
+            ],
+            outro: SOME_AS_ENTRADAS,
+          },
+          {
+            certo: 10,
+            erros: [
+              { valor: 4, fala: `4 ${SO_UMA_ENTRADA}` },
+              { valor: 6, fala: `6 ${SO_UMA_ENTRADA}` },
+              { valor: 24, fala: MULTIPLICAR_ENTRADAS },
+            ],
+            outro: SOME_AS_ENTRADAS,
+          },
+          {
+            certo: 15,
+            erros: [
+              {
+                valor: 6,
+                fala: '6 é o tamanho de um caminho: 4 + 2 passos. Aqui é quantos caminhos.',
+              },
+              { valor: 5, fala: `5 ${SO_UMA_ENTRADA}` },
+              { valor: 10, fala: `10 ${SO_UMA_ENTRADA}` },
+              { valor: 50, fala: MULTIPLICAR_ENTRADAS },
+            ],
+            outro: SOME_AS_ENTRADAS,
+          },
+        ],
+      },
       prever: {
         pergunta: 'Agora a estrela fica um passo mais à direita: 4 → e 2 ↑. Quantos caminhos são?',
         opcoes: ['Até 12', 'Entre 13 e 20', 'Mais de 20'],

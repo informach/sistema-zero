@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-1. **Como no vídeo:** Duas caixas iguais e 2 pequenas pesam o mesmo que 12 pequenas. Tire o mesmo dos dois lados. Rever: “No vídeo: tirar o mesmo dos dois lados mantém o equilíbrio.”
-2. **Agora outro caso:** Agora 2 caixas e 4 pequenas contra 12. Tire dos dois lados e digite quanto vale cada caixa. Rever: “No vídeo: repartir é mais rápido, e conferir no começo mostra que a resposta vale.”
+1. **Como no vídeo:** As caixas são iguais. Tire o mesmo dos dois lados. Rever: “No vídeo: tirar o mesmo dos dois lados mantém o equilíbrio.”
+2. **Agora outro caso:** Agora tire o mesmo dos dois lados e descubra quanto vale cada caixa. Rever: “No vídeo: repartir é mais rápido, e conferir no começo mostra que a resposta vale.”
 
 **Verificação da apostila:** Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça? Referência para quem acompanha: Retire 4: sobram 8; divida por duas peças: 4.
 

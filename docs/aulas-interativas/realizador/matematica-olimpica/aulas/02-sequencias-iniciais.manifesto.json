@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Quadrado, círculo, estrela... Qual fica na posição 41? Primeiro toque no bloco que se repete.",
+                "prompt": "Qual símbolo fica na posição 41? Comece tocando no bloco que se repete.",
                 "hints": [
                   "Pule de bloco em bloco sem passar do 41. Depois veja quantas posições sobram."
                 ],
@@ -131,7 +131,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora a posição 54. O bloco já está marcado: pule blocos e escolha o símbolo.",
+                "prompt": "Agora a posição 54, com o bloco já marcado. Qual símbolo fica nela?",
                 "hints": [
                   "Pule blocos até o 54 e veja se sobra alguma posição. Em que símbolo termina cada bloco?"
                 ],

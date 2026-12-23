@@ -30,9 +30,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Círculo, estrela, quadrado... Qual fica na posição 47? Primeiro toque no bloco que se repete.",
+                "prompt": "Qual símbolo fica na posição 47? Primeiro toque no bloco que se repete.",
                 "hints": [
-                  "Escreva a posição como 3q + r: os blocos inteiros não mudam o símbolo, só a sobra decide."
+                  "Escreva a posição como blocos inteiros mais uma sobra: só a sobra decide o símbolo."
                 ],
                 "config": {
                   "mechanic": "aula_con_ciclo",
@@ -127,7 +127,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora a posição 51. O bloco já está marcado: pule blocos e escolha o símbolo.",
+                "prompt": "Agora a posição 51. O bloco já está marcado: pule blocos até lá.",
                 "hints": [
                   "Pule blocos até o 51 e veja se sobra alguma posição. Em que símbolo termina cada bloco?"
                 ],

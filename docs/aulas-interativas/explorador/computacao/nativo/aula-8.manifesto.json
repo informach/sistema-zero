@@ -31,7 +31,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Envie a letra A para a placa.",
-                "hints": ["Procure a tecla com a letra A.", "Em que parte a letra pode aparecer?"],
+                "hints": ["Por qual peça uma letra entra?", "Em que parte a letra pode aparecer?"],
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "letra",
@@ -43,7 +43,7 @@
                   "mechanic": "aula_exp_computacao",
                   "cena": "letra",
                   "planos": [[0, 1]],
-                  "ajuste": "A câmera manda imagens. Use a tecla para mandar a letra.",
+                  "ajuste": "A câmera manda imagens. Qual peça manda letras?",
                   "tente": "Na caixa de som você pode ouvir. Onde dá para ver?",
                   "explanation": "A tecla enviou a letra. A tela mostrou o A."
                 }
@@ -57,7 +57,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Envie o toque para a campainha.",
-                "hints": ["Um botão recebe o toque.", "Qual peça toca o sino?"],
+                "hints": ["Qual peça recebe o seu dedo?", "Qual peça toca o sino?"],
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "som",
@@ -69,8 +69,8 @@
                   "mechanic": "aula_exp_computacao",
                   "cena": "som",
                   "planos": [[1, 0]],
-                  "ajuste": "A tela de saída só mostra. Use o botão da campainha.",
-                  "tente": "Para ouvir, ligue a caixa de som.",
+                  "ajuste": "A tela de saída só mostra. Por onde o toque entra?",
+                  "tente": "Som é para os ouvidos. Qual saída faz barulho?",
                   "explanation": "Seu toque entrou. A caixa respondeu com o som do sino."
                 }
               }

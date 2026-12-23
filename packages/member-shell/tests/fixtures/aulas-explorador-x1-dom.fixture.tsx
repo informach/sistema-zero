@@ -136,7 +136,7 @@ test('E01 M2: zero na frente volta; 504 explica a dezena e o 5 fica; 540 passa',
   await game.tap('Cartão 4')
   await game.tap('Casa das unidades')
   expect(await game.check()).toMatchObject({
-    feedback: '504 não é o maior. A dezena vale mais que a unidade: o 4 rende mais nas dezenas.',
+    feedback: '504 não é o maior. A dezena vale mais que a unidade: qual cartão rende mais nela?',
     marks: ['treme', 'volta-1', 'volta-2'],
   })
   // Os cartões tremem nas casas antes de voltar.
@@ -161,7 +161,7 @@ test('E02 M1: +3, +3 e o toque no sapo chegam ao 14; 17 numera os saltos; 14 pas
   expect(game.has('Pular mais')).toBe(false)
   await game.tap('17')
   expect(await game.check()).toMatchObject({
-    feedback: 'Do 1º ao 4º termo são 3 saltos, não 4.',
+    feedback: '17 é um pulo a mais. Conte os arcos do 1º ao 4º termo.',
     marks: ['etapa-2', 'saltos', 'carta-17'],
   })
   // As etiquetas “+3” viram 1º, 2º, 3º.
@@ -185,11 +185,13 @@ test('E02 M2: o 4 é de outro bloco; o bloco de 3 abre as figuras; quadrado pass
   await game.tap('Posição 2')
   await game.tap('Posição 3')
   expect(await game.check()).toMatchObject({
-    feedback: 'Os quadrados estão nas posições 3, 6 e 9: elas fecham cada bloco.',
+    feedback: 'Isso, esse é o bloco. Qual figura fica no lugar 30?',
     marks: ['etapa-2'],
   })
   await game.tap('círculo')
-  expect(await game.check()).toMatchObject({ feedback: 'Círculo fica no meio do bloco.' })
+  expect(await game.check()).toMatchObject({
+    feedback: 'O círculo fica no meio do bloco: 2, 5, 8... O 30 não está nessa conta.',
+  })
   await game.tap('quadrado')
   expect(await game.check()).toMatchObject({ result: 'passed' })
   await game.close()
@@ -238,7 +240,7 @@ test('E04 M1: o 5 vai para o trilho; a 4 passa do 8; a 3 completa', async () => 
   expect(game.said.at(-1)).toBe('O 5 encaixou no começo. Que barra completa até o 8?')
   await game.tap('Barra 4')
   expect(await game.check()).toMatchObject({
-    feedback: 'Passou do 8.',
+    feedback: 'Passou do fim do trilho.',
     marks: ['etapa-2', 'passou', 'peca-4'],
   })
   expect(game.has('Barra 4, no trilho')).toBe(true)
@@ -254,10 +256,10 @@ test('E04 M2: escolher antes de tirar pede o 4; tirar e escolher 4 passa', async
   expect(await game.check()).toMatchObject({ feedback: 'Primeiro tire as 4 unidades.' })
   await game.tap('4 unidades')
   expect(game.state().play).toMatchObject({ encaixou: true, escolha: null })
-  expect(game.said.at(-1)).toBe('Sobram 8 nas duas barras. Reparta o 8 em duas peças iguais.')
+  expect(game.said.at(-1)).toBe('Tirou o 4. Quanto vale cada peça igual?')
   await game.tap('3')
   expect(await game.check()).toMatchObject({
-    feedback: 'Duas de 3 dá 6, sobra espaço.',
+    feedback: 'Duas peças de 3 deixam espaço vazio.',
     marks: ['etapa-2', 'buraco', 'carta-3'],
   })
   await game.tap('4')

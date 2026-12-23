@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-1. **Como no vídeo:** Quanto somam os ângulos do heptágono, 7 lados? Do canto amarelo, trace as diagonais. Rever: “No vídeo: de um canto saem n menos três diagonais e n menos dois triângulos.”
-2. **Agora outro caso:** Agora o decágono, 10 lados. Trace as diagonais do canto amarelo e ache a soma. Rever: “No vídeo: a soma dos ângulos é n menos dois, vezes cento e oitenta graus.”
+1. **Como no vídeo:** Quanto somam os ângulos do heptágono? Trace as diagonais do canto amarelo. Rever: “No vídeo: de um canto saem n menos três diagonais e n menos dois triângulos.”
+2. **Agora outro caso:** Agora o decágono. Trace as diagonais do canto amarelo. Rever: “No vídeo: a soma dos ângulos é n menos dois, vezes cento e oitenta graus.”
 
 **Verificação da apostila:** Um polígono regular tem 6 lados. Quanto mede a soma dos ângulos internos? Referência para quem acompanha: De um vértice, dividimos em 4 triângulos: 720°.
 

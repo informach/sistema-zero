@@ -30,10 +30,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Marque a nascente em B3. Depois marque o abrigo em C1.",
+                "prompt": "Marque a nascente em B3. Depois, o abrigo em C1.",
                 "hints": [
-                  "Siga a segunda linha até o fim.",
-                  "O abrigo fica no começo da última linha."
+                  "Ache a linha pela letra, à esquerda da grade.",
+                  "Com a linha achada, ande por ela até a coluna do número, que fica no alto."
                 ],
                 "config": {
                   "mechanic": "aula_ct_computacao",
@@ -50,14 +50,15 @@
                       "nome": "Abrigo",
                       "opcoes": ["A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2", "C3"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 8]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "grade",
                   "planos": [[5, 6]],
-                  "ajuste": "Confira a nascente. Cruze a linha B com a coluna 3.",
-                  "tente": "Confira o abrigo. C1 fica na linha de baixo, à esquerda.",
+                  "ajuste": "Confira a nascente: a letra mostra a linha, e o número, a coluna.",
+                  "tente": "A nascente está no lugar certo. Agora o abrigo: em que linha fica a letra C?",
                   "explanation": "As coordenadas indicam dois lugares diferentes na mesma matriz."
                 }
               }
@@ -69,10 +70,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Atualize o abrigo em C1 para “Em manutenção”. Preserve a nascente.",
+                "prompt": "O abrigo vai passar uns dias em conserto. Atualize a ficha dele.",
                 "hints": [
-                  "Identifique o ponto pelo nome e pela posição.",
-                  "A situação mudou por um tempo. O código ficou igual."
+                  "Qual das duas fichas é a do abrigo?",
+                  "O conserto dura um tempo. Que situação diz isso?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_computacao",
@@ -89,14 +90,15 @@
                       "nome": "Situação",
                       "opcoes": ["Aberto", "Em manutenção", "Fechado para sempre"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 2]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "ficha",
                   "planos": [[1, 1]],
-                  "ajuste": "Você mudou a ficha da nascente. Selecione o abrigo.",
-                  "tente": "A equipe vai consertar o abrigo. Confira a situação temporária.",
+                  "ajuste": "Essa ficha é da nascente. Procure a ficha do lugar que vai para o conserto.",
+                  "tente": "A ficha certa está aberta. Agora a situação: o conserto é para sempre ou por um tempo?",
                   "explanation": "O registro A2 mudou de situação e continuou em C1. A outra ficha ficou intacta."
                 }
               }

@@ -30,10 +30,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Guarde duas pistas para cruzar a ponte e chegar à barraca.",
+                "prompt": "Monte o bilhete até a barraca. Guarde só duas pistas.",
                 "hints": [
-                  "A flor enfeita a praça. Você precisa dela para atravessar?",
-                  "Procure a ponte e o lugar da feira."
+                  "Olhe a praça: o que fica entre o começo e a barraca?",
+                  "Uma das três pistas só enfeita a praça."
                 ],
                 "config": {
                   "mechanic": "aula_exp_computacao",
@@ -45,7 +45,7 @@
                   "mechanic": "aula_exp_computacao",
                   "cena": "ponte",
                   "planos": [[0, 1], [1, 0]],
-                  "ajuste": "A flor é bonita, mas não ajuda a chegar. Troque essa pista.",
+                  "ajuste": "A flor enfeita, mas não ajuda a chegar à barraca. Troque essa pista.",
                   "tente": "Troque a flor pela pista que faltou.",
                   "explanation": "Ponte e barraca! O mapa mostra o que importa para a visita."
                 }
@@ -58,10 +58,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Atravesse a ponte para regar a flor. Quais pistas ficam?",
+                "prompt": "Agora o destino é a flor. Monte o bilhete de novo.",
                 "hints": [
-                  "A barraca ficou para outra visita.",
-                  "Guarde a passagem e o lugar da rega."
+                  "Compare com o bilhete de antes: o destino mudou.",
+                  "Uma pista continua servindo. Qual só servia para a barraca?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_computacao",

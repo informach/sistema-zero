@@ -1,6 +1,6 @@
 # Aula 11 · Relações geométricas que explicam a figura
 
-Somar os ângulos de um polígono dividindo-o em triângulos com as diagonais de um canto só, e justificar por que essa divisão não deixa sobrar nem faltar ângulo. · Faça você: Quanto somam os ângulos do pentágono? Do canto amarelo, trace as diagonais. Aposta antes de começar: Quantos triângulos saem de um canto do pentágono? Depois, outro caso: Agora o hexágono, 6 lados. Trace as diagonais do canto amarelo e ache a soma. · Plano do jogo: Diagonais de um canto · Contar triângulos · 180 cada · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Somar os ângulos de um polígono dividindo-o em triângulos com as diagonais de um canto só, e justificar por que essa divisão não deixa sobrar nem faltar ângulo. · Faça você: Quanto somam os ângulos do pentágono? Do canto amarelo, trace as diagonais. Aposta antes de começar: Quantos triângulos saem de um canto do pentágono? Depois, outro caso: Agora o hexágono. Trace as diagonais do canto amarelo. · Plano do jogo: Diagonais de um canto · Contar triângulos · 180 cada · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/11-geometria-plana.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

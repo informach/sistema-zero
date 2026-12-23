@@ -35,19 +35,19 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Marque um lançamento para incluí-lo. Marque de novo para retirar. O clube tem R$ 120. Precisa de papel, tinta e uma encadernação. Papel custa R$ 38,50 e tinta R$ 36,50. Espiral custa R$ 18, grampo R$ 12. A reserva mínima é R$ 25.",
+              "rever": "O clube quer imprimir o fanzine com R$ 120 sem mexer na reserva. Toque num lançamento para incluir. Toque de novo para tirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte uma tiragem sem extras. Mantenha a reserva.",
+                "prompt": "Marque os gastos de uma tiragem sem extras. A reserva precisa ficar no caixa.",
                 "hints": [
-                  "Use dois materiais e só uma encadernação. Precisa sobrar pelo menos R$ 25.",
-                  "Compare os preços de dois acabamentos em reais mantendo os materiais."
+                  "Olhe a lista do que o clube precisa. Depois veja quanto sobra.",
+                  "Troque só a encadernação e compare as duas sobras."
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 1,
-                  "depois": "Por que o dinheiro ajuda a comparar os dois projetos?",
+                  "depois": "O que ajuda a comparar o plano com espiral e o plano com grampo?",
                   "titulo": "A primeira tiragem",
                   "consulta": "O clube tem R$ 120. Precisa de papel, tinta e uma encadernação. Papel custa R$ 38,50 e tinta R$ 36,50. Espiral custa R$ 18, grampo R$ 12. A reserva mínima é R$ 25.",
                   "painel": {
@@ -76,8 +76,8 @@
                   "inicio": [[0, 1, 2], [0, 1, 3]],
                   "fim": 2,
                   "previsao": 1,
-                  "ajuste": "Revise o registro. Use dois materiais e só uma encadernação. Precisa sobrar pelo menos R$ 25.",
-                  "tente": "Teste a explicação. Compare os preços de dois acabamentos em reais mantendo os materiais.",
+                  "ajuste": "Revise o registro. Olhe a lista do que o clube precisa. Depois veja quanto sobra.",
+                  "tente": "Teste a explicação. Troque só a encadernação e compare as duas sobras.",
                   "explanation": "Com espiral sobram R$ 27. Com grampo sobram R$ 33. Os dois planos funcionam. Usar a mesma unidade torna visível a diferença de R$ 6."
                 }
               }
@@ -85,19 +85,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Marque um lançamento para incluí-lo. Marque de novo para retirar. Saldo inicial de R$ 50. Entrou um Pix de R$ 90 e saiu um débito de R$ 65. Amanhã vence uma cobrança de R$ 20. O limite do cartão é R$ 100.",
+              "rever": "O clube confere o extrato para saber quanto tem hoje. Toque num lançamento para incluir. Toque de novo para tirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Reconstrua o saldo de hoje.",
+                "prompt": "Monte o saldo de hoje do clube.",
                 "hints": [
-                  "Separe o que já ocorreu do que está agendado ou exige empréstimo.",
-                  "O banco registra a conta. Pix é a forma de transferir. Confira a data de cada saída."
+                  "Pergunte de cada linha: já aconteceu hoje? O dinheiro é mesmo do clube?",
+                  "Parta do saldo de hoje. O que muda amanhã? O limite é dinheiro do clube?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 2,
-                  "depois": "Por que amanhã podem restar R$ 55, sem outras operações?",
+                  "depois": "Sem outras operações, o que acontece com o saldo amanhã?",
                   "titulo": "Extrato do clube",
                   "consulta": "Saldo inicial de R$ 50. Entrou um Pix de R$ 90 e saiu um débito de R$ 65. Amanhã vence uma cobrança de R$ 20. O limite do cartão é R$ 100.",
                   "painel": {
@@ -126,8 +126,8 @@
                   "inicio": [[1, 2]],
                   "fim": 0,
                   "previsao": 0,
-                  "ajuste": "Revise o registro. Separe o que já ocorreu do que está agendado ou exige empréstimo.",
-                  "tente": "Teste a explicação. O banco registra a conta. Pix é a forma de transferir. Confira a data de cada saída.",
+                  "ajuste": "Revise o registro. Pergunte de cada linha: já aconteceu hoje? O dinheiro é mesmo do clube?",
+                  "tente": "Teste a explicação. Parta do saldo de hoje. O que muda amanhã? O limite é dinheiro do clube?",
                   "explanation": "Hoje há R$ 75. Pagando a conta, sobram R$ 55. O limite é crédito oferecido pelo banco e não dinheiro recebido."
                 }
               }

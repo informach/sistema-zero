@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Revise o resumo da IA sem extrapolar o grupo ouvido.",
+                "prompt": "Confira se o resumo da IA está certo.",
                 "hints": [
                   "A cada dez votos, quantos foram favoráveis? Quanto isso dá em cem?",
                   "Quem teve acesso à pergunta?"
@@ -66,7 +66,7 @@
                   "cena": "amostra",
                   "planos": [[1, 0, 1]],
                   "ajuste": "Converta oito em dez para a escala de cem.",
-                  "tente": "A conta pode estar certa para a amostra e ser inadequada para a cidade. Amplie a escuta.",
+                  "tente": "A conta está certa. Agora: quem respondeu à pergunta? E o que fazer antes de falar pela cidade?",
                   "explanation": "Oito de dez equivalem a oitenta por cento entre os respondentes. A seleção pelo clube limita a conclusão."
                 }
               }
@@ -78,7 +78,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Identifique a finalidade e escolha como verificar a promessa.",
+                "prompt": "Analise o vídeo antes de acreditar na promessa.",
                 "hints": [
                   "Observe quem financia e o que o vídeo pede ao final.",
                   "Que tipo de dado mostraria se a fila ficou mesmo menor?"
@@ -113,7 +113,7 @@
                   "cena": "fontes",
                   "planos": [[0, 1, 1]],
                   "ajuste": "O pedido de compra e o patrocínio apontam um interesse comercial.",
-                  "tente": "Falta uma comparação independente. Deixe a promessa em aberto.",
+                  "tente": "A finalidade está certa. Agora: que dado mostraria se a fila ficou mesmo menor? Esse dado já existe?",
                   "explanation": "A fonte tem interesse na venda. Uma comparação justa exige condições semelhantes e dados verificáveis."
                 }
               }

@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha.
 
-1. **Como no vídeo:** A caixa de entrega aguenta 7 kg e já tem 6140 g. Primeiro, tudo em gramas: 7 kg são quantos gramas? Rever: “No vídeo: Antes de subtrair, as duas medidas vão para a mesma unidade.”
-2. **Agora outro caso:** Agora aguenta 9 kg e já tem 8655 g. Quantos gramas ainda cabem? Rever: “No vídeo: Completar até o limite e subtrair dão o mesmo resultado.”
+1. **Como no vídeo:** Primeiro, tudo em gramas: quantos gramas a caixa aguenta? Rever: “No vídeo: Antes de subtrair, as duas medidas vão para a mesma unidade.”
+2. **Agora outro caso:** Agora outra caixa. Comece passando o limite para gramas. Rever: “No vídeo: Completar até o limite e subtrair dão o mesmo resultado.”
 
 **Verificação da apostila:** Uma caixa suporta 6 kg. Já contém 5650 g. Quantos gramas ainda pode receber? Referência para quem acompanha: O limite é 6000 g; subtraindo a massa presente, sobram 350 g.
 

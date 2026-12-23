@@ -14,7 +14,7 @@ computacao-construtor-a14-p01
 
 **Faça você.** Monte o filtro. Conte só as observações reais sem repetição.
 
-**Pistas.** O primeiro registro atende aos dois critérios. Ensaio e repetição ficam fora por motivos diferentes.
+**Pistas.** Faça as mesmas duas perguntas a cada ficha: é ave real? É a primeira vez? Ensaio e repetição ficam fora por motivos diferentes.
 
 ## Antes de publicar
 

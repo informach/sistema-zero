@@ -1,6 +1,6 @@
 # Aula 3 · Padrões em números, tabelas e desenhos
 
-Achar o que fica numa posição distante de uma sequência pulando blocos inteiros e olhando a sobra, inclusive quando não sobra nada. · Faça você: Estrela, círculo, quadrado... Qual fica na posição 23? Primeiro toque no bloco que se repete. Depois, outro caso: Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo. · Plano do jogo: Achar o bloco · Pular blocos · Ver a sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Achar o que fica numa posição distante de uma sequência pulando blocos inteiros e olhando a sobra, inclusive quando não sobra nada. · Faça você: Que figura fica na posição 23? Primeiro toque no bloco que se repete. Depois, outro caso: Agora a posição 30. O bloco já vem marcado: pule de bloco em bloco. · Plano do jogo: Achar o bloco · Pular blocos · Ver a sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/03-padroes-iniciais.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

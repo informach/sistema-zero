@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos.
 
-1. **Como no vídeo:** 13 usam A, 11 usam B e 3 usam os dois. Onde ficam os 3? Toque na região. Rever: “No vídeo: cada um aparece uma vez só no desenho, mesmo quem faz as duas coisas.”
-2. **Agora outro caso:** Agora: 15 usam A, 12 usam B e 5 usam os dois. Quantos usam pelo menos um? Rever: “No vídeo: quando você soma os dois grupos, o meio aparece duas vezes, e é preciso tirar uma vez.”
+1. **Como no vídeo:** Onde ficam os que usam os dois? Leve o cartão para a região. Rever: “No vídeo: cada um aparece uma vez só no desenho, mesmo quem faz as duas coisas.”
+2. **Agora outro caso:** Quantos usam pelo menos um dos dois? Comece pelo meio. Rever: “No vídeo: quando você soma os dois grupos, o meio aparece duas vezes, e é preciso tirar uma vez.”
 
 **Verificação da apostila:** 13 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um? Referência para quem acompanha: Some e retire a interseção: 13+11−3=21.
 

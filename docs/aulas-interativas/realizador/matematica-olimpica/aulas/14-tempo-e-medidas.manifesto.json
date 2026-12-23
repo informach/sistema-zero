@@ -78,7 +78,7 @@
                         },
                         {
                           "valor": 50,
-                          "fala": "40 + 10 deixa de fora a hora inteira, de 9h a 10h."
+                          "fala": "Faltou um trecho: a linha do tempo tem três. Confira o do meio."
                         }
                       ],
                       "outro": "Some os três trechos da linha."

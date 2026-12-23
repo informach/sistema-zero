@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ponha os 2 separadores na fila e monte 4 filas diferentes: toque num separador e depois numa posição.",
+                "prompt": "Monte 4 filas diferentes: toque num separador e depois numa posição.",
                 "hints": [
                   "Monte 4 filas diferentes para ver o padrão. Depois conte sem listar: cada fila escolhe 2 posições."
                 ],
@@ -69,7 +69,7 @@
                       "erros": [
                         {
                           "valor": 42,
-                          "fala": "7 × 6 = 42 conta cada fila 2 vezes: os separadores são iguais. Divida por 2."
+                          "fala": "7 × 6 = 42 conta cada fila 2 vezes: os separadores são iguais."
                         },
                         {
                           "valor": 49,
@@ -117,7 +117,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 9 objetos e pelo menos 1 em cada caixa: sobram 6 para 8 posições. Monte uma fila com os 2 separadores.",
+                "prompt": "Agora 9 objetos, com pelo menos 1 em cada caixa. Monte uma fila com os 2 separadores.",
                 "hints": [
                   "Os reservados já estão nas caixas. Conte as filas dos que sobram: 2 posições para os separadores."
                 ],

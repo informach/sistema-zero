@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-1. **Como no vídeo:** A barra de cima tem 8. Leve a barra de 5 para o começo do trilho. Rever: “No vídeo: repare no pedaço vazio no fim da barra de baixo. É ele que falta.”
-2. **Agora outro caso:** Duas peças iguais e mais 4 somam 12. Tire as 4 unidades. Rever: “No vídeo: primeiro eu tiro as três soltas. Dez repartido igual em dois: cinco e cinco.”
+1. **Como no vídeo:** Leve a barra de 5 para o começo do trilho. Rever: “No vídeo: repare no pedaço vazio no fim da barra de baixo. É ele que falta.”
+2. **Agora outro caso:** Quanto vale cada peça igual? Primeiro tire o 4 do trilho. Rever: “No vídeo: primeiro eu tiro as três soltas. Dez repartido igual em dois: cinco e cinco.”
 
 **Verificação da apostila:** Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça? Referência para quem acompanha: Retire 4: sobram 8; divida por duas peças: 4.
 

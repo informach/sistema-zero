@@ -76,7 +76,7 @@
                           "fala": "55 é 30 + 25, o passo de B. A toca a cada 15 s."
                         }
                       ],
-                      "outro": "Os toques de A vão de 15 em 15. Confira o toque que vem depois do 30."
+                      "outro": "Os toques de A vão de 15 em 15. Siga a trilha de A."
                     },
                     {
                       "certo": 75,
@@ -140,7 +140,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora 24 s e 32 s, sem o registro do meio. Marque os toques de A.",
-                "hints": ["Decomponha: 24 = 2³ × 3 e 32 = 2⁵. Depois confira nas trilhas."],
+                "hints": ["Decomponha 24 e 32 em fatores primos. Depois confira nas trilhas."],
                 "config": {
                   "mechanic": "aula_inv_sinais",
                   "momento": 2,

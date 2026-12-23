@@ -89,7 +89,7 @@ const V16_M2 = {
         erros: [
           {
             valor: 1,
-            fala: '61 − 60 = 1 tira os lados. 1 × 1 = 1, e o quadrado do outro lado é 3721 − 3600.',
+            fala: '61 − 60 = 1 tira os lados. O teorema tira os quadrados.',
           },
           { valor: 60, fala: '60 é o lado que já está no retângulo. Falta o outro lado.' },
         ],
@@ -137,7 +137,7 @@ const V16_M2 = {
 // 2025 = 45 × 45: AB = 45 (pela malha, 63). Momento 2: cada quadrado 12, B = (48, 36) → AB = 60:
 // os lados cresceram na razão 12 ÷ 9 = 4/3, e a distância também (só as áreas crescem 16/9).
 const V17_M1 = {
-  prompt: 'A está em (0, 0). Leve o ponto até B = (36, 27). Cada quadrado vale 9.',
+  prompt: 'Leve o ponto de A até B = (36, 27). Cada quadrado vale 9.',
   hints: ['Primeiro x: para a direita até 36. Depois y: para cima até 27.'],
   config: {
     unidade: 9,
@@ -198,7 +198,7 @@ const V17_M1 = {
   },
 } as const
 const V17_M2 = {
-  prompt: 'Agora cada quadrado vale 12. Leve o ponto até B = (48, 36) e ache AB.',
+  prompt: 'Agora cada quadrado vale 12. Leve o ponto até B = (48, 36).',
   hints: ['Compare com o triângulo de antes: os dois lados cresceram na mesma razão.'],
   config: {
     unidade: 12,
@@ -419,7 +419,9 @@ const V19_M1 = {
     registro: [
       {
         certo: 40,
-        erros: [{ valor: 56, fala: '32 + 24 soma os lados: 56 × 56 = 3136, não 1600.' }],
+        erros: [
+          { valor: 56, fala: '32 + 24 soma os lados. A hipotenusa vem da soma dos quadrados.' },
+        ],
       },
       {
         certo: 4,

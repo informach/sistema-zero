@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-1. **Como no vídeo:** Tente NÃO repetir: ponha as peças sem deixar duas na mesma caixa. Rever: “No vídeo: vamos tentar espalhar o máximo: uma bola nesta caixa, uma nesta e uma nesta.”
-2. **Agora outro caso:** Toque nas caixas para distribuir as peças. Tente colocar o máximo possível sem chegar a 4 em nenhuma caixa. Rever: “No vídeo: para ter certeza, pense no pior caso: espalhar o máximo antes de repetir.”
+1. **Como no vídeo:** Ponha todas as peças nas caixas. Dá para não ter duas na mesma caixa? Rever: “No vídeo: vamos tentar espalhar o máximo: uma bola nesta caixa, uma nesta e uma nesta.”
+2. **Agora outro caso:** Ponha o máximo de peças sem deixar 4 em nenhuma caixa. Rever: “No vídeo: para ter certeza, pense no pior caso: espalhar o máximo antes de repetir.”
 
 **Verificação da apostila:** Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 4 caixas? Referência para quem acompanha: Sem quatro, cabem no máximo três por caixa: 12; mais uma garante quatro.
 

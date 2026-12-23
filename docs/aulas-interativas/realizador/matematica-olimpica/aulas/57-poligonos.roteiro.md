@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha.
 
 1. **Como no vídeo:** Qual é a soma dos ângulos de um polígono de 11 lados? Do canto amarelo, trace as diagonais. Rever: “No vídeo: de um vértice, as diagonais cortam o polígono em triângulos, dois a menos que os lados.”
-2. **Agora outro caso:** Agora um polígono de 14 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos. Rever: “No vídeo: cada lado a mais acrescenta um triângulo, cento e oitenta graus.”
+2. **Agora outro caso:** Agora 14 lados. Do canto amarelo, trace as diagonais. Rever: “No vídeo: cada lado a mais acrescenta um triângulo, cento e oitenta graus.”
 
 **Verificação da apostila:** Qual é a soma dos ângulos internos de um polígono convexo com 9 lados? Referência para quem acompanha: São 7 triângulos de 180°: 1260°.
 

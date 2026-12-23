@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões.
 
-1. **Como no vídeo:** Com 16 quadradinhos, que retângulos dá para fazer? 1 × 16 já está na lista. Mude as linhas e guarde. Rever: “No vídeo: liste em ordem, linha por linha, até os retângulos começarem a se repetir virados.”
-2. **Agora outro caso:** Agora são 20 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo. Rever: “No vídeo: só a lista completa prova que não existe escolha melhor.”
+1. **Como no vídeo:** Que retângulos dá para fazer com 16 quadradinhos? Mude as linhas e guarde cada um. Rever: “No vídeo: liste em ordem, linha por linha, até os retângulos começarem a se repetir virados.”
+2. **Agora outro caso:** Agora 20 quadradinhos, e a lista começa vazia. Teste as linhas e guarde cada retângulo. Rever: “No vídeo: só a lista completa prova que não existe escolha melhor.”
 
 **Verificação da apostila:** Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro? Referência para quem acompanha: Os pares de lados são 1×12, 2×6 e 3×4, com perímetros 26, 16 e 14.
 

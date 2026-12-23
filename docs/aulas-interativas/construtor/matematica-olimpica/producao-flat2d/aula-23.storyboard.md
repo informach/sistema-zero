@@ -1,6 +1,6 @@
 # Aula 23 · Semanas, meses e intervalos de tempo
 
-Separar um intervalo de tempo num marco: andar até o marco e descobrir quanto passa dele tirando esse pedaço do total. · Faça você: O evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h? Ande até as 10h. Depois, outro caso: O filme começa às 14h50 e dura 100 minutos. Em quantos minutos passa das 15h? · Plano do jogo: Até as 10h · O que passa das 10h · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Separar um intervalo de tempo num marco: andar até o marco e descobrir quanto passa dele tirando esse pedaço do total. · Faça você: Quantos minutos do evento passam das 10h? Primeiro ande até as 10h. Depois, outro caso: Agora o filme. Quantos minutos dele passam das 15h? · Plano do jogo: Até as 10h · O que passa das 10h · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/23-calendario.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

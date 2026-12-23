@@ -52,7 +52,7 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha.
 
-1. **Como no vídeo:** √160: cresça o quadrado até passar de 160 quadradinhos. Toque em + borda, ou arraste o canto. Rever: “No vídeo: a raiz fica entre os lados dos quadrados vizinhos.”
+1. **Como no vídeo:** Cresça o quadrado até passar de 160: toque em + borda ou arraste o canto. Rever: “No vídeo: a raiz fica entre os lados dos quadrados vizinhos.”
 2. **Agora outro caso:** Agora 70 quadradinhos. Cresça até passar e ache o menor inteiro. Rever: “No vídeo: o menor inteiro é o lado do maior quadrado que cabe.”
 
 **Verificação da apostila:** A raiz quadrada de 37 fica estritamente entre quais inteiros consecutivos? Informe o menor. Referência para quem acompanha: 36<37<49, então a raiz fica entre 6 e 7.

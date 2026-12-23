@@ -52,7 +52,7 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira. Depois do jogo, o vídeo 3 (“Prova ou contraexemplo”) testa a fronteira de um argumento escrito em linhas e fecha a aula.
 
-1. **Como no vídeo:** Comece com 10 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes e tente chegar a 13. Rever: “No vídeo: a jogada mexe só em pares, então o resto da divisão por dois nunca muda.”
+1. **Como no vídeo:** Cada jogada põe 2 ou tira 2. Jogue e tente chegar a 13. Rever: “No vídeo: a jogada mexe só em pares, então o resto da divisão por dois nunca muda.”
 2. **Agora outro caso:** Agora dois montes: a = 6 e b = 15. Passe 1 de b para a, 3 vezes. Alvo: (8, 12). Rever: “No vídeo: o que sai de um lado entra no outro, então o total não muda.”
 
 **Verificação da apostila:** Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique. Referência para quem acompanha: Não. Todas as quantidades alcançadas são ímpares; 12 é par.

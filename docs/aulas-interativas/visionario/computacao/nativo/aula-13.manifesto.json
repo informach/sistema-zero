@@ -62,7 +62,7 @@
                   "cena": "licenca",
                   "planos": [[1, 0], [2, 1]],
                   "ajuste": "A faixa sem autorização informada precisa de verificação.",
-                  "tente": "A ficha deve corresponder à obra usada e indicar alterações externas.",
+                  "tente": "Essa trilha pode ser usada. Agora a ficha: ela é a da trilha que você escolheu?",
                   "explanation": "A trilha e os créditos coincidem. A licença da música não autoriza expor pessoas."
                 }
               }
@@ -74,7 +74,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Publique no mural simulado com alternativas ao som e à imagem.",
+                "prompt": "Publique o boletim da rega no mural.",
                 "hints": [
                   "Imagine o boletim com o som desligado.",
                   "Quem não vê o gráfico consegue saber quanto a rega caiu só pela descrição? E para quem a turma autorizou a divulgação?"
@@ -106,7 +106,7 @@
                   "cena": "midia",
                   "planos": [[0, 1, 0]],
                   "ajuste": "Sem texto, a narração pode desaparecer para parte da turma.",
-                  "tente": "Leia a descrição sem olhar o gráfico e confira o público autorizado.",
+                  "tente": "O áudio ficou acessível. Agora leia a descrição sem olhar o gráfico e confira o público autorizado.",
                   "explanation": "O mural entrega a mesma informação por caminhos diferentes e mantém o acesso combinado."
                 }
               }

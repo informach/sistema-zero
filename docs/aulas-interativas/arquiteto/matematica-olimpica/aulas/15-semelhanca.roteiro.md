@@ -52,7 +52,7 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões. Depois do jogo, o vídeo 3 revisa com critério uma solução escrita em linhas, com o engano comum da aula, e fecha a aula.
 
-1. **Como no vídeo:** O maior é o menor ampliado e girado. Toque num lado do menor e no lado que corresponde a ele no maior. Rever: “No vídeo: a área vai vezes k vezes k, porque cresce nas duas direções.”
+1. **Como no vídeo:** O maior é o menor ampliado e girado. Ligue cada lado do menor ao seu par no maior. Rever: “No vídeo: a área vai vezes k vezes k, porque cresce nas duas direções.”
 2. **Agora outro caso:** Agora o menor tem área 12. Ligue cada lado do menor ao lado correspondente do maior. Rever: “No vídeo: o fator k vezes k vale para qualquer figura semelhante, mesmo sem base nem altura.”
 
 **Verificação da apostila:** Dois triângulos semelhantes têm razão linear 2. O menor tem área 12. Qual é a área do maior? Referência para quem acompanha: A razão das áreas é 2²=4; área=48.

@@ -19,17 +19,17 @@
             "R$ 40 ou R$ 10 ou R$ 30."
           ]
         },
-        "prompt": "Escolha papel e uma forma de colorir. Preserve a reserva.",
+        "prompt": "Escolha o papel e um item para colorir.",
         "hints": [
           "Compare o que sobra usando canetas ou giz.",
           "Troco é a diferença entre o que se entrega e o que se paga."
         ],
-        "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. O grupo tem R$ 80. Precisa de papel e de um item para colorir. A reserva mínima é R$ 40.",
+        "rever": "A turma separou a reserva e juntou centavos com centavos, reais com reais. Toque num lançamento para incluir ou retirar.",
         "inicio": [[0, 1], [0, 2]],
-        "ajuste": "Confira se há papel, uma forma de colorir e pelo menos quarenta reais. Deixe os enfeites para depois.",
-        "depois": "Agora imagine o kit com canetas. Ele custa R$ 40. Quanto volta de uma nota de R$ 50?",
+        "ajuste": "Confira: papel, um item para colorir e a reserva inteira.",
+        "depois": "O kit com canetas custa R$ 40. Quanto volta de uma nota de R$ 50?",
         "fim": 1,
-        "tente": "O troco sai dos cinquenta reais entregues ao caixa. Desconte só o preço do kit com canetas.",
+        "tente": "Troco é o que volta. Compare a nota com o preço do kit.",
         "explanation": "Os dois kits cabem no plano. O mais caro custa quarenta reais. De uma nota de cinquenta voltam dez."
       },
       {
@@ -54,12 +54,12 @@
           "Procure o que já entrou e o que já saiu.",
           "Use o saldo de hoje como ponto de partida."
         ],
-        "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Hoje entrou um depósito e saiu um Pix. Há um limite no cartão e uma conta agendada para amanhã.",
+        "rever": "A avó pagou com Pix, e o banco anotou a mudança. Na tela também apareceu o limite do cartão. Toque num lançamento para incluir ou retirar.",
         "inicio": [[0, 2]],
-        "ajuste": "O limite não entrou na conta. A cobrança agendada ainda não saiu.",
-        "depois": "Amanhã serão cobrados R$ 15. Sem outros movimentos, quanto vai sobrar?",
+        "ajuste": "Pergunte de cada linha: isso já mudou o dinheiro da conta hoje?",
+        "depois": "Amanhã sai a cobrança de R$ 15. Quanto vai sobrar?",
         "fim": 2,
-        "tente": "Retire quinze dos quarenta que ficaram após o Pix.",
+        "tente": "Parta do saldo de hoje e tire só a cobrança de amanhã.",
         "explanation": "O depósito e o Pix deixam quarenta reais. Quando a cobrança sai, ficam vinte e cinco. Crédito disponível não aumenta o saldo."
       }
     ]
@@ -88,10 +88,10 @@
           "Separe a frase do anúncio dos dois materiais.",
           "Pense no que a exposição ainda precisa hoje."
         ],
-        "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Para expor hoje, falta cartolina. Há lápis suficientes. O anúncio da loja termina em uma hora.",
+        "rever": "Dedé separou o que a turma já tem, o que falta hoje e o que só cria pressa. Toque numa peça e depois no espaço.",
         "inicio": [[1, 2, 0]],
-        "ajuste": "Confira o que falta para a exposição. A contagem do tempo pertence à propaganda.",
-        "depois": "A escola doou a cartolina. O que fazer antes de usar o dinheiro separado?",
+        "ajuste": "Releia o quadro: o que falta, o que a turma já tem e o que vem do anúncio?",
+        "depois": "A escola doou a cartolina. O que fazer antes de gastar?",
         "fim": 0,
         "tente": "Verifique o material disponível antes de escolher outra compra.",
         "explanation": "O plano mudou porque chegou o material necessário. O fim da promoção não cria uma necessidade."
@@ -118,12 +118,12 @@
           "A entrada já está no saldo inicial.",
           "Veja para onde vão os quatro reais do recibo."
         ],
-        "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Entraram R$ 80. A equipe pagou materiais e transporte. O lanche é da próxima semana.",
+        "rever": "Debinha anotou o que entrou e o que saiu. O passeio ainda não pago ficou só no plano. Toque num lançamento para incluir ou retirar.",
         "inicio": [[0, 2]],
-        "ajuste": "O lanche pertence à próxima semana. Verifique as duas saídas pagas.",
-        "depois": "O transporte ficou R$ 4 mais barato. Qual saldo substitui o anterior?",
+        "ajuste": "Pergunte de cada despesa: já foi paga nesta semana?",
+        "depois": "O transporte ficou R$ 4 mais barato. Qual é o saldo agora?",
         "fim": 1,
-        "tente": "O saldo era vinte e quatro. O desconto devolve quatro ao caixa.",
+        "tente": "Um gasto menor deixa mais dinheiro no caixa. Parta do saldo que você montou.",
         "explanation": "As despesas caíram de cinquenta e seis para cinquenta e dois reais. O saldo passou de vinte e quatro para vinte e oito."
       }
     ]
@@ -147,14 +147,14 @@
             "B ainda custa menos ou As lojas empataram ou A ficou R$ 1 mais barata."
           ]
         },
-        "prompt": "Monte dois totais com entrega. Deixe uma etiqueta de fora.",
+        "prompt": "Coloque o total de cada loja, com a entrega.",
         "hints": [
           "Só uma loja ainda precisa somar o frete.",
           "Troque só o frete de A e refaça o total."
         ],
-        "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Mesma caixa. Loja A cobra R$ 40 e frete de R$ 6. Loja B cobra R$ 44 com entrega incluída.",
+        "rever": "Dedé juntou tudo o que ia sair do caixa antes de comparar as lojas. Toque numa peça e depois no espaço.",
         "inicio": [[2, 0]],
-        "ajuste": "Quarenta é o preço de A antes da entrega. B já inclui esse custo.",
+        "ajuste": "Quarenta é o preço de A sem a entrega. B já inclui esse custo.",
         "depois": "O frete de A caiu para R$ 3. O que mudou?",
         "fim": 2,
         "tente": "Use o novo frete no lugar dos seis anteriores.",
@@ -181,12 +181,12 @@
           "Dê saltos de quinze. A segunda e a quarta semanas não estão no quadro.",
           "Compare o depósito menor com o previsto."
         ],
-        "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Já há R$ 20. A cada semana entram mais R$ 15. O preço permanece o mesmo.",
+        "rever": "Debinha descobriu quanto faltava e acompanhou o cofrinho depois de cada aporte. Toque numa peça e depois no espaço.",
         "inicio": [[2, 0, 1]],
         "ajuste": "Comece em vinte e dê um salto de quinze a cada semana, até a quinta.",
-        "depois": "Um depósito foi de R$ 10 em vez de R$ 15. Quanto faltou ao fim das cinco semanas?",
+        "depois": "Um aporte foi de R$ 10, e não de R$ 15. Quanto falta para a meta?",
         "fim": 0,
-        "tente": "Os outros quatro depósitos continuam iguais. Só mudou a diferença entre quinze e dez.",
+        "tente": "Os outros aportes não mudaram. Veja quanto esse ficou abaixo do previsto.",
         "explanation": "Um aporte cinco reais menor deixa noventa reais guardados. Faltam cinco para a meta."
       }
     ]
@@ -210,17 +210,17 @@
             "R$ 10 ou R$ 40 ou R$ 20."
           ]
         },
-        "prompt": "Ligue as partes do orçamento aos valores.",
+        "prompt": "Ligue cada parte da faixa ao seu valor.",
         "hints": [
           "Metade usa dois dos quatro pedaços.",
           "Um quarto continua sendo uma das quatro partes iguais."
         ],
-        "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Cada pedaço da faixa vale R$ 10. O total tem quatro pedaços iguais.",
+        "rever": "Dedé dobrou a faixa duas vezes e contou as partes iguais. Toque numa peça e depois no espaço.",
         "inicio": [[2, 1, 0]],
         "ajuste": "Um quarto usa um pedaço. O total usa os quatro.",
-        "depois": "Se o total dobrar para R$ 80, quanto valerá um quarto?",
+        "depois": "Agora a faixa vale R$ 80. Quanto vale um quarto?",
         "fim": 2,
-        "tente": "O todo dobrou. A parte também precisa dobrar.",
+        "tente": "Um quarto continua sendo uma de quatro partes iguais. O todo mudou.",
         "explanation": "A fração continua a mesma. Um quarto de quarenta é dez e um quarto de oitenta é vinte."
       },
       {
@@ -239,17 +239,17 @@
             "Mesmo preço ou Pagaria R$ 1 a menos ou Pagaria R$ 1 a mais."
           ]
         },
-        "prompt": "Reconstrua as duas mudanças de preço.",
+        "prompt": "Monte os dois descontos, um de cada vez.",
         "hints": [
-          "Na segunda vez, divida noventa em dez partes.",
+          "O segundo desconto usa a etiqueta que ficou depois do primeiro.",
           "No desconto único, a parte que sai é calculada uma vez só, sobre os cem."
         ],
-        "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Um produto de R$ 100 teve dois descontos seguidos de 10%. Dez por cento é a décima parte da etiqueta atual.",
+        "rever": "Na bicicleta, o segundo desconto foi calculado sobre a etiqueta nova. Toque numa peça e depois no espaço.",
         "inicio": [[3, 0, 2]],
         "ajuste": "O segundo desconto é a décima parte da etiqueta nova, e não da de cem.",
-        "depois": "E se fosse um único desconto de 20% sobre os cem?",
+        "depois": "E se fosse um desconto único de 20% sobre os R$ 100?",
         "fim": 1,
-        "tente": "No desconto único, vinte reais saem dos cem de uma vez.",
+        "tente": "Compare o preço final do quadro com o preço do desconto único.",
         "explanation": "Dois descontos de dez por cento deixam oitenta e um reais. O desconto único de vinte por cento deixa oitenta."
       }
     ]
@@ -276,12 +276,12 @@
         },
         "prompt": "Inclua apenas os juros dos dois primeiros períodos.",
         "hints": ["A décima parte de oitenta é oito.", "Retire o capital do montante."],
-        "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Capital de R$ 80. A taxa é 10% por período. Nos juros simples, use sempre os R$ 80.",
+        "rever": "Dedé pegou emprestado, e os juros vieram sempre sobre o valor do começo. Toque num lançamento para incluir ou retirar.",
         "inicio": [[0, 2]],
         "ajuste": "Procure os dois períodos pedidos. Um depósito não é juro.",
-        "depois": "Quanto dos R$ 96 corresponde apenas a juros?",
+        "depois": "Dos R$ 96, quanto é só de juros?",
         "fim": 0,
-        "tente": "Oito é o acréscimo de um período. Junte os dois.",
+        "tente": "O montante tem o capital dentro. Separe o que veio de juros.",
         "explanation": "O capital foi oitenta. Os dois acréscimos iguais somam dezesseis. O montante é noventa e seis."
       },
       {
@@ -305,12 +305,12 @@
           "Em cada caminho, ache a base do segundo período antes de somar.",
           "A taxa foi igual. Observe a diferença entre as bases."
         ],
-        "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Os dois caminhos começam em R$ 100 e chegam a R$ 110. No segundo período a taxa continua em 10%.",
+        "rever": "Na bola de neve, a neve nova gruda em tudo o que já se juntou. Toque numa peça e depois no espaço.",
         "inicio": [[2, 0]],
         "ajuste": "Comece ambos em cento e dez no segundo período. Só a base do cálculo muda.",
         "depois": "De onde veio o real de diferença?",
         "fim": 2,
-        "tente": "Os dez de juros do primeiro período também entraram na segunda base.",
+        "tente": "Olhe o que a base de cento e dez tem a mais.",
         "explanation": "Dez por cento dos dez reais de juros dão mais um real. A taxa ficou igual e a base aumentou."
       }
     ]
@@ -335,12 +335,12 @@
             "Os juros são 5% ao mês ou O total parcelado custa R$ 20 a mais."
           ]
         },
-        "prompt": "Monte o total parcelado sem misturar as opções.",
+        "prompt": "Monte o total parcelado.",
         "hints": ["Use os quatro vencimentos.", "Compare os totais sem inventar uma taxa."],
-        "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Uma mochila custa R$ 80 à vista ou quatro parcelas de R$ 25. As opções são alternativas.",
+        "rever": "Debinha pôs os pagamentos numa fila, um em cada mês. Cada parcela é um compromisso. Toque num lançamento para incluir ou retirar.",
         "inicio": [[0, 1, 3, 4]],
         "ajuste": "O preço à vista não entra no plano parcelado. Inclua cada parcela uma vez.",
-        "depois": "Que conclusão os dois preços permitem?",
+        "depois": "Com esses dois preços, o que dá para afirmar?",
         "fim": 1,
         "tente": "A diferença em reais não informa sozinha a taxa mensal.",
         "explanation": "Cem menos oitenta dá vinte reais a mais. Para encontrar a taxa, seria preciso considerar também o prazo de cada pagamento."
@@ -361,12 +361,12 @@
             "Não, os preços variam de modos diferentes ou Sim, todos mudam juntos."
           ]
         },
-        "prompt": "Mostre a diferença entre o dinheiro e o preço em cada mês.",
+        "prompt": "Mostre quanto faltou em cada mês.",
         "hints": [
           "Antes, o dinheiro cobria o preço exato.",
           "Pense nos outros preços que existem além dessa cesta."
         ],
-        "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. A cesta passou de R$ 100 para R$ 110. A família separou R$ 100 nos dois meses.",
+        "rever": "Com os mesmos vinte reais, Dedé passou a levar menos pacotes de figurinhas. Toque numa peça e depois no espaço.",
         "inicio": [[1, 0]],
         "ajuste": "O preço inteiro da cesta não é o valor que falta. Compare com o orçamento.",
         "depois": "Uma única cesta prova que todos os preços subiram 10%?",
@@ -395,15 +395,15 @@
             "Sim, na mesma proporção ou Não há esse reajuste automático."
           ]
         },
-        "prompt": "Organize a notícia usando as unidades corretas.",
+        "prompt": "Organize a notícia. Cuidado com as unidades.",
         "hints": [
           "Procure duas taxas e uma diferença entre taxas.",
           "A meta orienta juros. A etiqueta informa um preço."
         ],
-        "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Exemplo fictício. O Copom mudou a meta da Selic de 10% para 12% ao ano. O preço do pão ficou em R$ 2.",
+        "rever": "O pão está em reais, e a Selic, em por cento ao ano. Toque numa peça e depois no espaço.",
         "inicio": [[2, 0, 1]],
-        "ajuste": "Doze menos dez são dois pontos percentuais. A etiqueta pertence ao pão.",
-        "depois": "A mudança da Selic obriga a loja a aumentar o preço do pão imediatamente?",
+        "ajuste": "Confira a unidade de cada peça. Uma delas é de outro assunto.",
+        "depois": "A Selic mudou. A padaria é obrigada a aumentar o pão no mesmo dia?",
         "fim": 1,
         "tente": "Confira o preço do pão na notícia depois da decisão.",
         "explanation": "A meta foi alterada pelo Copom. O preço do pão pode permanecer igual. Os efeitos na economia não são automáticos."
@@ -430,15 +430,15 @@
             "A cor da bicicleta ou O nome da padaria ou A distribuição da renda."
           ]
         },
-        "prompt": "Monte o valor da produção final do exemplo.",
+        "prompt": "Some só a produção final deste ano.",
         "hints": [
           "Pergunte de cada linha: foi feito neste ano? Já está dentro de outro produto?",
           "Volte à pergunta: o que você precisaria saber sobre cada família?"
         ],
-        "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Nesta cidade, conte só produtos finais novos e serviços deste ano. Uma bicicleta usada foi revendida entre vizinhos.",
+        "rever": "Na cidade, Helena separou o que chega pronto para quem usa do que já está dentro de outro produto. Toque num lançamento para incluir ou retirar.",
         "inicio": [[0, 2]],
-        "ajuste": "Evite contar a farinha duas vezes. A bicicleta já foi produzida em outro ano.",
-        "depois": "Se o PIB cresceu, qual dado ainda falta para saber quem se beneficiou?",
+        "ajuste": "Duas linhas não entram: uma já foi contada, a outra é de outro ano.",
+        "depois": "O PIB cresceu. Que dado falta para saber quem ganhou mais?",
         "fim": 2,
         "tente": "Uma cidade pode produzir mais sem que todas as famílias recebam mais.",
         "explanation": "Somamos cinquenta de pães e trinta de serviços. Para discutir bem-estar e renda, precisamos de outras informações."
@@ -470,10 +470,10 @@
           "Marque o que já entrou de verdade.",
           "Compare trinta e sete com o saldo de hoje."
         ],
-        "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Havia R$ 20. Houve um aporte de R$ 15. O rendimento só foi anunciado para o mês seguinte.",
+        "rever": "No extrato de Debinha havia um depósito e um aviso de rendimento para o mês seguinte. Toque num lançamento para incluir ou retirar.",
         "inicio": [[1]],
         "ajuste": "Separe dinheiro depositado de limite e de promessa futura.",
-        "depois": "No mês seguinte o saldo chegou a R$ 37 sem depósitos ou saídas. Qual foi o rendimento?",
+        "depois": "Um mês depois, o saldo chegou a R$ 37, sem depósitos nem saídas. Qual foi o rendimento?",
         "fim": 1,
         "tente": "Os quinze já faziam parte do saldo antes do rendimento.",
         "explanation": "Dos dezessete reais de crescimento total, quinze foram aporte e dois foram rendimento."
@@ -494,17 +494,17 @@
             "Resgate hoje ou Somente no dia 30."
           ]
         },
-        "prompt": "Associe cada risco à pista certa.",
+        "prompt": "Coloque cada pista no risco certo.",
         "hints": [
           "Comece pelo prazo. Depois, veja quem deve.",
           "Verifique o dia em que o dinheiro já deve estar disponível."
         ],
-        "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Liquidez trata do acesso a tempo. Crédito envolve quem deve pagar. Mercado envolve mudança de preço.",
+        "rever": "Dedé precisava do dinheiro na sexta. Render mais não ajudava se o dinheiro chegasse depois. Toque numa peça e depois no espaço.",
         "inicio": [[1, 2, 0]],
         "ajuste": "Atraso de acesso, falta de pagamento e queda de preço são problemas diferentes.",
-        "depois": "Hoje é dia 10. O dinheiro precisa estar disponível antes do dia 11. Qual prazo serve?",
+        "depois": "Hoje é dia 10, e o dinheiro é para amanhã. Qual prazo serve?",
         "fim": 0,
-        "tente": "O dia trinta fica depois do prazo do dia onze.",
+        "tente": "Compare cada prazo com o dia em que o dinheiro é preciso.",
         "explanation": "Um valor maior no futuro não resolve uma necessidade de amanhã. O prazo também faz parte da escolha."
       }
     ]
@@ -528,15 +528,15 @@
             "9% ao ano ou 100% do CDI ou IPCA + 4% ao ano."
           ]
         },
-        "prompt": "Classifique as três regras usando o quadro.",
+        "prompt": "Ligue cada contrato à sua regra.",
         "hints": [
           "Procure primeiro a regra que soma duas partes.",
           "Lembre qual pedaço da regra foi travado no começo."
         ],
-        "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Prefixada tem taxa definida. Pós-fixada acompanha uma referência. Híbrida combina os dois elementos.",
+        "rever": "Nos contratos, um número fica travado como um cadeado e outro acompanha um ponteiro. Toque numa peça e depois no espaço.",
         "inicio": [[1, 2, 0]],
         "ajuste": "O número cem no CDI indica quanto da referência se usa. O CDI ainda pode variar.",
-        "depois": "Se a inflação mudar, qual regra ainda soma uma taxa fixa ao índice de preços?",
+        "depois": "Se a inflação mudar, qual contrato muda junto?",
         "fim": 2,
         "tente": "O CDI é referência de juros. A pergunta procura inflação.",
         "explanation": "O IPCA acompanha preços. A parte de quatro por cento foi combinada no início. Conhecer a regra não elimina os riscos."
@@ -566,10 +566,10 @@
           "Leia cada descrição e procure a sigla que mede aquilo.",
           "Qual referência foi combinada?"
         ],
-        "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Selic é a taxa básica. CDI liga-se a depósitos entre bancos. IPCA mede preços ao consumidor. IGP-M é um índice geral de preços.",
+        "rever": "Umas siglas acompanham juros, como um ponteiro. Outras acompanham preços, como uma cesta. Toque numa peça e depois no espaço.",
         "inicio": [[2, 1, 0]],
         "ajuste": "Separe o IPCA do IGP-M. Os dois olham preços, mas medem conjuntos diferentes.",
-        "depois": "Uma aplicação acompanha o CDI. A inflação aumentou. Dá para calcular o ganho só com essa notícia?",
+        "depois": "Uma aplicação segue o CDI, e a inflação subiu. Dá para saber o ganho só com isso?",
         "fim": 0,
         "tente": "A notícia trata de preços. O contrato segue uma referência de juros.",
         "explanation": "Cada regra pede seu próprio dado. Saber a inflação não informa o valor do CDI."
@@ -583,7 +583,7 @@
         "cena": 19,
         "config": {
           "titulo": "Calendário da poupança",
-          "consulta": "Depósito único em 5 de março. O aniversário é 5 de abril. Uma retirada total antecipada encerra esse ciclo sem rendimento.",
+          "consulta": "Depósito único em 5 de março. O aniversário é 5 de abril. O dinheiro pode sair antes, em qualquer dia.",
           "painel": {
             "tipo": "etapas",
             "alvos": ["Depósito", "Retirada antecipada possível", "Aniversário se mantiver"],
@@ -591,16 +591,16 @@
           },
           "respostas": ["Depósito e juros do mês", "Só o valor depositado"],
           "leituras": [
-            "Depósito único em 5 de março. O aniversário é 5 de abril. Uma retirada total antecipada encerra esse ciclo sem rendimento. Espaços. Depósito, Retirada antecipada possível, Aniversário se mantiver. Peças. 5 de abril, 5 de março, 20 de março.",
+            "Depósito único em 5 de março. O aniversário é 5 de abril. O dinheiro pode sair antes, em qualquer dia. Espaços. Depósito, Retirada antecipada possível, Aniversário se mantiver. Peças. 5 de abril, 5 de março, 20 de março.",
             "Depósito e juros do mês ou Só o valor depositado."
           ]
         },
-        "prompt": "Posicione as datas de dois caminhos possíveis.",
+        "prompt": "Coloque cada data no seu lugar.",
         "hints": [
           "Comece pelo dia em que o dinheiro entrou.",
           "Separe poder retirar de já ter recebido rendimento."
         ],
-        "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Depósito único em 5 de março. O aniversário é 5 de abril. Uma retirada total antecipada encerra esse ciclo sem rendimento.",
+        "rever": "A avó guardou dinheiro na poupança, e uma linha ligou um dia cinco ao outro no calendário. Toque numa peça e depois no espaço.",
         "inicio": [[1, 2, 0]],
         "ajuste": "O crédito de rendimento do ciclo só pode ocorrer depois de completar o mês.",
         "depois": "Quem retirou tudo em 20 de março recebeu o quê?",
@@ -624,15 +624,15 @@
             "A universidade ou A corretora ou O governo federal."
           ]
         },
-        "prompt": "Ligue cada cartão à característica indicada.",
+        "prompt": "Ligue cada título à sua característica.",
         "hints": [
           "O prazo indica por quanto tempo os pagamentos serão feitos.",
-          "Procure quem emite os títulos públicos federais."
+          "Siga a seta do dinheiro, como no vídeo."
         ],
-        "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Educa+ prevê renda por 5 anos. RendA+ prevê renda por 20 anos. Prefixado define a taxa no início.",
+        "rever": "A avó comprou um título pensando nos estudos, e o vizinho, numa renda. Toque numa peça e depois no espaço.",
         "inicio": [[2, 1, 0]],
-        "ajuste": "O nome ligado aos estudos corresponde a cinco anos de pagamentos.",
-        "depois": "Em todos os casos, quem recebe o empréstimo inicial?",
+        "ajuste": "Leia a consulta: quanto tempo dura cada título e qual tem a taxa definida?",
+        "depois": "Nos três títulos, quem recebe o dinheiro emprestado?",
         "fim": 2,
         "tente": "A finalidade da renda não determina quem deve o dinheiro.",
         "explanation": "O governo federal emite os títulos. Os planos de pagamento e os objetivos podem ser diferentes."
@@ -658,15 +658,15 @@
             "De credor para sócio ou De sócio para credor."
           ]
         },
-        "prompt": "Encontre os três papéis de dívida. Deixe a participação de fora.",
+        "prompt": "Ligue cada papel de dívida a quem recebe o dinheiro.",
         "hints": [
           "Qual cartão representa ser dono de uma parte?",
-          "Quem empresta é credor. Quem tem uma parte é sócio."
+          "Pense no papel da pessoa antes e depois da troca."
         ],
-        "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. CDB é dívida bancária. RDC é depósito em cooperativa de crédito. Debênture é dívida de uma empresa.",
+        "rever": "Helena seguiu a seta: quem ficou com o dinheiro e prometeu devolver? Toque numa peça e depois no espaço.",
         "inicio": [[2, 1, 3]],
-        "ajuste": "Uma ação fica de fora. Verifique os três emissores no quadro.",
-        "depois": "Qual mudança ocorre ao trocar uma debênture por uma ação da empresa?",
+        "ajuste": "Um dos cartões não é dívida. Confira os três emissores na consulta.",
+        "depois": "Se a pessoa trocar a debênture por uma ação, como muda o papel dela?",
         "fim": 0,
         "tente": "A debênture começa com um empréstimo. A ação representa participação.",
         "explanation": "Quem tinha a dívida a receber era credor. Ao adquirir uma ação passa a participar da empresa."
@@ -675,7 +675,7 @@
         "cena": 22,
         "config": {
           "titulo": "Conferência de cobertura",
-          "consulta": "Exemplo simplificado. CDB e RDB elegíveis do mesmo conglomerado são somados. A ação fica fora da garantia. Valores em reais.",
+          "consulta": "Exemplo simplificado. CDB e RDB do mesmo grupo de bancos contam juntos. A ação fica fora do escudo. Valores em reais.",
           "painel": {
             "tipo": "extrato",
             "base": 0,
@@ -687,19 +687,19 @@
             "Não, é preciso somar os valores elegíveis"
           ],
           "leituras": [
-            "Exemplo simplificado. CDB e RDB elegíveis do mesmo conglomerado são somados. A ação fica fora da garantia. Valores em reais. Começo com 0 reais. CDB do grupo, mais 120 reais. Ação, mais 50 reais. RDB do grupo, mais 80 reais. CDB de outro grupo, mais 60 reais.",
+            "Exemplo simplificado. CDB e RDB do mesmo grupo de bancos contam juntos. A ação fica fora do escudo. Valores em reais. Começo com 0 reais. CDB do grupo, mais 120 reais. Ação, mais 50 reais. RDB do grupo, mais 80 reais. CDB de outro grupo, mais 60 reais.",
             "Sim, cada nome tem um limite ou Não, é preciso somar os valores elegíveis."
           ]
         },
-        "prompt": "Some apenas os depósitos elegíveis do primeiro grupo.",
-        "hints": ["Confira ao mesmo tempo o tipo e o grupo.", "Observe o grupo de cada depósito."],
-        "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Exemplo simplificado. CDB e RDB elegíveis do mesmo conglomerado são somados. A ação fica fora da garantia. Valores em reais.",
+        "prompt": "Some só o que o escudo do primeiro grupo cobre.",
+        "hints": ["Confira o tipo e o grupo de cada linha.", "Observe o grupo de cada depósito."],
+        "rever": "O FGC é um escudo com limite, que vale por pessoa em cada grupo de bancos. Toque num lançamento para incluir ou retirar.",
         "inicio": [[0, 2]],
-        "ajuste": "O CDB de outro grupo fica em outra conta. A ação não entra na soma.",
-        "depois": "Trocar o nome do produto dentro do mesmo grupo cria outro limite ordinário do FGC?",
+        "ajuste": "Uma linha é de outro grupo, e outra não é depósito.",
+        "depois": "No mesmo grupo, um produto com outro nome ganha outro escudo?",
         "fim": 1,
         "tente": "A regra considera o conjunto elegível da mesma pessoa naquele grupo.",
-        "explanation": "Os duzentos reais são examinados juntos. Limites e condições precisam ser conferidos. O FGCoop tem regras próprias."
+        "explanation": "Os duzentos reais são examinados juntos. Limites e condições precisam ser conferidos."
       }
     ]
   },
@@ -723,15 +723,15 @@
             "Ganho de R$ 4 ou Perda de R$ 4 ou Empate."
           ]
         },
-        "prompt": "Registre a compra, a venda e o que a empresa pagou. Ignore preços de outros dias.",
+        "prompt": "Monte o resultado de Dedé com a ação.",
         "hints": [
           "Pense no dinheiro que saiu e no que voltou para quem comprou.",
           "Mantenha o dividendo e troque só o preço da venda."
         ],
-        "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Uma ação foi comprada por R$ 50, pagou R$ 4 de dividendo e foi vendida por R$ 48. Ignore taxas e impostos.",
+        "rever": "Dedé juntou tudo o que voltou para ele e comparou com o que pagou. Toque num lançamento para incluir ou retirar.",
         "inicio": [[0, 1, 3]],
         "ajuste": "Um preço que apareceu depois da venda não entrou no bolso.",
-        "depois": "Se a venda fosse por R$ 46 e o dividendo igual, qual seria o resultado bruto?",
+        "depois": "E se a venda fosse por R$ 46, com o mesmo dividendo?",
         "fim": 2,
         "tente": "O dividendo ainda conta. Não compare só os preços.",
         "explanation": "No primeiro caso sobraram dois reais. No segundo, os quatro reais recebidos compensam a queda de quatro no preço."
@@ -752,17 +752,17 @@
             "B3 é a bolsa e Ibovespa é um índice ou B3 é índice e Ibovespa é a bolsa."
           ]
         },
-        "prompt": "Monte as quatro ligações. Consulte a legenda.",
+        "prompt": "Ligue cada sigla à sua descrição.",
         "hints": [
           "Comece pelas duas referências a setores.",
           "Pense em onde se negocia e em como se acompanha o conjunto."
         ],
-        "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. FII liga-se a imóveis. Fiagro ao agronegócio. ETF busca acompanhar um índice. BDR representa um ativo do exterior.",
+        "rever": "Na bolsa se negociam vários tipos de papel, e o nome de cada um traz uma pista. Toque numa peça e depois no espaço.",
         "inicio": [[2, 3, 0, 1]],
-        "ajuste": "ETF tenta seguir um índice. BDR representa um ativo do exterior. Reveja as duas posições.",
-        "depois": "Qual frase separa o ambiente do indicador?",
+        "ajuste": "Releia a legenda para as siglas que não falam de um setor.",
+        "depois": "Qual frase diz certo o que é a B3 e o que é o Ibovespa?",
         "fim": 0,
-        "tente": "O nome da bolsa brasileira é B3.",
+        "tente": "Pense na feira e no placar do vídeo.",
         "explanation": "A B3 organiza negociações. O Ibovespa resume o desempenho de uma carteira de referência. Ele não promete ganhos."
       }
     ]
@@ -792,12 +792,12 @@
           "Comece com o preço de A e inclua o frete.",
           "Nenhum desconto exige compartilhar senha."
         ],
-        "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. A anuncia R$ 40 mais frete de R$ 15. B cobra R$ 50 no total. A oferece R$ 5 de desconto confirmado. Há uma mensagem suspeita à parte.",
+        "rever": "Com a avó, Debinha abriu o frete antes de correr e tirou o desconto uma vez só. Toque num lançamento para incluir ou retirar.",
         "inicio": [[0, 2, 3]],
         "ajuste": "Use apenas dados de A. O desconto reduz o total com entrega.",
-        "depois": "As duas ofertas empataram. Uma mensagem exige sua senha para dar outro desconto. E agora?",
+        "depois": "Chega uma mensagem: mande a senha e ganhe mais desconto. O que fazer?",
         "fim": 1,
-        "tente": "Evite interagir com a mensagem. Procure uma pessoa adulta de confiança.",
+        "tente": "Senha é só sua. Pense em quem pode ajudar.",
         "explanation": "O total de A caiu de cinquenta e cinco para cinquenta. Uma promessa extra não justifica enviar dados."
       },
       {
@@ -820,15 +820,15 @@
             "Manter o total ou Marcar os R$ 80 recebidos ou Marcar só a diferença de R$ 20."
           ]
         },
-        "prompt": "Organize os dados e descubra o acréscimo.",
+        "prompt": "Ligue cada dado ao seu nome.",
         "hints": [
           "Releia a história: quanto foi emprestado e quanto voltou?",
           "Volte à palavra juros."
         ],
-        "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. O empréstimo foi de R$ 80. Ao final foram devolvidos R$ 100. Não houve outras cobranças.",
+        "rever": "Antes de calcular, Dedé achou a palavra que decide e separou os dados que ela pede. Toque numa peça e depois no espaço.",
         "inicio": [[2, 0, 1]],
-        "ajuste": "Para achar só os juros, compare cem com oitenta. Não some o início ao total.",
-        "depois": "Uma colega marcou R$ 100 quando pediram apenas os juros. Qual é a revisão correta?",
+        "ajuste": "Releia quanto foi emprestado e quanto voltou. O juro é só o que veio a mais.",
+        "depois": "Uma colega marcou R$ 100 quando pediram só os juros. O que ela deve marcar?",
         "fim": 2,
         "tente": "A pergunta pede o acréscimo acima do valor emprestado.",
         "explanation": "Oitenta de capital mais vinte de juros formam cem de montante. A pergunta determina qual parte usar."

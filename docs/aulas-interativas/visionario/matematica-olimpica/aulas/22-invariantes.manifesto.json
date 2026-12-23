@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Comece com 10 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes e tente chegar a 13.",
+                "prompt": "Cada jogada põe 2 ou tira 2. Jogue e tente chegar a 13.",
                 "hints": ["Jogue e olhe o histórico: o que todos os números têm em comum?"],
                 "config": {
                   "mechanic": "aula_inv_invariante",
@@ -153,32 +153,32 @@
                       "erros": [
                         {
                           "valor": 90,
-                          "fala": "Aqui é somar, não multiplicar: 6 mais 15."
+                          "fala": "Aqui é somar, não multiplicar."
                         },
                         {
                           "valor": 9,
-                          "fala": "Aqui é somar, não subtrair: 6 mais 15."
+                          "fala": "Aqui é somar, não subtrair."
                         }
                       ],
-                      "outro": "Some as duas quantidades da 1ª dupla: 6 e 15."
+                      "outro": "Some as duas quantidades da 1ª dupla do histórico."
                     },
                     {
                       "certo": 20,
                       "erros": [
                         {
                           "valor": 21,
-                          "fala": "21 é a soma do começo. Agora some o alvo: 8 mais 12."
+                          "fala": "21 é a soma do começo. Agora some as duas quantidades do alvo."
                         },
                         {
                           "valor": 96,
-                          "fala": "Aqui é somar, não multiplicar: 8 mais 12."
+                          "fala": "Aqui é somar, não multiplicar."
                         },
                         {
                           "valor": 4,
-                          "fala": "Aqui é somar, não subtrair: 8 mais 12."
+                          "fala": "Aqui é somar, não subtrair."
                         }
                       ],
-                      "outro": "Confira: some 8 e 12."
+                      "outro": "Confira: some as duas quantidades do alvo."
                     }
                   ],
                   "explanation": "Isso! A soma fica sempre 21, e (8, 12) soma 20. Não dá para chegar.",

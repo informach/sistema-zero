@@ -26,14 +26,14 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. Duas caixas iguais de suco. Compare com a entrega.",
+              "rever": "Debinha juntou o preço e a entrega antes de comparar as lojas. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra os custos e escolha onde gastar menos.",
+                "prompt": "Abra as colunas e compare os totais.",
                 "hints": [
                   "Avance até aparecer o total em reais.",
-                  "Cubra o seis da entrega. Compare os preços iniciais."
+                  "Sem a entrega, olhe só a coluna do preço."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
@@ -65,7 +65,7 @@
                   "inicio": [1],
                   "fim": 0,
                   "ajuste": "Na loja A, some a entrega ao preço. Veja a última coluna.",
-                  "tente": "Sem entrega para pagar, o total de A volta ao preço da caixa.",
+                  "tente": "Sem entrega, compare só os preços das caixas.",
                   "explanation": "Com entrega, B custava dois reais a menos. Com frete grátis nas duas, A custa quatro reais a menos."
                 }
               }
@@ -73,11 +73,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana.",
+              "rever": "Dedé contou os lugares vazios do cofrinho e guardou fichas toda semana. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Passe as semanas até as linhas se encontrarem.",
+                "prompt": "Avance semana a semana até a meta.",
                 "hints": [
                   "Procure dois números iguais na mesma coluna.",
                   "Nessa semana não entra nenhuma ficha."
@@ -111,7 +111,7 @@
                   "cena": 6,
                   "inicio": [2],
                   "fim": 1,
-                  "ajuste": "Quatro ainda é menos que seis. Siga a linha de cima.",
+                  "ajuste": "Procure a coluna em que o guardado fica igual à meta.",
                   "tente": "O preço continua em seis. Um depósito ficou para depois.",
                   "explanation": "São dois depósitos de duas fichas. Com uma pausa, Dedé chega às seis na terceira semana."
                 }

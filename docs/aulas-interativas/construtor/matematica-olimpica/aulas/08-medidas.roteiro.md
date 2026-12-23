@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-1. **Como no vídeo:** Quantos quadradinhos tem o retângulo todo, de 5 por 7? Complete o registro. Rever: “No vídeo: a área é isso: quantos quadradinhos cobrem a figura por dentro.”
-2. **Agora outro caso:** Agora 7 por 6, tirando um pedaço de 3 por 2. Tire o pedaço e diga quanto sobra. Rever: “No vídeo: quando falta um pedaço, primeiro a área toda, depois tire o pedaço.”
+1. **Como no vídeo:** Quantos quadradinhos tem o retângulo todo? Complete o registro. Rever: “No vídeo: a área é isso: quantos quadradinhos cobrem a figura por dentro.”
+2. **Agora outro caso:** Tire o pedaço e digite quantos quadradinhos sobram. Rever: “No vídeo: quando falta um pedaço, primeiro a área toda, depois tire o pedaço.”
 
 **Verificação da apostila:** De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Referência para quem acompanha: Área total 42, menos 6: 36.
 

@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Estrela, círculo, quadrado... Qual fica na posição 24? Primeiro toque no bloco que se repete.",
+                "prompt": "Qual símbolo fica na posição 24? Comece tocando no bloco que se repete.",
                 "hints": ["Pule de bloco em bloco até o 24. Depois veja se sobra alguma posição."],
                 "config": {
                   "mechanic": "aula_con_ciclo",
@@ -126,7 +126,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora a posição 46. O bloco já está marcado: pule blocos e escolha o símbolo.",
+                "prompt": "Agora a posição 46, com o bloco já marcado. Qual símbolo fica nela?",
                 "hints": [
                   "Pule blocos sem passar do 46 e conte quantas posições sobram depois do último bloco inteiro."
                 ],

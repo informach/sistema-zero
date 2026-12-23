@@ -32,8 +32,8 @@
                 "kind": "faisca_game",
                 "prompt": "Encontre a inspeção de hoje e uma confirmação independente.",
                 "hints": [
-                  "Procure quem esteve na ponte hoje.",
-                  "Uma segunda equipe precisa ter conferido por conta própria."
+                  "Leia a data e quem escreveu cada aviso.",
+                  "Uma segunda equipe precisa ter conferido a ponte por conta própria."
                 ],
                 "config": {
                   "mechanic": "aula_ct_computacao",
@@ -50,14 +50,15 @@
                       "nome": "Confirmação",
                       "opcoes": ["Cópia do aviso", "Vistoria dos guardas"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "fontes",
                   "planos": [[1, 1]],
                   "ajuste": "Compare a data e quem fez a inspeção, não o destaque do título.",
-                  "tente": "Uma cópia repete o aviso. Procure a outra vistoria.",
+                  "tente": "A inspeção está certa. Agora a confirmação: é uma cópia do aviso ou outra equipe olhou a ponte?",
                   "explanation": "Duas equipes observaram a ponte fechada hoje. A notícia antiga já não orienta a visita."
                 }
               }
@@ -71,8 +72,8 @@
                 "kind": "faisca_game",
                 "prompt": "Confira o palpite e monte uma conclusão com a origem da ideia.",
                 "hints": [
-                  "Que registro tem outra cor?",
-                  "Conte o que foi observado e indique quem revisou."
+                  "Compare cada registro com o palpite da ferramenta.",
+                  "Conte o que foi observado e diga quem revisou."
                 ],
                 "config": {
                   "mechanic": "aula_ct_computacao",
@@ -93,14 +94,15 @@
                       "nome": "Origem",
                       "opcoes": ["Ferramenta e revisão da turma", "Só a ferramenta"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "palpite",
                   "planos": [[1, 2, 0]],
                   "ajuste": "Esse registro combina com o palpite. Procure uma exceção.",
-                  "tente": "A conclusão deve respeitar as três observações e reconhecer a sugestão da ferramenta.",
+                  "tente": "Você achou a exceção. Agora a conclusão: ela vale para as três aves? E a origem diz quem ajudou?",
                   "explanation": "Você corrigiu a sugestão com evidência, contou as três aves e identificou a ajuda recebida."
                 }
               }

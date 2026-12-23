@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Programe o totem para três visitantes: quem veio passear, quem vai a uma oficina com som e quem vai a uma oficina sem som.",
+                "prompt": "Programe o totem para levar cada visitante ao lugar certo.",
                 "hints": [
                   "Siga a árvore com cada visitante. Que pergunta ele responde primeiro? Ele chega a ver a segunda?",
                   "Uma oficina com som precisa de que tipo de lugar? Leia o que cada lugar oferece."
@@ -62,7 +62,7 @@
                   "cena": "arvore",
                   "planos": [[0, 1, 2]],
                   "ajuste": "Uma pessoa sem oficina foi encaminhada a uma atividade.",
-                  "tente": "Siga o ramo de quem tem oficina. O lugar escolhido combina com som ou sem som?",
+                  "tente": "Quem veio passear está no lugar certo. Siga o ramo de quem tem oficina: o lugar escolhido combina com som ou sem som?",
                   "explanation": "Os três perfis chegaram a seus destinos. A segunda pergunta só foi necessária em duas rotas."
                 }
               }
@@ -106,7 +106,7 @@
                   "cena": "grafo",
                   "planos": [[0, 1], [2, 1]],
                   "ajuste": "O Café não tem ligação direta com a Entrada.",
-                  "tente": "Confira onde a segunda ligação termina. Há duas opções de parada intermediária.",
+                  "tente": "O primeiro trecho está certo. Agora confira onde o segundo trecho termina.",
                   "explanation": "A rota tem dois trechos. Troque Jardim por Praça, ou o contrário, para testar outro caminho."
                 }
               }

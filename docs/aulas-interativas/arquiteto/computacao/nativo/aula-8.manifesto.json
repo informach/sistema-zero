@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Decida o que fazer com o anexo e como conferir se o convite é mesmo da equipe.",
+                "prompt": "Decida o que fazer com essa mensagem.",
                 "hints": [
                   "Abrir o arquivo diz quem mandou de verdade?",
                   "Se a mensagem for falsa, quem responde ao remetente está falando com quem?"
@@ -58,7 +58,7 @@
                   "cena": "convite",
                   "planos": [[1, 0]],
                   "ajuste": "Abrir ou repassar um arquivo desconhecido aumenta a exposição.",
-                  "tente": "O próprio remetente pode manter o engano. Confirme pelo canal habitual.",
+                  "tente": "O anexo ficou seguro. Falta a confirmação: se a mensagem for falsa, quem responde ao remetente fala com quem?",
                   "explanation": "O arquivo não foi aberto. A equipe pode confirmar o pedido por um contato independente."
                 }
               }
@@ -70,7 +70,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Decida a primeira ação e o que contar ao suporte sobre o computador da feira.",
+                "prompt": "Decida o que fazer com o computador da feira.",
                 "hints": [
                   "Enquanto as janelas abrem sozinhas, o que pode acontecer com o que você digitar?",
                   "Das frases do relato, qual o suporte consegue conferir olhando a tela?"
@@ -102,7 +102,7 @@
                   "cena": "incidente",
                   "planos": [[1, 2]],
                   "ajuste": "Continuar usando pode expor mais informações. Procure apoio.",
-                  "tente": "Descreva as janelas inesperadas. O diagnóstico cabe ao suporte.",
+                  "tente": "Parar de usar foi a escolha certa. Agora o relato: conte ao suporte o que você viu, não o que acha.",
                   "explanation": "A equipe recebeu sinais observáveis. Isso permite investigar uma possível ação maliciosa sem afirmar uma causa ainda incerta."
                 }
               }

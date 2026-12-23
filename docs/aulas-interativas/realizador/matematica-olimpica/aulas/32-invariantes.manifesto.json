@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Comece com 13 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes e tente chegar a 6.",
+                "prompt": "Cada jogada põe 2 ou tira 2. Jogue 4 vezes e tente chegar ao alvo.",
                 "hints": ["Jogue e olhe o histórico: o que todos os números têm em comum?"],
                 "config": {
                   "mechanic": "aula_inv_invariante",
@@ -119,7 +119,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora dois montes: a = 5 e b = 14. Passe 1 de b para a, 4 vezes. Alvo: (9, 11).",
+                "prompt": "Agora dois montes. Passe 1 de b para a, 4 vezes, e tente chegar ao alvo.",
                 "hints": ["Some cada dupla do histórico. Essa soma muda quando você passa 1?"],
                 "config": {
                   "mechanic": "aula_inv_invariante",
@@ -157,28 +157,28 @@
                       "erros": [
                         {
                           "valor": 70,
-                          "fala": "Aqui é somar, não multiplicar: 5 mais 14."
+                          "fala": "Aqui é somar, não multiplicar."
                         },
                         {
                           "valor": 9,
                           "fala": "Esse é o a de agora. Some a 1ª dupla do histórico."
                         }
                       ],
-                      "outro": "Some as duas quantidades da 1ª dupla: 5 e 14."
+                      "outro": "Some as duas quantidades da 1ª dupla do histórico."
                     },
                     {
                       "certo": 20,
                       "erros": [
                         {
                           "valor": 19,
-                          "fala": "Essa é a soma do começo. Agora some o alvo: 9 mais 11."
+                          "fala": "Essa é a soma do começo. Agora some os dois números do alvo."
                         },
                         {
                           "valor": 99,
-                          "fala": "Aqui é somar, não multiplicar: 9 mais 11."
+                          "fala": "Aqui é somar, não multiplicar."
                         }
                       ],
-                      "outro": "Confira: some 9 e 11."
+                      "outro": "Confira: some os dois números do alvo."
                     }
                   ],
                   "explanation": "Isso! A soma fica sempre 19, e (9, 11) soma 20. Não dá para chegar.",

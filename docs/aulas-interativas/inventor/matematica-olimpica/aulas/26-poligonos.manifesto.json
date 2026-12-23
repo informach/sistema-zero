@@ -79,10 +79,10 @@
                       "erros": [
                         {
                           "valor": 1440,
-                          "fala": "1440 usa os 8 lados. Use os 6 triângulos: 6 × 180."
+                          "fala": "1440 usa os 8 lados. Use os triângulos pintados."
                         }
                       ],
-                      "outro": "Confira a conta: 6 × 100 + 6 × 80."
+                      "outro": "Confira: cada triângulo vale 180°."
                     }
                   ],
                   "explanation": "Isso! 6 triângulos de 180°: 6 × 180 = 1080°.",
@@ -105,7 +105,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora um polígono de 12 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos.",
+                "prompt": "Agora um polígono de 12 lados. Trace as diagonais do canto amarelo.",
                 "hints": ["Trace todas as diagonais do canto amarelo.", "Cada triângulo tem 180°."],
                 "config": {
                   "mechanic": "aula_con_diagonais",
@@ -140,7 +140,7 @@
                       "erros": [
                         {
                           "valor": 2160,
-                          "fala": "12 × 180 conta um por lado. De um canto saem 10 triângulos."
+                          "fala": "12 × 180 conta um por lado. Conte os triângulos pintados."
                         },
                         {
                           "valor": 1440,

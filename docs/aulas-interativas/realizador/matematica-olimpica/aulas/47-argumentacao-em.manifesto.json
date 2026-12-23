@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Dois montes: a = 3 e b = 14. Passe 1 de b para a, 3 vezes. Alvo: (6, 12).",
+                "prompt": "Passe 1 de b para a, 3 vezes, e tente chegar ao alvo.",
                 "hints": [
                   "Para outra pessoa conferir: a soma do começo, a do alvo e o que a jogada faz com a soma."
                 ],
@@ -70,32 +70,32 @@
                       "erros": [
                         {
                           "valor": 42,
-                          "fala": "Aqui é somar, não multiplicar: 3 mais 14."
+                          "fala": "Aqui é somar, não multiplicar."
                         },
                         {
                           "valor": 11,
-                          "fala": "Aqui é somar, não subtrair: 3 mais 14."
+                          "fala": "Aqui é somar, não subtrair."
                         }
                       ],
-                      "outro": "Some as duas quantidades da 1ª dupla: 3 e 14."
+                      "outro": "Some as duas quantidades da 1ª dupla do histórico."
                     },
                     {
                       "certo": 18,
                       "erros": [
                         {
                           "valor": 17,
-                          "fala": "Essa é a soma do começo. Agora some o alvo: 6 mais 12."
+                          "fala": "Essa é a soma do começo. Agora some os dois números do alvo."
                         },
                         {
                           "valor": 72,
-                          "fala": "Aqui é somar, não multiplicar: 6 mais 12."
+                          "fala": "Aqui é somar, não multiplicar."
                         },
                         {
                           "valor": 6,
-                          "fala": "Aqui é somar, não subtrair: 6 mais 12."
+                          "fala": "Aqui é somar, não subtrair."
                         }
                       ],
-                      "outro": "Confira: some 6 e 12."
+                      "outro": "Confira: some os dois números do alvo."
                     }
                   ],
                   "explanation": "Isso! A soma fica sempre 17, e (6, 12) soma 18. Não dá para chegar.",
@@ -124,7 +124,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora um monte de 7 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes; alvo 18.",
+                "prompt": "Agora um monte só. Cada jogada põe 2 ou tira 2: jogue 4 vezes e tente chegar ao alvo.",
                 "hints": [
                   "Para a prova valer para qualquer jogada, escreva o que +2 e −2 fazem com a sobra."
                 ],

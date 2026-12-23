@@ -267,9 +267,10 @@ function Vistas({
 
   const FALA: Readonly<Record<'bloco' | 'cima' | 'frente' | 'lado', string>> = {
     bloco: 'O bloco inteiro.',
-    cima: `De cima: ${c} por ${l}.`,
-    frente: `De frente: ${c} por ${a}.`,
-    lado: `Do lado: ${l} por ${a}.`,
+    // As vistas dizem o que olhar, não a conta (antes, "De cima: 6 por 2." dava a camada pronta).
+    cima: 'De cima: uma camada. Conte os quadradinhos dela.',
+    frente: 'De frente: conte as camadas.',
+    lado: 'Do lado: conte as camadas.',
   }
   function ver(v: 'bloco' | 'cima' | 'frente' | 'lado') {
     if (parado) return
@@ -451,7 +452,8 @@ function Vistas({
         rotulo={`Uma camada: ${registro[0] ?? 'vazia'}`}
       />
       <TextoK2 left={542} top={344} altura={40} tamanho={27} cor={segunda ? K2_TINTA : K2_APAGADO}>
-        {a} camadas de {camada}
+        {/* O número de camadas só depois de olhar de frente ou do lado; a camada, depois do registro. */}
+        {passo >= 2 ? a : '__'} camadas de {segunda ? camada : '__'}
       </TextoK2>
       <TextoK2 left={542} top={388} altura={70} tamanho={30} cor={segunda ? K2_TINTA : K2_APAGADO}>
         =

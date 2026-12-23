@@ -489,7 +489,7 @@ export function InvPiramideGame({
         {caixa ? 'agora, uma caixa vazia' : `camadas: ${play.camadas} de ${H}`}
       </RotuloN2>
       <RotuloN2 x={PIX + 20} y={PY + 46} tamanho={17} style={{ fontWeight: 800 }}>
-        cheia de areia: mesma base, mesma altura
+        de areia: mesma base e altura
       </RotuloN2>
       {[PRX, PIX].map((x) => (
         <TextoK5
@@ -592,7 +592,7 @@ export function InvPiramideGame({
           tema={tema}
           disabled={parado}
         >
-          {CUBO_ICO}+1 camada de {base}
+          {CUBO_ICO}+1 camada
         </BotaoN2>
       ) : null}
       {caixa && play.despejos < 3 ? (
@@ -666,7 +666,8 @@ export function InvPiramideGame({
             a pirâmide:
           </RotuloN2>
           <TextoK5 x={RX} y={328} h={58} tamanho={30} cor={linha2}>
-            {`${prisma} ÷ 3 =`}
+            {/* O volume do prisma é a 1ª lacuna: só aparece depois que ela é registrada. */}
+            {`${prismaOk ? prisma : '__'} ÷ 3 =`}
           </TextoK5>
           <LacunaK5
             teclado={teclado}

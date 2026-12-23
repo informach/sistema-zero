@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Boletim fictício. A meta Selic sobe de 10% para 12% ao ano. No ano, a taxa DI vinculada ao CDI acumula 11% e o IPCA, 5%.",
+              "rever": "Boletim: a meta Selic vai de 10% para 12% ao ano, o DI acumula 11% e o IPCA, 5%. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -77,8 +77,8 @@
                   "fim": 1,
                   "previsao": 0,
                   "revisao": 1667,
-                  "variacao": "Confira a conta. Na volta, a variação é comparada com qual taxa?",
-                  "ajuste": "Confira o quadro. Qual número mede uma distância entre taxas? E o que medem os outros?",
+                  "variacao": "Teste o seu valor: aplique a queda percentual aos 12%. Você volta aos 10%?",
+                  "ajuste": "Um espaço pede uma distância em pontos; os outros pedem a função de uma taxa. Confira o tipo de número em cada um.",
                   "tente": "Observe o denominador usado em cada direção.",
                   "explanation": "A ida representa 2 sobre 10, ou 20%. A volta representa 2 sobre 12, cerca de 16,67%. O Copom define a meta. Um contrato não precisa mudar na mesma proporção."
                 }
@@ -87,14 +87,14 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma região produziu R$ 600 milhões em bens e serviços finais e tem 30 mil habitantes. O PIB nominal cresceu 20%, e o índice de preços da produção também cresceu 20%.",
+              "rever": "Região com R$ 600 milhões de produção e 30 mil habitantes. O PIB nominal e os preços subiram 20%. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Deflacione a variação nominal.",
                 "hints": [
                   "Quanto valia o PIB antes de crescer 20%? Que parte do crescimento veio só dos preços?",
-                  "Use 600000000 e 32000 na mesma conta, sem abreviar milhões ou milhares.",
+                  "Escreva o PIB em reais e a população em pessoas, sem abreviar milhões ou mil.",
                   "O que uma média diz e o que ela não diz?"
                 ],
                 "config": {
@@ -134,8 +134,8 @@
                   "fim": 0,
                   "previsao": 2,
                   "revisao": 1875000,
-                  "variacao": "Confira a conta. Use 600000000 e 32000 na mesma conta, sem abreviar milhões ou milhares.",
-                  "ajuste": "Confira o quadro. Quanto valia o PIB antes de crescer 20%? Que parte do crescimento veio só dos preços?",
+                  "variacao": "Teste o seu valor: multiplicado pela população nova, ele volta ao PIB total?",
+                  "ajuste": "Separe fator de valor: dois espaços pedem fatores e um pede o PIB em milhões.",
                   "tente": "O que uma média diz e o que ela não diz?",
                   "explanation": "Com 30 mil pessoas, a média é R$ 20 mil. Com 32 mil, cai para R$ 18.750. PIB por pessoa é uma média da produção, sem indicar a renda de cada habitante."
                 }

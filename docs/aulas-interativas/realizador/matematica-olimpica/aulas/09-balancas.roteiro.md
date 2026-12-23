@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
 1. **Como no vídeo:** Duas caixas iguais e 2 kg equilibram 12 kg. Siga o plano: tire o mesmo dos dois lados. Rever: “No vídeo: tirar o mesmo dos dois lados mantém a igualdade.”
-2. **Agora outro caso:** Agora 2 caixas e 6 kg contra 12 kg. Tire dos dois lados e digite quanto pesa cada caixa. Rever: “No vídeo: primeiro tire dos dois lados a parte fixa; depois reparta o resto.”
+2. **Agora outro caso:** Agora 2 caixas e 6 kg contra 12 kg. Tire o mesmo dos dois lados. Rever: “No vídeo: primeiro tire dos dois lados a parte fixa; depois reparta o resto.”
 
 **Verificação da apostila:** Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça? Referência para quem acompanha: Retire 4: sobram 8; divida por duas peças: 4.
 

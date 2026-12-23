@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. O conserto custa R$ 900 à vista ou R$ 180 de entrada, uma tarifa inicial de R$ 30 e seis parcelas mensais de R$ 130. A primeira vence em um mês.",
+              "rever": "R$ 900 à vista ou entrada, tarifa inicial e seis parcelas mensais. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -74,8 +74,8 @@
                   "fim": 1,
                   "previsao": 0,
                   "revisao": 11560,
-                  "variacao": "Confira a conta. Primeiro, os juros do mês sobre o valor financiado. O que sobra da parcela?",
-                  "ajuste": "Confira o quadro. Inclua tanto a entrada quanto a tarifa inicial.",
+                  "variacao": "Teste o seu valor: some a ele os juros do mês. Deve dar a prestação inteira.",
+                  "ajuste": "Releia o nome de cada espaço. Ele pede só as parcelas, todas as saídas ou a diferença para o preço à vista?",
                   "tente": "Uma diferença em reais diz quando cada valor foi pago?",
                   "explanation": "O total de R$ 990 excede o preço à vista em R$ 90, ou 10%. A prestação contém R$ 14,40 de juros e R$ 115,60 de amortização. Compare o CET para propostas equivalentes."
                 }
@@ -84,7 +84,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma cesta mensal de R$ 600 tem R$ 450 em transporte e R$ 150 em comunicação. O transporte sobe 8% e a comunicação cai 4%. Mantenha as quantidades.",
+              "rever": "Cesta de R$ 600: R$ 450 em transporte, que sobe 8%, e R$ 150 em comunicação, que cai 4%. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -132,8 +132,8 @@
                   "fim": 0,
                   "previsao": 1,
                   "revisao": 200,
-                  "variacao": "Confira a conta. Com pesos iguais, quanto cada grupo vale na cesta? Refaça a conta.",
-                  "ajuste": "Confira o quadro. Aplique cada variação ao gasto do próprio grupo.",
+                  "variacao": "Confira o sinal: uma parte sobe e a outra cai. A sua alta ficou entre as duas variações?",
+                  "ajuste": "Some as duas partes novas. O resultado bate com o valor que você pôs no total?",
                   "tente": "Que cesta e que pessoas o índice oficial acompanha?",
                   "explanation": "Na primeira cesta, R$ 486 mais R$ 144 dão R$ 630, alta de 5%. Com pesos iguais, os R$ 24 extras de transporte e a economia de R$ 12 levam a R$ 612, alta de 2%."
                 }

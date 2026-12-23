@@ -322,12 +322,12 @@ test('R09 M1: prevê “Continua igual”; tira de um lado e do outro; a fala n�
     await game.tap(DIREITA)
     await game.tap(ESQUERDA)
     expect(game.fala()).toBe(
-      'Igual! Só as caixas contra os pesos da direita. Complete o registro: 12 − 2 é quanto?',
+      'Igual! Só as caixas contra os pesos da direita. Complete o registro: quanto ficou à direita?',
     )
     await game.digita(14)
     expect(game.fala()).toBe('Tiramos 2 kg: o total diminui, não aumenta.')
     await game.digita(10)
-    expect(game.fala()).toBe('Isso: as duas caixas pesam 10 kg. Agora reparta: 10 ÷ 2.')
+    expect(game.fala()).toBe('Isso: as duas caixas pesam 10 kg. Agora reparta entre elas.')
     await game.digita(5)
   }))
 
@@ -396,7 +396,7 @@ test('R11 M1: prevê “8”; 15 volta; 54; tira o pedaço; 48 volta; 46; a situ
     expect(game.el('Contorno')?.getAttribute('aria-label')).toBe('Contorno: 30')
     await game.digita(15)
     expect(game.fala()).toBe(
-      '6 mais 9 soma os lados, não conta os quadradinhos. São 6 linhas de 9.',
+      'Somar os lados não conta os quadradinhos. Conte uma linha e quantas linhas iguais há.',
     )
     await game.digita(54)
     await game.tap('O pedaço de 4 por 2')
@@ -408,14 +408,14 @@ test('R11 M1: prevê “8”; 15 volta; 54; tira o pedaço; 48 volta; 46; a situ
     await game.digita(46)
   }))
 
-test('R11 M2: prevê “Até 60”; tira o pedaço; 63 volta; 58; a situação', () =>
-  joga(11, 2, 'Até 60', async (game) => {
+test('R11 M2: prevê “Mais de 30”; tira o pedaço; 34 volta; 31; a situação', () =>
+  joga(11, 2, 'Mais de 30', async (game) => {
     await game.tap('Fora do retângulo')
-    await game.digita(63)
+    await game.digita(34)
     expect(game.fala()).toBe(
-      'Tirar 4 + 3 soma os lados do pedaço. Ele tem 3 linhas de 4 quadradinhos.',
+      'Tirar 3 + 3 soma os lados do pedaço. Ele tem 3 linhas de 3 quadradinhos.',
     )
-    await game.digita(58)
+    await game.digita(31)
   }))
 
 test('R12 M1: prevê “8 blocos”; o 8º bloco fecha no 24; 3 volta sem dizer a sobra; 0; a estrela volta; o quadrado; a situação', () =>

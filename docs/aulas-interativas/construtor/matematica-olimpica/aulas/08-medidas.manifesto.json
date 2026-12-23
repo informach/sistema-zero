@@ -30,8 +30,8 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Quantos quadradinhos tem o retângulo todo, de 5 por 7? Complete o registro.",
-                "hints": ["Conte uma linha: 7. Quantas linhas de 7 há?"],
+                "prompt": "Quantos quadradinhos tem o retângulo todo? Complete o registro.",
+                "hints": ["Conte os quadradinhos de uma linha. Quantas linhas iguais a ela há?"],
                 "config": {
                   "mechanic": "aula_con_area",
                   "momento": 1,
@@ -56,10 +56,10 @@
                       "erros": [
                         {
                           "valor": 12,
-                          "fala": "5 mais 7 não conta os quadradinhos. São 5 linhas de 7."
+                          "fala": "Somar os lados não conta os quadradinhos. Conte as linhas."
                         }
                       ],
-                      "outro": "Conte: são 5 linhas, cada uma com 7 quadradinhos."
+                      "outro": "Conte quantas linhas há e quantos quadradinhos cabem em cada uma."
                     },
                     {
                       "certo": 29,
@@ -69,7 +69,7 @@
                           "fala": "35 era antes de tirar."
                         }
                       ],
-                      "outro": "Confira: 35 menos os 6 quadradinhos do pedaço."
+                      "outro": "Confira: a área toda menos os quadradinhos do pedaço."
                     }
                   ],
                   "proximos": ["Isso, 35! Agora tire o pedaço: arraste para fora ou toque nele."],
@@ -85,7 +85,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 7 por 6, tirando um pedaço de 3 por 2. Tire o pedaço e diga quanto sobra.",
+                "prompt": "Tire o pedaço e digite quantos quadradinhos sobram.",
                 "hints": ["Primeiro a área toda, depois tire o pedaço."],
                 "config": {
                   "mechanic": "aula_con_area",

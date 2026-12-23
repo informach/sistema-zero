@@ -52,7 +52,7 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira. Depois do jogo, o vídeo 3 (“Prova ou contraexemplo”) testa a fronteira de um argumento escrito em linhas e fecha a aula.
 
-1. **Como no vídeo:** Escala 1 : 7500. Leve a régua até o começo do segmento, ou toque nela. Rever: “No vídeo: a distância real é o comprimento no mapa vezes o número da escala.”
+1. **Como no vídeo:** Leve a régua até o começo do segmento, ou toque nela. Rever: “No vídeo: a distância real é o comprimento no mapa vezes o número da escala.”
 2. **Agora outro caso:** Agora a escala é 1 : 4500. Meça o segmento com a régua. Rever: “No vídeo: com o mesmo segmento, a distância real acompanha o número da escala.”
 
 **Verificação da apostila:** Um mapa tem escala 1:4000. Um segmento de 3 cm representa quantos metros? Referência para quem acompanha: 3×4000 cm=12000 cm=120 m.

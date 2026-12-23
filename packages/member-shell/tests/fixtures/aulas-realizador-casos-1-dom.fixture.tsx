@@ -317,7 +317,7 @@ test('R03 M1: prevê “Um quadrado por coluna”; de frente conta as 3 colunas;
   await game.tap('Coluna 2. Toque para contar.')
   await game.tap('Coluna 3. Toque para contar.')
   expect(game.said.at(-1)).toBe(
-    'As 3 colunas contadas. Complete o registro: 3 + 5 + 2 é igual a quanto?',
+    'As 3 colunas contadas. Complete o registro: quantos cubinhos ao todo?',
   )
   await game.digita(5)
   expect(game.fala()).toBe('5 é só a coluna mais alta. As outras também têm cubinhos.')
@@ -352,7 +352,9 @@ test('R04 M1: prevê “Menos que 6”; monta com o bloco de 2; tira; 14 volta; 
   await game.tap('Bloco de 2 unidades')
   await game.tap(FAIXA)
   await game.tap('Bloco de 2 unidades, no desenho')
-  expect(game.said.at(-1)).toBe('Saíram 2 do desenho e do total. Registro: 12 − 2 é quanto?')
+  expect(game.said.at(-1)).toBe(
+    'Saíram 2 do desenho e do total. Registro: quanto sobra para as 2 peças?',
+  )
   await game.digita(14)
   expect(game.fala()).toBe('Tiramos 2: o total diminui, não aumenta.')
   await game.digita(10)

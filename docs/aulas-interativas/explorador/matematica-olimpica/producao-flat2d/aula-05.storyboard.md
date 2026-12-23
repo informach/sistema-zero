@@ -1,6 +1,6 @@
 # Aula 5 · O que uma medida realmente conta
 
-Medir pelos espaços entre o começo e o fim e comparar medidas usando a mesma unidade. · Faça você: A fita está em cima da régua. Quanto mede a fita? Depois, outro caso: A fita de cima tem 4 m. Toque em cada metro para trocar por 100 centímetros. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Medir pelos espaços entre o começo e o fim e comparar medidas usando a mesma unidade. · Faça você: Quanto mede a fita? Escolha um cartão. Depois, outro caso: Toque em cada metro da fita de cima para trocar por centímetros. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/05-medir-e-comparar.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

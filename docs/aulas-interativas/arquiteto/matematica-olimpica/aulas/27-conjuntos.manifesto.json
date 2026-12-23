@@ -72,7 +72,7 @@
                           "fala": "34 conta também os 8 do meio. Só A é sem eles."
                         }
                       ],
-                      "outro": "Confira: 34 usam A; tire os 8 que estão no meio."
+                      "outro": "Só A é quem usa A e não está no meio."
                     },
                     {
                       "certo": 19,
@@ -82,7 +82,7 @@
                           "fala": "27 conta também os 8 do meio. Só B é sem eles."
                         }
                       ],
-                      "outro": "Confira: 27 usam B; tire os 8 que estão no meio."
+                      "outro": "Só B é quem usa B e não está no meio."
                     },
                     {
                       "certo": 53,
@@ -100,7 +100,7 @@
                           "fala": "Tirou o meio duas vezes: o meio conta uma vez."
                         }
                       ],
-                      "outro": "Some as três regiões: 26, 8 e 19."
+                      "outro": "Some as três regiões, cada uma uma vez."
                     }
                   ],
                   "explanation": "Isso! 26 + 8 + 19 = 53. Os 8 do meio contam uma vez só.",

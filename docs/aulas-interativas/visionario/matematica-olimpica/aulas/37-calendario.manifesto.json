@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O campeonato começa às 20h48 e dura 144 minutos. Em quantos minutos passa das 21h? Ande até as 21h.",
+                "prompt": "Quanto do campeonato passa das 21h? Primeiro ande até a linha das 21h.",
                 "hints": ["Ande até a linha das 21h.", "Quanto andou até ela?"],
                 "config": {
                   "mechanic": "aula_con_tempo",
@@ -133,7 +133,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O trajeto de ônibus começa às 17h42 e dura 198 minutos. Em quantos minutos passa das 18h?",
+                "prompt": "Quantos minutos do trajeto passam das 18h?",
                 "hints": ["Primeiro até as 18h.", "Depois conte o que passa das 18h."],
                 "config": {
                   "mechanic": "aula_con_tempo",

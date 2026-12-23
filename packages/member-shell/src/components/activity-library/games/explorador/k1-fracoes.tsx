@@ -416,13 +416,15 @@ export function ConFracoesGame({
       </RotuloK1>
       {meio ? (
         <>
-          <TextoK1 left={446} top={REG_Y[0]} altura={70}>
+          {/* 28 e a lacuna em 714: com 34 (e depois 30, com a lacuna em 692), “metade de 24 =” e “um terço de 18 =” passavam por baixo dela. O texto mais longo (“um terço de 18 =”) termina em ~705. */}
+          <TextoK1 left={446} top={REG_Y[0]} altura={70} tamanho={28}>
             {`metade de ${N} =`}
           </TextoK1>
           <TextoK1
             left={446}
             top={REG_Y[1]}
             altura={70}
+            tamanho={28}
             cor={confirmada(0) ? COR.tinta : '#9aa6bb'}
           >
             {confirmada(0) ? `um terço de ${h} =` : 'um terço de __ ='}
@@ -431,6 +433,7 @@ export function ConFracoesGame({
             left={446}
             top={REG_Y[2]}
             altura={70}
+            tamanho={28}
             cor={confirmada(1) ? COR.tinta : '#9aa6bb'}
           >
             sobram
@@ -445,7 +448,7 @@ export function ConFracoesGame({
                 valor={play.registro[i]}
                 errada={marks.has(`lacuna-${i}`)}
                 tema={tema}
-                left={692}
+                left={714}
                 top={REG_Y[i] ?? 316}
                 disabled={parado || aberta !== i}
                 rotulo={['A metade', 'O terço do resto', 'As que sobram'][i]}

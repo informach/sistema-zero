@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O treino começa às 13h40 e dura 140 minutos. Em quantos minutos passa das 14h? Ande até as 14h.",
+                "prompt": "O treino das 13h40 dura 140 minutos. Quanto dele fica depois das 14h? Ande até as 14h.",
                 "hints": ["Ande até a linha das 14h.", "Quanto andou até ela?"],
                 "config": {
                   "mechanic": "aula_con_tempo",
@@ -135,7 +135,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O torneio começa às 16h35 e dura 125 minutos. Em quantos minutos passa das 17h?",
+                "prompt": "O torneio das 16h35 dura 125 minutos. Quanto dele fica depois das 17h?",
                 "hints": ["Primeiro até as 17h.", "Depois conte o que passa das 17h."],
                 "config": {
                   "mechanic": "aula_con_tempo",

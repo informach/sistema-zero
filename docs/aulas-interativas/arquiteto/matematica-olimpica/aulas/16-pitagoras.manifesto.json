@@ -31,7 +31,9 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Um retângulo tem lado 8 e diagonal 17. Qual é o outro lado? Toque primeiro na hipotenusa.",
-                "hints": ["A hipotenusa fica de frente para o ângulo reto: é a diagonal."],
+                "hints": [
+                  "A hipotenusa fica de frente para o ângulo reto. Ache o canto reto primeiro."
+                ],
                 "config": {
                   "mechanic": "aula_arq_pitagoras",
                   "momento": 1,

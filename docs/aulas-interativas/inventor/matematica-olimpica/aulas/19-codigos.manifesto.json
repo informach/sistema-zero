@@ -83,7 +83,7 @@
                         },
                         {
                           "valor": 16,
-                          "fala": "16 é 8 vezes 2. Repartir é dividir: 8 em 2 partes iguais."
+                          "fala": "16 é 8 vezes 2. Repartir é dividir em partes iguais."
                         },
                         {
                           "valor": 3,
@@ -105,10 +105,10 @@
                         },
                         {
                           "valor": 13,
-                          "fala": "São duas peças de 4, e mais 9."
+                          "fala": "Faltou uma peça: são duas peças e mais as soltas."
                         }
                       ],
-                      "outro": "Confira: 4 mais 4 mais 9."
+                      "outro": "Confira: as duas peças e mais as soltas."
                     }
                   ],
                   "explanation": "Isso! Cada peça vale 4: 4 + 4 + 9 = 17.",

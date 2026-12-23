@@ -60,8 +60,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "fonte",
                   "planos": [[1, 0]],
-                  "ajuste": "Procure uma fonte independente da oferta.",
-                  "tente": "A busca não confirmou a informação. Isso não basta para acusar a instituição.",
+                  "ajuste": "Os comentários são de quem? Eles conseguem confirmar um registro oficial?",
+                  "tente": "A fonte está certa. Releia a conclusão: o que a busca mostrou de fato, e o que ela não mostrou?",
                   "explanation": "O reconhecimento segue em aberto. A equipe pode pedir o registro antes de divulgar."
                 }
               }
@@ -73,7 +73,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Corrija o número disponível e deixe claro como o aviso foi preparado.",
+                "prompt": "Corrija o número de vagas do aviso e diga como ele foi preparado.",
                 "hints": [
                   "Qual dos dois textos você consegue conferir com um registro?",
                   "Oito lugares são oito vagas livres? E quem ler o aviso vai saber como ele foi feito?"
@@ -104,8 +104,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "ia",
                   "planos": [[0, 0, 1]],
-                  "ajuste": "O resumo não é a fonte do saldo.",
-                  "tente": "Refaça a conta com o registro de hoje. Quem ler o aviso vai saber como ele foi preparado?",
+                  "ajuste": "O resumo diz dez vagas numa sala de oito lugares. Qual dos dois textos dá para conferir?",
+                  "tente": "A fonte está certa. Refaça a conta no painel e veja se quem lê o aviso sabe como ele foi feito.",
                   "explanation": "O aviso revisado informa seis vagas, identifica a fonte e reconhece o apoio da inteligência artificial."
                 }
               }

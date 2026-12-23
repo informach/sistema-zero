@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Pessoa física. Depósitos de R$ 500 em 4 de abril e R$ 300 em 18 de abril. Use 0,5% ao mês e TR zero, sem retiradas. Os créditos ocorrem nos aniversários mensais.",
+              "rever": "Depósitos de R$ 500 em 4 de abril e R$ 300 em 18 de abril, a 0,5% ao mês. Consulta em 12 de maio. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -78,8 +78,8 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 80400,
-                  "variacao": "Confira a conta. Quanto cada depósito rende no seu ciclo? A pergunta pede o saldo.",
-                  "ajuste": "Confira o quadro. Cada depósito tem o seu aniversário. Qual é a data de cada um?",
+                  "variacao": "Confira se você usou cada depósito no próprio ciclo e se somou os depósitos ao saldo.",
+                  "ajuste": "Confira a peça em reais: ela conta só o que foi creditado até 12 de maio?",
                   "tente": "O que cada depósito tem de próprio?",
                   "explanation": "Até o dia 12, apenas R$ 2,50 foram creditados. No dia 18 entram mais R$ 1,50. O saldo é R$ 804 sob as hipóteses dadas."
                 }
@@ -88,7 +88,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Depois da acumulação, a simulação prevê Educa+ de R$ 800 por mês por 5 anos ou RendA+ de R$ 190 por mês por 20 anos. Some em reais de hoje sem desconto temporal.",
+              "rever": "Educa+ paga R$ 800 por mês por 5 anos; RendA+, R$ 190 por mês por 20 anos. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -141,8 +141,8 @@
                   "fim": 0,
                   "previsao": 1,
                   "revisao": 20000,
-                  "variacao": "Confira a conta. Qual soma o RendA+ precisa igualar? Em quantas parcelas?",
-                  "ajuste": "Confira o quadro. Converta cada prazo em meses. Multiplique a prestação pelo número de pagamentos.",
+                  "variacao": "Teste a sua renda: multiplique-a pelos meses do RendA+. Chega à soma do Educa+?",
+                  "ajuste": "Veja a unidade de cada espaço: dois pedem meses e dois pedem somas em reais.",
                   "tente": "Compare o calendário de recebimentos com o objetivo.",
                   "explanation": "O Educa+ soma R$ 48 mil e o RendA+, R$ 45.600. Com R$ 200 por 240 meses, as somas empatam. Para comparar o valor hoje, ainda faltam as datas e uma taxa de desconto."
                 }

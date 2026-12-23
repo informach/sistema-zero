@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-1. **Como no vídeo:** Estrela, círculo, quadrado... Qual fica na posição 23? Primeiro toque no bloco que se repete. Rever: “No vídeo: pule de bloco em bloco, sem desenhar todas.”
-2. **Agora outro caso:** Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo. Rever: “No vídeo: quando não sobra nada, a posição cai no fim do bloco.”
+1. **Como no vídeo:** Que figura fica na posição 23? Primeiro toque no bloco que se repete. Rever: “No vídeo: pule de bloco em bloco, sem desenhar todas.”
+2. **Agora outro caso:** Agora a posição 30. O bloco já vem marcado: pule de bloco em bloco. Rever: “No vídeo: quando não sobra nada, a posição cai no fim do bloco.”
 
 **Verificação da apostila:** Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique. Referência para quem acompanha: quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.
 

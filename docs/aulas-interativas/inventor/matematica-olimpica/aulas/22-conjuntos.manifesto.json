@@ -31,7 +31,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "26 usam A, 18 usam B e 6 usam os dois. Onde ficam os 6? Toque na região.",
-                "hints": ["Quem usa os dois fica dentro dos dois aros: no meio."],
+                "hints": ["Quem usa os dois está em A e também em B. Que região é dos dois aros?"],
                 "config": {
                   "mechanic": "aula_con_aros",
                   "momento": 1,
@@ -65,7 +65,7 @@
                           "fala": "26 conta também os 6 do meio. Só A é sem eles."
                         }
                       ],
-                      "outro": "Confira: 26 usam A; tire os 6 que estão no meio."
+                      "outro": "Confira: dos que usam A, tire os que estão no meio."
                     },
                     {
                       "certo": 12,
@@ -75,7 +75,7 @@
                           "fala": "18 conta também os 6 do meio. Só B é sem eles."
                         }
                       ],
-                      "outro": "Confira: 18 usam B; tire os 6 que estão no meio."
+                      "outro": "Confira: dos que usam B, tire os que estão no meio."
                     },
                     {
                       "certo": 38,
@@ -89,7 +89,7 @@
                           "fala": "Faltou o meio: os 6 que usam os dois."
                         }
                       ],
-                      "outro": "Some as três regiões: 20, 6 e 12."
+                      "outro": "Some as três regiões, cada uma uma vez."
                     }
                   ],
                   "explanation": "Isso! 20 + 6 + 12 = 38. Os 6 do meio contam uma vez só.",

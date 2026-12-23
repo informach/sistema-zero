@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira.
 
-1. **Como no vídeo:** A máquina divide por 3 e depois soma 14. Saiu 39. Qual era a entrada? Desfaça um passo. Rever: “No vídeo: o último passo feito é o primeiro a ser desfeito.”
-2. **Agora outro caso:** Nova máquina: − 6 e depois × 4. Saiu 92. Desfaça os passos e ache a entrada. Rever: “No vídeo: depois de desfazer, rode a máquina para a frente e confira a saída.”
+1. **Como no vídeo:** Saiu 39. Qual era a entrada? Desfaça um passo da máquina. Rever: “No vídeo: o último passo feito é o primeiro a ser desfeito.”
+2. **Agora outro caso:** Nova máquina: − 6 e depois × 4. Saiu 92: desfaça os passos. Rever: “No vídeo: depois de desfazer, rode a máquina para a frente e confira a saída.”
 
 **Verificação da apostila:** Uma máquina dobra e depois soma 5. Sua saída foi 17. Qual era a entrada? Referência para quem acompanha: Desfaça na ordem inversa: (17−5)/2=6.
 

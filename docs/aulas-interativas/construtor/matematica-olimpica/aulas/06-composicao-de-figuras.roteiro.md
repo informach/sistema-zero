@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-1. **Como no vídeo:** Um bloco de 6, por 2, por 2. Quantos cubinhos tem uma camada? Use as vistas. Rever: “No vídeo: conte uma camada e depois quantas camadas iguais o bloco tem.”
-2. **Agora outro caso:** Cubra o tabuleiro 4 por 6 com dominós. Toque numa casa para pôr uma peça. Rever: “No vídeo: deitada ou em pé, a peça cobre dois quadradinhos.”
+1. **Como no vídeo:** Quantos cubinhos tem uma camada? Use as vistas para ver. Rever: “No vídeo: conte uma camada e depois quantas camadas iguais o bloco tem.”
+2. **Agora outro caso:** Cubra o tabuleiro todo com dominós, sem deixar buraco. Rever: “No vídeo: deitada ou em pé, a peça cobre dois quadradinhos.”
 
 **Verificação da apostila:** De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Referência para quem acompanha: Área total 42, menos 6: 36.
 

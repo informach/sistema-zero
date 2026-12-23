@@ -43,7 +43,9 @@ function medidas(largura: number, altura: number, malha: boolean) {
     return { s, pw: [dw * s, uw * s], ph: [dh * s, uh * s] }
   }
   const sx = Math.floor(580 / largura)
-  const sy = Math.floor(250 / dh)
+  // A altura toda cabe em 375 (até 15 era sempre assim); com 6 a 9 unidades acima de 10, a faixa
+  // das unidades engrossava e o retângulo passava da borda de baixo (o 57 × 16 do Realizador).
+  const sy = Math.floor(Math.min(250 / dh, 375 / altura))
   return { s: 22, pw: [dw * sx, Math.max(uw * sx, 68)], ph: [dh * sy, Math.max(uh * sy, 70)] }
 }
 
@@ -190,10 +192,12 @@ export function ProdutosGame({
           <span
             aria-hidden="true"
             style={{
-              ...pos(44, 300, 120),
+              // Numa linha só: com duas, o número ficava por baixo do primeiro botão.
+              ...pos(44, 300, 150),
               ...NUNITO,
               fontSize: 20,
               lineHeight: 1.05,
+              whiteSpace: 'nowrap',
               color: MARROM,
             }}
           >

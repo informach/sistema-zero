@@ -54,7 +54,8 @@
                       "nome": "Tema",
                       "opcoes": ["Aurora", "Pôr do sol"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 1, 1]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
@@ -106,14 +107,15 @@
                       "nome": "Público",
                       "opcoes": ["Internet aberta", "Turma autorizada"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "publicar",
                   "planos": [[1, 0, 1]],
-                  "ajuste": "Quem aparece na foto ainda não autorizou. Escolha uma capa que já pode ser usada.",
-                  "tente": "Confira quem contribuiu e limite a visualização ao público combinado.",
+                  "ajuste": "Quem aparece na foto ainda não autorizou. A capa pode ser essa?",
+                  "tente": "A capa está liberada. Agora: quem contribuiu aparece nos créditos? E quem vai ver o mural?",
                   "explanation": "Publicação simulada concluída. A equipe tem um jogo, um manual e um plano seguro para apresentá-los."
                 }
               }

@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Cada pedaço da faixa vale R$ 10. O total tem quatro pedaços iguais.",
+              "rever": "Dedé dobrou a faixa duas vezes e contou as partes iguais. Toque numa peça e depois no espaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue as partes do orçamento aos valores.",
+                "prompt": "Ligue cada parte da faixa ao seu valor.",
                 "hints": [
                   "Metade usa dois dos quatro pedaços.",
                   "Um quarto continua sendo uma das quatro partes iguais."
@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 7,
-                  "depois": "Se o total dobrar para R$ 80, quanto valerá um quarto?",
+                  "depois": "Agora a faixa vale R$ 80. Quanto vale um quarto?",
                   "titulo": "Faixa de R$ 40",
                   "consulta": "Cada pedaço da faixa vale R$ 10. O total tem quatro pedaços iguais.",
                   "painel": {
@@ -58,7 +58,7 @@
                   "inicio": [[2, 1, 0]],
                   "fim": 2,
                   "ajuste": "Um quarto usa um pedaço. O total usa os quatro.",
-                  "tente": "O todo dobrou. A parte também precisa dobrar.",
+                  "tente": "Um quarto continua sendo uma de quatro partes iguais. O todo mudou.",
                   "explanation": "A fração continua a mesma. Um quarto de quarenta é dez e um quarto de oitenta é vinte."
                 }
               }
@@ -66,19 +66,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Um produto de R$ 100 teve dois descontos seguidos de 10%. Dez por cento é a décima parte da etiqueta atual.",
+              "rever": "Na bicicleta, o segundo desconto foi calculado sobre a etiqueta nova. Toque numa peça e depois no espaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Reconstrua as duas mudanças de preço.",
+                "prompt": "Monte os dois descontos, um de cada vez.",
                 "hints": [
-                  "Na segunda vez, divida noventa em dez partes.",
+                  "O segundo desconto usa a etiqueta que ficou depois do primeiro.",
                   "No desconto único, a parte que sai é calculada uma vez só, sobre os cem."
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 8,
-                  "depois": "E se fosse um único desconto de 20% sobre os cem?",
+                  "depois": "E se fosse um desconto único de 20% sobre os R$ 100?",
                   "titulo": "Duas promoções",
                   "consulta": "Um produto de R$ 100 teve dois descontos seguidos de 10%. Dez por cento é a décima parte da etiqueta atual.",
                   "painel": {
@@ -98,7 +98,7 @@
                   "inicio": [[3, 0, 2]],
                   "fim": 1,
                   "ajuste": "O segundo desconto é a décima parte da etiqueta nova, e não da de cem.",
-                  "tente": "No desconto único, vinte reais saem dos cem de uma vez.",
+                  "tente": "Compare o preço final do quadro com o preço do desconto único.",
                   "explanation": "Dois descontos de dez por cento deixam oitenta e um reais. O desconto único de vinte por cento deixa oitenta."
                 }
               }

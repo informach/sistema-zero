@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A está em (0, 0). Leve o ponto até B = (36, 27). Cada quadrado vale 9.",
+                "prompt": "Leve o ponto de A até B = (36, 27). Cada quadrado vale 9.",
                 "hints": ["Primeiro x: para a direita até 36. Depois y: para cima até 27."],
                 "config": {
                   "mechanic": "aula_inv_malha",
@@ -149,7 +149,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora cada quadrado vale 12. Leve o ponto até B = (48, 36) e ache AB.",
+                "prompt": "Agora cada quadrado vale 12. Leve o ponto até B = (48, 36).",
                 "hints": [
                   "Compare com o triângulo de antes: os dois lados cresceram na mesma razão."
                 ],

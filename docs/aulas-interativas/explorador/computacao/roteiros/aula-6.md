@@ -14,7 +14,7 @@ computacao-explorador-a06-p01
 
 **Faça você.** Monte a peça. Onde o barco pode navegar?
 
-**Pistas.** Busque a água. O barco vai pelo mar, de um lado ao outro.
+**Pistas.** Busque a água. Depois do lugar, pense: como um barco anda?
 
 ## Uma parte muda
 
@@ -24,9 +24,9 @@ computacao-explorador-a06-p02
 
 **Na tela.** No "A cena do sapo ficou pronta", o palco com a lagoa e o sapo pulando; os cartões do lugar e do movimento ao lado. No "e se o sapo dormisse em vez de pular?", o Dedé com um balão de pensamento: o sapo dormindo, com zzz. No "Qual parte muda, o lugar ou o movimento?", os dois cartões ao lado do palco; nenhum se mexe, e a cena espera. No "Isso, só o movimento.", o cartão do movimento troca a seta de pulo pelo zzz; o cartão do lugar fica parado. No "o sapo agora fecha os olhos e ronca.", o sapo deita numa vitória-régia e o zzz sobe. No "o sapo patinando na neve.", a Debinha com um balão de pensamento: o sapo de patins e cachecol. No "qual parte precisa trocar desta vez?", os dois cartões ao lado do palco; nenhum troca, e a cena espera. No "dá para trocar só o que a história pede", os dois cartões viram peças de encaixe: cada um sai e volta ao palco sozinho, sem mexer no outro. No "Agora é a sua vez", Helena volta ao primeiro plano; ao fundo, o palco vazio com a cortina aberta. Plano a plano em [aula-6.storyboard.md](../producao-flat2d/aula-6.storyboard.md).
 
-**Faça você.** Monte o céu para a viagem do balão.
+**Faça você.** Agora a peça é do balão. Onde ele viaja?
 
-**Pistas.** Procure as nuvens. O balão sai de baixo e vai para o alto.
+**Pistas.** Procure as nuvens. Olhe onde o balão está no palco e onde ficam as nuvens.
 
 ## Para observar
 

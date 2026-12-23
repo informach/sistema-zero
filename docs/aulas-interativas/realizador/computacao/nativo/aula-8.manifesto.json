@@ -65,8 +65,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "ocupacao",
                   "planos": [[0, 1, 0]],
-                  "ajuste": "Medir apenas no fim esconde o momento mais cheio.",
-                  "tente": "Conte quem ficou, quem chegou e por último quem saiu.",
+                  "ajuste": "O painel mostrou só o fim de cada intervalo. Em que momento a sala ficou mais cheia?",
+                  "tente": "O momento da medição está certo. Refaça a conta no painel, na ordem: quem ficou, quem chegou e quem saiu.",
                   "explanation": "O pico foi de sete pessoas. Restaram quatro ao final."
                 }
               }
@@ -78,7 +78,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Simule o evento e estime a maior fila que sobra após uma rodada de atendimento.",
+                "prompt": "Simule o dia do evento e estime a maior fila.",
                 "hints": [
                   "Na primeira meia hora do evento, chegam mais pessoas do que a equipe atende?",
                   "Quem sobra na primeira meia hora entra na conta da segunda?"
@@ -109,8 +109,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "pico",
                   "planos": [[1, 1, 1]],
-                  "ajuste": "A rotina divide a procura igualmente e esconde o pico.",
-                  "tente": "A fila surge antes do segundo intervalo. Reveja a hipótese de distribuição.",
+                  "ajuste": "Você simulou a rotina. Qual das duas distribuições é a do dia do evento?",
+                  "tente": "Você simulou o evento. Olhe a fila no fim da primeira meia hora: o que ela diz sobre quando as pessoas chegam?",
                   "explanation": "Duas pessoas aguardaram. No fim do segundo intervalo a fila zerou, embora tenha existido um pico."
                 }
               }

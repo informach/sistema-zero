@@ -52,7 +52,7 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões.
 
-1. **Como no vídeo:** Com 18 quadradinhos, que retângulos dá para fazer? 1 × 18 já está na lista. Mude as linhas e guarde. Rever: “No vídeo: liste os pares de lados em ordem, sem pular nenhuma linha.”
+1. **Como no vídeo:** Que retângulos dá para fazer com 18 quadradinhos? Mude as linhas e guarde cada um. Rever: “No vídeo: liste os pares de lados em ordem, sem pular nenhuma linha.”
 2. **Agora outro caso:** Agora são 21 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo. Rever: “No vídeo: teste as linhas uma a uma até elas passarem das colunas.”
 
 **Verificação da apostila:** Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro? Referência para quem acompanha: Os pares de lados são 1×12, 2×6 e 3×4, com perímetros 26, 16 e 14.

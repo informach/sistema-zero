@@ -41,6 +41,10 @@
                   "historia": "A turma quer saber quanta água de chuva a horta da escola consegue guardar numa semana. Medir de verdade demora, então a equipe montou um modelo: uma versão simplificada, com números inventados para testar a ideia. No modelo, cada dia de chuva junta 5 litros no tambor, e dia seco junta zero. A semana virou uma lista: chuva, seco, seco, chuva, chuva. O programa percorre a lista, olha cada dia e, se for de chuva, soma 5 no total. Quantos dias de chuva tem na lista? Mostre com os dedos. Três, então o modelo prevê 15 litros. “E se eu somar 5 todo dia, sem nem olhar a lista?” Boa pergunta, Zappy! Que resultado essa versão daria, e por que ele não serve para a pergunta da turma? Guarde essa ideia, porque daqui a pouco é você quem vai calcular a energia de um painel num modelo de luz e sombra.",
                   "titulo": "A chuva no modelo",
                   "quadro": "Luz, sombra, luz, luz. Cada período iluminado rende 2.",
+                  "previsao": {
+                    "nome": "Qual é a energia ao final?",
+                    "opcoes": ["4", "6", "8"]
+                  },
                   "grupos": [
                     {
                       "nome": "Somar quando",
@@ -51,17 +55,14 @@
                       "opcoes": ["1 unidade", "2 unidades", "4 unidades"]
                     }
                   ],
-                  "previsao": {
-                    "nome": "Qual é a energia ao final?",
-                    "opcoes": ["4", "6", "8"]
-                  }
+                  "exemplo": [0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "medir",
                   "planos": [[1, 1]],
-                  "ajuste": "Compare os símbolos. A sombra deve contribuir com zero.",
-                  "tente": "Cada período iluminado rende duas unidades. Multiplique antes de somar.",
+                  "ajuste": "Depois do teste, olhe o período de sombra: ele rendeu energia?",
+                  "tente": "A condição está certa. Agora o valor: quanto rende cada período com luz?",
                   "explanation": "Três períodos iluminados renderam seis unidades no modelo simulado."
                 }
               }
@@ -97,14 +98,15 @@
                       "nome": "Fonte",
                       "opcoes": ["Medição real na Lua", "Simulação escolar"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "modelo",
                   "planos": [[1, 0, 1]],
-                  "ajuste": "Dois períodos com duas unidades cada. Confira o produto.",
-                  "tente": "Compare com as seis unidades de A e identifique a origem da lista.",
+                  "ajuste": "Quantos períodos de luz tem a série B? E quanto rende cada um?",
+                  "tente": "A produção de B está certa. Agora compare com A e veja de onde vieram os números.",
                   "explanation": "A segunda série produziu duas unidades a menos. A conclusão vale para este modelo escolar."
                 }
               }

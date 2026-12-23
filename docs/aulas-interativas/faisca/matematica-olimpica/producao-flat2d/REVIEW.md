@@ -64,13 +64,13 @@ O que fica como estava, de propósito: os jogos do Faça você (mecânicas, núm
 
 **Aula 5 · A forma continua quando gira.** O dedo percorre um trecho reto de canto a canto antes da contagem. O canto do caderno ajuda a reconhecer os cantos do quadrado. Ao girar, a estrela acompanha o papel até a ponta inferior da pipa. A Helena e o Zappy retomam a dúvida e a contagem. No convite, o triângulo do jogo fica sem marcas para a criança descobrir os lados e reconhecer os triângulos em outras posições.
 
-**Aula 6 · Do começo até o destino.** Problema: começo, destino, referências, direita e esquerda no mesmo clipe; o vídeo dava o terceiro lugar. Correção: clipe 1, a trilha da Debinha, a casa do começo não conta e cada pulo é um passo; clipe 2, contar os pulos com o dedo, parado na Debinha na pedra do começo, antes de avançar dois espaços.
+**Aula 6 · Do começo até o destino.** A primeira parte acompanha um jogo de trilha da Debinha. A criança aponta a chegada antes da contagem, ouve a dúvida do Zappy sobre a casa do começo e refaz os três pulos com o dedo. A segunda troca as casas por pedras e apresenta a placa de pezinhos antes que ela apareça na atividade. A pergunta “Em que pedra ela vai contar o um?” trata do engano mais comum, que é contar o lugar de partida. A Helena usa a palavra “espaço” depois do exemplo, porque ela está no enunciado. No convite, a placa mostra dois pezinhos e nenhuma pedra marca a resposta.
 
-**Aula 7 · Peças que formam outra figura.** Problema: lista de conferências sem situação. Correção: clipe 1, o tapete de encaixe do Dedé com o buraco e a peça em cima da outra; clipe 2, a peça que só cabe em pé (girar e testar), parada no quadrado tracejado com as duas peças fora.
+**Aula 7 · Peças que formam outra figura.** No tapete do Dedé, a criança procura o chão entre duas peças e depois na borda. A pergunta do Zappy provoca a segunda tentativa. A faixa de estrelas passa da linha e deixa um vão embaixo. A criança pode prever o giro antes de vê-lo. A Helena mostra o quadrado e o retângulo com as bandejas do jogo e deixa os dois encaixes para a criança.
 
-**Aula 8 · Comparar com o mesmo começo.** Problema: duas ideias (alinhar e medir com unidade) e a resposta da comparação. Correção: clipe 1, as cobrinhas de massinha alinhadas na beirada da mesa (a linha de largada); clipe 2, medir com blocos iguais, um do lado do outro, parado nas duas fitas do jogo com começos diferentes.
+**Aula 8 · Comparar com o mesmo começo.** A cabeça da cobrinha rosa está mais à frente. A criança confere os rabinhos e vê o que muda ao alinhar os começos. A corrida ajuda a entender por que isso importa. O Dedé traz os blocos. A criança conta a fileira azul inteira e depois só os blocos que passam da rosa. O jogo muda as cores e as quantidades e conserva as duas ações de comparar e medir.
 
-**Aula 9 · Antes, depois e o que se repete no dia.** Problema: ordem, calendário, semanas e duração numa fala só, com “Vamos procurar um dia conhecido (…) sem exigir que você leia os nomes sozinho”. Correção: clipe 1, a ordem de lavar as mãos, sabão, água e toalha (a toalha antes da água como desenho de humor); clipe 2, o casulo e a borboleta na fileira de dias, o dia do começo ainda não passou, parado nas figuras da sementinha embaralhadas. O título ficou (a apostila usa).
+**Aula 9 · Antes, depois e o que se repete no dia.** A pergunta do Zappy dá à criança um motivo para pensar na ordem de lavar, enxaguar e secar. O Dedé encontra um casulo quase pronto. Contamos as manhãs a partir desse encontro, sem sugerir que a transformação inteira dura dois dias. Depois, a criança usa as duas ideias na atividade da semente. A bandeja e o calendário aparecem sem a resposta.
 
 **Aula 10 · O que as pistas deixam escolher.** Problema: as duas pistas do momento 2 viravam a frase de abertura, e o vídeo escolhia o triângulo do momento 1. Correção: clipe 1, a adivinha com uma pista (é redondo); clipe 2, duas pistas (redondo e com listras) conferidas uma de cada vez, com o dado listrado que combina só com uma; a cena para no cartão “três lados” e nas três peças.
 
@@ -95,7 +95,7 @@ O curso não dizia qual habilidade da BNCC cada aula trabalha nem o que ela prep
 | 1 | A Helena se apresenta |
 | 3 | A analogia de atravessar a rua de mãos dadas com outra criança saiu, por segurança. Dedé e Debinha formam um par, como os carrinhos. Zappy fica sem par. A transferência de um carrinho prepara a troca entre os pratos de morangos |
 | 4 | "Contar as contas" confundia; agora são pecinhas |
-| 9 | Meia e tênis já era o exemplo da aula 3 de Computação. Aqui virou lavar as mãos. No calendário, um risquinho por dia no lugar de "Dia dois, um dia" |
+| 9 | Meia e tênis já era o exemplo da aula 3 de Computação. Aqui virou lavar as mãos. No calendário, um xis por dia decorrido no lugar de "Dia dois, um dia" |
 | 11 | As três palavras da EF01MA20 aparecem na fala: não pode, talvez, com certeza |
 | 12 | "Achou que tinha mais" ganhou a comparação inteira: mais carrinhos do que bonecas |
 | 4 a 12 | Após a pergunta e a pausa, a Helena volta ao lado do desafio e diz “Agora é a sua vez!”. O convite descreve o que fazer no jogo. A plataforma cuida da navegação. |

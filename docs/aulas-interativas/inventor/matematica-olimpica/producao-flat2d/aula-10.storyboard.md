@@ -1,6 +1,6 @@
 # Aula 10 · Pontos e movimentos no plano
 
-Localizar pontos na malha pelo par de números (quanto andar para a direita e quanto subir), comparar a reta com o caminho pela malha e prever o que acontece com a reta quando o triângulo é ampliado. · Faça você: A está em (0, 0). Leve o ponto até B = (12, 16). Cada quadrado vale 4. Aposta antes de começar: A reta AB é menor que 12 + 16? Depois, outro caso: Agora cada quadrado vale 8. Leve o ponto até B = (24, 32) e ache AB. · Plano do jogo: Andar até B · Os dois lados · A reta AB · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Localizar pontos na malha pelo par de números (quanto andar para a direita e quanto subir), comparar a reta com o caminho pela malha e prever o que acontece com a reta quando o triângulo é ampliado. · Faça você: A está em (0, 0). Leve o ponto até B = (12, 16). Cada quadrado vale 4. Aposta antes de começar: A reta AB é menor que 12 + 16? Depois, outro caso: Agora cada quadrado vale 8. Leve o ponto até B = (24, 32). · Plano do jogo: Andar até B · Os dois lados · A reta AB · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/10-coordenadas.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

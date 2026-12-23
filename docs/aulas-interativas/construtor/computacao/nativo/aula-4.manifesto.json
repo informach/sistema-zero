@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra só quando há sol E o solo está seco.",
+                "prompt": "Decida o que a porta faz em cada caso. Ela só abre com sol E solo seco.",
                 "hints": [
                   "Compare os dois sinais da primeira linha.",
                   "Nas outras linhas, qual sinal está faltando?"
@@ -54,14 +54,15 @@
                       "nome": "Sombra e solo seco",
                       "opcoes": ["Fecha", "Abre"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 1]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "e",
                   "planos": [[1, 0, 0]],
-                  "ajuste": "Com sol e solo seco, as duas condições foram atendidas.",
-                  "tente": "Nesta linha falta uma condição. Basta uma faltar para a porta fechar.",
+                  "ajuste": "Leia a primeira linha: os dois sinais que a regra pede estão lá?",
+                  "tente": "A primeira linha está certa. Agora a linha marcada: falta algum sinal?",
                   "explanation": "Só a primeira linha reuniu sol e solo seco ao mesmo tempo."
                 }
               }
@@ -75,8 +76,8 @@
                 "kind": "faisca_game",
                 "prompt": "Ative o alerta se há vento OU se NÃO há luz.",
                 "hints": [
-                  "Com vento, o alerta já pode tocar.",
-                  "Escuro significa que não há luz. O que acontece se as duas pistas valerem?"
+                  "Leia a regra em duas partes: o vento e o escuro. Cada uma sozinha basta?",
+                  "Escuro quer dizer sem luz. E quando as duas partes valem juntas?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_computacao",
@@ -101,14 +102,15 @@
                       "nome": "Sem vento e no escuro",
                       "opcoes": ["Silêncio", "Alerta"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "ou",
                   "planos": [[1, 0, 1, 1]],
-                  "ajuste": "O vento basta para ativar o alerta, mesmo de dia.",
-                  "tente": "Reveja a linha marcada. Com vento ou no escuro, o alerta toca.",
+                  "ajuste": "Olhe a primeira linha: há vento? O que a regra diz quando há vento?",
+                  "tente": "A primeira linha está certa. Na linha marcada, confira: há vento? Há luz?",
                   "explanation": "O alerta ficou quieto só quando havia luz e não havia vento."
                 }
               }

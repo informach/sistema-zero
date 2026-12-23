@@ -1,6 +1,6 @@
 # Aula 10 · Caminhos possíveis, curtos e permitidos
 
-Contar os caminhos que só andam para a direita ou para cima pondo um nas bordas e somando, em cada encontro, as entradas de baixo e da esquerda. · Faça você: Primeiro um caminho: leve o lápis até a estrela. Só vale para a direita ou para cima. Depois, outro caso: Agora 4 para a direita e 2 para cima. Só as bordas têm 1. Toque nos pontos da linha 1 para somar. · Plano do jogo: Um caminho · Somar as entradas · Chegar à estrela · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Contar os caminhos que só andam para a direita ou para cima pondo um nas bordas e somando, em cada encontro, as entradas de baixo e da esquerda. · Faça você: Primeiro um caminho: leve o lápis até a estrela. Só vale para a direita ou para cima. Depois, outro caso: Toque nos pontos vazios, um de cada vez, e some as entradas. · Plano do jogo: Um caminho · Somar as entradas · Chegar à estrela · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/10-caminhos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

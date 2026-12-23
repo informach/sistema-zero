@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões. Depois do jogo, o vídeo 3 revisa com critério uma solução escrita em linhas, com o engano comum da aula, e fecha a aula.
 
-1. **Como no vídeo:** Forme o maior número com 0, 5 e 9. Siga o plano: comece pela centena. Rever: “No vídeo: se a é maior que b, pôr a na centena ganha noventa vezes a diferença.”
-2. **Agora outro caso:** Agora sem registro: forme o maior número com 0, 7 e 7. Rever: “No vídeo: o mesmo algarismo vale cem vezes ele na centena e dez vezes ele na dezena.”
+1. **Como no vídeo:** Forme o maior número com os três cartões. Comece pela centena. Rever: “No vídeo: se a é maior que b, pôr a na centena ganha noventa vezes a diferença.”
+2. **Agora outro caso:** Agora forme o maior número com estes três cartões. Rever: “No vídeo: o mesmo algarismo vale cem vezes ele na centena e dez vezes ele na dezena.”
 
 **Verificação da apostila:** Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5. Referência para quem acompanha: A maior ordem recebe 5, depois 4; zero fica na unidade.
 

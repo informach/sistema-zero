@@ -572,7 +572,7 @@ describe('Arquiteto, módulo 2 (aulas 5 a 9): o caso próprio de cada momento', 
     }
   })
 
-  test('sem semAntecipar, as falas são as de antes (o mesmo caso e o Inventor 5 e 6 sem mudança)', () => {
+  test('sem semAntecipar, as falas são as de antes (o mesmo caso e o Inventor 5 e 6 sem o campo)', () => {
     const sem = (item: AulaFaiscaMomento): AulaFaiscaMomento => {
       const { semAntecipar: _s, ...config } = item.config as Patch
       return { ...item, config: config as AulaFaiscaMomento['config'] }
@@ -582,7 +582,8 @@ describe('Arquiteto, módulo 2 (aulas 5 a 9): o caso próprio de cada momento', 
     const [i5a, i5b] = AULAS_INVENTOR[5] ?? []
     const [i6] = AULAS_INVENTOR[6] ?? []
     if (!r1 || !r2 || !p1 || !i5a || !i5b || !i6) throw new Error('Sem os momentos')
-    for (const item of [i5a, i5b, i6]) expect(item.config).not.toHaveProperty('semAntecipar')
+    // O Inventor também liga o `semAntecipar` (revisão do Faça você de 22/12/2026): sem o campo, as
+    // falas dos casos dele são as de antes.
     const casos: readonly (readonly [AulaFaiscaMomento, Patch, string])[] = [
       [sem(r1), { grupos: 4 }, '4 grupos. Ainda cabe outro? Tente mais um grupo de 4.'],
       [
@@ -602,12 +603,16 @@ describe('Arquiteto, módulo 2 (aulas 5 a 9): o caso próprio de cada momento', 
         '27: ímpar. Uma bolinha ficou sem par. Complete: 7 + 9 + 11 = ?',
       ],
       [
-        i5a,
+        sem(i5a),
         { grupos: 5, viuSobra: true },
         'Só sobra 1: não cabe outro grupo de 3. Complete o registro: quantos grupos?',
       ],
-      [i5b, { testes: [0], registro: [2] }, 'Isso: resto 2. Será sorte? Teste outro cartão.'],
-      [i6, { grupos: juntos }, '15: ímpar. Uma bolinha ficou sem par. Complete: 3 + 5 + 7 = ?'],
+      [sem(i5b), { testes: [0], registro: [2] }, 'Isso: resto 2. Será sorte? Teste outro cartão.'],
+      [
+        sem(i6),
+        { grupos: juntos },
+        '15: ímpar. Uma bolinha ficou sem par. Complete: 3 + 5 + 7 = ?',
+      ],
     ]
     for (const [item, patch, fala] of casos) {
       const previsao = (item.solution as Patch).previsao

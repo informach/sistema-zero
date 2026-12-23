@@ -32,8 +32,8 @@
                 "kind": "faisca_game",
                 "prompt": "Regue só os vasos secos e visite todos.",
                 "hints": [
-                  "O vaso seco precisa de uma gota.",
-                  "O último vaso também precisa de uma visita."
+                  "Olhe o primeiro vaso: seco ou úmido? O que o robô deve fazer com ele?",
+                  "Quantos vasos o robô precisa visitar até parar?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_computacao",
@@ -54,14 +54,15 @@
                       "nome": "Quando parar",
                       "opcoes": ["Após 2 vasos", "Após o último"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "rega",
                   "planos": [[0, 1, 1]],
                   "ajuste": "O primeiro vaso continuou seco. Confira a ação para solo seco.",
-                  "tente": "Confira se o robô poupou o vaso úmido e chegou ao fim.",
+                  "tente": "Os vasos secos recebem água. Agora siga o robô: ele poupou o úmido e chegou ao último vaso?",
                   "explanation": "O robô tomou uma decisão a cada visita e regou os vasos 1 e 3."
                 }
               }
@@ -73,10 +74,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Teste a sugestão da ferramenta. Corrija a parada para cuidar dos três vasos.",
+                "prompt": "Teste o programa que a ferramenta sugeriu e conserte só a parte que falhou.",
                 "hints": [
-                  "Os dois primeiros vasos receberam os cuidados certos.",
-                  "Mude a regra que encerra as visitas."
+                  "Teste sem mudar nada. Qual vaso ficou sem cuidado?",
+                  "Esse vaso é seco ou úmido? Ou o robô nem chegou até ele?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_computacao",
@@ -97,14 +98,15 @@
                       "nome": "Quando parar",
                       "opcoes": ["Após 2 vasos", "Após o último"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "reparo",
                   "planos": [[0, 1, 1]],
-                  "ajuste": "O vaso seco precisa ser regado. Reveja a primeira decisão.",
-                  "tente": "Observe o vaso úmido e o último da fila. Qual comando deixou trabalho por fazer?",
+                  "ajuste": "Depois do teste, olhe os vasos secos. Eles receberam água?",
+                  "tente": "A rega dos vasos secos está certa. Agora siga o robô até o fim da fila: algum vaso ficou sem visita?",
                   "explanation": "A equipe revisou a sugestão da ferramenta. O terceiro vaso também recebeu água."
                 }
               }

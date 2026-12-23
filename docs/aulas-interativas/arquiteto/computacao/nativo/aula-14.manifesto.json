@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Programe o painel para caber no limite de energia e decida quem escolhe os avisos.",
+                "prompt": "Programe o painel de avisos do bairro.",
                 "hints": [
                   "Energia em Wh é potência em W vezes horas de uso.",
                   "Quem pode propor avisos e questionar escolhas?"
@@ -62,7 +62,7 @@
                   "cena": "impacto",
                   "planos": [[1, 0]],
                   "ajuste": "Em 24 horas, o painel consome 2.400 Wh. O limite é 1.000 Wh.",
-                  "tente": "Um horário eficiente não garante que a comunidade participe das decisões.",
+                  "tente": "O horário cabe no limite de energia. Agora: quem pode propor avisos e questionar as escolhas?",
                   "explanation": "Em oito horas o consumo foi de 0,8 kWh. O conselho pode abrir espaço para diferentes grupos."
                 }
               }
@@ -74,7 +74,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Escolha a escala, como ela será revista e o que acompanhar nos turnos.",
+                "prompt": "Decida a nova escala da fila e como acompanhá-la.",
                 "hints": [
                   "Compare os dois planos com a situação inicial, nas duas medidas.",
                   "O que a equipe pode fazer se a escala falhar no turno real?"
@@ -106,7 +106,7 @@
                   "cena": "trabalho",
                   "planos": [[1, 0, 1]],
                   "ajuste": "A fila caiu, mas o primeiro plano eliminou três pausas.",
-                  "tente": "Permita contestação e acompanhe os dois indicadores ao longo dos turnos.",
+                  "tente": "A escala escolhida preserva as pausas. Agora: o que a equipe faz se ela falhar, e o que vale acompanhar?",
                   "explanation": "O segundo plano preserva as pausas e reduz a fila na simulação. A equipe ainda precisa avaliar a experiência real."
                 }
               }

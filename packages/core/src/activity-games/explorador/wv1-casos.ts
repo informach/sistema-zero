@@ -30,7 +30,7 @@ export const CASOS_WV1: CasosDoVisionario = {
   // `semAntecipar` no momento 2: o retorno do número com a centena certa não diz o cartão da dezena.
   1: [
     {
-      prompt: 'Forme o maior número com 0, 6 e 8. Siga o plano: comece pela centena.',
+      prompt: 'Forme o maior número com os três cartões. Comece pela centena.',
       hints: [
         'A casa da esquerda vale dez vezes a do meio: comece pela centena, com o maior cartão.',
         'Toque num cartão e depois na casa.',
@@ -96,7 +96,7 @@ export const CASOS_WV1: CasosDoVisionario = {
       },
     },
     {
-      prompt: 'Agora sem registro: forme o maior número com 0, 6 e 9.',
+      prompt: 'Agora sem registro: forme o maior número com estes cartões.',
       hints: [
         'Mudou um cartão só. Veja em que casa ele fica e quanto essa casa vale.',
         'Toque num cartão e depois na casa.',
@@ -153,7 +153,7 @@ export const CASOS_WV1: CasosDoVisionario = {
   // algarismos, 18 sem as tesouras e só com o "sobram"), que nenhuma faixa usa.
   2: [
     {
-      prompt: 'A barra tem 36 peças. Use a metade: corte a barra em 2 partes iguais.',
+      prompt: 'Use a metade: corte a barra em 2 partes iguais.',
       hints: [
         'Cada passo tem o seu inteiro: a barra no primeiro, o que restou no segundo.',
         'Use os botões ÷ 2 e ÷ 3 e toque na parte que vai usar.',
@@ -241,7 +241,7 @@ export const CASOS_WV1: CasosDoVisionario = {
       },
     },
     {
-      prompt: 'Agora são 18 peças. Use a metade, depois um terço do que restou.',
+      prompt: 'Agora são 18 peças. Comece usando a metade.',
       hints: ['Primeiro a metade. Depois um terço do que restou, não das 18.'],
       config: { pecas: 18, tesouras: false, lacunas: [2] },
       solution: {
@@ -324,10 +324,9 @@ export const CASOS_WV1: CasosDoVisionario = {
   // 51 = 3 × 17 + 0 → o círculo, o último deste bloco (o resto zero não é o primeiro).
   3: [
     {
-      prompt:
-        'Círculo, estrela, quadrado... Qual fica na posição 47? Primeiro toque no bloco que se repete.',
+      prompt: 'Qual símbolo fica na posição 47? Primeiro toque no bloco que se repete.',
       hints: [
-        'Escreva a posição como 3q + r: os blocos inteiros não mudam o símbolo, só a sobra decide.',
+        'Escreva a posição como blocos inteiros mais uma sobra: só a sobra decide o símbolo.',
       ],
       config: { bloco: ['circulo', 'estrela', 'quadrado'], posicao: 47 },
       solution: {
@@ -393,7 +392,7 @@ export const CASOS_WV1: CasosDoVisionario = {
       },
     },
     {
-      prompt: 'Agora a posição 51. O bloco já está marcado: pule blocos e escolha o símbolo.',
+      prompt: 'Agora a posição 51. O bloco já está marcado: pule blocos até lá.',
       hints: [
         'Pule blocos até o 51 e veja se sobra alguma posição. Em que símbolo termina cada bloco?',
       ],
@@ -461,7 +460,7 @@ export const CASOS_WV1: CasosDoVisionario = {
   // distância real é proporcional ao número da escala quando o segmento não muda).
   4: [
     {
-      prompt: 'Escala 1 : 7500. Leve a régua até o começo do segmento, ou toque nela.',
+      prompt: 'Leve a régua até o começo do segmento, ou toque nela.',
       hints: [
         'Ponha o 0 da régua no começo do segmento.',
         'Cada cm do mapa vale 7500 cm de verdade. E 100 cm = 1 m.',
@@ -497,7 +496,7 @@ export const CASOS_WV1: CasosDoVisionario = {
           },
         ],
         falas: [
-          'Escala 1 : 7500. Leve a régua até o começo do segmento, ou toque nela.',
+          'Leve a régua até o começo do segmento, ou toque nela.',
           'O 0 está no começo. Quanto mede o segmento no mapa?',
           'Isso: 4 cm. Cada cm do mapa vale 7500 cm de verdade. Toque em cada cm.',
           'Quatro cm: complete o registro. 4 × 7500 é igual a quanto?',
@@ -697,7 +696,7 @@ export const CASOS_WV1: CasosDoVisionario = {
     },
     {
       prompt: 'Agora 15 s e 20 s, sem o registro do meio. Marque os toques de A.',
-      hints: ['Decomponha: 15 = 3 × 5 e 20 = 2² × 5. Depois confira nas trilhas.'],
+      hints: ['Decomponha 15 e 20 em primos. Depois confira nas trilhas.'],
       config: { a: 15, b: 20, ate: 60, marca: 5 },
       solution: {
         encontro: 60,

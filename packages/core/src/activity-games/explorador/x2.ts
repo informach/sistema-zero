@@ -302,19 +302,18 @@ const chegou = (config: DireitaConfig, play: DireitaPlay) => {
 }
 
 function pedirVirada(olhar: AulaExpOlhar, agora: boolean): string {
-  const quem = agora ? 'Agora o' : 'O'
-  if (olhar === 'frente')
-    return `${quem} Dedé está de frente para nós. Ele vai virar para a direita DELE. Para onde ele vai?`
-  return `${quem} Dedé está de costas. Ele vira para a direita DELE. Para onde?`
+  const lado = olhar === 'frente' ? 'de frente' : 'de costas'
+  if (agora) return `Agora ${lado}: e a direita DELE?`
+  return `O Dedé está ${lado} para nós. Para onde fica a direita DELE?`
 }
 const elogioVirada = (olhar: AulaExpOlhar) =>
   olhar === 'frente'
-    ? 'Isso! De frente para nós, a direita dele fica do nosso lado esquerdo.'
+    ? 'Isso! De frente, a direita dele é a nossa esquerda.'
     : 'Isso! De costas, a direita dele é igual à nossa.'
 function porqueVirada(olhar: AulaExpOlhar, escolha: AulaExpSeta): string {
   if (escolha === 'dir' || escolha === 'esq')
     return olhar === 'frente'
-      ? 'Essa é a direita da tela. O Dedé está de frente para nós: a direita dele fica do outro lado.'
+      ? 'Essa é a direita da tela. Imagine você no lugar do Dedé, olhando para onde ele olha.'
       : 'Essa é a esquerda dele. Agora ele está de costas para nós. Veja a mão direita dele.'
   // De frente para nós ele olha para baixo na tela; de costas, para cima.
   const frenteDele = olhar === 'frente' ? 'baixo' : 'cima'

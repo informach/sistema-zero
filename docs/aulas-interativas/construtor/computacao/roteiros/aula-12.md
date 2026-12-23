@@ -24,7 +24,7 @@ computacao-construtor-a12-p02
 
 **Na tela.** No "A brigada de incêndio da reserva subia numa torre alta", uma torre de vigia de madeira acima das árvores, com um brigadista de capacete lá em cima, de binóculo. No "Agora eles têm um drone", um drone de quatro hélices sobe da clareira e voa por cima das copas; embaixo, a Debinha e o brigadista olham a tela. No "o drone chega rápido em lugares difíceis", na tela, a imagem vista de cima mostra um fio de fumaça longe, num vale fundo. No "Então o drone só tem vantagem!", o Zappy fala, voando ao lado do drone e imitando as hélices com as asas; a tela fica parada. No "inclusive o quintal de uma casa na beira da reserva.", na tela, o drone passa por cima de uma casinha com varal e quintal; as pessoas aparecem só como silhuetas sem rosto. No "Diga uma vantagem do drone e um cuidado", dois cartões vazios lado a lado, um com um polegar para cima e outro com um escudo, pulsando, e a cena espera. No "a sua opinião pode ter as duas coisas.", os dois cartões se encaixam num cartão maior, de opinião, ao lado da Helena. No "que título daria?", uma folha de jornal desenhada com o espaço da manchete vazio, pulsando, e a foto do drone embaixo, e a cena espera. No "Agora é a sua vez", Helena volta ao primeiro plano; ao fundo, uma caderneta de campo e uma câmera noturna presa numa árvore, paradas. Plano a plano em [aula-12.storyboard.md](../producao-flat2d/aula-12.storyboard.md).
 
-**Faça você.** Crie sua nota sobre a câmera. Compare uma vantagem e um cuidado.
+**Faça você.** Escreva sua nota sobre a câmera da trilha, com uma vantagem e um cuidado.
 
 **Pistas.** Você pode começar por qualquer um dos títulos. A câmera registra movimentos, mas quem confere as fotos?
 

@@ -50,14 +50,15 @@
                       "nome": "Na mata, abrir",
                       "opcoes": ["Cópia do tablet", "Link do servidor"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "local",
                   "planos": [[1, 0]],
-                  "ajuste": "O tablet ainda tem o mapa antigo. Copie o arquivo atualizado.",
-                  "tente": "O servidor ficou fora de alcance. Onde está a cópia baixada?",
+                  "ajuste": "Depois do teste, olhe o tablet: ele tem o mapa de hoje?",
+                  "tente": "O mapa de hoje está no tablet. Agora, sem sinal, de onde ele abre?",
                   "explanation": "Você levou a cópia atual no tablet. O original remoto continuou no servidor."
                 }
               }
@@ -69,7 +70,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Corrija só o título e entregue uma imagem sem perder o projeto.",
+                "prompt": "Corrija o título do cartaz e entregue uma imagem, sem perder o projeto.",
                 "hints": [
                   "Qual arquivo mantém a caixa de texto separada?",
                   "Serão necessários dois arquivos no final."
@@ -79,7 +80,7 @@
                   "cena": "versao",
                   "historia": "O Dedé fez o convite da festa num editor. No arquivo do projeto, cada coisa é uma parte separada: o desenho do sapo, o fundo e o texto com a data. Para mandar no grupo, exportou uma imagem, e na imagem tudo vira uma camada só, como uma foto. Aí ele viu que a data estava errada. “É só apagar a data da imagem com a borracha!” Ele tentou, Zappy: a borracha apagou o número e um pedaço do sapo junto! É como um bolo pronto: dá para ver o que tem nele, mas não dá para tirar o açúcar. Para mudar, você volta na receita e faz outro bolo. Então, quem é a receita e quem é o bolo? Aponte. Pois é: o projeto é a receita, e a imagem é o bolo. E por que vale guardar os dois arquivos, e não só um? Agora é a sua vez: leve o mapa de hoje para a mata sem internet e, depois, conserte o título do cartaz.",
                   "titulo": "A receita e o bolo",
-                  "quadro": "No projeto o título é uma parte separada.",
+                  "quadro": "O cartaz está salvo de dois jeitos: imagem única e projeto em camadas.",
                   "grupos": [
                     {
                       "nome": "Abra para editar",
@@ -89,14 +90,15 @@
                       "nome": "Ao terminar",
                       "opcoes": ["Substituir o projeto", "Apagar a figura", "Exportar uma cópia"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "versao",
                   "planos": [[1, 2]],
-                  "ajuste": "A imagem tem uma camada só. Procure o projeto para editar o título.",
-                  "tente": "Escolha uma cópia para mostrar e preserve a versão editável.",
+                  "ajuste": "Nessa imagem, o título está grudado no desenho. Qual arquivo deixa mexer só nele?",
+                  "tente": "Você abriu o arquivo certo. Agora, ao terminar: o projeto continua para a próxima correção?",
                   "explanation": "O título mudou no projeto. A nova imagem está pronta para mostrar e o projeto continua editável."
                 }
               }

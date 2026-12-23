@@ -1,6 +1,6 @@
 # Aula 4 · Frações com um inteiro de referência
 
-Achar uma fração de uma quantidade dizendo qual é o inteiro em cada passo, inclusive quando o que sobrou vira o novo inteiro. · Faça você: A barra tem 12 peças. Use a metade: corte a barra em 2 partes iguais. Depois, outro caso: Agora são 24 peças. Use a metade, depois um terço do que restou. · Plano do jogo: Usar a metade · Terço do resto · Contar o que sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Achar uma fração de uma quantidade dizendo qual é o inteiro em cada passo, inclusive quando o que sobrou vira o novo inteiro. · Faça você: Corte a barra em duas partes iguais e use uma delas. Depois, outro caso: Agora outra barra: use a metade e, depois, um terço do que restou. · Plano do jogo: Usar a metade · Terço do resto · Contar o que sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/04-fracoes.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

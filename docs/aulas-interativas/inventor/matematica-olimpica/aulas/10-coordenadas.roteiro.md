@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
 1. **Como no vídeo:** A está em (0, 0). Leve o ponto até B = (12, 16). Cada quadrado vale 4. Rever: “No vídeo: o primeiro número diz quanto andar para a direita, e o segundo, quanto subir. A reta é mais curta que o caminho pela malha.”
-2. **Agora outro caso:** Agora cada quadrado vale 8. Leve o ponto até B = (24, 32) e ache AB. Rever: “No vídeo: quando o triângulo é ampliado, todos os lados crescem na mesma proporção.”
+2. **Agora outro caso:** Agora cada quadrado vale 8. Leve o ponto até B = (24, 32). Rever: “No vídeo: quando o triângulo é ampliado, todos os lados crescem na mesma proporção.”
 
 **Verificação da apostila:** A=(0,0) e B=(24,32). Qual é a distância AB? Referência para quem acompanha: Pitágoras: raiz de 576+1024=40.
 

@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um contrato didático cobra juros simples de 18% ao ano sobre R$ 800 por oito meses. Sem outros custos. Use um ano de doze meses.",
+              "rever": "Juros simples de 18% ao ano sobre R$ 800, por oito meses. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -73,8 +73,8 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 93200,
-                  "variacao": "Confira a conta. Cada mês acrescenta o mesmo valor. Quantos meses são agora?",
-                  "ajuste": "Confira o quadro. A taxa e o prazo estão na mesma unidade? Sobre qual valor os juros de cada mês são calculados?",
+                  "variacao": "Teste o seu montante: tire dele o capital e divida pelos meses. Sobra o mesmo juro de cada mês?",
+                  "ajuste": "Confira a unidade de cada espaço: um pede taxa por mês, outro juros em reais e outro o total.",
                   "tente": "Identifique a condição necessária para preservar um acréscimo constante.",
                   "explanation": "R$ 800 a 1,5% simples por mês geram R$ 96 em oito meses e R$ 132 em onze. Com capitalização, a base seria atualizada a cada mês."
                 }
@@ -83,7 +83,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Duas simulações começam em R$ 600 a 5% por período. A usa juros simples e B, compostos. Não há aportes nem custos.",
+              "rever": "R$ 600 a 5% por período: A em juros simples e B em compostos. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -134,8 +134,8 @@
                   "fim": 0,
                   "previsao": 1,
                   "revisao": 69458,
-                  "variacao": "Confira a conta. Parta do último saldo de B. Arredonde para centavos só no fim.",
-                  "ajuste": "Confira o quadro. Em cada coluna, sobre qual valor os 5% são calculados?",
+                  "variacao": "Teste o seu saldo: divida-o pelo saldo anterior de B. O resultado deve ser o fator de um período.",
+                  "ajuste": "Compare as duas linhas do período 2. Qual valor saiu de A e qual saiu de B?",
                   "tente": "Teste cada fórmula na segunda linha de B. Qual reproduz o valor da planilha?",
                   "explanation": "R$ 661,50 vezes 1,05 dão 694,575 reais. Arredondando para centavos, o saldo é R$ 694,58. O crescimento simples chegaria a R$ 690. A diferença vem dos juros incorporados."
                 }

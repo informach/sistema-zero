@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A caixa aguenta 4 kg e já tem 3235 g. Primeiro, tudo em gramas: 4 kg são quantos gramas?",
+                "prompt": "Primeiro, tudo em gramas: 4 kg são quantos gramas?",
                 "hints": [
                   "1 kg são 1000 g.",
                   "Ponha pesos até o ponteiro chegar na linha vermelha."

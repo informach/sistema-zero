@@ -26,14 +26,14 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. Exemplo de poupança. Depósito no dia 5. Aniversário no dia 5 do mês seguinte.",
+              "rever": "Um adulto guardou dinheiro na poupança no dia 5 e olhou o calendário até o aniversário. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance até o aniversário. Depois confira o dia 20.",
+                "prompt": "Avance o calendário até o aniversário.",
                 "hints": [
                   "No dia vinte, observe a linha do crédito.",
-                  "Poupar é um hábito. Poupança é o nome de uma aplicação."
+                  "Poupar é o que você faz. Poupança é onde o dinheiro fica."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
@@ -76,29 +76,29 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. No Tesouro, Educa+ prevê renda para estudos por 5 anos. RendA+ prevê renda por 20 anos.",
+              "rever": "Um título do Tesouro pode ter um objetivo, como o Educa Mais, para os estudos. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Organize os planos de acordo com o tempo de renda.",
+                "prompt": "Leve cada objetivo para o seu título.",
                 "hints": [
                   "Compare os anos que aparecem no quadro.",
-                  "Lembre quem emite os títulos do Tesouro Nacional."
+                  "Siga a seta do vídeo: para onde vai o dinheiro?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 20,
                   "depois": "Quem recebe o empréstimo nesses dois títulos públicos?",
                   "leituras": [
-                    "No Tesouro, Educa+ prevê renda para estudos por 5 anos. RendA+ prevê renda por 20 anos. Cartões. Estudos por 5 anos, Renda por 20 anos. Grupos. RendA+, Educa+.",
+                    "No Tesouro, o Educa Mais prevê renda para estudos por 5 anos. O Renda Mais prevê renda por 20 anos. Cartões. Estudos por 5 anos, Renda por 20 anos. Grupos. Renda Mais, Educa Mais.",
                     "A escola ou A família ou O governo federal."
                   ],
                   "figura": "treasury",
-                  "consulta": "No Tesouro, Educa+ prevê renda para estudos por 5 anos. RendA+ prevê renda por 20 anos.",
+                  "consulta": "No Tesouro, o Educa Mais prevê renda para estudos por 5 anos. O Renda Mais prevê renda por 20 anos.",
                   "painel": {
                     "tipo": "pares",
                     "itens": ["Estudos por 5 anos", "Renda por 20 anos"],
-                    "destinos": ["RendA+", "Educa+"]
+                    "destinos": ["Renda Mais", "Educa Mais"]
                   },
                   "respostas": ["A escola", "A família", "O governo federal"]
                 },
@@ -107,8 +107,8 @@
                   "cena": 20,
                   "inicio": [1, 0],
                   "fim": 2,
-                  "ajuste": "Procure o nome ligado aos estudos. O outro plano dura vinte anos.",
-                  "tente": "O objetivo é estudar ou receber renda. Quem emitiu o título foi o Tesouro.",
+                  "ajuste": "Leia na legenda quantos anos dura cada título.",
+                  "tente": "O objetivo muda de um título para outro. Siga a seta do dinheiro.",
                   "explanation": "O governo federal recebe o empréstimo. O prazo e a forma de pagar mudam de um título para outro."
                 }
               }

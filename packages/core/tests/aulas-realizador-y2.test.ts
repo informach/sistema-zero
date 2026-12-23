@@ -571,7 +571,7 @@ describe('aulas do Realizador, grupo y2 (R06 e R10 caminhos, R14 duração)', ()
     passo(
       c,
       { ...x, registro: [2, 2] },
-      'Isso: cada trecho até (1,1) segue por cada trecho depois. Quanto dá 2 × 2?',
+      'Isso: cada trecho até (1,1) segue por cada trecho depois. Quantos caminhos passam por ele?',
       ['etapa-2'],
     )
     passo(

@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Com 18 quadradinhos, que retângulos dá para fazer? 1 × 18 já está na lista. Mude as linhas e guarde.",
+                "prompt": "Que retângulos dá para fazer com 18 quadradinhos? Mude as linhas e guarde cada um.",
                 "hints": ["Mude as linhas uma de cada vez.", "Guarde cada retângulo novo."],
                 "config": {
                   "mechanic": "aula_con_retangulos",
@@ -68,28 +68,28 @@
                       "erros": [
                         {
                           "valor": 18,
-                          "fala": "18 são os quadradinhos de dentro. Some os 4 lados: 2 + 9 + 2 + 9."
+                          "fala": "18 são os quadradinhos de dentro. O contorno soma os 4 lados."
                         },
                         {
                           "valor": 11,
-                          "fala": "Isso é só a metade. Some os 4 lados: 2 + 9 + 2 + 9."
+                          "fala": "Isso é só a metade. Some os 4 lados."
                         }
                       ],
-                      "outro": "Some os 4 lados: 2 + 9 + 2 + 9."
+                      "outro": "Some os 4 lados do 2 × 9."
                     },
                     {
                       "certo": 18,
                       "erros": [
                         {
                           "valor": 9,
-                          "fala": "Isso é só a metade. Some os 4 lados: 3 + 6 + 3 + 6."
+                          "fala": "Isso é só a metade. Some os 4 lados."
                         },
                         {
                           "valor": 6,
-                          "fala": "6 é só um lado. Some os 4 lados: 3 + 6 + 3 + 6."
+                          "fala": "6 é só um lado. Some os 4 lados."
                         }
                       ],
-                      "outro": "Some os 4 lados: 3 + 6 + 3 + 6."
+                      "outro": "Some os 4 lados do 3 × 6."
                     }
                   ],
                   "explanation": "Isso! 3 × 6 tem o menor contorno: 18. Conferimos todas as escolhas.",
@@ -160,28 +160,28 @@
                       "erros": [
                         {
                           "valor": 21,
-                          "fala": "21 são os quadradinhos de dentro. Some os 4 lados: 1 + 21 + 1 + 21."
+                          "fala": "21 são os quadradinhos de dentro. O contorno soma os 4 lados."
                         },
                         {
                           "valor": 22,
-                          "fala": "Isso é só a metade. Some os 4 lados: 1 + 21 + 1 + 21."
+                          "fala": "Isso é só a metade. Some os 4 lados."
                         }
                       ],
-                      "outro": "Some os 4 lados: 1 + 21 + 1 + 21."
+                      "outro": "Some os 4 lados do 1 × 21."
                     },
                     {
                       "certo": 20,
                       "erros": [
                         {
                           "valor": 21,
-                          "fala": "21 são os quadradinhos de dentro. Some os 4 lados: 3 + 7 + 3 + 7."
+                          "fala": "21 são os quadradinhos de dentro. O contorno soma os 4 lados."
                         },
                         {
                           "valor": 10,
-                          "fala": "Isso é só a metade. Some os 4 lados: 3 + 7 + 3 + 7."
+                          "fala": "Isso é só a metade. Some os 4 lados."
                         }
                       ],
-                      "outro": "Some os 4 lados: 3 + 7 + 3 + 7."
+                      "outro": "Some os 4 lados do 3 × 7."
                     }
                   ],
                   "explanation": "Isso! Com 21 só há 1 × 21 e 3 × 7: o menor contorno é 20. A lista completa prova.",

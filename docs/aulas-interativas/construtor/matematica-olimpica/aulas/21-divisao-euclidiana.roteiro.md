@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos.
 
-1. **Como no vídeo:** Qual é o resto de 1125 dividido por 7? Tire grupos de 7 do estoque. Rever: “No vídeo: primeiro, os grupos grandes; quando não couber mais, os grupos menores.”
-2. **Agora outro caso:** Agora 950 dividido por 6. Tire os grupos e digite só o resto. Rever: “No vídeo: o resto é sempre menor que o grupo, senão caberia mais um.”
+1. **Como no vídeo:** Qual é o resto? Tire grupos de 7 do estoque. Rever: “No vídeo: primeiro, os grupos grandes; quando não couber mais, os grupos menores.”
+2. **Agora outro caso:** Agora tire os grupos e digite só o resto. Rever: “No vídeo: o resto é sempre menor que o grupo, senão caberia mais um.”
 
 **Verificação da apostila:** Qual é o resto de 1125 dividido por 7? Referência para quem acompanha: 1125=7×160+5.
 

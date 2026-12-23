@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O maior é o menor ampliado e girado. Toque num lado do menor e no lado que corresponde a ele no maior.",
+                "prompt": "O maior é o menor ampliado e girado. Ligue cada lado do menor ao seu par no maior.",
                 "hints": ["Ligue cada lado do menor ao lado do maior que é o dobro dele."],
                 "config": {
                   "mechanic": "aula_arq_semelhanca",
@@ -56,7 +56,8 @@
                       "O lado dobrou: a área soma 2, fica 6 + 2.",
                       "O lado dobrou: a área fica 3 vezes maior, pelos 3 lados."
                     ]
-                  }
+                  },
+                  "pedidoCurto": true
                 },
                 "solution": {
                   "mechanic": "aula_arq_semelhanca",

@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um banco emite LCI. Uma cooperativa capta via RDC. Uma empresa emite debêntures e ações. Os quatro papéis aparecem no mesmo aplicativo.",
+              "rever": "Quatro papéis aparecem no mesmo aplicativo, mas cada um vem de um emissor. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Associe os instrumentos de dívida aos emissores.",
+                "prompt": "Ligue cada aplicação a quem fica devendo. Uma peça sobra.",
                 "hints": [
                   "Diferencie credor de sócio mesmo quando o aplicativo é o mesmo.",
                   "Depois da troca, a debênture ainda existe? O que entrou no lugar dela?",
@@ -39,7 +39,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 21,
-                  "depois": "Qual é a evidência decisiva?",
+                  "depois": "O que separa a ação dos outros papéis?",
                   "titulo": "Quem deve a quem?",
                   "consulta": "Um banco emite LCI. Uma cooperativa capta via RDC. Uma empresa emite debêntures e ações. Os quatro papéis aparecem no mesmo aplicativo.",
                   "painel": {
@@ -82,13 +82,13 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. CDB de R$ 185 mil e RDB de R$ 95 mil, com juros, em bancos do mesmo conglomerado. Use só o limite ordinário do FGC de R$ 250 mil por titular e grupo. Considere os dois depósitos elegíveis.",
+              "rever": "Uma pessoa tem dois depósitos em bancos do mesmo grupo e confere a garantia. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Organize os valores diante do limite do FGC.",
+                "prompt": "Some os depósitos e separe o que fica dentro e acima do limite.",
                 "hints": [
-                  "Confira se os dois bancos são do mesmo grupo antes de aplicar o limite.",
+                  "Veja se os dois bancos são do mesmo grupo antes de aplicar o limite.",
                   "Em grupos diferentes, cada depósito tem o seu limite? Compare.",
                   "Separe a instituição que vende o produto da regra que garante o depósito."
                 ],
@@ -113,7 +113,7 @@
                     "Opção 1. Produto, emissor e limites precisam ser verificados. Opção 2. Usar dois bancos cobre qualquer produto. Opção 3. Toda ação é um depósito elegível."
                   ],
                   "previsao": {
-                    "pergunta": "Quanto excede esse limite?",
+                    "pergunta": "Quanto passa do limite do FGC?",
                     "opcoes": ["R$ 30 mil", "R$ 95 mil", "Nada"]
                   },
                   "revisao": {
@@ -129,7 +129,7 @@
                   "previsao": 0,
                   "revisao": 1,
                   "variacao": "Teste a mudança. Em grupos diferentes, cada depósito tem o seu limite? Compare.",
-                  "ajuste": "Confira o quadro. Confira se os dois bancos são do mesmo grupo antes de aplicar o limite.",
+                  "ajuste": "Confira o quadro. Veja se os dois bancos são do mesmo grupo antes de aplicar o limite.",
                   "tente": "Separe a instituição que vende o produto da regra que garante o depósito.",
                   "explanation": "No primeiro caso, R$ 280 mil superam o limite em R$ 30 mil. No segundo, cada valor fica abaixo dele. Há outros critérios e limite global. Cooperativas têm regras próprias do FGCoop."
                 }

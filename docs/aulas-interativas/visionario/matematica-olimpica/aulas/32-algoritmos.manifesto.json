@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A máquina divide por 3 e depois soma 14. Saiu 39. Qual era a entrada? Desfaça um passo.",
+                "prompt": "Saiu 39. Qual era a entrada? Desfaça um passo da máquina.",
                 "hints": [
                   "Leia a máquina na ordem em que ela rodou. Qual operação desfaz cada passo?"
                 ],
@@ -85,7 +85,7 @@
                           "fala": "O ÷ 3 foi o 1º passo. Do fim para o começo, o + 14 vem antes."
                         }
                       ],
-                      "outro": "Confira: 39 menos 14."
+                      "outro": "Confira: que conta desfaz o + 14?"
                     },
                     {
                       "certo": 75,
@@ -142,7 +142,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Nova máquina: − 6 e depois × 4. Saiu 92. Desfaça os passos e ache a entrada.",
+                "prompt": "Nova máquina: − 6 e depois × 4. Saiu 92: desfaça os passos.",
                 "hints": [
                   "Desfaça do fim para o começo e confira rodando a máquina para a frente."
                 ],

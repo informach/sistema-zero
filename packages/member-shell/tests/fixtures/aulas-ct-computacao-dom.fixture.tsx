@@ -26,7 +26,7 @@ for (let aula = 1; aula <= 14; aula++) {
         throw Error(file)
       const el = document.createElement('div')
       document.body.append(el)
-      const root = createRoot(el)
+      let root = createRoot(el)
       let state = createFaiscaGameState(config)
       let marks = new Set<string>()
       const results: string[] = []
@@ -60,6 +60,21 @@ for (let aula = 1; aula <= 14; aula++) {
         await act(async () => b.click())
       }
       await act(async () => render())
+
+      // O Ver exemplo mostra o plano da cena (config.exemplo), não o plano aceito.
+      if (config.exemplo && !['grade', 'lista', 'bits', 'som'].includes(config.cena)) {
+        await toque('.mt-topo button')
+        await toque('.mt-ajuda button')
+        for (const [i, v] of config.exemplo.entries())
+          expect(
+            el
+              .querySelector('[data-grupo="' + i + '"][data-op="' + v + '"]')
+              ?.getAttribute('aria-pressed'),
+          ).toBe('true')
+        await act(async () => root.unmount())
+        root = createRoot(el)
+        await act(async () => render())
+      }
 
       try {
         const plano = solution.planos[0]!

@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Reconstrua as duas saídas e decida como verificar o conflito.",
+                "prompt": "Compare a resposta da regra com a do modelo.",
                 "hints": [
                   "A regra olha a medida. O modelo olha a maioria dos exemplos da sombra. O que cada um responde?",
                   "Se as duas saídas discordam, regar na hora tira a dúvida ou só escolhe uma delas?"
@@ -62,7 +62,7 @@
                   "cena": "modelo",
                   "planos": [[1, 0, 1]],
                   "ajuste": "Compare 40% com o limite da regra. Ele está abaixo?",
-                  "tente": "Conte os exemplos da sombra e verifique o caso real antes de agir.",
+                  "tente": "A saída da regra está certa. Agora conte os exemplos da sombra e pense no que fazer quando as duas discordam.",
                   "explanation": "A regra não alertou e o modelo indicou seca. A equipe precisa investigar as duas fontes."
                 }
               }
@@ -74,7 +74,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Encontre o grupo com menor acerto e proponha um novo teste.",
+                "prompt": "Compare o acerto nos dois grupos e proponha um teste novo.",
                 "hints": [
                   "Calcule a proporção de acertos em cada grupo.",
                   "Uma prova com as mesmas questões que você já estudou mede o quanto você aprendeu?"
@@ -106,7 +106,7 @@
                   "cena": "vies",
                   "planos": [[0, 1, 1]],
                   "ajuste": "Compare 9 em 10 com 3 em 6.",
-                  "tente": "Divida os acertos pelo total na sombra. E as fotos do novo teste, o modelo já viu?",
+                  "tente": "O grupo está certo. Agora divida os acertos pelo total na sombra. E as fotos do novo teste, o modelo já viu?",
                   "explanation": "O acerto caiu de 90% no sol para 50% na sombra. Testar fotos novas mede melhor a generalização."
                 }
               }

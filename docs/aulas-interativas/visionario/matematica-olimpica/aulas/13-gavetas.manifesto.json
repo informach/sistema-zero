@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Quantas peças garantem 4 numa caixa, com 3 caixas? Monte o pior caso: 3 em cada.",
+                "prompt": "Quantas peças garantem 4 numa mesma caixa? Comece pelo pior caso.",
                 "hints": [
                   "Espalhe: ponha nas caixas por igual, sem deixar 4 numa.",
                   "Toque numa caixa para pôr a próxima peça."
@@ -93,7 +93,7 @@
                     }
                   ],
                   "falas": [
-                    "Quantas peças garantem 4 numa caixa, com 3 caixas? Monte o pior caso: 3 em cada.",
+                    "Quantas peças garantem 4 numa mesma caixa? Comece pelo pior caso.",
                     "Todas com 3: é o pior caso. Registre quantas peças há nas caixas.",
                     "Ainda nenhuma caixa com 4. Ponha mais uma.",
                     "Mais uma fez 4 numa caixa! Registre: quantas peças ao todo?"
@@ -124,7 +124,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 5 caixas e a meta é 2 numa. Pior caso: ponha sem deixar 2 numa. Toque na caixa para pôr.",
+                "prompt": "Agora a meta é 2 numa caixa. Ponha peças sem deixar 2 em nenhuma.",
                 "hints": [
                   "Uma peça em cada caixa, sem repetir caixa.",
                   "Com todas com uma, o que faz a próxima peça?"
@@ -181,7 +181,7 @@
                     }
                   ],
                   "falas": [
-                    "Agora 5 caixas e a meta é 2 numa. Pior caso: ponha sem deixar 2 numa. Toque na caixa para pôr.",
+                    "Agora a meta é 2 numa caixa. Ponha peças sem deixar 2 em nenhuma.",
                     "Todas com uma: é o pior caso. E a próxima peça?",
                     "Com mais uma, uma caixa ficou com 2! Quantas peças garantem 2?"
                   ],

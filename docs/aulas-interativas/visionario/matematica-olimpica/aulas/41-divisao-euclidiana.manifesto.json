@@ -126,7 +126,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 2026 dividido por 7. Tire os grupos e digite só o resto.",
+                "prompt": "Agora 2026 dividido por 7. Tire os grupos de 7 do estoque.",
                 "hints": ["Tire 100 grupos de 7, depois grupos de 10, depois de 1. O que sobra?"],
                 "config": {
                   "mechanic": "aula_con_divisao",

@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Juntos são 31; o maior tem o pedaço 17 a mais. Tire o pedaço: arraste, toque nele ou no botão.",
+                "prompt": "Tire o pedaço da diferença: arraste, toque nele ou use o botão.",
                 "hints": [
                   "Sem o pedaço da diferença, sobram duas barras iguais. Comece tirando o pedaço."
                 ],
@@ -69,7 +69,7 @@
                       "erros": [
                         {
                           "valor": 48,
-                          "fala": "O pedaço sai da soma: 31 menos 17, não mais."
+                          "fala": "O pedaço sai da soma: tire, não some."
                         }
                       ],
                       "outro": "Tire a diferença da soma: o que sobra são as duas barras iguais."
@@ -83,7 +83,7 @@
                       "erros": [
                         {
                           "valor": 7,
-                          "fala": "7 é o menor. O maior tem o pedaço 17 a mais."
+                          "fala": "7 é o menor. Falta devolver o pedaço ao maior."
                         },
                         {
                           "valor": 17,
@@ -148,7 +148,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora somam 38 e a diferença é 12. Tire o pedaço e descubra o maior.",
+                "prompt": "Agora soma 38 e diferença 12. Comece tirando o pedaço.",
                 "hints": [
                   "Tire o pedaço, reparta o que sobra entre as duas barras e devolva o pedaço ao maior."
                 ],

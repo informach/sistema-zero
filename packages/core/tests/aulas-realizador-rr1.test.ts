@@ -1793,7 +1793,7 @@ describe('R18 e R30 · a 6ª moldura, o raio e a tabela sem proibido (aula_con_t
       ],
       [
         { casas: cheiaTabela30 },
-        'Tabela pronta: 5 linhas de 3. Registro: 5 × 3 é igual a quanto?',
+        'Tabela pronta. Complete o registro: quantos pares ao todo?',
         ['etapa-2'],
       ],
       [

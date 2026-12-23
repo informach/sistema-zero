@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-1. **Como no vídeo:** Monte o desenho de "2 peças iguais e mais 2 somam 12": leve os blocos para baixo do total. Rever: “No vídeo: o que foi somado por último sai primeiro.”
-2. **Agora outro caso:** Agora 2 peças iguais e mais 4 somam 10. Monte o desenho, tire as unidades e diga quanto vale cada peça. Rever: “No vídeo: o desenho guarda os números da pergunta.”
+1. **Como no vídeo:** Monte o desenho da relação: leve os blocos para baixo do total. Rever: “No vídeo: o que foi somado por último sai primeiro.”
+2. **Agora outro caso:** Agora monte o desenho da nova relação, embaixo do total. Rever: “No vídeo: o desenho guarda os números da pergunta.”
 
 **Verificação da apostila:** Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça? Referência para quem acompanha: Retire 4: sobram 8; divida por duas peças: 4.
 

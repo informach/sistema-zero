@@ -238,7 +238,7 @@
                         },
                         {
                           "valor": 9,
-                          "fala": "3 × 3 não conta caminhos: cada caminho chega por uma entrada. Some."
+                          "fala": "Multiplicar as entradas não conta caminhos: cada caminho chega por uma entrada só. Some."
                         }
                       ],
                       "outro": "Some as duas entradas: a de baixo e a da esquerda."
@@ -256,7 +256,7 @@
                         },
                         {
                           "valor": 24,
-                          "fala": "4 × 6 não conta caminhos: cada caminho chega por uma entrada. Some."
+                          "fala": "Multiplicar as entradas não conta caminhos: cada caminho chega por uma entrada só. Some."
                         }
                       ],
                       "outro": "Some as duas entradas: a de baixo e a da esquerda."
@@ -278,7 +278,7 @@
                         },
                         {
                           "valor": 50,
-                          "fala": "5 × 10 não conta caminhos: cada caminho chega por uma entrada. Some."
+                          "fala": "Multiplicar as entradas não conta caminhos: cada caminho chega por uma entrada só. Some."
                         }
                       ],
                       "outro": "Some as duas entradas: a de baixo e a da esquerda."

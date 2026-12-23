@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Recupere a versão aprovada no dia 8 num formato que ainda dê para editar, sem perder o original.",
+                "prompt": "Recupere a versão aprovada no dia 8 para editar, sem perder o original.",
                 "hints": [
                   "Compare dia e tipo, não só a data.",
                   "Qual opção deixa a versão aprovada disponível?"
@@ -50,14 +50,15 @@
                       "nome": "Salvar",
                       "opcoes": ["Substituir original", "Duplicar e renomear"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "versoes",
                   "planos": [[2, 1]],
                   "ajuste": "Só uma versão reúne o dia pedido e as camadas.",
-                  "tente": "Editar por cima da única versão elimina a cópia de referência.",
+                  "tente": "A versão certa está aberta. Agora, ao salvar: o original aprovado continua guardado?",
                   "explanation": "A v1 ficou intacta. A nova cópia está pronta para editar."
                 }
               }
@@ -69,7 +70,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Compacte a faixa e reconstrua os oito pixels.",
+                "prompt": "Compacte a faixa em grupos de cor e reconstrua o desenho.",
                 "hints": [
                   "Procure o primeiro ponto onde a cor muda.",
                   "Há dois grupos azuis separados."
@@ -80,6 +81,10 @@
                   "historia": "Na festa junina, o Dedé precisa mandar por mensagem as cores de um varal: amarela, amarela, amarela, amarela, vermelha, vermelha, vermelha, amarela, amarela. Escrever uma por uma dá trabalho. Então ele escreveu cada grupo seguido da mesma cor: 4 amarelas, 3 vermelhas, 2 amarelas. As amarelas do fim são outro grupo, porque a vermelha ficou no meio. Isso é compactar: guardar a mesma informação com menos símbolos. E sem perda: quem recebe consegue montar o varal de novo. Quantas bandeirinhas tem o varal inteiro? Diga em voz alta. Nove: quatro, mais três, mais duas. E num varal em que cada bandeirinha tem uma cor diferente da vizinha, esse jeito ainda economiza símbolos? Agora é a sua vez: recupere a versão certa do arquivo da missão e, depois, compacte uma faixa de pixels sem perda.",
                   "titulo": "Nove bandeirinhas em três grupos",
                   "quadro": "A é azul. B é branco. Conte grupos contínuos, da esquerda para a direita.",
+                  "previsao": {
+                    "nome": "O desenho reconstruído terá quantos pixels?",
+                    "opcoes": ["6", "8", "10"]
+                  },
                   "grupos": [
                     {
                       "nome": "Primeiro grupo A",
@@ -94,17 +99,14 @@
                       "opcoes": ["2", "3", "4"]
                     }
                   ],
-                  "previsao": {
-                    "nome": "O desenho reconstruído terá quantos pixels?",
-                    "opcoes": ["6", "8", "10"]
-                  }
+                  "exemplo": [0, 0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "compactar",
                   "planos": [[1, 1, 1]],
                   "ajuste": "O primeiro grupo termina quando aparece o branco.",
-                  "tente": "Confira a troca de cor e conte o último grupo sem juntar os dois azuis.",
+                  "tente": "O primeiro grupo está certo. Agora conte o branco e o último azul, sem juntar os dois azuis.",
                   "explanation": "A3 B2 A3 usa seis símbolos sem espaços e recupera os oito pixels originais."
                 }
               }

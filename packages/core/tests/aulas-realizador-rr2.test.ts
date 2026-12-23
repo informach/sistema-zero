@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { AULAS_ARQUITETO_BASE } from '../src/activity-games/aulas-arquiteto'
-import { AULAS_INVENTOR } from '../src/activity-games/aulas-inventor'
+import { AULAS_INVENTOR_BASE } from '../src/activity-games/aulas-inventor'
 import { AULAS_REALIZADOR_BASE } from '../src/activity-games/aulas-realizador'
 import { AULAS_VISIONARIO_BASE } from '../src/activity-games/aulas-visionario'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
@@ -86,8 +86,8 @@ const AULAS: Readonly<
     }>
   >
 > = {
-  11: { catalogo: AULAS_INVENTOR, base: 12, mecanica: 'aula_con_area' },
-  17: { catalogo: AULAS_INVENTOR, base: 12, mecanica: 'aula_con_area' },
+  11: { catalogo: AULAS_INVENTOR_BASE, base: 12, mecanica: 'aula_con_area' },
+  17: { catalogo: AULAS_INVENTOR_BASE, base: 12, mecanica: 'aula_con_area' },
   20: { catalogo: AULAS_ARQUITETO_BASE, base: 11, mecanica: 'aula_con_porcento' },
   22: { catalogo: AULAS_ARQUITETO_BASE, base: 7, mecanica: 'aula_inv_restos' },
   23: { catalogo: AULAS_ARQUITETO_BASE, base: 8, mecanica: 'aula_inv_paridade' },
@@ -1412,7 +1412,7 @@ describe('aulas do Realizador, grupo rr2 (as que reaproveitam brinquedos)', () =
       if (!daBase) throw new Error(`Sem base: ${chave}`)
       // Do Inventor, o momento como o Realizador o conhecia: o caso de antes do caso próprio do Inventor.
       const base =
-        dados.catalogo === AULAS_INVENTOR
+        dados.catalogo === AULAS_INVENTOR_BASE
           ? comoAntesDoInventor(daBase, dados.base, m as 1 | 2)
           : daBase
       const mudou = MUDOU[chave] ?? {}
@@ -1421,7 +1421,7 @@ describe('aulas do Realizador, grupo rr2 (as que reaproveitam brinquedos)', () =
         expect(item.hints).toEqual(base.hints)
         // Da base do Inventor, o "No vídeo:" de antes da revisão flat 2D do Inventor (22/12/2026).
         expect(item.rever).toBe(
-          dados.catalogo === AULAS_INVENTOR
+          dados.catalogo === AULAS_INVENTOR_BASE
             ? (REVER_ANTES_DO_INVENTOR_FLAT2D[dados.base]?.[m - 1] as never)
             : base.rever,
         )
@@ -1706,7 +1706,7 @@ describe('R17 · o contorno medido de aula_con_area (`mede: contorno`)', () => {
   })
 
   test('a opção fica desligada nas outras aulas; com ela, o contorno e um canto são exigidos', () => {
-    for (const curso of [AULAS_INVENTOR[12], RR2_AULAS[11]])
+    for (const curso of [AULAS_INVENTOR_BASE[12], RR2_AULAS[11]])
       for (const item of curso ?? []) expect(item.config).not.toHaveProperty('mede')
     const semContador = { ...m1.config, contorno: undefined }
     expect(FaiscaGameConfigSchema.safeParse(semContador).success).toBe(false)

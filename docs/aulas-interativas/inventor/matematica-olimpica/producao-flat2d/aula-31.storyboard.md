@@ -1,6 +1,6 @@
 # Aula 31 · Semanas, meses e intervalos de tempo
 
-Achar quanto de um intervalo passa de uma hora marcada cortando o tempo no marco: primeiro quanto falta até ele, depois o que sobra do total. · Faça você: O ensaio começa às 8h30 e dura 150 minutos. Em quantos minutos passa das 9h? Ande até as 9h. Aposta antes de começar: O ensaio passa das 9h por mais ou menos de 1 hora? Depois, outro caso: O filme começa às 14h45 e dura 120 minutos. Em quantos minutos passa das 15h? · Plano do jogo: Até as 9h · O que passa das 9h · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Achar quanto de um intervalo passa de uma hora marcada cortando o tempo no marco: primeiro quanto falta até ele, depois o que sobra do total. · Faça você: O ensaio das 8h30 dura 150 minutos. Quantos minutos passam das 9h? Ande até as 9h. Aposta antes de começar: O ensaio passa das 9h por mais ou menos de 1 hora? Depois, outro caso: O filme das 14h45 dura 120 minutos. Quantos minutos passam das 15h? · Plano do jogo: Até as 9h · O que passa das 9h · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/31-calendario.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

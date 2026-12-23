@@ -53,7 +53,8 @@
                       "Porque 0 − 8 = 8.",
                       "Em cada ordem, tira o menor do maior."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_trocas",
@@ -75,7 +76,7 @@
                       "erros": [
                         {
                           "valor": 2243,
-                          "fala": "Para conferir, some: 3625 mais 1382."
+                          "fala": "Para conferir, some o resultado com o número de baixo."
                         }
                       ],
                       "outro": "Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima."
@@ -124,7 +125,8 @@
                       "4535 + 2468 reconstrói 7003.",
                       "Nos milhares, 7 − 2 = 5."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_trocas",
@@ -152,7 +154,7 @@
                       "erros": [
                         {
                           "valor": 2067,
-                          "fala": "Para conferir, some: 4535 mais 2468."
+                          "fala": "Para conferir, some o resultado com o número de baixo."
                         }
                       ],
                       "outro": "Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima."

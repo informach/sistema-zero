@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um contrato de R$ 750 cobra juros simples de 24% ao ano por cinco meses. O ano tem doze meses. Não há pagamentos intermediários nem outras cobranças.",
+              "rever": "Juros simples de 24% ao ano sobre R$ 750, por cinco meses. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -74,8 +74,8 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 85500,
-                  "variacao": "Confira a conta. Cada mês acrescenta o mesmo valor. Quantos meses são agora?",
-                  "ajuste": "Confira o quadro. A taxa e o prazo estão na mesma unidade? Sobre qual valor os juros de cada mês são calculados?",
+                  "variacao": "Teste o seu total: tire dele o capital e divida pelos meses. Sobra o mesmo juro de cada mês?",
+                  "ajuste": "Confira a unidade de cada espaço: um pede taxa por mês, outro juros em reais e outro o total.",
                   "tente": "Confira se a base permanece fixa.",
                   "explanation": "A taxa simples é 2% ao mês, ou R$ 15 sobre R$ 750. Em cinco meses os juros são R$ 75. Em sete, chegam a R$ 105, para um total de R$ 855."
                 }
@@ -84,7 +84,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Duas simulações começam em R$ 800 a 2% ao mês. A usa juros simples. B incorpora os juros todo mês. Não há outros fluxos.",
+              "rever": "R$ 800 a 2% ao mês: A em juros simples e B incorpora os juros todo mês. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -122,7 +122,7 @@
                   "revisao": {
                     "pergunta": "No fim do mês 3, quanto B terá a mais que A? Arredonde a diferença só no final para centavos.",
                     "unidade": "R$",
-                    "modelo": "Diferença = saldo de B no mês 2 × 1,02 − (800 + 3 × 16)."
+                    "modelo": "Diferença = saldo de B no mês 3 − saldo de A no mês 3. B multiplica o saldo anterior e A soma juros fixos."
                   }
                 },
                 "solution": {
@@ -132,8 +132,8 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 97,
-                  "variacao": "Confira a conta. Mantenha as casas decimais até subtrair os saldos finais.",
-                  "ajuste": "Confira o quadro. Em cada coluna, sobre qual valor os 2% são calculados?",
+                  "variacao": "Teste a sua diferença: ela deve crescer de um mês para o outro. Compare com a do mês 2.",
+                  "ajuste": "Compare as duas linhas do mês 2. Qual valor saiu de A e qual saiu de B?",
                   "tente": "Teste cada fórmula numa linha de B. Qual reproduz o valor da planilha?",
                   "explanation": "No primeiro mês, ambas chegam a R$ 816. No segundo, B já supera A em R$ 0,32. No terceiro, B chega a 848,9664 reais e A a R$ 848. A diferença arredondada é R$ 0,97."
                 }

@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Depósito único na poupança em 8 de maio. O rendimento é creditado no mesmo dia do mês seguinte, se o dinheiro ficar na conta até lá.",
+              "rever": "Um depósito na poupança pode ficar até o aniversário ou sair antes. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Organize as datas dos dois caminhos.",
+                "prompt": "Coloque cada data no seu momento.",
                 "hints": [
                   "Observe o mês e o dia. Uma retirada total encerra o caminho antecipado.",
                   "Compare a regra do ciclo com o momento em que se pode pedir o dinheiro."
@@ -75,11 +75,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Em uma simulação, Educa+ e RendA+ começam a pagar no mesmo ano. Educa+ prevê renda mensal por 5 anos e RendA+ por 20. São títulos públicos federais.",
+              "rever": "Dois títulos públicos pagam uma renda por mês, por prazos diferentes. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Converta os prazos e identifique o emissor.",
+                "prompt": "Ligue os prazos em meses e quem emite os títulos.",
                 "hints": [
                   "Cada ano tem doze meses. Não confunda o distribuidor com quem recebe o empréstimo.",
                   "O número de pagamentos e o valor mensal são informações diferentes."
@@ -87,7 +87,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 20,
-                  "depois": "Podemos concluir que o segundo plano paga quatro vezes mais dinheiro?",
+                  "depois": "Dá para dizer que o RendA+ paga quatro vezes mais dinheiro?",
                   "titulo": "Quando começa a renda?",
                   "consulta": "Em uma simulação, Educa+ e RendA+ começam a pagar no mesmo ano. Educa+ prevê renda mensal por 5 anos e RendA+ por 20. São títulos públicos federais.",
                   "painel": {

@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois.
 
-1. **Como no vídeo:** A caixa aguenta 6 kg e já tem 5650 g. Primeiro: 6 kg são quantos gramas? Rever: “No vídeo: um quilo são mil gramas.”
-2. **Agora outro caso:** Agora a caixa aguenta 2 kg e já tem 1700 g. 2 kg são quantos gramas? Rever: “No vídeo: troque tudo para gramas e complete o que falta até o limite.”
+1. **Como no vídeo:** Quanto ainda cabe na caixa? Comece trocando os quilos por gramas. Rever: “No vídeo: um quilo são mil gramas.”
+2. **Agora outro caso:** Quanto ainda cabe nesta caixa? Troque os quilos por gramas primeiro. Rever: “No vídeo: troque tudo para gramas e complete o que falta até o limite.”
 
 **Verificação da apostila:** Uma caixa suporta 6 kg. Já contém 5650 g. Quantos gramas ainda pode receber? Referência para quem acompanha: O limite é 6000 g; subtraindo a massa presente, sobram 350 g.
 

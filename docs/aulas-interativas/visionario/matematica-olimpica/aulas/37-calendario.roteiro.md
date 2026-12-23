@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira.
 
-1. **Como no vídeo:** O campeonato começa às 20h48 e dura 144 minutos. Em quantos minutos passa das 21h? Ande até as 21h. Rever: “No vídeo: a hora cheia divide o intervalo em antes e depois dela. Até a hora cheia falta sessenta menos os minutos do relógio.”
-2. **Agora outro caso:** O trajeto de ônibus começa às 17h42 e dura 198 minutos. Em quantos minutos passa das 18h? Rever: “No vídeo: conte o pedaço até a hora cheia e tire esse pedaço da duração inteira.”
+1. **Como no vídeo:** Quanto do campeonato passa das 21h? Primeiro ande até a linha das 21h. Rever: “No vídeo: a hora cheia divide o intervalo em antes e depois dela. Até a hora cheia falta sessenta menos os minutos do relógio.”
+2. **Agora outro caso:** Quantos minutos do trajeto passam das 18h? Rever: “No vídeo: conte o pedaço até a hora cheia e tire esse pedaço da duração inteira.”
 
 **Verificação da apostila:** Um evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h? Referência para quem acompanha: Faltam 15 minutos para as dez. Restam 90−15=75 minutos.
 

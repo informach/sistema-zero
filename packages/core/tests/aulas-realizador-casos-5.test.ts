@@ -175,7 +175,7 @@ const SITUACAO: Readonly<Record<string, Readonly<{ metodo: number; certa: number
 /** Os erros típicos do brinquedo (depois da previsão) e a fala exata de cada um. */
 const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
   '25-1': [
-    [{ pedaco: 'fora', registro: [48] }, 'O pedaço sai da soma: 31 menos 17, não mais.'],
+    [{ pedaco: 'fora', registro: [48] }, 'O pedaço sai da soma: tire, não some.'],
     [
       { pedaco: 'fora', registro: [20] },
       'Tire a diferença da soma: o que sobra são as duas barras iguais.',
@@ -184,7 +184,7 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
       { pedaco: 'fora', registro: [14, 4] },
       'As duas barras iguais dividem o que sobrou: quanto fica em cada uma?',
     ],
-    [{ pedaco: 'volta', registro: [14, 7, 7] }, '7 é o menor. O maior tem o pedaço 17 a mais.'],
+    [{ pedaco: 'volta', registro: [14, 7, 7] }, '7 é o menor. Falta devolver o pedaço ao maior.'],
     [{ pedaco: 'volta', registro: [14, 7, 17] }, '17 é só o pedaço. Junte o menor e o pedaço.'],
     [{ pedaco: 'volta', registro: [14, 7, 31] }, '31 é a soma dos dois.'],
     [{ pedaco: 'volta', registro: [14, 7, 22] }, 'Junte o menor e o pedaço que voltou.'],
@@ -247,7 +247,10 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     ],
   ],
   '27-1': [
-    [{ ...malha1, registro: [42] }, '18 + 24 soma os lados. Aqui some os quadrados: 324 + 576.'],
+    [
+      { ...malha1, registro: [42] },
+      'Somar os lados não dá AB. Some os números dos dois quadrados.',
+    ],
     [{ ...malha1, registro: [900, 42] }, 'Pela malha são 42. AB é a reta, mais curta.'],
   ],
   '27-2': [
@@ -280,16 +283,19 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     ],
     [{ ...deca, registro: [1260] }, '7 × 180 usa as diagonais. Conte os triângulos pintados.'],
     [{ ...deca, registro: [900] }, '900 é a soma do heptágono, com 3 lados a menos.'],
-    [{ ...deca, registro: [1620] }, 'Um triângulo a mais: conte de novo os pintados.'],
+    [{ ...deca, registro: [1620] }, 'Confira a contagem: conte de novo os triângulos pintados.'],
   ],
   '29-1': [
-    [{ camadas: 2, registro: [23] }, '21 + 2 soma base e altura. São 2 camadas de 21.'],
+    [
+      { camadas: 2, registro: [23] },
+      'Somar base e altura não conta cubinhos. Conte as camadas do prisma.',
+    ],
     [{ camadas: 2, registro: [21] }, '21 é uma camada só. O prisma tem 2 camadas.'],
     [{ ...prisma, registro: [42, 21] }, '21 é a área da base, não o volume da pirâmide.'],
     [{ ...prisma, registro: [42, 42] }, '42 é o prisma todo. A pirâmide enche só uma parte dele.'],
     [
       { ...prisma, registro: [42, 39] },
-      '42 − 3 tira 3. A pirâmide é um terço: divida 42 em 3 partes iguais.',
+      'Tirar 3 não é tirar um terço. A pirâmide é um terço do prisma inteiro.',
     ],
     [
       { ...prisma, registro: [42, 7] },
@@ -306,15 +312,15 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     [{ ...prisma, registro: [62] }, '60 + 2 soma base e altura. Primeiro o prisma: camadas de 60.'],
     [
       { ...prisma, registro: [33] },
-      'O prisma tem 2 camadas de 60. A pirâmide enche um terço dele.',
+      'Primeiro o prisma inteiro, camada por camada. A pirâmide enche um terço dele.',
     ],
   ],
   '30-1': [
     [
       { ...tabela1, registro: [8] },
-      '5 mais 3 conta as peças, não os pares. Cada linha tem 3 casas.',
+      'Somar símbolos e molduras conta as peças, não os pares. Cada linha tem uma casa por moldura.',
     ],
-    [{ ...tabela1, registro: [3] }, '3 é uma linha só. São 5 linhas de 3.'],
+    [{ ...tabela1, registro: [3] }, '3 é uma linha só. Conte as linhas também.'],
   ],
   '30-2': [
     [
@@ -548,6 +554,7 @@ describe('Realizador, módulo 5 (aulas 25 a 30): o caso próprio', () => {
       naoDiz(
         chave,
         [
+          item.prompt,
           ...item.hints,
           cfg(item).previsao.pergunta,
           ...cfg(item).previsao.opcoes,

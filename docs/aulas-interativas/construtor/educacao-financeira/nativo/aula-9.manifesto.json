@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Prefixada tem taxa definida. Pós-fixada acompanha uma referência. Híbrida combina os dois elementos.",
+              "rever": "Nos contratos, um número fica travado como um cadeado e outro acompanha um ponteiro. Toque numa peça e depois no espaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Classifique as três regras usando o quadro.",
+                "prompt": "Ligue cada contrato à sua regra.",
                 "hints": [
                   "Procure primeiro a regra que soma duas partes.",
                   "Lembre qual pedaço da regra foi travado no começo."
@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 17,
-                  "depois": "Se a inflação mudar, qual regra ainda soma uma taxa fixa ao índice de preços?",
+                  "depois": "Se a inflação mudar, qual contrato muda junto?",
                   "titulo": "Contratos fictícios",
                   "consulta": "Prefixada tem taxa definida. Pós-fixada acompanha uma referência. Híbrida combina os dois elementos.",
                   "painel": {
@@ -66,7 +66,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Selic é a taxa básica. CDI liga-se a depósitos entre bancos. IPCA mede preços ao consumidor. IGP-M é um índice geral de preços.",
+              "rever": "Umas siglas acompanham juros, como um ponteiro. Outras acompanham preços, como uma cesta. Toque numa peça e depois no espaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -78,7 +78,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 18,
-                  "depois": "Uma aplicação acompanha o CDI. A inflação aumentou. Dá para calcular o ganho só com essa notícia?",
+                  "depois": "Uma aplicação segue o CDI, e a inflação subiu. Dá para saber o ganho só com isso?",
                   "titulo": "Guia de indicadores",
                   "consulta": "Selic é a taxa básica. CDI liga-se a depósitos entre bancos. IPCA mede preços ao consumidor. IGP-M é um índice geral de preços.",
                   "painel": {

@@ -14,7 +14,7 @@ computacao-explorador-a02-p01
 
 **Faça você.** Leve o robô até a bandeira com três setas.
 
-**Pistas.** Conte as casas à direita e a subida. Use duas setas para a direita e uma para cima.
+**Pistas.** Ponha o dedo no robô e conte as casas até a bandeira. Quantas casas o robô precisa subir? E quantas andar para o lado?
 
 ## A caixa no caminho
 
@@ -26,7 +26,7 @@ computacao-explorador-a02-p02
 
 **Faça você.** Conserte a entrega. Desvie da pedra.
 
-**Pistas.** Troque a primeira seta que bate na pedra. Experimente subir logo na saída.
+**Pistas.** Teste e veja em qual seta o robô para. Olhe as casas em volta da pedra: por qual fileira o robô passa livre?
 
 ## Para observar
 

@@ -30,11 +30,8 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie a faixa. Escolha o carimbo e quantas vezes usar.",
-                "hints": [
-                  "O primeiro par começa com a estrela.",
-                  "Conte os grupos de duas figuras."
-                ],
+                "prompt": "Copie a faixa do pedido. Escolha o carimbo e as batidas.",
+                "hints": ["Olhe o primeiro desenho do pedido.", "Conte os grupos de duas figuras."],
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "faixa",
@@ -46,7 +43,7 @@
                   "cena": "faixa",
                   "planos": [[0, 1]],
                   "ajuste": "Seu carimbo começa com o coração. Veja o início do modelo.",
-                  "tente": "A quantidade de pares mudou. Conte os grupos do modelo.",
+                  "tente": "Sua tira tem outro número de pares. Conte os pares do pedido.",
                   "explanation": "Três batidas, três pares. A prensa repetiu o par inteiro."
                 }
               }
@@ -58,19 +55,19 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça a tira menor, começando com o coração.",
+                "prompt": "Agora o pedido é outro. Copie a tira nova.",
                 "hints": ["Compare o início dos dois carimbos.", "Quantos corações há no pedido?"],
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "selo",
-                  "historia": "Chegou um pedido novo para a prensa: o Dedé quer uma faixa menor, só com dois pares, e começando pela nuvem. “Já sei: é só bater menos vezes!” Será, Zappy? Com o mesmo carimbo de antes, a faixa vai começar com o quê? Pois é, com o sol, porque a ordem do par está desenhada no carimbo. As batidas mudam só o tamanho da faixa. É como o carimbo de estrelinha da professora: ela carimba uma vez ou dez vezes, e o desenho sai sempre igual. Então olhe o pedido do Dedé: para acertar a ordem e o tamanho, o que precisa mudar, o carimbo, as batidas, ou os dois? Agora é a sua vez: copie a faixa da feira e, depois, faça o pedido menor que chegou para a prensa.",
+                  "historia": "Chegou um pedido novo para a prensa: o Dedé quer uma faixa menor, só com dois pares, e começando pela nuvem. “Já sei: é só bater menos vezes!” Será, Zappy? Com o mesmo carimbo de antes, a faixa vai começar com o quê? Pois é, com o sol, porque a ordem do par está desenhada no carimbo. As batidas mudam só o tamanho da faixa. É como o carimbo de estrelinha da professora: ela carimba uma vez ou dez vezes, e o desenho sai sempre igual. Então olhe o pedido do Dedé: para acertar a ordem e o tamanho, o que precisa mudar, o carimbo, as batidas, ou os dois? Agora é a sua vez: a prensa da feira carimba estrela e coração. Copie a faixa e, depois, faça um pedido menor.",
                   "titulo": "Um pedido menor"
                 },
                 "solution": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "selo",
                   "planos": [[1, 0]],
-                  "ajuste": "O primeiro desenho precisa ser um coração.",
+                  "ajuste": "Olhe o primeiro desenho do pedido e o do seu carimbo.",
                   "tente": "Cada batida faz um coração junto com uma estrela.",
                   "explanation": "A ordem veio do carimbo. Duas batidas deram o tamanho pedido."
                 }

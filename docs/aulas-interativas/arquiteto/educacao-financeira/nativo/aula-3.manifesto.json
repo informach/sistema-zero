@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Para 48 camisetas, A vende pacotes de 12 por R$ 96 mais R$ 30 por pedido. B vende pacotes de 8 por R$ 68 com entrega incluída.",
+              "rever": "Um time compra 48 camisetas e compara duas lojas com entrega. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Compare pedidos de 48 unidades.",
+                "prompt": "Coloque o total de cada pedido de 48 camisetas.",
                 "hints": [
                   "Quantos pacotes de cada loja fazem 48 camisetas? Veja como cada loja cobra a entrega.",
                   "Com o frete novo, monte de novo o total de A e compare com o de B.",
@@ -82,11 +82,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Meta de R$ 500. A equipe parte de R$ 145 e guarda R$ 60 no fim de cada mês, sem rendimentos. Não há resgates.",
+              "rever": "Uma equipe guarda o mesmo valor todo mês para chegar a uma meta. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Teste o último mês e o anterior.",
+                "prompt": "Coloque o que falta no início e o saldo depois de 5 e de 6 depósitos.",
                 "hints": [
                   "Comece pelo que falta. Depois acompanhe o saldo depósito a depósito.",
                   "O depósito menor muda só aquele mês ou também os saldos seguintes?",
@@ -117,7 +117,7 @@
                     "Opção 1. Os juros diminuíram. Opção 2. O saldo inicial mudou. Opção 3. Após seis meses ainda faltam R$ 15."
                   ],
                   "previsao": {
-                    "pergunta": "Quantos depósitos serão necessários para atingir ou superar a meta?",
+                    "pergunta": "Quantos depósitos a equipe precisa para chegar à meta?",
                     "opcoes": ["5", "6", "7"]
                   },
                   "revisao": {

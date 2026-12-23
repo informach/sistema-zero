@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Quantas peças garantem 4 numa caixa? Monte o pior caso: 3 em cada.",
+                "prompt": "Monte o pior caso: ponha 3 peças em cada caixa.",
                 "hints": [
                   "Espalhe: ponha nas caixas por igual, sem deixar 4 numa.",
                   "Toque numa caixa para pôr a próxima peça."
@@ -51,7 +51,7 @@
                   "registro": [
                     {
                       "certo": 6,
-                      "outro": "Conte as peças nas duas caixas: 3 e 3."
+                      "outro": "Conte as peças nas duas caixas."
                     },
                     {
                       "certo": 7,
@@ -61,14 +61,14 @@
                           "fala": "Com 6 dá para não ter 4. Conte a peça a mais."
                         }
                       ],
-                      "outro": "Some a peça que fez 4: 6 mais 1."
+                      "outro": "Some a peça a mais às que já estavam."
                     }
                   ],
                   "falas": [
-                    "Quantas peças garantem 4 numa caixa? Monte o pior caso: 3 em cada.",
-                    "3 em cada: é o pior caso. Complete o registro: 3 + 3 é quanto?",
+                    "Monte o pior caso: ponha 3 peças em cada caixa.",
+                    "3 em cada: é o pior caso. Quantas peças você pôs?",
                     "6 peças e ainda nenhuma caixa com 4. Ponha mais uma.",
-                    "Mais uma fez 4 numa caixa! Complete: 6 + 1 é quanto?"
+                    "Mais uma fez 4 numa caixa! Quantas peças ao todo?"
                   ],
                   "explanation": "Isso! No pior caso, 3 em cada: 6. Mais uma garante 4: 7."
                 }
@@ -81,7 +81,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 4 caixas. Pior caso: ponha sem deixar 4 numa. Toque na caixa para pôr.",
+                "prompt": "Agora monte o pior caso nestas caixas, sem deixar 4 numa.",
                 "hints": [
                   "Encha todas as caixas por igual, uma de cada vez.",
                   "Com todas com 3, o que faz a próxima peça?"
@@ -120,7 +120,7 @@
                     }
                   ],
                   "falas": [
-                    "Agora 4 caixas. Pior caso: ponha sem deixar 4 numa. Toque na caixa para pôr.",
+                    "Agora monte o pior caso nestas caixas, sem deixar 4 numa.",
                     "Todas com 3: é o pior caso. E a próxima peça?",
                     "Com mais uma, uma caixa ficou com 4! Quantas peças garantem 4?"
                   ],

@@ -1,5 +1,56 @@
 # CLAUDE.md — @sistemazero/core
 
+## O Faça você da Computação, Explorador ao Realizador, pela régua da Faísca (22/12/2026)
+
+Régua: `docs/aulas-interativas/REVISAO-DAS-EXPERIENCIAS.md`. Mudanças no core, só por acréscimo (campo
+ausente = como antes):
+- `aula_ct_computacao` e `aula_iv_computacao` (`explorador/aula-ct-computacao.ts`, `aula-iv-computacao.ts`)
+  ganharam `config.exemplo` (o plano do "Ver exemplo"), como o Arquiteto, o Visionário e o Realizador. O
+  `solutionIssue` recusa exemplo igual a um plano aceito (menos quando toda combinação é aceita) e exige
+  opção recusada em cada grupo que tem opção errada. Um manifesto com `exemplo` num core antigo é recusado:
+  deploy do core antes de reimportar.
+- `aula_rl_computacao`: quando a primeira escolha é aceita e o erro vem depois, o `evaluate` devolve também a
+  marca `avancou` (o retorno é o `tente`); erro na primeira continua `['ajustar', 'passo-0']`.
+- Em todas essas mecânicas, o `ajuste` responde à primeira escolha errada e o `tente` a quem acertou a
+  primeira: o texto do `tente` começa pelo avanço e nunca diz a escolha. Os textos moram nos manifestos, com o
+  registro `producao-flat2d/gerador/atividade_20261222.py` de cada faixa.
+- Testes: `tests/aulas-{explorador,construtor,inventor,arquiteto,visionario,realizador}-computacao.test.ts`.
+
+## A revisão do Faça você de Matemática, Explorador ao Realizador (22/12/2026)
+
+A régua da Faísca (`docs/aulas-interativas/REVISAO-DAS-EXPERIENCIAS.md`: pedido com uma ação por vez e
+sem o dado que entrega a resposta, dicas e retornos que dizem o que observar) levada às outras faixas.
+Onde mora cada uma:
+- Explorador: direto em `explorador/x1-aulas.ts` a `x4-aulas.ts` (nenhuma faixa lê esses momentos).
+- Construtor e Inventor: NÃO nos `k*-aulas.ts`, `nr*-aulas.ts` e `n*-aulas.ts`, que o Inventor, o
+  Arquiteto e o Realizador leem como base. A revisão é uma camada por cima
+  (`explorador/revisao-do-faca-voce.ts`, `comRevisaoDoFacaVoce`: `prompt`, `hints` e `rever` trocam
+  inteiros; `config` e `solution` mesclados campo a campo; mecânica e momento não mudam), com os dados
+  em `explorador/construtor-revisao.ts` e `explorador/inventor-revisao.ts`. `AULAS_CONSTRUTOR` e
+  `AULAS_INVENTOR` são o curso (base + revisão); `AULAS_CONSTRUTOR_BASE` e `AULAS_INVENTOR_BASE` são o
+  de antes. ⚠️ Faixa que parte do Inventor ou do Construtor lê o `_BASE` (o `rr2-aulas.ts` monta as
+  aulas R11 e R17 do `AULAS_INVENTOR_BASE`), e o teste que confere "parte do Inventor/Construtor" ou
+  "nenhuma outra faixa liga `semAntecipar`" também (os testes `k*`, `n*`, `nr*`, `qr1`, `rr2` e
+  `visionario-casos-1`/`-5` já fazem). A revisão do Inventor liga `semAntecipar` em 11 momentos.
+- Arquiteto, Visionário e Realizador: nos casos (`qa*`, `wv*`, `rv*-casos.ts`), por cima dos protótipos.
+Testes da camada: `tests/aulas-construtor-revisao.test.ts` e `tests/aulas-inventor-revisao.test.ts`.
+Mecânicas mudadas na mesma revisão, por acréscimo (campo ausente = como antes):
+- `pedidoCurto?: true` no momento 1 de `aula_arq_semelhanca` (`q1.ts`, `ARQ_SEMELHANCA_PEDIDO_CURTO`;
+  Arquiteto 15, Visionário 15, Realizador 36) e de `aula_vis_entre_quadrados` (`w3.ts`; Visionário 34,
+  Realizador 68): a fala do começo em duas linhas no tablet, igual ao pedido. No momento 2 é recusado.
+- `comeco?` em `aula_rea_vistas`, `aula_rea_barras`, `aula_rea_fios` e `aula_rea_balanca` (`y1`–`y3`): a fala
+  do começo quando o caso reescreve o pedido (sem ele, a fala montada pelos números volta depois do Recomeçar).
+- `aula_arq_pitagoras` momento 2 com `semAntecipar`: o retorno do lado errado não monta mais "o quadrado do
+  outro lado é H² − L²".
+Falas fixas que entregavam a conta foram trocadas para todas as faixas (balança, vistas, área, tabela, casas e
+guardar do Construtor; `aula_exp_*` do Explorador; `aula_rea_*`; os separadores com `listar`/`reserva`; "Toque no
+x" em `w1.ts`, que também mudou o pedido do protótipo `w1-aulas.ts`, só a gramática). Os componentes do
+member-shell acompanham: o total da 2ª lacuna fica "__" até a 1ª ser registrada (tabela, área, guardar, vistas).
+Os vídeos: os `<faixa>_video/checar.py` aceitam que o vídeo diga um número que o momento 1 já mostra na tela
+(`dados_na_tela`: o pedido, os números da config e da pergunta da previsão), porque o pedido não repete mais o
+dado. Depois de mudar um caso: `faca-voce-<faixa>.ts`, `gerar_conteudo.py --faixa <f>`, `storyboards.py` e
+`conferir.py` da faixa (o storyboard copia o pedido; o conferir acusa vídeo que diz a resposta nova).
+
 ## Os jogos de Matemática do Realizador com caso próprio (22/12/2026)
 
 `activity-games/aulas-realizador.ts` tem DOIS catálogos, no molde do Visionário. `AULAS_REALIZADOR_BASE`

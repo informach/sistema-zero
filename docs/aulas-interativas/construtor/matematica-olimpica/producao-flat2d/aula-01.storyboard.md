@@ -1,6 +1,6 @@
 # Aula 1 · Contar, comparar e transformar quantidades
 
-Dizer quanto vale cada algarismo pela casa em que ele está e formar o maior número com três cartões, explicando por que o maior vai para a centena. · Faça você: Forme o maior número com 0, 3 e 4. Siga o plano: comece pela centena. Depois, outro caso: Agora sem registro: forme o maior número com 0, 4 e 5. · Plano do jogo: Maior na centena · Depois a dezena · Ler o número · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Dizer quanto vale cada algarismo pela casa em que ele está e formar o maior número com três cartões, explicando por que o maior vai para a centena. · Faça você: Monte o maior número com estes cartões. Comece pela centena. Depois, outro caso: Agora outros cartões. Monte o maior número. · Plano do jogo: Maior na centena · Depois a dezena · Ler o número · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/01-contar-e-comparar.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

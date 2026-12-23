@@ -50,14 +50,15 @@
                       "nome": "Passar por",
                       "opcoes": ["B", "C"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "rota",
                   "planos": [[0, 0], [2, 1]],
                   "ajuste": "D ainda está isolada.",
-                  "tente": "A primeira etapa existe, mas o caminho parou. Mude a parada ou a ligação.",
+                  "tente": "A ligação nova alcança D. Agora a parada: ela fica numa ponta dessa ligação?",
                   "explanation": "A mensagem chegou em dois saltos. Você pode testar uma rota pela outra estação."
                 }
               }
@@ -80,6 +81,10 @@
                   "historia": "Depois da gincana, a escola ganhou mais um rádio, na cantina, ligado à quadra e ao laboratório. A Debinha quer saber qual ponto é o mais importante da rede. Uma pista é contar os vizinhos diretos de cada ponto: as linhas que chegam nele. Esse número se chama grau. “E quem eu alcanço passando por outro, conta também?” Não, Zappy: um ponto que você só alcança passando por outro não é vizinho direto. Conte as linhas que chegam na quadra. Mostre com os dedos. Três: portaria, biblioteca e cantina. Num dia de chuva, a ligação entre a biblioteca e o laboratório caiu. Ainda dá para a portaria avisar o laboratório? Por onde, e por que a rede não se partiu? Agora é a sua vez: ligue a base à estação isolada passando por uma só parada e, depois, ache a estação mais conectada quando uma linha cai.",
                   "titulo": "Quando uma ligação cai",
                   "quadro": "A linha tracejada está fora de serviço.",
+                  "previsao": {
+                    "nome": "D ainda recebe mensagens de A?",
+                    "opcoes": ["Sim", "Não"]
+                  },
                   "grupos": [
                     {
                       "nome": "Estação",
@@ -90,17 +95,14 @@
                       "opcoes": ["1", "2", "3"]
                     }
                   ],
-                  "previsao": {
-                    "nome": "D ainda recebe mensagens de A?",
-                    "opcoes": ["Sim", "Não"]
-                  }
+                  "exemplo": [0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "grau",
                   "planos": [[2, 2]],
-                  "ajuste": "Outra estação tem mais vizinhos diretos. Veja as linhas que chegam até C.",
-                  "tente": "Confira as três pontas que saem de C. A falha não passa por ela.",
+                  "ajuste": "Outra estação tem mais vizinhos diretos. Conte as linhas contínuas de cada uma.",
+                  "tente": "A estação está certa. Agora conte só as linhas contínuas que saem dela.",
                   "explanation": "C está ligada a A, B e D. O grau de C é três."
                 }
               }

@@ -63,7 +63,7 @@
                       },
                       {
                         "valor": "nao",
-                        "fala": "Dá para saber, sim. A regra garante: todo triângulo é listrado."
+                        "fala": "Dá para saber, sim. A regra fala de todo triângulo."
                       }
                     ]
                   },
@@ -90,7 +90,7 @@
                 "prompt": "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra.",
                 "hints": [
                   "Monte cartões listrados de várias formas e veja a tabela.",
-                  "Procure um cartão listrado que respeite a regra sem ser triângulo."
+                  "Algum cartão listrado de outra forma quebra a regra?"
                 ],
                 "config": {
                   "mechanic": "aula_con_pistas",
@@ -113,7 +113,7 @@
                     "erros": [
                       {
                         "valor": "sim",
-                        "fala": "Olhe a tabela: tem um listrado que não é triângulo."
+                        "fala": "Monte um listrado de outra forma e olhe a tabela: ele quebra a regra?"
                       }
                     ]
                   },

@@ -186,15 +186,17 @@ function Visual({ c, p, q, passo }: { c: Cenario; p: Plano; q: Quadro; passo: nu
     )
   if (id === 'grafo') return <Rotas q={q} />
   if (id === 'arvore')
+    // Cada pergunta tem o seu Sim e o seu Não, e a segunda pergunta fica abaixo do ramo do Sim da
+    // primeira, sem linha passando por cima do texto.
     return (
       <svg
         className="ea-mapa"
-        viewBox="0 0 360 156"
+        viewBox="0 0 360 164"
         role="img"
-        aria-label="Sem oficina à esquerda. Com oficina à direita, depois com som ou sem som."
+        aria-label="Oficina? Não leva ao primeiro lugar. Sim leva à pergunta Com som?: Sim ao segundo lugar, Não ao terceiro."
       >
         <path
-          d="M150 24H59V118M150 24H235V65H175V118M235 65H302V118"
+          d="M150 26H59V124M150 26H250V66M250 88V94M175 94H302M175 94V124M302 94V124"
           fill="none"
           stroke="#6fc4fb"
           strokeWidth="4"
@@ -202,14 +204,23 @@ function Visual({ c, p, q, passo }: { c: Cenario; p: Plano; q: Quadro; passo: nu
         <text x="150" y="18" fill="white" textAnchor="middle">
           Oficina?
         </text>
-        <text x="235" y="58" fill="white" textAnchor="middle">
+        <text x="250" y="83" fill="white" textAnchor="middle">
           Com som?
         </text>
-        {['Não', 'Sim', 'Não'].map((s, i) => (
-          <g key={'ramo' + String(i)} transform={'translate(' + [59, 175, 302][i] + ' 121)'}>
-            <text x="12" y="-29" fill="white">
-              {s}
-            </text>
+        {(
+          [
+            ['Não', 67, 70],
+            ['Sim', 258, 52],
+            ['Sim', 183, 116],
+            ['Não', 310, 116],
+          ] as const
+        ).map(([s, x, y]) => (
+          <text key={`${s}-${x}`} x={x} y={y} fill="white">
+            {s}
+          </text>
+        ))}
+        {[59, 175, 302].map((x, i) => (
+          <g key={'ramo' + String(i)} transform={'translate(' + x + ' 130)'}>
             <rect
               width="104"
               height="33"

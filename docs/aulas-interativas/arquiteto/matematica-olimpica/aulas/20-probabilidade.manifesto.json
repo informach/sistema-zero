@@ -137,7 +137,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 5 A e 5 B. A 1ª ser A: 5/10. Tire uma A da urna.",
+                "prompt": "Agora 5 A e 5 B, e a chance da 1ª já está pronta. Tire uma A da urna.",
                 "hints": ["Tire uma A e conte de novo o que sobrou na urna."],
                 "config": {
                   "mechanic": "aula_inv_urna",

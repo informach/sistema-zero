@@ -103,11 +103,11 @@
                   "falas": [
                     "A barra toda é 100% = 400. Aumente 30%: toque nas colunas novas.",
                     "Três colunas novas: 30%. Quanto é 30% de 400? Use o teclado.",
-                    "Isso: 30% de 400 é 120. Agora 400 + 120.",
+                    "Isso: 30% de 400 é 120. Com o aumento, quanto ficou?",
                     "400 aumentou para 520. A base mudou: toque em Nova barra.",
                     "Agora 100% são 520. Tire 25%, um quarto: toque num quarto da barra.",
                     "Você tirou um quarto. Quanto é 25% de 520?",
-                    "Isso: um quarto de 520 é 130. Agora 520 − 130."
+                    "Isso: um quarto de 520 é 130. Quanto sobrou?"
                   ],
                   "explanation": "Isso! 400 virou 520, e 25% de 520 é 130: sobram 390.",
                   "previsao": 2,

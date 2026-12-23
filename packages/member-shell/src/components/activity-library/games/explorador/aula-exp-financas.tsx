@@ -274,14 +274,23 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
       )}
       {!segunda && (
         <small role="status">
+          {/* O "Ver como" diz o que a cena mostra em cada passo, com os nomes da tela. */}
           {demo
             ? demo === 3
-              ? 'Agora é a sua vez.'
+              ? t.tipo === 'quadro'
+                ? 'A coluna se fechou de novo. Agora é a sua vez.'
+                : 'O exemplo voltou ao começo. Agora é a sua vez.'
               : t.tipo === 'pares'
-                ? 'Exemplo de como mover um cartão.'
+                ? demo === 1
+                  ? 'Exemplo: toque no cartão Maçã.'
+                  : 'Depois toque no grupo Fruta. A maçã foi para lá.'
                 : t.tipo === 'moedas'
-                  ? 'Veja uma ficha ir e voltar.'
-                  : 'Veja a próxima coluna aparecer.'
+                  ? demo === 1
+                    ? 'Exemplo: toque numa ficha.'
+                    : `A ficha passou para ${t.lados[1]}. Outro toque a traz de volta.`
+                  : demo === 1
+                    ? `Exemplo: o botão ${t.colunas[1] ?? ''} abre a próxima coluna.`
+                    : 'A próxima coluna apareceu.'
             : t.tipo === 'pares'
               ? escolha !== null
                 ? 'Toque no grupo para colocar o cartão.'

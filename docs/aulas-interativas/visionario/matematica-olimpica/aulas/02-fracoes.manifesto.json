@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A barra tem 36 peças. Use a metade: corte a barra em 2 partes iguais.",
+                "prompt": "Use a metade: corte a barra em 2 partes iguais.",
                 "hints": [
                   "Cada passo tem o seu inteiro: a barra no primeiro, o que restou no segundo.",
                   "Use os botões ÷ 2 e ÷ 3 e toque na parte que vai usar."
@@ -168,7 +168,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora são 18 peças. Use a metade, depois um terço do que restou.",
+                "prompt": "Agora são 18 peças. Comece usando a metade.",
                 "hints": ["Primeiro a metade. Depois um terço do que restou, não das 18."],
                 "config": {
                   "mechanic": "aula_con_fracoes",

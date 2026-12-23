@@ -481,3 +481,85 @@
 .ea .ea-play button {
   pointer-events: auto;
 }
+/*
+ * Arquiteto e Visionário: a mesa (quadro, previsão, painel) e os comandos (escolhas, Testar).
+ * Estreito, as caixas somem do layout e tudo segue numa coluna, como antes. Com largura (tablet
+ * deitado, computador), ficam lado a lado: a pergunta, o jogo e os controles cabem sem rolar.
+ */
+.ea-corpo,
+.ea-mesa,
+.ea-comandos {
+  display: contents;
+}
+@container (min-width: 660px) {
+  .ea-corpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .ea-mesa,
+  .ea-comandos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    align-content: start;
+  }
+  /* Na coluna dos comandos, o nome do grupo vai em cima e as opções ganham a largura toda. */
+  .ea-comandos .ea-blocos {
+    gap: 10px;
+  }
+  .ea-comandos .ea-blocos > div {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    padding: 9px 10px 10px;
+  }
+  .ea-comandos .ea-blocos > div > b {
+    flex: auto;
+  }
+  .ea-comandos .ea-blocos button {
+    flex-basis: 30%;
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+  .ea-mesa .ea-painel {
+    min-height: 0;
+    padding: 14px;
+    gap: 12px;
+  }
+  .ea-comandos .ea-acoes button {
+    max-width: none;
+  }
+  .ea-comandos .ea-concluido {
+    justify-content: flex-start;
+  }
+  /* Menos altura no que fica em volta do jogo: título, quadro, previsão e o desenho do painel. */
+  .ea:has(> .ea-corpo) .ea-cab strong {
+    font-size: 1.16em;
+  }
+  .ea:has(> .ea-corpo) .ea-cab button {
+    min-height: 40px;
+    padding-block: 6px;
+  }
+  .ea-mesa .ea-contexto {
+    padding: 7px 12px;
+    font-size: 0.94em;
+    line-height: 1.35;
+  }
+  .ea-mesa .ea-previsao summary {
+    min-height: 40px;
+  }
+  .ea-mesa .ea-mapa {
+    max-height: 184px;
+  }
+}
+@container (min-width: 660px) {
+  .ea-comandos .ea-blocos[data-curtas] > div {
+    flex-direction: row;
+    align-items: center;
+  }
+  .ea-comandos .ea-blocos[data-curtas] > div > b {
+    flex: 0 0 32%;
+  }
+}

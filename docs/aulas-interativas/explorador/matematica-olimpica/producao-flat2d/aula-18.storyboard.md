@@ -1,6 +1,6 @@
 # Aula 18 · Como saber que não existe uma escolha melhor
 
-Testar todas as escolhas, guardar cada uma e só então dizer qual é a melhor. · Faça você: Com 12 quadradinhos, que retângulos dá para fazer? Mude as linhas e guarde. Depois, outro caso: Agora são 16 quadradinhos. Teste as linhas e guarde cada retângulo. · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Testar todas as escolhas, guardar cada uma e só então dizer qual é a melhor. · Faça você: Mude as linhas e guarde cada retângulo que fechar. Depois, outro caso: Agora são 16 quadradinhos. Guarde cada retângulo que fechar. · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/18-extremos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

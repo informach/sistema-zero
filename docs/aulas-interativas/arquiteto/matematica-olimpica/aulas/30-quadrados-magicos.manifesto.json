@@ -107,7 +107,7 @@
                           "fala": "Repartir em 3 é dividir em 3 partes iguais."
                         }
                       ],
-                      "outro": "Reparta 81 em 3 partes iguais."
+                      "outro": "Reparta a soma de todos entre as 3 linhas."
                     }
                   ],
                   "explanation": "Isso! Todas as linhas, colunas e diagonais somam 27.",

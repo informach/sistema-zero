@@ -184,7 +184,7 @@ describe('E01 · As casas do número', () => {
     })
     expect(check(m2, { casas: [2, 1, 0] })).toMatchObject({
       result: 'not_yet',
-      feedback: '504 não é o maior. A dezena vale mais que a unidade: o 4 rende mais nas dezenas.',
+      feedback: '504 não é o maior. A dezena vale mais que a unidade: qual cartão rende mais nela?',
       marks: ['treme', 'volta-1', 'volta-2'],
     })
     expect(check(m2, { casas: [2, 0, null] })).toMatchObject({
@@ -233,7 +233,7 @@ describe('E02 · Os saltos da sequência', () => {
     expect(check(m1, { chegadas: [8, 11] })).toMatchObject({ marks: ['etapa-1'] })
     expect(check(m1, { chegadas: [8, 11, 14] })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Chegou no 14. Qual é o quarto termo?',
+      feedback: 'O sapo chegou. Qual é o 4º termo?',
       marks: ['etapa-2'],
     })
     expect(check(m1, { chegadas: [8, 11, 14], resposta: 14 })).toMatchObject({
@@ -246,11 +246,11 @@ describe('E02 · Os saltos da sequência', () => {
     const chegadas = [8, 11, 14]
     expect(check(m1, { chegadas, resposta: 17 })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Do 1º ao 4º termo são 3 saltos, não 4.',
+      feedback: '17 é um pulo a mais. Conte os arcos do 1º ao 4º termo.',
       marks: ['etapa-2', 'saltos', 'carta-17'],
     })
     expect(check(m1, { chegadas, resposta: 12 })).toMatchObject({
-      feedback: 'Conte os saltos no desenho.',
+      feedback: 'O sapo não pousou no 12. Olhe as casas onde ele pousou.',
       marks: ['etapa-2', 'saltos', 'carta-12'],
     })
   })
@@ -280,16 +280,16 @@ describe('E02 · Os saltos da sequência', () => {
     const marcados = [2, 0, 1]
     expect(check(m2, { marcados })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Os quadrados estão nas posições 3, 6 e 9: elas fecham cada bloco.',
+      feedback: 'Isso, esse é o bloco. Qual figura fica no lugar 30?',
       marks: ['etapa-2'],
     })
     expect(check(m2, { marcados, figura: 'estrela' })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Estrela começa o bloco. O 30 fecha o 10º bloco.',
+      feedback: 'A estrela começa cada bloco: 1, 4, 7... O 30 não está nessa conta.',
       marks: ['etapa-2', 'figura-estrela'],
     })
     expect(check(m2, { marcados, figura: 'circulo' })).toMatchObject({
-      feedback: 'Círculo fica no meio do bloco.',
+      feedback: 'O círculo fica no meio do bloco: 2, 5, 8... O 30 não está nessa conta.',
       marks: ['etapa-2', 'figura-circulo'],
     })
     expect(check(m2, { marcados, figura: 'quadrado' })).toMatchObject({
@@ -341,7 +341,7 @@ describe('E03 · As vistas do bloco', () => {
       marks: ['etapa-2', 'vista-camadas', 'carta-14'],
     })
     expect(check(m1, { camada: 10, resposta: 10 })).toMatchObject({
-      feedback: 'Essa é uma camada só. Olhe de frente: são duas camadas.',
+      feedback: 'Essa é uma camada só. Olhe de frente: quantas camadas há?',
       marks: ['etapa-2', 'vista-frente2', 'carta-10'],
     })
     expect(check(m1, { camada: 10, resposta: 20 })).toMatchObject({
@@ -353,15 +353,15 @@ describe('E03 · As vistas do bloco', () => {
   test('M2: 6 é a mais alta; 18 nem todas têm 6; 3 só o topo; 15 vence', () => {
     expect(check(m2, { resposta: 6 })).toMatchObject({
       result: 'not_yet',
-      feedback: '6 é a coluna mais alta.',
+      feedback: '6 é só a coluna mais alta. E as outras?',
       marks: ['vista-frente', 'coluna-2', 'carta-6'],
     })
     expect(check(m2, { resposta: 18 })).toMatchObject({
-      feedback: 'Nem todas têm 6. Some cada coluna.',
+      feedback: 'Nem todas têm 6. Conte cada coluna.',
       marks: ['vista-frente', 'fantasmas', 'carta-18'],
     })
     expect(check(m2, { resposta: 3 })).toMatchObject({
-      feedback: 'De cima você só vê o topo.',
+      feedback: 'De cima você só vê o topo. Olhe de frente.',
       marks: ['vista-cima', 'carta-3'],
     })
     expect(check(m2, { resposta: 15 })).toMatchObject({
@@ -399,7 +399,7 @@ describe('E04 · A barra da história', () => {
   test('M1: a 4 passa do 8; a 2 deixa espaço vazio; a 3 vence', () => {
     expect(check(m1, { encaixou: true, escolha: 4 })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Passou do 8.',
+      feedback: 'Passou do fim do trilho.',
       marks: ['etapa-2', 'passou', 'peca-4'],
     })
     expect(check(m1, { encaixou: true, escolha: 2 })).toMatchObject({
@@ -423,7 +423,7 @@ describe('E04 · A barra da história', () => {
       marks: ['etapa-1', 'extra', 'carta-4'],
     })
     expect(check(m2, { encaixou: true })).toMatchObject({
-      feedback: 'Reparta o 8 em duas peças iguais.',
+      feedback: 'Agora reparta o que sobrou em duas peças iguais.',
       marks: ['etapa-2'],
     })
   })
@@ -431,11 +431,11 @@ describe('E04 · A barra da história', () => {
   test('M2: duas de 5 passam; duas de 3 sobram; 4 vence', () => {
     expect(check(m2, { encaixou: true, escolha: 5 })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Duas de 5 dá 10.',
+      feedback: 'Duas peças de 5 passam do fim do trilho.',
       marks: ['etapa-2', 'passou', 'carta-5'],
     })
     expect(check(m2, { encaixou: true, escolha: 3 })).toMatchObject({
-      feedback: 'Duas de 3 dá 6, sobra espaço.',
+      feedback: 'Duas peças de 3 deixam espaço vazio.',
       marks: ['etapa-2', 'buraco', 'carta-3'],
     })
     expect(check(m2, { encaixou: true, escolha: 4 })).toMatchObject({

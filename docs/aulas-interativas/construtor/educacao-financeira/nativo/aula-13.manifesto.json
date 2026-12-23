@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. A anuncia R$ 40 mais frete de R$ 15. B cobra R$ 50 no total. A oferece R$ 5 de desconto confirmado. Há uma mensagem suspeita à parte.",
+              "rever": "Com a avó, Debinha abriu o frete antes de correr e tirou o desconto uma vez só. Toque num lançamento para incluir ou retirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 25,
-                  "depois": "As duas ofertas empataram. Uma mensagem exige sua senha para dar outro desconto. E agora?",
+                  "depois": "Chega uma mensagem: mande a senha e ganhe mais desconto. O que fazer?",
                   "titulo": "Compra protegida",
                   "consulta": "A anuncia R$ 40 mais frete de R$ 15. B cobra R$ 50 no total. A oferece R$ 5 de desconto confirmado. Há uma mensagem suspeita à parte.",
                   "painel": {
@@ -59,7 +59,7 @@
                   "inicio": [[0, 2, 3]],
                   "fim": 1,
                   "ajuste": "Use apenas dados de A. O desconto reduz o total com entrega.",
-                  "tente": "Evite interagir com a mensagem. Procure uma pessoa adulta de confiança.",
+                  "tente": "Senha é só sua. Pense em quem pode ajudar.",
                   "explanation": "O total de A caiu de cinquenta e cinco para cinquenta. Uma promessa extra não justifica enviar dados."
                 }
               }
@@ -67,11 +67,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. O empréstimo foi de R$ 80. Ao final foram devolvidos R$ 100. Não houve outras cobranças.",
+              "rever": "Antes de calcular, Dedé achou a palavra que decide e separou os dados que ela pede. Toque numa peça e depois no espaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Organize os dados e descubra o acréscimo.",
+                "prompt": "Ligue cada dado ao seu nome.",
                 "hints": [
                   "Releia a história: quanto foi emprestado e quanto voltou?",
                   "Volte à palavra juros."
@@ -79,7 +79,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 26,
-                  "depois": "Uma colega marcou R$ 100 quando pediram apenas os juros. Qual é a revisão correta?",
+                  "depois": "Uma colega marcou R$ 100 quando pediram só os juros. O que ela deve marcar?",
                   "titulo": "Revise o enunciado",
                   "consulta": "O empréstimo foi de R$ 80. Ao final foram devolvidos R$ 100. Não houve outras cobranças.",
                   "painel": {
@@ -102,7 +102,7 @@
                   "cena": 26,
                   "inicio": [[2, 0, 1]],
                   "fim": 2,
-                  "ajuste": "Para achar só os juros, compare cem com oitenta. Não some o início ao total.",
+                  "ajuste": "Releia quanto foi emprestado e quanto voltou. O juro é só o que veio a mais.",
                   "tente": "A pergunta pede o acréscimo acima do valor emprestado.",
                   "explanation": "Oitenta de capital mais vinte de juros formam cem de montante. A pergunta determina qual parte usar."
                 }

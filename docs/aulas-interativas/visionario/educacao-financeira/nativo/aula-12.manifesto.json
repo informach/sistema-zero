@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Marque para incluir e desmarque para retirar. Compra de ações por R$ 500, venda por R$ 475 e dividendos de R$ 45. Custos totais de R$ 5 pagos na venda. A posição chegou a valer R$ 540. Ignore impostos.",
+              "rever": "Ações compradas por R$ 500 e vendidas por R$ 475, com dividendos e custos. A cotação chegou a R$ 540. Toque para incluir ou retirar cada valor.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -74,8 +74,8 @@
                   "fim": 0,
                   "previsao": 2,
                   "revisao": 600,
-                  "variacao": "Confira a conta. Só a venda mudou. Refaça o caixa e compare o resultado com o que foi aplicado.",
-                  "ajuste": "Confira o quadro. Pense no dinheiro que saiu e no que voltou de verdade para quem comprou.",
+                  "variacao": "Teste a sua taxa: aplique-a aos R$ 500. Dá o resultado novo depois dos custos?",
+                  "ajuste": "Confira linha por linha: em que data cada valor marcado entrou ou saiu do caixa?",
                   "tente": "Diferencie uma distribuição realizada de uma promessa futura.",
                   "explanation": "No primeiro caso, o resultado é R$ 15. Na variação, são R$ 30, ou 6%. Participação societária envolve risco de oscilação e não assegura dividendos."
                 }
@@ -84,7 +84,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. B3 é a bolsa e Ibovespa é um índice. Uma carteira didática tem 70% em A e 30% em B. A sobe 10% e B cai 20%. Ignore custos e rebalanceamento.",
+              "rever": "Carteira com 70% em A, que sobe 10%, e 30% em B, que cai 20%. No quadro, quatro instrumentos da bolsa. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -136,8 +136,8 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 400,
-                  "variacao": "Confira a conta. Com os pesos novos, quanto cada ação contribui? Some com os sinais.",
-                  "ajuste": "Confira o quadro. Distinga fundos ligados a setores, fundo de índice e certificado de ativo externo.",
+                  "variacao": "Teste o seu resultado: ele precisa ficar entre a alta de A e a queda de B, mais perto da que tem mais peso.",
+                  "ajuste": "Confira cada peça pelo que ela guarda, não pelo nome parecido.",
                   "tente": "Compare a contribuição de cada posição ao resultado conjunto.",
                   "explanation": "Com 70% em A, a carteira soma 7 menos 6, ou 1%. Com 80%, soma 8 menos 4, ou 4%. Cada índice segue sua metodologia. Um ETF pode buscar acompanhar seu desempenho."
                 }

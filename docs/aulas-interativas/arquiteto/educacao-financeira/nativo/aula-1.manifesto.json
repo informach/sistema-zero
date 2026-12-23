@@ -35,14 +35,14 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Marque para incluir e desmarque para retirar. Há R$ 180. Para expor, compre impressões e um suporte, sem extras. Reserve pelo menos R$ 40. Impressões custam R$ 89,50. Painel custa R$ 50 e varal, R$ 32.",
+              "rever": "Uma mostra de fotos tem R$ 180 e precisa guardar uma reserva. Toque num lançamento para incluir. Toque de novo para tirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte uma proposta com a reserva mínima.",
+                "prompt": "Marque um pedido para a mostra que deixe a reserva no caixa.",
                 "hints": [
-                  "Inclua impressões e um único suporte. Confira a sobra.",
-                  "Com a reserva maior, quanto fica livre para o pedido? Teste de novo cada suporte.",
+                  "Releia o que a mostra precisa. A sobra fica acima da reserva?",
+                  "Com a reserva maior, quanto fica livre para gastar? Faça a conta com cada suporte.",
                   "Separe o que mudou no orçamento do que continuou igual nas etiquetas."
                 ],
                 "config": {
@@ -67,7 +67,7 @@
                     "Opção 1. Os dois preços aumentaram. Opção 2. O limite de gasto caiu para R$ 125. Opção 3. A reserva é um desconto."
                   ],
                   "previsao": {
-                    "pergunta": "Quais suportes cabem, um por vez?",
+                    "pergunta": "Com a reserva de R$ 40, quais suportes cabem, um de cada vez?",
                     "opcoes": ["Só o varal", "Ambos", "Nenhum"]
                   },
                   "revisao": {
@@ -82,8 +82,8 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 2,
-                  "variacao": "Teste a mudança. Com a reserva maior, quanto fica livre para o pedido? Teste de novo cada suporte.",
-                  "ajuste": "Confira o quadro. Inclua impressões e um único suporte. Confira a sobra.",
+                  "variacao": "Teste a mudança. Com a reserva maior, quanto fica livre para gastar? Faça a conta com cada suporte.",
+                  "ajuste": "Confira o quadro. Releia o que a mostra precisa. A sobra fica acima da reserva?",
                   "tente": "Separe o que mudou no orçamento do que continuou igual nas etiquetas.",
                   "explanation": "Com painel sobram R$ 40,50 e com varal, R$ 58,50. Os preços são os mesmos. A nova reserva reduz o que se pode gastar."
                 }
@@ -92,11 +92,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Marque para incluir e desmarque para retirar. Uma conta tem R$ 95. Hoje recebeu R$ 65 via Pix e pagou R$ 42 no débito. Há limite de R$ 80 e uma transferência de R$ 30 agendada para amanhã.",
+              "rever": "Alguém confere o extrato da conta para saber o saldo de hoje. Toque num lançamento para incluir. Toque de novo para tirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Registre apenas movimentos concluídos.",
+                "prompt": "Monte o saldo de hoje da conta.",
                 "hints": [
                   "Pergunte de cada linha: o dinheiro já se mexeu hoje? Ele é mesmo da conta?",
                   "O que acontece amanhã com a ordem marcada? Parta do saldo de hoje.",
@@ -105,7 +105,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 2,
-                  "depois": "Qual afirmação distingue os papéis?",
+                  "depois": "Qual frase descreve certo o banco, o Pix e o limite?",
                   "titulo": "Pix ou crédito?",
                   "consulta": "Uma conta tem R$ 95. Hoje recebeu R$ 65 via Pix e pagou R$ 42 no débito. Há limite de R$ 80 e uma transferência de R$ 30 agendada para amanhã.",
                   "painel": {
@@ -124,11 +124,11 @@
                     "Opção 1. O Pix empresta R$ 80. Opção 2. O limite pertence ao saldo. Opção 3. O banco mantém a conta e o Pix permite transferir."
                   ],
                   "previsao": {
-                    "pergunta": "Qual o saldo de hoje?",
+                    "pergunta": "Qual é o saldo de hoje?",
                     "opcoes": ["R$ 118", "R$ 198", "R$ 88"]
                   },
                   "revisao": {
-                    "pergunta": "E se o banco efetivar amanhã a transferência e nada mais mudar?",
+                    "pergunta": "E se a transferência sair amanhã e nada mais mudar? Qual fica o saldo?",
                     "opcoes": ["R$ 118", "R$ 88", "R$ 168"]
                   }
                 },

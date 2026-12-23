@@ -970,3 +970,32 @@ necessidade.
 - **Conferir num navegador de verdade** (os testes de DOM jogam cada momento só com toques, mas não medem pixel): a tabela 5 × 5 (aula 12), as 3 caixas (aula 13), os polígonos de 15 e 16 lados (aula 14), as figuras novas da semelhança (aula 15), o prisma de 9 × 7 e o de 9 × 3 (aula 18), os prismas de 9 × 6 e 4 × 9 (aula 26), o plano 42 no limite dos eixos do desenho da reta (aula 25), a barra de 34 na mediana (aula 28), os aros com total de três algarismos (aula 30), a fila de 6 posições (aula 33), a malha de 15 × 15 (aula 34), as 50 peças em 9 caixas (aula 35), os pesos de 250 g e 5 g (aula 36) e a soma de quatro algarismos (aula 40).
 - **Gravar e montar**: as poses que faltam no Dedé e na Debinha Visionário, os componentes (quadro de fronteira, cartão do plano, prova em linhas), os cenários e os figurinos de escola do [README](README.md); a voz da Helena e a do Zappy no ElevenLabs. O tempo real de cada clipe vem do áudio gerado.
 - **Importar no Admin** os 42 manifestos (com o `retireBlockKeys` dos 92 vídeos aposentados) quando a direção pedir. Nada foi publicado.
+
+## Revisão do Faça você (22/12/2026)
+
+A régua da Faísca (`docs/aulas-interativas/REVISAO-DAS-EXPERIENCIAS.md`) levada aos 84 momentos, na medida de 15 a 17
+anos: pedido com uma ação por vez, sem o dado que a tela já mostra e sem o número que entrega a resposta; dicas e
+retornos que dizem o que observar, sem a conta pronta. Mudou só o caso próprio (`wv1-casos.ts` a `wv8-casos.ts`);
+os protótipos ficaram como estavam.
+
+- **Pedidos** (32 momentos): os 9 que davam balão de 3 linhas no tablet de 1024 px (11/1, 12/1, 13/2, 14/2, 15/1,
+  27/1, 34/1, 37/1, 38/1) e os que repetiam o quadro ou pediam duas ações. Exemplos: "Duas peças iguais e mais 8
+  cubinhos equilibram 14. Tire 8 cubinhos dos dois lados, um de cada vez." → "Tire os 8 cubinhos soltos dos dois
+  lados, um de cada vez."; "Círculo, estrela, quadrado... Qual fica na posição 47? Primeiro toque no bloco que se
+  repete." (o bloco era o primeiro passo) → "Qual símbolo fica na posição 47? Primeiro toque no bloco que se repete.";
+  "O campeonato começa às 20h48 e dura 144 minutos. Em quantos minutos passa das 21h? Ande até as 21h." → "Quanto do
+  campeonato passa das 21h? Primeiro ande até a linha das 21h.". Onde a mecânica tem fala de passo (`falas[0]` da
+  escala, das caixas e da mediana), ela acompanha o pedido.
+- **Dicas e retornos sem a conta pronta**: "32 + 24 soma os lados: 56 × 56 = 3136, não 1600." (1600 é o quadrado
+  da hipotenusa) → "32 + 24 soma os lados. A hipotenusa vem da soma dos quadrados."; "Some os 4 lados: 3 + 3 + 3 +
+  3." → "O contorno soma os 4 lados."; "61 − 60 = 1 tira os lados. 1 × 1 = 1, e o quadrado do outro lado é 3721 −
+  3600." → "61 − 60 = 1 tira os lados. O teorema tira os quadrados."; também "Escreva a posição como 3q + r" (dava o
+  tamanho do bloco), a distância que "cai 1 a cada passo" (aula 7), as somas da 22 e da 23, os aros da 30, a média
+  da 28 e o desfazer da 32.
+- **Mecânica, por acréscimo**: `aula_vis_entre_quadrados` aceita `pedidoCurto: true` no momento 1 (a fala do começo
+  em duas linhas: "Cresça o quadrado até passar de 120: toque em + borda ou arraste o canto."); a 34/1 liga, e a
+  semelhança da 15/1 liga o `pedidoCurto` do Arquiteto. "Toque o x" virou "Toque no x" na fala do começo do
+  polinômio.
+- **Medido no navegador** (fixture `faca-voce`, 1024 × 768, depois da previsão): os 84 momentos com balão de no
+  máximo duas linhas e nada vazando nem rolando dentro do tabuleiro; as telas ampliadas (filas de 7 e 8 peças, a
+  tabela com `eventos`, a malha da raiz) jogadas no Visionário e no Realizador.

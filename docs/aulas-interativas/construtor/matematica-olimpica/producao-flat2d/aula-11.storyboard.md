@@ -1,6 +1,6 @@
 # Aula 11 · Ler dados antes de calcular
 
-Pôr medidas em ordem antes de escolher a do meio e chamar esse valor de mediana, explicando por que a fila precisa estar em ordem. · Faça você: As medidas são 9, 2 e 4. Ponha as barras em ordem: a menor à esquerda. Depois, outro caso: Agora 11, 4 e 6. Qual é a mediana? Ponha em ordem e digite. · Plano do jogo: Pôr em ordem · Achar a do meio · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Pôr medidas em ordem antes de escolher a do meio e chamar esse valor de mediana, explicando por que a fila precisa estar em ordem. · Faça você: Ponha as barras em ordem, da menor para a maior. Depois, outro caso: Ponha as barras em ordem e digite a mediana. · Plano do jogo: Pôr em ordem · Achar a do meio · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/11-tabelas.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

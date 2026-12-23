@@ -12,9 +12,9 @@ computacao-construtor-a06-p01
 
 **Na tela.** No "O Dedé quer mandar um desenho para a Debinha", tela dividida: o Dedé numa sala com o rádio da estação e uma folha com um T desenhado; a Debinha na outra sala, com outro rádio e uma grade vazia. No "o rádio da estação manda números", do rádio saem algarismos 0 e 1 em ondas, nunca figuras. No "dividiu o desenho numa grade de quadradinhos.", a folha com o T ganha uma grade de três por três por cima; o T ocupa a linha de cima inteira e o meio das duas de baixo. No "pintado vira um, vazio vira zero.", a legenda ao lado da grade: um quadrado pintado com o número 1 e um quadrado vazio com o número 0. No "sai um, um, um.", os três quadrados da primeira linha acendem da esquerda para a direita, e um 1 aparece embaixo de cada um quando é dito. No "Leia comigo a segunda linha", a segunda linha ganha um contorno, sem nenhum número embaixo, e a cena espera. No "Zero, um, zero", embaixo da segunda linha aparecem 0, 1 e 0, um de cada vez. No "a Debinha montou a grade começando pela linha de baixo.", na sala da Debinha, a grade se preenche a partir de baixo e mostra um T de ponta-cabeça, ao lado do T do Dedé. No "Ué, o T saiu de ponta-cabeça!", a Debinha fala, coçando a cabeça diante do T de ponta-cabeça; as duas grades ficam paradas. No "Por que os dois precisam combinar a legenda", os dois Ts lado a lado, parados, e a cena espera. No "Guarde essa ideia", Helena volta ao primeiro plano; as duas grades ficam ao fundo. Plano a plano em [aula-6.storyboard.md](../producao-flat2d/aula-6.storyboard.md).
 
-**Faça você.** Copie o símbolo. Toque nos pixels e transmita o código.
+**Faça você.** Copie o desenho do modelo no editor e transmita.
 
-**Pistas.** A primeira linha tem só o centro pintado. Na segunda linha, compare as três casas com o modelo.
+**Pistas.** Compare o editor com o modelo, uma linha de cada vez. Pintado vale 1 e vazio vale 0. Que casas do editor ainda estão diferentes?
 
 ## Dois números para cada cor
 

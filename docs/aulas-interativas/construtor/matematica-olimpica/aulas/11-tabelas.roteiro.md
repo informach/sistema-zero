@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-1. **Como no vídeo:** As medidas são 9, 2 e 4. Ponha as barras em ordem: a menor à esquerda. Rever: “No vídeo: o do meio só vale com a fila em ordem.”
-2. **Agora outro caso:** Agora 11, 4 e 6. Qual é a mediana? Ponha em ordem e digite. Rever: “No vídeo: esse valor do meio, com tudo em ordem, tem um nome: mediana.”
+1. **Como no vídeo:** Ponha as barras em ordem, da menor para a maior. Rever: “No vídeo: o do meio só vale com a fila em ordem.”
+2. **Agora outro caso:** Ponha as barras em ordem e digite a mediana. Rever: “No vídeo: esse valor do meio, com tudo em ordem, tem um nome: mediana.”
 
 **Verificação da apostila:** As medidas são 4, 6 e 11. Qual é a mediana? Referência para quem acompanha: Os valores estão em ordem; a mediana é o central.
 

@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos.
 
-1. **Como no vídeo:** Com 12 quadradinhos, que retângulos dá para fazer? 1 × 12 já está na lista. Mude as linhas e guarde. Rever: “No vídeo: só dá para dizer que é o menor depois de olhar todas as escolhas.”
-2. **Agora outro caso:** Agora são 24 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo. Rever: “No vídeo: quando as fileiras passam do tamanho de cada fileira, os retângulos começam a se repetir virados.”
+1. **Como no vídeo:** Que outros retângulos dá para fazer? Mude as linhas e guarde cada um. Rever: “No vídeo: só dá para dizer que é o menor depois de olhar todas as escolhas.”
+2. **Agora outro caso:** Agora com 24 quadradinhos. Teste as linhas e guarde cada retângulo. Rever: “No vídeo: quando as fileiras passam do tamanho de cada fileira, os retângulos começam a se repetir virados.”
 
 **Verificação da apostila:** Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro? Referência para quem acompanha: Os pares de lados são 1×12, 2×6 e 3×4, com perímetros 26, 16 e 14.
 

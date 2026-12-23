@@ -8,9 +8,9 @@ O 7 de Lua 7 entra em alguma conta ou faz parte do nome, como o 702 do ônibus? 
 
 Cada dado tem um tipo pelo uso: número entra em conta, texto dá nome, e o tipo lógico só guarda sim ou não, como no aplicativo de ônibus da Debinha.
 
-O sete identifica o veículo junto com Lua.
+Pense no uso de Lua 7 na missão: ele entra numa conta ou dá um nome?
 
-Conte as células. Depois observe que o sinal só pode estar ligado ou desligado.
+Lua 7 está certo. Agora os outros campos: qual entra numa conta e qual só tem duas respostas?
 
 Texto identifica, número permite calcular e um valor lógico registra sim ou não.
 
@@ -26,7 +26,7 @@ Definir um problema é dizer o que entra, o que sai e a regra que liga os dois, 
 
 A regra compara uma medida com três. O nome ou a cor não dão essa medida.
 
-A tela precisa responder à pergunta de partida, não identificar o veículo.
+A entrada está certa. Agora a saída: ela responde à pergunta de partida?
 
 O programa recebe uma quantidade e devolve uma decisão. Três já atende ao limite.
 
@@ -42,7 +42,7 @@ Quem executa segue as instruções na ordem em que estão escritas, como o Dedé
 
 Observe a borda escolhida.
 
-Procure a cratera no centro. Se mudou de direção cedo demais, troque a segunda seta.
+O primeiro passo está bom. Siga o veículo na grade: em que passo ele pisou na cratera ou saiu do caminho?
 
 Você criou uma sequência executável. Outra rota funciona se você começar pela outra borda.
 
@@ -56,9 +56,9 @@ Depois do teste, olhe as tentativas no vazio: em que casas a garra fechou sem pr
 
 A repetição faz o mesmo trecho uma vez para cada lugar, e a condição dentro dela decide o que fazer em cada um, como o Dedé recolhendo o que ficou nas carteiras.
 
-A faixa não terminou. Conte uma volta por casa.
+Depois do teste, olhe onde a garra parou. Ela passou por todas as casas?
 
-A garra não deve tentar pegar o chão vazio. Verifique a condição.
+As voltas estão certas. Agora a ação: a garra fechou em alguma casa vazia?
 
 A repetição visitou quatro casas. A condição ativou a garra somente nas duas com pedra.
 
@@ -72,15 +72,15 @@ A pergunta é quantas leituras foram fortes ou quanto elas somam? Lembre do 27 d
 
 Um contador começa em zero e sobe um cada vez que a regra vale, seja qual for o valor, como a Debinha contando os colegas das embaixadinhas.
 
-Veja se a regra inclui o próprio quatro e todos os maiores.
+Leia a regra escolhida com a leitura 4: ela entra na contagem?
 
-O objetivo é contar ocorrências. Que bloco acrescenta uma unidade por vez?
+A comparação está certa. Agora o contador: ele conta as leituras ou soma os valores?
 
 Seis e quatro entraram na contagem. O total foi dois.
 
 A equipe montou o aplicativo do cineclube. O filme de sexta é para 12 anos ou mais, e uma ferramenta de inteligência artificial sugeriu a regra: libera se a idade for maior que 12. O Dedé testou com 10 anos, e o aplicativo barrou. Testou com 15, e liberou. A Debinha, que tem 12, tentou entrar e foi barrada. “Máquina que escreve regra não erra, né?” Erra, Zappy. Sugestão de máquina é um palpite, e palpite se testa. O jeito é reproduzir o erro, pensar numa hipótese e mudar só uma parte. Responda com o polegar: pela regra, 12 é maior que 12? Não é, e por isso a Debinha ficou de fora. Por que os testes com 10 e com 15 não pegaram esse erro? E que palavra da regra você trocaria? Agora é a sua vez: conte as leituras fortes da antena e, depois, conserte a regra que uma ferramenta sugeriu.
 
-Execute a regra sugerida, descubra por que ela não chega ao resultado certo e mude só o necessário.
+Execute a regra sugerida e conserte só o que está errado.
 
 Execute sem editar e compare com o resultado certo. Que leitura ficou de fora?
 
@@ -90,7 +90,7 @@ Sugestão de uma ferramenta é palpite: reproduza o erro com a mesma entrada, te
 
 A comparação deixou de fora um valor que devia entrar ou aceitou o menor.
 
-O contador deve subir de um em um para cada leitura aceita.
+A comparação está certa. Agora o contador: ele sobe de um em um?
 
 Com o limite incluído, os valores quatro e cinco contam. Um teste de fronteira revelou o erro.
 
@@ -106,7 +106,7 @@ Separe o que muda do que fica igual: o valor que muda entra na regra como parâm
 
 Usar sempre dois esconde a diferença entre as estações.
 
-Cada painel rende duas unidades. Confira se ambas as estações recebem o dobro.
+A entrada está certa. Agora o cálculo: com quatro painéis, sai o dobro?
 
 O parâmetro mudou. A operação continuou a mesma e produziu quatro e oito unidades.
 
@@ -122,7 +122,7 @@ O gasto é o número de viagens vezes o preço de uma, e o saldo é o que tinha 
 
 Compare o gasto de um trecho com o gasto de três.
 
-Você já achou o gasto. Confira o sinal da operação final.
+O gasto está certo. Agora o saldo: depois de gastar, sobra mais ou menos que 12?
 
 Com um trecho sobram nove unidades. Com três, sobram três.
 
@@ -152,9 +152,9 @@ Recarregar acrescenta energia ou troca o que havia? Olhe a primeira ficha depois
 
 Percorra a lista e faça a mesma pergunta em cada ficha. Somar guarda o valor que já havia, e até 3 inclui o próprio 3, como na fonte de cura do jogo da dupla.
 
-Confira se a comparação inclui um e dois, mas preserva quatro.
+Depois do teste, veja quais fichas mudaram. São só as de até 2 unidades?
 
-Observe a primeira ficha. O valor anterior precisa entrar na conta.
+A comparação está certa. Agora olhe a primeira ficha: a carga que ela tinha continua contada?
 
 A lista terminou com três, quatro e quatro. Só a primeira e a última fichas receberam energia.
 
@@ -170,7 +170,7 @@ Módulos são partes que recebem alguma coisa e entregam outra. Cada um depende 
 
 A garra ainda não sabe onde a pedra está.
 
-O módulo não recebeu o que precisava. Confira a saída do anterior.
+O início está certo. Agora o módulo marcado: ele recebeu o que precisava do anterior?
 
 O sensor passou a posição para a garra. A garra entregou a pedra ao depósito.
 
@@ -184,9 +184,9 @@ Depois do teste, cada base recebeu o seu lote inteiro, uma vez só?
 
 Uma rotina tem nome e recebe um número: cada chamada usa o número do seu caso, como a rotina montar kits da Debinha, chamada uma vez para cada turma.
 
-A Base Norte tem três amostras. Ajuste o parâmetro.
+Confira no quadro o lote da Base Norte. O parâmetro da chamada bate com ele?
 
-Confira o painel das bases. Cada uma precisa receber o lote completo uma única vez.
+A primeira chamada está certa. Agora a segunda: ela atende a outra base, com o lote inteiro?
 
 Dois mais três. A rotina entregou cinco amostras com duas chamadas.
 
@@ -202,7 +202,7 @@ Num grafo, cada linha liga dois vizinhos nos dois sentidos, e a mensagem pode pu
 
 D ainda está isolada.
 
-A primeira etapa existe, mas o caminho parou. Mude a parada ou a ligação.
+A ligação nova alcança D. Agora a parada: ela fica numa ponta dessa ligação?
 
 A mensagem chegou em dois saltos. Você pode testar uma rota pela outra estação.
 
@@ -216,9 +216,9 @@ Não some uma conexão que precisa de intermediário.
 
 O grau de um ponto é o número de vizinhos diretos, as linhas que chegam nele. Quando uma ligação cai, procure outro caminho, como na rede de rádios da escola.
 
-Outra estação tem mais vizinhos diretos. Veja as linhas que chegam até C.
+Outra estação tem mais vizinhos diretos. Conte as linhas contínuas de cada uma.
 
-Confira as três pontas que saem de C. A falha não passa por ela.
+A estação está certa. Agora conte só as linhas contínuas que saem dela.
 
 C está ligada a A, B e D. O grau de C é três.
 
@@ -232,9 +232,9 @@ Teste e leia o recado montado. Ele forma uma palavra? Qual número ficou fora do
 
 Uma mensagem viaja em pacotes numerados que podem chegar fora de ordem. Quem recebe monta pelo número, como os cartões da frase secreta da gincana.
 
-O destino começa pelo pacote de número um.
+Qual parte do pacote diz a ordem: o número ou as letras?
 
-Observe a primeira posição que saiu da ordem. Não repita um pacote.
+O começo está certo. Leia os números na fila: onde a ordem quebra?
 
 O destino recompôs AURORA, apesar de os pacotes terem chegado fora de ordem.
 
@@ -250,13 +250,13 @@ Um protocolo é um acordo que quem manda e quem recebe seguem igual: conferir os
 
 O pacote três já está guardado.
 
-Confira qual número falta e em que momento a confirmação é segura.
+A cópia foi tratada. Agora: que número falta? E a confirmação vem antes ou depois de conferir?
 
 O destino ignorou a cópia, recuperou o dois e confirmou o conjunto completo.
 
 A Debinha precisa mudar só o título do cartaz da feira. Na pasta, há três arquivos com quase o mesmo nome: cartaz final, cartaz final 2 e cartaz final de verdade. O nome não ajuda. O que ajuda são as informações sobre o arquivo, como a data de alteração e o formato. Elas se chamam metadados. O formato diz o que dá para fazer: o arquivo do editor guarda as camadas; a imagem pronta serve para mostrar, mas virou uma figura só. Eu aprovei o cartaz na segunda-feira, e na terça o Dedé mexeu nas cores sem avisar. Olhe as datas e aponte o arquivo alterado por último. Isso, o de terça, com as cores do Dedé. Para mudar o título sem perder o cartaz aprovado, o que ela faz antes de começar a editar? Guarde essa ideia, porque daqui a pouco é você quem vai recuperar uma versão do arquivo da missão.
 
-Recupere a versão aprovada no dia 8 num formato que ainda dê para editar, sem perder o original.
+Recupere a versão aprovada no dia 8 para editar, sem perder o original.
 
 Compare dia e tipo, não só a data.
 
@@ -266,13 +266,13 @@ Os metadados, como a data e o formato, ajudam a achar a versão certa quando o n
 
 Só uma versão reúne o dia pedido e as camadas.
 
-Editar por cima da única versão elimina a cópia de referência.
+A versão certa está aberta. Agora, ao salvar: o original aprovado continua guardado?
 
 A v1 ficou intacta. A nova cópia está pronta para editar.
 
 Na festa junina, o Dedé precisa mandar por mensagem as cores de um varal: amarela, amarela, amarela, amarela, vermelha, vermelha, vermelha, amarela, amarela. Escrever uma por uma dá trabalho. Então ele escreveu cada grupo seguido da mesma cor: 4 amarelas, 3 vermelhas, 2 amarelas. As amarelas do fim são outro grupo, porque a vermelha ficou no meio. Isso é compactar: guardar a mesma informação com menos símbolos. E sem perda: quem recebe consegue montar o varal de novo. Quantas bandeirinhas tem o varal inteiro? Diga em voz alta. Nove: quatro, mais três, mais duas. E num varal em que cada bandeirinha tem uma cor diferente da vizinha, esse jeito ainda economiza símbolos? Agora é a sua vez: recupere a versão certa do arquivo da missão e, depois, compacte uma faixa de pixels sem perda.
 
-Compacte a faixa e reconstrua os oito pixels.
+Compacte a faixa em grupos de cor e reconstrua o desenho.
 
 Procure o primeiro ponto onde a cor muda.
 
@@ -282,7 +282,7 @@ Compactar é escrever cada grupo seguido da mesma cor como quantidade e cor. Que
 
 O primeiro grupo termina quando aparece o branco.
 
-Confira a troca de cor e conte o último grupo sem juntar os dois azuis.
+O primeiro grupo está certo. Agora conte o branco e o último azul, sem juntar os dois azuis.
 
 A3 B2 A3 usa seis símbolos sem espaços e recupera os oito pixels originais.
 
@@ -296,9 +296,9 @@ Confira por um caminho independente da mensagem.
 
 Desconhecido, pressa e pedido de código são sinais de risco. O código é a chave da sua conta e não se manda, como na mensagem do jogo que o Dedé recebeu.
 
-O código é particular. Interrompa a conversa sem repassar o pedido.
+O código é só seu, e repassar espalha o golpe. Que ação faz a conversa parar aqui?
 
-Escolha um contato da escola que você já conhece e procure apoio.
+Você parou a conversa. Agora a conferência: o link e a mensagem vêm de quem pediu. Que caminho não depende deles?
 
 O código continuou privado. A escola pode verificar e denunciar o perfil sem espalhar a mensagem.
 
@@ -312,9 +312,9 @@ Contatos e localização mudam alguma coisa no áudio? E depois que a gravação
 
 Dê ao aplicativo só a permissão de que a tarefa precisa e feche quando terminar, como a Debinha com o editor de fotos, que só precisava das fotos.
 
-Use o microfone apenas durante a gravação.
+O gravador precisa do microfone o tempo todo ou só enquanto grava?
 
-Confira os acessos extras e o que ficará aberto ao terminar.
+O microfone está certo. Agora os acessos extras e o fim: algo fica aberto sem precisar?
 
 Só o microfone foi autorizado durante a tarefa. Nenhum acesso ficou ativo.
 
@@ -330,7 +330,7 @@ Antes de discordar, diga o motivo da outra pessoa e proponha um jeito de compara
 
 Retome a preocupação de Nina sem atacar a pessoa.
 
-Falta propor uma ação que permita comparar as rotas.
+O começo acolhe a ideia de Nina. Agora a continuação: ela propõe um jeito de comparar?
 
 A resposta reconhece o argumento e convida a equipe a testar as duas opções.
 
@@ -346,7 +346,7 @@ Discordar de uma ideia é diferente de atacar uma pessoa várias vezes, mesmo de
 
 Discordar sobre uma regra não explica os ataques repetidos à pessoa.
 
-Interrompa a circulação. Apoie quem sofreu e procure mediação, sem exigir confronto.
+Você reconheceu a situação. Agora: o apoio espalha as mensagens? E quem pode ajudar de verdade?
 
 Você reconheceu o risco e mobilizou ajuda sem espalhar as mensagens. O grupo não precisa resolver isso sozinho.
 
@@ -362,7 +362,7 @@ Todo aparelho tem uma história que começa na extração e passa pela fábrica,
 
 A fábrica precisa de materiais antes da montagem.
 
-Use a fabricação como segunda etapa e conserve o que ainda funciona.
+O começo está certo. Agora: o que vem depois da extração? E o defeito pede trocar tudo?
 
 A troca de um cabo prolonga o uso do aparelho. O lançamento de outro modelo não torna o anterior inútil.
 
@@ -378,7 +378,7 @@ Um aparelho sem conserto guarda informações e peças que pedem cuidado: com um
 
 A entrega também precisa proteger as informações da turma.
 
-Um ponto autorizado encaminha os componentes para tratamento adequado.
+Os dados estão protegidos. Agora o destino: quem sabe lidar com as peças com segurança?
 
 O encaminhamento protege dados e reduz o risco de contaminar o ambiente. Materiais podem ser recuperados.
 
@@ -392,9 +392,9 @@ O último período também entra no cálculo.
 
 Um modelo percorre a lista e decide em cada item se soma, como o modelo da horta, que soma 5 litros só nos dias de chuva.
 
-Compare os símbolos. A sombra deve contribuir com zero.
+Depois do teste, olhe o período de sombra: ele rendeu energia?
 
-Cada período iluminado rende duas unidades. Multiplique antes de somar.
+A condição está certa. Agora o valor: quanto rende cada período com luz?
 
 Três períodos iluminados renderam seis unidades no modelo simulado.
 
@@ -408,15 +408,15 @@ Como os números foram obtidos nesta aula?
 
 Com a mesma regra, outros dados dão outro resultado. Diga sempre que os números vieram do modelo e o que ele deixa de fora, como no cartaz da horta da Debinha.
 
-Dois períodos com duas unidades cada. Confira o produto.
+Quantos períodos de luz tem a série B? E quanto rende cada um?
 
-Compare com as seis unidades de A e identifique a origem da lista.
+A produção de B está certa. Agora compare com A e veja de onde vieram os números.
 
 A segunda série produziu duas unidades a menos. A conclusão vale para este modelo escolar.
 
 A dupla programou um jogo, o Pega-Pipoca. A panela solta pipocas e milhos queimados, e você mexe o pote para pegar. A regra do jogo tem três peças: quanto vale cada coisa, onde o placar guarda os pontos e quando a partida termina. Na primeira versão, pipoca vale 1, milho queimado vale zero, e a partida termina quando o placar chega a 5. O placar é uma variável: ele começa em zero e muda a cada pipoca. Pipoca, pipoca, milho queimado, pipoca. Quantos pontos tem o placar? Mostre com os dedos. Três, porque o milho queimado não mudou nada. “Ganhei todas as partidas que testei, então o jogo está pronto!” Por que testar uma partida em que você só pega milho queimado é tão importante quanto testar a vitória? Guarde essa ideia, porque daqui a pouco é você quem vai programar uma corrida por turnos.
 
-Programe a corrida pela descrição do jogo: quanto vale cada coisa e quando a partida termina.
+Programe a corrida como diz a descrição do jogo.
 
 Teste e olhe o placar a cada coluna: ele muda só quando deve?
 
@@ -424,15 +424,15 @@ Imagine uma partida em que você só pega rochas. Com que placar ela deveria ter
 
 A regra de um jogo tem peças: quanto vale cada coisa, o placar que guarda os pontos e quando a partida termina. Teste a vitória e a partida sem pontos, como no Pega-Pipoca.
 
-Uma estrela precisa acrescentar exatamente um ponto.
+Releia a descrição do jogo: quanto vale cada estrela?
 
-Observe o placar ao passar pela rocha e o instante em que a corrida deve parar.
+A estrela está certa. Agora olhe o placar na rocha e o momento em que a corrida para.
 
 O placar distingue estrelas de rochas e a partida termina ao atingir dois pontos. Jogue outra rota.
 
 A turma pediu uma fase mais difícil do Pega-Pipoca, que só termina com 8 pontos. O Dedé mudou o título para fase dois e chamou a turma. Só que a partida acabou de novo no quinto ponto. Antes de mudar tudo, a Debinha seguiu um método: reproduzir o erro, jogando até o quinto ponto, pensar em qual peça da regra fez a partida acabar antes, mudar só essa peça e testar de novo. “E se a pipoca valer 2, para chegar mais rápido?” Aí seria outro jogo, Zappy. Responda com o polegar: a peça que diz quanto vale a pipoca está errada? Não está: cada pipoca soma 1, como deveria. Então, qual peça da regra você mudaria, e como testaria se a fase dois termina na hora certa? Agora é a sua vez: programe a corrida com placar e meta e, depois, ajuste a regra para uma fase mais longa.
 
-Execute a fase montada, descubra qual peça faz a corrida acabar antes e mude só essa.
+Execute a fase montada e mude só a peça que impede a corrida mais longa.
 
 Execute a fase como está. Com quantos pontos ela termina?
 
@@ -442,7 +442,7 @@ Para mudar o jogo, reproduza o erro, ache a peça da regra que causa o problema 
 
 O valor da estrela já funcionava. Preserve a mesma pontuação.
 
-Faça a rocha valer zero e confira o limite que encerra esta fase.
+A estrela continua certa. Agora: a rocha muda o placar? E em quantos pontos a fase termina?
 
 A mesma regra serve a duas fases. Alterar a meta mudou quando o jogo termina.
 
@@ -472,8 +472,8 @@ Quem ajudou a fazer o jogo além de você? E quem combinou de ver o mural?
 
 Antes de publicar, confira a autorização de cada imagem de pessoa, dê crédito a todos que ajudaram, inclusive a base pronta e as ferramentas, e escolha quem vai ver, como na página do Pega-Pipoca.
 
-Quem aparece na foto ainda não autorizou. Escolha uma capa que já pode ser usada.
+Quem aparece na foto ainda não autorizou. A capa pode ser essa?
 
-Confira quem contribuiu e limite a visualização ao público combinado.
+A capa está liberada. Agora: quem contribuiu aparece nos créditos? E quem vai ver o mural?
 
 Publicação simulada concluída. A equipe tem um jogo, um manual e um plano seguro para apresentá-los.

@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-1. **Como no vídeo:** Ponha os 2 separadores na fila e monte 4 filas diferentes: toque num separador e depois numa posição. Rever: “No vídeo: cada jeito de repartir vira uma fila de objetos e separadores.”
-2. **Agora outro caso:** Agora 9 objetos e pelo menos 1 em cada caixa: sobram 6 para 8 posições. Monte uma fila com os 2 separadores. Rever: “No vídeo: se cada caixa precisa de pelo menos um, reserve um por caixa antes de contar.”
+1. **Como no vídeo:** Monte 4 filas diferentes: toque num separador e depois numa posição. Rever: “No vídeo: cada jeito de repartir vira uma fila de objetos e separadores.”
+2. **Agora outro caso:** Agora 9 objetos, com pelo menos 1 em cada caixa. Monte uma fila com os 2 separadores. Rever: “No vídeo: se cada caixa precisa de pelo menos um, reserve um por caixa antes de contar.”
 
 **Verificação da apostila:** Distribua 4 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem? Referência para quem acompanha: Objetos e dois separadores: escolher duas posições em 6, total 15.
 

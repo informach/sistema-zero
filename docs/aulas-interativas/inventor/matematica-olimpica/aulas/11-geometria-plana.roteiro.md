@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
 1. **Como no vídeo:** Quanto somam os ângulos do pentágono? Do canto amarelo, trace as diagonais. Rever: “No vídeo: a soma dos três ângulos de um triângulo é sempre cento e oitenta graus, meia volta. Medir parece, mas não prova.”
-2. **Agora outro caso:** Agora o hexágono, 6 lados. Trace as diagonais do canto amarelo e ache a soma. Rever: “No vídeo: conte os triângulos e multiplique por cento e oitenta.”
+2. **Agora outro caso:** Agora o hexágono. Trace as diagonais do canto amarelo. Rever: “No vídeo: conte os triângulos e multiplique por cento e oitenta.”
 
 **Verificação da apostila:** Um polígono regular tem 6 lados. Quanto mede a soma dos ângulos internos? Referência para quem acompanha: De um vértice, dividimos em 4 triângulos: 720°.
 

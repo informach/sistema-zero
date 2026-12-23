@@ -60,8 +60,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "moderacao",
                   "planos": [[0, 1, 0]],
-                  "ajuste": "O apoio não exige exposição pública.",
-                  "tente": "Encaminhe à moderação sem repassar a lista do grupo.",
+                  "ajuste": "Releia o apoio: ele deixa a colega mais exposta ou menos?",
+                  "tente": "O apoio está certo. Quem pode agir sobre o caso, e o que essa pessoa precisa receber?",
                   "explanation": "O caso foi encaminhado na simulação sem expor novamente a pessoa atingida."
                 }
               }
@@ -73,7 +73,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Preserve o descanso da equipe e a continuidade do atendimento.",
+                "prompt": "Decida o que fazer com os avisos que chegam às 20 h.",
                 "hints": [
                   "Qual dos três avisos não pode esperar até a manhã?",
                   "Depois da pausa, quem assume sabe o que ficou pendente?"
@@ -104,8 +104,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "pausa",
                   "planos": [[1, 0, 0]],
-                  "ajuste": "Os avisos comuns podem aguardar o novo turno.",
-                  "tente": "Quem precisa ser acordado por uma urgência? E o próximo turno, onde encontra o que falta?",
+                  "ajuste": "Dois avisos comuns tocaram fora do expediente. Eles precisam chegar agora?",
+                  "tente": "Os avisos comuns estão certos. Quem precisa ser acordado por uma urgência? E o próximo turno, onde encontra o que falta?",
                   "explanation": "O plantão recebe a urgência. A equipe retoma com o resumo e uma pendência registrada."
                 }
               }

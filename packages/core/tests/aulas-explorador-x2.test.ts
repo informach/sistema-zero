@@ -225,7 +225,7 @@ describe('E05 · A fita na régua', () => {
     })
     expect(check(m2, { trocados, resposta: 31 })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Olhe o pedaço que sobra: de 400 até 435.',
+      feedback: 'Olhe só o pedaço da fita de baixo que passa do 400.',
       marks: ['carta-31', 'marcos'],
     })
     expect(check(m2, { trocados, resposta: 35 })).toMatchObject({
@@ -290,7 +290,7 @@ describe('E06 · A direita de quem anda', () => {
     expect(check(m2, { setas: ['dir'] })).toMatchObject({
       result: 'not_yet',
       feedback:
-        'Essa é a direita da tela. O Dedé está de frente para nós: a direita dele fica do outro lado.',
+        'Essa é a direita da tela. Imagine você no lugar do Dedé, olhando para onde ele olha.',
       marks: ['seta-dir', 'mao'],
     })
     expect(check(m2, { setas: ['baixo'] })).toMatchObject({
@@ -307,7 +307,7 @@ describe('E06 · A direita de quem anda', () => {
     expect(check(m2, { setas: ['esq'] })).toMatchObject({
       result: 'not_yet',
       feedback:
-        'Isso! De frente para nós, a direita dele fica do nosso lado esquerdo. Agora o Dedé está de costas. Ele vira para a direita DELE. Para onde?',
+        'Isso! De frente, a direita dele é a nossa esquerda. Agora de costas: e a direita DELE?',
       marks: ['etapa-2'],
     })
     expect(check(m2, { setas: ['esq', 'esq'] })).toMatchObject({
@@ -357,11 +357,11 @@ describe('E07 · A tabela das combinações', () => {
     })
     expect(check(m1, { casas: todas1, resposta: 8 })).toMatchObject({
       result: 'not_yet',
-      feedback: '5 mais 3 conta as peças, não os pares. Cada linha tem 3 pares.',
+      feedback: '5 mais 3 conta as peças, não os pares. Conte os pares de cada linha.',
       marks: ['carta-8', 'contas'],
     })
     expect(check(m1, { casas: todas1, resposta: 18 })).toMatchObject({
-      feedback: '18 é demais. Cada linha tem 3 pares. Conte linha por linha.',
+      feedback: '18 é demais. Conte os pares linha por linha.',
       marks: ['carta-18', 'contas'],
     })
     expect(check(m1, { casas: todas1, resposta: 15 })).toMatchObject({
@@ -423,7 +423,7 @@ describe('E08 · A tabela e o gráfico', () => {
       marks: ['carta-8', 'total'],
     })
     expect(check(m1, { somadas, resposta: 13 })).toMatchObject({
-      feedback: '13 é demais. Some 5, 3 e 3.',
+      feedback: '13 é demais. Confira o número de cada barra.',
     })
     expect(check(m1, { somadas, resposta: 11 })).toMatchObject({
       result: 'passed',

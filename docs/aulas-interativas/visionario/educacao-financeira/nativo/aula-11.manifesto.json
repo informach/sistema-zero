@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma pessoa simulou R$ 400 em CDB, R$ 300 em RDC e R$ 300 em debênture. A mesma corretora exibe os produtos.",
+              "rever": "Carteira com CDB, RDC e debênture, todos exibidos pela mesma corretora. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -73,8 +73,8 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 4500,
-                  "variacao": "Confira a conta. Depois da troca, quanto fica na empresa? E o total da carteira, mudou?",
-                  "ajuste": "Confira o quadro. A corretora distribui. Verifique a obrigação que cada instrumento representa.",
+                  "variacao": "Teste a sua participação: aplique-a ao total da carteira. Dá o valor que ficou na empresa depois da troca?",
+                  "ajuste": "Leia os três destinos: banco, cooperativa e empresa. Que tipo de instituição emite cada produto?",
                   "tente": "Compare a fração da carteira que depende do pagamento pela empresa.",
                   "explanation": "O banco começa com R$ 400 e a empresa com R$ 300. Com a troca, a exposição à empresa passa de 30% para 45%. Comprar uma debênture cria relação de crédito. Uma ação daria participação societária e outros riscos."
                 }
@@ -83,7 +83,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Valores com juros em milhares de reais. Um titular tem CDB de 180 e RDB de 110 no grupo A e CDB de 210 no grupo B. Considere elegibilidade e limite de 250 por grupo, com teto global disponível.",
+              "rever": "Valores em milhares: no grupo A, um CDB e um RDB; no grupo B, um CDB. Limite de 250 por grupo. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -105,13 +105,13 @@
                     "alvos": ["Total do grupo A", "Dentro dos limites, A e B", "Excedente em A"]
                   },
                   "respostas": [
-                    "O número de aplicativos.",
-                    "O produto passou a ser uma ação.",
-                    "O agrupamento dos emissores sob o mesmo limite."
+                    "O número de aplicativos usados.",
+                    "O tipo de produto de cada aplicação.",
+                    "O agrupamento dos emissores sob um só limite."
                   ],
                   "leituras": [
                     "Valores com juros em milhares de reais. Um titular tem CDB de 180 e RDB de 110 no grupo A e CDB de 210 no grupo B. Considere elegibilidade e limite de 250 por grupo, com teto global disponível. Destinos. Total do grupo A, Dentro dos limites, A e B, Excedente em A. Peças. 460 mil, 40 mil, 290 mil, 500 mil.",
-                    "Opção 1. O número de aplicativos. Opção 2. O produto passou a ser uma ação. Opção 3. O agrupamento dos emissores sob o mesmo limite."
+                    "Opção 1. O número de aplicativos usados. Opção 2. O tipo de produto de cada aplicação. Opção 3. O agrupamento dos emissores sob um só limite."
                   ],
                   "previsao": {
                     "pergunta": "Todo o valor está dentro dos limites por grupo?",
@@ -130,8 +130,8 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 25000,
-                  "variacao": "Confira a conta. Num grupo só, quantos limites existem? Refaça a soma.",
-                  "ajuste": "Confira o quadro. Em cada grupo, some os valores antes de comparar com o limite.",
+                  "variacao": "Teste o seu excedente: some-o a um único limite. Deve dar o total das três aplicações.",
+                  "ajuste": "O que fica dentro dos limites mais o excedente precisa dar o total aplicado. O seu quadro fecha assim?",
                   "tente": "Separe produto, titular, conglomerado e canal de compra.",
                   "explanation": "Separados, os grupos deixam R$ 40 mil acima dos limites. Juntos, R$ 250 mil. Cobertura real exige conferir elegibilidade, teto global e regulamento do FGC. O FGCoop tem regras próprias."
                 }

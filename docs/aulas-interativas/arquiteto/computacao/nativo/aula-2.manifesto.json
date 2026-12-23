@@ -70,7 +70,7 @@
                   "cena": "ordenar",
                   "planos": [[2, 1, 4, 0, 3]],
                   "ajuste": "Um crachá menor ficou na bandeja. Verifique o primeiro.",
-                  "tente": "Retire os dois vizinhos fora de ordem e recoloque-os.",
+                  "tente": "O primeiro código está certo. Leia a fila da esquerda para a direita: onde um código é maior que o seguinte?",
                   "explanation": "Com os códigos em ordem, uma comparação pode eliminar vários candidatos."
                 }
               }
@@ -118,7 +118,7 @@
                   "cena": "busca",
                   "planos": [[1, 0, 1]],
                   "ajuste": "A primeira consulta deve dividir a lista em dois trechos iguais.",
-                  "tente": "Reconstrua o intervalo que ainda pode conter 12. A regra decide cada consulta.",
+                  "tente": "O primeiro meio está certo. Agora: que trecho ainda pode ter o 12? O meio dele é a próxima consulta.",
                   "explanation": "A busca consultou 18, depois 6 e enfim 12. Com a lista em ordem, era seguro descartar um trecho inteiro."
                 }
               }

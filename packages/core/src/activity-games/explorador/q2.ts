@@ -244,10 +244,10 @@ export const arqSeparadoresFala = {
   comeco: (config: SeparadoresConfig) =>
     config.momento === 1
       ? config.listar
-        ? `Ponha os 2 separadores na fila e monte ${config.listar} filas diferentes: toque num separador e depois numa posição.`
+        ? `Monte ${config.listar} filas diferentes: toque num separador e depois numa posição.`
         : 'Ponha os 2 separadores na fila: toque num separador e depois numa posição.'
       : config.reserva
-        ? `Agora ${arqTotalDeObjetos(config)} objetos e pelo menos ${config.reserva} em cada caixa: sobram ${config.objetos} para ${arqPosicoes(config)} posições. Monte uma fila com os 2 separadores.`
+        ? `Agora ${arqTotalDeObjetos(config)} objetos, com pelo menos ${config.reserva} em cada caixa. Monte uma fila com os 2 separadores.`
         : `Agora ${config.objetos} objetos e ${arqPosicoes(config)} posições. Monte uma fila com os 2 separadores.`,
   escolheu: 'Agora toque numa posição da fila.',
   escolheuNaFila: 'Toque noutra posição, ou neste separador de novo para tirar.',
@@ -263,8 +263,10 @@ export const arqSeparadoresFala = {
     `Os separadores são iguais: trocar um pelo outro dá a mesma fila, ${txt(d)}.`,
   todas: (config: SeparadoresConfig) => {
     const p = arqPosicoes(config)
+    // Com `listar`, a fala não repete a conta que o registro já mostra (“7 × 6 ÷ 2 =”): com ela, o
+    // balão do tablet passava de duas linhas (revisão do Faça você de 22/12/2026).
     if (config.listar)
-      return `Já são ${config.listar} filas diferentes, e há muitas mais. Agora conte sem listar: ${p} posições, escolha 2. ${p} × ${p - 1} ÷ 2 = ?`
+      return `Já são ${config.listar} filas, e há muitas mais. Agora conte sem listar: ${p} posições, escolha 2.`
     return `Todas na lista! Agora conte sem listar: ${p} posições, escolha 2. ${p} × ${p - 1} ÷ 2 = ?`
   },
   quantas: (d: readonly number[] | null) =>

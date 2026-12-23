@@ -278,7 +278,7 @@ test('R03 M1: prevê “9”; vistas de cima, em 3D e de frente; conta as coluna
   expect(teclado(game)).toBeNull()
   await game.tap('Coluna 3. Toque para contar.')
   expect(game.said.at(-1)).toBe(
-    'As 3 colunas contadas. Complete o registro: 2 + 3 + 4 é igual a quanto?',
+    'As 3 colunas contadas. Complete o registro: quantos cubinhos ao todo?',
   )
   expect(registro(game)).toBe('2 + 3 + 4 =')
   expect(teclado(game)).not.toBeNull()
@@ -414,7 +414,9 @@ test('R04 M1: prevê “Mais que 6”; monta com toque-toque (bloco de 4 e 3ª p
   await game.tap(faixa)
   expect(game.said.at(-1)).toBe('Toque no bloco que sai primeiro.')
   await game.tap('Bloco de 2 unidades, no desenho')
-  expect(game.said.at(-1)).toBe('Saíram 2 do desenho e do total. Registro: 12 − 2 é quanto?')
+  expect(game.said.at(-1)).toBe(
+    'Saíram 2 do desenho e do total. Registro: quanto sobra para as 2 peças?',
+  )
   expect(game.el('Bloco de 2 unidades, no desenho')).toBeNull()
   expect(conta(game, '[data-quadradinho="riscado"]')).toBe(2)
   expect(teclado(game)).not.toBeNull()
@@ -427,7 +429,7 @@ test('R04 M1: prevê “Mais que 6”; monta com toque-toque (bloco de 4 e 3ª p
   await game.digita(9)
   expect(game.fala()).toBe('Conte os quadradinhos do total que ficaram sem risco.')
   await game.digita(10)
-  expect(game.fala()).toBe('Isso: as 2 peças juntas valem 10. Agora reparta em 2: 10 ÷ 2.')
+  expect(game.fala()).toBe('Isso: as 2 peças juntas valem 10. Agora reparta em 2 partes iguais.')
   expect(inteiro()).toBe('')
   await game.digita(8)
   expect(game.fala()).toBe('Repartir em 2 não é tirar 2: são 2 partes iguais.')
@@ -535,7 +537,7 @@ test('R05 M1: prevê “O de 2 m”; o fio B espera; troca os metros; 20, 2; 200
   expect(game.el(comeco)?.style.background).toBe('#fff3c4')
   await game.tap(comeco)
   expect(game.said.at(-1)).toBe(
-    'Começos alinhados. A sobra do fio B é a diferença. Registro: 235 − 200 é quanto?',
+    'Começos alinhados. A sobra do fio B é a diferença. Registro: quantos cm ela mede?',
   )
   expect(game.el(fioB)?.style.left).toBe('88px')
   expect(game.el(`${fioB}, alinhado no começo`)).not.toBeNull()

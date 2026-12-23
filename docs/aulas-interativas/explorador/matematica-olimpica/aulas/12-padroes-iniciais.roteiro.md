@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-1. **Como no vídeo:** Monte a figura 4. Leve as peças que chegam para as casas tracejadas. Rever: “No vídeo: eu pinto de laranja só os bloquinhos novos.”
-2. **Agora outro caso:** Começa em 4 e cresce de 3 em 3. Quantos saltos da figura 1 até a 10? Rever: “No vídeo: para uma figura distante, conte os saltos e o que cada salto traz.”
+1. **Como no vídeo:** Monte a figura 4: leve as peças que chegam para as casas tracejadas. Rever: “No vídeo: eu pinto de laranja só os bloquinhos novos.”
+2. **Agora outro caso:** Cada salto traz 3 peças. Quantos saltos há da figura 1 até a 10? Rever: “No vídeo: para uma figura distante, conte os saltos e o que cada salto traz.”
 
 **Verificação da apostila:** Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique. Referência para quem acompanha: quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.
 

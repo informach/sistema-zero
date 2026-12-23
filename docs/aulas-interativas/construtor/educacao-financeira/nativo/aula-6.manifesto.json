@@ -26,16 +26,16 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Uma mochila custa R$ 80 à vista ou quatro parcelas de R$ 25. As opções são alternativas.",
+              "rever": "Debinha pôs os pagamentos numa fila, um em cada mês. Cada parcela é um compromisso. Toque num lançamento para incluir ou retirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte o total parcelado sem misturar as opções.",
+                "prompt": "Monte o total parcelado.",
                 "hints": ["Use os quatro vencimentos.", "Compare os totais sem inventar uma taxa."],
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 11,
-                  "depois": "Que conclusão os dois preços permitem?",
+                  "depois": "Com esses dois preços, o que dá para afirmar?",
                   "titulo": "Quatro parcelas",
                   "consulta": "Uma mochila custa R$ 80 à vista ou quatro parcelas de R$ 25. As opções são alternativas.",
                   "painel": {
@@ -64,11 +64,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. A cesta passou de R$ 100 para R$ 110. A família separou R$ 100 nos dois meses.",
+              "rever": "Com os mesmos vinte reais, Dedé passou a levar menos pacotes de figurinhas. Toque numa peça e depois no espaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Mostre a diferença entre o dinheiro e o preço em cada mês.",
+                "prompt": "Mostre quanto faltou em cada mês.",
                 "hints": [
                   "Antes, o dinheiro cobria o preço exato.",
                   "Pense nos outros preços que existem além dessa cesta."

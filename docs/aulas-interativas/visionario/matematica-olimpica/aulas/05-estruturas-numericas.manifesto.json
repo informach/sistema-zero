@@ -136,7 +136,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora 15 s e 20 s, sem o registro do meio. Marque os toques de A.",
-                "hints": ["Decomponha: 15 = 3 × 5 e 20 = 2² × 5. Depois confira nas trilhas."],
+                "hints": ["Decomponha 15 e 20 em primos. Depois confira nas trilhas."],
                 "config": {
                   "mechanic": "aula_inv_sinais",
                   "momento": 2,

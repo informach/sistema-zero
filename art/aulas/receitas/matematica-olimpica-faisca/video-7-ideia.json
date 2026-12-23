@@ -1,0 +1,613 @@
+{
+  "versao": 1,
+  "cenario": "faisca-mat-tapete-quarto",
+  "marca": false,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 314,
+      "y": 104,
+      "escala": 1.16
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1480,
+      "y": 200,
+      "escala": 1
+    },
+    {
+      "id": "zappy",
+      "x": 1470,
+      "y": 48,
+      "escala": 1.59,
+      "de": {
+        "fala": "e se uma peça",
+        "offset": -0.32,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos testar",
+        "offset": 0.04,
+        "vez": 1
+      }
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "E se uma peça ficar em cima da outra?",
+      "tomada": "fala-zappy-matematica-7"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "madeira",
+      "arte": "faisca-mat-tapete-chao",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "tá vendo essa",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "alvo",
+      "arte": "faisca-mat-tapete-area",
+      "x": 586,
+      "y": 316,
+      "escala": 1,
+      "de": "tá vendo essa",
+      "ate": "agora sim",
+      "entrada": "fixa"
+    },
+    {
+      "id": "lua",
+      "arte": "faisca-mat-tapete-lua",
+      "x": 128,
+      "y": 330,
+      "escala": 1,
+      "de": "tá vendo essa",
+      "ate": "agora sim",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "primeiro vem",
+            "offset": 0.16,
+            "vez": 1
+          },
+          "x": 600,
+          "y": 330,
+          "duracao": 1,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "foguete",
+      "arte": "faisca-mat-tapete-foguete",
+      "x": 1432,
+      "y": 330,
+      "escala": 1,
+      "de": "tá vendo essa",
+      "ate": "agora sim",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "depois a do",
+            "offset": 0.16,
+            "vez": 1
+          },
+          "x": 1092,
+          "y": 330,
+          "duracao": 0.9,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vamos deslizar",
+            "offset": 0.61,
+            "vez": 1
+          },
+          "x": 960,
+          "y": 330,
+          "duracao": 1.47,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "lá vai o foguete",
+            "offset": 0.34,
+            "vez": 1
+          },
+          "x": 828,
+          "y": 330,
+          "duracao": 1.34,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vamos trazer",
+            "offset": 0.29,
+            "vez": 1
+          },
+          "x": 960,
+          "y": 330,
+          "duracao": 1.18,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "buraco",
+      "arte": "faisca-mat-tapete-vao",
+      "x": 960,
+      "y": 330,
+      "escala": 1,
+      "de": {
+        "fala": "bem aqui",
+        "offset": 0.21,
+        "vez": 1
+      },
+      "ate": "vamos deslizar",
+      "entrada": "crescer"
+    },
+    {
+      "id": "borda",
+      "arte": "faisca-mat-tapete-vao",
+      "x": 1188,
+      "y": 330,
+      "escala": 1,
+      "de": {
+        "fala": "ali na beiradinha",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "ate": "vamos trazer",
+      "entrada": "crescer"
+    },
+    {
+      "id": "pronto",
+      "arte": "faisca-mat-tapete-dupla",
+      "x": 810,
+      "y": 309,
+      "escala": 1.15,
+      "de": "agora sim",
+      "ate": "mas o dedé",
+      "entrada": "fixa"
+    },
+    {
+      "id": "maior",
+      "arte": "faisca-mat-tapete-dupla",
+      "x": 870,
+      "y": 175,
+      "escala": 1,
+      "de": "mas o dedé",
+      "entrada": "fixa"
+    },
+    {
+      "id": "faixa",
+      "arte": "faisca-mat-tapete-estrelas",
+      "x": 1005,
+      "y": 621,
+      "escala": 1.25,
+      "de": "olhe a peça das estrelas",
+      "entrada": "crescer"
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "ate": "ele está montando",
+      "zoom": 1.97,
+      "centroX": 960,
+      "centroY": 324,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 646,
+          "dy": -51,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "ele está montando",
+      "ate": "tá vendo essa",
+      "zoom": 1.07,
+      "centroX": 960,
+      "centroY": 512,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 122,
+          "dy": -27,
+          "escala": 1
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": 42,
+          "dy": 27,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "alvo",
+      "de": "tá vendo essa",
+      "ate": "espere um pouquinho",
+      "zoom": 1.04,
+      "centroX": 960,
+      "centroY": 520,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "alvo",
+      "de": "espere um pouquinho",
+      "ate": {
+        "fala": "bem aqui",
+        "offset": 0.21,
+        "vez": 1
+      },
+      "zoom": 1.69,
+      "centroX": 1026,
+      "centroY": 510,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "buraco",
+      "de": {
+        "fala": "bem aqui",
+        "offset": 0.21,
+        "vez": 1
+      },
+      "ate": "vamos deslizar",
+      "zoom": 1.98,
+      "centroX": 1026,
+      "centroY": 510,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "foguete",
+      "de": "vamos deslizar",
+      "ate": {
+        "fala": "e se uma peça",
+        "offset": -0.32,
+        "vez": 1
+      },
+      "zoom": 1.72,
+      "centroX": 1010,
+      "centroY": 510,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "zappy",
+      "de": {
+        "fala": "e se uma peça",
+        "offset": -0.32,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos testar",
+        "offset": 0.04,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["alvo"],
+          "dx": -285,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["lua"],
+          "dx": -285,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["foguete"],
+          "dx": -285,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "foguete",
+      "de": {
+        "fala": "vamos testar",
+        "offset": 0.04,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ali na beiradinha",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "zoom": 1.95,
+      "centroX": 960,
+      "centroY": 510,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "borda",
+      "de": {
+        "fala": "ali na beiradinha",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "ate": "vamos trazer",
+      "zoom": 2.13,
+      "centroX": 960,
+      "centroY": 510,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "alvo",
+      "de": "vamos trazer",
+      "ate": "agora sim",
+      "zoom": 1.85,
+      "centroX": 960,
+      "centroY": 510,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "de": "agora sim",
+      "ate": "mas o dedé",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -184,
+          "dy": -91,
+          "escala": 1.67
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "de": "mas o dedé",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -184,
+          "dy": -91,
+          "escala": 1.67
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.38,
+      "pose": "aceno",
+      "segundos": 1.48
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "ele está montando",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "pose": "comemorar",
+      "segundos": 1.42
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "agora sim",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.95
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "olhe a peça das estrelas",
+        "offset": 0.29,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.17
+    }
+  ],
+  "som": {
+    "efeitos": [
+      {
+        "em": {
+          "fala": "primeiro vem",
+          "offset": 1.15,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.34
+      },
+      {
+        "em": {
+          "fala": "depois a do",
+          "offset": 1.07,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.34
+      },
+      {
+        "em": {
+          "fala": "bem aqui",
+          "offset": 0.21,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.37
+      },
+      {
+        "em": {
+          "fala": "vamos deslizar",
+          "offset": 0.68,
+          "vez": 1
+        },
+        "efeito": "tecido",
+        "volume": 0.52
+      },
+      {
+        "em": {
+          "fala": "vamos deslizar",
+          "offset": 2.07,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.34
+      },
+      {
+        "em": {
+          "fala": "lá vai o foguete",
+          "offset": 0.4,
+          "vez": 1
+        },
+        "efeito": "tecido",
+        "volume": 0.49
+      },
+      {
+        "em": {
+          "fala": "ali na beiradinha",
+          "offset": 0.22,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.38
+      },
+      {
+        "em": {
+          "fala": "vamos trazer",
+          "offset": 1.46,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.34
+      },
+      {
+        "em": "olhe a peça das estrelas",
+        "efeito": "tecido",
+        "volume": 0.3
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Identificar o vão entre a lua e o foguete",
+      "ilustracao": "buraco"
+    },
+    {
+      "acao": "Perceber o chão que reaparece na beirada",
+      "ilustracao": "borda"
+    },
+    {
+      "acao": "Reconhecer a faixa deitada",
+      "ilustracao": "faixa"
+    }
+  ]
+}

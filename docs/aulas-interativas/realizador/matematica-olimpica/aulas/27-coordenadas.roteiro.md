@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
 1. **Como no vídeo:** A está em (0, 0). Leve o ponto até B = (18, 24). Cada quadrado vale 6. Rever: “No vídeo: primeiro a coordenada horizontal, depois a vertical. Some os quadrados dos lados. Procure o número que, vezes ele mesmo, dá a soma.”
-2. **Agora outro caso:** Agora cada quadrado vale 13. Leve o ponto até B = (52, 39) e ache AB. Rever: “No vídeo: com a mesma unidade nos dois eixos, a reta cresce na mesma razão da unidade.”
+2. **Agora outro caso:** Agora cada quadrado vale 13. Leve o ponto até B = (52, 39). Rever: “No vídeo: com a mesma unidade nos dois eixos, a reta cresce na mesma razão da unidade.”
 
 **Verificação da apostila:** A=(0,0) e B=(24,32). Qual é a distância AB? Referência para quem acompanha: Pitágoras: raiz de 576+1024=40.
 

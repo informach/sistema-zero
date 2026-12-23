@@ -232,7 +232,7 @@ const ERRO: Readonly<Record<string, readonly (readonly [Record<string, unknown>,
         ],
         registro: [18],
       },
-      '18 são os quadradinhos de dentro. Some os 4 lados: 2 + 9 + 2 + 9.',
+      '18 são os quadradinhos de dentro. O contorno soma os 4 lados.',
     ],
     [
       {
@@ -242,7 +242,7 @@ const ERRO: Readonly<Record<string, readonly (readonly [Record<string, unknown>,
         ],
         registro: [22, 9],
       },
-      'Isso é só a metade. Some os 4 lados: 3 + 6 + 3 + 6.',
+      'Isso é só a metade. Some os 4 lados.',
     ],
   ],
   '35-2': [
@@ -254,7 +254,7 @@ const ERRO: Readonly<Record<string, readonly (readonly [Record<string, unknown>,
         ],
         registro: [22],
       },
-      'Isso é só a metade. Some os 4 lados: 1 + 21 + 1 + 21.',
+      'Isso é só a metade. Some os 4 lados.',
     ],
     [
       {
@@ -264,15 +264,18 @@ const ERRO: Readonly<Record<string, readonly (readonly [Record<string, unknown>,
         ],
         registro: [44, 21],
       },
-      '21 são os quadradinhos de dentro. Some os 4 lados: 3 + 7 + 3 + 7.',
+      '21 são os quadradinhos de dentro. O contorno soma os 4 lados.',
     ],
   ],
   '36-1': [
-    [{ trocas: [1, 1, 1, 0], registro: [6, 6, 2, 3, 528] }, 'Para conferir, some: 3266 mais 2738.'],
+    [
+      { trocas: [1, 1, 1, 0], registro: [6, 6, 2, 3, 528] },
+      'Para conferir, some o resultado com o número de baixo.',
+    ],
   ],
   '36-2': [
     [{ registro: [5385] }, 'Em cada ordem você tirou o menor do maior. Quando falta, troque.'],
-    [{ registro: [4615, 229] }, 'Para conferir, some: 4615 mais 4386.'],
+    [{ registro: [4615, 229] }, 'Para conferir, some o resultado com o número de baixo.'],
   ],
   '37-1': [
     [
@@ -283,7 +286,7 @@ const ERRO: Readonly<Record<string, readonly (readonly [Record<string, unknown>,
   '37-2': [
     [
       { corteLargura: 1, corteAltura: 0, registro: [600, 140, 60, 14, 614] },
-      'Faltaram dois retângulos: 7 × 20 e 30 × 2.',
+      'Faltaram dois retângulos.',
     ],
   ],
   '38-1': [

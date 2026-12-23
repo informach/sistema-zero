@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A sessão começa às 8h20 e termina às 10h10. Ande pela linha até a bandeira.",
+                "prompt": "Quanto dura a sessão? Ande pela linha até a bandeira.",
                 "hints": ["Ande de 10 em 10 até as 9h. Depois use o +1 hora."],
                 "config": {
                   "mechanic": "aula_con_duracao",
@@ -81,7 +81,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora começa às 8h30 e termina às 10h10. Ande e depois digite o total.",
+                "prompt": "Agora outro horário. Ande até a bandeira e digite quanto durou.",
                 "hints": ["Primeiro chegue à hora cheia. Uma hora tem 60 minutos, não 100."],
                 "config": {
                   "mechanic": "aula_con_duracao",
@@ -108,7 +108,7 @@
                         },
                         {
                           "valor": 110,
-                          "fala": "Esse era o outro caso. Agora começa às 8h30."
+                          "fala": "Esse era o outro caso. Olhe onde a sessão começa agora."
                         }
                       ],
                       "outro": "Some os três trechos da linha."

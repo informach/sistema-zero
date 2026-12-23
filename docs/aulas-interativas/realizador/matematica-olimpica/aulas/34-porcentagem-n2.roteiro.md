@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
 1. **Como no vídeo:** A barra toda é 100% = 300. Aumente 20%: toque nas colunas novas. Rever: “No vídeo: a segunda porcentagem é calculada sobre o valor novo, não sobre o de antes.”
-2. **Agora outro caso:** Agora 520 aumenta 30% e depois perde 25% do novo valor. Use a barra. Rever: “No vídeo: cada mudança é uma multiplicação: aumentar é multiplicar por um mais a taxa.”
+2. **Agora outro caso:** Comece pelo aumento: toque nas colunas novas da barra. Rever: “No vídeo: cada mudança é uma multiplicação: aumentar é multiplicar por um mais a taxa.”
 
 **Verificação da apostila:** Uma quantidade de 400 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado? Referência para quem acompanha: 400×1,2×0,75=360.
 

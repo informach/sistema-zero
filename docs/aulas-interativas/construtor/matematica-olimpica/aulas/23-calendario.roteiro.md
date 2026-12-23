@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos.
 
-1. **Como no vídeo:** O evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h? Ande até as 10h. Rever: “No vídeo: primeiro ande até o marco, depois veja o que passa dele.”
-2. **Agora outro caso:** O filme começa às 14h50 e dura 100 minutos. Em quantos minutos passa das 15h? Rever: “No vídeo: o que passa do marco é o total menos o pedaço até o marco.”
+1. **Como no vídeo:** Quantos minutos do evento passam das 10h? Primeiro ande até as 10h. Rever: “No vídeo: primeiro ande até o marco, depois veja o que passa dele.”
+2. **Agora outro caso:** Agora o filme. Quantos minutos dele passam das 15h? Rever: “No vídeo: o que passa do marco é o total menos o pedaço até o marco.”
 
 **Verificação da apostila:** Um evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h? Referência para quem acompanha: Faltam 15 minutos para as dez. Restam 90−15=75 minutos.
 

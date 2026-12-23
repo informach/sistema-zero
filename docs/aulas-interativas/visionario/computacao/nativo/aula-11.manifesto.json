@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Evite alertas noturnos aos estudantes sem ignorar urgências.",
+                "prompt": "Organize os avisos que chegam fora do turno.",
                 "hints": [
                   "Conte quantos avisos o estudante recebe depois das 17 h.",
                   "Quem precisa estar acordado para cuidar de uma urgência às 22 h?"
@@ -58,7 +58,7 @@
                   "cena": "plantao",
                   "planos": [[1, 0]],
                   "ajuste": "Os avisos comuns depois do turno precisam chegar na hora?",
-                  "tente": "Quem está de plantão para responder à urgência?",
+                  "tente": "Os avisos comuns estão resolvidos. Agora a urgência: quem está de plantão para responder?",
                   "explanation": "Dois avisos vão para o resumo. A urgência segue para a equipe responsável."
                 }
               }
@@ -70,7 +70,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Reduza o tempo total mantendo revisão humana e direito de contestar.",
+                "prompt": "Redesenhe o turno de registro com a ferramenta nova.",
                 "hints": [
                   "Compare quanto tempo leva cada forma de registrar.",
                   "O total inclui o tempo de alguém conferir e corrigir o que a ferramenta preencheu?"
@@ -102,7 +102,7 @@
                   "cena": "oficio",
                   "planos": [[1, 0, 1]],
                   "ajuste": "A tarefa manual já ocupava os trinta minutos.",
-                  "tente": "A equipe precisa de tempo para conferir e corrigir.",
+                  "tente": "O registro automático está certo. Agora: o total inclui o tempo de alguém conferir e corrigir o que ela preencheu?",
                   "explanation": "O processo leva 15 minutos. A equipe conserva a decisão sobre casos duvidosos."
                 }
               }

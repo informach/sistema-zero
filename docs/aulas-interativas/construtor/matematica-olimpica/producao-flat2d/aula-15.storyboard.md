@@ -1,6 +1,6 @@
 # Aula 15 · Garantir exige olhar o pior caso
 
-Garantir um resultado montando o pior caso, com o máximo permitido em cada caixa sem passar do limite, e acrescentando mais uma. · Faça você: Quantas peças garantem 4 numa caixa? Monte o pior caso: 3 em cada. Depois, outro caso: Agora 4 caixas. Pior caso: ponha sem deixar 4 numa. Toque na caixa para pôr. · Plano do jogo: Pior caso: 3 em cada · Mais uma · Contar · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Garantir um resultado montando o pior caso, com o máximo permitido em cada caixa sem passar do limite, e acrescentando mais uma. · Faça você: Monte o pior caso: ponha 3 peças em cada caixa. Depois, outro caso: Agora monte o pior caso nestas caixas, sem deixar 4 numa. · Plano do jogo: Pior caso: 3 em cada · Mais uma · Contar · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/15-gavetas.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

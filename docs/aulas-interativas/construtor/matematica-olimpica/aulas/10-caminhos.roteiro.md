@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
 1. **Como no vídeo:** Primeiro um caminho: leve o lápis até a estrela. Só vale para a direita ou para cima. Rever: “No vídeo: em cada encontro, some as entradas: a de baixo e a da esquerda.”
-2. **Agora outro caso:** Agora 4 para a direita e 2 para cima. Só as bordas têm 1. Toque nos pontos da linha 1 para somar. Rever: “No vídeo: pela borda só existe um jeito de andar, sempre reto, por isso as bordas têm um.”
+2. **Agora outro caso:** Toque nos pontos vazios, um de cada vez, e some as entradas. Rever: “No vídeo: pela borda só existe um jeito de andar, sempre reto, por isso as bordas têm um.”
 
 **Verificação da apostila:** Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem? Referência para quem acompanha: Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15.
 

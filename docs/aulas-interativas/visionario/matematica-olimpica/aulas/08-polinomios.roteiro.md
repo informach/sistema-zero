@@ -52,7 +52,7 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira. Depois do jogo, o vídeo 3 (“Prova ou contraexemplo”) testa a fronteira de um argumento escrito em linhas e fecha a aula.
 
-1. **Como no vídeo:** Qual é o resto de x³ + 3x + 9 por x − 2? Toque o x que zera o divisor. Rever: “No vídeo: em x igual a a, a parcela com o quociente vale zero e sobra o resto.”
+1. **Como no vídeo:** Qual é o resto de x³ + 3x + 9 por x − 2? Toque no x que zera o divisor. Rever: “No vídeo: em x igual a a, a parcela com o quociente vale zero e sobra o resto.”
 2. **Agora outro caso:** Agora x³ + 7x + 2 por x − 2, sem as parcelas. Ache o x e o resto. Rever: “No vídeo: o resto da divisão por x menos a é o valor do polinômio em a.”
 
 **Verificação da apostila:** Qual é o resto de x³+4x+4 na divisão por x−2? Referência para quem acompanha: Pelo teorema do resto, P(2)=8+8+4=20.

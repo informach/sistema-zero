@@ -26,13 +26,13 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Marque para incluir e desmarque para retirar. Saldo inicial de R$ 320. Entram aporte de R$ 80 e rendimento de R$ 16. Saem R$ 35 de saque e R$ 4 de taxa. Há promessa de R$ 10 de bônus.",
+              "rever": "A conta do projeto fecha o mês, e falta separar o que foi ganho do que foi movimentado. Toque num lançamento para incluir. Toque de novo para tirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Monte o saldo de fechamento.",
                 "hints": [
-                  "Confira de cada linha: o dinheiro já entrou ou saiu da conta?",
+                  "Pergunte de cada linha: o dinheiro já entrou ou saiu da conta?",
                   "Só o aporte mudou. O que acontece com o saldo final?",
                   "O aporte veio da aplicação ou da própria turma?"
                 ],
@@ -58,7 +58,7 @@
                     "Opção 1. Aumenta R$ 20. Opção 2. Passa a R$ 77. Opção 3. Continua em R$ 12 porque o aporte não é rendimento."
                   ],
                   "previsao": {
-                    "pergunta": "Quanto o resultado líquido acrescentou sem contar aporte e saque?",
+                    "pergunta": "Sem contar aporte e saque, quanto a aplicação acrescentou?",
                     "opcoes": ["R$ 57", "R$ 16", "R$ 12"]
                   },
                   "revisao": {
@@ -74,7 +74,7 @@
                   "previsao": 2,
                   "revisao": 1,
                   "variacao": "Teste a mudança. Só o aporte mudou. O que acontece com o saldo final?",
-                  "ajuste": "Confira o quadro. Confira de cada linha: o dinheiro já entrou ou saiu da conta?",
+                  "ajuste": "Confira o quadro. Pergunte de cada linha: o dinheiro já entrou ou saiu da conta?",
                   "tente": "O aporte veio da aplicação ou da própria turma?",
                   "explanation": "O saldo de R$ 377 passaria a R$ 397. O ganho líquido continua em R$ 16 menos R$ 4. Aumentar o saldo e obter retorno são situações distintas."
                 }
@@ -83,11 +83,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Pagamento no dia 18. A libera R$ 410 no dia 17. B libera R$ 425 no dia 21. Em C é possível vender antes, a preço incerto. A prioridade é receber a tempo sem vender.",
+              "rever": "Um pagamento tem data marcada, e três opções liberam o dinheiro de jeitos diferentes. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Associe cada risco a um evento.",
+                "prompt": "Ligue cada risco ao acontecimento que o mostra.",
                 "hints": [
                   "Compare quem deve pagar, quanto vale a venda e quando o valor fica disponível.",
                   "Compare primeiro as datas e depois os valores nas duas opções elegíveis.",

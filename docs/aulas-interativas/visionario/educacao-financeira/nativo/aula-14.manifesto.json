@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Marque para incluir e desmarque para retirar. A cobra R$ 260 e R$ 18 de frete. B cobra R$ 240 com entrega, mas exige três mensalidades de R$ 14. Uma mensagem promete R$ 30 de desconto em troca de código de acesso.",
+              "rever": "A cobra produto e frete. B cobra produto com entrega e três mensalidades. Uma mensagem pede um código em troca de desconto. Toque para incluir ou retirar cada valor.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -52,7 +52,7 @@
                       "Mensalidade 2",
                       "Mensalidade 3"
                     ],
-                    "valores": [24000, 1400, -3000, 1400, 1400]
+                    "valores": [-24000, -1400, 3000, -1400, -1400]
                   },
                   "respostas": [
                     "Enviar só parte do código.",
@@ -60,7 +60,7 @@
                     "Confiar na urgência e ignorar as mensalidades."
                   ],
                   "leituras": [
-                    "A cobra R$ 260 e R$ 18 de frete. B cobra R$ 240 com entrega, mas exige três mensalidades de R$ 14. Uma mensagem promete R$ 30 de desconto em troca de código de acesso. Valor inicial, 0 reais. Produto B, mais 240 reais. Mensalidade 1, mais 14 reais. Mensagem, menos 30 reais. Mensalidade 2, mais 14 reais. Mensalidade 3, mais 14 reais.",
+                    "A cobra R$ 260 e R$ 18 de frete. B cobra R$ 240 com entrega, mas exige três mensalidades de R$ 14. Uma mensagem promete R$ 30 de desconto em troca de código de acesso. Valor inicial, 0 reais. Produto B, menos 240 reais. Mensalidade 1, menos 14 reais. Mensagem, mais 30 reais. Mensalidade 2, menos 14 reais. Mensalidade 3, menos 14 reais.",
                     "Opção 1. Enviar só parte do código. Opção 2. Conferir renovação e cancelamento no canal oficial, sem enviar códigos. Opção 3. Confiar na urgência e ignorar as mensalidades."
                   ],
                   "previsao": {
@@ -80,8 +80,8 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 3200,
-                  "variacao": "Confira a conta. Só a duração da assinatura mudou. Refaça B e compare com A.",
-                  "ajuste": "Confira o quadro. O que é obrigatório para comprar B? E a mensagem, é uma condição confirmada?",
+                  "variacao": "Teste a sua diferença: some-a ao total de A. Deve dar o custo de B com cinco mensalidades.",
+                  "ajuste": "Confira se o resultado é o mínimo que você pagaria por B, só com cobranças certas.",
                   "tente": "Considere o custo recorrente e a origem verificável da oferta.",
                   "explanation": "No mínimo, B custa R$ 282 e A, R$ 278. Em cinco meses, B chega a R$ 310. Um código de acesso pode autorizar ações na conta. Não o compartilhe."
                 }
@@ -90,11 +90,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um valor de R$ 500 passa a R$ 605 em dois anos completos, a uma taxa composta anual constante. Sem custos ou novos depósitos. A pergunta pede a taxa anual.",
+              "rever": "R$ 500 viram R$ 605 em dois anos, com taxa composta anual constante. A pergunta pede a taxa anual. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Teste qual fator repetido duas vezes produz o acumulado.",
+                "prompt": "Monte os fatores e o saldo do primeiro ano.",
                 "hints": [
                   "Compare o saldo final com o inicial. Que fator anual, usado duas vezes, chega lá?",
                   "No regime simples, sobre qual valor os juros de cada ano são calculados?",
@@ -112,13 +112,13 @@
                     "alvos": ["Fator acumulado", "Fator anual", "Saldo após ano 1"]
                   },
                   "respostas": [
-                    "Comparar fatores anuais.",
-                    "Dividir a alta total de 21% por dois, como no regime simples.",
-                    "Multiplicar 1,10 por 1,10."
+                    "Comparar os fatores de cada ano.",
+                    "Dividir a alta total por dois.",
+                    "Multiplicar o fator anual por ele mesmo."
                   ],
                   "leituras": [
                     "Um valor de R$ 500 passa a R$ 605 em dois anos completos, a uma taxa composta anual constante. Sem custos ou novos depósitos. A pergunta pede a taxa anual. Destinos. Fator acumulado, Fator anual, Saldo após ano 1. Peças. R$ 550, 1,21, 1,10, R$ 552,50.",
-                    "Opção 1. Comparar fatores anuais. Opção 2. Dividir a alta total de 21% por dois, como no regime simples. Opção 3. Multiplicar 1,10 por 1,10."
+                    "Opção 1. Comparar os fatores de cada ano. Opção 2. Dividir a alta total por dois. Opção 3. Multiplicar o fator anual por ele mesmo."
                   ],
                   "previsao": {
                     "pergunta": "Qual taxa anual reproduz o saldo?",
@@ -137,8 +137,8 @@
                   "fim": 1,
                   "previsao": 2,
                   "revisao": 60000,
-                  "variacao": "Confira a conta. No regime simples, sobre qual valor os juros de cada ano são calculados?",
-                  "ajuste": "Confira o quadro. Compare o saldo final com o inicial. Que fator anual, usado duas vezes, chega lá?",
+                  "variacao": "Confira o seu montante: no regime simples ele fica abaixo do composto, porque os juros não rendem juros.",
+                  "ajuste": "Confira as unidades: dois espaços pedem fatores e um pede saldo em reais.",
                   "tente": "Reconstrua o saldo ano a ano com cada alternativa.",
                   "explanation": "No composto, R$ 500 vezes 1,10 duas vezes dão R$ 605. No simples, os dois juros de R$ 50 levam a R$ 600. Reconstruir o saldo testa a unidade e o regime escolhidos."
                 }

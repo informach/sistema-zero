@@ -1,6 +1,6 @@
 # Aula 14 · Razões, proporcionalidade e situações que não são proporcionais
 
-Medir um trecho no mapa a partir do zero da régua, usar a escala para saber quanto ele vale de verdade e passar de centímetros para metros. · Faça você: Escala 1 : 2000. Leve a régua até o começo do segmento, ou toque nela. Depois, outro caso: Agora a escala é 1 : 4000. Meça o segmento com a régua. · Plano do jogo: Medir no mapa · Cada cm vale 2000 · Passar a metros · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Medir um trecho no mapa a partir do zero da régua, usar a escala para saber quanto ele vale de verdade e passar de centímetros para metros. · Faça você: Leve a régua até o começo do segmento. Depois, outro caso: Agora a escala é 1 : 4000. Meça o segmento com a régua. · Plano do jogo: Medir no mapa · Cada cm vale 2000 · Passar a metros · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/14-proporcao.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

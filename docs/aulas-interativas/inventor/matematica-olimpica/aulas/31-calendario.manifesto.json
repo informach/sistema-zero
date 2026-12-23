@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O ensaio começa às 8h30 e dura 150 minutos. Em quantos minutos passa das 9h? Ande até as 9h.",
+                "prompt": "O ensaio das 8h30 dura 150 minutos. Quantos minutos passam das 9h? Ande até as 9h.",
                 "hints": ["Ande até a linha das 9h.", "Quanto andou até ela?"],
                 "config": {
                   "mechanic": "aula_con_tempo",
@@ -113,7 +113,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O filme começa às 14h45 e dura 120 minutos. Em quantos minutos passa das 15h?",
+                "prompt": "O filme das 14h45 dura 120 minutos. Quantos minutos passam das 15h?",
                 "hints": ["Primeiro até as 15h.", "Depois conte o que passa das 15h."],
                 "config": {
                   "mechanic": "aula_con_tempo",

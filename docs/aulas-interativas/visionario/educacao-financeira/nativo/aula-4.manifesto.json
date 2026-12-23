@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Dos R$ 800 do evento, um quarto vai para a reserva. A criação recebe 30% do que resta após separar essa reserva.",
+              "rever": "Orçamento de R$ 800. Um quarto vai para a reserva e a criação recebe 30% do que resta. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -48,13 +48,13 @@
                     "alvos": ["Reserva", "Base da criação", "Verba da criação"]
                   },
                   "respostas": [
-                    "A taxa de 30% passou a 50%.",
-                    "A base disponível cresceu de R$ 600 para R$ 640.",
-                    "A reserva foi contada como receita."
+                    "A taxa da criação passou de 30% para 50%.",
+                    "A base disponível cresceu porque a reserva diminuiu.",
+                    "A reserva passou a contar como receita."
                   ],
                   "leituras": [
                     "Dos R$ 800 do evento, um quarto vai para a reserva. A criação recebe 30% do que resta após separar essa reserva. Destinos. Reserva, Base da criação, Verba da criação. Peças. R$ 180, R$ 600, R$ 200, R$ 240.",
-                    "Opção 1. A taxa de 30% passou a 50%. Opção 2. A base disponível cresceu de R$ 600 para R$ 640. Opção 3. A reserva foi contada como receita."
+                    "Opção 1. A taxa da criação passou de 30% para 50%. Opção 2. A base disponível cresceu porque a reserva diminuiu. Opção 3. A reserva passou a contar como receita."
                   ],
                   "previsao": {
                     "pergunta": "A criação recebe 30% do total inicial?",
@@ -73,8 +73,8 @@
                   "fim": 1,
                   "previsao": 0,
                   "revisao": 2400,
-                  "variacao": "Confira a conta. Com a reserva nova, que fração do orçamento fica disponível? Aplique a ela a regra da criação.",
-                  "ajuste": "Confira o quadro. Os 30% valem sobre qual valor?",
+                  "variacao": "Confira em reais: calcule a verba da criação com a reserva nova e veja que parte dos R$ 800 ela representa.",
+                  "ajuste": "Leia os três espaços em ordem. Cada um parte do valor do espaço anterior?",
                   "tente": "Compare as bases em reais antes de comparar os percentuais.",
                   "explanation": "A verba inicial é R$ 180, ou 22,5% dos R$ 800. A nova verba é R$ 192, ou 24% do total. A regra de 30% sobre a parte disponível permaneceu igual."
                 }
@@ -83,7 +83,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um equipamento de R$ 750 recebe descontos consecutivos de 20% e de 10% sobre a etiqueta já reduzida. Não há outros custos.",
+              "rever": "Equipamento de R$ 750 com 20% de desconto e depois mais 10% sobre o preço já reduzido. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -130,8 +130,8 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 2800,
-                  "variacao": "Confira a conta. Compare a economia com os R$ 750 iniciais.",
-                  "ajuste": "Confira o quadro. Cada desconto usa qual etiqueta? O que fica depois de cada um?",
+                  "variacao": "Teste a sua taxa: aplique-a aos R$ 750 e veja se chega ao preço final do quadro.",
+                  "ajuste": "Leia cada espaço: dois pedem preços e um pede a economia. O valor escolhido mede a coisa certa?",
                   "tente": "Troque a ordem num exemplo pequeno e compare os preços finais.",
                   "explanation": "Os fatores 0,80 e 0,90 deixam 72% do preço. A economia é de 28%. Inverter a ordem conserva o produto se não houver restrições ou arredondamentos intermediários."
                 }

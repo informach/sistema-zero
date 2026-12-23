@@ -58,7 +58,8 @@
                       "43 + 16 = 59, vezes 10.",
                       "Cortar os lados divide o retângulo em 4 partes que formam o todo."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_produtos",
@@ -168,7 +169,7 @@
                       "erros": [
                         {
                           "valor": 221,
-                          "fala": "Faltaram dois retângulos: 20 × 3 e 7 × 10."
+                          "fala": "Faltaram dois retângulos. Some as quatro áreas."
                         },
                         {
                           "valor": 151,

@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O turno começa às 6h35 e dura 175 minutos. Em quantos minutos passa das 7h? Ande até as 7h.",
+                "prompt": "Quantos minutos do turno passam das 7h? Comece andando até as 7h.",
                 "hints": [
                   "Ande pedaço por pedaço até a linha das 7h.",
                   "Quantos minutos andou até ela?"
@@ -136,7 +136,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O simulado começa às 13h30 e dura 330 minutos. Em quantos minutos passa das 14h?",
+                "prompt": "Agora o simulado. Quantos minutos dele passam das 14h?",
                 "hints": ["Primeiro até as 14h.", "Depois conte só o que passa das 14h."],
                 "config": {
                   "mechanic": "aula_con_tempo",

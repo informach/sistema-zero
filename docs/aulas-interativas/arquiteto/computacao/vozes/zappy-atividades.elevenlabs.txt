@@ -1,6 +1,6 @@
 A turma da escola está organizando a feira de ciência na Estação Aberta, a antiga estação de trem do bairro. Antes da feira, tem o intervalo de todo dia, e quem cuida da rádio da escola é o Dedé. No intervalo, só cabem músicas de até 3 minutos, e a lista dele tem quatro músicas com 4, 3, 5 e 2 minutos. Um programa resolve isso percorrendo a lista item por item: compara cada duração com o limite e guarda o nome de quem passa. Quais músicas entram na playlist? Aponte. A de 3 e a de 2, porque até 3 inclui o próprio 3. E se a regra fosse menos de 3 minutos, quem sairia? E por que guardar o nome da música, e não a duração? Guarde essa ideia, porque daqui a pouco é você quem vai percorrer a lista de kits da feira.
 
-Monte a lista dos postos que precisam de reposição antes de a feira abrir.
+Monte a lista dos postos que precisam de reposição.
 
 Leia a regra escolhida com o posto C, que tem exatamente três. Ele precisa de reposição?
 
@@ -10,13 +10,13 @@ Percorrer uma lista é olhar item por item, comparar cada valor com a regra e gu
 
 C tem exatamente três. Examine se a comparação inclui o limite.
 
-Você encontrou valores baixos. Agora identifique os postos.
+A regra está certa. Agora pense em quem vai levar os kits: o que a lista precisa guardar?
 
 B e D precisam de kits. C tem exatamente três e já pode abrir, por isso ficou fora.
 
 No jogo da Debinha, a mochila é uma lista: na posição 1 ficam 2 poções, na 2, 10 flechas, e na 3, 1 maçã. Ela achou 3 maçãs num baú, e o Dedé quis ajudar. “Deixa comigo, eu ponho as maçãs na mochila.” Ele escreveu 3 na posição 2, e as flechas viraram 3. Depois, pôs 3 na posição 3, e a maçã que já estava lá sumiu da conta. Atualizar um item pede duas decisões: a posição certa e a operação certa, somar ao que já tinha ou trocar pelo valor novo. Para conferir, compare cada posição antes e depois: só uma pode mudar. Quantas maçãs a mochila devia ter? Mostre com os dedos. Quatro: a de antes mais as 3 do baú. Por que olhar só o total de itens da mochila pode esconder um erro de posição? Agora é a sua vez: monte a lista de reposição e, depois, registre uma entrega sem mexer nos outros postos.
 
-Chegaram dois kits para o posto B. Atualize a lista sem mexer nos outros postos.
+Chegaram dois kits para o posto B. Atualize o saldo dele.
 
 Em que posição da lista o posto B está?
 
@@ -26,7 +26,7 @@ Atualizar um item pede a posição certa e a operação certa, somar ao que já 
 
 O saldo mudou no posto errado. Compare a coluna destacada com a etiqueta B.
 
-A operação precisa considerar o kit que já estava lá.
+A posição está certa. Agora a operação: o kit que já estava em B continua contado?
 
 Só B mudou, de um para três. Conferir as demais posições ajuda a detectar alterações indevidas.
 
@@ -42,7 +42,7 @@ Na ordenação por seleção, você olha tudo o que sobrou, tira o menor e põe 
 
 Um crachá menor ficou na bandeja. Verifique o primeiro.
 
-Retire os dois vizinhos fora de ordem e recoloque-os.
+O primeiro código está certo. Leia a fila da esquerda para a direita: onde um código é maior que o seguinte?
 
 Com os códigos em ordem, uma comparação pode eliminar vários candidatos.
 
@@ -58,13 +58,13 @@ Na busca binária, você compara com o meio do trecho que ainda pode ter a respo
 
 A primeira consulta deve dividir a lista em dois trechos iguais.
 
-Reconstrua o intervalo que ainda pode conter 12. A regra decide cada consulta.
+O primeiro meio está certo. Agora: que trecho ainda pode ter o 12? O meio dele é a próxima consulta.
 
 A busca consultou 18, depois 6 e enfim 12. Com a lista em ordem, era seguro descartar um trecho inteiro.
 
 O Dedé está desenhando a estampa da camiseta da feira: um triângulo com triângulos menores nos cantos, e esses com outros ainda menores. Ele escreveu uma regra só: se o nível ainda não chegou a zero, desenha o triângulo e chama a mesma regra três vezes, uma por canto, com o nível menos 1. No nível zero, não desenha nada e para. Uma regra que chama a si mesma num problema menor se chama recursão, e o zero é o caso de parada. Na primeira versão, sem a parada, o notebook ficou desenhando até o limite de segurança cortar. Com nível 2, quantos triângulos aparecem? Mostre com os dedos. Quatro: o grande e os três do nível 1. E se cada chamada recebesse o mesmo nível, o desenho terminaria? Por quê? Guarde essa ideia, porque daqui a pouco é você quem vai programar a árvore de luz da feira.
 
-A árvore de luz precisa de três níveis de ramos. Programe a parada e o nível que cada ponta recebe.
+Programe a função que desenha a árvore de luz.
 
 Teste e conte os níveis desenhados. São três?
 
@@ -74,7 +74,7 @@ Na recursão, uma regra chama a si mesma num problema menor até chegar ao caso 
 
 Parar em um corta o último nível.
 
-Observe se o próximo nível diminui de um em um. O limite de exibição protege o simulador.
+A parada está certa. Agora siga os níveis a partir do 3: a árvore desenhou os três?
 
 Um ramo gerou dois, depois quatro. O caso zero encerrou as chamadas. São sete segmentos.
 
@@ -90,13 +90,13 @@ Na recursão, a ida só empilha as perguntas até o caso de parada, e a resposta
 
 A chamada precisa diminuir e visitar todas as fileiras.
 
-Devolver só o tamanho da fileira perde os subtotais anteriores.
+A chamada está certa. Agora olhe a volta: soma(4) contou as cadeiras das fileiras de baixo?
 
 Ao voltar do zero, os subtotais foram um, três, seis e dez.
 
 O atendimento automático do jogo do Dedé primeiro pergunta se o problema é com pagamento. Se é, manda para uma pessoa da equipe. Se não é, faz outra pergunta: o jogo trava? Se trava, mostra a página de atualização; se não trava, manda para o fórum. Desenhado, isso parece uma árvore de cabeça para baixo: a primeira pergunta é a raiz, cada resposta abre um ramo, e cada ponta é um destino. Por isso se chama árvore de decisão. “E se for pagamento e o jogo também travar?” Boa, Zappy. O Dedé perdeu uma skin, não pagou nada e o jogo não trava. Para onde ele vai? Aponte. Para o fórum, depois de duas perguntas. E o caso do Zappy: por que ele nunca vê a segunda pergunta? O que isso diz sobre a ordem das perguntas? Guarde essa ideia, porque daqui a pouco é você quem vai programar o totem da feira.
 
-Programe o totem para três visitantes: quem veio passear, quem vai a uma oficina com som e quem vai a uma oficina sem som.
+Programe o totem para levar cada visitante ao lugar certo.
 
 Siga a árvore com cada visitante. Que pergunta ele responde primeiro? Ele chega a ver a segunda?
 
@@ -106,7 +106,7 @@ Numa árvore de decisão, cada resposta abre um ramo e cada ponta é um destino;
 
 Uma pessoa sem oficina foi encaminhada a uma atividade.
 
-Siga o ramo de quem tem oficina. O lugar escolhido combina com som ou sem som?
+Quem veio passear está no lugar certo. Siga o ramo de quem tem oficina: o lugar escolhido combina com som ou sem som?
 
 Os três perfis chegaram a seus destinos. A segunda pergunta só foi necessária em duas rotas.
 
@@ -122,7 +122,7 @@ Um grafo tem pontos e ligações que valem nos dois sentidos, e pode haver mais 
 
 O Café não tem ligação direta com a Entrada.
 
-Confira onde a segunda ligação termina. Há duas opções de parada intermediária.
+O primeiro trecho está certo. Agora confira onde o segundo trecho termina.
 
 A rota tem dois trechos. Troque Jardim por Praça, ou o contrário, para testar outro caminho.
 
@@ -138,7 +138,7 @@ Numa máquina de estados, cada situação é um estado e só os eventos com seta
 
 O ingresso válido deveria mudar o primeiro estado.
 
-O segundo visitante passou sem ingresso. Revise a transição após a passagem.
+O ingresso já abre a catraca. Mas o segundo visitante passou sem ingresso: o que acontece depois da passagem?
 
 Um ingresso liberou uma única passagem. O último evento foi ignorado com a catraca fechada.
 
@@ -154,15 +154,15 @@ Uma falha de máquina de estados costuma ser uma transição que falta: reproduz
 
 A regra de entrada estava correta. Preserve a abertura com ingresso.
 
-O prazo acabou com a catraca aberta. Mude o estado nesse evento.
+A entrada com ingresso continua certa. Agora o fim do prazo: em que estado a catraca fica?
 
 O ingresso abriu a catraca e o prazo a fechou. A última passagem foi bloqueada.
 
 Na eleição do grêmio, a Debinha e o Dedé contam os votos de seis urnas, e cada urna leva um minuto. Sozinha, a Debinha levaria seis minutos. Se cada um pega uma parte e os dois contam juntos, o trabalho anda em paralelo. “Deixa que eu conto quatro, sou mais rápido.” Com duas urnas, a Debinha terminou em dois minutos e ficou esperando. Em paralelo, o tempo é o de quem demora mais. No fim, cada um tem um subtotal, e o resultado é a soma dos dois, com cada urna contada uma vez. Como dividir as seis urnas para terminar mais rápido, e em quantos minutos? Mostre com os dedos. Três urnas para cada um, em três minutos. E se uma mesma urna fosse contada pelos dois, o que aconteceria com o total? Guarde essa ideia, porque daqui a pouco é você quem vai dividir a contagem de kits entre dois balcões.
 
-Conte as quatro caixas em dois minutos e registre o total de kits.
+Conte as quatro caixas em dois minutos e registre o total.
 
-Cada balcão leva um minuto por caixa. Quantos minutos o balcão mais carregado vai levar?
+Quantos minutos o balcão mais carregado vai levar?
 
 Depois do teste, o registro bate com o total das quatro caixas?
 
@@ -170,7 +170,7 @@ Dividir um trabalho em paralelo faz cada parte andar ao mesmo tempo: o tempo tot
 
 Um balcão ainda trabalha quando o outro já terminou. Equilibre os lotes.
 
-Os postos contam caixas diferentes. Combine os dois subtotais.
+A divisão cabe nos dois minutos. Agora o registro: ele junta o que os dois balcões contaram?
 
 Os balcões contaram sete e cinco em paralelo. Em dois minutos havia doze kits registrados.
 
@@ -186,7 +186,7 @@ Quando dois leem e gravam o mesmo valor ao mesmo tempo, a ordem das operações 
 
 Uma gravação não tem saldo de origem. Comece por uma leitura.
 
-Conclua a atualização de um balcão antes de o outro ler. Observe o saldo que foi sobrescrito.
+Começar por uma leitura está certo. Agora acompanhe o saldo: quando o segundo balcão lê, a primeira retirada já foi gravada?
 
 Restaram dois kits. Encerrar uma atualização antes da outra protegeu o saldo compartilhado.
 
@@ -202,7 +202,7 @@ A internet é uma rede de redes: o pedido sai do aparelho, passa pela rede local
 
 O serviço responde a um pedido iniciado no celular.
 
-Localize a ligação que falta entre duas redes. Confira o sentido do pedido.
+O pedido começa no lugar certo. Agora olhe onde a ligação caiu: a rede do pavilhão alcança o serviço sozinha?
 
 O celular pediu o mapa através de redes conectadas. A resposta pode seguir outro caminho.
 
@@ -218,13 +218,13 @@ A cópia local abre sem rede, mas pode estar velha; a réplica fica em outro ser
 
 A cópia local abre sem rede, mas é anterior à mudança.
 
-A ligação direta caiu. A existência de uma cópia não garante acesso a ela.
+A réplica tem a mudança de hoje. Agora: por qual conexão o pedido chega até ela?
 
 A réplica atual chegou pela rede alternativa. Sem rede, restaria o mapa anterior, com aviso de data.
 
 O Dedé recebeu uma mensagem de um amigo do time: baixa esse mod, skin infinita, só funciona hoje! Junto veio um arquivo para instalar. “Vou instalar agora, antes que acabe.” Três coisas não batem: o amigo nunca escreve assim, o arquivo chegou sem pedido, e a mensagem tem pressa, para você agir antes de pensar. Um programa feito para causar dano, um programa malicioso, costuma se disfarçar de coisa divertida, e precisa ser aberto para agir. Abrir o arquivo para ver se ele é seguro é uma boa ideia? Responda com o polegar. Não. O arquivo fica fechado, e na dúvida, um adulto de confiança ajuda. Se a conta do amigo foi invadida, como o Dedé confirma que foi ele mesmo, sem usar essa conversa? Guarde essa ideia, porque daqui a pouco é você quem vai conferir um convite da feira com anexo.
 
-Decida o que fazer com o anexo e como conferir se o convite é mesmo da equipe.
+Decida o que fazer com essa mensagem.
 
 Abrir o arquivo diz quem mandou de verdade?
 
@@ -234,13 +234,13 @@ Um programa malicioso costuma chegar disfarçado, com pressa e sem ninguém pedi
 
 Abrir ou repassar um arquivo desconhecido aumenta a exposição.
 
-O próprio remetente pode manter o engano. Confirme pelo canal habitual.
+O anexo ficou seguro. Falta a confirmação: se a mensagem for falsa, quem responde ao remetente fala com quem?
 
 O arquivo não foi aberto. A equipe pode confirmar o pedido por um contato independente.
 
 A Debinha instalou um aplicativo de papel de parede no tablet. Depois, a página inicial do navegador mudou sozinha e começaram a pular anúncios. “É vírus, então apaga tudo, né?” Calma, Zappy. Pode ser um programa malicioso, que copia o que você digita. Mas pode ser outra coisa, como um aplicativo cheio de propaganda. Um sinal sozinho não confirma nada. O mais seguro é parar de usar, não digitar senha nenhuma e chamar quem cuida do aparelho, contando o que viu. Qual destas frases é o que ela viu: a página inicial mudou sozinha, ou o tablet pegou vírus? Aponte. A primeira. A outra é um palpite. Por que contar o que você viu ajuda mais do que um diagnóstico com certeza? Agora é a sua vez: confira o convite com anexo e, depois, decida o que fazer com um computador da feira que age sozinho.
 
-Decida a primeira ação e o que contar ao suporte sobre o computador da feira.
+Decida o que fazer com o computador da feira.
 
 Enquanto as janelas abrem sozinhas, o que pode acontecer com o que você digitar?
 
@@ -250,13 +250,13 @@ Um sinal estranho não confirma um programa malicioso: pare de usar, não digite
 
 Continuar usando pode expor mais informações. Procure apoio.
 
-Descreva as janelas inesperadas. O diagnóstico cabe ao suporte.
+Parar de usar foi a escolha certa. Agora o relato: conte ao suporte o que você viu, não o que acha.
 
 A equipe recebeu sinais observáveis. Isso permite investigar uma possível ação maliciosa sem afirmar uma causa ainda incerta.
 
 Na mesma semana, o Dedé perdeu um pen drive e a Debinha esqueceu o celular no ônibus. No pen drive, as fotos da turma estavam numa pasta com nome de disfarce: trabalho de geografia. “Relaxa, ninguém abre pasta de geografia.” Quem achar abre a pasta e vê tudo, porque o nome não muda o conteúdo. O celular da Debinha guarda tudo embaralhado com criptografia: sem a chave, quem copia vê só uma sopa de letras. Quando ela desbloqueia, o sistema usa a chave e mostra tudo a quem está usando. Quem achar o pen drive consegue ver as fotos? Responda com o polegar. Consegue: o disfarce não protege nada. E se o celular criptografado ficar desbloqueado na mesa, o que a criptografia ainda protege? O que falta? Guarde essa ideia, porque daqui a pouco é você quem vai proteger uma lista num aparelho da feira.
 
-Proteja a lista guardada no aparelho da feira e decida quem pode abri-la.
+Proteja a lista guardada no aparelho da feira.
 
 O que muda no conteúdo do arquivo quando ele troca de nome?
 
@@ -266,13 +266,13 @@ A criptografia guarda os dados embaralhados no aparelho, e só o sistema, com a 
 
 Procure a opção que protege o conteúdo em repouso.
 
-Depois do desbloqueio, o controle de acesso ainda importa.
+O disco está protegido. Mas, depois do desbloqueio, quem consegue abrir a lista?
 
 O disco protegido reduz a exposição em caso de perda. As permissões restringem a leitura durante o uso.
 
 No wi-fi aberto da praça, a Debinha entrou no site do jogo para trocar a senha. No endereço, apareceu um cadeado. Ele quer dizer que a conexão usa TLS, um protocolo que embaralha o caminho entre o celular e o site. Quem está na mesma rede da praça vê que ela acessou o site, mas não vê a senha. Do outro lado, o site lê a senha normalmente: ela é para ele. E um site falso também pode ter cadeado: o cadeado protege o caminho, não diz se o destino é o certo. Alguém na rede da praça consegue ler a senha nova? Responda com o polegar. Não consegue. Se ela mandasse uma foto da turma ao grupo errado, por um aplicativo com cadeado, o cadeado resolveria? Agora é a sua vez: proteja uma lista no aparelho e, depois, mande um relatório da feira pelo caminho protegido para quem pode recebê-lo.
 
-Escolha por onde o relatório vai e quem o recebe.
+Envie o relatório com segurança.
 
 No caminho até a escola, quem poderia ler um relatório enviado sem proteção?
 
@@ -282,7 +282,7 @@ O TLS, o cadeado da conexão, protege os dados no caminho entre o aparelho e o s
 
 Use a conexão protegida oferecida pelo serviço oficial.
 
-Mesmo um canal protegido pode entregar o arquivo ao público errado.
+O caminho está protegido. Agora o destino: quem vai estar do outro lado?
 
 O canal protege o trânsito. O destinatário autorizado ainda lê o conteúdo e precisa cuidar da cópia.
 
@@ -298,13 +298,13 @@ Dado pessoal diz quem você é, onde está ou com quem fala; antes de permitir, 
 
 O portão já indica onde começar. GPS contínuo registra mais que o necessário.
 
-Os contatos expõem outras pessoas sem melhorar o mapa.
+A origem está certa. Agora os contatos: eles mudam alguma coisa na rota?
 
 A rota manual usa o portão e dispensa acesso aos contatos e ao histórico de movimentos.
 
 A Debinha viu um sorteio de fone: era só se cadastrar com nome, e-mail e telefone. Nos termos, depois de muita rolagem, estava escrito: os dados poderão ser compartilhados com empresas parceiras para fins de marketing, por prazo indeterminado. Para entregar o fone, a loja precisa de um contato. Só que a frase abre outros usos, sem dizer quem recebe e sem data para apagar. Três perguntas ajudam a ler um termo: para que os dados vão servir, por quanto tempo ficam guardados e com quem são compartilhados. Para entregar o prêmio, a loja precisa de um contato? Responda com o polegar. Precisa. O problema é o resto da frase. Por que o prazo indeterminado pesa tanto quanto as empresas parceiras? Agora é a sua vez: trace uma rota no mapa da feira e, depois, leia os termos de um serviço de lembretes.
 
-Leia a cláusula, decida o que perguntar e o que fazer com os lembretes por enquanto.
+Leia a cláusula e decida o que fazer com os lembretes.
 
 Compare o lembrete do dia da feira com o uso descrito para depois.
 
@@ -314,13 +314,13 @@ Ao ler termos de uso, pergunte para que os dados vão servir, por quanto tempo f
 
 O lembrete era esperado. Qual uso adicional aparece na cláusula?
 
-Procure as duas lacunas e deixe a função desligada enquanto faltam respostas.
+Você achou o uso a mais. Agora releia a pergunta e a decisão: elas tratam do que ainda falta saber?
 
 A cláusula amplia a finalidade. Sem prazo e destinatários claros, é possível adiar o aceite e pedir apoio.
 
 O Dedé fez uma enquete no grupo do time de futsal: treino no sábado de manhã? Nove dos doze jogadores votaram sim. Ele pediu para uma ferramenta de inteligência artificial resumir, e veio a frase: 75% dos alunos da escola preferem treinar no sábado. A conta está certa: 9 de 12 é 75%. O problema é quem foi ouvido. Só o time viu a pergunta, e o resumo falou da escola inteira. O grupo de pessoas que respondeu se chama amostra, e uma conclusão só vale para quem a amostra representa. Quem respondeu à enquete do Dedé? Aponte. Só os doze do time. Que informação você pediria antes de repassar essa frase? E por que uma resposta bem escrita não prova que está certa? Guarde essa ideia, porque daqui a pouco é você quem vai revisar o resumo de uma consulta sobre a feira.
 
-Revise o resumo da IA sem extrapolar o grupo ouvido.
+Confira se o resumo da IA está certo.
 
 A cada dez votos, quantos foram favoráveis? Quanto isso dá em cem?
 
@@ -330,13 +330,13 @@ Uma conta pode estar certa e a conclusão ir além de quem foi ouvido: a amostra
 
 Converta oito em dez para a escala de cem.
 
-A conta pode estar certa para a amostra e ser inadequada para a cidade. Amplie a escuta.
+A conta está certa. Agora: quem respondeu à pergunta? E o que fazer antes de falar pela cidade?
 
 Oito de dez equivalem a oitenta por cento entre os respondentes. A seleção pelo clube limita a conclusão.
 
 A Debinha viu um vídeo com cara de teste sério: um fone gamer cuja bateria dura três dias. No canto, uma hashtag publi pequena, e no fim, um link de compra com desconto. Publicidade paga não quer dizer mentira; quer dizer que quem fala tem interesse na venda. Por isso a pergunta muda: como essa bateria foi medida, por quanto tempo e por quem? “Mas mil comentários elogiando não provam nada?” Provam outra coisa, Zappy: quantas pessoas gostaram, não quantas horas a bateria aguentou. Qual pista mostra que o vídeo é um anúncio? Aponte. A hashtag publi e o link de compra. Patrocínio quer dizer que a promessa é falsa? Que teste mostraria se a bateria dura mesmo três dias? Agora é a sua vez: revise o resumo de uma consulta e, depois, avalie a promessa de um vídeo patrocinado.
 
-Identifique a finalidade e escolha como verificar a promessa.
+Analise o vídeo antes de acreditar na promessa.
 
 Observe quem financia e o que o vídeo pede ao final.
 
@@ -346,13 +346,13 @@ Patrocínio mostra interesse na venda, não prova que a promessa é falsa; o que
 
 O pedido de compra e o patrocínio apontam um interesse comercial.
 
-Falta uma comparação independente. Deixe a promessa em aberto.
+A finalidade está certa. Agora: que dado mostraria se a fila ficou mesmo menor? Esse dado já existe?
 
 A fonte tem interesse na venda. Uma comparação justa exige condições semelhantes e dados verificáveis.
 
 No grupo da turma apareceu um print: escola fechada amanhã por falta de água. O pedaço com a data foi cortado, e ninguém sabe quem escreveu primeiro. “Vou mandar no grupo da família, só por garantia.” Antes de repassar, vale conferir quem escreveu e quando. A fonte que resolve é o canal oficial, o site ou o aplicativo da escola, que dizia: aula normal. E cada reenvio leva a mensagem para gente que nem estava na conversa. O que falta no print para alguém confiar nele? Aponte. A data e quem escreveu. Se o print era falso, por que repassar por garantia piora a situação? E onde a correção precisa aparecer? Guarde essa ideia, porque daqui a pouco é você quem vai corrigir um aviso que está circulando sobre a feira.
 
-O boato chegou ao grupo dos inscritos. Corrija o aviso com uma fonte que dê para conferir.
+O boato chegou ao grupo dos inscritos. Corrija o aviso.
 
 Qual das duas imagens tem autoria e data?
 
@@ -362,13 +362,13 @@ Antes de repassar, confira quem escreveu e quando, e procure o canal oficial; ca
 
 O recorte não permite confirmar a data. Prefira a fonte atual.
 
-Cite a origem e limite o reenvio ao grupo afetado.
+A fonte está certa. Agora a mensagem e o público: quem recebeu o boato vai ver a correção?
 
 O grupo recebeu uma correção verificável na simulação. A imagem sem contexto deixou de circular por sua decisão.
 
 O Dedé está montando o cartaz do campeonato para o perfil aberto do time. Ele tem três imagens: uma foto do goleiro, que autorizou só para o grupo do time; um desenho de bola de um ilustrador, com licença que libera o uso se o autor for citado; e um escudo que ele mesmo desenhou. Autorização de imagem tem alcance: para o grupo não é para a internet. E dar crédito não aumenta esse alcance; o crédito diz quem fez, a autorização diz onde pode aparecer. Pôr o nome do goleiro embaixo da foto libera o perfil aberto? Responda com o polegar. Não libera. Para isso, ele precisa pedir de novo. Por que a licença do ilustrador pede o crédito, se o desenho já está liberado? Agora é a sua vez: corrija um boato sobre a feira com uma fonte e, depois, escolha e credite uma imagem para a página pública.
 
-Escolha uma imagem para a página pública da feira e credite a autoria correta.
+Escolha a imagem da página pública da feira e o crédito dela.
 
 Primeiro confira o público permitido.
 
@@ -378,13 +378,13 @@ Autorização de imagem tem alcance, e o crédito não o amplia: o crédito diz 
 
 A foto está restrita ao uso interno. O pedido é para a página pública.
 
-Os dois desenhos são possíveis, mas cada um tem sua autoria e suas condições.
+Essa imagem pode ir para a página pública. Agora o crédito: ele é o da imagem que você escolheu?
 
 Imagem e crédito combinam. Na publicação real, mantenha os links para a fonte e para a licença quando exigidos.
 
 A escola conseguiu alguns notebooks para emprestar e precisa decidir por qual turma começar. No oitavo A, 10 de 40 estudantes não têm computador em casa; no oitavo B, 9 de 20. Pelo número de pessoas, o A parece precisar mais: 10 contra 9. Mas cada turma tem um total diferente. Dentro do A, 10 em 40 é um em cada quatro, 25%. Dentro do B, 9 em 20 é quase metade, 45%. Número absoluto e proporção respondem perguntas diferentes, e o critério escolhido muda quem vem primeiro. Em número de pessoas, qual turma tem mais estudantes sem computador? Aponte. O oitavo A, com 10. Se a pergunta é onde a falta pesa mais, que número você usaria? E quem ficaria para depois olhando só o total? Guarde essa ideia, porque daqui a pouco é você quem vai decidir onde a feira testa primeiro um transporte de apoio.
 
-Priorize o bairro com maior proporção de pessoas sem transporte.
+Decida qual bairro recebe o transporte primeiro.
 
 Cada bairro tem o seu próprio total.
 
@@ -394,7 +394,7 @@ Número absoluto e proporção respondem perguntas diferentes: compare cada part
 
 O Centro já tem base de cem pessoas.
 
-Use a proporção dentro do Vale. Depois compare as barras, não os números absolutos.
+A parcela do Centro está certa. Agora o Vale: quantos de cada cem precisam de transporte?
 
 O Vale tem quarenta por cento contra vinte do Centro. O critério escolhido muda a prioridade.
 
@@ -410,13 +410,13 @@ Uma decisão técnica pode escolher quem participa: antes de definir um formato,
 
 Trinta megabytes ultrapassam o plano disponível.
 
-Sem rede, o formulário não abre. Mantenha uma opção presencial de igual valor.
+A versão digital cabe no plano. Agora: como se inscreve quem está sem internet nenhuma?
 
 Texto leve e atendimento presencial cobrem os três perfis simulados. A turma ainda precisa ouvir quem usa cada opção.
 
 A rádio do intervalo trocou a escolha do grêmio por uma playlist automática, num computador sempre ligado, e isso mudou duas coisas. Uma é a energia: o computador gasta 50 watts. Energia é potência vezes tempo, então em 24 horas são 1.200 watts-hora, e o intervalo dura só duas. A outra é quem escolhe: a playlist toca as mais tocadas do país, e as bandas da escola, que o grêmio punha no ar, sumiram sem ninguém decidir. Uma mudança técnica mexe no ambiente e na cultura ao mesmo tempo. Ligado só nas duas horas do intervalo, quantos watts-hora ele gasta? Diga em voz alta. 100 watts-hora. Por que uma playlist automática pode calar as bandas da escola sem ninguém querer? E quem deveria opinar? Guarde essa ideia, porque daqui a pouco é você quem vai programar o painel de avisos da feira.
 
-Programe o painel para caber no limite de energia e decida quem escolhe os avisos.
+Programe o painel de avisos do bairro.
 
 Energia em Wh é potência em W vezes horas de uso.
 
@@ -426,13 +426,13 @@ Uma mudança técnica tem efeito no ambiente e na cultura: energia é potência 
 
 Em 24 horas, o painel consome 2.400 Wh. O limite é 1.000 Wh.
 
-Um horário eficiente não garante que a comunidade participe das decisões.
+O horário cabe no limite de energia. Agora: quem pode propor avisos e questionar as escolhas?
 
 Em oito horas o consumo foi de 0,8 kWh. O conselho pode abrir espaço para diferentes grupos.
 
 O primo do Dedé faz entregas de bicicleta. O aplicativo ganhou um sistema que monta a rota e a escala para tudo chegar mais rápido, e o tempo médio caiu de 40 para 30 minutos. Só que o sistema cortou as pausas, e não existe botão para contestar a escala. “Meu primo chega em casa moído, e o aplicativo comemora.” Um teste responsável de uma mudança assim olha mais de uma medida, inclui quem faz o trabalho e deixa um jeito de contestar e revisar. Se só o tempo de entrega for medido, o aplicativo vê que o primo do Dedé não parou para almoçar? Responda com o polegar. Não vê. Que outra medida você poria ao lado do tempo de entrega? E quem participa da revisão? Agora é a sua vez: programe o painel de avisos da feira e, depois, escolha uma escala de atendentes que reduza a fila sem piorar o turno.
 
-Escolha a escala, como ela será revista e o que acompanhar nos turnos.
+Decida a nova escala da fila e como acompanhá-la.
 
 Compare os dois planos com a situação inicial, nas duas medidas.
 
@@ -442,13 +442,13 @@ Para testar uma mudança no trabalho, olhe mais de uma medida, inclua quem faz o
 
 A fila caiu, mas o primeiro plano eliminou três pausas.
 
-Permita contestação e acompanhe os dois indicadores ao longo dos turnos.
+A escala escolhida preserva as pausas. Agora: o que a equipe faz se ela falhar, e o que vale acompanhar?
 
 O segundo plano preserva as pausas e reduz a fila na simulação. A equipe ainda precisa avaliar a experiência real.
 
 A Debinha e o Dedé estão juntando tudo num jogo só: um patinete elétrico precisa levar o troféu da secretaria até o pódio. O mapa é um grafo de lugares. A carga é um valor que cada trecho gasta: o patinete sai da quadra com 7, ir direto à secretaria custa 4, e de lá ao pódio, 2. Também dá para passar pela tomada, que custa 2 e devolve 3, e de lá à secretaria são mais 2. E o portão do pódio tem uma regra: só abre com o troféu. “E se eu chegar sem o troféu?” Guarde esse teste, Zappy. Pela rota direta, quanto de carga sobra no pódio? Diga em voz alta. Sobra 1: 7, menos 4, menos 2. O jogo funcionou com o troféu. Por que testar também uma chegada sem ele, e uma carga que acaba no meio do caminho? Guarde essa ideia, porque daqui a pouco é você quem vai programar uma entrega na Estação Aberta.
 
-Entregue a bateria ao Palco com cinco unidades iniciais.
+Entregue a bateria ao Palco.
 
 Calcule quanto de energia sobra em cada rota antes de testar.
 
@@ -458,7 +458,7 @@ Um jogo junta peças: um mapa de lugares, uma carga que cada trecho gasta e um p
 
 Confira a saída no mapa.
 
-Retire a bateria e programe uma regra que também funcione quando a bateria faltar.
+A rota chega ao Palco. Agora a bateria: ela vai com você? E o portão recusa quem chega sem ela?
 
 As duas rotas funcionam. A direta gasta toda a energia. A outra deixa duas unidades de reserva.
 
@@ -474,6 +474,6 @@ Uma fase precisa ser possível: compare a carga com o custo de cada rota, mude u
 
 Tente uma energia inicial maior ou outra recarga.
 
-Verifique a soma da energia e da recarga. Exija a bateria para concluir.
+A energia inicial pode funcionar. Agora some energia e recarga: dá para a rota? E o portão barra quem chega sem bateria?
 
 O teste encontrou uma rota e o portão recusou uma entrega sem bateria. Agora jogue e peça que alguém teste outra estratégia.

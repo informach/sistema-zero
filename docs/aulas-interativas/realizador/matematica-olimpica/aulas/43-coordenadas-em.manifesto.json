@@ -153,7 +153,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora cada quadrado vale 19. Leve o ponto até B = (76, 57) e ache AB.",
+                "prompt": "Agora cada quadrado vale 19. Leve o ponto até B.",
                 "hints": [
                   "O triângulo tem os mesmos quadrados de antes: só o valor de cada um mudou."
                 ],

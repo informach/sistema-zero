@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira.
 
-1. **Como no vídeo:** As medidas são 15, 4 e 11. Ponha as barras em ordem: a menor à esquerda. Rever: “No vídeo: A mediana é o valor do meio, com a lista em ordem.”
-2. **Agora outro caso:** A fila 2, 12, 13 já está em ordem. Toque em “O 13 virou 34” e veja a barra mudar. Rever: “No vídeo: Enquanto a ordem não muda, o meio não muda.”
+1. **Como no vídeo:** Ponha as barras em ordem: a menor à esquerda. Rever: “No vídeo: A mediana é o valor do meio, com a lista em ordem.”
+2. **Agora outro caso:** A fila já está em ordem. Toque em “O 13 virou 34” e veja a barra mudar. Rever: “No vídeo: Enquanto a ordem não muda, o meio não muda.”
 
 **Verificação da apostila:** As medidas são 6, 8 e 13. Qual é a mediana? Referência para quem acompanha: Os valores estão em ordem; a mediana é o central.
 

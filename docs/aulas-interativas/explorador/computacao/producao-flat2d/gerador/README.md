@@ -13,3 +13,5 @@ python docs/aulas-interativas/explorador/computacao/producao-flat2d/conferir.py
 ```
 
 Editar um roteiro à mão sem mudar `dados.py` faz a próxima geração desfazer a edição.
+
+O texto da atividade (pedido, pistas, segunda instrução e retornos) mora nos manifestos, e o registro da revisão de 22/12/2026 é [atividade_20261222.py](atividade_20261222.py), idempotente: ele grava esses campos nos manifestos. O `gerar.py --escrever` copia o pedido e as pistas de cada momento para o **Faça você** e as **Pistas** do roteiro e para o arquivo do Zappy. Para mudar a atividade, mude o registro, rode-o e rode o `gerar.py --escrever`.

@@ -1,6 +1,6 @@
 # Aula 12 · Padrões em números, tabelas e desenhos
 
-Ver o que chega de uma figura para a seguinte e contar os saltos até uma figura distante. · Faça você: Monte a figura 4. Leve as peças que chegam para as casas tracejadas. Depois, outro caso: Começa em 4 e cresce de 3 em 3. Quantos saltos da figura 1 até a 10? · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Ver o que chega de uma figura para a seguinte e contar os saltos até uma figura distante. · Faça você: Monte a figura 4: leve as peças que chegam para as casas tracejadas. Depois, outro caso: Cada salto traz 3 peças. Quantos saltos há da figura 1 até a 10? · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/12-padroes-iniciais.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

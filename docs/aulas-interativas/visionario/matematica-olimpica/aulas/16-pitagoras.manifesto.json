@@ -147,7 +147,7 @@
                       "erros": [
                         {
                           "valor": 1,
-                          "fala": "61 − 60 = 1 tira os lados. 1 × 1 = 1, e o quadrado do outro lado é 3721 − 3600."
+                          "fala": "61 − 60 = 1 tira os lados. O teorema tira os quadrados."
                         },
                         {
                           "valor": 60,

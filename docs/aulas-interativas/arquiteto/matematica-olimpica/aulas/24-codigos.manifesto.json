@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Duas peças iguais e mais 4 cubinhos equilibram 18. Tire 4 cubinhos dos dois lados, um de cada vez.",
+                "prompt": "Tire os 4 cubinhos soltos dos dois lados da balança, um de cada vez.",
                 "hints": ["Tire um cubinho de um lado e depois um do outro. A balança fica reta."],
                 "config": {
                   "mechanic": "aula_con_codigo",
@@ -116,10 +116,10 @@
                         },
                         {
                           "valor": 11,
-                          "fala": "São duas peças de 7, e mais 4."
+                          "fala": "São duas peças, e mais os 4 cubinhos."
                         }
                       ],
-                      "outro": "Confira: 7 mais 7 mais 4."
+                      "outro": "Confira: some as duas peças e os 4 cubinhos."
                     }
                   ],
                   "explanation": "Isso! Cada peça vale 7: 7 + 7 + 4 = 18.",

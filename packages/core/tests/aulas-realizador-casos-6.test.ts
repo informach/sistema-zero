@@ -301,10 +301,10 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     ],
   ],
   '32-2': [
-    [{ jogadas: [1, 1, 1, 1], registro: [70, null] }, 'Aqui é somar, não multiplicar: 5 mais 14.'],
+    [{ jogadas: [1, 1, 1, 1], registro: [70, null] }, 'Aqui é somar, não multiplicar.'],
     [
       { jogadas: [1, 1, 1, 1], registro: [19, 19] },
-      'Essa é a soma do começo. Agora some o alvo: 9 mais 11.',
+      'Essa é a soma do começo. Agora some os dois números do alvo.',
     ],
   ],
   '33-1': [

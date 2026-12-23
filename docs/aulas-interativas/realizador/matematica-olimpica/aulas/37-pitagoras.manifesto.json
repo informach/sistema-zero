@@ -155,7 +155,7 @@
                       "erros": [
                         {
                           "valor": 50,
-                          "fala": "89 − 39 = 50 tira os lados. 50 × 50 = 2500, e o quadrado do outro lado é 7921 − 1521."
+                          "fala": "89 − 39 = 50 tira os lados. Para o outro lado, tire os quadrados, não os lados."
                         },
                         {
                           "valor": 39,

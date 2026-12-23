@@ -12,9 +12,9 @@ computacao-construtor-a02-p01
 
 **Na tela.** No "Na van, a caminho da reserva", interior da van na estrada, com a mata passando na janela; o Dedé e a Debinha num banco e uma telinha no encosto da frente. No "Uma lista guarda coisas em sequência", na telinha, quatro cartões de música um embaixo do outro, cada um com uma capinha desenhada (um sol, uma onda, uma estrela, um violão) e o número da posição ao lado. No "primeira, segunda, terceira", os números 1, 2 e 3 acendem ao lado das capinhas quando são ditos. No "o Dedé fez careta para a primeira.", o Dedé tampa os ouvidos e faz careta para a música do sol. No "Tira essa, que eu já enjoei dela!", o Dedé fala, apontando a capinha do sol na telinha; a lista continua parada. No "todas subiram uma posição, e a lista ficou com três.", o cartão do sol sai pela lateral; os outros três sobem um lugar, e os números ao lado ficam 1, 2 e 3. No "Mostre com os dedos.", a lista de três, parada; a capinha da estrela sem nenhum destaque, e a cena espera. No "Isso, agora ela é a segunda.", a capinha da estrela ganha um contorno, e o número 2 ao lado dela pisca uma vez. No "a Debinha quer pôr a música dela bem no começo da lista.", a Debinha segura um cartão de música novo, com a capinha de um passarinho, acima da lista; ele ainda não entrou. No "O que acontece com a posição de todas as outras", um espaço vazio pulsa no alto da lista, acima da primeira música; nada se move, e a cena espera. No "Guarde essa ideia", Helena volta ao primeiro plano; a telinha com a lista e o espaço vazio fica ao fundo. Plano a plano em [aula-2.storyboard.md](../producao-flat2d/aula-2.storyboard.md).
 
-**Faça você.** Retire a lanterna. Ponha o rádio antes da água e deixe o mapa por último.
+**Faça você.** A trilha é de dia, e o rádio precisa estar à mão. Arrume a mochila.
 
-**Pistas.** Use o sinal de menos para tirar a lanterna. Quem vai precisar do rádio deve alcançá-lo primeiro.
+**Pistas.** De dia, que item sobra? Que botão tira um item da lista? Um item novo entra no fim. Onde fica o que precisa estar à mão?
 
 ## Pontes de corda
 
@@ -24,9 +24,9 @@ computacao-construtor-a02-p02
 
 **Na tela.** No "as plataformas de observação ficam no alto das árvores", copa das árvores vista de longe: quatro plataformas de madeira, cada uma com a placa de um bicho (tucano, macaco, preguiça e coruja), e pontes de corda entre algumas delas. No "se chama grafo.", a cena vira um desenho visto de cima: as plataformas viram quatro círculos com o bicho dentro, e as pontes viram três linhas: tucano e macaco, macaco e coruja, tucano e preguiça. No "dá para atravessar nos dois sentidos.", uma bolinha percorre a linha do tucano ao macaco e volta pelo mesmo caminho. No "A Debinha está na plataforma do tucano", a Debinha na plataforma do tucano, de colete de campo, olhando para a coruja numa árvore bem próxima. No "A coruja está pertinho, é só ir reto!", o Zappy fala, pousado no corrimão da plataforma do tucano, e aponta a coruja com a asa; as pontes ficam paradas. No "mas não existe ponte entre as duas.", no desenho de cima, a coruja fica perto do tucano; o espaço sem linha entre os dois ganha um contorno tracejado com um x. No "trace um caminho do tucano até a coruja, ponte por ponte.", o grafo parado; nenhuma linha acesa, e a cena espera. No "Passando pelo macaco", a linha do tucano ao macaco acende, depois a do macaco à coruja; o círculo do macaco pisca como parada. No "a ponte entre o macaco e a coruja arrebentou.", a linha entre o macaco e a coruja vira tracejada e se parte ao meio; a coruja fica sem nenhuma linha. No "Que ponte nova você faria para resolver?", a coruja isolada pulsa de leve; nenhuma linha nova aparece, e a cena espera. No "Agora é a sua vez", Helena volta ao primeiro plano; ao fundo, a mochila da expedição e o mapa de trilhas com a base, o lago, a torre e o mirante, sem nenhuma ponte nova. Plano a plano em [aula-2.storyboard.md](../producao-flat2d/aula-2.storyboard.md).
 
-**Faça você.** Ligue o mirante à rede e chegue lá com uma parada.
+**Faça você.** Construa uma ponte e leve a equipe da base ao mirante, com uma parada no caminho.
 
-**Pistas.** A ponte nova precisa tocar o mirante. Passe pelo ponto que acabou de ganhar uma ponte até o mirante.
+**Pistas.** Olhe o mapa: que ponto ainda não tem nenhuma ponte? A parada fica na outra ponta da ponte nova.
 
 ## Para observar
 

@@ -31,20 +31,20 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Monte a peça. Onde o barco pode navegar?",
-                "hints": ["Busque a água.", "O barco vai pelo mar, de um lado ao outro."],
+                "hints": ["Busque a água.", "Depois do lugar, pense: como um barco anda?"],
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "mar",
                   "historia": "Este é o teatro de bolso do clube. “Eu quero um sapo pulando na lagoa!” Parece muita coisa para pensar de uma vez, né? Então a gente divide em partes. É como arrumar a mochila: primeiro o estojo, depois o caderno, e no fim está tudo lá. A primeira parte é o lugar. Onde esse sapo vai ficar: na lagoa ou na neve? Aponte o fundo certo. A segunda parte é o movimento. Como o sapo se mexe? Mostre com a mão. Isso, ele pula! Agora a Debinha junta as duas partes, o lugar e o movimento, e a cena ganha vida. Guarde essa ideia, porque daqui a pouco é você quem vai montar uma peça no teatro de bolso.",
                   "titulo": "O sapo na lagoa",
-                  "depois": "Monte a ação. Faça o barco atravessar o mar."
+                  "depois": "Agora escolha como o barco se move."
                 },
                 "solution": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "mar",
                   "planos": [[1, 0]],
                   "ajuste": "Na montanha falta água para navegar.",
-                  "tente": "Em vez de subir pelo céu, atravesse as ondas.",
+                  "tente": "Um barco consegue subir pelo ar? Mude o movimento.",
                   "explanation": "Você juntou o mar e o movimento. O barco atravessou o palco."
                 }
               }
@@ -56,14 +56,17 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte o céu para a viagem do balão.",
-                "hints": ["Procure as nuvens.", "O balão sai de baixo e vai para o alto."],
+                "prompt": "Agora a peça é do balão. Onde ele viaja?",
+                "hints": [
+                  "Procure as nuvens.",
+                  "Olhe onde o balão está no palco e onde ficam as nuvens."
+                ],
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "ceu",
                   "historia": "A cena do sapo ficou pronta, mas o Dedé teve uma ideia: e se o sapo dormisse em vez de pular? Precisa montar tudo de novo? Não, porque a cena tem partes. Qual parte muda, o lugar ou o movimento? Aponte. Isso, só o movimento. A lagoa continua lá, e o sapo agora fecha os olhos e ronca. Agora a Debinha quer o sapo patinando na neve. E aí, qual parte precisa trocar desta vez? Repare: quando a gente separa a cena em partes, dá para trocar só o que a história pede e deixar o resto como está. Agora é a sua vez: monte a peça do barco e, depois, a peça do balão, pensando em que parte precisa trocar.",
                   "titulo": "Uma parte muda",
-                  "depois": "Agora faça o balão subir."
+                  "depois": "Escolha o movimento do balão."
                 },
                 "solution": {
                   "mechanic": "aula_exp_computacao",

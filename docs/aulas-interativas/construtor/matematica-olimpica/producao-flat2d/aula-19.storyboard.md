@@ -1,6 +1,6 @@
 # Aula 19 · Somar e subtrair entendendo as trocas
 
-Subtrair números de até quatro algarismos trocando uma ficha da casa da esquerda quando falta, inclusive em cadeia, e conferir somando. · Faça você: Comece pelas unidades: 6 − 6. Escreva o resultado embaixo da conta. Depois, outro caso: Agora 3005 − 1248, sem ajuda por coluna. Troque no quadro e escreva o resultado. · Plano do jogo: Trocar quando falta · Tirar por ordem · Conferir somando · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Subtrair números de até quatro algarismos trocando uma ficha da casa da esquerda quando falta, inclusive em cadeia, e conferir somando. · Faça você: Comece pelas unidades: 6 − 6. Escreva o resultado embaixo da conta. Depois, outro caso: Agora sem ajuda por coluna. Troque no quadro e escreva o resultado. · Plano do jogo: Trocar quando falta · Tirar por ordem · Conferir somando · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/19-trocas-posicionais.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

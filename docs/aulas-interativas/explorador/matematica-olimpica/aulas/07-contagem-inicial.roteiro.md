@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-1. **Como no vídeo:** Toque numa casa para fazer o par. Ou toque no símbolo para testar cada moldura. Rever: “No vídeo: eu escolho um sabor e testo cada cobertura. Só depois troco o sabor.”
-2. **Agora outro caso:** Agora 4 símbolos e 4 molduras. O par do cadeado é proibido. Rever: “No vídeo: monte a tabela toda e tire só a combinação que não pode.”
+1. **Como no vídeo:** Quantos pares de símbolo e moldura dá para fazer? Monte cada um na tabela. Rever: “No vídeo: eu escolho um sabor e testo cada cobertura. Só depois troco o sabor.”
+2. **Agora outro caso:** O par do cadeado é proibido. Monte todos os outros pares. Rever: “No vídeo: monte a tabela toda e tire só a combinação que não pode.”
 
 **Verificação da apostila:** Há 4 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos? Referência para quem acompanha: 16 pares totais menos um proibido: 15.
 

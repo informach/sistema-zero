@@ -261,7 +261,7 @@ test('A11 M1: prevê “Volta a 400”; 40 volta; 120, 520; nova barra; 100 volt
   await game.digita(40)
   expect(game.fala()).toBe('40 é 10%, uma coluna só. 30% são três colunas.')
   await game.digita(120)
-  expect(game.fala()).toBe('Isso: 30% de 400 é 120. Agora 400 + 120.')
+  expect(game.fala()).toBe('Isso: 30% de 400 é 120. Com o aumento, quanto ficou?')
   await game.digita(520)
   await game.tap('Nova barra')
   await game.tap('Um quarto da barra', 2)
@@ -331,7 +331,7 @@ test('A13 M1: prevê “Vai alcançar”; avança até 4; o empate; 11 e 10 volt
     'As duas regras se encontram aqui. Confira pela regra: tire x dos dois lados.',
   )
   await game.digita(11)
-  expect(game.fala()).toBe('11 é a saída. Aqui é o lado direito sem o x: x + 7 menos x.')
+  expect(game.fala()).toBe('11 é a saída. Aqui é o lado direito depois de tirar x dos dois lados.')
   await game.digita(7)
   expect(game.fala()).toBe('x + 3 = 7. Agora tire 3 dos dois lados: x = ?')
   await game.digita(10)

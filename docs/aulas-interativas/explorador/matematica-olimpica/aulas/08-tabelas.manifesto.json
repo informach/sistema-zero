@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Toque em cada barra para juntar no total.",
+                "prompt": "Quantas frutas há ao todo? Toque em cada barra para juntar.",
                 "hints": [
                   "Toque numa barra de cada vez. Cada barra conta uma fruta diferente.",
                   "Some as três barras."
@@ -64,7 +64,7 @@
                     },
                     {
                       "value": 13,
-                      "text": "13 é demais. Some 5, 3 e 3."
+                      "text": "13 é demais. Confira o número de cada barra."
                     }
                   ],
                   "explanation": "Isso! 5 mais 3 mais 3: 11 frutas."
@@ -78,7 +78,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Chegaram 2 bananas. Qual barra vai mudar? Toque nela.",
+                "prompt": "Qual barra vai mudar com as frutas que chegaram? Toque nela.",
                 "hints": [
                   "Leia o nome da fruta que chegou. Só a barra dela muda.",
                   "Toque +1 uma vez para cada banana que chegou."

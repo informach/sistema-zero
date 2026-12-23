@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Toque numa ficha para mudar de lado. Toque de novo para devolver. Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento.",
+              "rever": "Debinha abriu o cofrinho, colocou fichas e fechou de novo. Toque numa ficha para mudar de lado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Separe do total só o que Debinha colocou hoje.",
+                "prompt": "Passe para o depósito só as fichas que Debinha trouxe.",
                 "hints": ["As três de antes já estavam no cofrinho.", "Quem trouxe a ficha nova?"],
                 "config": {
                   "mechanic": "aula_exp_financas",
@@ -63,11 +63,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. Dedé precisa das fichas amanhã. As caixas mostram quando ele pode retirar.",
+              "rever": "Dedé guardou fichas em duas caixas: uma abre a qualquer hora, a outra tem cadeado. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance no calendário e encontre uma caixa para amanhã.",
+                "prompt": "Avance os dias e ache a caixa que abre amanhã.",
                 "hints": [
                   "Volte à coluna de amanhã e veja qual abre.",
                   "Leia as duas linhas da última coluna."
@@ -104,8 +104,8 @@
                   "cena": 16,
                   "inicio": [1],
                   "fim": 2,
-                  "ajuste": "A caixa B abre só no dia cinco. Dedé precisa antes.",
-                  "tente": "A caixa A continua aberta quando B abre.",
+                  "ajuste": "Leia a coluna Amanhã nas duas linhas.",
+                  "tente": "Confira cada caixa no dia 5.",
                   "explanation": "A só precisava estar aberta amanhã. No dia cinco, as duas servem. Poder usar o dinheiro a tempo tem a ver com liquidez."
                 }
               }

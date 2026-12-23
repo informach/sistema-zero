@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Mesma caixa. Loja A cobra R$ 40 e frete de R$ 6. Loja B cobra R$ 44 com entrega incluída.",
+              "rever": "Dedé juntou tudo o que ia sair do caixa antes de comparar as lojas. Toque numa peça e depois no espaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte dois totais com entrega. Deixe uma etiqueta de fora.",
+                "prompt": "Coloque o total de cada loja, com a entrega.",
                 "hints": [
                   "Só uma loja ainda precisa somar o frete.",
                   "Troque só o frete de A e refaça o total."
@@ -61,7 +61,7 @@
                   "cena": 5,
                   "inicio": [[2, 0]],
                   "fim": 2,
-                  "ajuste": "Quarenta é o preço de A antes da entrega. B já inclui esse custo.",
+                  "ajuste": "Quarenta é o preço de A sem a entrega. B já inclui esse custo.",
                   "tente": "Use o novo frete no lugar dos seis anteriores.",
                   "explanation": "B ganhava por dois reais. Com o novo frete, A custa quarenta e três reais e passa a ser a mais barata."
                 }
@@ -70,7 +70,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Já há R$ 20. A cada semana entram mais R$ 15. O preço permanece o mesmo.",
+              "rever": "Debinha descobriu quanto faltava e acompanhou o cofrinho depois de cada aporte. Toque numa peça e depois no espaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -82,7 +82,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 6,
-                  "depois": "Um depósito foi de R$ 10 em vez de R$ 15. Quanto faltou ao fim das cinco semanas?",
+                  "depois": "Um aporte foi de R$ 10, e não de R$ 15. Quanto falta para a meta?",
                   "titulo": "Meta de R$ 95",
                   "consulta": "Já há R$ 20. A cada semana entram mais R$ 15. O preço permanece o mesmo.",
                   "painel": {
@@ -102,7 +102,7 @@
                   "inicio": [[2, 0, 1]],
                   "fim": 0,
                   "ajuste": "Comece em vinte e dê um salto de quinze a cada semana, até a quinta.",
-                  "tente": "Os outros quatro depósitos continuam iguais. Só mudou a diferença entre quinze e dez.",
+                  "tente": "Os outros aportes não mudaram. Veja quanto esse ficou abaixo do previsto.",
                   "explanation": "Um aporte cinco reais menor deixa noventa reais guardados. Faltam cinco para a meta."
                 }
               }

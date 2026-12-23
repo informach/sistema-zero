@@ -27,7 +27,12 @@ const SOMA_DE_DOIS = (n: number) => ({
 })
 const RESTO_DA_MAQUINA = {
   certo: 3,
-  erros: [{ valor: 9, fala: '9 é 4 × 2 + 1, mas ainda dá uma volta no relógio de 6.' }],
+  erros: [
+    {
+      valor: 9,
+      fala: '9 é 4 × 2 + 1, mas o resto por 6 nunca passa de 5. Olhe onde o ponteiro parou.',
+    },
+  ],
   outro: 'Olhe a casa onde o ponteiro parou.',
 } as const
 
@@ -165,7 +170,7 @@ export const CASOS_RV4: CasosDoRealizador = {
               { valor: 670, fala: 'Somou 20, mas o aumento é 20% de 650, em reais.' },
               { valor: 520, fala: 'Isso tira 20%. A barra ganhou colunas: some o aumento.' },
             ],
-            outro: 'Confira: 650 mais o aumento que você achou.',
+            outro: 'Confira: some ao valor de antes o aumento que você achou.',
           },
           {
             certo: 195,
@@ -189,7 +194,7 @@ export const CASOS_RV4: CasosDoRealizador = {
         falas: [
           'A barra toda é 100% = 650. Aumente 20%: toque nas colunas novas.',
           'Duas colunas novas: 20%. Quanto é 20% de 650? Use o teclado.',
-          'Isso. Agora some: 650 mais o aumento.',
+          'Isso. Agora some o aumento ao valor de antes.',
           '650 aumentou. A base mudou: toque em Nova barra.',
           'Agora 100% são o novo valor. Tire 25%, um quarto: toque num quarto da barra.',
           'Você tirou um quarto. Quanto é 25% do novo valor?',
@@ -275,7 +280,7 @@ export const CASOS_RV4: CasosDoRealizador = {
                 fala: 'Faltou um zero? Confira quanto vale cada um dos cm do segmento.',
               },
             ],
-            outro: 'Olhe o contador: quatro cm de 6000 cm cada.',
+            outro: 'Olhe o contador: quanto vale, de verdade, cada cm do segmento?',
           },
           {
             certo: 240,
@@ -291,7 +296,7 @@ export const CASOS_RV4: CasosDoRealizador = {
           'Escala 1 : 6000. Leve a régua até o começo do segmento, ou toque nela.',
           'O 0 está no começo. Quanto mede o segmento no mapa?',
           'Isso: 4 cm. Cada cm do mapa vale 6000 cm de verdade. Toque em cada cm.',
-          'Quatro cm: complete o registro. 4 × 6000 é igual a quanto?',
+          'Quatro cm no mapa: complete o registro. Quantos cm são de verdade?',
           'Isso: 24000 cm. Agora passe para metros: 100 cm = 1 m.',
         ],
         explanation: 'Isso! 4 × 6000 cm = 24000 cm, que são 240 m.',
@@ -508,7 +513,7 @@ export const CASOS_RV4: CasosDoRealizador = {
           {
             certo: 45,
             erros: [{ valor: 55, fala: '55 é 30 + 25, o passo de B. A toca a cada 15 s.' }],
-            outro: 'Os toques de A vão de 15 em 15. Confira o toque que vem depois do 30.',
+            outro: 'Os toques de A vão de 15 em 15. Siga a trilha de A.',
           },
           {
             certo: 75,
@@ -539,7 +544,7 @@ export const CASOS_RV4: CasosDoRealizador = {
     },
     {
       prompt: 'Agora 24 s e 32 s, sem o registro do meio. Marque os toques de A.',
-      hints: ['Decomponha: 24 = 2³ × 3 e 32 = 2⁵. Depois confira nas trilhas.'],
+      hints: ['Decomponha 24 e 32 em fatores primos. Depois confira nas trilhas.'],
       config: { a: 24, b: 32, ate: 96, marca: 8 },
       solution: {
         encontro: 96,

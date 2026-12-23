@@ -92,7 +92,7 @@
                           "fala": "Repartir em 3 é dividir em 3 partes iguais."
                         }
                       ],
-                      "outro": "Reparta 45 em 3 partes iguais."
+                      "outro": "Reparta a soma de todos entre as 3 linhas."
                     }
                   ],
                   "explanation": "Isso! Todas as linhas, colunas e diagonais somam 15.",
@@ -150,7 +150,7 @@
                       "erros": [
                         {
                           "valor": 15,
-                          "fala": "Os números agora vão de 2 a 10: a soma de todos é 54."
+                          "fala": "Os números agora vão de 2 a 10. Some todos de novo e reparta em 3."
                         },
                         {
                           "valor": 54,

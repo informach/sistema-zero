@@ -54,14 +54,15 @@
                       "nome": "Fim",
                       "opcoes": ["Guardar", "Detectar", "Coletar"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 2]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "modulos",
                   "planos": [[1, 2, 0]],
                   "ajuste": "A garra ainda não sabe onde a pedra está.",
-                  "tente": "O módulo não recebeu o que precisava. Confira a saída do anterior.",
+                  "tente": "O início está certo. Agora o módulo marcado: ele recebeu o que precisava do anterior?",
                   "explanation": "O sensor passou a posição para a garra. A garra entregou a pedra ao depósito."
                 }
               }
@@ -84,6 +85,10 @@
                   "historia": "Cada turma visitante ganha kits do laboratório, e montar um kit é sempre igual: pegar a caixa, pôr o manual, pôr as peças e fechar. A Debinha transformou isso numa rotina, um trecho com nome, montar kits, que recebe um número e repete os passos para cada kit. O sexto ano A pediu 3 kits, e o sexto B pediu 4. “Eu copiava a rotina e trocava o número!” Em vez de copiar, Zappy, ela chama a mesma rotina duas vezes, cada vez com o número da turma. Quantas chamadas da rotina atendem as duas turmas? Mostre com os dedos. Duas: uma com 3 e outra com 4. Por que é melhor uma rotina que recebe o número do que duas rotinas copiadas, uma para cada turma? O que acontece quando o manual muda? Agora é a sua vez: ordene os módulos da entrega da amostra e, depois, use a mesma rotina para atender duas bases.",
                   "titulo": "Uma rotina, duas turmas",
                   "quadro": "Uma chamada entrega o lote informado. Sul tem 2, Norte tem 3.",
+                  "previsao": {
+                    "nome": "Qual será o total de viagens?",
+                    "opcoes": ["2", "3", "5"]
+                  },
                   "grupos": [
                     {
                       "nome": "Chamar primeiro",
@@ -94,17 +99,14 @@
                       "opcoes": ["Sul (2)", "Norte (3)", "Norte (2)"]
                     }
                   ],
-                  "previsao": {
-                    "nome": "Qual será o total de viagens?",
-                    "opcoes": ["2", "3", "5"]
-                  }
+                  "exemplo": [2, 2]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "reuso",
                   "planos": [[0, 1], [1, 0]],
-                  "ajuste": "A Base Norte tem três amostras. Ajuste o parâmetro.",
-                  "tente": "Confira o painel das bases. Cada uma precisa receber o lote completo uma única vez.",
+                  "ajuste": "Confira no quadro o lote da Base Norte. O parâmetro da chamada bate com ele?",
+                  "tente": "A primeira chamada está certa. Agora a segunda: ela atende a outra base, com o lote inteiro?",
                   "explanation": "Dois mais três. A rotina entregou cinco amostras com duas chamadas."
                 }
               }

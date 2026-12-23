@@ -174,7 +174,7 @@
                       "erros": [
                         {
                           "valor": 9,
-                          "fala": "9 é 4 × 2 + 1, mas ainda dá uma volta no relógio de 6."
+                          "fala": "9 é 4 × 2 + 1, mas o resto por 6 nunca passa de 5. Olhe onde o ponteiro parou."
                         }
                       ],
                       "outro": "Olhe a casa onde o ponteiro parou."
@@ -184,7 +184,7 @@
                       "erros": [
                         {
                           "valor": 9,
-                          "fala": "9 é 4 × 2 + 1, mas ainda dá uma volta no relógio de 6."
+                          "fala": "9 é 4 × 2 + 1, mas o resto por 6 nunca passa de 5. Olhe onde o ponteiro parou."
                         }
                       ],
                       "outro": "Olhe a casa onde o ponteiro parou."
@@ -194,7 +194,7 @@
                       "erros": [
                         {
                           "valor": 9,
-                          "fala": "9 é 4 × 2 + 1, mas ainda dá uma volta no relógio de 6."
+                          "fala": "9 é 4 × 2 + 1, mas o resto por 6 nunca passa de 5. Olhe onde o ponteiro parou."
                         }
                       ],
                       "outro": "Nos dois testes o ponteiro parou na mesma casa. Qual?"

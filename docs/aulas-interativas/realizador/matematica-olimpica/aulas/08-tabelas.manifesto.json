@@ -70,11 +70,11 @@
                       "erros": [
                         {
                           "valor": 8,
-                          "fala": "A barra passa da linha do 8 e não chega à do 10: para no meio. Cada linha vale 2."
+                          "fala": "O topo da barra A não para numa linha da escala: fica entre duas. Leia o valor de cada uma."
                         },
                         {
                           "valor": 10,
-                          "fala": "A barra passa da linha do 8 e não chega à do 10: para no meio. Cada linha vale 2."
+                          "fala": "O topo da barra A não para numa linha da escala: fica entre duas. Leia o valor de cada uma."
                         },
                         {
                           "valor": 4,
@@ -190,7 +190,7 @@
                         },
                         {
                           "valor": 3,
-                          "fala": "3 é contar linhas. Cada linha vale 2: leia o número da escala."
+                          "fala": "Esse é o número de linhas, não a medida. Leia o valor da escala no topo da barra."
                         }
                       ],
                       "outro": "Olhe a barra do centro da fila e leia o valor dela na escala."

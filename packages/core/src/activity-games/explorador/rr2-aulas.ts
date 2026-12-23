@@ -1,5 +1,5 @@
 import { AULAS_ARQUITETO_BASE } from '../aulas-arquiteto'
-import { AULAS_INVENTOR } from '../aulas-inventor'
+import { AULAS_INVENTOR_BASE } from '../aulas-inventor'
 import { AULAS_VISIONARIO_BASE } from '../aulas-visionario'
 import { inventorComoAntes } from './antes-do-inventor'
 import type { AulaFaiscaMomento, AulasFaiscaDoGrupo } from './aulas-tipos'
@@ -27,8 +27,11 @@ import { type MudaRea, momentoDe, type PassoRea, realizador, temaRealizador } fr
  *   Na R23 e na R32, como na base, o M1 já é a verificação do Realizador.
  */
 
-/** As aulas do Inventor como o Realizador as conhecia: o "No vídeo:" e o caso do momento 1 de antes (`antes-do-inventor.ts`). */
-const INVENTOR = inventorComoAntes(AULAS_INVENTOR)
+/**
+ * As aulas do Inventor como o Realizador as conhecia: o "No vídeo:" e o caso do momento 1 de antes
+ * (`antes-do-inventor.ts`), a partir da base (sem a revisão do Faça você do Inventor de 22/12/2026).
+ */
+const INVENTOR = inventorComoAntes(AULAS_INVENTOR_BASE)
 
 const par = (
   aula: number,

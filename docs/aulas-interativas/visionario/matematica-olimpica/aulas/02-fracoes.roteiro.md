@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira. Depois do jogo, o vídeo 3 (“Prova ou contraexemplo”) testa a fronteira de um argumento escrito em linhas e fecha a aula.
 
-1. **Como no vídeo:** A barra tem 36 peças. Use a metade: corte a barra em 2 partes iguais. Rever: “No vídeo: depois de cada passo, o que restou vira o novo inteiro.”
-2. **Agora outro caso:** Agora são 18 peças. Use a metade, depois um terço do que restou. Rever: “No vídeo: se todo passo é uma fração do que restou, o que sobra é proporcional ao total.”
+1. **Como no vídeo:** Use a metade: corte a barra em 2 partes iguais. Rever: “No vídeo: depois de cada passo, o que restou vira o novo inteiro.”
+2. **Agora outro caso:** Agora são 18 peças. Comece usando a metade. Rever: “No vídeo: se todo passo é uma fração do que restou, o que sobra é proporcional ao total.”
 
 **Verificação da apostila:** Uma coleção tem 24 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram? Referência para quem acompanha: Após usar metade, restam 12. Um terço dessas é 4; sobram 8.
 

@@ -54,14 +54,15 @@
                       "nome": "Terceiro",
                       "opcoes": ["3 • RA", "1 • AU", "2 • RO"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 2]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "pacotes",
                   "planos": [[1, 2, 0]],
-                  "ajuste": "O destino começa pelo pacote de número um.",
-                  "tente": "Observe a primeira posição que saiu da ordem. Não repita um pacote.",
+                  "ajuste": "Qual parte do pacote diz a ordem: o número ou as letras?",
+                  "tente": "O começo está certo. Leia os números na fila: onde a ordem quebra?",
                   "explanation": "O destino recompôs AURORA, apesar de os pacotes terem chegado fora de ordem."
                 }
               }
@@ -84,6 +85,10 @@
                   "historia": "Na rodada seguinte, a frase tinha três cartões de novo, mas chegaram assim: o dois, outra cópia do dois e o três. Um colega achou que o cartão dois tinha se perdido e levou de novo, e o um ficou pelo caminho. A dupla tinha combinado um acordo: cada cartão leva um número, quem recebe confere os números e pede de volta o que faltar. Um acordo assim, seguido igual por quem manda e por quem recebe, se chama protocolo, e a internet funciona com eles. Pelo acordo, que número o Dedé precisa pedir de novo? Mostre com os dedos. O um, que nunca chegou. Agora pense: se só o Dedé conhecesse esse acordo, o que aconteceria quando ele pedisse o cartão que faltou? Por quê? Agora é a sua vez: remonte o recado pelos números e, depois, recupere a mensagem que chegou com falta e repetição.",
                   "titulo": "O cartão repetido",
                   "quadro": "Recebidos 1, 3, 3. O recado completo tem os pacotes 1, 2 e 3.",
+                  "previsao": {
+                    "nome": "Quantos números diferentes chegaram no início?",
+                    "opcoes": ["2", "3"]
+                  },
                   "grupos": [
                     {
                       "nome": "Cópia de 3",
@@ -98,17 +103,14 @@
                       "opcoes": ["Antes de verificar", "Após conferir todos"]
                     }
                   ],
-                  "previsao": {
-                    "nome": "Quantos números diferentes chegaram no início?",
-                    "opcoes": ["2", "3"]
-                  }
+                  "exemplo": [0, 0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "protocolo",
                   "planos": [[1, 1, 1]],
                   "ajuste": "O pacote três já está guardado.",
-                  "tente": "Confira qual número falta e em que momento a confirmação é segura.",
+                  "tente": "A cópia foi tratada. Agora: que número falta? E a confirmação vem antes ou depois de conferir?",
                   "explanation": "O destino ignorou a cópia, recuperou o dois e confirmou o conjunto completo."
                 }
               }

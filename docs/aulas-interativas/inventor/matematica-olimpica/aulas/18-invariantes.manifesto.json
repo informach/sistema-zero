@@ -52,7 +52,8 @@
                       "5 é ímpar, e somar ou tirar 2 mantém ímpar; 12 é par.",
                       "Porque testei e não deu."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_inv_invariante",
@@ -70,7 +71,7 @@
                         },
                         {
                           "valor": 0,
-                          "fala": "Olhe o desenho: uma peça ficou sem par."
+                          "fala": "Olhe o desenho: alguma peça ficou sem par?"
                         }
                       ],
                       "outro": "Se sobrassem 2, elas formariam mais um par."
@@ -80,14 +81,14 @@
                       "erros": [
                         {
                           "valor": 0,
-                          "fala": "+2 ou −2 põe ou tira um par inteiro: a peça sem par não sai."
+                          "fala": "+2 ou −2 põe ou tira um par inteiro. E a peça sem par, sai?"
                         },
                         {
                           "valor": 3,
-                          "fala": "Os 2 que entram formam um par novo: a sobra não muda."
+                          "fala": "Os 2 que entram formam um par novo. A sobra cresce?"
                         }
                       ],
-                      "outro": "A jogada mexe só em pares: a sobra continua a de antes."
+                      "outro": "A jogada mexe só em pares. O que acontece com a sobra?"
                     }
                   ],
                   "explanation": "Isso! A sobra é sempre 1: todo número do jogo é ímpar. 12 é par: não dá.",
@@ -142,24 +143,24 @@
                       "erros": [
                         {
                           "valor": 27,
-                          "fala": "Aqui é somar, não multiplicar: 3 mais 9."
+                          "fala": "Aqui é somar, não multiplicar."
                         }
                       ],
-                      "outro": "Some as duas quantidades da 1ª dupla: 3 e 9."
+                      "outro": "Some as duas quantidades da 1ª dupla do histórico."
                     },
                     {
                       "certo": 13,
                       "erros": [
                         {
                           "valor": 12,
-                          "fala": "5 + 8 não dá 12. Conte de novo: 5 mais 8."
+                          "fala": "O alvo não soma 12. Some de novo as duas quantidades dele."
                         },
                         {
                           "valor": 40,
-                          "fala": "Aqui é somar, não multiplicar: 5 mais 8."
+                          "fala": "Aqui é somar, não multiplicar."
                         }
                       ],
-                      "outro": "Confira: some 5 e 8."
+                      "outro": "Confira: some as duas quantidades do alvo."
                     }
                   ],
                   "explanation": "Isso! A soma fica sempre 12, e (5, 8) soma 13. Não dá para chegar.",

@@ -114,8 +114,10 @@ async function mount(item: AulaFaiscaMomento) {
 test('C06 M1: 24 numa camada mostra a vista de cima; 12; de frente; 16 separa as camadas; 24 passa', async () => {
   const game = await mount(momento(6, 1))
   expect(game.teclado()).not.toBeNull()
+  // O registro não diz as camadas nem a camada antes da hora.
+  expect(game.container.textContent).toContain('__ camadas de __')
   await game.tap('de cima')
-  expect(game.said.at(-1)).toBe('De cima: 6 por 2.')
+  expect(game.said.at(-1)).toBe('De cima: uma camada. Conte os quadradinhos dela.')
   await game.digita(24)
   expect(game.decided()).toBe(1)
   const errado = await game.check()
@@ -132,6 +134,7 @@ test('C06 M1: 24 numa camada mostra a vista de cima; 12; de frente; 16 separa as
   expect(game.teclado()).toBeNull()
   await game.tap('de frente')
   expect(game.said.at(-1)).toBe('São 2 camadas iguais. Complete: 2 camadas de 12 é quanto?')
+  expect(game.container.textContent).toContain('2 camadas de 12')
   expect(game.teclado()).not.toBeNull()
   await game.digita(16)
   const faces = await game.check()
@@ -226,6 +229,9 @@ test('C07 M2: +1 volta que passaria é recusado; 14 passos; 3 volta; 2 passa', a
 
 test('C08 M1: primeiro a área toda; 12 acende as linhas; 35; tocar no pedaço tira; 35 de novo treme o buraco; 29 passa', async () => {
   const game = await mount(momento(8, 1))
+  // A área toda só aparece na conta de tirar depois de registrada.
+  expect(game.container.textContent).toContain('__ − 6 =')
+  expect(game.container.textContent).not.toContain('35')
   await game.tap('O pedaço de 3 por 2')
   expect(game.said.at(-1)).toBe('Primeiro a área toda: complete 5 × 7 no registro.')
   expect(game.state().play).toMatchObject({ tirou: false })
@@ -242,7 +248,7 @@ test('C08 M1: primeiro a área toda; 12 acende as linhas; 35; tocar no pedaço t
   // Tocar no pedaço: a alternativa ao arrastar.
   await game.tap('O pedaço de 3 por 2')
   expect(game.state().play).toMatchObject({ tirou: true })
-  expect(game.said.at(-1)).toBe('O pedaço saiu: ficou o buraco. Agora 35 − 6: quantos sobram?')
+  expect(game.said.at(-1)).toBe('O pedaço saiu: ficou o buraco. Quantos quadradinhos sobram?')
   await game.tap('Fora do retângulo')
   expect(game.said.at(-1)).toBe('O pedaço já está fora.')
   await game.digita(35)
@@ -287,6 +293,9 @@ test('C09 M1: o símbolo enche a linha; o proibido é recusado; 9 volta; 10; 10 
   )
   expect(game.state().play).toMatchObject({ casas: { length: 9 } })
   expect(game.container.textContent).toContain('2 × 5 =')
+  // O total só aparece na conta de tirar o proibido depois de registrado.
+  expect(game.container.textContent).toContain('__ − 1 =')
+  expect(game.container.textContent).not.toContain('10 − 1 =')
   await game.digita(9)
   const errado = await game.check()
   expect(errado).toMatchObject({
