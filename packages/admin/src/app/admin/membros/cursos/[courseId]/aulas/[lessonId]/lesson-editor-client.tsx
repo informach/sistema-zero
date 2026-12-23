@@ -2830,7 +2830,7 @@ function LessonEditorSession({
                     ) : null}
                     <Field
                       label="Projeto contínuo (nome)"
-                      hint="Opcional. Dê o MESMO nome às aulas que constroem um único projeto (ex.: 'jogo-da-cobrinha'): o aluno abre cada aula com o código que enviou na anterior da cadeia. Vazio = aula independente."
+                      hint="Use o mesmo nome para retomar a entrega da aula anterior. No experimento da Cena Viva, a criança retoma o projeto aprovado na última parte de montagem. Inclua uma verificação obrigatória nessa parte. Deixe em branco para começar um projeto independente."
                     >
                       <Input
                         value={blockForm.studioChain}

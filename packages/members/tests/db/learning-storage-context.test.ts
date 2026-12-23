@@ -115,6 +115,7 @@ import {
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import { LearningStorageUnavailableError } from '../../src/domain/learning/learning-storage.errors'
 import { LearningSubjectClassificationRequiredError } from '../../src/domain/learning/learning-subject.errors'
+import { sectionProgressRevision } from '../../src/domain/learning/section-progress-calculation'
 import { LiveConflictError } from '../../src/domain/live/live.errors'
 import { ParentAuthorityUnavailableError } from '../../src/domain/parent-controls/errors'
 import type { GuardianAuthorizationAuthority } from '../../src/domain/ports/guardian-authorization.port'
@@ -11491,6 +11492,125 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       .set({ status: 'revoked' })
       .where(eq(liveEnrollments.id, enrollmentId))
     expect(await rejected(authorize)).toHaveProperty('code', 'ACCESS_DENIED')
+  })
+
+  test('Cena Viva retoma só a última montagem aprovada do perfil e da revisão, sem entrega intermediária', async () => {
+    const c = child(),
+      fixture = await submissionFixture(),
+      lessonId = randomUUID(),
+      blockId = randomUUID(),
+      chain = 'jogo-2d',
+      initialProject = {
+        formatVersion: 2,
+        name: 'Exemplo',
+        installedExtensions: [{ id: 'cena-viva' }],
+      },
+      repo = new DrizzleLearningLessonAssetsReader(current().db, clock),
+      db = current().db,
+      [previous] = await db.select().from(lessons).where(eq(lessons.id, fixture.lessonId))
+    if (!previous) throw new Error('Aula inicial ausente')
+    const section = {
+      ...defaultLessonSection(fixture.sectionId, 'Monte o jogo', [fixture.blockId]),
+      workspaceBlockId: fixture.blockId,
+      completion: {
+        version: 1 as const,
+        blockIds: [],
+        projectChecks: [
+          {
+            id: 'andar',
+            label: 'Faça o gato andar',
+            rule: { type: 'usesBlock' as const, blockType: 'sz_cv_andar' },
+          },
+        ],
+      },
+    }
+    await db
+      .update(lessonStructures)
+      .set({ sections: [section] })
+      .where(eq(lessonStructures.lessonId, fixture.lessonId))
+    await db
+      .update(lessonBlocks)
+      .set({
+        content: {
+          kind: 'studio',
+          purpose: 'experiment',
+          initialProject,
+          chain,
+          level: 'iniciante-2d',
+          allowedModes: ['blocks'],
+          allowBlocks: ['sz_cv_andar'],
+          allowLevelReveal: false,
+        },
+      })
+      .where(eq(lessonBlocks.id, fixture.blockId))
+    await db.insert(lessons).values({
+      id: lessonId,
+      moduleId: previous.moduleId,
+      courseId: fixture.courseId,
+      slug: `jogo-${lessonId}`,
+      title: 'Continuar jogo',
+      sortOrder: 1,
+      isPublished: true,
+      createdAt: clock(),
+      updatedAt: clock(),
+    })
+    await db.insert(lessonBlocks).values({
+      id: blockId,
+      lessonId,
+      kind: 'studio',
+      contentRevision: fixture.revision,
+      sortOrder: 0,
+      content: { kind: 'studio', initialProject, chain, purpose: 'submission' },
+    })
+    const publication = {
+        ...fixture.publication,
+        structureRevision: null,
+        blocks: [
+          { id: blockId, kind: 'studio' as const, revision: fixture.revision, sortOrder: 0 },
+        ],
+      },
+      load = () => repo.carryover(c.scope, { lessonId, blockId, publication }, 'studio'),
+      revision = sectionProgressRevision(section, {
+        blocks: [{ id: fixture.blockId, contentRevision: fixture.revision }],
+      }),
+      evidence = (step: number, passed = true): typeof lessonEvidence.$inferInsert => ({
+        id: randomUUID(),
+        userId: c.profileId,
+        accountId: c.creator,
+        subjectKind: 'learner_profile',
+        lessonId: fixture.lessonId,
+        sectionId: fixture.sectionId,
+        blockId: fixture.blockId,
+        kind: 'section_project',
+        revision,
+        payload: { project: { formatVersion: 2, name: `Jogo ${step}` }, passed },
+        createdAt: new Date(base + step),
+      })
+    await db.insert(learningLessonSubjects).values({
+      subjectId: c.profileId,
+      lessonId: fixture.lessonId,
+      subjectKind: 'learner_profile',
+      creatorAccountSnapshotId: c.creator,
+      createdAt: clock(),
+    })
+    await db
+      .insert(lessonEvidence)
+      .values([
+        { ...evidence(5), userId: randomUUID() },
+        { ...evidence(6), revision: '3'.repeat(32) },
+        evidence(4, false),
+        { ...evidence(7), sectionId: randomUUID() },
+      ])
+    expect(await load()).toEqual({ project: null })
+    await db.insert(lessonEvidence).values([evidence(1), evidence(2)])
+    expect(await load()).toEqual({ project: { formatVersion: 2, name: 'Jogo 2' } })
+    await db
+      .update(lessonBlocks)
+      .set({ contentRevision: 'a'.repeat(32) })
+      .where(eq(lessonBlocks.id, fixture.blockId))
+    expect(await load()).toEqual({ project: null })
+    await db.insert(lessonEvidence).values({ ...evidence(8), accountId: randomUUID() })
+    expect(await rejected(load)).toBeInstanceOf(LearningConflictError)
   })
 
   test('assets nativos qualificam cadeia, desenho e vitrine na mesma RR sem usar a conta autorizadora', async () => {
