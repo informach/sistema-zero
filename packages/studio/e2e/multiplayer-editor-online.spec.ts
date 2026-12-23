@@ -278,6 +278,14 @@ const sample = (frame: Frame) =>
                 }
                 return null
               })(),
+              session: (() => {
+                // A sessão da criança na tela: depois de revogada, a API do `mp` recusa.
+                try {
+                  return (window as unknown as { mp: { playerCount(): number } }).mp.playerCount()
+                } catch (error) {
+                  return String(error).slice(0, 80)
+                }
+              })(),
               sameHero:
                 (window as unknown as { heroi?: unknown; __heroiAntes?: unknown }).heroi ===
                 (window as unknown as { __heroiAntes?: unknown }).__heroiAntes,
@@ -421,7 +429,10 @@ for (const engine of ENGINES)
       await a.page.waitForTimeout(5_000)
       const again = await screenA.evaluate(engine.heroX).catch((reason: unknown) => String(reason))
       throw new Error(
-        `${String(error)}\nTela: ${shown ?? '(sem texto)'}\nAntes: ${before}\nApertando de novo, 5 s depois: ${again}\nJanelas abertas no navegador: ${browser.contexts().length}\nAmostras:\n${samples.join('\n')}\n${a.errors.slice(-12).join('\n')}`,
+        `${String(error)}\nTela: ${shown ?? '(sem texto)'}\nAntes: ${before}\nApertando de novo, 5 s depois: ${again}\nJanelas abertas no navegador: ${browser.contexts().length}\nAmostras:\n${samples.join('\n')}\n${a.errors
+          .filter((line) => !line.includes('404'))
+          .slice(-12)
+          .join('\n')}`,
       )
     } finally {
       await a.page.keyboard.up('ArrowRight')
