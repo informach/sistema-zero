@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { EDISVG_APP } from '../lib/edisvg'
 import { composicao, type Shot, tipos } from './camera'
 import { type Entry, clipId as id } from './catalogo'
-import { isSpark } from './faisca'
+import { isSpark, margemDeEdicao } from './faisca'
 import { art, kit, read, sha, work } from './kit'
 import { lengths, type Sound } from './som'
 import { narrar } from './voz'
@@ -395,7 +395,7 @@ type Hands = {
 export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
   const meta = inspect(e, r)
   const stops = e.c.eventos.filter((v: any) => v.pausaS)
-  const margin = isSpark(e) ? 1.5 : 0
+  const margin = margemDeEdicao(e)
   const voice = narrar(
     e.take,
     out,
@@ -406,6 +406,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
     isSpark(e) && !!e.c.duracaoEstimadaS,
     margin,
     e.curso === 'olitef-faisca-fundamentos' ||
+      e.curso === 'criacao-de-jogos-faisca' ||
       (e.curso === 'matematica-olimpica-faisca' && e.c.aula >= 3),
   )
   const { at, duration } = voice

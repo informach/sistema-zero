@@ -34,9 +34,9 @@ python scripts/cursos/estudio/arte_cena_viva.py
 
 ### Oi, Gato! · parte 1 · Primeiro e depois (a01-p01)
 
-[Abrir o pacote editável no acervo privado](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p01-2026-12-23T14-58-54-302Z-16579d.zip) · [Notas de câmera](aula-01.camera.json) · [Receita](../../../../../art/aulas/receitas/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p01.json)
+[Abrir o pacote editável no acervo privado](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p01-2026-12-23T15-03-19-957Z-528aa1.zip) · [Notas de câmera](aula-01.camera.json) · [Receita](../../../../../art/aulas/receitas/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p01.json)
 
-São 51 segundos em 1920 × 1080 a 30 fps, com a Helena e uma frase do Zappy. Preserve as duas pausas de resposta: 3 s em 00:25,8 e 2 s em 00:49,0, no fim. O vídeo termina com o gato parado e o anel na bandeira. O que o gato faz primeiro fica para a criança descobrir no jogo.
+São 54 segundos (1.621 quadros) em 1920 × 1080 a 30 fps, com a Helena e uma frase do Zappy. O clipe inclui 45 quadros de margem em cada ponta. Preserve as duas pausas de resposta: 3 s em 00:27,3 e 2 s em 00:50,5, no fim. O volume é o mesmo dos outros cursos da Faísca (−18 LUFS). O vídeo termina com o gato parado e o anel na bandeira. O que o gato faz primeiro fica para a criança descobrir no jogo.
 
 A arte própria sai de [`arte_oi_gato.py`](../../../../../scripts/cursos/estudio/arte_oi_gato.py): os três cartões, a meia por cima do tênis, a parede lisa do quarto e o jogo pronto, igual ao que a aula mostra. O pé, a meia e o tênis são os da Computação.
 
