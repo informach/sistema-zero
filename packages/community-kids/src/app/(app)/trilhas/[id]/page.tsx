@@ -1,10 +1,11 @@
 import { kidsLearningGuidance } from '@sistemazero/core/kids-platform'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
-import { ArrowLeft, Check } from 'lucide-react'
+import { Check } from 'lucide-react'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { ArqFaixa } from '@/components/kids/arquiteto/arquiteto-parts'
 import { ArquitetoTrilha } from '@/components/kids/arquiteto/arquiteto-trilha'
+import { KidsBackButton } from '@/components/kids/back-button'
 import { TrackExplorer } from '@/components/kids/band-tracks/track-explorer'
 import { BandChip, TrackProgressBar } from '@/components/kids/band-tracks/track-parts'
 import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
@@ -12,6 +13,7 @@ import { corDa } from '@/components/kids/faisca/faisca-parts'
 import { FaiscaTrilha } from '@/components/kids/faisca/faisca-trilha'
 import { KidsBand } from '@/components/kids/kids-band'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
+import { backToSection } from '@/components/kids/nav'
 import { areaName, bandName, challengeGroups } from '@/lib/band-tracks'
 import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { XP_SOURCE_VALUES } from '@/lib/xp-sources'
@@ -42,6 +44,8 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
   ])
   if (track === 'not-found') notFound()
   if (!track) throw new Error('Não foi possível abrir a trilha agora. Tente de novo.')
+  const back = backToSection(`/trilhas/${id}`)
+  const voltar = back && <KidsBackButton {...back} showLabel />
   const percent = track.total > 0 ? Math.round((track.done / track.total) * 100) : 0
   const isOfficial = view?.official.some((item) => item.id === track.id) ?? false
   const challenges =
@@ -66,14 +70,7 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
           readOnly={isReadonlyImpersonation(session)}
           cabecalho={
             <div className="flex flex-col gap-2">
-              <Link
-                href="/trilhas"
-                prefetch={false}
-                className="inline-flex min-h-11 w-fit items-center gap-2 font-extrabold text-(--sz-action)"
-              >
-                <ArrowLeft className="size-5" aria-hidden />
-                Aprender
-              </Link>
+              {voltar}
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <h1 className="sz-display text-[2.375rem] leading-tight">{track.name}</h1>
                 {track.ageBand ? (
@@ -175,13 +172,14 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
       <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
         {/* O nome da trilha mora só no cartão de baixo (o título da página); aqui, voltar e Apoios. */}
         <div className="flex flex-wrap items-center gap-4">
-          <Link
-            href="/trilhas"
-            prefetch={false}
-            className="fx-botao fx-botao--branco w-fit min-h-14 px-5 text-lg"
-          >
-            ‹ Aprender
-          </Link>
+          {visual === 'faisca' && back ? (
+            <>
+              <KidsBackButton {...back} className="min-[28rem]:hidden" />
+              <KidsBackButton {...back} showLabel className="max-[28rem]:hidden" />
+            </>
+          ) : (
+            voltar
+          )}
           {visual === 'faisca' ? (
             <div className="ml-auto flex items-center gap-3">
               <FaiscaApoios />
@@ -253,14 +251,7 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
     <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
       {tema ? (
         <header className="flex flex-col gap-2">
-          <Link
-            href="/trilhas"
-            prefetch={false}
-            className="inline-flex min-h-11 w-fit items-center gap-2 font-extrabold text-(--sz-action)"
-          >
-            <ArrowLeft className="size-5" aria-hidden />
-            Aprender
-          </Link>
+          {voltar}
           <h1 className="sz-display text-[2.375rem] leading-tight">{track.name}</h1>
           {track.objective ? (
             <p className="m-0 font-bold text-(--sz-ink-muted) text-[1.0625rem]">
@@ -271,9 +262,7 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
       ) : (
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex min-w-0 flex-col gap-2">
-            <Link href="/trilhas" className="font-bold text-muted-foreground text-sm">
-              ‹ Aprender
-            </Link>
+            {voltar}
             <h1 className="sz-display text-[2.5rem] leading-none">{track.name}</h1>
             <p className="m-0 text-[1.1875rem] text-muted-foreground">
               {track.ageBand ? `Faixa ${bandName(track.ageBand, catalog)} · ` : ''}
