@@ -39,7 +39,10 @@ suite('convidados gratuitos (5.4) no PostgreSQL', () => {
   let conn: DbConnection
   let repository: DrizzleSponsoredPlayRepository
   let users: DrizzleUserRepository
-  let now = new Date('2026-12-22T12:00:00.000Z')
+  // O relógio do serviço parte de agora: o token do convidado é conferido pelo jose no relógio de
+  // verdade, e um dia fixo virava bomba de tempo (falhou a partir de 23/12/2026 12h UTC).
+  const start = new Date(Math.floor(Date.now() / 60_000) * 60_000)
+  let now = start
   const notices: unknown[] = []
   let service: SponsoredPlayService
 
@@ -132,7 +135,7 @@ suite('convidados gratuitos (5.4) no PostgreSQL', () => {
     expect(await failure(service.exchange(third.code))).toBeInstanceOf(GuestCodeInvalidError)
     // A sessão também acabou no fim do código.
     expect(await service.validate(session.accessToken)).toBeNull()
-    now = new Date('2026-12-22T12:00:00.000Z')
+    now = start
     const [row] = await conn.db
       .select({ hash: sponsoredPlayGuestCodes.tokenHash })
       .from(sponsoredPlayGuestCodes)
