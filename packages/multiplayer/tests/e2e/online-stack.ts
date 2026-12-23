@@ -76,6 +76,7 @@ import {
   startPlayMembers,
   studyCode,
 } from './kids-family'
+import { kidsPythonInputs, startKidsPythonRuntime } from './kids-python'
 
 // As rotas do BFF são do servidor do Next (`server-only`); aqui o processo já é o servidor.
 Bun.plugin({
@@ -190,6 +191,7 @@ cleanups.push(() => storage.stop())
 const pythonExecutable = process.env.STUDIO_MULTIPLAYER_PYTHON || undefined
 let auth: AuthService | null = null
 let members: Awaited<ReturnType<typeof startPlayMembers>> | null = null
+let kidsPython: Awaited<ReturnType<typeof startKidsPythonRuntime>> | null = null
 if (KIDS) {
   const databaseUrl = process.env.MP_TEST_DATABASE_URL
   if (!databaseUrl)
@@ -197,7 +199,18 @@ if (KIDS) {
   auth = await startAuth(databaseUrl)
   const started = auth
   cleanups.push(() => started.stop())
-  members = await startPlayMembers(auth)
+  // O Python da sala na página de quem entra: só com a release de QA e o certificado do ensaio.
+  const pythonInputs = kidsPythonInputs()
+  if (!pythonInputs && process.env.MP_ONLINE_STACK_KIDS_PYTHON === '1')
+    throw new Error(
+      'O ensaio do Python da sala precisa da release de QA e do certificado do executor.',
+    )
+  if (pythonInputs) {
+    kidsPython = await startKidsPythonRuntime(pythonInputs, [kidsOrigin])
+    const python = kidsPython
+    cleanups.push(() => python.stop())
+  }
+  members = await startPlayMembers(auth, kidsPython?.policy)
   const play = members
   cleanups.push(() => play.stop())
 }
@@ -212,6 +225,7 @@ const gatewayAuth: GatewayAuth | undefined = auth ?? undefined
 const gatewayOptions = {
   socketOrigins: KIDS ? [editorOrigin, kidsOrigin] : [editorOrigin],
   ...(gatewayAuth ? { auth: gatewayAuth } : {}),
+  ...(members ? { members: { url: members.url, internalToken: members.internalToken } } : {}),
 }
 let gateway = await startGateway(rooms.endpoint, gatewayOptions)
 cleanups.push(() => gateway.stop())
@@ -476,6 +490,7 @@ if (KIDS && auth) {
     gatewayUrl: gateway.url,
     auth,
     memberShellSecret: MEMBER_SHELL_SECRET,
+    pythonFrameOrigins: kidsPython ? [kidsPython.origin] : [],
   })
   const app = kids
   cleanups.push(() => app.stop())
@@ -528,7 +543,9 @@ const server = Bun.serve({
         pessoa?: string
         project?: { id?: unknown; formatVersion?: unknown } & Record<string, unknown>
       } | null
-      const actor = personNamed(body?.pessoa ?? '')
+      // Nas telas da criança, a pessoa da equipe é a conta do Auth (a mesma do BFF dela).
+      const session = teamSessionOf(body?.pessoa ?? '')
+      const actor = session ? (await session.catch(() => null))?.actor : null
       const project = body?.project
       if (
         !actor ||

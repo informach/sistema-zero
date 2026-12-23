@@ -102,7 +102,13 @@ export interface GatewayAuth {
  */
 export async function startGateway(
   serviceEndpoint: string,
-  options: { socketOrigins?: readonly string[]; port?: number; auth?: GatewayAuth } = {},
+  options: {
+    socketOrigins?: readonly string[]
+    port?: number
+    auth?: GatewayAuth
+    /** O Members atrás da borda (as rotas `/members/*`), com o token interno que ela injeta. */
+    members?: { readonly url: string; readonly internalToken: string }
+  } = {},
 ): Promise<GatewayProcess> {
   // `port`: a mesma borda de volta no mesmo endereço (o ensaio da queda no navegador).
   const port = options.port ?? (await availablePort())
@@ -135,6 +141,12 @@ export async function startGateway(
       PORT: String(port),
       SHUTDOWN_DRAIN_MS: '0',
       ...jwt,
+      ...(options.members
+        ? {
+            MEMBERS_URL: options.members.url,
+            MEMBERS_INTERNAL_TOKEN: options.members.internalToken,
+          }
+        : {}),
       MULTIPLAYER_URL: serviceEndpoint,
       MULTIPLAYER_INTERNAL_TOKEN: INTERNAL_TOKEN,
       MULTIPLAYER_SOCKET_ORIGINS: [GATEWAY_ORIGIN, ...(options.socketOrigins ?? [])].join(','),
