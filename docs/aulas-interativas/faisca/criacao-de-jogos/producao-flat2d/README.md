@@ -42,6 +42,19 @@ A arte própria sai de [`arte_oi_gato.py`](../../../../../scripts/cursos/estudio
 
 O jogo da atividade fica parado até a criança tocar na bandeira verde, nos sete cursos. Antes, ele começava sozinho e entregava a resposta. O [teste da aula](../../../../../packages/community-kids/e2e-scenes/project-play.spec.ts) confere os sete; para ver um deles, abra `/project-play?oi-gato` na prévia local do Kids.
 
+### Oi, Gato! · parte 4 · O gato do seu jeito (a01-p04)
+
+[Pacote editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p04-2026-12-23T16-10-53-172Z-bf4d71.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p04-2026-12-23T16-10-53-172Z-bf4d71.pt-BR.vtt) · [Receita](../../../../../art/aulas/receitas/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p04.json)
+
+O jogo começa com uma casa e um pulo. A Helena escolhe duas casas, toca na bandeira e conta cada passo. O menu reaparece para a criança fazer a própria escolha. Manter os cinco números visíveis, a pausa de 25,37 a 28,37 s e os dois toques de envio. A legenda revisada no acervo mantém o nome de cada botão na mesma linha.
+
+O clipe tem 1.340 quadros a 30 fps, com 45 quadros de margem por ponta e áudio a −18,4 LUFS. Para reproduzir a versão com voz, restaurar a tomada alinhada `voz-dd6e3078b399343588b378eb` do acervo privado. A receita da parte 4 pode ser gerada separadamente das demais.
+
+```powershell
+python -B scripts/cursos/estudio/receita_oi_gato_final.py
+bun scripts/cursos/estudio/producao.ts lote criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p04 1
+```
+
 ## Ensaio antes da voz
 
 O ensaio monta o clipe com o tempo estimado da fala. O filme dele é mudo e serve para conferir desenho, gesto e câmera antes de gastar uma gravação.

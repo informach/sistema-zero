@@ -261,6 +261,8 @@ def main():
     da_cena()
     import arte_oi_gato
     arte_oi_gato.gerar()
+    import arte_oi_gato_final
+    arte_oi_gato_final.gerar()
     MEDIDAS.write_text(json.dumps(medidas, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
     print(len(list(SAIDA.glob('faisca-cv-*.svg'))), 'peças')
 
