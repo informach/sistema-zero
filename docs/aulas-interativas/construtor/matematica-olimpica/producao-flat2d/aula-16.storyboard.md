@@ -1,6 +1,6 @@
 # Aula 16 · Conjuntos que se sobrepõem
 
-Contar quem está em pelo menos um de dois grupos pondo no meio quem está nos dois, para que cada pessoa conte uma vez só. · Faça você: 13 usam A, 11 usam B e 3 usam os dois. Onde ficam os 3? Toque na região. Depois, outro caso: Agora: 15 usam A, 12 usam B e 5 usam os dois. Quantos usam pelo menos um? · Plano do jogo: Os dois juntos · Só A e só B · Todos · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Contar quem está em pelo menos um de dois grupos pondo no meio quem está nos dois, para que cada pessoa conte uma vez só. · Faça você: Onde ficam os que usam os dois? Leve o cartão para a região. Depois, outro caso: Quantos usam pelo menos um dos dois? Comece pelo meio. · Plano do jogo: Os dois juntos · Só A e só B · Todos · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/16-conjuntos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

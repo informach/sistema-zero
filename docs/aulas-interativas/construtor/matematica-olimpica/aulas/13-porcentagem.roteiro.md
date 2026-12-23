@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-1. **Como no vídeo:** A barra toda é 100% = 200. Aumente 20%: toque nas colunas novas. Rever: “No vídeo: cada coluna da barra é dez por cento.”
-2. **Agora outro caso:** Agora 400 aumenta 20% e depois perde 25% do novo valor. Use a barra. Rever: “No vídeo: depois do aumento, a base mudou.”
+1. **Como no vídeo:** Aumente 20%: toque nas colunas novas. Rever: “No vídeo: cada coluna da barra é dez por cento.”
+2. **Agora outro caso:** Agora outro valor. Siga o plano na barra e digite o resultado. Rever: “No vídeo: depois do aumento, a base mudou.”
 
 **Verificação da apostila:** Uma quantidade de 400 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado? Referência para quem acompanha: 400×1,2×0,75=360.
 

@@ -124,7 +124,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora colunas de 4, 6 e 3. Quantos cubinhos há ao todo? Use as vistas e o teclado.",
+                "prompt": "Agora as colunas cresceram. Quantos cubinhos há ao todo? Descubra pelas vistas.",
                 "hints": [
                   "Uma vista sozinha pode esconder cubinhos. Qual vista mostra as alturas?"
                 ],
@@ -152,7 +152,8 @@
                       "Cada livro da frente tem um escondido atrás: são 2 fileiras de 24.",
                       "Porque 24 é par, e dá para dobrar."
                     ]
-                  }
+                  },
+                  "comeco": "Agora as colunas cresceram. Quantos cubinhos há ao todo? Descubra pelas vistas."
                 },
                 "solution": {
                   "mechanic": "aula_rea_vistas",

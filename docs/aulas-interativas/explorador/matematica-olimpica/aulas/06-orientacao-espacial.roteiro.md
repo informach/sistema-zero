@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-1. **Como no vídeo:** Leve a Debinha até a estrela. Um passo de cada vez. Rever: “No vídeo: um passo é ir de um quadradinho para o vizinho.”
-2. **Agora outro caso:** O Dedé está de frente para nós. Ele vai virar para a direita DELE. Para onde ele vai? Rever: “No vídeo: para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha.”
+1. **Como no vídeo:** Leve a Debinha até a estrela pelas setas. Rever: “No vídeo: um passo é ir de um quadradinho para o vizinho.”
+2. **Agora outro caso:** Para onde fica a direita DELE? Toque na seta. Rever: “No vídeo: para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha.”
 
 **Verificação da apostila:** Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem? Referência para quem acompanha: Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15.
 

@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos.
 
 1. **Como no vídeo:** Comece pelas unidades: 6 − 6. Escreva o resultado embaixo da conta. Rever: “No vídeo: quando falta numa casa, troque uma ficha da casa da esquerda por dez fichas menores, e só depois tire.”
-2. **Agora outro caso:** Agora 3005 − 1248, sem ajuda por coluna. Troque no quadro e escreva o resultado. Rever: “No vídeo: é uma troca em cadeia, sempre da esquerda para a direita. Se a soma volta ao começo, a conta de menos está certa.”
+2. **Agora outro caso:** Agora sem ajuda por coluna. Troque no quadro e escreva o resultado. Rever: “No vídeo: é uma troca em cadeia, sempre da esquerda para a direita. Se a soma volta ao começo, a conta de menos está certa.”
 
 **Verificação da apostila:** Calcule 4006−1756 e confira pela operação inversa. Referência para quem acompanha: Reagrupe pelas ordens e subtraia. O resultado é 2250; somando o que foi retirado, reconstrói 4006.
 

@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Qual é a soma dos ângulos de um polígono de 9 lados? Do canto amarelo, trace as diagonais.",
+                "prompt": "Qual é a soma dos ângulos deste polígono? Trace as diagonais do canto amarelo.",
                 "hints": ["Do canto amarelo, toque nos cantos que não são vizinhos."],
                 "config": {
                   "mechanic": "aula_con_diagonais",
@@ -67,7 +67,7 @@
                       "erros": [
                         {
                           "valor": 1620,
-                          "fala": "1620 usa os 9 lados. Use os 7 triângulos: 7 × 180."
+                          "fala": "1620 usa os 9 lados. Use os triângulos pintados: cada um tem 180°."
                         }
                       ],
                       "outro": "Confira a conta: 7 × 100 + 7 × 80."
@@ -84,7 +84,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora um polígono de 7 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos.",
+                "prompt": "Agora este polígono. Trace as diagonais do canto amarelo.",
                 "hints": ["Trace todas as diagonais do canto amarelo.", "Cada triângulo tem 180°."],
                 "config": {
                   "mechanic": "aula_con_diagonais",

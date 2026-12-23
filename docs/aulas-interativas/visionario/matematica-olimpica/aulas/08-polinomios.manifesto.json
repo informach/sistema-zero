@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Qual é o resto de x³ + 3x + 9 por x − 2? Toque o x que zera o divisor.",
+                "prompt": "Qual é o resto de x³ + 3x + 9 por x − 2? Toque no x que zera o divisor.",
                 "hints": ["Procure na tabela o x em que x − 2 vale zero."],
                 "config": {
                   "mechanic": "aula_vis_polinomio",

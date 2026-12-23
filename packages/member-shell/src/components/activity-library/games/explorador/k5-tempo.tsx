@@ -78,6 +78,9 @@ function Relogio({
   )
 }
 
+/** Onde a lacuna começa depois de um texto do registro (Baloo 34, que começa em 64). */
+const depoisDoTexto = (texto: string) => 64 + texto.length * 21 + 14
+
 export function TempoGame({
   config,
   play,
@@ -165,10 +168,17 @@ export function TempoGame({
 
   const teclaAberta = teclado.alvo !== null
   const l1 = meio ? `${aulaHora(config.inicio)} → ${marco}:` : `passa das ${marco}:`
-  const cx1 = meio ? 270 : 316
+  // A lacuna começa depois do rótulo (Baloo 34: até ~21 por letra, com folga de 14): com 316 fixo,
+  // “passa das 14h:” ficava com o “h” por baixo das caixas; com 20 por letra, “20h48 → 21h:”.
+  const cx1 = Math.max(meio ? 270 : 316, depoisDoTexto(l1))
   const lac1 = config.lacunas[0]
   const caixas1 = Math.max(lac1?.caixas ?? 2, String(play.registro[0] ?? '').length)
   const lac2 = config.lacunas[1]
+  const l2 = `${total} − ${ateOk ? ate : '__'} =`
+  // A 2ª linha também: com 232 fixo, “144 − __ =” ficava por baixo da lacuna, e o “min” em 350
+  // ficava por baixo da 3ª caixa.
+  const cx2 = Math.max(232, depoisDoTexto(l2))
+  const caixas2 = Math.max(lac2?.caixas ?? 2, String(play.registro[1] ?? '').length)
 
   return (
     <QuadroAula
@@ -351,7 +361,7 @@ export function TempoGame({
       {meio && lac2 ? (
         <>
           <TextoK5 x={64} y={584} h={60} tamanho={34} cor={K5_COR.tinta}>
-            {total} − {ateOk ? ate : '__'} =
+            {l2}
           </TextoK5>
           <LacunaK5
             teclado={teclado}
@@ -362,7 +372,7 @@ export function TempoGame({
             errada={marks.has('lacuna-1')}
             certa={disabled}
             tema={tema}
-            left={232}
+            left={cx2}
             top={584}
             largura={50}
             altura={60}
@@ -370,7 +380,7 @@ export function TempoGame({
             disabled={parado || andou < n || !ateOk}
             rotulo={`Lacuna depois das ${marco}`}
           />
-          <TextoK5 x={350} y={584} h={60} tamanho={30} cor={K5_COR.tinta}>
+          <TextoK5 x={cx2 + caixas2 * 56 + 6} y={584} h={60} tamanho={30} cor={K5_COR.tinta}>
             min
           </TextoK5>
         </>

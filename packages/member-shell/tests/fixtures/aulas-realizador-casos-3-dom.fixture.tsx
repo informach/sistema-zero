@@ -401,17 +401,17 @@ test('R17 M1: prevê “Pode ficar igual”; 24 volta; 20; tira o canto; 15 e 14
     await game.digita(20)
   }))
 
-test('R17 M2: prevê “É 32”; 9 por 7; tira o pedaço; 32 e 56 voltam; 51; a situação', () =>
-  joga(17, 2, 'É 32', async (game) => {
-    expect(game.el('Contorno')?.getAttribute('aria-label')).toBe('Contorno: 32')
-    await game.tap('O pedaço de 4 por 3')
+test('R17 M2: prevê “É 26”; 6 por 7; tira o pedaço; 26 e 38 voltam; 39; a situação', () =>
+  joga(17, 2, 'É 26', async (game) => {
+    expect(game.el('Contorno')?.getAttribute('aria-label')).toBe('Contorno: 26')
+    await game.tap('O pedaço de 3 por 1')
     expect(game.state().play).toMatchObject({ tirou: true })
-    expect(game.el('Contorno')?.getAttribute('aria-label')).toBe('Contorno: 32')
-    await game.digita(32)
+    expect(game.el('Contorno')?.getAttribute('aria-label')).toBe('Contorno: 26')
+    await game.digita(26)
     expect(game.fala()).toBe('Esse é o contorno. A área conta os quadradinhos.')
-    await game.digita(56)
-    expect(game.fala()).toBe('4 + 3 mede os lados do pedaço. O que sai são os quadradinhos dele.')
-    await game.digita(51)
+    await game.digita(38)
+    expect(game.fala()).toBe('3 + 1 mede os lados do pedaço. O que sai são os quadradinhos dele.')
+    await game.digita(39)
   }))
 
 test('R18 M1: prevê “Passa de 15”; a tabela 3 × 6; 17 volta; 18; 12 volta; 17; a situação', () =>

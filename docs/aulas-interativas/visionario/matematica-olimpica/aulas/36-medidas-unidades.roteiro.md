@@ -52,7 +52,7 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira.
 
-1. **Como no vídeo:** A caixa aguenta 4 kg e já tem 3235 g. Primeiro, tudo em gramas: 4 kg são quantos gramas? Rever: “No vídeo: a medida é número vezes unidade. Um quilograma é dez elevado a três gramas.”
+1. **Como no vídeo:** Primeiro, tudo em gramas: 4 kg são quantos gramas? Rever: “No vídeo: a medida é número vezes unidade. Um quilograma é dez elevado a três gramas.”
 2. **Agora outro caso:** Agora aguenta 2 kg e já tem 1160 g. Quantos gramas ainda cabem? Rever: “No vídeo: antes de subtrair, as duas medidas vão para a mesma unidade. Somar tem de dar o limite.”
 
 **Verificação da apostila:** Uma caixa suporta 6 kg. Já contém 5650 g. Quantos gramas ainda pode receber? Referência para quem acompanha: O limite é 6000 g; subtraindo a massa presente, sobram 350 g.

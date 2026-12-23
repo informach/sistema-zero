@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira. Depois do jogo, o vídeo 3 (“Prova ou contraexemplo”) testa a fronteira de um argumento escrito em linhas e fecha a aula.
 
 1. **Como no vídeo:** Dois montes: a = 7 e b = 12. Passe 1 de b para a, 4 vezes. Alvo: (10, 10). Rever: “No vídeo: escreva o que não muda e prove para uma jogada qualquer, com letras.”
-2. **Agora outro caso:** Agora um monte de 9 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes; alvo 16. Rever: “No vídeo: tentar e não chegar não prova nada. Quem prova é o que não muda.”
+2. **Agora outro caso:** Agora um monte de 9. Cada jogada põe 2 ou tira 2: tente chegar a 16. Rever: “No vídeo: tentar e não chegar não prova nada. Quem prova é o que não muda.”
 
 **Verificação da apostila:** Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique. Referência para quem acompanha: Não. Todas as quantidades alcançadas são ímpares; 12 é par.
 

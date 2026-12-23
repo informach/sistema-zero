@@ -622,13 +622,9 @@ describe('R09 · A balança', () => {
     erro(9, 1, { fora: [2, 4, 5] }, 'Inclinou. Agora tire do outro lado.', ['inclinada'])
     expect(decides(m1, { fora: [2] }, { fora: [2, 4] })).toBe(false)
     expect(decides(m1, { fora: [2, 4, 5] }, { fora: [2, 4, 5, 3] })).toBe(true)
-    erro(
-      9,
-      1,
-      { fora: [2, 4, 5, 3] },
-      'Igual! Só as caixas contra 10 kg. Complete o registro: 12 − 2 é quanto?',
-      ['etapa-1'],
-    )
+    erro(9, 1, { fora: [2, 4, 5, 3] }, 'Igual! Só as caixas contra 10 kg. Complete o registro.', [
+      'etapa-1',
+    ])
     invalida(m1, { fora: [2, 4], registro: [10] })
   })
 
@@ -646,7 +642,7 @@ describe('R09 · A balança', () => {
       9,
       1,
       { ...pronta, registro: [10] },
-      'Isso: as duas caixas pesam 10 kg. Agora reparta: 10 ÷ 2.',
+      'Isso: as duas caixas pesam 10 kg. Agora reparta entre elas.',
       ['etapa-2'],
     )
     erro(9, 1, { ...pronta, registro: [10, 10] }, '10 kg é o peso das duas caixas juntas.', [

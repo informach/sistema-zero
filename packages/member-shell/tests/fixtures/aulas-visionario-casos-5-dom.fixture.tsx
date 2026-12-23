@@ -410,11 +410,11 @@ test('V22 M2: prevê “Não dá”; de (6, 15); 3 passes; 90 e 21 voltam; 21 e 
     'O a passou por 8, mas o b estava em 13, não em 12. Some a 1ª dupla: 6 + 15.',
   )
   await game.digita(90)
-  expect(game.fala()).toBe('Aqui é somar, não multiplicar: 6 mais 15.')
+  expect(game.fala()).toBe('Aqui é somar, não multiplicar.')
   await game.digita(21)
   expect(game.fala()).toBe('Isso: 21. Veja o histórico: toda dupla soma 21. E o alvo, 8 + 12?')
   await game.digita(21)
-  expect(game.fala()).toBe('21 é a soma do começo. Agora some o alvo: 8 mais 12.')
+  expect(game.fala()).toBe('21 é a soma do começo. Agora some as duas quantidades do alvo.')
   await game.digita(20)
   await testa(
     game,
@@ -435,10 +435,10 @@ test('V23 M1: prevê “Dá”; de (7, 12) para (10, 10); 4 passes; 84 e 19 volt
     'O a passou por 10, mas o b estava em 9, não em 10. Some a 1ª dupla: 7 + 12.',
   )
   await game.digita(84)
-  expect(game.fala()).toBe('Aqui é somar, não multiplicar: 7 mais 12.')
+  expect(game.fala()).toBe('Aqui é somar, não multiplicar.')
   await game.digita(19)
   await game.digita(19)
-  expect(game.fala()).toBe('19 é a soma do começo. Agora some o alvo: 10 mais 10.')
+  expect(game.fala()).toBe('19 é a soma do começo. Agora some as duas quantidades do alvo.')
   await game.digita(20)
   await testa(
     game,

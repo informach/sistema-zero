@@ -262,7 +262,7 @@ test('R25 M1: prevê “Passa”; tira o pedaço 17; 48 volta; 14, 7; devolve; 3
   joga(25, 1, 'Passa', async (game) => {
     await game.tap('Pedaço da diferença, 17, na barra do maior')
     await game.digita(48)
-    expect(game.fala()).toBe('O pedaço sai da soma: 31 menos 17, não mais.')
+    expect(game.fala()).toBe('O pedaço sai da soma: tire, não some.')
     await game.digita(14)
     expect(game.fala()).toBe('Isso: 14 nas duas barras iguais juntas. Reparta: 14 ÷ 2 = ?')
     await game.digita(7)
@@ -329,7 +329,7 @@ test('R27 M1: prevê “Menor”; anda até B = (18, 24); 42 volta; 900 e 30; a 
     for (let k = 0; k < 3; k++) await game.tap('Para a direita 6')
     for (let k = 0; k < 4; k++) await game.tap('Para cima 6')
     await game.digita(42)
-    expect(game.fala()).toBe('18 + 24 soma os lados. Aqui some os quadrados: 324 + 576.')
+    expect(game.fala()).toBe('Somar os lados não dá AB. Some os números dos dois quadrados.')
     await game.digita(900)
     await game.digita(30)
   }))
@@ -370,7 +370,7 @@ test('R29 M1: prevê “Não passa”; duas camadas; 23 volta; 42; três despejo
     await game.tap('Mais uma camada')
     await game.tap('Mais uma camada')
     await game.digita(23)
-    expect(game.fala()).toBe('21 + 2 soma base e altura. São 2 camadas de 21.')
+    expect(game.fala()).toBe('Somar base e altura não conta cubinhos. Conte as camadas do prisma.')
     await game.digita(42)
     for (let k = 0; k < 3; k++) await game.tap('Despejar a pirâmide no prisma')
     await game.digita(21)
@@ -394,9 +394,11 @@ test('R30 M1: prevê “Passa de 10”; a tabela 5 × 3, sem proibido; 8 volta; 
     expect(game.el('Par proibido')).toBeNull()
     for (const s of ['estrela', 'lua', 'coração', 'gota', 'raio'])
       await game.tap(`Símbolo ${s}: testar cada moldura`)
-    expect(game.said.at(-1)).toBe('Tabela pronta: 5 linhas de 3. Registro: 5 × 3 é igual a quanto?')
+    expect(game.said.at(-1)).toBe('Tabela pronta. Complete o registro: quantos pares ao todo?')
     await game.digita(8)
-    expect(game.fala()).toBe('5 mais 3 conta as peças, não os pares. Cada linha tem 3 casas.')
+    expect(game.fala()).toBe(
+      'Somar símbolos e molduras conta as peças, não os pares. Cada linha tem uma casa por moldura.',
+    )
     await game.digita(15)
   }))
 

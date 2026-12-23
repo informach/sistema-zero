@@ -1,6 +1,6 @@
 # Aula 16 · Comprimento, massa e capacidade: a unidade importa
 
-Trocar quilos por gramas antes de comparar e completar o que falta até o limite. · Faça você: A caixa aguenta 6 kg e já tem 5650 g. Primeiro: 6 kg são quantos gramas? Depois, outro caso: Agora a caixa aguenta 2 kg e já tem 1700 g. 2 kg são quantos gramas? · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Trocar quilos por gramas antes de comparar e completar o que falta até o limite. · Faça você: Quanto ainda cabe na caixa? Comece trocando os quilos por gramas. Depois, outro caso: Quanto ainda cabe nesta caixa? Troque os quilos por gramas primeiro. · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/16-medidas-unidades.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

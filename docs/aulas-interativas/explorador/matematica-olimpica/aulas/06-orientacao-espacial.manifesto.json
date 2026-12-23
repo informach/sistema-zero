@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Leve a Debinha até a estrela. Um passo de cada vez.",
+                "prompt": "Leve a Debinha até a estrela pelas setas.",
                 "hints": [
                   "Ande para a direita até ficar embaixo da estrela. Depois suba.",
                   "Conte os números do caminho."
@@ -68,7 +68,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O Dedé está de frente para nós. Ele vai virar para a direita DELE. Para onde ele vai?",
+                "prompt": "Para onde fica a direita DELE? Toque na seta.",
                 "hints": [
                   "Imagine que você é o Dedé. Olhe para onde ele olha.",
                   "Ele vira para um lado: não segue reto."

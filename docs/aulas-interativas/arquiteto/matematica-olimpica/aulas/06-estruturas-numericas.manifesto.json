@@ -141,10 +141,8 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 14 s e 35 s, sem o registro do meio. Marque os toques de A.",
-                "hints": [
-                  "Decomponha os dois: 14 = 2 × 7 e 35 = 5 × 7. Depois confira nas trilhas."
-                ],
+                "prompt": "Agora o sino toca a cada 14 s e o apito, a cada 35 s. Marque os toques de A.",
+                "hints": ["Decomponha 14 e 35 em primos. Que primo os dois têm em comum?"],
                 "config": {
                   "mechanic": "aula_inv_sinais",
                   "momento": 2,

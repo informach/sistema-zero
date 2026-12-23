@@ -74,7 +74,7 @@ export const CASOS_RV8: CasosDoRealizador = {
       },
     },
     {
-      prompt: 'Agora cada quadrado vale 19. Leve o ponto até B = (76, 57) e ache AB.',
+      prompt: 'Agora cada quadrado vale 19. Leve o ponto até B.',
       hints: ['O triângulo tem os mesmos quadrados de antes: só o valor de cada um mudou.'],
       config: {
         unidade: 19,
@@ -163,7 +163,12 @@ export const CASOS_RV8: CasosDoRealizador = {
         registro: [
           {
             certo: 51,
-            erros: [{ valor: 69, fala: '45 + 24 soma os lados: 69 × 69 = 4761, não 2601.' }],
+            erros: [
+              {
+                valor: 69,
+                fala: '45 + 24 soma os lados. A hipotenusa sai dos quadrados dos catetos.',
+              },
+            ],
           },
           {
             certo: 15,
@@ -288,8 +293,8 @@ export const CASOS_RV8: CasosDoRealizador = {
   45: [
     {
       prompt:
-        'Dois clientes: cada um paga no Pix ou no cartão, meio a meio. Toque num resultado do 1º cliente.',
-      hints: ['Toque num resultado do 1º cliente: a linha testa os dois do 2º cliente.'],
+        'Cada cliente paga no Pix ou no cartão, meio a meio. Toque num resultado do 1º cliente.',
+      hints: ['Cada casa é um par: o resultado do 1º cliente e o do 2º. Preencha as duas linhas.'],
       config: {
         eventos: { nomes: ['1º cliente', '2º cliente'], faces: ['Pix', 'cartão'] },
         plano: ['Todos os casos', 'Tirar sem Pix', 'A chance'],
@@ -315,7 +320,7 @@ export const CASOS_RV8: CasosDoRealizador = {
             erros: [
               {
                 valor: 4,
-                fala: 'Esse total conta também cartão e cartão, que não tem Pix. Tire esse caso.',
+                fala: 'Esse total conta também cartão e cartão, que não tem Pix.',
               },
               {
                 valor: 2,
@@ -355,7 +360,7 @@ export const CASOS_RV8: CasosDoRealizador = {
             erros: [
               {
                 valor: 4,
-                fala: '4 são as casas marcadas. A pergunta é outra: 4 em 36 é 1 em quantas?',
+                fala: '4 são as casas marcadas. A chance compara essas casas com todas, em fração simplificada.',
               },
               {
                 valor: 36,
@@ -374,7 +379,7 @@ export const CASOS_RV8: CasosDoRealizador = {
                 fala: '18 seria com 2 casas, como se 1 + 4 e 4 + 1 fossem uma só. Conte as casas marcadas.',
               },
             ],
-            outro: 'Confira: 4 casas em 36. Quantas vezes o 4 cabe no 36?',
+            outro: 'Confira: as casas marcadas sobre todas as casas, simplificado até o 1 em cima.',
           },
         ],
         realce: [
@@ -507,7 +512,7 @@ export const CASOS_RV8: CasosDoRealizador = {
       prompt: 'Um cartão é liso. Precisa ser círculo? Monte cartões e teste a regra.',
       hints: [
         'Monte cartões lisos de formas diferentes e leia o porquê de cada linha.',
-        'Procure um cartão liso que respeite a regra sem ser círculo.',
+        'Para cada cartão liso, a regra aceita? Olhe a forma de cada um.',
       ],
       config: { regra: { forma: 'circulo', pintura: 'liso' }, respostaPorRazao: undefined },
       solution: {
@@ -520,7 +525,7 @@ export const CASOS_RV8: CasosDoRealizador = {
           erros: [
             {
               valor: 'sim',
-              fala: 'Olhe a tabela: há um cartão liso que respeita a regra e não é círculo.',
+              fala: 'Olhe a tabela: os cartões lisos que a regra aceita são todos círculos?',
             },
           ],
         },
@@ -545,7 +550,7 @@ export const CASOS_RV8: CasosDoRealizador = {
   // jogada não muda, comparado com o alvo), o ângulo do título da aula.
   47: [
     {
-      prompt: 'Dois montes: a = 3 e b = 14. Passe 1 de b para a, 3 vezes. Alvo: (6, 12).',
+      prompt: 'Passe 1 de b para a, 3 vezes, e tente chegar ao alvo.',
       hints: [
         'Para outra pessoa conferir: a soma do começo, a do alvo e o que a jogada faz com a soma.',
       ],
@@ -555,19 +560,19 @@ export const CASOS_RV8: CasosDoRealizador = {
           {
             certo: 17,
             erros: [
-              { valor: 42, fala: 'Aqui é somar, não multiplicar: 3 mais 14.' },
-              { valor: 11, fala: 'Aqui é somar, não subtrair: 3 mais 14.' },
+              { valor: 42, fala: 'Aqui é somar, não multiplicar.' },
+              { valor: 11, fala: 'Aqui é somar, não subtrair.' },
             ],
-            outro: 'Some as duas quantidades da 1ª dupla: 3 e 14.',
+            outro: 'Some as duas quantidades da 1ª dupla do histórico.',
           },
           {
             certo: 18,
             erros: [
-              { valor: 17, fala: 'Essa é a soma do começo. Agora some o alvo: 6 mais 12.' },
-              { valor: 72, fala: 'Aqui é somar, não multiplicar: 6 mais 12.' },
-              { valor: 6, fala: 'Aqui é somar, não subtrair: 6 mais 12.' },
+              { valor: 17, fala: 'Essa é a soma do começo. Agora some os dois números do alvo.' },
+              { valor: 72, fala: 'Aqui é somar, não multiplicar.' },
+              { valor: 6, fala: 'Aqui é somar, não subtrair.' },
             ],
-            outro: 'Confira: some 6 e 12.',
+            outro: 'Confira: some os dois números do alvo.',
           },
         ],
         explanation: 'Isso! A soma fica sempre 17, e (6, 12) soma 18. Não dá para chegar.',
@@ -579,7 +584,8 @@ export const CASOS_RV8: CasosDoRealizador = {
       },
     },
     {
-      prompt: 'Agora um monte de 7 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes; alvo 18.',
+      prompt:
+        'Agora um monte só. Cada jogada põe 2 ou tira 2: jogue 4 vezes e tente chegar ao alvo.',
       hints: ['Para a prova valer para qualquer jogada, escreva o que +2 e −2 fazem com a sobra.'],
       config: { montes: [7], alvo: [18], semAntecipar: true },
       solution: {

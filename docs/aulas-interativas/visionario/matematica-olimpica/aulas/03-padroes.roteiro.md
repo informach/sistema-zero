@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira. Depois do jogo, o vídeo 3 (“Prova ou contraexemplo”) testa a fronteira de um argumento escrito em linhas e fecha a aula.
 
-1. **Como no vídeo:** Círculo, estrela, quadrado... Qual fica na posição 47? Primeiro toque no bloco que se repete. Rever: “No vídeo: blocos inteiros não mudam o símbolo; só o resto decide.”
-2. **Agora outro caso:** Agora a posição 51. O bloco já está marcado: pule blocos e escolha o símbolo. Rever: “No vídeo: resto zero não é posição zero; é o último símbolo do bloco.”
+1. **Como no vídeo:** Qual símbolo fica na posição 47? Primeiro toque no bloco que se repete. Rever: “No vídeo: blocos inteiros não mudam o símbolo; só o resto decide.”
+2. **Agora outro caso:** Agora a posição 51. O bloco já está marcado: pule blocos até lá. Rever: “No vídeo: resto zero não é posição zero; é o último símbolo do bloco.”
 
 **Verificação da apostila:** Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique. Referência para quem acompanha: quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.
 

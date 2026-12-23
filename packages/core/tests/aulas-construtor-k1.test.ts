@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { AULAS_CONSTRUTOR } from '../src/activity-games/aulas-construtor'
+import { AULAS_CONSTRUTOR_BASE } from '../src/activity-games/aulas-construtor'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import {
@@ -90,7 +90,7 @@ describe('aulas do Construtor, grupo 1 (C01–C05)', () => {
     for (const [aula, mechanic] of mecanicas.entries()) {
       const pair = K1_AULAS[aula + 1]
       expect(pair).toHaveLength(2)
-      expect(AULAS_CONSTRUTOR[aula + 1]).toBe(pair as never)
+      expect(AULAS_CONSTRUTOR_BASE[aula + 1]).toBe(pair as never)
       for (const [index, item] of (pair ?? []).entries()) {
         expect(item.config.mechanic).toBe(mechanic as never)
         expect(isAulaConstrutorMechanic(item.config.mechanic)).toBe(true)
@@ -246,7 +246,7 @@ describe('C01 · As casas do número', () => {
     erro(
       m1,
       { casas: [2, 0, 1] },
-      'Agora complete o registro: 400 + 30 + 0 é igual a quanto? Use o teclado.',
+      'Número montado. Agora complete o registro: quanto dá ao todo? Use o teclado.',
       ['etapa-3'],
     )
     expect(decides(m1, { casas: [2, 0, 1] }, { casas: [2, 0, 1], registro: [7] })).toBe(true)
@@ -494,16 +494,14 @@ describe('C05 · A balança', () => {
   // Peças: 0–1 as caixas, depois as pequenas da esquerda, depois as 12 da direita.
   const igual = { fora: [2, 4, 3, 5] }
 
-  test('M1: tirar só de um lado inclina; só as caixas contra 10 abre o registro', () => {
+  test('M1: tirar só de um lado inclina; só as caixas abre o registro', () => {
     erro(m1, {}, 'Tire o mesmo dos dois lados.', ['etapa-1'])
     erro(m1, { fora: [4] }, 'A balança inclinou. Tire o mesmo dos dois lados.', ['inclinada'])
     invalida(m1, { fora: [0] })
     invalida(m1, { fora: [4, 5] })
     expect(decides(m1, { fora: [2, 4, 3] }, igual)).toBe(true)
     expect(decides(m1, { fora: [2] }, { fora: [2, 4] })).toBe(false)
-    erro(m1, igual, 'Igual! Ficaram só as caixas contra 10. Complete: 12 − 2 é quanto?', [
-      'etapa-1',
-    ])
+    erro(m1, igual, 'Igual! Ficaram só as caixas. Complete: 12 − 2 é quanto?', ['etapa-1'])
     invalida(m1, { fora: [2, 4], registro: [10] })
   })
 
@@ -513,7 +511,7 @@ describe('C05 · A balança', () => {
     erro(
       m1,
       { ...igual, registro: [10] },
-      'Isso: as duas caixas valem 10. Agora reparta: 10 ÷ 2.',
+      'Isso: as duas caixas valem 10. Agora reparta entre as duas.',
       ['etapa-2'],
     )
     erro(m1, { ...igual, registro: [10, 10] }, '10 é para as duas caixas juntas.', [
@@ -528,7 +526,7 @@ describe('C05 · A balança', () => {
     expect(check(m2, { registro: [4] }).result).toBe('passed')
     const pronto = { fora: [2, 6, 3, 7, 4, 8, 5, 9] }
     expect(decides(m2, { fora: [2, 6, 3, 7, 4, 8, 5] }, pronto)).toBe(true)
-    erro(m2, pronto, 'Igual! 2 caixas contra 8. Quanto vale cada caixa?', ['etapa-2'])
+    erro(m2, pronto, 'Igual! Só as caixas de um lado. Quanto vale cada caixa?', ['etapa-2'])
     erro(m2, { ...pronto, registro: [8] }, '8 é para as duas caixas juntas.', ['direita'])
     erro(m2, { ...pronto, registro: [3] }, 'Confira: tire o mesmo dos dois lados e reparta.')
     invalida(m2, { registro: [44] })

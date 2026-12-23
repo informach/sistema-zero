@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos.
 
-1. **Como no vídeo:** Qual é a soma dos ângulos de um polígono de 9 lados? Do canto amarelo, trace as diagonais. Rever: “No vídeo: de um canto só, as diagonais dividem o polígono em triângulos, e cada triângulo vale meia volta.”
-2. **Agora outro caso:** Agora um polígono de 7 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos. Rever: “No vídeo: os três cantos de um triângulo juntos fazem meia volta, cento e oitenta graus.”
+1. **Como no vídeo:** Qual é a soma dos ângulos deste polígono? Trace as diagonais do canto amarelo. Rever: “No vídeo: de um canto só, as diagonais dividem o polígono em triângulos, e cada triângulo vale meia volta.”
+2. **Agora outro caso:** Agora este polígono. Trace as diagonais do canto amarelo. Rever: “No vídeo: os três cantos de um triângulo juntos fazem meia volta, cento e oitenta graus.”
 
 **Verificação da apostila:** Qual é a soma dos ângulos internos de um polígono convexo com 9 lados? Referência para quem acompanha: São 7 triângulos de 180°: 1260°.
 

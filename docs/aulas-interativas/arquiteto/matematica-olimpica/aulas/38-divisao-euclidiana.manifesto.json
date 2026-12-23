@@ -131,7 +131,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora 862 dividido por 8. Tire os grupos e digite só o resto.",
-                "hints": ["Tire 100 grupos de 8, depois grupos de 10, depois de 1. O que sobra?"],
+                "hints": ["Comece pelos grupos de 100, depois de 10, depois de 1. O que sobra?"],
                 "config": {
                   "mechanic": "aula_con_divisao",
                   "momento": 2,

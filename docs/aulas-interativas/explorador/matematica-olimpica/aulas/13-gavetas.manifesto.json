@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Tente NÃO repetir: ponha as peças sem deixar duas na mesma caixa.",
+                "prompt": "Ponha todas as peças nas caixas. Dá para não ter duas na mesma caixa?",
                 "hints": [
                   "Ponha uma peça em cada caixa vazia.",
                   "Toque numa peça e depois numa caixa."
@@ -56,10 +56,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Toque nas caixas para distribuir as peças. Tente colocar o máximo possível sem chegar a 4 em nenhuma caixa.",
+                "prompt": "Ponha o máximo de peças sem deixar 4 em nenhuma caixa.",
                 "hints": [
                   "Encha todas as caixas por igual: uma de cada vez.",
-                  "Com todas com 3, o que faz a próxima peça?"
+                  "Quando todas estiverem no máximo, para onde vai a próxima peça?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_caixas",
@@ -72,7 +72,7 @@
                 "solution": {
                   "mechanic": "aula_exp_caixas",
                   "espalhar": "Com 4 numa caixa ficou fácil. Espalhe.",
-                  "proximo": "Qual é o menor total de peças que garante pelo menos 4 em uma mesma caixa?",
+                  "proximo": "Quantas peças, no mínimo, garantem 4 numa mesma caixa?",
                   "resposta": 13,
                   "whys": [
                     {

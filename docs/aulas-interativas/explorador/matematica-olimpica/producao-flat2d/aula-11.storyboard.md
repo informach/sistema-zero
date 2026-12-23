@@ -1,6 +1,6 @@
 # Aula 11 · Compor sem perder a geometria
 
-Cobrir uma figura sem buraco e sem passar da borda e contar os quadradinhos por linhas. · Faça você: Cubra o retângulo com as 3 peças: sem buraco e sem passar da borda. Depois, outro caso: Quantos quadradinhos tem o retângulo todo, de 7 por 6? · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Cobrir uma figura sem buraco e sem passar da borda e contar os quadradinhos por linhas. · Faça você: Encaixe as peças no retângulo até cobrir tudo. Depois, outro caso: Quantos quadradinhos tem o retângulo todo? · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/11-composicao-de-figuras.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

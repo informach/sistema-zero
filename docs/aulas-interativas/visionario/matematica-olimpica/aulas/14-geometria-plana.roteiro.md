@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira. Depois do jogo, o vídeo 3 (“Prova ou contraexemplo”) testa a fronteira de um argumento escrito em linhas e fecha a aula.
 
-1. **Como no vídeo:** Qual é a soma dos ângulos de um polígono de 15 lados? Do canto amarelo, trace as diagonais. Rever: “No vídeo: de um canto saem n menos três diagonais e n menos dois triângulos.”
-2. **Agora outro caso:** Agora um polígono de 16 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos. Rever: “No vídeo: cada lado a mais cola um triângulo, cento e oitenta graus a mais.”
+1. **Como no vídeo:** Qual é a soma dos ângulos deste polígono? Trace as diagonais do canto amarelo. Rever: “No vídeo: de um canto saem n menos três diagonais e n menos dois triângulos.”
+2. **Agora outro caso:** Agora 16 lados. Trace as diagonais do canto amarelo. Rever: “No vídeo: cada lado a mais cola um triângulo, cento e oitenta graus a mais.”
 
 **Verificação da apostila:** Um polígono regular tem 6 lados. Quanto mede a soma dos ângulos internos? Referência para quem acompanha: De um vértice, dividimos em 4 triângulos: 720°.
 

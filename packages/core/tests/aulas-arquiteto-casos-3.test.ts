@@ -12,6 +12,7 @@ import type { AulaFaiscaMomento } from '../src/activity-games/explorador/aulas-t
 import { K_REVISAO_PEDIDO } from '../src/activity-games/explorador/kit-aulas'
 import { invMalhaQuadErro } from '../src/activity-games/explorador/n2'
 import {
+  ARQ_SEMELHANCA_PEDIDO_CURTO,
   arqCandidatosFala,
   arqPitagorasFala,
   arqRegrasFala,
@@ -163,7 +164,10 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
       { novas: 3, registro: [30, null, null, null] },
       '30 é a taxa, não o valor. Quanto valem três colunas de 10%?',
     ],
-    [{ novas: 3, registro: [120, null, null, null] }, 'Isso: 30% de 400 é 120. Agora 400 + 120.'],
+    [
+      { novas: 3, registro: [120, null, null, null] },
+      'Isso: 30% de 400 é 120. Com o aumento, quanto ficou?',
+    ],
     [
       { ...porcento1, registro: [120, 520, 100, null] },
       'Os 25% são do novo valor, 520, não de 400.',
@@ -201,7 +205,7 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     ],
     [
       { x: 4, empate: true, registro: [11] },
-      '11 é a saída. Aqui é o lado direito sem o x: x + 7 menos x.',
+      '11 é a saída. Aqui é o lado direito depois de tirar x dos dois lados.',
     ],
     [{ x: 4, empate: true, registro: [14] }, 'Tire x dos dois lados, não some.'],
     [{ x: 4, empate: true, registro: [7] }, 'x + 3 = 7. Agora tire 3 dos dois lados: x = ?'],
@@ -306,7 +310,7 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     ],
     [
       { hipotenusa: true, registro: [20] },
-      '20 × 20 = 400, mas o quadrado do outro lado é 841 − 400.',
+      '20 × 20 = 400. Compare com a diferença entre os quadrados da diagonal e do lado.',
     ],
     [{ hipotenusa: true, registro: [30] }, 'Um cateto é menor que a hipotenusa 29.'],
   ],
@@ -643,6 +647,38 @@ describe('Arquiteto, módulo 3 (aulas 10 a 16): o caso próprio de cada momento'
     )
     expect(arqRegrasFala.mais({ ...proto(13, 0), semAntecipar: true } as never, 5)).toBe(
       'x = 5: f dá 12 e g dá 12. Compare as duas saídas.',
+    )
+  })
+
+  test('`pedidoCurto` (só o momento 1 da semelhança): a fala do começo em duas linhas; sem ele, a de antes', () => {
+    const curto = momento(15, 1)
+    expect((curto.config as unknown as Patch).pedidoCurto).toBe(true)
+    expect(curto.prompt).toBe(ARQ_SEMELHANCA_PEDIDO_CURTO)
+    expect(curto.prompt.length).toBeLessThanOrEqual(90)
+    // O servidor devolve a mesma fala curta enquanto os lados não estão ligados.
+    const previsao = (curto.solution as unknown as Sol).previsao
+    expect(check(curto, { pares: [0, null, null], previsao }).feedback).toBe(
+      ARQ_SEMELHANCA_PEDIDO_CURTO,
+    )
+    // Sem o campo (os protótipos), a fala de antes. No curso, só o momento 1 da semelhança liga
+    // (Arquiteto 15, Visionário 15 e Realizador 36, revisão do Faça você), sempre com o pedido curto.
+    const prototipo = AULAS_ARQUITETO_BASE[15]?.[0] as AulaFaiscaMomento
+    expect(prototipo.config).not.toHaveProperty('pedidoCurto')
+    expect(arqSemelhancaFala.comeco(prototipo.config as never)).toBe(
+      'O maior é o menor ampliado e girado. Toque num lado do menor e no lado que corresponde a ele no maior.',
+    )
+    for (const catalogo of [AULAS_VISIONARIO_BASE, AULAS_REALIZADOR_BASE])
+      for (const momentos of Object.values(catalogo))
+        for (const item of momentos) expect(item.config).not.toHaveProperty('pedidoCurto')
+    for (const catalogo of [AULAS_VISIONARIO, AULAS_REALIZADOR])
+      for (const momentos of Object.values(catalogo))
+        for (const item of momentos)
+          if (item.config.mechanic === 'aula_arq_semelhanca' && 'pedidoCurto' in item.config)
+            expect(item.prompt).toBe(ARQ_SEMELHANCA_PEDIDO_CURTO)
+    // No momento 2 o campo é recusado.
+    const m2 = momento(15, 2)
+    expect(FaiscaGameConfigSchema.safeParse({ ...m2.config, pedidoCurto: true }).success).toBe(
+      false,
     )
   })
 })

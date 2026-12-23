@@ -41,7 +41,8 @@
                   "b": 1756,
                   "lacunas": [1, 1, 1, 1, 4],
                   "plano": ["Trocar quando falta", "Tirar por ordem", "Conferir somando"],
-                  "tema": "#b5470a"
+                  "tema": "#b5470a",
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_trocas",
@@ -80,7 +81,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 3005 − 1248, sem ajuda por coluna. Troque no quadro e escreva o resultado.",
+                "prompt": "Agora sem ajuda por coluna. Troque no quadro e escreva o resultado.",
                 "hints": [
                   "Nas unidades, 5 − 8 não dá. Dezenas e centenas estão vazias: comece pelo milhar."
                 ],
@@ -119,7 +120,7 @@
                       "erros": [
                         {
                           "valor": 509,
-                          "fala": "Para conferir, some: 1757 mais 1248."
+                          "fala": "Para conferir, some o resultado com o que foi tirado."
                         }
                       ],
                       "outro": "Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima."

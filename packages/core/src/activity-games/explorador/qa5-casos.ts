@@ -18,8 +18,7 @@ export const CASOS_QA5: CasosDoArquiteto = {
   // estrela + lua = 31: estrela 12, lua 19, pista 3 (lua + lua + estrela) = 50.
   24: [
     {
-      prompt:
-        'Duas peças iguais e mais 4 cubinhos equilibram 18. Tire 4 cubinhos dos dois lados, um de cada vez.',
+      prompt: 'Tire os 4 cubinhos soltos dos dois lados da balança, um de cada vez.',
       config: { soltas: 4, total: 18, plano: ['Tirar o 4', 'Repartir', 'Conferir'] },
       solution: {
         registro: [
@@ -53,9 +52,9 @@ export const CASOS_QA5: CasosDoArquiteto = {
             certo: 18,
             erros: [
               { valor: 14, fala: '14 são só as duas peças. Some também o 4.' },
-              { valor: 11, fala: 'São duas peças de 7, e mais 4.' },
+              { valor: 11, fala: 'São duas peças, e mais os 4 cubinhos.' },
             ],
-            outro: 'Confira: 7 mais 7 mais 4.',
+            outro: 'Confira: some as duas peças e os 4 cubinhos.',
           },
         ],
         explanation: 'Isso! Cada peça vale 7: 7 + 7 + 4 = 18.',
@@ -156,7 +155,11 @@ export const CASOS_QA5: CasosDoArquiteto = {
   // fila 4, 7, 10 (média e mediana 7) e o 10 vira 37: mediana 7, média 48 ÷ 3 = 16.
   25: [
     {
-      prompt: 'As medidas são 14, 2 e 5. Ponha as barras em ordem: a menor à esquerda.',
+      prompt: 'Ponha as barras em ordem: a menor à esquerda, a maior à direita.',
+      hints: [
+        'Compare duas barras vizinhas: a mais baixa vai para a esquerda.',
+        'Toque numa barra e depois no lugar dela.',
+      ],
       config: { medidas: [14, 2, 5] },
       solution: {
         registro: [
@@ -172,7 +175,7 @@ export const CASOS_QA5: CasosDoArquiteto = {
           },
         ],
         falas: [
-          'As medidas são 14, 2 e 5. Ponha as barras em ordem: a menor à esquerda.',
+          'Ponha as barras em ordem: a menor à esquerda, a maior à direita.',
           'Em ordem! Complete o registro: 2, quanto, 14?',
           'Isso: 2, 5, 14. E qual é a mediana?',
         ],
@@ -239,13 +242,13 @@ export const CASOS_QA5: CasosDoArquiteto = {
                 fala: '7 é a mediana, e era também a média antes da mudança. Agora a ponta é 37.',
               },
             ],
-            outro: 'Confira: 4 + 7 + 37, e depois divida por 3.',
+            outro: 'Confira: some as três medidas de agora e divida por 3.',
           },
         ],
         falas: [
           'A fila 4, 7, 10 já está em ordem. Toque em “O 10 virou 37” e veja a barra mudar.',
           'O 10 virou 37! A fila continua em ordem. Qual é a mediana agora?',
-          'A mediana ficou 7. E a média? Some 4 + 7 + 37 e reparta em 3.',
+          'A mediana ficou 7. E a média? Some as três e reparta em 3.',
         ],
         explanation: 'A mediana ficou 7. A média foi de 7 para 16.',
       },
@@ -442,12 +445,12 @@ export const CASOS_QA5: CasosDoArquiteto = {
           {
             certo: 26,
             erros: [{ valor: 34, fala: '34 conta também os 8 do meio. Só A é sem eles.' }],
-            outro: 'Confira: 34 usam A; tire os 8 que estão no meio.',
+            outro: 'Só A é quem usa A e não está no meio.',
           },
           {
             certo: 19,
             erros: [{ valor: 27, fala: '27 conta também os 8 do meio. Só B é sem eles.' }],
-            outro: 'Confira: 27 usam B; tire os 8 que estão no meio.',
+            outro: 'Só B é quem usa B e não está no meio.',
           },
           {
             certo: 53,
@@ -456,7 +459,7 @@ export const CASOS_QA5: CasosDoArquiteto = {
               { valor: 45, fala: 'Faltou o meio: os 8 que usam os dois.' },
               { valor: 37, fala: 'Tirou o meio duas vezes: o meio conta uma vez.' },
             ],
-            outro: 'Some as três regiões: 26, 8 e 19.',
+            outro: 'Some as três regiões, cada uma uma vez.',
           },
         ],
         explanation: 'Isso! 26 + 8 + 19 = 53. Os 8 do meio contam uma vez só.',
@@ -555,6 +558,37 @@ export const CASOS_QA5: CasosDoArquiteto = {
     },
     {
       hints: ['Tire a 2ª da 1ª e olhe o que sobra. Depois confira o par nas duas barras.'],
+      // Sem o registro com a conta na tela (o do momento 1), os retornos do protótipo davam a conta
+      // pronta de cada lacuna (“34 menos 21”, “21 − 13”): agora dizem o que olhar.
+      solution: {
+        registro: [
+          {
+            certo: 13,
+            erros: [
+              { valor: 55, fala: 'Tire, não some: compare as duas barras.' },
+              {
+                valor: 11,
+                fala: 'Dividir 34 por 3 supõe 3 preços iguais. O reduzido é diferente: veja as barras.',
+              },
+              { valor: 17, fala: '34 ÷ 2 trata o reduzido como um inteiro. Olhe o que sobrou.' },
+              { valor: 21, fala: '21 é a 2ª barra toda: inteiro mais reduzido.' },
+            ],
+            outro: 'Olhe o que sobrou na 1ª barra depois de tirar a 2ª.',
+          },
+          {
+            certo: 8,
+            erros: [
+              { valor: 21, fala: '21 é o inteiro mais o reduzido juntos. Tire o inteiro.' },
+              { valor: 13, fala: '13 é o inteiro. O reduzido é o resto da 2ª barra.' },
+              {
+                valor: 34,
+                fala: 'Tire, não some: o reduzido é o que fica da 2ª barra sem o inteiro.',
+              },
+            ],
+            outro: 'Na 2ª barra, tire o inteiro que você achou.',
+          },
+        ],
+      },
     },
   ],
 
@@ -583,7 +617,7 @@ export const CASOS_QA5: CasosDoArquiteto = {
                 fala: 'O × 3 foi o 1º passo. Do fim para o começo, o − 7 vem antes.',
               },
             ],
-            outro: 'Confira: 32 mais 7.',
+            outro: 'Desfaça o − 7 com a operação contrária.',
           },
           {
             certo: 13,
@@ -591,12 +625,12 @@ export const CASOS_QA5: CasosDoArquiteto = {
               { valor: 36, fala: 'Desfazer o × 3 é dividir por 3, não tirar 3.' },
               { valor: 42, fala: 'Desfazer o × 3 é dividir por 3, não somar 3.' },
             ],
-            outro: 'Reparta 39 em 3 partes iguais.',
+            outro: 'Desfaça o × 3 com a operação contrária.',
           },
           {
             certo: 32,
             erros: [
-              { valor: 39, fala: 'Falta o − 7: 13 × 3 dá 39, e depois tira 7.' },
+              { valor: 39, fala: 'Falta o − 7: a máquina tira 7 depois do × 3.' },
               { valor: 46, fala: 'A máquina tira 7 no fim, não soma.' },
             ],
             outro: 'Rode na ordem da máquina: primeiro × 3, depois − 7.',
@@ -733,7 +767,7 @@ export const CASOS_QA5: CasosDoArquiteto = {
               { valor: 24, fala: 'Repartir em 3 é dividir em 3 partes iguais.' },
               { valor: 30, fala: 'Repartir em 3 é dividir em 3 partes iguais.' },
             ],
-            outro: 'Reparta 81 em 3 partes iguais.',
+            outro: 'Reparta a soma de todos entre as 3 linhas.',
           },
         ],
         explanation: 'Isso! Todas as linhas, colunas e diagonais somam 27.',

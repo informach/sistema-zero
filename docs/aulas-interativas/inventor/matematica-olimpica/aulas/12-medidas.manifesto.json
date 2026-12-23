@@ -86,7 +86,7 @@
                           "fala": "30 é o contorno. A área conta os quadradinhos."
                         }
                       ],
-                      "outro": "Confira: 56 menos os 9 quadradinhos do pedaço."
+                      "outro": "Confira: a área toda menos os quadradinhos do pedaço."
                     }
                   ],
                   "proximos": ["Isso, 56! Agora tire o pedaço: arraste para fora ou toque nele."],
@@ -111,7 +111,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 10 por 6, tirando um pedaço de 4 por 2. Tire o pedaço e diga quanto sobra.",
+                "prompt": "Tire o pedaço do canto. Quantos quadradinhos sobram?",
                 "hints": ["Primeiro a área toda, depois tire o pedaço."],
                 "config": {
                   "mechanic": "aula_con_area",

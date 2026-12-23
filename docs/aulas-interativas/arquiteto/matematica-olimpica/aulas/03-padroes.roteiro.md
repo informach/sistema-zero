@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões. Depois do jogo, o vídeo 3 revisa com critério uma solução escrita em linhas, com o engano comum da aula, e fecha a aula.
 
-1. **Como no vídeo:** Estrela, círculo, quadrado... Qual fica na posição 38? Primeiro toque no bloco que se repete. Rever: “No vídeo: o q conta os blocos inteiros, e o r diz o lugar dentro do bloco seguinte.”
-2. **Agora outro caso:** Agora o bloco começa no círculo. Qual fica na posição 42? Pule blocos e escolha o símbolo. Rever: “No vídeo: resto zero quer dizer que a posição fecha um bloco.”
+1. **Como no vídeo:** Qual símbolo fica na posição 38? Primeiro toque no bloco que se repete. Rever: “No vídeo: o q conta os blocos inteiros, e o r diz o lugar dentro do bloco seguinte.”
+2. **Agora outro caso:** Agora o bloco começa no círculo. Qual símbolo fica na posição 42? Rever: “No vídeo: resto zero quer dizer que a posição fecha um bloco.”
 
 **Verificação da apostila:** Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique. Referência para quem acompanha: quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.
 

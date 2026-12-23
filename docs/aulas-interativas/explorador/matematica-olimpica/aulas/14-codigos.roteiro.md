@@ -52,7 +52,7 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois.
 
-1. **Como no vídeo:** As duas peças são iguais. Tire 6 cubinhos dos dois lados, um de cada vez. Rever: “No vídeo: primeiro eu tiro o dois dos dois lados.”
+1. **Como no vídeo:** Tire um cubinho de cada lado, até as peças ficarem sozinhas. Rever: “No vídeo: primeiro eu tiro o dois dos dois lados.”
 2. **Agora outro caso:** Cada símbolo esconde um número. Leve um cartão para a estrela. Rever: “No vídeo: comece pela pista mais simples e leve o que descobriu para as outras.”
 
 **Verificação da apostila:** Duas peças iguais e mais 6 unidades somam 16. Quanto vale cada peça? Referência para quem acompanha: Retire 6: sobram 10; divida por duas peças: 5.

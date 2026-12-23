@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Guarde as 31 peças. Cabem 5 em cada caixa. Toque numa caixa para encher.",
+                "prompt": "Toque nas caixas até guardar todas as peças.",
                 "hints": [
                   "Toque numa caixa vazia: ela enche com 5.",
                   "A sobra também precisa de caixa."
@@ -67,7 +67,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora são 17 peças e cabem 3 em cada caixa. Guarde todas.",
+                "prompt": "Agora caixas menores. Toque nelas até guardar todas as peças.",
                 "hints": [
                   "Toque nas caixas até acabar as peças.",
                   "Depois conte as caixas usadas, com a da sobra."

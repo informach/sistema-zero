@@ -353,7 +353,7 @@ test('R57 M1 (11 lados): prevê “9”; um lado recusado; 8 diagonais; 8 volta;
   expect(game.fala()).toBe('8 são as diagonais. Conte os triângulos pintados.')
   await game.digita(9)
   await game.digita(1980)
-  expect(game.fala()).toBe('1980 usa os 11 lados. São os triângulos que valem 180°: 9 × 180.')
+  expect(game.fala()).toBe('1980 usa os 11 lados. São os triângulos que valem 180° cada.')
   await game.digita(1620)
   await situa(
     game,
@@ -417,7 +417,7 @@ test('R58 M2 (o 13 vira 40): prevê “A mediana”; 18 volta; 9; 54 volta; 18; 
   expect(game.fala()).toBe('A mediana não é uma conta: é a barra do meio, com a fila em ordem.')
   await game.digita(9)
   await game.digita(54)
-  expect(game.fala()).toBe('54 é a soma. Reparta em 3.')
+  expect(game.fala()).toBe('54 é a soma das três. A média é a parte de cada uma.')
   await game.digita(18)
   await situa(
     game,
@@ -436,7 +436,7 @@ test('R59 M1 (soma 35, diferença 19): prevê “Não passa”; tira o pedaço; 
   await preve(game, item, 'Não passa')
   await game.tap('Tirar a diferença')
   await game.digita(54)
-  expect(game.fala()).toBe('Tire o pedaço: 35 menos 19, não mais.')
+  expect(game.fala()).toBe('Tire o pedaço: é menos, não mais.')
   await game.digita(16)
   await game.digita(8)
   await game.tap('Pedaço da diferença, 19, fora da barra')

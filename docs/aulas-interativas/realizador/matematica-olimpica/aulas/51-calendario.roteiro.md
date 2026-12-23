@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha.
 
-1. **Como no vídeo:** O turno começa às 6h35 e dura 175 minutos. Em quantos minutos passa das 7h? Ande até as 7h. Rever: “No vídeo: Parar na hora cheia faz a troca de sessenta minutos por uma hora.”
-2. **Agora outro caso:** O simulado começa às 13h30 e dura 330 minutos. Em quantos minutos passa das 14h? Rever: “No vídeo: O que passa do marco é a duração menos o pedaço antes dele.”
+1. **Como no vídeo:** Quantos minutos do turno passam das 7h? Comece andando até as 7h. Rever: “No vídeo: Parar na hora cheia faz a troca de sessenta minutos por uma hora.”
+2. **Agora outro caso:** Agora o simulado. Quantos minutos dele passam das 14h? Rever: “No vídeo: O que passa do marco é a duração menos o pedaço antes dele.”
 
 **Verificação da apostila:** Um evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h? Referência para quem acompanha: Faltam 15 minutos para as dez. Restam 90−15=75 minutos.
 

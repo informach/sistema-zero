@@ -212,8 +212,9 @@ export const reaPassaFala = {
     `${ate} trechos até ${nomePonto(p)} e ${depois} depois. Quantos caminhos passam por ${nomePonto(p)}?`,
   escolha: (ate: number, depois: number) =>
     `Escolha a conta: ${ate} + ${depois} ou ${ate} × ${depois}.`,
-  multiplicou: (p: CaminhosPonto, ate: number, depois: number) =>
-    `Isso: cada trecho até ${nomePonto(p)} segue por cada trecho depois. Quanto dá ${ate} × ${depois}?`,
+  /** Sem a conta pronta (revisão do Faça você de 22/12/2026): o produto é de quem joga. */
+  multiplicou: (p: CaminhosPonto, _ate: number, _depois: number) =>
+    `Isso: cada trecho até ${nomePonto(p)} segue por cada trecho depois. Quantos caminhos passam por ele?`,
   total: (p: CaminhosPonto, passam: number) =>
     `Passam ${passam} por ${nomePonto(p)}. E ao todo? O mapa já está somado: toque na estrela.`,
   /** Tocou noutro ponto na hora do total. */

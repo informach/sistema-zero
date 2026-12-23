@@ -1,6 +1,6 @@
 # Aula 24 · Como saber que não existe uma escolha melhor
 
-Listar todos os retângulos que dá para montar com uma quantidade de quadradinhos, medir o contorno de cada um e justificar qual é o menor. · Faça você: Com 12 quadradinhos, que retângulos dá para fazer? 1 × 12 já está na lista. Mude as linhas e guarde. Depois, outro caso: Agora são 24 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo. · Plano do jogo: Listar todos · Medir o contorno · Escolher o menor · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Listar todos os retângulos que dá para montar com uma quantidade de quadradinhos, medir o contorno de cada um e justificar qual é o menor. · Faça você: Que outros retângulos dá para fazer? Mude as linhas e guarde cada um. Depois, outro caso: Agora com 24 quadradinhos. Teste as linhas e guarde cada retângulo. · Plano do jogo: Listar todos · Medir o contorno · Escolher o menor · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/24-extremos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

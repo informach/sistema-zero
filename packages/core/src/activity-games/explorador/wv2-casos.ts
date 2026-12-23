@@ -207,7 +207,7 @@ const V7_M1 = {
 } as const
 const V7_M2 = {
   prompt: 'Agora f(x) = 2x + 4 e g(x) = x + 9. Avance x e ache o empate.',
-  hints: ['f sobe 2 por passo e g sobe 1: a distância cai 1 a cada passo.'],
+  hints: ['Compare quanto f e g sobem a cada passo: o que acontece com a distância entre elas?'],
   config: { fMais: 4, gMais: 9, semAntecipar: true },
   solution: {
     entrada: 5,
@@ -269,7 +269,7 @@ const V7_M2 = {
 // (x³ + 7x + 2 e x³ + x² + 2x + 8 dão 24 e 50 nos dois pontos).
 // A parcela do momento 1 fica com um algarismo (3 · 2), como a caixa única da tela.
 const V8_M1 = {
-  prompt: 'Qual é o resto de x³ + 3x + 9 por x − 2? Toque o x que zera o divisor.',
+  prompt: 'Qual é o resto de x³ + 3x + 9 por x − 2? Toque no x que zera o divisor.',
   hints: ['Procure na tabela o x em que x − 2 vale zero.'],
   config: { linear: 3, constante: 9 },
   solution: {

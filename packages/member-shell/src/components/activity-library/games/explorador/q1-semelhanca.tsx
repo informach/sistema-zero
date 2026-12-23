@@ -92,7 +92,8 @@ const GEO: Readonly<Record<ArqSemelhancaFigura, Geo>> = {
       [616, 458],
       [616, 194],
     ],
-    rotMenor: [68, 251],
+    // O título acima da etiqueta do 13 (a hipotenusa, deitada): com 251 a etiqueta cobria o título.
+    rotMenor: [68, 223],
     rotMaior: [430, 136],
     copia: [55, 132],
   },

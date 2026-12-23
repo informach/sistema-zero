@@ -72,7 +72,7 @@
                     },
                     {
                       "certo": 960,
-                      "outro": "Confira: 800 mais os 160 do aumento."
+                      "outro": "Confira: o valor de antes mais o aumento."
                     },
                     {
                       "certo": 240,
@@ -86,17 +86,17 @@
                     },
                     {
                       "certo": 720,
-                      "outro": "Confira: 960 menos os 240 que saíram."
+                      "outro": "Confira: o valor novo menos o que saiu."
                     }
                   ],
                   "falas": [
                     "A barra toda é 100% = 800. Aumente 20%: toque nas colunas novas.",
                     "Duas colunas novas: 20%. Quanto é 20% de 800? Use o teclado.",
-                    "Isso: 20% de 800 é 160. Agora 800 + 160.",
+                    "Isso: 20% de 800 é 160. Qual é o valor depois do aumento?",
                     "800 aumentou para 960. A base mudou: toque em Nova barra.",
                     "Agora 100% são 960. Tire 25%, um quarto: toque num quarto da barra.",
                     "Você tirou um quarto. Quanto é 25% de 960?",
-                    "Isso: um quarto de 960 é 240. Agora 960 − 240."
+                    "Isso: um quarto de 960 é 240. Quanto fica depois do desconto?"
                   ],
                   "explanation": "Isso! 800 virou 960, e 25% de 960 é 240: sobram 720.",
                   "previsao": 2,

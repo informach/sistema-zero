@@ -1,6 +1,6 @@
 # Aula 9 · Igualdades que se mantêm
 
-Manter a balança reta tirando o mesmo dos dois pratos e descobrir quanto vale uma peça. · Faça você: A balança está igual. Descubra quanto vale um grande. Tire peças sem deixar a balança torta. Depois, outro caso: Duas caixas iguais e 4 pequenas pesam o mesmo que 12 pequenas. Tire o mesmo dos dois lados. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Manter a balança reta tirando o mesmo dos dois pratos e descobrir quanto vale uma peça. · Faça você: Quanto vale um grande? Tire peças dos dois lados sem entortar a balança. Depois, outro caso: Quanto vale cada caixa? Tire o mesmo dos dois lados. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/09-balancas.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

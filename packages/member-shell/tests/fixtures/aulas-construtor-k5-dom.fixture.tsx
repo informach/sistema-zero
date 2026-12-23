@@ -161,6 +161,9 @@ test('C22 M1: 6 kg em gramas; pesos por toque (o que passa volta); 350', async (
   const game = await mount(momento(22, 1))
   // Os pesos só aparecem depois dos gramas.
   expect(game.el('Peso de 100 gramas')).toBeNull()
+  // O fim da régua (o limite em gramas) também.
+  expect(document.body.textContent).toContain('5900')
+  expect(document.body.textContent).not.toContain('6000')
   await game.digita(600)
   expect(await game.check()).toMatchObject({
     feedback: '1 kg são 1000 g. 600 g não chega nem a 1 kg.',

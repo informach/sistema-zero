@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Forme o maior número com 0, 6 e 8. Siga o plano: comece pela centena.",
+                "prompt": "Forme o maior número com os três cartões. Comece pela centena.",
                 "hints": [
                   "A casa da esquerda vale dez vezes a do meio: comece pela centena, com o maior cartão.",
                   "Toque num cartão e depois na casa."
@@ -118,7 +118,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora sem registro: forme o maior número com 0, 6 e 9.",
+                "prompt": "Agora sem registro: forme o maior número com estes cartões.",
                 "hints": [
                   "Mudou um cartão só. Veja em que casa ele fica e quanto essa casa vale.",
                   "Toque num cartão e depois na casa."

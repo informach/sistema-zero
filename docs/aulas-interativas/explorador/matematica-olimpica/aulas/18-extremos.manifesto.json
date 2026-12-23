@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Com 12 quadradinhos, que retângulos dá para fazer? Mude as linhas e guarde.",
+                "prompt": "Mude as linhas e guarde cada retângulo que fechar.",
                 "hints": [
                   "Mude as linhas uma de cada vez.",
                   "Guarde cada retângulo novo.",
@@ -56,7 +56,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora são 16 quadradinhos. Teste as linhas e guarde cada retângulo.",
+                "prompt": "Agora são 16 quadradinhos. Guarde cada retângulo que fechar.",
                 "hints": [
                   "Teste todas as linhas.",
                   "Só guarde os que fecham retângulo.",

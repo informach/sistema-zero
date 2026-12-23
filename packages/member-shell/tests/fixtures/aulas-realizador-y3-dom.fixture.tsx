@@ -406,9 +406,7 @@ test('R09 M1: prevê “Continua igual”; a caixa fica; tirar de um lado inclin
   await game.tap(DIREITA)
   expect(game.said.at(-1)).toBe('Inclinou. Agora tire do outro lado.')
   await game.tap(ESQUERDA)
-  expect(game.fala()).toBe(
-    'Igual! Só as caixas contra 10 kg. Complete o registro: 12 − 2 é quanto?',
-  )
+  expect(game.fala()).toBe('Igual! Só as caixas contra 10 kg. Complete o registro.')
   expect(game.el('Teclado de números')).not.toBeNull()
   expect(game.el(DIREITA)).toBeNull()
   await game.tap('Peso de 1 kg, prato da direita')
@@ -419,7 +417,7 @@ test('R09 M1: prevê “Continua igual”; a caixa fica; tirar de um lado inclin
   await game.digita(9)
   expect(game.fala()).toBe('Conte os pesos que ficaram no prato da direita.')
   await game.digita(10)
-  expect(game.fala()).toBe('Isso: as duas caixas pesam 10 kg. Agora reparta: 10 ÷ 2.')
+  expect(game.fala()).toBe('Isso: as duas caixas pesam 10 kg. Agora reparta entre elas.')
   expect(game.el('O peso das caixas')?.textContent).toContain('10')
   await game.digita(10)
   expect(game.fala()).toBe('10 kg é o peso das duas caixas juntas.')

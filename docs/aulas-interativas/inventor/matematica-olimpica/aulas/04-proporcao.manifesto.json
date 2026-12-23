@@ -75,7 +75,7 @@
                   "registro": [
                     {
                       "certo": 24000,
-                      "outro": "Olhe o contador: três cm de 8000 cm cada."
+                      "outro": "Olhe o contador: quanto vale cada cm do mapa?"
                     },
                     {
                       "certo": 240,
@@ -100,7 +100,7 @@
                     "Escala 1 : 8000. Leve a régua até o começo do segmento, ou toque nela.",
                     "O 0 está no começo. Quanto mede o segmento no mapa?",
                     "Isso: 3 cm. Cada cm do mapa vale 8000 cm de verdade. Toque em cada cm.",
-                    "Três cm: complete o registro. 3 × 8000 é igual a quanto?",
+                    "Três cm: complete o registro. Quantos cm de verdade?",
                     "Isso: 24000 cm. Agora passe para metros: 100 cm = 1 m."
                   ],
                   "explanation": "Isso! 3 × 8000 cm = 24000 cm, que são 240 m.",

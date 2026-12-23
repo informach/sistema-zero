@@ -86,7 +86,7 @@
                           "fala": "5 × 180 conta um triângulo por lado; de um canto saem 3."
                         }
                       ],
-                      "outro": "Confira a conta: 3 × 100 + 3 × 80."
+                      "outro": "Confira: cada triângulo vale 180°."
                     }
                   ],
                   "explanation": "Isso! 3 triângulos de 180°: 3 × 180 = 540°.",
@@ -109,7 +109,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora o hexágono, 6 lados. Trace as diagonais do canto amarelo e ache a soma.",
+                "prompt": "Agora o hexágono. Trace as diagonais do canto amarelo.",
                 "hints": ["Trace todas as diagonais do canto amarelo. Cada triângulo tem 180°."],
                 "config": {
                   "mechanic": "aula_con_diagonais",
@@ -144,7 +144,7 @@
                       "erros": [
                         {
                           "valor": 1080,
-                          "fala": "6 × 180 conta um por lado. De um canto saem 4 triângulos."
+                          "fala": "6 × 180 conta um por lado. Conte os triângulos pintados."
                         },
                         {
                           "valor": 540,

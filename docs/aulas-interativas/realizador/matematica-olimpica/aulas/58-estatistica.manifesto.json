@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "As medidas são 12, 3 e 7. Ponha as barras em ordem: a menor à esquerda.",
+                "prompt": "Ponha as três barras em ordem, a menor à esquerda.",
                 "hints": [
                   "A menor vai à esquerda e a maior à direita.",
                   "Toque numa barra e depois no lugar dela."
@@ -88,7 +88,7 @@
                     }
                   ],
                   "falas": [
-                    "As medidas são 12, 3 e 7. Ponha as barras em ordem: a menor à esquerda.",
+                    "Ponha as três barras em ordem, a menor à esquerda.",
                     "Em ordem! Complete o registro: 3, quanto, 12?",
                     "A fila em ordem está completa. E qual é a mediana?"
                   ],
@@ -120,7 +120,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A fila 5, 9, 13 já está em ordem. Toque em “O 13 virou 40” e veja a barra mudar.",
+                "prompt": "A fila já está em ordem. Toque em “O 13 virou 40” e veja a barra mudar.",
                 "hints": ["Olhe a barra do meio. Para a média, some as três e reparta em 3."],
                 "config": {
                   "mechanic": "aula_con_mediana",
@@ -178,20 +178,20 @@
                       "erros": [
                         {
                           "valor": 54,
-                          "fala": "54 é a soma. Reparta em 3."
+                          "fala": "54 é a soma das três. A média é a parte de cada uma."
                         },
                         {
                           "valor": 9,
                           "fala": "Essa era a média de antes. Agora a ponta é 40, não 13."
                         }
                       ],
-                      "outro": "Confira: 5 + 9 + 40, e depois divida por 3."
+                      "outro": "Confira: some as três medidas de agora e reparta entre elas."
                     }
                   ],
                   "falas": [
-                    "A fila 5, 9, 13 já está em ordem. Toque em “O 13 virou 40” e veja a barra mudar.",
+                    "A fila já está em ordem. Toque em “O 13 virou 40” e veja a barra mudar.",
                     "O 13 virou 40! A fila continua em ordem. Qual é a mediana agora?",
-                    "A mediana ficou 9. E a média? Some 5 + 9 + 40 e reparta em 3."
+                    "A mediana ficou 9. E a média? Use as três medidas de agora."
                   ],
                   "explanation": "A mediana ficou 9. A média foi de 9 para 18: dobrou por causa de um valor só.",
                   "previsao": 1,

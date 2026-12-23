@@ -282,7 +282,7 @@ test('R37 M2: prevê “Menor”; a hipotenusa; 50 e 39 voltam; 80; a situação
     expect(game.fala()).toBe('A diagonal 89 é a hipotenusa. Quanto mede o outro lado?')
     await game.digita(50)
     expect(game.fala()).toBe(
-      '89 − 39 = 50 tira os lados. 50 × 50 = 2500, e o quadrado do outro lado é 7921 − 1521.',
+      '89 − 39 = 50 tira os lados. Para o outro lado, tire os quadrados, não os lados.',
     )
     await game.digita(39)
     expect(game.fala()).toBe('39 é o lado que já está no retângulo. Falta o outro lado.')
@@ -311,13 +311,11 @@ test('R38 M1: prevê “Mais”; 5 objetos em 7 posições; a fila repetida volt
     await poe(game, 1, 3)
     await poe(game, 2, 7)
     expect(game.fala()).toBe(
-      'Já são 4 filas diferentes, e há muitas mais. Agora conte sem listar: 7 posições, escolha 2. 7 × 6 ÷ 2 = ?',
+      'Já são 4 filas, e há muitas mais. Agora conte sem listar: 7 posições, escolha 2.',
     )
     expect(game.container.textContent).toContain('7 × 6 ÷ 2 =')
     await game.digita(42)
-    expect(game.fala()).toBe(
-      '7 × 6 = 42 conta cada fila 2 vezes: os separadores são iguais. Divida por 2.',
-    )
+    expect(game.fala()).toBe('7 × 6 = 42 conta cada fila 2 vezes: os separadores são iguais.')
     await game.digita(4)
     expect(game.fala()).toBe('4 são as filas da sua lista. A conta é de todas as filas possíveis.')
     await game.digita(21)
@@ -474,7 +472,7 @@ test('R42 M1: prevê “Não passa”; a camada 3 primeiro recusada; cinco camad
     expect(game.fala()).toBe('Lado 5! Quantos quadradinhos somam as 5 camadas? Use o teclado.')
     expect(game.container.textContent).toContain('1 + 3 + 5 + 7 + 9 =')
     await game.digita(16)
-    expect(game.fala()).toBe('16 é o quadrado 4 × 4: falta a camada 9.')
+    expect(game.fala()).toBe('16 é o quadrado 4 × 4: falta a última camada.')
     await game.digita(25)
   }))
 
@@ -492,6 +490,6 @@ test('R42 M2: prevê “Ímpar”; 2k mostra o canto; k² + 1 volta; 35 volta; 3
     await game.tap('Quadrado: (k + 1)²')
     expect(game.fala()).toBe('k² + 2k + 1 = (k + 1)². Confira com k = 5: quanto dá 25 + 11?')
     await game.digita(35)
-    expect(game.fala()).toBe('25 + 10 esquece o canto: a camada tem 11.')
+    expect(game.fala()).toBe('25 + 10 esquece o canto da camada nova.')
     await game.digita(36)
   }))

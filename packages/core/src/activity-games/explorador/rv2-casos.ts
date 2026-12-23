@@ -19,6 +19,17 @@ import type { CasosDoRealizador } from './realizador-casos'
 
 const OUTRO_CAMINHOS = 'Some as duas entradas: a de baixo e a da esquerda.'
 
+// A revisão do Faça você (22/12/2026): o pedido com uma ação por vez, sem os números que a tela já
+// mostra (as peças da tabela, os lados do retângulo, a sequência), e retornos sem a conta pronta. Na
+// balança (mecânica própria do Realizador), o pedido novo também vai em `config.comeco`.
+const BALANCA_2 = 'Agora 2 caixas e 6 kg contra 12 kg. Tire o mesmo dos dois lados.'
+/** O topo da barra A (9) fica entre as linhas do 8 e do 10: o retorno não diz onde ele para. */
+const ENTRE_LINHAS =
+  'O topo da barra A não para numa linha da escala: fica entre duas. Leia o valor de cada uma.'
+const DA_MEDIANA = {
+  outro: 'Olhe a barra do centro da fila e leia o valor dela na escala.',
+} as const
+
 export const CASOS_RV2: CasosDoRealizador = {
   // ── Aula 7 · Contar com organização (`aula_con_tabela`)
   // Antes: 2 símbolos × 5 molduras (10 e 9) e 4 × 4 (15), os do Construtor 9. Agora: 2 símbolos ×
@@ -30,8 +41,7 @@ export const CASOS_RV2: CasosDoRealizador = {
   // (4 bases × 9 cores, menos a fosca metálica: 35); a do momento 2 (o técnico, 4 × 4 − 1 = 15) fica.
   7: [
     {
-      prompt:
-        '2 símbolos e 6 molduras. Toque num símbolo para testar cada moldura. A casa do cadeado é proibida.',
+      prompt: 'Toque num símbolo para testar cada moldura. A casa do cadeado é proibida.',
       hints: [
         'Toque num símbolo: ele testa cada moldura. Depois conte a tabela toda e tire só o proibido.',
       ],
@@ -155,7 +165,62 @@ export const CASOS_RV2: CasosDoRealizador = {
   // momento 1, que dizia “Em ordem: 2, 4 e 9” com a mediana por preencher (`semAntecipar`: aponta a
   // barra do centro). As dicas, os retornos, as previsões e as situações (os orçamentos do conserto;
   // o ônibus com o dia do acidente) foram conferidos e ficam.
-  8: [{ config: { semAntecipar: true } }, null],
+  8: [
+    {
+      config: { semAntecipar: true },
+      solution: {
+        registro: [
+          {
+            certo: 9,
+            erros: [
+              { valor: 8, fala: ENTRE_LINHAS },
+              { valor: 10, fala: ENTRE_LINHAS },
+              {
+                valor: 4,
+                fala: '4 é contar linhas. Cada linha vale 2: leia os números da escala.',
+              },
+              {
+                valor: 5,
+                fala: '5 é contar linhas. Cada linha vale 2: leia os números da escala.',
+              },
+            ],
+            outro: 'Leia na escala, à esquerda: onde fica o topo da barra A?',
+          },
+          {
+            certo: 4,
+            erros: [
+              { valor: 5, fala: '5 é a média: 15 ÷ 3. A mediana é a medida do centro da fila.' },
+              { valor: 15, fala: '15 é a soma das medidas. A mediana é uma delas: a do centro.' },
+              { valor: 2, fala: '2 é a menor, a 1ª da fila. A mediana fica no centro.' },
+              { valor: 9, fala: '9 é a maior, a última da fila. A mediana fica no centro.' },
+            ],
+            ...DA_MEDIANA,
+          },
+        ],
+      },
+    },
+    {
+      solution: {
+        registro: [
+          {
+            certo: 6,
+            erros: [
+              { valor: 7, fala: '7 é a média: 21 ÷ 3. A mediana é a medida do centro da fila.' },
+              { valor: 21, fala: '21 é a soma das medidas. A mediana é uma delas: a do centro.' },
+              { valor: 4, fala: '4 é a menor, a 1ª da fila. A mediana fica no centro.' },
+              { valor: 11, fala: '11 é a maior, a última da fila. A mediana fica no centro.' },
+              // Antes: “3 é contar linhas. Cada linha vale 2”, que fazia a conta (3 × 2) da mediana.
+              {
+                valor: 3,
+                fala: 'Esse é o número de linhas, não a medida. Leia o valor da escala no topo da barra.',
+              },
+            ],
+            ...DA_MEDIANA,
+          },
+        ],
+      },
+    },
+  ],
 
   // ── Aula 9 · Igualdades que se mantêm (`aula_rea_balanca`)
   // Momento 1 fica (2 caixas e 2 kg contra 12 kg: 10 e 5), mas a fala da balança pronta dizia “Só as
@@ -166,14 +231,30 @@ export const CASOS_RV2: CasosDoRealizador = {
   // caixa). Situação 2: os sacos de feijão passam a 3 sacos e 2 kg contra 17 kg (5 kg cada), para o
   // resultado não ser o do jogo. A situação 1 (as diárias do estacionamento) foi conferida e fica.
   9: [
-    { config: { semAntecipar: true } },
     {
-      prompt:
-        'Agora 2 caixas e 6 kg contra 12 kg. Tire dos dois lados e digite quanto pesa cada caixa.',
+      config: { semAntecipar: true },
+      solution: {
+        registro: [
+          {
+            certo: 10,
+            erros: [{ valor: 14, fala: 'Tiramos 2 kg: o total diminui, não aumenta.' }],
+            outro: 'Conte os pesos que ficaram no prato da direita.',
+          },
+          {
+            certo: 5,
+            erros: [{ valor: 10, fala: '10 kg é o peso das duas caixas juntas.' }],
+            // Antes: “Reparta os 10 kg em 2 montes iguais”, a conta pronta.
+            outro: 'Reparta o que ficou à direita entre as 2 caixas, em montes iguais.',
+          },
+        ],
+      },
+    },
+    {
+      prompt: BALANCA_2,
       hints: [
         'Tire do prato da direita tantos pesos quantos estão junto às caixas. Depois reparta o que ficou entre as caixas.',
       ],
-      config: { junto: 6, direita: 12 },
+      config: { junto: 6, direita: 12, comeco: BALANCA_2 },
       solution: {
         valor: 3,
         registro: [
@@ -323,7 +404,7 @@ export const CASOS_RV2: CasosDoRealizador = {
             erros: [
               {
                 valor: 9,
-                fala: '3 × 3 não conta caminhos: cada caminho chega por uma entrada. Some.',
+                fala: 'Multiplicar as entradas não conta caminhos: cada caminho chega por uma delas. Some.',
               },
             ],
             outro: OUTRO_CAMINHOS,
@@ -404,12 +485,13 @@ export const CASOS_RV2: CasosDoRealizador = {
   // ── Aula 11 · Compor sem perder a geometria (`aula_con_area`)
   // Antes: 5 por 7 sem um 3 por 2 (35 e 29) e 7 por 6 sem um 3 por 2 (36), os números do Construtor
   // 8 (o momento 2 também era o da aula 17). Agora: 6 linhas de 9 sem um pedaço de 2 linhas de 4 no
-  // canto de cima (54 e 46) e 7 linhas de 10 sem um pedaço de 3 linhas de 4 no canto de baixo (70,
-  // sobram 58). Os retornos não dizem mais a conta da sobra (“35 menos os 6 quadradinhos”). As
+  // canto de cima (54 e 46) e 5 linhas de 8 sem um pedaço de 3 linhas de 3 no canto de baixo (40,
+  // sobram 31; na revisão do Faça você de 22/12/2026, a malha de 7 linhas de 10 não cabia no quadro:
+  // a borda cobria a fila de baixo e a caixa “fora” cobria a coluna da direita). Os retornos não dizem mais a conta da sobra (“35 menos os 6 quadradinhos”). As
   // situações (o piso da sala com o armário; as duas lonas do banner) ficam.
   11: [
     {
-      prompt: 'Quantos quadradinhos tem o retângulo todo, de 6 por 9? Complete o registro.',
+      prompt: 'Quantos quadradinhos tem o retângulo todo? Complete o registro.',
       hints: ['Conte uma linha inteira. Quantas linhas iguais a ela há?'],
       config: { colunas: 9, linhas: 6, pedaco: { x: 5, y: 0, w: 4, h: 2 } },
       solution: {
@@ -419,11 +501,11 @@ export const CASOS_RV2: CasosDoRealizador = {
             erros: [
               {
                 valor: 15,
-                fala: '6 mais 9 soma os lados, não conta os quadradinhos. São 6 linhas de 9.',
+                fala: 'Somar os lados não conta os quadradinhos. Conte uma linha e quantas linhas iguais há.',
               },
               { valor: 30, fala: '30 é o contorno. A área conta os quadradinhos de dentro.' },
             ],
-            outro: 'Conte: são 6 linhas, cada uma com 9 quadradinhos.',
+            outro: 'Conte os quadradinhos de uma linha e quantas linhas iguais a ela há.',
           },
           {
             certo: 46,
@@ -450,32 +532,31 @@ export const CASOS_RV2: CasosDoRealizador = {
       },
     },
     {
-      prompt:
-        'Agora 7 linhas de 10, tirando um pedaço de 3 linhas de 4. Tire o pedaço e diga quanto sobra.',
+      prompt: 'Agora tire o pedaço deste retângulo. Quantos quadradinhos sobram?',
       hints: ['Primeiro a área toda, de cabeça; depois tire o pedaço e a área dele.'],
-      config: { colunas: 10, linhas: 7, pedaco: { x: 0, y: 4, w: 4, h: 3 } },
+      config: { colunas: 8, linhas: 5, pedaco: { x: 0, y: 2, w: 3, h: 3 } },
       solution: {
         lacunas: [
           {
-            certo: 58,
+            certo: 31,
             erros: [
-              { valor: 70, fala: '70 era antes de tirar.' },
-              { valor: 34, fala: '34 é o contorno. A área conta os quadradinhos.' },
+              { valor: 40, fala: '40 era antes de tirar.' },
+              { valor: 26, fala: '26 é o contorno. A área conta os quadradinhos.' },
               {
-                valor: 63,
-                fala: 'Tirar 4 + 3 soma os lados do pedaço. Ele tem 3 linhas de 4 quadradinhos.',
+                valor: 34,
+                fala: 'Tirar 3 + 3 soma os lados do pedaço. Ele tem 3 linhas de 3 quadradinhos.',
               },
             ],
-            outro: 'Confira: a área toda, 7 linhas de 10, menos o pedaço.',
+            outro: 'Confira: a área toda, 5 linhas de 8, menos o pedaço.',
           },
         ],
         diminui: 'Tirar diminui.',
-        explanation: 'Isso! 7 × 10 = 70, menos o pedaço de 3 × 4 = 12: sobram 58 quadradinhos.',
+        explanation: 'Isso! 5 × 8 = 40, menos o pedaço de 3 × 3 = 9: sobram 31 quadradinhos.',
       },
       prever: {
-        pergunta: '7 linhas de 10, sem um pedaço de 3 linhas de 4. Sobram mais de 60?',
-        opcoes: ['Mais de 60', 'Até 60'],
-        certo: 1,
+        pergunta: '5 linhas de 8, sem um pedaço de 3 linhas de 3. Sobram mais de 30?',
+        opcoes: ['Mais de 30', 'Até 30'],
+        certo: 0,
       },
     },
   ],
@@ -489,6 +570,7 @@ export const CASOS_RV2: CasosDoRealizador = {
   // 3 semanas (semana 50 = 3 × 16 + 2: plástico).
   12: [
     {
+      prompt: 'Qual símbolo fica na posição 24? Comece tocando no bloco que se repete.',
       solution: {
         registro: [
           {
@@ -517,7 +599,7 @@ export const CASOS_RV2: CasosDoRealizador = {
       },
     },
     {
-      prompt: 'Agora a posição 46. O bloco já está marcado: pule blocos e escolha o símbolo.',
+      prompt: 'Agora a posição 46, com o bloco já marcado. Qual símbolo fica nela?',
       hints: [
         'Pule blocos sem passar do 46 e conte quantas posições sobram depois do último bloco inteiro.',
       ],

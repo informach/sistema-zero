@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "As medidas são 9, 2 e 4. Ponha as barras em ordem: a menor à esquerda.",
+                "prompt": "Ponha as barras em ordem, da menor para a maior.",
                 "hints": [
                   "A menor vai à esquerda e a maior à direita.",
                   "Toque numa barra e depois no lugar dela."
@@ -70,7 +70,7 @@
                     }
                   ],
                   "falas": [
-                    "As medidas são 9, 2 e 4. Ponha as barras em ordem: a menor à esquerda.",
+                    "Ponha as barras em ordem, da menor para a maior.",
                     "Em ordem! Complete o registro: 2, quanto, 9?",
                     "Isso: 2, 4, 9. E qual é a do meio?"
                   ],
@@ -87,7 +87,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 11, 4 e 6. Qual é a mediana? Ponha em ordem e digite.",
+                "prompt": "Ponha as barras em ordem e digite a mediana.",
                 "hints": [
                   "Ponha em ordem antes de achar o meio.",
                   "A mediana é a do meio, com a fila em ordem."
@@ -123,7 +123,7 @@
                     }
                   ],
                   "falas": [
-                    "Agora 11, 4 e 6. Qual é a mediana? Ponha em ordem e digite.",
+                    "Ponha as barras em ordem e digite a mediana.",
                     "Em ordem! Qual é a mediana? Use o teclado."
                   ],
                   "desordem": "{n} está no meio da fila de antes. Primeiro ponha em ordem.",

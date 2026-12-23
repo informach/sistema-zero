@@ -328,7 +328,7 @@ test('V38 M1 (9 quadradinhos): prevê “Entra”; o brinquedo; a fronteira', as
   await game.tap('Uma linha a mais')
   await game.tap('Guardar')
   await game.digita(9)
-  expect(game.fala()).toBe('9 são os quadradinhos de dentro. Some os 4 lados: 3 + 3 + 3 + 3.')
+  expect(game.fala()).toBe('9 são os quadradinhos de dentro. O contorno soma os 4 lados.')
   await game.digita(12)
   await game.tap('3 por 3')
   await testa(
@@ -351,7 +351,7 @@ test('V38 M2 (22 quadradinhos): prevê “Existe”; o brinquedo; a fronteira', 
   await game.tap('Uma linha a mais')
   await game.tap('Guardar')
   await game.digita(23)
-  expect(game.fala()).toBe('Isso é só a metade. Some os 4 lados: 1 + 22 + 1 + 22.')
+  expect(game.fala()).toBe('Isso é só a metade. O contorno soma os 4 lados.')
   await game.digita(46)
   await game.digita(26)
   await game.tap('2 por 11')

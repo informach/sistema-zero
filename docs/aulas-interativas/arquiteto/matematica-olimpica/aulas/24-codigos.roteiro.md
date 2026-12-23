@@ -52,7 +52,7 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões.
 
-1. **Como no vídeo:** Duas peças iguais e mais 4 cubinhos equilibram 18. Tire 4 cubinhos dos dois lados, um de cada vez. Rever: “No vídeo: tirar o mesmo dos dois lados mantém a balança reta.”
+1. **Como no vídeo:** Tire os 4 cubinhos soltos dos dois lados da balança, um de cada vez. Rever: “No vídeo: tirar o mesmo dos dois lados mantém a balança reta.”
 2. **Agora outro caso:** Cada símbolo esconde um número. Quanto vale a estrela? Olhe a pista 1. Rever: “No vídeo: comece pela pista que tem um símbolo só. Confira os valores em todas as pistas.”
 
 **Verificação da apostila:** Duas peças iguais e mais 6 unidades somam 16. Quanto vale cada peça? Referência para quem acompanha: Retire 6: sobram 10; divida por duas peças: 5.

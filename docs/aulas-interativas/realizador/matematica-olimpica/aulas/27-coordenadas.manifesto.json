@@ -76,7 +76,7 @@
                       "erros": [
                         {
                           "valor": 42,
-                          "fala": "18 + 24 soma os lados. Aqui some os quadrados: 324 + 576."
+                          "fala": "Somar os lados não dá AB. Some os números dos dois quadrados."
                         },
                         {
                           "valor": 324,
@@ -87,7 +87,7 @@
                           "fala": "Esse é um quadrado só. Some os dois."
                         }
                       ],
-                      "outro": "Some os números dos dois quadrados: 324 e 576."
+                      "outro": "Some os números dos quadrados dos dois lados."
                     },
                     {
                       "certo": 30,
@@ -149,7 +149,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora cada quadrado vale 13. Leve o ponto até B = (52, 39) e ache AB.",
+                "prompt": "Agora cada quadrado vale 13. Leve o ponto até B = (52, 39).",
                 "hints": [
                   "Cada quadrado vale 13. Chegue a B; depois, que número vezes ele mesmo dá a soma dos quadrados dos lados?"
                 ],

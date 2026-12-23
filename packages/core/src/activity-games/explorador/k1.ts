@@ -279,7 +279,8 @@ const casas = defineExplorador(
           })
           if (registro.tipo === 'falta')
             return xnotYet(
-              `Agora complete o registro: ${certo[0] * 100} + ${certo[1] * 10} + ${certo[2]} é igual a quanto? Use o teclado.`,
+              // Sem a soma pronta: as parcelas já estão no registro da tela (22/12/2026).
+              'Número montado. Agora complete o registro: quanto dá ao todo? Use o teclado.',
               summary,
               ['etapa-3'],
             )
@@ -1187,11 +1188,9 @@ const balanca = defineExplorador(
           if (valor.tipo === 'certo') return xok(solution.explanation, summary)
           if (valor.tipo === 'errado') return valor.avaliacao
           if (!agora.pronto) return naBalanca()
-          return xnotYet(
-            `Igual! ${config.quantas} caixas contra ${agora.direita}. Quanto vale cada caixa?`,
-            summary,
-            ['etapa-2'],
-          )
+          return xnotYet('Igual! Só as caixas de um lado. Quanto vale cada caixa?', summary, [
+            'etapa-2',
+          ])
         }
         if (!agora.pronto) return naBalanca()
         const sobra = confere(solution.registro, play.registro, solution.realce, {
@@ -1200,7 +1199,7 @@ const balanca = defineExplorador(
         })
         if (sobra.tipo === 'falta')
           return xnotYet(
-            `Igual! Ficaram só as caixas contra ${agora.direita}. Complete: ${config.direita} − ${config.soltas} é quanto?`,
+            `Igual! Ficaram só as caixas. Complete: ${config.direita} − ${config.soltas} é quanto?`,
             summary,
             ['etapa-1'],
           )
@@ -1211,7 +1210,7 @@ const balanca = defineExplorador(
         })
         if (cada.tipo === 'falta')
           return xnotYet(
-            `Isso: as ${palavraF(config.quantas)} caixas valem ${resto}. Agora reparta: ${resto} ÷ ${config.quantas}.`,
+            `Isso: as ${palavraF(config.quantas)} caixas valem ${resto}. Agora reparta entre as ${palavraF(config.quantas)}.`,
             summary,
             ['etapa-2'],
           )

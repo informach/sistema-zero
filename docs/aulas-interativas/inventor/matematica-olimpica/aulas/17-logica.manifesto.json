@@ -75,7 +75,7 @@
                       },
                       {
                         "valor": "nao",
-                        "fala": "Dá para saber, sim. A regra garante: todo quadrado é liso."
+                        "fala": "Dá para saber, sim. Releia a regra: ela vale para todo quadrado."
                       }
                     ]
                   },
@@ -111,7 +111,7 @@
                 "prompt": "Um cartão é listrado. Precisa ser círculo? Monte cartões e teste a regra.",
                 "hints": [
                   "Monte cartões listrados de várias formas e veja a tabela.",
-                  "Procure um cartão listrado que respeite a regra sem ser círculo."
+                  "Monte um cartão listrado de outra forma. Ele quebra a regra?"
                 ],
                 "config": {
                   "mechanic": "aula_con_pistas",

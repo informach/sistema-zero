@@ -1,6 +1,6 @@
 # Aula 21 · Dividir em etapas e interpretar o resto
 
-Achar o resto de uma divisão tirando primeiro grupos grandes, depois grupos menores, e conferir que o resto é menor que o grupo. · Faça você: Qual é o resto de 1125 dividido por 7? Tire grupos de 7 do estoque. Depois, outro caso: Agora 950 dividido por 6. Tire os grupos e digite só o resto. · Plano do jogo: Grupos grandes · Grupos menores · O que sobra · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Achar o resto de uma divisão tirando primeiro grupos grandes, depois grupos menores, e conferir que o resto é menor que o grupo. · Faça você: Qual é o resto? Tire grupos de 7 do estoque. Depois, outro caso: Agora tire os grupos e digite só o resto. · Plano do jogo: Grupos grandes · Grupos menores · O que sobra · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/21-divisao-euclidiana.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

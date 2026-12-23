@@ -70,14 +70,14 @@
                       "erros": [
                         {
                           "valor": 11,
-                          "fala": "11 é a saída. Aqui é o lado direito sem o x: x + 7 menos x."
+                          "fala": "11 é a saída. Aqui é o lado direito depois de tirar x dos dois lados."
                         },
                         {
                           "valor": 14,
                           "fala": "Tire x dos dois lados, não some."
                         }
                       ],
-                      "outro": "Do lado direito, x + 7 menos x: o que sobra?"
+                      "outro": "Tire x dos dois lados: o que sobra do lado direito?"
                     },
                     {
                       "certo": 4,

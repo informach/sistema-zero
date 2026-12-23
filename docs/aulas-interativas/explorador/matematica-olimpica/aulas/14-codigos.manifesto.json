@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "As duas peças são iguais. Tire 6 cubinhos dos dois lados, um de cada vez.",
+                "prompt": "Tire um cubinho de cada lado, até as peças ficarem sozinhas.",
                 "hints": [
                   "Toque num cubinho de um lado e depois num do outro. A balança fica reta.",
                   "Depois reparta o que sobrou nas duas peças."
@@ -48,7 +48,7 @@
                   "whys": [
                     {
                       "value": 10,
-                      "text": "10 é para as duas peças. Reparta o 10 nas duas."
+                      "text": "10 é das duas peças juntas. Quanto vale uma só?"
                     },
                     {
                       "value": 4,
@@ -68,7 +68,7 @@
                 "kind": "faisca_game",
                 "prompt": "Cada símbolo esconde um número. Leve um cartão para a estrela.",
                 "hints": [
-                  "Na pista 1 só há estrelas: duas iguais que dão 12.",
+                  "Comece pela pista 1: nela só há estrelas.",
                   "Um símbolo vale o mesmo nas duas pistas. Depois, a lua."
                 ],
                 "config": {

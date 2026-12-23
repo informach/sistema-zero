@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "1 objeto e 3 caixas, caixa vazia vale. Ponha os 2 separadores na fila: toque num separador e depois numa posição.",
+                "prompt": "Ponha os 2 separadores na fila: toque num separador e depois numa posição.",
                 "hints": [
                   "Cada fila diferente é uma distribuição. Liste todas antes de contar sem listar."
                 ],

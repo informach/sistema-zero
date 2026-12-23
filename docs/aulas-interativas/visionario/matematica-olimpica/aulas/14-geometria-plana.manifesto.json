@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Qual é a soma dos ângulos de um polígono de 15 lados? Do canto amarelo, trace as diagonais.",
+                "prompt": "Qual é a soma dos ângulos deste polígono? Trace as diagonais do canto amarelo.",
                 "hints": [
                   "Do canto amarelo, toque nos cantos que não são vizinhos.",
                   "Conte os triângulos pintados antes de pensar na soma."
@@ -124,7 +124,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora um polígono de 16 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos.",
+                "prompt": "Agora 16 lados. Trace as diagonais do canto amarelo.",
                 "hints": ["Trace todas as diagonais do canto amarelo. Cada triângulo tem 180°."],
                 "config": {
                   "mechanic": "aula_con_diagonais",

@@ -75,7 +75,7 @@
                       "outro": "Confira: 10 menos o par proibido."
                     }
                   ],
-                  "proximos": ["Isso, 10 pares ao todo. Agora tire o proibido: 10 − 1."],
+                  "proximos": ["Isso, 10 pares ao todo. Agora tire o proibido."],
                   "explanation": "Isso! 10 pares ao todo, menos 1 proibido: 9."
                 }
               }
@@ -87,7 +87,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 4 símbolos e 4 molduras. Um par é proibido. Faça a tabela.",
+                "prompt": "Agora encha esta tabela. Um par é proibido.",
                 "hints": ["Conte a tabela toda e tire só o proibido."],
                 "config": {
                   "mechanic": "aula_con_tabela",

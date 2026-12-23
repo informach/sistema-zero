@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Duas caixas iguais e 2 pequenas pesam o mesmo que 12 pequenas. Tire o mesmo dos dois lados.",
+                "prompt": "As caixas são iguais. Tire o mesmo dos dois lados.",
                 "hints": ["Tire uma pequena de um lado e uma do outro, até sobrar só as caixas."],
                 "config": {
                   "mechanic": "aula_con_balanca",
@@ -88,8 +88,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 2 caixas e 4 pequenas contra 12. Tire dos dois lados e digite quanto vale cada caixa.",
-                "hints": ["Tire as 4 pequenas dos dois lados. Depois reparta o que ficou em 2."],
+                "prompt": "Agora tire o mesmo dos dois lados e descubra quanto vale cada caixa.",
+                "hints": [
+                  "Tire as pequenas dos dois lados até sobrar só as caixas. Depois reparta o que ficou."
+                ],
                 "config": {
                   "mechanic": "aula_con_balanca",
                   "momento": 2,

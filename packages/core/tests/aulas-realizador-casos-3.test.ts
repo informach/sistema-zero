@@ -139,8 +139,8 @@ const VENCE: Readonly<Record<string, Patch>> = {
   '16-2': { passos: 14, registro: [2] },
   // 6 por 4: contorno 20, e 20 sem o canto.
   '17-1': { tirou: true, registro: [20, 20] },
-  // 9 por 7 menos 4 por 3: 51.
-  '17-2': { tirou: true, registro: [51] },
+  // 7 por 6 menos 3 por 1: 39.
+  '17-2': { tirou: true, registro: [39] },
   // 3 × 6, a lua no triângulo proibida (casa 1 × 6 + 2 = 8): 18 e 17.
   '18-1': { casas: tabela(18, 8), registro: [18, 17] },
   // 5 × 3, a gota no losango proibida (casa 3 × 3 + 1 = 10): 14.
@@ -180,7 +180,7 @@ const PASSO: Readonly<Record<string, Readonly<{ previsao: number; festa: string 
   },
   '17-2': {
     previsao: 1,
-    festa: 'Isso! 63 menos 12: sobram 51 quadradinhos. O contorno continuou 32.',
+    festa: 'Isso! 42 menos 3: sobram 39 quadradinhos. O contorno continuou 26.',
   },
   '18-1': { previsao: 0, festa: 'Isso! 18 pares ao todo, menos 1 proibido: 17.' },
   '18-2': {
@@ -256,7 +256,10 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
   '14-1': [
     [{ chegou: 130, registro: [190] }, HORA_COMO_CEM],
     [{ chegou: 130, registro: [150] }, BASE_CEM],
-    [{ chegou: 130, registro: [50] }, '40 + 10 deixa de fora a hora inteira, de 9h a 10h.'],
+    [
+      { chegou: 130, registro: [50] },
+      'Faltou um trecho: a linha do tempo tem três. Confira o do meio.',
+    ],
     [{ chegou: 130, registro: [120] }, 'Some os três trechos da linha.'],
   ],
   '14-2': [
@@ -327,15 +330,15 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     ],
   ],
   '17-2': [
-    [{ tirou: true, registro: [63] }, 'Esse era antes de tirar.'],
-    [{ tirou: true, registro: [32] }, 'Esse é o contorno. A área conta os quadradinhos.'],
+    [{ tirou: true, registro: [42] }, 'Esse era antes de tirar.'],
+    [{ tirou: true, registro: [26] }, 'Esse é o contorno. A área conta os quadradinhos.'],
     [
-      { tirou: true, registro: [56] },
-      '4 + 3 mede os lados do pedaço. O que sai são os quadradinhos dele.',
+      { tirou: true, registro: [38] },
+      '3 + 1 mede os lados do pedaço. O que sai são os quadradinhos dele.',
     ],
-    [{ tirou: true, registro: [75] }, 'Tirar diminui: o pedaço sai, não entra.'],
-    [{ tirou: true, registro: [70] }, 'Tirar diminui.'],
-    [{ tirou: true, registro: [50] }, 'Confira: a área toda, 7 linhas de 9, menos o pedaço.'],
+    [{ tirou: true, registro: [45] }, 'Tirar diminui: o pedaço sai, não entra.'],
+    [{ tirou: true, registro: [50] }, 'Tirar diminui.'],
+    [{ tirou: true, registro: [20] }, 'Confira: a área toda, 6 linhas de 7, menos o pedaço.'],
   ],
   '18-1': [
     [
@@ -390,7 +393,7 @@ const RESPOSTAS: Readonly<Record<string, readonly (readonly number[])[]>> = {
   '16-1': [[3], [0]],
   '16-2': [[2]],
   '17-1': [[20], [20]],
-  '17-2': [[51]],
+  '17-2': [[39]],
   '18-1': [[18], [17]],
   '18-2': [[14]],
 }
@@ -600,6 +603,7 @@ describe('Realizador, módulo 3 (aulas 13 a 18): o caso próprio', () => {
       expect(lacunas.map((l) => l.certo)).toEqual(respostas.map((r) => r.at(-1) as number))
       // Cada texto, com a primeira lacuna cuja resposta ele não pode dizer.
       const textos: (readonly [string, number])[] = [
+        [item.prompt, 0],
         ...item.hints.map((t) => [t, 0] as const),
         [cfg(item).previsao.pergunta, 0],
         ...cfg(item).previsao.opcoes.map((t) => [t, 0] as const),

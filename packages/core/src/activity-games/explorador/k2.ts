@@ -845,10 +845,8 @@ export const tabelaFalaComeco = (config: Pick<TabelaConfig, 'proibido'>) =>
 export function tabelaFalaPronta(
   config: Pick<TabelaConfig, 'simbolos' | 'molduras' | 'proibido' | 'contas'>,
 ) {
-  const s = config.simbolos.length
-  const m = config.molduras.length
-  if (!config.proibido)
-    return `Tabela pronta: ${s} linhas de ${m}. Registro: ${s} × ${m} é igual a quanto?`
+  // Sem a conta pronta (“5 linhas de 3… 5 × 3 é igual a quanto?”): o registro já a mostra.
+  if (!config.proibido) return 'Tabela pronta. Complete o registro: quantos pares ao todo?'
   return config.contas[0] === 'todos'
     ? 'Tabela pronta. Registro: quantos pares há ao todo, contando o proibido?'
     : 'Tabela pronta. Quantos pares podem ser feitos?'

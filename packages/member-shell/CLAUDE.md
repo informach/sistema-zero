@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O Faça você de Matemática, Explorador ao Realizador, no tablet deitado (22/12/2026)
+
+Régua: `docs/aulas-interativas/REVISAO-DAS-EXPERIENCIAS.md`; os dados e as falas moram no core (seção de mesmo
+assunto no CLAUDE.md de lá). Nos componentes de `activity-library/games/explorador/`:
+- O número que é a resposta de uma lacuna anterior não aparece no registro antes de ela ser registrada (fica
+  "__"): tabela, área, guardar e vistas do Construtor (`k*`) e a pirâmide (`n2-piramide`, "__ ÷ 3"). A régua
+  do unidade esconde o último número até trocar os quilos.
+- `kit-aulas.tsx`: a previsão (`PrevisaoAula`) com três opções ou pergunta longa fica mais baixa (`denso`), e o
+  selo da previsão quebra em duas linhas; `k2-area` ajusta a casa da malha ao espaço (`areaCasa`, até 10 × 10);
+  `k3-caixas` cabe com 6 caixas e mais de 8 peças; `k5-tempo` põe a lacuna depois do rótulo.
+- Medido na prévia (`?curso=<faixa>&aula=N[&momento=2]` do `serve.ts` do community-kids) a 1024 × 768: os 446
+  momentos com o balão em até duas linhas e nada vazando nem rolando dentro do tabuleiro.
+
 ## O Faça você de Educação financeira, Explorador ao Realizador (22/12/2026)
 
 - `explorador/aula-ct-financas.tsx` (Construtor ao Realizador): duas caixas, `.ct-dados` (consulta e

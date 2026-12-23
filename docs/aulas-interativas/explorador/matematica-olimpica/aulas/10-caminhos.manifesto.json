@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Leve o lápis até a estrela. Só vale para a direita ou para cima.",
+                "prompt": "Desenhe um caminho do lápis até a estrela.",
                 "hints": [
                   "Toque no ponto ao lado: para a direita ou para cima.",
                   "Cada risco entre dois pontos é um passo."
@@ -71,7 +71,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ache TODOS os caminhos até a estrela. Cada um vai para a galeria.",
+                "prompt": "Ache todos os caminhos diferentes até a estrela. Cada um vai para a galeria.",
                 "hints": [
                   "Comece pelos caminhos que sobem primeiro. Depois os que sobem no meio.",
                   "Cada caminho tem 2 passos para a direita e 2 para cima."

@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-1. **Como no vídeo:** Leve o lápis até a estrela. Só vale para a direita ou para cima. Rever: “No vídeo: fazer curva não deixa o caminho mais longo.”
-2. **Agora outro caso:** Ache TODOS os caminhos até a estrela. Cada um vai para a galeria. Rever: “No vídeo: para não esquecer nenhum, eu penso em quando ela sobe: logo no começo, no meio ou no fim.”
+1. **Como no vídeo:** Desenhe um caminho do lápis até a estrela. Rever: “No vídeo: fazer curva não deixa o caminho mais longo.”
+2. **Agora outro caso:** Ache todos os caminhos diferentes até a estrela. Cada um vai para a galeria. Rever: “No vídeo: para não esquecer nenhum, eu penso em quando ela sobe: logo no começo, no meio ou no fim.”
 
 **Verificação da apostila:** Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem? Referência para quem acompanha: Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15.
 

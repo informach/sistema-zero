@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
 1. **Como no vídeo:** Três colunas de cubinhos, apoiadas na mesa. Quantos cubinhos há? Escolha uma vista. Rever: “No vídeo: de cima aparece só o topo de cada pilha.”
-2. **Agora outro caso:** Agora colunas de 4, 6 e 3. Quantos cubinhos há ao todo? Use as vistas e o teclado. Rever: “No vídeo: a vista de frente mostra a altura de cada pilha.”
+2. **Agora outro caso:** Agora as colunas cresceram. Quantos cubinhos há ao todo? Descubra pelas vistas. Rever: “No vídeo: a vista de frente mostra a altura de cada pilha.”
 
 **Verificação da apostila:** Uma construção tem três colunas de alturas 4, 5 e 6, todas apoiadas na mesa e completas. Quantos cubinhos há? Referência para quem acompanha: Somando as alturas: 4+5+6=15.
 

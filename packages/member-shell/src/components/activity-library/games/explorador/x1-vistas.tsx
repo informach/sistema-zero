@@ -642,8 +642,10 @@ export function VistasGame({
           certa={passou}
           disabled={parado}
           onPick={(n) => decide({ ...play, resposta: n })}
-          largura={m1 ? 130 : 98}
-          gap={14}
+          largura={m1 ? 130 : 96}
+          gap={m1 ? 14 : 12}
+          fonte={m1 ? 54 : 46}
+          folga={m1 ? 16 : 10}
           style={{ position: 'absolute', left: 708, top: 264 }}
         />
       )}

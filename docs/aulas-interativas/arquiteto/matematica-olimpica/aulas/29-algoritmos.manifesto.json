@@ -84,7 +84,7 @@
                           "fala": "O × 3 foi o 1º passo. Do fim para o começo, o − 7 vem antes."
                         }
                       ],
-                      "outro": "Confira: 32 mais 7."
+                      "outro": "Desfaça o − 7 com a operação contrária."
                     },
                     {
                       "certo": 13,
@@ -98,14 +98,14 @@
                           "fala": "Desfazer o × 3 é dividir por 3, não somar 3."
                         }
                       ],
-                      "outro": "Reparta 39 em 3 partes iguais."
+                      "outro": "Desfaça o × 3 com a operação contrária."
                     },
                     {
                       "certo": 32,
                       "erros": [
                         {
                           "valor": 39,
-                          "fala": "Falta o − 7: 13 × 3 dá 39, e depois tira 7."
+                          "fala": "Falta o − 7: a máquina tira 7 depois do × 3."
                         },
                         {
                           "valor": 46,

@@ -1,3 +1,4 @@
+import { ARQ_SEMELHANCA_PEDIDO_CURTO } from './q1'
 import type { CasosDoRealizador } from './realizador-casos'
 
 /**
@@ -202,7 +203,7 @@ export const CASOS_RV6: CasosDoRealizador = {
   // chega a (9, 10): o a passou pelo 9 do alvo e o b não.
   32: [
     {
-      prompt: 'Comece com 13 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes e tente chegar a 6.',
+      prompt: 'Cada jogada põe 2 ou tira 2. Jogue 4 vezes e tente chegar ao alvo.',
       hints: ['Jogue e olhe o histórico: o que todos os números têm em comum?'],
       config: { montes: [13], alvo: [6], jogadas: 4, lacunas: [1, 1], semAntecipar: true },
       solution: {
@@ -274,7 +275,7 @@ export const CASOS_RV6: CasosDoRealizador = {
       },
     },
     {
-      prompt: 'Agora dois montes: a = 5 e b = 14. Passe 1 de b para a, 4 vezes. Alvo: (9, 11).',
+      prompt: 'Agora dois montes. Passe 1 de b para a, 4 vezes, e tente chegar ao alvo.',
       hints: ['Some cada dupla do histórico. Essa soma muda quando você passa 1?'],
       config: { montes: [5, 14], alvo: [9, 11], jogadas: 4, lacunas: [2, 2] },
       solution: {
@@ -282,18 +283,18 @@ export const CASOS_RV6: CasosDoRealizador = {
           {
             certo: 19,
             erros: [
-              { valor: 70, fala: 'Aqui é somar, não multiplicar: 5 mais 14.' },
+              { valor: 70, fala: 'Aqui é somar, não multiplicar.' },
               { valor: 9, fala: 'Esse é o a de agora. Some a 1ª dupla do histórico.' },
             ],
-            outro: 'Some as duas quantidades da 1ª dupla: 5 e 14.',
+            outro: 'Some as duas quantidades da 1ª dupla do histórico.',
           },
           {
             certo: 20,
             erros: [
-              { valor: 19, fala: 'Essa é a soma do começo. Agora some o alvo: 9 mais 11.' },
-              { valor: 99, fala: 'Aqui é somar, não multiplicar: 9 mais 11.' },
+              { valor: 19, fala: 'Essa é a soma do começo. Agora some os dois números do alvo.' },
+              { valor: 99, fala: 'Aqui é somar, não multiplicar.' },
             ],
-            outro: 'Confira: some 9 e 11.',
+            outro: 'Confira: some os dois números do alvo.',
           },
         ],
         explanation: 'Isso! A soma fica sempre 19, e (9, 11) soma 20. Não dá para chegar.',
@@ -497,6 +498,40 @@ export const CASOS_RV6: CasosDoRealizador = {
   // maior, o final ainda fica abaixo? A situação do momento 2 é o aluguel de trás para frente.
   34: [
     {
+      // Revisão do Faça você: as falas e os retornos não dão mais a conta pronta da lacuna seguinte
+      // ("Agora 300 + 60", "Agora 360 − 90", "Confira: 360 menos os 90").
+      solution: {
+        registro: [
+          {
+            certo: 60,
+            erros: [
+              { valor: 30, fala: '30 é 10%, uma coluna só. 20% são duas colunas.' },
+              { valor: 20, fala: '20 é a taxa, não o valor. Cada coluna vale 10% de 300.' },
+            ],
+            outro: 'Cada coluna é 10% de 300. Quanto valem duas?',
+          },
+          { certo: 360, outro: 'Confira: o valor de antes mais o aumento.' },
+          {
+            certo: 90,
+            erros: [{ valor: 75, fala: '75 é 25% de 300. Os 25% são do novo valor, 360.' }],
+            outro: '25% é um quarto da barra nova. Quanto vale cada quarto?',
+          },
+          {
+            certo: 270,
+            erros: [{ valor: 285, fala: '285 tira 25% de 300. A base agora é o novo valor.' }],
+            outro: 'Confira: o novo valor menos o que saiu.',
+          },
+        ],
+        falas: [
+          'A barra toda é 100% = 300. Aumente 20%: toque nas colunas novas.',
+          'Duas colunas novas: 20%. Quanto é 20% de 300? Use o teclado.',
+          'Isso: 20% de 300 é 60. Quanto ficou depois do aumento?',
+          '300 aumentou para 360. A base mudou: toque em Nova barra.',
+          'Agora 100% são 360. Tire 25%, um quarto: toque num quarto da barra.',
+          'Você tirou um quarto. Quanto é 25% de 360?',
+          'Isso: um quarto de 360 é 90. Quanto sobrou?',
+        ],
+      },
       prever: {
         pergunta: '300 sobe 20% e depois desce 25%. O final fica acima ou abaixo de 300?',
         opcoes: ['Acima', 'Igual', 'Abaixo'],
@@ -504,12 +539,13 @@ export const CASOS_RV6: CasosDoRealizador = {
       },
     },
     {
-      prompt: 'Agora 520 aumenta 30% e depois perde 25% do novo valor. Use a barra.',
+      prompt: 'Comece pelo aumento: toque nas colunas novas da barra.',
       hints: [
         'Primeiro aumente, depois faça a nova barra e tire um quarto dela.',
         'Os 25% são do novo valor, não de 520.',
       ],
-      config: { base: 520, aumento: 30 },
+      // O plano do protótipo dizia "Aumentar 20%"; aqui o aumento é de 30%.
+      config: { base: 520, aumento: 30, plano: ['Aumentar 30%', 'Nova base', 'Tirar 25%'] },
       solution: {
         registro: [
           {
@@ -524,7 +560,7 @@ export const CASOS_RV6: CasosDoRealizador = {
           },
         ],
         falas: [
-          'Agora 520 aumenta 30% e depois perde 25% do novo valor. Use a barra.',
+          'Comece pelo aumento: toque nas colunas novas da barra.',
           'Três colunas: 30% a mais. Agora a base mudou: toque em Nova barra.',
           'A barra nova é o novo valor. Tire 25%, um quarto: toque num quarto.',
           'Agora digite o resultado: quanto ficou?',
@@ -726,10 +762,10 @@ export const CASOS_RV6: CasosDoRealizador = {
   // o isósceles 10-10-16 (base 16, altura 6: área 48 → 192).
   36: [
     {
-      prompt:
-        'O maior é o menor, de área 60, ampliado e girado. Toque num lado do menor e no lado que corresponde a ele no maior.',
+      // A fala do começo curta (`pedidoCurto`, `q1.ts`): a mesma depois de recomeçar.
+      prompt: ARQ_SEMELHANCA_PEDIDO_CURTO,
       hints: ['Ligue cada lado do menor ao lado do maior que é o dobro dele.'],
-      config: { figura: 'retangulo-8-15-17' },
+      config: { figura: 'retangulo-8-15-17', pedidoCurto: true },
       solution: {
         areaMaior: 240,
         registro: [

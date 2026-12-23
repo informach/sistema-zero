@@ -385,8 +385,7 @@ export const CASOS_WV6: CasosDoVisionario = {
   // elevar os dois lados ao quadrado (o domínio decide) e duas pistas proporcionais.
   27: [
     {
-      prompt:
-        'Duas peças iguais e mais 8 cubinhos equilibram 14. Tire 8 cubinhos dos dois lados, um de cada vez.',
+      prompt: 'Tire os 8 cubinhos soltos dos dois lados, um de cada vez.',
       hints: ['Um cubinho de cada lado por vez: assim a balança continua reta.'],
       config: {
         soltas: 8,
@@ -531,7 +530,7 @@ export const CASOS_WV6: CasosDoVisionario = {
   // a mediana fica 12 e a média vai a 16, passando da mediana.
   28: [
     {
-      prompt: 'As medidas são 15, 4 e 11. Ponha as barras em ordem: a menor à esquerda.',
+      prompt: 'Ponha as barras em ordem: a menor à esquerda.',
       config: { medidas: [15, 4, 11] },
       solution: {
         registro: [
@@ -550,7 +549,7 @@ export const CASOS_WV6: CasosDoVisionario = {
           },
         ],
         falas: [
-          'As medidas são 15, 4 e 11. Ponha as barras em ordem: a menor à esquerda.',
+          'Ponha as barras em ordem: a menor à esquerda.',
           'Em ordem! Complete o registro: 4, quanto, 15?',
           'A fila em ordem está completa. E qual é a mediana?',
         ],
@@ -591,7 +590,7 @@ export const CASOS_WV6: CasosDoVisionario = {
       },
     },
     {
-      prompt: 'A fila 2, 12, 13 já está em ordem. Toque em “O 13 virou 34” e veja a barra mudar.',
+      prompt: 'A fila já está em ordem. Toque em “O 13 virou 34” e veja a barra mudar.',
       hints: ['Olhe a barra do meio. Para a média, some as três de agora e reparta em 3.'],
       config: { medidas: [2, 12, 13], muda: { barra: 2, para: 34 } },
       solution: {
@@ -615,13 +614,13 @@ export const CASOS_WV6: CasosDoVisionario = {
               { valor: 9, fala: '9 era a média de antes. Agora a ponta é 34, não 13.' },
               { valor: 12, fala: '12 é a mediana. A média é a soma repartida em 3.' },
             ],
-            outro: 'Confira: 2 + 12 + 34, e depois divida por 3.',
+            outro: 'Confira: some as três medidas de agora e divida por 3.',
           },
         ],
         falas: [
-          'A fila 2, 12, 13 já está em ordem. Toque em “O 13 virou 34” e veja a barra mudar.',
+          'A fila já está em ordem. Toque em “O 13 virou 34” e veja a barra mudar.',
           'O 13 virou 34! A fila continua em ordem. Qual é a mediana agora?',
-          'A mediana ficou 12. E a média? Some 2 + 12 + 34 e reparta em 3.',
+          'A mediana ficou 12. E a média das três medidas de agora?',
         ],
         explanation: 'A mediana ficou 12. A média foi de 9 para 16 e passou da mediana.',
       },

@@ -76,7 +76,7 @@
                           "fala": "29 é o último número. Some todos, de 21 a 29."
                         }
                       ],
-                      "outro": "Some de novo: 21 + 29, 22 + 28… dá para juntar de 50 em 50."
+                      "outro": "Some de novo: junte o primeiro com o último, o segundo com o penúltimo…"
                     },
                     {
                       "certo": 75,
@@ -102,7 +102,7 @@
                           "fala": "Repartir em 3 é dividir em 3 partes iguais."
                         }
                       ],
-                      "outro": "Reparta 225 em 3 partes iguais."
+                      "outro": "Reparta a soma de todos entre as 3 linhas."
                     }
                   ],
                   "explanation": "Isso! De 21 a 29 a soma é 225, e cada linha, coluna e diagonal soma 225 ÷ 3 = 75.",

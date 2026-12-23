@@ -1,6 +1,6 @@
 # Aula 2 · Tempo, unidades e escalas
 
-Calcular quanto tempo passa entre dois horários andando até a hora cheia, lembrando que uma hora tem sessenta minutos. · Faça você: A sessão começa às 8h20 e termina às 10h10. Ande pela linha até a bandeira. Depois, outro caso: Agora começa às 8h30 e termina às 10h10. Ande e depois digite o total. · Plano do jogo: Até a hora cheia · Horas inteiras · Minutos que faltam · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Calcular quanto tempo passa entre dois horários andando até a hora cheia, lembrando que uma hora tem sessenta minutos. · Faça você: Quanto dura a sessão? Ande pela linha até a bandeira. Depois, outro caso: Agora outro horário. Ande até a bandeira e digite quanto durou. · Plano do jogo: Até a hora cheia · Horas inteiras · Minutos que faltam · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/02-tempo-e-medidas.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

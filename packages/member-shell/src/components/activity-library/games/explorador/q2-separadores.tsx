@@ -447,7 +447,9 @@ export function ArqSeparadoresGame({
 
       <div className="flex flex-col" style={{ ...em(m1 ? 776 : 766, 82, 360), gap: 2, zIndex: 6 }}>
         <span style={{ ...BALOO, fontSize: 26, lineHeight: 1.1, color: tema.deep }}>
-          {`${arqTotalDeObjetos(config)} objetos iguais, 3 caixas`}
+          {arqTotalDeObjetos(config) === 1
+            ? '1 objeto, 3 caixas'
+            : `${arqTotalDeObjetos(config)} objetos iguais, 3 caixas`}
         </span>
         <span style={{ ...NUNITO, fontSize: 18, color: '#46536e' }}>
           {reserva ? `pelo menos ${reserva} em cada` : 'caixa vazia vale'}

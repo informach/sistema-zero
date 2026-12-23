@@ -1,6 +1,6 @@
 # Aula 6 · Compor sem perder a geometria
 
-Contar os cubinhos de um bloco por camadas, sem esquecer os escondidos, e cobrir um tabuleiro com peças de dois quadradinhos sem buraco. · Faça você: Um bloco de 6, por 2, por 2. Quantos cubinhos tem uma camada? Use as vistas. Depois, outro caso: Cubra o tabuleiro 4 por 6 com dominós. Toque numa casa para pôr uma peça. · Plano do jogo: Uma camada · Quantas camadas · O bloco todo · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Contar os cubinhos de um bloco por camadas, sem esquecer os escondidos, e cobrir um tabuleiro com peças de dois quadradinhos sem buraco. · Faça você: Quantos cubinhos tem uma camada? Use as vistas para ver. Depois, outro caso: Cubra o tabuleiro todo com dominós, sem deixar buraco. · Plano do jogo: Uma camada · Quantas camadas · O bloco todo · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/06-composicao-de-figuras.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

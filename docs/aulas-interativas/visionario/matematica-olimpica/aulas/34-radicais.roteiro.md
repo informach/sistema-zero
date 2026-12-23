@@ -52,7 +52,7 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira.
 
-1. **Como no vídeo:** √120: cresça o quadrado até passar de 120 quadradinhos. Toque em + borda, ou arraste o canto. Rever: “No vídeo: se a ao quadrado cabe em n e a mais um ao quadrado passa, a raiz de n fica entre a e a mais um.”
+1. **Como no vídeo:** Cresça o quadrado até passar de 120: toque em + borda ou arraste o canto. Rever: “No vídeo: se a ao quadrado cabe em n e a mais um ao quadrado passa, a raiz de n fica entre a e a mais um.”
 2. **Agora outro caso:** Agora 200 quadradinhos. Cresça até passar e ache o menor inteiro. Rever: “No vídeo: o menor inteiro é o lado do maior quadrado que cabe.”
 
 **Verificação da apostila:** A raiz quadrada de 37 fica estritamente entre quais inteiros consecutivos? Informe o menor. Referência para quem acompanha: 36<37<49, então a raiz fica entre 6 e 7.

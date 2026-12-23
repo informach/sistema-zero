@@ -132,7 +132,7 @@ test('C01 M1: o 3 na centena volta com o porquê; 4, 3 e 0 montam 430; 7 soma os
   await game.tap('Cartão 0')
   await game.tap('Casa das unidades')
   expect(await game.check()).toMatchObject({
-    feedback: 'Agora complete o registro: 400 + 30 + 0 é igual a quanto? Use o teclado.',
+    feedback: 'Número montado. Agora complete o registro: quanto dá ao todo? Use o teclado.',
     marks: ['etapa-3'],
   })
   expect(game.teclado()).not.toBeNull()
@@ -360,7 +360,7 @@ test('C05 M1: a caixa fica; o lado que subiu recusa; só as caixas contra 10; 14
   await game.tap('Peça pequena, prato da direita')
   expect(game.decided()).toBe(1)
   expect(await game.check()).toMatchObject({
-    feedback: 'Igual! Ficaram só as caixas contra 10. Complete: 12 − 2 é quanto?',
+    feedback: 'Igual! Ficaram só as caixas. Complete: 12 − 2 é quanto?',
   })
   await game.digita(14)
   const errado = await game.check()
@@ -368,7 +368,7 @@ test('C05 M1: a caixa fica; o lado que subiu recusa; só as caixas contra 10; 14
   expect(errado.marks).toContain('direita')
   await game.digita(10)
   expect(await game.check()).toMatchObject({
-    feedback: 'Isso: as duas caixas valem 10. Agora reparta: 10 ÷ 2.',
+    feedback: 'Isso: as duas caixas valem 10. Agora reparta entre as duas.',
   })
   await game.digita(10)
   expect(await game.check()).toMatchObject({ feedback: '10 é para as duas caixas juntas.' })
@@ -392,7 +392,7 @@ test('C05 M2: o teclado já vem; 6 antes de tirar; tira 4 de cada lado; 8 é das
   expect(game.state().play).toMatchObject({ registro: [] })
   expect(game.decided()).toBe(2)
   expect(await game.check()).toMatchObject({
-    feedback: 'Igual! 2 caixas contra 8. Quanto vale cada caixa?',
+    feedback: 'Igual! Só as caixas de um lado. Quanto vale cada caixa?',
   })
   await game.tap('Peça pequena, prato da direita')
   expect(game.said.at(-1)).toBe('Agora digite quanto vale cada caixa.')

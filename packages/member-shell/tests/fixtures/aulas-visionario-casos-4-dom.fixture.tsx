@@ -275,9 +275,7 @@ test('V16 M2: prevê “Menos que 5”; a hipotenusa 61; 1 e 60 voltam; 11; a fr
   await game.tap('Lado: diagonal 61')
   expect(game.fala()).toBe('A diagonal 61 é a hipotenusa. Quanto mede o outro lado?')
   await game.digita(1)
-  expect(game.fala()).toBe(
-    '61 − 60 = 1 tira os lados. 1 × 1 = 1, e o quadrado do outro lado é 3721 − 3600.',
-  )
+  expect(game.fala()).toBe('61 − 60 = 1 tira os lados. O teorema tira os quadrados.')
   await game.digita(60)
   expect(game.fala()).toBe('60 é o lado que já está no retângulo. Falta o outro lado.')
   await game.digita(11)
@@ -396,7 +394,7 @@ test('V19 M1: prevê “Mais perto de 1”; 56 e 30 voltam; 40; a fração por t
   await game.tap('Etiqueta do lado: cateto 32')
   expect(game.said.at(-1)).toBe(visTrigFala.antes)
   await game.digita(56)
-  expect(game.fala()).toBe('32 + 24 soma os lados: 56 × 56 = 3136, não 1600.')
+  expect(game.fala()).toBe('32 + 24 soma os lados. A hipotenusa vem da soma dos quadrados.')
   await game.digita(30)
   expect(game.fala()).toBe(
     'A hipotenusa fica de frente para o ângulo reto: é o maior lado, maior que 32.',

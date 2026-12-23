@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões.
 
-1. **Como no vídeo:** O treino começa às 13h40 e dura 140 minutos. Em quantos minutos passa das 14h? Ande até as 14h. Rever: “No vídeo: a hora cheia divide o intervalo em dois pedaços, antes dela e depois dela.”
-2. **Agora outro caso:** O torneio começa às 16h35 e dura 125 minutos. Em quantos minutos passa das 17h? Rever: “No vídeo: conte o pedaço até o marco e tire esse pedaço da duração inteira.”
+1. **Como no vídeo:** O treino das 13h40 dura 140 minutos. Quanto dele fica depois das 14h? Ande até as 14h. Rever: “No vídeo: a hora cheia divide o intervalo em dois pedaços, antes dela e depois dela.”
+2. **Agora outro caso:** O torneio das 16h35 dura 125 minutos. Quanto dele fica depois das 17h? Rever: “No vídeo: conte o pedaço até o marco e tire esse pedaço da duração inteira.”
 
 **Verificação da apostila:** Um evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h? Referência para quem acompanha: Faltam 15 minutos para as dez. Restam 90−15=75 minutos.
 

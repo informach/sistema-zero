@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Escala 1 : 2000. Leve a régua até o começo do segmento, ou toque nela.",
+                "prompt": "Leve a régua até o começo do segmento.",
                 "hints": [
                   "Ponha o 0 da régua no começo do segmento.",
                   "Cada cm do mapa vale 2000 cm de verdade. E 100 cm = 1 m."
@@ -85,10 +85,10 @@
                     }
                   ],
                   "falas": [
-                    "Escala 1 : 2000. Leve a régua até o começo do segmento, ou toque nela.",
+                    "Leve a régua até o começo do segmento.",
                     "O 0 está no começo. Quanto mede o segmento no mapa?",
                     "Isso: 3 cm. Cada cm do mapa vale 2000 cm de verdade. Toque em cada cm.",
-                    "Três cm: complete o registro. 3 × 2000 é igual a quanto?",
+                    "Três cm: complete o registro. Quantos cm de verdade?",
                     "Isso: 6000 cm. Agora passe para metros: 100 cm = 1 m."
                   ],
                   "explanation": "Isso! 3 × 2000 cm = 6000 cm, que são 60 m."
@@ -149,7 +149,7 @@
                           "fala": "1 m tem 100 cm, não 1000."
                         }
                       ],
-                      "outro": "Cada 100 cm é 1 m. Quantos 100 cabem em 12000?"
+                      "outro": "Primeiro os centímetros de verdade; depois, cada 100 cm é 1 m."
                     }
                   ],
                   "falas": [

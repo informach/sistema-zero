@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Qual é o resto de 1125 dividido por 7? Tire grupos de 7 do estoque.",
+                "prompt": "Qual é o resto? Tire grupos de 7 do estoque.",
                 "hints": [
                   "Comece pelos grupos grandes.",
                   "Quando não couber, passe para os menores."
@@ -51,7 +51,8 @@
                     }
                   ],
                   "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
-                  "tema": "#a51957"
+                  "tema": "#a51957",
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_divisao",
@@ -65,15 +66,15 @@
                         },
                         {
                           "valor": 106,
-                          "fala": "Cada toque do meio são 10 grupos. Veja o contador de grupos."
+                          "fala": "Cada toque do meio são 10 grupos. Some os grupos das etapas."
                         },
                         {
                           "valor": 7,
-                          "fala": "Cada toque do meio são 10 grupos. Veja o contador de grupos."
+                          "fala": "Cada toque do meio são 10 grupos. Some os grupos das etapas."
                         },
                         {
                           "valor": 16,
-                          "fala": "Cada toque do meio são 10 grupos. Veja o contador de grupos."
+                          "fala": "Cada toque do meio são 10 grupos. Some os grupos das etapas."
                         },
                         {
                           "valor": 5,
@@ -98,7 +99,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 950 dividido por 6. Tire os grupos e digite só o resto.",
+                "prompt": "Agora tire os grupos e digite só o resto.",
                 "hints": ["Tire 100 grupos de 6, depois grupos de 10, depois de 1. O que sobra?"],
                 "config": {
                   "mechanic": "aula_con_divisao",

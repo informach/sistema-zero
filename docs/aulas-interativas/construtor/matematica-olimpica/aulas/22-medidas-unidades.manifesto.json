@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A caixa aguenta 6 kg e já tem 5650 g. Primeiro, tudo em gramas: 6 kg são quantos gramas?",
+                "prompt": "Primeiro, tudo em gramas: 6 kg são quantos gramas?",
                 "hints": [
                   "1 kg são 1000 g.",
                   "Ponha pesos até o ponteiro chegar na linha vermelha."
@@ -103,7 +103,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora aguenta 3 kg e já tem 2475 g. Quantos gramas ainda cabem?",
+                "prompt": "Agora outra caixa. Quantos gramas ainda cabem nela?",
                 "hints": ["Primeiro passe os quilos para gramas.", "Depois complete até a linha."],
                 "config": {
                   "mechanic": "aula_con_unidade",

@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Estrela, círculo, quadrado... Qual fica na posição 38? Primeiro toque no bloco que se repete.",
+                "prompt": "Qual símbolo fica na posição 38? Primeiro toque no bloco que se repete.",
                 "hints": [
                   "Pule de bloco em bloco sem passar do 38. Depois veja quantas posições sobram."
                 ],
@@ -129,9 +129,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora o bloco começa no círculo. Qual fica na posição 42? Pule blocos e escolha o símbolo.",
+                "prompt": "Agora o bloco começa no círculo. Qual símbolo fica na posição 42?",
                 "hints": [
-                  "Pule blocos sem passar do 42 e veja o que sobra. Sobra zero quer dizer que a posição fecha um bloco."
+                  "Pule blocos sem passar do 42 e veja o que sobra. Se não sobrar nada, onde a posição cai no bloco?"
                 ],
                 "config": {
                   "mechanic": "aula_con_ciclo",

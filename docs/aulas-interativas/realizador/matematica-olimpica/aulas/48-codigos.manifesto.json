@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Duas peças iguais e mais 5 cubinhos equilibram 17. Tire 5 cubinhos dos dois lados, um de cada vez.",
+                "prompt": "Duas peças e 5 cubinhos equilibram 17. Tire 5 cubinhos de cada prato, alternando.",
                 "hints": [
                   "Alterne: um cubinho do prato das peças, um do outro prato. A balança fica reta."
                 ],
@@ -87,11 +87,11 @@
                       "erros": [
                         {
                           "valor": 12,
-                          "fala": "12 é das duas peças juntas. Reparta o 12 nas duas."
+                          "fala": "12 é das duas peças juntas. Quanto vale uma só?"
                         },
                         {
                           "valor": 24,
-                          "fala": "24 é 12 vezes 2. Repartir é dividir: 12 em 2 partes iguais."
+                          "fala": "24 é 12 vezes 2. Repartir é dividir em partes iguais."
                         },
                         {
                           "valor": 5,

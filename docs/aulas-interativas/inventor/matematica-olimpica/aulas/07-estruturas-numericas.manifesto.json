@@ -68,7 +68,7 @@
                           "fala": "48 vem depois. Qual vem logo depois de 24?"
                         }
                       ],
-                      "outro": "A toca a cada 12 s: some 12 ao 24."
+                      "outro": "A toca a cada 12 s. Qual toque vem depois do 24?"
                     },
                     {
                       "certo": 36,
@@ -168,7 +168,7 @@
                         },
                         {
                           "valor": 24,
-                          "fala": "A toca aos 16, 32, 48: não toca aos 24."
+                          "fala": "A toca de 16 em 16: não toca aos 24."
                         },
                         {
                           "valor": 40,
@@ -180,8 +180,8 @@
                   ],
                   "toques": {
                     "ambos": "Também é encontro, mas antes já tocaram juntos.",
-                    "soA": "A toca aos {n}, mas B não: B toca aos 24, 48, 72.",
-                    "soB": "B toca aos {n}, mas A não: A toca aos 16, 32, 48."
+                    "soA": "A toca aos {n}, mas B não. Olhe a trilha de B.",
+                    "soB": "B toca aos {n}, mas A não. Olhe a trilha de A."
                   },
                   "explanation": "48 s! É o primeiro número que está nas duas listas.",
                   "previsao": 0,

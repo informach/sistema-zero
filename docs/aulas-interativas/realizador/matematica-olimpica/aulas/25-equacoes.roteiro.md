@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-1. **Como no vídeo:** Juntos são 31; o maior tem o pedaço 17 a mais. Tire o pedaço: arraste, toque nele ou no botão. Rever: “No vídeo: sem o pedaço da diferença, sobram duas partes iguais.”
-2. **Agora outro caso:** Agora somam 38 e a diferença é 12. Tire o pedaço e descubra o maior. Rever: “No vídeo: somando as duas equações, o menor desaparece.”
+1. **Como no vídeo:** Tire o pedaço da diferença: arraste, toque nele ou use o botão. Rever: “No vídeo: sem o pedaço da diferença, sobram duas partes iguais.”
+2. **Agora outro caso:** Agora soma 38 e diferença 12. Comece tirando o pedaço. Rever: “No vídeo: somando as duas equações, o menor desaparece.”
 
 **Verificação da apostila:** Dois números somam 8; a diferença entre o maior e o menor é 0. Qual é o maior? Referência para quem acompanha: Somando as equações, duas vezes o maior é 8; maior=4.
 

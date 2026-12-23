@@ -191,7 +191,7 @@ const codigo = defineExplorador(
         if (e < soltas || d < soltas)
           return xnotYet(
             e === d
-              ? `Tire ${soltas} cubinhos dos dois lados, um de cada vez.`
+              ? 'Tire um cubinho de cada lado, até as peças ficarem sozinhas.'
               : 'A balança inclinou. Tire o mesmo do outro lado.',
             `Tirou ${e} e ${d}.`,
             e === d ? [] : [e > d ? 'prato-1' : 'prato-0'],
@@ -199,7 +199,7 @@ const codigo = defineExplorador(
         const r = play.resposta
         if (r === null)
           return xnotYet(
-            `Tirou ${soltas} dos dois lados: 2 peças valem ${resto}. Quanto vale cada peça?`,
+            'Ficaram só as peças. Quanto vale cada uma?',
             'Tirou dos dois lados; falta a carta.',
             ['etapa-2'],
           )

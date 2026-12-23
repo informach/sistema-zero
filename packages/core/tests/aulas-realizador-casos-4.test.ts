@@ -263,7 +263,10 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     [{ novas: 2, registro: [99] }, 'Cada coluna é 10% de 650. Quanto valem duas?'],
     [{ novas: 2, registro: [130, 670] }, 'Somou 20, mas o aumento é 20% de 650, em reais.'],
     [{ novas: 2, registro: [130, 520] }, 'Isso tira 20%. A barra ganhou colunas: some o aumento.'],
-    [{ novas: 2, registro: [130, 700] }, 'Confira: 650 mais o aumento que você achou.'],
+    [
+      { novas: 2, registro: [130, 700] },
+      'Confira: some ao valor de antes o aumento que você achou.',
+    ],
     [
       { ...porcento1, registro: [130, 780, 130] },
       'Esse é o aumento. Agora os 25% são do novo valor, a barra nova.',
@@ -299,7 +302,10 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
       { ...escala, registro: [2400] },
       'Faltou um zero? Confira quanto vale cada um dos cm do segmento.',
     ],
-    [{ ...escala, registro: [123] }, 'Olhe o contador: quatro cm de 6000 cm cada.'],
+    [
+      { ...escala, registro: [123] },
+      'Olhe o contador: quanto vale, de verdade, cada cm do segmento?',
+    ],
     [{ ...escala, registro: [24000, 24000] }, 'Isso está em centímetros. A pergunta pede metros.'],
     [{ ...escala, registro: [24000, 2400] }, '1 m tem 100 cm, não 10.'],
     [{ ...escala, registro: [24000, 24] }, '1 m tem 100 cm, não 1000.'],
@@ -339,7 +345,10 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     ],
   ],
   '22-2': [
-    [{ testes: [0], registro: [9] }, '9 é 4 × 2 + 1, mas ainda dá uma volta no relógio de 6.'],
+    [
+      { testes: [0], registro: [9] },
+      '9 é 4 × 2 + 1, mas o resto por 6 nunca passa de 5. Olhe onde o ponteiro parou.',
+    ],
     [{ testes: [0], registro: [5] }, '5 são as voltas completas. O resto é onde o ponteiro parou.'],
     [{ testes: [0], registro: [7] }, 'O resto por 6 vai de 0 a 5.'],
     [{ testes: [0], registro: [1] }, 'Olhe a casa onde o ponteiro parou.'],
@@ -390,10 +399,7 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
   ],
   '24-1': [
     [{ A: 2, registro: [55] }, '55 é 30 + 25, o passo de B. A toca a cada 15 s.'],
-    [
-      { A: 2, registro: [50] },
-      'Os toques de A vão de 15 em 15. Confira o toque que vem depois do 30.',
-    ],
+    [{ A: 2, registro: [50] }, 'Os toques de A vão de 15 em 15. Siga a trilha de A.'],
     [{ A: 5, B: 3, registro: [45, 375] }, '15 × 25 também é um encontro, mas não o primeiro.'],
     [{ A: 5, B: 3, registro: [45, 5] }, '5 divide os dois. A pergunta é quando tocam juntos.'],
     [{ A: 5, B: 3, registro: [45, 40] }, 'Somar não dá o encontro: 40 não é múltiplo de 15.'],
@@ -649,6 +655,7 @@ describe('Realizador, módulo 4 (aulas 19 a 24): o caso próprio', () => {
       const lacunas = [...(s.medida ? [s.medida] : []), ...(s.registro ?? [])]
       const escolhas = [...(s.conclusao ? [s.conclusao] : []), ...(s.desenho ? [s.desenho] : [])]
       const textos = [
+        item.prompt,
         ...item.hints,
         ...lacunas.flatMap((l) => [
           ...(l.erros ?? []).map((e) => e.fala),

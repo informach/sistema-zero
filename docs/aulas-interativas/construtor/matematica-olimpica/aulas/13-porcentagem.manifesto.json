@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A barra toda é 100% = 200. Aumente 20%: toque nas colunas novas.",
+                "prompt": "Aumente 20%: toque nas colunas novas.",
                 "hints": [
                   "Cada coluna da barra é 10% de 200.",
                   "Depois do aumento, a nova barra é o novo valor: tire um quarto dela."
@@ -78,13 +78,13 @@
                     }
                   ],
                   "falas": [
-                    "A barra toda é 100% = 200. Aumente 20%: toque nas colunas novas.",
+                    "Aumente 20%: toque nas colunas novas.",
                     "Duas colunas novas: 20%. Quanto é 20% de 200? Use o teclado.",
-                    "Isso: 20% de 200 é 40. Agora 200 + 40.",
+                    "Isso: 20% de 200 é 40. Quanto ficou depois do aumento?",
                     "200 aumentou para 240. A base mudou: toque em Nova barra.",
                     "Agora 100% são 240. Tire 25%, um quarto: toque num quarto da barra.",
                     "Você tirou um quarto. Quanto é 25% de 240?",
-                    "Isso: um quarto de 240 é 60. Agora 240 − 60."
+                    "Isso: um quarto de 240 é 60. Quanto sobrou?"
                   ],
                   "explanation": "Isso! 200 virou 240, e 25% de 240 é 60: sobram 180."
                 }
@@ -97,7 +97,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 400 aumenta 20% e depois perde 25% do novo valor. Use a barra.",
+                "prompt": "Agora outro valor. Siga o plano na barra e digite o resultado.",
                 "hints": [
                   "Primeiro aumente, depois faça a nova barra e tire um quarto dela.",
                   "Os 25% são do novo valor, não de 400."
@@ -120,11 +120,11 @@
                       "erros": [
                         {
                           "valor": 380,
-                          "fala": "Os 25% são do novo valor, 480, não de 400."
+                          "fala": "Os 25% são do novo valor, depois do aumento, não de 400."
                         },
                         {
                           "valor": 300,
-                          "fala": "Os 25% são do novo valor, 480, não de 400."
+                          "fala": "Os 25% são do novo valor, depois do aumento, não de 400."
                         },
                         {
                           "valor": 400,
@@ -135,11 +135,11 @@
                           "fala": "Esse é depois do aumento. Falta tirar 25%."
                         }
                       ],
-                      "outro": "Confira: 20% de 400 a mais, depois tire um quarto do novo valor."
+                      "outro": "Confira: primeiro o aumento, depois tire um quarto do novo valor."
                     }
                   ],
                   "falas": [
-                    "Agora 400 aumenta 20% e depois perde 25% do novo valor. Use a barra.",
+                    "Agora outro valor. Siga o plano na barra e digite o resultado.",
                     "Duas colunas: 20% a mais. Agora a base mudou: toque em Nova barra.",
                     "A barra nova é o novo valor. Tire 25%, um quarto: toque num quarto.",
                     "Agora digite o resultado: quanto ficou?"

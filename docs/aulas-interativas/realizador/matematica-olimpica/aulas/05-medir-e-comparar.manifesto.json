@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Fio A: 2 m. Fio B: 235 cm. Qual é a diferença, em cm? Siga o plano: comece trocando os metros.",
+                "prompt": "Qual é a diferença entre os fios, em cm? Comece trocando os metros por cm.",
                 "hints": [
                   "Primeiro tudo em cm: toque em cada bloco de 1 m. Depois alinhe os começos."
                 ],
@@ -59,7 +59,8 @@
                       "Porque a folga é sempre pequena.",
                       "As duas medidas estão em cm antes da conta."
                     ]
-                  }
+                  },
+                  "comeco": "Qual é a diferença entre os fios, em cm? Comece trocando os metros por cm."
                 },
                 "solution": {
                   "mechanic": "aula_rea_fios",
@@ -98,7 +99,7 @@
                           "fala": "200 é a medida de um fio. A pergunta é a diferença entre eles."
                         }
                       ],
-                      "outro": "Conte a sobra: de 200 cm até 235 cm."
+                      "outro": "Conte a sobra: quanto o fio B passa do fio A."
                     }
                   ],
                   "explanation": "Isso! 2 m são 200 cm. De 200 até 235 sobram 35 cm.",
@@ -127,7 +128,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 4 m e 432 cm. Troque os metros, alinhe os começos e diga a diferença em cm.",
+                "prompt": "Agora outros fios. Qual é a diferença, em cm? Comece pelos metros.",
                 "hints": ["Troque os metros por cm, alinhe os começos e leia a sobra."],
                 "config": {
                   "mechanic": "aula_rea_fios",
@@ -154,7 +155,8 @@
                       "Porque piso sempre vem em caixas de 6.",
                       "Porque 3 m é uma medida pequena."
                     ]
-                  }
+                  },
+                  "comeco": "Agora outros fios. Qual é a diferença, em cm? Comece pelos metros."
                 },
                 "solution": {
                   "mechanic": "aula_rea_fios",

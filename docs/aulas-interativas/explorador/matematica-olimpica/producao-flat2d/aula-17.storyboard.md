@@ -1,6 +1,6 @@
 # Aula 17 · Semanas, meses e intervalos de tempo
 
-Andar até a hora cheia para medir um intervalo e contar os dias sem contar o dia de partida. · Faça você: O evento começa às 9h45 e dura 90 minutos. Toque em +15 min para andar. Depois, outro caso: Hoje é segunda, dia 3. A festa é no dia 12. Ande uma casa por toque até a festa. · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Andar até a hora cheia para medir um intervalo e contar os dias sem contar o dia de partida. · Faça você: O evento dura 90 minutos. Toque em +15 min até ele acabar. Depois, outro caso: Quantos dias faltam para a festa? Ande uma casa por toque. · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/17-calendario.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

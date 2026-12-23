@@ -450,7 +450,7 @@ export const CASOS_QA4: CasosDoArquiteto = {
       },
     },
     {
-      prompt: 'Agora 5 A e 5 B. A 1ª ser A: 5/10. Tire uma A da urna.',
+      prompt: 'Agora 5 A e 5 B, e a chance da 1ª já está pronta. Tire uma A da urna.',
       config: { urna: 'ABBABAABBA' },
       solution: {
         fracoes: [
@@ -648,7 +648,7 @@ export const CASOS_QA4: CasosDoArquiteto = {
   // fica 15 e o alvo soma 16. No histórico, o a passa por 6 quando o b está em 9.
   22: [
     {
-      prompt: 'Comece com 11 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes e tente chegar a 6.',
+      prompt: 'Começando com 11 peças, cada jogada põe ou tira 2. Tente chegar a 6.',
       config: { montes: [11], alvo: [6] },
       solution: {
         registro: [
@@ -718,18 +718,18 @@ export const CASOS_QA4: CasosDoArquiteto = {
           {
             certo: 15,
             erros: [
-              { valor: 44, fala: 'Aqui é somar, não multiplicar: 4 mais 11.' },
-              { valor: 7, fala: 'Aqui é somar, não subtrair: 4 mais 11.' },
+              { valor: 44, fala: 'Aqui é somar, não multiplicar.' },
+              { valor: 7, fala: 'Aqui é somar, não subtrair.' },
             ],
-            outro: 'Some as duas quantidades da 1ª dupla: 4 e 11.',
+            outro: 'Some as duas quantidades da 1ª dupla do histórico.',
           },
           {
             certo: 16,
             erros: [
-              { valor: 15, fala: '15 é a soma do começo. Agora some o alvo: 6 mais 10.' },
-              { valor: 60, fala: 'Aqui é somar, não multiplicar: 6 mais 10.' },
+              { valor: 15, fala: '15 é a soma do começo. Agora some os dois números do alvo.' },
+              { valor: 60, fala: 'Aqui é somar, não multiplicar.' },
             ],
-            outro: 'Confira: some 6 e 10.',
+            outro: 'Confira: some os dois números do alvo.',
           },
         ],
         explanation: 'Isso! A soma fica sempre 15, e (6, 10) soma 16. Não dá para chegar.',

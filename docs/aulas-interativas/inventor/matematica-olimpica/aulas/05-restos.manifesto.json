@@ -52,7 +52,8 @@
                       "Porque 16 é par.",
                       "Porque o resto é sempre 1."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_inv_restos",
@@ -139,7 +140,8 @@
                       "Só o resto importa: 3 × 2 + 1 = 7, e 7 deixa resto 2.",
                       "Porque 22 termina em 2."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_inv_restos",

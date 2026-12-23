@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
 1. **Como no vídeo:** Toque num símbolo para testar cada moldura. A casa do cadeado é proibida. Rever: “No vídeo: cada linha da tabela tem uma casa para cada coluna.”
-2. **Agora outro caso:** Agora 4 símbolos e 4 molduras. Um par é proibido. Faça a tabela. Rever: “No vídeo: é mais fácil contar todos os pares e tirar só o proibido.”
+2. **Agora outro caso:** Agora encha esta tabela. Um par é proibido. Rever: “No vídeo: é mais fácil contar todos os pares e tirar só o proibido.”
 
 **Verificação da apostila:** Há 4 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos? Referência para quem acompanha: 16 pares totais menos um proibido: 15.
 

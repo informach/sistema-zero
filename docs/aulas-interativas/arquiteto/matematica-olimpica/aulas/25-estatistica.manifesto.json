@@ -30,9 +30,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "As medidas são 14, 2 e 5. Ponha as barras em ordem: a menor à esquerda.",
+                "prompt": "Ponha as barras em ordem: a menor à esquerda, a maior à direita.",
                 "hints": [
-                  "A menor vai à esquerda e a maior à direita.",
+                  "Compare duas barras vizinhas: a mais baixa vai para a esquerda.",
                   "Toque numa barra e depois no lugar dela."
                 ],
                 "config": {
@@ -89,7 +89,7 @@
                     }
                   ],
                   "falas": [
-                    "As medidas são 14, 2 e 5. Ponha as barras em ordem: a menor à esquerda.",
+                    "Ponha as barras em ordem: a menor à esquerda, a maior à direita.",
                     "Em ordem! Complete o registro: 2, quanto, 14?",
                     "Isso: 2, 5, 14. E qual é a mediana?"
                   ],
@@ -188,13 +188,13 @@
                           "fala": "7 é a mediana, e era também a média antes da mudança. Agora a ponta é 37."
                         }
                       ],
-                      "outro": "Confira: 4 + 7 + 37, e depois divida por 3."
+                      "outro": "Confira: some as três medidas de agora e divida por 3."
                     }
                   ],
                   "falas": [
                     "A fila 4, 7, 10 já está em ordem. Toque em “O 10 virou 37” e veja a barra mudar.",
                     "O 10 virou 37! A fila continua em ordem. Qual é a mediana agora?",
-                    "A mediana ficou 7. E a média? Some 4 + 7 + 37 e reparta em 3."
+                    "A mediana ficou 7. E a média? Some as três e reparta em 3."
                   ],
                   "explanation": "A mediana ficou 7. A média foi de 7 para 16.",
                   "previsao": 1,

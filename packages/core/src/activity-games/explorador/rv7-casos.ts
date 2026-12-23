@@ -103,7 +103,7 @@ export const CASOS_RV7: CasosDoRealizador = {
             erros: [
               {
                 valor: 50,
-                fala: '89 − 39 = 50 tira os lados. 50 × 50 = 2500, e o quadrado do outro lado é 7921 − 1521.',
+                fala: '89 − 39 = 50 tira os lados. Para o outro lado, tire os quadrados, não os lados.',
               },
               { valor: 39, fala: '39 é o lado que já está no retângulo. Falta o outro lado.' },
             ],
@@ -161,8 +161,7 @@ export const CASOS_RV7: CasosDoRealizador = {
   // “caixa vazia vale” do protótipo sai (aqui caixa vazia não vale).
   38: [
     {
-      prompt:
-        'Ponha os 2 separadores na fila e monte 4 filas diferentes: toque num separador e depois numa posição.',
+      prompt: 'Monte 4 filas diferentes: toque num separador e depois numa posição.',
       hints: [
         'Monte 4 filas diferentes para ver o padrão. Depois conte sem listar: cada fila escolhe 2 posições.',
       ],
@@ -179,7 +178,7 @@ export const CASOS_RV7: CasosDoRealizador = {
             erros: [
               {
                 valor: 42,
-                fala: '7 × 6 = 42 conta cada fila 2 vezes: os separadores são iguais. Divida por 2.',
+                fala: '7 × 6 = 42 conta cada fila 2 vezes: os separadores são iguais.',
               },
               { valor: 49, fala: '7 × 7 deixa os 2 separadores na mesma posição. Não pode.' },
               {
@@ -245,7 +244,7 @@ export const CASOS_RV7: CasosDoRealizador = {
     },
     {
       prompt:
-        'Agora 9 objetos e pelo menos 1 em cada caixa: sobram 6 para 8 posições. Monte uma fila com os 2 separadores.',
+        'Agora 9 objetos, com pelo menos 1 em cada caixa. Monte uma fila com os 2 separadores.',
       hints: [
         'Os reservados já estão nas caixas. Conte as filas dos que sobram: 2 posições para os separadores.',
       ],
@@ -413,7 +412,7 @@ export const CASOS_RV7: CasosDoRealizador = {
       prompt: 'Um cartão é liso. Precisa ser círculo? Monte cartões e teste a regra.',
       hints: [
         'Monte cartões lisos de formas diferentes e leia a tabela.',
-        'Procure um cartão liso que respeite a regra sem ser círculo.',
+        'Para cada cartão liso, a regra aceita? Olhe a forma de cada um.',
       ],
       config: { regra: { forma: 'circulo', pintura: 'liso' } },
       solution: {
@@ -473,7 +472,7 @@ export const CASOS_RV7: CasosDoRealizador = {
   // x³ + 5x + 3 → 21: o 6x vira 5x e o 7 vira 3, e o resto diminui.
   40: [
     {
-      prompt: 'Qual é o resto de x³ + 6x + 7 por x − 2? Toque o x que zera o divisor.',
+      prompt: 'Qual é o resto de x³ + 6x + 7 por x − 2? Toque no x que zera o divisor.',
       hints: ['Na tabela, procure o x em que o divisor x − 2 vira zero.'],
       config: { linear: 6, constante: 7 },
       solution: {
@@ -820,7 +819,7 @@ export const CASOS_RV7: CasosDoRealizador = {
             erros: [
               { valor: 10, fala: '10 = 5 + 5 só conta dois lados. Conte todos os quadradinhos.' },
               { valor: 9, fala: '9 é só a última camada. Some todas, ou conte o quadrado.' },
-              { valor: 16, fala: '16 é o quadrado 4 × 4: falta a camada 9.' },
+              { valor: 16, fala: '16 é o quadrado 4 × 4: falta a última camada.' },
               { valor: 30, fala: '30 = 5 × 6: confira quantas colunas o quadrado tem.' },
             ],
             outro: 'Conte os quadradinhos do quadrado pronto, linha por linha.',
@@ -880,8 +879,11 @@ export const CASOS_RV7: CasosDoRealizador = {
           {
             certo: 36,
             erros: [
-              { valor: 35, fala: '25 + 10 esquece o canto: a camada tem 11.' },
-              { valor: 26, fala: '26 = 25 + 1: a camada nova tem 11 quadradinhos, não 1.' },
+              { valor: 35, fala: '25 + 10 esquece o canto da camada nova.' },
+              {
+                valor: 26,
+                fala: '26 = 25 + 1 conta só o canto: a camada nova tem também os dois braços.',
+              },
               {
                 valor: 30,
                 fala: '30 = 25 + 5 cobre um braço só: a camada tem dois braços e o canto.',

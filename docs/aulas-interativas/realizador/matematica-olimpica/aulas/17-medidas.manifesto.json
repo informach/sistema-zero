@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Um retângulo de 6 cm por 4 cm. Quanto mede o contorno? Complete o registro.",
+                "prompt": "Quanto mede o contorno do retângulo, em cm? Complete o registro.",
                 "hints": ["Siga a borda com o dedo e some cada lado, em cm."],
                 "config": {
                   "mechanic": "aula_con_area",
@@ -80,10 +80,10 @@
                         },
                         {
                           "valor": 10,
-                          "fala": "6 + 4 é só meia volta. A borda tem 4 lados: some os 4."
+                          "fala": "Isso é só meia volta. A borda tem 4 lados: some todos."
                         }
                       ],
-                      "outro": "Siga a borda vermelha: um lado de 6, um de 4, outro de 6 e outro de 4."
+                      "outro": "Siga a borda vermelha com o dedo e some os 4 lados, em cm."
                     },
                     {
                       "certo": 20,
@@ -137,20 +137,20 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 9 por 7, tirando um pedaço de 4 por 3. Tire o pedaço e diga quanto sobra.",
+                "prompt": "Agora tire o pedaço desta malha. Quantos quadradinhos sobram?",
                 "hints": [
                   "Primeiro a área toda, em linhas de quadradinhos. O pedaço sai inteiro, com as linhas dele."
                 ],
                 "config": {
                   "mechanic": "aula_con_area",
                   "momento": 2,
-                  "colunas": 9,
-                  "linhas": 7,
+                  "colunas": 7,
+                  "linhas": 6,
                   "pedaco": {
-                    "x": 5,
+                    "x": 4,
                     "y": 0,
-                    "w": 4,
-                    "h": 3
+                    "w": 3,
+                    "h": 1
                   },
                   "contas": ["sobra"],
                   "registro": [2],
@@ -158,8 +158,8 @@
                   "plano": ["Área toda", "Tirar o pedaço", "O que sobra"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "Na malha de 9 por 7, o contorno é 32. A área que sobra também é 32?",
-                    "opcoes": ["É 32", "É outro número"]
+                    "pergunta": "Na malha de 6 por 7, o contorno é 26. A área que sobra também é 26?",
+                    "opcoes": ["É 26", "É outro número"]
                   },
                   "situacao": {
                     "contexto": "O piso de uma loja tem 8 m por 6 m, e um balcão fixo de 3 m por 2 m fica num canto. Quantos m² de piso vinílico cobrem o resto?",
@@ -180,30 +180,30 @@
                   "mechanic": "aula_con_area",
                   "lacunas": [
                     {
-                      "certo": 51,
+                      "certo": 39,
                       "erros": [
                         {
-                          "valor": 63,
+                          "valor": 42,
                           "fala": "Esse era antes de tirar."
                         },
                         {
-                          "valor": 32,
+                          "valor": 26,
                           "fala": "Esse é o contorno. A área conta os quadradinhos."
                         },
                         {
-                          "valor": 56,
-                          "fala": "4 + 3 mede os lados do pedaço. O que sai são os quadradinhos dele."
+                          "valor": 38,
+                          "fala": "3 + 1 mede os lados do pedaço. O que sai são os quadradinhos dele."
                         },
                         {
-                          "valor": 75,
+                          "valor": 45,
                           "fala": "Tirar diminui: o pedaço sai, não entra."
                         }
                       ],
-                      "outro": "Confira: a área toda, 7 linhas de 9, menos o pedaço."
+                      "outro": "Confira: a área toda, 6 linhas de 7, menos o pedaço."
                     }
                   ],
                   "diminui": "Tirar diminui.",
-                  "explanation": "Isso! 63 menos 12: sobram 51 quadradinhos. O contorno continuou 32.",
+                  "explanation": "Isso! 42 menos 3: sobram 39 quadradinhos. O contorno continuou 26.",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 1,
@@ -214,7 +214,7 @@
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! 63 menos 12: sobram 51 quadradinhos. O contorno continuou 32.",
+                      "Isso! 42 menos 3: sobram 39 quadradinhos. O contorno continuou 26.",
                       "O lugar não muda a conta: no meio da loja, o balcão também tiraria 6 m².",
                       "Aqui o contorno é 10 m e a área 6 m², mas isso não decide: o piso pede a área de qualquer jeito."
                     ]

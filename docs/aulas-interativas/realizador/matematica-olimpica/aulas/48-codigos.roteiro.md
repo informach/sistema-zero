@@ -52,7 +52,7 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha.
 
-1. **Como no vídeo:** Duas peças iguais e mais 5 cubinhos equilibram 17. Tire 5 cubinhos dos dois lados, um de cada vez. Rever: “No vídeo: Tirar o mesmo dos dois lados mantém a igualdade.”
+1. **Como no vídeo:** Duas peças e 5 cubinhos equilibram 17. Tire 5 cubinhos de cada prato, alternando. Rever: “No vídeo: Tirar o mesmo dos dois lados mantém a igualdade.”
 2. **Agora outro caso:** Cada símbolo esconde um número. Quanto vale a estrela? Olhe a pista 1. Rever: “No vídeo: O valor achado vale em todas as pistas.”
 
 **Verificação da apostila:** Duas peças iguais e mais 6 unidades somam 16. Quanto vale cada peça? Referência para quem acompanha: Retire 6: sobram 10; divida por duas peças: 5.

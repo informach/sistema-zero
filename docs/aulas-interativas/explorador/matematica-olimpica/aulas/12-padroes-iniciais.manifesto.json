@@ -30,9 +30,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte a figura 4. Leve as peças que chegam para as casas tracejadas.",
+                "prompt": "Monte a figura 4: leve as peças que chegam para as casas tracejadas.",
                 "hints": [
-                  "Olhe o laranja das figuras: chegam 3 peças de cada vez.",
+                  "Olhe o laranja das figuras: quantas peças chegam de uma para a outra?",
                   "Toque numa peça e depois numa casa tracejada."
                 ],
                 "config": {
@@ -57,7 +57,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Começa em 4 e cresce de 3 em 3. Quantos saltos da figura 1 até a 10?",
+                "prompt": "Cada salto traz 3 peças. Quantos saltos há da figura 1 até a 10?",
                 "hints": [
                   "Conte os saltos, não as figuras. Da 1 até a 4 são 3 saltos.",
                   "Cada toque em +3 é um salto."

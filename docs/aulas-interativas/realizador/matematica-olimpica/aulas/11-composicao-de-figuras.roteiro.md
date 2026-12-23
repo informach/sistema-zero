@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-1. **Como no vídeo:** Quantos quadradinhos tem o retângulo todo, de 6 por 9? Complete o registro. Rever: “No vídeo: primeiro a área do retângulo todo, depois tire a área do pedaço.”
-2. **Agora outro caso:** Agora 7 linhas de 10, tirando um pedaço de 3 linhas de 4. Tire o pedaço e diga quanto sobra. Rever: “No vídeo: recortar não muda a área de cada parte: o todo é a soma das partes.”
+1. **Como no vídeo:** Quantos quadradinhos tem o retângulo todo? Complete o registro. Rever: “No vídeo: primeiro a área do retângulo todo, depois tire a área do pedaço.”
+2. **Agora outro caso:** Agora tire o pedaço deste retângulo. Quantos quadradinhos sobram? Rever: “No vídeo: recortar não muda a área de cada parte: o todo é a soma das partes.”
 
 **Verificação da apostila:** De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Referência para quem acompanha: Área total 42, menos 6: 36.
 

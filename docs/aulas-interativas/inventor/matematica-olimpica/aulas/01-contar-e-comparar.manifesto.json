@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Forme o maior número com 0, 4 e 8. Siga o plano: comece pela centena.",
+                "prompt": "Forme o maior número. Siga o plano: comece pela centena.",
                 "hints": [
                   "A casa das centenas vale mais: comece por ela, com o maior cartão.",
                   "Toque num cartão e depois na casa."
@@ -64,7 +64,7 @@
                       "erros": [
                         {
                           "valor": 12,
-                          "fala": "8 + 4 + 0 soma os algarismos. Cada um vale pela casa: 800, 40 e 0."
+                          "fala": "Somar os algarismos não forma o número. Cada cartão vale pela casa em que está."
                         },
                         {
                           "valor": 804,
@@ -87,7 +87,7 @@
                           "fala": "Leia na ordem das casas: centena, dezena, unidade."
                         }
                       ],
-                      "outro": "Confira: 800 mais 40 mais 0."
+                      "outro": "Confira: quanto vale cada cartão na casa em que ficou?"
                     }
                   ],
                   "explanation": "Isso! 800 + 40 + 0 = 840, o maior número com 0, 4 e 8.",
@@ -110,7 +110,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora sem registro: forme o maior número com 0, 7 e 8.",
+                "prompt": "Agora sem registro: forme o maior número com estes cartões.",
                 "hints": [
                   "Siga o plano: o maior cartão na centena, depois a dezena.",
                   "Toque num cartão e depois na casa."
@@ -132,7 +132,8 @@
                       "Porque o zero sempre fica no meio.",
                       "Porque a dezena vale mais que a unidade: o 7 rende mais nela."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_casas",

@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-1. **Como no vídeo:** Dois montes: a = 3 e b = 14. Passe 1 de b para a, 3 vezes. Alvo: (6, 12). Rever: “No vídeo: quem confere precisa ver o que a jogada não muda e o alvo comparado com isso.”
-2. **Agora outro caso:** Agora um monte de 7 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes; alvo 18. Rever: “No vídeo: tentar e não chegar não convence ninguém. Convence o que nunca muda.”
+1. **Como no vídeo:** Passe 1 de b para a, 3 vezes, e tente chegar ao alvo. Rever: “No vídeo: quem confere precisa ver o que a jogada não muda e o alvo comparado com isso.”
+2. **Agora outro caso:** Agora um monte só. Cada jogada põe 2 ou tira 2: jogue 4 vezes e tente chegar ao alvo. Rever: “No vídeo: tentar e não chegar não convence ninguém. Convence o que nunca muda.”
 
 **Verificação da apostila:** Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique. Referência para quem acompanha: Não. Todas as quantidades alcançadas são ímpares; 12 é par.
 

@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 import { AULAS_ARQUITETO } from '../src/activity-games/aulas-arquiteto'
-import { AULAS_CONSTRUTOR } from '../src/activity-games/aulas-construtor'
+import { AULAS_CONSTRUTOR, AULAS_CONSTRUTOR_BASE } from '../src/activity-games/aulas-construtor'
 import { AULAS_EXPLORADOR } from '../src/activity-games/aulas-explorador'
 import { AULAS_FAISCA } from '../src/activity-games/aulas-faisca'
-import { AULAS_INVENTOR } from '../src/activity-games/aulas-inventor'
+import { AULAS_INVENTOR, AULAS_INVENTOR_BASE } from '../src/activity-games/aulas-inventor'
 import { AULAS_REALIZADOR, AULAS_REALIZADOR_BASE } from '../src/activity-games/aulas-realizador'
 import { AULAS_VISIONARIO, AULAS_VISIONARIO_BASE } from '../src/activity-games/aulas-visionario'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
@@ -527,10 +527,11 @@ describe('Visionário, módulo 1 (aulas 1 a 5): o caso próprio', () => {
     )
     expect(check(item, { casas: [1, 0, 2], previsao: 2 }).feedback).not.toContain('6 rende')
     // Nenhuma outra faixa liga o campo.
-    // (o Realizador parte dos protótipos e liga o campo no caso próprio dele; o protótipo segue sem.)
+    // (o Realizador parte dos protótipos e liga o campo no caso próprio dele; o protótipo segue sem.
+    // O Construtor e o Inventor ligam no curso, na revisão do Faça você de 22/12/2026; as bases seguem sem.)
     for (const catalogo of [
-      AULAS_CONSTRUTOR,
-      AULAS_INVENTOR,
+      AULAS_CONSTRUTOR_BASE,
+      AULAS_INVENTOR_BASE,
       AULAS_ARQUITETO,
       AULAS_REALIZADOR_BASE,
     ])

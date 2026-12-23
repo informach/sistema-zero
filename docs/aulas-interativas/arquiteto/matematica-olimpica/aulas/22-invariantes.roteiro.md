@@ -52,7 +52,7 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões. Depois do jogo, o vídeo 3 revisa com critério uma solução escrita em linhas, com o engano comum da aula, e fecha a aula.
 
-1. **Como no vídeo:** Comece com 11 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes e tente chegar a 6. Rever: “No vídeo: pôr ou tirar dois mexe só em pares: a sobra nunca muda.”
+1. **Como no vídeo:** Começando com 11 peças, cada jogada põe ou tira 2. Tente chegar a 6. Rever: “No vídeo: pôr ou tirar dois mexe só em pares: a sobra nunca muda.”
 2. **Agora outro caso:** Agora dois montes: a = 4 e b = 11. Passe 1 de b para a, 3 vezes. Alvo: (6, 10). Rever: “No vídeo: o que entra em a é o que sai de b, então a soma não muda.”
 
 **Verificação da apostila:** Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique. Referência para quem acompanha: Não. Todas as quantidades alcançadas são ímpares; 12 é par.

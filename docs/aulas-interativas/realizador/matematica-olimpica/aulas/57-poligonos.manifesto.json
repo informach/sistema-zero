@@ -89,14 +89,14 @@
                       "erros": [
                         {
                           "valor": 1980,
-                          "fala": "1980 usa os 11 lados. São os triângulos que valem 180°: 9 × 180."
+                          "fala": "1980 usa os 11 lados. São os triângulos que valem 180° cada."
                         },
                         {
                           "valor": 1440,
                           "fala": "1440 usa as 8 diagonais. São os triângulos que valem 180°."
                         }
                       ],
-                      "outro": "Confira a conta: 9 × 100 + 9 × 80."
+                      "outro": "Confira a conta: os triângulos pintados, 180° cada."
                     }
                   ],
                   "explanation": "Isso! 9 triângulos de 180°: 9 × 180 = 1620°.",
@@ -125,7 +125,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora um polígono de 14 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos.",
+                "prompt": "Agora 14 lados. Do canto amarelo, trace as diagonais.",
                 "hints": ["Trace todas as diagonais do canto amarelo.", "Cada triângulo tem 180°."],
                 "config": {
                   "mechanic": "aula_con_diagonais",

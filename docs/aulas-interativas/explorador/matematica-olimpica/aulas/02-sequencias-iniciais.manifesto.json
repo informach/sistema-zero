@@ -30,10 +30,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O sapo está no 5. Toque em +3 ou arraste o sapo para onde ele chega.",
+                "prompt": "Leve o sapo até o 4º termo: toque em +3 a cada pulo.",
                 "hints": [
                   "Toque em +3. O sapo pula três casas de cada vez.",
-                  "Do 1º ao 4º termo são 3 saltos: conte os arcos."
+                  "Quantos pulos cabem do 1º ao 4º termo? Conte os arcos."
                 ],
                 "config": {
                   "mechanic": "aula_exp_saltos",
@@ -50,14 +50,14 @@
                   "whys": [
                     {
                       "value": 17,
-                      "text": "Do 1º ao 4º termo são 3 saltos, não 4."
+                      "text": "17 é um pulo a mais. Conte os arcos do 1º ao 4º termo."
                     },
                     {
                       "value": 12,
-                      "text": "Conte os saltos no desenho."
+                      "text": "O sapo não pousou no 12. Olhe as casas onde ele pousou."
                     }
                   ],
-                  "proximo": "Chegou no 14. Qual é o quarto termo?",
+                  "proximo": "O sapo chegou. Qual é o 4º termo?",
                   "explanation": "Isso! 5, 8, 11, 14. Três saltos de 3: o quarto termo é 14."
                 }
               }
@@ -69,10 +69,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Estrela, círculo, quadrado... Toque no bloco que se repete.",
+                "prompt": "Que figuras formam o bloco que se repete? Toque nelas.",
                 "hints": [
-                  "Toque nas três primeiras figuras: estrela, círculo, quadrado.",
-                  "Olhe onde fica o quadrado: 3, 6, 9. O 30 também é de 3 em 3."
+                  "Toque nas figuras do começo, até o bloco recomeçar.",
+                  "Olhe o número em cima de cada figura que fecha um bloco. Que conta eles seguem?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_saltos",
@@ -87,14 +87,14 @@
                   "porques": [
                     {
                       "figura": "estrela",
-                      "text": "Estrela começa o bloco. O 30 fecha o 10º bloco."
+                      "text": "A estrela começa cada bloco: 1, 4, 7... O 30 não está nessa conta."
                     },
                     {
                       "figura": "circulo",
-                      "text": "Círculo fica no meio do bloco."
+                      "text": "O círculo fica no meio do bloco: 2, 5, 8... O 30 não está nessa conta."
                     }
                   ],
-                  "proximo": "Os quadrados estão nas posições 3, 6 e 9: elas fecham cada bloco.",
+                  "proximo": "Isso, esse é o bloco. Qual figura fica no lugar 30?",
                   "explanation": "Quadrado! O 30 fecha um bloco, como o 3, o 6 e o 9."
                 }
               }

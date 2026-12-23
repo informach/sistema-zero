@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
 1. **Como no vídeo:** A está em (0, 0). Leve o ponto até B = (44, 33). Cada quadrado vale 11. Rever: “No vídeo: a distância entre dois pontos sai das diferenças das coordenadas, não da posição da origem.”
-2. **Agora outro caso:** Agora cada quadrado vale 19. Leve o ponto até B = (76, 57) e ache AB. Rever: “No vídeo: se os dois lados crescem na mesma razão, a reta entre os pontos cresce nessa razão.”
+2. **Agora outro caso:** Agora cada quadrado vale 19. Leve o ponto até B. Rever: “No vídeo: se os dois lados crescem na mesma razão, a reta entre os pontos cresce nessa razão.”
 
 **Verificação da apostila:** A=(0,0) e B=(24,32). Qual é a distância AB? Referência para quem acompanha: Pitágoras: raiz de 576+1024=40.
 

@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-1. **Como no vídeo:** Comece com 13 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes e tente chegar a 6. Rever: “No vídeo: mais dois ou menos dois mexe só em pares; a sobra do começo não muda.”
-2. **Agora outro caso:** Agora dois montes: a = 5 e b = 14. Passe 1 de b para a, 4 vezes. Alvo: (9, 11). Rever: “No vídeo: passar de um monte para o outro não muda a soma dos dois.”
+1. **Como no vídeo:** Cada jogada põe 2 ou tira 2. Jogue 4 vezes e tente chegar ao alvo. Rever: “No vídeo: mais dois ou menos dois mexe só em pares; a sobra do começo não muda.”
+2. **Agora outro caso:** Agora dois montes. Passe 1 de b para a, 4 vezes, e tente chegar ao alvo. Rever: “No vídeo: passar de um monte para o outro não muda a soma dos dois.”
 
 **Verificação da apostila:** Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique. Referência para quem acompanha: Não. Todas as quantidades alcançadas são ímpares; 12 é par.
 

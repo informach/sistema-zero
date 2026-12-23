@@ -1,6 +1,6 @@
 # Aula 20 · Multiplicação pela decomposição dos fatores
 
-Multiplicar dois números de dois algarismos cortando o retângulo em dezenas e unidades, achando as quatro áreas e somando todas. · Faça você: O retângulo mede 26 por 15. Corte cada lado em dezenas e unidades. Depois, outro caso: Agora 34 por 12, sem nenhuma área pronta. Corte os lados. · Plano do jogo: Cortar os lados · Quatro áreas · Somar · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Multiplicar dois números de dois algarismos cortando o retângulo em dezenas e unidades, achando as quatro áreas e somando todas. · Faça você: Escolha um corte para cada lado do retângulo. Depois, outro caso: Agora sem nenhuma área pronta. Corte os dois lados. · Plano do jogo: Cortar os lados · Quatro áreas · Somar · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/20-multiplicar-decompor.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

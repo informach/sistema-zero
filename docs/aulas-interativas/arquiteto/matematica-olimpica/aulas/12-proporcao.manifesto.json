@@ -103,7 +103,7 @@
                     "Escala 1 : 2500. Leve a régua até o começo do segmento, ou toque nela.",
                     "O 0 está no começo. Quanto mede o segmento no mapa?",
                     "Isso: 3 cm. Cada cm do mapa vale 2500 cm de verdade. Toque em cada cm.",
-                    "Três cm: complete o registro. 3 × 2500 é igual a quanto?",
+                    "Três cm: complete o registro. Quantos cm de verdade?",
                     "Isso: 7500 cm. Agora passe para metros: 100 cm = 1 m."
                   ],
                   "explanation": "Isso! 3 × 2500 cm = 7500 cm, que são 75 m.",

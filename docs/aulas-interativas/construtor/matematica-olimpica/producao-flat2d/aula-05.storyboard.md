@@ -1,6 +1,6 @@
 # Aula 5 · Igualdades que se mantêm
 
-Descobrir o valor de uma peça escondida numa balança tirando o mesmo dos dois lados, repartindo o que sobra e conferindo na balança do começo. · Faça você: Duas caixas iguais e 2 pequenas pesam o mesmo que 12 pequenas. Tire o mesmo dos dois lados. Depois, outro caso: Agora 2 caixas e 4 pequenas contra 12. Tire dos dois lados e digite quanto vale cada caixa. · Plano do jogo: Tirar dos dois lados · Repartir · Conferir · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Descobrir o valor de uma peça escondida numa balança tirando o mesmo dos dois lados, repartindo o que sobra e conferindo na balança do começo. · Faça você: As caixas são iguais. Tire o mesmo dos dois lados. Depois, outro caso: Agora tire o mesmo dos dois lados e descubra quanto vale cada caixa. · Plano do jogo: Tirar dos dois lados · Repartir · Conferir · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/05-balancas.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

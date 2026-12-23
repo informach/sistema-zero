@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-1. **Como no vídeo:** O sapo está no 5. Toque em +3 ou arraste o sapo para onde ele chega. Rever: “No vídeo: entre quatro números cabem três pulos, sempre um a menos.”
-2. **Agora outro caso:** Estrela, círculo, quadrado... Toque no bloco que se repete. Rever: “No vídeo: contando de três em três: três, seis, nove, doze. O doze também fecha um bloco.”
+1. **Como no vídeo:** Leve o sapo até o 4º termo: toque em +3 a cada pulo. Rever: “No vídeo: entre quatro números cabem três pulos, sempre um a menos.”
+2. **Agora outro caso:** Que figuras formam o bloco que se repete? Toque nelas. Rever: “No vídeo: contando de três em três: três, seis, nove, doze. O doze também fecha um bloco.”
 
 **Verificação da apostila:** Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique. Referência para quem acompanha: quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.
 

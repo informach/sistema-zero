@@ -1,6 +1,6 @@
 # Aula 2 · Blocos repetidos e sequências que crescem
 
-Contar os saltos entre dois números de uma sequência e achar uma figura distante pelo bloco que se repete. · Faça você: O sapo está no 5. Toque em +3 ou arraste o sapo para onde ele chega. Depois, outro caso: Estrela, círculo, quadrado... Toque no bloco que se repete. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Contar os saltos entre dois números de uma sequência e achar uma figura distante pelo bloco que se repete. · Faça você: Leve o sapo até o 4º termo: toque em +3 a cada pulo. Depois, outro caso: Que figuras formam o bloco que se repete? Toque nelas. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/02-sequencias-iniciais.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

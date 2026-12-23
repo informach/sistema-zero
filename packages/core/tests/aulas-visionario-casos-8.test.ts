@@ -192,9 +192,9 @@ const ERRO: Readonly<Record<string, readonly (readonly [Record<string, unknown>,
   '38-1': [
     [
       { lista: [[3, 3]], registro: [9] },
-      '9 são os quadradinhos de dentro. Some os 4 lados: 3 + 3 + 3 + 3.',
+      '9 são os quadradinhos de dentro. O contorno soma os 4 lados.',
     ],
-    [{ lista: [[3, 3]], registro: [6] }, 'Isso é só a metade. Some os 4 lados: 3 + 3 + 3 + 3.'],
+    [{ lista: [[3, 3]], registro: [6] }, 'Isso é só a metade. O contorno soma os 4 lados.'],
   ],
   '38-2': [
     [
@@ -205,7 +205,7 @@ const ERRO: Readonly<Record<string, readonly (readonly [Record<string, unknown>,
         ],
         registro: [23],
       },
-      'Isso é só a metade. Some os 4 lados: 1 + 22 + 1 + 22.',
+      'Isso é só a metade. O contorno soma os 4 lados.',
     ],
     [
       {
@@ -215,7 +215,7 @@ const ERRO: Readonly<Record<string, readonly (readonly [Record<string, unknown>,
         ],
         registro: [46, 13],
       },
-      'Isso é só a metade. Some os 4 lados: 2 + 11 + 2 + 11.',
+      'Isso é só a metade. O contorno soma os 4 lados.',
     ],
   ],
   '39-1': [

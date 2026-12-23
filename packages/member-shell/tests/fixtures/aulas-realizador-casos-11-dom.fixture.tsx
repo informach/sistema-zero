@@ -479,9 +479,7 @@ test(
       )
       expect(game.container.textContent).toContain('9 × 8 ÷ 2 =')
       await game.digita(72)
-      expect(game.fala()).toBe(
-        '9 × 8 = 72 conta cada fila 2 vezes: os separadores são iguais. Divida por 2.',
-      )
+      expect(game.fala()).toBe('9 × 8 = 72 conta cada fila 2 vezes: os separadores são iguais.')
       await game.digita(15)
       expect(game.fala()).toBe('15 seria sem caixa vazia. Aqui vale: a fila 7, 0, 0 também conta.')
       expect(caixas(game)).toBe('7, 0, 0')

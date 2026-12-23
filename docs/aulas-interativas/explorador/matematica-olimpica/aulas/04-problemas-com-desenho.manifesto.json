@@ -30,10 +30,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A barra de cima tem 8. Leve a barra de 5 para o começo do trilho.",
+                "prompt": "Leve a barra de 5 para o começo do trilho.",
                 "hints": [
                   "Ponha a barra de 5 no começo. Depois veja quanto falta até o fim.",
-                  "A barra que completa enche o trilho até o 8, sem passar."
+                  "A barra que completa enche o trilho até o fim, sem passar."
                 ],
                 "config": {
                   "mechanic": "aula_exp_barras",
@@ -48,7 +48,7 @@
                   "whys": [
                     {
                       "value": 4,
-                      "text": "Passou do 8."
+                      "text": "Passou do fim do trilho."
                     },
                     {
                       "value": 2,
@@ -66,10 +66,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Duas peças iguais e mais 4 somam 12. Tire as 4 unidades.",
+                "prompt": "Quanto vale cada peça igual? Primeiro tire o 4 do trilho.",
                 "hints": [
-                  "Primeiro tire o 4. Depois procure duas peças iguais que encham o 8.",
-                  "Duas peças iguais enchem o 8 certinho, sem passar e sem sobrar."
+                  "Depois de tirar o 4, olhe o espaço que sobra para as duas peças.",
+                  "As duas peças iguais enchem o que sobrou, sem passar e sem sobrar."
                 ],
                 "config": {
                   "mechanic": "aula_exp_barras",
@@ -85,11 +85,11 @@
                   "whys": [
                     {
                       "value": 5,
-                      "text": "Duas de 5 dá 10."
+                      "text": "Duas peças de 5 passam do fim do trilho."
                     },
                     {
                       "value": 3,
-                      "text": "Duas de 3 dá 6, sobra espaço."
+                      "text": "Duas peças de 3 deixam espaço vazio."
                     }
                   ],
                   "explanation": "Cada peça vale 4: 4 + 4 + 4 = 12."

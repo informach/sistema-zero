@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-1. **Como no vídeo:** A balança está igual. Descubra quanto vale um grande. Tire peças sem deixar a balança torta. Rever: “No vídeo: se eu tiro um melão de um lado, preciso tirar a parte dele do outro lado, para a balança continuar reta.”
-2. **Agora outro caso:** Duas caixas iguais e 4 pequenas pesam o mesmo que 12 pequenas. Tire o mesmo dos dois lados. Rever: “No vídeo: se eu tiro uma peça igual de cada lado, a balança continua reta.”
+1. **Como no vídeo:** Quanto vale um grande? Tire peças dos dois lados sem entortar a balança. Rever: “No vídeo: se eu tiro um melão de um lado, preciso tirar a parte dele do outro lado, para a balança continuar reta.”
+2. **Agora outro caso:** Quanto vale cada caixa? Tire o mesmo dos dois lados. Rever: “No vídeo: se eu tiro uma peça igual de cada lado, a balança continua reta.”
 
 **Verificação da apostila:** Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça? Referência para quem acompanha: Retire 4: sobram 8; divida por duas peças: 4.
 

@@ -113,7 +113,7 @@
                 "prompt": "Um cartão é liso. Precisa ser círculo? Monte cartões e teste a regra.",
                 "hints": [
                   "Monte cartões lisos de formas diferentes e leia o porquê de cada linha.",
-                  "Procure um cartão liso que respeite a regra sem ser círculo."
+                  "Para cada cartão liso, a regra aceita? Olhe a forma de cada um."
                 ],
                 "config": {
                   "mechanic": "aula_con_pistas",
@@ -171,7 +171,7 @@
                     "erros": [
                       {
                         "valor": "sim",
-                        "fala": "Olhe a tabela: há um cartão liso que respeita a regra e não é círculo."
+                        "fala": "Olhe a tabela: os cartões lisos que a regra aceita são todos círculos?"
                       }
                     ]
                   }

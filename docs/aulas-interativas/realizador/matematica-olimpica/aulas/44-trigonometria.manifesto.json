@@ -68,7 +68,7 @@
                       "erros": [
                         {
                           "valor": 69,
-                          "fala": "45 + 24 soma os lados: 69 × 69 = 4761, não 2601."
+                          "fala": "45 + 24 soma os lados. A hipotenusa sai dos quadrados dos catetos."
                         }
                       ]
                     },

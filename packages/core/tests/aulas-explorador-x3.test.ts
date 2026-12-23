@@ -272,7 +272,7 @@ describe('E11 · Cobrir e contar a área', () => {
   test('M2: o todo (13 e 48 mostram as linhas), tirar o pedaço (etapa-2/3) e o que sobra', () => {
     expect(check(m2, { area: 13 })).toMatchObject({
       result: 'not_yet',
-      feedback: '7 mais 6 não conta os quadradinhos: são 6 linhas de 7.',
+      feedback: '7 mais 6 não conta os quadradinhos. Conte as linhas de 7.',
       marks: ['carta-13', 'linhas'],
     })
     expect(check(m2, { area: 48 })).toMatchObject({
@@ -458,7 +458,7 @@ describe('E13 · O pior caso nas caixas', () => {
     const treze = [...doze, { peca: 12, caixa: 2 }]
     expect(check(m2, { postas: treze })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Qual é o menor total de peças que garante pelo menos 4 em uma mesma caixa?',
+      feedback: 'Quantas peças, no mínimo, garantem 4 numa mesma caixa?',
       marks: ['etapa-2'],
     })
     expect(check(m2, { postas: treze, resposta: 12 })).toMatchObject({

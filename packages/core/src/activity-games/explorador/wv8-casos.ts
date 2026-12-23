@@ -18,8 +18,7 @@ export const CASOS_WV8: CasosDoVisionario = {
   // diferentes; o maior expoente da notação científica só decide na mesma unidade.
   36: [
     {
-      prompt:
-        'A caixa aguenta 4 kg e já tem 3235 g. Primeiro, tudo em gramas: 4 kg são quantos gramas?',
+      prompt: 'Primeiro, tudo em gramas: 4 kg são quantos gramas?',
       config: { kg: 4, ja: 3235, escala: 3000, pesos: [250, 5] },
       solution: {
         registro: [
@@ -148,8 +147,7 @@ export const CASOS_WV8: CasosDoVisionario = {
   // Fronteiras: passar da meia-noite (minutos do dia até 24 × 60); a troca de 60 na hora do fim.
   37: [
     {
-      prompt:
-        'O campeonato começa às 20h48 e dura 144 minutos. Em quantos minutos passa das 21h? Ande até as 21h.',
+      prompt: 'Quanto do campeonato passa das 21h? Primeiro ande até a linha das 21h.',
       hints: ['Ande até a linha das 21h.', 'Quanto andou até ela?'],
       config: {
         inicio: 20 * 60 + 48,
@@ -230,8 +228,7 @@ export const CASOS_WV8: CasosDoVisionario = {
       },
     },
     {
-      prompt:
-        'O trajeto de ônibus começa às 17h42 e dura 198 minutos. Em quantos minutos passa das 18h?',
+      prompt: 'Quantos minutos do trajeto passam das 18h?',
       hints: ['Primeiro até as 18h.', 'Depois conte o que passa das 18h.'],
       config: {
         inicio: 17 * 60 + 42,
@@ -308,8 +305,7 @@ export const CASOS_WV8: CasosDoVisionario = {
   // de 1 linha só é o menor quando n é primo.
   38: [
     {
-      prompt:
-        'Com 9 quadradinhos, que retângulos dá para fazer? 1 × 9 já está na lista. Mude as linhas e guarde.',
+      prompt: 'Que retângulos dá para fazer com 9 quadradinhos? Mude as linhas e guarde.',
       config: { quadradinhos: 9, linhasMax: 4, prontos: [[1, 9]] },
       solution: {
         registro: [
@@ -318,12 +314,12 @@ export const CASOS_WV8: CasosDoVisionario = {
             erros: [
               {
                 valor: 9,
-                fala: '9 são os quadradinhos de dentro. Some os 4 lados: 3 + 3 + 3 + 3.',
+                fala: '9 são os quadradinhos de dentro. O contorno soma os 4 lados.',
               },
-              { valor: 6, fala: 'Isso é só a metade. Some os 4 lados: 3 + 3 + 3 + 3.' },
-              { valor: 3, fala: '3 é só um lado. Some os 4 lados: 3 + 3 + 3 + 3.' },
+              { valor: 6, fala: 'Isso é só a metade. O contorno soma os 4 lados.' },
+              { valor: 3, fala: '3 é só um lado. O contorno soma os 4 lados.' },
             ],
-            outro: 'Some os 4 lados: 3 + 3 + 3 + 3.',
+            outro: 'O contorno soma os 4 lados.',
           },
         ],
         explanation:
@@ -364,8 +360,7 @@ export const CASOS_WV8: CasosDoVisionario = {
       },
     },
     {
-      prompt:
-        'Agora são 22 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo.',
+      prompt: 'Agora 22 quadradinhos. Teste as linhas e guarde cada retângulo.',
       hints: ['Teste as linhas uma a uma, de 1 até 5.', 'Só guarde os que fecham retângulo.'],
       config: { quadradinhos: 22, linhasMax: 5, prontos: [] },
       solution: {
@@ -375,22 +370,22 @@ export const CASOS_WV8: CasosDoVisionario = {
             erros: [
               {
                 valor: 22,
-                fala: '22 são os quadradinhos de dentro. Some os 4 lados: 1 + 22 + 1 + 22.',
+                fala: '22 são os quadradinhos de dentro. O contorno soma os 4 lados.',
               },
-              { valor: 23, fala: 'Isso é só a metade. Some os 4 lados: 1 + 22 + 1 + 22.' },
+              { valor: 23, fala: 'Isso é só a metade. O contorno soma os 4 lados.' },
             ],
-            outro: 'Some os 4 lados: 1 + 22 + 1 + 22.',
+            outro: 'O contorno soma os 4 lados.',
           },
           {
             certo: 26,
             erros: [
               {
                 valor: 22,
-                fala: '22 são os quadradinhos de dentro. Some os 4 lados: 2 + 11 + 2 + 11.',
+                fala: '22 são os quadradinhos de dentro. O contorno soma os 4 lados.',
               },
-              { valor: 13, fala: 'Isso é só a metade. Some os 4 lados: 2 + 11 + 2 + 11.' },
+              { valor: 13, fala: 'Isso é só a metade. O contorno soma os 4 lados.' },
             ],
-            outro: 'Some os 4 lados: 2 + 11 + 2 + 11.',
+            outro: 'O contorno soma os 4 lados.',
           },
         ],
         explanation:
@@ -786,7 +781,7 @@ export const CASOS_WV8: CasosDoVisionario = {
       },
     },
     {
-      prompt: 'Agora 2026 dividido por 7. Tire os grupos e digite só o resto.',
+      prompt: 'Agora 2026 dividido por 7. Tire os grupos de 7 do estoque.',
       hints: ['Tire 100 grupos de 7, depois grupos de 10, depois de 1. O que sobra?'],
       config: { dividendo: 2026, divisor: 7, semAntecipar: true },
       solution: {

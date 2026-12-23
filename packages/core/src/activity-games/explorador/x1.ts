@@ -222,7 +222,7 @@ const casas = defineExplorador(
           ['treme', 'volta-0', 'volta-1', 'volta-2'],
         )
       return xnotYet(
-        `${valor} não é o maior. A dezena vale mais que a unidade: o ${certo[1]} rende mais nas dezenas.`,
+        `${valor} não é o maior. A dezena vale mais que a unidade: qual cartão rende mais nela?`,
         summary,
         ['treme', 'volta-1', 'volta-2'],
       )
@@ -460,7 +460,7 @@ const saltos = defineExplorador(
         return xnotYet(
           porqueDe(solution.whys, r) ??
             (r > (solution.termo ?? 0)
-              ? `Do 1º ao ${pulos + 1}º termo são ${pulos} saltos, não ${pulos + 1}.`
+              ? `${r} passou. Conte os arcos do 1º ao ${pulos + 1}º termo.`
               : 'Conte os saltos no desenho.'),
           `Carta ${r}.`,
           ['etapa-2', 'saltos', `carta-${r}`],
@@ -653,7 +653,7 @@ const vistas = defineExplorador(
         return xnotYet(
           porqueDe(solution.whys, r) ??
             (umaSo
-              ? `Essa é uma camada só. Olhe de frente: são ${palavraF(config.bloco?.[2] ?? 2)} camadas.`
+              ? 'Essa é uma camada só. Olhe de frente: quantas camadas há?'
               : 'Você contou só as faces que aparecem. Tem cubinho escondido atrás.'),
           `Bloco ${r}.`,
           ['etapa-2', umaSo ? 'vista-frente2' : 'vista-camadas', `carta-${r}`],
@@ -825,7 +825,7 @@ const barras = defineExplorador(
         return xnotYet(
           config.momento === 1
             ? `Que barra completa até o ${config.total}?`
-            : `Reparta o ${fim} em ${palavraF(config.iguais ?? 2)} peças iguais.`,
+            : `Agora reparta o que sobrou em ${palavraF(config.iguais ?? 2)} peças iguais.`,
           'Primeiro passo feito.',
           ['etapa-2'],
         )

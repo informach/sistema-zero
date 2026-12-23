@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte o desenho de \"2 peças iguais e mais 2 somam 12\": leve os blocos para baixo do total.",
+                "prompt": "Monte o desenho da relação: leve os blocos para baixo do total.",
                 "hints": [
                   "Monte o desenho com 2 peças e o bloco de 2. Depois tire primeiro o que foi somado por último."
                 ],
@@ -60,7 +60,8 @@
                       "A entrega foi somada por último; desfazendo de trás para frente, sai primeiro.",
                       "Porque 46 é par e dá para dividir."
                     ]
-                  }
+                  },
+                  "comeco": "Monte o desenho da relação: leve os blocos para baixo do total."
                 },
                 "solution": {
                   "mechanic": "aula_rea_barras",
@@ -83,7 +84,7 @@
                           "fala": "Repartir em 2 não é tirar 2: são 2 partes iguais."
                         }
                       ],
-                      "outro": "Reparta 10 em 2 partes iguais: uma para cada peça."
+                      "outro": "Reparta o que sobrou em 2 partes iguais: uma para cada peça."
                     }
                   ],
                   "realce": [
@@ -123,7 +124,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 2 peças iguais e mais 4 somam 10. Monte o desenho, tire as unidades e diga quanto vale cada peça.",
+                "prompt": "Agora monte o desenho da nova relação, embaixo do total.",
                 "hints": [
                   "O desenho precisa dos números da pergunta: 2 peças e o bloco das unidades a mais."
                 ],
@@ -153,7 +154,8 @@
                       "Porque 150 já aparece no enunciado.",
                       "Porque fim de semana paga mais."
                     ]
-                  }
+                  },
+                  "comeco": "Agora monte o desenho da nova relação, embaixo do total."
                 },
                 "solution": {
                   "mechanic": "aula_rea_barras",

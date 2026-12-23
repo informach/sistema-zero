@@ -1,6 +1,6 @@
 # Aula 1 · Contar, comparar e transformar quantidades
 
-Juntar de dez em dez e dizer quanto vale cada algarismo pela casa em que ele está. · Faça você: Leve cada cartão para a sua casa. Conte as placas, as barras e os cubinhos. Depois, outro caso: Agora sem peças: forme o maior número com 0, 4 e 5. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Juntar de dez em dez e dizer quanto vale cada algarismo pela casa em que ele está. · Faça você: Que número o material mostra? Leve cada cartão para a sua casa. Depois, outro caso: Agora sem material. Forme o maior número com estes três cartões. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/01-contar-e-comparar.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

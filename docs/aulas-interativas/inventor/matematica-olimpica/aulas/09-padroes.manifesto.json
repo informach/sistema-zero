@@ -69,7 +69,7 @@
                           "fala": "Com 3 fecha outro bloco: chegaria ao 54."
                         }
                       ],
-                      "outro": "De 51 até 52 faltam quantas?"
+                      "outro": "Quantas posições passam do último bloco completo?"
                     }
                   ],
                   "realce": [
@@ -86,12 +86,12 @@
                   "porques": [
                     {
                       "figura": "circulo",
-                      "text": "Sobra 1: é o 1º do bloco.",
+                      "text": "Conte a sobra a partir do começo do bloco.",
                       "marca": "sobra"
                     },
                     {
                       "figura": "quadrado",
-                      "text": "O quadrado fecha o bloco, no 51. Sobra 1: é o 1º.",
+                      "text": "O quadrado fecha o bloco, no 51. A posição 52 vem depois dele.",
                       "marca": "sobra"
                     }
                   ],
@@ -145,7 +145,7 @@
                   "porques": [
                     {
                       "figura": "estrela",
-                      "text": "Sobra zero: a posição 57 fecha o 19º bloco.",
+                      "text": "A estrela abre o bloco. Pule blocos até o 57: sobra alguma posição?",
                       "marca": "ultimo"
                     },
                     {

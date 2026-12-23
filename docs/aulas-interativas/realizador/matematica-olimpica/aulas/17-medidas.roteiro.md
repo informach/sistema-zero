@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-1. **Como no vídeo:** Um retângulo de 6 cm por 4 cm. Quanto mede o contorno? Complete o registro. Rever: “No vídeo: os dois lados do recorte medem o mesmo que os trechos de borda que saíram.”
-2. **Agora outro caso:** Agora 9 por 7, tirando um pedaço de 4 por 3. Tire o pedaço e diga quanto sobra. Rever: “No vídeo: a área que sobra é a área toda menos a do pedaço que saiu.”
+1. **Como no vídeo:** Quanto mede o contorno do retângulo, em cm? Complete o registro. Rever: “No vídeo: os dois lados do recorte medem o mesmo que os trechos de borda que saíram.”
+2. **Agora outro caso:** Agora tire o pedaço desta malha. Quantos quadradinhos sobram? Rever: “No vídeo: a área que sobra é a área toda menos a do pedaço que saiu.”
 
 **Verificação da apostila:** De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Referência para quem acompanha: Área total 42, menos 6: 36.
 

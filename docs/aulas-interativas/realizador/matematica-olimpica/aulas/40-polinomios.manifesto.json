@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Qual é o resto de x³ + 6x + 7 por x − 2? Toque o x que zera o divisor.",
+                "prompt": "Qual é o resto de x³ + 6x + 7 por x − 2? Toque no x que zera o divisor.",
                 "hints": ["Na tabela, procure o x em que o divisor x − 2 vira zero."],
                 "config": {
                   "mechanic": "aula_vis_polinomio",

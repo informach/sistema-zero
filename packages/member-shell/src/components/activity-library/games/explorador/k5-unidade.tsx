@@ -208,7 +208,8 @@ export function UnidadeGame({
             color: K5_COR.tinta,
           }}
         >
-          {lo + i * 100}
+          {/* O fim da régua é o limite em gramas: só aparece depois de trocar os quilos. */}
+          {i === 10 && fase === 'kg' ? '' : lo + i * 100}
         </span>
       ))}
       <div

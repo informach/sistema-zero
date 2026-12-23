@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "√160: cresça o quadrado até passar de 160 quadradinhos. Toque em + borda, ou arraste o canto.",
+                "prompt": "Cresça o quadrado até passar de 160: toque em + borda ou arraste o canto.",
                 "hints": [
                   "Cresça o quadrado até passar de 160. Depois olhe o quadrado que ainda cabia."
                 ],
@@ -58,7 +58,8 @@
                       "Porque 130 termina em 0."
                     ]
                   },
-                  "semAntecipar": true
+                  "semAntecipar": true,
+                  "pedidoCurto": true
                 },
                 "solution": {
                   "mechanic": "aula_vis_entre_quadrados",

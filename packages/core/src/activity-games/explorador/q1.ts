@@ -528,6 +528,8 @@ const semelhancaConfig = z
       'retangulo-8-15-17',
       'isosceles-10-10-16',
     ]),
+    /** A fala do começo do momento 1 mais curta (`ARQ_SEMELHANCA_PEDIDO_CURTO`). */
+    pedidoCurto: z.literal(true).optional(),
     card: z.never().optional(),
     ...KIT_CONFIG,
   })
@@ -554,7 +556,11 @@ const semelhancaSolution = z
     ...KIT_SOLUCAO,
   })
   .readonly()
-type SemelhancaBase = Readonly<{ momento: 1 | 2; figura: ArqSemelhancaFigura }>
+type SemelhancaBase = Readonly<{
+  momento: 1 | 2
+  figura: ArqSemelhancaFigura
+  pedidoCurto?: true
+}>
 
 /** Quantos algarismos cabem em cada lacuna (a área do maior: os dela, 2 nas figuras de antes). */
 export const arqSemelhancaMaximos = (
@@ -574,11 +580,19 @@ export const arqSemelhancaCorresponde = (
   const maior: readonly number[] = figura.maior
   return (maior[b] ?? -1) === 2 * (menor[a] ?? -2)
 }
+/**
+ * `pedidoCurto: true` (só o momento 1; o Arquiteto liga, revisão do Faça você de 22/12/2026): a fala
+ * do começo em duas linhas no balão do tablet (a do protótipo tem três). Ausente = como antes.
+ */
+export const ARQ_SEMELHANCA_PEDIDO_CURTO =
+  'O maior é o menor ampliado e girado. Ligue cada lado do menor ao seu par no maior.'
 /** As falas do protótipo que a tela também diz. */
 export const arqSemelhancaFala = {
   comeco: (config: SemelhancaBase) =>
     config.momento === 1
-      ? 'O maior é o menor ampliado e girado. Toque num lado do menor e no lado que corresponde a ele no maior.'
+      ? config.pedidoCurto
+        ? ARQ_SEMELHANCA_PEDIDO_CURTO
+        : 'O maior é o menor ampliado e girado. Toque num lado do menor e no lado que corresponde a ele no maior.'
       : `Agora o menor tem área ${ARQ_SEMELHANCA_FIGURAS[config.figura].area}. Ligue cada lado do menor ao lado correspondente do maior.`,
   /** Tocou um lado do menor (`'menor'`) ou do maior: falta o outro. */
   escolheu: (de: 'menor' | 'maior') =>
@@ -611,6 +625,8 @@ const semelhanca = defineExplorador(
     configIssue(config) {
       if (config.momento === 1 && !ARQ_SEMELHANCA_RETOS.includes(config.figura))
         return [['figura'], 'O momento 1 cobre o maior com cópias do triângulo retângulo.']
+      if (config.momento === 2 && config.pedidoCurto)
+        return [['pedidoCurto'], 'O pedido curto é do momento 1.']
       return null
     },
     solutionIssue(config, solution) {
@@ -805,8 +821,11 @@ const pitagoras = defineExplorador(
       // Um lado digitado: igual ou maior que a hipotenusa não pode; senão, o quadrado dele.
       const lado = (v: number) => {
         if (v >= H) return `Um cateto é menor que a hipotenusa ${H}.`
+        // Com `semAntecipar`, o retorno não monta a conta do quadrado que falta (revisão do Faça você).
         if (config.momento === 2)
-          return `${v} × ${v} = ${v * v}, mas o quadrado do outro lado é ${hipotenusa2} − ${lado2}.`
+          return config.semAntecipar
+            ? `${v} × ${v} = ${v * v}. Compare com a diferença entre os quadrados da diagonal e do lado.`
+            : `${v} × ${v} = ${v * v}, mas o quadrado do outro lado é ${hipotenusa2} − ${lado2}.`
         return `${v} × ${v} = ${v * v}: ${v * v < quadrado ? 'falta para' : 'passou de'} ${quadrado}.`
       }
       const jogo = ((): FaiscaGameEvaluation => {

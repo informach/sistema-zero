@@ -355,10 +355,7 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     [{ registro: [4] }, 'Junte os termos: t, 2t e 3t são quantos t ao todo?'],
     [{ registro: [6, 18] }, '18 é o lado direito. A reta dá 6t = 18: t é bem menor.'],
     [{ registro: [6, 12] }, '18 − 6 tira. 6t quer dizer 6 vezes t.'],
-    [
-      { registro: [6, 6] },
-      '6 é quantos t há na soma. Agora resolva 6t = 18: que número vezes 6 dá 18?',
-    ],
+    [{ registro: [6, 6] }, '6 é quantos t há na soma. Agora resolva a equação em t.'],
     [{ registro: [6, 9] }, '2t = 18 olha só o y. A soma toda é 6t.'],
     [{ registro: [6, 4] }, 'Com t = 4: 4 + 8 + 12 = 24, não 18.'],
     [{ registro: [6, 3], t: 4 }, '24 passou de 18: P já atravessou o plano. Volte.'],
@@ -409,7 +406,7 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
   '67-1': [
     [
       { lista: LISTA_67, registro: [72] },
-      '9 × 8 = 72 conta cada fila 2 vezes: os separadores são iguais. Divida por 2.',
+      '9 × 8 = 72 conta cada fila 2 vezes: os separadores são iguais.',
     ],
     [
       { lista: LISTA_67, registro: [15] },

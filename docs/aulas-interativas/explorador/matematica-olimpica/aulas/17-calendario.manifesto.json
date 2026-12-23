@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O evento começa às 9h45 e dura 90 minutos. Toque em +15 min para andar.",
+                "prompt": "O evento dura 90 minutos. Toque em +15 min até ele acabar.",
                 "hints": [
                   "Ande de 15 em 15 minutos.",
                   "Olhe a linha das 10h: conte só o que vem depois."
@@ -68,9 +68,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Hoje é segunda, dia 3. A festa é no dia 12. Ande uma casa por toque até a festa.",
+                "prompt": "Quantos dias faltam para a festa? Ande uma casa por toque.",
                 "hints": [
-                  "Ande uma casa por toque.",
+                  "Toque em +1 dia até chegar na festa.",
                   "Conte só os movimentos: a casa de partida não conta."
                 ],
                 "config": {

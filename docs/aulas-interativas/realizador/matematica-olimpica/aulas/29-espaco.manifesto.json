@@ -79,14 +79,14 @@
                       "erros": [
                         {
                           "valor": 23,
-                          "fala": "21 + 2 soma base e altura. São 2 camadas de 21."
+                          "fala": "Somar base e altura não conta cubinhos. Conte as camadas do prisma."
                         },
                         {
                           "valor": 21,
                           "fala": "21 é uma camada só. O prisma tem 2 camadas."
                         }
                       ],
-                      "outro": "Conte: são 2 camadas de 21 cubinhos."
+                      "outro": "Conte os cubinhos de uma camada e quantas camadas há."
                     },
                     {
                       "certo": 14,
@@ -101,7 +101,7 @@
                         },
                         {
                           "valor": 39,
-                          "fala": "42 − 3 tira 3. A pirâmide é um terço: divida 42 em 3 partes iguais."
+                          "fala": "Tirar 3 não é tirar um terço. A pirâmide é um terço do prisma inteiro."
                         },
                         {
                           "valor": 7,
@@ -215,7 +215,7 @@
                           "fala": "60 + 2 soma base e altura. Primeiro o prisma: camadas de 60."
                         }
                       ],
-                      "outro": "O prisma tem 2 camadas de 60. A pirâmide enche um terço dele."
+                      "outro": "Primeiro o prisma inteiro, camada por camada. A pirâmide enche um terço dele."
                     }
                   ],
                   "realce": [

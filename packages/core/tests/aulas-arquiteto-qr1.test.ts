@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { AULAS_ARQUITETO_BASE } from '../src/activity-games/aulas-arquiteto'
-import { AULAS_INVENTOR } from '../src/activity-games/aulas-inventor'
+import { AULAS_INVENTOR_BASE } from '../src/activity-games/aulas-inventor'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import { comoAntesDoInventor } from '../src/activity-games/explorador/antes-do-inventor'
@@ -937,7 +937,7 @@ describe('aulas do Arquiteto, grupo qr1 (A01–A09, A11, A12)', () => {
     for (const { aula, m, item } of todos()) {
       const dados = AULAS[aula]
       if (!dados) throw new Error(`Sem aula: ${aula}`)
-      const doInventor = AULAS_INVENTOR[dados.inventor]?.[m - 1]
+      const doInventor = AULAS_INVENTOR_BASE[dados.inventor]?.[m - 1]
       if (!doInventor) throw new Error(`Sem base: ${dados.inventor}`)
       // O Inventor como o Arquiteto o conhecia: o caso do momento 1 de antes do caso próprio do Inventor.
       const base = comoAntesDoInventor(doInventor, dados.inventor, m)

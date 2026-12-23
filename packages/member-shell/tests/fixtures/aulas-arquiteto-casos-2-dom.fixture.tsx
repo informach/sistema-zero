@@ -247,7 +247,7 @@ test('A05 M1: prevê “Pede 10”; 4 + 4; mais uma; 8 volta; 9; a revisão', as
   await preve(game, item, 'Pede 10')
   for (let k = 0; k < 4; k++) await game.tap('Caixa 1')
   for (let k = 0; k < 4; k++) await game.tap('Caixa 2')
-  expect(game.fala()).toBe('4 em cada: é o pior caso. Complete o registro: 4 + 4 é quanto?')
+  expect(game.fala()).toBe('4 em cada: é o pior caso. Quantas peças você pôs? Complete o registro.')
   await game.digita(8)
   expect(game.fala()).toBe('Pior caso montado e ainda nenhuma caixa com 5. Ponha mais uma.')
   await game.tap('Caixa 1')

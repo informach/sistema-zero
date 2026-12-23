@@ -1057,15 +1057,17 @@ function MapaSomas({
       ) : null}
 
       {somas ? (
+        // A legenda em duas linhas, à direita da estrela (revisão do Faça você de 22/12/2026): numa
+        // linha só ela passava da borda do quadro e, com 5 passos para a direita, cobria a estrela.
         <div
-          className="absolute flex items-center"
+          className="absolute flex flex-wrap items-center"
           style={{
             ...NUNITO,
-            left: direita <= 3 ? 636 : 654,
-            top: 78,
-            height: 60,
+            left: direita <= 3 ? 636 : X0 + direita * SX + 92,
+            top: 56,
+            width: 320,
             boxSizing: 'border-box',
-            padding: '0 18px',
+            padding: '8px 16px',
             borderRadius: 20,
             background: '#fff',
             boxShadow: `0 0 0 3px ${tema.light}`,

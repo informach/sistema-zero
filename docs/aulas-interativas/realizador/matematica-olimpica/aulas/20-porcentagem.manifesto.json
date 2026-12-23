@@ -88,7 +88,7 @@
                           "fala": "Isso tira 20%. A barra ganhou colunas: some o aumento."
                         }
                       ],
-                      "outro": "Confira: 650 mais o aumento que você achou."
+                      "outro": "Confira: some ao valor de antes o aumento que você achou."
                     },
                     {
                       "certo": 195,
@@ -118,7 +118,7 @@
                   "falas": [
                     "A barra toda é 100% = 650. Aumente 20%: toque nas colunas novas.",
                     "Duas colunas novas: 20%. Quanto é 20% de 650? Use o teclado.",
-                    "Isso. Agora some: 650 mais o aumento.",
+                    "Isso. Agora some o aumento ao valor de antes.",
                     "650 aumentou. A base mudou: toque em Nova barra.",
                     "Agora 100% são o novo valor. Tire 25%, um quarto: toque num quarto da barra.",
                     "Você tirou um quarto. Quanto é 25% do novo valor?",

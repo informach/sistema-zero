@@ -30,10 +30,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Toque numa casa para fazer o par. Ou toque no símbolo para testar cada moldura.",
+                "prompt": "Quantos pares de símbolo e moldura dá para fazer? Monte cada um na tabela.",
                 "hints": [
                   "Toque num símbolo: ele testa cada moldura. Depois troque o símbolo.",
-                  "Cada linha tem 3 pares. Conte linha por linha."
+                  "Conte os pares de uma linha. As outras linhas têm o mesmo tanto?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_tabela",
@@ -48,11 +48,11 @@
                   "whys": [
                     {
                       "value": 8,
-                      "text": "5 mais 3 conta as peças, não os pares. Cada linha tem 3 pares."
+                      "text": "5 mais 3 conta as peças, não os pares. Conte os pares de cada linha."
                     },
                     {
                       "value": 18,
-                      "text": "18 é demais. Cada linha tem 3 pares. Conte linha por linha."
+                      "text": "18 é demais. Conte os pares linha por linha."
                     }
                   ],
                   "explanation": "Isso! 5 símbolos, 3 molduras cada: 15 pares."
@@ -66,7 +66,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 4 símbolos e 4 molduras. O par do cadeado é proibido.",
+                "prompt": "O par do cadeado é proibido. Monte todos os outros pares.",
                 "hints": [
                   "Faça linha por linha. Pule só a casa do cadeado.",
                   "Conte os pares de cada linha."

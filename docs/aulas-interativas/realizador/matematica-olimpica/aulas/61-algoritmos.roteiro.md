@@ -52,8 +52,8 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha.
 
-1. **Como no vídeo:** A máquina multiplica por 4 e depois soma 13. Saiu 81. Qual era a entrada? Desfaça um passo. Rever: “No vídeo: desfaça do último passo para o primeiro, com a operação inversa de cada um.”
-2. **Agora outro caso:** Nova máquina: − 9 e depois × 5. Saiu 95. Desfaça os passos e ache a entrada. Rever: “No vídeo: depois de desfazer, rode o procedimento para a frente e confira a saída.”
+1. **Como no vídeo:** A máquina deu 81. Qual era a entrada? Desfaça um passo por vez. Rever: “No vídeo: desfaça do último passo para o primeiro, com a operação inversa de cada um.”
+2. **Agora outro caso:** Nova máquina, nova saída. Desfaça os passos e ache a entrada. Rever: “No vídeo: depois de desfazer, rode o procedimento para a frente e confira a saída.”
 
 **Verificação da apostila:** Uma máquina dobra e depois soma 5. Sua saída foi 17. Qual era a entrada? Referência para quem acompanha: Desfaça na ordem inversa: (17−5)/2=6.
 

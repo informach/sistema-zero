@@ -87,7 +87,7 @@
                       "outro": "Confira: 20 menos o par proibido."
                     }
                   ],
-                  "proximos": ["Isso, 20 pares ao todo. Agora tire o proibido: 20 − 1."],
+                  "proximos": ["Isso, 20 pares ao todo. Agora tire o proibido."],
                   "explanation": "Isso! 20 pares ao todo, menos 1 proibido: 19.",
                   "previsao": 0,
                   "porque": {
@@ -108,7 +108,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 3 símbolos e 5 molduras. Um par é proibido. Faça a tabela.",
+                "prompt": "Agora outra tabela, também com um par proibido. Toque num símbolo para testar.",
                 "hints": ["Conte a tabela toda e tire só o proibido."],
                 "config": {
                   "mechanic": "aula_con_tabela",

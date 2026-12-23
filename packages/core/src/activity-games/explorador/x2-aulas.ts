@@ -9,7 +9,7 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
   // E05 · A fita na régua (aula 5, “O que uma medida realmente conta”)
   5: [
     {
-      prompt: 'A fita está em cima da régua. Quanto mede a fita?',
+      prompt: 'Quanto mede a fita? Escolha um cartão.',
       hints: [
         'Conte os espaços de 1 cm entre o começo e o fim da fita.',
         'Olhe onde a fita começa. Ela não começa no zero.',
@@ -34,9 +34,9 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'A fita de cima tem 4 m. Toque em cada metro para trocar por 100 centímetros.',
+      prompt: 'Toque em cada metro da fita de cima para trocar por centímetros.',
       hints: [
-        'Toque em cada metro para trocar por 100 cm.',
+        'Cada metro vira 100 cm. Toque em todos.',
         'Depois olhe o pedaço que sobra na fita de baixo.',
       ],
       rever:
@@ -56,7 +56,7 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
             value: 431,
             text: 'Não dá para tirar 4 de 435: o 4 é metro, o 435 é centímetro.',
           },
-          { value: 31, text: 'Olhe o pedaço que sobra: de 400 até 435.' },
+          { value: 31, text: 'Olhe só o pedaço da fita de baixo que passa do 400.' },
         ],
         explanation: 'De 400 até 435: a diferença é 35 cm.',
       },
@@ -65,7 +65,7 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
   // E06 · A direita de quem anda (aula 6, “Localizar, girar e mudar de perspectiva”)
   6: [
     {
-      prompt: 'Leve a Debinha até a estrela. Um passo de cada vez.',
+      prompt: 'Leve a Debinha até a estrela pelas setas.',
       hints: [
         'Ande para a direita até ficar embaixo da estrela. Depois suba.',
         'Conte os números do caminho.',
@@ -91,8 +91,7 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt:
-        'O Dedé está de frente para nós. Ele vai virar para a direita DELE. Para onde ele vai?',
+      prompt: 'Para onde fica a direita DELE? Toque na seta.',
       hints: [
         'Imagine que você é o Dedé. Olhe para onde ele olha.',
         'Ele vira para um lado: não segue reto.',
@@ -109,10 +108,10 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
   // E07 · A tabela das combinações (aula 7, “Contar com organização”)
   7: [
     {
-      prompt: 'Toque numa casa para fazer o par. Ou toque no símbolo para testar cada moldura.',
+      prompt: 'Quantos pares de símbolo e moldura dá para fazer? Monte cada um na tabela.',
       hints: [
         'Toque num símbolo: ele testa cada moldura. Depois troque o símbolo.',
-        'Cada linha tem 3 pares. Conte linha por linha.',
+        'Conte os pares de uma linha. As outras linhas têm o mesmo tanto?',
       ],
       rever: 'No vídeo: eu escolho um sabor e testo cada cobertura. Só depois troco o sabor.',
       config: {
@@ -126,14 +125,17 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
         mechanic: 'aula_exp_tabela',
         resposta: 15,
         whys: [
-          { value: 8, text: '5 mais 3 conta as peças, não os pares. Cada linha tem 3 pares.' },
-          { value: 18, text: '18 é demais. Cada linha tem 3 pares. Conte linha por linha.' },
+          {
+            value: 8,
+            text: '5 mais 3 conta as peças, não os pares. Conte os pares de cada linha.',
+          },
+          { value: 18, text: '18 é demais. Conte os pares linha por linha.' },
         ],
         explanation: 'Isso! 5 símbolos, 3 molduras cada: 15 pares.',
       },
     },
     {
-      prompt: 'Agora 4 símbolos e 4 molduras. O par do cadeado é proibido.',
+      prompt: 'O par do cadeado é proibido. Monte todos os outros pares.',
       hints: ['Faça linha por linha. Pule só a casa do cadeado.', 'Conte os pares de cada linha.'],
       rever: 'No vídeo: monte a tabela toda e tire só a combinação que não pode.',
       config: {
@@ -161,7 +163,7 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
   // E08 · A tabela e o gráfico (aula 8, “Ler dados antes de calcular”)
   8: [
     {
-      prompt: 'Toque em cada barra para juntar no total.',
+      prompt: 'Quantas frutas há ao todo? Toque em cada barra para juntar.',
       hints: [
         'Toque numa barra de cada vez. Cada barra conta uma fruta diferente.',
         'Some as três barras.',
@@ -182,13 +184,13 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
         resposta: 11,
         whys: [
           { value: 8, text: 'Faltou uma barra. Some as três.' },
-          { value: 13, text: '13 é demais. Some 5, 3 e 3.' },
+          { value: 13, text: '13 é demais. Confira o número de cada barra.' },
         ],
         explanation: 'Isso! 5 mais 3 mais 3: 11 frutas.',
       },
     },
     {
-      prompt: 'Chegaram 2 bananas. Qual barra vai mudar? Toque nela.',
+      prompt: 'Qual barra vai mudar com as frutas que chegaram? Toque nela.',
       hints: [
         'Leia o nome da fruta que chegou. Só a barra dela muda.',
         'Toque +1 uma vez para cada banana que chegou.',
@@ -219,8 +221,7 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
   // E09 · A balança (aula 9, “Igualdades que se mantêm”)
   9: [
     {
-      prompt:
-        'A balança está igual. Descubra quanto vale um grande. Tire peças sem deixar a balança torta.',
+      prompt: 'Quanto vale um grande? Tire peças dos dois lados sem entortar a balança.',
       hints: [
         'Tire um grande. Depois tire pequenas do outro lado até a balança ficar reta.',
         'Conte as pequenas que equilibram o grande.',
@@ -247,8 +248,7 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt:
-        'Duas caixas iguais e 4 pequenas pesam o mesmo que 12 pequenas. Tire o mesmo dos dois lados.',
+      prompt: 'Quanto vale cada caixa? Tire o mesmo dos dois lados.',
       hints: [
         'Tire uma pequena de um lado e uma do outro, até sobrar só as caixas.',
         'Reparta as pequenas que sobraram entre as duas caixas.',

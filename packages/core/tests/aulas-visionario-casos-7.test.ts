@@ -258,7 +258,7 @@ const ERROS: Readonly<Record<string, readonly (readonly [Patch, string])[]>> = {
     [{ regiao: 1, registro: [33, 25, 86] }, 'Os 14 do meio foram contados duas vezes.'],
     [{ regiao: 1, registro: [33, 25, 58] }, 'Faltou o meio: os 14 que usam os dois.'],
     [{ regiao: 1, registro: [33, 25, 44] }, 'Tirou o meio duas vezes: o meio conta uma vez.'],
-    [{ regiao: 1, registro: [33, 25, 70] }, 'Some as três regiões: 33, 14 e 25.'],
+    [{ regiao: 1, registro: [33, 25, 70] }, 'Some as três regiões, cada uma uma vez.'],
   ],
   '30-2': [
     [{ regiao: 1, registro: [157] }, 'Os 38 do meio foram contados duas vezes.'],
@@ -796,6 +796,35 @@ describe('Visionário, módulo 7 (aulas 30 a 35): o caso próprio', () => {
       'Isso: 6 × 6 = 36 cabe e 7 × 7 = 49 passa. Entre quais inteiros fica √37?',
     )
     expect(FaiscaGameConfigSchema.safeParse({ ...item.config, semAntecipar: false }).success).toBe(
+      false,
+    )
+  })
+
+  test('o `pedidoCurto` da raiz: a fala do começo em duas linhas é o prompt; sem o campo, como antes', () => {
+    const item = momento(34, 1)
+    const config = item.config as unknown as Parameters<typeof visEntreFala.comeco>[0]
+    expect(config.pedidoCurto).toBe(true)
+    expect(item.prompt).toBe(visEntreFala.comeco(config))
+    expect(item.prompt).toBe(
+      'Cresça o quadrado até passar de 120: toque em + borda ou arraste o canto.',
+    )
+    expect(item.prompt.length).toBeLessThanOrEqual(90)
+    // Com o quadrado de volta ao lado 1, a fala do começo volta a ser a do prompt.
+    expect(check(item, { lado: 1, previsao: 1 }).feedback).toBe(item.prompt)
+    // Sem o campo (o protótipo e o Realizador), a fala de antes.
+    const { pedidoCurto: _p, ...semCampo } = config
+    expect(visEntreFala.comeco(semCampo)).toBe(
+      '√120: cresça o quadrado até passar de 120 quadradinhos. Toque em + borda, ou arraste o canto.',
+    )
+    expect(cfg(AULAS_VISIONARIO_BASE[34]?.[0] as AulaFaiscaMomento)).not.toHaveProperty(
+      'pedidoCurto',
+    )
+    // Só o momento 1 tem o pedido curto, e o campo só aceita `true`.
+    const m2 = momento(34, 2)
+    const comCurto = FaiscaGameConfigSchema.safeParse({ ...m2.config, pedidoCurto: true })
+    expect(comCurto.success).toBe(false)
+    expect(JSON.stringify(comCurto.error?.issues)).toContain('O pedido curto é do momento 1.')
+    expect(FaiscaGameConfigSchema.safeParse({ ...item.config, pedidoCurto: false }).success).toBe(
       false,
     )
   })

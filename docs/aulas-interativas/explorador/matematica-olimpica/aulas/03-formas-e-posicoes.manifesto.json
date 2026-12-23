@@ -30,10 +30,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O bloco tem duas camadas. Em cada uma há 2 filas de 5 cubinhos. Quantos cubinhos tem uma camada?",
+                "prompt": "Quantos cubinhos tem uma camada do bloco?",
                 "hints": [
-                  "Toque em \"de cima\" para ver uma camada. Depois \"de frente\".",
-                  "Uma camada tem 5 por 2. Quantas camadas o bloco tem?"
+                  "Toque em \"de cima\": você vê uma camada inteira. Conte os cubinhos.",
+                  "Depois toque em \"de frente\": quantas camadas o bloco tem?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_vistas",
@@ -53,7 +53,7 @@
                     },
                     {
                       "value": 10,
-                      "text": "Essa é uma camada só. Olhe de frente: são duas camadas."
+                      "text": "Essa é uma camada só. Olhe de frente: quantas camadas há?"
                     }
                   ],
                   "proximo": "Isso! Uma camada tem 10. E o bloco todo?",
@@ -68,10 +68,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Três colunas: 4, 5 e 6 cubinhos de altura. Quantos cubinhos há ao todo?",
+                "prompt": "Quantos cubinhos há nas três colunas juntas?",
                 "hints": [
                   "Toque em \"de frente\" e toque em cada coluna para contar.",
-                  "Some as três colunas: 4, 5 e 6."
+                  "Conte cada coluna de baixo para cima. Depois junte as três."
                 ],
                 "config": {
                   "mechanic": "aula_exp_vistas",
@@ -85,15 +85,15 @@
                   "whys": [
                     {
                       "value": 6,
-                      "text": "6 é a coluna mais alta."
+                      "text": "6 é só a coluna mais alta. E as outras?"
                     },
                     {
                       "value": 18,
-                      "text": "Nem todas têm 6. Some cada coluna."
+                      "text": "Nem todas têm 6. Conte cada coluna."
                     },
                     {
                       "value": 3,
-                      "text": "De cima você só vê o topo."
+                      "text": "De cima você só vê o topo. Olhe de frente."
                     }
                   ],
                   "explanation": "4 mais 5 mais 6: 15 cubinhos!"

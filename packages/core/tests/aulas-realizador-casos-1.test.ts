@@ -595,6 +595,22 @@ describe('Realizador, módulo 1 (aulas 1 a 6): o caso próprio', () => {
     expect((AULAS_REALIZADOR_BASE[1]?.[1]?.config as Patch).semAntecipar).toBeUndefined()
   })
 
+  test('nas mecânicas próprias com o pedido revisto, a fala do começo é o pedido (`comeco`)', () => {
+    // Revisão do Faça você (22/12/2026): o pedido curto vai também na config, para a mecânica não
+    // voltar ao pedido montado pelos números (que listava as alturas e o enunciado inteiro).
+    for (const chave of ['3-2', '4-1', '4-2', '5-1', '5-2']) {
+      const [aula, m] = chave.split('-').map(Number) as [number, number]
+      const item = AULAS_REALIZADOR[aula]?.[m - 1] as AulaFaiscaMomento
+      expect((item.config as unknown as Patch).comeco).toBe(item.prompt)
+      expect(check(item, { previsao: PASSO[chave]?.previsao }).feedback).toBe(item.prompt)
+      expect(item.prompt.length).toBeLessThanOrEqual(90)
+    }
+    // Sem o campo, a fala do começo é a de antes (o protótipo não muda).
+    const base = AULAS_REALIZADOR_BASE[3]?.[1] as AulaFaiscaMomento
+    expect(check(base, { previsao: 0 }).feedback).toBe(base.prompt)
+    expect(base.prompt).toContain('4, 5 e 6')
+  })
+
   test('a aula 6: a soma dos trechos é recusada sem dizer quantos passam', () => {
     const item = AULAS_REALIZADOR[6]?.[0]
     if (!item) throw new Error('Sem a aula 6')
@@ -612,8 +628,9 @@ describe('Realizador, módulo 1 (aulas 1 a 6): o caso próprio', () => {
       const respostas = RESPOSTAS[chave] ?? []
       const numeros = respostas.filter((r): r is number => typeof r === 'number')
       const palavras = respostas.filter((r): r is string => typeof r === 'string')
-      // Dicas, previsão e "No vídeo:" (antes de qualquer lacuna): nenhuma resposta.
+      // O pedido, as dicas, a previsão e o "No vídeo:" (antes de qualquer lacuna): nenhuma resposta.
       const antes = [
+        item.prompt,
         ...item.hints,
         cfg(item).previsao.pergunta,
         ...cfg(item).previsao.opcoes,
@@ -715,9 +732,28 @@ describe('Realizador, módulo 1 (aulas 1 a 6): o caso próprio', () => {
     expect(base(4, 2)).toMatchObject({ total: 12, unidades: 4 })
     expect(base(5, 2)).toMatchObject({ metros: 4, centimetros: 435 })
     expect(base(6, 1)).toMatchObject({ direita: 2, cima: 2, passaPor: [1, 1] })
-    // O momento 1 das aulas 4 e o momento 2 das aulas 2 e 6 só mudam no que o caso diz.
+    // O momento 1 da aula 4 só muda no que a revisão do Faça você diz: o pedido (sem o enunciado
+    // que a tela mostra embaixo do desenho, também na fala do começo) e o retorno do repartir (sem a
+    // conta pronta “10 em 2”).
+    const barras = AULAS_REALIZADOR_BASE[4]?.[0] as AulaFaiscaMomento
+    const registroDeAntes = (barras.solution as unknown as Sol).registro ?? []
     expect(AULAS_REALIZADOR[4]?.[0]).toEqual({
-      ...(AULAS_REALIZADOR_BASE[4]?.[0] as AulaFaiscaMomento),
+      ...barras,
+      prompt: 'Monte o desenho da relação: leve os blocos para baixo do total.',
+      config: {
+        ...barras.config,
+        comeco: 'Monte o desenho da relação: leve os blocos para baixo do total.',
+      } as never,
+      solution: {
+        ...barras.solution,
+        registro: [
+          registroDeAntes[0],
+          {
+            ...registroDeAntes[1],
+            outro: 'Reparta o que sobrou em 2 partes iguais: uma para cada peça.',
+          },
+        ],
+      } as never,
       rever: AULAS_REALIZADOR[4]?.[0]?.rever as string,
     })
     expect(AULAS_REALIZADOR[5]?.[0]?.config).toMatchObject({ metros: 2, centimetros: 235 })

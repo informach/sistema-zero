@@ -1,6 +1,6 @@
 # Aula 13 · A porcentagem precisa de uma base
 
-Calcular uma porcentagem pela barra de cem por cento em colunas de dez e usar o novo valor como base quando vem uma segunda mudança. · Faça você: A barra toda é 100% = 200. Aumente 20%: toque nas colunas novas. Depois, outro caso: Agora 400 aumenta 20% e depois perde 25% do novo valor. Use a barra. · Plano do jogo: Aumentar 20% · Nova base · Tirar 25% · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Calcular uma porcentagem pela barra de cem por cento em colunas de dez e usar o novo valor como base quando vem uma segunda mudança. · Faça você: Aumente 20%: toque nas colunas novas. Depois, outro caso: Agora outro valor. Siga o plano na barra e digite o resultado. · Plano do jogo: Aumentar 20% · Nova base · Tirar 25% · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/13-porcentagem.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
