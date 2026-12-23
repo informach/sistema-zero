@@ -188,9 +188,9 @@ function dropGateway(ms: number) {
 }
 
 /**
- * As pessoas da equipe do ensaio. Cada navegador usa a sua dupla (Chromium `a`/`b`, Firefox
- * `c`/`d`): uma pessoa só hospeda uma sala por vez, e a sala de um navegador não pode barrar o
- * outro.
+ * As pessoas da equipe do ensaio. Cada navegador usa a sua dupla (no Jogo 2D, Chromium `a`/`b`,
+ * Firefox `c`/`d` e WebKit `o`/`p`): uma pessoa só hospeda uma sala por vez, e a sala de um
+ * navegador não pode barrar o outro.
  */
 const people = new Map<string, MultiplayerActor>()
 /** A pessoa do ensaio pelo nome (uma letra), criada na primeira vez: cada caso usa a sua dupla. */

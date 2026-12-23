@@ -1,12 +1,12 @@
 import { defineConfig, devices } from '@playwright/test'
 
 /**
- * A sala online do Jogo 2D no editor de verdade, no Chromium e no Firefox (job
- * `multiplayer-online-browser` do CI; o WebKit roda no macOS, sem Docker para a sala): duas
- * janelas do editor, cada uma como uma pessoa da equipe, abrem e jogam a mesma sala pela borda e
- * pelo serviço de salas de verdade. Dois servidores: o editor (build de produção, como a suíte do
- * Estúdio) e a sala online do ensaio (`multiplayer/tests/e2e/online-stack.ts`, com Postgres e Redis
- * descartáveis em Docker e o kernel certificado em `.cache/multiplayer-sim`).
+ * A sala online dos motores JavaScript no editor de verdade, no Chromium, no Firefox e no WebKit
+ * (job `multiplayer-online-browser` do CI, no runner Linux: a sala precisa do Docker, que o runner
+ * macOS não tem): duas janelas do editor, cada uma como uma pessoa da equipe, abrem e jogam a mesma
+ * sala pela borda e pelo serviço de salas de verdade. Dois servidores: o editor (build de produção,
+ * como a suíte do Estúdio) e a sala online do ensaio (`multiplayer/tests/e2e/online-stack.ts`, com
+ * Postgres e Redis descartáveis em Docker e o kernel certificado em `.cache/multiplayer-sim`).
  */
 const editorPort = Number(process.env.E2E_PORT ?? 5196)
 const stackPort = Number(process.env.MP_ONLINE_STACK_PORT ?? 5410)
@@ -44,6 +44,11 @@ export default defineConfig({
           },
         },
       },
+    },
+    {
+      // O motor do iPad e do Safari.
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 1000 } },
     },
   ],
   webServer: [

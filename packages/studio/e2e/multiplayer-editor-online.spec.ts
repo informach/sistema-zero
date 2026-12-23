@@ -116,7 +116,14 @@ test('duas pessoas da equipe jogam a mesma sala online do Jogo 2D pelo editor', 
 }, testInfo) => {
   test.setTimeout(300_000)
   // Cada navegador com a sua dupla: uma pessoa só hospeda uma sala por vez (o BFF do ensaio).
-  const [host, guest] = testInfo.project.name === 'firefox' ? ['c', 'd'] : ['a', 'b']
+  const pairs: Record<string, readonly [string, string]> = {
+    chromium: ['a', 'b'],
+    firefox: ['c', 'd'],
+    webkit: ['o', 'p'],
+  }
+  const pair = pairs[testInfo.project.name]
+  if (!pair) throw new Error(`Sem dupla para ${testInfo.project.name}`)
+  const [host, guest] = pair
   const a = await openEditor(browser, host)
   const b = await openEditor(browser, guest)
 
@@ -206,21 +213,21 @@ const ENGINES = [
   {
     name: '2D Avançado',
     fixture: 'multiplayer-editor-lab-advanced',
-    people: { chromium: ['e', 'f'], firefox: ['k', 'l'] },
+    people: { chromium: ['e', 'f'], firefox: ['k', 'l'], webkit: ['q', 'r'] },
     webgl: false,
     heroX: () => (window as unknown as { heroi: { x: number } }).heroi.x,
   },
   {
     name: '3D',
     fixture: 'multiplayer-editor-lab-3d',
-    people: { chromium: ['g', 'h'] },
+    people: { chromium: ['g', 'h'], webkit: ['s', 't'] },
     webgl: true,
     heroX: () => (window as unknown as { heroi: { position: { x: number } } }).heroi.position.x,
   },
   {
     name: '3D Avançado',
     fixture: 'multiplayer-editor-lab-3d-advanced',
-    people: { chromium: ['i', 'j'] },
+    people: { chromium: ['i', 'j'], webkit: ['u', 'v'] },
     webgl: true,
     heroX: () =>
       (window as unknown as { heroi: { mesh: { position: { x: number } } } }).heroi.mesh.position.x,
@@ -231,7 +238,7 @@ const ENGINES = [
   {
     name: 'Mundo 3D',
     fixture: 'multiplayer-editor-lab-world-3d',
-    people: { chromium: ['m', 'n'] },
+    people: { chromium: ['m', 'n'], webkit: ['w', 'x'] },
     webgl: true,
     heroX: () =>
       (window as unknown as { SZWorld3D: { playerPos(axis: 'x'): number } }).SZWorld3D.playerPos(
@@ -247,7 +254,7 @@ for (const engine of ENGINES)
   }, testInfo) => {
     // O WebGL do Firefox no CI só abre com janela (xvfb), no job próprio do laboratório 3D.
     test.skip(
-      engine.webgl && browserName !== 'chromium',
+      engine.webgl && browserName === 'firefox',
       'WebGL do Firefox no CI: só com janela (job studio-e2e-firefox-webgl)',
     )
     test.setTimeout(300_000)

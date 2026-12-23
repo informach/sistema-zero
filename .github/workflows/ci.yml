@@ -1650,15 +1650,16 @@ jobs:
           path: packages/studio/.cache/playwright-results
           retention-days: 7
 
-  # A sala online do Jogo 2D no editor de verdade: duas janelas do editor (Chromium e Firefox) jogam a mesma
-  # sala pelo BFF, pela borda e pelo serviço de salas reais, com Postgres e Redis descartáveis em
-  # Docker (`packages/studio/playwright.multiplayer-online.config.ts`).
+  # A sala online no editor de verdade: duas janelas do editor (Chromium, Firefox e WebKit) jogam a
+  # mesma sala pelo BFF, pela borda e pelo serviço de salas reais, com Postgres e Redis descartáveis
+  # em Docker (`packages/studio/playwright.multiplayer-online.config.ts`). O WebKit roda aqui, no
+  # Linux: o runner macOS não tem Docker para a sala.
   multiplayer-online-browser:
     name: multiplayer-online-browser
     needs: [multiplayer-kernel]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
-    # O Turtle e o Pygame Zero (MP-22) montam a distribuição Python das provas e rodam em dois
+    # O Turtle e o Pygame Zero (MP-22) montam a distribuição Python das provas e rodam nos três
     # navegadores.
     timeout-minutes: 40
     steps:
@@ -1678,9 +1679,9 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Instalar Chromium e Firefox do Playwright
+      - name: Instalar Chromium, Firefox e WebKit do Playwright
         working-directory: packages/studio
-        run: bunx playwright install --with-deps chromium firefox
+        run: bunx playwright install --with-deps chromium firefox webkit
 
       # Mundo 3D: a foto do mundo roda no driver real do studio-runtime (`world3d-map.mjs`), com o
       # playwright-core, o Chromium e o three fixados na imagem do executor.
@@ -1719,12 +1720,14 @@ jobs:
 
       # MP-47 e MP-48: as telas do responsável e do Admin com o BFF, a borda e o serviço de salas de
       # verdade (o ensaio `multiplayer/tests/e2e/supervision-stack.ts`). O Família fixa o próprio
-      # Playwright, com o Chromium dele.
+      # Playwright, com o Chromium e o WebKit dele. Os casos mudam as salas do ensaio: cada navegador
+      # roda com o seu ensaio, que nasce com as salas de novo.
       - name: Telas do responsável e do Admin com a sala de verdade
         working-directory: packages/familia
         run: |
-          bunx playwright install chromium
-          bunx playwright test --config playwright.multiplayer-supervisao.config.ts
+          bunx playwright install --with-deps chromium webkit
+          bunx playwright test --config playwright.multiplayer-supervisao.config.ts --project=chromium
+          bunx playwright test --config playwright.multiplayer-supervisao.config.ts --project=webkit
 
       # MP-22: o CPython exato do analisador Python, que o serviço de salas do ensaio usa.
       - uses: actions/setup-python@v5
