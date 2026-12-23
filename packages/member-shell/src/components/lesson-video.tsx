@@ -60,6 +60,7 @@ function VimeoLessonVideo({ vimeoId, vimeoHash }: { vimeoId: string; vimeoHash: 
       onFlush={player?.onVideoFlush}
       onCoverage={player?.onVideoCoverage}
       onPlayingChange={player?.onVideoPlayingChange}
+      onEnded={player?.onVideoEnded}
       onControls={player?.registerVideoControls}
     />
   )

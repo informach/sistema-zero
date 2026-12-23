@@ -70,6 +70,7 @@ export function LessonNativeVideo({ content }: { content: VideoBlock }) {
         player?.onVideoPlayingChange?.(false)
         coverage(e.currentTarget)
         player?.onVideoFlush?.(e.currentTarget.currentTime)
+        player?.onVideoEnded?.()
       }}
     >
       <source src={content.src} />
