@@ -13,7 +13,7 @@ import {
   type LearningResult,
   type PublicFaiscaGameActivity,
 } from '@sistemazero/core/learning'
-import { ArrowRight, History, RotateCcw, Star } from 'lucide-react'
+import { ArrowRight, BookOpen, History, RotateCcw, Star } from 'lucide-react'
 import { useState } from 'react'
 import { cn } from '../lib/cn'
 import { FaiscaGameStage } from './activity-library/games/faisca-game-stage'
@@ -126,7 +126,7 @@ export function FaiscaGameMomentos({
   const [mexeu, setMexeu] = useState(false)
   const [reinicios, reiniciar] = useState(0)
   const [dicas, setDicas] = useState(0)
-  const [historiaAberta, abrirHistoria] = useState(false)
+  const [orientando, setOrientando] = useState(false)
   const [revendo, setRevendo] = useState(false)
   const momento = activity.momentos[index]
   if (!momento) return null
@@ -173,7 +173,7 @@ export function FaiscaGameMomentos({
     onCheck()
   }
   const irPara = (i: number) => {
-    abrirHistoria(false)
+    setOrientando(false)
     setIndex(i)
     setMexeu(true)
     setDicas(0)
@@ -189,32 +189,18 @@ export function FaiscaGameMomentos({
     i < index || (i === index && passou) || Boolean(result?.passed)
 
   const falaAoAbrir = reverFalaAoAbrir(momento.interaction.config.mechanic)
+  /** Os botões redondos da linha dos momentos (Rever e Orientação). */
+  const botaoDaLinha =
+    'fg-rever flex min-h-14 min-w-14 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-border bg-background px-4 font-bold text-lg sm:px-5'
 
   return (
-    <div className="sz-faisca-faca space-y-4" data-momento={momento.key}>
-      {!!narrativas.length && (
-        <details
-          className="pc-historias"
-          key={momento.key}
-          onToggle={(e) => abrirHistoria(e.currentTarget.open)}
-        >
-          <summary>Ouvir ou ler a orientação</summary>
-          {historiaAberta &&
-            narrativas.map((item, i) => (
-              <div key={item.key}>
-                <div>
-                  <details className="pc-ler">
-                    <summary>
-                      {i + 1} · {item.titulo}
-                    </summary>
-                    <span>{item.texto}</span>
-                  </details>
-                </div>
-                <ZappyOuvirButton textos={[item.texto]} rotulo={'Ouvir ' + item.titulo} compacto />
-              </div>
-            ))}
-        </details>
-      )}
+    <div
+      className="sz-faisca-faca space-y-4"
+      data-momento={momento.key}
+      // A Faísca tem a tela dela; as outras faixas ficam mais enxutas no tablet deitado
+      // (`faisca-games.css`).
+      data-faca-da-faisca={DA_FAISCA.has(momento.interaction.config.mechanic) ? '' : undefined}
+    >
       {/* No celular, os momentos e o Rever cabem numa linha: só o momento atual diz o nome. */}
       <div className="flex items-center justify-between gap-2 sm:gap-3">
         <ol className="flex min-w-0 items-center gap-2" aria-label="Momentos">
@@ -242,18 +228,54 @@ export function FaiscaGameMomentos({
             </li>
           ))}
         </ol>
-        {momento.rever ? (
-          <button
-            type="button"
-            onClick={() => setRevendo((v) => !v)}
-            aria-pressed={revendo}
-            className="flex min-h-14 min-w-14 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-border bg-background px-4 font-bold text-lg sm:px-5"
-          >
-            <History aria-hidden className="size-6" />
-            <span className="sr-only sm:not-sr-only">Rever</span>
-          </button>
-        ) : null}
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          {/* A orientação mora na linha dos momentos (antes era uma faixa inteira acima deles). */}
+          {narrativas.length ? (
+            <button
+              type="button"
+              onClick={() => {
+                setOrientando((v) => !v)
+                setRevendo(false)
+              }}
+              aria-expanded={orientando}
+              className={botaoDaLinha}
+            >
+              <BookOpen aria-hidden className="size-6" />
+              <span className="sr-only sm:not-sr-only">Orientação</span>
+            </button>
+          ) : null}
+          {momento.rever ? (
+            <button
+              type="button"
+              onClick={() => {
+                setRevendo((v) => !v)
+                setOrientando(false)
+              }}
+              aria-pressed={revendo}
+              className={botaoDaLinha}
+            >
+              <History aria-hidden className="size-6" />
+              <span className="sr-only sm:not-sr-only">Rever</span>
+            </button>
+          ) : null}
+        </div>
       </div>
+      {orientando && narrativas.length ? (
+        <div className="space-y-2 rounded-3xl bg-primary/10 p-4" data-orientacao>
+          <p className="font-bold">Ouvir ou ler a orientação</p>
+          {narrativas.map((item, i) => (
+            <div key={item.key} className="flex items-start justify-between gap-3">
+              <details className="min-w-0 flex-1 leading-relaxed">
+                <summary className="cursor-pointer font-bold">
+                  {i + 1} · {item.titulo}
+                </summary>
+                <span>{item.texto}</span>
+              </details>
+              <ZappyOuvirButton textos={[item.texto]} rotulo={`Ouvir ${item.titulo}`} compacto />
+            </div>
+          ))}
+        </div>
+      ) : null}
       {revendo && momento.rever ? (
         <div
           role="status"

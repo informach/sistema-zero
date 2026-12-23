@@ -60,7 +60,7 @@ describe('a história escrita na tela do Faça você', () => {
   ])('%s: sem a fala inteira do vídeo, com o Rever', (caminho) => {
     const html = marcacao(caminho)
     expect(html).not.toContain('Ouvir ou ler')
-    expect(html).not.toContain('pc-historias')
+    expect(html).not.toContain('Orientação')
     expect(html).toContain('Rever')
     // O texto da história não chega à tela (nem escondido).
     const atividade = facaVoce(caminho).activity as FaiscaGameActivity
@@ -74,8 +74,24 @@ describe('a história escrita na tela do Faça você', () => {
       'realizador/computacao/nativo/aula-4.manifesto.json',
       'pais/computacao/nativo/aula-1.manifesto.json',
       'educadores/computacao/nativo/aula-1.manifesto.json',
+    ]) {
+      const html = marcacao(caminho)
+      // Um botão na linha dos momentos, ao lado do Rever; o texto só abre com ele.
+      expect(html).toMatch(/<button[^>]*aria-expanded="false"[^>]*>.*?Orientação<\/span><\/button>/)
+      expect(html).not.toContain('data-orientacao')
+    }
+  })
+
+  test('só a Faísca fica com a tela dela (a régua do tablet não a alcança)', () => {
+    expect(marcacao('faisca/computacao/nativo/aula-1.manifesto.json')).toContain(
+      'data-faca-da-faisca=""',
+    )
+    for (const caminho of [
+      'explorador/computacao/nativo/aula-3.manifesto.json',
+      'inventor/educacao-financeira/nativo/aula-3.manifesto.json',
+      'realizador/computacao/nativo/aula-4.manifesto.json',
     ])
-      expect(marcacao(caminho)).toContain('Ouvir ou ler a orientação')
+      expect(marcacao(caminho)).not.toContain('data-faca-da-faisca')
   })
 })
 

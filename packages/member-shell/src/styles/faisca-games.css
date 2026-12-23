@@ -302,6 +302,32 @@
     height: 4rem;
     min-height: 4rem;
   }
+
+  /* Do Explorador ao Realizador, a tela em volta do jogo fica mais enxuta para a pergunta, o jogo e
+     os controles caberem num tablet deitado de 1024 × 768 (o jogo de cada aula tem a altura dele).
+     A Faísca (`data-faca-da-faisca`) fica como está. Medidas: Zappy de 104 → 80 px, balão de
+     28 → 24 px com menos respiro, botões da linha dos momentos de 56 → 48 px, os vãos de 16 → 12 px
+     e os vãos do chip "Faça você" e da linha de "Guardado" de 20 → 8 px. */
+  .sz-faisca-faca:not([data-faca-da-faisca]) > :not(:last-child) {
+    margin-block-end: 0.75rem;
+  }
+  .sz-lesson-activity fieldset > .sz-faisca-faca:not([data-faca-da-faisca]):not(:last-child),
+  .sz-lesson-activity:has(> fieldset > .sz-faisca-faca:not([data-faca-da-faisca])) > :first-child {
+    margin-block-end: 0.5rem;
+  }
+  .sz-faisca-faca:not([data-faca-da-faisca]) .fg-rever {
+    min-height: 3rem;
+    min-width: 3rem;
+  }
+  .sz-faisca-faca:not([data-faca-da-faisca]) .fg-zappy > img {
+    width: 5rem;
+    height: 5rem;
+  }
+  .sz-faisca-faca:not([data-faca-da-faisca]) .fg-balloon {
+    min-height: 0;
+    padding-block: 0.5rem;
+    font-size: 1.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

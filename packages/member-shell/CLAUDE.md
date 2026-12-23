@@ -139,6 +139,13 @@ investigação do avançado no índice do gabarito).
   tela em todas as faixas (o chip vale para todo `faisca-game`). Teste:
   `tests/faca-voce-faixas.test.tsx` (manifestos reais e o avaliador do core). Ver no navegador:
   `?manifesto=<faixa>/<curso>/<n>` (seção da fixture no CLAUDE.md do community-kids).
+- **A tela enxuta fora da Faísca (22/12/2026, 1024 × 768):** o `.sz-faisca-faca` da Faísca leva
+  `data-faca-da-faisca`; nas outras faixas, com 900 px ou mais, o `faisca-games.css` encolhe o que
+  fica em volta do jogo (Zappy `.fg-zappy` de 104 para 80 px, balão de 28 para 24 px, `.fg-rever`
+  de 56 para 48 px, vãos de 16 para 12 px e os do chip e da linha de "Guardado" de 20 para 8 px). A
+  orientação do Realizador virou o botão "Orientação" na linha dos momentos, ao lado do Rever
+  (abrir um fecha o outro); a faixa inteira acima dos momentos saiu. Medido na prévia: o fim do jogo
+  fica a até 724 px em 1024 × 768 em todas as faixas.
 
 ## A casca do Realizador no player de prova (19/12/2026)
 

@@ -372,7 +372,7 @@ function GameStage({
               : 'Ouvir a pergunta de novo'
           }
           onClick={() => setSaid(asked)}
-          className="shrink-0 rounded-full"
+          className="fg-zappy shrink-0 rounded-full"
         >
           <ZappyStill
             expression={passed ? 'celebrating' : said || avancou ? 'speaking' : 'thinking'}
