@@ -30,10 +30,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A fila comprida tem mais? Toque uma de cima e uma de baixo.",
+                "prompt": "Tem mais flores? Faça pares: toque uma flor e uma borboleta.",
                 "hints": [
-                  "Toque numa peça de cima e numa de baixo. Uma linha liga o par.",
-                  "Se nenhuma sobrar, os dois grupos são iguais."
+                  "Toque numa flor e numa borboleta. Uma linha liga o par.",
+                  "Se nenhuma sobrar sem par, é o mesmo tanto."
                 ],
                 "config": {
                   "mechanic": "aula_pares",
@@ -43,7 +43,7 @@
                 },
                 "solution": {
                   "mechanic": "aula_pares",
-                  "explanation": "Nenhuma sobrou: são iguais, mesmo a fila sendo comprida."
+                  "explanation": "Nenhuma sobrou: é o mesmo tanto, mesmo com a fila comprida."
                 }
               }
             },
@@ -54,9 +54,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ponha o mesmo tanto nas duas bandejas. Depois toque em Conferir.",
+                "prompt": "Ponha o mesmo tanto de bolachas nas duas bandejas. Depois toque em Conferir.",
                 "hints": [
-                  "Ponha peças nas duas bandejas. Depois toque em Conferir: os pares vão conferir.",
+                  "Ponha bolachas nas duas bandejas. Depois toque em Conferir: as linhas mostram os pares.",
                   "Duas, três ou quatro em cada bandeja: o mesmo tanto nas duas."
                 ],
                 "config": {
@@ -68,7 +68,7 @@
                 },
                 "solution": {
                   "mechanic": "aula_pares",
-                  "explanation": "Nenhuma sobrou. São iguais!"
+                  "explanation": "Nenhuma sobrou. É o mesmo tanto!"
                 }
               }
             }

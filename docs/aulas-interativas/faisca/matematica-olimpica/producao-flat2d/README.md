@@ -28,7 +28,7 @@ O `--so-faisca` regera só a Faísca (curso-editorial, roteiros, falas e manifes
 - **Clipe 2 (`video-N-exemplo`)**: retome a situação em uma frase e mostre o que a criança precisa saber para brincar. Apresente o desafio inicial do jogo, faça a pergunta e segure a imagem durante a resposta. A partir da aula 4, a Helena volta em plano médio ao lado do desafio e diz “Agora é a sua vez!”. Convide a agir sem revelar a solução ou instruir sobre a navegação. Siga a [receita do Faísca](../../../../../scripts/cursos/estudio/README.md#faísca--assistir-junto-ou-em-dias-diferentes).
 - **Pausa de participação**: cada `[short pause]` da fala usa o tempo indicado por `pausaS` no storyboard, em geral 3 ou 4 s. A imagem fica parada, a Helena fica em `escuta` com a boca em repouso, e nada se revela antes do fim. Na geração do ElevenLabs a tag marca o lugar; o silêncio é ajustado na montagem (contrato de voz, "Pausas e cortes"). Entre os dois clipes, `[long pause]`, com uns 3 s para o corte.
 - **Professora**: Helena em todos os clipes. Entra no começo, sai do quadro quando o conteúdo precisa da tela (planos `detalhe`, `superior` e `comparacao`, em que só a voz conduz) e volta para o convite final.
-- **Crianças**: Dedé e Debinha atuam na cena e, em dez clipes, dizem uma frase curta com a própria voz (`../vozes/dede-videos.elevenlabs.txt` e `../vozes/debinha-videos.elevenlabs.txt`). Eles nunca falam no clipe em que o Zappy fala, e a frase nunca responde à pergunta do vídeo.
+- **Crianças**: Dedé e Debinha atuam na cena e, em onze clipes, dizem uma frase curta com a própria voz (`../vozes/dede-videos.elevenlabs.txt` e `../vozes/debinha-videos.elevenlabs.txt`). Eles nunca falam no clipe em que o Zappy fala, e a frase nunca responde à pergunta do vídeo.
 - **Zappy**: entra em 9 dos 24 clipes, com uma dúvida curta ou um engano que a criança desfaz. Ele fala com a própria voz ([zappy-videos.elevenlabs.txt](../vozes/zappy-videos.elevenlabs.txt)), a Helena responde pelo nome, e ele nunca dá a resposta (regras em `zappy_no_video.py`). Na página, continua acompanhando o Faça você.
 - **Alinhamento**: cada storyboard declara a BNCC e o que a aula prepara para a OBMEP Mirim e o Canguru ([ALINHAMENTO.md](../../ALINHAMENTO.md)).
 - **Texto na cena**: só numerais grandes (56 px ou mais, quando um número é contado) e os cartões de pista desenhados. Nenhuma palavra escrita é necessária para entender a cena.
@@ -170,6 +170,16 @@ O [pacote editável da aula 11](https://github.com/informach/sistema-zero-aulas-
 - As seis pausas têm 4 segundos, sem dica na tela. Preserve os olhos fechados do Dedé enquanto a mão procura.
 - A caixa, o saco, a sacola, os cestos e os sinais saem de [arte_sacola.py](../../../../../scripts/cursos/estudio/arte_sacola.py), que escreve os SVG do vídeo e o [a3-sacola-arte.ts](../../../../../packages/member-shell/src/components/activity-library/games/explorador/a3-sacola-arte.ts) da atividade. Depois de rodar, formate o arquivo TypeScript com o Biome. As receitas saem de [receita_sacola.py](../../../../../scripts/cursos/estudio/receita_sacola.py). Os dois desafios têm o teste [faisca-sacola.spec.ts](../../../../../packages/community-kids/e2e-scenes/faisca-sacola.spec.ts).
 
+## Aula 12 · Mostre como você descobriu
+
+O [pacote editável da aula 12](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-12-2026-12-23T11-11-36-168Z-b6aee3.zip) contém o EdiAula com os dois EdiSVG. Consulte as [notas de câmera](aula-12.camera.json). São 3.767 quadros a 30 fps. Corte no quadro 1.781 (00:59,367).
+
+- **Fila comprida engana**. O Dedé dá o palpite errado com a própria voz. Espere a criança responder antes de mostrar qualquer linha. Cada par ganha a linha quando a Helena fala o número. As setas nos espaços vazios mostram por que a fila ficou comprida.
+- **Mostrar como descobriu**. As mesmas quatro bonecas viram uma roda, se espalham e fazem um montinho. Os carrinhos não saem do lugar. Os três cartões mostram jeitos de explicar: apontar, contar nos dedos e falar. A Debinha dá um exemplo com a própria voz.
+- **Ponte para o jogo**. O último quadro repete o jardim da atividade, com cinco flores e cinco borboletas, sem linhas. A pergunta fica sem resposta para a criança descobrir jogando.
+- As seis pausas têm 4 segundos, sem dica na tela. No pulo das bonecas, mantenha a altura baixa: um pulo maior passa por cima dos carrinhos.
+- As filas, as linhas, os cartões, o jardim e as bolachas saem de [arte_pares.py](../../../../../scripts/cursos/estudio/arte_pares.py), que escreve os SVG do vídeo e o [a3-pares-arte.ts](../../../../../packages/member-shell/src/components/activity-library/games/explorador/a3-pares-arte.ts) da atividade. Depois de rodar, formate o arquivo TypeScript com o Biome. As receitas saem de [receita_pares.py](../../../../../scripts/cursos/estudio/receita_pares.py). Os dois desafios têm o teste [faisca-pares.spec.ts](../../../../../packages/community-kids/e2e-scenes/faisca-pares.spec.ts).
+
 ## Cenários
 
 A [sala com tapete](../../../../../art/aulas/estudio/faisca-mat-sala.svg) e as peças da primeira aula ficam em `art/aulas/estudio/faisca-mat-*.svg`. Nas próximas aulas, mantenha fundos claros e destaque o objeto da ação pela forma e pela posição.
@@ -177,7 +187,7 @@ A [sala com tapete](../../../../../art/aulas/estudio/faisca-mat-sala.svg) e as p
 | Cenário | Clipes | O que precisa ter |
 | --- | --- | --- |
 | `quarto-de-brinquedos` | 11 (os dois) | Mesa na frente, janela, bandeirinhas e estante com brinquedos. Nos planos de perto, só a parede clara e as bandeirinhas |
-| `sala-tapete` | 1, 3 e 12 (os dois de cada) | Tapete grande visto de frente e levemente de cima, sofá ao fundo, área livre para cadeirinhas, garagens, filas de carrinhos e bonecas |
+| `sala-tapete` | 1, 3 e 12 (os dois de cada) | Tapete grande visto de frente e levemente de cima, sofá ao fundo, área livre para cadeirinhas, garagens, filas de carrinhos e bonecas. Na aula 12, a mesma sala tem uma mesa na frente, com um tapetinho para as duas filas |
 | `mesa-da-cozinha` | 4, 5, 8 e 10 (os dois de cada) | Mesa de madeira de frente, com cadeiras; e a **vista de cima** da mesma mesa, com a beirada reta (aula 8 usa a beirada como linha de partida) |
 | `lagoa-da-praca` | 2 (os dois) | Lagoa de frente com margem, ninho à direita e variação de fim de tarde com paleta mais quente |
 | `tabuleiro-de-trilha` | 6-ideia | Vista de cima com oito casas grandes em curva, cada uma com um desenho, e a bandeira laranja na casa do começo. O mesmo tabuleiro aparece inclinado na mesa da sala |
@@ -204,7 +214,7 @@ O fim do clipe 2 mostra o caso do momento 1 com a cara do jogo que vem logo depo
 | 9 | `a3-semente.tsx` | três lugares vazios e bandeja com broto, plantio e rega. Depois, os sete dias do calendário sem marcas |
 | 10 | `a3-pistas.tsx` | o cartão "três lados" e círculo, quadrado e triângulo. Depois, dois cartões com as peças dentro e fora da caixa |
 | 11 | `a3-sacola.tsx` | a sacola com 3 estrelas, os cartões da estrela e da lua na prateleira e os cestos do ✓ e do ✕ vazios |
-| 12 | `a3-pares.tsx` | 5 peças em fila comprida em cima e 5 juntinhas embaixo |
+| 12 | `a3-pares.tsx` | 5 flores em fila comprida no canteiro e 5 borboletas juntinhas embaixo. Depois, o pote com 8 bolachas e duas bandejas vazias |
 
 ## Objetos e diagramas
 
@@ -221,7 +231,7 @@ Objetos grandes, contorno firme, cor nunca como única pista (a garagem azul tam
 - **Aula 9** usa as artes `faisca-mat-dias-*.svg` para o lanche, a pia, a sequência, o jardim, o calendário e as duas telas iniciais do jogo. A cozinha vem de Computação.
 - **Aula 10** usa as artes `faisca-mat-pistas-*.svg` para os objetos da mesa, as pistas, a contagem dos lados e as duas rodadas. O gesto de toque vem da aula 9.
 - **Aula 11** usa as artes `faisca-mat-sacola-*.svg` do quarto, da mesa, da caixa e do saco com janela, dos brinquedos, dos cartões, dos sinais, da mão, da sacola e dos cestos. Os carrinhos vêm da aula 3.
-- **Aula 12**: `boneca` (×4), `carrinho-de-brinquedo` (×4), `linha-de-par`, `quadro-mao-apontando`, `quadro-dedos`, `quadro-fala`, `peca-colorida`.
+- **Aula 12** usa as artes `faisca-mat-pares-*.svg` da sala, da mesa, do tapetinho, das bonecas, das linhas, das setas, dos seis cartões e do jardim com flores e borboletas. Os carrinhos vêm da aula 3.
 
 ### Analogias desenhadas (2 a 3 s, mesmo traço, nada de imagem gerada)
 

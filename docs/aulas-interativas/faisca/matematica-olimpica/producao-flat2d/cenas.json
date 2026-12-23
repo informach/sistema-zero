@@ -3945,19 +3945,39 @@
       "clipe": "video-12-ideia",
       "aula": 12,
       "titulo": "Fila comprida engana",
-      "duracaoEstimadaS": 43,
+      "duracaoEstimadaS": 57,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "sala-tapete",
-      "objetos": ["carrinho-de-brinquedo", "boneca", "linha-de-par"],
+      "objetos": ["carrinho-de-brinquedo", "boneca", "linha-de-par", "seta-de-espaco"],
       "planos": [
         {
-          "ancora": "O Dedé enfileirou os carrinhos bem separados, numa fila comprida.",
+          "ancora": "O Dedé pôs os carrinhos bem separados, numa fila comprida.",
           "plano": "conjunto",
-          "alvo": "fila-de-carrinhos"
+          "alvo": "carrinhos"
+        },
+        {
+          "ancora": "A Debinha pôs as bonecas bem juntinhas.",
+          "plano": "superior",
+          "alvo": "bonecas"
+        },
+        {
+          "ancora": "Olha, tem mais carrinhos!",
+          "plano": "proximo",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Tem mais carrinhos do que bonecas?",
+          "plano": "detalhe",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Cada boneca ganha um carrinho!",
+          "plano": "conjunto",
+          "alvo": "cena"
         },
         {
           "ancora": "Um par, dois pares, três pares, quatro pares.",
@@ -3965,50 +3985,65 @@
           "alvo": "pares"
         },
         {
-          "ancora": "Fila comprida não quer dizer mais.",
-          "plano": "comparacao",
-          "alvo": "filas"
+          "ancora": "Tem uma boneca para cada carrinho.",
+          "plano": "conjunto",
+          "alvo": "cena"
         },
         {
-          "ancora": "Mostre com o dedo um par",
+          "ancora": "eles estão longe um do outro",
           "plano": "detalhe",
-          "alvo": "par-1"
+          "alvo": "setas"
+        },
+        {
+          "ancora": "Agora mostre você:",
+          "plano": "medio",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "aponte um carrinho e a boneca que faz par com ele",
+          "plano": "detalhe",
+          "alvo": "pares"
         }
       ],
       "eventos": [
         {
-          "ancora": "O Dedé enfileirou os carrinhos bem separados, numa fila comprida.",
-          "alvo": "fila-de-carrinhos",
-          "mecanismo": "aparecer",
-          "detalhe": "Dedé e Debinha no tapete; a fila de carrinhos, comprida, em cima."
+          "ancora": "O Dedé pôs os carrinhos bem separados, numa fila comprida.",
+          "alvo": "carrinhos",
+          "mecanismo": "mover",
+          "detalhe": "Dedé e Debinha atrás da mesa. Os quatro carrinhos chegam andando ao tapetinho e param longe um do outro."
         },
         {
-          "ancora": "O Dedé enfileirou os carrinhos bem separados, numa fila comprida.",
+          "ancora": "O Dedé pôs os carrinhos bem separados, numa fila comprida.",
           "alvo": "helena",
-          "pose": "apresentar",
+          "pose": "repouso",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé enfileirou os carrinhos bem separados, numa fila comprida.",
+          "ancora": "O Dedé pôs os carrinhos bem separados, numa fila comprida.",
           "alvo": "dede-crianca",
-          "pose": "sentado"
+          "pose": "apresentar"
         },
         {
-          "ancora": "O Dedé enfileirou os carrinhos bem separados, numa fila comprida.",
+          "ancora": "O Dedé pôs os carrinhos bem separados, numa fila comprida.",
           "alvo": "debinha-crianca",
-          "pose": "sentado"
+          "pose": "repouso"
         },
         {
-          "ancora": "A Debinha deixou as bonecas juntinhas.",
+          "ancora": "A Debinha pôs as bonecas bem juntinhas.",
           "alvo": "bonecas",
-          "mecanismo": "aparecer",
-          "detalhe": "As quatro bonecas juntinhas embaixo."
+          "mecanismo": "mover",
+          "detalhe": "O tapetinho visto de cima. As quatro bonecas pulam para o tapetinho, lado a lado, embaixo dos carrinhos."
         },
         {
-          "ancora": "A Debinha deixou as bonecas juntinhas.",
+          "ancora": "A Debinha pôs as bonecas bem juntinhas.",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "A Debinha pôs as bonecas bem juntinhas.",
+          "alvo": "debinha-crianca",
+          "pose": "apresentar"
         },
         {
           "ancora": "Olha, tem mais carrinhos!",
@@ -4023,16 +4058,17 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Olha, tem mais carrinhos!",
-          "alvo": "debinha-crianca",
-          "pose": "pensar"
-        },
-        {
-          "ancora": "Será, Dedé?",
+          "ancora": "Tem mais carrinhos do que bonecas?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "duvida",
-          "pausaS": 3
+          "pausaS": 4
+        },
+        {
+          "ancora": "Cada boneca ganha um carrinho!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
         },
         {
           "ancora": "Um par, dois pares, três pares, quatro pares.",
@@ -4043,58 +4079,77 @@
         {
           "ancora": "Um par, dois pares, três pares, quatro pares.",
           "alvo": "helena",
-          "pose": "contar-dedos",
+          "pose": "repouso",
           "expressao": "atencao"
         },
         {
-          "ancora": "Nenhum ficou sem par.",
+          "ancora": "Sobrou alguém sem par?",
           "alvo": "helena",
-          "pose": "apresentar",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Tem uma boneca para cada carrinho.",
+          "alvo": "helena",
+          "pose": "repouso",
           "expressao": "descoberta"
         },
         {
-          "ancora": "Nenhum ficou sem par.",
+          "ancora": "Tem uma boneca para cada carrinho.",
           "alvo": "dede-crianca",
-          "pose": "surpresa"
+          "pose": "comemorar"
         },
         {
-          "ancora": "Nenhum ficou sem par.",
+          "ancora": "Tem uma boneca para cada carrinho.",
           "alvo": "debinha-crianca",
           "pose": "comemorar"
+        },
+        {
+          "ancora": "eles estão longe um do outro",
+          "alvo": "setas",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma seta de duas pontas aparece em cada espaço entre os carrinhos."
+        },
+        {
+          "ancora": "eles estão longe um do outro",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "atencao"
         },
         {
           "ancora": "Fila comprida não quer dizer mais.",
           "alvo": "filas",
           "mecanismo": "comparar",
-          "detalhe": "As duas filas como estão, sem mexer nas posições, com os pares ligados."
+          "detalhe": "As duas filas ligadas, com as setas no lugar."
         },
         {
           "ancora": "Fila comprida não quer dizer mais.",
           "alvo": "helena",
-          "pose": "apresentar",
+          "pose": "repouso",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Mostre com o dedo um par",
-          "alvo": "par-1",
-          "mecanismo": "contorno",
-          "detalhe": "Um par em destaque. pausa de 3 s"
+          "ancora": "Agora mostre você:",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "satisfeita"
         },
         {
-          "ancora": "Mostre com o dedo um par",
+          "ancora": "aponte um carrinho e a boneca que faz par com ele",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 4
         }
       ],
-      "terminaEm": "as duas filas ligadas por quatro pares, um par em destaque"
+      "terminaEm": "as duas filas ligadas por quatro pares, com a Helena em plano médio"
     },
     {
       "clipe": "video-12-exemplo",
       "aula": 12,
       "titulo": "Mostrar como descobriu",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 65,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
@@ -4103,37 +4158,51 @@
       "objetos": [
         "boneca",
         "carrinho-de-brinquedo",
+        "cartao-roda",
+        "cartao-espalhadas",
+        "cartao-montinho",
         "quadro-mao-apontando",
         "quadro-dedos",
         "quadro-fala",
-        "peca-colorida"
+        "linha-de-par",
+        "flor",
+        "borboleta"
       ],
       "planos": [
         {
-          "ancora": "a Debinha arrumou as bonecas de outros jeitos: em fila, espalhadas, num montinho.",
-          "plano": "conjunto",
+          "ancora": "O Dedé tem quatro carrinhos.",
+          "plano": "medio",
+          "alvo": "filas"
+        },
+        {
+          "ancora": "uma roda!",
+          "plano": "superior",
           "alvo": "bonecas"
         },
         {
-          "ancora": "apontando os pares, contando nos dedos ou falando o que você viu",
+          "ancora": "Ninguém tirou e ninguém pôs boneca.",
+          "plano": "detalhe",
+          "alvo": "bonecas"
+        },
+        {
+          "ancora": "O mesmo tanto pode ficar de muitos jeitos.",
           "plano": "comparacao",
-          "alvo": "tres-quadros"
+          "alvo": "tres-arranjos"
         },
         {
-          "ancora": "Mostrar como descobriu ajuda todo mundo a entender a sua ideia.",
+          "ancora": "E como você mostra para alguém que é o mesmo tanto?",
           "plano": "medio",
-          "alvo": "tres-quadros"
+          "alvo": "cena"
         },
         {
-          "ancora": "Vamos comparar estas duas filas?",
-          "plano": "medio",
-          "alvo": "palco-do-jogo",
-          "transicao": "fusao"
+          "ancora": "Dá para apontar os pares.",
+          "plano": "comparacao",
+          "alvo": "tres-jeitos"
         },
         {
-          "ancora": "A fila de cima é mais comprida.",
+          "ancora": "Eu fiz os pares, e ninguém sobrou!",
           "plano": "conjunto",
-          "alvo": "duas-filas"
+          "alvo": "cena"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -4143,93 +4212,167 @@
       ],
       "eventos": [
         {
-          "ancora": "a Debinha arrumou as bonecas de outros jeitos: em fila, espalhadas, num montinho.",
-          "alvo": "bonecas",
-          "mecanismo": "troca-estado",
-          "detalhe": "As quatro bonecas passam de fila para espalhadas e para um montinho, uma troca a cada palavra."
+          "ancora": "O Dedé tem quatro carrinhos.",
+          "alvo": "filas",
+          "mecanismo": "contorno",
+          "detalhe": "Helena atrás da mesa com o tapetinho da primeira parte. Os carrinhos e, depois, as bonecas se destacam."
         },
         {
-          "ancora": "a Debinha arrumou as bonecas de outros jeitos: em fila, espalhadas, num montinho.",
+          "ancora": "O Dedé tem quatro carrinhos.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "a Debinha arrumou as bonecas de outros jeitos: em fila, espalhadas, num montinho.",
+          "ancora": "Olhe o que a Debinha fez com as bonecas:",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Olhe o que a Debinha fez com as bonecas:",
           "alvo": "debinha-crianca",
-          "pose": "agachado"
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "uma roda!",
+          "alvo": "bonecas",
+          "mecanismo": "mover",
+          "detalhe": "O tapetinho visto de cima. As quatro bonecas pulam para uma roda."
+        },
+        {
+          "ancora": "uma roda!",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Depois, ela espalhou.",
+          "alvo": "bonecas",
+          "mecanismo": "mover",
+          "detalhe": "O tapetinho visto de cima. As mesmas bonecas pulam para longe uma da outra."
+        },
+        {
+          "ancora": "Depois, ela espalhou.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E depois, fez um montinho.",
+          "alvo": "bonecas",
+          "mecanismo": "mover",
+          "detalhe": "As quatro bonecas se juntam num montinho."
+        },
+        {
+          "ancora": "E depois, fez um montinho.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Agora tem menos bonecas?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Ninguém tirou e ninguém pôs boneca.",
+          "alvo": "bonecas",
+          "mecanismo": "contorno",
+          "detalhe": "As quatro bonecas do montinho se destacam, uma por vez."
+        },
+        {
+          "ancora": "Ninguém tirou e ninguém pôs boneca.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "O mesmo tanto pode ficar de muitos jeitos.",
+          "alvo": "tres-arranjos",
+          "mecanismo": "comparar",
+          "detalhe": "Três cartões lado a lado: as quatro bonecas na roda, espalhadas e no montinho."
         },
         {
           "ancora": "O mesmo tanto pode ficar de muitos jeitos.",
           "alvo": "helena",
-          "pose": "apresentar",
+          "pose": "repouso",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Como você mostra que dois grupos têm o mesmo tanto?",
+          "ancora": "E como você mostra para alguém que é o mesmo tanto?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
-          "pausaS": 3
+          "pausaS": 4
         },
         {
-          "ancora": "Como você mostra que dois grupos têm o mesmo tanto?",
-          "alvo": "debinha-crianca",
-          "pose": "pensar"
-        },
-        {
-          "ancora": "apontando os pares, contando nos dedos ou falando o que você viu",
-          "alvo": "tres-quadros",
+          "ancora": "Dá para apontar os pares.",
+          "alvo": "tres-jeitos",
           "mecanismo": "aparecer",
-          "detalhe": "Três pequenos quadros entram um a um: a mão apontando um par, os dedos levantados e Debinha falando."
+          "detalhe": "Três cartões entram um por um, cada um na sua frase: a mão que aponta um par, os quatro dedos e o balão de fala."
         },
         {
-          "ancora": "apontando os pares, contando nos dedos ou falando o que você viu",
+          "ancora": "Dá para apontar os pares.",
           "alvo": "helena",
-          "pose": "apresentar",
+          "pose": "repouso",
           "expressao": "atencao"
         },
         {
-          "ancora": "Mostrar como descobriu ajuda todo mundo a entender a sua ideia.",
+          "ancora": "Eu fiz os pares, e ninguém sobrou!",
           "alvo": "helena",
-          "pose": "apresentar",
+          "pose": "escuta",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Mostrar como descobriu ajuda todo mundo a entender a sua ideia.",
+          "ancora": "Eu fiz os pares, e ninguém sobrou!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Muito bem, Debinha!",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Muito bem, Debinha!",
           "alvo": "debinha-crianca",
           "pose": "comemorar"
         },
         {
-          "ancora": "Vamos comparar estas duas filas?",
+          "ancora": "Agora olhe esta fila de flores.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 12."
+          "detalhe": "O jardim do jogo. Cinco flores aparecem, longe uma da outra."
         },
         {
-          "ancora": "Vamos comparar estas duas filas?",
+          "ancora": "Agora olhe esta fila de flores.",
           "alvo": "helena",
-          "pose": "apresentar",
+          "pose": "repouso",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A fila de cima é mais comprida.",
-          "alvo": "duas-filas",
+          "ancora": "Embaixo, as borboletas estão juntinhas.",
+          "alvo": "borboletas",
           "mecanismo": "aparecer",
-          "detalhe": "Cinco peças em cima, em fila comprida, e cinco embaixo, juntinhas."
+          "detalhe": "Cinco borboletas aparecem juntas embaixo."
         },
         {
-          "ancora": "A fila de cima é mais comprida.",
+          "ancora": "Embaixo, as borboletas estão juntinhas.",
           "alvo": "helena",
-          "pose": "apontar-d",
+          "pose": "repouso",
           "expressao": "atencao"
         },
         {
-          "ancora": "Faça pares para descobrir.",
+          "ancora": "Tem mais flores do que borboletas?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
-          "pausaS": 3
+          "pausaS": 4
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -4238,7 +4381,7 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "as duas filas de cinco peças, sem nenhum par ligado, com a Helena em plano médio ao lado do desafio"
+      "terminaEm": "as cinco flores e as cinco borboletas, sem nenhum par ligado, com a Helena em plano médio ao lado do desafio"
     }
   ]
 }
