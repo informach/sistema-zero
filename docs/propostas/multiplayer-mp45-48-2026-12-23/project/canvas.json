@@ -1,0 +1,348 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T12:00:00Z"
+ },
+ "title": "Multiplayer: a sala da criança, o convidado, o responsável e o Admin",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 220,
+   "w": 1440,
+   "h": 931,
+   "title": "Mapa"
+  },
+  "Kids-JogarJunto.dc.html": {
+   "x": 0,
+   "y": 1531,
+   "w": 1200,
+   "h": 638,
+   "title": "Estúdio: aba Jogar junto"
+  },
+  "Kids-Convite.dc.html": {
+   "x": 0,
+   "y": 2809,
+   "w": 1024,
+   "h": 640,
+   "title": "Criança: abriu o link do convite"
+  },
+  "Kids-Convite-recusado.dc.html": {
+   "x": 1104,
+   "y": 2809,
+   "w": 1024,
+   "h": 640,
+   "title": "Criança: o convite não vale mais"
+  },
+  "Kids-Sala.dc.html": {
+   "x": 2208,
+   "y": 2809,
+   "w": 1024,
+   "h": 570,
+   "title": "Criança: na sala, esperando começar"
+  },
+  "Kids-Sala-fechou.dc.html": {
+   "x": 3312,
+   "y": 2809,
+   "w": 1024,
+   "h": 640,
+   "title": "Criança: a sala fechou"
+  },
+  "Kids-Partida.dc.html": {
+   "x": 0,
+   "y": 4089,
+   "w": 1280,
+   "h": 740,
+   "title": "Criança: a partida"
+  },
+  "Kids-Partida-conexao.dc.html": {
+   "x": 1360,
+   "y": 4089,
+   "w": 1280,
+   "h": 740,
+   "title": "Criança: a conexão caiu"
+  },
+  "Kids-Partida-tempo.dc.html": {
+   "x": 2720,
+   "y": 4089,
+   "w": 1280,
+   "h": 740,
+   "title": "Criança: o tempo de hoje está acabando"
+  },
+  "Kids-Denunciar.dc.html": {
+   "x": 4080,
+   "y": 4089,
+   "w": 1280,
+   "h": 740,
+   "title": "Criança: denunciar"
+  },
+  "Kids-Sair.dc.html": {
+   "x": 5440,
+   "y": 4089,
+   "w": 1280,
+   "h": 740,
+   "title": "Criança: sair da sala"
+  },
+  "Convidado-Entrar.dc.html": {
+   "x": 0,
+   "y": 5469,
+   "w": 1024,
+   "h": 640,
+   "title": "Convidado: entrar com o código"
+  },
+  "Convidado-Convite.dc.html": {
+   "x": 1104,
+   "y": 5469,
+   "w": 1024,
+   "h": 640,
+   "title": "Convidado: pedir para entrar na sala"
+  },
+  "Familia-Salas.dc.html": {
+   "x": 0,
+   "y": 6749,
+   "w": 1440,
+   "h": 1039,
+   "title": "Família: salas de jogo de Ana"
+  },
+  "Familia-Encerrar.dc.html": {
+   "x": 1520,
+   "y": 6749,
+   "w": 1440,
+   "h": 1039,
+   "title": "Família: encerrar a sala"
+  },
+  "Admin-Salas.dc.html": {
+   "x": 0,
+   "y": 8428,
+   "w": 1440,
+   "h": 856,
+   "title": "Admin: salas abertas"
+  },
+  "Admin-Denuncias.dc.html": {
+   "x": 1520,
+   "y": 8428,
+   "w": 1440,
+   "h": 856,
+   "title": "Admin: denúncias"
+  },
+  "Admin-Uso.dc.html": {
+   "x": 3040,
+   "y": 8428,
+   "w": 1440,
+   "h": 856,
+   "title": "Admin: uso das salas"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Kids-JogarJunto.dc.html",
+  "Kids-Convite.dc.html",
+  "Kids-Convite-recusado.dc.html",
+  "Kids-Sala.dc.html",
+  "Kids-Sala-fechou.dc.html",
+  "Kids-Partida.dc.html",
+  "Kids-Partida-conexao.dc.html",
+  "Kids-Partida-tempo.dc.html",
+  "Kids-Denunciar.dc.html",
+  "Kids-Sair.dc.html",
+  "Convidado-Entrar.dc.html",
+  "Convidado-Convite.dc.html",
+  "Familia-Salas.dc.html",
+  "Familia-Encerrar.dc.html",
+  "Admin-Salas.dc.html",
+  "Admin-Denuncias.dc.html",
+  "Admin-Uso.dc.html"
+ ],
+ "notes": {
+  "tMapa": {
+   "x": 0,
+   "y": 0,
+   "text": "Mapa",
+   "kind": "title1",
+   "maxW": 1440
+  },
+  "tAbre": {
+   "x": 0,
+   "y": 1311,
+   "text": "Criança: quem abre a sala",
+   "kind": "title1",
+   "maxW": 1440
+  },
+  "n-Kids-JogarJunto.dc.html": {
+   "x": 0,
+   "y": 2209,
+   "w": 640,
+   "text": "A mesma seção da sala da equipe (já aprovada), com o texto da criança. Novo: o convite vira um link (o código tem 43 letras e ninguém digita), e o código da sala, no formato da equipe, sai da tela da criança. Aparece para a criança quando a chave \"Abrir salas com os jogos que criou\" está ligada e o projeto tem a extensão Multiplayer.",
+   "fill": "orange",
+   "size": "m"
+  },
+  "tChamado": {
+   "x": 0,
+   "y": 2589,
+   "text": "Criança: quem é chamado",
+   "kind": "title1",
+   "maxW": 4336
+  },
+  "n-Kids-Convite.dc.html": {
+   "x": 0,
+   "y": 3489,
+   "w": 640,
+   "text": "Página /sala do app Kids. O link traz o convite depois do # (não vai para o servidor nem para os registros). Sem nome de quem chamou antes da aprovação: o convite só diz o público e o prazo. Sem login, a página pede para entrar com a conta da criança ou, para convidado, leva à tela do código de entrada. \"Pedir para entrar\" abre as janelas já aprovadas (Pedido enviado, Seu responsável deixou, Desta vez não deu); nelas, \"Tigre Azul 12\" vira \"quem abriu a sala\", porque o pedido não traz o apelido.",
+   "fill": "orange",
+   "size": "m"
+  },
+  "n-Kids-Convite-recusado.dc.html": {
+   "x": 1104,
+   "y": 3489,
+   "w": 640,
+   "text": "Os outros motivos usam a mesma janela: \"Quem cuida de você ainda não deixou entrar em salas de jogo de outras pessoas. Peça para olharem em Limites, no app Família.\"; \"Esta sala já tem quatro jogadores. Tente de novo mais tarde.\"; \"Para pedir para entrar na sala de outra família, você precisa de um apelido. Peça a um responsável para escolher um.\" (este já existe).",
+   "fill": "orange",
+   "size": "m"
+  },
+  "n-Kids-Sala.dc.html": {
+   "x": 2208,
+   "y": 3419,
+   "w": 640,
+   "text": "Página nova do app Kids (/sala/[id]), em tela cheia como o Estúdio. Cada lugar tem número, forma e cor, para quem não distingue cores. Quem é da mesma família aparece pelo nome; de outra família, pelo apelido. Sem lugar para assistir. Novo no sistema: a sala para quem entra (hoje só existe dentro do editor de quem fez o jogo); o jogo vem da sala, não do projeto de quem entra.",
+   "fill": "orange",
+   "size": "m"
+  },
+  "n-Kids-Sala-fechou.dc.html": {
+   "x": 3312,
+   "y": 3489,
+   "w": 640,
+   "text": "A mesma janela vale quando a pessoa é tirada da sala, com o texto \"Você não está mais nesta sala.\" e o botão \"Voltar para o Estúdio\". Nunca diz quem tirou nem por quê.",
+   "fill": "orange",
+   "size": "m"
+  },
+  "tPartida": {
+   "x": 0,
+   "y": 3869,
+   "text": "Criança: a partida",
+   "kind": "title1",
+   "maxW": 6720
+  },
+  "n-Kids-Partida.dc.html": {
+   "x": 0,
+   "y": 4869,
+   "w": 640,
+   "text": "Ajuda, sair, denunciar e as reações ficam fora do jogo, nunca dentro do código da criança. Seis reações prontas, uma a cada 2 segundos por pessoa; a reação aparece por 3 segundos ao lado do jogador. \"Mostrar as reações dos outros\" desliga só para quem desligou. Novo no sistema: as reações e o silenciar (o limite de 2 segundos já existe no Core).",
+   "fill": "orange",
+   "size": "m"
+  },
+  "n-Kids-Partida-conexao.dc.html": {
+   "x": 1360,
+   "y": 4869,
+   "w": 640,
+   "text": "O lugar fica guardado por 1 minuto (o prazo da volta à partida que já está no servidor). Se passar, a criança vê \"Você não está mais nesta sala.\"",
+   "fill": "orange",
+   "size": "m"
+  },
+  "n-Kids-Partida-tempo.dc.html": {
+   "x": 2720,
+   "y": 4869,
+   "w": 640,
+   "text": "Usa o tempo de tela do dia que o responsável já configura. Só a criança sai; a sala continua para os outros. Aviso 2 minutos antes.",
+   "fill": "orange",
+   "size": "m"
+  },
+  "n-Kids-Denunciar.dc.html": {
+   "x": 4080,
+   "y": 4869,
+   "w": 640,
+   "text": "Os três motivos são os que o servidor já aceita. Depois de enviar: \"Obrigado por contar. Se quiser, saia da sala.\" com os botões \"Sair da sala\" e \"Voltar ao jogo\". A denúncia vai para o Admin; a sala não fica sabendo.",
+   "fill": "orange",
+   "size": "m"
+  },
+  "n-Kids-Sair.dc.html": {
+   "x": 5440,
+   "y": 4869,
+   "w": 640,
+   "text": "Para quem abriu a sala, sair também encerra a sala: o texto muda para \"Se você sair, a sala fecha para todo mundo.\" e o botão para \"Encerrar e sair\". Novo no sistema: a rota para a criança cancelar o próprio pedido de entrada (o botão \"Cancelar o pedido\" das janelas aprovadas passa a valer de verdade).",
+   "fill": "orange",
+   "size": "m"
+  },
+  "tConvidado": {
+   "x": 0,
+   "y": 5249,
+   "text": "Convidado",
+   "kind": "title1",
+   "maxW": 2128
+  },
+  "n-Convidado-Entrar.dc.html": {
+   "x": 0,
+   "y": 6149,
+   "w": 640,
+   "text": "Página pública /convidado do app Kids. No Família, \"Código de entrada\" ganha \"Copiar o link de entrada\", que abre esta página já preenchida. Novo no sistema: a sessão do convidado no app Kids (hoje o token de convidado é recusado como sessão de app de propósito); ela só alcança a sala, nunca cursos, Estúdio ou criações.",
+   "fill": "orange",
+   "size": "m"
+  },
+  "n-Convidado-Convite.dc.html": {
+   "x": 1104,
+   "y": 6149,
+   "w": 640,
+   "text": "Se o convidado abriu o link da sala antes, o convite já vem preenchido. Depois de \"Pedir para entrar\", as mesmas janelas e a mesma sala da criança. \"Sair\" apaga a sessão do convidado neste aparelho.",
+   "fill": "orange",
+   "size": "m"
+  },
+  "tFamilia": {
+   "x": 0,
+   "y": 6529,
+   "text": "Família",
+   "kind": "title1",
+   "maxW": 2960
+  },
+  "n-Familia-Salas.dc.html": {
+   "x": 0,
+   "y": 7828,
+   "w": 640,
+   "text": "As duas chaves e os amigos de jogo já foram aprovados; a frase dos amigos de jogo diz \"na hora\" porque o servidor avisa as salas na hora. Novo no sistema: \"Salas de jogo de Ana\", com as salas que a criança abriu (até 3) e as salas em que está jogando, lidas por uma rota nova de supervisão no serviço de salas. Some quando o Multiplayer está desligado para a família.",
+   "fill": "orange",
+   "size": "m"
+  },
+  "n-Familia-Encerrar.dc.html": {
+   "x": 1520,
+   "y": 7828,
+   "w": 640,
+   "text": "\"Tirar Ana da sala\" usa a mesma janela: \"Tirar Ana da sala de Tigre Azul 12?\" / \"Ana sai da partida agora. Os outros continuam jogando.\"",
+   "fill": "orange",
+   "size": "m"
+  },
+  "tAdmin": {
+   "x": 0,
+   "y": 8208,
+   "text": "Admin",
+   "kind": "title1",
+   "maxW": 4480
+  },
+  "n-Admin-Salas.dc.html": {
+   "x": 0,
+   "y": 9324,
+   "w": 640,
+   "text": "Conteúdo › Multiplayer, novo no menu do Admin, para a equipe com leitura; encerrar pede a permissão de moderação. Encerrar abre a mesma caixa de motivo da aba Denúncias. Tudo novo no sistema: as rotas de Admin no serviço de salas e na borda, e o proxy do Admin só com as operações cadastradas.",
+   "fill": "orange",
+   "size": "m"
+  },
+  "n-Admin-Denuncias.dc.html": {
+   "x": 1520,
+   "y": 9324,
+   "w": 640,
+   "text": "A equipe vê os nomes reais (a criança da sala vê só apelidos). Motivo obrigatório nas duas ações; a decisão vai para a Auditoria que já existe no Admin, com quem decidiu e quando.",
+   "fill": "orange",
+   "size": "m"
+  },
+  "n-Admin-Uso.dc.html": {
+   "x": 3040,
+   "y": 9324,
+   "w": 640,
+   "text": "Números do próprio serviço de salas, sem dados de crianças. Os custos em dinheiro ficam em Negócio › Custos de uso quando a medição de custo entrar (MP-54).",
+   "fill": "orange",
+   "size": "m"
+  }
+ },
+ "designSystems": []
+}
