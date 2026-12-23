@@ -670,7 +670,7 @@ export function StudioFullClient({
         ? createMultiplayerOnlineAdapter(
             undefined,
             // A criança chama pelo link (`/sala#<código>` deste app); a equipe, pelo código.
-            multiplayerRooms === 'child' ? kidsInvitationLink : undefined,
+            multiplayerRooms === 'child' ? { invitationLink: kidsInvitationLink } : {},
           )
         : undefined,
     [multiplayerLab, multiplayerRooms],

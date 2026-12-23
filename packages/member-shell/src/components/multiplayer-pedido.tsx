@@ -144,13 +144,17 @@ export function JanelaDoPedidoDeJogo({
 }
 
 /** Lê a situação do pedido; `null` quando não deu para ler agora (a leitura tenta de novo). */
+/** A base das rotas do pedido: a do app (padrão) ou a do convidado (`/api/convidado`, MP-46). */
+const BASE_DO_APP = '/api/multiplayer'
+
 export async function lerSituacaoDoPedido(
   requestId: string,
   buscar: BuscarPedido = sessionFetch,
   signal?: AbortSignal,
+  base: string = BASE_DO_APP,
 ): Promise<AdmissionRequestView['request'] | null> {
   try {
-    const response = await buscar(`/api/multiplayer/pedidos/${encodeURIComponent(requestId)}`, {
+    const response = await buscar(`${base}/pedidos/${encodeURIComponent(requestId)}`, {
       cache: 'no-store',
       signal,
     })
@@ -178,12 +182,14 @@ export async function lerSituacaoDoPedido(
 export async function cancelarPedidoDeJogo(
   requestId: string,
   buscar: BuscarPedido = sessionFetch,
+  base: string = BASE_DO_APP,
 ): Promise<boolean> {
   try {
-    const response = await buscar(
-      `/api/multiplayer/pedidos/${encodeURIComponent(requestId)}/cancelar`,
-      { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' },
-    )
+    const response = await buscar(`${base}/pedidos/${encodeURIComponent(requestId)}/cancelar`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: '{}',
+    })
     if (response.status === 404) return true
     if (!response.ok) return false
     const parsed = AdmissionRequestViewSchema.safeParse(await response.json())
@@ -202,6 +208,7 @@ export function PedidoDeJogoDaCrianca({
   situacaoInicial = 'guardian_pending',
   intervaloMs = 3000,
   buscar = sessionFetch,
+  base = BASE_DO_APP,
   onAprovado,
   onCancelar,
   onVoltar,
@@ -211,6 +218,8 @@ export function PedidoDeJogoDaCrianca({
   situacaoInicial?: SituacaoDoPedido
   intervaloMs?: number
   buscar?: BuscarPedido
+  /** A base das rotas (o convidado usa `/api/convidado`). */
+  base?: string
   /** A sala do pedido aprovado (o host entra nela). */
   onAprovado: (room: { roomId: string; generation: number }) => void
   /**
@@ -234,7 +243,7 @@ export function PedidoDeJogoDaCrianca({
     const controller = new AbortController()
     let timer: ReturnType<typeof setTimeout> | undefined
     const volta = async () => {
-      const lido = await lerSituacaoDoPedido(requestId, buscar, controller.signal)
+      const lido = await lerSituacaoDoPedido(requestId, buscar, controller.signal, base)
       if (controller.signal.aborted) return
       if (lido) {
         if (cancelandoRef.current) return
@@ -249,13 +258,13 @@ export function PedidoDeJogoDaCrianca({
       controller.abort()
       if (timer) clearTimeout(timer)
     }
-  }, [requestId, situacaoInicial, intervaloMs, buscar, desistiu])
+  }, [requestId, situacaoInicial, intervaloMs, buscar, base, desistiu])
 
   async function cancelar() {
     if (cancelandoRef.current) return
     cancelandoRef.current = true
     setCancelando(true)
-    const feito = await cancelarPedidoDeJogo(requestId, buscar)
+    const feito = await cancelarPedidoDeJogo(requestId, buscar, base)
     cancelandoRef.current = false
     setCancelando(false)
     if (!feito) return

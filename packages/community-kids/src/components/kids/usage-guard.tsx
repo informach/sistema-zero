@@ -27,6 +27,16 @@ function isUsageStatus(value: unknown): value is UsageStatus {
   )
 }
 
+/**
+ * MP-45: a sala de jogo ouve o relógio do dia (`sz:usage-tempo`) para avisar 2 minutos antes e
+ * tirar só a criança da sala quando o tempo acaba. O detalhe é o prazo local e se fechou.
+ */
+function anunciarTempo(deadline: number | null, blocked: boolean) {
+  try {
+    window.dispatchEvent(new CustomEvent('sz:usage-tempo', { detail: { deadline, blocked } }))
+  } catch {}
+}
+
 /** Uma por página aberta: o servidor só deixa a pausa da aba que bateu por último parar o relógio. */
 function newTabId(): string {
   try {
@@ -113,6 +123,7 @@ export function UsageGuard({ initial, profileId }: { initial: UsageStatus; profi
       const was = blockedRef.current
       blockedRef.current = value
       setBlocked(value)
+      if (value) anunciarTempo(deadline.current, true)
       // Fechou agora: para o relógio no servidor (sem isso, a conferência seguinte contaria mais
       // uns segundos além do limite).
       if (value && !was) send('pause')
@@ -125,6 +136,7 @@ export function UsageGuard({ initial, profileId }: { initial: UsageStatus; profi
       deadline.current =
         next.remainingSeconds === null ? null : Date.now() + next.remainingSeconds * 1000
       block(next.blocked)
+      if (!next.blocked) anunciarTempo(deadline.current, false)
       if (next.warn && next.remainingSeconds !== null) warn(next.remainingSeconds)
     },
     [block, warn],
