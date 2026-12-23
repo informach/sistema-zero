@@ -78,8 +78,16 @@ VOZES = {
 FALA = {2: [(15.3, .2)], 3: [(31.95, .09)], 4: [(15.2, .18), (46.65, .11)], 5: [(29.5, -.083)]}
 
 
+# Tempo do filme em que uma cena entra no corte, por parte.
+CORTES = {1: [36.92], 4: [.55, 48.47]}
+
+
 def fechar(k, parte, acao, id):
     k.r['tratamentoVoz'] = VOZES[parte]
+    # Na cena que só entra no corte (`antes`), tudo aparece de uma vez. Sem isso, o quarto pisca atrás da parede que surge.
+    for p in k.r['pecas']:
+        if p.get('de') in CORTES.get(parte, []) and p['id'].startswith(('fundo-', 'moldura-', 'cena-', 'ator-estrela-', 'jogo-pronto-')):
+            p['seca'] = True
     fechar_partes(k, parte, acao, id, ID)
 
 

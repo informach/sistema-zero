@@ -11,6 +11,7 @@ type Peca = {
   escala: number
   de?: number
   ate?: number
+  seca?: boolean
   mover?: { em: number; duracao: number; x: number; y: number }[]
 }
 type Plano = {
@@ -185,6 +186,14 @@ describe('Meu jogo na mesa 3D', () => {
     expect(poses(1).filter((p) => p === 'abracar')).toHaveLength(2)
     expect(poses(1).filter((p) => p === 'bracos-abertos')).toHaveLength(2)
     expect(poses(4).filter((p) => p === 'pular')).toHaveLength(2)
+  })
+  test('no corte, nada surge aos poucos: o quarto não pisca atrás da mesa', () => {
+    for (const n of [1, 2, 3, 4, 5]) {
+      const r = ler(n)
+      const cortes = new Set(r.camera.flatMap((c) => c.de ?? []))
+      const surgem = r.pecas.filter((p) => p.de && cortes.has(p.de) && !p.seca)
+      expect(surgem.map((p) => p.id)).toEqual([])
+    }
   })
   test('cada tomada tem as marcas corrigidas pelo som, em ordem', () => {
     for (const n of [1, 2, 3, 4, 5]) {

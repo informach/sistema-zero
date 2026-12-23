@@ -96,7 +96,8 @@
       "entrada": "fixa",
       "de": 36.92,
       "frente": false,
-      "fundoIntegral": true
+      "fundoIntegral": true,
+      "seca": true
     },
     {
       "id": "painel-1",
@@ -443,7 +444,8 @@
       "escala": 1.2,
       "entrada": "fixa",
       "de": 36.92,
-      "frente": true
+      "frente": true,
+      "seca": true
     },
     {
       "id": "ator-passo0-3",
@@ -929,7 +931,8 @@
           "arco": 0
         }
       ],
-      "junto": true
+      "junto": true,
+      "seca": true
     },
     {
       "id": "ator-gato-pula-1-3",

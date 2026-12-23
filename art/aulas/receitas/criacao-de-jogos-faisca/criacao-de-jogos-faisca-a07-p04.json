@@ -235,7 +235,8 @@
       "de": 0.55,
       "ate": 43.03,
       "frente": false,
-      "fundoIntegral": true
+      "fundoIntegral": true,
+      "seca": true
     },
     {
       "id": "fundo-3",
@@ -258,7 +259,8 @@
       "entrada": "fixa",
       "de": 48.47,
       "frente": false,
-      "fundoIntegral": true
+      "fundoIntegral": true,
+      "seca": true
     },
     {
       "id": "moldura-2",
@@ -268,7 +270,8 @@
       "escala": 0.86,
       "entrada": "fixa",
       "de": 0.55,
-      "frente": true
+      "frente": true,
+      "seca": true
     },
     {
       "id": "base-2",
@@ -358,7 +361,8 @@
       "escala": 0.86,
       "entrada": "fixa",
       "de": 0.55,
-      "frente": true
+      "frente": true,
+      "seca": true
     },
     {
       "id": "ator-passo0-2",
@@ -1052,7 +1056,8 @@
           "duracao": 0.033,
           "arco": 0
         }
-      ]
+      ],
+      "seca": true
     },
     {
       "id": "ator-gato-pula-1-2",
@@ -2338,7 +2343,8 @@
           "duracao": 0.033,
           "arco": 0
         }
-      ]
+      ],
+      "seca": true
     },
     {
       "id": "ator-gato-pula-1-4",
