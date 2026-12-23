@@ -103,11 +103,11 @@ export class GuardianRoomsService {
       profileId,
       playing.map((row) => row.room.id),
     )
-    const otherHosts = playing
+    const otherAuthors = playing
       .filter((row) => entries.get(row.room.id)?.via !== 'same_family')
-      .map((row) => row.room.hostProfileId)
-    const names = otherHosts.length
-      ? await this.nicknames(otherHosts)
+      .map((row) => row.room.authorProfileId)
+    const names = otherAuthors.length
+      ? await this.nicknames(otherAuthors)
       : new Map<string, string | null>()
     return {
       profileId,
@@ -129,8 +129,9 @@ export class GuardianRoomsService {
           roomId: row.room.id,
           generation: row.room.generation,
           host: {
-            label: sameFamily ? null : (names.get(row.room.hostProfileId) ?? null),
-            sameFamilyProfileId: sameFamily ? row.room.hostProfileId : null,
+            // Quem abriu a sala é o autor do jogo (a vez de anfitrião pode ter passado a outra).
+            label: sameFamily ? null : (names.get(row.room.authorProfileId) ?? null),
+            sameFamilyProfileId: sameFamily ? row.room.authorProfileId : null,
           },
           joinedAt: row.seat.joinedAt.toISOString(),
           entry: {
