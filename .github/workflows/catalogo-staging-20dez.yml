@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '1e0c2ab768f4c6eb327e5c1f6f13200654b07f8c'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '5a016e70e2f00d0182f03b215f01da474e30c219'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -166,7 +166,7 @@ jobs:
            try{
            for(const v of vids(base))await patch({type:'block',block:{...v,content:{...v.content,src,durationSeconds:2}}})
            await patch({type:'planned-videos',plannedVideos:base.plannedVideos.map(v=>({...v,videoId}))})
-           check(verify(d.document),'edição')
+           stage='prévia atualizada';const temp=await call(edit);check(temp.revision===d.revision&&verify(temp.document),'edição')
            stage='validar'
            const issues=await call(edit+'/validate','POST',command())
            check(!issues.length,'validação '+issues.map(x=>x.code).join(','))
@@ -182,7 +182,7 @@ jobs:
           return {validated:1,parts:4,restored:1}
           }catch(e){
           const code=e.message.match(/: (\d{3}) /)?.[1]
-          return {error:stage,info:e.message.startsWith('controle ')?e.message.slice(0,96):[code,e.message.match(/"code":"([A-Za-z_0-9-]+)"/)?.[1],e.message.match(/"property":"([/\w-]+)"/)?.[1]]}
+          return {error:stage,type:e.name,source:e.stack?.match(/:(\d+):(\d+)\)?(?:\n|$)/)?.slice(1),info:e.message.startsWith('controle ')?e.message.slice(0,96):[code,e.message.match(/"code":"([A-Za-z_0-9-]+)"/)?.[1],e.message.match(/"property":"([/\w-]+)"/)?.[1]]}
           }
           }
 
