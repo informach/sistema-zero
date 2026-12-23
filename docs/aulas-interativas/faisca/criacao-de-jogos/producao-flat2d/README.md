@@ -160,7 +160,7 @@ bun scripts/cursos/estudio/entregar-cena-viva.ts de-novo-de-novo
 
 ### Acende e apaga · duas aulas (a05-p01 a p05)
 
-**Aula 1 · A luz da lâmpada** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-5-2026-12-23T19-25-21-755Z-187860.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-5-2026-12-23T19-25-21-755Z-187860.pt-BR.vtt) · [Manifesto](../acende-e-apaga/aula-1.manifesto.json)
+**Aula 1 · A luz da lâmpada** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-5-2026-12-23T19-41-35-058Z-50e924.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-5-2026-12-23T19-41-35-058Z-50e924.pt-BR.vtt) · [Manifesto](../acende-e-apaga/aula-1.manifesto.json)
 
 A Debinha procura o chinelo. A criança tem quatro segundos para encontrar a resposta antes do destaque. No jogo pronto, a bandeira apaga a luz e o toque na lâmpada faz o gato pular. Ao montar, a criança programa primeiro a lâmpada. O gato só ganha seu grupo de blocos na aula seguinte.
 
