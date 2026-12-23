@@ -1,7 +1,7 @@
 /**
- * O que o laboratório entrega aos motores Python (Turtle na Etapa 4.1; Pygame Zero), tirado só das
- * regras compiladas e da distribuição Python do projeto: o descritor do motor para o compilador e a
- * apresentação transitória das réplicas (`turtleFramePresentation.ts`,
+ * O que o laboratório entrega aos motores Python (Turtle na Etapa 4.1; Pygame Zero; pygame-ce na
+ * MP-41), tirado só das regras compiladas e da distribuição Python do projeto: o descritor do motor
+ * para o compilador e a apresentação transitória das réplicas (`turtleFramePresentation.ts`,
  * `pgzeroFramePresentation.ts`), que o quadro protegido confere de novo.
  *
  * Nada aqui vem da partida nem de outro jogador, e nada vai para o documento do projeto.
@@ -14,35 +14,23 @@ import {
 import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/compiler-contract'
 import type { StudioRuntimeSelection } from '@sistemazero/core/studio/project-environment'
 import {
-  PYTHON_MULTIPLAYER_PGZERO_FEATURE,
-  PYTHON_MULTIPLAYER_TURTLE_FEATURE,
-  type StudioPythonRuntimeFeature,
-} from '@sistemazero/core/studio/python-runtime-features'
-import {
   type StudioRuntimeCatalog,
   selectStudioRuntimeRelease,
 } from '@sistemazero/core/studio/runtime-catalog'
-import type { PythonPgzeroAppearance } from '../adapters/pythonPgzeroRuntimeBridge'
+import { PYTHON_MULTIPLAYER_ENGINE_FEATURES } from '../../../runtime/python/multiplayer/engineFeatures'
+import type { PythonCanvasAppearance } from '../adapters/pythonCanvasRuntimeBridge'
 import { PYTHON_TURTLE_PRESENTATION } from '../adapters/pythonTurtlePresentation'
 import type { PythonTurtleAppearance } from '../adapters/pythonTurtleRuntimeBridge'
 import { simulatorControls } from '../simulator/rulesControls'
 import { LabProblem, type LabPythonEngineId } from './labInputs'
 
 /**
- * O recurso da distribuição Python que traz a execução protegida (quadro e Worker) de cada motor
- * com a partida. A extensão `multiplayer` declarada na release não basta: sem o recurso do motor,
- * a execução recusaria a partida depois de a sala abrir.
- *
- * Pygame Zero: `python-multiplayer-pgzero-v1`, que a distribuição declara junto do quadro, do
- * Worker e do vínculo nativo do Actor. Uma release sem ele (todas as anteriores) continua recusando
- * o Pygame Zero com `python-runtime`, antes de abrir sala ou quadro.
+ * O recurso da distribuição Python que traz a execução protegida de cada motor com a partida
+ * (`runtime/python/multiplayer/engineFeatures.ts`, o mesmo que a sessão do anfitrião confere). Uma
+ * release sem o recurso do motor continua recusando aquele motor com `python-runtime`, antes de
+ * abrir sala ou quadro.
  */
-export const PYTHON_MULTIPLAYER_ENGINE_FEATURES: Readonly<
-  Record<LabPythonEngineId, StudioPythonRuntimeFeature | null>
-> = Object.freeze({
-  'python-turtle': PYTHON_MULTIPLAYER_TURTLE_FEATURE,
-  'python-pgzero': PYTHON_MULTIPLAYER_PGZERO_FEATURE,
-})
+export { PYTHON_MULTIPLAYER_ENGINE_FEATURES }
 
 /**
  * O motor Python é a distribuição Python que o projeto roda: o hash dela identifica o motor, como
@@ -154,7 +142,21 @@ const PGZERO_WORLD_COLOR = '#fbbf24'
  * da câmera, já são da ponte).
  */
 export function labPgzeroPresentation(rules: RulesArtifact): string {
-  const appearance: PythonPgzeroAppearance[] = rules.entities.map((entity) =>
+  return labCanvasPresentation(rules)
+}
+
+/**
+ * pygame-ce: a mesma camada e os mesmos controles do Pygame Zero. A tela do pygame-ce chega em
+ * pixels e a camada nunca recebe as imagens do jogo: quem é de jogador é o formato do collider
+ * (cor, padrão e nome pela vaga) até o Sprite da criança ser vinculado; aí o jogo desenha o
+ * Sprite e a camada deixa só o anel e o nome.
+ */
+export function labPygamePresentation(rules: RulesArtifact): string {
+  return labCanvasPresentation(rules)
+}
+
+function labCanvasPresentation(rules: RulesArtifact): string {
+  const appearance: PythonCanvasAppearance[] = rules.entities.map((entity) =>
     entity.owner === 'player'
       ? { role: 'player' }
       : { role: 'item', color: PGZERO_WORLD_COLOR, pattern: 'solid' },
@@ -184,5 +186,7 @@ export function labPgzeroPresentation(rules: RulesArtifact): string {
 
 /** A apresentação transitória do motor Python da partida, conferida de novo no quadro protegido. */
 export function labPythonPresentation(engineId: LabPythonEngineId, rules: RulesArtifact): string {
-  return engineId === 'python-pgzero' ? labPgzeroPresentation(rules) : labTurtlePresentation(rules)
+  if (engineId === 'python-pgzero') return labPgzeroPresentation(rules)
+  if (engineId === 'python-pygame') return labPygamePresentation(rules)
+  return labTurtlePresentation(rules)
 }
