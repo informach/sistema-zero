@@ -34,11 +34,11 @@ O projeto é o mesmo nas partes 2, 3 e 4. Cada parte termina com um resultado no
   modo "Atualizar pelo manifesto".
 - `blocos.json`: os blocos que o curso libera (sz_cv_cara, sz_cv_pular, sz_cv_som, sz_frame_cv_tocar).
 - `toca-que-eu-pulo-inicio.szproject.json` e `toca-que-eu-pulo.szproject.json`: o projeto inicial e um final possível.
-- [Roteiro](../roteiros/toca-que-eu-pulo.md) e [storyboard](../producao-flat2d/toca-que-eu-pulo.storyboard.md) dos quatro vídeos.
+- [Roteiro](../roteiros/toca-que-eu-pulo.md) e [storyboard](../producao-flat2d/toca-que-eu-pulo.storyboard.md) dos 4 vídeos.
 
 ## Para publicar
 
-- Produzir os quatro vídeos em flat 2D e trocar no Admin (`docs/operations/cursos-passo-a-passo.md`).
+- Produzir os 4 vídeos em flat 2D e trocar no Admin (`docs/operations/cursos-passo-a-passo.md`).
 - As marcações do curso e o lugar na trilha, em cada ambiente: `bun scripts/cursos/trilha-por-faixa.ts`
   com `--trilha docs/aulas-interativas/faisca/criacao-de-jogos/trilha.json` (passos `marcar` e `trilha`).
 - O ensaio com crianças da faixa num tablet de verdade.

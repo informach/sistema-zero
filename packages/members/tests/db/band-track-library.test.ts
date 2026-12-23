@@ -33,6 +33,16 @@ describe.skipIf(!accessRightsDatabaseUrl)('a biblioteca inteira na trilha (Postg
     h = await openActivityPlayerHarness()
     const published = await h.authoring.publishedLibrary()
     libraryId = published.library.id
+    const edited = await h.libraryRepo.updateLibrary(h.author, {
+      requestId: randomUUID(),
+      libraryId,
+      expectedVersion: published.library.version,
+      title: published.library.title,
+      description: published.library.description,
+      curriculumFramework: published.library.curriculumFramework,
+      trailBadge: 'rocket',
+    })
+    expect(edited.trailBadge).toBe('rocket')
     const [revision] = await h.db
       .select()
       .from(activityRevisions)
@@ -52,7 +62,13 @@ describe.skipIf(!accessRightsDatabaseUrl)('a biblioteca inteira na trilha (Postg
     // A primeira atividade fica Construtor; mais duas: uma Construtor, outra Inventor.
     await h.db
       .update(activityRevisions)
-      .set({ content: { ...content, record: { ...content.record, ageBand: 'construtor' } } })
+      .set({
+        content: {
+          ...content,
+          trailBadge: 'games',
+          record: { ...content.record, ageBand: 'construtor' },
+        },
+      })
       .where(eq(activityRevisions.id, revision.id))
     for (const [index, band] of ['construtor', 'inventor'].entries()) {
       const id = randomUUID()
@@ -141,7 +157,20 @@ describe.skipIf(!accessRightsDatabaseUrl)('a biblioteca inteira na trilha (Postg
       new Date(),
     )
 
-    const published = await reader.byIds([banded.id, free.id], 'kids')
+    const separate = await tracks.create(
+      'kids',
+      {
+        ...record,
+        name: 'Uma atividade',
+        areaSlug: null,
+        ageBand: null,
+        items: [{ kind: 'activity', id: firstActivity, challenge: false }],
+      },
+      randomUUID(),
+      new Date(),
+    )
+    const published = await reader.byIds([banded.id, free.id, separate.id], 'kids')
+    expect(published.find((track) => track.id === separate.id)?.items[0]?.trailBadge).toBe('games')
     const step = (trackId: string) =>
       published.find((track) => track.id === trackId)?.items.find((item) => item.kind === 'library')
     // Na trilha Construtor, só as atividades Construtor, na ordem da biblioteca.
@@ -150,6 +179,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('a biblioteca inteira na trilha (Postg
       extra[0]?.id ?? '',
     ])
     expect(step(banded.id)?.ageBand).toBe('construtor')
+    expect(step(banded.id)?.trailBadge).toBe('rocket')
+    expect(step(free.id)?.trailBadge).toBe('rocket')
     // Na trilha livre, todas as que estão no ar.
     expect(step(free.id)?.library?.activities).toHaveLength(3)
     // O adulto não vê a etapa biblioteca.

@@ -560,7 +560,7 @@ describe('catalog HTTP', () => {
   })
 
   describe('coerência de oferta ativa', () => {
-    it('mantém o novo Desafio em rascunho com o contrato completo de 30 dias', async () => {
+    it('mantém o novo Desafio em rascunho com o contrato completo de 6 meses', async () => {
       const built = build()
       const product = await built.createProduct.execute({
         audience: 'kids',
@@ -576,12 +576,12 @@ describe('catalog HTTP', () => {
         productId: product.id,
         code: 'desafio-30-dias',
         slug: 'desafio-primeiro-jogo-30-dias',
-        name: 'Desafio do Primeiro Jogo — 30 dias',
+        name: 'Desafio do Primeiro Jogo — 6 meses',
         priceCents: 6700,
         pricingMode: 'one_time',
         accessMode: 'fixed',
-        accessDurationValue: 30,
-        accessDurationUnit: 'days',
+        accessDurationValue: 6,
+        accessDurationUnit: 'months',
         guaranteeDays: 7,
         status: 'draft',
         content: { allowsCoupon: true },
@@ -593,8 +593,8 @@ describe('catalog HTTP', () => {
         priceCents: 6700,
         pricingMode: 'one_time',
         accessMode: 'fixed',
-        accessDurationValue: 30,
-        accessDurationUnit: 'days',
+        accessDurationValue: 6,
+        accessDurationUnit: 'months',
         guaranteeDays: 7,
         content: { allowsCoupon: true },
       })
@@ -622,12 +622,12 @@ describe('catalog HTTP', () => {
             productId: product.id,
             code: 'fixed-of',
             slug: 'fixed-of',
-            name: 'Oferta por 30 dias',
+            name: 'Oferta por 6 meses',
             priceCents: 6700,
             pricingMode: 'one_time',
             accessMode: 'fixed',
-            accessDurationValue: 30,
-            accessDurationUnit: 'days',
+            accessDurationValue: 6,
+            accessDurationUnit: 'months',
             status: 'active',
           },
         }),
@@ -641,8 +641,8 @@ describe('catalog HTTP', () => {
       }
       expect(offer).toMatchObject({
         accessMode: 'fixed',
-        accessDurationValue: 30,
-        accessDurationUnit: 'days',
+        accessDurationValue: 6,
+        accessDurationUnit: 'months',
       })
 
       const updated = await built.app.handle(
@@ -655,9 +655,54 @@ describe('catalog HTTP', () => {
       expect(await updated.json()).toMatchObject({
         priceCents: 9700,
         accessMode: 'fixed',
-        accessDurationValue: 30,
-        accessDurationUnit: 'days',
+        accessDurationValue: 6,
+        accessDurationUnit: 'months',
       })
+    })
+
+    it('o padrão de curso é 6 meses e não se pode publicar ou trocar para vitalício ou 180 dias', async () => {
+      const built = build()
+      const product = await built.createProduct.execute({
+        audience: 'kids',
+        sku: 'por-seis',
+        slug: 'por-seis',
+        name: 'Curso',
+        kind: 'course',
+        status: 'active',
+        fulfillment: { accessType: 'course', courseRef: 'por-seis' },
+      })
+      const input = {
+        productId: product.id,
+        code: 'por-seis',
+        slug: 'por-seis',
+        name: 'Curso',
+        priceCents: 6700,
+        status: 'active' as const,
+      }
+      const permanent = {
+        accessMode: 'lifetime',
+        accessDurationValue: null,
+        accessDurationUnit: null,
+      }
+      const days = { accessMode: 'fixed', accessDurationValue: 180, accessDurationUnit: 'days' }
+      for (const policy of [permanent, days]) {
+        const response = await built.app.handle(
+          req('POST', '/catalog/offers', { headers: ADMIN, body: { ...input, ...policy } }),
+        )
+        expect(response.status).toBe(400)
+      }
+      const sale = await built.createOffer.execute(input)
+      expect(sale).toMatchObject({
+        accessMode: 'fixed',
+        accessDurationValue: 6,
+        accessDurationUnit: 'months',
+      })
+      for (const policy of [permanent, days]) {
+        const response = await built.app.handle(
+          req('PATCH', `/catalog/offers/${sale.id}`, { headers: ADMIN, body: policy }),
+        )
+        expect(response.status).toBe(400)
+      }
     })
 
     it('recusa ativar prazo fixo sem duração', async () => {

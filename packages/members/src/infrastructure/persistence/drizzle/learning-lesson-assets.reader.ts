@@ -1,6 +1,7 @@
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { studioArtSlotsIssue } from '@sistemazero/core/learning'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { and, desc, eq, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import {
   LessonNotFoundError,
@@ -9,21 +10,27 @@ import {
 } from '../../../domain/course/course.errors'
 import { hasComingSoonBlock } from '../../../domain/course/lesson-block'
 import { LearningLessonPublicationSchema } from '../../../domain/learning/lesson-publication'
+import { sectionProgressRevision } from '../../../domain/learning/section-progress-calculation'
 import type {
   LearningLessonAssetsQuery,
   LearningLessonAssetsReader,
 } from '../../../domain/ports/learning-lesson-assets-reader.port'
 import {
   assertLessonDrawingOwner,
+  isCenaVivaExperiment,
   lessonCarryoverProject,
+  studioCheckpointSection,
 } from '../../../domain/studio/lesson-project-assets'
 import { DrizzleCourseRepository } from './course.repository'
+import { creatorAccountMatches } from './creator-account-matches'
 import type { Database } from './db'
 import { readQualifiedLearningCourseProgress } from './learning-course-progress.reader'
 import { assertLearningLessonPublication, withLearningLessonRead } from './learning-lesson-context'
 import { assertStoredLearningStudioBinding } from './learning-studio-binding.repository'
 import type { LearningFactCoordinates } from './learning-subject-coordinates'
+import { readLessonStructure } from './lesson-structure'
 import { withPrivateLearningStorage } from './private-learning-storage'
+import { lessonEvidence } from './schema'
 import { readStudioLessonBinding } from './studio-lesson-binding.repository'
 import { readSubmissionDetail } from './studio-submission-store'
 
@@ -73,17 +80,15 @@ export class DrizzleLearningLessonAssetsReader implements LearningLessonAssetsRe
     if (!lesson?.isPublished || lesson.courseId !== progress.course.id)
       throw new LessonNotFoundError()
     const block = lesson.blocks.find((item) => item.id === query.blockId)
+    const qualified = (sourceId: string) =>
+      progress.modules.some((module) => module.lessons.some((row) => row.id === sourceId))
     const submission = async (blockId: string) => {
       const sourceId = await catalogue.findBlockLessonId(blockId)
       // Só aulas publicadas e qualificadas do mesmo curso; não lê uma linha pela coincidência de UUID.
-      if (
-        !sourceId ||
-        !progress.modules.some((module) => module.lessons.some((row) => row.id === sourceId))
-      )
-        return null
+      if (!sourceId || !qualified(sourceId)) return null
       return readSubmissionDetail(tx, owner, blockId, { kind: 'lesson', lessonId: sourceId })
     }
-    return { tx, catalogue, owner, lesson, block, course: progress.course, submission }
+    return { tx, catalogue, owner, lesson, block, course: progress.course, submission, qualified }
   }
 
   carryover(
@@ -94,7 +99,7 @@ export class DrizzleLearningLessonAssetsReader implements LearningLessonAssetsRe
     return this.read(
       context,
       query,
-      async ({ tx, catalogue, owner, lesson, block, submission }) => {
+      async ({ tx, catalogue, owner, lesson, block, submission, qualified }) => {
         if (block?.content.kind !== kind)
           throw kind === 'studio' ? new StudioBlockNotFoundError() : new PintaBlockNotFoundError()
         const stored =
@@ -115,8 +120,12 @@ export class DrizzleLearningLessonAssetsReader implements LearningLessonAssetsRe
           kind,
           kind === 'studio' ? owner : undefined,
         )
-        if (!previous) return { project: null }
-        const saved = await submission(previous.blockId)
+        if (!previous || !qualified(previous.lessonId)) return { project: null }
+        const saved =
+          (await submission(previous.blockId)) ??
+          (kind === 'studio'
+            ? await readStudioCheckpoint(tx, catalogue, owner, previous, chain)
+            : null)
         return {
           project: lessonCarryoverProject({
             kind,
@@ -195,4 +204,46 @@ export class DrizzleLearningLessonAssetsReader implements LearningLessonAssetsRe
       }
     })
   }
+}
+
+// Na Cena Viva a criança confere cada etapa e só envia o jogo no fim do curso.
+// Reutiliza a evidência da própria conferência, sem criar entrega, XP ou nova cópia.
+async function readStudioCheckpoint(
+  tx: Parameters<Parameters<Database['transaction']>[0]>[0],
+  catalogue: DrizzleCourseRepository,
+  owner: LearningFactCoordinates,
+  { lessonId, blockId }: { lessonId: string; blockId: string },
+  chain: string,
+) {
+  const structure = await readLessonStructure(tx, lessonId)
+  const section = structure && studioCheckpointSection(structure.sections, blockId)
+  if (!section) return null
+  const source = await catalogue.findLessonWithContent(lessonId, { includeAttachments: false })
+  const content = source?.blocks.find((b) => b.id === blockId)?.content
+  if (
+    !source?.isPublished ||
+    content?.kind !== 'studio' ||
+    !isCenaVivaExperiment(content) ||
+    content.chain?.trim() !== chain
+  )
+    return null
+  const [row] = await tx
+    .select({ project: sql<unknown>`${lessonEvidence.payload}->'project'` })
+    .from(lessonEvidence)
+    .where(
+      and(
+        eq(lessonEvidence.subjectKind, owner.subjectKind),
+        eq(lessonEvidence.userId, owner.userId),
+        creatorAccountMatches(lessonEvidence.accountId, owner.accountId),
+        eq(lessonEvidence.lessonId, lessonId),
+        eq(lessonEvidence.blockId, blockId),
+        eq(lessonEvidence.sectionId, section.id),
+        eq(lessonEvidence.kind, 'section_project'),
+        eq(lessonEvidence.revision, sectionProgressRevision(section, source)),
+        sql`${lessonEvidence.payload}->'passed' = 'true'::jsonb`,
+      ),
+    )
+    .orderBy(desc(lessonEvidence.createdAt), desc(lessonEvidence.id))
+    .limit(1)
+  return row ?? null
 }

@@ -9,7 +9,8 @@ Confere que:
 - a fala dos roteiros é a de helena-videos.elevenlabs.txt e a do vídeo planejado no manifesto;
 - as falas usam só as tags de voz do contrato e não têm travessão;
 - cada vídeo tem pausa de participação e termina na vez da criança;
-- entre a pergunta de previsão e a vez da criança, o vídeo de montagem não mostra o resultado;
+- no convite para brincar, a pausa tem os personagens fazendo o gesto junto com a criança;
+- a resposta de uma pergunta só aparece no palco depois da pausa (a pausa vem logo depois da pergunta);
 - cada instrução da vez da criança tem o próprio plano, com o sinal na tela, na palavra que a manda;
 - a abertura só promete o que o jogo daquele curso faz;
 - cada pergunta da Helena vem sozinha, com a pausa logo depois dela (na vez da criança, “Funcionou?” é a exceção);
@@ -46,6 +47,7 @@ PROMESSAS = {
     r'acend|lâmpada|\bluz\b': 'pronta:lampada', r'estrela': 'pronta:estrela', r'\bsapo\b': 'pronta:sapo', r'\bgato': 'pronta:gato',
     r'\bpul(a|ar|e|o)\b': 'eu.pular(', r'\banda(r)?\b': 'eu.andar(', r'\bsino\b|\bsom\b|música': r'eu.som(',
 }
+CONVITE = re.compile(r'\b(comigo|com a gente|com a Debinha|com o Dedé|junto|valendo)\b[^?]*$', re.I)
 INSTRUCAO = re.compile(r'\b(ponha|toque|mude|escolha|experimente|leve|siga)\b', re.I)
 sys.path.insert(0, str(RAIZ / 'docs/propostas/aulas-animadas-2026-12-21'))
 from zappy_no_video import conferir_criancas, conferir_zappy, falas_do_elenco, lotes  # noqa: E402
@@ -75,9 +77,15 @@ for slug in SLUGS:
         m = re.match(rf'(.+?)\n\n({CURSO}-a\d\d-p\d\d)\n\n(.+?)\n\n\*\*Na tela\.\*\*', parte, flags=re.S)
         if m:
             titulos[m[2]], falas[m[2]] = m[1], m[3]
-ids = [f'{CURSO}-a{a:02d}-p{p:02d}' for a in range(1, 8) for p in range(1, 5)]
+def manifestos(slug):
+    """As aulas do curso, na ordem: um curso maior tem duas ou três, e as partes seguem a contagem."""
+    aulas = sorted((FAIXA / slug).glob('aula-*.manifesto.json'), key=lambda p: int(re.search(r'\d+', p.name)[0]))
+    return [json.loads(p.read_text(encoding='utf-8')) for p in aulas]
+
+
+ids = [f'{CURSO}-a{a:02d}-p{p:02d}' for a, slug in enumerate(SLUGS, 1) for p in range(1, sum(len(m['sections']) for m in manifestos(slug)) + 1)]
 if list(falas) != ids or [c['clipe'] for c in clipes] != ids or cenas['curso'] != CURSO:
-    falha('os clipes dos roteiros e do cenas.json não são os 28 esperados, na ordem')
+    falha('os clipes dos roteiros e do cenas.json não são os das partes dos manifestos, na ordem')
 
 voz = (FAIXA / 'vozes' / 'helena-videos.elevenlabs.txt').read_text(encoding='utf-8')
 if re.search(rf'{CURSO}|^#|\*\*|Na tela', voz, flags=re.M):
@@ -112,14 +120,15 @@ for c in clipes:
     pausas = [e for e in c['eventos'] if e.get('pausaS')]
     if not pausas or any(e['alvo'] != 'helena' or e['pose'] != 'escuta' for e in pausas):
         falha(f'{cid}: a pausa de participação precisa existir e ser da Helena em escuta')
+    # A pausa é da fala: num convite para brincar, os personagens fazem o gesto junto com a criança.
+    for e in pausas:
+        ate = fala.find(e['ancora']) + len(e['ancora'])
+        convite = CONVITE.search(fala, max(0, ate - 110), ate)
+        if convite and not e.get('junto'):
+            falha(f"{cid}: “{convite[1]}” convida para brincar, e a pausa não tem ninguém fazendo junto (`junto`)")
     if not cid.endswith('p01'):
         if not re.search(r'Agora é a sua vez!', fala):
             falha(f'{cid}: o vídeo de montagem não passa a vez')
-        # Depois da última pergunta, o vídeo não mostra o personagem fazendo o que a criança vai descobrir.
-        ultima = max(fala.index(e['ancora']) for e in pausas if fala.count(e['ancora']) == 1)
-        for e in c['eventos']:
-            if ultima < fala.index(e['ancora']) < fala.find('Agora é a sua vez!') and e.get('mecanismo') == 'mover' and e['alvo'] in ('gato', 'sapo', 'luz-do-palco'):
-                falha(f"{cid}: o resultado aparece depois da pergunta ({e['detalhe']})")
     if cid.endswith('p01'):
         slug = SLUGS[c['aula'] - 1]
         jogo = json.loads((FAIXA / slug / f'{slug}.szproject.json').read_text(encoding='utf-8'))['files']['script.js']
@@ -143,7 +152,11 @@ for c in clipes:
         # A que fecha o vídeo não tem frase seguinte: os 3 s entre as partes já são o tempo de pensar.
         fins = {fala.find(e['ancora']) + len(e['ancora']) for e in pausas}
         convidados_falam = [(fala.find(a), fala.find(a) + len(a)) for quem, a in falas_do_elenco(c['eventos'])]
+        # “Oi! Lembra do sapo?” na primeira frase é o cumprimento da aula seguinte, não uma pergunta para responder.
+        saudacao = re.match(r'\s*Oi! Lembra [^.!?]*\?', fala)
         for m in re.finditer(r'\?', fala if cid.endswith('p01') else fala[:vez]):
+            if saudacao and m.end() == saudacao.end():
+                continue
             if m.end() < len(fala.rstrip()) and m.end() not in fins and not any(de <= m.start() < ate for de, ate in convidados_falam):
                 falha(f'{cid}: pergunta sem pausa logo depois: “{fala[:m.end()][-50:]}”')
         for botao, frase in (('botao-verificar', 'em Verificar projeto'), ('botao-enviar', 'em Enviar meu projeto'), ('pergunta-do-envio', 'em Enviar meu projeto'), ('botao-confirmar', 'em Enviar meu projeto')):
@@ -163,8 +176,11 @@ for (aula, quem), onde in convidados.items():
 
 # Manifestos e storyboards.
 for n, slug in enumerate(SLUGS, 1):
-    da_aula = ids[(n - 1) * 4:n * 4]
-    m = json.loads((FAIXA / slug / 'aula-1.manifesto.json').read_text(encoding='utf-8'))
+    da_aula = [cid for cid in ids if f'-a{n:02d}-' in cid]
+    m, *outras = manifestos(slug)
+    for outra in outras:
+        for chave in ('blocks', 'sections'):
+            m[chave].extend(outra[chave])
     videos = {b['key']: b['plannedVideo'] for b in m['blocks'] if 'plannedVideo' in b}
     texto = (AQUI / f'{slug}.storyboard.md').read_text(encoding='utf-8')
     secoes = re.split(r'^## Clipe ', texto, flags=re.M)[1:]

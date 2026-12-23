@@ -76,8 +76,21 @@ describe('Toca que eu pulo · da narração até o toque no player', () => {
       })
       expect(acertos).toEqual(ordem)
     })
-  test('a Helena segura a cara de surpresa no silêncio, até o corte', () => {
-    const surpresa = receita(4).gestos.find((g) => g.pose === 'surpresa')
-    expect(surpresa).toMatchObject({ ator: 'helena', boca: 'O' })
+  test('a Helena espera curiosa, mostra a surpresa e faz cada carinha na palavra dela', () => {
+    const caras = receita(4).gestos.filter((g) => g.pose.startsWith('cara-'))
+    expect(caras.map((g) => [g.pose, g.em.fala])).toEqual([
+      ['cara-curiosa', 'você faz eu'],
+      ['cara-surpresa', 'surpresa o gato'],
+      ['cara-feliz', 'feliz triste brava'],
+      ['cara-triste', 'triste brava e'],
+      ['cara-brava', 'brava e surpresa'],
+      ['cara-surpresa', 'surpresa e no'],
+      ['cara-curiosa', 'tocar nele'],
+    ])
+  })
+  test('na pausa das palmas, a Helena bate mais duas com a criança', () => {
+    const palmas = receita(3).gestos.filter((g) => g.pose === 'palma')
+    expect(palmas.filter((g) => 'junto' in g)).toHaveLength(2)
+    expect(palmas).toHaveLength(4)
   })
 })

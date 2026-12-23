@@ -6,6 +6,8 @@ export const lengths = {
   palma: 0.26,
   // O bloco Som do jogo: o mesmo som, sem ninguém batendo palma na tela.
   'palma-do-jogo': 0.26,
+  // O bloco Tocar do jogo: a nota Dó num sino.
+  'sino-do-jogo': 0.44,
   abelha: 0.78,
   jardim: 1.48,
   noite: 1.6,
@@ -82,6 +84,13 @@ export function samples(event: Sound) {
       const s = t < 0.038 ? t : t - 0.038
       low += 0.32 * (n - low)
       a = (1.4 * low + Math.sin(tau * (t < 0.038 ? 1280 : 760) * s)) * Math.exp(-s * 81)
+    } else if (efeito === 'sino-do-jogo') {
+      const w = tau * 523.25 * t
+      a =
+        (Math.sin(w) + 0.42 * Math.sin(2 * w) + 0.24 * Math.sin(3.01 * w)) *
+        Math.min(1, t * 400) *
+        Math.exp(-6.5 * t) *
+        Math.min(1, (1 - u) * 10)
     } else if (efeito === 'caixinha' || efeito === 'motivo-tres-notas') {
       // A mesma frase nas duas intensidades. Cada lâmina ressoa até a nota seguinte.
       for (const [j, f] of (efeito === 'caixinha' ? notas : motivo).entries()) {
@@ -167,6 +176,7 @@ export function samples(event: Sound) {
     ({
       palma: 0.24,
       'palma-do-jogo': 0.24,
+      'sino-do-jogo': 0.12,
       abelha: 0.039,
       jardim: 0.013,
       noite: 0.009,

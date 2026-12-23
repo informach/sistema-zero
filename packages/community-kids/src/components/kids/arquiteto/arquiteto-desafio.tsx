@@ -1,6 +1,7 @@
 import type { LearnerChallengeItemView } from '@sistemazero/core/band-tracks'
-import { ArrowLeft, Play, Trophy } from 'lucide-react'
+import { Play, Trophy } from 'lucide-react'
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 import { itemHref, itemStatus } from '@/lib/band-tracks'
 import { FROM_CHALLENGES } from '@/lib/course-return'
 
@@ -26,7 +27,7 @@ export function ArquitetoDesafio({
   situacoes,
   outros,
 }: {
-  voltar: { href: string; label: string }
+  voltar: ReactNode
   destaque: LearnerChallengeItemView
   /** As linhas do curso (`situations`); vazio esconde o quadro. */
   situacoes: readonly string[]
@@ -36,14 +37,7 @@ export function ArquitetoDesafio({
   const status = itemStatus(destaque)
   return (
     <div className="flex flex-col gap-6">
-      <Link
-        href={voltar.href}
-        prefetch={false}
-        className="inline-flex min-h-11 w-fit items-center gap-2 font-extrabold text-(--sz-action)"
-      >
-        <ArrowLeft className="size-5" aria-hidden />
-        {voltar.label}
-      </Link>
+      {voltar}
       <section className="aq-carta flex flex-col overflow-hidden lg:flex-row">
         <div className="flex min-w-0 flex-1 flex-col gap-3 p-6">
           <span className="aq-rotulo text-[#c8246f]">Para quem quer ir além</span>

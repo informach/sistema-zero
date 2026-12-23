@@ -1,4 +1,5 @@
 import { type BillingPeriod, readBillingPeriod } from '@sistemazero/core/billing'
+import { isCourseSale, STANDALONE_COURSE_ACCESS } from '@sistemazero/core/course/standalone'
 import type { Logger } from '@sistemazero/core/logging'
 import { addUtcCalendarMonths } from '@sistemazero/core/time'
 import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
@@ -98,6 +99,13 @@ export class GrantEntitlementService {
         ? computeFixedExpiry(startsAt, accessPolicy.durationValue, accessPolicy.durationUnit)
         : null
 
+    // Uma cobrança vitalícia emitida antes da transição pode chegar depois dela.
+    // Mantemos o snapshot pago. Só a matrícula do curso principal adota o prazo novo.
+    const legacyCourse =
+      accessPolicy.mode === 'lifetime' &&
+      offer.accessPolicy?.mode === STANDALONE_COURSE_ACCESS.accessMode &&
+      offer.accessPolicy.durationValue === STANDALONE_COURSE_ACCESS.accessDurationValue &&
+      offer.accessPolicy.durationUnit === STANDALONE_COURSE_ACCESS.accessDurationUnit
     let granted = 0
     for (const item of offer.items) {
       const snapshot: EntitlementSnapshot = {
@@ -126,7 +134,14 @@ export class GrantEntitlementService {
         if (!subscription) throw new InvalidPurchasedAccessPolicyError()
         applied = await this.grantSubscription(cmd, item, snapshot, subscription, billingPeriod)
       } else {
-        applied = await this.grantOneTime(cmd, item, snapshot, fixedExpiry)
+        const expiresAt =
+          legacyCourse &&
+          item.isPrimary &&
+          item.fulfillment?.accessType === 'course' &&
+          isCourseSale(item.kind, 'one_time', offer.offerSlug)
+            ? addUtcCalendarMonths(cmd.grantedAt, STANDALONE_COURSE_ACCESS.accessDurationValue)
+            : fixedExpiry
+        applied = await this.grantOneTime(cmd, item, snapshot, expiresAt)
       }
       if (applied) granted += 1
     }

@@ -157,7 +157,7 @@
   "situacoes": [
     {
       "acao": "escolher a carinha do gato",
-      "ilustracao": "gaveta-carinhas-2"
+      "ilustracao": "gaveta-carinhas-9"
     },
     {
       "acao": "escolher outro som",
@@ -184,6 +184,27 @@
       },
       "frente": false,
       "fundoIntegral": true
+    },
+    {
+      "id": "fundo-9",
+      "arte": "faisca-cv-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tem feliz triste",
+        "offset": -0.03,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e no bloco do",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "frente": false,
+      "fundoIntegral": true,
+      "seca": true
     },
     {
       "id": "fundo-4",
@@ -220,6 +241,26 @@
       "frente": true
     },
     {
+      "id": "moldura-9",
+      "arte": "faisca-cv-moldura",
+      "x": 627.44,
+      "y": 47.44,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tem feliz triste",
+        "offset": -0.03,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e no bloco do",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
       "id": "moldura-4",
       "arte": "faisca-cv-estudio-dois-envio",
       "x": 638.18,
@@ -248,6 +289,26 @@
       "ate": {
         "fala": "posso escolher qualquer",
         "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "base-9",
+      "arte": "faisca-cv-toca-que-eu-pulo-base",
+      "x": 650.0,
+      "y": 70.0,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tem feliz triste",
+        "offset": -0.03,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e no bloco do",
+        "offset": -0.05,
         "vez": 1
       },
       "frente": true,
@@ -283,6 +344,26 @@
       "ate": {
         "fala": "posso escolher qualquer",
         "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "selo-9",
+      "arte": "faisca-cv-toca-que-eu-pulo-selo-parado",
+      "x": 1404.87,
+      "y": 164.94,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tem feliz triste",
+        "offset": -0.03,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e no bloco do",
+        "offset": -0.05,
         "vez": 1
       },
       "frente": true,
@@ -339,6 +420,26 @@
       "seca": true
     },
     {
+      "id": "palco-9",
+      "arte": "faisca-cv-toca-que-eu-pulo-palco",
+      "x": 1326.27,
+      "y": 210.06,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tem feliz triste",
+        "offset": -0.03,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e no bloco do",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
       "id": "palco-4",
       "arte": "faisca-cv-toca-que-eu-pulo-palco",
       "x": 1288.72,
@@ -371,6 +472,26 @@
         "vez": 1
       },
       "frente": true
+    },
+    {
+      "id": "cena-9",
+      "arte": "faisca-cv-cenario-praia",
+      "x": 1352.86,
+      "y": 317.45,
+      "escala": 0.40185,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tem feliz triste",
+        "offset": -0.03,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e no bloco do",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
     },
     {
       "id": "cena-4",
@@ -590,6 +711,86 @@
       "seca": true
     },
     {
+      "id": "bloco-tocar-9",
+      "arte": "faisca-cv-toca-que-eu-pulo-bloco-00-tocar",
+      "x": 793.82,
+      "y": 174.34,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tem feliz triste",
+        "offset": -0.03,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e no bloco do",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-pular-9",
+      "arte": "faisca-cv-toca-que-eu-pulo-bloco-01-pular",
+      "x": 793.82,
+      "y": 240.14,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tem feliz triste",
+        "offset": -0.03,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e no bloco do",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-som-9",
+      "arte": "faisca-cv-toca-que-eu-pulo-som-palma",
+      "x": 793.82,
+      "y": 301.24,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tem feliz triste",
+        "offset": -0.03,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e no bloco do",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-cara-9",
+      "arte": "faisca-cv-toca-que-eu-pulo-cara-feliz",
+      "x": 793.82,
+      "y": 370.8,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tem feliz triste",
+        "offset": -0.03,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e no bloco do",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
       "id": "bloco-tocar-4",
       "arte": "faisca-cv-toca-que-eu-pulo-bloco-00-tocar",
       "x": 801.58,
@@ -655,11 +856,11 @@
       "seca": true
     },
     {
-      "id": "gaveta-carinhas-2",
+      "id": "gaveta-carinhas-9",
       "arte": "faisca-cv-toca-que-eu-pulo-escolha-carinhas",
-      "x": 395.1,
-      "y": 468.15,
-      "escala": 1.05,
+      "x": 745.88,
+      "y": 448.82,
+      "escala": 0.94,
       "entrada": "fixa",
       "de": {
         "fala": "tem feliz triste",
@@ -835,11 +1036,11 @@
       "seca": true
     },
     {
-      "id": "contorno-feliz-2",
+      "id": "contorno-feliz-9",
       "arte": "faisca-cv-contorno-opcao",
-      "x": 402.45,
-      "y": 475.5,
-      "escala": 1.05,
+      "x": 752.46,
+      "y": 455.4,
+      "escala": 0.94,
       "entrada": "fixa",
       "de": {
         "fala": "feliz triste brava",
@@ -855,11 +1056,11 @@
       "seca": true
     },
     {
-      "id": "contorno-triste-2",
+      "id": "contorno-triste-9",
       "arte": "faisca-cv-contorno-opcao",
-      "x": 505.35,
-      "y": 475.5,
-      "escala": 1.05,
+      "x": 844.58,
+      "y": 455.4,
+      "escala": 0.94,
       "entrada": "fixa",
       "de": {
         "fala": "triste brava e",
@@ -875,11 +1076,11 @@
       "seca": true
     },
     {
-      "id": "contorno-brava-2",
+      "id": "contorno-brava-9",
       "arte": "faisca-cv-contorno-opcao",
-      "x": 608.25,
-      "y": 475.5,
-      "escala": 1.05,
+      "x": 936.7,
+      "y": 455.4,
+      "escala": 0.94,
       "entrada": "fixa",
       "de": {
         "fala": "brava e surpresa",
@@ -895,11 +1096,11 @@
       "seca": true
     },
     {
-      "id": "contorno-surpresa-2",
+      "id": "contorno-surpresa-9",
       "arte": "faisca-cv-contorno-opcao",
-      "x": 711.15,
-      "y": 475.5,
-      "escala": 1.05,
+      "x": 1028.82,
+      "y": 455.4,
+      "escala": 0.94,
       "entrada": "fixa",
       "de": {
         "fala": "surpresa e no",
@@ -1180,7 +1381,7 @@
       "seca": true
     },
     {
-      "id": "toque26-2",
+      "id": "toque21-2",
       "arte": "faisca-cv-toque",
       "x": 323.28,
       "y": 401.75,
@@ -1200,7 +1401,7 @@
       "seca": true
     },
     {
-      "id": "toque27-2",
+      "id": "toque22-2",
       "arte": "faisca-cv-toque",
       "x": 461.25,
       "y": 157.35,
@@ -1220,7 +1421,7 @@
       "seca": true
     },
     {
-      "id": "toque29-2",
+      "id": "toque24-2",
       "arte": "faisca-cv-toque",
       "x": 579.9,
       "y": 305.4,
@@ -1651,13 +1852,68 @@
     {
       "ator": "helena",
       "em": {
+        "fala": "você faz eu",
+        "offset": 0.5,
+        "vez": 1
+      },
+      "pose": "cara-curiosa",
+      "segundos": 4.1,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
         "fala": "surpresa o gato",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "pose": "cara-surpresa",
+      "segundos": 1.25,
+      "bocaApos": 0.32
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "feliz triste brava",
         "offset": 0.02,
         "vez": 1
       },
-      "pose": "surpresa",
-      "segundos": 1.1,
-      "boca": "O"
+      "pose": "cara-feliz",
+      "segundos": 0.92,
+      "bocaApos": 0.42
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "triste brava e",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "pose": "cara-triste",
+      "segundos": 0.7,
+      "bocaApos": 0.42
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "brava e surpresa",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "pose": "cara-brava",
+      "segundos": 0.82,
+      "bocaApos": 0.42
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "surpresa e no",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "pose": "cara-surpresa",
+      "segundos": 1.06,
+      "bocaApos": 0.42
     },
     {
       "ator": "helena",
@@ -1677,6 +1933,17 @@
         "vez": 1
       },
       "pose": "escuta"
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "tocar nele",
+        "offset": 0.75,
+        "vez": 1
+      },
+      "pose": "cara-curiosa",
+      "segundos": 3,
+      "junto": true
     },
     {
       "ator": "helena",
@@ -1744,20 +2011,15 @@
             "aberta-jeito-2",
             "contorno-na-gaveta-cara-2",
             "bloco-cara-2",
-            "gaveta-carinhas-2",
-            "contorno-feliz-2",
-            "contorno-triste-2",
-            "contorno-brava-2",
-            "contorno-surpresa-2",
             "contorno-bloco-som-2",
             "contorno-palma-2",
             "gaveta-sons-2",
             "contorno-sino-2",
             "contorno-bicho-2",
-            "toque26-2",
-            "toque27-2",
+            "toque21-2",
+            "toque22-2",
             "mao-2",
-            "toque29-2",
+            "toque24-2",
             "mao-som-2",
             "zappy"
           ],
@@ -1792,7 +2054,12 @@
       "saidaS": 0,
       "compor": [
         {
-          "ids": ["helena", "zappy"],
+          "ids": ["zappy"],
+          "ocultar": true,
+          "firme": true
+        },
+        {
+          "ids": ["helena"],
           "ocultar": true,
           "firme": true
         }
@@ -1818,7 +2085,12 @@
       "saidaS": 0,
       "compor": [
         {
-          "ids": ["helena", "zappy"],
+          "ids": ["zappy"],
+          "ocultar": true,
+          "firme": true
+        },
+        {
+          "ids": ["helena"],
           "ocultar": true,
           "firme": true
         }
@@ -1836,17 +2108,54 @@
     },
     {
       "plano": "detalhe",
-      "alvo": "gaveta-carinhas-2",
-      "zoom": 2.233,
-      "centroX": 634.5,
-      "centroY": 381.0,
+      "alvo": "gaveta-carinhas-9",
+      "zoom": 1.86,
+      "centroX": 720,
+      "centroY": 430,
       "entradaS": 0,
       "saidaS": 0,
       "compor": [
         {
-          "ids": ["helena", "zappy"],
+          "ids": ["zappy"],
           "ocultar": true,
           "firme": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -20.948,
+          "dy": 64.466,
+          "escala": 1.3362
+        },
+        {
+          "ids": [
+            "moldura-2",
+            "base-2",
+            "selo-2",
+            "palco-2",
+            "cena-2",
+            "fundo-2",
+            "bloco-tocar-2",
+            "bloco-pular-2",
+            "bloco-som-2",
+            "ator-gato-2",
+            "contorno-gato-2",
+            "contorno-botao-jeito-2",
+            "gaveta-jeito-2",
+            "aberta-jeito-2",
+            "contorno-na-gaveta-cara-2",
+            "bloco-cara-2",
+            "contorno-bloco-som-2",
+            "contorno-palma-2",
+            "gaveta-sons-2",
+            "contorno-sino-2",
+            "contorno-bicho-2",
+            "toque21-2",
+            "toque22-2",
+            "mao-2",
+            "toque24-2",
+            "mao-som-2"
+          ],
+          "ocultar": true
         }
       ],
       "de": {
@@ -1870,7 +2179,12 @@
       "saidaS": 0,
       "compor": [
         {
-          "ids": ["helena", "zappy"],
+          "ids": ["zappy"],
+          "ocultar": true,
+          "firme": true
+        },
+        {
+          "ids": ["helena"],
           "ocultar": true,
           "firme": true
         }
@@ -1913,20 +2227,15 @@
             "aberta-jeito-2",
             "contorno-na-gaveta-cara-2",
             "bloco-cara-2",
-            "gaveta-carinhas-2",
-            "contorno-feliz-2",
-            "contorno-triste-2",
-            "contorno-brava-2",
-            "contorno-surpresa-2",
             "contorno-bloco-som-2",
             "contorno-palma-2",
             "gaveta-sons-2",
             "contorno-sino-2",
             "contorno-bicho-2",
-            "toque26-2",
-            "toque27-2",
+            "toque21-2",
+            "toque22-2",
             "mao-2",
-            "toque29-2",
+            "toque24-2",
             "mao-som-2",
             "moldura-4",
             "base-4",
@@ -2082,5 +2391,6 @@
         "vez": 1
       }
     }
-  ]
+  ],
+  "esperaViva": true
 }

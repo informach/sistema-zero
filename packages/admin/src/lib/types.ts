@@ -449,6 +449,7 @@ export interface CourseView {
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  trailBadge?: string | null
   /** Quem apresenta o curso (Mesa da família, lote 4); opcional: members antigo não manda. */
   presenterName?: string | null
   presenterPhotoUrl?: string | null

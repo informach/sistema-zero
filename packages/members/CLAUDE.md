@@ -6473,12 +6473,15 @@ materializada de "o que o aluno PODE acessar agora") e **conteúdo+progresso**
    blocks/:blockId/studio-carryover` → `{project|null}` devolve a ÚLTIMA entrega do aluno no
    bloco studio `chain`-igual da aula PUBLICADA imediatamente anterior (ordem do curso:
    `module.sortOrder`, depois `lesson.sortOrder` — `CourseRepository.findPrecedingChainBlock`,
-   que recebe o KIND (o Pinta usa a mesma), query única + `getOne`); o front semeia o editor SÓ na 1ª abertura
-   (sem rascunho local). `GetStudioCarryoverService`: acesso pela CONTA, projeto pelo PERFIL
-   (`getOne(userId,…)` — nunca vaza de outro aluno); bloco sem `chain`/1ª da cadeia/sem
-   entrega → `{project:null}` (cai no `initialProject`). Carrega a última entrega MESMO sem
-   ter batido a nota de corte (continuar o WIP). Várias cadeias por curso NÃO se misturam
-   (filtro por nome). O "salvar" é a própria ENTREGA — nada novo no save/colunas.
+   que recebe também o tipo de bloco). O Estúdio prioriza um rascunho ou envio da aula atual.
+   Na primeira abertura, o leitor `DrizzleLearningLessonAssetsReader` procura a entrega
+   anterior do mesmo perfil, inclusive se ela ainda não atingiu a nota de corte.
+   Na Cena Viva em blocos, as etapas de experimentação não têm entrega. A última parte
+   que usa o editor precisa de um objetivo obrigatório. A próxima aula retoma o projeto
+   da última verificação aprovada dessa parte na revisão vigente, guardado em
+   `lesson_evidence`. A leitura confere curso, cadeia, publicação, dono, conta de origem
+   e ambiente, sem criar outra entrega nem publicar no Mural. Sem antecedente válido,
+   o editor usa o projeto inicial da aula. Um ambiente incompatível interrompe a abertura.
    **CARREGAR O PRÓPRIO ENVIO (save na nuvem, 06/2026):** `GET /members/lessons/:lessonId/blocks/
    :blockId/studio-submission` (MESMO path do POST, distinção pelo método) → `{project|null}` via
    `GetOwnStudioSubmissionService` (`getOne(userId, blockId)` — o ENVIO deste bloco/perfil; espelha

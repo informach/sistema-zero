@@ -4,18 +4,22 @@
 
 **Descrição curta:** No escuro, uma lâmpada. Quem acorda quando ela acende?
 
-**Descrição longa:** O jogo começa no escuro. Você faz a lâmpada acender com um toque e escolhe o que o gato faz quando a luz chega.
+**Descrição longa:** Você apaga a luz quando o jogo começa e faz a lâmpada acender com um toque. Depois, o gato acorda no claro: pula e muda de carinha.
 
 ## Módulo 1 · Acende e apaga
 
-**Resumo:** Acende a lâmpada com um toque e faz o gato responder à luz. Blocos novos: Acender, Ao acender.
+**Resumo:** Apaga e acende a lâmpada e faz o gato responder à luz. Blocos novos: Acender, Ao acender.
 
-### Aula 1. Acende e apaga
+### Aula 1. A luz da lâmpada
 
 1. No escuro e no claro (vídeo, recado do Zappy e o jogo para experimentar).
-2. A lâmpada acende (vídeo, recado do Zappy e o Estúdio).
-3. O gato espera a luz (vídeo, recado do Zappy e o Estúdio).
-4. No claro, do seu jeito (vídeo, recado do Zappy e o Estúdio, com o envio).
+2. Começa no escuro (vídeo, recado do Zappy e o Estúdio).
+3. O toque acende (vídeo, recado do Zappy e o Estúdio).
+
+### Aula 2. O gato acorda no claro
+
+4. O gato espera a luz (vídeo, recado do Zappy e o Estúdio).
+5. A carinha no claro (vídeo, recado do Zappy e o Estúdio, com o envio).
 
 ## Notas de produção
 

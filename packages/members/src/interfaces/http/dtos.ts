@@ -41,6 +41,7 @@ import { LESSON_SET_STATUSES } from '@sistemazero/core/lesson-sets'
 import { SESSION_APPS } from '@sistemazero/core/security'
 import { SKILL_IDS } from '@sistemazero/core/skills'
 import { STUDIO_READABLE_PROJECT_ID_PATTERN } from '@sistemazero/core/studio/project-format'
+import { TRAIL_BADGE_PATTERN } from '@sistemazero/core/trail-badge'
 import { t } from 'elysia'
 import { MAX_SUBMISSION_MESSAGE_CHARS, PINTA_ASSET_KINDS } from '../../domain/course/lesson-block'
 import { InteractiveBlockSchema } from './learning.dtos'
@@ -971,6 +972,9 @@ const CourseBodyProperties = {
   subtitle: NULLABLE_TEXT,
   description: NULLABLE_TEXT,
   coverImageUrl: NULLABLE_URL,
+  trailBadge: t.Optional(
+    t.Union([t.String({ maxLength: 200, pattern: TRAIL_BADGE_PATTERN }), t.Null()]),
+  ),
   // Quem apresenta o curso (Mesa da família, lote 4): o nome (até 80, aparado e com os espaços
   // juntos na rota; vazio limpa) e a foto (a régua da capa). AUSENTE PRESERVA no PATCH (build
   // antigo do Admin não apaga), `null` limpa. ⚠️ Declarados aqui: o `normalize` do Elysia descarta

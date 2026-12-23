@@ -2,11 +2,11 @@
   "version": 5,
   "courseSlug": "acende-e-apaga",
   "lessonSlug": "aula-1",
-  "title": "Acende e apaga",
+  "title": "A luz da lâmpada",
   "blocks": [
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: No escuro e no claro\n\nOi! Este é o quarto da Debinha. A luz está apagada. Cadê o meu chinelo neste escuro? Boa pergunta, Debinha! Está difícil de ver. Ela toca no botão da parede… clique! A luz acendeu. E agora, onde está o chinelo? Do lado da cama! Ele estava ali o tempo todo. A luz fica de dois jeitos: apagada ou acesa. E cada jeito muda o que a gente faz. No jogo também tem uma lâmpada, e ela está apagada. Toque na bandeira verde. Depois, toque na lâmpada e olhe o gato!\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a05-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/acende-e-apaga.storyboard.md."
+      "plannedVideo": "Título: No escuro e no claro\n\nOi! Este é o quarto da Debinha. A luz está apagada. Cadê o meu chinelo neste escuro? Boa pergunta, Debinha! Está difícil de ver. Ela toca no botão da parede… clique! A luz acendeu. E agora, onde está o chinelo? Do lado da cama! Ele estava ali o tempo todo. A luz fica de dois jeitos: apagada ou acesa. E cada jeito muda o que a gente faz. No jogo também tem uma lâmpada. Primeiro, vamos brincar com o jogo pronto. Toque na bandeira verde, e fica tudo escuro. Depois, toque na lâmpada e olhe o gato! A luz acende e ele pula! Agora é a sua vez de testar.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a05-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/acende-e-apaga.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
@@ -209,45 +209,33 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: A lâmpada acende\n\nO jogo começa no escuro. Estes blocos já estão prontos: eles apagam a luz no começo. Falta o jeito de acender. Quem vai receber o toque é a lâmpada. Olha: ela está marcada aqui, embaixo do palco. Na gaveta amarela, eu toco no bloco da mãozinha. Ele já vem com a lâmpada. Agora, na gaveta roxa, eu toco na lâmpada acesa. Ela encaixa embaixo da mãozinha. O palco ainda está escuro. O que precisa acontecer para a luz acender? Alguém precisa tocar na lâmpada! Agora é a sua vez! Ponha a mãozinha e, embaixo dela, a lâmpada acesa. Toque na bandeira verde e, depois, na lâmpada do palco. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a05-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/acende-e-apaga.storyboard.md."
+      "plannedVideo": "Título: Começa no escuro\n\nVamos montar o jogo da lâmpada! A lâmpada e o gato já estão no palco. A mesa está vazia, e está tudo claro. Toque na bandeirinha clarinha da mesa. Apareceu o Começar, com a lâmpada. O que fica embaixo dele acontece quando o jogo começa. Abra a gaveta roxa e toque em Acender. Ele entra embaixo do Começar. Olha o desenho dele: uma lâmpada brilhando. Assim, a luz fica acesa. Só que este jogo começa no escuro! Então, eu toco no desenho da lâmpada. Aparecem duas: a acesa e a apagada. Eu escolho a apagada. Agora o bloco virou Apagar! O que vai acontecer com o palco quando eu tocar na bandeira verde? Olha! Ficou tudo escuro. A lâmpada apagou! Agora é a sua vez! Toque na bandeirinha da mesa. Na gaveta roxa, pegue o Acender. Toque no desenho da lâmpada. Escolha a apagada. Toque na bandeira verde. Ficou escuro? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a05-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/acende-e-apaga.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Ponha a mãozinha e, embaixo dela, a lâmpada acesa. Toque na bandeira verde e, depois, na lâmpada do palco. Funcionou? Toque em Verificar projeto."
+        "text": "Toque na bandeira que pisca. Na gaveta roxa, toque em Acender. Toque no desenho da lâmpada e escolha a apagada. Toque na bandeira verde. Funcionou? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-3",
-      "plannedVideo": "Título: O gato espera a luz\n\nA luz acendeu! Só que o gato nem ligou. Vamos fazer ele acordar! Agora quem vai fazer alguma coisa é o gato. Então, primeiro, eu toco no gato, embaixo do palco. Ele ficou marcado. Na gaveta amarela tem um bloco com a lâmpada brilhando. É o Ao acender. Eu toco nele. E, da gaveta azul, eu ponho o Pular. A lâmpada espera o seu toque. O gato espera a luz. E se a luz ficar apagada, o gato pula? Não pula! Ele espera a luz acender. Agora é a sua vez! Toque no gato, embaixo do palco. Ponha o Ao acender e, embaixo dele, o Pular. Depois, toque na bandeira verde: fica escuro outra vez. Agora toque na lâmpada do palco. O gato pulou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a05-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/acende-e-apaga.storyboard.md."
+      "plannedVideo": "Título: O toque acende\n\nO jogo já começa no escuro. Agora, o seu toque vai acender a luz! Este grupo aqui apaga a luz quando o jogo começa. Para acender com o toque, a gente faz outro grupo. Abra a gaveta amarela e toque na mãozinha. É o Ao tocar, e ele veio com a lâmpada. Este bloco espera alguém tocar nela. Agora, abra a gaveta roxa e toque em Acender. A lâmpada dele já vem acesa. Ele entra embaixo da mãozinha. Se ninguém tocar na lâmpada, o palco fica claro ou escuro? Vamos ver! Bandeira verde: ficou escuro. E continua escuro, esperando. Agora, eu toco na lâmpada. Acendeu! Agora é a sua vez! Na gaveta amarela, pegue a mãozinha. Na roxa, pegue o Acender. Toque na bandeira verde. Depois, toque na lâmpada do palco. A luz acendeu? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a05-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/acende-e-apaga.storyboard.md."
     },
     {
       "key": "ponte-parte-3",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque no gato, embaixo do palco. Ponha o Ao acender e o Pular. Depois, toque na bandeira verde e acenda a luz. Funcionou? Toque em Verificar projeto."
-      }
-    },
-    {
-      "key": "video-parte-4",
-      "plannedVideo": "Título: No claro, do seu jeito\n\nEu também acendo, olha só! Que luz bonita, Zappy! Mostra com o corpo uma coisa que você faz quando o dia clareia! O gato também pode fazer mais uma coisa no claro. Pode ser uma carinha, ou outro pulo. Primeiro, eu toco no bloco Ao acender. Assim, o bloco novo vai para o lugar certo. Depois, eu abro uma gaveta e escolho. O que o seu gato vai fazer quando a luz chegar? Agora é a sua vez! Se quiser, toque no Ao acender e ponha mais uma coisa. Toque na bandeira verde e, depois, na lâmpada do palco. Quando ficar do seu jeito, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a05-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/acende-e-apaga.storyboard.md."
-    },
-    {
-      "key": "ponte-parte-4",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Se quiser, toque no bloco Ao acender e ponha mais uma coisa para o gato fazer. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+        "text": "Ponha a mãozinha, da gaveta amarela, e o Acender, da gaveta roxa. Toque na bandeira verde e, depois, na lâmpada do palco. Funcionou? Toque em Verificar projeto."
       }
     },
     {
       "key": "projeto",
       "content": {
         "kind": "studio",
-        "purpose": "submission",
+        "purpose": "experiment",
         "chain": "acende-e-apaga-2d",
         "level": "iniciante-2d",
         "allowedModes": ["blocks"],
@@ -262,7 +250,7 @@
         ],
         "initialProject": {
           "formatVersion": 2,
-          "projectTools": ["sz_cv_luz", "sz_frame_cv_comecar"],
+          "projectTools": [],
           "id": "acende-e-apaga-inicio",
           "name": "Acende e apaga",
           "createdAt": 1796644800000,
@@ -271,7 +259,7 @@
           "files": {
             "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Acende e apaga</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
             "style.css": "",
-            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:lampada\", coluna: 4, linha: 1 },\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"apagar\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:lampada\", coluna: 4, linha: 1 },\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
           },
           "extraFiles": [],
           "assets": [],
@@ -299,20 +287,7 @@
                       }
                     ]
                   },
-                  "scripts": [
-                    {
-                      "quando": "comecar",
-                      "quem": "pronta:lampada",
-                      "com": [],
-                      "body": [
-                        {
-                          "type": "cv:command",
-                          "method": "luz",
-                          "args": ["apagar"]
-                        }
-                      ]
-                    }
-                  ]
+                  "scripts": []
                 }
               ],
               "events": [],
@@ -343,24 +318,7 @@
             },
             "blocks": {
               "languageVersion": 0,
-              "blocks": [
-                {
-                  "type": "sz_frame_cv_comecar",
-                  "fields": {
-                    "QUEM": "pronta:lampada"
-                  },
-                  "next": {
-                    "block": {
-                      "type": "sz_cv_luz",
-                      "fields": {
-                        "LUZ": "apagar"
-                      }
-                    }
-                  },
-                  "x": 32,
-                  "y": 32
-                }
-              ]
+              "blocks": []
             },
             "szBehaviorAreasVersion": 7
           },
@@ -375,10 +333,92 @@
         "projectExamples": {
           "version": 1,
           "examples": {
-            "cea00006-0000-4000-8000-000000000011": {
+            "cea00006-0000-4000-8000-000000000021": {
+              "formatVersion": 2,
+              "projectTools": [],
+              "id": "acende-e-apaga-inicio",
+              "name": "Acende e apaga",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Acende e apaga</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:lampada\", coluna: 4, linha: 1 },\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:noite",
+                        "elenco": [
+                          {
+                            "quem": "pronta:lampada",
+                            "coluna": 4,
+                            "linha": 1
+                          },
+                          {
+                            "quem": "pronta:gato",
+                            "coluna": 1,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": []
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:noite",
+                  "casas": [
+                    {
+                      "quem": "pronta:lampada",
+                      "coluna": 4,
+                      "linha": 1
+                    },
+                    {
+                      "quem": "pronta:gato",
+                      "coluna": 1,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": []
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "cea00006-0000-4000-8000-000000000022": {
               "formatVersion": 2,
               "projectTools": ["sz_cv_luz", "sz_frame_cv_comecar"],
-              "id": "acende-e-apaga-inicio",
+              "id": "acende-e-apaga-etapa-1",
               "name": "Acende e apaga",
               "createdAt": 1796644800000,
               "updatedAt": 1796644800000,
@@ -487,10 +527,10 @@
                 }
               ]
             },
-            "cea00006-0000-4000-8000-000000000012": {
+            "cea00006-0000-4000-8000-000000000023": {
               "formatVersion": 2,
               "projectTools": ["sz_cv_luz", "sz_frame_cv_comecar", "sz_frame_cv_tocar"],
-              "id": "acende-e-apaga-etapa-1",
+              "id": "acende-e-apaga-etapa-2",
               "name": "Acende e apaga",
               "createdAt": 1796644800000,
               "updatedAt": 1796644800000,
@@ -626,378 +666,16 @@
                   "installedAt": 1796644800000
                 }
               ]
-            },
-            "cea00006-0000-4000-8000-000000000013": {
-              "formatVersion": 2,
-              "projectTools": [
-                "sz_cv_luz",
-                "sz_cv_pular",
-                "sz_frame_cv_acender",
-                "sz_frame_cv_comecar",
-                "sz_frame_cv_tocar"
-              ],
-              "id": "acende-e-apaga-etapa-2",
-              "name": "Acende e apaga",
-              "createdAt": 1796644800000,
-              "updatedAt": 1796644800000,
-              "mode": "blocks",
-              "files": {
-                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Acende e apaga</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
-                "style.css": "",
-                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:lampada\", coluna: 4, linha: 1 },\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"apagar\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"acender\");\n        },\n      },\n      {\n        quando: \"acender\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
-              },
-              "extraFiles": [],
-              "assets": [],
-              "ir": {
-                "version": 2,
-                "html": [],
-                "css": [],
-                "behavior": {
-                  "start": [
-                    {
-                      "type": "cv:scene",
-                      "stage": {
-                        "palco": "2d",
-                        "inicio": "pronta:noite",
-                        "elenco": [
-                          {
-                            "quem": "pronta:lampada",
-                            "coluna": 4,
-                            "linha": 1
-                          },
-                          {
-                            "quem": "pronta:gato",
-                            "coluna": 1,
-                            "linha": 2
-                          }
-                        ]
-                      },
-                      "scripts": [
-                        {
-                          "quando": "comecar",
-                          "quem": "pronta:lampada",
-                          "com": [],
-                          "body": [
-                            {
-                              "type": "cv:command",
-                              "method": "luz",
-                              "args": ["apagar"]
-                            }
-                          ]
-                        },
-                        {
-                          "quando": "tocar",
-                          "quem": "pronta:lampada",
-                          "com": [],
-                          "body": [
-                            {
-                              "type": "cv:command",
-                              "method": "luz",
-                              "args": ["acender"]
-                            }
-                          ]
-                        },
-                        {
-                          "quando": "acender",
-                          "quem": "pronta:gato",
-                          "com": [],
-                          "body": [
-                            {
-                              "type": "cv:command",
-                              "method": "pular",
-                              "args": []
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ],
-                  "events": [],
-                  "loops": []
-                },
-                "extensions": [
-                  {
-                    "extensionId": "cena-viva"
-                  }
-                ]
-              },
-              "blocksState": {
-                "szCenaViva": {
-                  "palco": "2d",
-                  "inicio": "pronta:noite",
-                  "casas": [
-                    {
-                      "quem": "pronta:lampada",
-                      "coluna": 4,
-                      "linha": 1
-                    },
-                    {
-                      "quem": "pronta:gato",
-                      "coluna": 1,
-                      "linha": 2
-                    }
-                  ]
-                },
-                "blocks": {
-                  "languageVersion": 0,
-                  "blocks": [
-                    {
-                      "type": "sz_frame_cv_comecar",
-                      "fields": {
-                        "QUEM": "pronta:lampada"
-                      },
-                      "next": {
-                        "block": {
-                          "type": "sz_cv_luz",
-                          "fields": {
-                            "LUZ": "apagar"
-                          }
-                        }
-                      },
-                      "x": 32,
-                      "y": 32
-                    },
-                    {
-                      "type": "sz_frame_cv_tocar",
-                      "fields": {
-                        "QUEM": "pronta:lampada"
-                      },
-                      "next": {
-                        "block": {
-                          "type": "sz_cv_luz",
-                          "fields": {
-                            "LUZ": "acender"
-                          }
-                        }
-                      },
-                      "x": 32,
-                      "y": 268
-                    },
-                    {
-                      "type": "sz_frame_cv_acender",
-                      "fields": {
-                        "QUEM": "pronta:gato"
-                      },
-                      "next": {
-                        "block": {
-                          "type": "sz_cv_pular",
-                          "fields": {}
-                        }
-                      },
-                      "x": 32,
-                      "y": 504
-                    }
-                  ]
-                },
-                "szBehaviorAreasVersion": 7
-              },
-              "installedExtensions": [
-                {
-                  "id": "cena-viva",
-                  "version": "0.2.0",
-                  "installedAt": 1796644800000
-                }
-              ]
-            },
-            "cea00006-0000-4000-8000-000000000014": {
-              "formatVersion": 2,
-              "projectTools": [
-                "sz_cv_cara",
-                "sz_cv_luz",
-                "sz_cv_pular",
-                "sz_frame_cv_acender",
-                "sz_frame_cv_comecar",
-                "sz_frame_cv_tocar"
-              ],
-              "id": "acende-e-apaga-etapa-3",
-              "name": "Acende e apaga",
-              "createdAt": 1796644800000,
-              "updatedAt": 1796644800000,
-              "mode": "blocks",
-              "files": {
-                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Acende e apaga</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
-                "style.css": "",
-                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:lampada\", coluna: 4, linha: 1 },\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"apagar\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"acender\");\n        },\n      },\n      {\n        quando: \"acender\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.pular();\n          eu.cara(\"feliz\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
-              },
-              "extraFiles": [],
-              "assets": [],
-              "ir": {
-                "version": 2,
-                "html": [],
-                "css": [],
-                "behavior": {
-                  "start": [
-                    {
-                      "type": "cv:scene",
-                      "stage": {
-                        "palco": "2d",
-                        "inicio": "pronta:noite",
-                        "elenco": [
-                          {
-                            "quem": "pronta:lampada",
-                            "coluna": 4,
-                            "linha": 1
-                          },
-                          {
-                            "quem": "pronta:gato",
-                            "coluna": 1,
-                            "linha": 2
-                          }
-                        ]
-                      },
-                      "scripts": [
-                        {
-                          "quando": "comecar",
-                          "quem": "pronta:lampada",
-                          "com": [],
-                          "body": [
-                            {
-                              "type": "cv:command",
-                              "method": "luz",
-                              "args": ["apagar"]
-                            }
-                          ]
-                        },
-                        {
-                          "quando": "tocar",
-                          "quem": "pronta:lampada",
-                          "com": [],
-                          "body": [
-                            {
-                              "type": "cv:command",
-                              "method": "luz",
-                              "args": ["acender"]
-                            }
-                          ]
-                        },
-                        {
-                          "quando": "acender",
-                          "quem": "pronta:gato",
-                          "com": [],
-                          "body": [
-                            {
-                              "type": "cv:command",
-                              "method": "pular",
-                              "args": []
-                            },
-                            {
-                              "type": "cv:command",
-                              "method": "cara",
-                              "args": ["feliz"]
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ],
-                  "events": [],
-                  "loops": []
-                },
-                "extensions": [
-                  {
-                    "extensionId": "cena-viva"
-                  }
-                ]
-              },
-              "blocksState": {
-                "szCenaViva": {
-                  "palco": "2d",
-                  "inicio": "pronta:noite",
-                  "casas": [
-                    {
-                      "quem": "pronta:lampada",
-                      "coluna": 4,
-                      "linha": 1
-                    },
-                    {
-                      "quem": "pronta:gato",
-                      "coluna": 1,
-                      "linha": 2
-                    }
-                  ]
-                },
-                "blocks": {
-                  "languageVersion": 0,
-                  "blocks": [
-                    {
-                      "type": "sz_frame_cv_comecar",
-                      "fields": {
-                        "QUEM": "pronta:lampada"
-                      },
-                      "next": {
-                        "block": {
-                          "type": "sz_cv_luz",
-                          "fields": {
-                            "LUZ": "apagar"
-                          }
-                        }
-                      },
-                      "x": 32,
-                      "y": 32
-                    },
-                    {
-                      "type": "sz_frame_cv_tocar",
-                      "fields": {
-                        "QUEM": "pronta:lampada"
-                      },
-                      "next": {
-                        "block": {
-                          "type": "sz_cv_luz",
-                          "fields": {
-                            "LUZ": "acender"
-                          }
-                        }
-                      },
-                      "x": 32,
-                      "y": 268
-                    },
-                    {
-                      "type": "sz_frame_cv_acender",
-                      "fields": {
-                        "QUEM": "pronta:gato"
-                      },
-                      "next": {
-                        "block": {
-                          "type": "sz_cv_pular",
-                          "fields": {},
-                          "next": {
-                            "block": {
-                              "type": "sz_cv_cara",
-                              "fields": {
-                                "CARA": "feliz"
-                              }
-                            }
-                          }
-                        }
-                      },
-                      "x": 32,
-                      "y": 504
-                    }
-                  ]
-                },
-                "szBehaviorAreasVersion": 7
-              },
-              "installedExtensions": [
-                {
-                  "id": "cena-viva",
-                  "version": "0.2.0",
-                  "installedAt": 1796644800000
-                }
-              ]
             }
           },
           "sections": {
             "primeiro-passo": {
-              "entryExampleId": "cea00006-0000-4000-8000-000000000011",
-              "solutionExampleId": "cea00006-0000-4000-8000-000000000012"
+              "entryExampleId": "cea00006-0000-4000-8000-000000000021",
+              "solutionExampleId": "cea00006-0000-4000-8000-000000000022"
             },
             "segundo-passo": {
-              "entryExampleId": "cea00006-0000-4000-8000-000000000012",
-              "solutionExampleId": "cea00006-0000-4000-8000-000000000013"
-            },
-            "do-seu-jeito": {
-              "entryExampleId": "cea00006-0000-4000-8000-000000000013",
-              "solutionExampleId": "cea00006-0000-4000-8000-000000000014"
+              "entryExampleId": "cea00006-0000-4000-8000-000000000022",
+              "solutionExampleId": "cea00006-0000-4000-8000-000000000023"
             }
           }
         }
@@ -1021,9 +699,9 @@
     },
     {
       "key": "primeiro-passo",
-      "title": "A lâmpada acende",
+      "title": "Começa no escuro",
       "intent": "application",
-      "objective": "Ligar o toque na lâmpada à luz.",
+      "objective": "Montar o Começar e pôr embaixo dele a lâmpada apagada.",
       "blockKeys": ["video-parte-2", "ponte-parte-2"],
       "workspaceKey": "projeto",
       "externalTool": null,
@@ -1033,32 +711,18 @@
         "blockIds": ["video-parte-2"],
         "projectChecks": [
           {
-            "id": "acender-na-maozinha",
-            "label": "O toque tem o bloco da lâmpada acesa.",
-            "hint": "Ponha a mãozinha, da gaveta amarela. A lâmpada acesa, da gaveta roxa, fica embaixo dela.",
-            "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_luz",
-              "withinBlock": "sz_frame_cv_tocar",
-              "fields": {
-                "LUZ": "acender"
-              }
-            }
-          },
-          {
-            "id": "acender-ao-tocar",
-            "label": "O toque na lâmpada acende a luz.",
-            "hint": "Olhe a figura na mãozinha. Para acender, escolha a lâmpada.",
+            "id": "comeca-no-escuro",
+            "label": "O jogo começa no escuro.",
+            "hint": "Ponha o Acender, da gaveta roxa, embaixo do Começar. Toque no desenho da lâmpada e escolha a apagada.",
             "rule": {
               "type": "cenaVivaResult",
-              "tap": {
-                "who": "pronta:lampada",
-                "steps": [
-                  {
-                    "does": "light-on"
-                  }
-                ]
-              }
+              "start": [
+                {
+                  "does": "light-off",
+                  "who": "pronta:lampada",
+                  "when": "comecar"
+                }
+              ]
             }
           }
         ]
@@ -1066,10 +730,10 @@
     },
     {
       "key": "segundo-passo",
-      "title": "O gato espera a luz",
+      "title": "O toque acende",
       "intent": "application",
-      "objective": "Fazer o gato pular quando a luz acende.",
-      "blockKeys": ["video-parte-3", "ponte-parte-3"],
+      "objective": "Ligar o toque na lâmpada à luz acesa.",
+      "blockKeys": ["video-parte-3", "ponte-parte-3", "projeto"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
@@ -1078,123 +742,38 @@
         "blockIds": ["video-parte-3"],
         "projectChecks": [
           {
-            "id": "acender-na-maozinha-de-novo",
-            "label": "O toque tem o bloco da lâmpada acesa.",
-            "hint": "Ponha a mãozinha, da gaveta amarela. A lâmpada acesa, da gaveta roxa, fica embaixo dela.",
+            "id": "comeca-no-escuro-de-novo",
+            "label": "O jogo começa no escuro.",
+            "hint": "Ponha o Acender, da gaveta roxa, embaixo do Começar. Toque no desenho da lâmpada e escolha a apagada.",
             "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_luz",
-              "withinBlock": "sz_frame_cv_tocar",
-              "fields": {
-                "LUZ": "acender"
-              }
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "light-off",
+                  "who": "pronta:lampada",
+                  "when": "comecar"
+                }
+              ]
             }
           },
           {
-            "id": "acender-ao-tocar-de-novo",
+            "id": "acender-ao-tocar",
             "label": "O toque na lâmpada acende a luz.",
-            "hint": "Olhe a figura na mãozinha. Para acender, escolha a lâmpada.",
+            "hint": "Ponha a mãozinha, da gaveta amarela. O Acender, da gaveta roxa, fica embaixo dela.",
             "rule": {
               "type": "cenaVivaResult",
               "tap": {
                 "who": "pronta:lampada",
                 "steps": [
                   {
-                    "does": "light-on"
-                  }
-                ]
-              }
-            }
-          },
-          {
-            "id": "pular-no-claro",
-            "label": "O gato pula quando a luz acende.",
-            "hint": "Toque no gato, embaixo do palco. Depois, ponha o Ao acender e o Pular.",
-            "rule": {
-              "type": "cenaVivaResult",
-              "tap": {
-                "who": "pronta:lampada",
-                "steps": [
-                  {
-                    "does": "light-on"
-                  },
-                  {
-                    "does": "jump",
-                    "who": "pronta:gato",
-                    "when": "acender"
+                    "does": "light-on",
+                    "when": "tocar"
                   }
                 ]
               }
             }
           }
         ]
-      }
-    },
-    {
-      "key": "do-seu-jeito",
-      "title": "No claro, do seu jeito",
-      "intent": "delivery",
-      "objective": "Escolher mais uma coisa que o gato faz no claro e enviar o jogo.",
-      "blockKeys": ["video-parte-4", "ponte-parte-4", "projeto"],
-      "workspaceKey": "projeto",
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-parte-4", "projeto"],
-        "projectChecks": [
-          {
-            "id": "acender-na-maozinha-no-fim",
-            "label": "O toque tem o bloco da lâmpada acesa.",
-            "hint": "Ponha a mãozinha, da gaveta amarela. A lâmpada acesa, da gaveta roxa, fica embaixo dela.",
-            "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_luz",
-              "withinBlock": "sz_frame_cv_tocar",
-              "fields": {
-                "LUZ": "acender"
-              }
-            }
-          },
-          {
-            "id": "acender-ao-tocar-no-fim",
-            "label": "O toque na lâmpada acende a luz.",
-            "hint": "Olhe a figura na mãozinha. Para acender, escolha a lâmpada.",
-            "rule": {
-              "type": "cenaVivaResult",
-              "tap": {
-                "who": "pronta:lampada",
-                "steps": [
-                  {
-                    "does": "light-on"
-                  }
-                ]
-              }
-            }
-          },
-          {
-            "id": "pular-no-claro-no-fim",
-            "label": "O gato pula quando a luz acende.",
-            "hint": "Toque no gato, embaixo do palco. Depois, ponha o Ao acender e o Pular.",
-            "rule": {
-              "type": "cenaVivaResult",
-              "tap": {
-                "who": "pronta:lampada",
-                "steps": [
-                  {
-                    "does": "light-on"
-                  },
-                  {
-                    "does": "jump",
-                    "who": "pronta:gato",
-                    "when": "acender"
-                  }
-                ]
-              }
-            }
-          }
-        ],
-        "submissionUpToDate": true
       }
     }
   ]

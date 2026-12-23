@@ -33,6 +33,7 @@ export interface CourseView {
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  trailBadge?: string | null
   /** Quem apresenta o curso (nome até 80 e foto, como a capa); `null` = sem. */
   presenterName: string | null
   presenterPhotoUrl: string | null
@@ -91,6 +92,7 @@ export function toCourseView(c: Course): CourseView {
     title: c.title,
     subtitle: c.subtitle,
     description: c.description,
+    trailBadge: c.trailBadge,
     coverImageUrl: c.coverImageUrl,
     presenterName: c.presenterName ?? null,
     presenterPhotoUrl: c.presenterPhotoUrl ?? null,

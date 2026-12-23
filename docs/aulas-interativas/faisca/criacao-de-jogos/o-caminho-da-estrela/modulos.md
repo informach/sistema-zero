@@ -2,20 +2,24 @@
 
 **Título do curso:** O caminho da estrela
 
-**Descrição curta:** Leve o gato até a estrela, uma casa de cada vez.
+**Descrição curta:** Leve o gato até a estrela e faça a chegada ter som e sorriso.
 
-**Descrição longa:** O gato quer chegar até a estrela. Você escolhe as setas, vê onde ele para e muda o que precisar. Depois, descobre que outro caminho também chega.
+**Descrição longa:** Escolha quantas casas andar e para onde ir. Quando o gato alcançar a estrela, faça tocar um som e mude a carinha dele.
 
 ## Módulo 1 · O caminho da estrela
 
-**Resumo:** Leva o gato até a estrela e tenta outro caminho. Blocos novos: as setas do Andar.
+**Resumo:** Monta o caminho e programa o que acontece na chegada. Blocos novos: a seta do Andar e o evento Encostar.
 
-### Aula 1. O caminho da estrela
+### Aula 1. O caminho do gato
 
 1. Um passo de cada vez (vídeo, recado do Zappy e o jogo para experimentar).
-2. Uma casa de cada vez (vídeo, recado do Zappy e o Estúdio).
-3. A seta que sobe (vídeo, recado do Zappy e o Estúdio).
-4. Outro caminho (vídeo, recado do Zappy e o Estúdio, com o envio).
+2. Duas casas para a direita (vídeo, recado do Zappy e o Estúdio).
+3. Uma casa para cima (vídeo, recado do Zappy e o Estúdio).
+
+### Aula 2. A festa da chegada
+
+4. O som da estrela (vídeo, recado do Zappy e o Estúdio).
+5. O sorriso do gato (vídeo, recado do Zappy e o Estúdio, com o envio).
 
 ## Notas de produção
 

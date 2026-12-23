@@ -47,6 +47,7 @@ import type {
 import { stableJson } from '../../../domain/shared/stable-json'
 import type { StudioAuthoringPolicy } from '../../../domain/studio/authoring-policy'
 import { studioChainCandidate } from '../../../domain/studio/chain-environment'
+import { studioCheckpointIssues } from '../../../domain/studio/lesson-project-assets'
 import { DrizzleContentAdminRepository, quizGateFingerprint } from './content-admin.repository'
 import { DrizzleCourseRepository } from './course.repository'
 import type { Database } from './db'
@@ -608,6 +609,7 @@ export class DrizzleLessonDraftRepository implements LessonDraftRepository {
           message: 'Envie o vídeo planejado e aguarde a confirmação do processamento no Vimeo.',
         })
     }
+    issues.push(...studioCheckpointIssues(document.sections, blocks))
     issues.push(...studioSectionCompletionIssues(document.sections, blocks))
     return { issues, blocks }
   }

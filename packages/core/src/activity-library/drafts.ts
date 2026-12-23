@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { InstantSchema, Sha256Schema, VersionSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
+import { TrailBadgeSchema } from '../trail-badge'
 import {
   ActivityPublicationContentSchema,
   ActivityStepSchema,
@@ -73,6 +74,7 @@ export const ActivityDraftContentSchema = z
     professionalGuide: contentFields.professionalGuide.nullable(),
     variants: z.array(draftVariant).max(24).readonly(),
     record: ActivityDraftRecordSchema.optional(),
+    trailBadge: TrailBadgeSchema,
   })
   .readonly()
 export type ActivityDraftContent = z.infer<typeof ActivityDraftContentSchema>

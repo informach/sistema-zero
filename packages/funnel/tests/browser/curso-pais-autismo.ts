@@ -36,9 +36,9 @@ const gateway = createServer((req, res) => {
         guaranteeDays: 7,
         pricingMode: 'one_time',
         billingIntervalMonths: null,
-        accessMode: 'lifetime',
-        accessDurationValue: null,
-        accessDurationUnit: null,
+        accessMode: 'fixed',
+        accessDurationValue: 6,
+        accessDurationUnit: 'months',
         product: { name: course.title, sku: course.slug, audience: 'kids' },
         content: { allowsCoupon: true },
       })
@@ -55,9 +55,9 @@ const gateway = createServer((req, res) => {
       guaranteeDays: 7,
       pricingMode: 'one_time',
       billingIntervalMonths: null,
-      accessMode: 'lifetime',
-      accessDurationValue: null,
-      accessDurationUnit: null,
+      accessMode: 'fixed',
+      accessDurationValue: 6,
+      accessDurationUnit: 'months',
       product: { name: title, sku: slug, audience: 'kids' },
       content: { allowsCoupon: true },
     })
@@ -185,8 +185,8 @@ try {
     assert.equal(await page.locator('section.c9-heroi .c9-plano').count(), 0)
     const buy = page.locator('section#oferta')
     assert.match(await buy.innerText(), /R\$\s?67/)
-    assert.match(await buy.innerText(), /acesso permanente/)
-    assert.doesNotMatch(await page.locator('body').innerText(), /1 ano|12 meses/)
+    assert.match(await buy.innerText(), /acesso por 6 meses/)
+    assert.doesNotMatch(await page.locator('body').innerText(), /1 ano|12 meses|acesso permanente/)
     assert.equal(await buy.locator('[data-checkout-cta]').count(), 1)
     for (const id of ['na-sua-casa', 'o-que-muda', 'como-funciona', 'quem-conduz', 'duvidas'])
       assert.equal(await page.locator(`section#${id}`).count(), 1)

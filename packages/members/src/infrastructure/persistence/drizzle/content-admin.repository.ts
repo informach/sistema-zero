@@ -102,6 +102,7 @@ const toCourse = (r: CourseRow): Course => ({
   title: r.title,
   subtitle: r.subtitle,
   description: r.description,
+  trailBadge: r.trailBadge,
   coverImageUrl: r.coverImageUrl,
   presenterName: r.presenterName ?? null,
   presenterPhotoUrl: r.presenterPhotoUrl ?? null,
@@ -346,6 +347,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       title: fields.title,
       subtitle: fields.subtitle,
       description: fields.description,
+      trailBadge: fields.trailBadge,
       coverImageUrl: fields.coverImageUrl,
       // Quem apresenta (0336): ausente no create = sem.
       presenterName: fields.presenterName ?? null,
@@ -429,6 +431,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         title: overrides.title,
         subtitle: src.subtitle,
         description: src.description,
+        trailBadge: src.trailBadge,
         coverImageUrl: src.coverImageUrl,
         // O clone leva quem apresenta, como a capa.
         presenterName: src.presenterName,
@@ -710,6 +713,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
                 title: course.title,
                 subtitle: course.subtitle,
                 description: course.description,
+                trailBadge: course.trailBadge,
                 coverImageUrl: course.coverImageUrl,
                 // Quem apresenta: o serviço já juntou com o guardado; o curso montado sem o campo
                 // (ausente) não mexe na coluna.

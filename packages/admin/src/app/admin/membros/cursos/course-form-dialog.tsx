@@ -23,6 +23,7 @@ import { AdultCourseAccessContract } from '@/components/admin/adult-course-acces
 import { statusLabel } from '@/components/admin/status-badge'
 import { useConfirm } from '@/components/admin/use-confirm'
 import { ImageUploader } from '@/components/media/image-uploader'
+import { TrailBadgeField } from '@/components/media/trail-badge-field'
 import { StudioCourseBlocksPicker } from '@/components/studio/studio-course-blocks-picker'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import {
@@ -62,6 +63,7 @@ interface FormState {
   description: string
   deliverable: string
   situations: string
+  trailBadge: string | null
   coverImageUrl: string
   /** Quem apresenta o curso (Mesa da família, lote 4): nome até 80 e foto, como a capa. */
   presenterName: string
@@ -100,6 +102,7 @@ const EMPTY: FormState = {
   description: '',
   deliverable: '',
   situations: '',
+  trailBadge: null,
   coverImageUrl: '',
   presenterName: '',
   presenterPhotoUrl: '',
@@ -136,6 +139,7 @@ function formFromCourse(c: CourseView): FormState {
     description: c.description ?? '',
     deliverable: c.deliverable ?? '',
     situations: (c.situations ?? []).join('\n'),
+    trailBadge: c.trailBadge ?? null,
     coverImageUrl: c.coverImageUrl ?? '',
     presenterName: c.presenterName ?? '',
     presenterPhotoUrl: c.presenterPhotoUrl ?? '',
@@ -361,6 +365,7 @@ export function CourseFormDialog({
           .split('\n')
           .map((line) => line.trim())
           .filter(Boolean),
+        trailBadge: form.trailBadge,
         coverImageUrl: form.coverImageUrl.trim() ? form.coverImageUrl.trim() : null,
         // Quem apresenta: só nos cursos que o adulto lê (o adulto e o curso para pais), sempre
         // enviado ali (vazio apaga). No curso da criança não vai: o PATCH preserva o guardado.
@@ -811,6 +816,12 @@ export function CourseFormDialog({
             onChange={(url) => setForm((f) => ({ ...f, coverImageUrl: url }))}
           />
         </Field>
+        <TrailBadgeField
+          kind="course"
+          title={form.title}
+          value={form.trailBadge}
+          onChange={(trailBadge) => setForm((f) => ({ ...f, trailBadge }))}
+        />
         {showsPresenter ? (
           <>
             <Field

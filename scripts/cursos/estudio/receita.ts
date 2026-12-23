@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { EDISVG_APP } from '../lib/edisvg'
 import { composicao, type Shot, tipos } from './camera'
 import { type Entry, clipId as id } from './catalogo'
+import { ehRosto, rostos } from './expressoes'
 import { isSpark, margemDeEdicao } from './faisca'
 import { art, kit, read, sha, work } from './kit'
 import { lengths, type Sound } from './som'
@@ -99,6 +100,8 @@ const artItem = z.strictObject({
   seca: z.literal(true).optional(),
   textoPx: z.number().positive().optional(),
   silenciosa: z.boolean().optional(),
+  // Acontece durante a pausa em que a criança faz junto (`junto` no evento do storyboard).
+  junto: z.literal(true).optional(),
   // A arte em primeiro plano inclui os dedos que envolvem o objeto.
   pegada: z.strictObject({ ator: id, x: z.number(), y: z.number() }).optional(),
   oscilar: z
@@ -110,8 +113,12 @@ const artItem = z.strictObject({
     })
     .optional(),
 })
+/** Quem espera a resposta pode fazer cara de curiosidade e o gesto de “e agora?”, com as duas mãos. Nada que aponte um lado. */
+const expectativa = ['olhar', 'piscar', 'pensar', 'escuta', 'e-agora', ...Object.keys(rostos)]
 export const recipe = z.strictObject({
   versao: z.literal(1),
+  // Piscar e balançar a cabeça continuam na pausa: quem espera não vira estátua.
+  esperaViva: z.literal(true).optional(),
   cenario: id,
   retomada: z.strictObject({ arte: id, em: time, duracao: z.number().min(0.2).max(2) }).optional(),
   iris: time.optional(),
@@ -144,8 +151,10 @@ export const recipe = z.strictObject({
               'caixinha',
               'vento',
               'palma-do-jogo',
+              'sino-do-jogo',
             ]),
             volume: z.number().min(0).max(1),
+            junto: z.literal(true).optional(),
           }),
         )
         .optional(),
@@ -194,6 +203,7 @@ export const recipe = z.strictObject({
           .refine(
             (v) =>
               gestures.includes(v) ||
+              ehRosto(v) ||
               [
                 'olhar',
                 'piscar',
@@ -209,6 +219,7 @@ export const recipe = z.strictObject({
                 'mao-pare',
                 'dedos-andando',
                 'bracos-abertos',
+                'e-agora',
                 'telhado',
                 'dar-mao-d',
                 'dar-mao-e',
@@ -221,6 +232,10 @@ export const recipe = z.strictObject({
         segundos: z.number().positive().optional(),
         // Só para a professora: a boca que fica no silêncio até o fim do gesto.
         boca: z.literal('O').optional(),
+        // Só nas expressões: segundos até a boca dela aparecer, mesmo no meio da fala (“feliz, triste…”).
+        bocaApos: z.number().nonnegative().optional(),
+        // Na pausa de fazer junto, qualquer gesto. Na de descobrir, só o rosto e o olhar.
+        junto: z.literal(true).optional(),
       }),
     )
     .default([]),
@@ -391,6 +406,7 @@ type Hands = {
     actor: string,
     aim?: { x: number; y: number },
     seconds?: number,
+    mouthAfter?: number,
   ) => void
   key: (id: string, prop: string, points: Key[]) => void
   wings: (from: number, to: number) => void
@@ -414,7 +430,13 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
       (e.curso === 'matematica-olimpica-faisca' && e.c.aula >= 3),
   )
   const { at, duration } = voice
-  const pauses = JSON.parse(read(join(out, 'pausas.json'))) as { start: number; end: number }[]
+  // As pausas saem na ordem da fala; `junto` marca aquelas em que a criança faz com os personagens.
+  const naOrdem = [...stops].sort(
+    (a: any, b: any) => at(a.ancora, a.ocorrencia, true) - at(b.ancora, b.ocorrencia, true),
+  )
+  const pauses = (
+    JSON.parse(read(join(out, 'pausas.json'))) as { start: number; end: number }[]
+  ).map((p, i) => ({ ...p, junto: !!naOrdem[i]?.junto, viva: !!r.esperaViva }))
   const time = (v: z.output<typeof time> | undefined, fallback = 0) => {
     const t =
       v === undefined
@@ -440,9 +462,11 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
     from: Math.floor(at(d.fala, d.vez) * 30),
     to: Math.ceil(at(d.fala, d.vez, true) * 30),
   }))
-  const check = (start: number, end: number, id: string) => {
+  const check = (start: number, end: number, id: string, junto?: boolean, pose?: string) => {
     if (start >= end) throw Error('Intervalo vazio em ' + id)
-    if (pauses.some((p) => start < p.end - 0.02 && end > p.start + 0.02))
+    const livre = (p: (typeof pauses)[number]) =>
+      junto && (p.junto || (!!pose && expectativa.includes(pose)))
+    if (pauses.some((p) => start < p.end - 0.02 && end > p.start + 0.02 && !livre(p)))
       throw Error(
         'Ação durante o tempo de resposta em ' +
           id +
@@ -456,18 +480,18 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
       )
   }
   const sounds: Sound[] = []
-  function cue(efeito: Sound['efeito'], t: number, volume: number) {
+  function cue(efeito: Sound['efeito'], t: number, volume: number, junto?: boolean) {
     const quadro = Math.round(t * 30)
     if (!volume || sounds.some((v) => v.efeito === efeito && v.quadro === quadro)) return
     const start = quadro / 30,
       end = start + lengths[efeito]
-    if (end > duration || pauses.some((p) => start < p.end && end > p.start))
+    if (end > duration || pauses.some((p) => start < p.end && end > p.start && !(junto && p.junto)))
       throw Error('Som fora da cena ou na pausa de resposta: ' + efeito)
     sounds.push({ efeito, quadro, volume })
   }
   function compose(api: Hands) {
     if (r.som.ambiente !== 'nenhum') cue(r.som.ambiente, margin + 0.24, r.som.volume)
-    for (const fx of r.som.efeitos ?? []) cue(fx.efeito, time(fx.em), fx.volume)
+    for (const fx of r.som.efeitos ?? []) cue(fx.efeito, time(fx.em), fx.volume, fx.junto)
     const boxes = new Map<
       string,
       { x: number; y: number; width: number; height: number; start: number; end: number }
@@ -499,8 +523,9 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
       const start = time(obj.de),
         end = time(obj.ate, duration)
       if (start >= end) throw Error('Duração inválida ' + obj.id)
-      if (start > 0) check(start, start + 0.38, obj.id)
-      if (end < duration) check(end - 0.18, end, obj.id)
+      const junto = 'junto' in obj && obj.junto
+      if (start > 0) check(start, start + 0.38, obj.id, junto)
+      if (end < duration) check(end - 0.18, end, obj.id, junto)
       const actor = !('arte' in obj)
       if (actor && obj.susto !== undefined && obj.id !== 'zappy')
         throw Error('O recuo de voo é exclusivo do Zappy')
@@ -667,7 +692,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
           const a = time(faixa.de)
           const z = time(faixa.ate)
           if (a < last || z > end) throw Error('Giro fora de cena ou sobreposto em ' + obj.id)
-          check(a, z, obj.id)
+          check(a, z, obj.id, junto)
           const next = angle + (z - a) * 360 * faixa.voltasPorSegundo
           if (next > 10000) throw Error('Divida o giro em trechos menores')
           api.key(node, 'rotation', [
@@ -815,7 +840,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
           z = a + m.duracao
         if (a < last || z > end)
           throw Error('Movimentos sobrepostos ou fora do intervalo em ' + obj.id)
-        check(a, z, obj.id)
+        check(a, z, obj.id, junto)
         if (
           !obj.bordaLivre &&
           (m.x < 0 ||
@@ -927,17 +952,17 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         box = boxes.get(g.ator)!
       if (t < box.start || t + (g.segundos ?? 0) > box.end)
         throw Error('Gesto fora de cena ' + g.ator)
-      check(t - 0.22, t, g.ator)
-      if (g.pose === 'telhado') check(t - 0.64, t, g.ator)
-      if (g.pose === 'dedos-andando') check(t, t + 0.88, g.ator)
+      check(t - 0.22, t, g.ator, g.junto, g.pose)
+      if (g.pose === 'telhado') check(t - 0.64, t, g.ator, g.junto)
+      if (g.pose === 'dedos-andando') check(t, t + 0.88, g.ator, g.junto)
       // Os pés voltam ao chão antes de os braços descerem.
       if (g.pose === 'pular' && (!g.segundos || g.segundos < 0.55))
         throw Error('Reserve ao menos 0,55 s para o gesto pular')
-      if (g.pose === 'palma') cue('palma', t, r.som.palma)
+      if (g.pose === 'palma') cue('palma', t, r.som.palma, g.junto)
       if (['bater-asas', 'vestir-meia', 'calcar-tenis'].includes(g.pose)) {
         if (!g.segundos || g.segundos < 1)
           throw Error('Reserve ao menos um segundo para o gesto ' + g.pose)
-        check(t - 0.22, t + g.segundos, g.ator)
+        check(t - 0.22, t + g.segundos, g.ator, g.junto)
       }
       let pose = g.pose
       let aim: { x: number; y: number } | undefined
@@ -959,14 +984,20 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
           y: pos.y + b.height * pos.ratio * (offset === 0.5 ? 0.5 : 0.63),
         }
       }
-      api.gesture(t, pose, g.ator, aim, g.segundos)
+      api.gesture(t, pose, g.ator, aim, g.segundos, g.bocaApos)
       if (g.boca) {
         if (g.ator !== 'helena' || !g.segundos)
           throw Error('A boca do gesto é da professora e precisa de duração')
         api.holdMouth(t, g.segundos, g.boca)
       }
-      if (g.segundos && !['piscar', 'olhar', 'pensar', 'surpresa'].includes(g.pose)) {
-        check(t + g.segundos - 0.22, t + g.segundos, g.ator)
+      if (ehRosto(g.pose) && (!g.segundos || g.segundos < 0.5))
+        throw Error('A expressão precisa de ao menos meio segundo: ' + g.pose)
+      if (
+        g.segundos &&
+        !ehRosto(g.pose) &&
+        !['piscar', 'olhar', 'pensar', 'surpresa'].includes(g.pose)
+      ) {
+        check(t + g.segundos - 0.22, t + g.segundos, g.ator, g.junto, g.pose)
         api.gesture(t + g.segundos, 'repouso', g.ator)
       }
     }

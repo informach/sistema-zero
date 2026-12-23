@@ -39,6 +39,7 @@ import type {
 } from '../../src/domain/ports/lesson-draft-repository.port'
 import type { StudioAuthoringPolicy } from '../../src/domain/studio/authoring-policy'
 import { studioChainCandidate } from '../../src/domain/studio/chain-environment'
+import { studioCheckpointIssues } from '../../src/domain/studio/lesson-project-assets'
 import { parsePublishedLessonBlock } from '../../src/interfaces/http/lesson-draft.dtos'
 import type { InMemoryCourseRepository } from './in-memory'
 import type { InMemoryLearningRepository } from './learning-in-memory'
@@ -292,9 +293,12 @@ export class InMemoryLessonDraftRepository implements LessonDraftRepository {
       draft.document.blocks.map((b) => ({ id: b.id, kind: b.content.kind })),
     )
     if (invalid) issues.push({ message: invalid })
+    const blocks = []
     for (const block of draft.document.blocks) {
       try {
-        assertBlockCoherent(parsePublishedLessonBlock(block.content), this.studioPolicy)
+        const content = parsePublishedLessonBlock(block.content)
+        assertBlockCoherent(content, this.studioPolicy)
+        blocks.push({ id: block.id, content })
       } catch (error) {
         issues.push({
           blockId: block.id,
@@ -308,7 +312,8 @@ export class InMemoryLessonDraftRepository implements LessonDraftRepository {
     for (const video of draft.document.plannedVideos)
       if (!video.videoId || !readyVideoIds.includes(video.videoId))
         issues.push({ blockId: video.blockId, message: 'Vídeo pendente' })
-    issues.push(...studioSectionCompletionIssues(draft.document.sections, draft.document.blocks))
+    issues.push(...studioCheckpointIssues(draft.document.sections, blocks))
+    issues.push(...studioSectionCompletionIssues(draft.document.sections, blocks))
     return issues
   }
   async publish(

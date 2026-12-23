@@ -53,7 +53,18 @@ O seletor não altera direitos por conta, conquistas, privilégios de admin ou c
 
 ## Catálogos empacotados
 
-- **Pygame Zero e Turtle online em staging (23/12/2026)**. A política
+- **pygame-ce, Pygame Zero e Turtle online em staging (23/12/2026)**. A política
+  `b3887a78f6af5deaa3a2ce552670b9eab9f5f76d3de2b01b782c733e19d3104f`
+  inclui os 47 blocos de Multiplayer da versão `2026-12-23-multiplayer-pygame-1`. O Worker usa
+  o seletor `c15d61719f4c18463542ed6e32fdd02abd17f2325fc6db0e8d4c67d7b08e7acb`.
+  Mantenha os nove hosts para abrir também os projetos salvos com as versões anteriores.
+  A política anterior é `0e98dc50150533c005a61567b929f9633d1fee84a6005be9f5e65e317f4330f2`.
+  Consulte o [roteiro de ativação e reversão](../plans/evidencias/2026-12-22-python-multiplayer/README.md),
+  a [imagem](https://github.com/informach/sistema-zero/actions/runs/51398467351),
+  os [cenários](https://github.com/informach/sistema-zero/actions/runs/51411472350) e o
+  [plano de staging](https://github.com/informach/sistema-zero/actions/runs/51403556274).
+
+- **Candidata anterior de Pygame Zero e Turtle, substituída antes da ativação (23/12/2026)**. A política
   `d3de71b2f163b816a244a9dfdf36f4656e183c9a0104ed220686b62fdbeb00aa`
   inclui os 47 blocos de Multiplayer da versão `2026-12-23-multiplayer-pgzero-1`. O Worker usa
   o seletor `4872ffe9231c4419fa0a60757c8dfe8c48f5e819a0ab50ec59306b82ff87614d`.

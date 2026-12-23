@@ -43,7 +43,7 @@ const cta = cartao?.cta ?? 'Quero este curso'
     <p class="c9-plano__texto">{cartao.texto}</p><PresenteAcao cartao={cartao} classeBotao="c9-plano__btn" analyticsId="escola-presente"/></>:<>
     <h2 class="c9-plano__nome">Comprar só este curso</h2>
     <PrecoDoCartao de={preco.precoCheio} valor={preco.preco} sufixo="pagamento único"/>
-    <p class="c9-plano__texto">Acesso permanente, sem assinatura. Inclui o material de apoio e o certificado de conclusão.</p>
+    <p class="c9-plano__texto">Acesso por 6 meses, sem assinatura. Inclui o material de apoio e o certificado de conclusão.</p>
     {preco.aviso&&<p role="status">{preco.aviso.texto}</p>}
     <button type="button" class="c9-plano__btn" data-checkout-cta>{cta}</button></>}
    </article>

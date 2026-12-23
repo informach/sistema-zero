@@ -15,30 +15,31 @@ desenho no Pinta", que entra na trilha à mão, antes dos 7.
 | Competências socioemocionais | Rever uma decisão |
 | Palco | 3D |
 
-## As quatro partes
+## Duas aulas em cinco partes
 
 | Parte | Vídeo | O que a criança faz |
 | --- | --- | --- |
 | 1. Perto, longe e em cima | `criacao-de-jogos-faisca-a07-p01` | Toque na bandeira verde. Depois, toque no gato. Ele chegou perto da estrela? |
-| 2. O gato chega à estrela | `criacao-de-jogos-faisca-a07-p02` | Pôr o Começar e os blocos Andar para o gato chegar à estrela. |
-| 3. O pulo na mesa | `criacao-de-jogos-faisca-a07-p03` | Ligar o toque no gato ao pulo. |
-| 4. O jogo é seu | `criacao-de-jogos-faisca-a07-p04` | Mudar uma coisa no jogo e enviar. |
+| 2. O gato chega à estrela | `criacao-de-jogos-faisca-a07-p02` | Montar o Começar e um Andar de duas casas até a estrela. |
+| 3. Encostou, ganhou | `criacao-de-jogos-faisca-a07-p03` | Fazer o gato ganhar a estrela, com um som, quando encosta nela. |
+| 4. O pulo na mesa | `criacao-de-jogos-faisca-a07-p04` | Ligar o toque no gato ao pulo. |
+| 5. O jogo é seu | `criacao-de-jogos-faisca-a07-p05` | Mudar uma coisa no jogo e enviar. |
 
-O projeto é o mesmo nas partes 2, 3 e 4. Cada parte termina com um resultado no palco.
+Aula 1 · O gato ganha a estrela (partes 1 a 3). Aula 2 · O jogo do seu jeito (partes 4 e 5). A primeira aula começa com a mesa vazia. As outras continuam o mesmo projeto; se a criança não tiver o dela, ele já vem como a aula anterior terminou. Só a última parte pede envio. Cada parte termina com um resultado no palco.
 
 ## O que está pronto
 
 - `modulos.md`: o cadastro do curso e do módulo.
-- `aula-1.manifesto.json`: a aula, com o jogo para experimentar, o projeto inicial, o gabarito de cada
+- `aula-1.manifesto.json`, `aula-2.manifesto.json`: as aulas, com o jogo para experimentar, o projeto inicial, o gabarito de cada
   parte e o que o Estúdio confere em Verificar projeto. Importar em "Importar roteiro com partes", no
   modo "Atualizar pelo manifesto".
-- `blocos.json`: os blocos que o curso libera (sz_cv_andar, sz_cv_cara, sz_cv_estrela, sz_cv_pular, sz_cv_repetir, sz_cv_som, sz_frame_cv_comecar, sz_frame_cv_encostar, sz_frame_cv_tocar).
+- `blocos.json`: os blocos que o curso libera (sz_cv_andar, sz_cv_cara, sz_cv_estrela, sz_cv_pular, sz_cv_som, sz_frame_cv_comecar, sz_frame_cv_encostar, sz_frame_cv_tocar).
 - `meu-jogo-na-mesa-3d-inicio.szproject.json` e `meu-jogo-na-mesa-3d.szproject.json`: o projeto inicial e um final possível.
-- [Roteiro](../roteiros/meu-jogo-na-mesa-3d.md) e [storyboard](../producao-flat2d/meu-jogo-na-mesa-3d.storyboard.md) dos quatro vídeos.
+- [Roteiro](../roteiros/meu-jogo-na-mesa-3d.md) e [storyboard](../producao-flat2d/meu-jogo-na-mesa-3d.storyboard.md) dos 5 vídeos.
 
 ## Para publicar
 
-- Produzir os quatro vídeos em flat 2D e trocar no Admin (`docs/operations/cursos-passo-a-passo.md`).
+- Produzir os 5 vídeos em flat 2D e trocar no Admin (`docs/operations/cursos-passo-a-passo.md`).
 - As marcações do curso e o lugar na trilha, em cada ambiente: `bun scripts/cursos/trilha-por-faixa.ts`
   com `--trilha docs/aulas-interativas/faisca/criacao-de-jogos/trilha.json` (passos `marcar` e `trilha`).
 - O ensaio com crianças da faixa num tablet de verdade.
