@@ -38,7 +38,7 @@ import { PLAYER_IDS, playerView } from './fixtures/activity-player-view'
 
 const docs = resolve(import.meta.dirname, '../../../docs/aulas-interativas')
 const read = (band: string, path: string) =>
-  readFile(resolve(docs, band.toLowerCase(), 'matematica-olimpica/bibliotecas', path), 'utf8')
+  readFile(resolve(docs, band.toLowerCase(), 'bibliotecas/matematica-olimpica', path), 'utf8')
 
 function expectedBand(folder: string) {
   if (folder === 'realizador') return 'Realizador'

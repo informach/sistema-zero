@@ -8,12 +8,13 @@ import type { ProjectAsset } from '../../core/projectAssets'
 import { CENA_STAGE_DATA_KEY } from '../../official-extensions/cena-viva/areas'
 import { cenaReadyArt, svgDataUrl } from '../../official-extensions/cena-viva/art'
 import { usesTableStage } from '../../official-extensions/cena-viva/blocks'
-import { CENA_DRAWERS, isCenaName } from '../../official-extensions/cena-viva/catalog'
+import { CENA_DRAWERS } from '../../official-extensions/cena-viva/catalog'
 import {
   cenaBlockFieldNames,
   cenaBlockSpeech,
   cenaBlockSpeechIsFixed,
   cenaDrawerSpeech,
+  chosenActorOfStage,
   ensureCenaDrawerStyle,
   isCenaCommandType,
   isCenaHatType,
@@ -188,18 +189,15 @@ function appendStarter(workspace: Blockly.WorkspaceSvg): Blockly.BlockSvg {
   return Blockly.serialization.blocks.append(
     {
       type: CENA_STARTER_HAT,
-      ...(isCenaName(escolhido) ? { fields: { QUEM: escolhido } } : {}),
+      ...(escolhido ? { fields: { QUEM: escolhido } } : {}),
     },
     workspace,
     { recordUndo: true },
   ) as Blockly.BlockSvg
 }
 
-function chosenOf(workspace: Blockly.WorkspaceSvg): unknown {
-  const data = extensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY) as
-    | { escolhido?: unknown }
-    | undefined
-  return data?.escolhido
+function chosenOf(workspace: Blockly.WorkspaceSvg): string | undefined {
+  return chosenActorOfStage(extensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY))
 }
 
 export interface CenaStarterGhostOptions {

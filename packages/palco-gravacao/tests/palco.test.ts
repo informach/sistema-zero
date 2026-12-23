@@ -73,7 +73,7 @@ const pagina = (patch: Partial<PaginaDoPalco> = {}): PaginaDoPalco => ({
 const manifesto = JSON.parse(
   readFileSync(
     new URL(
-      '../../../docs/aulas-interativas/faisca/cade-todo-mundo/cade-todo-mundo-aula-1.manifesto.json',
+      '../../../docs/aulas-interativas/arquivados/cade-todo-mundo/cade-todo-mundo-aula-1.manifesto.json',
       import.meta.url,
     ),
     'utf8',
@@ -918,7 +918,7 @@ describe('rotas da aula no palco', () => {
     const aula2 = JSON.parse(
       readFileSync(
         new URL(
-          '../../../docs/aulas-interativas/faisca/cade-todo-mundo/cade-todo-mundo-aula-2.manifesto.json',
+          '../../../docs/aulas-interativas/arquivados/cade-todo-mundo/cade-todo-mundo-aula-2.manifesto.json',
           import.meta.url,
         ),
         'utf8',
@@ -1085,7 +1085,7 @@ describe('roteiros gravados pelo robô', () => {
   const doEdiAula =
     /^(na edi[cç][aã]o:|(apontar|clicar|passar o mouse|clique duplo|clique direito|esperar|segurar|rolar até|arrastar) ["“]|segurar tecla |tecla |digitar |rolar para )/i
 
-  const pasta = '../../../docs/aulas-interativas/faisca/desafio-primeiro-jogo/'
+  const pasta = '../../../docs/aulas-interativas/arquivados/desafio-primeiro-jogo/'
   /** Os colchetes do Na tela de um roteiro e os jogos prontos do manifesto da aula. */
   const doRoteiro = (aula: string) => {
     const roteiro = readFileSync(new URL(`${pasta}${aula}.roteiro.md`, import.meta.url), 'utf8')

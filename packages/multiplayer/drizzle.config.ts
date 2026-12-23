@@ -4,7 +4,11 @@ const url = process.env.MP_DATABASE_URL
 if (!url) throw new Error('MP_DATABASE_URL é obrigatória; não há fallback para outro serviço.')
 
 export default defineConfig({
-  schema: './src/infrastructure/persistence/drizzle/schema.ts',
+  // MP-48: as decisões da equipe moram num arquivo próprio (`schema-moderation.ts`).
+  schema: [
+    './src/infrastructure/persistence/drizzle/schema.ts',
+    './src/infrastructure/persistence/drizzle/schema-moderation.ts',
+  ],
   out: './migrations',
   dialect: 'postgresql',
   casing: 'snake_case',

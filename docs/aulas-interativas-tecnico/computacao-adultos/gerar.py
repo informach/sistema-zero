@@ -16,8 +16,8 @@ LEITURAS = AULAS / 'realizador/computacao/producao-flat2d/leituras.json'
 # sem tela e os dois vídeos próprios de cada aula). Fonte: pais/computacao/producao-flat2d/gerador/.
 FAMILIA = AULAS / 'pais/computacao/producao-flat2d/familia.json'
 # A camada da sala de aula da formação de educadores (orientação por faixa da turma, situação para discutir, pista,
-# proposta sem tela e os dois vídeos próprios de cada aula). Fonte: educadores/computacao/producao-flat2d/gerador/.
-EDUCADORES = AULAS / 'educadores/computacao/producao-flat2d/educadores.json'
+# proposta sem tela e os dois vídeos próprios de cada aula). Fonte: professores/computacao/producao-flat2d/gerador/.
+EDUCADORES = AULAS / 'professores/computacao/producao-flat2d/educadores.json'
 # Clipes da Computação do Realizador que as duas formações reaproveitam, sem mudança, na primeira parte.
 REALIZADOR_CENAS = AULAS / 'realizador/computacao/producao-flat2d/cenas.json'
 
@@ -173,15 +173,15 @@ O [Complemento à BNCC de Computação](https://basenacionalcomum.mec.gov.br/ima
 
 - As aulas 1 a 15 partem da [Oficina do Bairro](../../realizador/computacao/roteiros/BNCC.md). A formação usa as habilidades do Ensino Médio como referência de aprofundamento para adultos e EJA.
 - As aulas 16 a 21 retomam a progressão da Educação Infantil ao Ensino Médio. O [mapa de cada aula](nativo/referencias-bncc.json) associa o código da habilidade ao texto de referência.
-- Os casos e as alternativas do [simulado](../../../aulas-interativas-tecnico/avaliacoes-adultas/computacao-{role}.txt) são autorais. A nota avalia a formação do adulto. Consulte os [critérios de acompanhamento](../../computacao/formacoes.md) para observar a prática.
+- Os casos e as alternativas do [simulado](../../../aulas-interativas-tecnico/avaliacoes-adultas/computacao-{role}.txt) são autorais. A nota avalia a formação do adulto. Consulte os [critérios de acompanhamento](../../../aulas-interativas-tecnico/computacao/formacoes.md) para observar a prática.
 
 """.rstrip() + "\n", encoding='utf-8', newline='\n')
     videos_md = ("""Cada aula tem duas partes. Nas aulas 1 a 15, a primeira parte reaproveita, sem mudança, os dois vídeos e o Faça você da [Computação do Realizador](../../realizador/computacao/producao-flat2d/README.md): a pessoa entende a ideia na própria vida. A segunda parte é desta formação: um vídeo com a Debinha, para quem acompanha crianças de 5 a 10 anos, e um com o Dedé, para quem convive com adolescentes de 11 a 17, a orientação por idade, uma situação para discutir e uma proposta sem tela. Nas aulas 16 a 21, os dois vídeos são desta formação, um para a ideia da faixa e outro para o apoio. A produção em flat 2D (storyboards, `cenas.json`, review e conferência) está em [producao-flat2d](producao-flat2d/README.md); as vozes, em [vozes](vozes/).
 
-A [orientação pedagógica](../../computacao/formacoes.md) explica o uso da BNCC. As gravações ainda estão pendentes, e as duas partes de cada aula se concluem pela prática, sem exigir vídeos provisórios. A prévia oferece voz opcional do navegador. A versão local mantém progresso neste navegador e não emite certificado.""" if not teacher else
+A [orientação pedagógica](../../../aulas-interativas-tecnico/computacao/formacoes.md) explica o uso da BNCC. As gravações ainda estão pendentes, e as duas partes de cada aula se concluem pela prática, sem exigir vídeos provisórios. A prévia oferece voz opcional do navegador. A versão local mantém progresso neste navegador e não emite certificado.""" if not teacher else
                  """Cada aula tem duas partes. Nas aulas 1 a 15, a primeira parte reaproveita, sem mudança, os dois vídeos e o Faça você da [Computação do Realizador](../../realizador/computacao/producao-flat2d/README.md), com a Helena: quem ensina entende a ideia na própria vida antes de levá-la para a turma. A segunda parte é desta formação, com o Júlio, professor de computação: um vídeo com uma turma de 5 a 10 anos e um com uma turma de 11 a 17, o texto Na sala de aula (o gesto, o erro comum da turma, a pergunta, a evidência e a habilidade da BNCC Computação da turma), uma situação para discutir e uma proposta sem tela. Nas aulas 16 a 21, os dois vídeos são desta formação, um para a ideia da faixa da turma e outro para a mediação. A produção em flat 2D (storyboards, `cenas.json`, review e conferência) está em [producao-flat2d](producao-flat2d/README.md); as vozes, em [vozes](vozes/).
 
-A [orientação pedagógica](../../computacao/formacoes.md) explica o uso da BNCC. As gravações ainda estão pendentes, e as duas partes de cada aula se concluem pela prática, sem exigir vídeos provisórios. A prévia oferece voz opcional do navegador. A versão local mantém progresso neste navegador e não emite certificado.""")
+A [orientação pedagógica](../../../aulas-interativas-tecnico/computacao/formacoes.md) explica o uso da BNCC. As gravações ainda estão pendentes, e as duas partes de cada aula se concluem pela prática, sem exigir vídeos provisórios. A prévia oferece voz opcional do navegador. A versão local mantém progresso neste navegador e não emite certificado.""")
     (out/'README.md').write_text(f"""# {title}
 
 Formação para {audience.lower()}. [Abrir curso local](index.html) · [Leitura](leitura.md) · [Plano de aulas](nativo/modulos.md) · [Roteiros de voz](roteiros/falas.txt) · [Referências por aula](nativo/referencias-bncc.json) · [Fontes](fontes.md).
@@ -200,7 +200,7 @@ Aulas 1 a 15 utilizam as 30 experiências da Oficina do Bairro. Cada aula leva o
 
 if __name__ == '__main__':
     courses = [build('pais','responsaveis','Pensamento computacional em família','Quem acompanha crianças e adolescentes',False),
-           build('educadores','educadores','Ensinar pensamento computacional','Professores e educadores',True)]
-    save(AULAS/'computacao/_producao/catalogo-nativo.json',
+           build('professores','educadores','Ensinar pensamento computacional','Professores e educadores',True)]
+    save(ROOT/'docs/aulas-interativas-tecnico/computacao/_producao/catalogo-nativo.json',
      dict(schemaVersion=1,namespace='informach.computacao',state='portable-source-registration-separate',
           courses=courses,libraries=[],tracks=[]))

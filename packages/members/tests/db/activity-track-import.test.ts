@@ -8,6 +8,10 @@ import {
   ActivityTrackImportIndexSchema,
 } from '@sistemazero/core/activity-manifests'
 import { eq, sql } from 'drizzle-orm'
+import {
+  destinoDaMissaoSaber,
+  manifestosDaMissaoSaber,
+} from '../../../../scripts/missao-saber/destinos'
 import { ActivityManifestService } from '../../src/application/activity-library/activity-manifests.service'
 import { ActivityTrackImportService } from '../../src/application/activity-library/activity-track-import.service'
 import { BandTrackService } from '../../src/application/band-tracks/band-track.service'
@@ -26,7 +30,7 @@ import {
 import { accessRightsDatabaseUrl } from './access-rights-database'
 
 const source = new URL(
-  '../../../../docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/',
+  '../../../../docs/aulas-interativas-tecnico/manifestos-bibliotecas/expansao-missao-saber/acervo/',
   import.meta.url,
 )
 describe.skipIf(!accessRightsDatabaseUrl)(
@@ -47,12 +51,15 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const manifests = new ActivityManifestService(
         new DrizzleActivityManifestRepository(h.db, h.now),
       )
-      const paths = await Array.fromAsync(
-        new Bun.Glob('{bibliotecas,avaliacoes-reservadas}/*.json').scan(fileURLToPath(source)),
-      )
+      const paths = [
+        ...(await manifestosDaMissaoSaber('avaliacoes')),
+        ...(await manifestosDaMissaoSaber('acervo')),
+      ]
       expect(paths).toHaveLength(18)
-      for (const path of paths.sort()) {
-        const manifest = ActivityManifestSchema.parse(await Bun.file(new URL(path, source)).json())
+      for (const path of paths) {
+        const manifest = ActivityManifestSchema.parse(
+          await Bun.file(destinoDaMissaoSaber(fileURLToPath(source), path)).json(),
+        )
         if (manifest.kind === 'library') {
           const entry = manifest.activities.find(
             (activity) => activity.key === index.tracks[0]!.activityKeys[0],

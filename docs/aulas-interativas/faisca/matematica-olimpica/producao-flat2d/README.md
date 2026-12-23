@@ -9,11 +9,11 @@ Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 
 | `storyboards.py` | A fonte das cenas. Escreve os storyboards e o `cenas.json` (`--check` confere) |
 | `conferir.py` | A conferência: clipes, âncoras, pausas, fala = `.elevenlabs.txt`, Na tela, Rever do jogo e vocabulário |
 
-A fala não mora aqui. Ela vem de `FAISCA_VIDEO` em [`pedagogia.py`](../../../matematica-olimpica/producao/pedagogia.py), passa pelo gerador e chega aos roteiros (`../aulas/NN-*.roteiro.md`) e ao `.elevenlabs.txt` de cada aula. Para mudar uma frase:
+A fala não mora aqui. Ela vem de `FAISCA_VIDEO` em [`pedagogia.py`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/pedagogia.py), passa pelo gerador e chega aos roteiros (`../aulas/NN-*.roteiro.md`) e ao `.elevenlabs.txt` de cada aula. Para mudar uma frase:
 
 ```powershell
-# 1. editar FAISCA_VIDEO em docs/aulas-interativas/matematica-olimpica/producao/pedagogia.py
-python docs/aulas-interativas/matematica-olimpica/producao/gerar_conteudo.py --so-faisca
+# 1. editar FAISCA_VIDEO em docs/aulas-interativas-tecnico/matematica-olimpica/producao/pedagogia.py
+python docs/aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py --so-faisca
 # 2. se a frase era âncora, ajustar storyboards.py
 python docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/storyboards.py
 bunx biome format --write docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json

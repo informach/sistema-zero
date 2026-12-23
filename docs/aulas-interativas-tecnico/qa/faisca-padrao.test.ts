@@ -45,8 +45,8 @@ type Trecho = {
 }
 type Curso = {
   nome: string
-  /** A pasta do posto em docs/aulas-interativas (padrão: o Faísca). */
-  posto?: 'faisca' | 'construtor'
+  /** A pasta do posto em docs/aulas-interativas (padrão: os arquivados do Faísca). */
+  posto?: 'arquivados' | 'construtor'
   pasta: string
   /** O nome dos arquivos de uma aula, sem a extensão. */
   arquivo: (slug: string) => string
@@ -149,7 +149,7 @@ type Secao = {
 }
 
 for (const curso of CURSOS) {
-  const dir = resolve(AULAS, curso.posto ?? 'faisca', curso.pasta)
+  const dir = resolve(AULAS, curso.posto ?? 'arquivados', curso.pasta)
   describe(`${curso.nome}: padrão do Faísca`, () => {
     test.each(
       curso.aulas.map((aula, i) => [aula.slug, i] as const),

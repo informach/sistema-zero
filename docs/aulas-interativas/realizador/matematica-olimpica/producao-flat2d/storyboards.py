@@ -1,7 +1,7 @@
 """Storyboards da Matemática do Realizador em flat 2D (contrato: docs/propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 
 A fala e a folha nascem juntas, frase a frase, na fonte do curso:
-`docs/aulas-interativas/matematica-olimpica/producao/realizador_video/` (cada segmento `F` é um trecho da fala
+`docs/aulas-interativas-tecnico/matematica-olimpica/producao/realizador_video/` (cada segmento `F` é um trecho da fala
 com a sua linha: plano, imagem, atuação, o que fica parado, função, mecanismo, alvo e pausa; os figurinos e os
 cenários têm a descrição em `FIGURINOS` e `CENARIOS`). Este script só lê essa fonte, a fala já gerada
 (`curso-editorial.json`) e o jogo dos manifestos, e escreve os storyboards, o `cenas.json`, o README do acervo e as
@@ -22,7 +22,7 @@ from pathlib import Path
 PASTA = Path(__file__).resolve().parent
 CURSO = PASTA.parent
 ROOT = CURSO.parents[3]
-PRODUCAO = CURSO.parents[1] / 'matematica-olimpica' / 'producao'
+PRODUCAO = CURSO.parents[2] / 'aulas-interativas-tecnico' / 'matematica-olimpica' / 'producao'
 JOGOS = ROOT / 'packages/member-shell/src/components/activity-library/games/explorador'
 sys.path.insert(0, str(PRODUCAO))
 sys.path.insert(0, str(ROOT / 'docs/propostas/aulas-animadas-2026-12-21'))
@@ -141,18 +141,18 @@ def readme(aulas, clipes, fontes):
         '| `../vozes/zappy-videos.elevenlabs.txt`, `../vozes/andre-videos.elevenlabs.txt`, `../vozes/debora-videos.elevenlabs.txt` | As falas do Zappy, do André e da Débora nos vídeos, cada uma na voz de quem fala, uma por bloco, na ordem dos clipes |',
         '',
         '## A fonte: fala e folha juntas\n',
-        'A fala e a folha do storyboard nascem juntas, frase a frase, em [`realizador_video/`](../../../matematica-olimpica/producao/realizador_video/__init__.py) (' + ', '.join(f'`m{m}.py` aulas {r.start} a {r.stop - 1}' for m, r in MODULOS.items()) + '). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. `Z(...)` é a fala do Zappy e `V(...)`, a do André ou da Débora, cada um com a própria voz. Os figurinos e os cenários têm a descrição na própria fonte (`FIGURINOS`, `CENARIOS`), e cada aula guarda também o `rever` dos dois momentos do jogo. O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos. Para mudar uma frase ou uma cena:\n',
+        'A fala e a folha do storyboard nascem juntas, frase a frase, em [`realizador_video/`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/realizador_video/__init__.py) (' + ', '.join(f'`m{m}.py` aulas {r.start} a {r.stop - 1}' for m, r in MODULOS.items()) + '). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. `Z(...)` é a fala do Zappy e `V(...)`, a do André ou da Débora, cada um com a própria voz. Os figurinos e os cenários têm a descrição na própria fonte (`FIGURINOS`, `CENARIOS`), e cada aula guarda também o `rever` dos dois momentos do jogo. O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos. Para mudar uma frase ou uma cena:\n',
         '```powershell',
-        '# 1. editar o segmento em docs/aulas-interativas/matematica-olimpica/producao/realizador_video/mN.py',
+        '# 1. editar o segmento em docs/aulas-interativas-tecnico/matematica-olimpica/producao/realizador_video/mN.py',
         '$env:PYTHONIOENCODING = "utf-8"',
-        'python docs/aulas-interativas/matematica-olimpica/producao/realizador_video/checar.py --sem-core   # a fonte contra o jogo',
-        'python docs/aulas-interativas/matematica-olimpica/producao/realizador_video/rever_no_core.py       # o "No vídeo:" no core',
-        'python docs/aulas-interativas/matematica-olimpica/producao/gerar_conteudo.py --faixa realizador',
+        'python docs/aulas-interativas-tecnico/matematica-olimpica/producao/realizador_video/checar.py --sem-core   # a fonte contra o jogo',
+        'python docs/aulas-interativas-tecnico/matematica-olimpica/producao/realizador_video/rever_no_core.py       # o "No vídeo:" no core',
+        'python docs/aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py --faixa realizador',
         'python docs/aulas-interativas/realizador/matematica-olimpica/producao-flat2d/storyboards.py',
         'bunx biome format --write docs/aulas-interativas/realizador/matematica-olimpica/producao-flat2d/cenas.json',
         'python docs/aulas-interativas/realizador/matematica-olimpica/producao-flat2d/conferir.py',
         '# só conferir, sem escrever:',
-        'python docs/aulas-interativas/matematica-olimpica/producao/gerar_conteudo.py --faixa realizador --check',
+        'python docs/aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py --faixa realizador --check',
         '```\n',
         'O `--faixa realizador` regera só o Realizador (curso-editorial, roteiros, falas e manifestos), roda o `faca-voce-realizador.ts`, atualiza a linha do Realizador no `catalogo-cursos.json` e formata os JSON. Não toca nas outras faixas, na apostila, no README do curso, no `modulos.md` nem no `fontes.md`. Se a frase mudada é citada no Rever do jogo, o `checar.py` acusa: troque o `rever` da aula na fonte e rode o `rever_no_core.py`, que leva o texto para `packages/core/src/activity-games/explorador/rever-do-realizador.ts`. O jogo de cada aula (o caso próprio do Realizador) está em `packages/core/src/activity-games/explorador/rv1-casos.ts` a `rv11-casos.ts`, por cima dos protótipos (`AULAS_REALIZADOR_BASE`).\n',
         '## Como cada clipe funciona\n',
@@ -171,7 +171,7 @@ def readme(aulas, clipes, fontes):
         f'A mesa de estudo vira dois componentes. O **quadro de decisão** tem três áreas fixas, sempre na mesma ordem e posição, com os rótulos **Situação**, **Caminhos** e **Razão**: a situação real entra na primeira área, os três caminhos vão para a segunda (o escolhido ganha contorno; o atalho que falha ganha um X, nunca é apagado), e a razão ocupa a terceira, pulsando vazia durante a pausa. Aparece em {len(quadro)} clipes: {", ".join(quadro)}. A **solução em linhas** é um quadro branco com linhas numeradas (dados, método, conta, conclusão), escritas uma de cada vez; a linha que usa uma condição que não vale ganha contorno, e a correção entra ao lado, sem apagar a original. Aparece em {len(prova)} clipes: {", ".join(prova)}. Nos planos de comparação, os dois métodos ocupam metades fixas do quadro, com a mesma escala e o mesmo estado inicial, e só o lado em discussão se mexe.\n',
         *secao_das_vozes(fontes, chaves, montar, 'realizador'),
         '## Elenco e figurino\n',
-        'O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2d/edisvg/`) já tem a Helena, o André e a Débora (`andre`, `debora`), de frente, com rig completo, e o Zappy na arte oficial. Como manda a [identidade dos personagens](../../../matematica-olimpica/IDENTIDADE-E-PERSONAGENS.md), o André e a Débora são os mesmos Dedé e Debinha adultos, reconhecíveis: a identidade é o rosto, o cabelo e os óculos, mais a cor-assinatura (azul no André, rosa na Débora). O figurino é uma camada do rig e muda pela função da cena (o uniforme da loja, a roupa do escritório, a roupa de casa); o cabelo e os óculos nunca mudam.\n',
+        'O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2d/edisvg/`) já tem a Helena, o André e a Débora (`andre`, `debora`), de frente, com rig completo, e o Zappy na arte oficial. Como manda a [identidade dos personagens](../../../../aulas-interativas-tecnico/matematica-olimpica/IDENTIDADE-E-PERSONAGENS.md), o André e a Débora são os mesmos Dedé e Debinha adultos, reconhecíveis: a identidade é o rosto, o cabelo e os óculos, mais a cor-assinatura (azul no André, rosa na Débora). O figurino é uma camada do rig e muda pela função da cena (o uniforme da loja, a roupa do escritório, a roupa de casa); o cabelo e os óculos nunca mudam.\n',
         '| Figurino | Quem | Roupa | Aulas | Situação no acervo |', '| --- | --- | --- | --- | --- |',
     ]
     for fig in sorted(uso_fig, key=lambda f: (FIGURINOS[f][0] != 'Helena', FIGURINOS[f][0], f)):

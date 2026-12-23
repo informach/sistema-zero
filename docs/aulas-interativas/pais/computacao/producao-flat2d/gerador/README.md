@@ -26,7 +26,7 @@ Para mudar uma fala, um texto ou uma cena, edite `familia.py` ou `cenas_*.py` e 
 ```sh
 python docs/aulas-interativas/pais/computacao/producao-flat2d/gerador/gerar.py --escrever
 cd docs/aulas-interativas-tecnico/computacao-adultos && python -X utf8 gerar.py && cd -
-node_modules/.bin/biome format --write docs/aulas-interativas/pais/computacao/nativo docs/aulas-interativas/educadores/computacao/nativo docs/aulas-interativas/pais/computacao/producao-flat2d/cenas.json docs/aulas-interativas/pais/computacao/producao-flat2d/familia.json docs/aulas-interativas/computacao/_producao/catalogo-nativo.json
+node_modules/.bin/biome format --write docs/aulas-interativas/pais/computacao/nativo docs/aulas-interativas/professores/computacao/nativo docs/aulas-interativas/pais/computacao/producao-flat2d/cenas.json docs/aulas-interativas/pais/computacao/producao-flat2d/familia.json docs/aulas-interativas-tecnico/computacao/_producao/catalogo-nativo.json
 python docs/aulas-interativas/pais/computacao/producao-flat2d/conferir.py
 bun test docs/aulas-interativas-tecnico/computacao-adultos/formacoes.test.ts
 ```

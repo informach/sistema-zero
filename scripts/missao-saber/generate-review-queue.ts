@@ -1,4 +1,4 @@
-import { readdir, readFile, writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { ActivityManifestSchema } from '../../packages/core/src/activity-manifests/schemas'
 import { findBnccSkill } from '../../packages/core/src/bncc'
@@ -8,6 +8,7 @@ import {
   MISSAO_SABER_PEDAGOGICAL_REVIEW,
   missaoSaberPedagogicalReview,
 } from '../../packages/core/src/missao-saber/pedagogical-review'
+import { destinoDaMissaoSaber, manifestosDaMissaoSaber } from './destinos'
 import { formatMissaoSaberJson, repositoryRoot } from './files'
 import { pedagogicalReviewContentHash } from './review-content'
 
@@ -15,22 +16,20 @@ import { pedagogicalReviewContentHash } from './review-content'
 export async function createPedagogicalReviewQueue() {
   const root = resolve(
     repositoryRoot,
-    'docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber',
+    'docs/aulas-interativas-tecnico/manifestos-bibliotecas/expansao-missao-saber',
   )
   const rows = []
   const seen = new Set<string>()
-  for (const folder of [
-    'acervo/bibliotecas',
-    'acervo/avaliacoes-reservadas',
-    'laboratorios/bibliotecas',
-    'pecas/bibliotecas',
-  ]) {
-    for (const name of (await readdir(resolve(root, folder)))
-      .filter((name) => name.endsWith('.json'))
-      .sort()) {
-      const file = `${folder}/${name}`
+  for (const [folder, files] of [
+    ['acervo', await manifestosDaMissaoSaber('acervo')],
+    ['acervo', await manifestosDaMissaoSaber('avaliacoes')],
+    ['laboratorios', await manifestosDaMissaoSaber('laboratorios')],
+    ['pecas', ['bibliotecas/missao-saber-pecas.json']],
+  ] as const) {
+    for (const path of files) {
+      const file = `${folder}/${path}`
       const manifest = ActivityManifestSchema.parse(
-        JSON.parse(await readFile(resolve(root, file), 'utf8')),
+        JSON.parse(await readFile(destinoDaMissaoSaber(resolve(root, folder), path), 'utf8')),
       )
       if (manifest.kind !== 'library') throw new Error(`Esperada parte de biblioteca: ${file}`)
       for (const activity of manifest.activities) {
@@ -61,7 +60,7 @@ export async function createPedagogicalReviewQueue() {
         const actualCodes = activity.content.curricularReferences.map((link) => link.code).sort()
         if (JSON.stringify(expectedCodes) !== JSON.stringify(actualCodes))
           throw new Error(`Códigos da ficha divergem da curadoria: ${identity}`)
-        const reserved = folder === 'acervo/avaliacoes-reservadas'
+        const reserved = path.startsWith('avaliacoes-reservadas/')
         if (reserved !== Boolean(review.questionReviews))
           throw new Error(`Revisão de questões incompatível com o uso reservado: ${identity}`)
         if (review.questionReviews) {
@@ -180,7 +179,7 @@ export async function createPedagogicalReviewQueue() {
 if (import.meta.main) {
   const path = resolve(
     repositoryRoot,
-    'docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/revisao-pedagogica.json',
+    'docs/aulas-interativas-tecnico/manifestos-bibliotecas/expansao-missao-saber/revisao-pedagogica.json',
   )
   const queue = await createPedagogicalReviewQueue()
   const expected = formatMissaoSaberJson(queue, path)

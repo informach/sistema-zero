@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'bun:test'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { buildProProject, createEmptyProject } from '#core'
+import { cenaVivaManifest } from '../../official-extensions/cena-viva/manifest'
 import { StudioProjectPlayer } from './StudioProjectPlayer'
 
 describe('StudioProjectPlayer', () => {
@@ -103,6 +104,27 @@ describe('StudioProjectPlayer', () => {
     expect(frame()?.getAttribute('srcdoc')?.length ?? 0).toBeGreaterThan(0)
     expect(frame()?.getAttribute('srcdoc')).toContain("frame-src 'none'")
     expect(frame()?.getAttribute('srcdoc')).not.toMatch(/img-src[^;]*https:/)
+  })
+
+  it('com waitForFlag, só o jogo da Cena Viva abre parado, à espera da bandeira', async () => {
+    const comum = createEmptyProject('p1', 'Jogo')
+    const cena = createEmptyProject('p2', 'Cena')
+    cena.installedExtensions = [
+      { id: 'cena-viva', version: cenaVivaManifest.version, installedAt: 1 },
+    ]
+    for (const [project, waitForFlag, espera] of [
+      [cena, true, true],
+      [cena, false, false],
+      [comum, true, false],
+    ] as const) {
+      const view = render(<StudioProjectPlayer project={project} waitForFlag={waitForFlag} />)
+      const frame = () => view.container.querySelector('iframe')
+      await waitFor(() => expect(frame()?.getAttribute('aria-busy')).toBe('false'))
+      expect(
+        frame()?.getAttribute('srcdoc')?.includes('window.__szCenaVivaParado = "bandeira";'),
+      ).toBe(espera)
+      view.unmount()
+    }
   })
 
   it('permite optar pelo perfil criativo para projetos que usam recursos externos', async () => {

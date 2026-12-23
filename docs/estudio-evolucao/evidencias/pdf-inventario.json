@@ -3,7 +3,7 @@
   "sources": [
     {
       "course": "cade-todo-mundo",
-      "source": "docs/aulas-interativas/faisca/cade-todo-mundo/passo-a-passo-do-projeto.pdf",
+      "source": "docs/aulas-interativas/arquivados/cade-todo-mundo/passo-a-passo-do-projeto.pdf",
       "sha256": "d138930ed7c8365bfb78f390659201eb0b5868d990e21fe1f6f45c4c8e00c03a",
       "pages": 13,
       "visuallyReviewedPages": [7, 9],
@@ -11,7 +11,7 @@
     },
     {
       "course": "desafio-primeiro-jogo",
-      "source": "docs/aulas-interativas/faisca/desafio-primeiro-jogo/passo-a-passo-do-projeto.pdf",
+      "source": "docs/aulas-interativas/arquivados/desafio-primeiro-jogo/passo-a-passo-do-projeto.pdf",
       "sha256": "493c13e7070cefb5f60a106ee5edb5eeaf972fa40d4ca8ff11a8901d30a5c762",
       "pages": 35,
       "visuallyReviewedPages": [8, 10, 32],

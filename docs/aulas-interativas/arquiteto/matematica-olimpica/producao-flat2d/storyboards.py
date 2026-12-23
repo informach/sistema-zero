@@ -1,7 +1,7 @@
 """Storyboards da Matemática do Arquiteto em flat 2D (contrato: docs/propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 
 A fala e a folha nascem juntas, frase a frase, na fonte do curso:
-`docs/aulas-interativas/matematica-olimpica/producao/arquiteto_video/` (cada segmento `F` é um trecho da fala
+`docs/aulas-interativas-tecnico/matematica-olimpica/producao/arquiteto_video/` (cada segmento `F` é um trecho da fala
 com a sua linha: plano, imagem, atuação, o que fica parado, função, mecanismo, alvo e pausa; os figurinos e os
 cenários têm a descrição em `FIGURINOS` e `CENARIOS`). Este script só lê essa fonte, a fala já gerada
 (`curso-editorial.json`) e o jogo dos manifestos, e escreve os storyboards, o `cenas.json`, o README do acervo e as falas do Zappy, do Dedé e da Debinha, cada uma
@@ -21,7 +21,7 @@ from pathlib import Path
 PASTA = Path(__file__).resolve().parent
 CURSO = PASTA.parent
 ROOT = CURSO.parents[3]
-PRODUCAO = CURSO.parents[1] / 'matematica-olimpica' / 'producao'
+PRODUCAO = CURSO.parents[2] / 'aulas-interativas-tecnico' / 'matematica-olimpica' / 'producao'
 JOGOS = ROOT / 'packages/member-shell/src/components/activity-library/games/explorador'
 sys.path.insert(0, str(PRODUCAO))
 from arquiteto_video import ARQUITETO_VIDEO, CENARIOS, FIGURINOS, MODULOS, chaves, montar  # noqa: E402
@@ -137,17 +137,17 @@ def readme(aulas, clipes, fontes):
         '| `../vozes/zappy-videos.elevenlabs.txt`, `../vozes/dede-videos.elevenlabs.txt`, `../vozes/debinha-videos.elevenlabs.txt` | As falas do Zappy, do Dedé e da Debinha nos vídeos, cada uma na voz de quem fala, uma por bloco, na ordem dos clipes |',
         '',
         '## A fonte: fala e folha juntas\n',
-        'A fala e a folha do storyboard nascem juntas, frase a frase, em [`arquiteto_video/`](../../../matematica-olimpica/producao/arquiteto_video/__init__.py) (' + ', '.join(f'`m{m}.py` aulas {r.start} a {r.stop - 1}' for m, r in MODULOS.items()) + '). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. Os figurinos e os cenários têm a descrição na própria fonte (`FIGURINOS`, `CENARIOS`), e cada aula guarda também o `rever` dos dois momentos do jogo. O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos. Para mudar uma frase ou uma cena:\n',
+        'A fala e a folha do storyboard nascem juntas, frase a frase, em [`arquiteto_video/`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/arquiteto_video/__init__.py) (' + ', '.join(f'`m{m}.py` aulas {r.start} a {r.stop - 1}' for m, r in MODULOS.items()) + '). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. Os figurinos e os cenários têm a descrição na própria fonte (`FIGURINOS`, `CENARIOS`), e cada aula guarda também o `rever` dos dois momentos do jogo. O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos. Para mudar uma frase ou uma cena:\n',
         '```powershell',
-        '# 1. editar o segmento em docs/aulas-interativas/matematica-olimpica/producao/arquiteto_video/mN.py',
-        'python docs/aulas-interativas/matematica-olimpica/producao/arquiteto_video/checar.py --sem-core   # a fonte contra o jogo',
-        'python docs/aulas-interativas/matematica-olimpica/producao/arquiteto_video/rever_no_core.py       # o "No vídeo:" no core',
-        'python docs/aulas-interativas/matematica-olimpica/producao/gerar_conteudo.py --faixa arquiteto',
+        '# 1. editar o segmento em docs/aulas-interativas-tecnico/matematica-olimpica/producao/arquiteto_video/mN.py',
+        'python docs/aulas-interativas-tecnico/matematica-olimpica/producao/arquiteto_video/checar.py --sem-core   # a fonte contra o jogo',
+        'python docs/aulas-interativas-tecnico/matematica-olimpica/producao/arquiteto_video/rever_no_core.py       # o "No vídeo:" no core',
+        'python docs/aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py --faixa arquiteto',
         'python docs/aulas-interativas/arquiteto/matematica-olimpica/producao-flat2d/storyboards.py',
         'bunx biome format --write docs/aulas-interativas/arquiteto/matematica-olimpica/producao-flat2d/cenas.json',
         'python docs/aulas-interativas/arquiteto/matematica-olimpica/producao-flat2d/conferir.py',
         '# só conferir, sem escrever:',
-        'python docs/aulas-interativas/matematica-olimpica/producao/gerar_conteudo.py --faixa arquiteto --check',
+        'python docs/aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py --faixa arquiteto --check',
         '```\n',
         'O `--faixa arquiteto` regera só o Arquiteto (curso-editorial, roteiros, falas e manifestos), roda o `faca-voce-arquiteto.ts`, atualiza a linha do Arquiteto no `catalogo-cursos.json` e formata os JSON. Não toca nas outras faixas, na apostila, no README do curso, no `modulos.md` nem no `fontes.md`. Se a frase mudada é citada no Rever do jogo, o `checar.py` acusa: troque o `rever` da aula na fonte e rode o `rever_no_core.py`, que leva o texto para `packages/core/src/activity-games/explorador/rever-do-arquiteto.ts`. O Visionário e o Realizador partem dos protótipos (`AULAS_ARQUITETO_BASE`) e não mudam com isso.\n',
         '## Como cada clipe funciona\n',
@@ -167,7 +167,7 @@ def readme(aulas, clipes, fontes):
         f'A bancada de projeto do Laboratório de ideias vira um componente só: um quadro com três áreas fixas, sempre na mesma ordem e posição, com os rótulos **Problema**, **Hipótese** e **Teste**. O problema entra na primeira área, a aposta fica pulsando vazia na segunda durante a pausa, e o teste ocupa a terceira; uma hipótese que não resiste ao teste é riscada, nunca apagada. Aparece em {len(quadro)} clipes: {", ".join(quadro)}. Nos planos de comparação, as duas estratégias ocupam metades fixas do quadro, com a mesma escala e o mesmo estado inicial, e só o lado em discussão se mexe.\n',
         *secao_das_vozes(fontes, chaves, montar),
         '## Elenco e figurino\n',
-        'O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2d/edisvg/`) já tem a Helena e o Dedé e a Debinha na versão Arquiteto (13 e 14 anos), de frente, com rig completo. Como manda a [identidade dos personagens](../../../matematica-olimpica/IDENTIDADE-E-PERSONAGENS.md), são versões adolescentes reconhecíveis, em situações de investigação e comparação de estratégias: a identidade é o rosto, o cabelo e os óculos, mais a cor-assinatura (azul-marinho e tênis vermelho no Dedé, rosa na Debinha). O figurino é uma camada do rig e muda pela idade, pelo sexo e pela função da cena (uniforme do 9º ano, roupa de treino, roupa de casa); o cabelo e os óculos nunca mudam.\n',
+        'O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2d/edisvg/`) já tem a Helena e o Dedé e a Debinha na versão Arquiteto (13 e 14 anos), de frente, com rig completo. Como manda a [identidade dos personagens](../../../../aulas-interativas-tecnico/matematica-olimpica/IDENTIDADE-E-PERSONAGENS.md), são versões adolescentes reconhecíveis, em situações de investigação e comparação de estratégias: a identidade é o rosto, o cabelo e os óculos, mais a cor-assinatura (azul-marinho e tênis vermelho no Dedé, rosa na Debinha). O figurino é uma camada do rig e muda pela idade, pelo sexo e pela função da cena (uniforme do 9º ano, roupa de treino, roupa de casa); o cabelo e os óculos nunca mudam.\n',
         '| Figurino | Quem | Roupa | Aulas | Situação no acervo |', '| --- | --- | --- | --- | --- |',
     ]
     for fig in sorted(uso_fig, key=lambda f: (FIGURINOS[f][0] != 'Helena', FIGURINOS[f][0], f)):

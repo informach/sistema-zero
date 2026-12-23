@@ -109,7 +109,7 @@ if sorted(p.name for p in (CURSO / 'vozes').iterdir()) != sorted(['aulas-familia
     erros.append('vozes/ tem arquivos a mais ou a menos')
 
 # ---------------------------------------------------------------- manifestos e catálogo
-catalogo = ler(AULAS / 'computacao/_producao/catalogo-nativo.json')
+catalogo = ler(AULAS.parent / 'aulas-interativas-tecnico/computacao/_producao/catalogo-nativo.json')
 curso = next(c for c in catalogo['courses'] if c['slug'] == PREFIXO)
 realizador = {c['clipe'] for c in ler(AULAS / 'realizador/computacao/producao-flat2d/cenas.json')['clipes']}
 for n in range(1, 22):

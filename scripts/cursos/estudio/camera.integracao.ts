@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { sparkModel } from './faisca'
+import { isSpark, sparkModel } from './faisca'
 import { read } from './kit'
 import { catalog, inspect, recipe } from './receita'
 
@@ -21,7 +21,7 @@ test('Aula 1 acolhe no centro, destaca tablet e comparação e não esconde o al
 })
 test('A apresentação do curso começa em plano médio e libera o grupo na fala seguinte', () => {
   const openers = catalog().filter(
-    (e) => e.faixa === 'faisca' && e.c.aula === 1 && /^Oi!/i.test(e.c.planos?.[0]?.ancora ?? ''),
+    (e) => isSpark(e) && e.c.aula === 1 && /^Oi!/i.test(e.c.planos?.[0]?.ancora ?? ''),
   )
   expect(openers.length).toBeGreaterThanOrEqual(3)
   for (const e of openers) {

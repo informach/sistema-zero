@@ -12,17 +12,17 @@ Curso **Estratégias para problemas novos** (Inventor, 11 e 12 anos, 6º e 7º a
 
 ## A fonte: fala e folha juntas
 
-A fala e a folha do storyboard nascem juntas, frase a frase, em [`inventor_video/`](../../../matematica-olimpica/producao/inventor_video/__init__.py) (`m1.py` aulas 1 a 4, `m2.py` 5 a 8, `m3.py` 9 a 12, `m4.py` 13 a 16, `m5.py` 17 a 20, `m6.py` 21 a 24, `m7.py` 25 a 28, `m8.py` 29 a 32). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. Os figurinos e os cenários têm a descrição na própria fonte (`FIGURINOS`, `CENARIOS`), e cada aula guarda também o `rever` dos dois momentos do jogo. O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos. Para mudar uma frase ou uma cena:
+A fala e a folha do storyboard nascem juntas, frase a frase, em [`inventor_video/`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/inventor_video/__init__.py) (`m1.py` aulas 1 a 4, `m2.py` 5 a 8, `m3.py` 9 a 12, `m4.py` 13 a 16, `m5.py` 17 a 20, `m6.py` 21 a 24, `m7.py` 25 a 28, `m8.py` 29 a 32). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. Os figurinos e os cenários têm a descrição na própria fonte (`FIGURINOS`, `CENARIOS`), e cada aula guarda também o `rever` dos dois momentos do jogo. O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos. Para mudar uma frase ou uma cena:
 
 ```powershell
-# 1. editar o segmento em docs/aulas-interativas/matematica-olimpica/producao/inventor_video/mN.py
-python docs/aulas-interativas/matematica-olimpica/producao/inventor_video/checar.py      # a fonte contra o jogo
-python docs/aulas-interativas/matematica-olimpica/producao/gerar_conteudo.py --faixa inventor
+# 1. editar o segmento em docs/aulas-interativas-tecnico/matematica-olimpica/producao/inventor_video/mN.py
+python docs/aulas-interativas-tecnico/matematica-olimpica/producao/inventor_video/checar.py      # a fonte contra o jogo
+python docs/aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py --faixa inventor
 python docs/aulas-interativas/inventor/matematica-olimpica/producao-flat2d/storyboards.py
 bunx biome format --write docs/aulas-interativas/inventor/matematica-olimpica/producao-flat2d/cenas.json
 python docs/aulas-interativas/inventor/matematica-olimpica/producao-flat2d/conferir.py
 # só conferir, sem escrever:
-python docs/aulas-interativas/matematica-olimpica/producao/gerar_conteudo.py --faixa inventor --check
+python docs/aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py --faixa inventor --check
 ```
 
 O `--faixa inventor` regera só o Inventor (curso-editorial, roteiros, falas e manifestos), roda o `faca-voce-inventor.ts`, atualiza a linha do Inventor no `catalogo-cursos.json` e formata os JSON. Não toca nas outras faixas, na apostila, no README do curso, no `modulos.md` nem no `fontes.md`. Se a frase mudada é citada no Rever do jogo, o `checar.py` acusa: troque o `rever` da aula na fonte e o mesmo texto no core (`packages/core/src/activity-games/explorador/nr1-aulas.ts`, `nr2-aulas.ts`, `n1-aulas.ts`, `n2-aulas.ts` ou `n3-aulas.ts`) e rode o `--faixa inventor` de novo. O Arquiteto e o Realizador, que partem destes momentos, continuam com o texto de antes (`rever-antes-do-inventor.ts`).
@@ -95,7 +95,7 @@ Cada frase é dita com a voz de quem fala. A Helena grava o clipe inteiro com a 
 
 ## Elenco e figurino
 
-O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2d/edisvg/`) já tem a Helena e o Dedé e a Debinha na versão Inventor (11 e 12 anos), de frente, com rig completo. Como manda a [identidade dos personagens](../../../matematica-olimpica/IDENTIDADE-E-PERSONAGENS.md), é a transição para a adolescência, sem antecipar uma aparência adulta: a identidade é o rosto, o cabelo e os óculos, mais a cor-assinatura (azul-marinho e tênis vermelho no Dedé, rosa na Debinha). O figurino é uma camada do rig e muda pela idade, pelo sexo e pela função da cena (uniforme do 6º ano, roupa de treino, roupa de casa); o cabelo e os óculos nunca mudam.
+O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2d/edisvg/`) já tem a Helena e o Dedé e a Debinha na versão Inventor (11 e 12 anos), de frente, com rig completo. Como manda a [identidade dos personagens](../../../../aulas-interativas-tecnico/matematica-olimpica/IDENTIDADE-E-PERSONAGENS.md), é a transição para a adolescência, sem antecipar uma aparência adulta: a identidade é o rosto, o cabelo e os óculos, mais a cor-assinatura (azul-marinho e tênis vermelho no Dedé, rosa na Debinha). O figurino é uma camada do rig e muda pela idade, pelo sexo e pela função da cena (uniforme do 6º ano, roupa de treino, roupa de casa); o cabelo e os óculos nunca mudam.
 
 | Figurino | Quem | Roupa | Aulas | Situação no acervo |
 | --- | --- | --- | --- | --- |

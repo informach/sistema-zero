@@ -584,7 +584,7 @@ Todos os links abaixo estão fixados no commit estudado para que uma alteração
 [faisca]: https://github.com/informach/sistema-zero/blob/9ca0696aef5a536846525704b9d01261e2bd0da7/docs/aulas-interativas/faisca/README.md
 [farol-projeto]: https://github.com/informach/sistema-zero/blob/9ca0696aef5a536846525704b9d01261e2bd0da7/docs/aulas-interativas-tecnico/qa/desafio-farol-projeto.ts
 [ilha-projeto]: https://github.com/informach/sistema-zero/blob/9ca0696aef5a536846525704b9d01261e2bd0da7/docs/aulas-interativas-tecnico/qa/ilha-do-farol-projeto.ts
-[jardim]: https://github.com/informach/sistema-zero/blob/9ca0696aef5a536846525704b9d01261e2bd0da7/docs/aulas-interativas/faisca/o-jardim-secreto/README.md
+[jardim]: https://github.com/informach/sistema-zero/blob/9ca0696aef5a536846525704b9d01261e2bd0da7/docs/aulas-interativas/arquivados/o-jardim-secreto/README.md
 [diretrizes]: https://github.com/informach/sistema-zero/blob/9ca0696aef5a536846525704b9d01261e2bd0da7/docs/aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md
 [descoberta]: https://github.com/informach/sistema-zero/blob/9ca0696aef5a536846525704b9d01261e2bd0da7/docs/aulas-interativas-tecnico/DESCOBERTA-GUIADA.md
 [padrao]: https://github.com/informach/sistema-zero/blob/9ca0696aef5a536846525704b9d01261e2bd0da7/docs/aulas-interativas-tecnico/qa/faisca-padrao.test.ts

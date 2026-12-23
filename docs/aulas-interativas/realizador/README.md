@@ -8,4 +8,4 @@ Cursos e materiais para quem tem 18 anos ou mais (adultos e EJA).
 
 Os cursos de pais e responsáveis e de professores e educadores ficam nas respectivas pastas, separados do percurso do aluno.
 
-As [três bibliotecas de Computação](computacao/bibliotecas/README.md) apresentam 18 situações de trabalho e vida em comunidade.
+As [três bibliotecas de Computação](bibliotecas/computacao/README.md) apresentam 18 situações de trabalho e vida em comunidade.

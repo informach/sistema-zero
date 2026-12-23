@@ -144,7 +144,7 @@ test('Desafio Dia 1 imports and reimports keeping the notebook in the Farol mate
   const document: unknown = await Bun.file(
     resolve(
       import.meta.dir,
-      '../../../../docs/aulas-interativas/faisca/desafio-primeiro-jogo/desafio-dia-1.manifesto.json',
+      '../../../../docs/aulas-interativas/arquivados/desafio-primeiro-jogo/desafio-dia-1.manifesto.json',
     ),
   ).json()
   if (!isLearningManifest(document)) throw new Error('Invalid manifest')

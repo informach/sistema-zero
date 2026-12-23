@@ -2,7 +2,7 @@
   "versao": 1,
   "fontes": [
     {
-      "origem": "docs/aulas-interativas/faisca/desafio-primeiro-jogo/blocos.json",
+      "origem": "docs/aulas-interativas/arquivados/desafio-primeiro-jogo/blocos.json",
       "posto": "noob",
       "papel": "base2d",
       "sha256": "1931ac3e64ab505860c78bc220213395946e6feb41278df1264b50ef7b2ecc66",
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "origem": "docs/aulas-interativas/faisca/a-ilha-do-farol/blocos.json",
+      "origem": "docs/aulas-interativas/arquivados/a-ilha-do-farol/blocos.json",
       "posto": "noob",
       "papel": "base3d",
       "sha256": "1f26ea0caf962a394b1e8e58c326698e078ffcc2863e0fe990a9af79985efc16",
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "origem": "docs/aulas-interativas/faisca/o-jardim-secreto/blocos.json",
+      "origem": "docs/aulas-interativas/arquivados/o-jardim-secreto/blocos.json",
       "posto": "noob",
       "papel": "mission",
       "sha256": "9d10fda3b0a2fb2271de633e52d15c178f800eb0c225c27928e75ca8251ca003",

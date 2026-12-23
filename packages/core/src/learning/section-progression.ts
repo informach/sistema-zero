@@ -1,6 +1,7 @@
 import { compareContentFingerprints } from '../creations/content-fingerprint'
 import { isSkillList, type SkillId } from '../skills'
 import { isJavaScriptIdentifier } from '../studio/javascript-identifiers'
+import { type CenaVivaResultRule, isCenaVivaResultRule } from './cena-viva-result'
 import type { ChangedGamePositionRule, CollectionMemoryRule } from './collection-memory'
 import { type GameCausalityRule, isGameCausalityRule } from './game-causality'
 import { isInteractiveBlock, type LessonSection } from './index'
@@ -68,6 +69,7 @@ export type SectionStructureRule =
   | CollectionMemoryRule
   | ChangedGamePositionRule
   | GameCausalityRule
+  | CenaVivaResultRule
   | { type: 'usesLoop' }
   | { type: 'declaresVariable'; name: string }
   | { type: 'definesFunction'; name: string }
@@ -527,6 +529,8 @@ export function isSectionCompletion(v: unknown): v is SectionCompletion {
           )
         case 'gameCausality':
           return isGameCausalityRule(c.rule)
+        case 'cenaVivaResult':
+          return isCenaVivaResultRule(c.rule)
         case 'usesLoop':
           return true
         case 'usesBlock':
@@ -720,6 +724,7 @@ export function sectionCompletionIssues(
               : check.rule.type === 'collectionMemory' ||
                   check.rule.type === 'changedGamePosition' ||
                   check.rule.type === 'gameCausality' ||
+                  check.rule.type === 'cenaVivaResult' ||
                   check.rule.type === 'usesLoop' ||
                   check.rule.type === 'behavior' ||
                   check.rule.type === 'script'

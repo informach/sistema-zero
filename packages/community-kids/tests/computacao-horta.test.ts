@@ -20,7 +20,7 @@ import { PLAYER_IDS as ids, playerView } from './fixtures/activity-player-view'
 
 const dir = resolve(
   import.meta.dirname,
-  '../../../docs/aulas-interativas/inventor/computacao/bibliotecas',
+  '../../../docs/aulas-interativas/inventor/bibliotecas/computacao',
 )
 const library = parseActivityManifestJson(readFileSync(resolve(dir, 'avancado.json'), 'utf8'))
 if (library.kind !== 'library') throw Error()

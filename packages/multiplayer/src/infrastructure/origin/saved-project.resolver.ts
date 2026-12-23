@@ -5,6 +5,7 @@ import {
 import { materializeStudioGallerySnapshot } from '@sistemazero/core/learning'
 import type { MultiplayerErrorCode } from '@sistemazero/core/multiplayer'
 import type { SavedProjectRoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
+import { studioGameName } from '@sistemazero/core/parent-controls/guardian-studio-games'
 import type { SavedProjectRoomRequest } from '@sistemazero/multiplayer-client/room-protocol'
 import type { SavedProjectRules } from '@sistemazero/studio/multiplayer-saved-project'
 import type { MultiplayerActor } from '../../domain/actor'
@@ -203,7 +204,21 @@ export class SavedProjectResolver {
     if (!hold) return refused('CAPACITY_REACHED')
     return {
       ok: true,
-      room: { origin, ownershipReceiptHash: null, manifest: compiled.manifest, hold },
+      room: {
+        origin,
+        ownershipReceiptHash: null,
+        manifest: compiled.manifest,
+        hold,
+        title: roomTitleOf(compiled.project.name),
+      },
     }
   }
+}
+
+/**
+ * O nome do jogo para a sala (MP-48), como o Estúdio guarda: sem caracteres de controle, espaços
+ * juntados e no teto do nome do jogo do responsável. Fora disso, `null` (a tela usa um rótulo).
+ */
+export function roomTitleOf(raw: unknown): string | null {
+  return typeof raw === 'string' ? studioGameName(raw) : null
 }

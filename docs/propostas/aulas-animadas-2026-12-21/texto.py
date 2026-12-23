@@ -38,7 +38,7 @@ section('anatomia','A unidade da aula é uma ideia que muda de estado.', '''
 <tr><td>Apresentador grande por cima da ferramenta</td><td>Esconde controles, resultados ou relações.</td><td>O professor sai do quadro durante a operação ou ocupa uma área que comprovadamente não tem informação.</td></tr>
 <tr><td>Troca de acabamento no meio do vídeo</td><td>A mudança de aparência em V04 quebra o universo visual.</td><td>Mesma biblioteca, espessura de traço, paleta e proporções em todas as cenas do curso.</td></tr>
 <tr><td>Regra mostrada como mágica</td><td>Um termo que “troca de lado” esconde o motivo da operação.</td><td>A operação aparece nos dois membros e o registro intermediário fica, quando é ele o conceito.</td></tr>
-<tr><td>Interface desenhada usada para ensinar o produto</td><td>Rótulos e comportamentos podem não bater com a plataforma.</td><td>Esquema desenhado para explicar uma relação; captura real da plataforma para ensinar um procedimento.</td></tr>
+<tr><td>Interface desenhada usada para ensinar o produto</td><td>Rótulos e comportamentos podem não bater com a plataforma.</td><td>Esquema desenhado para explicar uma relação; para ensinar um procedimento, captura real ou peças SVG extraídas do próprio editor.</td></tr>
 <tr><td>Gesto e boca mexendo em toda pausa</td><td>Concorrem com a leitura e a observação.</td><td>Atuação pontual, repouso intencional e plano dedicado ao conteúdo.</td></tr>
 </tbody></table></div>
 ''')
@@ -92,7 +92,7 @@ section('adultos','Adultos: clareza, aplicação e respeito ao iniciante.', '''
 <p>Fundo claro, azul profundo para a estrutura, títulos precisos e espaço livre. O amarelo mantém o vínculo com a marca em detalhes. O flat adulto continua acolhedor, com o mesmo traço da família, sem cara de anúncio, sem expressões exageradas e sem decoração disputando espaço com os diagramas.</p>
 <p>No Realizador, André e Débora protagonizam os exemplos. Em <i>Pensar também se treina</i>, Helena conta como mãe uma semana imaginada com Júlio, Debinha (8 anos) e Dedé (12 anos). Nas falas diretas, Debinha e Dedé falam com a própria voz, com a idade deles (8 e 12 anos), ouvida num teste antes de gravar. Só quem fala articula a boca.</p>
 <h3 style="margin-top:30px">Operação e acessibilidade</h3>
-<p>Plano amplo da ferramenta, controle destacado, gesto completo e retorno visível. Quando a aula ensina a própria plataforma, a tela é captura real; o desenho explica relações, nunca substitui a interface.</p>
+<p>Plano amplo da ferramenta, controle destacado, gesto completo e retorno visível. Quando a aula ensina a própria plataforma, a tela é captura real ou vem em peças SVG extraídas do editor, com as posições medidas nele. Interface desenhada de memória não entra.</p>
 <div class="note green"><strong>Como fica no piloto dos pais</strong>Helena abre o curso, a família entra pela cena da quinta à noite e a folha do Dedé mostra cinco pedidos “urgentes”. O papel desliza, cobre quatro linhas e a primeira fica legível. A estratégia aparece; a fala explica por que ela ajuda.</div>
 ''')
 

@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { EDISVG_APP } from '../lib/edisvg'
 import { composicao, type Shot, tipos } from './camera'
 import { type Entry, clipId as id } from './catalogo'
-import { isSpark } from './faisca'
+import { isSpark, margemDeEdicao } from './faisca'
 import { art, kit, read, sha, work } from './kit'
 import { lengths, type Sound } from './som'
 import { narrar } from './voz'
@@ -86,6 +86,8 @@ const artItem = z.strictObject({
   pulsar: z.array(time).default([]),
   frente: z.boolean().default(false),
   fundoIntegral: z.literal(true).optional(),
+  // A mão que toca na tela entra e sai pela borda do quadro. Só vale para ela.
+  bordaLivre: z.literal(true).optional(),
   giro: z
     .array(z.strictObject({ de: time, ate: time, voltasPorSegundo: z.number().positive().max(3) }))
     .min(1)
@@ -197,6 +199,7 @@ export const recipe = z.strictObject({
                 'pensar',
                 'surpresa',
                 'comemorar',
+                'pular',
                 'bater-asas',
                 'vestir-meia',
                 'calcar-tenis',
@@ -393,7 +396,7 @@ type Hands = {
 export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
   const meta = inspect(e, r)
   const stops = e.c.eventos.filter((v: any) => v.pausaS)
-  const margin = isSpark(e) ? 1.5 : 0
+  const margin = margemDeEdicao(e)
   const voice = narrar(
     e.take,
     out,
@@ -404,6 +407,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
     isSpark(e) && !!e.c.duracaoEstimadaS,
     margin,
     e.curso === 'olitef-faisca-fundamentos' ||
+      e.curso === 'criacao-de-jogos-faisca' ||
       (e.curso === 'matematica-olimpica-faisca' && e.c.aula >= 3),
   )
   const { at, duration } = voice
@@ -753,7 +757,10 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
           obj.pegada)
       )
         throw Error('O fundo integral precisa ser uma camada fixa de 1920 × 1080 em ' + obj.id)
-      if (b.x < 0 || b.y < 0 || b.x + b.width > 1920 || b.y + b.height > (fundo ? 1080 : 950))
+      if (
+        !obj.bordaLivre &&
+        (b.x < 0 || b.y < 0 || b.x + b.width > 1920 || b.y + b.height > (fundo ? 1080 : 950))
+      )
         warnings.push(obj.id + ': fora da área protegida')
       if (obj.textoPx && (obj.textoPx * obj.escala * 360) / 1920 < 12)
         warnings.push(obj.id + ': texto menor que 12 px no celular')
@@ -797,11 +804,12 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
           throw Error('Movimentos sobrepostos ou fora do intervalo em ' + obj.id)
         check(a, z, obj.id)
         if (
-          m.x < 0 ||
-          m.y < 0 ||
-          m.x + b.width * (m.proporcao ?? ratio) > 1920 ||
-          m.y + b.height * (m.proporcao ?? ratio) > 950 ||
-          Math.min(obj.y + dy, m.y) - m.arco < 0
+          !obj.bordaLivre &&
+          (m.x < 0 ||
+            m.y < 0 ||
+            m.x + b.width * (m.proporcao ?? ratio) > 1920 ||
+            m.y + b.height * (m.proporcao ?? ratio) > 950 ||
+            Math.min(obj.y + dy, m.y) - m.arco < 0)
         )
           throw Error('Trajeto fora da área segura ' + obj.id)
         const nx = m.x - obj.x,
@@ -909,6 +917,9 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
       check(t - 0.22, t, g.ator)
       if (g.pose === 'telhado') check(t - 0.64, t, g.ator)
       if (g.pose === 'dedos-andando') check(t, t + 0.88, g.ator)
+      // Os pés voltam ao chão antes de os braços descerem.
+      if (g.pose === 'pular' && (!g.segundos || g.segundos < 0.55))
+        throw Error('Reserve ao menos 0,55 s para o gesto pular')
       if (g.pose === 'palma') cue('palma', t, r.som.palma)
       if (['bater-asas', 'vestir-meia', 'calcar-tenis'].includes(g.pose)) {
         if (!g.segundos || g.segundos < 1)

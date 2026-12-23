@@ -19,6 +19,7 @@ import type { RoomRuntimeStore } from '../../src/application/rooms/room-runtime.
 import { createApplication, type MultiplayerApplication } from '../../src/composition-root'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import type { CheckpointBlobStore } from '../../src/domain/ports/checkpoint-blob-store.port'
+import type { PlayPeople } from '../../src/domain/ports/play-people.port'
 import type { RoomArtifactSource } from '../../src/domain/ports/room-artifact-source.port'
 import type {
   RoomOriginResolution,
@@ -97,11 +98,16 @@ export function manifestFor(
 export class ManifestPublications implements RoomOriginResolver {
   readonly #items = new Map<
     string,
-    { binding: PublicationBinding; manifest: MultiplayerManifest }
+    { binding: PublicationBinding; manifest: MultiplayerManifest; title?: string }
   >()
-  register(manifest: MultiplayerManifest, overrides: Partial<PublicationBinding> = {}) {
+  /** `title`: o nome do jogo que a fonte conferiu (MP-48; a sala o guarda na criação). */
+  register(
+    manifest: MultiplayerManifest,
+    overrides: Partial<PublicationBinding> = {},
+    title?: string,
+  ) {
     const binding = publicationBinding(overrides)
-    this.#items.set(binding.publicationId, { binding, manifest })
+    this.#items.set(binding.publicationId, { binding, manifest, ...(title ? { title } : {}) })
     return binding
   }
   async resolve(input: {
@@ -118,6 +124,7 @@ export class ManifestPublications implements RoomOriginResolver {
         origin: { kind: 'publication', binding: item.binding },
         ownershipReceiptHash: 'd'.repeat(64),
         manifest: item.manifest,
+        ...(item.title ? { title: item.title } : {}),
       },
     }
   }
@@ -183,6 +190,8 @@ export async function startRooms(
     pythonExecutable?: string
     /** Mundo 3D: o studio-runtime (de mentira, nos testes) e o segredo próprio da foto. */
     worldMap?: { readonly runtimeUrl: string; readonly secret: string }
+    /** MP-47: o apelido e a guarda (o Members de mentira dos testes do responsável). */
+    people?: PlayPeople
   } = {},
 ): Promise<RoomsHarness> {
   const shared = options.rig
@@ -227,6 +236,7 @@ export async function startRooms(
       wrapRuntimeStore: options.wrapRuntimeStore,
       kernel: options.kernel,
       checkpoints: options.checkpoints,
+      ...(options.people ? { people: options.people } : {}),
     },
   )
   try {

@@ -49,7 +49,7 @@ promovido de novo, porque a próxima promoção substitui.
 ## Etapa 0: os arquivos do curso no repositório
 
 Cada curso tem uma pasta em `docs/aulas-interativas/<app>/<curso>/` (por exemplo
-`faisca/o-jardim-secreto/`). O que cada arquivo é e onde ele entra no cadastro:
+`arquivados/o-jardim-secreto/`). O que cada arquivo é e onde ele entra no cadastro:
 
 | Arquivo | O que é | Onde entra |
 | --- | --- | --- |
@@ -284,10 +284,10 @@ competências socioemocionais ficam no painel **Faixa e marcações** do curso, 
   ambiente: faça em staging e de novo em produção, depois da promoção.
 - A fonte fica no repositório. O `README.md` e o `modulos.md` de cada curso dizem a faixa, a área,
   a BNCC e as competências. Quando a faixa tem um arquivo de trilha (por exemplo
-  `docs/aulas-interativas/faixa-faisca/trilha.json`), ele lista também a ordem dos cursos.
+  `docs/aulas-interativas/faisca/criacao-de-jogos/trilha.json`), ele lista também a ordem dos cursos.
 
 Primeiro curso de uma trilha nova: os 7 cursos da Cena Viva na trilha **Criação de Jogos · Faísca**
-(`faixa-faisca/`: oi-gato, toca-que-eu-pulo, o-caminho-da-estrela, de-novo-de-novo, acende-e-apaga,
+(`faisca/criacao-de-jogos/`: oi-gato, toca-que-eu-pulo, o-caminho-da-estrela, de-novo-de-novo, acende-e-apaga,
 pega-tres-estrelas e meu-jogo-na-mesa-3d, nessa ordem).
 
 1. **Importar.** Cadastrar cada curso no Kids do ambiente (Etapa 1, passos 1 a 3, ou o
@@ -321,7 +321,7 @@ pega-tres-estrelas e meu-jogo-na-mesa-3d, nessa ordem).
 ambiente pelo `railway ssh`, como os outros scripts, e lê o arquivo da trilha.
 
 ```bash
-T=docs/aulas-interativas/faixa-faisca/trilha.json
+T=docs/aulas-interativas/faisca/criacao-de-jogos/trilha.json
 EU=<o seu id no Auth>   # obrigatório: quem roda fica como autor das marcações e da trilha
 bun scripts/cursos/trilha-por-faixa.ts inspecionar --trilha $T --ambiente staging --ator $EU   # só leitura: cursos, marcações, trilha e o que mudaria
 bun scripts/cursos/trilha-por-faixa.ts marcar --trilha $T --ambiente staging --ator $EU        # faixa, área, BNCC e competências de cada curso
@@ -359,7 +359,7 @@ Defina uma vez (PowerShell):
 
 ```powershell
 $curso = '--ambiente', 'staging', '--publico', 'kids', '--curso', 'jornada-faisca-missao'
-$arquivos = '--videos', 'C:/Users/<você>/Downloads/O Jardim Secreto/Finalizadas', '--capas', 'docs/aulas-interativas/faisca/o-jardim-secreto/capas-das-aulas'
+$arquivos = '--videos', 'C:/Users/<você>/Downloads/O Jardim Secreto/Finalizadas', '--capas', 'docs/aulas-interativas/arquivados/o-jardim-secreto/capas-das-aulas'
 ```
 
 1. **Inspecionar** (só leitura): o curso pelo slug, as aulas na ordem da grade e o vídeo de cada

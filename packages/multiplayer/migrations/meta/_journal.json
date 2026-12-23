@@ -134,6 +134,13 @@
       "when": 1797957271414,
       "tag": "0018_sponsored_play_guests",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1798032664174,
+      "tag": "0019_supervisao_e_admin",
+      "breakpoints": true
     }
   ]
 }

@@ -9,7 +9,7 @@ import {
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { editable } from './editavel'
-import { isSpark, reviewPoses } from './faisca'
+import { isSpark, margemDeEdicao, reviewPoses } from './faisca'
 import { art, read, sha, work } from './kit'
 import { receive, request } from './mcp'
 import { register } from './medidas'
@@ -122,7 +122,7 @@ function detail(e: Entry, draft = false) {
   return {
     ...stats,
     folder: file,
-    margem: isSpark(e) ? 1.5 : 0,
+    margem: margemDeEdicao(e),
     edicao: preset ? sha(preset) : '',
     spec: JSON.parse(preset || read(model(e))),
     adaptar: isSpark(e) ? reviewPoses(e) : [],

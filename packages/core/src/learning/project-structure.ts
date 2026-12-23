@@ -1,3 +1,4 @@
+import { evaluatesCenaVivaResult } from './cena-viva-result'
 import { evaluatesChangedGamePosition, evaluatesCollectionMemory } from './collection-memory'
 import { evaluatesGameCausality } from './game-causality'
 import { ProjectStructureAnalysisLimitError } from './project-analysis-limit'
@@ -174,7 +175,7 @@ function matchesBlock(
     return false
   }
   let count = 0
-  const stack: { node: unknown; area: string; ancestors: string[] }[] = []
+  const stack: { node: unknown; area: string; ancestors: string[]; hat?: true }[] = []
   for (const root of state.blocks.blocks) {
     if (!record(root) || !enabled(root)) continue
     const area = String(root.type).replace(/^sz_frame_/, '')
@@ -183,14 +184,26 @@ function matchesBlock(
     const extensionArea = /^sz_frame_[a-z0-9]+_[a-z0-9]+$/.test(String(root.type))
     if (!(area in PROJECT_CHECK_AREAS) && root.type !== 'sz_frame_behavior' && !extensionArea)
       continue
-    stack.push({ node: root, area: area === 'behavior' ? 'start' : area, ancestors: [] })
+    stack.push({
+      node: root,
+      area: area === 'behavior' ? 'start' : area,
+      ancestors: [],
+      ...(extensionArea ? { hat: true as const } : {}),
+    })
   }
   while (stack.length && spend()) {
     const current = stack.pop()
     if (!current || !record(current.node)) continue
     const { node, area, ancestors } = current
     // Disabled statements do not disable their following sibling.
-    if (record(node.next)) stack.push({ node: node.next.block, area, ancestors })
+    // O programa de um chapéu de extensão (os "Quando" da Cena Viva) fica EMBAIXO dele, não numa
+    // entrada: para o "dentro de", os comandos dessa fila pertencem ao chapéu.
+    if (record(node.next))
+      stack.push({
+        node: node.next.block,
+        area,
+        ancestors: current.hat ? [...ancestors, String(node.type)] : ancestors,
+      })
     if (!enabled(node)) continue
     const inputs = record(node.inputs) ? node.inputs : {}
     if (
@@ -224,6 +237,7 @@ export function evaluateProjectStructure(
   if (rule.type === 'collectionMemory') return evaluatesCollectionMemory(rule, project)
   if (rule.type === 'changedGamePosition') return evaluatesChangedGamePosition(rule, project)
   if (rule.type === 'gameCausality') return evaluatesGameCausality(rule, project)
+  if (rule.type === 'cenaVivaResult') return evaluatesCenaVivaResult(rule, project)
   if (rule.type === 'usesBlock')
     return matchesBlock(rule, project.blocksState, valueBlockTypes, fieldMatcher)
   const ir = record(project.ir) ? project.ir : {}

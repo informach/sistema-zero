@@ -1,6 +1,7 @@
 """Confere os roteiros de produção e a fala copiável da fonte única dos cursos."""
 import json
 import re
+import subprocess
 import sys
 import unicodedata
 from pathlib import Path
@@ -14,12 +15,9 @@ FALA = re.compile(r'\*\*Fala para ElevenLabs:\*\*\s*\n```text\r?\n([\s\S]*?)\r?\
 # distinguida para a contagem de manifestos e para recusar travessão na fala.
 PASTA_PAIS = 'pais'
 AULAS_DAS_CRIANCAS = 72
-# Faixa Faísca da Cena Viva (C7, 07/12/2026): os manifestos saem do gerador como rascunhos
-# importáveis no admin, com o vídeo planejado e sem roteiro de produção, porque a narração fica
-# com a equipe. Fora de CURSOS_POR_PREFIXO pelo mesmo motivo. Quando a equipe escrever o roteiro
-# de uma aula, ele passa a ser conferido aqui como os demais.
-PASTA_FAIXA_FAISCA = 'faixa-faisca'
-RASCUNHOS_DA_FAIXA_FAISCA = 7
+# A Cena Viva tem um roteiro por curso, com quatro clipes por aula.
+CENA_VIVA = ROOT / 'faisca' / 'criacao-de-jogos'
+CURSOS_CENA_VIVA = 7
 TAGS = set(json.loads((Path(__file__).resolve().parent / 'qa/direcoes-voz.json').read_text(encoding='utf-8')))
 NA_TELA = re.compile(r'^\*\*Na tela:\*\*\s*(.+)$', re.M)
 # Como o EdiAula separa as frases do Na tela e acha a fala que cada uma espera (ESPEC-ROTEIRO, seção 9).
@@ -147,19 +145,23 @@ def audit(path):
 
 if __name__ == '__main__':
     prefix = sys.argv[1] if len(sys.argv) > 1 else ''
-    paths = sorted(p for p in ROOT.glob('*/*/*.manifesto.json') if not prefix or p.name.startswith(prefix))
-    faixa = [p for p in paths if p.parent.parent.name == PASTA_FAIXA_FAISCA]
-    criancas = [p for p in paths if p.parent.parent.name not in (PASTA_PAIS, PASTA_FAIXA_FAISCA)]
-    if not paths or (not prefix and len(criancas) != AULAS_DAS_CRIANCAS):
+    paths = sorted(p for p in ROOT.glob('*/*/*.manifesto.json') if p.name.startswith(prefix))
+    faixa = sorted(p for p in CENA_VIVA.glob('*/*.manifesto.json') if p.name.startswith(prefix))
+    criancas = [p for p in paths if p.parent.parent.name != PASTA_PAIS]
+    if not (paths or faixa) or (not prefix and len(criancas) != AULAS_DAS_CRIANCAS):
         raise SystemExit(f'ERRO: quantidade de manifestos inesperada: {len(criancas)} das crianças ({len(paths)} no total)')
-    if not prefix and len(faixa) != RASCUNHOS_DA_FAIXA_FAISCA:
+    if not prefix and len(faixa) != CURSOS_CENA_VIVA:
         raise SystemExit(f'ERRO: quantidade de manifestos inesperada na faixa Faísca: {len(faixa)}')
-    rascunhos = [p for p in faixa if not p.with_name(p.name.replace('.manifesto.json', '.roteiro.md')).exists()]
-    paths = [p for p in paths if p not in rascunhos]
-    if rascunhos:
-        print(len(rascunhos), 'rascunhos da faixa Faísca sem roteiro (narração com a equipe)')
     all_errors = []
     total = 0
+    if faixa:
+        # O validador de produção compara as falas, as cenas e os manifestos dos sete cursos.
+        producao = CENA_VIVA / 'producao-flat2d'
+        resultado = subprocess.run([sys.executable, str(producao / 'conferir.py')])
+        if resultado.returncode:
+            all_errors.append('Confira os roteiros de Criação de Jogos da Faísca.')
+        else:
+            total += len(json.loads((producao / 'cenas.json').read_text(encoding='utf-8'))['clipes'])
     for path in paths:
         errors, summary = audit(path)
         if summary:
@@ -168,5 +170,5 @@ if __name__ == '__main__':
         all_errors.extend(errors)
     for error in all_errors:
         print('ERRO:', error)
-    print('TOTAL:', total, 'clipes;', len(paths), 'aulas;', len(all_errors), 'erros')
+    print('TOTAL:', total, 'clipes;', len(paths) + len(faixa), 'aulas;', len(all_errors), 'erros')
     raise SystemExit(bool(all_errors))

@@ -12,6 +12,7 @@ import {
   Gamepad2,
   History,
   Inbox,
+  Joystick,
   Library,
   LifeBuoy,
   type LucideIcon,
@@ -51,7 +52,7 @@ export interface NavItem {
    * Chip de CONTAGEM na sidebar (o que espera a equipe): dado puro; quem resolve
    * o número é o `professor-counts-store` (a sidebar só liga chave → count).
    */
-  badgeKey?: 'caixa' | 'moderacao'
+  badgeKey?: 'caixa' | 'moderacao' | 'multiplayer'
   /**
    * O item aparece no menu reduzido do professor (melhoria do admin, Lote 16), com outro destino
    * quando a tela dele é outra (a Caixa dele são as dúvidas das aulas; os cursos são os dele).
@@ -181,6 +182,15 @@ export const NAV_GROUPS: NavGroup[] = [
         // Trilhas por faixa (U4): o Tema do mês (o desafio do Mural) mora nas abas da Comunidade.
         alsoMatch: ['/admin/professor/desafio'],
         badgeKey: 'moderacao',
+      },
+      // MP-48: as salas de jogo abertas, as denúncias das crianças e o uso. A equipe lê; encerrar
+      // e decidir pedem a moderação (a borda e o serviço conferem). O chip: denúncias abertas.
+      {
+        label: 'Multiplayer',
+        href: '/admin/conteudo/multiplayer',
+        icon: Joystick,
+        match: '/admin/conteudo/multiplayer',
+        badgeKey: 'multiplayer',
       },
       { label: 'Como fazer', href: '/admin/como-fazer', icon: LifeBuoy },
       { label: 'Jogo', href: '/admin/jogo', icon: Gamepad2 },

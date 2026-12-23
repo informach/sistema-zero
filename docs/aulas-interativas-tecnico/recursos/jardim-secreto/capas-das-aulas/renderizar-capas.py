@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 
 RAIZ = Path(__file__).resolve().parents[5]
 PASTA = RAIZ / "tmp" / "capas-jardim"
-SAIDA = RAIZ / "docs" / "aulas-interativas" / "faisca" / "o-jardim-secreto" / "capas-das-aulas"
+SAIDA = RAIZ / "docs" / "aulas-interativas" / "arquivados" / "o-jardim-secreto" / "capas-das-aulas"
 CHROME = next(p for p in [Path("C:/Program Files/Google/Chrome/Application/chrome.exe"), Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")] if p.exists())
 
 SAIDA.mkdir(parents=True, exist_ok=True)

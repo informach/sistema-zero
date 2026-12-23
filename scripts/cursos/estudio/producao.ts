@@ -278,6 +278,7 @@ if (import.meta.main) {
         'estimar',
         'voz',
         'ensaio',
+        'filme-mudo',
         'montar',
         'filme',
         'lote',
@@ -301,7 +302,11 @@ if (import.meta.main) {
           if (cmd === 'voz') await build(e, true)
           target = await remote(e, cmd === 'voz' ? Number(rest[0]) : undefined)
         } else if (cmd === 'filme') target = await film(e)
-        else if (cmd === 'quadros') {
+        else if (cmd === 'filme-mudo') {
+          const { folder } = paths(e, true)
+          if (!folder) throw Error('Rode o ensaio antes do filme mudo')
+          target = await render(e.key, true, folder, true)
+        } else if (cmd === 'quadros') {
           const folder = paths(e, false).folder
           if (!folder) throw Error('Monte o projeto antes de gerar quadros')
           await render(e.key, false, folder)

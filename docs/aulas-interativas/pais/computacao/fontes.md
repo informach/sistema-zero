@@ -4,4 +4,4 @@ O [Complemento à BNCC de Computação](https://basenacionalcomum.mec.gov.br/ima
 
 - As aulas 1 a 15 partem da [Oficina do Bairro](../../realizador/computacao/roteiros/BNCC.md). A formação usa as habilidades do Ensino Médio como referência de aprofundamento para adultos e EJA.
 - As aulas 16 a 21 retomam a progressão da Educação Infantil ao Ensino Médio. O [mapa de cada aula](nativo/referencias-bncc.json) associa o código da habilidade ao texto de referência.
-- Os casos e as alternativas do [simulado](../../../aulas-interativas-tecnico/avaliacoes-adultas/computacao-responsaveis.txt) são autorais. A nota avalia a formação do adulto. Consulte os [critérios de acompanhamento](../../computacao/formacoes.md) para observar a prática.
+- Os casos e as alternativas do [simulado](../../../aulas-interativas-tecnico/avaliacoes-adultas/computacao-responsaveis.txt) são autorais. A nota avalia a formação do adulto. Consulte os [critérios de acompanhamento](../../../aulas-interativas-tecnico/computacao/formacoes.md) para observar a prática.

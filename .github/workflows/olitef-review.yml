@@ -23,12 +23,12 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Contratos nativos e regressões focais
         run: |
-          python docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais/revisar_bancos.py
-          python docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais/revisar_linguagem.py --apply
-          bun --no-env-file docs/aulas-interativas/educacao-financeira/_producao/preparar-laboratorios.ts
-          python docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais/nativo.py
-          bun --no-env-file docs/aulas-interativas/educacao-financeira/_producao/praticas-adultos/gerar.ts
-          bun --no-env-file docs/aulas-interativas/educacao-financeira/_producao/verificar-nativo.ts
+          python docs/aulas-interativas-tecnico/educacao-financeira/_producao/fontes-editoriais/revisar_bancos.py
+          python docs/aulas-interativas-tecnico/educacao-financeira/_producao/fontes-editoriais/revisar_linguagem.py --apply
+          bun --no-env-file docs/aulas-interativas-tecnico/educacao-financeira/_producao/preparar-laboratorios.ts
+          python docs/aulas-interativas-tecnico/educacao-financeira/_producao/fontes-editoriais/nativo.py
+          bun --no-env-file docs/aulas-interativas-tecnico/educacao-financeira/_producao/praticas-adultos/gerar.ts
+          bun --no-env-file docs/aulas-interativas-tecnico/educacao-financeira/_producao/verificar-nativo.ts
           bun --no-env-file docs/aulas-interativas-tecnico/avaliacoes-adultas/gerar.ts --check
           bun --no-env-file test docs/aulas-interativas-tecnico/avaliacoes-adultas/simulados.test.ts
           bun --no-env-file test packages/core/tests/activity-illustration.test.ts packages/members/tests/unit/band-tracks.test.ts docs/aulas-interativas-tecnico/qa/curso-para-pais.test.ts docs/aulas-interativas-tecnico/qa/materiais-sem-texto.test.ts
@@ -40,7 +40,7 @@ jobs:
           python -m pip install python-docx markdown 'fonttools[woff]' pillow pymupdf playwright
           python -m playwright install --with-deps chromium
           mkdir -p ~/.local/share/fonts
-          cp docs/aulas-interativas/educacao-financeira/_producao/fontes/*.ttf ~/.local/share/fonts/
+          cp docs/aulas-interativas-tecnico/educacao-financeira/_producao/fontes/*.ttf ~/.local/share/fonts/
           fc-cache -f
       - name: Construir e conferir os materiais a partir do repositório
         shell: bash
@@ -48,7 +48,7 @@ jobs:
           export SZ_CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright;p=sync_playwright().start();print(p.chromium.executable_path);p.stop()')
           export SZ_FINANCE_REPO="$GITHUB_WORKSPACE"
           export SZ_FINANCE_BUILD_DIR="$GITHUB_WORKSPACE/.cache/educacao-financeira"
-          SOURCE=docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais
+          SOURCE=docs/aulas-interativas-tecnico/educacao-financeira/_producao/fontes-editoriais
           python "$SOURCE/construir.py" preparar
           python "$SOURCE/construir.py" derivados
           python "$SOURCE/revisar_linguagem.py" --apply --build
@@ -73,7 +73,7 @@ jobs:
           name: educacao-financeira-${{ github.sha }}
           path: |
             docs/aulas-interativas/*/educacao-financeira
-            docs/aulas-interativas/educacao-financeira
+            docs/aulas-interativas-tecnico/educacao-financeira
             .cache/educacao-financeira/autoria/qa-*/relatorio.json
             .cache/educacao-financeira/autoria/qa-documentos/*prancha*.png
             .cache/educacao-financeira/autoria/qa-documentos/*/pagina-003.png

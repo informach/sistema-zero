@@ -1,7 +1,7 @@
 """Storyboards da Matemática do Visionário em flat 2D (contrato: docs/propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 
 A fala e a folha nascem juntas, frase a frase, na fonte do curso:
-`docs/aulas-interativas/matematica-olimpica/producao/visionario_video/` (cada segmento `F` é um trecho da fala
+`docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/` (cada segmento `F` é um trecho da fala
 com a sua linha: plano, imagem, atuação, o que fica parado, função, mecanismo, alvo e pausa; os figurinos e os
 cenários têm a descrição em `FIGURINOS` e `CENARIOS`). Este script só lê essa fonte, a fala já gerada
 (`curso-editorial.json`) e o jogo dos manifestos, e escreve os storyboards, o `cenas.json`, o README do acervo e as
@@ -22,7 +22,7 @@ from pathlib import Path
 PASTA = Path(__file__).resolve().parent
 CURSO = PASTA.parent
 ROOT = CURSO.parents[3]
-PRODUCAO = CURSO.parents[1] / 'matematica-olimpica' / 'producao'
+PRODUCAO = CURSO.parents[2] / 'aulas-interativas-tecnico' / 'matematica-olimpica' / 'producao'
 JOGOS = ROOT / 'packages/member-shell/src/components/activity-library/games/explorador'
 sys.path.insert(0, str(PRODUCAO))
 sys.path.insert(0, str(ROOT / 'docs/propostas/aulas-animadas-2026-12-21'))
@@ -140,17 +140,17 @@ def readme(aulas, clipes, fontes):
         '| `../vozes/zappy-videos.elevenlabs.txt`, `../vozes/dede-videos.elevenlabs.txt`, `../vozes/debinha-videos.elevenlabs.txt` | As falas do Zappy, do Dedé e da Debinha nos vídeos, cada uma na voz de quem fala, uma por bloco, na ordem dos clipes |',
         '',
         '## A fonte: fala e folha juntas\n',
-        'A fala e a folha do storyboard nascem juntas, frase a frase, em [`visionario_video/`](../../../matematica-olimpica/producao/visionario_video/__init__.py) (' + ', '.join(f'`m{m}.py` aulas {r.start} a {r.stop - 1}' for m, r in MODULOS.items()) + '). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. `Z(...)` é a fala do Zappy, com a voz dele. Os figurinos e os cenários têm a descrição na própria fonte (`FIGURINOS`, `CENARIOS`), e cada aula guarda também o `rever` dos dois momentos do jogo. O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos. Para mudar uma frase ou uma cena:\n',
+        'A fala e a folha do storyboard nascem juntas, frase a frase, em [`visionario_video/`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/__init__.py) (' + ', '.join(f'`m{m}.py` aulas {r.start} a {r.stop - 1}' for m, r in MODULOS.items()) + '). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. `Z(...)` é a fala do Zappy, com a voz dele. Os figurinos e os cenários têm a descrição na própria fonte (`FIGURINOS`, `CENARIOS`), e cada aula guarda também o `rever` dos dois momentos do jogo. O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos. Para mudar uma frase ou uma cena:\n',
         '```powershell',
-        '# 1. editar o segmento em docs/aulas-interativas/matematica-olimpica/producao/visionario_video/mN.py',
-        'python docs/aulas-interativas/matematica-olimpica/producao/visionario_video/checar.py --sem-core   # a fonte contra o jogo',
-        'python docs/aulas-interativas/matematica-olimpica/producao/visionario_video/rever_no_core.py       # o "No vídeo:" no core',
-        'python docs/aulas-interativas/matematica-olimpica/producao/gerar_conteudo.py --faixa visionario',
+        '# 1. editar o segmento em docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/mN.py',
+        'python docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/checar.py --sem-core   # a fonte contra o jogo',
+        'python docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/rever_no_core.py       # o "No vídeo:" no core',
+        'python docs/aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py --faixa visionario',
         'python docs/aulas-interativas/visionario/matematica-olimpica/producao-flat2d/storyboards.py',
         'bunx biome format --write docs/aulas-interativas/visionario/matematica-olimpica/producao-flat2d/cenas.json',
         'python docs/aulas-interativas/visionario/matematica-olimpica/producao-flat2d/conferir.py',
         '# só conferir, sem escrever:',
-        'python docs/aulas-interativas/matematica-olimpica/producao/gerar_conteudo.py --faixa visionario --check',
+        'python docs/aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py --faixa visionario --check',
         '```\n',
         'O `--faixa visionario` regera só o Visionário (curso-editorial, roteiros, falas e manifestos), roda o `faca-voce-visionario.ts`, atualiza a linha do Visionário no `catalogo-cursos.json` e formata os JSON. Não toca nas outras faixas, na apostila, no README do curso, no `modulos.md` nem no `fontes.md`. Se a frase mudada é citada no Rever do jogo, o `checar.py` acusa: troque o `rever` da aula na fonte e rode o `rever_no_core.py`, que leva o texto para `packages/core/src/activity-games/explorador/rever-do-visionario.ts`. O Realizador parte dos protótipos (`AULAS_VISIONARIO_BASE`) e não muda com isso. O jogo de cada aula (o caso próprio do Visionário) está em `packages/core/src/activity-games/explorador/wv1-casos.ts` a `wv8-casos.ts`.\n',
         '## Como cada clipe funciona\n',
@@ -169,7 +169,7 @@ def readme(aulas, clipes, fontes):
         f'A bancada de projeto do Laboratório de ideias vira dois componentes. O **quadro de fronteira** tem três áreas fixas, sempre na mesma ordem e posição, com os rótulos **Afirmação**, **Casos** e **Condição**: a afirmação geral entra na primeira área, os casos testados vão para a segunda (o que só confirma ganha um tique, o que derruba a afirmação ganha um contorno e a afirmação é riscada, nunca apagada), e a condição que a salva ocupa a terceira, pulsando vazia durante a pausa. Aparece em {len(quadro)} clipes: {", ".join(quadro)}. A **prova em linhas** é um quadro branco com linhas numeradas, escritas uma de cada vez; a linha que usa uma condição sem dizer ganha contorno, e a correção entra ao lado, sem apagar a original. Aparece em {len(prova)} clipes: {", ".join(prova)}. Nos planos de comparação, os dois métodos ocupam metades fixas do quadro, com a mesma escala e o mesmo estado inicial, e só o lado em discussão se mexe.\n',
         *secao_das_vozes(fontes, chaves, montar),
         '## Elenco e figurino\n',
-        'O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2d/edisvg/`) já tem a Helena e o Dedé e a Debinha na versão Visionário (15 a 17 anos), de frente, com rig completo, e o Zappy na arte oficial. Como manda a [identidade dos personagens](../../../matematica-olimpica/IDENTIDADE-E-PERSONAGENS.md), são adolescentes mais velhos, reconhecíveis, com postura e contexto adequados à autonomia do perfil: a identidade é o rosto, o cabelo e os óculos, mais a cor-assinatura (azul e tênis vermelho no Dedé, rosa na Debinha). O figurino é uma camada do rig e muda pela idade, pelo sexo e pela função da cena (jaqueta e blazer, uniforme do Ensino Médio, roupa de trabalho ou de treino); o cabelo e os óculos nunca mudam.\n',
+        'O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2d/edisvg/`) já tem a Helena e o Dedé e a Debinha na versão Visionário (15 a 17 anos), de frente, com rig completo, e o Zappy na arte oficial. Como manda a [identidade dos personagens](../../../../aulas-interativas-tecnico/matematica-olimpica/IDENTIDADE-E-PERSONAGENS.md), são adolescentes mais velhos, reconhecíveis, com postura e contexto adequados à autonomia do perfil: a identidade é o rosto, o cabelo e os óculos, mais a cor-assinatura (azul e tênis vermelho no Dedé, rosa na Debinha). O figurino é uma camada do rig e muda pela idade, pelo sexo e pela função da cena (jaqueta e blazer, uniforme do Ensino Médio, roupa de trabalho ou de treino); o cabelo e os óculos nunca mudam.\n',
         '| Figurino | Quem | Roupa | Aulas | Situação no acervo |', '| --- | --- | --- | --- | --- |',
     ]
     for fig in sorted(uso_fig, key=lambda f: (FIGURINOS[f][0] != 'Helena', FIGURINOS[f][0], f)):

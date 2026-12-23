@@ -11,7 +11,7 @@ import { artesDoProjeto, Cena } from '../../../../scripts/cursos/lib/edisvg'
 
 export const curso = {
   slug: 'jornada-faisca-base-3d',
-  pasta: 'docs/aulas-interativas/faisca/a-ilha-do-farol',
+  pasta: 'docs/aulas-interativas/arquivados/a-ilha-do-farol',
 }
 
 /** Passos de caminhada: de `de` a `ate` (deslocamento em y), com um pequeno quique a cada passo. */
@@ -30,7 +30,7 @@ export const animacoes = [
     titulo: 'Sua aventura em três dimensões',
     montar() {
       const arte = artesDoProjeto(
-        'docs/aulas-interativas/faisca/desafio-primeiro-jogo/projeto-final.szproject.json',
+        'docs/aulas-interativas/arquivados/desafio-primeiro-jogo/projeto-final.szproject.json',
       )
       const c = new Cena({
         chave: 'ilha-do-farol-m1',

@@ -8,7 +8,7 @@ import { ALGARISMOS_MAXIMOS, type Correcao, EM_BRANCO, type Questao, type Simula
 
 /**
  * Os 25 jogos do Básico do Construtor, na ordem do mapa (jogo NN = aula NN do curso). A mesma
- * lista de `docs/aulas-interativas/construtor/matematica-olimpica/bibliotecas/mapa-basico.json`
+ * lista de `docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/mapa-basico.json`
  * (o teste confere) e dos jogos de `community-kids/public/mat-construtor/mapa.js`.
  */
 export const JOGOS_DO_CONSTRUTOR_BASICO: readonly string[] = [

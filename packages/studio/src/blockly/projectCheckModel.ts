@@ -409,11 +409,13 @@ export function projectCheckAuthoring(workspace: unknown) {
       for (let index = 0; index < queue.length && !found; index++) {
         const state = queue[index]
         if (!state) continue
-        // Dentro de um bloco vale o "dentro de"; embaixo dele, não (é a mesma sequência).
+        // Dentro de um bloco vale o "dentro de"; embaixo dele, não (é a mesma sequência). A exceção é
+        // o chapéu que começa o programa (os "Quando" da Cena Viva): a fila embaixo é o programa dele.
         const nested = state.inside || state.block.type === within
+        const below = state.inside || (state.block === frame && frame.type === within)
         const steps = [
           ...children(state.block).map((child) => ({ block: child, inside: nested })),
-          ...followers(state.block).map((child) => ({ block: child, inside: state.inside })),
+          ...followers(state.block).map((child) => ({ block: child, inside: below })),
         ]
         for (const step of steps) {
           if (step.block.type === type && (!within || step.inside)) {
@@ -475,6 +477,10 @@ export function projectCheckAuthoring(workspace: unknown) {
       return project.kind !== 'pro' && blocksEnabled && extensions.has('game-2d')
         ? []
         : ['Este objetivo precisa de um projeto com blocos e a extensão Jogo 2D.']
+    if (rule.type === 'cenaVivaResult')
+      return project.kind !== 'pro' && blocksEnabled && extensions.has('cena-viva')
+        ? []
+        : ['Este objetivo precisa de um projeto com blocos e a extensão Cena Viva.']
     // Etapa 2 (18/10/2026): as ideias de programação também são lidas no CÓDIGO. No Pro elas
     // sempre valem (e "usar um bloco" nunca: não há blocos); com a Ponte a criança pode digitá-las.
     if (project.kind === 'pro')

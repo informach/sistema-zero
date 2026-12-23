@@ -9,7 +9,7 @@ ROOT = HERE.parents[2]
 
 
 def render(out, data):
-    font = ROOT / 'docs/aulas-interativas/matematica-olimpica/assets/fontes/Nunito.woff2'
+    font = ROOT / 'docs/aulas-interativas-tecnico/matematica-olimpica/assets/fontes/Nunito.woff2'
     engine = ROOT / 'packages/member-shell/src/components/activity-library/games/explorador/oficina-simulador.ts'
     with tempfile.TemporaryDirectory() as tmp:
         entry = Path(tmp)/'oficina.ts'

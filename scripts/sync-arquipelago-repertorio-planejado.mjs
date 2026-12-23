@@ -7,9 +7,9 @@ const output = new URL(
   root,
 )
 const sources = [
-  ['faisca/desafio-primeiro-jogo', 'noob', 'base2d'],
-  ['faisca/a-ilha-do-farol', 'noob', 'base3d'],
-  ['faisca/o-jardim-secreto', 'noob', 'mission'],
+  ['arquivados/desafio-primeiro-jogo', 'noob', 'base2d'],
+  ['arquivados/a-ilha-do-farol', 'noob', 'base3d'],
+  ['arquivados/o-jardim-secreto', 'noob', 'mission'],
   ['construtor/nave-contra-asteroides', 'coder', 'base2d'],
   ['inventor/corre-dino', 'hacker', 'base2d'],
 ]

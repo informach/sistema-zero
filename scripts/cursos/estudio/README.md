@@ -138,6 +138,10 @@ bun scripts/cursos/estudio/editavel.ts ensaio olitef-faisca-fundamentos 1
 5. Use **Montar com voz**. Em **Conferir trecho**, escolha até 30 segundos. Confira cortes, respirações, visemas e gestos em velocidade normal e lenta. Para uma conferência opcional, **MP4 para conferência** gera um filme do clipe.
 6. Entregue o ZIP editável. **Copiar para Projetos** também guarda uma cópia local com arquivos de apoio. O kit de design contém ilustrações, personagens e paleta. Ele não contém a montagem da aula.
 
+## Vídeos que se passam no Estúdio da Cena Viva
+
+Para os cursos de Criação de Jogos da Faísca, a tela do editor existe em peças SVG extraídas dele. O passo a passo, as regras e os dois clipes de modelo estão em [Criação de Jogos · produção](../../../docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/README.md). O comando `filme-mudo` gera um vídeo do ensaio sem voz, para conferir gesto e câmera antes de gravar.
+
 ## Revisão 9
 
 Na sala de pilotos, abra **Conferir os gestos dos 13 avatares**. O recorte mostra Helena e Debinha no primeiro filme a ¼ da velocidade. Use **Movimento** para conferir 25 quadros de cada personagem. Observe a passagem dos punhos por fora dos cachos, o enquadramento das mãos, a continuidade das mangas e a descida. Na primeira parte, confira também os instantes 26,6 s e 30,2 s. Ao alterar uma silhueta, rode `bun scripts/cursos/estudio/gestos.ts` e os testes. Preserve o contato das palmas e a posição de repouso quando alterar outro gesto.
@@ -209,6 +213,8 @@ Pedido e estimar operam sobre um clipe. O transporte MCP direto da CLI usa ELEVE
 Para regenerar os desenhos, edite as fontes em art/aulas/flat-2d. Execute gerar-prototipos.py, preparar-edisvg.ts e depois python -B scripts/cursos/estudio/cenas.py. Esta última etapa também gera as peças de arte.py. Os dois HTML da proposta possuem SVGs incorporados. Proteja alterações manuais antes de regenerar pelos scripts gerar-html.py e gerar-revisao.py. O comando bun scripts/cursos/estudio/perfis.ts atualiza a galeria de perfis.
 
 O alinhamento usa MFA 3.3.7 e os [modelos de português](https://github.com/MontrealCorpusTools/mfa-models/releases) de McAuliffe e Sonderegger, v2.0.0a, CC BY 4.0. Na pasta .cache/estudio-aulas ficam acoustic-portuguese_mfa.zip, dictionary-portuguese_brazil_mfa.dict e g2p-portuguese_brazil_mfa.zip. O ambiente local pt usa MAMBA_ROOT_PREFIX em mfa-edi no perfil do usuário. Preserve os arquivos de voz e os registros de geração ao transferir a produção.
+
+Antes de montar, compare as palavras alinhadas com o som. O MFA às vezes marca silêncio onde há voz, e a boca ficaria fechada durante a fala. Rode de novo com `--soltar` (`alinha.py TOMADA --soltar`), que devolve esse trecho às palavras vizinhas. Quando uma palavra cai do lado errado de uma pausa, corte ali: `7.05:18` alinha as 18 primeiras palavras até 7,05 s. O corte fica no começo da pausa. O teste é `python scripts/cursos/estudio/solta_fala_teste.py`.
 
 ### Gravações para responsáveis
 

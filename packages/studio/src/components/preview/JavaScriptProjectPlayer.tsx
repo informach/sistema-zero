@@ -5,6 +5,7 @@ import { forwardRef, useCallback, useEffect, useRef, useState } from 'react'
 import type { Project } from '#core'
 import { renderProjectToPreviewDocAsync } from '#preview'
 import { useProGameStorage } from '../../modes/pro/useProGameStorage'
+import { CENA_VIVA_WAIT_FLAG_HINT } from '../../official-extensions/cena-viva/stageHint'
 import type { PreviewSecurityProfile } from '../../preview/csp'
 import { type StudioPlayerOriginAdapter, validateIsolatedPreviewUrl } from './playerOriginAdapter'
 
@@ -59,6 +60,11 @@ export interface StudioProjectPlayerProps {
   tabIndex?: number
   style?: CSSProperties
   onError?: () => void
+  /**
+   * O jogo da Cena Viva abre PARADO e só começa no toque da bandeira verde. Os outros jogos
+   * ignoram: eles não têm a bandeira no palco.
+   */
+  waitForFlag?: boolean
   /** Carregamento do documento jogável, sem contar o placeholder. */
   onReady?: () => void
 }
@@ -89,6 +95,7 @@ export const JavaScriptProjectPlayer = forwardRef<HTMLIFrameElement, StudioProje
       tabIndex,
       style,
       onError,
+      waitForFlag = false,
       onReady,
     }: StudioProjectPlayerProps,
     ref: Ref<HTMLIFrameElement>,
@@ -199,6 +206,10 @@ export const JavaScriptProjectPlayer = forwardRef<HTMLIFrameElement, StudioProje
         const nextDoc = await renderProjectToPreviewDocAsync(project, {
           parentOrigin: resolvedParentOrigin || undefined,
           securityProfile,
+          trustedScripts:
+            waitForFlag && project.installedExtensions?.some(({ id }) => id === 'cena-viva')
+              ? [CENA_VIVA_WAIT_FLAG_HINT]
+              : undefined,
         })
         let nextUrl: string | undefined
         if (originAdapter) {
@@ -240,7 +251,7 @@ export const JavaScriptProjectPlayer = forwardRef<HTMLIFrameElement, StudioProje
         abortController.abort()
         if (activeUrl) release(activeUrl)
       }
-    }, [project, parentOrigin, securityProfile, originAdapter, published])
+    }, [project, parentOrigin, securityProfile, originAdapter, published, waitForFlag])
 
     const loading =
       loadState.status === 'loading' ||

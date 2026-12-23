@@ -8,23 +8,23 @@ import sys
 from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[4]
 WORK = ROOT / 'tmp' / 'pdfs' / 'desafio-farol'
-OUTPUT = ROOT / 'docs/aulas-interativas/faisca/desafio-primeiro-jogo/passo-a-passo-do-projeto.pdf'
+OUTPUT = ROOT / 'docs/aulas-interativas/arquivados/desafio-primeiro-jogo/passo-a-passo-do-projeto.pdf'
 
 def main():
     global WORK, OUTPUT
     curso = sys.argv[1] if len(sys.argv) > 1 else 'desafio-farol'
     # Cursos que usam a mesma receita e passam pela mesma conferência (gerador em recursos/<curso>/).
     outros = {
-        'cade-todo-mundo': 'docs/aulas-interativas/faisca/cade-todo-mundo/passo-a-passo-do-projeto.pdf',
+        'cade-todo-mundo': 'docs/aulas-interativas/arquivados/cade-todo-mundo/passo-a-passo-do-projeto.pdf',
         'transformando-o-vilao-em-aliado': 'docs/aulas-interativas/pais/transformando-o-vilao-em-aliado/apostila.pdf',
-        'ilha-farol': 'docs/aulas-interativas/faisca/a-ilha-do-farol/passo-a-passo-do-projeto.pdf',
+        'ilha-farol': 'docs/aulas-interativas/arquivados/a-ilha-do-farol/passo-a-passo-do-projeto.pdf',
         # Os cursos do Faísca refeitos na receita em 23/11/2026.
-        'moedas-no-caminho': 'docs/aulas-interativas/faisca/poder-moedas-no-caminho/passo-a-passo-do-projeto.pdf',
-        'o-segredo-da-cabana': 'docs/aulas-interativas/faisca/poder-o-segredo-da-cabana/passo-a-passo-do-projeto.pdf',
-        'a-ponte-apressada': 'docs/aulas-interativas/faisca/poder-a-ponte-apressada/passo-a-passo-do-projeto.pdf',
-        'meu-primeiro-desenho': 'docs/aulas-interativas/faisca/meu-primeiro-desenho-no-pinta/passo-a-passo-do-projeto.pdf',
-        'o-bau-dos-simbolos': 'docs/aulas-interativas/faisca/poder-o-bau-dos-simbolos/passo-a-passo-do-projeto.pdf',
-        'jardim-secreto': 'docs/aulas-interativas/faisca/o-jardim-secreto/passo-a-passo-do-projeto.pdf',
+        'moedas-no-caminho': 'docs/aulas-interativas/arquivados/poder-moedas-no-caminho/passo-a-passo-do-projeto.pdf',
+        'o-segredo-da-cabana': 'docs/aulas-interativas/arquivados/poder-o-segredo-da-cabana/passo-a-passo-do-projeto.pdf',
+        'a-ponte-apressada': 'docs/aulas-interativas/arquivados/poder-a-ponte-apressada/passo-a-passo-do-projeto.pdf',
+        'meu-primeiro-desenho': 'docs/aulas-interativas/arquivados/meu-primeiro-desenho-no-pinta/passo-a-passo-do-projeto.pdf',
+        'o-bau-dos-simbolos': 'docs/aulas-interativas/arquivados/poder-o-bau-dos-simbolos/passo-a-passo-do-projeto.pdf',
+        'jardim-secreto': 'docs/aulas-interativas/arquivados/o-jardim-secreto/passo-a-passo-do-projeto.pdf',
         # O extra do Construtor "A Tartaruga" (29/11/2026), o primeiro curso em Python.
         'a-tartaruga': 'docs/aulas-interativas/construtor/a-tartaruga/passo-a-passo-do-projeto.pdf',
         # O extra do Construtor "Minha primeira peça" (29/11/2026), o primeiro contato com o Molda.

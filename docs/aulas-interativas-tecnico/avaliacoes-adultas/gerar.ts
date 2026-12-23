@@ -39,7 +39,7 @@ const formacoes = [
   },
   {
     fonte: 'financeira-educadores',
-    pasta: 'educadores/educacao-financeira/nativo',
+    pasta: 'professores/educacao-financeira/nativo',
     curso: 'educacao-financeira-realizador-educadores',
     area: 'Educação financeira',
     objetivo:
@@ -54,7 +54,7 @@ const formacoes = [
   },
   {
     fonte: 'computacao-educadores',
-    pasta: 'educadores/computacao/nativo',
+    pasta: 'professores/computacao/nativo',
     curso: 'computacao-realizador-educadores',
     area: 'Computação',
     objetivo: 'Planejar intervenções e interpretar evidências de pensamento computacional.',

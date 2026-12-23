@@ -23,4 +23,4 @@ Fontes vetoriais: [prototipos.json](../../../art/aulas/flat-2d/prototipos.json).
 
 ## Construção
 
-Grupos hierárquicos, pivôs, mãos por pose (repouso, apresentar, apontar; palma e mãos ao alto entram antes do piloto 1), pálpebras e pupilas, sobrancelhas e dez poses de boca alinhadas. Vistas novas são desenhadas, nunca espelhadas. Capturas da plataforma entram como mídia; personagens, diagramas, analogias e objetos são vetoriais.
+Grupos hierárquicos, pivôs, mãos por pose (repouso, apresentar, apontar; palma e mãos ao alto entram antes do piloto 1), pálpebras e pupilas, sobrancelhas e dez poses de boca alinhadas. Vistas novas são desenhadas, nunca espelhadas. Capturas da plataforma entram como mídia, e o Estúdio da Cena Viva entra em peças SVG extraídas do editor; personagens, diagramas, analogias e objetos são vetoriais.

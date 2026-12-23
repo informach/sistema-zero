@@ -1,7 +1,10 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "lib": ["ESNext", "DOM", "DOM.Iterable"]
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    // MP-48: o ensaio das telas (`tests/e2e/supervision-stack.ts`) usa o BFF de verdade do Admin,
+    // escrito com o atalho `@/` do próprio Admin.
+    "paths": { "@/*": ["../admin/src/*"] }
   },
   "include": ["tests", "../../scripts/multiplayer"]
 }

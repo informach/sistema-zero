@@ -136,13 +136,13 @@ A fonte é `roteiros/curso.json` (fala em `script`, voz em `voiceTags`, Na tela 
 
 ```bash
 python docs/aulas-interativas/realizador/educacao-financeira/producao-flat2d/aplicar_revisao_20261222.py
-python docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais/faisca_derivados.py --faixa realizador
-(cd docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais && python faisca_pratica.py --realizador)
+python docs/aulas-interativas-tecnico/educacao-financeira/_producao/fontes-editoriais/faisca_derivados.py --faixa realizador
+(cd docs/aulas-interativas-tecnico/educacao-financeira/_producao/fontes-editoriais && python faisca_pratica.py --realizador)
 node_modules/.bin/biome format --write docs/aulas-interativas/realizador/educacao-financeira/roteiros/faca-voce.json docs/aulas-interativas/realizador/educacao-financeira/nativo/aula-*.manifesto.json
 python docs/aulas-interativas/realizador/educacao-financeira/producao-flat2d/gerar_storyboards.py
 python docs/aulas-interativas/realizador/educacao-financeira/producao-flat2d/conferir.py
 python docs/aulas-interativas/realizador/educacao-financeira/producao-flat2d/alinhar_prerequisitos.py
-bun docs/aulas-interativas/realizador/educacao-financeira/bibliotecas/gerar-jogos.ts
+bun docs/aulas-interativas/realizador/bibliotecas/educacao-financeira/gerar-jogos.ts
 cd packages/core && bun test tests/aulas-realizador-financas.test.ts
 ```
 

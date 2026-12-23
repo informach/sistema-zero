@@ -13,7 +13,7 @@ import {
   courseServesSession,
   distributionChoiceRefusal,
 } from '../../../packages/members/src/domain/course/course-distribution'
-import catalogo from '../../aulas-interativas/computacao/_producao/catalogo-nativo.json'
+import catalogo from '../computacao/_producao/catalogo-nativo.json'
 
 const raiz = resolve(import.meta.dir, '../../..')
 const ler = (path: string) => JSON.parse(readFileSync(resolve(raiz, path), 'utf8'))

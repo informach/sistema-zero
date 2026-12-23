@@ -16,17 +16,17 @@ import {
   publicInteractiveBlock,
   sectionCompletionIssues,
 } from '../../../packages/core/src/learning'
-import { withMaterials } from '../../aulas-interativas/matematica-olimpica/producao/apoios'
-import { comFacaVoceArquiteto } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-arquiteto'
-import { comFacaVoceConstrutor } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-construtor'
-import { comFacaVoceExplorador } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-explorador'
-import { comFacaVoce } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-faisca'
-import { comFacaVoceInventor } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-inventor'
-import { comFacaVoceRealizador } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-realizador'
-import { comFacaVoceVisionario } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-visionario'
+import { withMaterials } from '../matematica-olimpica/producao/apoios'
+import { comFacaVoceArquiteto } from '../matematica-olimpica/producao/faca-voce-arquiteto'
+import { comFacaVoceConstrutor } from '../matematica-olimpica/producao/faca-voce-construtor'
+import { comFacaVoceExplorador } from '../matematica-olimpica/producao/faca-voce-explorador'
+import { comFacaVoce } from '../matematica-olimpica/producao/faca-voce-faisca'
+import { comFacaVoceInventor } from '../matematica-olimpica/producao/faca-voce-inventor'
+import { comFacaVoceRealizador } from '../matematica-olimpica/producao/faca-voce-realizador'
+import { comFacaVoceVisionario } from '../matematica-olimpica/producao/faca-voce-visionario'
 
 const root = resolve(import.meta.dir, '../../..')
-const common = resolve(root, 'docs/aulas-interativas/matematica-olimpica')
+const common = resolve(root, 'docs/aulas-interativas-tecnico/matematica-olimpica')
 const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'))
 const catalog = read(resolve(common, 'catalogo-cursos.json')) as {
   band: string
@@ -38,7 +38,7 @@ test('matemática: todos os rascunhos portáteis também passam pelo contrato re
   let files = 0
   for (const course of catalog.filter((course) => !['pais', 'professores'].includes(course.band))) {
     for (const folder of [
-      'bibliotecas/importacao',
+      '../bibliotecas/matematica-olimpica/importacao',
       'experiencias/nativas',
       'simulados/importacao',
     ]) {
@@ -306,7 +306,7 @@ test('matemática: toda etapa publicada encontra atividades de sua própria faix
   const adapted: string[] = []
   const adult: string[] = []
   const routes = read(
-    resolve(common, '../realizador/matematica-olimpica/simulados/percursos.json'),
+    resolve(root, 'docs/aulas-interativas/realizador/matematica-olimpica/simulados/percursos.json'),
   ) as { atividadeNativa: string; questoes: number; discursivo: boolean }[]
   expect(routes).toHaveLength(6)
   expect(new Set(routes.map((route) => route.atividadeNativa)).size).toBe(6)

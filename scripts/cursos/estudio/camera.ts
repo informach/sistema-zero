@@ -8,6 +8,8 @@ export const composicao = z.strictObject({
   dy: z.number().default(0),
   escala: z.number().min(0.1).max(4).default(1),
   ocultar: z.boolean().default(false),
+  // Com ocultar: some e volta num corte, mesmo quando a câmera entra ou sai devagar.
+  firme: z.literal(true).optional(),
 })
 export const tipos = [
   'medio-da-professora',
@@ -32,6 +34,35 @@ export type Shot = {
 }
 
 type Key = [number, number]
+
+/**
+ * Os pontos de uma peça que aparece e some inteira, num quadro só. Conta em quadros inteiros:
+ * `fim - 1/fps` podia arredondar para o MESMO quadro do fim, e a peça se apagava devagar desde a
+ * entrada (no Oi, Gato!, a meia sumia assim que chegava ao pé).
+ */
+export function trocaSeca(start: number, end: number, duration: number, fps: number): Key[][] {
+  const entra = Math.round(fps * start)
+  const sai = Math.round(fps * end)
+  return [
+    ...(start > 0
+      ? [
+          [
+            [0, 0],
+            [(entra - 1) / fps, 0],
+            [entra / fps, 100],
+          ] as Key[],
+        ]
+      : []),
+    ...(end < duration
+      ? [
+          [
+            [(sai - 1) / fps, 100],
+            [sai / fps, 0],
+          ] as Key[],
+        ]
+      : []),
+  ]
+}
 export function cameraKeys(shots: Shot[], fps: number, frames: number, layer?: string) {
   const keys = new Map<number, number[]>()
   const base = [0, 0, 1, 1, 100]
@@ -50,11 +81,17 @@ export function cameraKeys(shots: Shot[], fps: number, frames: number, layer?: s
         ? [block.dx, block.dy, block.escala, block.escala, block.ocultar ? 0 : 100]
         : base
     // Um corte troca o quadro inteiro sem interpolação e sem um flash do geral.
-    if (start < first) keys.set(start, base)
+    // Quem está `firme` some e volta num corte: não aparece aos poucos enquanto a câmera anda.
+    const firme = block?.firme
+    if (firme && start && !keys.has(start - 1)) keys.set(start - 1, base)
+    if (start < first) keys.set(start, firme ? values : base)
     else if (first && !keys.has(first - 1)) keys.set(first - 1, base)
     keys.set(first, values)
     keys.set(last === end ? last - 1 : last, values)
-    if (end < frames || end > last) keys.set(end, base)
+    if (firme && end > last) {
+      keys.set(end - 1, values)
+      if (end < frames) keys.set(end, base)
+    } else if (end < frames || end > last) keys.set(end, base)
     free = end
   }
   const result = new Map<string, Key[]>()

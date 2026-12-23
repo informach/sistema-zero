@@ -19,7 +19,7 @@ for (const level of ['basico', 'intermediario', 'avancado'] as const)
       const tier = level === 'basico' ? 'inventor' : (`inventor-${level}` as const)
       const file = resolve(
         import.meta.dirname,
-        '../../../docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-' +
+        '../../../docs/aulas-interativas/inventor/bibliotecas/educacao-financeira/importacao/educacao-financeira-inventor-' +
           level +
           '-jogos-03.biblioteca.json',
       )

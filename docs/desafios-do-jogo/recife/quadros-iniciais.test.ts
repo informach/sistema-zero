@@ -25,10 +25,10 @@ const blocos = (curso: string): string[] => {
   return dados.allowBlocks ?? dados.blocks ?? dados['2d']
 }
 const faisca = new Set([
-  ...blocos('faisca/cade-todo-mundo'),
-  ...blocos('faisca/a-ilha-do-farol'),
-  ...blocos('faisca/desafio-primeiro-jogo'),
-  ...blocos('faisca/o-jardim-secreto'),
+  ...blocos('arquivados/cade-todo-mundo'),
+  ...blocos('arquivados/a-ilha-do-farol'),
+  ...blocos('arquivados/desafio-primeiro-jogo'),
+  ...blocos('arquivados/o-jardim-secreto'),
 ])
 const construtor = new Set([...faisca, ...blocos('construtor/nave-contra-asteroides')])
 const inventor = new Set([...construtor, ...blocos('inventor/corre-dino')])

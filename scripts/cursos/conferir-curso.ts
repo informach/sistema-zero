@@ -8,7 +8,7 @@
  * docs/operations/cursos-passo-a-passo.md.
  *
  *   bun scripts/cursos/conferir-curso.ts --ambiente staging --publico kids --curso jornada-faisca-missao \
- *     --pasta docs/aulas-interativas/faisca/o-jardim-secreto [--provisorio] [--confirmo-producao]
+ *     --pasta docs/aulas-interativas/arquivados/o-jardim-secreto [--provisorio] [--confirmo-producao]
  *   --provisorio: logo depois do cadastro (Etapa 1), cobra o vídeo provisório de 2 s no lugar do final
  */
 import { createHash } from 'node:crypto'

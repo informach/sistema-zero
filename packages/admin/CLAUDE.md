@@ -1,5 +1,23 @@
 # CLAUDE.md — @sistemazero/admin
 
+
+## Conteúdo › Multiplayer (MP-48, 23/12/2026)
+
+Proposta `docs/propostas/multiplayer-mp45-48-2026-12-23` (pranchas Admin-Salas, Admin-Denuncias e
+Admin-Uso). Três abas em rotas: `/admin/conteudo/multiplayer` (Salas), `/denuncias` e `/uso`.
+- **BFF só com o cadastrado:** `/api/admin/multiplayer/[...path]` passa só as cinco operações de
+  `lib/multiplayer-admin-route-policy.ts` (`rooms`, `reports`, `usage` por GET; `rooms/:id/close` e
+  `reports/:id/decision` por POST). O resto é 404 aqui. Ler é `isTeamRole`; agir é `canWriteRole`
+  (a borda e o serviço conferem de novo). As respostas saem conferidas pelo contrato
+  `@sistemazero/core/multiplayer/admin-rooms` e com os nomes reais em `people` (Auth em lote).
+- **Motivo obrigatório** (3 a 500): o serviço de salas guarda o motivo, quem e quando
+  (`moderation_decisions`); a borda registra a ação na Auditoria (`multiplayer-admin-room-close`,
+  `multiplayer-admin-report-decision`).
+- **Sem o Multiplayer no ambiente** (a borda responde 404), a tela diz que o serviço não está
+  ligado e o chip do menu (denúncias abertas) não aparece.
+- O nome do jogo não viaja até o Admin (a sala guarda só o id do projeto): a coluna mostra
+  "Jogo de <autor>" e o motor. A busca filtra a página carregada (até 100 salas, "Carregar mais").
+
 ## "Para quem cria" e o trabalho da faixa nas entregas (18/12/2026, Visionário)
 
 Plano "Pinta e Molda do Visionário", seções 5 e 6 (decisões dela: campos novos no Admin agora; a
