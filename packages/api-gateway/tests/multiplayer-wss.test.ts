@@ -920,7 +920,7 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
     }
   })
 
-  test('rotas HTTP só da equipe (construção), com token interno, sem nova tentativa e com teto de corpo', () => {
+  test('rotas HTTP de conta ativa (sem a trava da equipe), com token interno, sem nova tentativa e com teto de corpo', () => {
     const multiplayer = multiplayerGatewayFromEnv(env, resilience, () => {})
     if (!multiplayer) throw new Error('borda do Multiplayer ausente')
     expect(multiplayer.service.retry?.maxRetries).toBe(0)
@@ -945,10 +945,8 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
       '/multiplayer/v1/rooms/:roomId/seats',
     ])
     for (const route of multiplayer.routes) {
-      expect(route.authorize).toEqual({
-        roles: ['superadmin', 'admin', 'staff'],
-        statuses: ['active'],
-      })
+      // Sem a trava da equipe (22/12/2026): a borda exige conta ativa; quem joga é o serviço.
+      expect(route.authorize).toEqual({ statuses: ['active'] })
       expect(route.retries).toBe(0)
       expect(route.rateLimit?.by).toBe('principal')
       expect(route.transforms).toContainEqual({

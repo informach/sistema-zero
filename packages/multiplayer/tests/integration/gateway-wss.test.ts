@@ -265,7 +265,7 @@ describe.skipIf(!enabled)('MP-20: o socket passa pela borda de verdade', () => {
     await joined.leave(true)
   }, 60_000)
 
-  test('o WSS não contorna o RBAC: sem JWT da equipe não há bilhete; X-Auth de fora não vale', async () => {
+  test('o WSS não contorna a identidade: sem JWT não há bilhete; reserva alheia e X-Auth de fora não valem', async () => {
     const host = new GatewayPlayer(gatewayA.url)
     const room = await host.openRoom(harness)
     const seat = await host.post<{ seat: { reservationId: string } }>(
@@ -273,13 +273,15 @@ describe.skipIf(!enabled)('MP-20: o socket passa pela borda de verdade', () => {
       { generation: room.generation },
     )
     expect(seat.status).toBe(201)
-    // Quem não é da equipe não chega ao serviço.
+    // Sem a trava da equipe (22/12/2026), quem não é da equipe chega ao serviço, mas a reserva de
+    // outra pessoa não vira bilhete: quem decide é o serviço.
     const customer = new GatewayPlayer(gatewayA.url, teamActor('customer'))
-    const refused = await customer.post(`/multiplayer/v1/rooms/${room.roomId}/connect`, {
-      generation: room.generation,
-      reservationId: seat.body.seat.reservationId,
-    })
-    expect(refused.status).toBe(403)
+    const refused = await customer.post<{ upgradeTicket?: string }>(
+      `/multiplayer/v1/rooms/${room.roomId}/connect`,
+      { generation: room.generation, reservationId: seat.body.seat.reservationId },
+    )
+    expect(refused.status).toBeGreaterThanOrEqual(400)
+    expect(refused.body.upgradeTicket).toBeUndefined()
     // Sem JWT nenhum.
     const anonymous = await fetch(`${gatewayA.url}/multiplayer/v1/rooms/${room.roomId}/connect`, {
       method: 'POST',

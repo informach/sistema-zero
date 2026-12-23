@@ -98,9 +98,17 @@ function dropGateway(ms: number) {
  * `c`/`d`): uma pessoa só hospeda uma sala por vez, e a sala de um navegador não pode barrar o
  * outro.
  */
-const people: Record<string, MultiplayerActor> = Object.fromEntries(
-  ['a', 'b', 'c', 'd'].map((name) => [name, teamActor()]),
-)
+const people = new Map<string, MultiplayerActor>()
+/** A pessoa do ensaio pelo nome (uma letra), criada na primeira vez: cada caso usa a sua dupla. */
+function personNamed(name: string): MultiplayerActor | null {
+  if (!/^[a-z]$/.test(name)) return null
+  let actor = people.get(name)
+  if (!actor) {
+    actor = teamActor()
+    people.set(name, actor)
+  }
+  return actor
+}
 
 /**
  * A cópia guardada na conta de cada pessoa, uma por projeto do editor dela (o id é o que o editor
@@ -221,7 +229,17 @@ function bff(actor: MultiplayerActor) {
     socketUrl: () => gateway.url,
   })
 }
-const routes = Object.fromEntries(Object.entries(people).map(([name, actor]) => [name, bff(actor)]))
+const routes = new Map<string, ReturnType<typeof bff>>()
+function routesOf(name: string) {
+  const actor = personNamed(name)
+  if (!actor) return null
+  let person = routes.get(name)
+  if (!person) {
+    person = bff(actor)
+    routes.set(name, person)
+  }
+  return person
+}
 
 const cors = {
   'access-control-allow-origin': editorOrigin,
@@ -249,7 +267,7 @@ const server = Bun.serve({
         pessoa?: string
         project?: { id?: unknown; formatVersion?: unknown } & Record<string, unknown>
       } | null
-      const actor = people[body?.pessoa ?? '']
+      const actor = personNamed(body?.pessoa ?? '')
       const project = body?.project
       if (
         !actor ||
@@ -268,7 +286,7 @@ const server = Bun.serve({
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors })
     if (request.headers.get('origin') !== editorOrigin)
       return new Response('origem', { status: 403 })
-    const person = routes[request.headers.get('x-pessoa-do-ensaio') ?? '']
+    const person = routesOf(request.headers.get('x-pessoa-do-ensaio') ?? '')
     if (!person) return new Response('pessoa', { status: 401, headers: cors })
     // O pedido como chega ao BFF do app: o mesmo corpo e os cabeçalhos que ele lê.
     const forwarded = new Request(`https://kids.staging.sistemazero.test${url.pathname}`, {
