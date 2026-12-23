@@ -1,137 +1,735 @@
 {
-  "oi-gato": {
-    "oi-gato-selo-rodando": [803.05, 101, 108.14, 34],
-    "oi-gato-selo-parado": [803.05, 101, 94.89, 34],
-    "oi-gato-base": [0, 0, 1280, 800],
-    "oi-gato-fantasma": [154, 112, 196, 84],
-    "oi-gato-palco": [719.44, 149, 561, 385],
-    "cena": [747.72, 263.25, 0.4275],
-    "oi-gato-gaveta-quando-botao": [22, 115, 86, 86],
-    "oi-gato-gaveta-quando": [130, 88, 319.39, 712],
-    "oi-gato-gaveta-mover-botao": [22, 219, 86, 86],
-    "oi-gato-gaveta-mover": [130, 88, 372.81, 712],
-    "oi-gato-bloco-00-comecar": [153.0, 111.0, 276.4, 80.0],
-    "oi-gato-bloco-01-andar": [153.0, 181.0, 365.82, 84.0],
-    "oi-gato-bloco-02-pular": [153.0, 255.0, 140.19, 75.0],
-    "oi-gato-menu-casas": [145, 264, 568, 116],
-    "oi-gato-menu-setas": [185, 264, 312, 312]
-  },
-  "toca-que-eu-pulo": {
-    "toca-que-eu-pulo-selo-rodando": [803.05, 101, 108.14, 34],
-    "toca-que-eu-pulo-selo-parado": [803.05, 101, 94.89, 34],
-    "toca-que-eu-pulo-base": [0, 0, 1280, 800],
-    "toca-que-eu-pulo-palco": [719.44, 149, 561, 385],
-    "cena": [747.72, 263.25, 0.4275],
-    "toca-que-eu-pulo-gaveta-quando-botao": [22, 115, 86, 86],
-    "toca-que-eu-pulo-gaveta-quando": [130, 88, 314.75, 712],
-    "toca-que-eu-pulo-gaveta-mover-botao": [22, 219, 86, 86],
-    "toca-que-eu-pulo-gaveta-mover": [130, 88, 183.19, 712],
-    "toca-que-eu-pulo-gaveta-jeito-botao": [22, 323, 86, 86],
-    "toca-que-eu-pulo-gaveta-jeito": [130, 88, 246.12, 712],
-    "toca-que-eu-pulo-gaveta-som-botao": [22, 427, 86, 86],
-    "toca-que-eu-pulo-gaveta-som": [130, 88, 259.98, 712],
-    "toca-que-eu-pulo-bloco-00-tocar": [153.0, 111.0, 271.76, 80.0],
-    "toca-que-eu-pulo-bloco-01-pular": [153.0, 181.0, 140.19, 75.0],
-    "toca-que-eu-pulo-bloco-02-som": [153.0, 246.0, 216.99, 84.0],
-    "toca-que-eu-pulo-bloco-03-cara": [153.0, 320.0, 203.13, 84.0],
-    "toca-que-eu-pulo-menu-sons": [102, 403, 410, 116],
-    "toca-que-eu-pulo-menu-carinhas": [102, 403, 410, 116]
-  },
-  "o-caminho-da-estrela": {
-    "o-caminho-da-estrela-selo-rodando": [803.05, 101, 108.14, 34],
-    "o-caminho-da-estrela-selo-parado": [803.05, 101, 94.89, 34],
-    "o-caminho-da-estrela-base": [0, 0, 1280, 800],
-    "o-caminho-da-estrela-palco": [719.44, 149, 561, 385],
-    "cena": [747.72, 263.25, 0.4275],
-    "o-caminho-da-estrela-gaveta-mover-botao": [22, 219, 86, 86],
-    "o-caminho-da-estrela-gaveta-mover": [130, 88, 372.81, 712],
-    "o-caminho-da-estrela-bloco-00-comecar": [153.0, 111.0, 276.4, 80.0],
-    "o-caminho-da-estrela-bloco-01-andar": [153.0, 181.0, 329.82, 84.0],
-    "o-caminho-da-estrela-bloco-02-andar": [153.0, 255.0, 329.82, 84.0],
-    "o-caminho-da-estrela-bloco-03-andar": [153.0, 329.0, 329.82, 84.0],
-    "o-caminho-da-estrela-bloco-04-encostar": [153.0, 523.0, 403.68, 80.0],
-    "o-caminho-da-estrela-bloco-05-som": [153.0, 593.0, 216.99, 84.0],
-    "o-caminho-da-estrela-bloco-06-cara": [153.0, 667.0, 203.13, 84.0]
-  },
-  "de-novo-de-novo": {
-    "de-novo-de-novo-selo-rodando": [803.05, 101, 108.14, 34],
-    "de-novo-de-novo-selo-parado": [803.05, 101, 94.89, 34],
-    "de-novo-de-novo-base": [0, 0, 1280, 800],
-    "de-novo-de-novo-palco": [719.44, 149, 561, 385],
-    "cena": [747.72, 263.25, 0.4275],
-    "de-novo-de-novo-gaveta-mover-botao": [22, 219, 86, 86],
-    "de-novo-de-novo-gaveta-mover": [130, 88, 183.19, 712],
-    "de-novo-de-novo-gaveta-som-botao": [22, 323, 86, 86],
-    "de-novo-de-novo-gaveta-som": [130, 88, 306.69, 712],
-    "de-novo-de-novo-gaveta-repetir-e-decidir-botao": [22, 427, 86, 86],
-    "de-novo-de-novo-gaveta-repetir-e-decidir": [130, 88, 301.88, 712],
-    "de-novo-de-novo-bloco-00-comecar": [153.0, 111.0, 276.4, 80.0],
-    "de-novo-de-novo-bloco-01-repetir": [153.0, 181.0, 258.88, 181.0],
-    "de-novo-de-novo-bloco-02-pular": [169.0, 255.0, 140.19, 75.0],
-    "de-novo-de-novo-bloco-03-nota": [153.0, 352.0, 269.69, 84.0],
-    "de-novo-de-novo-menu-vezes": [198, 435, 312, 116]
-  },
-  "acende-e-apaga": {
-    "acende-e-apaga-selo-rodando": [803.05, 101, 108.14, 34],
-    "acende-e-apaga-selo-parado": [803.05, 101, 94.89, 34],
-    "acende-e-apaga-base": [0, 0, 1280, 800],
-    "acende-e-apaga-palco": [719.44, 149, 561, 385],
-    "cena": [747.72, 263.25, 0.4275],
-    "acende-e-apaga-gaveta-quando-botao": [22, 115, 86, 86],
-    "acende-e-apaga-gaveta-quando": [130, 88, 350, 712],
-    "acende-e-apaga-gaveta-mover-botao": [22, 219, 86, 86],
-    "acende-e-apaga-gaveta-mover": [130, 88, 183.19, 712],
-    "acende-e-apaga-gaveta-jeito-botao": [22, 323, 86, 86],
-    "acende-e-apaga-gaveta-jeito": [130, 88, 253.3, 712],
-    "acende-e-apaga-bloco-00-comecar": [153.0, 111.0, 276.4, 80.0],
-    "acende-e-apaga-bloco-01-luz": [153.0, 181.0, 196.3, 84.0],
-    "acende-e-apaga-bloco-02-tocar": [153.0, 347.0, 271.76, 80.0],
-    "acende-e-apaga-bloco-03-luz": [153.0, 417.0, 210.3, 84.0],
-    "acende-e-apaga-bloco-04-acender": [153.0, 583.0, 307.01, 80.0],
-    "acende-e-apaga-bloco-05-pular": [153.0, 653.0, 140.19, 75.0],
-    "acende-e-apaga-bloco-06-cara": [153.0, 718.0, 203.13, 84.0]
-  },
-  "pega-tres-estrelas": {
-    "pega-tres-estrelas-selo-rodando": [803.05, 101, 108.14, 34],
-    "pega-tres-estrelas-selo-parado": [803.05, 101, 94.89, 34],
-    "pega-tres-estrelas-base": [0, 0, 1280, 800],
-    "pega-tres-estrelas-palco": [719.44, 149, 561, 385],
-    "cena": [747.72, 263.25, 0.4275],
-    "pega-tres-estrelas-gaveta-som-botao": [22, 427, 86, 86],
-    "pega-tres-estrelas-gaveta-som": [130, 88, 259.98, 712],
-    "pega-tres-estrelas-gaveta-cena-botao": [22, 635, 86, 86],
-    "pega-tres-estrelas-gaveta-cena": [130, 88, 302.86, 712],
-    "pega-tres-estrelas-bloco-00-encostar": [153.0, 111.0, 403.68, 80.0],
-    "pega-tres-estrelas-bloco-01-andar": [153.0, 181.0, 329.82, 84.0],
-    "pega-tres-estrelas-bloco-02-estrela": [153.0, 255.0, 259.86, 75.0],
-    "pega-tres-estrelas-bloco-03-som": [153.0, 320.0, 216.99, 84.0],
-    "pega-tres-estrelas-bloco-04-comecar": [153.0, 523.0, 276.4, 80.0],
-    "pega-tres-estrelas-bloco-05-repetir": [153.0, 593.0, 258.88, 255.0],
-    "pega-tres-estrelas-bloco-06-andar": [169.0, 667.0, 329.82, 84.0],
-    "pega-tres-estrelas-bloco-07-pular": [169.0, 741.0, 140.19, 75.0],
-    "pega-tres-estrelas-bloco-08-juntar": [153.0, 988.0, 369.75, 84.0],
-    "pega-tres-estrelas-bloco-09-cara": [153.0, 1062.0, 203.13, 84.0],
-    "pega-tres-estrelas-bloco-10-fim": [153.0, 1136.0, 119.7, 67.0]
-  },
-  "meu-jogo-na-mesa-3d": {
-    "meu-jogo-na-mesa-3d-selo-rodando": [803.05, 101, 108.14, 34],
-    "meu-jogo-na-mesa-3d-selo-parado": [803.05, 101, 94.89, 34],
-    "meu-jogo-na-mesa-3d-base": [0, 0, 1280, 800],
-    "meu-jogo-na-mesa-3d-palco": [719.44, 149, 561, 385],
-    "cena": [747.72, 263.25, 0.4275],
-    "meu-jogo-na-mesa-3d-gaveta-quando-botao": [22, 115, 86, 86],
-    "meu-jogo-na-mesa-3d-gaveta-quando": [130, 88, 446.67, 712],
-    "meu-jogo-na-mesa-3d-gaveta-mover-botao": [22, 219, 86, 86],
-    "meu-jogo-na-mesa-3d-gaveta-mover": [130, 88, 372.81, 712],
-    "meu-jogo-na-mesa-3d-bloco-00-encostar": [153.0, 111.0, 403.68, 80.0],
-    "meu-jogo-na-mesa-3d-bloco-01-estrela": [153.0, 181.0, 259.86, 75.0],
-    "meu-jogo-na-mesa-3d-bloco-02-som": [153.0, 246.0, 216.99, 84.0],
-    "meu-jogo-na-mesa-3d-bloco-03-comecar": [153.0, 435.0, 276.4, 80.0],
-    "meu-jogo-na-mesa-3d-bloco-04-andar": [153.0, 505.0, 329.82, 84.0],
-    "meu-jogo-na-mesa-3d-bloco-05-andar": [153.0, 579.0, 329.82, 84.0],
-    "meu-jogo-na-mesa-3d-bloco-06-tocar": [153.0, 759.0, 271.76, 80.0],
-    "meu-jogo-na-mesa-3d-bloco-07-repetir": [153.0, 829.0, 258.88, 181.0],
-    "meu-jogo-na-mesa-3d-bloco-08-pular": [169.0, 903.0, 140.19, 75.0],
-    "meu-jogo-na-mesa-3d-bloco-09-cara": [153.0, 1000.0, 203.13, 84.0]
-  }
+ "oi-gato": {
+  "oi-gato-selo-rodando": [
+   803.05,
+   101,
+   108.14,
+   34
+  ],
+  "oi-gato-selo-parado": [
+   803.05,
+   101,
+   94.89,
+   34
+  ],
+  "oi-gato-base": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "oi-gato-fantasma": [
+   154,
+   112,
+   196,
+   84
+  ],
+  "oi-gato-palco": [
+   719.44,
+   149,
+   561,
+   385
+  ],
+  "cena": [
+   747.72,
+   263.25,
+   0.4275
+  ],
+  "oi-gato-gaveta-quando-botao": [
+   22,
+   115,
+   86,
+   86
+  ],
+  "oi-gato-gaveta-quando": [
+   130,
+   88,
+   319.39,
+   712
+  ],
+  "oi-gato-gaveta-mover-botao": [
+   22,
+   219,
+   86,
+   86
+  ],
+  "oi-gato-gaveta-mover": [
+   130,
+   88,
+   372.81,
+   712
+  ],
+  "oi-gato-bloco-00-comecar": [
+   153.0,
+   111.0,
+   276.4,
+   80.0
+  ],
+  "oi-gato-bloco-01-andar": [
+   153.0,
+   181.0,
+   365.82,
+   84.0
+  ],
+  "oi-gato-bloco-02-pular": [
+   153.0,
+   255.0,
+   140.19,
+   75.0
+  ],
+  "oi-gato-menu-casas": [
+   145,
+   264,
+   568,
+   116
+  ],
+  "oi-gato-menu-setas": [
+   185,
+   264,
+   312,
+   312
+  ]
+ },
+ "toca-que-eu-pulo": {
+  "toca-que-eu-pulo-selo-rodando": [
+   803.05,
+   101,
+   108.14,
+   34
+  ],
+  "toca-que-eu-pulo-selo-parado": [
+   803.05,
+   101,
+   94.89,
+   34
+  ],
+  "toca-que-eu-pulo-base": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "toca-que-eu-pulo-palco": [
+   719.44,
+   149,
+   561,
+   385
+  ],
+  "cena": [
+   747.72,
+   263.25,
+   0.4275
+  ],
+  "toca-que-eu-pulo-gaveta-quando-botao": [
+   22,
+   115,
+   86,
+   86
+  ],
+  "toca-que-eu-pulo-gaveta-quando": [
+   130,
+   88,
+   314.75,
+   712
+  ],
+  "toca-que-eu-pulo-gaveta-mover-botao": [
+   22,
+   219,
+   86,
+   86
+  ],
+  "toca-que-eu-pulo-gaveta-mover": [
+   130,
+   88,
+   183.19,
+   712
+  ],
+  "toca-que-eu-pulo-gaveta-jeito-botao": [
+   22,
+   323,
+   86,
+   86
+  ],
+  "toca-que-eu-pulo-gaveta-jeito": [
+   130,
+   88,
+   246.12,
+   712
+  ],
+  "toca-que-eu-pulo-gaveta-som-botao": [
+   22,
+   427,
+   86,
+   86
+  ],
+  "toca-que-eu-pulo-gaveta-som": [
+   130,
+   88,
+   259.98,
+   712
+  ],
+  "toca-que-eu-pulo-bloco-00-tocar": [
+   153.0,
+   111.0,
+   271.76,
+   80.0
+  ],
+  "toca-que-eu-pulo-bloco-01-pular": [
+   153.0,
+   181.0,
+   140.19,
+   75.0
+  ],
+  "toca-que-eu-pulo-bloco-02-som": [
+   153.0,
+   246.0,
+   216.99,
+   84.0
+  ],
+  "toca-que-eu-pulo-bloco-03-cara": [
+   153.0,
+   320.0,
+   203.13,
+   84.0
+  ],
+  "toca-que-eu-pulo-menu-sons": [
+   102,
+   403,
+   410,
+   116
+  ],
+  "toca-que-eu-pulo-menu-carinhas": [
+   102,
+   403,
+   410,
+   116
+  ]
+ },
+ "o-caminho-da-estrela": {
+  "o-caminho-da-estrela-selo-rodando": [
+   803.05,
+   101,
+   108.14,
+   34
+  ],
+  "o-caminho-da-estrela-selo-parado": [
+   803.05,
+   101,
+   94.89,
+   34
+  ],
+  "o-caminho-da-estrela-base": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "o-caminho-da-estrela-palco": [
+   719.44,
+   149,
+   561,
+   385
+  ],
+  "cena": [
+   747.72,
+   263.25,
+   0.4275
+  ],
+  "o-caminho-da-estrela-gaveta-mover-botao": [
+   22,
+   219,
+   86,
+   86
+  ],
+  "o-caminho-da-estrela-gaveta-mover": [
+   130,
+   88,
+   372.81,
+   712
+  ],
+  "o-caminho-da-estrela-bloco-00-comecar": [
+   153.0,
+   111.0,
+   276.4,
+   80.0
+  ],
+  "o-caminho-da-estrela-bloco-01-andar": [
+   153.0,
+   181.0,
+   329.82,
+   84.0
+  ],
+  "o-caminho-da-estrela-bloco-02-andar": [
+   153.0,
+   255.0,
+   329.82,
+   84.0
+  ],
+  "o-caminho-da-estrela-bloco-03-andar": [
+   153.0,
+   329.0,
+   329.82,
+   84.0
+  ],
+  "o-caminho-da-estrela-bloco-04-encostar": [
+   153.0,
+   523.0,
+   403.68,
+   80.0
+  ],
+  "o-caminho-da-estrela-bloco-05-som": [
+   153.0,
+   593.0,
+   216.99,
+   84.0
+  ],
+  "o-caminho-da-estrela-bloco-06-cara": [
+   153.0,
+   667.0,
+   203.13,
+   84.0
+  ]
+ },
+ "de-novo-de-novo": {
+  "de-novo-de-novo-selo-rodando": [
+   803.05,
+   101,
+   108.14,
+   34
+  ],
+  "de-novo-de-novo-selo-parado": [
+   803.05,
+   101,
+   94.89,
+   34
+  ],
+  "de-novo-de-novo-base": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "de-novo-de-novo-palco": [
+   719.44,
+   149,
+   561,
+   385
+  ],
+  "cena": [
+   747.72,
+   263.25,
+   0.4275
+  ],
+  "de-novo-de-novo-gaveta-mover-botao": [
+   22,
+   219,
+   86,
+   86
+  ],
+  "de-novo-de-novo-gaveta-mover": [
+   130,
+   88,
+   183.19,
+   712
+  ],
+  "de-novo-de-novo-gaveta-som-botao": [
+   22,
+   323,
+   86,
+   86
+  ],
+  "de-novo-de-novo-gaveta-som": [
+   130,
+   88,
+   306.69,
+   712
+  ],
+  "de-novo-de-novo-gaveta-repetir-e-decidir-botao": [
+   22,
+   427,
+   86,
+   86
+  ],
+  "de-novo-de-novo-gaveta-repetir-e-decidir": [
+   130,
+   88,
+   301.88,
+   712
+  ],
+  "de-novo-de-novo-bloco-00-comecar": [
+   153.0,
+   111.0,
+   276.4,
+   80.0
+  ],
+  "de-novo-de-novo-bloco-01-repetir": [
+   153.0,
+   181.0,
+   258.88,
+   181.0
+  ],
+  "de-novo-de-novo-bloco-02-pular": [
+   169.0,
+   255.0,
+   140.19,
+   75.0
+  ],
+  "de-novo-de-novo-bloco-03-nota": [
+   153.0,
+   352.0,
+   269.69,
+   84.0
+  ],
+  "de-novo-de-novo-menu-vezes": [
+   198,
+   435,
+   312,
+   116
+  ]
+ },
+ "acende-e-apaga": {
+  "acende-e-apaga-selo-rodando": [
+   803.05,
+   101,
+   108.14,
+   34
+  ],
+  "acende-e-apaga-selo-parado": [
+   803.05,
+   101,
+   94.89,
+   34
+  ],
+  "acende-e-apaga-base": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "acende-e-apaga-palco": [
+   719.44,
+   149,
+   561,
+   385
+  ],
+  "cena": [
+   747.72,
+   263.25,
+   0.4275
+  ],
+  "acende-e-apaga-gaveta-quando-botao": [
+   22,
+   115,
+   86,
+   86
+  ],
+  "acende-e-apaga-gaveta-quando": [
+   130,
+   88,
+   350,
+   712
+  ],
+  "acende-e-apaga-gaveta-mover-botao": [
+   22,
+   219,
+   86,
+   86
+  ],
+  "acende-e-apaga-gaveta-mover": [
+   130,
+   88,
+   183.19,
+   712
+  ],
+  "acende-e-apaga-gaveta-jeito-botao": [
+   22,
+   323,
+   86,
+   86
+  ],
+  "acende-e-apaga-gaveta-jeito": [
+   130,
+   88,
+   253.3,
+   712
+  ],
+  "acende-e-apaga-bloco-00-comecar": [
+   153.0,
+   111.0,
+   276.4,
+   80.0
+  ],
+  "acende-e-apaga-bloco-01-luz": [
+   153.0,
+   181.0,
+   196.3,
+   84.0
+  ],
+  "acende-e-apaga-bloco-02-tocar": [
+   153.0,
+   347.0,
+   271.76,
+   80.0
+  ],
+  "acende-e-apaga-bloco-03-luz": [
+   153.0,
+   417.0,
+   210.3,
+   84.0
+  ],
+  "acende-e-apaga-bloco-04-acender": [
+   153.0,
+   583.0,
+   307.01,
+   80.0
+  ],
+  "acende-e-apaga-bloco-05-pular": [
+   153.0,
+   653.0,
+   140.19,
+   75.0
+  ],
+  "acende-e-apaga-bloco-06-cara": [
+   153.0,
+   718.0,
+   203.13,
+   84.0
+  ]
+ },
+ "pega-tres-estrelas": {
+  "pega-tres-estrelas-selo-rodando": [
+   803.05,
+   101,
+   108.14,
+   34
+  ],
+  "pega-tres-estrelas-selo-parado": [
+   803.05,
+   101,
+   94.89,
+   34
+  ],
+  "pega-tres-estrelas-base": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "pega-tres-estrelas-palco": [
+   719.44,
+   149,
+   561,
+   385
+  ],
+  "cena": [
+   747.72,
+   263.25,
+   0.4275
+  ],
+  "pega-tres-estrelas-gaveta-som-botao": [
+   22,
+   427,
+   86,
+   86
+  ],
+  "pega-tres-estrelas-gaveta-som": [
+   130,
+   88,
+   259.98,
+   712
+  ],
+  "pega-tres-estrelas-gaveta-cena-botao": [
+   22,
+   635,
+   86,
+   86
+  ],
+  "pega-tres-estrelas-gaveta-cena": [
+   130,
+   88,
+   302.86,
+   712
+  ],
+  "pega-tres-estrelas-bloco-00-encostar": [
+   153.0,
+   111.0,
+   403.68,
+   80.0
+  ],
+  "pega-tres-estrelas-bloco-01-andar": [
+   153.0,
+   181.0,
+   329.82,
+   84.0
+  ],
+  "pega-tres-estrelas-bloco-02-estrela": [
+   153.0,
+   255.0,
+   259.86,
+   75.0
+  ],
+  "pega-tres-estrelas-bloco-03-som": [
+   153.0,
+   320.0,
+   216.99,
+   84.0
+  ],
+  "pega-tres-estrelas-bloco-04-comecar": [
+   153.0,
+   523.0,
+   276.4,
+   80.0
+  ],
+  "pega-tres-estrelas-bloco-05-repetir": [
+   153.0,
+   593.0,
+   258.88,
+   255.0
+  ],
+  "pega-tres-estrelas-bloco-06-andar": [
+   169.0,
+   667.0,
+   329.82,
+   84.0
+  ],
+  "pega-tres-estrelas-bloco-07-pular": [
+   169.0,
+   741.0,
+   140.19,
+   75.0
+  ],
+  "pega-tres-estrelas-bloco-08-juntar": [
+   153.0,
+   988.0,
+   369.75,
+   84.0
+  ],
+  "pega-tres-estrelas-bloco-09-cara": [
+   153.0,
+   1062.0,
+   203.13,
+   84.0
+  ],
+  "pega-tres-estrelas-bloco-10-fim": [
+   153.0,
+   1136.0,
+   119.7,
+   67.0
+  ]
+ },
+ "meu-jogo-na-mesa-3d": {
+  "meu-jogo-na-mesa-3d-selo-rodando": [
+   803.05,
+   101,
+   108.14,
+   34
+  ],
+  "meu-jogo-na-mesa-3d-selo-parado": [
+   803.05,
+   101,
+   94.89,
+   34
+  ],
+  "meu-jogo-na-mesa-3d-base": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "meu-jogo-na-mesa-3d-palco": [
+   719.44,
+   149,
+   561,
+   385
+  ],
+  "cena": [
+   747.72,
+   263.25,
+   0.4275
+  ],
+  "meu-jogo-na-mesa-3d-gaveta-quando-botao": [
+   22,
+   115,
+   86,
+   86
+  ],
+  "meu-jogo-na-mesa-3d-gaveta-quando": [
+   130,
+   88,
+   446.67,
+   712
+  ],
+  "meu-jogo-na-mesa-3d-gaveta-mover-botao": [
+   22,
+   219,
+   86,
+   86
+  ],
+  "meu-jogo-na-mesa-3d-gaveta-mover": [
+   130,
+   88,
+   372.81,
+   712
+  ],
+  "meu-jogo-na-mesa-3d-bloco-00-encostar": [
+   153.0,
+   111.0,
+   403.68,
+   80.0
+  ],
+  "meu-jogo-na-mesa-3d-bloco-01-estrela": [
+   153.0,
+   181.0,
+   259.86,
+   75.0
+  ],
+  "meu-jogo-na-mesa-3d-bloco-02-som": [
+   153.0,
+   246.0,
+   216.99,
+   84.0
+  ],
+  "meu-jogo-na-mesa-3d-bloco-03-comecar": [
+   153.0,
+   435.0,
+   276.4,
+   80.0
+  ],
+  "meu-jogo-na-mesa-3d-bloco-04-andar": [
+   153.0,
+   505.0,
+   329.82,
+   84.0
+  ],
+  "meu-jogo-na-mesa-3d-bloco-05-andar": [
+   153.0,
+   579.0,
+   329.82,
+   84.0
+  ],
+  "meu-jogo-na-mesa-3d-bloco-06-tocar": [
+   153.0,
+   759.0,
+   271.76,
+   80.0
+  ],
+  "meu-jogo-na-mesa-3d-bloco-07-repetir": [
+   153.0,
+   829.0,
+   258.88,
+   181.0
+  ],
+  "meu-jogo-na-mesa-3d-bloco-08-pular": [
+   169.0,
+   903.0,
+   140.19,
+   75.0
+  ],
+  "meu-jogo-na-mesa-3d-bloco-09-cara": [
+   153.0,
+   1000.0,
+   203.13,
+   84.0
+  ]
+ }
 }

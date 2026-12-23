@@ -72,13 +72,16 @@ def normalize(c):
    if e.get('mecanismo') in ('trajeto','copiar','mover','contar'):
     e['manterOrigemVisivel']=True
 somente_faisca=os.environ.get('EDISVG_SOMENTE_FAISCA')=='1'
-for folder,edits in infantil.items():
+# Os cursos de criação de jogos mostram o Estúdio em SVG: a direção de cada clipe está no próprio plano.
+for folder,edits in [*infantil.items(),('criacao-de-jogos',None)]:
+ jogos=edits is None
  path=base/'faisca'/folder/'producao-flat2d/cenas.json'
  doc=json.loads(read(path))
- for c,note in zip(doc['clipes'],edits,strict=True):
+ for c,note in zip(doc['clipes'],edits or [c['terminaEm'] for c in doc['clipes']],strict=True):
   assert c['terminaEm'] and any(e.get('pausaS') for e in c['eventos'])
-  if folder=='computacao':
-   src=base/'faisca'/folder/'roteiros'/('aula-'+str(c['aula'])+'.md')
+  if folder=='computacao' or jogos:
+   scripts=base/'faisca'/folder/'roteiros'
+   src=next(p for p in scripts.glob('*.md') if '\n'+c['clipe']+'\n' in read(p)) if jogos else scripts/('aula-'+str(c['aula'])+'.md')
    raw=read(src).split('\n'+c['clipe']+'\n\n')[1].split('\n\n**Na tela.**')[0]
   else:
    scripts=base/'faisca'/folder/('aulas' if folder=='matematica-olimpica' else 'roteiros')

@@ -69,6 +69,13 @@ def recorte(forma):
     return f'<g clip-path="url(#r{len(_recortes)})">'
 
 
+def arredondado(x, y, w, h, cantos):
+    a, b, c, d = cantos
+    arco = lambda r, px, py: f'A{n(r)} {n(r)} 0 0 1 {n(px)} {n(py)}' if r else ''
+    return (f'M{n(x + a)} {n(y)}H{n(x + w - b)}{arco(b, x + w, y + b)}V{n(y + h - c)}{arco(c, x + w - c, y + h)}'
+            f'H{n(x + d)}{arco(d, x, y + h - d)}V{n(y + a)}{arco(a, x + a, y)}Z')
+
+
 def pecinha(q):
     if q['t'] == 'recorte':
         return recorte(f'<rect x="{n(q["x"])}" y="{n(q["y"])}" width="{n(q["w"])}" height="{n(q["h"])}" rx="{n(q["r"])}"/>')
@@ -79,9 +86,11 @@ def pecinha(q):
     if q['t'] in ('caixa', 'borda', 'degrau'):
         x, y, w, h, r = (q[k] for k in ('x', 'y', 'w', 'h', 'r'))
         r = min(r, w / 2, h / 2)
-        if q['t'] == 'caixa' and q.get('rd') and not r:
-            c = q['rd']      # a coluna das gavetas: só os cantos da direita são redondos
-            return f'<path d="M{n(x)} {n(y)}H{n(x + w - c)}A{n(c)} {n(c)} 0 0 1 {n(x + w)} {n(y + c)}V{n(y + h - c)}A{n(c)} {n(c)} 0 0 1 {n(x + w - c)} {n(y + h)}H{n(x)}Z"' + atributos(q, [('fill', q['fill']), ('opacity', op)]) + '/>'
+        if q.get('cantos') and q['t'] in ('caixa', 'borda'):      # cada canto com o raio dele
+            m = q['sw'] / 2 if q['t'] == 'borda' else 0
+            d = arredondado(x + m, y + m, w - 2 * m, h - 2 * m, [max(c - m, 0) for c in q['cantos']])
+            pinta = [('fill', q['fill'])] if not m else [('fill', 'none'), ('stroke', q['stroke']), ('stroke-width', n(q['sw'])), ('stroke-dasharray', f'{n(q["sw"] * 2.4)} {n(q["sw"] * 1.6)}' if q['tracejada'] else None)]
+            return f'<path d="{d}"' + atributos(q, [*pinta, ('opacity', op)]) + '/>'
         if q['t'] == 'caixa':
             return f'<rect x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{n(h)}" rx="{n(r)}"' + atributos(q, [('fill', q['fill']), ('opacity', op)]) + '/>'
         if q['t'] == 'borda':
@@ -188,6 +197,36 @@ def do_palco():
     grava('cenario-mesa-3d', f'<g transform="translate(16 2)">{s}<path d="{linhas}" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="7 5" opacity=".7"/></g>', 704, 372)
 
 
+# A ponta do dedo fica em DEDO, na arte de 330 × 430.
+DEDO = (62, 24)
+
+
+def da_cena():
+    """O que não é do editor: a mão da criança, os contornos, a moldura da tela e o botão da aula."""
+    contorno_ = lambda d, cor, o=1: f'<path d="{d}" fill="{cor}"' + (f' opacity="{o}"' if o != 1 else '') + '/>'
+    dedo = 'M62 12A25 25 0 0 1 87 37V170H37V37A25 25 0 0 1 62 12Z'
+    palma = 'M37 160C37 140 60 132 87 140L232 150C262 152 274 176 272 208L262 292C258 322 236 338 208 338H122C92 338 74 322 62 298L4 214C-8 194 14 172 34 186L50 202Z'
+    s = '<g transform="translate(8 6) rotate(-14 62 24)">'
+    s += f'<g transform="translate(0 9)">{contorno_(dedo, "#e2875f")}{contorno_(palma, "#e2875f")}</g>'
+    s += contorno_('M104 318H238L262 430H92Z', '#3f7bea') + contorno_('M98 312H242A12 12 0 0 1 254 324V346A12 12 0 0 1 242 358H98A12 12 0 0 1 86 346V324A12 12 0 0 1 98 312Z', '#5b95ff')
+    s += contorno_(dedo, '#ffbc90') + contorno_(palma, '#ffbc90') + contorno_('M48 40A14 16 0 0 1 76 40V54A14 10 0 0 1 48 54Z', '#ffd9bd')
+    for x in (92, 148, 204):
+        s += f'<rect x="{x}" y="128" width="54" height="86" rx="26" fill="#ffbc90" stroke="#e2875f" stroke-width="5"/>'
+    s += '<path d="M52 214C74 234 82 254 80 276" fill="none" stroke="#e2875f" stroke-width="5" stroke-linecap="round"/></g>'
+    grava('mao', s, 330, 430)
+    grava('toque', '<circle cx="60" cy="60" r="50" fill="#ffffff" opacity=".55"/><circle cx="60" cy="60" r="50" fill="none" stroke="#1d4ed8" stroke-width="7"/>', 120, 120)
+    grava('contorno-redondo', '<circle cx="60" cy="60" r="49" fill="none" stroke="#ffffff" stroke-width="15"/><circle cx="60" cy="60" r="49" fill="none" stroke="#ffc02e" stroke-width="8"/>', 120, 120)
+    grava('moldura', '<rect width="1328" height="848" rx="42" fill="#0f1a33"/><rect x="6" y="6" width="1316" height="836" rx="38" fill="#2b3a66"/><rect x="14" y="14" width="1300" height="820" rx="30" fill="#0f1a33"/>', 1328, 848)
+    for nome, w, h in (('andar', 330, 82), ('pular', 141, 75), ('vaga', 330, 82)):
+        r = f'x="7" y="7" width="{w}" height="{h}" rx="14" fill="none"'
+        grava(f'contorno-{nome}', (f'<rect {r} stroke="#1d4ed8" stroke-width="5" stroke-dasharray="14 10"/>' if nome == 'vaga' else f'<rect {r} stroke="#ffffff" stroke-width="13"/><rect {r} stroke="#ffc02e" stroke-width="7"/>'), w + 14, h + 14)
+    d, largura, _, _ = curvas('?', 'Baloo', 800, tam=150)
+    grava('interrogacao', f'<circle cx="75" cy="75" r="72" fill="#1d4ed8"/><circle cx="75" cy="72" r="66" fill="#ffffff"/><path transform="translate({n(75 - largura / 2)} 120)" d="{d}" fill="#1d4ed8"/>', 150, 150)
+    d, largura, _, _ = curvas('Verificar projeto', 'Baloo', 800, tam=40)
+    w = largura + 96
+    grava('botao-verificar', f'<rect y="6" width="{n(w)}" height="84" rx="24" fill="#1741ad"/><rect width="{n(w)}" height="84" rx="24" fill="#2563eb"/><path transform="translate(48 56)" d="{d}" fill="#ffffff"/>', w, 90)
+
+
 def main():
     captura = json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else RAIZ / '.cache/estudio-aulas/cena-viva.json').read_text(encoding='utf8'))
     for velho in SAIDA.glob('faisca-cv-*.svg'):
@@ -219,6 +258,7 @@ def main():
             else:
                 da_tela(f'{slug}-{simples(nome)}', c, m)
     do_palco()
+    da_cena()
     MEDIDAS.write_text(json.dumps(medidas, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
     print(len(list(SAIDA.glob('faisca-cv-*.svg'))), 'peças')
 

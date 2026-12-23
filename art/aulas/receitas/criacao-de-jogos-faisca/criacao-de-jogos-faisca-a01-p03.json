@@ -1,0 +1,924 @@
+{
+  "versao": 1,
+  "cenario": "faisca-fin-quarto",
+  "marca": false,
+  "som": {
+    "efeitos": [
+      {
+        "em": {
+          "fala": "o seu gato já anda",
+          "offset": 0.35,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "ele encaixa embaixo",
+          "offset": 0.36,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "gaveta azul é este",
+          "offset": 0.35,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "ele encaixa embaixo",
+          "offset": -0.2,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.55
+      }
+    ]
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 330,
+      "y": 70,
+      "escala": 1.16
+    }
+  ],
+  "dialogos": [],
+  "situacoes": [
+    {
+      "acao": "o gato anda e depois pula",
+      "ilustracao": "bloco-pular-3"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "moldura-1",
+      "arte": "faisca-cv-moldura",
+      "x": 627.44,
+      "y": 47.44,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "faz comigo um passinho",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "moldura-3",
+      "arte": "faisca-cv-moldura",
+      "x": 262.8,
+      "y": 19.8,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e depois um pulo",
+        "offset": 0.6,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é com você",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "moldura-4",
+      "arte": "faisca-cv-moldura",
+      "x": 627.44,
+      "y": 47.44,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "de": {
+        "fala": "faz por último",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "base-1",
+      "arte": "faisca-cv-oi-gato-base",
+      "x": 650.0,
+      "y": 70.0,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "faz comigo um passinho",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "base-3",
+      "arte": "faisca-cv-oi-gato-base",
+      "x": 288.0,
+      "y": 45.0,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e depois um pulo",
+        "offset": 0.6,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é com você",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "base-4",
+      "arte": "faisca-cv-oi-gato-base",
+      "x": 650.0,
+      "y": 70.0,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "de": {
+        "fala": "faz por último",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "selo-1",
+      "arte": "faisca-cv-oi-gato-selo-rodando",
+      "x": 1404.87,
+      "y": 164.94,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "faz comigo um passinho",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "selo-3",
+      "arte": "faisca-cv-oi-gato-selo-parado",
+      "x": 1131.2,
+      "y": 151.05,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e depois um pulo",
+        "offset": 0.6,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é com você",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "selo-4",
+      "arte": "faisca-cv-oi-gato-selo-parado",
+      "x": 1404.87,
+      "y": 164.94,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "de": {
+        "fala": "faz por último",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "palco-1",
+      "arte": "faisca-cv-oi-gato-palco",
+      "x": 1326.27,
+      "y": 210.06,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "faz comigo um passinho",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "palco-3",
+      "arte": "faisca-cv-oi-gato-palco",
+      "x": 1043.41,
+      "y": 201.45,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e depois um pulo",
+        "offset": 0.6,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é com você",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "palco-4",
+      "arte": "faisca-cv-oi-gato-palco",
+      "x": 1326.27,
+      "y": 210.06,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "de": {
+        "fala": "faz por último",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "cena-1",
+      "arte": "faisca-cv-cenario-praia",
+      "x": 1352.86,
+      "y": 317.45,
+      "escala": 0.40185,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "faz comigo um passinho",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "cena-3",
+      "arte": "faisca-cv-cenario-praia",
+      "x": 1073.11,
+      "y": 321.41,
+      "escala": 0.44888,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e depois um pulo",
+        "offset": 0.6,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é com você",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "cena-4",
+      "arte": "faisca-cv-cenario-praia",
+      "x": 1352.86,
+      "y": 317.45,
+      "escala": 0.40185,
+      "entrada": "fixa",
+      "de": {
+        "fala": "faz por último",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "ator-gato-1",
+      "arte": "faisca-cv-ator-gato",
+      "x": 1370.27,
+      "y": 446.45,
+      "escala": 0.40185,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "faz comigo um passinho",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "o seu gato já anda",
+            "offset": 0.35,
+            "vez": 1
+          },
+          "x": 1449.3,
+          "y": 446.45,
+          "duracao": 0.9,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "ator-gato-3",
+      "arte": "faisca-cv-ator-gato",
+      "x": 1180.84,
+      "y": 465.5,
+      "escala": 0.44888,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e depois um pulo",
+        "offset": 0.6,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é com você",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "ator-gato-4",
+      "arte": "faisca-cv-ator-gato",
+      "x": 1370.27,
+      "y": 446.45,
+      "escala": 0.40185,
+      "entrada": "fixa",
+      "de": {
+        "fala": "faz por último",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "bloco-comecar-1",
+      "arte": "faisca-cv-oi-gato-bloco-00-comecar",
+      "x": 793.82,
+      "y": 174.34,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "faz comigo um passinho",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-andar-1",
+      "arte": "faisca-cv-pega-tres-estrelas-bloco-01-andar",
+      "x": 793.82,
+      "y": 240.14,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "faz comigo um passinho",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-comecar-3",
+      "arte": "faisca-cv-oi-gato-bloco-00-comecar",
+      "x": 448.65,
+      "y": 161.55,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e depois um pulo",
+        "offset": 0.6,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é com você",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-andar-3",
+      "arte": "faisca-cv-pega-tres-estrelas-bloco-01-andar",
+      "x": 448.65,
+      "y": 235.05,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e depois um pulo",
+        "offset": 0.6,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é com você",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-pular-3",
+      "arte": "faisca-cv-oi-gato-bloco-02-pular",
+      "x": 448.65,
+      "y": 312.75,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "ele encaixa embaixo",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é com você",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-comecar-4",
+      "arte": "faisca-cv-oi-gato-bloco-00-comecar",
+      "x": 793.82,
+      "y": 174.34,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "de": {
+        "fala": "faz por último",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-andar-4",
+      "arte": "faisca-cv-pega-tres-estrelas-bloco-01-andar",
+      "x": 793.82,
+      "y": 240.14,
+      "escala": 0.94,
+      "entrada": "fixa",
+      "de": {
+        "fala": "faz por último",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "gaveta-3",
+      "arte": "faisca-cv-oi-gato-gaveta-mover",
+      "x": 424.5,
+      "y": 137.4,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "gaveta azul é este",
+        "offset": 0.35,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ele encaixa embaixo",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "aberta-3",
+      "arte": "faisca-cv-gaveta-escolhida",
+      "x": 304.8,
+      "y": 268.65,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "gaveta azul é este",
+        "offset": 0.35,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ele encaixa embaixo",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-pular-3",
+      "arte": "faisca-cv-contorno-pular",
+      "x": 432.9,
+      "y": 248.7,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "com a setinha para",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ele encaixa embaixo",
+        "offset": -0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-de-cima-3",
+      "arte": "faisca-cv-contorno-andar",
+      "x": 441.3,
+      "y": 227.7,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "o de cima acontece",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o de baixo vem",
+        "offset": 0,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-de-baixo-3",
+      "arte": "faisca-cv-contorno-pular",
+      "x": 441.3,
+      "y": 305.4,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "o de baixo vem",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "então o que o",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "sai-pular-3",
+      "arte": "faisca-cv-oi-gato-bloco-02-pular",
+      "x": 440.25,
+      "y": 256.05,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "ele encaixa embaixo",
+        "offset": -0.2,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ele encaixa embaixo",
+        "offset": 0.42,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "ele encaixa embaixo",
+            "offset": -0.14,
+            "vez": 1
+          },
+          "x": 448.65,
+          "y": 312.75,
+          "duracao": 0.5,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "verificar-4",
+      "arte": "faisca-cv-botao-verificar",
+      "x": 1060,
+      "y": 860,
+      "escala": 1,
+      "entrada": "crescer",
+      "de": {
+        "fala": "toque em verificar projeto",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "toque13-3",
+      "arte": "faisca-cv-toque",
+      "x": 323.28,
+      "y": 296.16,
+      "escala": 0.7,
+      "entrada": "fixa",
+      "de": {
+        "fala": "gaveta azul é este",
+        "offset": 0.35,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "gaveta azul é este",
+        "offset": 0.65,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "toque14-3",
+      "arte": "faisca-cv-toque",
+      "x": 508.5,
+      "y": 268.65,
+      "escala": 0.7,
+      "entrada": "fixa",
+      "de": {
+        "fala": "ele encaixa embaixo",
+        "offset": -0.2,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ele encaixa embaixo",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "mao-3",
+      "arte": "faisca-cv-mao",
+      "x": 1461.56,
+      "y": 1105.12,
+      "escala": 0.62,
+      "entrada": "fixa",
+      "de": {
+        "fala": "o bloco do pulo",
+        "offset": 0.15,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é com você",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "gaveta azul é este",
+            "offset": -0.2,
+            "vez": 1
+          },
+          "x": 326.84,
+          "y": 323.28,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "com a setinha para",
+            "offset": -0.05,
+            "vez": 1
+          },
+          "x": 562.06,
+          "y": 315.77,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ele encaixa embaixo",
+            "offset": -0.75,
+            "vez": 1
+          },
+          "x": 512.06,
+          "y": 295.77,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ele encaixa embaixo",
+            "offset": 0.15,
+            "vez": 1
+          },
+          "x": 1461.56,
+          "y": 1105.12,
+          "duracao": 0.5,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "um passinho e depois",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pose": "dedos-andando",
+      "segundos": 1
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "um pulo",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pose": "comemorar",
+      "segundos": 0.7
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "agora é com você",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.4
+    }
+  ],
+  "camera": [
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [],
+      "ate": {
+        "fala": "faz comigo um passinho",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "moldura-1",
+            "base-1",
+            "selo-1",
+            "palco-1",
+            "cena-1",
+            "bloco-comecar-1",
+            "bloco-andar-1",
+            "ator-gato-1",
+            "moldura-3",
+            "base-3",
+            "selo-3",
+            "palco-3",
+            "cena-3",
+            "bloco-comecar-3",
+            "bloco-andar-3",
+            "ator-gato-3",
+            "gaveta-3",
+            "aberta-3",
+            "contorno-pular-3",
+            "sai-pular-3",
+            "bloco-pular-3",
+            "toque13-3",
+            "toque14-3",
+            "mao-3",
+            "contorno-de-cima-3",
+            "contorno-de-baixo-3"
+          ],
+          "ocultar": true,
+          "firme": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 630.0,
+          "dy": -10.0,
+          "escala": 1.0
+        }
+      ],
+      "de": {
+        "fala": "faz comigo um passinho",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o bloco do pulo",
+        "offset": 0.02,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "bloco-andar-3",
+      "zoom": 1.714,
+      "centroX": 739.5,
+      "centroY": 391.5,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "moldura-4",
+            "base-4",
+            "selo-4",
+            "palco-4",
+            "cena-4",
+            "bloco-comecar-4",
+            "bloco-andar-4",
+            "ator-gato-4",
+            "verificar-4",
+            "helena"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "o bloco do pulo",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é com você",
+        "offset": 0.02,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "moldura-3",
+            "base-3",
+            "selo-3",
+            "palco-3",
+            "cena-3",
+            "bloco-comecar-3",
+            "bloco-andar-3",
+            "ator-gato-3",
+            "gaveta-3",
+            "aberta-3",
+            "contorno-pular-3",
+            "sai-pular-3",
+            "bloco-pular-3",
+            "toque13-3",
+            "toque14-3",
+            "mao-3",
+            "contorno-de-cima-3",
+            "contorno-de-baixo-3"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "agora é com você",
+        "offset": 0.02,
+        "vez": 1
+      }
+    }
+  ]
+}

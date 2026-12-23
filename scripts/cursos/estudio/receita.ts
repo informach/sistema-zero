@@ -86,6 +86,8 @@ const artItem = z.strictObject({
   pulsar: z.array(time).default([]),
   frente: z.boolean().default(false),
   fundoIntegral: z.literal(true).optional(),
+  // A mão que toca na tela entra e sai pela borda do quadro. Só vale para ela.
+  bordaLivre: z.literal(true).optional(),
   giro: z
     .array(z.strictObject({ de: time, ate: time, voltasPorSegundo: z.number().positive().max(3) }))
     .min(1)
@@ -753,7 +755,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
           obj.pegada)
       )
         throw Error('O fundo integral precisa ser uma camada fixa de 1920 × 1080 em ' + obj.id)
-      if (b.x < 0 || b.y < 0 || b.x + b.width > 1920 || b.y + b.height > (fundo ? 1080 : 950))
+      if (!obj.bordaLivre && (b.x < 0 || b.y < 0 || b.x + b.width > 1920 || b.y + b.height > (fundo ? 1080 : 950)))
         warnings.push(obj.id + ': fora da área protegida')
       if (obj.textoPx && (obj.textoPx * obj.escala * 360) / 1920 < 12)
         warnings.push(obj.id + ': texto menor que 12 px no celular')
@@ -797,11 +799,12 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
           throw Error('Movimentos sobrepostos ou fora do intervalo em ' + obj.id)
         check(a, z, obj.id)
         if (
-          m.x < 0 ||
-          m.y < 0 ||
-          m.x + b.width * (m.proporcao ?? ratio) > 1920 ||
-          m.y + b.height * (m.proporcao ?? ratio) > 950 ||
-          Math.min(obj.y + dy, m.y) - m.arco < 0
+          !obj.bordaLivre &&
+          (m.x < 0 ||
+            m.y < 0 ||
+            m.x + b.width * (m.proporcao ?? ratio) > 1920 ||
+            m.y + b.height * (m.proporcao ?? ratio) > 950 ||
+            Math.min(obj.y + dy, m.y) - m.arco < 0)
         )
           throw Error('Trajeto fora da área segura ' + obj.id)
         const nx = m.x - obj.x,

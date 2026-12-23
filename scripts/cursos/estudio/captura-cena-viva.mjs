@@ -13,7 +13,9 @@ import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 
 const { chromium } = createRequire(resolve('packages/studio/package.json'))('@playwright/test')
-const [saida, base = 'http://127.0.0.1:5193'] = process.argv.slice(2)
+const base = process.env.PLAYGROUND ?? 'http://127.0.0.1:5193'
+// Com nomes de curso no fim, refaz só esses e mantém os outros como estavam.
+const [saida, ...so] = process.argv.slice(2)
 
 /** Roda dentro da página: devolve os desenhos de uma raiz, em coordenadas da janela. */
 function desenhar({ seletor, fora = [], indice = 0, naoEntrar = [] }) {
@@ -152,8 +154,7 @@ function desenhar({ seletor, fora = [], indice = 0, naoEntrar = [] }) {
       ? new TextDecoder().decode(Uint8Array.from(atob(corpo), (c) => c.charCodeAt(0)))
       : decodeURIComponent(corpo)
   }
-  const deUrl = (v) =>
-    /url\("?(data:image\/svg[^"]*?)"?\)$/.exec(v ?? '')?.[1]?.replace(/\\"/g, '"')
+  const deUrl = (v) => /url\("?(data:image\/svg(?:\\"|[^"])*)"?\)/.exec(v ?? '')?.[1]?.replace(/\\"/g, '"')
   function letras(no, c, svg) {
     const faixa = document.createRange()
     faixa.selectNodeContents(no)
@@ -188,6 +189,9 @@ function desenhar({ seletor, fora = [], indice = 0, naoEntrar = [] }) {
       r.width / 2,
       r.height / 2,
     )
+    const lado = (v) => Math.min(num(v), r.width / 2, r.height / 2)
+    const quatro = [c.borderTopLeftRadius, c.borderTopRightRadius, c.borderBottomRightRadius, c.borderBottomLeftRadius].map(lado)
+    const cantos = new Set(quatro).size > 1 ? quatro : null
     const inicio = saida.length
     if (f)
       saida.push({
@@ -197,7 +201,7 @@ function desenhar({ seletor, fora = [], indice = 0, naoEntrar = [] }) {
         w: r.width,
         h: r.height,
         r: raio,
-        rd: num(c.borderTopRightRadius),
+        cantos,
         fill: f.c,
         op: f.a,
       })
@@ -255,7 +259,7 @@ function desenhar({ seletor, fora = [], indice = 0, naoEntrar = [] }) {
         w: r.width,
         h: r.height,
         r: raio,
-        sw: lados[0],
+        sw: lados[0], cantos,
         stroke: b.c,
         op: b.a,
         tracejada: c.borderTopStyle === 'dashed',
@@ -278,7 +282,8 @@ function desenhar({ seletor, fora = [], indice = 0, naoEntrar = [] }) {
       }
     const fundo = deUrl(c.backgroundImage)
     if (fundo) {
-      const [bw, bh = bw] = c.backgroundSize.split(' ').map(num)
+      const [bw, alto] = c.backgroundSize.split(',')[0].split(' ').map(num)
+      const bh = alto || bw
       const [w, h] = bw ? [bw, bh] : [r.width, r.height]
       deTexto(
         dados(fundo),
@@ -382,6 +387,12 @@ function desenhar({ seletor, fora = [], indice = 0, naoEntrar = [] }) {
         const pc = getComputedStyle(el, p)
         if (pc.content === 'none' || pc.content === 'normal' || pc.display === 'none') continue
         const [w, h] = [num(pc.width), num(pc.height)]
+        const seta = cor(pc.borderLeftColor)
+        if (!cor(pc.borderTopColor) && num(pc.borderTopWidth) && num(pc.borderLeftWidth) && seta) {
+          const [l, a] = [num(pc.borderLeftWidth), num(pc.borderTopWidth)]
+          const [x, y] = [r.right - num(c.borderRightWidth) - num(c.paddingRight) - l, r.y + r.height / 2]
+          saida.push({ t: 'path', a: { d: `M${x} ${y - a}L${x + l} ${y}L${x} ${y + a}Z` }, fill: seta.c, stroke: 'none', op: num(pc.opacity), m: [1, 0, 0, 1, 0, 0] })
+        }
         const bola = cor(pc.backgroundColor)
         if (bola && w && w === h && num(pc.borderTopLeftRadius) && pc.maskImage === 'none') {
           const x = r.x + num(c.paddingLeft) + num(c.borderLeftWidth)
@@ -498,7 +509,7 @@ async function capturar({ slug, gavetas, menus }) {
     seletor: 'body',
     fora: [...FORA_DA_BASE, '.sz-cv-fantasma', '.sz-pro-pill', '.blocklyTrash'],
   })
-  pecas.fantasma = await ler({ seletor: '.sz-cv-fantasma' })
+  pecas.fantasma = await ler({ seletor: '.sz-cv-fantasma', fora: ['.sz-cv-fantasma__mao'] })
   const quadro = quadroDoJogo()
   const moldura = await p.locator('iframe').first().boundingBox()
   pecas.palco = await quadro.evaluate(desenhar, { seletor: 'body' })
@@ -569,9 +580,10 @@ async function capturar({ slug, gavetas, menus }) {
   await p.close()
   return [slug, pecas]
 }
-const tudo = {}
-for (let i = 0; i < AULAS.length; i += 4)
-  for (const [slug, pecas] of await Promise.all(AULAS.slice(i, i + 4).map(capturar)))
+const tudo = so.length ? JSON.parse(readFileSync(saida, 'utf8')) : {}
+const fila = AULAS.filter((a) => !so.length || so.includes(a.slug))
+for (let i = 0; i < fila.length; i += 4)
+  for (const [slug, pecas] of await Promise.all(fila.slice(i, i + 4).map(capturar)))
     tudo[slug] = pecas
 await navegador.close()
 mkdirSync(dirname(resolve(saida)), { recursive: true })

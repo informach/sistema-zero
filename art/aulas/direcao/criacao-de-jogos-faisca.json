@@ -1,0 +1,4183 @@
+{
+  "versao": 1,
+  "curso": "criacao-de-jogos-faisca",
+  "papel": "aluno",
+  "area": "kids",
+  "faixa": "faisca",
+  "clipes": [
+    {
+      "clipe": "criacao-de-jogos-faisca-a01-p01",
+      "aula": 1,
+      "titulo": "Primeiro e depois",
+      "duracaoEstimadaS": 56,
+      "elenco": [
+        "helena",
+        "zappy"
+      ],
+      "cenario": "quarto-claro",
+      "objetos": [
+        "tablet",
+        "palco-praia",
+        "gato",
+        "lampada",
+        "estrela",
+        "pe",
+        "meia",
+        "sapato",
+        "bandeira-verde"
+      ],
+      "planos": [
+        {
+          "ancora": "Oi! Eu sou a Helena,",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Este é o Zappy, o vaga-lume.",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Eu também quero fazer um jogo!",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "você vai fazer um gato pular,",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "depois é você quem brinca.",
+          "plano": "proximo",
+          "alvo": "cartao-gato",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Olha o meu pé.",
+          "plano": "detalhe",
+          "alvo": "pe",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "a meia ou o sapato?",
+          "plano": "detalhe",
+          "alvo": "pe",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Primeiro a meia, depois o sapato.",
+          "plano": "detalhe",
+          "alvo": "pe",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "olha que confusão!",
+          "plano": "detalhe",
+          "alvo": "pe",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Esta é a bandeira verde.",
+          "plano": "proximo",
+          "alvo": "bandeira-verde",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O que ele faz primeiro?",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Oi! Eu sou a Helena,",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Este é o Zappy, o vaga-lume.",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Este é o Zappy, o vaga-lume.",
+          "alvo": "zappy",
+          "pose": "saudacao"
+        },
+        {
+          "ancora": "Este é o Zappy, o vaga-lume.",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy entra voando, aceso, e para ao lado da Helena.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Eu também quero fazer um jogo!",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "você vai fazer um gato pular,",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "você vai fazer um gato pular,",
+          "alvo": "cartoes-do-curso",
+          "mecanismo": "aparecer",
+          "detalhe": "Três cartões entram, um em cada frase: o gato no ar, a lâmpada acesa e a estrela."
+        },
+        {
+          "ancora": "depois é você quem brinca.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "depois é você quem brinca.",
+          "alvo": "gato",
+          "mecanismo": "mover",
+          "detalhe": "Uma mão de criança toca no cartão do gato, e o gato dá um pulo.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Olha o meu pé.",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Olha o meu pé.",
+          "alvo": "pe",
+          "mecanismo": "aparecer",
+          "detalhe": "Os cartões saem. O pé da Helena, descalço, no centro; a meia e o sapato ao lado, separados."
+        },
+        {
+          "ancora": "a meia ou o sapato?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "a meia ou o sapato?",
+          "alvo": "meia-e-sapato",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A meia e depois o sapato pulsam quando são falados. Nada se veste. Pausa de 3 s."
+        },
+        {
+          "ancora": "Primeiro a meia, depois o sapato.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Primeiro a meia, depois o sapato.",
+          "alvo": "meia-e-sapato",
+          "mecanismo": "mover",
+          "detalhe": "A meia veste o pé; quando ela para, o sapato entra.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "olha que confusão!",
+          "alvo": "helena",
+          "pose": "surpresa"
+        },
+        {
+          "ancora": "olha que confusão!",
+          "alvo": "pe-trocado",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Outro pé: o sapato já calçado e a meia esticada por cima dele, com o bico torto. O quadro fica parado 2 s."
+        },
+        {
+          "ancora": "Esta é a bandeira verde.",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Esta é a bandeira verde.",
+          "alvo": "bandeira-verde",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Entra o palco do jogo com o gato na praia. A bandeira verde, em cima do palco, pulsa."
+        },
+        {
+          "ancora": "O que ele faz primeiro?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        }
+      ],
+      "terminaEm": "gato parado na praia e bandeira verde pulsando; Helena em escuta, olhando para a câmera",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "gato parado na praia e bandeira verde pulsando; Helena em escuta, olhando para a câmera",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a01-p02",
+      "aula": 1,
+      "titulo": "O gato anda",
+      "duracaoEstimadaS": 51,
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "gaveta-quando",
+        "gaveta-mover",
+        "fantasma-comecar",
+        "bloco-comecar",
+        "bloco-andar",
+        "mao-crianca",
+        "palco-praia",
+        "gato",
+        "bandeira-verde",
+        "botao-verificar"
+      ],
+      "planos": [
+        {
+          "ancora": "O gato está parado na praia.",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Por que ele não anda?",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Este é o lugar de montar.",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Olha a bandeira piscando aqui.",
+          "plano": "proximo",
+          "alvo": "fantasma-comecar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "aparece o bloco Começar.",
+          "plano": "proximo",
+          "alvo": "bloco-comecar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora eu toco na gaveta azul.",
+          "plano": "conjunto",
+          "alvo": "gaveta-mover",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "com as pegadas, é o Andar.",
+          "plano": "proximo",
+          "alvo": "bloco-andar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "e ele encaixa sozinho!",
+          "plano": "proximo",
+          "alvo": "bloco-comecar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O que vai acontecer quando a gente tocar na bandeira verde?",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "toque em Verificar projeto.",
+          "plano": "proximo",
+          "alvo": "botao-verificar",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O gato está parado na praia.",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Por que ele não anda?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Por que ele não anda?",
+          "alvo": "interrogacao",
+          "mecanismo": "aparecer",
+          "detalhe": "Um ponto de interrogação aparece em cima do gato e some. Pausa de 2 s."
+        },
+        {
+          "ancora": "Este é o lugar de montar.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Este é o lugar de montar.",
+          "alvo": "mesa-de-montar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A câmera abre: o Estúdio inteiro aparece, com as gavetas, a mesa vazia e o palco. A Helena sai do quadro e a voz continua."
+        },
+        {
+          "ancora": "Olha a bandeira piscando aqui.",
+          "alvo": "mao-crianca",
+          "mecanismo": "mover",
+          "detalhe": "A bandeira tracejada pisca na mesa vazia. A mão de criança chega e para em cima dela.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "aparece o bloco Começar.",
+          "alvo": "bloco-comecar",
+          "mecanismo": "aparecer",
+          "detalhe": "A mão toca; o bloco amarelo Começar aparece no lugar da bandeira, com o gato dentro."
+        },
+        {
+          "ancora": "Agora eu toco na gaveta azul.",
+          "alvo": "gaveta-mover",
+          "mecanismo": "aparecer",
+          "detalhe": "A mão vai até a gaveta azul e toca; a gaveta abre com o Andar e o Pular."
+        },
+        {
+          "ancora": "com as pegadas, é o Andar.",
+          "alvo": "bloco-andar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O bloco das pegadas ganha um contorno claro. A mão para ao lado dele."
+        },
+        {
+          "ancora": "e ele encaixa sozinho!",
+          "alvo": "bloco-andar",
+          "mecanismo": "mover",
+          "detalhe": "A mão toca; o Andar sai da gaveta e encaixa embaixo do Começar, com um toque curto. A gaveta fecha.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "O que vai acontecer quando a gente tocar na bandeira verde?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "O que vai acontecer quando a gente tocar na bandeira verde?",
+          "alvo": "bandeira-verde",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Os dois blocos à esquerda e o gato parado à direita. Só a bandeira verde do palco pulsa. Pausa de 3 s. O gato não anda."
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "mesa-de-montar",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena volta ao lado do Estúdio. A mesa fica vazia de novo, com a bandeira tracejada piscando."
+        },
+        {
+          "ancora": "toque em Verificar projeto.",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "toque em Verificar projeto.",
+          "alvo": "botao-verificar",
+          "mecanismo": "aparecer",
+          "detalhe": "O botão Verificar projeto, igual ao da aula, aparece embaixo do Estúdio e pulsa uma vez."
+        }
+      ],
+      "terminaEm": "mesa vazia com a bandeira tracejada piscando, gato parado e botão Verificar projeto à vista",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "mesa vazia com a bandeira tracejada piscando, gato parado e botão Verificar projeto à vista",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a01-p03",
+      "aula": 1,
+      "titulo": "E depois, pula",
+      "duracaoEstimadaS": 47,
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "gaveta-mover",
+        "bloco-comecar",
+        "bloco-andar",
+        "bloco-pular",
+        "mao-crianca",
+        "palco-praia",
+        "gato",
+        "bandeira-verde",
+        "botao-verificar"
+      ],
+      "planos": [
+        {
+          "ancora": "O seu gato já anda!",
+          "plano": "conjunto",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "um passinho… e, depois, um pulo!",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O bloco do pulo também mora na gaveta azul.",
+          "plano": "conjunto",
+          "alvo": "gaveta-mover",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "com a setinha para cima.",
+          "plano": "proximo",
+          "alvo": "bloco-pular",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "ele encaixa embaixo do Andar.",
+          "plano": "proximo",
+          "alvo": "bloco-andar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O de cima acontece primeiro.",
+          "plano": "detalhe",
+          "alvo": "fila-de-blocos",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "o que o gato faz por último?",
+          "plano": "detalhe",
+          "alvo": "fila-de-blocos",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O seu gato já anda!",
+          "alvo": "helena",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "O seu gato já anda!",
+          "alvo": "gato",
+          "mecanismo": "mover",
+          "detalhe": "O Estúdio com Começar e Andar. No palco, o gato anda uma casa e para. A Helena está ao lado.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "um passinho… e, depois, um pulo!",
+          "alvo": "helena",
+          "pose": "maos-ao-alto"
+        },
+        {
+          "ancora": "um passinho… e, depois, um pulo!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "O bloco do pulo também mora na gaveta azul.",
+          "alvo": "gaveta-mover",
+          "mecanismo": "aparecer",
+          "detalhe": "A mão toca na gaveta azul, que abre com o Andar e o Pular."
+        },
+        {
+          "ancora": "com a setinha para cima.",
+          "alvo": "bloco-pular",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O Pular ganha um contorno claro. O espaço embaixo do Andar pulsa: é para lá que ele vai."
+        },
+        {
+          "ancora": "ele encaixa embaixo do Andar.",
+          "alvo": "bloco-pular",
+          "mecanismo": "mover",
+          "detalhe": "A mão toca; o Pular sai da gaveta e encaixa embaixo do Andar.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "O de cima acontece primeiro.",
+          "alvo": "fila-de-blocos",
+          "mecanismo": "contar",
+          "detalhe": "O Andar acende. Quando a fala muda, ele apaga e o Pular acende.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "o que o gato faz por último?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "bloco-pular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena volta. O Pular some da mesa: ficam o Começar e o Andar, como no jogo da criança."
+        }
+      ],
+      "terminaEm": "Começar e Andar na mesa, espaço vazio embaixo pulsando de leve e gato parado",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "Começar e Andar na mesa, espaço vazio embaixo pulsando de leve e gato parado",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a01-p04",
+      "aula": 1,
+      "titulo": "O gato do seu jeito",
+      "duracaoEstimadaS": 44,
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "bloco-comecar",
+        "bloco-andar",
+        "bloco-pular",
+        "menu-de-casas",
+        "mao-crianca",
+        "palco-praia",
+        "gato",
+        "bandeira-verde",
+        "botao-enviar",
+        "botao-confirmar"
+      ],
+      "planos": [
+        {
+          "ancora": "O gato anda e pula, e foi você quem montou!",
+          "plano": "conjunto",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Olha este número, no bloco Andar.",
+          "plano": "detalhe",
+          "alvo": "bloco-andar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Eu toco no número e escolho outro.",
+          "plano": "detalhe",
+          "alvo": "bloco-andar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "uma casa… duas casas!",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Mostra nos dedos!",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Mudou de ideia? Pode trocar de novo.",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "toque em Enviar meu projeto.",
+          "plano": "proximo",
+          "alvo": "botao-enviar",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O gato anda e pula, e foi você quem montou!",
+          "alvo": "helena",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "O gato anda e pula, e foi você quem montou!",
+          "alvo": "gato",
+          "mecanismo": "mover",
+          "detalhe": "O Estúdio com os três blocos. O gato anda uma casa e pula.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Olha este número, no bloco Andar.",
+          "alvo": "numero-do-andar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O 1 com o quadradinho, no bloco Andar, ganha um contorno claro."
+        },
+        {
+          "ancora": "Eu toco no número e escolho outro.",
+          "alvo": "menu-de-casas",
+          "mecanismo": "aparecer",
+          "detalhe": "A mão toca no número; o menu abre com 1 a 5, cada um com os seus quadradinhos. A mão toca no 2."
+        },
+        {
+          "ancora": "uma casa… duas casas!",
+          "alvo": "casas-do-palco",
+          "mecanismo": "contar",
+          "detalhe": "O gato anda; cada casa do palco acende quando é contada. Ele para na segunda.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Mostra nos dedos!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Mudou de ideia? Pode trocar de novo.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Mudou de ideia? Pode trocar de novo.",
+          "alvo": "menu-de-casas",
+          "mecanismo": "aparecer",
+          "detalhe": "O menu dos números abre e fica aberto, sem nenhum escolhido."
+        },
+        {
+          "ancora": "toque em Enviar meu projeto.",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "toque em Enviar meu projeto.",
+          "alvo": "botao-enviar",
+          "mecanismo": "aparecer",
+          "detalhe": "O botão Enviar meu projeto aparece embaixo do Estúdio e pulsa. Depois, a janela com o botão Enviar."
+        }
+      ],
+      "terminaEm": "o Estúdio com o menu dos números aberto e o botão Enviar meu projeto à vista; Helena olhando para a câmera",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "o Estúdio com o menu dos números aberto e o botão Enviar meu projeto à vista; Helena olhando para a câmera",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a02-p01",
+      "aula": 2,
+      "titulo": "Estátua!",
+      "duracaoEstimadaS": 43,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
+      "cenario": "quintal",
+      "objetos": [
+        "palco-praia",
+        "gato",
+        "bandeira-verde"
+      ],
+      "planos": [
+        {
+          "ancora": "Oi! O Dedé e a Debinha estão brincando de estátua.",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ele só pode pular quando a Debinha toca no ombro dele.",
+          "plano": "proximo",
+          "alvo": "dede-crianca",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "toca… e ele pula!",
+          "plano": "proximo",
+          "alvo": "dede-crianca",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Aqui eu só pulo quando alguém toca!",
+          "plano": "proximo",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O que ele faz?",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Fica parado, esperando.",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O gato do jogo também está esperando um toque.",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O que será que ele faz?",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Oi! O Dedé e a Debinha estão brincando de estátua.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Oi! O Dedé e a Debinha estão brincando de estátua.",
+          "alvo": "dede-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Ele só pode pular quando a Debinha toca no ombro dele.",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Ele só pode pular quando a Debinha toca no ombro dele.",
+          "alvo": "ombro",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O ombro do Dedé ganha um contorno claro."
+        },
+        {
+          "ancora": "toca… e ele pula!",
+          "alvo": "debinha-crianca",
+          "pose": "apontar-e"
+        },
+        {
+          "ancora": "toca… e ele pula!",
+          "alvo": "dede-crianca",
+          "pose": "maos-ao-alto"
+        },
+        {
+          "ancora": "toca… e ele pula!",
+          "alvo": "dede-crianca",
+          "mecanismo": "mover",
+          "detalhe": "A Debinha encosta a mão no ombro dele. Só depois do toque o Dedé pula e volta ao chão.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Aqui eu só pulo quando alguém toca!",
+          "alvo": "dede-crianca",
+          "pose": "falando"
+        },
+        {
+          "ancora": "O que ele faz?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Fica parado, esperando.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "O gato do jogo também está esperando um toque.",
+          "alvo": "palco",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Corte para o palco do jogo: o gato parado na praia."
+        },
+        {
+          "ancora": "O que será que ele faz?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "O que será que ele faz?",
+          "alvo": "bandeira-verde",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A bandeira verde pulsa e, depois, o gato pulsa. Ele não se mexe. Pausa de 2 s."
+        }
+      ],
+      "terminaEm": "gato parado na praia, esperando o toque",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "gato parado na praia, esperando o toque",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a02-p02",
+      "aula": 2,
+      "titulo": "Tocou, pulou",
+      "duracaoEstimadaS": 52,
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "gaveta-quando",
+        "gaveta-mover",
+        "bloco-ao-tocar",
+        "bloco-pular",
+        "mao-crianca",
+        "palco-praia",
+        "gato",
+        "bandeira-verde"
+      ],
+      "planos": [
+        {
+          "ancora": "Eu toco no gato, e nada.",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O que está faltando?",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ele fica na gaveta amarela, a da bandeira, e tem uma mãozinha.",
+          "plano": "conjunto",
+          "alvo": "gaveta-quando",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "ele vai para a mesa.",
+          "plano": "proximo",
+          "alvo": "bloco-ao-tocar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "o gato já está nele.",
+          "plano": "detalhe",
+          "alvo": "bloco-ao-tocar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ele encaixa embaixo da mãozinha.",
+          "plano": "proximo",
+          "alvo": "bloco-ao-tocar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O gato vai pular agora ou vai esperar?",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Eu toco no gato, e nada.",
+          "alvo": "helena",
+          "pose": "duvida"
+        },
+        {
+          "ancora": "Eu toco no gato, e nada.",
+          "alvo": "mao-crianca",
+          "mecanismo": "mover",
+          "detalhe": "A mão de criança toca no gato do palco. Ele continua parado. A mão toca de novo, e nada.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "O que está faltando?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Ele fica na gaveta amarela, a da bandeira, e tem uma mãozinha.",
+          "alvo": "gaveta-quando",
+          "mecanismo": "aparecer",
+          "detalhe": "A mão toca na gaveta amarela; ela abre e o bloco da mãozinha ganha um contorno."
+        },
+        {
+          "ancora": "ele vai para a mesa.",
+          "alvo": "bloco-ao-tocar",
+          "mecanismo": "mover",
+          "detalhe": "A mão toca; o Ao tocar vai para a mesa.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "o gato já está nele.",
+          "alvo": "gato-no-bloco",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O gatinho dentro do bloco e o gato do palco pulsam juntos."
+        },
+        {
+          "ancora": "Ele encaixa embaixo da mãozinha.",
+          "alvo": "bloco-pular",
+          "mecanismo": "mover",
+          "detalhe": "A gaveta azul abre, a mão toca no Pular e ele encaixa embaixo do Ao tocar.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "O gato vai pular agora ou vai esperar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "mesa-de-montar",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena volta ao lado do Estúdio; a mesa fica vazia, como no jogo da criança."
+        }
+      ],
+      "terminaEm": "mesa vazia, gaveta amarela pulsando de leve e gato parado",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "mesa vazia, gaveta amarela pulsando de leve e gato parado",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a02-p03",
+      "aula": 2,
+      "titulo": "Tocou, fez um som",
+      "duracaoEstimadaS": 44,
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "gaveta-som",
+        "bloco-ao-tocar",
+        "bloco-pular",
+        "bloco-som",
+        "mao-crianca",
+        "palco-praia",
+        "gato"
+      ],
+      "planos": [
+        {
+          "ancora": "Tocou, pulou!",
+          "plano": "conjunto",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "uma… duas!",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Os sons moram na gaveta rosa,",
+          "plano": "conjunto",
+          "alvo": "gaveta-som",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "ele encaixa embaixo do Pular.",
+          "plano": "proximo",
+          "alvo": "bloco-pular",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "agora são duas coisas.",
+          "plano": "detalhe",
+          "alvo": "fila-de-blocos",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Que duas coisas o gato vai fazer quando você tocar nele?",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Tocou, pulou!",
+          "alvo": "helena",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Tocou, pulou!",
+          "alvo": "gato",
+          "mecanismo": "mover",
+          "detalhe": "O Estúdio com Ao tocar e Pular. A mão toca no gato, e ele pula.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "uma… duas!",
+          "alvo": "helena",
+          "pose": "palma"
+        },
+        {
+          "ancora": "uma… duas!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Os sons moram na gaveta rosa,",
+          "alvo": "gaveta-som",
+          "mecanismo": "aparecer",
+          "detalhe": "A mão toca na gaveta rosa, e ela abre."
+        },
+        {
+          "ancora": "ele encaixa embaixo do Pular.",
+          "alvo": "bloco-som",
+          "mecanismo": "mover",
+          "detalhe": "O espaço embaixo do Pular pulsa. A mão toca no Som, e ele encaixa ali.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "agora são duas coisas.",
+          "alvo": "fila-de-blocos",
+          "mecanismo": "contar",
+          "detalhe": "O Pular acende e fica aceso; depois o Som acende. Contados um a um.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Que duas coisas o gato vai fazer quando você tocar nele?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "bloco-som",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena volta. O Som some da mesa: ficam o Ao tocar e o Pular."
+        }
+      ],
+      "terminaEm": "Ao tocar e Pular na mesa, espaço vazio embaixo pulsando e gato parado",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "Ao tocar e Pular na mesa, espaço vazio embaixo pulsando e gato parado",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a02-p04",
+      "aula": 2,
+      "titulo": "A resposta é sua",
+      "duracaoEstimadaS": 56,
+      "elenco": [
+        "helena",
+        "zappy"
+      ],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "gaveta-jeito",
+        "bloco-ao-tocar",
+        "bloco-pular",
+        "bloco-som",
+        "bloco-carinha",
+        "menu-de-sons",
+        "menu-de-carinhas",
+        "mao-crianca",
+        "gato"
+      ],
+      "planos": [
+        {
+          "ancora": "Que cara você faz? Mostra para mim!",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Eu faço assim: surpresa!",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "As carinhas moram na gaveta roxa.",
+          "plano": "conjunto",
+          "alvo": "gaveta-jeito",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Tem feliz, triste, brava e surpresa.",
+          "plano": "detalhe",
+          "alvo": "menu-de-carinhas",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "aparecem outros sons: o sino e o bicho.",
+          "plano": "detalhe",
+          "alvo": "menu-de-sons",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Posso escolher qualquer um?",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "como vai ficar quando você tocar nele?",
+          "plano": "conjunto",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Que cara você faz? Mostra para mim!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Eu faço assim: surpresa!",
+          "alvo": "helena",
+          "pose": "surpresa"
+        },
+        {
+          "ancora": "As carinhas moram na gaveta roxa.",
+          "alvo": "gaveta-jeito",
+          "mecanismo": "aparecer",
+          "detalhe": "O Estúdio entra. A mão toca na gaveta roxa, e o bloco da Carinha aparece."
+        },
+        {
+          "ancora": "Tem feliz, triste, brava e surpresa.",
+          "alvo": "menu-de-carinhas",
+          "mecanismo": "contar",
+          "detalhe": "O menu das carinhas; cada uma acende quando é falada. Nenhuma fica escolhida.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "aparecem outros sons: o sino e o bicho.",
+          "alvo": "menu-de-sons",
+          "mecanismo": "aparecer",
+          "detalhe": "O menu dos sons; a palma, o sino e o bicho, com o desenho de cada um. Nenhum som toca."
+        },
+        {
+          "ancora": "Posso escolher qualquer um?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "como vai ficar quando você tocar nele?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "como vai ficar quando você tocar nele?",
+          "alvo": "zappy",
+          "pose": "pensando"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "gavetas",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "As gavetas rosa e roxa pulsam, uma de cada vez."
+        }
+      ],
+      "terminaEm": "gavetas rosa e roxa à vista, nenhum som nem carinha escolhidos e gato parado",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "gavetas rosa e roxa à vista, nenhum som nem carinha escolhidos e gato parado",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a03-p01",
+      "aula": 3,
+      "titulo": "Um passo de cada vez",
+      "duracaoEstimadaS": 46,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
+      "cenario": "quintal-quadrados",
+      "objetos": [
+        "chao-de-quadrados",
+        "bola",
+        "trajeto",
+        "palco-floresta",
+        "gato",
+        "estrela",
+        "bandeira-verde"
+      ],
+      "planos": [
+        {
+          "ancora": "Olha a bola da Debinha,",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Eu vou até lá pisando nos quadrados!",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Para o lado, um… para o lado, dois…",
+          "plano": "superior",
+          "alvo": "chao-de-quadrados",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "para onde ela precisa ir?",
+          "plano": "superior",
+          "alvo": "chao-de-quadrados",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Mais um passo… e chegou!",
+          "plano": "superior",
+          "alvo": "chao-de-quadrados",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Foi um quadrado de cada vez,",
+          "plano": "superior",
+          "alvo": "chao-de-quadrados",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "o gato vai até a estrela do mesmo jeito.",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "siga o caminho dele com o dedo.",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Olha a bola da Debinha,",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Olha a bola da Debinha,",
+          "alvo": "debinha-crianca",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Eu vou até lá pisando nos quadrados!",
+          "alvo": "debinha-crianca",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Para o lado, um… para o lado, dois…",
+          "alvo": "trajeto",
+          "mecanismo": "contar",
+          "detalhe": "O chão visto de cima. A Debinha anda um quadrado em cada número; o rastro fica marcado.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "para onde ela precisa ir?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Mais um passo… e chegou!",
+          "alvo": "debinha-crianca",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Mais um passo… e chegou!",
+          "alvo": "trajeto",
+          "mecanismo": "mover",
+          "detalhe": "Ela anda para a frente e chega à bola. O rastro inteiro fica à vista por 2 s.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Foi um quadrado de cada vez,",
+          "alvo": "trajeto",
+          "mecanismo": "contar",
+          "detalhe": "Os três quadrados do rastro acendem, um por um.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "o gato vai até a estrela do mesmo jeito.",
+          "alvo": "palco",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Corte para o palco: a floresta com as casas marcadas, o gato e a estrela."
+        },
+        {
+          "ancora": "siga o caminho dele com o dedo.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "siga o caminho dele com o dedo.",
+          "alvo": "bandeira-verde",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A bandeira verde pulsa. O gato não anda. Pausa de 2 s."
+        }
+      ],
+      "terminaEm": "gato e estrela parados na floresta e bandeira verde pulsando",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "gato e estrela parados na floresta e bandeira verde pulsando",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a03-p02",
+      "aula": 3,
+      "titulo": "Uma casa de cada vez",
+      "duracaoEstimadaS": 48,
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "gaveta-mover",
+        "bloco-comecar",
+        "bloco-andar",
+        "bloco-encostar-pronto",
+        "mao-crianca",
+        "palco-floresta",
+        "gato",
+        "estrela",
+        "bandeira-verde"
+      ],
+      "planos": [
+        {
+          "ancora": "A estrela está ali, e o gato está aqui.",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O Começar já está na mesa.",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "eu toco no Andar.",
+          "plano": "proximo",
+          "alvo": "bloco-comecar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "A setinha aponta para este lado,",
+          "plano": "detalhe",
+          "alvo": "bloco-andar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Uma casa… e parou.",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Já chegou embaixo da estrela?",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Tudo bem: agora eu sei onde ele parou.",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "A estrela está ali, e o gato está aqui.",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "A estrela está ali, e o gato está aqui.",
+          "alvo": "estrela-e-gato",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O palco com as casas marcadas. A estrela acende quando é falada; depois, o gato."
+        },
+        {
+          "ancora": "O Começar já está na mesa.",
+          "alvo": "bloco-comecar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O Estúdio inteiro. O Começar ganha um contorno; o outro grupo de blocos, já pronto, fica apagado ao lado."
+        },
+        {
+          "ancora": "eu toco no Andar.",
+          "alvo": "bloco-andar",
+          "mecanismo": "mover",
+          "detalhe": "A gaveta azul abre, a mão toca no Andar e ele encaixa embaixo do Começar.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "A setinha aponta para este lado,",
+          "alvo": "seta-do-andar",
+          "mecanismo": "copiar",
+          "detalhe": "A seta do bloco pulsa. No palco, uma seta igual aparece ao lado do gato, para o mesmo lado.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Uma casa… e parou.",
+          "alvo": "gato",
+          "mecanismo": "mover",
+          "detalhe": "A mão toca na bandeira verde. O gato anda uma casa e para. O rastro fica à vista.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Já chegou embaixo da estrela?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Tudo bem: agora eu sei onde ele parou.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Tudo bem: agora eu sei onde ele parou.",
+          "alvo": "casa-do-gato",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Um contorno marca a casa onde o gato parou."
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "mesa-de-montar",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O gato volta ao começo e o Andar some da mesa. A Helena volta ao lado do Estúdio."
+        }
+      ],
+      "terminaEm": "Começar na mesa com o espaço embaixo pulsando; gato no começo e estrela à vista",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "Começar na mesa com o espaço embaixo pulsando; gato no começo e estrela à vista",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a03-p03",
+      "aula": 3,
+      "titulo": "A seta que sobe",
+      "duracaoEstimadaS": 50,
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "gaveta-mover",
+        "bloco-comecar",
+        "bloco-andar",
+        "menu-de-setas",
+        "mao-crianca",
+        "palco-floresta",
+        "gato",
+        "estrela"
+      ],
+      "planos": [
+        {
+          "ancora": "O gato está bem embaixo da estrela.",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Aponta com o dedo!",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "eu ponho mais um Andar no fim da fila.",
+          "plano": "proximo",
+          "alvo": "fila-de-blocos",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Eu toco na setinha, e aparecem as outras.",
+          "plano": "detalhe",
+          "alvo": "bloco-andar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Escolho a que aponta para cima.",
+          "plano": "detalhe",
+          "alvo": "bloco-andar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "eu mudei só um bloco.",
+          "plano": "detalhe",
+          "alvo": "fila-de-blocos",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Será que agora ele chega?",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O gato está bem embaixo da estrela.",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Aponta com o dedo!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "eu ponho mais um Andar no fim da fila.",
+          "alvo": "bloco-andar",
+          "mecanismo": "mover",
+          "detalhe": "O espaço no fim da fila pulsa. A mão toca no Andar da gaveta azul, e ele encaixa ali.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Eu toco na setinha, e aparecem as outras.",
+          "alvo": "menu-de-setas",
+          "mecanismo": "aparecer",
+          "detalhe": "A mão toca na seta do último Andar; o menu abre com as quatro setas."
+        },
+        {
+          "ancora": "Escolho a que aponta para cima.",
+          "alvo": "seta-do-andar",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A mão toca na seta para cima; o menu fecha e o bloco fica com ela."
+        },
+        {
+          "ancora": "eu mudei só um bloco.",
+          "alvo": "bloco-andar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O último Andar acende; os dois de cima ficam como estavam."
+        },
+        {
+          "ancora": "Será que agora ele chega?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "bloco-andar",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O último Andar some da mesa: ficam os dois de antes. A Helena volta."
+        }
+      ],
+      "terminaEm": "dois Andar na mesa, espaço vazio no fim da fila e estrela esperando",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "dois Andar na mesa, espaço vazio no fim da fila e estrela esperando",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a03-p04",
+      "aula": 3,
+      "titulo": "Outro caminho",
+      "duracaoEstimadaS": 50,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
+      "cenario": "quintal-quadrados",
+      "objetos": [
+        "chao-de-quadrados",
+        "bola",
+        "trajeto",
+        "bloco-andar",
+        "menu-de-setas",
+        "mao-crianca",
+        "botao-enviar"
+      ],
+      "planos": [
+        {
+          "ancora": "Será que só tem um caminho até a bola da Debinha?",
+          "plano": "superior",
+          "alvo": "chao-de-quadrados",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Agora ela vai primeiro para a frente.",
+          "plano": "superior",
+          "alvo": "chao-de-quadrados",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "E depois?",
+          "plano": "superior",
+          "alvo": "chao-de-quadrados",
+          "transicao": "corte",
+          "ocorrencia": 1
+        },
+        {
+          "ancora": "Para o lado… e para o lado.",
+          "plano": "superior",
+          "alvo": "chao-de-quadrados",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "os dois chegam na bola.",
+          "plano": "comparacao",
+          "alvo": "chao-de-quadrados",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "dá para tentar outro caminho só trocando as setas.",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Eu toco em uma setinha e escolho outra.",
+          "plano": "detalhe",
+          "alvo": "bloco-andar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Olhe onde ele parou e mude mais uma.",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Será que só tem um caminho até a bola da Debinha?",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Agora ela vai primeiro para a frente.",
+          "alvo": "trajeto",
+          "mecanismo": "mover",
+          "detalhe": "O rastro azul fica. A Debinha volta ao começo e anda um quadrado para a frente, com um rastro laranja.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "E depois?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          },
+          "ocorrencia": 1
+        },
+        {
+          "ancora": "Para o lado… e para o lado.",
+          "alvo": "debinha-crianca",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Para o lado… e para o lado.",
+          "alvo": "trajeto",
+          "mecanismo": "contar",
+          "detalhe": "Ela anda os dois quadrados, um em cada fala, e chega à bola.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "os dois chegam na bola.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "os dois chegam na bola.",
+          "alvo": "trajeto",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Os dois rastros ficam à vista, com pontilhados diferentes, por 2 s."
+        },
+        {
+          "ancora": "dá para tentar outro caminho só trocando as setas.",
+          "alvo": "setas-dos-blocos",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O Estúdio com os três Andar da criança. As três setas pulsam, uma por vez."
+        },
+        {
+          "ancora": "Eu toco em uma setinha e escolho outra.",
+          "alvo": "menu-de-setas",
+          "mecanismo": "aparecer",
+          "detalhe": "A mão toca na seta do primeiro bloco; o menu abre e fica aberto, sem escolha."
+        },
+        {
+          "ancora": "Olhe onde ele parou e mude mais uma.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "o Estúdio com os três Andar e o menu das setas aberto, sem escolha; Helena olhando para a câmera",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "o Estúdio com os três Andar e o menu das setas aberto, sem escolha; Helena olhando para a câmera",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a04-p01",
+      "aula": 4,
+      "titulo": "Faz de novo",
+      "duracaoEstimadaS": 41,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
+      "cenario": "sala-de-dancar",
+      "objetos": [
+        "palco-lagoa",
+        "sapo",
+        "bandeira-verde"
+      ],
+      "planos": [
+        {
+          "ancora": "Oi! Levanta daí,",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Essa dança eu faço o dia inteiro!",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "braços para cima! De novo:",
+          "plano": "conjunto",
+          "alvo": "dede-crianca",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O passo é sempre igual.",
+          "plano": "comparacao",
+          "alvo": "dede-crianca",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Braços para cima, três vezes. Valendo!",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O sapo do jogo também repete.",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "conte os pulos dele.",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Oi! Levanta daí,",
+          "alvo": "helena",
+          "pose": "maos-ao-alto"
+        },
+        {
+          "ancora": "Essa dança eu faço o dia inteiro!",
+          "alvo": "dede-crianca",
+          "pose": "falando"
+        },
+        {
+          "ancora": "braços para cima! De novo:",
+          "alvo": "dede-crianca",
+          "pose": "maos-ao-alto"
+        },
+        {
+          "ancora": "braços para cima! De novo:",
+          "alvo": "dede-crianca",
+          "mecanismo": "contar",
+          "detalhe": "O Dedé levanta os braços e volta ao repouso, uma vez em cada fala, sempre igual.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "O passo é sempre igual.",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "O passo é sempre igual.",
+          "alvo": "passo",
+          "mecanismo": "copiar",
+          "detalhe": "Três desenhos do Dedé com os braços para cima, um ao lado do outro, idênticos.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Braços para cima, três vezes. Valendo!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 5,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "O sapo do jogo também repete.",
+          "alvo": "palco",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Corte para o palco: a lagoa, com o sapo na margem."
+        },
+        {
+          "ancora": "conte os pulos dele.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "conte os pulos dele.",
+          "alvo": "bandeira-verde",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A bandeira verde pulsa; o sapo fica parado. Pausa de 2 s."
+        }
+      ],
+      "terminaEm": "sapo parado na lagoa e bandeira verde pulsando",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "sapo parado na lagoa e bandeira verde pulsando",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a04-p02",
+      "aula": 4,
+      "titulo": "Dentro do Repetir",
+      "duracaoEstimadaS": 61,
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "gaveta-repetir",
+        "gaveta-mover",
+        "bloco-comecar",
+        "bloco-repetir",
+        "bloco-pular",
+        "mao-crianca",
+        "palco-lagoa",
+        "sapo"
+      ],
+      "planos": [
+        {
+          "ancora": "O sapo quer pular e pular de novo.",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ele mora na gaveta laranja,",
+          "plano": "conjunto",
+          "alvo": "gaveta-repetir",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "ele encaixa embaixo do Começar.",
+          "plano": "proximo",
+          "alvo": "bloco-comecar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O que será que vai ali?",
+          "plano": "detalhe",
+          "alvo": "bloco-repetir",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "levo com o dedo e solto aqui dentro.",
+          "plano": "proximo",
+          "alvo": "bloco-repetir",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Se você só tocar no Pular, ele também entra.",
+          "plano": "proximo",
+          "alvo": "bloco-repetir",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O que está dentro acontece de novo.",
+          "plano": "detalhe",
+          "alvo": "bloco-repetir",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "quantos pulos o sapo vai dar?",
+          "plano": "detalhe",
+          "alvo": "bloco-repetir",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O sapo quer pular e pular de novo.",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Ele mora na gaveta laranja,",
+          "alvo": "gaveta-repetir",
+          "mecanismo": "aparecer",
+          "detalhe": "O Estúdio, com o Começar na mesa. A mão toca na gaveta laranja, e o Repetir aparece."
+        },
+        {
+          "ancora": "ele encaixa embaixo do Começar.",
+          "alvo": "bloco-repetir",
+          "mecanismo": "mover",
+          "detalhe": "A mão toca; o Repetir encaixa embaixo do Começar.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "O que será que vai ali?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "O que será que vai ali?",
+          "alvo": "espaco-do-repetir",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "O espaço de dentro do Repetir pulsa. Pausa de 3 s."
+        },
+        {
+          "ancora": "levo com o dedo e solto aqui dentro.",
+          "alvo": "bloco-pular",
+          "mecanismo": "mover",
+          "detalhe": "A mão segura o Pular, leva devagar até o espaço de dentro e solta. O Repetir cresce para abraçar o bloco.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Se você só tocar no Pular, ele também entra.",
+          "alvo": "bloco-pular",
+          "mecanismo": "mover",
+          "detalhe": "De novo, mais rápido: o Pular está na gaveta, a mão só toca nele e ele vai para dentro.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "O que está dentro acontece de novo.",
+          "alvo": "bloco-pular",
+          "mecanismo": "contar",
+          "detalhe": "O Pular, dentro do Repetir, acende e apaga duas vezes. No palco, nada se mexe.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "quantos pulos o sapo vai dar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "quantos pulos o sapo vai dar?",
+          "alvo": "numero-do-repetir",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O número com as duas bolinhas ganha um contorno. Pausa de 3 s."
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "mesa-de-montar",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A mesa volta a ter só o Começar. A Helena volta ao lado do Estúdio."
+        }
+      ],
+      "terminaEm": "Começar na mesa, gaveta laranja pulsando de leve e sapo parado",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "Começar na mesa, gaveta laranja pulsando de leve e sapo parado",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a04-p03",
+      "aula": 4,
+      "titulo": "Mais vezes",
+      "duracaoEstimadaS": 40,
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "bloco-comecar",
+        "bloco-repetir",
+        "bloco-pular",
+        "menu-de-vezes",
+        "mao-crianca",
+        "palco-lagoa",
+        "sapo"
+      ],
+      "planos": [
+        {
+          "ancora": "Pulou, e pulou de novo!",
+          "plano": "conjunto",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Que fila comprida!",
+          "plano": "detalhe",
+          "alvo": "fila-de-blocos",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Eu toco no número do Repetir,",
+          "plano": "detalhe",
+          "alvo": "bloco-repetir",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ele quer dizer sem parar!",
+          "plano": "detalhe",
+          "alvo": "menu-de-vezes",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "três, quatro ou sem parar?",
+          "plano": "detalhe",
+          "alvo": "menu-de-vezes",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Pulou, e pulou de novo!",
+          "alvo": "helena",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Pulou, e pulou de novo!",
+          "alvo": "sapo",
+          "mecanismo": "contar",
+          "detalhe": "O Estúdio com Repetir 2 e Pular. O sapo dá dois pulos.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Que fila comprida!",
+          "alvo": "helena",
+          "pose": "surpresa"
+        },
+        {
+          "ancora": "Que fila comprida!",
+          "alvo": "fila-comprida",
+          "mecanismo": "copiar",
+          "detalhe": "Só como ideia, num balão: uma fila de muitos blocos Pular que cresce até sair do quadro. O balão some.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Eu toco no número do Repetir,",
+          "alvo": "menu-de-vezes",
+          "mecanismo": "aparecer",
+          "detalhe": "A mão toca no número; o menu abre com 2, 3, 4 e o oito deitado."
+        },
+        {
+          "ancora": "Ele quer dizer sem parar!",
+          "alvo": "simbolo-sempre",
+          "mecanismo": "trajeto",
+          "detalhe": "O oito deitado acende, e um pontinho corre por ele, dando voltas.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "três, quatro ou sem parar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "três, quatro ou sem parar?",
+          "alvo": "menu-de-vezes",
+          "mecanismo": "contar",
+          "detalhe": "Cada opção acende quando é falada e apaga. Nenhuma fica escolhida. Pausa de 3 s.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "menu-de-vezes",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O menu fecha e o número continua no 2. A Helena volta."
+        }
+      ],
+      "terminaEm": "Repetir ainda com o 2, número pulsando de leve e sapo parado",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "Repetir ainda com o 2, número pulsando de leve e sapo parado",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a04-p04",
+      "aula": 4,
+      "titulo": "A música da dança",
+      "duracaoEstimadaS": 55,
+      "elenco": [
+        "helena",
+        "zappy"
+      ],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "gaveta-som",
+        "bloco-comecar",
+        "bloco-repetir",
+        "bloco-pular",
+        "bloco-sino",
+        "mao-crianca",
+        "palco-lagoa",
+        "sapo",
+        "botao-enviar"
+      ],
+      "planos": [
+        {
+          "ancora": "Vamos pôr um sino?",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Na gaveta rosa, este bloco tem um sino.",
+          "plano": "conjunto",
+          "alvo": "gaveta-som",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "ele encaixa depois do Repetir.",
+          "plano": "proximo",
+          "alvo": "bloco-repetir",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "do lado de fora.",
+          "plano": "detalhe",
+          "alvo": "fila-de-blocos",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "E se o sino ficar lá dentro?",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "ele repete junto com o pulo.",
+          "plano": "proximo",
+          "alvo": "bloco-repetir",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "o final nunca chega.",
+          "plano": "detalhe",
+          "alvo": "bloco-repetir",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "vai ter o sino dentro ou no fim?",
+          "plano": "comparacao",
+          "alvo": "fila-de-blocos",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Vamos pôr um sino?",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Na gaveta rosa, este bloco tem um sino.",
+          "alvo": "gaveta-som",
+          "mecanismo": "aparecer",
+          "detalhe": "A mão toca na gaveta rosa; o bloco do sino aparece."
+        },
+        {
+          "ancora": "ele encaixa depois do Repetir.",
+          "alvo": "bloco-sino",
+          "mecanismo": "mover",
+          "detalhe": "A mão toca; o bloco do sino encaixa embaixo do Repetir, do lado de fora.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "do lado de fora.",
+          "alvo": "bloco-sino",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O contorno passa em volta do Repetir e, depois, em volta do sino."
+        },
+        {
+          "ancora": "E se o sino ficar lá dentro?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "ele repete junto com o pulo.",
+          "alvo": "zappy",
+          "pose": "celebrando"
+        },
+        {
+          "ancora": "ele repete junto com o pulo.",
+          "alvo": "bloco-sino",
+          "mecanismo": "mover",
+          "detalhe": "A mão arrasta o sino para dentro do Repetir, embaixo do Pular. Nada toca.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "o final nunca chega.",
+          "alvo": "simbolo-sempre",
+          "mecanismo": "trajeto",
+          "detalhe": "Com o oito deitado, o pontinho dá voltas no Repetir e não passa para o bloco de baixo.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "vai ter o sino dentro ou no fim?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "vai ter o sino dentro ou no fim?",
+          "alvo": "duas-montagens",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "As duas montagens lado a lado, uma com o sino dentro e a outra com ele no fim. Pausa de 3 s."
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "bloco-sino",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A mesa volta ao Repetir com o Pular dentro, sem o sino."
+        }
+      ],
+      "terminaEm": "Repetir com o Pular dentro, gaveta rosa pulsando de leve e sapo parado",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "Repetir com o Pular dentro, gaveta rosa pulsando de leve e sapo parado",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a05-p01",
+      "aula": 5,
+      "titulo": "No escuro e no claro",
+      "duracaoEstimadaS": 47,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
+      "cenario": "quarto-escuro",
+      "objetos": [
+        "interruptor",
+        "lampada-do-teto",
+        "chinelo",
+        "palco-noite",
+        "gato",
+        "lampada",
+        "bandeira-verde"
+      ],
+      "planos": [
+        {
+          "ancora": "Este é o quarto da Debinha.",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Cadê o meu chinelo neste escuro?",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "clique! A luz acendeu.",
+          "plano": "conjunto",
+          "alvo": "interruptor",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Procura o chinelo!",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "do lado da cama!",
+          "plano": "proximo",
+          "alvo": "chinelo",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "apagada ou acesa.",
+          "plano": "comparacao",
+          "alvo": "lampada-do-teto",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "toque na lâmpada e olhe o gato!",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Este é o quarto da Debinha.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Este é o quarto da Debinha.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Cadê o meu chinelo neste escuro?",
+          "alvo": "debinha-crianca",
+          "pose": "falando"
+        },
+        {
+          "ancora": "clique! A luz acendeu.",
+          "alvo": "debinha-crianca",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "clique! A luz acendeu.",
+          "alvo": "luz-do-quarto",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Debinha toca no interruptor. Só depois do toque a lâmpada do teto acende e as cores do quarto aparecem."
+        },
+        {
+          "ancora": "Procura o chinelo!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "do lado da cama!",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "do lado da cama!",
+          "alvo": "debinha-crianca",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "do lado da cama!",
+          "alvo": "chinelo",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Um contorno passa em volta do chinelo."
+        },
+        {
+          "ancora": "apagada ou acesa.",
+          "alvo": "dois-quartos",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "O mesmo quarto duas vezes, lado a lado: escuro com a lâmpada apagada, claro com ela acesa."
+        },
+        {
+          "ancora": "toque na lâmpada e olhe o gato!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "toque na lâmpada e olhe o gato!",
+          "alvo": "palco",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Corte para o palco escuro: a lâmpada apagada em cima e o gato embaixo. Pausa de 2 s. Nada acende."
+        }
+      ],
+      "terminaEm": "palco escuro, lâmpada apagada e gato parado",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "palco escuro, lâmpada apagada e gato parado",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a05-p02",
+      "aula": 5,
+      "titulo": "A lâmpada acende",
+      "duracaoEstimadaS": 49,
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "gaveta-quando",
+        "gaveta-jeito",
+        "bloco-comecar",
+        "bloco-apagar",
+        "bloco-ao-tocar",
+        "bloco-acender",
+        "mao-crianca",
+        "palco-noite",
+        "lampada",
+        "gato"
+      ],
+      "planos": [
+        {
+          "ancora": "Estes blocos já estão prontos:",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "ela está marcada aqui, embaixo do palco.",
+          "plano": "detalhe",
+          "alvo": "fileira-de-personagens",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "eu toco no bloco da mãozinha.",
+          "plano": "conjunto",
+          "alvo": "gaveta-quando",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ele já vem com a lâmpada.",
+          "plano": "proximo",
+          "alvo": "bloco-ao-tocar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ela encaixa embaixo da mãozinha.",
+          "plano": "proximo",
+          "alvo": "bloco-ao-tocar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O que precisa acontecer para a luz acender?",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Estes blocos já estão prontos:",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Estes blocos já estão prontos:",
+          "alvo": "blocos-prontos",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O Estúdio com Começar e Apagar na mesa; o palco escuro. Os dois blocos ganham um contorno."
+        },
+        {
+          "ancora": "ela está marcada aqui, embaixo do palco.",
+          "alvo": "lampada-na-fileira",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A fileira de personagens; a lâmpada, com a moldura amarela, pulsa."
+        },
+        {
+          "ancora": "eu toco no bloco da mãozinha.",
+          "alvo": "gaveta-quando",
+          "mecanismo": "aparecer",
+          "detalhe": "A gaveta amarela abre; a mão toca no Ao tocar."
+        },
+        {
+          "ancora": "Ele já vem com a lâmpada.",
+          "alvo": "bloco-ao-tocar",
+          "mecanismo": "mover",
+          "detalhe": "O Ao tocar vai para a mesa, com a lâmpada dentro dele.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Ela encaixa embaixo da mãozinha.",
+          "alvo": "bloco-acender",
+          "mecanismo": "mover",
+          "detalhe": "A gaveta roxa abre, a mão toca no bloco da lâmpada acesa e ele encaixa.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "O que precisa acontecer para a luz acender?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "mesa-de-montar",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Os dois blocos novos somem; ficam os prontos. A Helena volta."
+        }
+      ],
+      "terminaEm": "Começar e Apagar na mesa, lâmpada marcada na fileira e palco escuro",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "Começar e Apagar na mesa, lâmpada marcada na fileira e palco escuro",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a05-p03",
+      "aula": 5,
+      "titulo": "O gato espera a luz",
+      "duracaoEstimadaS": 50,
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "fileira-de-personagens",
+        "gaveta-quando",
+        "gaveta-mover",
+        "bloco-ao-acender",
+        "bloco-pular",
+        "bloco-ao-tocar",
+        "bloco-acender",
+        "mao-crianca",
+        "palco-noite",
+        "gato",
+        "lampada"
+      ],
+      "planos": [
+        {
+          "ancora": "Só que o gato nem ligou.",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "eu toco no gato, embaixo do palco.",
+          "plano": "detalhe",
+          "alvo": "fileira-de-personagens",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "É o Ao acender.",
+          "plano": "conjunto",
+          "alvo": "gaveta-quando",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "eu ponho o Pular.",
+          "plano": "proximo",
+          "alvo": "bloco-ao-acender",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O gato espera a luz.",
+          "plano": "detalhe",
+          "alvo": "mesa-de-montar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "E se a luz ficar apagada, o gato pula?",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Só que o gato nem ligou.",
+          "alvo": "helena",
+          "pose": "surpresa"
+        },
+        {
+          "ancora": "eu toco no gato, embaixo do palco.",
+          "alvo": "moldura-da-fileira",
+          "mecanismo": "mover",
+          "detalhe": "A mão toca no gato da fileira; a moldura amarela passa da lâmpada para ele.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "É o Ao acender.",
+          "alvo": "bloco-ao-acender",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A gaveta amarela abre; o bloco da lâmpada brilhando ganha um contorno."
+        },
+        {
+          "ancora": "eu ponho o Pular.",
+          "alvo": "bloco-pular",
+          "mecanismo": "mover",
+          "detalhe": "O Ao acender vai para a mesa, com o gato dentro. Depois, o Pular encaixa embaixo dele.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "O gato espera a luz.",
+          "alvo": "grupos-de-blocos",
+          "mecanismo": "contar",
+          "detalhe": "O grupo da lâmpada acende e apaga; depois, o grupo do gato.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "E se a luz ficar apagada, o gato pula?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "E se a luz ficar apagada, o gato pula?",
+          "alvo": "luz-do-palco",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O palco volta ao escuro. O gato parado. Pausa de 3 s."
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "mesa-de-montar",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O grupo do gato some da mesa. A Helena volta."
+        }
+      ],
+      "terminaEm": "grupo da lâmpada na mesa, gato pulsando na fileira e palco escuro",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "grupo da lâmpada na mesa, gato pulsando na fileira e palco escuro",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a05-p04",
+      "aula": 5,
+      "titulo": "No claro, do seu jeito",
+      "duracaoEstimadaS": 52,
+      "elenco": [
+        "helena",
+        "zappy"
+      ],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "gaveta-jeito",
+        "gaveta-mover",
+        "bloco-ao-acender",
+        "bloco-pular",
+        "bloco-carinha",
+        "mao-crianca",
+        "palco-noite",
+        "gato",
+        "botao-enviar"
+      ],
+      "planos": [
+        {
+          "ancora": "Eu também acendo, olha só!",
+          "plano": "conjunto",
+          "alvo": "zappy",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Mostra com o corpo!",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O gato também pode fazer mais uma coisa no claro.",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "eu toco no bloco Ao acender.",
+          "plano": "proximo",
+          "alvo": "bloco-ao-acender",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "eu abro uma gaveta e escolho.",
+          "plano": "conjunto",
+          "alvo": "gavetas",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O que o seu gato vai fazer quando a luz chegar?",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Eu também acendo, olha só!",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Eu também acendo, olha só!",
+          "alvo": "luz-do-zappy",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Fundo de noite. O Zappy chega voando, fala e acende a barriguinha."
+        },
+        {
+          "ancora": "Mostra com o corpo!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "O gato também pode fazer mais uma coisa no claro.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "O gato também pode fazer mais uma coisa no claro.",
+          "alvo": "zappy",
+          "pose": "pensando"
+        },
+        {
+          "ancora": "O gato também pode fazer mais uma coisa no claro.",
+          "alvo": "grupo-do-gato",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O Estúdio, com os dois grupos de blocos. O grupo do gato ganha um contorno."
+        },
+        {
+          "ancora": "eu toco no bloco Ao acender.",
+          "alvo": "bloco-ao-acender",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca no Ao acender; o espaço no fim do grupo pulsa."
+        },
+        {
+          "ancora": "eu abro uma gaveta e escolho.",
+          "alvo": "gavetas",
+          "mecanismo": "aparecer",
+          "detalhe": "As gavetas azul e roxa abrem, uma de cada vez. A mão fica entre elas, sem escolher."
+        },
+        {
+          "ancora": "O que o seu gato vai fazer quando a luz chegar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "gavetas",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A Helena volta; as gavetas azul e roxa pulsam de leve."
+        }
+      ],
+      "terminaEm": "grupo do gato com um espaço no fim pulsando e palco escuro",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "grupo do gato com um espaço no fim pulsando e palco escuro",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a06-p01",
+      "aula": 6,
+      "titulo": "O combinado do jogo",
+      "duracaoEstimadaS": 40,
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "dede-crianca"
+      ],
+      "cenario": "quintal",
+      "objetos": [
+        "estrela-de-papel",
+        "caixa-com-tres-lugares",
+        "palco-floresta",
+        "gato",
+        "estrela",
+        "placar-de-estrelas",
+        "bandeira-verde"
+      ],
+      "planos": [
+        {
+          "ancora": "uma brincadeira com estrelas de papel.",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "encostou na estrela, guarda na caixa.",
+          "plano": "proximo",
+          "alvo": "caixa-com-tres-lugares",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Hoje quem começa sou eu!",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Encostou… uma!",
+          "plano": "conjunto",
+          "alvo": "caixa-com-tres-lugares",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Mostra nos dedos!",
+          "plano": "detalhe",
+          "alvo": "caixa-com-tres-lugares",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Encostou… três! Festa!",
+          "plano": "conjunto",
+          "alvo": "caixa-com-tres-lugares",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "conte as estrelas que ele ganha.",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "uma brincadeira com estrelas de papel.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "encostou na estrela, guarda na caixa.",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "encostou na estrela, guarda na caixa.",
+          "alvo": "estrela-e-caixa",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Um contorno passa pela estrela e, depois, pelos três lugares da caixa."
+        },
+        {
+          "ancora": "Hoje quem começa sou eu!",
+          "alvo": "debinha-crianca",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Hoje quem começa sou eu!",
+          "alvo": "dede-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Encostou… uma!",
+          "alvo": "debinha-crianca",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Encostou… uma!",
+          "alvo": "estrela-de-papel",
+          "mecanismo": "contar",
+          "detalhe": "A Debinha encosta em uma estrela, e ela vai para o primeiro lugar da caixa. Depois, a segunda.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Mostra nos dedos!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Mostra nos dedos!",
+          "alvo": "lugar-vazio",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "A caixa com duas estrelas e um lugar vazio pulsando. Pausa de 3 s."
+        },
+        {
+          "ancora": "Encostou… três! Festa!",
+          "alvo": "debinha-crianca",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Encostou… três! Festa!",
+          "alvo": "dede-crianca",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Encostou… três! Festa!",
+          "alvo": "estrela-de-papel",
+          "mecanismo": "mover",
+          "detalhe": "A terceira estrela enche a caixa. A Debinha e o Dedé comemoram juntos.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "conte as estrelas que ele ganha.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "conte as estrelas que ele ganha.",
+          "alvo": "bandeira-verde",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Corte para o palco: gato, estrela e os três lugares do placar, vazios. A bandeira pulsa. Pausa de 2 s."
+        }
+      ],
+      "terminaEm": "gato e estrela parados e os três lugares do placar vazios",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "gato e estrela parados e os três lugares do placar vazios",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a06-p02",
+      "aula": 6,
+      "titulo": "Encostou, ganhou",
+      "duracaoEstimadaS": 52,
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "gaveta-cena",
+        "bloco-encostar",
+        "bloco-estrela",
+        "mao-crianca",
+        "palco-floresta",
+        "gato",
+        "estrela",
+        "placar-de-estrelas"
+      ],
+      "planos": [
+        {
+          "ancora": "o gato anda, encosta na estrela, e ela foge para a frente.",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "encheram?",
+          "plano": "detalhe",
+          "alvo": "placar-de-estrelas",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Este bloco já está pronto.",
+          "plano": "conjunto",
+          "alvo": "mesa-de-montar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Eu toco nele primeiro.",
+          "plano": "proximo",
+          "alvo": "bloco-encostar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ele encaixa no fim da fila do Encostar.",
+          "plano": "proximo",
+          "alvo": "bloco-encostar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O que vai mudar lá em cima quando o gato encostar?",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "o gato anda, encosta na estrela, e ela foge para a frente.",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "o gato anda, encosta na estrela, e ela foge para a frente.",
+          "alvo": "gato",
+          "mecanismo": "mover",
+          "detalhe": "O palco: o gato anda e alcança a estrela; ela foge uma casa, e o gato dá um pulinho. Acontece de novo.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "encheram?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Este bloco já está pronto.",
+          "alvo": "bloco-encostar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O Estúdio. Entre os grupos prontos, só o do Encostar ganha um contorno; os outros ficam apagados."
+        },
+        {
+          "ancora": "Eu toco nele primeiro.",
+          "alvo": "bloco-encostar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca no Encostar; o espaço no fim do grupo pulsa."
+        },
+        {
+          "ancora": "Ele encaixa no fim da fila do Encostar.",
+          "alvo": "bloco-estrela",
+          "mecanismo": "mover",
+          "detalhe": "A gaveta verde abre, a mão toca em Ganhar estrela e o bloco encaixa.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "O que vai mudar lá em cima quando o gato encostar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "bloco-estrela",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O bloco Ganhar estrela some da mesa. A Helena volta."
+        }
+      ],
+      "terminaEm": "grupo do Encostar com o espaço no fim pulsando e placar vazio",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "grupo do Encostar com o espaço no fim pulsando e placar vazio",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a06-p03",
+      "aula": 6,
+      "titulo": "Um som para cada estrela",
+      "duracaoEstimadaS": 47,
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "gaveta-som",
+        "bloco-encostar",
+        "bloco-estrela",
+        "bloco-som",
+        "menu-de-sons",
+        "mao-crianca",
+        "palco-floresta",
+        "gato",
+        "estrela",
+        "placar-de-estrelas"
+      ],
+      "planos": [
+        {
+          "ancora": "Uma, duas, três estrelas… e festa!",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora fecha os olhos e escuta.",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Quantas palmas eu bati?",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Foram três!",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Eu toco no Encostar.",
+          "plano": "proximo",
+          "alvo": "bloco-encostar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "eu toco no Som.",
+          "plano": "proximo",
+          "alvo": "bloco-encostar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "acontece tudo o que está ali.",
+          "plano": "detalhe",
+          "alvo": "bloco-encostar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Quantas vezes o som vai tocar no jogo inteiro?",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Uma, duas, três estrelas… e festa!",
+          "alvo": "helena",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Uma, duas, três estrelas… e festa!",
+          "alvo": "placar-de-estrelas",
+          "mecanismo": "contar",
+          "detalhe": "O palco: os três lugares do placar enchem, um em cada número, e o gato comemora.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Agora fecha os olhos e escuta.",
+          "alvo": "helena",
+          "pose": "palma"
+        },
+        {
+          "ancora": "Quantas palmas eu bati?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Foram três!",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Eu toco no Encostar.",
+          "alvo": "bloco-encostar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O Estúdio. A mão toca no Encostar; o espaço no fim do grupo pulsa."
+        },
+        {
+          "ancora": "eu toco no Som.",
+          "alvo": "bloco-som",
+          "mecanismo": "mover",
+          "detalhe": "A gaveta rosa abre, a mão toca no Som e ele encaixa embaixo do Ganhar estrela.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "acontece tudo o que está ali.",
+          "alvo": "grupo-do-encostar",
+          "mecanismo": "contar",
+          "detalhe": "Os blocos do grupo acendem de cima para baixo, um por vez.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Quantas vezes o som vai tocar no jogo inteiro?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "bloco-som",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O Som some da mesa. A Helena volta."
+        }
+      ],
+      "terminaEm": "grupo do Encostar com o espaço no fim pulsando e gato no começo",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "grupo do Encostar com o espaço no fim pulsando e gato no começo",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a06-p04",
+      "aula": 6,
+      "titulo": "O lugar do seu jogo",
+      "duracaoEstimadaS": 46,
+      "elenco": [
+        "helena",
+        "zappy"
+      ],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "fileira-de-cenarios",
+        "mao-crianca",
+        "palco-floresta",
+        "palco-praia",
+        "gato",
+        "estrela",
+        "placar-de-estrelas",
+        "botao-enviar"
+      ],
+      "planos": [
+        {
+          "ancora": "Agora ele vai ganhar um lugar escolhido por você.",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Embaixo do palco ficam os lugares:",
+          "plano": "detalhe",
+          "alvo": "fileira-de-cenarios",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "o jogo muda de lugar.",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Na praia, ainda precisa de três estrelas?",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "o combinado mudou ou continua igual?",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "uma vez cada um!",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Agora ele vai ganhar um lugar escolhido por você.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Embaixo do palco ficam os lugares:",
+          "alvo": "fileira-de-cenarios",
+          "mecanismo": "contar",
+          "detalhe": "A fileira de cenários; cada um acende quando é falado.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "o jogo muda de lugar.",
+          "alvo": "fundo-do-palco",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A mão toca na praia. O fundo do palco troca; o gato, a estrela e o placar continuam onde estavam."
+        },
+        {
+          "ancora": "Na praia, ainda precisa de três estrelas?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "o combinado mudou ou continua igual?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "o combinado mudou ou continua igual?",
+          "alvo": "zappy",
+          "pose": "pensando"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "fileira-de-cenarios",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O palco volta à floresta; a fileira de cenários pulsa."
+        },
+        {
+          "ancora": "uma vez cada um!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "jogo na floresta, fileira de cenários à vista e botão Enviar meu projeto",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "jogo na floresta, fileira de cenários à vista e botão Enviar meu projeto",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a07-p01",
+      "aula": 7,
+      "titulo": "Perto, longe e em cima",
+      "duracaoEstimadaS": 50,
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-brinquedos",
+      "objetos": [
+        "mesa",
+        "ursinho",
+        "bola",
+        "copo",
+        "livro",
+        "palco-mesa-3d",
+        "gato",
+        "estrela",
+        "bandeira-verde"
+      ],
+      "planos": [
+        {
+          "ancora": "Olha a minha mesa:",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O ursinho está em cima do livro.",
+          "plano": "proximo",
+          "alvo": "mesa",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Olha a bola andando…",
+          "plano": "proximo",
+          "alvo": "mesa",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "perto ou longe do ursinho?",
+          "plano": "proximo",
+          "alvo": "mesa",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "o ursinho nem saiu dali.",
+          "plano": "proximo",
+          "alvo": "mesa",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "É o mesmo gato, a mesma estrela e os mesmos blocos.",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ele ficou perto ou longe da estrela?",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Olha a minha mesa:",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "O ursinho está em cima do livro.",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "O ursinho está em cima do livro.",
+          "alvo": "objetos-da-mesa",
+          "mecanismo": "contar",
+          "detalhe": "O ursinho e o livro acendem juntos; depois o copo e, por fim, a bola.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Olha a bola andando…",
+          "alvo": "bola",
+          "mecanismo": "mover",
+          "detalhe": "A bola rola e para ao lado do ursinho. O lugar de onde ela saiu fica marcado.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "perto ou longe do ursinho?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "o ursinho nem saiu dali.",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "o ursinho nem saiu dali.",
+          "alvo": "ursinho",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Um contorno passa pelo ursinho, no mesmo lugar."
+        },
+        {
+          "ancora": "É o mesmo gato, a mesma estrela e os mesmos blocos.",
+          "alvo": "palco",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Corte para o palco da mesa 3D, com a câmera do jogo: o gato e a estrela nas casas."
+        },
+        {
+          "ancora": "Ele ficou perto ou longe da estrela?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Ele ficou perto ou longe da estrela?",
+          "alvo": "bandeira-verde",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A bandeira verde pulsa. O gato não anda. Pausa de 2 s."
+        }
+      ],
+      "terminaEm": "gato e estrela parados na mesa 3D e bandeira verde pulsando",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "gato e estrela parados na mesa 3D e bandeira verde pulsando",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a07-p02",
+      "aula": 7,
+      "titulo": "O gato chega à estrela",
+      "duracaoEstimadaS": 53,
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "gaveta-quando",
+        "gaveta-mover",
+        "bloco-comecar",
+        "bloco-andar",
+        "bloco-encostar-pronto",
+        "mao-crianca",
+        "palco-mesa-3d",
+        "gato",
+        "estrela"
+      ],
+      "planos": [
+        {
+          "ancora": "Este pedaço do jogo já está pronto:",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Lembra do primeiro bloco?",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "ele vai para a mesa de montar.",
+          "plano": "conjunto",
+          "alvo": "mesa-de-montar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Embaixo dele vai o Andar,",
+          "plano": "proximo",
+          "alvo": "bloco-comecar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "De quantos Andar o gato precisa?",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "olhe onde ele parou e ponha mais um.",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Este pedaço do jogo já está pronto:",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Este pedaço do jogo já está pronto:",
+          "alvo": "bloco-encostar-pronto",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O Estúdio com o palco da mesa 3D. O grupo do Encostar ganha um contorno."
+        },
+        {
+          "ancora": "Lembra do primeiro bloco?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "ele vai para a mesa de montar.",
+          "alvo": "bloco-comecar",
+          "mecanismo": "mover",
+          "detalhe": "A gaveta amarela abre, a mão toca no Começar e ele vai para o espaço livre, ao lado do grupo pronto.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Embaixo dele vai o Andar,",
+          "alvo": "bloco-andar",
+          "mecanismo": "mover",
+          "detalhe": "A gaveta azul abre, a mão toca no Andar e ele encaixa embaixo do Começar. Só um.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "De quantos Andar o gato precisa?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "olhe onde ele parou e ponha mais um.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "mesa-de-montar",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O Começar e o Andar somem da mesa; fica o grupo pronto."
+        }
+      ],
+      "terminaEm": "grupo do Encostar na mesa, espaço livre ao lado e gato longe da estrela",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "grupo do Encostar na mesa, espaço livre ao lado e gato longe da estrela",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a07-p03",
+      "aula": 7,
+      "titulo": "O pulo na mesa",
+      "duracaoEstimadaS": 40,
+      "elenco": [
+        "helena",
+        "zappy"
+      ],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "gaveta-quando",
+        "gaveta-mover",
+        "bloco-ao-tocar",
+        "bloco-pular",
+        "mao-crianca",
+        "palco-mesa-3d",
+        "gato"
+      ],
+      "planos": [
+        {
+          "ancora": "O gato chegou na estrela!",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Na mesa, ele também sabe pular?",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "o bloco da mãozinha: Ao tocar.",
+          "plano": "conjunto",
+          "alvo": "mesa-de-montar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "embaixo dele, o Pular, da gaveta azul.",
+          "plano": "proximo",
+          "alvo": "bloco-ao-tocar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Para onde ele vai? Aponta!",
+          "plano": "proximo",
+          "alvo": "palco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O gato chegou na estrela!",
+          "alvo": "helena",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Na mesa, ele também sabe pular?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "o bloco da mãozinha: Ao tocar.",
+          "alvo": "bloco-ao-tocar",
+          "mecanismo": "mover",
+          "detalhe": "A gaveta amarela abre, a mão toca no Ao tocar e ele vai para a mesa de montar.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "embaixo dele, o Pular, da gaveta azul.",
+          "alvo": "bloco-pular",
+          "mecanismo": "mover",
+          "detalhe": "A gaveta azul abre, a mão toca no Pular e ele encaixa.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Para onde ele vai? Aponta!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Para onde ele vai? Aponta!",
+          "alvo": "zappy",
+          "pose": "pensando"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "mesa-de-montar",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O grupo do Ao tocar some da mesa. A Helena volta."
+        }
+      ],
+      "terminaEm": "dois grupos na mesa de montar, espaço livre e gato parado",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "dois grupos na mesa de montar, espaço livre e gato parado",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a07-p04",
+      "aula": 7,
+      "titulo": "O jogo é seu",
+      "duracaoEstimadaS": 54,
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "grupo-comecar",
+        "grupo-encostar",
+        "grupo-ao-tocar",
+        "gavetas",
+        "palco-mesa-3d",
+        "gato",
+        "estrela",
+        "cartoes-dos-jogos",
+        "botao-enviar"
+      ],
+      "planos": [
+        {
+          "ancora": "Quando começa, o gato anda.",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "E tudo isso foi você quem montou.",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Dá para trocar o som, pôr uma carinha ou fazer o gato pular de novo.",
+          "plano": "conjunto",
+          "alvo": "gavetas",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Conta para quem está perto de você!",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Mude uma coisa de cada vez e veja como ficou.",
+          "plano": "conjunto",
+          "alvo": "estudio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "toque em Enviar meu projeto",
+          "plano": "proximo",
+          "alvo": "botao-enviar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Você já fez sete jogos!",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Quando começa, o gato anda.",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Quando começa, o gato anda.",
+          "alvo": "grupos-de-blocos",
+          "mecanismo": "contar",
+          "detalhe": "O Estúdio com os três grupos. Cada grupo acende na sua frase, e o palco mostra o que ele faz.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "E tudo isso foi você quem montou.",
+          "alvo": "helena",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Dá para trocar o som, pôr uma carinha ou fazer o gato pular de novo.",
+          "alvo": "gavetas",
+          "mecanismo": "contar",
+          "detalhe": "As gavetas rosa, roxa e laranja pulsam, uma em cada ideia. Nada é escolhido.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Conta para quem está perto de você!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 5,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Mude uma coisa de cada vez e veja como ficou.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Mude uma coisa de cada vez e veja como ficou.",
+          "alvo": "bandeira-verde",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A bandeira verde pulsa ao lado dos blocos."
+        },
+        {
+          "ancora": "toque em Enviar meu projeto",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "toque em Enviar meu projeto",
+          "alvo": "botao-enviar",
+          "mecanismo": "aparecer",
+          "detalhe": "O botão Enviar meu projeto aparece e pulsa."
+        },
+        {
+          "ancora": "Você já fez sete jogos!",
+          "alvo": "helena",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Você já fez sete jogos!",
+          "alvo": "cartoes-dos-jogos",
+          "mecanismo": "contar",
+          "detalhe": "Sete cartões entram, um por aula, com o desenho de cada jogo. A Helena comemora.",
+          "manterOrigemVisivel": true
+        }
+      ],
+      "terminaEm": "os sete cartões dos jogos lado a lado e a Helena sorrindo para a câmera",
+      "origem": "docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/cenas.json",
+      "direcao": "os sete cartões dos jogos lado a lado e a Helena sorrindo para a câmera",
+      "locutor": "helena"
+    }
+  ]
+}
