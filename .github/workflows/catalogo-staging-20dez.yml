@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '3bf1129c0eb697e72b6f6baf7d81b5a697899d11'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '7a0bad99ea4d14a1ca7759b3154bbf417e6a5d01'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -175,7 +175,7 @@ jobs:
            proof(a.attachments.length===1&&item.fileType==='application/pdf'&&item.url==='r2priv:cursos/'+slug+'/staging/'+(current?p.payload.pdf.sha:'242977b00aa3b5e7521f846ab474b0d554281cdfbf6836841e67f36af3e2b4ca')+'/apostila.pdf'&&item.sizeBytes===(current?78294:78158)&&a.blocks.some(t=>t.content.kind==='materials'&&t.content.items.some(x=>x.attachmentId===item.id)),'apostila divergente')
            }
            if(current){report.push({kept:1,parts:live.length});continue}
-           proof(diff.blocks.every(t=>t.action==='preserve'||t.action==='update'&&a.blocks.some(b=>t.id===b.id&&b.content.kind==='interactive'))&&same(a.sections,diff.sections),'somente pratica')
+           proof(diff.blocks.every(t=>t.action==='preserve'||t.action==='update'&&a.blocks.some(b=>t.id===b.id&&b.content.kind==='interactive'))&&same(a.sections.map(section=>section.objective==='Distinguir uma ficha nova das guardadas e comparar quando é possível retirar.'?{...section,objective:'Reconhecer que a caixa conserva as fichas guardadas e escolher a caixa pelo dia em que ela abre.'}:section),diff.sections)&&diff.sections.filter(entry=>entry.objective===doc.sections.find(s=>s.key==='faca-voce').objective).length===1,'pratica e objetivo')
            proof(diff.fingerprint===draft.revision&&!diff.removedExamples.length&&!diff.removedSections.length&&same(planned(prev),planned(doc)),'escopo')
            const expectedIds=ids
             const count=planned(doc).length
