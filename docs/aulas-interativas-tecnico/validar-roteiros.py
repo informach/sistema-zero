@@ -15,7 +15,7 @@ FALA = re.compile(r'\*\*Fala para ElevenLabs:\*\*\s*\n```text\r?\n([\s\S]*?)\r?\
 # distinguida para a contagem de manifestos e para recusar travessão na fala.
 PASTA_PAIS = 'pais'
 AULAS_DAS_CRIANCAS = 72
-# A Cena Viva tem um roteiro por curso, com quatro clipes por aula.
+# A Cena Viva tem um roteiro por curso, com um manifesto por aula e um clipe por parte.
 CENA_VIVA = ROOT / 'faisca' / 'criacao-de-jogos'
 CURSOS_CENA_VIVA = 7
 TAGS = set(json.loads((Path(__file__).resolve().parent / 'qa/direcoes-voz.json').read_text(encoding='utf-8')))
@@ -143,6 +143,25 @@ def audit(path):
     return errors, (script_path.name, len(expected), len(found), [])
 
 
+def conferir_aulas_cena_viva(faixa):
+    trilha = json.loads((CENA_VIVA / 'trilha.json').read_text(encoding='utf-8'))
+    cursos = [curso['slug'] for curso in trilha['cursos']]
+    if len(cursos) != CURSOS_CENA_VIVA or len(set(cursos)) != len(cursos):
+        raise SystemExit('ERRO: confira os sete cursos de Criação de Jogos da Faísca.')
+    esperados = set()
+    for slug in cursos:
+        pasta = CENA_VIVA / slug
+        modulos = (pasta / 'modulos.md').read_text(encoding='utf-8')
+        numeros = re.findall(r'^### Aula ([0-9]+)\. ', modulos, re.M)
+        if not numeros or numeros != [str(i) for i in range(1, len(numeros) + 1)]:
+            raise SystemExit(f'ERRO: confira a numeração das aulas de {slug}/modulos.md.')
+        esperados.update(pasta / f'aula-{n}.manifesto.json' for n in numeros)
+    divergentes = sorted(esperados.symmetric_difference(faixa))
+    if divergentes:
+        nomes = ', '.join(str(p.relative_to(CENA_VIVA)) for p in divergentes)
+        raise SystemExit(f'ERRO: os manifestos da Faísca divergem dos módulos: {nomes}')
+
+
 if __name__ == '__main__':
     prefix = sys.argv[1] if len(sys.argv) > 1 else ''
     paths = sorted(p for p in ROOT.glob('*/*/*.manifesto.json') if p.name.startswith(prefix))
@@ -150,8 +169,8 @@ if __name__ == '__main__':
     criancas = [p for p in paths if p.parent.parent.name != PASTA_PAIS]
     if not (paths or faixa) or (not prefix and len(criancas) != AULAS_DAS_CRIANCAS):
         raise SystemExit(f'ERRO: quantidade de manifestos inesperada: {len(criancas)} das crianças ({len(paths)} no total)')
-    if not prefix and len(faixa) != CURSOS_CENA_VIVA:
-        raise SystemExit(f'ERRO: quantidade de manifestos inesperada na faixa Faísca: {len(faixa)}')
+    if not prefix:
+        conferir_aulas_cena_viva(faixa)
     all_errors = []
     total = 0
     if faixa:
