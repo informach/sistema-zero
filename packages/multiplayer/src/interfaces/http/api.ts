@@ -61,7 +61,13 @@ const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: PRIVATE })
 /** A recusa tipada: o código e, no pedido de outra família (5.3b), o motivo para a tela. */
 const refusalBody = (error: RoomRefusal) => ({
-  error: { code: error.code, ...(error.reason ? { reason: error.reason } : {}) },
+  error: {
+    code: error.code,
+    ...(error.reason ? { reason: error.reason } : {}),
+    // A sala do Mundo 3D espera o mapa do mundo: a tela repete a criação depois deste prazo.
+    ...(error.retryAfterMs === undefined ? {} : { retryAfterMs: error.retryAfterMs }),
+    ...(error.hint ? { hint: error.hint } : {}),
+  },
 })
 
 /**
@@ -508,8 +514,7 @@ export function createHttpApi(deps: HttpApiDeps) {
         .catch(() => undefined)
       return json(200, closed)
     } catch (error) {
-      if (error instanceof RoomRefusal)
-        return json(error.httpStatus, { error: { code: error.code } })
+      if (error instanceof RoomRefusal) return json(error.httpStatus, refusalBody(error))
       if (error instanceof HttpAuthError)
         return json(error.status, {
           error: { code: error.status === 401 ? 'UNAUTHENTICATED' : 'FORBIDDEN' },

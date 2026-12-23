@@ -184,7 +184,11 @@ export class RoomService {
       now,
       ...(signal ? { signal } : {}),
     })
-    if (!resolution.ok) return refuse(resolution.reason)
+    if (!resolution.ok)
+      throw new RoomRefusal(resolution.reason, undefined, {
+        ...(resolution.retryAfterMs === undefined ? {} : { retryAfterMs: resolution.retryAfterMs }),
+        ...(resolution.hint === undefined ? {} : { hint: resolution.hint }),
+      })
     const { hold } = resolution.room
     try {
       const created = await this.createResolved(actor, input, resolution.room, now, signal)

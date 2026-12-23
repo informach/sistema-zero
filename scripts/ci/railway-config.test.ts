@@ -892,6 +892,19 @@ describe('serviço Multiplayer só no staging, atrás do portão (lote 6.1)', ()
     ).toBe(false)
   })
 
+  // Mundo 3D na sala online (23/12/2026): o studio-runtime e o segredo próprio da foto do mundo,
+  // só no serviço do staging (atrás do portão) e nunca em produção.
+  test('Mundo 3D: o studio-runtime e o segredo da foto só no serviço Multiplayer do staging', async () => {
+    const multiplayer = (await servicesOf('staging', multiplayerId)).find(
+      (item) => item.name === 'multiplayer',
+    )
+    for (const name of ['MP_WORLD_MAP_RUNTIME_URL', 'MP_WORLD_MAP_SECRET'])
+      expect(Object.keys(multiplayer?.env ?? {})).toContain(name)
+    expect(
+      (await servicesOf('production', multiplayerId)).some((item) => item.name === 'multiplayer'),
+    ).toBe(false)
+  })
+
   // Etapa 6.6 (MP-24): duas réplicas com drenagem, o Redis da presença e as variáveis dos nós, tudo
   // só no staging e só com o portão aberto.
   test('6.6: réplicas, drenagem, Redis e variáveis dos nós só com o portão, nunca em produção', async () => {

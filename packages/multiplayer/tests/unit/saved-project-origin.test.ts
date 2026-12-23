@@ -3,8 +3,12 @@ import { randomUUID } from 'node:crypto'
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
 import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
 import { COMMITTED_KERNEL_HASH } from '@sistemazero/multiplayer-sim/committed-kernel'
-import { compileSavedMultiplayerProject } from '@sistemazero/studio/multiplayer-saved-project'
+import {
+  compileSavedMultiplayerProject,
+  SavedWorldMapUnavailable,
+} from '@sistemazero/studio/multiplayer-saved-project'
 import { multiplayerGatewayFromEnv } from '../../../api-gateway/src/infrastructure/config/multiplayer-routes'
+import { flatWorld3dMap } from '../../../studio/src/official-extensions/multiplayer/__tests__/world3dMap'
 import { familyProject } from '../../../studio/tests/multiplayer/fixtures'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import {
@@ -31,8 +35,8 @@ function team(): MultiplayerActor {
   return { subjectId: id, accountId: id, role: 'admin', delegatedSession: false }
 }
 
-function project(withAsset = true) {
-  const base = familyProject('cooperative', 'game-2d')
+function project(withAsset = true, engine: 'game-2d' | 'world-3d' = 'game-2d') {
+  const base = familyProject('cooperative', engine)
   return {
     ...base,
     id: '01JF8ZQ2V3X4Y5Z6A7B8C9D0EF',
@@ -53,10 +57,12 @@ function setup(
     requestAudience?: 'kids' | 'adult'
     /** A cópia no armazenamento canônico desse sujeito (Virada, 6.4b). */
     canonical?: LearningStorageIdentity
+    /** O projeto do Mundo 3D e a porta do mapa do studio-runtime. */
+    world?: (project: unknown, signal: AbortSignal) => Promise<unknown>
   } = {},
 ) {
   const actor = options.actor ?? team()
-  const raw = project()
+  const raw = project(true, options.world ? 'world-3d' : 'game-2d')
   const audience = options.audience ?? 'kids'
   const sealed = sealProject(
     raw,
@@ -71,7 +77,12 @@ function setup(
     storageBase: new URL(storage.base),
     allowLoopbackHttp: true,
     kernelHash: COMMITTED_KERNEL_HASH,
-    compile: compileSavedMultiplayerProject,
+    compile: options.world
+      ? (document, kernelHash, signal) =>
+          compileSavedMultiplayerProject(document, kernelHash, signal, {
+            captureWorld3dCollisionMap: options.world as never,
+          })
+      : compileSavedMultiplayerProject,
     artifacts,
   })
   const request = savedProjectRequest(storage.base, sealed, {
@@ -114,6 +125,43 @@ describe('origem "projeto salvo": a cópia selada, conferida e compilada no serv
     expect(
       (await s.artifacts.rules({ origin: result.room.origin, rulesHash: 'f'.repeat(64) })).ok,
     ).toBe(false)
+  })
+
+  test('o Mundo 3D abre com o mapa conferido, e o mapa publicado vai ao jogo da sala', async () => {
+    const s = setup({ world: async () => flatWorld3dMap() })
+    const result = await s.resolver.resolve({ actor: s.actor, origin: s.request, now: now() })
+    if (!result.ok) throw new Error(`recusado: ${result.reason}`)
+    expect(result.room.manifest.engine.engineId).toBe('world-3d')
+    result.room.hold?.commit(now())
+    const artifact = s.artifacts.artifact(result.room.origin)
+    expect(artifact?.engineData).toMatchObject({ version: 1, engineId: 'world-3d' })
+  })
+
+  test('sem o mapa pronto, a sala não abre: preparando pede nova tentativa; fora do ar e mundo recusado, não', async () => {
+    const cases = [
+      [
+        new SavedWorldMapUnavailable('preparing', { retryAfterMs: 3_000 }),
+        { ok: false, reason: 'OWNERSHIP_UNRESOLVED', retryAfterMs: 3_000 },
+      ],
+      [new SavedWorldMapUnavailable('unavailable'), { ok: false, reason: 'OWNERSHIP_UNRESOLVED' }],
+      [
+        new SavedWorldMapUnavailable('world', { hint: 'world-pending' }),
+        { ok: false, reason: 'RULES_INVALID', hint: 'world-pending' },
+      ],
+    ] as const
+    for (const [error, expected] of cases) {
+      const artifacts = new SavedProjectArtifacts()
+      const s = setup({
+        artifacts,
+        world: async () => {
+          throw error
+        },
+      })
+      expect(await s.resolver.resolve({ actor: s.actor, origin: s.request, now: now() })).toEqual(
+        expected,
+      )
+      expect(artifacts.size).toBe(0)
+    }
   })
 
   test('a cópia de outra pessoa não abre sala, nem com os endereços assinados', async () => {

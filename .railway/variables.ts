@@ -618,6 +618,13 @@ const common: Record<string, string[]> = {
     // origem do `STUDIO_GALLERY_STORAGE_BASE_URL` do Members). Sem ela, a sala do projeto salvo
     // não abre.
     'MP_SAVED_PROJECT_STORAGE_BASE_URL',
+    // Mundo 3D na sala online (23/12/2026): a base do studio-runtime do ambiente, que monta o mapa
+    // do mundo (o serviço nunca roda o código da criança), e o segredo PRÓPRIO da foto (o mesmo
+    // valor do `MULTIPLAYER_WORLD_MAP_SECRET` do Worker; nunca o `STUDIO_PRO_RUNTIME_TOKEN`).
+    // Criar no painel com `pendente` antes de esta lista chegar à origin; sem os dois, o Mundo 3D
+    // continua recusado.
+    'MP_WORLD_MAP_RUNTIME_URL',
+    'MP_WORLD_MAP_SECRET',
     // Etapa 6.5 (retomada): o bucket PRIVADO do R2 dos checkpoints e do diário, a credencial do
     // serviço e o anel de chaves próprio do diário (`id:base64`, a primeira cifra). Criar no painel
     // (com `pendente` até o valor real, que conta como ausente) antes de esta lista chegar à

@@ -10,6 +10,8 @@ export interface SavedProjectArtifact {
   readonly rules: RulesArtifact
   readonly declarationRules: unknown
   readonly rulesHash: string
+  /** Os dados do motor fora das regras: no Mundo 3D, o mapa publicado que cada tela confere. */
+  readonly engineData?: unknown
 }
 
 interface Entry extends SavedProjectArtifact {
@@ -123,6 +125,7 @@ export class SavedProjectArtifacts implements RoomArtifactSource {
           rules: entry.rules,
           declarationRules: entry.declarationRules,
           rulesHash: entry.rulesHash,
+          ...(entry.engineData === undefined ? {} : { engineData: entry.engineData }),
         }
       : null
   }

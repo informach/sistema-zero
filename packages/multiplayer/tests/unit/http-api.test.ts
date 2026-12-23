@@ -267,6 +267,34 @@ describe('HTTP das salas', () => {
     expect(await close.text()).not.toContain('postgres')
   })
 
+  test('Mundo 3D: a criação recusada enquanto o mapa é preparado diz quando tentar de novo e a dica', async () => {
+    for (const [refusal, body] of [
+      [
+        new RoomRefusal('OWNERSHIP_UNRESOLVED', undefined, { retryAfterMs: 3_000 }),
+        { error: { code: 'OWNERSHIP_UNRESOLVED', retryAfterMs: 3_000 } },
+      ],
+      [
+        new RoomRefusal('RULES_INVALID', undefined, { hint: 'world-pending' }),
+        { error: { code: 'RULES_INVALID', hint: 'world-pending' } },
+      ],
+    ] as const) {
+      const handle = api({
+        create: async () => {
+          throw refusal
+        },
+      })
+      const response = await handle(
+        new Request('http://mp/v1/rooms', {
+          method: 'POST',
+          headers: gateway({ 'idempotency-key': 'chave-de-teste-00001' }),
+          body: JSON.stringify({ origin: { kind: 'publication', publicationId: 'p' } }),
+        }),
+      )
+      expect(response.status).toBe(refusal.httpStatus)
+      expect(await response.json()).toEqual(body)
+    }
+  })
+
   test('corpo grande ou que não é objeto é recusado antes do serviço', async () => {
     const room = '6f1c2d3e-4b5a-4c6d-8e7f-0a1b2c3d4e5f'
     let created = 0
@@ -566,6 +594,32 @@ describe('configuração', () => {
     expect(() => loadEnv({ ...base, MP_PYTHON_EXECUTABLE: 'python3' })).toThrow(
       'MP_PYTHON_EXECUTABLE',
     )
+  })
+})
+
+describe('configuração da foto do Mundo 3D', () => {
+  test('o studio-runtime e o segredo próprio são opcionais; pendente conta como ausente; produção só https', () => {
+    const base = { MP_DATABASE_URL: 'postgres://x' }
+    const secret = 's'.repeat(32)
+    expect(loadEnv(base).MP_WORLD_MAP_SECRET).toBeUndefined()
+    expect(
+      loadEnv({ ...base, MP_WORLD_MAP_RUNTIME_URL: 'pendente', MP_WORLD_MAP_SECRET: 'pendente' }),
+    ).toMatchObject({ MP_WORLD_MAP_RUNTIME_URL: undefined, MP_WORLD_MAP_SECRET: undefined })
+    expect(() => loadEnv({ ...base, MP_WORLD_MAP_SECRET: 'curto' })).toThrow('MP_WORLD_MAP_SECRET')
+    const production = {
+      ...base,
+      NODE_ENV: 'production',
+      APP_ENV: 'staging',
+      INTERNAL_API_TOKEN: 't'.repeat(32),
+      MP_WORLD_MAP_SECRET: secret,
+    }
+    expect(() =>
+      loadEnv({ ...production, MP_WORLD_MAP_RUNTIME_URL: 'http://runtime.interno' }),
+    ).toThrow('MP_WORLD_MAP_RUNTIME_URL')
+    expect(
+      loadEnv({ ...production, MP_WORLD_MAP_RUNTIME_URL: 'https://runtime.example' })
+        .MP_WORLD_MAP_RUNTIME_URL,
+    ).toBe('https://runtime.example')
   })
 })
 
