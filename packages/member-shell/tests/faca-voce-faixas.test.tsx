@@ -171,11 +171,12 @@ describe('avanço parcial: a primeira parte certa aparece como avanço', () => {
   })
 
   /** O primeiro momento de uma aula, conferido com o plano dado pelo avaliador do servidor. */
-  function conferido(caminho: string, passos: (plano: number[]) => number[]) {
+  function conferido(caminho: string, passos: (plano: readonly number[]) => number[]) {
     const atividade = facaVoce(caminho).activity as FaiscaGameActivity
     const { config, solution } = atividade.momentos[0]?.interaction ?? {}
     if (!config || !solution) throw new Error('Momento sem config')
-    const plano = (solution as { planos: number[][] }).planos[0] ?? []
+    const plano = 'planos' in solution ? solution.planos[0] : undefined
+    if (!plano || plano.length < 2) throw new Error('O teste exige ao menos duas escolhas.')
     const inicial = createFaiscaGameState(config)
     const estado = {
       ...inicial,
