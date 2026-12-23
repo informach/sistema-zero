@@ -22,7 +22,7 @@ import {
 const MANIFESTOS = import.meta.glob<{ default: unknown }>([
   '../../../docs/aulas-interativas/faisca/cade-todo-mundo/*.manifesto.json',
   '../../../docs/aulas-interativas/faisca/desafio-primeiro-jogo/*.manifesto.json',
-  '../../../docs/aulas-interativas/faixa-faisca/*/*.manifesto.json',
+  '../../../docs/aulas-interativas/faisca/criacao-de-jogos/*/*.manifesto.json',
 ])
 
 // O `StudioLesson` é o `StudioCore` com os recursos da aula desligados. Aqui a aula entra pela

@@ -19,7 +19,7 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
 | C4 | Editor para quem ainda não lê (modo Faísca) e palavras do Explorador | feito e revisado |
 | C5 | Falas gravadas, a parte do Estúdio | feito e revisado |
 | C6 | Palco 3D | feito e revisado |
-| C7 | Exemplos das 8 aulas e manifestos dos 7 cursos (rascunho no admin) | feito: os 7 cursos (itens 2 a 8) em `docs/aulas-interativas/faixa-faisca/`; o item 1 é o curso do Pinta que já existe |
+| C7 | Exemplos das 8 aulas e manifestos dos 7 cursos (rascunho no admin) | feito: os 7 cursos (itens 2 a 8) em `docs/aulas-interativas/faisca/criacao-de-jogos/`; o item 1 é o curso do Pinta que já existe |
 | C7b-a | Ligação com a plataforma: Faísca e Explorador começam na Cena Viva, editor da faixa, nova criação com o palco, extensão liberada | feito (07/12/2026, frente "trilhas por faixa"); ver "C7b-a" abaixo |
 | C7b-b | Os 7 cursos na trilha Criação de Jogos · Faísca, a Ponte sem o `auto`, `check-models-ready` da mesa 3D | feito (07/12/2026, frente "trilhas por faixa"); ver "C7b-b" abaixo. Fica por ambiente: rodar a marcação e a trilha no staging e, depois da promoção, em produção |
 
@@ -142,7 +142,7 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
 
 ### Os cursos da trilha (C7)
 
-- `docs/aulas-interativas/faixa-faisca/<curso>/` (a pasta `faisca/` é do posto antigo da Jornada),
+- `docs/aulas-interativas/faisca/criacao-de-jogos/<curso>/` (a pasta `faisca/` é do posto antigo da Jornada),
   gerados por `docs/aulas-interativas-tecnico/qa/gerar-faixa-faisca-cena-viva.ts` a partir de
   `faixa-faisca-cena-viva.ts`. Cada curso tem uma aula: Conheça o jogo (vídeo planejado, recado do
   Zappy, jogo pronto) e Monte o seu (vídeo planejado, recado, Estúdio com projeto inicial,
@@ -151,7 +151,7 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
   de cada objetivo, o inicial que não cumpre, o gabarito que cumpre e os arquivos iguais ao gerado.
 - Os cursos ficam fora de `CURSOS_POR_PREFIXO` (os validadores de roteiro e de voz são para cursos
   com roteiro gravado); entram lá quando a equipe escrever os roteiros.
-- A trilha e as marcações de cada curso (C7b-b): `docs/aulas-interativas/faixa-faisca/trilha.json`,
+- A trilha e as marcações de cada curso (C7b-b): `docs/aulas-interativas/faisca/criacao-de-jogos/trilha.json`,
   do mesmo gerador (ver "C7b-b" abaixo).
 - Fica com a equipe: gravar e narrar os vídeos, as capas, o Passo a passo em PDF, a decisão sobre
   experiência e quiz sem leitura na faixa Faísca, e o ensaio com crianças.
@@ -258,7 +258,7 @@ Feito na frente "trilhas por faixa" (worktree `D:/sz-trilhas-faixas-20261207`), 
   (`course_curriculum_refs`, `course_socio_skills`, `editorial_tracks`/`editorial_track_items`), e
   a cópia para o adulto e a promoção não os levam (lote T5).
 - **A fonte no repositório:** cada curso de `faixa-faisca-cena-viva.ts` ganhou `bncc` e
-  `competencias`. O gerador escreve `docs/aulas-interativas/faixa-faisca/trilha.json`: público
+  `competencias`. O gerador escreve `docs/aulas-interativas/faisca/criacao-de-jogos/trilha.json`: público
   Kids, faixa `faisca`, área `criacao-de-jogos`, nome, frase, metas e os 7 cursos na ordem dos
   itens 2 a 8. A tabela de cada `README.md` e as notas de cada `modulos.md` repetem as marcações para
   quem marca à mão.

@@ -31,7 +31,7 @@ import { parseJS } from '../../../packages/studio/src/parsers/js'
 import { clipesDoCurso, falaLimpa } from './faixa-faisca-cena-viva-videos'
 
 /** A pasta dos cursos da faixa (a pasta `faisca/` é do posto Faísca da Jornada, outra coisa). */
-export const APP_DA_FAIXA = 'faixa-faisca'
+export const APP_DA_FAIXA = 'faisca/criacao-de-jogos'
 
 const stamp = Date.parse('2026-12-07T12:00:00.000Z')
 
@@ -698,7 +698,7 @@ export const CURSOS: readonly CursoCenaViva[] = [
 
 /**
  * A trilha "Criação de Jogos · Faísca" com os 7 cursos na ordem dos itens (2 a 8) e as marcações
- * de cada curso. Vai para `docs/aulas-interativas/faixa-faisca/trilha.json`, que o script
+ * de cada curso. Vai para `docs/aulas-interativas/faisca/criacao-de-jogos/trilha.json`, que o script
  * `scripts/cursos/trilha-por-faixa.ts` lê para marcar os cursos e montar a trilha no ambiente
  * (as marcações e a trilha são dados de cada ambiente; o manifesto da aula não as leva). O item 1
  * ("Meu primeiro desenho no Pinta", `jornada-faisca-extra-2`) é outro curso e entra à mão.
@@ -1054,7 +1054,7 @@ O projeto é o mesmo nas partes 2, 3 e 4. Cada parte termina com um resultado no
 
 - Produzir os quatro vídeos em flat 2D e trocar no Admin (\`docs/operations/cursos-passo-a-passo.md\`).
 - As marcações do curso e o lugar na trilha, em cada ambiente: \`bun scripts/cursos/trilha-por-faixa.ts\`
-  com \`--trilha docs/aulas-interativas/faixa-faisca/trilha.json\` (passos \`marcar\` e \`trilha\`).
+  com \`--trilha docs/aulas-interativas/faisca/criacao-de-jogos/trilha.json\` (passos \`marcar\` e \`trilha\`).
 - O ensaio com crianças da faixa num tablet de verdade.
 `
 }
