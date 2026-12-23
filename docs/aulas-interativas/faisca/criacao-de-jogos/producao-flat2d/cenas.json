@@ -6,20 +6,10 @@
       "clipe": "criacao-de-jogos-faisca-a01-p01",
       "aula": 1,
       "titulo": "Primeiro e depois",
-      "duracaoEstimadaS": 59,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "zappy"],
       "cenario": "quarto-claro",
-      "objetos": [
-        "tablet",
-        "palco-praia",
-        "gato",
-        "lampada",
-        "estrela",
-        "pe",
-        "meia",
-        "tenis",
-        "bandeira-verde"
-      ],
+      "objetos": ["tablet", "palco-praia", "gato", "pe", "meia", "tenis", "bandeira-verde"],
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena,",
@@ -34,13 +24,13 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "você vai fazer um gato pular,",
+          "ancora": "Hoje você vai montar um jogo",
           "plano": "conjunto"
         },
         {
           "ancora": "depois é você quem brinca.",
           "plano": "proximo",
-          "alvo": "cartao-gato"
+          "alvo": "palco-praia"
         },
         {
           "ancora": "Olha o meu pé.",
@@ -105,15 +95,15 @@
           "pose": "falando"
         },
         {
-          "ancora": "você vai fazer um gato pular,",
+          "ancora": "Hoje você vai montar um jogo",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "você vai fazer um gato pular,",
-          "alvo": "cartoes-do-curso",
+          "ancora": "Hoje você vai montar um jogo",
+          "alvo": "palco-praia",
           "mecanismo": "aparecer",
-          "detalhe": "Três cartões entram, um em cada frase: o gato no ar, a lâmpada acesa e a estrela."
+          "detalhe": "Só o gatinho do jogo na praia. A câmera se aproxima dele, sem revelar a ordem das ações."
         },
         {
           "ancora": "depois é você quem brinca.",
@@ -124,7 +114,7 @@
           "ancora": "depois é você quem brinca.",
           "alvo": "gato",
           "mecanismo": "mover",
-          "detalhe": "Uma mão de criança toca no cartão do gato, e o gato dá um pulo."
+          "detalhe": "O gatinho dá um pulo no lugar. Ainda não mostramos a partida."
         },
         {
           "ancora": "Olha o meu pé.",
@@ -135,7 +125,7 @@
           "ancora": "Olha o meu pé.",
           "alvo": "pe",
           "mecanismo": "aparecer",
-          "detalhe": "Os cartões saem. O pé da Helena, descalço, no centro; a meia e o tênis ao lado, separados."
+          "detalhe": "A praia sai. O pé da Helena, descalço, no centro; a meia e o tênis ao lado, separados."
         },
         {
           "ancora": "a meia ou o tênis?",
@@ -401,13 +391,13 @@
           "ancora": "Toque na bandeira que pisca na mesa.",
           "alvo": "fantasma-comecar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Só a bandeira tracejada pisca. Um alvo por vez: ela, a gaveta azul e a bandeira verde, na ordem da fala."
+          "detalhe": "A mão toca a bandeira tracejada e aparece o Começar. Ela abre a gaveta azul e toca nas pegadas. O Andar encaixa. Um destaque por vez, no controle real."
         },
         {
           "ancora": "Agora toque na bandeira verde, em cima do jogo.",
           "alvo": "bandeira-verde",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O anel passa para a bandeira verde. O gato continua parado."
+          "detalhe": "A mão toca a bandeira verde sobre o palco. O gato anda uma casa."
         },
         {
           "ancora": "Toque em Verificar projeto.",
@@ -418,16 +408,16 @@
           "ancora": "Toque em Verificar projeto.",
           "alvo": "botao-verificar",
           "mecanismo": "aparecer",
-          "detalhe": "O botão Verificar projeto, igual ao da aula, aparece embaixo do Estúdio e pulsa uma vez."
+          "detalhe": "A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, abaixo do editor. A faixa permanece presa à tela."
         }
       ],
-      "terminaEm": "mesa vazia com a bandeira tracejada, gato parado na primeira casa e botão Verificar projeto à vista"
+      "terminaEm": "Começar e Andar encaixados e Verificar projeto em destaque na faixa de objetivos"
     },
     {
       "clipe": "criacao-de-jogos-faisca-a01-p03",
       "aula": 1,
       "titulo": "E depois, pula",
-      "duracaoEstimadaS": 47,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -473,6 +463,11 @@
         },
         {
           "ancora": "o que o gato faz por último?",
+          "plano": "detalhe",
+          "alvo": "fila-de-blocos"
+        },
+        {
+          "ancora": "É o Pular!",
           "plano": "detalhe",
           "alvo": "fila-de-blocos"
         },
@@ -536,6 +531,12 @@
           "pausaS": 3
         },
         {
+          "ancora": "É o Pular!",
+          "alvo": "bloco-pular",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Só depois da pausa, o contorno acende na seta para cima do Pular, embaixo do Andar."
+        },
+        {
           "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar"
@@ -544,16 +545,16 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "bloco-pular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A Helena volta. O Pular some da mesa: ficam o Começar e o Andar, como no jogo da criança."
+          "detalhe": "A Helena volta. A mão abre a gaveta azul, toca na seta para cima e o Pular encaixa sob o Andar. A mão toca a bandeira verde. O gato anda e pula. A câmera acompanha a mão até Verificar projeto na faixa Objetivos do projeto."
         }
       ],
-      "terminaEm": "Começar e Andar na mesa, espaço vazio embaixo pulsando de leve e gato parado"
+      "terminaEm": "os três blocos e Verificar projeto à direita na faixa de objetivos do Estúdio"
     },
     {
       "clipe": "criacao-de-jogos-faisca-a01-p04",
       "aula": 1,
       "titulo": "O gato do seu jeito",
-      "duracaoEstimadaS": 46,
+      "duracaoEstimadaS": 60,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -649,7 +650,7 @@
           "ancora": "Mudou de ideia? Pode trocar de novo.",
           "alvo": "menu-de-casas",
           "mecanismo": "aparecer",
-          "detalhe": "O menu dos números abre e fica aberto, sem nenhum escolhido."
+          "detalhe": "A mão mostra o número do Andar e a bandeira verde. O menu reabre e fecha antes do envio."
         },
         {
           "ancora": "toque em Enviar meu projeto.",
@@ -660,10 +661,10 @@
           "ancora": "toque em Enviar meu projeto.",
           "alvo": "botao-enviar",
           "mecanismo": "aparecer",
-          "detalhe": "O botão Enviar meu projeto aparece embaixo do Estúdio e pulsa. Depois, a janela com o botão Enviar."
+          "detalhe": "A câmera aproxima a barra superior do Estúdio, mantendo os controles vizinhos. A mão toca em Enviar meu projeto, ao lado de Reduzir. A janela de confirmação abre com a pergunta opcional sobre a brincadeira. Quando há permissão, a mão indica Falar e Parar e o texto aparece. A câmera mostra onde enviar mesmo sem escrever."
         }
       ],
-      "terminaEm": "o Estúdio com o menu dos números aberto e o botão Enviar meu projeto à vista; Helena olhando para a câmera"
+      "terminaEm": "a confirmação com Enviar em destaque, sobre o Estúdio"
     },
     {
       "clipe": "criacao-de-jogos-faisca-a02-p01",
@@ -1339,7 +1340,7 @@
           "ancora": "conte como foi montar o seu jogo.",
           "alvo": "pergunta-do-envio",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. O botão Falar, embaixo dela, ganha um contorno; a caixinha fica vazia."
+          "detalhe": "A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque."
         },
         {
           "ancora": "Depois, toque em Enviar.",
@@ -2040,7 +2041,7 @@
           "ancora": "conte como foi montar o seu jogo.",
           "alvo": "pergunta-do-envio",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. O botão Falar, embaixo dela, ganha um contorno; a caixinha fica vazia."
+          "detalhe": "A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque."
         },
         {
           "ancora": "Depois, toque em Enviar.",
@@ -2705,7 +2706,7 @@
           "ancora": "conte como foi montar o seu jogo.",
           "alvo": "pergunta-do-envio",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. O botão Falar, embaixo dela, ganha um contorno; a caixinha fica vazia."
+          "detalhe": "A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque."
         },
         {
           "ancora": "Depois, toque em Enviar.",
@@ -3395,7 +3396,7 @@
           "ancora": "conte como foi montar o seu jogo.",
           "alvo": "pergunta-do-envio",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. O botão Falar, embaixo dela, ganha um contorno; a caixinha fica vazia."
+          "detalhe": "A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque."
         },
         {
           "ancora": "Depois, toque em Enviar.",
@@ -4086,7 +4087,7 @@
           "ancora": "conte como foi montar o seu jogo.",
           "alvo": "pergunta-do-envio",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. O botão Falar, embaixo dela, ganha um contorno; a caixinha fica vazia."
+          "detalhe": "A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque."
         },
         {
           "ancora": "Depois, toque em Enviar.",
@@ -4696,7 +4697,7 @@
           "ancora": "conte como foi montar o seu jogo.",
           "alvo": "pergunta-do-envio",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. O botão Falar, embaixo dela, ganha um contorno; a caixinha fica vazia."
+          "detalhe": "A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque."
         },
         {
           "ancora": "Depois, toque em Enviar.",

@@ -2,7 +2,7 @@
 
 [pleased, lively voice] Este é o Zappy, o vaga-lume. Eu também quero fazer um jogo! [short pause] Vai fazer, Zappy!
 
-[engaging, energetic, conversational voice] Nestas aulas, você vai fazer um gato pular, acender uma luz e pegar estrelas. Primeiro a gente assiste, e depois é você quem brinca.
+[engaging, energetic, conversational voice] Hoje você vai montar um jogo com este gatinho! Ele sabe andar e pular. E você escolhe quantos passos ele dá! Primeiro a gente assiste, e depois é você quem brinca.
 
 [upbeat, encouraging voice] Vamos começar?
 
@@ -42,7 +42,9 @@
 
 [interested, animated voice] Olha a fila de blocos. O de cima acontece primeiro. O de baixo vem depois.
 
-[curious] Então, o que o gato faz por último? Aponta para o bloco!
+[curious] Qual dos dois blocos azuis mostra o que o gato faz por último?
+
+[pleased, lively voice] É o Pular! Olha a setinha pra cima. O gato anda e, por último, pula!
 
 [upbeat, encouraging voice] Agora é a sua vez! Ponha o Pular embaixo do Andar e toque na bandeira verde. Funcionou? Toque em Verificar projeto.
 
@@ -58,7 +60,7 @@
 
 [upbeat, encouraging voice] Agora é a sua vez! Escolha o número e toque na bandeira verde. Mudou de ideia? Pode trocar de novo.
 
-[pleased, lively voice] Quando ficar do seu jeito, toque em Enviar meu projeto. Vai aparecer uma pergunta, e aí você toca em Enviar.
+[pleased, lively voice] Quando ficar do seu jeito, toque em Enviar meu projeto. Como foi montar o seu jogo? Se quiser, conte pra gente! Se aparecer o microfone, toque em Falar. Conte do seu jeito e toque em Parar. O que você falou vira texto. [short pause] Você também pode deixar a caixinha vazia. Pra mandar o jogo, toque em Enviar.
 
 [long pause]
 

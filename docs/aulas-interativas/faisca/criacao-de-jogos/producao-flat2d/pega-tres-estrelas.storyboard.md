@@ -91,7 +91,7 @@ Duração estimada: 52 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estu
 | 8 | “Escolha o lugar e” | próximo | A mão passa pela fileira de cenários, embaixo do palco, e toca na praia, como exemplo. O fundo troca. | só a voz da Helena | blocos | onde se escolhe o lugar |
 | 9 | “toque na bandeira verde para ver.” | conjunto | A mão toca a bandeira verde, em cima do jogo. O gato encosta três vezes e o placar enche, igual a antes. | só a voz da Helena | mesa | como o jogo começa |
 | 10 | “toque em Enviar meu projeto.” | próximo | A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. | só a voz da Helena | Estúdio | como terminar a aula |
-| 11 | “conte como foi montar o seu jogo.” | próximo | A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. O botão Falar, embaixo dela, ganha um contorno; a caixinha fica vazia. | só a voz da Helena | Estúdio, atrás da janela | contar só se quiser |
+| 11 | “conte como foi montar o seu jogo.” | próximo | A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque. | só a voz da Helena | Estúdio, atrás da janela | contar só se quiser |
 | 12 | “Depois, toque em Enviar.” | próximo | Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia. | só a voz da Helena | Estúdio, atrás da janela | mandar o jogo |
 | 13 | “uma vez cada um!” | médio da professora | A janela fecha. A Helena abre as mãos, para um lado e para o outro. | Helena `apresentar` | Estúdio | jogar junto e esperar a vez |
 

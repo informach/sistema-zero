@@ -81,6 +81,7 @@ import {
 import { LessonVideoGate, LessonVideoGateDone } from './lesson-video-gate'
 import { LIVE_SECTION_COPY } from './live/live-section-copy'
 import { VoiceInputButton } from './voice-input/voice-input-button'
+import { ZappyOuvirButton } from './zappy-ouvir-button'
 
 /**
  * A ligação entre os vídeos da parte e o `LessonSectionsContent` (vídeo flutuante e aviso "assista
@@ -535,6 +536,19 @@ function LessonSectionsContent({
   // Nem todo erro de navegação é repetível: ver o 409 no `catch` do `navigate`.
   const [retryable, setRetryable] = useState(true)
   const [helpOpen, setHelpOpen] = useState(false)
+  const helpPanel = useRef<HTMLFormElement>(null)
+  useEffect(() => {
+    const form = helpPanel.current
+    if (!helpOpen || player?.creatorBand !== 'faisca' || !form) return
+    // O microfone só entra depois que o navegador confirma o suporte. O texto
+    // transcrito também aumenta a altura. Manter os controles à vista sem abrir o teclado.
+    const mostrar = () => form.scrollIntoView({ block: 'nearest' })
+    mostrar()
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(mostrar)
+    observer.observe(form)
+    return () => observer.disconnect()
+  }, [helpOpen, player?.creatorBand])
   const [help, setHelp] = useState('')
   const [helpStatus, setHelpStatus] = useState('')
   const [helpThreadId, setHelpThreadId] = useState<string | null>(null)
@@ -1164,17 +1178,28 @@ function LessonSectionsContent({
       </nav>
     </details>
   )
+  const ajudaFaisca = player?.creatorBand === 'faisca'
+  const perguntaAjuda = ajudaFaisca ? 'Onde você precisa de ajuda?' : copy.secoes.duvida
   const helpForm = helpOpen ? (
     <form
+      ref={helpPanel}
       className={cn('space-y-3 rounded-xl border border-border bg-card p-4', immersive && 'mb-4')}
       onSubmit={(e) => {
         e.preventDefault()
         void sendHelp()
       }}
     >
-      <label htmlFor={`section-help-${lesson.id}`} className="block font-medium">
-        {copy.secoes.duvida}
-      </label>
+      <div className="flex items-center gap-2">
+        <label
+          htmlFor={`section-help-${lesson.id}`}
+          className={ajudaFaisca ? 'sz-display text-lg' : 'block font-medium'}
+        >
+          {perguntaAjuda}
+        </label>
+        {ajudaFaisca && !helpVoiceBusy ? (
+          <ZappyOuvirButton compacto textos={[perguntaAjuda]} rotulo="Ouvir a pergunta" />
+        ) : null}
+      </div>
       <textarea
         id={`section-help-${lesson.id}`}
         value={help}
@@ -1196,6 +1221,7 @@ function LessonSectionsContent({
           onSpoken={() => setHelpSpoken(true)}
           onBusyChange={setHelpVoiceBusy}
           textareaId={`section-help-${lesson.id}`}
+          destaque={ajudaFaisca}
           disabled={sending}
         />
       ) : null}

@@ -1,6 +1,6 @@
 """Confere a produção flat 2D dos sete cursos da Cena Viva na Faísca.
 
-Uso, na raiz do repositório: python docs/aulas-interativas/faixa-faisca/producao-flat2d/conferir.py
+Uso, na raiz do repositório: python docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/conferir.py
 Com --vozes, grava antes os textos para voz do Zappy, do Dedé e da Debinha (o gerador chama assim).
 
 Confere que:
@@ -120,15 +120,15 @@ for c in clipes:
         for e in c['eventos']:
             if ultima < fala.index(e['ancora']) < fala.find('Agora é a sua vez!') and e.get('mecanismo') == 'mover' and e['alvo'] in ('gato', 'sapo', 'luz-do-palco'):
                 falha(f"{cid}: o resultado aparece depois da pergunta ({e['detalhe']})")
-    # Oi, Gato! segue a revisão dele (REVISAO-DE-PRODUCAO.md); os outros seis cursos seguem estas regras.
+    if cid.endswith('p01'):
+        slug = SLUGS[c['aula'] - 1]
+        jogo = json.loads((FAIXA / slug / f'{slug}.szproject.json').read_text(encoding='utf-8'))['files']['script.js']
+        for palavra, marca in PROMESSAS.items():
+            dita = re.search(palavra, fala, flags=re.I)
+            if dita and marca not in jogo:
+                falha(f'{cid}: a abertura fala em “{dita[0]}”, e o jogo deste curso não tem')
+    # Oi, Gato! já está gravado e tem o próprio teste (oi-gato-producao.test.ts); os outros seis seguem estas regras.
     if c['aula'] > 1:
-        if cid.endswith('p01'):
-            slug = SLUGS[c['aula'] - 1]
-            jogo = json.loads((FAIXA / slug / f'{slug}.szproject.json').read_text(encoding='utf-8'))['files']['script.js']
-            for palavra, marca in PROMESSAS.items():
-                dita = re.search(palavra, fala, flags=re.I)
-                if dita and marca not in jogo:
-                    falha(f'{cid}: a abertura fala em “{dita[0]}”, e o jogo deste curso não tem')
         vez = fala.find('Agora é a sua vez!') if not cid.endswith('p01') else len(fala) - len(limpa(bruta.strip().split('\n\n')[-1]))
         ancoras = [p['ancora'] for p in c['planos']]
         inicios = [fala.find(a) for a in ancoras] + [len(fala)]

@@ -93,7 +93,7 @@ Duração estimada: 61 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estu
 | 10 | “Toque na bandeira verde e, depois,” | conjunto | A mão toca a bandeira verde, em cima do jogo. O gato continua parado, esperando. | só a voz da Helena | mesa | como o jogo começa |
 | 11 | “no gato. Quando ficar do seu jeito,” | próximo | A mão toca o gato do palco. Ele pula e o som toca. | só a voz da Helena | mesa | ouvir como ficou |
 | 12 | “toque em Enviar meu projeto.” | próximo | A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. | só a voz da Helena | Estúdio | como terminar a aula |
-| 13 | “conte como foi montar o seu jogo.” | próximo | A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. O botão Falar, embaixo dela, ganha um contorno; a caixinha fica vazia. | só a voz da Helena | Estúdio, atrás da janela | contar só se quiser |
+| 13 | “conte como foi montar o seu jogo.” | próximo | A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque. | só a voz da Helena | Estúdio, atrás da janela | contar só se quiser |
 | 14 | “Depois, toque em Enviar.” | próximo | Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia. | só a voz da Helena | Estúdio, atrás da janela | mandar o jogo |
 
 **Voz do Zappy:** “Posso escolher qualquer um?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.

@@ -94,7 +94,7 @@ Duração estimada: 54 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 | 11 | “olhe onde parou e mude mais uma.” | conjunto | Um contorno marca a casa onde o gato parou. Depois, a mão aponta a setinha do bloco seguinte. | só a voz da Helena | estrela | tentar de novo com calma |
 | 12 | “Quando ouvir o sino,” | próximo | O gato na casa da estrela, feliz, e o sino tocando. | só a voz da Helena | mesa | como saber que ele chegou |
 | 13 | “toque em Enviar meu projeto.” | próximo | A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. | só a voz da Helena | Estúdio | como terminar a aula |
-| 14 | “conte como foi montar o seu jogo.” | próximo | A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. O botão Falar, embaixo dela, ganha um contorno; a caixinha fica vazia. | só a voz da Helena | Estúdio, atrás da janela | contar só se quiser |
+| 14 | “conte como foi montar o seu jogo.” | próximo | A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque. | só a voz da Helena | Estúdio, atrás da janela | contar só se quiser |
 | 15 | “Depois, toque em Enviar.” | próximo | Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia. | só a voz da Helena | Estúdio, atrás da janela | mandar o jogo |
 
 **Termina em:** a janela de confirmação sobre o Estúdio, com o botão Enviar em destaque.

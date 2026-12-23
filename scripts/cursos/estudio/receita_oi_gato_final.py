@@ -1,7 +1,8 @@
 """Oi, Gato! · parte 4. Rode com python -B scripts/cursos/estudio/receita_oi_gato_final.py."""
+from arte_barra_estudio import CONFIRMAR, ENVIAR, gerar_barras
 from arte_cena_viva import CASA
 from arte_oi_gato_final import gerar
-from receita_cena_viva import AO_LADO, CHEIA, ClipeJogo, T, lisa, mais, quadro, salto
+from receita_cena_viva import AO_LADO, CHEIA, GUIA, ClipeJogo, T, lisa, mais, quadro, salto
 
 AULA = 'oi-gato'
 ID = 'criacao-de-jogos-faisca-a01-p04'
@@ -45,6 +46,7 @@ def partida(c, passos, pulo, contar=False):
 
 def produzir():
     gerar()
+    gerar_barras()
     k = ClipeJogo('faisca-fin-quarto', [dict(id='helena', x=330, y=70, escala=1.16)])
     k.r['situacoes'] = [
         dict(acao='escolher a distância no Andar', ilustracao='gaveta-numeros-2'),
@@ -91,28 +93,52 @@ def produzir():
     k.gesto('helena', T('e o seu gato', .05), 'escuta', 1.15)
     k.gesto('helena', T('mostra nos dedos', .04), 'mao-pare')
 
-    # A escolha volta ao 1 da entrada. Mostrar o envio sem simular que foi enviado.
-    c = estudio(k.cena(e, None, antes=T('mostra nos dedos', .1), elenco=['helena']), AO_LADO)
-    c.ator('gato', 0, 2)
+    # A moldura acompanha o editor. O zoom aproxima a região inteira, sem tirar o botão do lugar.
+    c = k.cena(e, None, antes=T('mostra nos dedos', .1), elenco=['helena']).montar(AULA, GUIA, 'praia', parte=4)
+    lisa(c)
+    c.parte('bloco-comecar', 'oi-gato-bloco-00-comecar')
+    c.parte('bloco-pular', 'oi-gato-bloco-02-pular')
     andar(c)
     k.gesto('helena', T('agora é a sua vez', .33), 'apresentar', 1.22)
-    verde = T('toque na bandeira', .15)
-    mudou = T('mudou de ideia', .1)
-    envia = T('toque em enviar meu', -.18)
-    confirma = T('vai aparecer uma', .02)
-    fim = dict(T('você toca em enviar', .1), fim=True)
-    c.peca('contorno-um', 'contorno-redondo', *c.p(371, 159), c.e, de=T('escolha o número', -.1), ate=verde, seca=True)
-    c.peca('contorno-verde', 'contorno-redondo', *c.p(730, 164), .58*c.e, de=verde, ate=mudou, seca=True)
-    menu(c, mudou)
-    c.peca('verificar-envio', 'botao-enviar', 1008, 855, 1, de=envia, entrada='crescer')
-    c.peca('verificar-sombra', 'sombra-envio', *c.p(0, 0), c.e, de=confirma, ate=fim, seca=True)
-    c.peca('verificar-janela', 'confirmar-projeto', *c.p(208, 215), c.e, de=confirma, ate=fim, seca=True)
-    c.mao(mais(confirma, -1.03), (mais(confirma, -.14), (1058, 905), True),
-          (mais(fim, -.49), c.p(910, 522), True), sai=mais(fim, -.4), fora=(1680, 1100))
-    k.gesto('helena', mais(envia, .35), 'apontar-d', 1.25, 'verificar-envio-5')
-    c.plano('conjunto', 'helena', ate=confirma)
-    c.plano('proximo', 'verificar-janela', *quadro(k, *c.p(640, 410), 1100), de=confirma, ate=fim)
-    c.plano('conjunto', 'helena', de=fim)
+    abre = T('escolha o número', -.06)
+    escolhe = mais(abre,.96)
+    verde = T('toque na bandeira', .8)
+    mudou = T('mudou de ideia', .44)
+    fecha = T('quando ficar do seu', -.16)
+    envia = T('toque em enviar meu', -.27)
+    confirma = T('como foi montar', .03)
+    fim = dict(T('toque em enviar', -.32, 2), fim=True)
+    c.peca('contorno-um', 'contorno-redondo', *c.p(371,159), c.e, de=mais(abre,-.73), ate=abre, seca=True)
+    menu(c, abre, escolhe)
+    c.peca('contorno-verde', 'contorno-redondo', *c.p(730,164), .58*c.e, de=mais(verde,-.68), ate=mais(verde,.18), seca=True)
+    c.parte('selo-rodando','oi-gato-selo-rodando',de=verde)
+    partida(c, [mais(verde,.08)], mais(verde,.55))
+    x, y, *_ = c.m['oi-gato-menu-casas']
+    c.peca('gaveta-troca', 'oi-gato-escolha', *c.p(x,y), c.e, de=mudou, ate=fecha, seca=True)
+    enviar = c.foco('enviar', ENVIAR, envia, confirma)
+    c.peca('verificar-sombra','escurecer-estudio',*c.p(-17,-57),c.e,de=confirma,seca=True)
+    falar, parar = T('toque em falar', .46), T('toque em parar', .69)
+    texto = T('o que você falou', .53)
+    vazio = T('deixar a caixinha', .08)
+    for id, estado, de, ate in [('janela','convite',confirma,falar), ('gravando','gravando',falar,parar),
+                                ('espera','convite',parar,texto), ('resposta','texto',texto,vazio),
+                                ('opcional','vazio',vazio,None)]:
+        c.peca('verificar-'+id,'janela-'+estado,*c.p(384,194),c.e,de=de,ate=ate,seca=True)
+    x,y,w,h = CONFIRMAR
+    c.peca('verificar-foco','foco-confirmar',*c.p(x-14,y-14),c.e,de=T('pra mandar o jogo',.05),seca=True)
+    c.mao(T('agora é a sua vez',.35), (abre,c.p(431,219),True), (escolhe,c.p(219,342),True),
+          (verde,c.p(765,199),True), (mudou,c.p(431,219),True),
+          (mais(mudou,.66),c.p(448,461),False), (fecha,c.p(665,467),True),
+          (mais(confirma,-.06),enviar,True), (mais(confirma,.74),c.p(930,632),False),
+          (falar,c.p(467,498),True), (mais(falar,.64),c.p(546,576),False),
+          (parar,c.p(467,498),True), (mais(parar,.73),c.p(940,688),False),
+          (fim,c.p(x+w*.76,y+h*.72),True), sai=mais(fim,.24), fora=(1410,1110))
+    c.plano('conjunto','helena',ate=mais(envia,-.63))
+    c.plano('proximo','contorno-enviar',*quadro(k,*c.p(1058,74),640),de=envia,ate=confirma,entra=.6)
+    # A câmera fica parada nas mudanças de estado do formulário.
+    for alvo, de, ate in [('janela',confirma,falar),('gravando',falar,parar),
+                          ('espera',parar,texto),('resposta',texto,vazio),('opcional',vazio,None)]:
+        c.plano('proximo','verificar-'+alvo,*quadro(k,*c.p(640,414),808),de=de,ate=ate)
     k.fechar(ID)
 
 

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'bun:test'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { buildProProject, createEmptyProject } from '#core'
+import { cenaVivaManifest } from '../../official-extensions/cena-viva/manifest'
 import { StudioProjectPlayer } from './StudioProjectPlayer'
 
 describe('StudioProjectPlayer', () => {
@@ -108,7 +109,9 @@ describe('StudioProjectPlayer', () => {
   it('com waitForFlag, só o jogo da Cena Viva abre parado, à espera da bandeira', async () => {
     const comum = createEmptyProject('p1', 'Jogo')
     const cena = createEmptyProject('p2', 'Cena')
-    cena.installedExtensions = [{ id: 'cena-viva', version: '0.2.0' }]
+    cena.installedExtensions = [
+      { id: 'cena-viva', version: cenaVivaManifest.version, installedAt: 1 },
+    ]
     for (const [project, waitForFlag, espera] of [
       [cena, true, true],
       [cena, false, false],

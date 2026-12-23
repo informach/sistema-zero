@@ -85,7 +85,7 @@ Duração estimada: 62 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 5 | “Mude uma coisa de cada vez e veja como ficou.” | conjunto | A bandeira verde pulsa ao lado dos blocos. | Helena `apresentar` | blocos | como experimentar |
 | 6 | “Agora é a sua vez!” | conjunto | A Helena ao lado do Estúdio, com os três grupos da criança na mesa. | Helena `apresentar` | blocos | passar a vez |
 | 7 | “toque em Enviar meu projeto.” | próximo | A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. | só a voz da Helena | Estúdio | como terminar a aula |
-| 8 | “conte como foi montar o seu jogo.” | próximo | A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. O botão Falar, embaixo dela, ganha um contorno; a caixinha fica vazia. | só a voz da Helena | Estúdio, atrás da janela | contar só se quiser |
+| 8 | “conte como foi montar o seu jogo.” | próximo | A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque. | só a voz da Helena | Estúdio, atrás da janela | contar só se quiser |
 | 9 | “Depois, toque em Enviar.” | próximo | Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia. | só a voz da Helena | Estúdio, atrás da janela | mandar o jogo |
 | 10 | “Este jogo quem fez foi você!” | conjunto | A janela fecha. O palco da mesa 3D fica grande ao lado da Helena, que comemora. | Helena `comemorar` | blocos | fechar o percurso |
 
