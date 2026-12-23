@@ -34,7 +34,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
         ? constructorCatalogue
         : intermediateCatalogue
   const slug = 'educacao-financeira-construtor-' + tier
-  const path = 'construtor/educacao-financeira/nativo/' + slug
+  const path = 'construtor/bibliotecas/educacao-financeira/importacao/' + slug
   async function read(part: string) {
     const value = parseActivityManifestJson(
       await Bun.file(resolve(doc, path + '-' + part + '.biblioteca.json')).text(),
@@ -50,7 +50,10 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
       const lib = await read('jogos-03')
       const old = [...(await read('parte-01')).activities, ...(await read('parte-02')).activities]
       const catalog = await Bun.file(
-        resolve(doc, 'educacao-financeira/_producao/catalogo-nativo.json'),
+        resolve(
+          doc,
+          '../aulas-interativas-tecnico/educacao-financeira/_producao/catalogo-nativo.json',
+        ),
       ).json()
       expect(catalog.libraries.find((l: { slug: string }) => l.slug === slug).files).toEqual([
         'docs/aulas-interativas/' + path + '-jogos-03.biblioteca.json',

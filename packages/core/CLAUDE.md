@@ -60,7 +60,7 @@ REVER_DO_REALIZADOR)` (`explorador/realizador-casos.ts`): o caso próprio de cad
 `rv11-casos.ts`: `prompt`, `hints`, `config` e `solution` mesclados campo a campo, `prever` e `situacao`;
 a fala da razão certa da situação nova é a `explanation`) e o "No vídeo:" dos vídeos flat 2D
 (`rever-do-realizador.ts`, ESCRITO pelo
-`docs/aulas-interativas/matematica-olimpica/producao/realizador_video/rever_no_core.py`, não à mão).
+`docs/aulas-interativas-tecnico/matematica-olimpica/producao/realizador_video/rever_no_core.py`, não à mão).
 Conferência: `realizador_video/catalogos.ts --comparar registros/catalogos-antes.json` (só `realizador/`
 muda) e `registros/repetidos.ts --falhar` (nenhum caso igual ao de outra faixa, de um protótipo ou de
 outra aula do Realizador). Testes: `tests/aulas-realizador-casos-1..11` (o curso) e
@@ -158,7 +158,7 @@ mudam com a revisão do Visionário (os `rr*-aulas.ts` e os testes de protótipo
 (`explorador/visionario-casos.ts`): o caso próprio de cada momento (`wv1-casos.ts` a `wv8-casos.ts`:
 `prompt`, `hints`, `config` e `solution` mesclados campo a campo, `prever` e `fronteira`; a fala da
 condição certa é a `explanation`) e o "No vídeo:" dos vídeos flat 2D (`rever-do-visionario.ts`,
-ESCRITO pelo `docs/aulas-interativas/matematica-olimpica/producao/visionario_video/rever_no_core.py`,
+ESCRITO pelo `docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/rever_no_core.py`,
 não à mão). Conferência: `visionario_video/catalogos.ts --comparar registros/catalogos-antes.json` (só
 `visionario/` muda) e `registros/repetidos.ts --falhar`. Testes: `tests/aulas-visionario-casos-1..8`
 (o curso) e `tests/aulas-visionario-w*.test.ts` (os protótipos).
@@ -179,7 +179,7 @@ partem: nunca mudam com a revisão do Arquiteto. `AULAS_ARQUITETO` (o que o curs
 caso próprio de cada momento (`qa1-casos.ts` a `qa6-casos.ts`: `prompt`, `hints`, `config` e
 `solution` mesclados campo a campo, `prever`, `revisar`; a fala do cartão certo é a `explanation`) e
 o "No vídeo:" dos vídeos flat 2D (`rever-do-arquiteto.ts`, ESCRITO pelo
-`docs/aulas-interativas/matematica-olimpica/producao/arquiteto_video/rever_no_core.py`, não à mão).
+`docs/aulas-interativas-tecnico/matematica-olimpica/producao/arquiteto_video/rever_no_core.py`, não à mão).
 ⚠️ Faixa nova que parte do Arquiteto importa o `_BASE` (ou decide conscientemente partir do caso
 próprio). Conferência: `arquiteto_video/catalogos.ts --comparar registros/catalogos-antes.json` (só
 `arquiteto/` muda) e `registros/repetidos.ts --falhar`. Testes: `tests/aulas-arquiteto-casos-1..6`
@@ -715,7 +715,7 @@ bolinha de cada criança no menu do Família.
 - `src/missao-saber/` é conteúdo editorial privado, sem export no entrypoint público.
   Snapshot de 59 partes com hashes, origem e ledger fixos. O conversor não tem I/O e recebe a captura.
 - `scripts/missao-saber/generate.ts` gera 18 manifestos, índice e referências das trilhas em
-  `docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/`.
+  `docs/aulas-interativas-tecnico/manifestos-bibliotecas/expansao-missao-saber/acervo/`.
   `--check` confere bytes; `--activity=<id-fonte>` gera uma atividade avulsa.
 - 493 atividades (435 unidades do catálogo, 58 investigações), 3.308 itens preservados e
   174 passos abertos; cinco bibliotecas de prática e cinco de avaliação reservada. Partes da mesma
@@ -771,7 +771,7 @@ bolinha de cada criança no menu do Família.
   ações podem ser tomadas. `canonicalActivityManifestValue` só serializa dados para o hash do
   serviço; a função não cria aprovação, licença, publicação ou identidade de destino.
 - `/activity-manifests/pilot` é autoria privada. Os 3 arquivos de biblioteca e 9 individuais em
-  `docs/aulas-interativas/manifestos-bibliotecas/` são gerados dos modelos curados do Missão Saber.
+  `docs/aulas-interativas-tecnico/manifestos-bibliotecas/` são gerados dos modelos curados do Missão Saber.
   `bun run gen:activity-manifests` regenera; `bun run check:activity-manifests` confere os bytes
   formatados pelo Biome. Testes: `activity-manifests{,-generated}.test.ts`.
 

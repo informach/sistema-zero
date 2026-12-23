@@ -196,8 +196,8 @@ A tela da atividade acompanha o vídeo: o "Ver como" da cena `celular` diz bolin
 A fonte é `roteiros/curso.json` (fala em `script`, direção de voz em `voiceTags`, Na tela em `screenDirection`) e `roteiros/faca-voce.json`. Depois de editar, na raiz do repositório:
 
 ```bash
-python docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais/faisca_derivados.py
-python docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais/faisca_pratica.py
+python docs/aulas-interativas-tecnico/educacao-financeira/_producao/fontes-editoriais/faisca_derivados.py
+python docs/aulas-interativas-tecnico/educacao-financeira/_producao/fontes-editoriais/faisca_pratica.py
 python docs/aulas-interativas/faisca/educacao-financeira/producao-flat2d/conferir.py
 bun test packages/core/tests/aulas-faisca-financas.test.ts
 ```

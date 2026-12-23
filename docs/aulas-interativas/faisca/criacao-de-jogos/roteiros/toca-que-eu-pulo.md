@@ -1,0 +1,106 @@
+# Toca que eu pulo
+
+Quatro vídeos curtos, um para cada parte da aula. Cada um termina na vez da criança. Gerado por `gerar-faixa-faisca-cena-viva.ts`; não editar à mão.
+
+## Estátua!
+
+criacao-de-jogos-faisca-a02-p01
+
+[upbeat, welcoming voice] Oi! O Dedé e a Debinha estão brincando de estátua.
+
+[interested, animated voice] O Dedé fica paradinho. Ele só pode pular quando a Debinha toca no ombro dele.
+
+[engaging, energetic, conversational voice] Ela chega perto… toca… e ele pula! [short pause] Aqui eu só pulo quando alguém toca!
+
+[curious] E se ninguém tocar no ombro dele? O que ele faz?
+
+[thoughtful] Fica parado, esperando. Tocou, aconteceu. Não tocou, não acontece nada.
+
+[interested, animated voice] O gato do jogo também está esperando um toque.
+
+[upbeat, encouraging voice] Toque na bandeira verde para o jogo começar. Depois, toque no gato. O que será que ele faz?
+
+**Na tela.** No "Oi! O Dedé e a Debinha estão brincando de estátua.", quintal. O Dedé parado, com os braços colados no corpo; a Debinha a dois passos dele. A Helena à esquerda. No "Ele só pode pular quando a Debinha toca no ombro dele.", o ombro do Dedé ganha um contorno claro. No "toca… e ele pula!", a Debinha encosta a mão no ombro dele. Só depois do toque o Dedé pula e volta ao chão. No "Aqui eu só pulo quando alguém toca!", o Dedé fala, já parado de novo. No "O que ele faz?", a Debinha dá um passo para trás. Ninguém toca em ninguém. **Pausa de 3 s.** No "Fica parado, esperando.", o Dedé segue parado e pisca. No "O gato do jogo também está esperando um toque.", corte para o palco do jogo: o gato parado na praia. No "O que será que ele faz?", a bandeira verde pulsa e, depois, o gato pulsa. Ele não se mexe. **Pausa de 2 s.**
+
+**Recado do Zappy na página.** Sua vez! Toque na bandeira verde. Depois, toque no gato.
+
+**Na aula.** Toque na bandeira verde. Depois, toque no gato e veja o que acontece.
+
+## Tocou, pulou
+
+criacao-de-jogos-faisca-a02-p02
+
+[curious] Eu toco no gato, e nada. Toco de novo… nada! O que está faltando?
+
+[interested, animated voice] Falta um bloco que espera o toque. Ele fica na gaveta amarela, a da bandeira, e tem uma mãozinha. O nome dele é Ao tocar.
+
+[confident, clear, unhurried voice] Eu toco no bloco, e ele vai para a mesa. Repare: o gato já está nele.
+
+[confident, clear, unhurried voice] Agora, o que o gato vai fazer? Na gaveta azul, eu toco no Pular. Ele encaixa embaixo da mãozinha.
+
+[curious] Pronto! O gato vai pular agora ou vai esperar?
+
+[upbeat, encouraging voice] Agora é a sua vez! Ponha a mãozinha e, embaixo dela, o Pular. Toque na bandeira verde e, depois, toque no gato. Funcionou? Toque em Verificar projeto.
+
+**Na tela.** No "Eu toco no gato, e nada.", a mão de criança toca no gato do palco. Ele continua parado. A mão toca de novo, e nada. No "O que está faltando?", a câmera abre: a mesa de montar está vazia. **Pausa de 2 s.** No "Ele fica na gaveta amarela, a da bandeira, e tem uma mãozinha.", a mão toca na gaveta amarela; ela abre e o bloco da mãozinha ganha um contorno. No "ele vai para a mesa.", a mão toca; o Ao tocar vai para a mesa. No "o gato já está nele.", o gatinho dentro do bloco e o gato do palco pulsam juntos. No "Ele encaixa embaixo da mãozinha.", a gaveta azul abre, a mão toca no Pular e ele encaixa embaixo do Ao tocar. No "O gato vai pular agora ou vai esperar?", blocos montados e gato parado. Nada se mexe. **Pausa de 3 s.** No "Agora é a sua vez!", a Helena volta ao lado do Estúdio; a mesa fica vazia, como no jogo da criança.
+
+**Recado do Zappy na página.** Ponha a mãozinha e, embaixo dela, o Pular. Depois, toque no gato. Funcionou? Toque em Verificar projeto.
+
+**Na aula.** Ligar o toque no gato ao pulo.
+
+**O que o Estúdio confere.** O gato pula quando você toca nele.
+
+## Tocou, fez um som
+
+criacao-de-jogos-faisca-a02-p03
+
+[pleased, lively voice] Tocou, pulou! Agora o seu gato vai fazer barulho também.
+
+[engaging, energetic, conversational voice] Bate palma comigo: uma… duas!
+
+[confident, clear, unhurried voice] Os sons moram na gaveta rosa, a da música. Este bloco, com o alto-falante, é o Som. Eu toco nele, e ele encaixa embaixo do Pular.
+
+[interested, animated voice] Olha: o toque é um só. Embaixo da mãozinha, agora são duas coisas.
+
+[curious] Que duas coisas o gato vai fazer quando você tocar nele?
+
+[upbeat, encouraging voice] Agora é a sua vez! Ponha o Som embaixo do Pular. Depois, toque na bandeira verde e no gato. Funcionou? Toque em Verificar projeto.
+
+**Na tela.** No "Tocou, pulou!", o Estúdio com Ao tocar e Pular. A mão toca no gato, e ele pula. No "uma… duas!", a Helena bate palma duas vezes, no ritmo da fala, e para. **Pausa de 3 s** para a criança bater. No "Os sons moram na gaveta rosa,", a mão toca na gaveta rosa, e ela abre. No "ele encaixa embaixo do Pular.", o espaço embaixo do Pular pulsa. A mão toca no Som, e ele encaixa ali. No "agora são duas coisas.", o Pular acende e fica aceso; depois o Som acende. Contados um a um. No "Que duas coisas o gato vai fazer quando você tocar nele?", os destaques apagam e o gato espera. **Pausa de 3 s.** Nenhum som toca. No "Agora é a sua vez!", a Helena volta. O Som some da mesa: ficam o Ao tocar e o Pular.
+
+**Recado do Zappy na página.** Agora ponha o Som embaixo do Pular. Depois, toque no gato. Funcionou? Toque em Verificar projeto.
+
+**Na aula.** Juntar um som à resposta do gato.
+
+**O que o Estúdio confere.** O toque também faz um som.
+
+## A resposta é sua
+
+criacao-de-jogos-faisca-a02-p04
+
+[thoughtful] Imagina que alguém toca em você quando você não está esperando. Que cara você faz? Mostra para mim!
+
+[interested, animated voice] Eu faço assim: surpresa! O gato também pode mudar de cara.
+
+[confident, clear, unhurried voice] As carinhas moram na gaveta roxa. Tem feliz, triste, brava e surpresa.
+
+[confident, clear, unhurried voice] E, no bloco do Som, eu toco na palma e aparecem outros sons: o sino e o bicho.
+
+[curious] Posso escolher qualquer um? [short pause] Pode, Zappy! O jogo é de quem faz.
+
+[curious] E o seu gato, como vai ficar quando você tocar nele?
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha um som ou uma carinha, toque na bandeira verde e toque no gato. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
+
+**Na tela.** No "Que cara você faz? Mostra para mim!", a Helena se aproxima da câmera e espera. **Pausa de 4 s.** No "Eu faço assim: surpresa!", a Helena abre os olhos e a boca. No "As carinhas moram na gaveta roxa.", o Estúdio entra. A mão toca na gaveta roxa, e o bloco da Carinha aparece. No "Tem feliz, triste, brava e surpresa.", o menu das carinhas; cada uma acende quando é falada. Nenhuma fica escolhida. No "aparecem outros sons: o sino e o bicho.", o menu dos sons; a palma, o sino e o bicho, com o desenho de cada um. Nenhum som toca. No "Posso escolher qualquer um?", o Zappy chega voando perto da Helena, longe dos menus, e pergunta. No "como vai ficar quando você tocar nele?", o gato parado no palco, sem carinha nova. **Pausa de 3 s.** No "Agora é a sua vez!", as gavetas rosa e roxa pulsam, uma de cada vez.
+
+**Recado do Zappy na página.** Escolha outro som ou ponha uma carinha no gato. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
+
+**Na aula.** Escolher um som ou uma carinha para o gato e enviar o jogo.
+
+**O que o Estúdio confere.** O gato pula quando você toca nele. O toque também faz um som.
+
+## Para observar
+
+- Mostra o que ela fez (o toque) e o que aconteceu (o pulo).
+- Longe da tela: Brinquem de estátua: a criança só se mexe quando alguém toca no ombro dela.

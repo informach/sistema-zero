@@ -1,0 +1,83 @@
+# O caminho da estrela
+
+A ideia: Caminho: uma casa de cada vez. Mais de um caminho pode chegar ao mesmo lugar. · BNCC: EI03CO04, EI03CO05, EF01CO03 · Na aula: Leva o gato até a estrela e tenta outro caminho.
+
+Fala: [roteiro](../roteiros/o-caminho-da-estrela.md). Voz da Helena: [helena-videos.elevenlabs.txt](../vozes/helena-videos.elevenlabs.txt). Acervo, Estúdio em SVG e poses: [README](README.md). Gerado por `gerar-faixa-faisca-cena-viva.ts`; não editar à mão.
+
+## Clipe criacao-de-jogos-faisca-a03-p01 · Um passo de cada vez
+
+Duração estimada: 46 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `quintal-quadrados`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “Olha a bola da Debinha,” | conjunto | Quintal com o chão de quadrados, visto um pouco de cima. A Debinha de um lado, a bola do outro. A Helena fora do chão. | Helena `apontar-d`; Debinha criança `apontar-d` | chão e bola | situar |
+| 2 | “Eu vou até lá pisando nos quadrados!” | conjunto | A Debinha fala e põe o pé na beira do primeiro quadrado. | Debinha criança fala | bola | dizer o plano |
+| 3 | “Para o lado, um… para o lado, dois…” | superior | O chão visto de cima. A Debinha anda um quadrado em cada número; o rastro fica marcado. | só a voz da Helena | bola | um passo de cada vez |
+| 4 | “para onde ela precisa ir?” | superior | A Debinha parada; a bola está um quadrado à frente. Nenhuma seta aparece. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
+| 5 | “Mais um passo… e chegou!” | superior | Ela anda para a frente e chega à bola. O rastro inteiro fica à vista por 2 s. | Debinha criança `comemorar` | chão | ver o caminho inteiro |
+| 6 | “Foi um quadrado de cada vez,” | superior | Os três quadrados do rastro acendem, um por um. | só a voz da Helena | Debinha e bola | síntese |
+| 7 | “o gato vai até a estrela do mesmo jeito.” | próximo | Corte para o palco: a floresta com as casas marcadas, o gato e a estrela. | só a voz da Helena | gato e estrela | levar a ideia para o jogo |
+| 8 | “siga o caminho dele com o dedo.” | próximo | A bandeira verde pulsa. O gato não anda. **Pausa de 2 s.** | Helena `escuta` | gato e estrela | passar a vez |
+
+**Voz da Debinha:** “Eu vou até lá pisando nos quadrados!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
+
+**Termina em:** gato e estrela parados na floresta e bandeira verde pulsando.
+
+**Acervo usado:** `chao-de-quadrados`, `bola`, `trajeto`, `palco-floresta`, `gato`, `estrela`, `bandeira-verde`.
+
+## Clipe criacao-de-jogos-faisca-a03-p02 · Uma casa de cada vez
+
+Duração estimada: 48 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “A estrela está ali, e o gato está aqui.” | próximo | O palco com as casas marcadas. A estrela acende quando é falada; depois, o gato. | Helena `apontar-d` | floresta | situar |
+| 2 | “O Começar já está na mesa.” | conjunto | O Estúdio inteiro. O Começar ganha um contorno; o outro grupo de blocos, já pronto, fica apagado ao lado. | só a voz da Helena | gavetas | mostrar o que já veio pronto |
+| 3 | “eu toco no Andar.” | próximo | A gaveta azul abre, a mão toca no Andar e ele encaixa embaixo do Começar. | só a voz da Helena | grupo pronto | encaixe |
+| 4 | “A setinha aponta para este lado,” | detalhe | A seta do bloco pulsa. No palco, uma seta igual aparece ao lado do gato, para o mesmo lado. | só a voz da Helena | blocos | seta e direção |
+| 5 | “Uma casa… e parou.” | próximo | A mão toca na bandeira verde. O gato anda uma casa e para. O rastro fica à vista. | só a voz da Helena | estrela | testar |
+| 6 | “Já chegou embaixo da estrela?” | próximo | O gato, a casa vazia ao lado e a estrela em cima dela. **Pausa de 3 s.** | Helena `escuta` | tudo | comparar com o que queria |
+| 7 | “Tudo bem: agora eu sei onde ele parou.” | próximo | Um contorno marca a casa onde o gato parou. | Helena `apresentar` | gato e estrela | tratar a falta como informação |
+| 8 | “Agora é a sua vez!” | conjunto | O gato volta ao começo e o Andar some da mesa. A Helena volta ao lado do Estúdio. | Helena `apresentar` | estrela | passar a vez |
+
+**Termina em:** Começar na mesa com o espaço embaixo pulsando; gato no começo e estrela à vista.
+
+**Acervo usado:** `gaveta-mover`, `bloco-comecar`, `bloco-andar`, `bloco-encostar-pronto`, `mao-crianca`, `palco-floresta`, `gato`, `estrela`, `bandeira-verde`.
+
+## Clipe criacao-de-jogos-faisca-a03-p03 · A seta que sobe
+
+Duração estimada: 51 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “O gato está bem embaixo da estrela.” | próximo | O palco: o gato na casa embaixo da estrela. O rastro dos dois passos fica à vista. | Helena `apontar-d` | floresta | situar |
+| 2 | “Aponta com o dedo!” | próximo | Nada muda; nenhuma seta aparece. **Pausa de 3 s.** | Helena `escuta` | gato e estrela | prever |
+| 3 | “eu ponho mais um Andar no fim da fila.” | próximo | O espaço no fim da fila pulsa. A mão toca no Andar da gaveta azul, e ele encaixa ali. | só a voz da Helena | os outros blocos | encaixe |
+| 4 | “Eu toco na setinha, e aparecem as outras.” | detalhe | A mão toca na seta do último Andar; o menu abre com as quatro setas. | só a voz da Helena | os outros blocos | um gesto |
+| 5 | “Escolho a que aponta para cima.” | detalhe | A mão toca na seta para cima; o menu fecha e o bloco fica com ela. | só a voz da Helena | os outros blocos | mudar uma coisa só |
+| 6 | “eu mudei só um bloco.” | detalhe | O último Andar acende; os dois de cima ficam como estavam. | só a voz da Helena | fila de blocos | síntese |
+| 7 | “Será que agora ele chega?” | conjunto | Blocos prontos e gato no começo. Ninguém toca na bandeira. **Pausa de 2 s.** | Helena `escuta` | tudo | prever |
+| 8 | “Agora é a sua vez!” | conjunto | O último Andar some da mesa: ficam os dois de antes. A Helena volta. | Helena `apresentar` | palco | passar a vez |
+
+**Termina em:** dois Andar na mesa, espaço vazio no fim da fila e estrela esperando.
+
+**Acervo usado:** `gaveta-mover`, `bloco-comecar`, `bloco-andar`, `menu-de-setas`, `mao-crianca`, `palco-floresta`, `gato`, `estrela`.
+
+## Clipe criacao-de-jogos-faisca-a03-p04 · Outro caminho
+
+Duração estimada: 50 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `quintal-quadrados`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “Será que só tem um caminho até a bola da Debinha?” | superior | O chão de quadrados visto de cima, com o rastro do primeiro caminho marcado em azul. | Helena `pensar` | Debinha e bola | abrir a questão |
+| 2 | “Agora ela vai primeiro para a frente.” | superior | O rastro azul fica. A Debinha volta ao começo e anda um quadrado para a frente, com um rastro laranja. | só a voz da Helena | rastro azul e bola | mudar a ordem |
+| 3 | “E depois?” | superior | A Debinha para. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
+| 4 | “Para o lado… e para o lado.” | superior | Ela anda os dois quadrados, um em cada fala, e chega à bola. | Debinha criança `comemorar` | rastro azul | confirmar |
+| 5 | “os dois chegam na bola.” | comparação | Os dois rastros ficam à vista, com pontilhados diferentes, por 2 s. | Helena `apresentar` | tudo | síntese |
+| 6 | “dá para tentar outro caminho só trocando as setas.” | conjunto | O Estúdio com os três Andar da criança. As três setas pulsam, uma por vez. | só a voz da Helena | palco | levar para o jogo |
+| 7 | “Eu toco em uma setinha e escolho outra.” | detalhe | A mão toca na seta do primeiro bloco; o menu abre e fica aberto, sem escolha. | só a voz da Helena | os outros blocos | lembrar o gesto sem entregar o caminho |
+| 8 | “Olhe onde ele parou e mude mais uma.” | médio da professora | A Helena fala com calma, perto da câmera. | Helena `apresentar` | Estúdio | dar segurança para tentar de novo |
+
+**Termina em:** o Estúdio com os três Andar e o menu das setas aberto, sem escolha; Helena olhando para a câmera.
+
+**Acervo usado:** `chao-de-quadrados`, `bola`, `trajeto`, `bloco-andar`, `menu-de-setas`, `mao-crianca`, `botao-enviar`.

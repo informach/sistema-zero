@@ -2,7 +2,7 @@
 docs/propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 
 A fala e a folha nascem juntas, frase a frase, na fonte do curso:
-`docs/aulas-interativas/matematica-olimpica/producao/pais_video/` (cada segmento `F` é um trecho da fala com a sua
+`docs/aulas-interativas-tecnico/matematica-olimpica/producao/pais_video/` (cada segmento `F` é um trecho da fala com a sua
 linha: plano, imagem, atuação, o que fica parado, função, mecanismo, alvo e pausa; os figurinos e os cenários têm a
 descrição em `FIGURINOS` e `CENARIOS`). Este script só lê essa fonte, a fala já gerada (`curso-editorial.json`) e as
 duas práticas dos manifestos, e escreve os storyboards, o `cenas.json`, o README do acervo e as falas do Zappy, da
@@ -21,7 +21,7 @@ from pathlib import Path
 PASTA = Path(__file__).resolve().parent
 CURSO = PASTA.parent
 ROOT = CURSO.parents[3]
-PRODUCAO = ROOT / 'docs/aulas-interativas/matematica-olimpica/producao'
+PRODUCAO = ROOT / 'docs/aulas-interativas-tecnico/matematica-olimpica/producao'
 sys.path.insert(0, str(PRODUCAO))
 sys.path.insert(0, str(ROOT / 'docs/propostas/aulas-animadas-2026-12-21'))
 from pais_video import CENARIOS, FIGURINOS, PAIS_VIDEO, chaves, montar  # noqa: E402
@@ -129,18 +129,18 @@ def readme(aulas, clipes, fontes):
         '| `../vozes/zappy-videos.elevenlabs.txt`, `../vozes/debinha-videos.elevenlabs.txt`, `../vozes/dede-videos.elevenlabs.txt` | As falas do Zappy, da Debinha e do Dedé nos vídeos, cada uma na voz de quem fala, uma por bloco, na ordem dos clipes |',
         '',
         '## A fonte: fala e folha juntas\n',
-        'A fala e a folha do storyboard nascem juntas, frase a frase, em [`pais_video/`](../../../matematica-olimpica/producao/pais_video/__init__.py) (`m1.py` aulas 1 a 4, `m2.py` aulas 5 a 8). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. `Z(...)` é a fala do Zappy e `V(...)`, a da Debinha ou do Dedé, cada um com a própria voz. O gerador monta a fala, o Na tela, os roteiros (`../apoiar-a-preparacao-matematica-NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos; o `praticas-adultos/gerar.ts` põe as duas práticas do Faça você (`praticas-adultos/pais.txt`). Para mudar uma frase, uma cena ou uma prática:\n',
+        'A fala e a folha do storyboard nascem juntas, frase a frase, em [`pais_video/`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/pais_video/__init__.py) (`m1.py` aulas 1 a 4, `m2.py` aulas 5 a 8). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. `Z(...)` é a fala do Zappy e `V(...)`, a da Debinha ou do Dedé, cada um com a própria voz. O gerador monta a fala, o Na tela, os roteiros (`../apoiar-a-preparacao-matematica-NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos; o `praticas-adultos/gerar.ts` põe as duas práticas do Faça você (`praticas-adultos/pais.txt`). Para mudar uma frase, uma cena ou uma prática:\n',
         '```powershell',
-        '# 1. editar o segmento em docs/aulas-interativas/matematica-olimpica/producao/pais_video/mN.py',
-        '#    ou a prática em docs/aulas-interativas/matematica-olimpica/producao/praticas-adultos/pais.txt',
+        '# 1. editar o segmento em docs/aulas-interativas-tecnico/matematica-olimpica/producao/pais_video/mN.py',
+        '#    ou a prática em docs/aulas-interativas-tecnico/matematica-olimpica/producao/praticas-adultos/pais.txt',
         '$env:PYTHONIOENCODING = "utf-8"',
-        'python docs/aulas-interativas/matematica-olimpica/producao/gerar_conteudo.py --faixa pais',
+        'python docs/aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py --faixa pais',
         'python docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/producao-flat2d/storyboards.py',
         'bunx biome format --write docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/producao-flat2d/cenas.json',
         'bun docs/aulas-interativas-tecnico/qa/gerar-falas-elevenlabs.ts apoiar-a-preparacao-matematica',
         'python docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/producao-flat2d/conferir.py',
         '# só conferir, sem escrever:',
-        'python docs/aulas-interativas/matematica-olimpica/producao/gerar_conteudo.py --faixa pais --check',
+        'python docs/aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py --faixa pais --check',
         '```\n',
         'O `--faixa pais` regera só este curso (curso-editorial, roteiros, falas e manifestos), roda o `praticas-adultos/gerar.ts`, atualiza a linha dos pais no `catalogo-cursos.json` e formata os JSON. Não toca nas faixas das crianças, no curso dos professores, na apostila, no README do curso, no `modulos.md` nem no `fontes.md`.\n',
         '## Como cada aula funciona\n',

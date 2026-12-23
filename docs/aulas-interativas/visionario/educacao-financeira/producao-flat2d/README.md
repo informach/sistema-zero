@@ -140,13 +140,13 @@ A fonte é `roteiros/curso.json` (fala em `script`, voz em `voiceTags`, Na tela 
 
 ```bash
 python docs/aulas-interativas/visionario/educacao-financeira/producao-flat2d/aplicar_revisao_20261222.py
-python docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais/faisca_derivados.py --faixa visionario
-python docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais/faisca_pratica.py --visionario
+python docs/aulas-interativas-tecnico/educacao-financeira/_producao/fontes-editoriais/faisca_derivados.py --faixa visionario
+python docs/aulas-interativas-tecnico/educacao-financeira/_producao/fontes-editoriais/faisca_pratica.py --visionario
 node_modules/.bin/biome format --write docs/aulas-interativas/visionario/educacao-financeira/roteiros/faca-voce.json docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-*.manifesto.json
 python docs/aulas-interativas/visionario/educacao-financeira/producao-flat2d/gerar_storyboards.py
 python docs/aulas-interativas/visionario/educacao-financeira/producao-flat2d/conferir.py
 python docs/aulas-interativas/visionario/educacao-financeira/producao-flat2d/alinhar_prerequisitos.py
-bun docs/aulas-interativas/visionario/educacao-financeira/bibliotecas/gerar-jogos.ts
+bun docs/aulas-interativas/visionario/bibliotecas/educacao-financeira/gerar-jogos.ts
 cd packages/core && bun test tests/aulas-visionario-financas.test.ts
 ```
 

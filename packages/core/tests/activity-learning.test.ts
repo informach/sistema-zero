@@ -141,7 +141,7 @@ test('transporte fecha cursor e não aceita resultado de avaliação em andament
 test('índice completo conserva 14 caminhos ordenados e impede banco reservado na prática', async () => {
   const raw = await Bun.file(
     new URL(
-      '../../../docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/trilhas.json',
+      '../../../docs/aulas-interativas-tecnico/manifestos-bibliotecas/expansao-missao-saber/acervo/trilhas.json',
       import.meta.url,
     ),
   ).json()

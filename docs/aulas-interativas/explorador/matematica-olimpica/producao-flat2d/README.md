@@ -12,16 +12,16 @@ Curso **Detetives dos números e das formas** (Explorador, 7 e 8 anos): 18 aulas
 
 ## A fonte: fala e folha juntas
 
-A fala e a folha do storyboard nascem juntas, frase a frase, em [`explorador_video/`](../../../matematica-olimpica/producao/explorador_video/__init__.py) (`m1.py` aulas 1 a 4, `m2.py` 5 a 8, `m3.py` 9 a 12, `m4.py` 13 a 18). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. `Z(...)` é a fala do Zappy e `V(...)`, a do Dedé ou da Debinha, cada uma com a própria voz; a âncora é a frase inteira. O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos. Para mudar uma frase ou uma cena:
+A fala e a folha do storyboard nascem juntas, frase a frase, em [`explorador_video/`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/__init__.py) (`m1.py` aulas 1 a 4, `m2.py` 5 a 8, `m3.py` 9 a 12, `m4.py` 13 a 18). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. `Z(...)` é a fala do Zappy e `V(...)`, a do Dedé ou da Debinha, cada uma com a própria voz; a âncora é a frase inteira. O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos. Para mudar uma frase ou uma cena:
 
 ```powershell
-# 1. editar o segmento em docs/aulas-interativas/matematica-olimpica/producao/explorador_video/mN.py
-python docs/aulas-interativas/matematica-olimpica/producao/gerar_conteudo.py --faixa explorador
+# 1. editar o segmento em docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/mN.py
+python docs/aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py --faixa explorador
 python docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/storyboards.py
 bunx biome format --write docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json
 python docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/conferir.py
 # só conferir, sem escrever:
-python docs/aulas-interativas/matematica-olimpica/producao/gerar_conteudo.py --faixa explorador --check
+python docs/aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py --faixa explorador --check
 ```
 
 O `--faixa explorador` regera só o Explorador (curso-editorial, roteiros, falas e manifestos), roda o `faca-voce-explorador.ts`, atualiza a linha do Explorador no `catalogo-cursos.json` e formata os JSON. Não toca nas outras faixas, na apostila, no README do curso, no `modulos.md` nem no `fontes.md` (`--so-faisca` continua valendo para a Faísca). Se a frase mudada é citada no Rever do jogo (`packages/core/src/activity-games/explorador/x1-aulas.ts` a `x4-aulas.ts`), o `conferir.py` acusa: troque o Rever lá e rode o `--faixa explorador` de novo.

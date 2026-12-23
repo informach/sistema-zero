@@ -1,4 +1,5 @@
 import type { GatewayConfigInput } from './gateway-config.schema'
+import { multiplayerSupervisionRoutes } from './multiplayer-supervision-routes'
 
 type Route = NonNullable<GatewayConfigInput['routes']>[number]
 type Service = GatewayConfigInput['services'][string]
@@ -60,7 +61,7 @@ export function multiplayerGatewayFromEnv(
   env: Record<string, string | undefined>,
   resilience: Omit<Service, 'name' | 'upstreamGroups'>,
   warn: (message: string) => void,
-): { service: Service; routes: Route[]; socket: Socket } | null {
+): { service: Service; routes: Route[]; supervision: Route[]; socket: Socket } | null {
   const rawUrl = env.MULTIPLAYER_URL?.trim() ?? ''
   if (!rawUrl) return null
   let url: URL
@@ -256,6 +257,8 @@ export function multiplayerGatewayFromEnv(
         rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       },
     ],
+    // A supervisão (MP-47): fora das rotas de quem joga (`multiplayer-supervision-routes.ts`).
+    supervision: multiplayerSupervisionRoutes(token),
     socket: {
       id: 'multiplayer-socket',
       kind: 'multiplayer',

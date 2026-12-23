@@ -2,7 +2,7 @@
 
 ## O que a equipe deve encontrar
 
-Inventário das fontes de [Matemática](../aulas-interativas/matematica-olimpica/producao/catalogo-staging.json) e [Educação financeira](../aulas-interativas/educacao-financeira/_producao/catalogo-nativo.json). Os números abaixo são metas de conferência. O deploy do código e o cadastro editorial são operações separadas.
+Inventário das fontes de [Matemática](../aulas-interativas-tecnico/matematica-olimpica/producao/catalogo-staging.json) e [Educação financeira](../aulas-interativas-tecnico/educacao-financeira/_producao/catalogo-nativo.json). Os números abaixo são metas de conferência. O deploy do código e o cadastro editorial são operações separadas.
 
 | Perfil | Aulas de Matemática | Práticas de Matemática | Simulados de Matemática | Aulas de Educação financeira | Práticas de Educação financeira por nível | Avaliação financeira |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
@@ -22,14 +22,14 @@ Inventário das fontes de [Matemática](../aulas-interativas/matematica-olimpica
 
 ## Novas bibliotecas de 19/12
 
-- [Computação da Faísca](../aulas-interativas/faisca/computacao/bibliotecas/README.md) acrescenta o Básico e o Intermediário fora dos totais acima. Cada um tem seis paradas com três rodadas cada. No Intermediário, retome a pausa antes e depois da escolha. Guarde o convite de lanche e confira o bolo em outro aparelho. O envio por sons é simulado. No mapa, teste ouvir uma instrução e interrompê-la. Inverter pilha e botão deve dar uma pista sem ganhar estrela. Desconecte a rede na gravação, repita o envio e confira uma única estrela ao voltar. Na parada da foto, a recusa deve ser respeitada.
-- [Educação financeira do Realizador](../aulas-interativas/realizador/educacao-financeira/bibliotecas/) tem 48 atividades no Avançado, com três rodadas cada. A edição de jogos substitui as duas partes anteriores no catálogo. Confira as chaves para evitar contar as edições em duplicidade. Em **Meu projeto**, compare as salas de 60 e 100 lugares com 90 interessados a R$ 10. Na maior, a queda de 21 pessoas ainda cobre a meta de R$ 150 com saldo de R$ 152. A queda de 22 deixa R$ 144. Com a venda depois do aluguel, faltam R$ 100 no caixa inicial dessa sala.
+- [Computação da Faísca](../aulas-interativas/faisca/bibliotecas/computacao/README.md) acrescenta o Básico e o Intermediário fora dos totais acima. Cada um tem seis paradas com três rodadas cada. No Intermediário, retome a pausa antes e depois da escolha. Guarde o convite de lanche e confira o bolo em outro aparelho. O envio por sons é simulado. No mapa, teste ouvir uma instrução e interrompê-la. Inverter pilha e botão deve dar uma pista sem ganhar estrela. Desconecte a rede na gravação, repita o envio e confira uma única estrela ao voltar. Na parada da foto, a recusa deve ser respeitada.
+- [Educação financeira do Realizador](../aulas-interativas/realizador/bibliotecas/educacao-financeira/) tem 48 atividades no Avançado, com três rodadas cada. A edição de jogos substitui as duas partes anteriores no catálogo. Confira as chaves para evitar contar as edições em duplicidade. Em **Meu projeto**, compare as salas de 60 e 100 lugares com 90 interessados a R$ 10. Na maior, a queda de 21 pessoas ainda cobre a meta de R$ 150 com saldo de R$ 152. A queda de 22 deixa R$ 144. Com a venda depois do aluguel, faltam R$ 100 no caixa inicial dessa sala.
 
 ## Verificação do perfil de teste
 
 Em 19/12, antes da importação editorial, a trilha de Matemática da Faísca mostrava 13 atividades por nível. A de Educação financeira mostrava 16 por nível e um desafio. Essa diferença impede atestar a homologação financeira. Mesmo quando o total coincide, confira as chaves e revisões vigentes.
 
-1. Confira a prévia no Admin de staging. Separe conflitos e rascunhos com edições independentes. Confira a edição de origem das tentativas já abertas. Siga os procedimentos de [Matemática](../aulas-interativas/matematica-olimpica/producao/CADASTRO-STAGING.md) e [Educação financeira](../aulas-interativas/educacao-financeira/_producao/REPRODUCAO.md).
+1. Confira a prévia no Admin de staging. Separe conflitos e rascunhos com edições independentes. Confira a edição de origem das tentativas já abertas. Siga os procedimentos de [Matemática](../aulas-interativas-tecnico/matematica-olimpica/producao/CADASTRO-STAGING.md) e [Educação financeira](../aulas-interativas-tecnico/educacao-financeira/_producao/REPRODUCAO.md).
 2. Confira no perfil de destino a aula, a experiência interativa, a retomada e o resultado. Nas adaptações do Canguru, confira as idades de 7 a 8, 9 a 10 e 11 a 12 anos, respectivamente para Explorador, Construtor e Inventor.
 3. No Realizador, compare a tentativa em andamento e o resultado com a visão do responsável. O relatório público exige que o aluno decida gerar um link. Confira a revogação e a expiração sem expor o link em evidências de QA.
 4. Confronte as revisões de [ajuda do Kids](../como-fazer/README.md) e [ajuda do Família](../como-fazer-adulto/README.md) com o texto exibido. Confira os modelos de acesso sem disparar mensagens. Um endereço acessível pode conter a edição anterior.
@@ -45,9 +45,9 @@ Confira também **Mudar o nome** e reabra a ferramenta da criança. O Pensa guar
 Na raiz do repositório, use os validadores de cada coleção.
 
 ```sh
-bun docs/aulas-interativas/matematica-olimpica/producao/validar-nativo.ts
+bun docs/aulas-interativas-tecnico/matematica-olimpica/producao/validar-nativo.ts
 bun test ./docs/aulas-interativas-tecnico/qa/matematica-olimpica.test.ts
-bun docs/aulas-interativas/educacao-financeira/_producao/verificar-nativo.ts
+bun docs/aulas-interativas-tecnico/educacao-financeira/_producao/verificar-nativo.ts
 bun docs/como-fazer/validar.ts
 bun docs/como-fazer-adulto/validar.ts
 ```
@@ -59,9 +59,9 @@ O verificador de Matemática cruza os 25 simulados das trilhas com os gabaritos 
 Para reproduzir a conferência, use Python com as dependências do projeto e os materiais completos. O teste de peças requer a compilação da prévia antes de servir os arquivos localmente na porta 8771.
 
 ```sh
-python docs/aulas-interativas/matematica-olimpica/producao/conferir-editorial.py
-python docs/aulas-interativas/matematica-olimpica/producao/conferir-linguagem.py
-bun docs/aulas-interativas/matematica-olimpica/producao/compilar-previa.ts
+python docs/aulas-interativas-tecnico/matematica-olimpica/producao/conferir-editorial.py
+python docs/aulas-interativas-tecnico/matematica-olimpica/producao/conferir-linguagem.py
+bun docs/aulas-interativas-tecnico/matematica-olimpica/producao/compilar-previa.ts
 ```
 
 O ajuste de pontuação dos mapas altera só a instrução inicial de 1.953 atividades. Se o Admin identificar conteúdo diferente em uma versão já importada, preserve a revisão existente e trate a diferença na próxima revisão editorial. Um ajuste de pontuação não justifica retirar atividades ou interromper tentativas.

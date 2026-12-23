@@ -61,6 +61,11 @@ const scenes: Record<string, string[][]> = {
 export function isSpark(e: Entry) {
   return Object.hasOwn(scenes, e.curso)
 }
+// A sobra de edição em cada ponta do clipe. Vale para todos os cursos da Faísca, também para
+// os que não usam o modelo visual destas cenas (Criação de Jogos tem receita própria).
+export function margemDeEdicao(e: Entry) {
+  return isSpark(e) || e.curso === 'criacao-de-jogos-faisca' ? 1.5 : 0
+}
 export function interventions(e: Entry) {
   const events: Cue[] = e.c.eventos
   return events

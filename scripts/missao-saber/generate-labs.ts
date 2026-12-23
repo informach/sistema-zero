@@ -10,6 +10,7 @@ import {
 import { ACTIVITY_LAB_SOURCE_CONTEXTS } from '../../packages/core/src/activity-labs/source-contexts'
 import { toolFamilySchema } from '../../packages/core/src/activity-labs/types'
 import { ACTIVITY_MANIFEST_MAX_BYTES } from '../../packages/core/src/activity-manifests/limits'
+import { destinoDaMissaoSaber } from './destinos'
 import { formatMissaoSaberJson, repositoryRoot } from './files'
 
 const check = process.argv.includes('--check')
@@ -18,7 +19,7 @@ const one = process.argv
   ?.slice('--activity='.length)
 const root = resolve(
   repositoryRoot,
-  'docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios',
+  'docs/aulas-interativas-tecnico/manifestos-bibliotecas/expansao-missao-saber/laboratorios',
 )
 const files = one
   ? (() => {
@@ -35,7 +36,7 @@ const files = one
   : createActivityLabManifestFiles()
 const index = []
 for (const file of files) {
-  const path = resolve(root, file.path)
+  const path = destinoDaMissaoSaber(root, file.path)
   const text = formatMissaoSaberJson(file.manifest, path)
   if (Buffer.byteLength(text, 'utf8') > ACTIVITY_MANIFEST_MAX_BYTES)
     throw new Error(`Arquivo formatado excede 2 MiB: ${file.path}`)

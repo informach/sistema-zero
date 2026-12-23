@@ -1,0 +1,1355 @@
+{
+  "versao": 1,
+  "cenario": "faisca-fin-quarto",
+  "marca": false,
+  "som": {
+    "efeitos": [
+      {
+        "em": {
+          "fala": "depois é você quem",
+          "offset": 0.35,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "primeiro a meia depois",
+          "offset": 0.8,
+          "vez": 1
+        },
+        "efeito": "tecido",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "depois o tênis se",
+          "offset": 0.71,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.35
+      },
+      {
+        "em": {
+          "fala": "se eu trocar",
+          "offset": 0.6,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.35
+      },
+      {
+        "em": {
+          "fala": "olha que confusão",
+          "offset": -0.1,
+          "vez": 1
+        },
+        "efeito": "tecido",
+        "volume": 0.5
+      }
+    ]
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 330,
+      "y": 70,
+      "escala": 1.16
+    },
+    {
+      "id": "zappy",
+      "x": 1190,
+      "y": 120,
+      "escala": 1.1,
+      "de": {
+        "fala": "este é o zappy",
+        "offset": -0.15,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "nestas aulas você",
+        "offset": 0.3,
+        "vez": 1
+      }
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Eu também quero fazer um jogo!",
+      "tomada": "fala-zappy-oi-gato-1"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "primeiro a meia e depois o tênis",
+      "ilustracao": "tenis-5"
+    },
+    {
+      "acao": "o tênis primeiro deixa a meia por cima",
+      "ilustracao": "por-cima-6"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "fundo-3",
+      "arte": "faisca-cv-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "nestas aulas você",
+        "offset": -0.38,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos começar",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "frente": false,
+      "fundoIntegral": true
+    },
+    {
+      "id": "fundo-5",
+      "arte": "faisca-cv-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "olha o meu pé",
+        "offset": -0.6,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "se eu trocar",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "frente": false,
+      "fundoIntegral": true
+    },
+    {
+      "id": "fundo-6",
+      "arte": "faisca-cv-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "se eu trocar",
+        "offset": -0.38,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "no jogo também é",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "frente": false,
+      "fundoIntegral": true
+    },
+    {
+      "id": "fundo-7",
+      "arte": "faisca-cv-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "no jogo também é",
+        "offset": -0.38,
+        "vez": 1
+      },
+      "frente": false,
+      "fundoIntegral": true
+    },
+    {
+      "id": "painel-5",
+      "arte": "faisca-ordem-painel",
+      "x": 640,
+      "y": 116,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "olha o meu pé",
+        "offset": -0.6,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "se eu trocar",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "painel-6",
+      "arte": "faisca-ordem-painel",
+      "x": 640,
+      "y": 116,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "se eu trocar",
+        "offset": -0.38,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "no jogo também é",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "pe-5",
+      "arte": "faisca-ordem-pe",
+      "x": 700,
+      "y": 250,
+      "escala": 1.06,
+      "entrada": "fixa",
+      "de": {
+        "fala": "olha o meu pé",
+        "offset": -0.6,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "se eu trocar",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "pe-6",
+      "arte": "faisca-ordem-pe",
+      "x": 690,
+      "y": 226,
+      "escala": 1.35,
+      "entrada": "fixa",
+      "de": {
+        "fala": "se eu trocar",
+        "offset": -0.38,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "no jogo também é",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "meia-solto-5",
+      "arte": "faisca-ordem-meia",
+      "x": 1270,
+      "y": 58,
+      "escala": 1.06,
+      "entrada": "fixa",
+      "de": {
+        "fala": "olha o meu pé",
+        "offset": -0.6,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "primeiro a meia depois",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true,
+      "pulsar": [
+        {
+          "fala": "a meia ou",
+          "offset": 0.1,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "meia-5",
+      "arte": "faisca-ordem-meia",
+      "x": 1270,
+      "y": 58,
+      "escala": 1.06,
+      "entrada": "fixa",
+      "de": {
+        "fala": "primeiro a meia depois",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "se eu trocar",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "primeiro a meia depois",
+            "offset": 0.26,
+            "vez": 1
+          },
+          "x": 930,
+          "y": 58,
+          "duracao": 0.28,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "primeiro a meia depois",
+            "offset": 0.56,
+            "vez": 1
+          },
+          "x": 700,
+          "y": 250,
+          "duracao": 0.4,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "tenis-solto-5",
+      "arte": "faisca-ordem-tenis",
+      "x": 1270,
+      "y": 388,
+      "escala": 1.06,
+      "entrada": "fixa",
+      "de": {
+        "fala": "olha o meu pé",
+        "offset": -0.6,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "depois o tênis se",
+        "offset": 0.09,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true,
+      "pulsar": [
+        {
+          "fala": "o tênis primeiro",
+          "offset": 0.12,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "tenis-5",
+      "arte": "faisca-ordem-tenis",
+      "x": 1270,
+      "y": 388,
+      "escala": 1.06,
+      "entrada": "fixa",
+      "de": {
+        "fala": "depois o tênis se",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "se eu trocar",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "depois o tênis se",
+            "offset": 0.11,
+            "vez": 1
+          },
+          "x": 1170,
+          "y": 250,
+          "duracao": 0.28,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois o tênis se",
+            "offset": 0.41,
+            "vez": 1
+          },
+          "x": 700,
+          "y": 250,
+          "duracao": 0.4,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "tenis-6",
+      "arte": "faisca-ordem-tenis",
+      "x": 1210,
+      "y": 226,
+      "escala": 1.35,
+      "entrada": "fixa",
+      "de": {
+        "fala": "se eu trocar",
+        "offset": -0.38,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "no jogo também é",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "se eu trocar",
+            "offset": 0.16,
+            "vez": 1
+          },
+          "x": 690,
+          "y": 226,
+          "duracao": 0.5,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "por-cima-6",
+      "arte": "faisca-cv-meia-esticada",
+      "x": 690,
+      "y": 226,
+      "escala": 1.35,
+      "entrada": "fixa",
+      "de": {
+        "fala": "olha que confusão",
+        "offset": -0.3,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "no jogo também é",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "frente": true,
+      "entradaX": 890
+    },
+    {
+      "id": "cartao-gato-3",
+      "arte": "faisca-cv-cartao-gato",
+      "x": 642,
+      "y": 256,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "você vai fazer um",
+        "offset": -0.15,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos começar",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "frente": true,
+      "entradaX": 702
+    },
+    {
+      "id": "cartao-lampada-3",
+      "arte": "faisca-cv-cartao-lampada",
+      "x": 1053,
+      "y": 256,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "acender uma luz",
+        "offset": -0.2,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "acender uma luz",
+        "offset": 0.45,
+        "vez": 1
+      },
+      "frente": true,
+      "entradaX": 1113
+    },
+    {
+      "id": "cartao-acesa-3",
+      "arte": "faisca-cv-cartao-lampada-acesa",
+      "x": 1053,
+      "y": 256,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "acender uma luz",
+        "offset": 0.35,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos começar",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "cartao-estrela-3",
+      "arte": "faisca-cv-cartao-estrela",
+      "x": 1464,
+      "y": 256,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "pegar estrelas",
+        "offset": -0.2,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos começar",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "frente": true,
+      "entradaX": 1524
+    },
+    {
+      "id": "gato-do-cartao-3",
+      "arte": "faisca-cv-ator-gato",
+      "x": 724.69,
+      "y": 402.48,
+      "escala": 1.8375,
+      "entrada": "fixa",
+      "de": {
+        "fala": "você vai fazer um",
+        "offset": -0.15,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos começar",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "frente": true,
+      "entradaX": 784.6875,
+      "mover": [
+        {
+          "em": {
+            "fala": "gato pular acender",
+            "offset": 0.3,
+            "vez": 1
+          },
+          "x": 724.69,
+          "y": 359.81,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "gato pular acender",
+            "offset": 0.3667,
+            "vez": 1
+          },
+          "x": 724.69,
+          "y": 327.81,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "gato pular acender",
+            "offset": 0.4333,
+            "vez": 1
+          },
+          "x": 724.69,
+          "y": 306.48,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "gato pular acender",
+            "offset": 0.5,
+            "vez": 1
+          },
+          "x": 724.69,
+          "y": 295.81,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "gato pular acender",
+            "offset": 0.5667,
+            "vez": 1
+          },
+          "x": 724.69,
+          "y": 295.81,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "gato pular acender",
+            "offset": 0.6333,
+            "vez": 1
+          },
+          "x": 724.69,
+          "y": 306.48,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "gato pular acender",
+            "offset": 0.7,
+            "vez": 1
+          },
+          "x": 724.69,
+          "y": 327.81,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "gato pular acender",
+            "offset": 0.7667,
+            "vez": 1
+          },
+          "x": 724.69,
+          "y": 359.81,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "gato pular acender",
+            "offset": 0.8333,
+            "vez": 1
+          },
+          "x": 724.69,
+          "y": 402.48,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois é você quem",
+            "offset": 0.41,
+            "vez": 1
+          },
+          "x": 724.69,
+          "y": 359.81,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois é você quem",
+            "offset": 0.4767,
+            "vez": 1
+          },
+          "x": 724.69,
+          "y": 327.81,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois é você quem",
+            "offset": 0.5433,
+            "vez": 1
+          },
+          "x": 724.69,
+          "y": 306.48,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois é você quem",
+            "offset": 0.61,
+            "vez": 1
+          },
+          "x": 724.69,
+          "y": 295.81,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois é você quem",
+            "offset": 0.6767,
+            "vez": 1
+          },
+          "x": 724.69,
+          "y": 295.81,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois é você quem",
+            "offset": 0.7433,
+            "vez": 1
+          },
+          "x": 724.69,
+          "y": 306.48,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois é você quem",
+            "offset": 0.81,
+            "vez": 1
+          },
+          "x": 724.69,
+          "y": 327.81,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois é você quem",
+            "offset": 0.8767,
+            "vez": 1
+          },
+          "x": 724.69,
+          "y": 359.81,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois é você quem",
+            "offset": 0.9433,
+            "vez": 1
+          },
+          "x": 724.69,
+          "y": 402.48,
+          "duracao": 0.0659,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "jogo-pronto-7",
+      "arte": "faisca-cv-jogo-pronto",
+      "x": 676,
+      "y": 116,
+      "escala": 1.2,
+      "entrada": "fixa",
+      "de": {
+        "fala": "no jogo também é",
+        "offset": -0.38,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "ator-gato-7",
+      "arte": "faisca-cv-ator-gato",
+      "x": 944.47,
+      "y": 554.45,
+      "escala": 0.8786440677966102,
+      "entrada": "fixa",
+      "de": {
+        "fala": "no jogo também é",
+        "offset": -0.38,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "contorno-bandeira-7",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 676.0,
+      "y": 108.8,
+      "escala": 1.12,
+      "entrada": "fixa",
+      "de": {
+        "fala": "esta é a bandeira",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "esta é a bandeira",
+            "offset": 0.3,
+            "vez": 1
+          },
+          "x": 684.4,
+          "y": 117.2,
+          "duracao": 0.24,
+          "arco": 0,
+          "proporcao": 0.875
+        },
+        {
+          "em": {
+            "fala": "quando você toca",
+            "offset": 0.4,
+            "vez": 1
+          },
+          "x": 676.0,
+          "y": 108.8,
+          "duracao": 0.2,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": {
+            "fala": "quando você toca",
+            "offset": 0.64,
+            "vez": 1
+          },
+          "x": 684.4,
+          "y": 117.2,
+          "duracao": 0.3,
+          "arco": 0,
+          "proporcao": 0.875
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 0.2,
+            "vez": 1
+          },
+          "x": 676.0,
+          "y": 108.8,
+          "duracao": 0.2,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 0.44,
+            "vez": 1
+          },
+          "x": 684.4,
+          "y": 117.2,
+          "duracao": 0.3,
+          "arco": 0,
+          "proporcao": 0.875
+        },
+        {
+          "em": {
+            "fala": "o que ele faz",
+            "offset": 0.1,
+            "vez": 1
+          },
+          "x": 676.0,
+          "y": 108.8,
+          "duracao": 0.2,
+          "arco": 0,
+          "proporcao": 1
+        },
+        {
+          "em": {
+            "fala": "o que ele faz",
+            "offset": 0.34,
+            "vez": 1
+          },
+          "x": 684.4,
+          "y": 117.2,
+          "duracao": 0.3,
+          "arco": 0,
+          "proporcao": 0.875
+        }
+      ]
+    },
+    {
+      "id": "toque6-3",
+      "arte": "faisca-cv-toque",
+      "x": 840.45,
+      "y": 520.6,
+      "escala": 0.7,
+      "entrada": "fixa",
+      "de": {
+        "fala": "depois é você quem",
+        "offset": 0.35,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "depois é você quem",
+        "offset": 0.65,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "mao-3",
+      "arte": "faisca-cv-mao",
+      "x": 1461.56,
+      "y": 1105.12,
+      "escala": 0.62,
+      "entrada": "fixa",
+      "de": {
+        "fala": "primeiro a gente assiste",
+        "offset": 0.9,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos começar",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "depois é você quem",
+            "offset": -0.2,
+            "vez": 1
+          },
+          "x": 844.01,
+          "y": 547.72,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois é você quem",
+            "offset": 1.1,
+            "vez": 1
+          },
+          "x": 1461.56,
+          "y": 1105.12,
+          "duracao": 0.5,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.3,
+      "pose": "aceno",
+      "segundos": 1.35
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "este é o zappy",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pose": "apontar-d",
+      "segundos": 1.2,
+      "alvo": "zappy"
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "eu também quero",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "olhar",
+      "segundos": 1.8,
+      "alvo": "zappy"
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "vai fazer zappy",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "pose": "comemorar",
+      "segundos": 0.9
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "nestas aulas você",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.6
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "vamos começar",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "pose": "comemorar",
+      "segundos": 0.8
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "olha o meu pé",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pose": "apontar-d",
+      "segundos": 1.3,
+      "alvo": "pe-5"
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "primeiro a meia depois",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.6
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "olha que confusão",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pose": "surpresa",
+      "segundos": 2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "uma coisa vem primeiro",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.8
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "agora é a sua",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.3
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 1.97,
+      "centroX": 960,
+      "centroY": 324,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["zappy"],
+          "ocultar": true,
+          "firme": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 630.0,
+          "dy": -17.0,
+          "escala": 1.0
+        }
+      ],
+      "ate": {
+        "fala": "este é o zappy",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "zappy",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "fundo-3",
+            "cartao-gato-3",
+            "gato-do-cartao-3",
+            "cartao-lampada-3",
+            "cartao-acesa-3",
+            "cartao-estrela-3",
+            "toque6-3",
+            "mao-3"
+          ],
+          "ocultar": true,
+          "firme": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 270.172,
+          "dy": -8.448,
+          "escala": 1.1207
+        }
+      ],
+      "de": {
+        "fala": "este é o zappy",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "nestas aulas você",
+        "offset": -0.08,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "nestas aulas você",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e depois é você",
+        "offset": -0.18,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "cartao-gato-3",
+      "zoom": 1.512,
+      "centroX": 1237,
+      "centroY": 482,
+      "entradaS": 0.45,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "e depois é você",
+        "offset": 0.28,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos começar",
+        "offset": -0.05,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 1.97,
+      "centroX": 960,
+      "centroY": 324,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "fundo-3",
+            "cartao-gato-3",
+            "gato-do-cartao-3",
+            "cartao-lampada-3",
+            "cartao-acesa-3",
+            "cartao-estrela-3",
+            "toque6-3",
+            "mao-3",
+            "fundo-5",
+            "painel-5",
+            "pe-5",
+            "meia-solto-5",
+            "meia-5",
+            "tenis-solto-5",
+            "tenis-5",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 630.0,
+          "dy": -17.0,
+          "escala": 1.0
+        }
+      ],
+      "de": {
+        "fala": "vamos começar",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olha o meu pé",
+        "offset": -0.3,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "pe-5",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["fundo-6", "painel-6", "pe-6", "tenis-6", "por-cima-6", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "olha o meu pé",
+        "offset": -0.3,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "se eu trocar",
+        "offset": -0.08,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "painel-6",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "fundo-5",
+            "painel-5",
+            "pe-5",
+            "meia-solto-5",
+            "meia-5",
+            "tenis-solto-5",
+            "tenis-5",
+            "fundo-7",
+            "jogo-pronto-7",
+            "ator-gato-7",
+            "contorno-bandeira-7",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "se eu trocar",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "no jogo também é",
+        "offset": -0.08,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "jogo-pronto-7",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["fundo-6", "painel-6", "pe-6", "tenis-6", "por-cima-6", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "no jogo também é",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "esta é a bandeira",
+        "offset": 0.14,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "contorno-bandeira-7",
+      "zoom": 1.714,
+      "centroX": 1200,
+      "centroY": 405,
+      "entradaS": 0.45,
+      "saidaS": 0.38,
+      "compor": [
+        {
+          "ids": ["zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "esta é a bandeira",
+        "offset": 0.6,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua",
+        "offset": -0.45,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "jogo-pronto-7",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "agora é a sua",
+        "offset": -0.05,
+        "vez": 1
+      }
+    }
+  ]
+}

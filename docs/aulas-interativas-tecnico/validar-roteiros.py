@@ -18,7 +18,7 @@ AULAS_DAS_CRIANCAS = 72
 # importáveis no admin, com o vídeo planejado e sem roteiro de produção, porque a narração fica
 # com a equipe. Fora de CURSOS_POR_PREFIXO pelo mesmo motivo. Quando a equipe escrever o roteiro
 # de uma aula, ele passa a ser conferido aqui como os demais.
-PASTA_FAIXA_FAISCA = 'faixa-faisca'
+PASTA_FAIXA_FAISCA = 'criacao-de-jogos'
 RASCUNHOS_DA_FAIXA_FAISCA = 7
 TAGS = set(json.loads((Path(__file__).resolve().parent / 'qa/direcoes-voz.json').read_text(encoding='utf-8')))
 NA_TELA = re.compile(r'^\*\*Na tela:\*\*\s*(.+)$', re.M)
@@ -147,7 +147,7 @@ def audit(path):
 
 if __name__ == '__main__':
     prefix = sys.argv[1] if len(sys.argv) > 1 else ''
-    paths = sorted(p for p in ROOT.glob('*/*/*.manifesto.json') if not prefix or p.name.startswith(prefix))
+    paths = sorted(p for p in [*ROOT.glob('*/*/*.manifesto.json'), *ROOT.glob(f'faisca/{PASTA_FAIXA_FAISCA}/*/*.manifesto.json')] if not prefix or p.name.startswith(prefix))
     faixa = [p for p in paths if p.parent.parent.name == PASTA_FAIXA_FAISCA]
     criancas = [p for p in paths if p.parent.parent.name not in (PASTA_PAIS, PASTA_FAIXA_FAISCA)]
     if not paths or (not prefix and len(criancas) != AULAS_DAS_CRIANCAS):

@@ -33,6 +33,14 @@ export interface FaiscaToolbox extends ToolboxConfiguration {
   contents: ToolboxCategory[]
 }
 
+/** Ninguém encosta em si mesmo: com a estrela escolhida, o Encostar nasce com ela e o gato. */
+function hatFields(item: ToolboxBlockEntry, chosen: string): Record<string, string | number> {
+  const fields = { ...item.fields, QUEM: chosen }
+  return item.type === 'sz_frame_cv_encostar' && chosen === 'pronta:estrela'
+    ? { ...fields, EM: 'pronta:gato' }
+    : fields
+}
+
 /** Só os blocos novos recebem o escolhido. Inclui a gaveta "Blocos deste jogo" do Explorador. */
 export function withCenaActor(
   toolbox: ToolboxConfiguration,
@@ -44,9 +52,7 @@ export function withCenaActor(
       ...category,
       contents: category.contents.map((item) => {
         if (item.kind === 'category') return 'contents' in item ? visit(item) : item
-        return isCenaHatType(item.type)
-          ? { ...item, fields: { ...item.fields, QUEM: chosen } }
-          : item
+        return isCenaHatType(item.type) ? { ...item, fields: hatFields(item, chosen) } : item
       }),
     }
   }
@@ -319,9 +325,21 @@ export function cenaDrawerCss(): string {
 
 /** O personagem escolhido na fileira do palco, lido do estado salvo dos blocos (ou undefined). */
 export function chosenActorOf(blocksState: unknown): string | undefined {
-  const data = (blocksState as { szCenaViva?: { escolhido?: unknown } } | null | undefined)
-    ?.szCenaViva
-  return isCenaName(data?.escolhido) ? data.escolhido : undefined
+  return chosenActorOfStage(
+    (blocksState as { szCenaViva?: unknown } | null | undefined)?.szCenaViva,
+  )
+}
+
+/**
+ * O escolhido dos dados do palco. Sem escolha guardada (um projeto de aula recém-aberto), é o
+ * primeiro da fileira: é ele que o palco e o painel já mostram marcado, e o "Quando" que nasce da
+ * paleta tem de ser dele.
+ */
+export function chosenActorOfStage(stage: unknown): string | undefined {
+  const data = stage as { escolhido?: unknown; casas?: unknown } | null | undefined
+  if (isCenaName(data?.escolhido)) return data.escolhido
+  const first: unknown = Array.isArray(data?.casas) ? data.casas[0]?.quem : undefined
+  return isCenaName(first) ? first : undefined
 }
 
 /** O tipo é um chapéu ou um comando da Cena Viva (para o "tocar para encaixar"). */

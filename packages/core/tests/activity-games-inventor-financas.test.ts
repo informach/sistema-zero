@@ -18,7 +18,7 @@ import { parseActivityManifestJson } from '../src/activity-manifests/schemas'
 
 const doc = resolve(import.meta.dirname, '../../../docs/aulas-interativas')
 const slug = 'educacao-financeira-inventor-basico'
-const path = 'inventor/educacao-financeira/nativo/' + slug
+const path = 'inventor/bibliotecas/educacao-financeira/importacao/' + slug
 async function read(part: string) {
   const value = parseActivityManifestJson(
     await Bun.file(resolve(doc, path + '-' + part + '.biblioteca.json')).text(),
@@ -30,7 +30,7 @@ test('Inventor · Básico · o catálogo substitui duas partes, preservando as 4
   const lib = await read('jogos-03')
   const old = [...(await read('parte-01')).activities, ...(await read('parte-02')).activities]
   const catalog = await Bun.file(
-    resolve(doc, 'educacao-financeira/_producao/catalogo-nativo.json'),
+    resolve(doc, '../aulas-interativas-tecnico/educacao-financeira/_producao/catalogo-nativo.json'),
   ).json()
   expect(catalog.libraries.find((l: { slug: string }) => l.slug === slug).files).toEqual([
     'docs/aulas-interativas/' + path + '-jogos-03.biblioteca.json',

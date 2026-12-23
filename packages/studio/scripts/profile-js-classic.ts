@@ -27,7 +27,7 @@ import { gameTwoDBlocks } from '../src/official-extensions/game-2d/blocks'
 
 const FAROL = resolve(
   import.meta.dir,
-  '../../../docs/aulas-interativas/faisca/desafio-primeiro-jogo/projeto-final.szproject.json',
+  '../../../docs/aulas-interativas/arquivados/desafio-primeiro-jogo/projeto-final.szproject.json',
 )
 // `SZ_PROFILE_BLOCKS=5000` mede um tamanho só (para tirar um perfil de CPU: `bun --cpu-prof`).
 const ALVOS = process.env.SZ_PROFILE_BLOCKS

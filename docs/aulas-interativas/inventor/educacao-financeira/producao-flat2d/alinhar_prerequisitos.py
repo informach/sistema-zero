@@ -3,8 +3,8 @@
 Uso, na raiz do repositório:
     python docs/aulas-interativas/inventor/educacao-financeira/producao-flat2d/alinhar_prerequisitos.py [--check]
 
-As bibliotecas de jogos (nativo/*-jogos-03.biblioteca.json) copiam o conteúdo das fontes históricas
-nativo/*-parte-01.biblioteca.json e *-parte-02.biblioteca.json, que guardam a frase "Assista à parte de vídeo “...”
+As bibliotecas de jogos (../bibliotecas/educacao-financeira/importacao/*-jogos-03.biblioteca.json) copiam o conteúdo das fontes históricas
+*-parte-01.biblioteca.json e *-parte-02.biblioteca.json, que guardam a frase "Assista à parte de vídeo “...”
 do curso de educação financeira.". O gerador completo não refaz mais essas fontes no Inventor, então, quando o
 título de uma parte muda em roteiros/curso.json, a frase fica velha. Este script troca só o título dentro dessa
 frase, achando a parte pela chave da missão (bibliotecas/<nível>.json e experiencias/atividades-experimentais.json).
@@ -24,9 +24,9 @@ FRASE = re.compile(r'Assista à parte de vídeo “([^”]+)”')
 titulos = {p['key']: p['title'] for a in json.loads((CURSO / 'roteiros/curso.json').read_text(encoding='utf-8'))['lessons'] for p in a['parts']}
 parte_da_missao = {}
 for nivel in ('basico', 'intermediario', 'avancado'):
-    for a in json.loads((CURSO / 'bibliotecas' / f'{nivel}.json').read_text(encoding='utf-8'))['activities']:
+    for a in json.loads((CURSO.parent / 'bibliotecas/educacao-financeira' / f'{nivel}.json').read_text(encoding='utf-8'))['activities']:
         parte_da_missao[a['key']] = a['prerequisiteVideoPart']
-for a in json.loads((RAIZ / 'docs/aulas-interativas/educacao-financeira/experiencias/atividades-experimentais.json').read_text(encoding='utf-8')):
+for a in json.loads((RAIZ / 'docs/aulas-interativas-tecnico/educacao-financeira/experiencias/atividades-experimentais.json').read_text(encoding='utf-8')):
     if a['ageBand'] == 'inventor':
         parte_da_missao[a['key']] = a['prerequisiteVideoPart']
 
@@ -42,7 +42,7 @@ def trocar(valor, titulo):
 
 
 fora = []
-for arquivo in sorted((CURSO / 'nativo').glob('educacao-financeira-inventor-*-parte-0[12].biblioteca.json')):
+for arquivo in sorted((CURSO.parent / 'bibliotecas/educacao-financeira/importacao').glob('educacao-financeira-inventor-*-parte-0[12].biblioteca.json')):
     texto = arquivo.read_text(encoding='utf-8')
     manifesto = json.loads(texto)
     for atividade in manifesto['activities']:

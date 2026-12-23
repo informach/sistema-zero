@@ -59,6 +59,7 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
         'Bibliotecas',
         'Oficinas',
         'Comunidade',
+        'Multiplayer',
         'Como fazer',
         'Jogo',
       ],
@@ -163,13 +164,15 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
     expect(homeForRole('admin')).toBe('/admin/hoje')
   })
 
-  test('chips de contagem: a Caixa e a Comunidade (o que espera na Moderação)', () => {
+  test('chips de contagem: a Caixa, a Comunidade (o que espera na Moderação) e o Multiplayer', () => {
     const withBadge = NAV_GROUPS.flatMap((g) => g.items)
       .filter((i) => i.badgeKey)
       .map((i) => [i.label, i.badgeKey])
     expect(withBadge).toEqual([
       ['Caixa', 'caixa'],
       ['Comunidade', 'moderacao'],
+      // MP-48: as denúncias de jogo abertas.
+      ['Multiplayer', 'multiplayer'],
     ])
   })
 })
@@ -414,6 +417,9 @@ describe('nav — papel Professor (Lote 16)', () => {
       '/admin/equipe',
       '/admin/conjuntos',
       '/admin/auditoria',
+      // MP-48: o Admin de Multiplayer é da equipe.
+      '/admin/conteudo/multiplayer',
+      '/admin/conteudo/multiplayer/denuncias',
     ]) {
       expect([path, canAccessSection('professor', path)]).toEqual([path, false])
       expect(teachingMayOpen(path)).toBe(false)

@@ -28,7 +28,7 @@ def mais(t, d):
 
 
 class Clipe:
-    pasta, prefixo = 'matematica-olimpica-faisca', 'faisca-mat-'
+    pasta, prefixo, firme = 'matematica-olimpica-faisca', 'faisca-mat-', False
 
     def __init__(self, cenario, atores):
         self.r = dict(versao=1, cenario=cenario, marca=False, som=dict(efeitos=[]), atores=atores, dialogos=[], situacoes=[],
@@ -45,8 +45,8 @@ class Clipe:
     def som(self, em, efeito, volume):
         self.r['som']['efeitos'].append(dict(em=em, efeito=efeito, volume=volume))
 
-    def gesto(self, ator, em, pose, segundos=None):
-        self.r['gestos'].append(dict(ator=ator, em=em, pose=pose, **({'segundos': segundos} if segundos else {})))
+    def gesto(self, ator, em, pose, segundos=None, alvo=None):
+        self.r['gestos'].append(dict(ator=ator, em=em, pose=pose, **({'segundos': segundos} if segundos else {}), **({'alvo': alvo} if alvo else {})))
 
     def fechar(self, nome):
         for i, c in enumerate(self.cenas):
@@ -58,7 +58,7 @@ class Clipe:
                     # O cenário de frente cobre o quadro inteiro, então só as cenas com pessoas escondem o resto.
                     esconder += [a for a in [*self.base, *self.comuns] if a not in c.elenco and a not in c.usa]
                 esconder = [x for x in dict.fromkeys(esconder) if x not in c.usa]
-                p['compor'] = [*([dict(ids=esconder, ocultar=True)] if esconder else []), *p['compor']]
+                p['compor'] = [*([dict(ids=esconder, ocultar=True, **({'firme': True} if self.firme else {}))] if esconder else []), *p['compor']]
                 self.r['camera'].append(p)
         # A Debinha fica na frente das pedras e dos arcos.
         self.r['pecas'].sort(key=lambda p: 2 if p['id'].startswith('menina') else 1 if p['id'].startswith('selo') and self.r['cenario'] == 'faisca-mat-rio' else 0)

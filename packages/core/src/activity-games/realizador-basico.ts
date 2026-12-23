@@ -1,6 +1,6 @@
 /**
  * O Básico da Matemática do Realizador (adultos, 18+) visto pelo simulado: os 25 jogos do mapa
- * (`docs/aulas-interativas/realizador/matematica-olimpica/bibliotecas/mapa-basico.json`), a tabela
+ * (`docs/aulas-interativas/realizador/bibliotecas/matematica-olimpica/mapa-basico.json`), a tabela
  * que leva cada aula do curso (68 aulas, `realizador-aula-NN`) ao jogo que treina o mesmo tema (pelas
  * chaves das rodadas de cada jogo, `mo.realizador.<tema>.basic.N`) e uma ideia por jogo para usar a
  * conta no dia a dia, que o relatório mostra em "O que fazer agora".

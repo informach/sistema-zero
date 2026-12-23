@@ -409,11 +409,13 @@ export function projectCheckAuthoring(workspace: unknown) {
       for (let index = 0; index < queue.length && !found; index++) {
         const state = queue[index]
         if (!state) continue
-        // Dentro de um bloco vale o "dentro de"; embaixo dele, não (é a mesma sequência).
+        // Dentro de um bloco vale o "dentro de"; embaixo dele, não (é a mesma sequência). A exceção é
+        // o chapéu que começa o programa (os "Quando" da Cena Viva): a fila embaixo é o programa dele.
         const nested = state.inside || state.block.type === within
+        const below = state.inside || (state.block === frame && frame.type === within)
         const steps = [
           ...children(state.block).map((child) => ({ block: child, inside: nested })),
-          ...followers(state.block).map((child) => ({ block: child, inside: state.inside })),
+          ...followers(state.block).map((child) => ({ block: child, inside: below })),
         ]
         for (const step of steps) {
           if (step.block.type === type && (!within || step.inside)) {

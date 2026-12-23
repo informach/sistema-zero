@@ -1,5 +1,15 @@
 # @sistemazero/studio
 
+## O jogo pronto da aula espera a bandeira verde (23/12/2026)
+
+`StudioProjectPlayer` ganhou `waitForFlag` (só vale em projeto com a extensão `cena-viva`): injeta
+`CENA_VIVA_WAIT_FLAG_HINT` (`cena-viva/stageHint.ts`, `__szCenaVivaParado = "bandeira"`), que o motor lê
+uma vez. O palco abre parado, a bandeira pulsa até o toque, nenhum personagem fica com o quadro amarelo e
+o toque nele não faz nada. O `project-play-activity.tsx` do member-shell liga sempre; o Estúdio, não.
+⚠️ A bandeira pulsa sem parar: no Playwright, `click()` espera o botão parar e nunca clica. Toque no
+ponto da tela (`page.mouse.click`). Prova: `community-kids/e2e-scenes/project-play.spec.ts` (os sete cursos
+da Faísca).
+
 ## A galeria do Estúdio da Faísca (18/12/2026)
 
 Canvas "Galeria do Estúdio da Faísca (5–6 anos): proposta"

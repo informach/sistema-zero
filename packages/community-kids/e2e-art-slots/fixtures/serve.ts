@@ -395,7 +395,7 @@ await importarEPublicar({
   lessonSlug: 'aula-1',
   lessonId,
   manifesto:
-    'docs/aulas-interativas/faisca/meu-primeiro-desenho-no-pinta/meu-desenho-aula-1.manifesto.json',
+    'docs/aulas-interativas/arquivados/meu-primeiro-desenho-no-pinta/meu-desenho-aula-1.manifesto.json',
   manter: ['desenho', 'projeto'],
 })
 

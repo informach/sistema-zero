@@ -24,6 +24,46 @@ for (const input of ['keyboard', 'pointer'] as const) {
   })
 }
 
+for (const curso of [
+  'oi-gato',
+  'toca-que-eu-pulo',
+  'o-caminho-da-estrela',
+  'de-novo-de-novo',
+  'acende-e-apaga',
+  'pega-tres-estrelas',
+  'meu-jogo-na-mesa-3d',
+])
+  test(`o jogo pronto só começa no toque da bandeira verde: ${curso}`, async ({ page }) => {
+    await page.goto(`/project-play?${curso}`)
+    const jogo = page.frameLocator('iframe')
+    const bandeira = jogo.getByRole('button', { name: 'Rodar' })
+    await expect(bandeira).toBeVisible()
+    const parado = () =>
+      jogo
+        .locator('body')
+        .evaluate(() => (window as unknown as { __szCenaVivaParado?: boolean }).__szCenaVivaParado)
+    const casas = () =>
+      jogo.locator('body').evaluate(() => {
+        const cena = (window as unknown as { SZCenaViva: { estado(): unknown } }).SZCenaViva
+        return JSON.stringify(cena.estado())
+      })
+    // A dica vale uma vez: o motor leu e abriu parado.
+    expect(await parado()).toBeUndefined()
+    const antes = await casas()
+    await page.waitForTimeout(1200)
+    expect(await casas()).toBe(antes)
+    await expect(page.getByRole('status', { name: 'Participação' })).toHaveText('Aguardando')
+    // A bandeira pulsa enquanto espera. O toque é no ponto da tela, como o dedo da criança: o
+    // `click()` do Playwright só aceita elemento parado.
+    const pulsando = () => bandeira.evaluate((b) => b.getAnimations().length)
+    expect(await pulsando()).toBe(1)
+    const lugar = (await bandeira.boundingBox())!
+    await page.mouse.click(lugar.x + lugar.width / 2, lugar.y + lugar.height / 2)
+    await expect(page.getByRole('status', { name: 'Participação' })).toHaveText('Jogou')
+    await expect.poll(pulsando).toBe(0)
+    if (curso === 'oi-gato') await expect.poll(casas).not.toBe(antes)
+  })
+
 test('as setas do jogo não rolam a página da aula no modo normal', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 600 })
   await page.goto('/project-play?completion=participation')

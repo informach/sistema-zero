@@ -60,7 +60,7 @@ test('o manifesto e o gerador publicam a mesma regra, mantendo o percurso e a li
   const manifest = JSON.parse(
     readFileSync(
       new URL(
-        '../../aulas-interativas/faisca/poder-moedas-no-caminho/moedas-aula-1.manifesto.json',
+        '../../aulas-interativas/arquivados/poder-moedas-no-caminho/moedas-aula-1.manifesto.json',
         import.meta.url,
       ),
       'utf8',

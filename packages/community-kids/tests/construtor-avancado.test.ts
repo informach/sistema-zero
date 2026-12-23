@@ -18,7 +18,7 @@ import {
 
 const docs = resolve(
   import.meta.dirname,
-  '../../../docs/aulas-interativas/construtor/matematica-olimpica/bibliotecas',
+  '../../../docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica',
 )
 const read = (path: string) => readFile(resolve(docs, path), 'utf8')
 test('as 77 atividades do Avançado abrem o mapa somente com o catálogo completo', async () => {

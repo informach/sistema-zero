@@ -26,7 +26,6 @@ export async function render(
   const dir = folder ?? join(work, name, 'filme'),
     spec = JSON.parse(read(join(dir, draft ? 'ensaio.json' : 'origem.json')))
   const project = parseProject(JSON.parse(read(join(dir, spec.clip + '.edisvg'))))
-  if (film && draft) throw Error('Rascunho sem voz')
   const board = project.artboards[0],
     clip = project.motion.animations.find((a: any) => a.id === board.production.animationId)
   if (
@@ -181,8 +180,9 @@ export async function render(
   const out = join(dir, range ? 'trecho.mp4' : 'aula.mp4')
   if (!range && existsSync(out)) throw Error('Render já existe: ' + out)
   const tmp = join(dir, 'render-' + crypto.randomUUID() + '.tmp.mp4')
+  // O ensaio não tem voz: o filme dele é mudo e serve só para conferir desenho, gestos e câmera.
   const sound = join(dir, 'narracao.mp3')
-  writeFileSync(sound, Buffer.from(board.production.audio, 'base64'))
+  if (!draft) writeFileSync(sound, Buffer.from(board.production.audio, 'base64'))
   const encoder = spawn(
     'ffmpeg',
     [
@@ -200,12 +200,7 @@ export async function render(
       '-i',
       '-',
       ...(range ? ['-ss', String(from / clip.fps), '-t', String((to - from) / clip.fps)] : []),
-      '-i',
-      sound,
-      '-map',
-      '0:v',
-      '-map',
-      '1:a',
+      ...(draft ? [] : ['-i', sound, '-map', '0:v', '-map', '1:a']),
       '-c:v',
       'libx264',
       '-threads',
@@ -216,10 +211,7 @@ export async function render(
       '16',
       '-pix_fmt',
       'yuv420p',
-      '-c:a',
-      'aac',
-      '-b:a',
-      '160k',
+      ...(draft ? ['-an'] : ['-c:a', 'aac', '-b:a', '160k']),
       '-movflags',
       '+faststart',
       tmp,
@@ -252,7 +244,7 @@ export async function render(
   }
   if ((await stopped)[0] !== 0) throw Error('Falha no FFmpeg')
   renameSync(tmp, out)
-  if (range) return out
+  if (range || draft) return out
   const { importar } = await load('../ediaula/scripts/aula-automatica/importar-vetorial')
   importar(dir, !!folder)
   console.log(out)

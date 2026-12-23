@@ -1,7 +1,7 @@
 """Storyboards da Matemática do Construtor em flat 2D (contrato: docs/propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 
 A fala e a folha nascem juntas, frase a frase, na fonte do curso:
-`docs/aulas-interativas/matematica-olimpica/producao/construtor_video/` (cada segmento `F` é um trecho da fala
+`docs/aulas-interativas-tecnico/matematica-olimpica/producao/construtor_video/` (cada segmento `F` é um trecho da fala
 com a sua linha: plano, imagem, atuação, o que fica parado, função, mecanismo, alvo e pausa; os figurinos e os
 cenários têm a descrição em `FIGURINOS` e `CENARIOS`). Este script só lê essa fonte, a fala já gerada
 (`curso-editorial.json`) e o jogo dos manifestos, e escreve os storyboards, o `cenas.json`, o README do acervo e as falas do Zappy, do Dedé e da Debinha, cada uma
@@ -21,7 +21,7 @@ from pathlib import Path
 PASTA = Path(__file__).resolve().parent
 CURSO = PASTA.parent
 ROOT = CURSO.parents[3]
-PRODUCAO = CURSO.parents[1] / 'matematica-olimpica' / 'producao'
+PRODUCAO = CURSO.parents[2] / 'aulas-interativas-tecnico' / 'matematica-olimpica' / 'producao'
 JOGOS = ROOT / 'packages/member-shell/src/components/activity-library/games/explorador'
 sys.path.insert(0, str(PRODUCAO))
 from construtor_video import CENARIOS, CONSTRUTOR_VIDEO, FIGURINOS, chaves, montar  # noqa: E402
@@ -137,16 +137,16 @@ def readme(aulas, clipes, fontes):
         '| `../vozes/zappy-videos.elevenlabs.txt`, `../vozes/dede-videos.elevenlabs.txt`, `../vozes/debinha-videos.elevenlabs.txt` | As falas do Zappy, do Dedé e da Debinha nos vídeos, cada uma na voz de quem fala, uma por bloco, na ordem dos clipes |',
         '',
         '## A fonte: fala e folha juntas\n',
-        'A fala e a folha do storyboard nascem juntas, frase a frase, em [`construtor_video/`](../../../matematica-olimpica/producao/construtor_video/__init__.py) (`m1.py` aulas 1 a 5, `m2.py` 6 a 10, `m3.py` 11 a 15, `m4.py` 16 a 20, `m5.py` 21 a 25). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. Os figurinos e os cenários têm a descrição na própria fonte (`FIGURINOS`, `CENARIOS`). O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos. Para mudar uma frase ou uma cena:\n',
+        'A fala e a folha do storyboard nascem juntas, frase a frase, em [`construtor_video/`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/construtor_video/__init__.py) (`m1.py` aulas 1 a 5, `m2.py` 6 a 10, `m3.py` 11 a 15, `m4.py` 16 a 20, `m5.py` 21 a 25). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. Os figurinos e os cenários têm a descrição na própria fonte (`FIGURINOS`, `CENARIOS`). O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos. Para mudar uma frase ou uma cena:\n',
         '```powershell',
-        '# 1. editar o segmento em docs/aulas-interativas/matematica-olimpica/producao/construtor_video/mN.py',
-        'python docs/aulas-interativas/matematica-olimpica/producao/construtor_video/checar.py      # a fonte contra o jogo',
-        'python docs/aulas-interativas/matematica-olimpica/producao/gerar_conteudo.py --faixa construtor',
+        '# 1. editar o segmento em docs/aulas-interativas-tecnico/matematica-olimpica/producao/construtor_video/mN.py',
+        'python docs/aulas-interativas-tecnico/matematica-olimpica/producao/construtor_video/checar.py      # a fonte contra o jogo',
+        'python docs/aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py --faixa construtor',
         'python docs/aulas-interativas/construtor/matematica-olimpica/producao-flat2d/storyboards.py',
         'bunx biome format --write docs/aulas-interativas/construtor/matematica-olimpica/producao-flat2d/cenas.json',
         'python docs/aulas-interativas/construtor/matematica-olimpica/producao-flat2d/conferir.py',
         '# só conferir, sem escrever:',
-        'python docs/aulas-interativas/matematica-olimpica/producao/gerar_conteudo.py --faixa construtor --check',
+        'python docs/aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py --faixa construtor --check',
         '```\n',
         'O `--faixa construtor` regera só o Construtor (curso-editorial, roteiros, falas e manifestos), roda o `faca-voce-construtor.ts`, atualiza a linha do Construtor no `catalogo-cursos.json` e formata os JSON. Não toca nas outras faixas, na apostila, no README do curso, no `modulos.md` nem no `fontes.md`. Se a frase mudada é citada no Rever do jogo (`packages/core/src/activity-games/explorador/k1-aulas.ts` a `k5-aulas.ts`), o `checar.py` acusa: troque o Rever lá e rode o `--faixa construtor` de novo.\n',
         '## Como cada clipe funciona\n',
@@ -163,7 +163,7 @@ def readme(aulas, clipes, fontes):
         '',
         *secao_das_vozes(fontes, chaves, montar),
         '## Elenco e figurino\n',
-        'O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2d/edisvg/`) já tem Helena, Dedé criança e Debinha criança, de frente, com rig completo. O Construtor usa a mesma versão criança da Faísca e do Explorador, como manda a [identidade dos personagens](../../../matematica-olimpica/IDENTIDADE-E-PERSONAGENS.md) para 9 e 10 anos; o amadurecimento fica na roupa, na atuação e nas situações (escola, esporte, cozinha, excursão). A identidade é o rosto, o cabelo e os óculos, mais a cor-assinatura (azul-marinho e tênis vermelho no Dedé, rosa na Debinha). O figurino é uma camada do rig e muda pela idade, pelo sexo e pela função da cena; o cabelo e os óculos nunca mudam, e o boné e o capacete ficam por cima do cabelo do acervo.\n',
+        'O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2d/edisvg/`) já tem Helena, Dedé criança e Debinha criança, de frente, com rig completo. O Construtor usa a mesma versão criança da Faísca e do Explorador, como manda a [identidade dos personagens](../../../../aulas-interativas-tecnico/matematica-olimpica/IDENTIDADE-E-PERSONAGENS.md) para 9 e 10 anos; o amadurecimento fica na roupa, na atuação e nas situações (escola, esporte, cozinha, excursão). A identidade é o rosto, o cabelo e os óculos, mais a cor-assinatura (azul-marinho e tênis vermelho no Dedé, rosa na Debinha). O figurino é uma camada do rig e muda pela idade, pelo sexo e pela função da cena; o cabelo e os óculos nunca mudam, e o boné e o capacete ficam por cima do cabelo do acervo.\n',
         '| Figurino | Quem | Roupa | Aulas | Situação no acervo |', '| --- | --- | --- | --- | --- |',
     ]
     for fig in sorted(uso_fig, key=lambda f: (FIGURINOS[f][0] != 'Helena', FIGURINOS[f][0], f)):

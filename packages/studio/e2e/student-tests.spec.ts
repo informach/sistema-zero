@@ -89,7 +89,7 @@ test('Meus testes: cria, roda no palco escondido, mostra o resultado e guarda no
 
 const CADE_FINAL = resolve(
   dirname(fileURLToPath(import.meta.url)),
-  '../../../docs/aulas-interativas/faisca/cade-todo-mundo/projeto-final.szproject.json',
+  '../../../docs/aulas-interativas/arquivados/cade-todo-mundo/projeto-final.szproject.json',
 )
 
 test('Meus testes: clicar no sprite de um grupo, no jogo final do Cadê Todo Mundo', async ({

@@ -4,11 +4,11 @@ Execução na sessão atual com writing-plans, executing-plans e aula-roteiro. P
 
 **Objetivo:** entregar a autoria completa da missão Faísca em 2D/3D, jogos e artes, verificações, quiz, materiais e PDF no padrão dos cursos-base.
 
-**Arquitetura:** fontes editoriais e gerador em `docs/aulas-interativas-tecnico/qa/jardim-*`, autoria em `docs/aulas-interativas/faisca/o-jardim-secreto`. Modelos compactos na biblioteca existente, arquivos portáteis com malhas reais. Avaliação reutiliza regras estruturais e executor; quiz reutiliza player e correção do servidor.
+**Arquitetura:** fontes editoriais e gerador em `docs/aulas-interativas-tecnico/qa/jardim-*`, autoria em `docs/aulas-interativas/arquivados/o-jardim-secreto`. Modelos compactos na biblioteca existente, arquivos portáteis com malhas reais. Avaliação reutiliza regras estruturais e executor; quiz reutiliza player e correção do servidor.
 
 **Stack:** TypeScript/Bun, SZIR/Blockly, React, Jogo 2D/3D, glTF, Playwright para revisão e PDF.
 
-**Spec:** [proposta aprovada](../../aulas-interativas/faisca/o-jardim-secreto/proposta.md) e [direção de arte](../../aulas-interativas/faisca/o-jardim-secreto/direcao-de-arte.md).
+**Spec:** [proposta aprovada](../../aulas-interativas/arquivados/o-jardim-secreto/proposta.md) e [direção de arte](../../aulas-interativas/arquivados/o-jardim-secreto/direcao-de-arte.md).
 
 ## Restrições
 

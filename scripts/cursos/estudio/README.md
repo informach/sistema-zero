@@ -138,6 +138,10 @@ bun scripts/cursos/estudio/editavel.ts ensaio olitef-faisca-fundamentos 1
 5. Use **Montar com voz**. Em **Conferir trecho**, escolha até 30 segundos. Confira cortes, respirações, visemas e gestos em velocidade normal e lenta. Para uma conferência opcional, **MP4 para conferência** gera um filme do clipe.
 6. Entregue o ZIP editável. **Copiar para Projetos** também guarda uma cópia local com arquivos de apoio. O kit de design contém ilustrações, personagens e paleta. Ele não contém a montagem da aula.
 
+## Vídeos que se passam no Estúdio da Cena Viva
+
+Para os cursos de Criação de Jogos da Faísca, a tela do editor existe em peças SVG extraídas dele. O passo a passo, as regras e os dois clipes de modelo estão em [Criação de Jogos · produção](../../../docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/README.md). O comando `filme-mudo` gera um vídeo do ensaio sem voz, para conferir gesto e câmera antes de gravar.
+
 ## Revisão 9
 
 Na sala de pilotos, abra **Conferir os gestos dos 13 avatares**. O recorte mostra Helena e Debinha no primeiro filme a ¼ da velocidade. Use **Movimento** para conferir 25 quadros de cada personagem. Observe a passagem dos punhos por fora dos cachos, o enquadramento das mãos, a continuidade das mangas e a descida. Na primeira parte, confira também os instantes 26,6 s e 30,2 s. Ao alterar uma silhueta, rode `bun scripts/cursos/estudio/gestos.ts` e os testes. Preserve o contato das palmas e a posição de repouso quando alterar outro gesto.

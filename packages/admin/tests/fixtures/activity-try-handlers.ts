@@ -8,7 +8,7 @@ import { createActivityTryHandlers } from '../../src/server/activity-try-handler
 const manifest = JSON.parse(
   readFileSync(
     new URL(
-      '../../../../docs/aulas-interativas/faisca/matematica-olimpica/bibliotecas/importacao/matematica-faisca-basico-01.json',
+      '../../../../docs/aulas-interativas/faisca/bibliotecas/matematica-olimpica/importacao/matematica-faisca-basico-01.json',
       import.meta.url,
     ),
     'utf8',

@@ -25,7 +25,7 @@ for (const [nivel, lib] of Object.entries(levels)) {
       readFileSync(
         resolve(
           import.meta.dirname,
-          '../../../docs/aulas-interativas/realizador/computacao/bibliotecas',
+          '../../../docs/aulas-interativas/realizador/bibliotecas/computacao',
           nivel + '.json',
         ),
         'utf8',

@@ -87,7 +87,7 @@ describe('o arquivo da trilha', () => {
   test('o arquivo da faixa Faísca no repositório é válido', () => {
     const caminho = resolve(
       import.meta.dir,
-      '../../../docs/aulas-interativas/faixa-faisca/trilha.json',
+      '../../../docs/aulas-interativas/faisca/criacao-de-jogos/trilha.json',
     )
     const trilha = lerTrilha(JSON.parse(readFileSync(caminho, 'utf8')))
     expect(trilha.cursos).toHaveLength(7)

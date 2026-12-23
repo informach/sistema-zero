@@ -39,7 +39,7 @@ export const FERRAMENTAS_DA_CHAVE = ['select', 'ellipse', 'rect', 'brush', 'fit'
 
 const dir = resolve(
   import.meta.dirname,
-  '../../aulas-interativas/faisca/meu-primeiro-desenho-no-pinta',
+  '../../aulas-interativas/arquivados/meu-primeiro-desenho-no-pinta',
 )
 mkdirSync(dir, { recursive: true })
 // No formato da CI (biome ci); o JSON acima do files.maxSize do Biome (2 MiB) sai do JSON.stringify.

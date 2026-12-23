@@ -11,8 +11,8 @@ A [matriz por faixa de 19/12](2026-12-19-catalogos-kids-familia.md) descreve o c
 | Computação da Faísca | 3 | 18 | Seis jogos por nível, três rodadas por jogo |
 
 - **Matemática.** As 13 adaptações antigas continuam no catálogo, fora do percurso do Realizador. A trilha reúne o curso, os três níveis de prática e [seis provas](../aulas-interativas/realizador/matematica-olimpica/trilha.md). Nos 25 simulados das sete faixas, a conferência editorial local comparou os enunciados e gabaritos de 476 questões em 526 etapas com as fontes de autoria. Essa comparação não mede a dificuldade com estudantes.
-- **Educação financeira.** Seis bibliotecas somam 72 casos para responsáveis e educadores. O [aplicativo adulto ainda não executa bibliotecas](../aulas-interativas/educacao-financeira/_producao/REPRODUCAO.md). Não mova esses casos para perfis infantis.
-- **Computação.** Na [trilha da Faísca](../aulas-interativas/faisca/computacao/bibliotecas/README.md), o teste autenticado percorreu as 54 rodadas e confirmou três estrelas em cada parada ao reabrir. No Avançado, confira as duas travessias da ponte e a retomada do sinal escolhido pela criança. A última parada usa dados fictícios.
+- **Educação financeira.** Seis bibliotecas somam 72 casos para responsáveis e educadores. O [aplicativo adulto ainda não executa bibliotecas](../aulas-interativas-tecnico/educacao-financeira/_producao/REPRODUCAO.md). Não mova esses casos para perfis infantis.
+- **Computação.** Na [trilha da Faísca](../aulas-interativas/faisca/bibliotecas/computacao/README.md), o teste autenticado percorreu as 54 rodadas e confirmou três estrelas em cada parada ao reabrir. No Avançado, confira as duas travessias da ponte e a retomada do sinal escolhido pela criança. A última parada usa dados fictícios.
 - **Excedentes.** Na leitura acima, além dos itens esperados, havia 229 revisões anteriores em Matemática do Explorador e 16 no Básico de Educação financeira da Faísca. Para conferir a substituição, compare as chaves dos três grupos de 18 jogos e dos nove jogos financeiros. Preserve as tentativas em andamento e o histórico.
 
 ## Aulas e materiais
@@ -55,7 +55,7 @@ A [Vila dos Comandos](https://github.com/informach/sistema-zero/actions/runs/506
 
 ### Educação financeira
 
-A [revisão dos simulados](https://github.com/informach/sistema-zero/pull/587) manteve 15 questões e 54 pontos para Explorador e Construtor e 20 questões e 74 pontos para cada faixa seguinte. Os 110 itens passaram de 74 para 110 conjuntos distintos de alternativas, independentemente da ordem das letras. O gerador confere duplicações antes de produzir as folhas, os comentários e os roteiros de voz. A [reprodução](../aulas-interativas/educacao-financeira/_producao/REPRODUCAO.md) inclui a avaliação mediada da Faísca, sem nota.
+A [revisão dos simulados](https://github.com/informach/sistema-zero/pull/587) manteve 15 questões e 54 pontos para Explorador e Construtor e 20 questões e 74 pontos para cada faixa seguinte. Os 110 itens passaram de 74 para 110 conjuntos distintos de alternativas, independentemente da ordem das letras. O gerador confere duplicações antes de produzir as folhas, os comentários e os roteiros de voz. A [reprodução](../aulas-interativas-tecnico/educacao-financeira/_producao/REPRODUCAO.md) inclui a avaliação mediada da Faísca, sem nota.
 
 As 26 aulas de Explorador e Construtor passaram pelo teste local de interação por toque. A medição em Chromium conferiu 52 quadros iniciais e as 26 segundas etapas do Construtor com larguras de 320, 360, 768 e 1.366 pixels. Os quadros isolados não apresentaram rolagem horizontal nem cortes nas medidas dos botões e valores. Ainda é preciso observar o uso com estudantes das faixas de destino.
 
@@ -78,7 +78,7 @@ A conferência autenticada em duas larguras incluiu 82 leituras do Família e 50
 
 ## Computação e Educação financeira após o PR 592
 
-A [publicação de oito bibliotecas](https://github.com/informach/sistema-zero/actions/runs/50636296738) acrescentou seis jogos da Estação do Explorador e sete [encerramentos de Computação](../aulas-interativas/computacao/avaliacoes/README.md). O catálogo esperado passa a ter 105 bibliotecas e 3.647 itens. Conferir separadamente se cada encerramento está ao fim da trilha da faixa. As práticas disponíveis são os três níveis da Faísca e os dois primeiros do Explorador. A orientação editorial é aguardar as práticas das outras faixas antes de montar suas trilhas.
+A [publicação de oito bibliotecas](https://github.com/informach/sistema-zero/actions/runs/50636296738) acrescentou seis jogos da Estação do Explorador e sete [encerramentos de Computação](../aulas-interativas-tecnico/computacao/avaliacoes/README.md). O catálogo esperado passa a ter 105 bibliotecas e 3.647 itens. Conferir separadamente se cada encerramento está ao fim da trilha da faixa. As práticas disponíveis são os três níveis da Faísca e os dois primeiros do Explorador. A orientação editorial é aguardar as práticas das outras faixas antes de montar suas trilhas.
 
 No teste local da Estação, foram concluídas 18 rodadas em cada largura de 320, 360, 768 e 1.366 pixels, incluindo nova tentativa após falha simulada de gravação. O armazenamento foi simulado. A retomada ainda requer uma conta do Explorador em staging.
 

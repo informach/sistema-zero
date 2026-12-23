@@ -1,38 +1,42 @@
 # Aulas interativas
 
-As [formações de Computação para famílias e educadores](computacao/formacoes.md) têm percursos próprios, oficinas por etapa escolar e simulados de mediação.
+As [formações de Computação para famílias e educadores](../aulas-interativas-tecnico/computacao/formacoes.md) têm percursos próprios, oficinas por etapa escolar e simulados de mediação.
 
 A [conferência de staging de 20/12/2026](../qa/2026-12-20-catalogos-kids-familia.md) distingue as revisões publicadas das etapas nas trilhas e das aulas que ainda aguardam gravação.
 
-O preparatório de **educação financeira** tem [índice de revisão](educacao-financeira/index.html) e [projeto e materiais](educacao-financeira/README.md). Reúne cursos em vídeo por faixa, roteiros de gravação, apostilas ilustradas em HTML/PDF/Word, bibliotecas básica, intermediária e avançada, experiências e avaliações. O perfil Realizador atende estudantes de 18 anos ou mais. Responsáveis e educadores têm pastas próprias. OLITEF é a referência interna do preparatório. A autoria revisada e o estado da integração estão no [relatório de revisão](educacao-financeira/revisao/REVISAO-COMPLETA.md). Os vídeos aguardam definição do apresentador e gravação.
+O preparatório de **educação financeira** tem [índice de revisão](../aulas-interativas-tecnico/educacao-financeira/index.html) e [projeto e materiais](../aulas-interativas-tecnico/educacao-financeira/README.md). Reúne cursos em vídeo por faixa, roteiros de gravação, apostilas ilustradas em HTML/PDF/Word, bibliotecas básica, intermediária e avançada, experiências e avaliações. O perfil Realizador atende estudantes de 18 anos ou mais. Responsáveis e educadores têm pastas próprias. OLITEF é a referência interna do preparatório. A autoria revisada e o estado da integração estão no [relatório de revisão](../aulas-interativas-tecnico/educacao-financeira/revisao/REVISAO-COMPLETA.md). Os vídeos aguardam definição do apresentador e gravação.
 
-O preparatório de **matemática olímpica** reúne cursos, bibliotecas interativas e materiais de apoio por perfil. [Abrir a preparação Canguru, OBMEP e Mirim](matematica-olimpica/README.md).
+O preparatório de **matemática olímpica** reúne cursos, bibliotecas interativas e materiais de apoio por perfil. [Abrir a preparação Canguru, OBMEP e Mirim](../aulas-interativas-tecnico/matematica-olimpica/README.md).
 
-Uma fonte editorial para as comunidades adulta e infantojuvenil, organizada em **posto → curso → materiais**. Cada curso reúne aulas, manifestos, roteiros de produção, falas prontas para ElevenLabs v4 e o **Passo a passo do projeto**. A professora grava a fala integral; a edição kids pode substituir frases exatas por Dedé ou Debinha, conforme a tabela do roteiro.
+Cada curso fica na pasta da sua faixa. São sete faixas, mais os pais e os professores.
 
-Os manifestos das **bibliotecas de atividades** ficam em [manifestos-bibliotecas/](manifestos-bibliotecas/README.md), com arquivos de bibliotecas completas e de atividades individuais para importar no Admin.
+```text
+faisca/ · explorador/ · construtor/ · inventor/ · arquiteto/ · visionario/ · realizador/ · pais/ · professores/
+  <curso ou área>/      roteiros, manifestos e materiais do curso
+  bibliotecas/<área>/   as atividades de treino da faixa
+arquivados/             cursos do processo anterior
+```
 
-| Posto | Cursos e propostas nesta pasta |
+| Pasta | Cursos |
 | --- | --- |
-| [Faísca](faisca/README.md) | [Computação em três níveis](faisca/computacao/bibliotecas/README.md), Matemática olímpica, Educação financeira, A Chave do Farol (trilha 2D), A Ilha do Farol (trilha 3D), Cadê Todo Mundo? (extra) e missão O Jardim Secreto (2D e 3D) |
-| [Construtor(a)](construtor/README.md) | [Computação em três níveis](construtor/computacao/bibliotecas/README.md), Matemática olímpica, Educação financeira, Nave Contra Asteroides (trilha 2D), Patrulha Espacial (trilha 3D), O Jogo do Meu Jeito (extra) e missão A Estação de Reciclagem (2D e 3D) |
-| [Inventor(a)](inventor/README.md) | [Computação • Básico, Intermediário e Avançado](inventor/computacao/bibliotecas/README.md), Matemática olímpica, Educação financeira e Corre, Dino! (trilha 2D) |
-| [Explorador(a) de Mundos](explorador/README.md) | [Computação em três níveis](explorador/computacao/bibliotecas/README.md), Educação financeira e Matemática olímpica |
-| [Mestre dos Jogos](mestre/README.md) | Organização reservada ao posto; cursos ainda sem autoria nesta árvore |
-| [Arquiteto(a) de Mundos](arquiteto/README.md) | [Computação • Básico, Intermediário e Avançado](arquiteto/computacao/bibliotecas/README.md), Educação financeira e Matemática olímpica |
-| [Visionário](visionario/README.md) | [Computação • Básico, Intermediário e Avançado](visionario/computacao/bibliotecas/README.md), Educação financeira e Matemática olímpica |
-| [Realizador](realizador/README.md) | [Computação em três níveis](realizador/computacao/bibliotecas/README.md), Educação financeira e Matemática olímpica, com três percursos de simulados de Matemática |
-| [Gênio da Criação](genio/README.md) | Organização reservada ao posto; cursos ainda sem autoria nesta árvore |
-| [Lenda](lenda/README.md) | Especialização e participação; sem nova missão obrigatória |
-| [Para pais](pais/README.md) | Transformando o vilão em aliado, Como ajudar seu filho autista a lidar com frustrações e evitar crises, Tecnologia para aprender a vida toda, [Pensar também se treina](pais/pensar-tambem-se-treina/README.md), Matemática e Educação financeira |
+| [Faísca](faisca/README.md) | Computação, Matemática olímpica, Educação financeira e [Criação de Jogos](faisca/criacao-de-jogos/README.md) |
+| [Explorador](explorador/README.md) | Computação, Matemática olímpica e Educação financeira |
+| [Construtor](construtor/README.md) | Computação, Matemática olímpica, Educação financeira e os cursos de jogos (Nave Contra Asteroides, Patrulha Espacial, O Jogo do Meu Jeito e outros) |
+| [Inventor](inventor/README.md) | Computação, Matemática olímpica, Educação financeira e Corre, Dino! |
+| [Arquiteto](arquiteto/README.md) | Computação, Matemática olímpica e Educação financeira |
+| [Visionário](visionario/README.md) | Computação, Matemática olímpica e Educação financeira |
+| [Realizador](realizador/README.md) | Computação, Matemática olímpica e Educação financeira |
+| [Pais](pais/README.md) | Educação financeira, Computação, Matemática e os cursos para pais |
+| [Professores](professores/README.md) | Educação financeira, Computação e Matemática olímpica |
+| [Arquivados](arquivados/README.md) | Cursos do processo anterior que estavam na Faísca e níveis que não existem mais |
 
-Os papéis seguem a [Jornada do Criador](../jornada-do-criador.md). Pastas e propostas não significam curso publicado. Fontes geradoras e orientações comuns continuam em `docs/aulas-interativas-tecnico/`; o acervo histórico continua em `docs/aulas-interativas-legado/`. Preservam-se slugs, nomes dos arquivos, IDs das aulas, certificados e conteúdo dos projetos.
+Curso novo entra na pasta da faixa dele; nada fica solto aqui. O que serve a várias faixas ao mesmo tempo (geradores, pesquisa, catálogos, conferências e a biblioteca de peças) fica em `docs/aulas-interativas-tecnico/`. O acervo histórico continua em `docs/aulas-interativas-legado/`. Os nomes dos arquivos e os endereços dos cursos na plataforma não mudam com a pasta.
 
 | Curso | Aulas | Materiais e roteiros | Passo a passo do projeto |
 | --- | --- | --- | --- |
-| Cadê Todo Mundo? | 3 | [Abrir](faisca/cade-todo-mundo/README.md) | [PDF](faisca/cade-todo-mundo/passo-a-passo-do-projeto.pdf) |
-| A Chave do Farol | 4 | [Abrir](faisca/desafio-primeiro-jogo/README.md) | [PDF](faisca/desafio-primeiro-jogo/passo-a-passo-do-projeto.pdf) |
-| A Ilha do Farol | 3 | [Abrir](faisca/a-ilha-do-farol/README.md) | [PDF](faisca/a-ilha-do-farol/passo-a-passo-do-projeto.pdf) |
+| Cadê Todo Mundo? | 3 | [Abrir](arquivados/cade-todo-mundo/README.md) | [PDF](arquivados/cade-todo-mundo/passo-a-passo-do-projeto.pdf) |
+| A Chave do Farol | 4 | [Abrir](arquivados/desafio-primeiro-jogo/README.md) | [PDF](arquivados/desafio-primeiro-jogo/passo-a-passo-do-projeto.pdf) |
+| A Ilha do Farol | 3 | [Abrir](arquivados/a-ilha-do-farol/README.md) | [PDF](arquivados/a-ilha-do-farol/passo-a-passo-do-projeto.pdf) |
 | Nave Contra Asteroides | 9 | [Abrir](construtor/nave-contra-asteroides/README.md) | [PDF](construtor/nave-contra-asteroides/passo-a-passo-do-projeto.pdf) |
 | Patrulha Espacial | 5 | [Abrir](construtor/patrulha-espacial/README.md) | [PDF](construtor/patrulha-espacial/passo-a-passo-do-projeto.pdf) |
 | A Estação de Reciclagem (missão do Construtor) | 2 | [Abrir](construtor/estacao-de-reciclagem/README.md) | [PDF](construtor/estacao-de-reciclagem/passo-a-passo-do-projeto.pdf) |

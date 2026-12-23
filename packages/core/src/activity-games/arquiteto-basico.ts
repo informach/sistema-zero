@@ -1,6 +1,6 @@
 /**
  * O Básico da Matemática do Arquiteto (13 e 14 anos) visto pelo simulado: os 25 jogos do mapa
- * (`docs/aulas-interativas/arquiteto/matematica-olimpica/bibliotecas/mapa-basico.json`), a tabela
+ * (`docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/mapa-basico.json`), a tabela
  * que leva cada aula do curso (38 aulas, `arquiteto-aula-NN`) ao jogo do mesmo tema e uma ideia
  * para casa por jogo, que o relatório do responsável mostra em "O que fazer agora".
  */

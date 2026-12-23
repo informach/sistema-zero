@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { readFile } from 'node:fs/promises'
+import { destinoDaMissaoSaber, MATERIAL_COMUM } from '../../../scripts/missao-saber/destinos'
 import { ActivityManifestSchema, activityManifestEntries } from '../src/activity-manifests'
 import { createMissaoSaberManifestFiles } from '../src/activity-manifests/pilot'
 
@@ -9,11 +10,7 @@ test('three library files and nine individual files match the real schemas and t
   expect(files.filter((file) => file.manifest.kind === 'library')).toHaveLength(3)
   expect(files.filter((file) => file.manifest.kind === 'activity')).toHaveLength(9)
   for (const file of files) {
-    const url = new URL(
-      `../../../docs/aulas-interativas/manifestos-bibliotecas/${file.path}`,
-      import.meta.url,
-    )
-    const text = await readFile(url, 'utf8')
+    const text = await readFile(destinoDaMissaoSaber(MATERIAL_COMUM, file.path), 'utf8')
     expect(JSON.parse(text)).toEqual(file.manifest)
     const parsed = ActivityManifestSchema.parse(JSON.parse(text))
     expect(parsed).toEqual(file.manifest)

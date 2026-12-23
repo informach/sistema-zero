@@ -6,7 +6,7 @@
  *
  *   bun scripts/cursos/trocar-videos.ts <passo> --ambiente staging --publico kids \
  *     --curso jornada-faisca-missao --videos "C:/.../Finalizadas" \
- *     [--capas docs/aulas-interativas/faisca/o-jardim-secreto/capas-das-aulas] [--partes 1-1,2-3]
+ *     [--capas docs/aulas-interativas/arquivados/o-jardim-secreto/capas-das-aulas] [--partes 1-1,2-3]
  *
  * Passos, nesta ordem (todos retomáveis; o estado fica em .cache/cursos/trocar-videos/...):
  *   inspecionar  lê do Members as aulas, as partes e os vídeos publicados (não muda nada)

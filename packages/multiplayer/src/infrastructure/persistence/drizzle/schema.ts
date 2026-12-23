@@ -44,6 +44,8 @@ export const rooms = multiplayer.table(
     projectId: varchar('project_id', { length: 64 }),
     sourceHash: text('source_hash'),
     revision: text('revision').notNull(),
+    /** MP-48: o nome do jogo do projeto conferido, só para as telas (nada decide por ele). */
+    title: varchar('title', { length: 60 }),
     authorAccountId: uuid('author_account_id').notNull(),
     authorProfileId: uuid('author_profile_id').notNull(),
     authorSlot: smallint('author_slot').notNull(),
@@ -148,6 +150,8 @@ export const rooms = multiplayer.table(
     index('rooms_closed_at_idx').on(t.closedAt).where(sql`${t.status} = 'closed'`),
     index('rooms_publication_revision_idx').on(t.publicationId, t.revision),
     index('rooms_author_history_idx').on(t.authorProfileId, t.createdAt),
+    // MP-48: o uso e a lista do Admin pelo intervalo de criação.
+    index('rooms_created_at_idx').on(t.createdAt),
   ],
 )
 

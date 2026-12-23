@@ -9,8 +9,9 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { cn } from '@/lib/cn'
 import { PLATFORM_LABELS, type Platform } from '@/lib/platform'
-import { roleLabel, type SessionUser } from '@/lib/types'
+import { isTeamRole, roleLabel, type SessionUser } from '@/lib/types'
 import { useCaixaCount } from './caixa-count-store'
+import { useMultiplayerOpenReports } from './multiplayer-reports-store'
 import { activeHref, hrefFor, visibleGroups } from './nav'
 import { usePlatform } from './platform-provider'
 import {
@@ -22,7 +23,9 @@ import { UserMenu } from './user-menu'
 
 /** De qual comunidade o número fala: a Caixa conta as duas; a Moderação, o público escolhido. */
 function scopeOf(key: string | undefined, platform: Platform): string {
-  return key === 'caixa' ? 'nas duas comunidades' : `no público ${PLATFORM_LABELS[platform]}`
+  return key === 'caixa' || key === 'multiplayer'
+    ? 'nas duas comunidades'
+    : `no público ${PLATFORM_LABELS[platform]}`
 }
 
 /** Soma as fontes que responderam; nenhuma resposta não mostra chip. */
@@ -39,8 +42,11 @@ function badgeCount(
   counts: ProfessorCounts | undefined,
   caixa: number | null,
   key: string,
+  multiplayer: number | null = null,
 ): number | null {
   if (key === 'caixa') return caixa
+  // MP-48: as denúncias de jogo abertas (as salas não são de um público só).
+  if (key === 'multiplayer') return multiplayer
   if (!counts) return null
   if (key === 'moderacao') return sumKnown([counts.moderationPending, counts.openReports])
   return null
@@ -195,6 +201,7 @@ function NavGroups({
 }) {
   const platform = usePlatform()
   const caixa = useCaixaCount()
+  const multiplayer = useMultiplayerOpenReports(isTeamRole(role))
   const groups = visibleGroups(role)
   const active = activeHref(pathname)
 
@@ -218,7 +225,9 @@ function NavGroups({
             {group.items.map((item) => {
               const Icon = item.icon
               const isActive = active === item.href
-              const count = item.badgeKey ? badgeCount(counts, caixa, item.badgeKey) : null
+              const count = item.badgeKey
+                ? badgeCount(counts, caixa, item.badgeKey, multiplayer)
+                : null
               return (
                 <li key={item.href}>
                   <Link

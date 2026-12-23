@@ -128,8 +128,8 @@ export const cenaStageShellSource = `
   }
   // A7 (L4 do canvas): a festa. Com menos movimento pedido, nada voa nem pula.
   var STILL = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  function animate(node, frames, ms) {
-    return !STILL && node && node.animate ? node.animate(frames, { duration: ms, easing: 'ease-out' }) : null;
+  function animate(node, frames, ms, times) {
+    return !STILL && node && node.animate ? node.animate(frames, { duration: ms, easing: 'ease-out', iterations: times || 1 }) : null;
   }
   /** A estrela ganha voa do meio do palco até o placar, que pula ao recebê-la. */
   function flyStar() {
@@ -236,6 +236,14 @@ export const cenaStageShellSource = `
     });
     P.escolhido = isName(info.escolhido) && P.actors[info.escolhido] ? info.escolhido : (P.order[0] || '');
     P.parado = info.parado === true;
+    // Na aula, à espera da bandeira: ela pulsa e ninguém fica escolhido.
+    if (P.pulse) P.pulse.cancel();
+    P.pulse = null;
+    if (info.bandeira) {
+      P.escolhido = '';
+      P.pulse = animate(P.playButton, [{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], 1200, Infinity);
+    }
+    P.bandeira = info.bandeira;
     stopSounds();
     clearParty();
     clearObservations();
@@ -454,6 +462,7 @@ export const cenaStageShellSource = `
     var name = viewActorAt(e), a = name ? P.actors[name] : null;
     if (!a) return;
     if (!P.parado) { CV.tocar(a.quem); return; }
+    if (P.bandeira) return;
     // Parado, só levante a peça depois que o dedo começar a arrastá-la.
     if (P.press || P.drag) return;
     P.press = { quem: a.quem, id: e.pointerId, clientX: e.clientX, clientY: e.clientY };

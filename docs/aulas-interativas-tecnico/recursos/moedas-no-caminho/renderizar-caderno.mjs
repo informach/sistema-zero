@@ -39,7 +39,7 @@ try {
   if (overflow.length) throw Error(`Conteúdo fora da página: ${overflow.join(', ')}`)
   const pdf = resolve(
     root,
-    'docs/aulas-interativas/faisca/poder-moedas-no-caminho/passo-a-passo-do-projeto.pdf',
+    'docs/aulas-interativas/arquivados/poder-moedas-no-caminho/passo-a-passo-do-projeto.pdf',
   )
   await page.pdf({ path: pdf, format: 'A4', printBackground: true, preferCSSPageSize: true })
   const pages = page.locator('.page')

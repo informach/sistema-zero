@@ -299,7 +299,7 @@ describe('manifesto da biblioteca', () => {
   test('a versão 3 está em dia e cada jogo vira um rascunho publicável', async () => {
     const file = resolve(
       import.meta.dirname,
-      '../../../docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-basico-jogos-03.biblioteca.json',
+      '../../../docs/aulas-interativas/faisca/bibliotecas/educacao-financeira/importacao/educacao-financeira-faisca-basico-jogos-03.biblioteca.json',
     )
     const stored = parseActivityManifestJson(await readFile(file, 'utf8'))
     expect(stored).toEqual(createFaiscaFinancasBasicoManifest())

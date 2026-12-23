@@ -4,18 +4,18 @@ import { ManifestoDeDesafiosSchema } from '../../packages/arquipelago-contracts/
 
 /** Fontes locais conferidas contra a proposta. Não representam publicação ou conclusão. */
 export const FONTES_LOCAIS = [
-  { pasta: 'faisca/desafio-primeiro-jogo', posto: 1, papel: 'base2d' },
-  { pasta: 'faisca/a-ilha-do-farol', posto: 1, papel: 'base3d' },
-  { pasta: 'faisca/o-jardim-secreto', posto: 1, papel: 'mission' },
+  { pasta: 'arquivados/desafio-primeiro-jogo', posto: 1, papel: 'base2d' },
+  { pasta: 'arquivados/a-ilha-do-farol', posto: 1, papel: 'base3d' },
+  { pasta: 'arquivados/o-jardim-secreto', posto: 1, papel: 'mission' },
   { pasta: 'construtor/nave-contra-asteroides', posto: 2, papel: 'base2d' },
   { pasta: 'inventor/corre-dino', posto: 3, papel: 'base2d' },
-  { pasta: 'faisca/cade-todo-mundo', posto: 1, papel: 'extra' },
+  { pasta: 'arquivados/cade-todo-mundo', posto: 1, papel: 'extra' },
   { pasta: 'construtor/o-jogo-do-meu-jeito', posto: 2, papel: 'extra' },
-  { pasta: 'faisca/meu-primeiro-desenho-no-pinta', posto: 1, papel: 'extra' },
-  { pasta: 'faisca/poder-o-segredo-da-cabana', posto: 1, papel: 'power' },
-  { pasta: 'faisca/poder-o-bau-dos-simbolos', posto: 1, papel: 'power' },
-  { pasta: 'faisca/poder-moedas-no-caminho', posto: 1, papel: 'power' },
-  { pasta: 'faisca/poder-a-ponte-apressada', posto: 1, papel: 'power' },
+  { pasta: 'arquivados/meu-primeiro-desenho-no-pinta', posto: 1, papel: 'extra' },
+  { pasta: 'arquivados/poder-o-segredo-da-cabana', posto: 1, papel: 'power' },
+  { pasta: 'arquivados/poder-o-bau-dos-simbolos', posto: 1, papel: 'power' },
+  { pasta: 'arquivados/poder-moedas-no-caminho', posto: 1, papel: 'power' },
+  { pasta: 'arquivados/poder-a-ponte-apressada', posto: 1, papel: 'power' },
 ] as const
 const ILHAS = [
   ['sua-ilha', 1],

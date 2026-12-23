@@ -1254,6 +1254,12 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       }
       this.#broadcastInfo()
       await this.#persist({ kind: 'left', profileId, connection: binding.seat.connection })
+      // MP-47: quem tinha a vez de anfitrião saiu por decisão de outra pessoa (o responsável):
+      // a vez passa adiante pelo mesmo caminho da saída de quem hospeda.
+      if (runtime && profileId === runtime.opened.hostProfileId) {
+        this.#hostGone = profileId
+        await this.#handOver()
+      }
       return true
     }
 

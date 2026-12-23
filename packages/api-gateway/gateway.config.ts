@@ -7374,7 +7374,7 @@ if (ai) {
 const multiplayer = multiplayerGatewayFromEnv(process.env, sharedResilience, console.warn)
 if (multiplayer) {
   config.services.multiplayer = multiplayer.service
-  config.routes.push(...multiplayer.routes)
+  config.routes.push(...multiplayer.routes, ...multiplayer.supervision)
   config.sockets = [...(config.sockets ?? []), multiplayer.socket]
 }
 

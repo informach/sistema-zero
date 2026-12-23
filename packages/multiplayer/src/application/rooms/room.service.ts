@@ -287,6 +287,8 @@ export class RoomService {
         const room = await new RoomRepository(context).insert({
           id: randomUUID(),
           ...roomOriginColumns(origin, ownershipReceiptHash),
+          // MP-48: o nome do jogo, só para as telas (o Admin e o Família).
+          ...(resolved.title ? { title: resolved.title } : {}),
           authorAccountId: author.accountId,
           authorProfileId: author.profileId,
           authorSlot: slot.slot,

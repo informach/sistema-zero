@@ -26,7 +26,7 @@
 // Rodar da raiz (depois de jogos_dicas_basico_20261222.ts e exemplos_basico_20261222.ts, que não mexem nos
 // laboratórios):
 //   bun docs/aulas-interativas/realizador/educacao-financeira/producao-flat2d/jogos_laboratorios_basico_20261222.ts
-// Depois: bun docs/aulas-interativas/realizador/educacao-financeira/bibliotecas/gerar-jogos.ts.
+// Depois: bun docs/aulas-interativas/realizador/bibliotecas/educacao-financeira/gerar-jogos.ts.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {

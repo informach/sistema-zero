@@ -52,7 +52,7 @@ export type CasoProprio = Readonly<{
 
 /**
  * O "No vídeo:" destes momentos, pela aula do Inventor: cita frases ditas nos vídeos do Inventor (flat 2D,
- * revisão de 22/12/2026, `docs/aulas-interativas/matematica-olimpica/producao/inventor_video/`), sem a
+ * revisão de 22/12/2026, `docs/aulas-interativas-tecnico/matematica-olimpica/producao/inventor_video/`), sem a
  * resposta. O do Construtor cita os vídeos do Construtor, que o Inventor não tem. O texto é o da fonte dos
  * vídeos (`rever` de cada aula), copiado pelo `inventor_video/rever_no_core.py`; o Arquiteto e o Realizador,
  * que partem destes momentos, continuam com o texto de antes (`rever-antes-do-inventor.ts`).

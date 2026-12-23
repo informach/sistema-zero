@@ -38,7 +38,7 @@ jobs:
           packages/members/tests/unit/learner-tracks.test.ts
       - name: Geradores sem diferenças
         run: |
-          bun --no-env-file docs/aulas-interativas/manifestos-bibliotecas/generate.ts --check
+          bun --no-env-file docs/aulas-interativas-tecnico/manifestos-bibliotecas/generate.ts --check
           bun --no-env-file scripts/missao-saber/generate.ts --check
           bun --no-env-file scripts/missao-saber/generate-labs.ts --check
           bun --no-env-file scripts/missao-saber/generate-pieces.ts --check

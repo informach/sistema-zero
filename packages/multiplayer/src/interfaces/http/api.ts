@@ -76,7 +76,7 @@ const refusalBody = (error: RoomRefusal) => ({
  * Lê o corpo em pedaços e para no teto: o servidor do Colyseus aceita corpos grandes, então o
  * limite mora aqui. Corpo maior que o teto (ou sem fim) é recusado sem ser lido inteiro.
  */
-async function readBody(
+export async function readBody(
   request: Request,
   limit = MAX_BODY_BYTES,
   deadlineMs = BODY_DEADLINE_MS,

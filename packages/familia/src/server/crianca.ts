@@ -388,7 +388,7 @@ async function lerLimites(
   routes: Rotas,
   id: string,
   permissoes: CriancaPermissoes,
-  irmaos: readonly string[],
+  irmaos: readonly { id: string; name: string }[],
   pendente: boolean,
 ): Promise<LimitesDaCrianca> {
   const [controles, uso, aparelhos, arquipelago] = await Promise.all([
@@ -397,7 +397,14 @@ async function lerLimites(
     permissoes.organiza && !pendente ? lerAparelhos(request, routes, id) : null,
     permissoes.decide ? lerArquipelago(request, routes, id) : null,
   ])
-  return { controles, uso, aparelhos, arquipelago, irmaos }
+  return {
+    controles,
+    uso,
+    aparelhos,
+    arquipelago,
+    irmaos: irmaos.map((irmao) => irmao.name),
+    irmaosComId: irmaos,
+  }
 }
 
 /** Uma rota das criações (`/creations/<ferramenta>[/drops]`), com a ferramenta nos parâmetros. */
@@ -571,13 +578,17 @@ async function lerBanda(id: string) {
 }
 
 /** Os nomes dos irmãos na conta (o diretório que falha deixa a lista vazia). */
-async function lerIrmaos(id: string): Promise<string[]> {
+async function lerIrmaos(id: string): Promise<{ id: string; name: string }[]> {
   const directory = await readParentLearnerDirectory().catch(() => null)
   if (directory?.kind !== 'ok') return []
   const { legacy, guarded } = parentDirectoryGroups(directory.value)
   return [
-    ...legacy.filter((item) => !same(item.id, id)).map((item) => item.name),
-    ...guarded.filter((item) => !same(item.profileId, id)).map((item) => item.label),
+    ...legacy
+      .filter((item) => !same(item.id, id))
+      .map((item) => ({ id: item.id.toLowerCase(), name: item.name })),
+    ...guarded
+      .filter((item) => !same(item.profileId, id))
+      .map((item) => ({ id: item.profileId.toLowerCase(), name: item.label })),
   ]
 }
 

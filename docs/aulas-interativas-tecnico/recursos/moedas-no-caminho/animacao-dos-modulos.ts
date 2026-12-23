@@ -12,7 +12,7 @@ import { artesDoProjeto, Cena } from '../../../../scripts/cursos/lib/edisvg'
 
 export const curso = {
   slug: 'jornada-faisca-poder-1',
-  pasta: 'docs/aulas-interativas/faisca/poder-moedas-no-caminho',
+  pasta: 'docs/aulas-interativas/arquivados/poder-moedas-no-caminho',
 }
 
 type Quadro = [number, number, ('segura' | 'sai' | 'entra')?]

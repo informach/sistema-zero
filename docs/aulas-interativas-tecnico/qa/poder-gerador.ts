@@ -78,7 +78,7 @@ export interface PoderConfig<
   nome: string
   /** A pasta em docs/aulas-interativas/<trilha>. */
   pasta: string
-  /** A trilha do curso (a pasta do posto em docs/aulas-interativas). Sem ela, `faisca`. */
+  /** A trilha do curso (a pasta em docs/aulas-interativas). Sem ela, `arquivados`. */
   trilha?: string
   /** O começo dos nomes dos arquivos ("moedas" → moedas-aula-1.manifesto.json, moedas-2d.szproject.json). */
   prefixo: string
@@ -143,7 +143,7 @@ export async function gerarPoder<
 >(cfg: PoderConfig<E, P>) {
   const dir = resolve(
     import.meta.dirname,
-    `../../aulas-interativas/${cfg.trilha ?? 'faisca'}/${cfg.pasta}`,
+    `../../aulas-interativas/${cfg.trilha ?? 'arquivados'}/${cfg.pasta}`,
   )
   mkdirSync(dir, { recursive: true })
   // No formato da CI (biome ci). O JSON acima do files.maxSize do Biome (2 MiB, como o manifesto da
