@@ -208,18 +208,29 @@ test('duas pessoas da equipe jogam a mesma sala online do Jogo 2D pelo editor', 
   await expect(status(b.page)).toHaveText('A sala foi encerrada.')
 })
 
-/** Conta as teclas que chegam à tela do jogo (para o diagnóstico de `sample`). */
-const countKeys = (frame: Frame) =>
+/**
+ * Conta o que chega à tela do jogo (para o diagnóstico de `sample`): teclas, foco, as marcas que
+ * o projeto escreve no corpo (o vínculo é escrito de novo a cada entrada em "jogando") e se o
+ * personagem ainda é o mesmo objeto.
+ */
+const watchScreen = (frame: Frame) =>
   frame.evaluate(() => {
-    const scope = window as unknown as { __teclas?: number }
-    scope.__teclas = 0
-    window.addEventListener(
-      'keydown',
-      () => {
-        scope.__teclas = (scope.__teclas ?? 0) + 1
-      },
-      true,
-    )
+    const scope = window as unknown as {
+      __diagnostico?: Record<string, number>
+      __heroiAntes?: unknown
+      heroi?: unknown
+    }
+    const counts: Record<string, number> = {}
+    scope.__diagnostico = counts
+    scope.__heroiAntes = scope.heroi
+    const count = (name: string) => {
+      counts[name] = (counts[name] ?? 0) + 1
+    }
+    for (const type of ['keydown', 'keyup', 'blur', 'focus', 'visibilitychange'])
+      window.addEventListener(type, () => count(type), true)
+    new MutationObserver((records) => {
+      for (const record of records) count(record.attributeName ?? 'atributo')
+    }).observe(document.body, { attributes: true })
   })
 
 /**
@@ -239,7 +250,10 @@ const sample = (frame: Frame) =>
               frameMs: Math.round(performance.now() - start),
               focus: document.hasFocus(),
               active: document.activeElement?.tagName ?? null,
-              keys: (window as unknown as { __teclas?: number }).__teclas ?? null,
+              events: (window as unknown as { __diagnostico?: unknown }).__diagnostico ?? null,
+              sameHero:
+                (window as unknown as { heroi?: unknown; __heroiAntes?: unknown }).heroi ===
+                (window as unknown as { __heroiAntes?: unknown }).__heroiAntes,
               visibility: document.visibilityState,
               body: { ...document.body.dataset },
             })
@@ -344,7 +358,7 @@ for (const engine of ENGINES)
     const screenA = await screenOf(a)
     await screenOf(b)
     const before = await screenA.evaluate(engine.heroX)
-    await countKeys(screenA)
+    await watchScreen(screenA)
     await online(a.page).locator('iframe[data-online-screen]').click()
     await a.page.keyboard.down('ArrowRight')
     // Uma amostra da tela a cada leitura, ANTES do prazo: a falha diz o que a tela via.
@@ -367,8 +381,14 @@ for (const engine of ENGINES)
       const shown = await status(a.page)
         .textContent()
         .catch(() => null)
+      // Só diagnóstico, depois da falha: soltar e apertar de novo diz se a entrada se perdeu (a
+      // partida volta a andar) ou se a partida não anda de jeito nenhum.
+      await a.page.keyboard.up('ArrowRight')
+      await a.page.keyboard.down('ArrowRight')
+      await a.page.waitForTimeout(5_000)
+      const again = await screenA.evaluate(engine.heroX).catch((reason: unknown) => String(reason))
       throw new Error(
-        `${String(error)}\nTela: ${shown ?? '(sem texto)'}\nAntes: ${before}\nAmostras:\n${samples.join('\n')}\n${a.errors.slice(-12).join('\n')}`,
+        `${String(error)}\nTela: ${shown ?? '(sem texto)'}\nAntes: ${before}\nApertando de novo, 5 s depois: ${again}\nJanelas abertas no navegador: ${browser.contexts().length}\nAmostras:\n${samples.join('\n')}\n${a.errors.slice(-12).join('\n')}`,
       )
     } finally {
       await a.page.keyboard.up('ArrowRight')
