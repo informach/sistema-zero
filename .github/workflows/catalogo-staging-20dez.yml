@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '421320df099fa2bc296b04696b93c979774058a7'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '553ae67fe8d9cee4631ca4c75e34d3b721313e62'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -104,9 +104,9 @@ jobs:
            const sameAttachments=(a,b)=>{const normalized=arr=>arr.map(x=>({...x,zappyStudentNotebook:x.zappyStudentNotebook??false}));return same(normalized(a),normalized(b))}
            const list=await call('/courses?q='+slug+'&limit=100&offset=0')
            const selected=list.items.filter(c=>c.slug===slug)
-           if(selected.length!==1)throw Error('curso')
+           if(selected.length!==1)return [{found:selected.length}]
            const course=await call('/courses/'+selected[0].id)
-           if(course.status!=='published'||course.slug!==slug)throw Error('curso')
+           if(course.status!=='published'||course.slug!==slug)return [{course:course.status}]
            const items=course.modules.flatMap(m=>m.lessons)
            const report=[]
            for(const [prev,doc] of docs){let phase="conferencia";try{
