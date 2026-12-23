@@ -105,7 +105,7 @@ export function MeuDiario({ viewerId }: { viewerId: string | null }) {
         </p>
       )}
       <p className="font-bold text-(--sz-ink-muted) text-sm">
-        O diário fica guardado neste aparelho.
+        {totais ? 'Seu diário está ligado à sua conta.' : 'Aqui estão os testes deste aparelho.'}
       </p>
     </section>
   )

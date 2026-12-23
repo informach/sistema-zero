@@ -615,6 +615,18 @@ test('links de ajuda do Como fazer viram links de verdade', () => {
   )
 })
 
+test('sem IA e sem jogos, orienta para os quadros sem oferecer ou consultar créditos', async () => {
+  const { adapter, calls } = setup()
+  adapter.aiAllowed = false
+  const open = mock()
+  render(<PensaApp adapter={adapter} onOpenBoards={open} />)
+  await screen.findByText(/Para começar uma ideia/)
+  expect(screen.queryByText(/O Zappy ajuda/)).toBeNull()
+  expect(calls.some((call) => call.path === '/credits')).toBe(false)
+  fireEvent.click(screen.getByRole('button', { name: 'Meus quadros de ideias' }))
+  expect(open).toHaveBeenCalledTimes(1)
+})
+
 test('IA indisponível preserva jogos antigos sem oferecer geração ou conversa', async () => {
   const view = projectFixture()
   const { adapter, calls } = setup({ list: [listItem(view)] })

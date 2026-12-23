@@ -833,6 +833,7 @@ describe('o Conferir', () => {
           return { updated: true }
         },
       })
+      await waitFor(() => expect(etiqueta()).toBe(C.escolhidoTudo(1)))
       fireEvent.click(botao(C.acaoAria.espelhar))
       fireEvent.click(botao(C.prever.naoSei))
       await waitFor(() => expect(reenviados).toEqual([asset.id]), { timeout: 5000 })

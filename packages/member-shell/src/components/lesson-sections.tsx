@@ -241,6 +241,7 @@ function BlockScope({
     }
   }, [save])
   if (!parent) return children
+  const videoSlot = videoBus?.slotFor(block.id)
   return (
     <LessonPlayerProvider
       value={{
@@ -301,13 +302,15 @@ function BlockScope({
                 videoBus?.setPlaying(block.id, playing)
               }
             : undefined,
+        // Libera os controles do jogo no fim. Pausar mantém o quadro de referência visível.
+        onVideoEnded: videoSlot?.mode === 'floating' ? videoSlot.onMinimize : undefined,
         registerVideoControls: videoBus
           ? (controls) => videoBus.setControls(block.id, controls)
           : undefined,
       }}
     >
-      {videoBus ? (
-        <LessonVideoFloatContext.Provider value={videoBus.slotFor(block.id)}>
+      {videoSlot ? (
+        <LessonVideoFloatContext.Provider value={videoSlot}>
           {children}
         </LessonVideoFloatContext.Provider>
       ) : (

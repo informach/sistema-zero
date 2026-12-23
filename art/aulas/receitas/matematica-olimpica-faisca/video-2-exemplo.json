@@ -425,10 +425,7 @@
       "centroY": 438,
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true
         }
       ],
@@ -449,10 +446,7 @@
       "centroY": 291,
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true
         }
       ],
@@ -489,10 +483,7 @@
       "centroY": 687,
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true
         }
       ],
@@ -521,9 +512,7 @@
       "centroY": 320,
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 768,
           "dy": -48
         }
@@ -541,10 +530,7 @@
       "centroY": 525,
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true
         }
       ],
@@ -565,10 +551,7 @@
       "centroY": 540,
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true
         }
       ],
@@ -589,10 +572,7 @@
       "centroY": 540,
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true
         }
       ],
@@ -609,10 +589,7 @@
       "centroY": 510,
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true
         }
       ],
@@ -628,10 +605,7 @@
       "centroY": 540,
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true
         }
       ],

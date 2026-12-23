@@ -77,7 +77,13 @@ test('compact objectives preserve creation height and expanded overflow remains 
   const expandedHeight = (await viewport.boundingBox())!.height
   await page.screenshot({ path: testInfo.outputPath('expanded-compact.png') })
   await toggle.click()
-  expect((await viewport.boundingBox())!.height).toBeGreaterThanOrEqual(Math.min(384, 450))
+  expect((await viewport.boundingBox())!.height).toBeGreaterThanOrEqual(576)
+  await page.setViewportSize({ width: 1366, height: 840 })
+  expect((await viewport.boundingBox())!.height).toBeGreaterThanOrEqual(576)
+  expect(
+    (await objectives.locator('.sz-lesson-objectives-details').boundingBox())!.height,
+  ).toBeLessThanOrEqual(105)
+  await page.setViewportSize({ width: 1440, height: 900 })
   await toggle.click()
   expect((await viewport.boundingBox())!.height).toBeGreaterThanOrEqual(expandedHeight - 1)
   await page.setViewportSize({ width: 844, height: 390 })

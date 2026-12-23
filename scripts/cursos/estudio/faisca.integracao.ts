@@ -5,11 +5,30 @@ import { join } from 'node:path'
 import { catalog } from './catalogo'
 import { isSpark, sparkModel } from './faisca'
 import { art, read } from './kit'
-import { inspect, prepare, recipe, zappyArt } from './receita'
+import { ajustarAoRitmoDaFala, inspect, prepare, recipe, zappyArt } from './receita'
 import { textoDoDialogo } from './unidade'
 import { nivelarVoz } from './voz'
 
 const clips = catalog().filter(isSpark)
+
+test('Faísca • cada lado da pipa acompanha seu número e conserva o tempo quando cabe', () => {
+  const passo = (fala: string, offset: number) => ({
+    em: { fala, offset },
+    x: 12,
+    y: 42,
+    duracao: 0.3,
+    arco: 0,
+  })
+  const passos = [passo('um', 0), passo('um', 0.4), passo('dois', 0)]
+  const tempo = (t: number | string | { fala: string }) =>
+    typeof t === 'object' && t.fala === 'dois' ? 1.35 : 1
+  const ajustados = ajustarAoRitmoDaFala(passos, tempo, 2)
+  expect(ajustados[0]!.duracao).toBeCloseTo(0.15, 3)
+  expect(ajustados[1]!.em.offset + ajustados[1]!.duracao).toBeLessThan(0.35)
+  expect(ajustados[2]).toEqual(passos[2]!)
+  expect(passos[1]!.em.offset).toBe(0.4)
+  expect(() => ajustarAoRitmoDaFala([...passos].reverse(), tempo, 2)).toThrow('ordem')
+})
 
 test('Faísca • Zappy mantém os três traços do braço esquerdo em espelho durante a fala', () => {
   const source = read(join(art, 'prototipos/zappy.svg'))
