@@ -255,9 +255,12 @@ function dropGateway(ms: number) {
  * navegador não pode barrar o outro.
  */
 const people = new Map<string, MultiplayerActor>()
-/** A pessoa do ensaio pelo nome (uma letra), criada na primeira vez: cada caso usa a sua dupla. */
+/**
+ * A pessoa do ensaio pelo nome (uma ou duas letras), criada na primeira vez: cada caso usa a sua
+ * dupla.
+ */
 function personNamed(name: string): MultiplayerActor | null {
-  if (!/^[a-z]$/.test(name)) return null
+  if (!/^[a-z]{1,2}$/.test(name)) return null
   let actor = people.get(name)
   if (!actor) {
     actor = teamActor()
@@ -276,7 +279,7 @@ interface TeamSession {
 const kidsTeam = new Map<string, Promise<TeamSession>>()
 /** Nas telas da criança, a pessoa da equipe é uma conta `staff` do Auth, com a sessão do login. */
 function teamSessionOf(name: string): Promise<TeamSession> | null {
-  if (!/^[a-z]$/.test(name)) return null
+  if (!/^[a-z]{1,2}$/.test(name)) return null
   if (!KIDS || !auth) {
     const actor = personNamed(name)
     if (!actor) return null

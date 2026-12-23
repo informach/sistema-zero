@@ -335,14 +335,14 @@ const ENGINES = [
   {
     name: '3D',
     fixture: 'multiplayer-editor-lab-3d',
-    people: { chromium: ['g', 'h'], webkit: ['s', 't'] },
+    people: { chromium: ['g', 'h'], firefox: ['fa', 'fb'], webkit: ['s', 't'] },
     webgl: true,
     heroX: () => (window as unknown as { heroi: { position: { x: number } } }).heroi.position.x,
   },
   {
     name: '3D Avançado',
     fixture: 'multiplayer-editor-lab-3d-advanced',
-    people: { chromium: ['i', 'j'], webkit: ['u', 'v'] },
+    people: { chromium: ['i', 'j'], firefox: ['fc', 'fd'], webkit: ['u', 'v'] },
     webgl: true,
     heroX: () =>
       (window as unknown as { heroi: { mesh: { position: { x: number } } } }).heroi.mesh.position.x,
@@ -353,7 +353,7 @@ const ENGINES = [
   {
     name: 'Mundo 3D',
     fixture: 'multiplayer-editor-lab-world-3d',
-    people: { chromium: ['m', 'n'], webkit: ['w', 'x'] },
+    people: { chromium: ['m', 'n'], firefox: ['fe', 'ff'], webkit: ['w', 'x'] },
     webgl: true,
     heroX: () =>
       (window as unknown as { SZWorld3D: { playerPos(axis: 'x'): number } }).SZWorld3D.playerPos(
@@ -367,10 +367,11 @@ for (const engine of ENGINES)
     browser,
     browserName,
   }, testInfo) => {
-    // O WebGL do Firefox no CI só abre com janela (xvfb), no job próprio do laboratório 3D.
+    // O WebGL do Firefox sem janela não abre no runner sem placa de vídeo. O CI roda o Firefox com
+    // janela (`PLAYWRIGHT_WEBGL_WINDOW=1`, sob o xvfb), e o 3D roda nele também.
     test.skip(
-      engine.webgl && browserName === 'firefox',
-      'WebGL do Firefox no CI: só com janela (job studio-e2e-firefox-webgl)',
+      engine.webgl && browserName === 'firefox' && process.env.PLAYWRIGHT_WEBGL_WINDOW !== '1',
+      'WebGL do Firefox sem janela: rode com PLAYWRIGHT_WEBGL_WINDOW=1 sob o xvfb',
     )
     test.setTimeout(300_000)
     const source = execFileSync(

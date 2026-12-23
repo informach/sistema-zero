@@ -1703,9 +1703,10 @@ jobs:
         working-directory: packages/studio
         run: bunx playwright install --with-deps chromium firefox webkit
 
-      # O WebGL do WebKit no runner sem placa de vídeo: com janela, no xvfb com o GL do Mesa (sem
-      # janela, o desenho 3D parava a página por até 4,8 s; docs/qa/multiplayer/WEBKIT-ONLINE-20261223.md).
-      - name: GL por software e tela virtual para o WebGL do WebKit
+      # O WebGL do WebKit e do Firefox no runner sem placa de vídeo: com janela, no xvfb com o GL do
+      # Mesa. Sem janela, o WebKit parava a página por até 4,8 s ao desenhar o 3D e o Firefox não
+      # abre o WebGL (docs/qa/multiplayer/WEBKIT-ONLINE-20261223.md).
+      - name: GL por software e tela virtual para o WebGL do WebKit e do Firefox
         run: sudo apt-get install -y --no-install-recommends libgl1 libegl1 libegl-mesa0 libglx-mesa0 libgl1-mesa-dri libgbm1 xvfb
 
       # Mundo 3D: a foto do mundo roda no driver real do studio-runtime (`world3d-map.mjs`), com o
@@ -1741,7 +1742,7 @@ jobs:
         env:
           E2E_PREBUILT: '1'
           E2E_PORT: '5196'
-          PLAYWRIGHT_WEBKIT_WINDOW: '1'
+          PLAYWRIGHT_WEBGL_WINDOW: '1'
         run: xvfb-run -a -s "-screen 0 1440x1000x24" bunx playwright test --config playwright.multiplayer-online.config.ts
 
       # As telas da criança e do convidado (MP-45 e MP-46): o build de produção do app Kids, que o

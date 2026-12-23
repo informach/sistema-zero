@@ -36,7 +36,10 @@ export default defineConfig({
         ...devices['Desktop Firefox'],
         viewport: { width: 1440, height: 1000 },
         // As mesmas preferências da suíte do Estúdio: isolar todo site, como o Firefox de mesa, e
-        // o WebGL por software do runner sem placa de vídeo (`playwright.config.ts`).
+        // o WebGL por software do runner sem placa de vídeo (`playwright.config.ts`). O WebGL do
+        // Firefox sem janela não abre no CI: com `PLAYWRIGHT_WEBGL_WINDOW=1`, ele abre com janela
+        // (xvfb), como no job `studio-e2e-firefox-webgl`.
+        headless: process.env.PLAYWRIGHT_WEBGL_WINDOW !== '1',
         launchOptions: {
           firefoxUserPrefs: {
             'fission.webContentIsolationStrategy': 1,
@@ -50,12 +53,12 @@ export default defineConfig({
       // o WebGL com pausas de até 4,8 s (p90 3,1 s) e a ponte com a tela do jogo passava do prazo de
       // 10 s; com janela, no xvfb com o GL do Mesa (como o Firefox do laboratório 3D), as pausas
       // ficam abaixo de 1,7 s (docs/qa/multiplayer/WEBKIT-ONLINE-20261223.md). O CI liga a janela
-      // com `PLAYWRIGHT_WEBKIT_WINDOW=1` sob o `xvfb-run`.
+      // com `PLAYWRIGHT_WEBGL_WINDOW=1` sob o `xvfb-run`.
       name: 'webkit',
       use: {
         ...devices['Desktop Safari'],
         viewport: { width: 1440, height: 1000 },
-        headless: process.env.PLAYWRIGHT_WEBKIT_WINDOW !== '1',
+        headless: process.env.PLAYWRIGHT_WEBGL_WINDOW !== '1',
       },
     },
   ],
