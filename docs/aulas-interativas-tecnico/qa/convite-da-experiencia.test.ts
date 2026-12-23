@@ -14,13 +14,13 @@ import { extrairPartesElevenLabs, semTags } from './roteiro-elevenlabs'
  */
 const RAIZ = resolve(import.meta.dir, '../../aulas-interativas')
 const CURSOS = [
-  'faisca/cade-todo-mundo',
-  'faisca/desafio-primeiro-jogo',
-  'faisca/a-ilha-do-farol',
-  'faisca/poder-a-ponte-apressada',
-  'faisca/poder-moedas-no-caminho',
-  'faisca/poder-o-bau-dos-simbolos',
-  'faisca/poder-o-segredo-da-cabana',
+  'arquivados/cade-todo-mundo',
+  'arquivados/desafio-primeiro-jogo',
+  'arquivados/a-ilha-do-farol',
+  'arquivados/poder-a-ponte-apressada',
+  'arquivados/poder-moedas-no-caminho',
+  'arquivados/poder-o-bau-dos-simbolos',
+  'arquivados/poder-o-segredo-da-cabana',
   'construtor/nave-contra-asteroides',
   'construtor/o-jogo-do-meu-jeito',
   'inventor/corre-dino',

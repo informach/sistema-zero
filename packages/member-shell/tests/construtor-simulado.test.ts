@@ -60,7 +60,7 @@ test('os títulos dos jogos são os do mapa do Básico do Construtor', () => {
     readFileSync(
       resolve(
         import.meta.dir,
-        '../../../docs/aulas-interativas/construtor/matematica-olimpica/bibliotecas/mapa-basico.json',
+        '../../../docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/mapa-basico.json',
       ),
       'utf8',
     ),

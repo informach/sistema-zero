@@ -1,6 +1,6 @@
 # Como ensinar matemática para olimpíadas · alinhamento com o Guia, a BNCC, as provas e o que o curso prepara
 
-Curso para professores e educadores, 10 aulas, revisto em 22/12/2026 ([REVIEW.md](REVIEW.md)). O contrato de cena é o [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a fonte da fala é `docs/aulas-interativas/matematica-olimpica/producao/professores_video/`.
+Curso para professores e educadores, 10 aulas, revisto em 22/12/2026 ([REVIEW.md](REVIEW.md)). O contrato de cena é o [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a fonte da fala é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/professores_video/`.
 
 ## Para quem é e o que o curso prepara
 

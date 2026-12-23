@@ -146,7 +146,7 @@ describe('manifestos da Cabana', () => {
         readFileSync(
           resolve(
             import.meta.dirname,
-            `../../aulas-interativas/faisca/poder-o-segredo-da-cabana/cabana-aula-${i + 1}.manifesto.json`,
+            `../../aulas-interativas/arquivados/poder-o-segredo-da-cabana/cabana-aula-${i + 1}.manifesto.json`,
           ),
           'utf8',
         ),

@@ -13,18 +13,18 @@ Curso **Matemática para pensar longe** (Visionário, 15 a 17 anos, Ensino Médi
 
 ## A fonte: fala e folha juntas
 
-A fala e a folha do storyboard nascem juntas, frase a frase, em [`visionario_video/`](../../../matematica-olimpica/producao/visionario_video/__init__.py) (`m1.py` aulas 1 a 5, `m2.py` aulas 6 a 10, `m3.py` aulas 11 a 15, `m4.py` aulas 16 a 19, `m5.py` aulas 20 a 23, `m6.py` aulas 24 a 29, `m7.py` aulas 30 a 35, `m8.py` aulas 36 a 42). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. `Z(...)` é a fala do Zappy, com a voz dele. Os figurinos e os cenários têm a descrição na própria fonte (`FIGURINOS`, `CENARIOS`), e cada aula guarda também o `rever` dos dois momentos do jogo. O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos. Para mudar uma frase ou uma cena:
+A fala e a folha do storyboard nascem juntas, frase a frase, em [`visionario_video/`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/__init__.py) (`m1.py` aulas 1 a 5, `m2.py` aulas 6 a 10, `m3.py` aulas 11 a 15, `m4.py` aulas 16 a 19, `m5.py` aulas 20 a 23, `m6.py` aulas 24 a 29, `m7.py` aulas 30 a 35, `m8.py` aulas 36 a 42). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. `Z(...)` é a fala do Zappy, com a voz dele. Os figurinos e os cenários têm a descrição na própria fonte (`FIGURINOS`, `CENARIOS`), e cada aula guarda também o `rever` dos dois momentos do jogo. O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos. Para mudar uma frase ou uma cena:
 
 ```powershell
-# 1. editar o segmento em docs/aulas-interativas/matematica-olimpica/producao/visionario_video/mN.py
-python docs/aulas-interativas/matematica-olimpica/producao/visionario_video/checar.py --sem-core   # a fonte contra o jogo
-python docs/aulas-interativas/matematica-olimpica/producao/visionario_video/rever_no_core.py       # o "No vídeo:" no core
-python docs/aulas-interativas/matematica-olimpica/producao/gerar_conteudo.py --faixa visionario
+# 1. editar o segmento em docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/mN.py
+python docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/checar.py --sem-core   # a fonte contra o jogo
+python docs/aulas-interativas-tecnico/matematica-olimpica/producao/visionario_video/rever_no_core.py       # o "No vídeo:" no core
+python docs/aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py --faixa visionario
 python docs/aulas-interativas/visionario/matematica-olimpica/producao-flat2d/storyboards.py
 bunx biome format --write docs/aulas-interativas/visionario/matematica-olimpica/producao-flat2d/cenas.json
 python docs/aulas-interativas/visionario/matematica-olimpica/producao-flat2d/conferir.py
 # só conferir, sem escrever:
-python docs/aulas-interativas/matematica-olimpica/producao/gerar_conteudo.py --faixa visionario --check
+python docs/aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py --faixa visionario --check
 ```
 
 O `--faixa visionario` regera só o Visionário (curso-editorial, roteiros, falas e manifestos), roda o `faca-voce-visionario.ts`, atualiza a linha do Visionário no `catalogo-cursos.json` e formata os JSON. Não toca nas outras faixas, na apostila, no README do curso, no `modulos.md` nem no `fontes.md`. Se a frase mudada é citada no Rever do jogo, o `checar.py` acusa: troque o `rever` da aula na fonte e rode o `rever_no_core.py`, que leva o texto para `packages/core/src/activity-games/explorador/rever-do-visionario.ts`. O Realizador parte dos protótipos (`AULAS_VISIONARIO_BASE`) e não muda com isso. O jogo de cada aula (o caso próprio do Visionário) está em `packages/core/src/activity-games/explorador/wv1-casos.ts` a `wv8-casos.ts`.
@@ -103,7 +103,7 @@ Cada frase é dita com a voz de quem fala. A Helena grava o clipe inteiro com a 
 
 ## Elenco e figurino
 
-O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2d/edisvg/`) já tem a Helena e o Dedé e a Debinha na versão Visionário (15 a 17 anos), de frente, com rig completo, e o Zappy na arte oficial. Como manda a [identidade dos personagens](../../../matematica-olimpica/IDENTIDADE-E-PERSONAGENS.md), são adolescentes mais velhos, reconhecíveis, com postura e contexto adequados à autonomia do perfil: a identidade é o rosto, o cabelo e os óculos, mais a cor-assinatura (azul e tênis vermelho no Dedé, rosa na Debinha). O figurino é uma camada do rig e muda pela idade, pelo sexo e pela função da cena (jaqueta e blazer, uniforme do Ensino Médio, roupa de trabalho ou de treino); o cabelo e os óculos nunca mudam.
+O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2d/edisvg/`) já tem a Helena e o Dedé e a Debinha na versão Visionário (15 a 17 anos), de frente, com rig completo, e o Zappy na arte oficial. Como manda a [identidade dos personagens](../../../../aulas-interativas-tecnico/matematica-olimpica/IDENTIDADE-E-PERSONAGENS.md), são adolescentes mais velhos, reconhecíveis, com postura e contexto adequados à autonomia do perfil: a identidade é o rosto, o cabelo e os óculos, mais a cor-assinatura (azul e tênis vermelho no Dedé, rosa na Debinha). O figurino é uma camada do rig e muda pela idade, pelo sexo e pela função da cena (jaqueta e blazer, uniforme do Ensino Médio, roupa de trabalho ou de treino); o cabelo e os óculos nunca mudam.
 
 | Figurino | Quem | Roupa | Aulas | Situação no acervo |
 | --- | --- | --- | --- | --- |

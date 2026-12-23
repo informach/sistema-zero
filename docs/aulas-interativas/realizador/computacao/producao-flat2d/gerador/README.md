@@ -40,7 +40,7 @@ Editar um roteiro, um manifesto ou um arquivo de voz à mão sem mudar a fonte f
 
 ```sh
 cd docs/aulas-interativas-tecnico/computacao-adultos && python -X utf8 gerar.py && cd -
-node_modules/.bin/biome format --write docs/aulas-interativas/pais/computacao docs/aulas-interativas/educadores/computacao docs/aulas-interativas/computacao/_producao/catalogo-nativo.json
+node_modules/.bin/biome format --write docs/aulas-interativas/pais/computacao docs/aulas-interativas/professores/computacao docs/aulas-interativas-tecnico/computacao/_producao/catalogo-nativo.json
 ```
 
 A conferência delas é `bun test docs/aulas-interativas-tecnico/computacao-adultos/formacoes.test.ts`. A estrutura deste gerador é a mesma do da [Computação do Visionário](../../../../visionario/computacao/producao-flat2d/gerador/README.md).

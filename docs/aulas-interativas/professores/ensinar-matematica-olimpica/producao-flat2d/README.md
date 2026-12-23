@@ -14,18 +14,18 @@ Curso para professores e educadores que preparam turmas de 5 a 17 anos: 10 aulas
 
 ## A fonte: fala e folha juntas
 
-A fala e a folha do storyboard nascem juntas, frase a frase, em [`professores_video/`](../../../matematica-olimpica/producao/professores_video/__init__.py) (`m1.py` aulas 1 a 5, `m2.py` aulas 6 a 10). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. `Z(...)` é a fala do Zappy e `V(...)`, a do Dedé ou da Debinha da turma, cada um com a própria voz. O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos; o `praticas-adultos/gerar.ts` põe as duas práticas do Faça você (`praticas-adultos/professores.txt`). Para mudar uma frase, uma cena ou uma prática:
+A fala e a folha do storyboard nascem juntas, frase a frase, em [`professores_video/`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/professores_video/__init__.py) (`m1.py` aulas 1 a 5, `m2.py` aulas 6 a 10). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. `Z(...)` é a fala do Zappy e `V(...)`, a do Dedé ou da Debinha da turma, cada um com a própria voz. O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos; o `praticas-adultos/gerar.ts` põe as duas práticas do Faça você (`praticas-adultos/professores.txt`). Para mudar uma frase, uma cena ou uma prática:
 
 ```powershell
-# 1. editar o segmento em docs/aulas-interativas/matematica-olimpica/producao/professores_video/mN.py
-#    ou a prática em docs/aulas-interativas/matematica-olimpica/producao/praticas-adultos/professores.txt
+# 1. editar o segmento em docs/aulas-interativas-tecnico/matematica-olimpica/producao/professores_video/mN.py
+#    ou a prática em docs/aulas-interativas-tecnico/matematica-olimpica/producao/praticas-adultos/professores.txt
 $env:PYTHONIOENCODING = "utf-8"
-python docs/aulas-interativas/matematica-olimpica/producao/gerar_conteudo.py --faixa professores
+python docs/aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py --faixa professores
 python docs/aulas-interativas/professores/ensinar-matematica-olimpica/producao-flat2d/storyboards.py
 bunx biome format --write docs/aulas-interativas/professores/ensinar-matematica-olimpica/producao-flat2d/cenas.json
 python docs/aulas-interativas/professores/ensinar-matematica-olimpica/producao-flat2d/conferir.py
 # só conferir, sem escrever:
-python docs/aulas-interativas/matematica-olimpica/producao/gerar_conteudo.py --faixa professores --check
+python docs/aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py --faixa professores --check
 ```
 
 O `--faixa professores` regera só este curso (curso-editorial, roteiros, falas e manifestos), roda o `praticas-adultos/gerar.ts`, atualiza a linha dos professores no `catalogo-cursos.json` e formata os JSON. Não toca nas faixas das crianças, no curso para pais, na apostila, no README do curso, no `modulos.md` nem no `fontes.md`.

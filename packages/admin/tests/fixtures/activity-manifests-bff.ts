@@ -31,7 +31,7 @@ const activityExport = await import(
 )
 const file = await Bun.file(
   new URL(
-    '../../../../docs/aulas-interativas/manifestos-bibliotecas/bibliotecas/missao-saber-explorador.json',
+    '../../../../docs/aulas-interativas/explorador/bibliotecas/missao-saber/missao-saber-explorador.json',
     import.meta.url,
   ),
 ).json()

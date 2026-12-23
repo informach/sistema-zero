@@ -42,7 +42,7 @@ from zappy_no_video import POSES as POSES_DO_ZAPPY, conferir_criancas, conferir_
 
 CURSO = storyboards.CURSO
 ROOT = storyboards.ROOT
-PRATICAS = ROOT / 'docs/aulas-interativas/matematica-olimpica/producao/praticas-adultos/professores.txt'
+PRATICAS = ROOT / 'docs/aulas-interativas-tecnico/matematica-olimpica/producao/praticas-adultos/professores.txt'
 SIMULADO = ROOT / 'docs/aulas-interativas-tecnico/avaliacoes-adultas/matematica-educadores.txt'
 N_PRATICAS = 20
 erros = []

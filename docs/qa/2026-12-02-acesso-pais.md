@@ -32,4 +32,4 @@ O CI geral de staging é independente da candidata aprovada em produção. As ro
 
 ## Vídeos de A Chave do Farol
 
-A troca dos 19 vídeos permanece concluída nos quatro contextos (staging/produção, Kids/adulto), com capas, durações, legendas e Zappy conferidos. A publicação acima inclui e preserva o sincronizador corrigido de legendas do Admin. [Relatório da substituição](../aulas-interativas/faisca/desafio-primeiro-jogo/troca-videos-2026-12-02.md).
+A troca dos 19 vídeos permanece concluída nos quatro contextos (staging/produção, Kids/adulto), com capas, durações, legendas e Zappy conferidos. A publicação acima inclui e preserva o sincronizador corrigido de legendas do Admin. [Relatório da substituição](../aulas-interativas/arquivados/desafio-primeiro-jogo/troca-videos-2026-12-02.md).

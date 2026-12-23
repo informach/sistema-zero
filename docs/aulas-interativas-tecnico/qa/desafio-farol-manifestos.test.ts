@@ -32,7 +32,7 @@ function manifesto(name: string): LearningManifest {
     readFileSync(
       resolve(
         import.meta.dir,
-        `../../aulas-interativas/faisca/desafio-primeiro-jogo/desafio-${name}.manifesto.json`,
+        `../../aulas-interativas/arquivados/desafio-primeiro-jogo/desafio-${name}.manifesto.json`,
       ),
       'utf8',
     ),
@@ -113,7 +113,7 @@ describe('Desafio do Primeiro Jogo — A Chave do Farol', () => {
       readFileSync(
         resolve(
           import.meta.dir,
-          '../../aulas-interativas/faisca/desafio-primeiro-jogo/blocos.json',
+          '../../aulas-interativas/arquivados/desafio-primeiro-jogo/blocos.json',
         ),
         'utf8',
       ),
@@ -544,7 +544,7 @@ describe('Desafio do Primeiro Jogo — A Chave do Farol', () => {
       const script = readFileSync(
         resolve(
           import.meta.dir,
-          `../../aulas-interativas/faisca/desafio-primeiro-jogo/desafio-${name}.roteiro.md`,
+          `../../aulas-interativas/arquivados/desafio-primeiro-jogo/desafio-${name}.roteiro.md`,
         ),
         'utf8',
       )

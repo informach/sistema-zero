@@ -277,7 +277,7 @@ describe('desafios de peças do Missão Saber', () => {
         await readFile(
           resolve(
             import.meta.dirname,
-            '../../../docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/pecas',
+            '../../../docs/aulas-interativas-tecnico/manifestos-bibliotecas/expansao-missao-saber/pecas',
             file.path,
           ),
           'utf8',

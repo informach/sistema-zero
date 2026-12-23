@@ -24,7 +24,7 @@ import { parseActivityManifestJson } from '../src/activity-manifests/schemas'
 
 const folder = resolve(
   import.meta.dirname,
-  '../../../docs/aulas-interativas/faisca/educacao-financeira/nativo',
+  '../../../docs/aulas-interativas/faisca/bibliotecas/educacao-financeira/importacao',
 )
 const read = async (name: string) =>
   parseActivityManifestJson(
@@ -44,14 +44,17 @@ test('mesma biblioteca, mesmas 16 origens, só o baú é novo e os 17 jogos são
   expect(lib.activities).toHaveLength(17)
   const index = JSON.parse(
     await Bun.file(
-      resolve(folder, '../../../educacao-financeira/_producao/catalogo-nativo.json'),
+      resolve(
+        folder,
+        '../../../../../aulas-interativas-tecnico/educacao-financeira/_producao/catalogo-nativo.json',
+      ),
     ).text(),
   )
   const selected = index.libraries.filter((entry: { slug: string }) => entry.slug === lib.key)
   expect(selected).toHaveLength(1)
   expect(selected[0].activities).toBe(lib.activities.length)
   expect(selected[0].files).toEqual([
-    'docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-avancado-jogos-03.biblioteca.json',
+    'docs/aulas-interativas/faisca/bibliotecas/educacao-financeira/importacao/educacao-financeira-faisca-avancado-jogos-03.biblioteca.json',
   ])
   for (const prior of old.activities) {
     const current = lib.activities.find(

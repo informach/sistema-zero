@@ -1,11 +1,12 @@
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
-import { dirname, resolve } from 'node:path'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { dirname } from 'node:path'
 import {
   createMissaoSaberConversionBundle,
   missaoSaberConversionIndex,
   missaoSaberIndividualManifest,
   missaoSaberTrackIndex,
 } from '../../packages/core/src/missao-saber/converter'
+import { destinoDaMissaoSaber, manifestosDaMissaoSaber } from './destinos'
 import {
   formatMissaoSaberJson,
   manifestRoot,
@@ -38,7 +39,7 @@ const outputs = activityId
       { path: 'trilhas.json', value: missaoSaberTrackIndex(snapshot) },
     ]
 for (const output of outputs) {
-  const path = resolve(manifestRoot, output.path)
+  const path = destinoDaMissaoSaber(manifestRoot, output.path)
   const expected = formatMissaoSaberJson(output.value, path)
   if (check) {
     if ((await readFile(path, 'utf8')) !== expected)
@@ -50,15 +51,11 @@ for (const output of outputs) {
 }
 if (!activityId) {
   const expected = new Set(outputs.map((output) => output.path))
-  for (const folder of ['bibliotecas', 'avaliacoes-reservadas']) {
-    const existing = await readdir(resolve(manifestRoot, folder))
-    const extras = existing.filter(
-      (file) => file.endsWith('.json') && !expected.has(`${folder}/${file}`),
-    )
+  for (const collection of ['acervo', 'avaliacoes'] as const) {
+    const existing = await manifestosDaMissaoSaber(collection)
+    const extras = existing.filter((file) => !expected.has(file))
     if (extras.length)
-      throw new Error(
-        `Há partes antigas em ${folder}; confira antes de removê-las: ${extras.join(', ')}`,
-      )
+      throw new Error(`Há partes antigas; confira antes de removê-las: ${extras.join(', ')}`)
   }
   await writeMissaoSaberSkillLabels(snapshot, check)
 }

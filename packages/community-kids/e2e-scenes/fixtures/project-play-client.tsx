@@ -14,8 +14,8 @@ import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids
 import { createEmptyProject } from '@sistemazero/studio/project'
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import ilha from '../../../../docs/aulas-interativas/faisca/a-ilha-do-farol/ilha-aula-1.manifesto.json'
-import manifesto from '../../../../docs/aulas-interativas/faisca/cade-todo-mundo/cade-todo-mundo-aula-1.manifesto.json'
+import ilha from '../../../../docs/aulas-interativas/arquivados/a-ilha-do-farol/ilha-aula-1.manifesto.json'
+import manifesto from '../../../../docs/aulas-interativas/arquivados/cade-todo-mundo/cade-todo-mundo-aula-1.manifesto.json'
 
 const source = manifesto.blocks.find((block) => block.key === 'jogo-pronto')
 if (

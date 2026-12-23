@@ -24,7 +24,7 @@ reaproveitar os UUIDs de uma importação anterior.
 O teste `packages/core/tests/missao-saber-converter.test.ts` percorre os 3.308 itens, confere a
 equivalência das soluções e das devolutivas, o resultado de justificativa, a separação dos bancos,
 os limites, a cobertura e o ciclo de importação/exportação. A documentação de uso e os arquivos
-gerados ficam em `docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/`.
+gerados ficam em `docs/aulas-interativas-tecnico/manifestos-bibliotecas/expansao-missao-saber/acervo/`.
 
 `scripts/missao-saber/generate-review-queue.ts` compara a curadoria com todos os manifestos
 canônicos. `generate-classification-tables.ts` produz as tabelas de atividades, vínculos, questões

@@ -325,7 +325,7 @@ test('Educação Financeira usa a consulta da área e reserva a correção para 
       readFileSync(
         resolve(
           import.meta.dir,
-          '../../../../docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-avaliacao-parte-01.biblioteca.json',
+          '../../../../docs/aulas-interativas/realizador/bibliotecas/educacao-financeira/importacao/educacao-financeira-realizador-avaliacao-parte-01.biblioteca.json',
         ),
         'utf8',
       ),

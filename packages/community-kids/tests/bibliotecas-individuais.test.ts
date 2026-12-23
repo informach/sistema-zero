@@ -19,7 +19,7 @@ for (const faixa of ['faisca', 'explorador', 'construtor', 'inventor', 'arquitet
       const raiz = nivel === 'basico' && ['faisca', 'explorador', 'construtor'].includes(faixa)
       const dir = resolve(publicDir, 'computacao-' + faixa, raiz ? '.' : nivel)
       for (const arquivo of ['roteiro.json', 'jogos.js']) confira(resolve(dir, arquivo))
-      confira(resolve(docs, faixa, 'computacao/bibliotecas', nivel + '.json'))
+      confira(resolve(docs, faixa, 'bibliotecas/computacao', nivel + '.json'))
     })
   }
 }
@@ -35,7 +35,7 @@ test('Matemática permite testar o próprio percurso e registrar a conclusão se
       resolve(
         docs,
         faixa,
-        'matematica-olimpica/bibliotecas/importacao',
+        'bibliotecas/matematica-olimpica/importacao',
         'matematica-' + faixa + '-avancado-01.json',
       ),
     )

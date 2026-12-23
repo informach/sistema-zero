@@ -37,7 +37,7 @@ import { ilhaChecks } from './ilha-do-farol-criterios'
 import { ILHA_PARTES, montarProjetoIlha } from './ilha-do-farol-projeto'
 import { extrairPartesElevenLabs } from './roteiro-elevenlabs'
 
-const dir = resolve(import.meta.dirname, '../../aulas-interativas/faisca/a-ilha-do-farol')
+const dir = resolve(import.meta.dirname, '../../aulas-interativas/arquivados/a-ilha-do-farol')
 
 /** Examina números ensinados, não coordenadas de layout do Blockly nem dados internos de GLB. */
 function numerosVisiveis(value: unknown): number[] {

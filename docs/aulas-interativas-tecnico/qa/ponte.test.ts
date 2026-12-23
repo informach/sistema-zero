@@ -159,7 +159,7 @@ describe('manifestos da Ponte', () => {
         readFileSync(
           resolve(
             import.meta.dirname,
-            `../../aulas-interativas/faisca/poder-a-ponte-apressada/ponte-aula-${i + 1}.manifesto.json`,
+            `../../aulas-interativas/arquivados/poder-a-ponte-apressada/ponte-aula-${i + 1}.manifesto.json`,
           ),
           'utf8',
         ),

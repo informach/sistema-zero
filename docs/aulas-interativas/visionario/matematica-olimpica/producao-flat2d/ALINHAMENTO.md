@@ -111,4 +111,4 @@ São 17 dos 107 clipes, em 17 das 42 aulas, no máximo uma vez por aula: na aber
 - Texto da BNCC: `docs/referencias/bncc-habilidades.json` (BNCC 2018, habilidades do Ensino Médio `EM13MAT…` e dos anos do Fundamental), lido pelo `conferir.py`.
 - OBMEP: [regulamento da 21ª OBMEP, 2026](https://www.obmep.org.br/regulamento.htm) (itens 1.3, 2.5.2, 2.5.3, 4.1.1 e 5.1.1).
 - Canguru: [página oficial do Canguru de Matemática Brasil](https://www.cangurudematematicabrasil.com.br/) (níveis, quantidade de questões e quem pode participar).
-- Guia de Perfis Pedagógicos Sistema Zero, seção Visionário (Matemática) e parte comum; `docs/aulas-interativas/matematica-olimpica/PERFIS-E-DIDATICA.md`, seção Visionário.
+- Guia de Perfis Pedagógicos Sistema Zero, seção Visionário (Matemática) e parte comum; `docs/aulas-interativas-tecnico/matematica-olimpica/PERFIS-E-DIDATICA.md`, seção Visionário.

@@ -2,7 +2,7 @@
 
 Revisão solicitada depois do ajuste da Aula 2 de Cadê Todo Mundo?. Escopo: 37 aulas, incluindo os dois certificados, e 35 projetos ou entregas pela galeria. Aplicação nos arquivos locais; não houve importação, commit, push ou deploy nesta revisão.
 
-**Situação de gravação confirmada pelo responsável em 11/10/2026:** somente Cadê Todo Mundo? foi gravado. Farol, Nave, Corre, Dino! e O Jogo do Meu Jeito ainda serão gravados; as orientações abaixo servem à primeira gravação deles. Para adequar os vídeos existentes do Cadê a esta revisão, ajustar apenas os encerramentos das partes 3 e 4 da Aula 2, conforme o [roteiro com os pontos de corte](../../aulas-interativas/faisca/cade-todo-mundo/cade-todo-mundo-aula-2.roteiro.md). A revisão dos outros cursos não acrescentou mudanças aos vídeos do Cadê.
+**Situação de gravação confirmada pelo responsável em 11/10/2026:** somente Cadê Todo Mundo? foi gravado. Farol, Nave, Corre, Dino! e O Jogo do Meu Jeito ainda serão gravados; as orientações abaixo servem à primeira gravação deles. Para adequar os vídeos existentes do Cadê a esta revisão, ajustar apenas os encerramentos das partes 3 e 4 da Aula 2, conforme o [roteiro com os pontos de corte](../../aulas-interativas/arquivados/cade-todo-mundo/cade-todo-mundo-aula-2.roteiro.md). A revisão dos outros cursos não acrescentou mudanças aos vídeos do Cadê.
 
 ## Fluxo confirmado
 

@@ -36,7 +36,7 @@ test('inventário reproduz os arquivos locais sem confundir duas versões com at
       expect(d.tipo).toBe('desafio-do-dia')
       expect(d.quadro).toBeNull()
       expect(d.cobertura.find((b) => b.bloco === 'sz_g2d_set_opacity')?.opcionais).toEqual([
-        'faisca/cade-todo-mundo',
+        'arquivados/cade-todo-mundo',
       ])
     }
   }
@@ -45,9 +45,9 @@ test('fontes opcionais não comprovam repertório universal e cursos futuros nã
   expect(
     FONTES_LOCAIS.filter((f) => f.papel !== 'power' && f.papel !== 'extra').map((f) => f.pasta),
   ).toEqual([
-    'faisca/desafio-primeiro-jogo',
-    'faisca/a-ilha-do-farol',
-    'faisca/o-jardim-secreto',
+    'arquivados/desafio-primeiro-jogo',
+    'arquivados/a-ilha-do-farol',
+    'arquivados/o-jardim-secreto',
     'construtor/nave-contra-asteroides',
     'inventor/corre-dino',
   ])

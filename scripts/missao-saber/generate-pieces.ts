@@ -6,7 +6,7 @@ import { formatMissaoSaberJson, repositoryRoot } from './files'
 const check = process.argv.includes('--check')
 const root = resolve(
   repositoryRoot,
-  'docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/pecas',
+  'docs/aulas-interativas-tecnico/manifestos-bibliotecas/expansao-missao-saber/pecas',
 )
 const outputs = createActivityPiecesManifestFiles()
 for (const output of outputs) {

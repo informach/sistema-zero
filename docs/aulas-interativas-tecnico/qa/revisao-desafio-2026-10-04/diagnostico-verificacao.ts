@@ -22,7 +22,7 @@ function inspect(
     readFileSync(
       resolve(
         import.meta.dir,
-        `../../../aulas-interativas/faisca/desafio-primeiro-jogo/desafio-${day}.manifesto.json`,
+        `../../../aulas-interativas/arquivados/desafio-primeiro-jogo/desafio-${day}.manifesto.json`,
       ),
       'utf8',
     ),

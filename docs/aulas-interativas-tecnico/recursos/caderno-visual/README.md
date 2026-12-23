@@ -7,7 +7,7 @@ Referências prontas para copiar:
 - Gerador mais simples: [`../cade-todo-mundo/gerar-caderno.ts`](../cade-todo-mundo/gerar-caderno.ts), com o conteúdo em [`caderno-conteudo.json`](../cade-todo-mundo/caderno-conteudo.json).
 - Gerador mais completo (galerias, índice, temas por dia): [`../desafio-farol/gerar-caderno.ts`](../desafio-farol/gerar-caderno.ts).
 - Peças comuns: [`visual.ts`](visual.ts). Arte: [`arte/`](arte/).
-- PDFs de referência: `docs/aulas-interativas/faisca/cade-todo-mundo/passo-a-passo-do-projeto.pdf` e `docs/aulas-interativas/faisca/desafio-primeiro-jogo/passo-a-passo-do-projeto.pdf`. Um curso 3D na mesma receita: [`../ilha-farol/gerar-caderno.ts`](../ilha-farol/gerar-caderno.ts) (blocos do Jogo 3D e galerias com miniaturas dos modelos).
+- PDFs de referência: `docs/aulas-interativas/arquivados/cade-todo-mundo/passo-a-passo-do-projeto.pdf` e `docs/aulas-interativas/arquivados/desafio-primeiro-jogo/passo-a-passo-do-projeto.pdf`. Um curso 3D na mesma receita: [`../ilha-farol/gerar-caderno.ts`](../ilha-farol/gerar-caderno.ts) (blocos do Jogo 3D e galerias com miniaturas dos modelos).
 
 ## A ideia
 

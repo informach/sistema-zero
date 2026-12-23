@@ -6,7 +6,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.roundingPen import RoundingPen
 root=Path(__file__).resolve().parents[3]
-font=TTFont(root/'docs/aulas-interativas/educacao-financeira/_producao/fontes/Nunito-Bold.ttf')
+font=TTFont(root/'docs/aulas-interativas-tecnico/educacao-financeira/_producao/fontes/Nunito-Bold.ttf')
 gs=font.getGlyphSet()
 out=root/'art/aulas/estudio'
 out.mkdir(parents=True,exist_ok=True)

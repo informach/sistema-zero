@@ -17,7 +17,7 @@ import {
 
 const docs = resolve(
   import.meta.dirname,
-  '../../../docs/aulas-interativas/construtor/matematica-olimpica/bibliotecas',
+  '../../../docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica',
 )
 const read = (path: string) => readFile(resolve(docs, path), 'utf8')
 test('as 162 atividades do Intermediário distinguem os quatro laboratórios homônimos', async () => {

@@ -22,8 +22,8 @@ interface Manifest {
   }[]
 }
 const paths = [
-  'faisca/desafio-primeiro-jogo/desafio-dia-3',
-  'faisca/cade-todo-mundo/cade-todo-mundo-aula-2',
+  'arquivados/desafio-primeiro-jogo/desafio-dia-3',
+  'arquivados/cade-todo-mundo/cade-todo-mundo-aula-2',
   'construtor/nave-contra-asteroides/nave-contra-asteroides-dia-5',
   'inventor/corre-dino/corre-dino-aula-13',
   'construtor/o-jogo-do-meu-jeito/meu-jeito-aula-08',

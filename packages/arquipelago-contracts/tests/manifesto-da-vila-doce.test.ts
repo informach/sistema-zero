@@ -8,9 +8,9 @@ const manifesto = ManifestoDeDesafiosSchema.parse(
   ).json(),
 )
 const cursos = [
-  'faisca/desafio-primeiro-jogo',
-  'faisca/a-ilha-do-farol',
-  'faisca/o-jardim-secreto',
+  'arquivados/desafio-primeiro-jogo',
+  'arquivados/a-ilha-do-farol',
+  'arquivados/o-jardim-secreto',
   'construtor/nave-contra-asteroides',
   'inventor/corre-dino',
 ]

@@ -22,7 +22,7 @@ import { parseProjectFilesFromParts } from '../../../packages/studio/src/parsers
 import { jardimChecks } from './jardim-criterios'
 import { JARDIM_ETAPAS, montarProjetoJardim } from './jardim-projeto'
 
-const dir = resolve(import.meta.dirname, '../../aulas-interativas/faisca/o-jardim-secreto')
+const dir = resolve(import.meta.dirname, '../../aulas-interativas/arquivados/o-jardim-secreto')
 function types(v: unknown, found = new Set<string>()): Set<string> {
   if (!v || typeof v !== 'object') return found
   if ('type' in v && typeof v.type === 'string' && v.type.startsWith('sz_')) found.add(v.type)

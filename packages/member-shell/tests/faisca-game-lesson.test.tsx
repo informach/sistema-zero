@@ -72,7 +72,7 @@ describe('o jogo da Faísca dentro da aula', () => {
 })
 
 test('Oficina do Bairro também serve às formações com leitura e sem vídeo', () => {
-  for (const role of ['pais', 'educadores']) {
+  for (const role of ['pais', 'professores']) {
     const doc = JSON.parse(
       readFileSync(
         import.meta.dir +

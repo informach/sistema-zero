@@ -6,7 +6,7 @@
  * Estúdio e do caderno. Só as partes com vídeo têm capa (o quiz do fim de cada aula não tem vídeo).
  *
  * Gera um HTML por capa em tmp/capas-moedas; `renderizar-capas.py` fotografa cada um em 1672 × 941 e
- * grava os PNG em docs/aulas-interativas/faisca/poder-moedas-no-caminho/capas-das-aulas.
+ * grava os PNG em docs/aulas-interativas/arquivados/poder-moedas-no-caminho/capas-das-aulas.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'

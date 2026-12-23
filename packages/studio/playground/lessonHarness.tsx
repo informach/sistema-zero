@@ -20,8 +20,8 @@ import {
  * disto entra no pacote da lista inicial.
  */
 const MANIFESTOS = import.meta.glob<{ default: unknown }>([
-  '../../../docs/aulas-interativas/faisca/cade-todo-mundo/*.manifesto.json',
-  '../../../docs/aulas-interativas/faisca/desafio-primeiro-jogo/*.manifesto.json',
+  '../../../docs/aulas-interativas/arquivados/cade-todo-mundo/*.manifesto.json',
+  '../../../docs/aulas-interativas/arquivados/desafio-primeiro-jogo/*.manifesto.json',
   '../../../docs/aulas-interativas/faisca/criacao-de-jogos/*/*.manifesto.json',
 ])
 

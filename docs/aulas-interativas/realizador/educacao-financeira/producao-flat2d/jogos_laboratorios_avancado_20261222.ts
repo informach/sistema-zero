@@ -25,7 +25,7 @@
 //
 // Ordem: jogos_dicas_avancado_20261222.ts, exemplos_avancado_20261222.ts e este. Rodar da raiz:
 //   bun docs/aulas-interativas/realizador/educacao-financeira/producao-flat2d/jogos_laboratorios_avancado_20261222.ts
-// Depois: bun docs/aulas-interativas/educacao-financeira/_producao/bibliotecas/gerar-jogos.ts (jogos-03 e vozes).
+// Depois: bun docs/aulas-interativas/realizador/bibliotecas/educacao-financeira/gerar-jogos.ts (jogos-03 e vozes).
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { escalaDoLaboratorioDoRealizador } from '../../../../../packages/core/src/activity-games/realizador-laboratorios'

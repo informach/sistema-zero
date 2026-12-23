@@ -78,8 +78,8 @@ Os mecanismos são os do contrato: **barra em escala fixa** (a meta, o preço, a
 
 ## Ligação com o Faça você
 
-- **Aulas 1 a 14:** os clipes 1 e 2 do Realizador terminam montando dois casos e pedindo um palpite. O Faça você destas aulas resolve exatamente esses dois casos, com os mesmos dados ([praticas-adultos/fundamentos.py](../../../educacao-financeira/_producao/praticas-adultos/fundamentos.py), a partir do Faça você do Realizador). O Em casa vem entre os vídeos e a prática e não diz nenhum número dos dois casos (o `conferir.py` recusa). A instrução do segundo momento repete o convite do Em casa (coluna da família de `praticas-adultos/mediacao.txt`).
-- **Aulas 15 a 20:** dois casos de acompanhamento por aula ([praticas-adultos/responsaveis.txt](../../../educacao-financeira/_producao/praticas-adultos/responsaveis.txt)), sempre numa situação diferente das do vídeo; o vídeo ensina o princípio e a atividade pede que a pessoa o aplique. O `conferir.py` recusa, na fala, a resposta de cada caso.
+- **Aulas 1 a 14:** os clipes 1 e 2 do Realizador terminam montando dois casos e pedindo um palpite. O Faça você destas aulas resolve exatamente esses dois casos, com os mesmos dados ([praticas-adultos/fundamentos.py](../../../../aulas-interativas-tecnico/educacao-financeira/_producao/praticas-adultos/fundamentos.py), a partir do Faça você do Realizador). O Em casa vem entre os vídeos e a prática e não diz nenhum número dos dois casos (o `conferir.py` recusa). A instrução do segundo momento repete o convite do Em casa (coluna da família de `praticas-adultos/mediacao.txt`).
+- **Aulas 15 a 20:** dois casos de acompanhamento por aula ([praticas-adultos/responsaveis.txt](../../../../aulas-interativas-tecnico/educacao-financeira/_producao/praticas-adultos/responsaveis.txt)), sempre numa situação diferente das do vídeo; o vídeo ensina o princípio e a atividade pede que a pessoa o aplique. O `conferir.py` recusa, na fala, a resposta de cada caso.
 
 ## Ordem de produção
 

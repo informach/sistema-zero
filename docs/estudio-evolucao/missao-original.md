@@ -110,8 +110,8 @@ Antes de alterar qualquer interface ou bloco, examine:
 
 Comece pelas pastas:
 
-- `docs/aulas-interativas/faisca/cade-todo-mundo/`
-- `docs/aulas-interativas/faisca/desafio-primeiro-jogo/`
+- `docs/aulas-interativas/arquivados/cade-todo-mundo/`
+- `docs/aulas-interativas/arquivados/desafio-primeiro-jogo/`
 - `docs/aulas-interativas-tecnico/`
 
 Não confunda alterações planejadas nos roteiros com vídeos realmente gravados ou publicados. Se alguma gravação não estiver acessível, registre essa lacuna; não presuma seu conteúdo.

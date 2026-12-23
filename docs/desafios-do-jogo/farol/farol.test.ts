@@ -20,8 +20,8 @@ const raiz = new URL('../../aulas-interativas/', import.meta.url)
 /** Os blocos dos três postos de blocos (Lenda, lacunas de 01/11/2026): Faísca, Construtor e Inventor. */
 const blocosDosTresPostos = new Set(
   [
-    'faisca/desafio-primeiro-jogo',
-    'faisca/o-jardim-secreto',
+    'arquivados/desafio-primeiro-jogo',
+    'arquivados/o-jardim-secreto',
     'construtor/nave-contra-asteroides',
     'construtor/o-jogo-do-meu-jeito',
     'inventor/corre-dino',

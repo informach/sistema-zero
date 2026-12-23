@@ -49,7 +49,7 @@ promovido de novo, porque a próxima promoção substitui.
 ## Etapa 0: os arquivos do curso no repositório
 
 Cada curso tem uma pasta em `docs/aulas-interativas/<app>/<curso>/` (por exemplo
-`faisca/o-jardim-secreto/`). O que cada arquivo é e onde ele entra no cadastro:
+`arquivados/o-jardim-secreto/`). O que cada arquivo é e onde ele entra no cadastro:
 
 | Arquivo | O que é | Onde entra |
 | --- | --- | --- |
@@ -359,7 +359,7 @@ Defina uma vez (PowerShell):
 
 ```powershell
 $curso = '--ambiente', 'staging', '--publico', 'kids', '--curso', 'jornada-faisca-missao'
-$arquivos = '--videos', 'C:/Users/<você>/Downloads/O Jardim Secreto/Finalizadas', '--capas', 'docs/aulas-interativas/faisca/o-jardim-secreto/capas-das-aulas'
+$arquivos = '--videos', 'C:/Users/<você>/Downloads/O Jardim Secreto/Finalizadas', '--capas', 'docs/aulas-interativas/arquivados/o-jardim-secreto/capas-das-aulas'
 ```
 
 1. **Inspecionar** (só leitura): o curso pelo slug, as aulas na ordem da grade e o vídeo de cada

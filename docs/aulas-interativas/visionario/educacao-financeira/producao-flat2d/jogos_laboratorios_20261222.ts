@@ -19,7 +19,7 @@
 // Idempotente: parte sempre do retrato. `--dry` só mostra; `--capturar` tira o retrato (só se não existe).
 //
 // Rodar da raiz: bun docs/aulas-interativas/visionario/educacao-financeira/producao-flat2d/jogos_laboratorios_20261222.ts
-// Depois: bun docs/aulas-interativas/educacao-financeira/_producao/bibliotecas/gerar-jogos.ts (jogos-03 e vozes).
+// Depois: bun docs/aulas-interativas/visionario/bibliotecas/educacao-financeira/gerar-jogos.ts (jogos-03 e vozes).
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {

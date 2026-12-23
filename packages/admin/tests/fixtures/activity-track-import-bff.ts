@@ -20,7 +20,7 @@ const { activityTrackImport } = await import('../../src/server/activity-track-im
 const full = ActivityTrackImportIndexSchema.parse(
   await Bun.file(
     new URL(
-      '../../../../docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/trilhas.json',
+      '../../../../docs/aulas-interativas-tecnico/manifestos-bibliotecas/expansao-missao-saber/acervo/trilhas.json',
       import.meta.url,
     ),
   ).json(),

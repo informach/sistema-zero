@@ -174,7 +174,7 @@ describe('manifestos dos símbolos', () => {
         readFileSync(
           resolve(
             import.meta.dirname,
-            `../../aulas-interativas/faisca/poder-o-bau-dos-simbolos/simbolos-aula-${i + 1}.manifesto.json`,
+            `../../aulas-interativas/arquivados/poder-o-bau-dos-simbolos/simbolos-aula-${i + 1}.manifesto.json`,
           ),
           'utf8',
         ),

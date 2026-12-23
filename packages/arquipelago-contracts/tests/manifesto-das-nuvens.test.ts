@@ -18,13 +18,11 @@ const manifesto = ManifestoDeDesafiosSchema.parse(
  * nessas pastas só pode AMPLIAR o que vale aqui, nunca tirar um bloco que o pacote já usa.
  */
 const POSTOS_ATE_AS_NUVENS = [
-  'faisca',
+  'arquivados',
   'construtor',
   'inventor',
   'explorador',
-  'mestre',
   'arquiteto',
-  'genio',
 ]
 const aulas = fileURLToPath(new URL('../../../docs/aulas-interativas/', import.meta.url))
 const cursos: string[] = []

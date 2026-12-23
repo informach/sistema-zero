@@ -16,7 +16,7 @@ import { parseActivityManifestJson } from '../src/activity-manifests/schemas'
 
 const file = resolve(
   import.meta.dirname,
-  '../../../docs/aulas-interativas/faisca/matematica-olimpica/bibliotecas/importacao/matematica-faisca-basico-02.json',
+  '../../../docs/aulas-interativas/faisca/bibliotecas/matematica-olimpica/importacao/matematica-faisca-basico-02.json',
 )
 
 test('o manifesto 02 da Faísca básico está em dia com o catálogo dos jogos', async () => {
@@ -58,7 +58,7 @@ test('cada jogo vira um rascunho publicável, com rodadas estritas e sem soluç�
 
 const intermediarioFile = resolve(
   import.meta.dirname,
-  '../../../docs/aulas-interativas/faisca/matematica-olimpica/bibliotecas/importacao/matematica-faisca-intermediario-02.json',
+  '../../../docs/aulas-interativas/faisca/bibliotecas/matematica-olimpica/importacao/matematica-faisca-intermediario-02.json',
 )
 
 test('o manifesto 02 da Faísca intermediário está em dia e cada jogo vira um rascunho publicável', async () => {
@@ -97,7 +97,7 @@ test('o manifesto 02 da Faísca intermediário está em dia e cada jogo vira um 
 
 const avancadoFile = resolve(
   import.meta.dirname,
-  '../../../docs/aulas-interativas/faisca/matematica-olimpica/bibliotecas/importacao/matematica-faisca-avancado-02.json',
+  '../../../docs/aulas-interativas/faisca/bibliotecas/matematica-olimpica/importacao/matematica-faisca-avancado-02.json',
 )
 
 test('o manifesto do Avançado: em dia, 13 jogos publicáveis, nível avançado, sem solução na projeção', async () => {
