@@ -2154,68 +2154,146 @@
       "clipe": "video-6-ideia",
       "aula": 6,
       "titulo": "A casa do começo não é passo",
-      "duracaoEstimadaS": 48,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "tabuleiro-de-trilha",
-      "objetos": ["tabuleiro-de-trilha", "pino", "dado", "numeral-grande"],
+      "objetos": [
+        "tabuleiro-de-trilha",
+        "bandeira-do-comeco",
+        "pino",
+        "dado",
+        "numeral-grande",
+        "arco-de-pulo"
+      ],
       "planos": [
         {
-          "ancora": "A Debinha está jogando um jogo de trilha.",
-          "plano": "conjunto",
+          "ancora": "Oi! Hoje a Debinha escolheu um jogo de trilha!",
+          "plano": "proximo",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "ela tirou três no dado",
+          "ancora": "Este é o pino dela.",
           "plano": "superior",
-          "alvo": "dado",
+          "alvo": "pino",
           "transicao": "corte"
         },
         {
-          "ancora": "Mostre com o dedo: pule de casa em casa",
+          "ancora": "Ele está na casa do começo, do lado da bandeira.",
+          "plano": "detalhe",
+          "alvo": "casa-do-comeco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "A Debinha jogou o dado, e saiu três!",
+          "plano": "conjunto",
+          "alvo": "dado",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Em que casa ele vai parar? Aponte para ela.",
+          "plano": "superior",
+          "alvo": "trilha",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Posso contar a casa do começo?",
+          "plano": "medio-da-professora",
+          "alvo": "zappy",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "a casa onde o pino está não conta",
+          "plano": "detalhe",
+          "alvo": "casa-do-comeco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Vamos contar: um, dois, três.",
+          "plano": "superior",
+          "alvo": "pino",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "O pino parou na casa do cogumelo.",
+          "plano": "detalhe",
+          "alvo": "casa-de-chegada",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "o pino é o seu dedo!",
           "plano": "medio-da-professora",
           "alvo": "trilha",
           "transicao": "continuidade"
+        },
+        {
+          "ancora": "Pule três casas e conte cada pulo.",
+          "plano": "superior",
+          "alvo": "trilha",
+          "transicao": "corte"
         }
       ],
       "eventos": [
         {
-          "ancora": "A Debinha está jogando um jogo de trilha.",
-          "alvo": "cena",
-          "mecanismo": "aparecer",
-          "detalhe": "Debinha à mesa com o tabuleiro; Helena à esquerda."
-        },
-        {
-          "ancora": "A Debinha está jogando um jogo de trilha.",
+          "ancora": "Oi! Hoje a Debinha escolheu um jogo de trilha!",
           "alvo": "helena",
           "pose": "apresentar",
-          "expressao": "curiosa"
+          "expressao": "satisfeita"
         },
         {
-          "ancora": "A Debinha está jogando um jogo de trilha.",
+          "ancora": "Oi! Hoje a Debinha escolheu um jogo de trilha!",
           "alvo": "debinha-crianca",
-          "pose": "sentado"
+          "pose": "repouso"
         },
         {
-          "ancora": "ela tirou três no dado",
-          "alvo": "dado",
+          "ancora": "Este é o pino dela.",
+          "alvo": "pino",
           "mecanismo": "aparecer",
-          "detalhe": "Vista de cima desenhada para isso: a trilha de casas, o pino na casa do começo e o dado com três pintas."
+          "detalhe": "Vista de cima: oito casas grandes, cada uma com um desenho. O pino rosa está na casa da bandeira laranja."
         },
         {
-          "ancora": "ela tirou três no dado",
+          "ancora": "Este é o pino dela.",
           "alvo": "helena",
           "pose": "repouso"
         },
         {
-          "ancora": "Até onde o pino vai?",
+          "ancora": "Ele está na casa do começo, do lado da bandeira.",
+          "alvo": "casa-do-comeco",
+          "mecanismo": "contorno",
+          "detalhe": "Aproximar da casa do começo e da bandeira."
+        },
+        {
+          "ancora": "Ele está na casa do começo, do lado da bandeira.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "A Debinha jogou o dado, e saiu três!",
+          "alvo": "dado",
+          "mecanismo": "mover",
+          "detalhe": "A Debinha joga o dado, que quica na mesa e para com três pintas. Ela comemora.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "A Debinha jogou o dado, e saiu três!",
+          "alvo": "debinha-crianca",
+          "pose": "comemorar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "A Debinha jogou o dado, e saiu três!",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Em que casa ele vai parar? Aponte para ela.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
-          "pausaS": 3,
+          "pausaS": 4,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -2228,7 +2306,7 @@
           "ancora": "Posso contar a casa do começo?",
           "alvo": "zappy",
           "mecanismo": "aparecer",
-          "detalhe": "O Zappy aparece fora do tabuleiro, no canto, e fala."
+          "detalhe": "O Zappy fala ao lado do tabuleiro."
         },
         {
           "ancora": "Posso contar a casa do começo?",
@@ -2243,63 +2321,69 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "a casa onde o pino está não conta",
-          "alvo": "casa-do-comeco",
-          "mecanismo": "troca-estado",
-          "detalhe": "A casa do começo fica cinza e não ganha número."
-        },
-        {
-          "ancora": "a casa onde o pino está não conta",
-          "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "Cada pulo para a casa vizinha é um passo.",
-          "alvo": "primeiro-pulo",
-          "mecanismo": "trajeto",
-          "detalhe": "Um arco tracejado mostra um pulo, sem o pino sair.",
-          "manterOrigemVisivel": true
-        },
-        {
-          "ancora": "Cada pulo para a casa vizinha é um passo.",
-          "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "Um, dois, três.",
-          "alvo": "pino",
-          "mecanismo": "trajeto",
-          "detalhe": "O pino dá um pulo em arco a cada número; cada casa de chegada ganha o numeral.",
-          "manterOrigemVisivel": true,
-          "ocorrencia": 1
-        },
-        {
-          "ancora": "Um, dois, três.",
-          "alvo": "helena",
-          "pose": "contar-dedos",
-          "expressao": "atencao",
-          "ocorrencia": 1
-        },
-        {
-          "ancora": "três pulos, três passos",
-          "alvo": "casa-de-chegada",
-          "mecanismo": "contorno",
-          "detalhe": "O trajeto dos três pulos fica desenhado; a casa de chegada ganha contorno."
-        },
-        {
-          "ancora": "três pulos, três passos",
+          "ancora": "Boa pergunta, Zappy!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Mostre com o dedo: pule de casa em casa",
+          "ancora": "a casa onde o pino está não conta",
+          "alvo": "casa-do-comeco",
+          "mecanismo": "contorno",
+          "detalhe": "A casa da bandeira ganha contorno tracejado e continua sem número."
+        },
+        {
+          "ancora": "a casa onde o pino está não conta",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao",
-          "pausaS": 3,
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Cada pulo para a casa vizinha é um passo.",
+          "alvo": "primeiro-pulo",
+          "mecanismo": "trajeto",
+          "detalhe": "Um arco tracejado liga a bandeira à casa vizinha, sem o pino sair.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Cada pulo para a casa vizinha é um passo.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Vamos contar: um, dois, três.",
+          "alvo": "pino",
+          "mecanismo": "trajeto",
+          "detalhe": "O pino dá um pulo em arco a cada número; a casa de chegada ganha o numeral quando ele pousa.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Vamos contar: um, dois, três.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O pino parou na casa do cogumelo.",
+          "alvo": "casa-de-chegada",
+          "mecanismo": "contorno",
+          "detalhe": "O pino no cogumelo, com os três arcos e números visíveis."
+        },
+        {
+          "ancora": "O pino parou na casa do cogumelo.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "o pino é o seu dedo!",
+          "alvo": "helena",
+          "pose": "apontar-e",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Pule três casas e conte cada pulo.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 5,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -2307,46 +2391,84 @@
             "revelar": false,
             "somDeResposta": false
           }
-        },
-        {
-          "ancora": "Mostre com o dedo: pule de casa em casa",
-          "alvo": "debinha-crianca",
-          "pose": "apontar-d"
         }
       ],
-      "terminaEm": "a trilha com o trajeto de três pulos e a casa do começo sem número",
+      "terminaEm": "Debinha e Helena com o jogo de trilha, e a ideia de trocar as casas por pedras",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "Manter a casa inicial visível e sem número de passo. Desenhar um arco após cada chegada.",
+      "direcao": "Marcar a casa inicial com a bandeira e deixá-la sem número. Dar um pulo por número e desenhar o arco na chegada.",
       "locutor": "helena"
     },
     {
       "clipe": "video-6-exemplo",
       "aula": 6,
       "titulo": "Pedra por pedra",
-      "duracaoEstimadaS": 44,
+      "duracaoEstimadaS": 65,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-jardim"
       },
-      "cenario": "palco-do-jogo",
-      "objetos": ["pedra-do-jardim", "mao-de-helena"],
+      "cenario": "rio-de-pedras",
+      "objetos": [
+        "tabuleiro-de-trilha",
+        "pedra-do-rio",
+        "bandeira-do-comeco",
+        "placa-de-pezinhos",
+        "arco-de-pulo",
+        "numeral-grande"
+      ],
       "planos": [
         {
-          "ancora": "No jardim, tem uma fila de pedras",
-          "plano": "conjunto",
-          "alvo": "fila-de-pedras",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "dá para pular com o dedo e contar cada pulo",
+          "ancora": "No jogo de trilha, o pino andou de casa em casa.",
           "plano": "medio-da-professora",
-          "alvo": "mao-de-helena",
+          "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Onde o último pulo para, é ali que ela chega.",
+          "ancora": "Agora quem vai pular é a Debinha!",
           "plano": "conjunto",
           "alvo": "fila-de-pedras",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "na pedra do começo, do lado da bandeira",
+          "plano": "detalhe",
+          "alvo": "pedra-do-comeco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Três pezinhos! Vou dar três pulos!",
+          "plano": "proximo",
+          "alvo": "debinha-crianca",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Em que pedra ela vai contar o um? Aponte para ela.",
+          "plano": "conjunto",
+          "alvo": "fila-de-pedras",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "É nesta aqui, depois do primeiro pulo!",
+          "plano": "detalhe",
+          "alvo": "primeira-pedra",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Conte com a Debinha: um, dois, três.",
+          "plano": "conjunto",
+          "alvo": "debinha-crianca",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "dar um pulo para a pedra vizinha",
+          "plano": "detalhe",
+          "alvo": "um-espaco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "a placa mudou",
+          "plano": "conjunto",
+          "alvo": "placa",
           "transicao": "continuidade"
         },
         {
@@ -2358,57 +2480,68 @@
       ],
       "eventos": [
         {
-          "ancora": "No jardim, tem uma fila de pedras",
-          "alvo": "fila-de-pedras",
-          "mecanismo": "aparecer",
-          "detalhe": "Visual do jogo da aula 6: a fila de pedras no jardim, com Debinha na pedra do começo."
-        },
-        {
-          "ancora": "No jardim, tem uma fila de pedras",
+          "ancora": "No jogo de trilha, o pino andou de casa em casa.",
           "alvo": "helena",
           "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Agora quem vai pular é a Debinha!",
+          "alvo": "fila-de-pedras",
+          "mecanismo": "aparecer",
+          "detalhe": "O rio raso do jogo: seis pedras em fila, a Debinha dá um pulinho na primeira e a bandeira laranja está ao lado."
+        },
+        {
+          "ancora": "Agora quem vai pular é a Debinha!",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Agora quem vai pular é a Debinha!",
+          "alvo": "debinha-crianca",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "na pedra do começo, do lado da bandeira",
+          "alvo": "pedra-do-comeco",
+          "mecanismo": "contorno",
+          "detalhe": "Aproximar da pedra do começo e da bandeira, a mesma do tabuleiro."
+        },
+        {
+          "ancora": "na pedra do começo, do lado da bandeira",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "cada pezinho é um pulo",
+          "alvo": "placa",
+          "mecanismo": "contar",
+          "detalhe": "A placa do jogo, com a seta e três pezinhos que se acendem um de cada vez.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "cada pezinho é um pulo",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Três pezinhos! Vou dar três pulos!",
+          "alvo": "helena",
+          "pose": "escuta",
           "expressao": "curiosa"
         },
         {
-          "ancora": "No jardim, tem uma fila de pedras",
+          "ancora": "Três pezinhos! Vou dar três pulos!",
           "alvo": "debinha-crianca",
-          "pose": "repouso"
+          "pose": "falando",
+          "expressao": "descoberta"
         },
         {
-          "ancora": "dá para pular com o dedo e contar cada pulo",
-          "alvo": "mao-de-helena",
-          "mecanismo": "aparecer",
-          "detalhe": "A mão de Helena aparece ao lado da fila, sem pular."
-        },
-        {
-          "ancora": "dá para pular com o dedo e contar cada pulo",
-          "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "Onde o último pulo para, é ali que ela chega.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "A Debinha vai avançar dois espaços.",
-          "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "A Debinha vai avançar dois espaços.",
-          "alvo": "debinha-crianca",
-          "pose": "repouso"
-        },
-        {
-          "ancora": "Até onde ela chega? Mostre com o dedo.",
+          "ancora": "Em que pedra ela vai contar o um? Aponte para ela.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
-          "pausaS": 3,
+          "pausaS": 4,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -2418,9 +2551,74 @@
           }
         },
         {
-          "ancora": "Até onde ela chega? Mostre com o dedo.",
+          "ancora": "É nesta aqui, depois do primeiro pulo!",
+          "alvo": "primeira-pedra",
+          "mecanismo": "contorno",
+          "detalhe": "A pedra vizinha ganha contorno; a Debinha continua na do começo."
+        },
+        {
+          "ancora": "É nesta aqui, depois do primeiro pulo!",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Conte com a Debinha: um, dois, três.",
           "alvo": "debinha-crianca",
-          "pose": "pensar"
+          "mecanismo": "trajeto",
+          "detalhe": "Um pulo a cada número. Cada pulo deixa um arco com o seu numeral.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Conte com a Debinha: um, dois, três.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Três pulos, e ela chegou!",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Três pulos, e ela chegou!",
+          "alvo": "debinha-crianca",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "dar um pulo para a pedra vizinha",
+          "alvo": "um-espaco",
+          "mecanismo": "trajeto",
+          "detalhe": "Aproximar de um arco entre duas pedras vizinhas.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "dar um pulo para a pedra vizinha",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "a placa mudou",
+          "alvo": "placa",
+          "mecanismo": "troca-estado",
+          "detalhe": "A Debinha de volta no começo, sem arcos, e a placa com dois pezinhos."
+        },
+        {
+          "ancora": "a placa mudou",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Até onde ela chega? Mostre com o dedo.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -2429,9 +2627,9 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "Debinha na pedra do começo, nenhuma pedra numerada, com a Helena em plano médio ao lado do desafio",
+      "terminaEm": "Helena em plano médio ao lado do desafio: a Debinha na pedra do começo, a placa com dois pezinhos e nenhuma pedra marcada",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "Mostrar uma pedra de cada vez no exemplo e apagar todos os realces ao devolver a vez à Debinha.",
+      "direcao": "Explicar a placa de pezinhos antes dos pulos. Contar três pulos no exemplo e limpar tudo antes do desafio de dois.",
       "locutor": "helena"
     },
     {

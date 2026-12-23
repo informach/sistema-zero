@@ -114,6 +114,15 @@ O [pacote editável da aula 5](https://github.com/informach/sistema-zero-aulas-p
 - **Girou e continua quadrado**. Reapresente a pipa para quem voltou em outro dia. Gire o papel 45 graus em torno do centro, com a estrela presa ao mesmo canto. A fala do Zappy é um palpite. Espere a resposta antes da contagem. Compare figuras do mesmo tamanho e mostre a estrela na pipa pronta. Mantenha o triângulo de [a2-aulas.ts](../../../../../packages/core/src/activity-games/explorador/a2-aulas.ts) sem lados destacados. A Helena volta ao lado dele para convidar a criança a contar e procurar triângulos em outras posições.
 - Preserve as três esperas de cada parte, 22 s ao todo. Na primeira, procure a estrela, conte os lados e faça o gesto no ar. Na segunda, avalie o palpite do Zappy, encontre a estrela na pipa e conte os lados do triângulo.
 
+## Aula 6 · Do começo até o destino
+
+O [pacote editável da aula 6](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-6-2026-12-23T08-57-33-412Z-57e6eb.zip) contém o EdiAula e os dois EdiSVG. As [notas de câmera](aula-06.camera.json) acompanham as falas. São 3.811 quadros a 30 fps. O corte fica no quadro 1.919 (01:03,967), dentro de 3,15 s de silêncio.
+
+- **A casa do começo não é passo**. O pino da Debinha espera na casa da bandeira. O dado mostra três e a criança aponta a chegada antes de ver a contagem. O Zappy pergunta se a casa do começo conta. O pino pousa em cada número. Depois a criança refaz o caminho com o dedo.
+- **Pedra por pedra**. Reapresente o jogo de trilha e leve a ideia para o rio de [a2-passos.tsx](../../../../../packages/member-shell/src/components/activity-library/games/explorador/a2-passos.tsx). A bandeira laranja marca o começo nos dois lugares. Cada pezinho da placa vale um pulo. Mantenha a placa com dois pezinhos e a Debinha na primeira pedra ao passar para a atividade.
+- Reserve 4 e 5 segundos na primeira parte e 4 e 4 na segunda. Nos 17 segundos de participação, mantenha o quadro sem pistas novas.
+- Edite as artes em [arte_trilha.py](../../../../../scripts/cursos/estudio/arte_trilha.py) e as cenas em [receita_trilha.py](../../../../../scripts/cursos/estudio/receita_trilha.py). Os dois escrevem os SVGs e as receitas.
+
 ## Aula 7 · Peças que formam outra figura
 
 O [pacote editável da aula 7](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-7-2026-12-23T08-26-37-581Z-1789f2.zip) contém o EdiAula e os dois EdiSVG. As [notas de câmera](aula-07.camera.json) acompanham as falas. São 4.155 quadros a 30 fps. O corte fica no quadro 2.017 (01:07,233).
@@ -140,11 +149,12 @@ A [sala com tapete](../../../../../art/aulas/estudio/faisca-mat-sala.svg) e as p
 | `sala-tapete` | 1, 3, 11 e 12 (os dois de cada) | Tapete grande visto de frente e levemente de cima, sofá ao fundo, área livre para cadeirinhas, garagens, filas de carrinhos e bonecas |
 | `mesa-da-cozinha` | 4, 5, 8 e 10 (os dois de cada) | Mesa de madeira de frente, com cadeiras; e a **vista de cima** da mesma mesa, com a beirada reta (aula 8 usa a beirada como linha de partida) |
 | `lagoa-da-praca` | 2 (os dois) | Lagoa de frente com margem, ninho à direita e variação de fim de tarde com paleta mais quente |
-| `tabuleiro-de-trilha` | 6-ideia | Vista de cima desenhada para isso: trilha de 8 casas grandes em curva suave, a casa do começo marcada |
+| `tabuleiro-de-trilha` | 6-ideia | Vista de cima com oito casas grandes em curva, cada uma com um desenho, e a bandeira laranja na casa do começo. O mesmo tabuleiro aparece inclinado na mesa da sala |
+| `rio-de-pedras` | 6-exemplo | O rio raso do jogo, com seis pedras em fila, a bandeira laranja ao lado da primeira e a placa de pezinhos |
 | `quarto-do-dede` | 7 (os dois) | Quarto de frente e a vista de cima do canto do chão com o contorno tracejado do tapete de encaixe |
 | `pia-do-banheiro` | 9-ideia | Pia baixa com torneira, sabão e toalha à vista, espaço ao lado da toalha para o Zappy |
 | `jardim` | 9-exemplo | Jardim com arbusto e casulo pendurado; ao lado, a fileira de dias (quadrados grandes com sol ou nuvem, sem nome de dia escrito) |
-| `palco-do-jogo` | fim do clipe 2 das 12 aulas; 6-exemplo inteiro | O fundo claro do Faça você. Cada aula monta nele o caso do momento 1 com o visual do jogo (tabela abaixo) |
+| `palco-do-jogo` | fim do clipe 2 das 12 aulas | O fundo claro do Faça você. Cada aula monta nele o caso do momento 1 com o visual do jogo (tabela abaixo) |
 
 ### O palco do jogo em cada aula
 
@@ -174,7 +184,7 @@ Objetos grandes, contorno firme, cor nunca como única pista (a garagem azul tam
 - **Aula 3** usa garagens azul e amarela, seis carrinhos, ligações entre pares, marcação de sobras, seta de transferência, dois pratos e oito morangos.
 - **Aula 4** usa o ateliê, a bandeja, o fio, contas redondas e quadradas, molduras de três peças, notas musicais, mão e mesa em detalhe e as cartas de palma, toque e interrogação.
 - **Aula 5** usa as artes `faisca-mat-pipa-*.svg` da oficina, o papel com a estrela, as faixas de contagem, o dedo, as marcações de cantos, o caderno, o campo, a pipa e o triângulo do jogo.
-- **Aula 6**: `tabuleiro-de-trilha`, `pino`, `dado` (faces 1 a 6 em pintas), arco de pulo (trajeto), `pedra-do-jardim`, `mao-de-helena` (mão solta, para apontar sem o corpo).
+- **Aula 6** usa o tabuleiro de cima e na mesa, o pino, o dado com quatro desenhos do giro, a bandeira, os arcos, os numerais e o contorno em `faisca-mat-trilha-*.svg`. O rio, as pedras, a placa, os pezinhos e a Debinha de braços abertos ficam em `faisca-mat-rio-*.svg`.
 - **Aula 7** usa as artes `faisca-mat-tapete-*.svg` do quarto, piso, peças, contornos e dois tabuleiros. O fundo da atividade é `faisca-mat-pipa-jogo.svg`.
 - **Aula 8** usa as artes `faisca-mat-medir-*.svg` da massinha, da largada, das cobrinhas, dos blocos, das guias e dos dois pares de fitas. Reutiliza a cozinha de Computação, a mesa do ateliê e o fundo de jogo da aula 5.
 - **Aula 9**: `sabao`, `torneira`, `toalha`, `quadro-de-sequencia` (moldura), `casulo`, `borboleta`, `fileira-de-dias`, `adesivo-casulo`, `adesivo-borboleta`, `risquinho`, `figura-plantar`, `figura-regar`, `figura-broto`.
