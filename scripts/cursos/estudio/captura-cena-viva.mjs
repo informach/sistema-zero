@@ -588,7 +588,15 @@ async function capturar({ slug, gavetas, menus }) {
     )
   }
   for (const [tipo, campo, nome] of menus) {
-    await p.locator(`${MESA} g.${tipo}`).first().locator('.blocklyDropdownField').nth(campo).tap()
+    // O bloco de baixo mora dentro do de cima: vale só o campo que é do próprio bloco.
+    const bloco = p.locator(`${MESA} g.${tipo}`).first()
+    const campos = bloco.locator('.blocklyDropdownField')
+    const doBloco = await campos.evaluateAll(
+      (l, t) =>
+        l.flatMap((e, i) => (e.closest('.blocklyDraggable')?.classList.contains(t) ? [i] : [])),
+      tipo,
+    )
+    await campos.nth(doBloco[campo]).tap()
     await p.waitForTimeout(450)
     pecas[`menu-${nome}`] = await ler({ seletor: '.blocklyDropDownDiv' })
     await p.keyboard.press('Escape')

@@ -1,7 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 import { type RulesArtifact, validateRules } from '@sistemazero/core/multiplayer'
 import { familyRules } from '../../../../tests/multiplayer/fixtures'
-import { readPgzeroFramePresentation } from '../../../runtime/python/multiplayer/pgzeroFramePresentation'
+import {
+  readPgzeroFramePresentation,
+  readPygameFramePresentation,
+} from '../../../runtime/python/multiplayer/pgzeroFramePresentation'
 import { readTurtleFramePresentation } from '../../../runtime/python/multiplayer/turtleFramePresentation'
 import { pgzeroRules } from '../adapters/__fixtures__/pgzero/rules'
 import { PYTHON_PGZERO_PRESENTATION } from '../adapters/pythonPgzeroPresentation'
@@ -9,10 +12,16 @@ import {
   createPythonPgzeroRuntimeBridge,
   pythonPgzeroShapes,
 } from '../adapters/pythonPgzeroRuntimeBridge'
+import { PYTHON_PYGAME_PRESENTATION } from '../adapters/pythonPygamePresentation'
+import {
+  createPythonPygameRuntimeBridge,
+  pythonPygameShapes,
+} from '../adapters/pythonPygameRuntimeBridge'
 import { simulatorControls } from '../simulator/rulesControls'
 import { LabProblem } from './labInputs'
 import {
   labPgzeroPresentation,
+  labPygamePresentation,
   labPythonDescriptor,
   labPythonPresentation,
   labTurtlePresentation,
@@ -277,6 +286,101 @@ describe('laboratório do Multiplayer: Pygame Zero', () => {
       buttons: presentation.controls.keys,
     })
     expect(bridge.engineId).toBe('python-pgzero')
+    bridge.dispose()
+  })
+})
+
+describe('laboratório do Multiplayer: pygame-ce', () => {
+  function pygame(): RulesArtifact {
+    const checked = validateRules(pgzeroRules('cooperative'))
+    if (!checked.ok) throw new Error('Regras da nave inválidas.')
+    return checked.value
+  }
+
+  test('só a release com a marca do pygame-ce abre o pygame-ce, nunca a do Pygame Zero', async () => {
+    const { createStudioRuntimeCatalog, createStudioRuntimeRelease } = await import(
+      '@sistemazero/core/studio/runtime-catalog'
+    )
+    const { MULTIPLAYER_AUTHORING_VERSION } = await import(
+      '@sistemazero/core/multiplayer/compiler-contract'
+    )
+    const release = await createStudioRuntimeRelease({
+      manifestVersion: 1,
+      profileId: 'python-lab',
+      releaseId: 'r1',
+      programmingLanguage: 'python',
+      kinds: ['classic'],
+      modes: ['blocks', 'bridge'],
+      capabilities: ['edit', 'execute'],
+      extensions: [
+        { id: 'python-pygame', versions: ['1.0.0'] },
+        { id: 'python-pgzero', versions: ['1.0.0'] },
+        { id: 'multiplayer', versions: [MULTIPLAYER_AUTHORING_VERSION] },
+      ],
+      sourceTargets: ['browser'],
+      requiredBrowserFeatures: [],
+      artifacts: [{ path: 'frame.html', sha256: 'a'.repeat(64) }],
+      python: {
+        version: '3.14.2',
+        packages: [],
+        providedModules: [],
+        features: ['python-multiplayer-turtle-v1', 'python-multiplayer-pgzero-v1'],
+      },
+    } as never)
+    const catalog = await createStudioRuntimeCatalog({
+      releases: [release],
+      profiles: [
+        {
+          id: 'python-lab',
+          languages: ['python'],
+          kinds: ['classic'],
+          modes: ['blocks', 'bridge'],
+          levels: [],
+          releases: [{ id: 'r1', manifestSha256: release.manifestSha256 }],
+        },
+      ],
+    })
+    const runtime = {
+      profileId: 'python-lab',
+      releaseId: 'r1',
+      manifestSha256: release.manifestSha256,
+    }
+    // O recurso do Pygame Zero não serve ao pygame-ce: cada motor exige a execução protegida dele.
+    expect(pythonReleaseOpensMultiplayer(catalog, runtime, 'python-pgzero')).toBe(true)
+    expect(pythonReleaseOpensMultiplayer(catalog, runtime, 'python-pygame')).toBe(false)
+    expect(PYTHON_MULTIPLAYER_ENGINE_FEATURES['python-pygame']).toBe('python-multiplayer-pygame-v1')
+  })
+
+  test('a apresentação sai das regras, sem imagem, e passa na conferência do quadro protegido', () => {
+    const compiled = pygame()
+    const raw = labPygamePresentation(compiled)
+    const presentation = readPygameFramePresentation(raw, compiled)
+    expect(presentation.appearance).toHaveLength(compiled.entities.length)
+    for (const item of presentation.appearance) expect(item.image).toBeUndefined()
+    expect(presentation.controls.movement).toEqual({ action: 'move', arity: 2, axes: 2 })
+    expect(labPythonPresentation('python-pygame', compiled)).toBe(raw)
+    expect(labPythonDescriptor('python-pygame', '1.0.0', 'c'.repeat(64))).toMatchObject({
+      engineId: 'python-pygame',
+      language: 'python',
+      engineHash: 'c'.repeat(64),
+    })
+  })
+
+  test('a ponte do pygame-ce aceita a apresentação do laboratório sem recusar nenhum lote', () => {
+    const compiled = pygame()
+    const presentation = readPygameFramePresentation(labPygamePresentation(compiled), compiled)
+    const batches: unknown[] = []
+    const bridge = createPythonPygameRuntimeBridge({
+      target: { apply: (batch) => batches.push(batch), subscribeInput: () => () => {} },
+      definitions: compiled.entities.map((entity) => entity.id),
+      appearance: presentation.appearance,
+      shapes: pythonPygameShapes(compiled),
+      palette: presentation.palette,
+      descriptor: PYTHON_PYGAME_PRESENTATION,
+      controls: simulatorControls(compiled),
+      buttons: presentation.controls.keys,
+    })
+    expect(bridge.engineId).toBe('python-pygame')
     bridge.dispose()
   })
 })

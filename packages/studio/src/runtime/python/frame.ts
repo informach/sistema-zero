@@ -25,6 +25,7 @@ import {
 import { readPythonNativeFrameData } from './multiplayer/frameBootstrap'
 import {
   preparePgzeroFrameSession,
+  preparePygameFrameSession,
   prepareTurtleFrameSession,
 } from './multiplayer/turtleFrameSession'
 import { closePythonBootstrapPorts } from './multiplayer/workerBootstrap'
@@ -563,8 +564,12 @@ async function initialize(event: MessageEvent<unknown>) {
             focus,
             name: canvas === 'python-pygame' ? 'Pygame-ce' : 'Pygame Zero',
             pintaRegional,
-            // A camada da partida só no Pygame Zero (o pygame-ce usa o mesmo renderizador).
-            ...(canvas === 'python-pgzero' ? { presentation: true as const } : {}),
+            // A camada da partida: no Pygame Zero sempre; no pygame-ce (o mesmo renderizador,
+            // com a tela em pixels) só na execução protegida da partida, para a execução solo
+            // continuar com um canvas só.
+            ...(canvas === 'python-pgzero' || (canvas === 'python-pygame' && multiplayerData)
+              ? { presentation: true as const }
+              : {}),
             ...('mission' in value && value.mission === true ? { mission: true as const } : {}),
             onAudio: pgzeroAudio,
             takeEndedVoices: (limit) => audio.takeEnded(limit),
@@ -576,9 +581,11 @@ async function initialize(event: MessageEvent<unknown>) {
           if (multiplayerData) {
             // A execução protegida: o quadro é o dono da camada e da partida; nada vai ao
             // anfitrião além da porta da sala.
-            if (!roomPort || multiplayerData.engineId !== 'python-pgzero')
+            if (!roomPort || multiplayerData.engineId !== canvas)
               throw new Error('Não foi possível abrir os controles desta partida.')
-            multiplayer = preparePgzeroFrameSession({
+            multiplayer = (
+              canvas === 'python-pygame' ? preparePygameFrameSession : preparePgzeroFrameSession
+            )({
               initialization: multiplayerData.initialization,
               presentation: multiplayerData.presentation,
               identity,

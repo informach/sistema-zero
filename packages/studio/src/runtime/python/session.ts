@@ -14,8 +14,6 @@ import {
 } from '@sistemazero/core/studio/python-mission-observation'
 import {
   PYTHON_BACKGROUND_FOCUS_FEATURE,
-  PYTHON_MULTIPLAYER_PGZERO_FEATURE,
-  PYTHON_MULTIPLAYER_TURTLE_FEATURE,
   PYTHON_PROJECT_SPRITE_FRAME_FEATURE,
   supportsPythonSpriteDrawEvidence,
 } from '@sistemazero/core/studio/python-runtime-features'
@@ -45,6 +43,11 @@ import {
   samePythonExecutionIdentity,
 } from './frameProtocol'
 import type { PythonMultiplayerAdmission } from './multiplayer/admission'
+import {
+  isPythonNativeFrameEngine,
+  PYTHON_MULTIPLAYER_ENGINE_FEATURES,
+  PYTHON_MULTIPLAYER_ENGINE_NAMES,
+} from './multiplayer/engineFeatures'
 import { readPythonNativeFrameData } from './multiplayer/frameBootstrap'
 import {
   type PgzeroPresentationBatch,
@@ -582,22 +585,16 @@ export function preparePythonFrameSession(options: {
           // The engine comes from the validated snapshot; each one needs its own protected
           // execution in this distribution (the mark never opens an engine without it).
           const engine = pythonCanvasExtension(options.snapshot.configuration.extensions)
-          if (engine !== 'python-turtle' && engine !== 'python-pgzero')
+          if (!isPythonNativeFrameEngine(engine))
             throw new StudioRuntimeUnavailableError(
               'multiplayer-unsupported',
-              'Esta partida precisa do Turtle ou do Pygame Zero neste ambiente Python.',
+              'Esta partida precisa do Turtle, do Pygame Zero ou do pygame-ce neste ambiente Python.',
             )
-          const pgzeroEngine = engine === 'python-pgzero'
-          if (
-            !host.features.includes(
-              pgzeroEngine ? PYTHON_MULTIPLAYER_PGZERO_FEATURE : PYTHON_MULTIPLAYER_TURTLE_FEATURE,
-            )
-          )
+          const feature = PYTHON_MULTIPLAYER_ENGINE_FEATURES[engine]
+          if (!feature || !host.features.includes(feature))
             throw new StudioRuntimeUnavailableError(
               'multiplayer-unsupported',
-              pgzeroEngine
-                ? 'Atualize o ambiente Python para jogar esta partida com o Pygame Zero.'
-                : 'Atualize o ambiente Python para jogar esta partida com o Turtle.',
+              `Atualize o ambiente Python para jogar esta partida com ${PYTHON_MULTIPLAYER_ENGINE_NAMES[engine]}.`,
             )
           const prepared = await options.multiplayer.prepare(options.snapshot, identity, bootSignal)
           multiplayer = prepared.execution

@@ -63,7 +63,7 @@ pub fn validate_projected(program: &Program, data: &Data) -> Result<()> {
     for slot in &data.slots {
         ensure(ids.insert(slot.id) && slot.generation > 0)?;
         if let Some(e) = &slot.entity {
-            ensure(e.transform_epoch > 0)?;
+            ensure(e.transform_epoch > 0 && e.measured_epoch <= e.transform_epoch)?;
             let d = program.definition(&e.definition)?;
             ensure(e.handle.id == slot.id && e.handle.generation == slot.generation)?;
             ensure(e.owner.is_some() == (d.owner == b::EntityDefinitionOwner::Player))?;

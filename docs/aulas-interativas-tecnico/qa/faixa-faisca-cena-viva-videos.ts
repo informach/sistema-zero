@@ -727,8 +727,8 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Ele só pode pular quando a Debinha toca no ombro dele.',
             'próximo',
-            'O ombro do Dedé ganha um contorno claro.',
-            [h('apontar-d')],
+            'A câmera chega nos dois. O ombro do Dedé ganha um contorno claro.',
+            [],
             'Dedé e Debinha',
             'o combinado',
             ['ombro', 'contorno-progressivo'],
@@ -766,7 +766,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Fica parado, esperando.',
             'conjunto',
-            'O Dedé segue parado e pisca.',
+            'O Dedé segue parado. Em “Tocou”, a Debinha encosta no ombro e ele pula; em “Não tocou”, ela está longe e ele fica parado.',
             [h('apresentar')],
             'quintal',
             'síntese',
@@ -804,8 +804,8 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'O que será que ele faz?',
             'próximo',
-            'O gato continua parado. **Pausa de 2 s.**',
-            [h('escuta', 2)],
+            'O contorno some e o gato continua parado até o fim. O jogo vem logo abaixo do vídeo.',
+            [h('escuta')],
             'palco',
             'prever',
             undefined,
@@ -898,7 +898,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'o gato já está nele.',
             'detalhe',
-            'O gatinho dentro do bloco e o gato do palco pulsam juntos.',
+            'O gato do palco ganha um contorno e, em “nele”, o contorno passa para o gatinho dentro do bloco.',
             [],
             'mesa',
             'ligar bloco e personagem',
@@ -1040,7 +1040,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'ele encaixa embaixo do Pular.',
             'próximo',
-            'O espaço embaixo do Pular pulsa. A mão toca no Som, e ele encaixa ali.',
+            'A mão toca no Som. Ele encaixa embaixo do Pular e ganha um contorno.',
             [],
             'Ao tocar e Pular',
             'encaixe',
@@ -1182,7 +1182,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Tem feliz, triste, brava e surpresa.',
             'detalhe',
-            'O menu das carinhas; cada uma acende quando é falada. Nenhuma fica escolhida.',
+            'O bloco da Carinha já está na mesa, com o menu aberto. Cada carinha ganha um contorno quando é falada. Nenhuma fica escolhida.',
             [],
             'menu',
             'conhecer as opções',
@@ -1192,7 +1192,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'aparecem outros sons: o sino e o bicho.',
             'detalhe',
-            'O menu dos sons; a palma, o sino e o bicho, com o desenho de cada um. Nenhum som toca.',
+            'A mão toca na palma do Som e o menu abre. O sino e o bicho ganham um contorno, um por vez. Nenhum som toca.',
             [],
             'menu',
             'conhecer as opções',
@@ -1202,7 +1202,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Posso escolher qualquer um?',
             'conjunto',
-            'O Zappy chega voando perto da Helena, longe dos menus, e pergunta.',
+            'O Estúdio sai. O Zappy chega voando perto da Helena e pergunta.',
             [[ZAPPY, 'falando']],
             'menus',
             'a pergunta que a criança faria',
@@ -1210,8 +1210,8 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'como vai ficar quando você tocar nele?',
             'conjunto',
-            'O gato parado no palco, sem carinha nova. **Pausa de 3 s.**',
-            [h('escuta', 3), [ZAPPY, 'pensando']],
+            'A Helena ao lado do Estúdio. O gato parado no palco, sem carinha nova. **Pausa de 3 s.**',
+            [h('escuta', 3)],
             'tudo',
             'escolher',
             undefined,
@@ -1372,8 +1372,8 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'siga o caminho dele com o dedo.',
             'próximo',
-            'O contorno passa para o gato, no começo do caminho. Ele não anda. **Pausa de 2 s.**',
-            [h('escuta', 2)],
+            'O contorno passa para o gato, no começo do caminho. Ele fica parado até a troca de parte.',
+            [h('escuta')],
             'estrela',
             'o que observar',
             ['gato', 'contorno-progressivo'],
@@ -1791,7 +1791,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Eu toco em uma setinha e escolho outra.',
             'detalhe',
-            'A mão toca na seta do primeiro bloco; o menu abre e fica aberto, sem escolha.',
+            'A mão toca na seta do primeiro bloco e escolhe a seta para cima.',
             [],
             'os outros blocos',
             'lembrar o gesto sem entregar o caminho',
@@ -1801,7 +1801,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Agora é a sua vez!',
             'conjunto',
-            'O menu fecha sem escolha. A mesa tem os três Andar da criança. A Helena volta.',
+            'O menu fecha. Os três blocos ficam à vista.',
             [h('apresentar')],
             'palco',
             'passar a vez',
@@ -1811,7 +1811,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'mude as setas e',
             'detalhe',
-            'A mão toca a setinha do primeiro Andar: o menu abre e fecha. Depois faz o mesmo na do último. Nada fica escolhido.',
+            'A mão sai da frente. As setas mostram a tentativa para cima, para a direita e para cima.',
             [],
             'palco',
             'onde se muda o caminho',
@@ -1821,7 +1821,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'toque na bandeira verde. Se ele não chegar,',
             'conjunto',
-            'A mão toca a bandeira verde, em cima do jogo. O gato anda uma casa para o lado e para.',
+            'A mão toca a bandeira verde, em cima do jogo. O gato sobe, anda para a direita e sobe de novo. Ele para acima e à esquerda da estrela.',
             [],
             'mesa',
             'testar o caminho',
@@ -1831,7 +1831,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'olhe onde parou e mude mais uma.',
             'conjunto',
-            'Um contorno marca a casa onde o gato parou. Depois, a mão aponta a setinha do bloco seguinte.',
+            'Um contorno marca a casa onde o gato parou. A mão troca a última seta pela da direita e toca de novo na bandeira verde. O gato sobe e anda duas casas para a direita.',
             [],
             'estrela',
             'tentar de novo com calma',

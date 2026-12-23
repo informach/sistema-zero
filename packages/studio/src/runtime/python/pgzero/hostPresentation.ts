@@ -10,6 +10,7 @@
  * A animação é só desta tela: a pose mostrada desliza até a nova em pouco tempo (`glide`) ou pula
  * (`snap`, teleporte); o que vale para a partida é sempre a pose que o anfitrião mandou.
  */
+import { PygameNativeAppearanceError, readPygameNativeAppearance } from '../pygame/nativeAppearance'
 import {
   PGZERO_NATIVE_MODEL_LIMITS,
   PgzeroNativeAppearanceError,
@@ -113,6 +114,13 @@ export interface PgzeroHostPresentation {
    * Actor e um ator da camada pertencem a uma adoção só.
    */
   adopt(layer: number, id: number, raw: string): PgzeroNativeBinding
+  /**
+   * pygame-ce: o ator `id` da camada `layer` passa a ser o Sprite vinculado da criança (o modelo
+   * de `pygame/nativeAppearance.ts`). O jogo desenha o Sprite nos pixels da tela, na pose
+   * confirmada; a camada deixa de pintar o corpo desse ator e mantém o anel e o nome da vaga. As
+   * mesmas regras de `adopt`: camada atual, ator presente, um Sprite por ator.
+   */
+  adoptSprite(layer: number, id: number, raw: string): PgzeroNativeBinding
   dispose(): void
 }
 
@@ -171,7 +179,8 @@ export function createPgzeroHostPresentation(
     readonly layer: number
     readonly id: number
     readonly actorId: number
-    imageId: number
+    /** A imagem do Actor (Pygame Zero); `null`: o corpo já está nos pixels do jogo (pygame-ce). */
+    imageId: number | null
     state: 'live' | 'preserved' | 'ended'
   }
   /** Ator da camada → adoção; o Actor da criança aparece numa só. */
@@ -181,6 +190,51 @@ export function createPgzeroHostPresentation(
     const adoption = adoptions.get(id)
     return adoption && adoption.layer === layer && actors.has(id) ? adoption : undefined
   }
+  function adoptWith(at: number, id: number, raw: string, kind: 'actor' | 'sprite') {
+    const fail = (): never => {
+      throw kind === 'actor' ? new PgzeroNativeAppearanceError() : new PygameNativeAppearanceError()
+    }
+    const read = (source: string) => {
+      if (kind === 'actor') return readPgzeroNativeAppearance(source)
+      return { actorId: readPygameNativeAppearance(source).spriteId, imageId: null }
+    }
+    if (disposed || at !== layer || !layer || !actors.has(id) || adoptions.get(id)?.layer === layer)
+      fail()
+    // Adoções de uma camada antiga não valem mais (a ponte recomeçou): quem adotou já as retirou.
+    for (const [key, previous] of adoptions)
+      if (previous.layer !== layer) {
+        adoptions.delete(key)
+        if (adoptedActors.get(previous.actorId) === previous) adoptedActors.delete(previous.actorId)
+      }
+    if (adoptions.size >= PGZERO_NATIVE_MODEL_LIMITS.models) fail()
+    const model = read(raw)
+    if (adoptedActors.has(model.actorId)) fail()
+    const adoption: Adoption = {
+      layer: at,
+      id,
+      actorId: model.actorId,
+      imageId: model.imageId,
+      state: 'live',
+    }
+    adoptions.set(id, adoption)
+    adoptedActors.set(model.actorId, adoption)
+    options.onChange()
+    return Object.freeze({
+      replace(next: string) {
+        if (adoption.state !== 'live' || disposed || adoption.layer !== layer) fail()
+        const replacement = read(next)
+        if (replacement.actorId !== adoption.actorId) fail()
+        adoption.imageId = replacement.imageId
+        options.onChange()
+      },
+      release: () => endAdoption(adoption),
+      retire: () => endAdoption(adoption),
+      preserve() {
+        if (adoption.state === 'live') adoption.state = 'preserved'
+      },
+    })
+  }
+
   function endAdoption(adoption: Adoption) {
     if (adoption.state === 'ended') return
     adoption.state = 'ended'
@@ -275,9 +329,13 @@ export function createPgzeroHostPresentation(
       ctx.rotate((-pose.angle * Math.PI) / 180)
       // O Actor vinculado da criança mostra a imagem dele; atrasada, vale a da definição.
       const adopted = adoptionOf(actor.id)
-      const picture =
-        (adopted ? (options.imageById?.(adopted.imageId) ?? null) : null) ??
-        (actor.image ? (options.image?.(actor.image) ?? null) : null)
+      // O Sprite vinculado do pygame-ce já está nos pixels do jogo, na pose confirmada: a camada
+      // não pinta o corpo de novo por cima dele (o anel e o nome continuam).
+      const drawnByGame = adopted !== undefined && adopted.imageId === null
+      const picture = drawnByGame
+        ? null
+        : ((adopted?.imageId ? (options.imageById?.(adopted.imageId) ?? null) : null) ??
+          (actor.image ? (options.image?.(actor.image) ?? null) : null))
       if (picture) {
         // Só aparência: a imagem cabe no tamanho do collider, seja qual for o tamanho dela. Com
         // a mesma imagem para todos, o contorno na cor e no traço da vaga diz de quem é a nave.
@@ -288,7 +346,7 @@ export function createPgzeroHostPresentation(
         ctx.lineWidth = 3
         ctx.stroke()
         ctx.setLineDash([])
-      } else {
+      } else if (!drawnByGame) {
         bodyPath(ctx, actor)
         ctx.fillStyle = actor.color
         ctx.fill()
@@ -524,51 +582,10 @@ export function createPgzeroHostPresentation(
       if (!disposed) releaseHeld()
     },
     adopt(at, id, raw) {
-      const fail = (): never => {
-        throw new PgzeroNativeAppearanceError()
-      }
-      if (
-        disposed ||
-        at !== layer ||
-        !layer ||
-        !actors.has(id) ||
-        adoptions.get(id)?.layer === layer
-      )
-        fail()
-      // Adoções de uma camada antiga não valem mais (a ponte recomeçou): quem adotou já as retirou.
-      for (const [key, previous] of adoptions)
-        if (previous.layer !== layer) {
-          adoptions.delete(key)
-          if (adoptedActors.get(previous.actorId) === previous)
-            adoptedActors.delete(previous.actorId)
-        }
-      if (adoptions.size >= PGZERO_NATIVE_MODEL_LIMITS.models) fail()
-      const model = readPgzeroNativeAppearance(raw)
-      if (adoptedActors.has(model.actorId)) fail()
-      const adoption: Adoption = {
-        layer: at,
-        id,
-        actorId: model.actorId,
-        imageId: model.imageId,
-        state: 'live',
-      }
-      adoptions.set(id, adoption)
-      adoptedActors.set(model.actorId, adoption)
-      options.onChange()
-      return Object.freeze({
-        replace(next: string) {
-          if (adoption.state !== 'live' || disposed || adoption.layer !== layer) fail()
-          const replacement = readPgzeroNativeAppearance(next)
-          if (replacement.actorId !== adoption.actorId) fail()
-          adoption.imageId = replacement.imageId
-          options.onChange()
-        },
-        release: () => endAdoption(adoption),
-        retire: () => endAdoption(adoption),
-        preserve() {
-          if (adoption.state === 'live') adoption.state = 'preserved'
-        },
-      })
+      return adoptWith(at, id, raw, 'actor')
+    },
+    adoptSprite(at, id, raw) {
+      return adoptWith(at, id, raw, 'sprite')
     },
     subscribeInput(listener) {
       if (disposed) return () => {}

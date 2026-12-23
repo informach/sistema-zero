@@ -25,6 +25,11 @@ import {
   createPythonPgzeroRuntimeBridge,
   pythonPgzeroShapes,
 } from '../../../official-extensions/multiplayer/adapters/pythonPgzeroRuntimeBridge'
+import { PYTHON_PYGAME_PRESENTATION } from '../../../official-extensions/multiplayer/adapters/pythonPygamePresentation'
+import {
+  createPythonPygameRuntimeBridge,
+  pythonPygameShapes,
+} from '../../../official-extensions/multiplayer/adapters/pythonPygameRuntimeBridge'
 import { PYTHON_TURTLE_PRESENTATION } from '../../../official-extensions/multiplayer/adapters/pythonTurtlePresentation'
 import { createPythonTurtleRuntimeBridge } from '../../../official-extensions/multiplayer/adapters/pythonTurtleRuntimeBridge'
 import {
@@ -36,10 +41,19 @@ import type { StudioExecutionIdentity } from '../../types'
 import type { PgzeroRenderer } from '../pgzero/renderer'
 import type { TurtleRenderer } from '../turtle/renderer'
 import { createTurtleNativeReceiver } from './nativeChannel'
-import { PGZERO_NATIVE, type PythonNativeProtocol, TURTLE_NATIVE } from './nativeProtocol'
-import { readPgzeroFramePresentation } from './pgzeroFramePresentation'
+import {
+  PGZERO_NATIVE,
+  PYGAME_NATIVE,
+  type PythonNativeProtocol,
+  TURTLE_NATIVE,
+} from './nativeProtocol'
+import { readPgzeroFramePresentation, readPygameFramePresentation } from './pgzeroFramePresentation'
 import { readPythonMultiplayerInitialization } from './protocol'
-import { createPgzeroFrameOwner, createTurtleFrameOwner } from './turtleFrameOwner'
+import {
+  createPgzeroFrameOwner,
+  createPygameFrameOwner,
+  createTurtleFrameOwner,
+} from './turtleFrameOwner'
 import { readTurtleFramePresentation } from './turtleFramePresentation'
 
 const capturePort = captureNativeBridgePortFactory(MessagePort.prototype)
@@ -78,7 +92,7 @@ interface FrameSessionParts {
   readonly movement: MovementLayout | null
 }
 interface FrameSessionEngine {
-  readonly engineId: 'python-turtle' | 'python-pgzero'
+  readonly engineId: 'python-turtle' | 'python-pgzero' | 'python-pygame'
   readonly protocol: PythonNativeProtocol
   readonly descriptor: AdapterPresentationDescriptor
   build(
@@ -166,6 +180,51 @@ export function preparePgzeroFrameSession(
         onError: fail,
       })
       const owner = createPgzeroFrameOwner({
+        base,
+        presentation: layer,
+        playerSlot: initialization.context.playerSlot,
+        seatEpoch: initialization.context.seatEpoch,
+      })
+      return { owner, movement: presentation.controls.movement }
+    },
+  })
+}
+
+/**
+ * pygame-ce: the same protected composition, with the MP-40 layer of the shared renderer (the
+ * pygame-ce screen arrives as pixels) and the child's real Sprite adopted by its own layer actor:
+ * the game keeps drawing it at the confirmed pose, the layer stops painting that actor's body.
+ */
+export function preparePygameFrameSession(
+  options: FrameSessionOptions & { readonly renderer: PgzeroRenderer },
+) {
+  const layer = options.renderer.presentation
+  if (!layer) throw new Error('A camada da partida não está disponível neste jogo.')
+  return prepareNativeFrameSession(options, {
+    engineId: 'python-pygame',
+    protocol: PYGAME_NATIVE,
+    descriptor: PYTHON_PYGAME_PRESENTATION,
+    build(initialization, raw, fail) {
+      const presentation = readPygameFramePresentation(raw, initialization.rules)
+      const base = createPythonPygameRuntimeBridge({
+        target: layer,
+        definitions: initialization.rules.entities.map((entity) => entity.id),
+        appearance: presentation.appearance,
+        shapes: pythonPygameShapes(initialization.rules),
+        palette: presentation.palette,
+        descriptor: PYTHON_PYGAME_PRESENTATION,
+        controls: {
+          dimension: '2d',
+          movement: presentation.controls.movement,
+          buttons: presentation.controls.buttons,
+          choiceLabel: simulatorControls(initialization.rules).choiceLabel,
+        },
+        buttons: presentation.controls.keys,
+        authoringControls: true,
+        systemHud: false,
+        onError: fail,
+      })
+      const owner = createPygameFrameOwner({
         base,
         presentation: layer,
         playerSlot: initialization.context.playerSlot,

@@ -634,6 +634,24 @@ com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo 
   quando a entrada revisada pede `multiplayerPgzero` (`studio-runtime/scripts/python-promotion-plan.ts`).
   Registro: `docs/qa/multiplayer/PGZERO-EXECUCAO-PROTEGIDA-20261223.md`.
 
+## pygame-ce na partida: o Sprite da criança (MP-41, 23/12/2026)
+
+- A corrente do Pygame Zero com o motor `python-pygame`: ponte de canvas comum
+  (`adapters/pythonCanvasRuntimeBridge.ts`, o motor é parâmetro; `pythonPgzeroRuntimeBridge.ts` e
+  `pythonPygameRuntimeBridge.ts` são finos), `PYGAME_NATIVE`, `createPygameFrameOwner`,
+  `preparePygameFrameSession`, `PYGAME_WORKER_ENGINE` e `install_pygame` com o controlador real.
+- O personagem é um `pygame.sprite.Sprite` com `image` e `rect`. O jogo continua desenhando o Sprite
+  nos pixels, na pose confirmada (`multiplayer/pygame_native.py` escreve o `rect.center`); a camada
+  adota o ator (`adoptSprite`) e não pinta o corpo dele. A camada do renderizador só nasce no
+  pygame-ce com a execução protegida (o solo continua com um canvas só). Sem imagem na aparência.
+- ⚠️ No pygame-ce 2.5.7, `image`/`rect` do Sprite são propriedades que guardam em
+  `_Sprite__image`/`_Sprite__rect`. A trava troca o `rect` vinculado por um Rect/FRect travado e
+  guarda o setter da propriedade `rect` (trocar o rect mantém o centro confirmado).
+- O recurso por motor mora em `runtime/python/multiplayer/engineFeatures.ts` (sessão do anfitrião,
+  laboratório e promoção); o pygame-ce exige `python-multiplayer-pygame-v1`. Provas CPython com o pygame-ce real:
+  `multiplayer/__tests__/pygame_*_test.py` (job `studio-python-extensions`). Registro:
+  `docs/qa/multiplayer/MP-41-PYGAME-CE-20261223.md`.
+
 ## Oferta de extensões JavaScript (L0, 08/12/2026)
 
 - `extensionPresentation` em `StudioProps`, `LearningConfig` e `ProjectListProps` só organiza

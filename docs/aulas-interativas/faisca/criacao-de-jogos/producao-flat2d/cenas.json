@@ -670,7 +670,7 @@
       "clipe": "criacao-de-jogos-faisca-a02-p01",
       "aula": 2,
       "titulo": "Estátua!",
-      "duracaoEstimadaS": 42,
+      "duracaoEstimadaS": 40,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "quintal",
       "objetos": ["palco-praia", "gato", "bandeira-verde"],
@@ -735,14 +735,9 @@
         },
         {
           "ancora": "Ele só pode pular quando a Debinha toca no ombro dele.",
-          "alvo": "helena",
-          "pose": "apontar-d"
-        },
-        {
-          "ancora": "Ele só pode pular quando a Debinha toca no ombro dele.",
           "alvo": "ombro",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O ombro do Dedé ganha um contorno claro."
+          "detalhe": "A câmera chega nos dois. O ombro do Dedé ganha um contorno claro."
         },
         {
           "ancora": "toca… e ele pula!",
@@ -797,8 +792,7 @@
         {
           "ancora": "O que será que ele faz?",
           "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2
+          "pose": "escuta"
         }
       ],
       "terminaEm": "gato parado na praia, esperando o toque"
@@ -938,7 +932,7 @@
           "ancora": "o gato já está nele.",
           "alvo": "gato-no-bloco",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O gatinho dentro do bloco e o gato do palco pulsam juntos."
+          "detalhe": "O gato do palco ganha um contorno e, em “nele”, o contorno passa para o gatinho dentro do bloco."
         },
         {
           "ancora": "Ele encaixa embaixo da mãozinha.",
@@ -1108,7 +1102,7 @@
           "ancora": "ele encaixa embaixo do Pular.",
           "alvo": "bloco-som",
           "mecanismo": "mover",
-          "detalhe": "O espaço embaixo do Pular pulsa. A mão toca no Som, e ele encaixa ali."
+          "detalhe": "A mão toca no Som. Ele encaixa embaixo do Pular e ganha um contorno."
         },
         {
           "ancora": "agora são duas coisas.",
@@ -1277,13 +1271,13 @@
           "ancora": "Tem feliz, triste, brava e surpresa.",
           "alvo": "menu-de-carinhas",
           "mecanismo": "contar",
-          "detalhe": "O menu das carinhas; cada uma acende quando é falada. Nenhuma fica escolhida."
+          "detalhe": "O bloco da Carinha já está na mesa, com o menu aberto. Cada carinha ganha um contorno quando é falada. Nenhuma fica escolhida."
         },
         {
           "ancora": "aparecem outros sons: o sino e o bicho.",
           "alvo": "menu-de-sons",
           "mecanismo": "aparecer",
-          "detalhe": "O menu dos sons; a palma, o sino e o bicho, com o desenho de cada um. Nenhum som toca."
+          "detalhe": "A mão toca na palma do Som e o menu abre. O sino e o bicho ganham um contorno, um por vez. Nenhum som toca."
         },
         {
           "ancora": "Posso escolher qualquer um?",
@@ -1295,11 +1289,6 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
-        },
-        {
-          "ancora": "como vai ficar quando você tocar nele?",
-          "alvo": "zappy",
-          "pose": "pensando"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -1355,7 +1344,7 @@
       "clipe": "criacao-de-jogos-faisca-a03-p01",
       "aula": 3,
       "titulo": "Um passo de cada vez",
-      "duracaoEstimadaS": 44,
+      "duracaoEstimadaS": 42,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "quintal-quadrados",
       "objetos": [
@@ -1472,14 +1461,13 @@
         {
           "ancora": "siga o caminho dele com o dedo.",
           "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2
+          "pose": "escuta"
         },
         {
           "ancora": "siga o caminho dele com o dedo.",
           "alvo": "gato",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O contorno passa para o gato, no começo do caminho. Ele não anda. Pausa de 2 s."
+          "detalhe": "O contorno passa para o gato, no começo do caminho. Ele fica parado até a troca de parte."
         }
       ],
       "terminaEm": "gato e estrela parados na floresta e bandeira verde pulsando"
@@ -1994,7 +1982,7 @@
           "ancora": "Eu toco em uma setinha e escolho outra.",
           "alvo": "menu-de-setas",
           "mecanismo": "aparecer",
-          "detalhe": "A mão toca na seta do primeiro bloco; o menu abre e fica aberto, sem escolha."
+          "detalhe": "A mão toca na seta do primeiro bloco e escolhe a seta para cima."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -2005,25 +1993,25 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "menu-de-setas",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O menu fecha sem escolha. A mesa tem os três Andar da criança. A Helena volta."
+          "detalhe": "O menu fecha. Os três blocos ficam à vista."
         },
         {
           "ancora": "mude as setas e",
           "alvo": "setas-dos-blocos",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca a setinha do primeiro Andar: o menu abre e fecha. Depois faz o mesmo na do último. Nada fica escolhido."
+          "detalhe": "A mão sai da frente. As setas mostram a tentativa para cima, para a direita e para cima."
         },
         {
           "ancora": "toque na bandeira verde. Se ele não chegar,",
           "alvo": "bandeira-verde",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca a bandeira verde, em cima do jogo. O gato anda uma casa para o lado e para."
+          "detalhe": "A mão toca a bandeira verde, em cima do jogo. O gato sobe, anda para a direita e sobe de novo. Ele para acima e à esquerda da estrela."
         },
         {
           "ancora": "olhe onde parou e mude mais uma.",
           "alvo": "casa-do-gato",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Um contorno marca a casa onde o gato parou. Depois, a mão aponta a setinha do bloco seguinte."
+          "detalhe": "Um contorno marca a casa onde o gato parou. A mão troca a última seta pela da direita e toca de novo na bandeira verde. O gato sobe e anda duas casas para a direita."
         },
         {
           "ancora": "Quando ouvir o sino,",

@@ -84,10 +84,12 @@ describe('laboratório do Multiplayer: insumos', () => {
     })
     expect(labSupport(python('python-turtle'))).toEqual({ ok: true, engineId: 'python-turtle' })
     expect(labSupport(python('python-pgzero'))).toEqual({ ok: true, engineId: 'python-pgzero' })
+    expect(labSupport(python('python-pygame'))).toEqual({ ok: true, engineId: 'python-pygame' })
     expect(isLabPythonEngine('python-turtle')).toBe(true)
     expect(isLabPythonEngine('python-pgzero')).toBe(true)
+    expect(isLabPythonEngine('python-pygame')).toBe(true)
     expect(isLabPythonEngine('game-2d')).toBe(false)
-    for (const id of ['python-pygame', 'python-raylib-2d', 'python-raylib-3d'])
+    for (const id of ['python-raylib-2d', 'python-raylib-3d'])
       expect(labSupport(python(id))).toEqual({ ok: false, code: 'python' })
     // O Pygame Zero "JavaScript" não existe.
     expect(labSupport({ installedExtensions: [{ id: 'python-pgzero' }, multiplayer] })).toEqual({
@@ -97,6 +99,7 @@ describe('laboratório do Multiplayer: insumos', () => {
     // O Pro (Código) tem frase própria: dizer "só com o Turtle" a quem usa o Turtle contradiz.
     expect(labSupport(python('python-turtle', 'pro'))).toEqual({ ok: false, code: 'python-pro' })
     expect(labSupport(python('python-pgzero', 'pro'))).toEqual({ ok: false, code: 'python-pro' })
+    expect(labSupport(python('python-pygame', 'pro'))).toEqual({ ok: false, code: 'python-pro' })
     // O Turtle sem o Multiplayer não abre; e um Turtle "JavaScript" não existe.
     expect(
       labSupport({

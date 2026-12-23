@@ -129,6 +129,12 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   `studio/.../simulator/controller.ts`; mudar uma sem a outra quebra a paridade
   (`tests/integration/local-room-parity.test.ts`). Os prazos do kernel (`watchdog.ts`) são
   conferidos contra `roomDeadlines.ts` no mesmo teste.
+- **Contato e regra de tick no kernel (MP-41, 23/12/2026).** O contato vale só para a pose medida:
+  uma entidade teleportada (`transform`) depois da medição da física não encosta nem fica no chão
+  até a próxima medição (`measured_epoch`). Uma regra automática que não pode valer é recusada
+  naquele tick e informada uma vez ao operador; só os limites encerram a sala. Mudou o Rust: o job
+  `multiplayer-kernel` reprova e guarda o `multiplayer-kernel-candidato-<sha>`; versione o WASM em
+  `multiplayer-sim/kernel/`, o `wasmHash` do `compatibility.lock.json` e `committedKernel.ts`.
 - **O kernel nunca roda na thread do Colyseus.** Só pelo `KernelProcessPool` (processo filho,
   quadros com tamanho na frente). O processo nasce com `kernelProcessEnvironment()`: nenhuma
   variável do serviço. Resposta fora do pedido em voo derruba o processo.
