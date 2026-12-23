@@ -213,10 +213,10 @@ function ResumedSchoolLessonPlayer({
       className !== null && lesson.tabletLessonDrafts !== 'family_profile'
         ? createMultiplayerOnlineAdapter(sessionFetch, {
             base: '/api/escola/salas',
-            school: { lessonId: lesson.id, className },
+            school: { lessonId: lesson.id, className, viewerId: sessionId },
           })
         : undefined,
-    [className, lesson.id, lesson.tabletLessonDrafts],
+    [className, lesson.id, lesson.tabletLessonDrafts, sessionId],
   )
 
   const playerContext = useMemo<LessonPlayerContextValue>(

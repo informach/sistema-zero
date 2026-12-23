@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'bun:test'
+import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import { createHostSession } from '@sistemazero/multiplayer-client/host'
 import {
   createMultiplayerOnlineAdapter,
+  lessonStudioBlockOf,
   MultiplayerOnlineError,
 } from '../src/lib/multiplayer-online'
 
@@ -252,5 +254,56 @@ describe('adaptador da sala online do laboratório (BFF do app)', () => {
       upgradeTicket: 'bilhete',
       socketUrl: 'https://borda.example',
     })
+  })
+})
+
+describe('adaptador da sala da turma (Estúdio da aula do tablet)', () => {
+  const LESSON = 'a1000000-0000-4000-8000-0000000000a1'
+  const BLOCK = 'b1000000-0000-4000-8000-0000000000b1'
+  const SESSION = 'c1000000-0000-4000-8000-0000000000c1'
+  const school = { lessonId: LESSON, className: '5º A', viewerId: SESSION }
+  const created = {
+    'POST /api/escola/salas': { status: 201, body: { room: { roomId: ROOM, generation: 1 } } },
+  }
+
+  test('o projeto aberto é o rascunho do bloco desta sessão: vai só a aula e o bloco', async () => {
+    const f = fake(created)
+    const online = createMultiplayerOnlineAdapter(f.request, { base: '/api/escola/salas', school })
+    expect(
+      await online.createRoom({
+        projectId: lessonStudioProjectId(BLOCK, SESSION),
+        idempotencyKey: 'sala-a0000000-0000-4000-8000-000000000002',
+        signal: signal(),
+      }),
+    ).toEqual({ roomId: ROOM, generation: 1 })
+    expect(f.calls.map((call) => JSON.parse(String(call.init.body)))).toEqual([
+      { lessonId: LESSON, blockId: BLOCK },
+    ])
+    expect(online.classroom).toEqual({ className: '5º A' })
+  })
+
+  test('projeto de outra sessão, sem bloco ou fora do Estúdio da aula: nada sai daqui', async () => {
+    const f = fake(created)
+    const online = createMultiplayerOnlineAdapter(f.request, { base: '/api/escola/salas', school })
+    for (const projectId of [
+      lessonStudioProjectId(BLOCK, 'd1000000-0000-4000-8000-0000000000d1'),
+      lessonStudioProjectId(BLOCK),
+      BLOCK,
+      'projeto-de-casa',
+    ]) {
+      const refused = await online
+        .createRoom({
+          projectId,
+          idempotencyKey: 'sala-a0000000-0000-4000-8000-000000000003',
+          signal: signal(),
+        })
+        .catch((error) => error)
+      expect(refused).toBeInstanceOf(MultiplayerOnlineError)
+      expect(refused.code).toBe('INVALID_PROJECT')
+    }
+    expect(f.calls).toHaveLength(0)
+    expect(lessonStudioBlockOf(lessonStudioProjectId(BLOCK.toUpperCase(), SESSION), SESSION)).toBe(
+      BLOCK,
+    )
   })
 })

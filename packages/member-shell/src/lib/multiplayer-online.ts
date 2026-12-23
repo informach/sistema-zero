@@ -1,3 +1,4 @@
+import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import type { StudioMultiplayerOnline } from '@sistemazero/studio'
 import { sessionFetch } from './session-fetch'
 
@@ -42,6 +43,19 @@ const record = (value: unknown): value is Record<string, unknown> =>
 const text = (value: unknown): value is string => typeof value === 'string' && value.length > 0
 
 const BASE = '/api/multiplayer/salas'
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+/**
+ * Multiplayer na escola: o bloco do Estúdio da aula pelo projeto aberto. O editor da aula guarda o
+ * rascunho com o id `lessonStudioProjectId(bloco, quem vê)` (no tablet, quem vê é a sessão do
+ * crachá), nunca com o id do bloco. Outro projeto (outro bloco, outra sessão) não abre a sala.
+ */
+export function lessonStudioBlockOf(projectId: string, viewerId: string): string | null {
+  const blockId = projectId.slice(-36)
+  return UUID.test(blockId) && projectId === lessonStudioProjectId(blockId, viewerId)
+    ? blockId.toLowerCase()
+    : null
+}
 
 /**
  * MP-45: o link do convite da criança, no app em que ela está (`/sala#<código>`). O código vai
@@ -62,7 +76,12 @@ export function createMultiplayerOnlineAdapter(
      * Multiplayer na escola: a sala da turma abre com o rascunho do bloco do Estúdio da aula (o
      * projeto aberto é o bloco). A turma vai para a tela ("para os colegas do 5º A").
      */
-    readonly school?: { readonly lessonId: string; readonly className: string }
+    readonly school?: {
+      readonly lessonId: string
+      readonly className: string
+      /** Quem vê a aula (no tablet, a sessão do crachá): o id do projeto do bloco leva ela. */
+      readonly viewerId: string
+    }
   } = {},
 ): StudioMultiplayerOnline {
   const { invitationLink, school } = options
@@ -90,12 +109,14 @@ export function createMultiplayerOnlineAdapter(
     ...(invitationLink ? { invitationLink } : {}),
     ...(school ? { classroom: { className: school.className } } : {}),
     async createRoom({ projectId, idempotencyKey, signal }) {
+      const blockId = school ? lessonStudioBlockOf(projectId, school.viewerId) : null
+      if (school && !blockId) throw new MultiplayerOnlineError('INVALID_PROJECT')
       const body = await call(
         base,
         {
           ...json(
             school
-              ? { lessonId: school.lessonId, blockId: projectId }
+              ? { lessonId: school.lessonId, blockId }
               : { origin: { kind: 'saved-project', projectId } },
           ),
           // A chave é do PEDIDO (o Estúdio repete a mesma depois de um 504): o servidor devolve a
