@@ -46,7 +46,7 @@ Todas as correções abaixo já estão na fonte e nos derivados regenerados. Os 
 **Correção.** Os temas da OLITEF e as cenas da atividade ficam (elas estão no código e no avaliador), mas cada ideia agora parte do que a criança conhece e do repertório do Guia:
 - emprestar é tratado como **combinado** entre amigos (Dedé sem fichas para o suco), com o contraste "emprestar não é dar de presente" e a passagem concreta do dia (o sol se põe e nasce de novo);
 - o governo é **quem cuida da praça, das ruas e das escolas** e pede fichas emprestadas para consertar o parquinho; a criança só segue a seta e diz onde as fichas chegaram, e a regra vem da aula 4: a caixa só guarda, quem recebe emprestado combina devolver;
-- o cartão é **um pedacinho da barraca de limonada** que Debinha ajudou a montar; ele vale mais num dia de sol e menos num dia de chuva, e amanhã "é um talvez", na linguagem de certeza e possibilidade da Matemática da faixa (EF01MA20);
+- o cartão representa **a parte da Debinha na barraca de limonada**. Na brincadeira, seu valor pode subir, cair ou continuar igual, na linguagem de certeza e possibilidade da Matemática da faixa (EF01MA20);
 - o lugar da negociação começa pela **feira de laranjas** (o que se vende e o lugar onde quem vende encontra quem compra) e só depois passa à feira de cartões.
 
 ### 4. Faltavam situação, motivo e surpresa em vários clipes
@@ -109,18 +109,21 @@ Todas as correções abaixo já estão na fonte e nos derivados regenerados. Os 
 
 ### Aula 4 · Guardar e poder usar
 
-- **Clipe 1, Guardar para depois.** A pergunta "será que apareceu outra ficha?" já era a melhor surpresa do curso; agora ela tem pausa de verdade com a caixa fechada, a criança segue a ficha da mão de Debinha até a caixa por um trajeto que fica desenhado, e o clipe termina convidando a guardar.
-- **Clipe 2, Quando vou precisar?** O vídeo resolvia as duas etapas do momento. Agora ele modela com "hoje" (o carrinho de pipoca) e deixa para a criança o "amanhã" e o que acontece depois dos três sóis.
+- **Guardar para depois.** A criança conta duas fichas antes de a tampa fechar. A noite passa, o Zappy pergunta se vai ter mais fichas e a criança tem três segundos para dar um palpite. A caixa abre com as mesmas duas, nos mesmos lugares. Depois a Debinha traz mais uma, e a criança segue o caminho dela com o dedo. O caminho continua na tela enquanto ela aponta de onde a ficha veio. No fim, a tampa fecha de novo e a última pergunta fica para o jogo.
+- **Quando vou precisar?** As duas caixas são iguais e guardam uma ficha cada uma. A diferença é só o dia em que abrem. O calendário mostra um sol para cada dia, e cada dia fica amarelo quando é contado. A Debinha quer pipoca hoje, e a criança tem três segundos para apontar a caixa que ajuda. A caixa com cadeado continua fechada até o fim: o que acontece depois dos três dias aparece só no jogo.
+- **Faça você.** A caixa, o cadeado e o calendário são os do vídeo. A criança guarda a ficha, a tampa fecha e ela escolhe quantas fichas vão aparecer: duas, três ou quatro. A caixa abre e mostra a resposta. Antes, a pergunta era quem trouxe a ficha, que o vídeo já respondia. No segundo caso, a Debinha quer um picolé amanhã. Depois os três sóis se apagam na tela, o cadeado abre e ela quer um suco. A caixa que abre hoje ficou vazia, e só a outra ajuda. Antes, as duas respostas valiam. O teste de interface cobre arraste, devolução, tampa fechada sem mostrar a resposta, escolhas erradas e conclusão.
 
 ### Aula 5 · Conhecer um combinado
 
-- **Clipe 1, Conhecer o combinado.** "Numa situação de verdade, um adulto ajuda a conferir o combinado" era um aviso para o adulto dentro da fala da criança. Agora a fala mostra o pedido (Dedé sem fichas para o suco), o combinado com aperto de mãos e o dia que passa; a ficha não virou dele porque emprestar não é dar, e a pergunta "fica com Dedé ou volta para Debinha?" fica com a criança.
-- **Clipe 2, Quem recebeu o empréstimo?** Ver o achado 3. A criança segue a seta, diz onde as fichas chegaram e responde, sem resposta na tela, quem recebeu e quem combinou devolver.
+- **Conhecer o combinado.** Helena avisa que dará uma ficha ao Dedé no dia seguinte. Ele quer suco hoje e pede uma ficha emprestada à Debinha. A primeira pausa permite apontar quem recebeu. Mostrar a ficha indo para a loja e o suco indo para o Dedé. Quando amanhece, Helena cumpre sua promessa. A criança aponta para quem a nova ficha deve ir e só então vê a devolução.
+- **Quem recebeu o empréstimo?** Recapitular o suco e distinguir guardar de emprestar. Na cidade de brincadeira, o prédio azul representa o governo. A criança segue duas fichas até o prédio, identifica quem recebeu e prevê quem combinou devolver. O brinquedo aparece consertado. A história termina antes da devolução das duas fichas.
+- **Faça você.** A carteira mostra quem está com a ficha. Na cidade, a primeira escolha é entre caixa e governo. Na segunda, entre governo e Debinha. Preservar a seta original do empréstimo nas duas perguntas, pois inverter a seta faria a criança seguir até quem emprestou. O teste de navegador cobre respostas incorretas, novas tentativas e conclusão nos dois momentos.
 
 ### Aula 6 · Conhecer uma participação
 
-- **Clipe 1, Um valor que pode mudar.** Ver o achado 3. O "talvez" ganha um motivo que a criança entende (sol e chuva) e o clipe termina em "dá para prometer que amanhã o cartão vai valer mais?".
-- **Clipe 2, O lugar da negociação.** Ver o achado 3. A feira de laranjas ensina a distinção; a feira de cartões fica com a criança, com duas pausas de 3 s e nenhum contorno.
+- **Um valor que pode mudar.** O Dedé apresenta a barraca. A estrela identifica o cartão que representa a parte da Debinha. Cinco fichas ficam à vista como referência. No caminho do sol, entra uma. No da chuva, sai uma. A criança aponta primeiro a fileira com menos e depois a com mais. Helena também explica que o valor pode continuar igual. O tempo é um recurso da brincadeira.
+- **O lugar da negociação.** Retomar os donos e a barraca antes da fala da Debinha. Quando a laranja vai para a sacola, a feira fica no mesmo lugar. A criança aplica essa distinção ao cartão e à feira de cartões, com uma pausa para cada escolha.
+- **Faça você.** Conferir os grupos em uma fileira cada, todos com fichas na mesma escala. Manter a ordem das alternativas do vídeo. Os dois momentos preservam os critérios de correção do manifesto. Testar respostas incorretas, nova tentativa e conclusão em celular, tablet e computador.
 
 ## Coerência entre os materiais
 
@@ -143,7 +146,7 @@ A escuta da voz gerada (as direções são ponto de partida de ensaio), a duraç
 
 A BNCC não tem Educação financeira como matéria. O que cada aula cobre, e até onde, está em [ALINHAMENTO.md](../../ALINHAMENTO.md). A OLITEF ainda não recebe esta idade: cada storyboard mostra a linha da matriz do curso como preparação de base.
 
-O Zappy entrou em um clipe de cada aula. Na 2.1 ele tenta desenhar com a bola; nas outras cinco, faz a pergunta que a criança faria.
+O Zappy entrou em um clipe de cada aula. Na 2.1 ele tenta desenhar com a bola; na 5.1 observa o presente e deixa o pedido de empréstimo para o Dedé. Na 6.1, Helena pergunta ao Zappy se dá para garantir o valor de amanhã. Nas demais, ele faz a pergunta que a criança faria.
 
 **Fica para depois.** Os títulos "O lugar da negociação" e "Conhecer uma participação" soam adultos para a faixa. Eles também estão na apostila, nas bibliotecas e nos roteiros de áudio já gerados, então a troca precisa ser feita em todos de uma vez, pelo workflow completo do curso.
 

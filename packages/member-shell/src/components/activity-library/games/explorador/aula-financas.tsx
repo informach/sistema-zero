@@ -1,19 +1,22 @@
 'use client'
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  LockKeyhole,
-  LockKeyholeOpen,
-  Play,
-  Sun,
-  X,
-} from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Play, X } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { FaiscaFinArt } from '../faisca-fin-art'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import { type Traco, Tracos } from './a3-comum'
 import { BARRACA_LUA, BARRACA_SOL, LUGARES_DA_TRILHA, TRILHA_DA_BOLA } from './aula-financas-arte'
+import {
+  CADEADO,
+  CADEADO_ABERTO,
+  CAIXA_FRENTE,
+  CAIXA_FRENTE_LISA,
+  CAIXA_FUNDO,
+  CAIXA_TAMPA,
+  CALENDARIO,
+  SOIS_DO_CALENDARIO,
+  SOL_DO_DIA,
+  VAGAS_DA_CAIXA,
+} from './aula-financas-caixas-arte'
 import type { ExploradorGameProps } from './tipos'
 import { useMoverFicha } from './use-mover-ficha'
 
@@ -32,11 +35,7 @@ function Pessoa({ dede = false, rosto = false }: { dede?: boolean; rosto?: boole
     />
   )
 }
-function Icone({
-  tipo,
-}: {
-  tipo: 'lapis' | 'picole' | 'loja' | 'cartao' | 'predio' | 'caixa' | 'celular'
-}) {
+function Icone({ tipo }: { tipo: 'lapis' | 'picole' | 'loja' | 'celular' }) {
   return (
     <svg
       viewBox="0 0 120 110"
@@ -82,33 +81,6 @@ function Icone({
           ))}
         </>
       )}
-      {tipo === 'cartao' && (
-        <g transform="rotate(-10 60 55)">
-          <rect x="9" y="21" width="102" height="70" rx="11" fill="#77c9ff" />
-          <path d="m41 34 7 13 15 2-11 10 3 15-14-7-13 7 3-15-11-10 15-2z" fill="#ffcf42" />
-          <path d="M73 43h23M73 55h17M73 67h11" strokeWidth="6" stroke="white" />
-        </g>
-      )}
-      {tipo === 'predio' && (
-        <>
-          <path d="M18 37h84v52H18Z" fill="#92d5f6" />
-          {[22, 44, 66, 88].map((x) => (
-            <rect key={x} x={x} y="36" width="10" height="52" fill="#fff" />
-          ))}
-          <path d="M60 8 8 34v5h104v-5Z" fill="#5e9bff" />
-          <circle cx="60" cy="27" r="5" fill="#ffd861" />
-          <path d="M12 86h96v10H12z" fill="#fff" />
-          <path d="M5 98h110" />
-        </>
-      )}
-      {tipo === 'caixa' && (
-        <>
-          <path d="M16 42h88v52H16z" fill="#ffbd49" />
-          <path d="M10 29h100v19H10z" fill="#ffda75" />
-          <rect x="49" y="42" width="22" height="23" rx="4" fill="#f2f7ff" />
-          <path d="M60 52v5" />
-        </>
-      )}
       {tipo === 'celular' && (
         <>
           <rect x="30" y="4" width="60" height="102" rx="10" fill="#459aea" />
@@ -136,7 +108,7 @@ function Fichas({ n, doVideo = false }: { n: number; doVideo?: boolean }) {
   )
 }
 
-/** O desenho do vídeo da aula 3. O fundo fica atrás do que a criança toca. */
+/** O desenho do vídeo. O fundo fica atrás do que a criança toca. */
 function Desenho({ tracos, w, h }: { tracos: readonly Traco[]; w: number; h: number }) {
   return (
     <svg viewBox={`0 0 ${w} ${h}`} aria-hidden="true" className="ef-desenho">
@@ -144,7 +116,7 @@ function Desenho({ tracos, w, h }: { tracos: readonly Traco[]; w: number; h: num
     </svg>
   )
 }
-const Arte = ({ nome }: { nome: 'lapis' | 'ficha' | 'bola' }) => (
+const Arte = ({ nome }: { nome: 'lapis' | 'ficha' | 'bola' | 'picole' | 'suco' }) => (
   <img className={`ef-${nome}`} src={`/ilustra/fin-${nome}.webp`} alt="" draggable={false} />
 )
 
@@ -162,6 +134,73 @@ function Barraca({ qual, preco, virou }: { qual: 'sol' | 'lua'; preco: number; v
         </span>
         {virou && <span className="ef-verso">?</span>}
       </span>
+    </span>
+  )
+}
+
+const Sol = () => <Desenho tracos={SOL_DO_DIA} w={120} h={120} />
+
+/**
+ * A caixa do vídeo da aula 4, em camadas: o fundo com a tampa levantada, o que está dentro e a
+ * frente. Fechada, a tampa entra por cima e nada do que está dentro aparece.
+ */
+function Caixa({
+  aberta,
+  tranca,
+  children,
+}: {
+  aberta: boolean
+  tranca?: 'fechada' | 'abriu'
+  children?: ReactNode
+}) {
+  return (
+    <span className="ef-caixa">
+      {aberta ? (
+        <>
+          <Desenho tracos={CAIXA_FUNDO} w={560} h={560} />
+          {children}
+        </>
+      ) : (
+        tranca && (
+          <span className="ef-calendario">
+            <Desenho tracos={CALENDARIO} w={440} h={220} />
+            {SOIS_DO_CALENDARIO.map(([x, y], i) => (
+              <span
+                key={x}
+                className="ef-dia"
+                data-passou={tranca === 'abriu'}
+                style={{ left: `${x / 4.4}%`, top: `${y / 2.2}%`, animationDelay: `${i * 0.6}s` }}
+              >
+                <Sol />
+              </span>
+            ))}
+          </span>
+        )
+      )}
+      <Desenho tracos={tranca ? CAIXA_FRENTE_LISA : CAIXA_FRENTE} w={560} h={560} />
+      {!aberta && (
+        <span className="ef-tampa">
+          <Desenho tracos={CAIXA_TAMPA} w={560} h={560} />
+        </span>
+      )}
+      {!aberta && tranca && (
+        <span className="ef-cadeado" data-sai={tranca === 'abriu'}>
+          <Desenho tracos={CADEADO} w={150} h={190} />
+        </span>
+      )}
+      {!aberta && tranca === 'abriu' && (
+        <span className="ef-cadeado" data-entra="true">
+          <Desenho tracos={CADEADO_ABERTO} w={150} h={190} />
+        </span>
+      )}
+    </span>
+  )
+}
+function Vaga({ de, i, children }: { de: 1 | 3; i: number; children: ReactNode }) {
+  const [x, y] = VAGAS_DA_CAIXA[de][i] ?? [280, 236]
+  return (
+    <span className="ef-vaga" style={{ left: `${x / 5.6}%`, top: `${y / 5.6}%` }}>
+      {children}
     </span>
   )
 }
@@ -188,6 +227,7 @@ function Transferir({
   cena: keyof typeof grupos
 }) {
   const { play, disabled, onPlay, onDecide } = props
+  const origemDaFicha = cena === 'guardar' && !props.config.versaoCaixas
   const [total, base, alvo, fonte, destino, verbo] = grupos[cena]
   const [demo, setDemo] = useState(0)
   const { quadro, lembrar } = useMoverFicha()
@@ -236,7 +276,7 @@ function Transferir({
       >
         {cena === 'celular' ? (
           <span className="ef-dot" />
-        ) : cena === 'caminho' ? (
+        ) : cena === 'caminho' || cena === 'guardar' ? (
           <Arte nome="ficha" />
         ) : (
           <FaiscaFinArt name="moeda" />
@@ -320,6 +360,28 @@ function Transferir({
               <Arte nome="bola" />
             </span>
           </div>
+        ) : cena === 'guardar' ? (
+          <div
+            className="ef-guarda"
+            data-fg-drop="destino"
+            role="group"
+            aria-label={
+              segunda && !feito && !origemDaFicha
+                ? `${destino}, com a tampa fechada`
+                : `${destino}, ${base + moved.length} de ${alvo} fichas`
+            }
+          >
+            <Caixa aberta={!segunda || feito || origemDaFicha}>
+              {numeros.slice(0, base).map((i) => (
+                <Vaga de={3} i={i} key={`b${i}`}>
+                  <Arte nome="ficha" />
+                </Vaga>
+              ))}
+              <Vaga de={3} i={base}>
+                {moved.length ? moved.map(ficha) : <span className="ef-hole" />}
+              </Vaga>
+            </Caixa>
+          </div>
         ) : (
           <div className="ef-bin" data-fg-drop="destino">
             <div className="ef-label">
@@ -327,8 +389,6 @@ function Transferir({
                 <Icone tipo="lapis" />
               ) : cena === 'celular' && !segunda ? (
                 <Icone tipo="picole" />
-              ) : cena === 'guardar' ? (
-                <Icone tipo="caixa" />
               ) : cena === 'sobrou' ? (
                 <Icone tipo="picole" />
               ) : (
@@ -394,10 +454,19 @@ function Transferir({
         </div>
       ) : (
         <div className="ef-pair" data-compact="true">
-          {cena === 'guardar' ? (
+          {origemDaFicha ? (
             <>
               {escolha(1, 'Debinha', <Pessoa rosto />)}
-              {escolha(2, 'Caixa', <Icone tipo="caixa" />)}
+              {escolha(
+                2,
+                'Caixa',
+                <img
+                  className="ef-picture"
+                  src="/ilustra/fin-guardar.webp"
+                  alt=""
+                  draggable={false}
+                />,
+              )}
             </>
           ) : (
             (cena === 'celular' ? [1, 2, 3] : [2, 3, 4]).map((n) =>
@@ -411,7 +480,7 @@ function Transferir({
                     ))}
                   </span>
                 ) : (
-                  <Fichas n={n} doVideo={cena === 'caminho'} />
+                  <Fichas n={n} doVideo={cena === 'caminho' || cena === 'guardar'} />
                 ),
               ),
             )
@@ -419,6 +488,19 @@ function Transferir({
         </div>
       )}
     </>
+  )
+}
+
+function CarteiraEmprestimo({ comFicha }: { comFicha: boolean }) {
+  return (
+    <span
+      className="ef-carteira"
+      role="img"
+      aria-label={comFicha ? 'Carteira com uma ficha' : 'Carteira vazia'}
+    >
+      <img src="/ilustra/fin-vazia.webp" alt="" draggable={false} />
+      {comFicha && <Arte nome="ficha" />}
+    </span>
   )
 }
 
@@ -435,11 +517,13 @@ function Comparar({
 }) {
   const bola = <FaiscaFinArt name="bola" />
   const lapis = <Icone tipo="lapis" />
-  const caixa = <Icone tipo="caixa" />
   const pessoa = <Pessoa />
   const rosto = <Pessoa rosto />
-  const cartao = <Icone tipo="cartao" />
-  const feira = <Icone tipo="loja" />
+  const desenho = (nome: 'estrela' | 'feira' | 'solzinho' | 'chuvinha', alt: string) => (
+    <img className="ef-picture" src={`/ilustra/fin-${nome}.webp`} draggable={false} alt={alt} />
+  )
+  const cartao = desenho('estrela', 'Cartão com estrela')
+  const feira = desenho('feira', 'Feira dos cartões')
 
   const dupla = (esquerda: ReactNode, direita: ReactNode) => (
     <div className="ef-pair" key={segunda ? 'depois' : 'antes'}>
@@ -453,7 +537,14 @@ function Comparar({
       nome,
       <Barraca qual={nome === 'Sol' ? 'sol' : 'lua'} preco={preco} virou={segunda} />,
     )
-  const seta = (volta: boolean) => (volta ? <ArrowLeft size={40} /> : <ArrowRight size={40} />)
+  const governo = (
+    <img
+      className="ef-picture"
+      src="/ilustra/fin-governo.webp"
+      draggable={false}
+      alt="Prédio azul do governo"
+    />
+  )
   switch (cena) {
     case 'desenho':
       return (
@@ -478,42 +569,49 @@ function Comparar({
       )
     case 'precos':
       return dupla(barraca(1, 'Sol', segunda ? 4 : 2), barraca(2, 'Lua', 3))
-    case 'prazo':
+    case 'prazo': {
+      const guardada = (
+        <Vaga de={1} i={0}>
+          <Arte nome="ficha" />
+        </Vaga>
+      )
       return (
         <>
-          <div className="ef-summary">
-            {segunda ? 'Passaram três dias' : 'Preciso amanhã'}
-            {numeros.slice(0, segunda ? 3 : 1).map((i) => (
-              <Sun key={i} fill="#ffd351" />
-            ))}
+          <div className="ef-summary ef-pedido">
+            {rosto}
+            <Arte nome={segunda ? 'suco' : 'picole'} />
+            {!segunda && <Sol />}
           </div>
           {dupla(
             escolha(
               1,
-              segunda ? 'Aberta desde o início' : 'Abre hoje',
-              <>
-                {caixa}
-                <LockKeyholeOpen color="#007552" />
-              </>,
+              segunda ? 'Ficou vazia' : 'Abre hoje',
+              <Caixa aberta>{!segunda && guardada}</Caixa>,
             ),
             escolha(
               2,
-              segunda ? 'Já abriu' : 'Em três dias',
-              <>
-                {caixa}
-                {segunda ? <LockKeyholeOpen color="#007552" /> : <LockKeyhole color="#a33345" />}
-              </>,
+              segunda ? 'Cadeado abriu' : 'Em três dias',
+              <Caixa aberta={feito} tranca={segunda ? 'abriu' : 'fechada'}>
+                {guardada}
+              </Caixa>,
             ),
           )}
         </>
       )
+    }
     case 'devolver':
       return (
         <>
           <div className="ef-summary">
-            {segunda ? 'Devolver' : 'Emprestar'}
-            {seta(segunda)}
-            <Fichas n={1} />
+            {segunda ? (
+              <>
+                <ArrowLeft size={40} /> Devolver
+              </>
+            ) : (
+              <>
+                Emprestar <ArrowRight size={40} />
+              </>
+            )}
           </div>
           {dupla(
             escolha(
@@ -521,7 +619,7 @@ function Comparar({
               'Debinha',
               <>
                 {pessoa}
-                {(!segunda || feito) && <Fichas n={1} />}
+                <CarteiraEmprestimo comFicha={!segunda || feito} />
               </>,
             ),
             escolha(
@@ -529,24 +627,41 @@ function Comparar({
               'Dedé',
               <>
                 <Pessoa dede />
-                {segunda && !feito && <Fichas n={1} />}
+                <CarteiraEmprestimo comFicha={segunda && !feito} />
               </>,
             ),
           )}
         </>
       )
     case 'governo':
+      // A segunda pergunta ainda é sobre quem recebeu. A volta só ocorre depois.
       return (
         <>
-          <div className="ef-summary">
-            {segunda ? <Icone tipo="predio" /> : rosto}
-            {segunda ? <Check aria-label="Combinado" /> : <Fichas n={2} />}
-            {seta(false)}
-            {segunda ? rosto : <Icone tipo="predio" />}
+          <div
+            className="ef-summary"
+            role="img"
+            aria-label="Debinha envia duas fichas para o prédio azul do governo"
+          >
+            {rosto}
+            <Fichas n={2} doVideo />
+            <ArrowRight size={40} />
+            {governo}
           </div>
           {segunda
-            ? dupla(escolha(1, 'Governo', <Icone tipo="predio" />), escolha(2, 'Debinha', pessoa))
-            : dupla(escolha(1, 'Caixa', caixa), escolha(2, 'Governo', <Icone tipo="predio" />))}
+            ? dupla(escolha(1, 'Governo', governo), escolha(2, 'Debinha', pessoa))
+            : dupla(
+                escolha(
+                  1,
+                  'Caixa',
+                  <img
+                    className="ef-picture"
+                    src="/ilustra/fin-guardar.webp"
+                    alt=""
+                    draggable={false}
+                  />,
+                ),
+                escolha(2, 'Governo', governo),
+              )}
         </>
       )
     case 'valor':
@@ -554,23 +669,23 @@ function Comparar({
         <>
           <div className="ef-summary">
             Antes{cartao}
-            <Fichas n={5} />
+            <Fichas n={5} doVideo />
           </div>
           {dupla(
             escolha(
               1,
               '6',
               <>
-                {cartao}
-                <Fichas n={6} />
+                {desenho('solzinho', 'Sol')}
+                <Fichas n={6} doVideo />
               </>,
             ),
             escolha(
               2,
               '4',
               <>
-                {cartao}
-                <Fichas n={4} />
+                {desenho('chuvinha', 'Chuva')}
+                <Fichas n={4} doVideo />
               </>,
             ),
           )}
@@ -581,7 +696,7 @@ function Comparar({
         <>
           <div className="ef-summary">
             {rosto}
-            {feito ? cartao : feira}
+            {feira}
             <Pessoa dede rosto />
           </div>
           {dupla(escolha(1, 'Cartão', cartao), escolha(2, 'Feira', feira))}
@@ -604,13 +719,25 @@ export function AulaFinancas(props: Props) {
         disabled={disabled}
         aria-label={nome}
         aria-description={
-          cena === 'precos'
-            ? `Lápis por ${v === 2 ? 3 : segunda ? 4 : 2} fichas`
-            : cena === 'sobrou'
-              ? v === 1
-                ? 'Lápis. Sobraram duas fichas.'
-                : 'Picolé. Sobraram três fichas.'
-              : undefined
+          cena === 'valor'
+            ? v === 1
+              ? 'Sol, seis fichas'
+              : 'Chuva, quatro fichas'
+            : cena === 'precos'
+              ? `Lápis por ${v === 2 ? 3 : segunda ? 4 : 2} fichas`
+              : cena === 'sobrou'
+                ? v === 1
+                  ? 'Lápis. Sobraram duas fichas.'
+                  : 'Picolé. Sobraram três fichas.'
+                : cena === 'prazo' && config.versaoCaixas === 2
+                  ? v === 1
+                    ? segunda
+                      ? 'Caixa aberta, sem ficha.'
+                      : 'Caixa aberta, com uma ficha.'
+                    : segunda
+                      ? 'Os três sóis passaram.'
+                      : 'Caixa com cadeado. Abre depois de três sóis.'
+                  : undefined
         }
         aria-pressed={marcado}
         className="ef-choice"
@@ -638,6 +765,18 @@ export function AulaFinancas(props: Props) {
       cena === 'guardar' ||
       cena === 'sobrou' ? (
         <Transferir props={props} cena={cena} segunda={segunda} feito={feito} escolha={escolha} />
+      ) : cena === 'prazo' && !config.versaoCaixas ? (
+        <>
+          <div className="ef-summary">{segunda ? 'Passaram três dias' : 'Preciso amanhã'}</div>
+          <div className="ef-pair" key={segunda ? 'depois' : 'antes'}>
+            {escolha(1, segunda ? 'Aberta desde o início' : 'Abre hoje', <Caixa aberta />)}
+            {escolha(
+              2,
+              segunda ? 'Já abriu' : 'Em três dias',
+              <Caixa aberta={segunda} tranca="fechada" />,
+            )}
+          </div>
+        </>
       ) : (
         <Comparar cena={cena} segunda={segunda} feito={feito} escolha={escolha} />
       )}

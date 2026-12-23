@@ -1,6 +1,6 @@
 # Educação financeira · Faísca · produção em flat 2D
 
-Doze clipes em seis aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). As três primeiras aulas já têm pacotes editáveis com voz e efeitos. As durações dos storyboards são estimativas.
+Doze clipes em seis aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Os pacotes disponíveis para revisão estão nas seções de cada aula. As durações dos storyboards são estimativas.
 
 ## Aula 1 · O dinheiro nas trocas
 
@@ -30,6 +30,38 @@ A arte sai de [`arte_barracas.py`](../../../../../scripts/cursos/estudio/arte_ba
 
 Para conferir a prática, abra `/faca-voce?manifesto=educacao-financeira/3` na prévia local do Kids. O [teste da aula](../../../../../packages/community-kids/e2e-scenes/faisca-barracas.spec.ts) verifica os dois momentos em três larguras de tela.
 
+## Aula 4 · Guardar e poder usar
+
+[Abrir o pacote editável no acervo privado](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/olitef-faisca-fundamentos/olitef-faisca-fundamentos-aula-4-2026-12-23T12-41-06-790Z-235a43.zip) · [Notas de câmera](aula-04.camera.json) · [Receitas de animação](../../../../../art/aulas/receitas/olitef-faisca-fundamentos/)
+
+Em **Guardar para depois**, a criança confere que a caixa devolve as mesmas fichas que foram guardadas e acompanha a chegada de mais uma. No fim, a tampa fecha com três fichas dentro. Não mostre essa resposta no vídeo: ela é o primeiro desafio do Faça você. Em **Quando vou precisar?**, uma caixa abre hoje e a outra só abre depois de três sóis. O vídeo termina com o cadeado fechado.
+
+O MP4 de revisão tem 4.739 quadros em 1920 × 1080 a 30 fps. Para separar as partes, corte em **01:12,867**, após os primeiros 2.186 quadros. A segunda parte tem 2.553 quadros. Os dois clipes incluem 45 quadros de margem em cada ponta. Preserve as quatro pausas de resposta, de três segundos cada: três na primeira parte e uma na segunda.
+
+A arte sai de [`arte_caixas.py`](../../../../../scripts/cursos/estudio/arte_caixas.py), que gera as peças do vídeo e as da atividade. A animação sai de [`receita_caixas.py`](../../../../../scripts/cursos/estudio/receita_caixas.py).
+
+Para conferir a prática, abra `/faca-voce?manifesto=educacao-financeira/4` na prévia local do Kids. O [teste da aula](../../../../../packages/community-kids/e2e-scenes/faisca-caixas.spec.ts) verifica os dois momentos em três larguras de tela. A pergunta do primeiro momento mudou: importe o manifesto novo da aula junto com a publicação do código.
+
+## Aula 5 · Conhecer um combinado
+
+[Abrir o pacote editável no acervo privado](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/olitef-faisca-fundamentos/olitef-faisca-fundamentos-aula-5-2026-12-23T12-33-46-129Z-ea87e0.zip) · [Notas de câmera](aula-05.camera.json) · [Receitas de animação](../../../../../art/aulas/receitas/olitef-faisca-fundamentos/)
+
+O vídeo de validação reúne **Conhecer o combinado** e **Quem recebeu o empréstimo?** em 1920 × 1080 a 30 fps. Para separar, corte em **01:19,167** após 2.375 quadros. A segunda parte tem 2.831 quadros. Há 45 quadros de margem em cada ponta de cada parte e quatro pausas de três segundos para a criança responder.
+
+Na loja, a primeira ficha paga o suco. Helena dá uma nova ficha ao Dedé no dia seguinte e ele devolve uma ficha à Debinha. O pedido é do [Dedé](../vozes/dede-videos.elevenlabs.txt) e a oferta na praça é da [Debinha](../vozes/debinha-videos.elevenlabs.txt). As receitas ajustam os tempos das bocas nas duas falas. Se trocar as tomadas, reveja os tempos em `dialogos[].retiming`.
+
+Na prévia local do Kids, abra `/faca-voce?manifesto=educacao-financeira/5`. Confira se a ficha acompanha a carteira correta na ida e na volta. Ao chegar à cidade, mantenha a seta do empréstimo durante as duas perguntas. O [teste da aula](../../../../../packages/community-kids/e2e-scenes/faisca-combinado.spec.ts) cobre os dois momentos. As três imagens da prática saem dos SVGs de produção pelo [gerador de ilustrações](../../../../../scripts/cursos/estudio/ilustra-das-atividades.ts).
+
+## Aula 6 · Conhecer uma participação
+
+[Abrir o pacote editável no acervo privado](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/olitef-faisca-fundamentos/olitef-faisca-fundamentos-aula-6-2026-12-23T12-50-05-770Z-5c6f26.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/olitef-faisca-fundamentos/olitef-faisca-fundamentos-aula-6-2026-12-23T12-50-05-770Z-5c6f26.pt-BR.vtt) · [Notas de câmera](aula-06.camera.json) · [Receitas de animação](../../../../../art/aulas/receitas/olitef-faisca-fundamentos/)
+
+O MP4 reúne **Um valor que pode mudar** e **O lugar da negociação**. São 4.780 quadros em 1920 × 1080 a 30 fps. Corte em **01:21,667**, após 2.450 quadros. A segunda parte tem 2.330 quadros. Cada clipe inclui 45 quadros de margem nas duas pontas e duas pausas de três segundos.
+
+Mantenha a gravação da Helena e as intervenções do Dedé e da Debinha com os alinhamentos do acervo. Ao revisar a primeira parte, confira a contagem em voz alta e a saída da quinta ficha na chuva. Na segunda, veja se a fruta entra na sacola e se o contorno da resposta só aparece depois da pausa.
+
+Para conferir a atividade, abra `/faca-voce?manifesto=educacao-financeira/6` no ambiente de teste do Kids. O [teste em três telas](../../../../../packages/community-kids/e2e-scenes/faisca-caminhos.spec.ts) cobre as quatro escolhas. Ao alterar os SVGs do cartão, da feira, do sol ou da chuva, regenere os WebPs de Kids e Admin com `bun scripts/cursos/estudio/ilustra-das-atividades.ts`.
+
 ## Arquivos de produção
 
 | Arquivo | Para que serve |
@@ -48,13 +80,13 @@ A família vem do acervo canônico ([`art/aulas/flat-2d/prototipos.json`](../../
 | Personagem | ID | Figurino neste curso | Papel nas cenas |
 | --- | --- | --- | --- |
 | Helena | `helena` | Professora: figurino de professora do acervo, definido em `art/aulas/flat-2d` (chave `helena`). | Voz de todas as aulas. Entra no começo de cada clipe, sai quando a cena precisa da tela inteira e volta para a pergunta e o convite. Nas pausas fica em `escuta`, com a boca em repouso. |
-| Debinha criança | `debinha-crianca` | Vestido rosa de gola clara, legging, sapatilha rosa e óculos magenta, como no acervo. Na barraca de limonada, segura a jarra. | Protagonista das histórias: paga, escolhe, guarda, empresta, ganha o cartão. Fala uma frase curta em 2.2, 4.2 e 5.2. |
-| Dedé criança | `dede-crianca` | Camiseta azul-marinho com estrela, calça escura, tênis vermelho e óculos pretos, como no acervo. Figurinos de cena: meio avental amarelo-claro de vendedor na barraca de limonada (aula 6, a estrela da camiseta continua à vista) e bolsos da calça virados para fora quando está sem fichas (aula 5). | Brinca no quintal, pede emprestado, devolve, vende limonada, quer comprar o cartão. Sem voz própria. |
+| Debinha criança | `debinha-crianca` | Vestido rosa de gola clara, legging, sapatilha rosa e óculos magenta, como no acervo. | Protagonista das histórias: paga, escolhe, guarda, empresta, ganha o cartão. Fala uma frase curta em 2.2, 4.2, 5.2 e 6.2. |
+| Dedé criança | `dede-crianca` | Camiseta azul-marinho com estrela, calça escura, tênis vermelho e óculos pretos, como no acervo. | Brinca no quintal, pede emprestado, devolve, vende limonada, quer comprar o cartão. O Dedé fala em 5.1 e 6.1. |
 | Figurantes | `figurante-pipoqueiro`, `figurantes-fila`, `figurantes-feira` | Adultos e crianças de fundo no mesmo traço, sem rosto detalhado: pipoqueiro de boné e avental, fila de clientes, feirante e cliente com sacola. Não são da família. | Só ambientam; nunca recebem destaque nem gesto que concorra com o conteúdo. |
 
 A Debinha diz uma frase curta com a própria voz em três clipes: 2.2, 4.2 e 5.2 ([debinha-videos.elevenlabs.txt](../vozes/debinha-videos.elevenlabs.txt)). O Dedé atua sem falar neste curso.
 
-O Zappy entra em sete clipes (dois na aula 1 e um em cada uma das outras), com uma dúvida curta ou um engano que a criança desfaz. Ele fala com a própria voz ([zappy-videos.elevenlabs.txt](../vozes/zappy-videos.elevenlabs.txt)), e a Helena responde pelo nome (arte oficial; regras em `zappy_no_video.py`). Ele fica longe das fichas e nunca dá a resposta. Na página, continua orientando o Faça você. O alinhamento com a BNCC e a OLITEF está em [ALINHAMENTO.md](../../ALINHAMENTO.md).
+O Zappy entra em sete clipes (dois na aula 1 e um em cada uma das outras), com uma dúvida curta ou um engano que a criança desfaz. Na aula 5, ele observa o presente em silêncio enquanto Helena pergunta. Nas intervenções faladas, usa sua própria voz ([zappy-videos.elevenlabs.txt](../vozes/zappy-videos.elevenlabs.txt)), e a Helena responde pelo nome (arte oficial; regras em `zappy_no_video.py`). Ele fica longe das fichas e nunca dá a resposta. Na página, continua orientando o Faça você. O alinhamento com a BNCC e a OLITEF está em [ALINHAMENTO.md](../../ALINHAMENTO.md).
 
 ### Poses e expressões
 
@@ -68,7 +100,7 @@ O Zappy entra em sete clipes (dois na aula 1 e um em cada uma das outras), com u
 | `comemorar` | Debinha e Dedé | Falta desenhar, em versão curta (punho para cima, meio pulo). |
 | `maos-ao-alto` | Dedé chamando para brincar (aula 2); Helena na variante de uma mão só, para "mão para cima é mais" (aula 2) | Falta desenhar, com a variante de uma mão. |
 | Segurar objeto | Debinha (carteira, celular, ficha, cartão, jarra), Dedé (ficha) | Falta a mão fechada segurando, com o objeto como peça separada. |
-| Aperto de mãos | Debinha e Dedé no combinado (aula 5) | Falta: duas poses `apresentar` com as mãos encaixadas. |
+| Confirmação do combinado | Debinha e Dedé no combinado (aula 5) | Calendário com sol e marca de confirmação. |
 | Três quartos | Debinha e Dedé frente a frente (aulas 5 e 6) | Falta a vista de três quartos das duas crianças; espelhar a frente não serve. |
 | Expressões `curiosa`, `duvida`, `descoberta`, `satisfeita` | Todos | Faltam os conjuntos de olhos, sobrancelhas, boca e inclinação. `neutra` existe. |
 
@@ -82,7 +114,7 @@ Nenhum dos cinco cenários do acervo (`art/aulas/flat-2d/ilustracoes.json`) serv
 | Mesa modular | 2, 3, 4 | Mesa de madeira vista de frente e de cima. | Base de `mesa-desenho` (folha e lápis), `mesa-trilha` (vista superior com a trilha de seis lugares) e `mesa-caixa` (caixa de guardar). |
 | `quintal` | 2 | Grama, muro baixo e uma árvore; espaço para Dedé esperar com a bola. | Novo. |
 | `calcada-pipoca` | 4 | Calçada com banco, as duas caixas sobre o banco e espaço para o carrinho entrar pela direita. | Novo. |
-| `praca-governo` | 5 | Praça com o prédio do governo (escadaria e colunas, sem bandeira, brasão nem texto), escola e rua ao fundo e o parquinho com o escorregador quebrado. | Novo. |
+| `praca-governo` | 5 | Praça com o prédio azul e o escorregador. | Usar `fin-pracinha`, `fin-governo`, `fin-quebrou` e `fin-parque`. |
 | Céu com ciclo do dia | 5 | Céu que escurece e clareia, com o sol se pondo e nascendo. | Camada de fundo reaproveitável. |
 | `feira-rua` e `feira-cartoes` | 6 | Feira de rua com barracas de fruta e de pastel; a mesma feira com cartões com estrela nas barracas. | Balcão modular repetido, com figurantes. |
 
@@ -146,7 +178,7 @@ O momento Como no vídeo refaz o gesto que o primeiro clipe modela; o momento Ag
 | 2 | Escolher o lápis para terminar o desenho; a pergunta sobre o quintal fica aberta | Se, usando duas, sobra mais ou menos do que da outra vez | `desenho` e `sobrou` |
 | 3 | Comparar o mesmo lápis no Sol e na Lua por pares; a placa vira sem mostrar o preço novo | Quantos lugares ainda estão vazios na trilha | `precos` e `caminho` |
 | 4 | A caixa guarda e não cria fichas; a ficha nova veio da mão de Debinha | O que acontece com o cadeado depois dos três dias | `guardar` e `prazo` |
-| 5 | Emprestar não é dar; a pergunta sobre a volta da ficha fica aberta | Quem recebeu as fichas e quem combinou devolver | `devolver` e `governo` |
+| 5 | A criança prevê a volta da ficha e confere a devolução | Quem recebeu as fichas e quem combinou devolver | `devolver` e `governo` |
 | 6 | O valor do cartão pode subir ou descer; ninguém sabe o de amanhã | O que está à venda e qual é o lugar | `valor` e `feira` |
 
 A tela da atividade acompanha o vídeo: o "Ver como" da cena `celular` diz bolinha, e a cena `caminho` mostra a bola no fim da trilha.

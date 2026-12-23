@@ -1,0 +1,1315 @@
+{
+  "versao": 1,
+  "cenario": "faisca-loja",
+  "marca": false,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 355,
+      "y": 96,
+      "escala": 1.31
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 390,
+      "y": 159,
+      "escala": 1.29
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1526,
+      "y": 117,
+      "escala": 1.29
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Eu empresto duas fichas!",
+      "tomada": "fala-debinha-financas-5-2",
+      "retiming": [
+        [0, 0],
+        [1.45, 0.05],
+        [1.64, 0.25],
+        [1.65, 0.28],
+        [1.68, 0.34],
+        [1.69, 0.41],
+        [1.73, 0.57],
+        [1.76, 0.65],
+        [1.78, 0.71],
+        [1.81, 0.81],
+        [1.94, 0.94],
+        [1.95, 0.99],
+        [1.96, 1.13],
+        [1.98, 1.25],
+        [2.01, 1.37],
+        [2.02, 1.45],
+        [2.03, 1.65],
+        [2.04, 1.76],
+        [2.05, 1.93],
+        [2.08, 2.12]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "volume": 0.7,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "Ele usou",
+          "offset": 0.93,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.16
+      },
+      {
+        "em": {
+          "fala": "pra comprar o suco",
+          "offset": 0.84,
+          "vez": 1
+        },
+        "efeito": "sinal",
+        "volume": 0.097
+      },
+      {
+        "em": {
+          "fala": "colocar uma ficha",
+          "offset": 1.03,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.17
+      },
+      {
+        "em": {
+          "fala": "As fichas saem",
+          "offset": 1.39,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.14
+      },
+      {
+        "em": {
+          "fala": "As fichas saem",
+          "offset": 1.17,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.14
+      },
+      {
+        "em": {
+          "fala": "E olha o escorregador",
+          "offset": 0.4,
+          "vez": 1
+        },
+        "efeito": "motivo-tres-notas",
+        "volume": 0.115
+      }
+    ]
+  },
+  "pecas": [
+    {
+      "id": "cidade",
+      "arte": "faisca-fin-pracinha",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "Agora vamos brincar",
+      "ate": "Agora é a sua vez",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "recordarbolso0",
+      "arte": "faisca-fin-vazia",
+      "x": 143,
+      "y": 597,
+      "escala": 0.8,
+      "ate": "Ele usou",
+      "frente": true,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "recordarbolso1",
+      "arte": "faisca-fin-vazia",
+      "x": 1279,
+      "y": 597,
+      "escala": 0.8,
+      "ate": "Ele usou",
+      "frente": true,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "recordarseta",
+      "arte": "faisca-fin-caminho",
+      "x": 665,
+      "y": 636,
+      "escala": 1.18,
+      "ate": "Ele usou",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "recordarmoeda",
+      "arte": "faisca-ficha",
+      "x": 344,
+      "y": 775,
+      "escala": 0.47,
+      "ate": "Ele usou",
+      "frente": true,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": "emprestou uma ficha",
+          "x": 1480,
+          "y": 775,
+          "duracao": 1.02,
+          "arco": 134
+        }
+      ]
+    },
+    {
+      "id": "balcao",
+      "arte": "faisca-fin-loja",
+      "x": 236,
+      "y": 263,
+      "escala": 0.95,
+      "de": "Ele usou",
+      "ate": "No dia seguinte",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "produto",
+      "arte": "faisca-fin-laranja",
+      "x": 275,
+      "y": 292,
+      "escala": 0.77,
+      "de": "Ele usou",
+      "ate": "No dia seguinte",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": "pra comprar o suco",
+          "x": 1057,
+          "y": 301,
+          "duracao": 0.88,
+          "arco": 99
+        }
+      ]
+    },
+    {
+      "id": "origem",
+      "arte": "faisca-fin-vazia",
+      "x": 1171,
+      "y": 597,
+      "escala": 0.8,
+      "de": "Ele usou",
+      "ate": "No dia seguinte",
+      "frente": true,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "paga",
+      "arte": "faisca-ficha",
+      "x": 1372,
+      "y": 775,
+      "escala": 0.47,
+      "de": "Ele usou",
+      "ate": "No dia seguinte",
+      "frente": true,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": "Ele usou",
+          "x": 586,
+          "y": 421,
+          "duracao": 0.91,
+          "arco": 171
+        }
+      ]
+    },
+    {
+      "id": "cumprirbolso0",
+      "arte": "faisca-fin-vazia",
+      "x": 143,
+      "y": 597,
+      "escala": 0.8,
+      "de": "No dia seguinte",
+      "ate": "E se a Debinha",
+      "frente": true,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "cumprirbolso1",
+      "arte": "faisca-fin-vazia",
+      "x": 1279,
+      "y": 597,
+      "escala": 0.8,
+      "de": "No dia seguinte",
+      "ate": "E se a Debinha",
+      "frente": true,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "cumprirseta",
+      "arte": "faisca-fin-volta",
+      "x": 665,
+      "y": 636,
+      "escala": 1.18,
+      "de": "No dia seguinte",
+      "ate": "E se a Debinha",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "cumprirmoeda",
+      "arte": "faisca-ficha",
+      "x": 1480,
+      "y": 775,
+      "escala": 0.47,
+      "de": "No dia seguinte",
+      "ate": "E se a Debinha",
+      "frente": true,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": "ele devolveu",
+          "x": 344,
+          "y": 775,
+          "duracao": 1.02,
+          "arco": 134
+        }
+      ]
+    },
+    {
+      "id": "deposito",
+      "arte": "faisca-ficha",
+      "x": 1167,
+      "y": 128,
+      "escala": 1.24,
+      "de": "E se a Debinha",
+      "ate": "Agora vamos brincar",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": "colocar uma ficha",
+          "x": 1167,
+          "y": 480,
+          "duracao": 1.06,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "caixa",
+      "arte": "faisca-fin-guardar",
+      "x": 1013,
+      "y": 430,
+      "escala": 1.13,
+      "de": "E se a Debinha",
+      "ate": "Agora vamos brincar",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "pergunta",
+      "arte": "faisca-fin-duvida",
+      "x": 1190,
+      "y": 201,
+      "escala": 1.04,
+      "de": "Será que a caixa",
+      "ate": "Não A caixa",
+      "frente": false
+    },
+    {
+      "id": "lembranca",
+      "arte": "faisca-fin-cal",
+      "x": 596,
+      "y": 318,
+      "escala": 0.93,
+      "de": "Quem pega emprestado",
+      "ate": "Agora vamos brincar",
+      "frente": false
+    },
+    {
+      "id": "brinquedo",
+      "arte": "faisca-fin-quebrou",
+      "x": 847,
+      "y": 273,
+      "escala": 1.09,
+      "de": "Agora vamos brincar",
+      "ate": "Na nossa brincadeira",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "sede",
+      "arte": "faisca-fin-governo",
+      "x": 895,
+      "y": 248,
+      "escala": 1.17,
+      "de": "Na nossa brincadeira",
+      "ate": "Pra consertar",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "parado",
+      "arte": "faisca-fin-quebrou",
+      "x": 357,
+      "y": 286,
+      "escala": 0.9,
+      "de": "Pra consertar",
+      "ate": "Eu empresto",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "pedido",
+      "arte": "faisca-fin-governo",
+      "x": 1112,
+      "y": 281,
+      "escala": 1.04,
+      "de": "Pra consertar",
+      "ate": "Eu empresto",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "vaga0",
+      "arte": "faisca-fin-lugar",
+      "x": 1262,
+      "y": 735,
+      "escala": 1,
+      "de": "pede duas fichas",
+      "ate": "Eu empresto",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "vaga1",
+      "arte": "faisca-fin-lugar",
+      "x": 1400,
+      "y": 735,
+      "escala": 1,
+      "de": "pede duas fichas",
+      "ate": "Eu empresto",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "prazo",
+      "arte": "faisca-fin-cal",
+      "x": 824,
+      "y": 112,
+      "escala": 0.56,
+      "de": "e combina devolver amanhã",
+      "ate": "Eu empresto",
+      "frente": false
+    },
+    {
+      "id": "destino",
+      "arte": "faisca-fin-governo",
+      "x": 1139,
+      "y": 213,
+      "escala": 1.05,
+      "de": "Eu empresto",
+      "ate": "E agora quem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "linha",
+      "arte": "faisca-fin-caminho",
+      "x": 589,
+      "y": 430,
+      "escala": 0.98,
+      "de": "Siga a seta com",
+      "ate": "E agora quem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "tracarS": 1.07
+    },
+    {
+      "id": "emprestimo0",
+      "arte": "faisca-ficha",
+      "x": 366,
+      "y": 680,
+      "escala": 0.82,
+      "de": "Eu empresto",
+      "ate": "E agora quem",
+      "frente": true,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "As fichas saem",
+            "offset": 0.22,
+            "vez": 1
+          },
+          "x": 1236,
+          "y": 670,
+          "duracao": 1.15,
+          "arco": 101
+        }
+      ]
+    },
+    {
+      "id": "emprestimo1",
+      "arte": "faisca-ficha",
+      "x": 520,
+      "y": 680,
+      "escala": 0.82,
+      "de": "Eu empresto",
+      "ate": "E agora quem",
+      "frente": true,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "As fichas saem",
+            "offset": 0.0,
+            "vez": 1
+          },
+          "x": 1403,
+          "y": 670,
+          "duracao": 1.15,
+          "arco": 101
+        }
+      ]
+    },
+    {
+      "id": "recebeu",
+      "arte": "faisca-fin-sim",
+      "x": 1541,
+      "y": 458,
+      "escala": 0.95,
+      "de": {
+        "fala": "Chegaram ao prédio",
+        "offset": 0.36,
+        "vez": 1
+      },
+      "ate": "E agora quem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "responsavel",
+      "arte": "faisca-fin-governo",
+      "x": 264,
+      "y": 274,
+      "escala": 1.02,
+      "de": "E agora quem",
+      "ate": {
+        "fala": "O governo Ele recebeu",
+        "offset": 0.33,
+        "vez": 1
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "praca",
+      "arte": "faisca-fin-governo",
+      "x": 311,
+      "y": 270,
+      "escala": 0.98,
+      "de": {
+        "fala": "O governo Ele recebeu",
+        "offset": 0.33,
+        "vez": 1
+      },
+      "ate": "Agora é a sua vez",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "trato",
+      "arte": "faisca-fin-cal",
+      "x": 1105,
+      "y": 284,
+      "escala": 1.09,
+      "de": {
+        "fala": "O governo Ele recebeu",
+        "offset": 0.33,
+        "vez": 1
+      },
+      "ate": "E olha o escorregador",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "certo",
+      "arte": "faisca-fin-sim",
+      "x": 1421,
+      "y": 503,
+      "escala": 0.76,
+      "de": "Então é ele",
+      "ate": "E olha o escorregador",
+      "frente": false
+    },
+    {
+      "id": "reparo",
+      "arte": "faisca-fin-parque",
+      "x": 916,
+      "y": 245,
+      "escala": 0.97,
+      "de": "E olha o escorregador",
+      "ate": "Agora é a sua vez",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "turnobolso0",
+      "arte": "faisca-fin-vazia",
+      "x": 143,
+      "y": 597,
+      "escala": 0.8,
+      "de": "Primeiro toque",
+      "ate": "Depois toque",
+      "frente": true,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "turnobolso1",
+      "arte": "faisca-fin-vazia",
+      "x": 1279,
+      "y": 597,
+      "escala": 0.8,
+      "de": "Primeiro toque",
+      "ate": "Depois toque",
+      "frente": true,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "turnomoeda",
+      "arte": "faisca-ficha",
+      "x": 344,
+      "y": 775,
+      "escala": 0.47,
+      "de": "Primeiro toque",
+      "ate": "Depois toque",
+      "frente": true,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": []
+    },
+    {
+      "id": "direcao",
+      "arte": "faisca-fin-caminho",
+      "x": 665,
+      "y": 636,
+      "escala": 1.18,
+      "de": "Primeiro toque",
+      "ate": "Depois toque",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "diabolso0",
+      "arte": "faisca-fin-vazia",
+      "x": 143,
+      "y": 597,
+      "escala": 0.8,
+      "de": "Depois toque",
+      "ate": "Quando aparecer a cidade",
+      "frente": true,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "diabolso1",
+      "arte": "faisca-fin-vazia",
+      "x": 1279,
+      "y": 597,
+      "escala": 0.8,
+      "de": "Depois toque",
+      "ate": "Quando aparecer a cidade",
+      "frente": true,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "diaseta",
+      "arte": "faisca-fin-volta",
+      "x": 665,
+      "y": 636,
+      "escala": 1.18,
+      "de": "Depois toque",
+      "ate": "Quando aparecer a cidade",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "diamoeda",
+      "arte": "faisca-ficha",
+      "x": 1480,
+      "y": 775,
+      "escala": 0.47,
+      "de": "Depois toque",
+      "ate": "Quando aparecer a cidade",
+      "frente": true,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": []
+    },
+    {
+      "id": "alternativa",
+      "arte": "faisca-fin-guardar",
+      "x": 330,
+      "y": 305,
+      "escala": 0.96,
+      "de": "Quando aparecer a cidade",
+      "ate": "Depois em quem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "azul",
+      "arte": "faisca-fin-governo",
+      "x": 1118,
+      "y": 290,
+      "escala": 1,
+      "de": "Quando aparecer a cidade",
+      "ate": "Depois em quem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "seta",
+      "arte": "faisca-fin-caminho",
+      "x": 861,
+      "y": 151,
+      "escala": 0.61,
+      "de": "siga a seta Toque",
+      "ate": "Depois em quem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "preco0",
+      "arte": "faisca-ficha",
+      "x": 616,
+      "y": 138,
+      "escala": 0.53,
+      "de": "siga a seta Toque",
+      "ate": "Depois em quem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "preco1",
+      "arte": "faisca-ficha",
+      "x": 733,
+      "y": 138,
+      "escala": 0.53,
+      "de": "siga a seta Toque",
+      "ate": "Depois em quem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "governo",
+      "arte": "faisca-fin-governo",
+      "x": 292,
+      "y": 256,
+      "escala": 1.03,
+      "de": "Depois em quem",
+      "ate": "Vamos começar com",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "iniciobolso0",
+      "arte": "faisca-fin-vazia",
+      "x": 143,
+      "y": 597,
+      "escala": 0.8,
+      "de": "Vamos começar com",
+      "frente": true,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "iniciobolso1",
+      "arte": "faisca-fin-vazia",
+      "x": 1279,
+      "y": 597,
+      "escala": 0.8,
+      "de": "Vamos começar com",
+      "frente": true,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "iniciomoeda",
+      "arte": "faisca-ficha",
+      "x": 344,
+      "y": 775,
+      "escala": 0.47,
+      "de": "Vamos começar com",
+      "frente": true,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": []
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "E se a Debinha",
+        "offset": 0.39,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.32
+    },
+    {
+      "ator": "helena",
+      "em": "Será que a caixa",
+      "pose": "pensar",
+      "segundos": 1.54
+    },
+    {
+      "ator": "helena",
+      "em": "A caixa só guarda",
+      "pose": "apontar-d",
+      "segundos": 1.52,
+      "alvo": "caixa"
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora vamos brincar",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.32
+    },
+    {
+      "ator": "helena",
+      "em": "esse prédio azul",
+      "pose": "apontar-d",
+      "segundos": 2,
+      "alvo": "sede"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Eu empresto",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.21
+    },
+    {
+      "ator": "helena",
+      "em": "Aponte pra onde",
+      "pose": "escuta"
+    },
+    {
+      "ator": "helena",
+      "em": "Mostre com",
+      "pose": "escuta"
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez",
+        "offset": 0.29,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.01
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Vamos começar com",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "pose": "aceno",
+      "segundos": 1.39
+    }
+  ],
+  "camera": [
+    {
+      "plano": "conjunto",
+      "alvo": "debinha-crianca",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Ele usou"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "dede-crianca",
+      "zoom": 1.055,
+      "centroX": 960,
+      "centroY": 517,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Ele usou",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": -100,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "ate": "No dia seguinte"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "debinha-crianca",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "No dia seguinte",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "ate": "E se a Debinha"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1.12,
+      "centroX": 960,
+      "centroY": 502,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "E se a Debinha",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 103,
+          "dy": 48,
+          "escala": 1
+        },
+        {
+          "ids": ["debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Quem pega emprestado"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "caixa",
+      "zoom": 1.25,
+      "centroX": 1003,
+      "centroY": 458,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Quem pega emprestado",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 45,
+          "dy": 33,
+          "escala": 1
+        },
+        {
+          "ids": ["debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Agora vamos brincar"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1.09,
+      "centroX": 960,
+      "centroY": 502,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Agora vamos brincar",
+      "compor": [
+        {
+          "ids": ["debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 90,
+          "dy": 42,
+          "escala": 1
+        }
+      ],
+      "ate": "o escorregador da praça"
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "brinquedo",
+      "zoom": 1.66,
+      "centroX": 1200,
+      "centroY": 549,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "o escorregador da praça",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Na nossa brincadeira"
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 1.37,
+      "centroX": 954,
+      "centroY": 430,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Na nossa brincadeira",
+      "compor": [
+        {
+          "ids": ["debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 207,
+          "dy": 26,
+          "escala": 1
+        }
+      ],
+      "ate": "Pra consertar"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "pedido",
+      "zoom": 1.19,
+      "centroX": 987,
+      "centroY": 476,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Pra consertar",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Eu empresto"
+    },
+    {
+      "plano": "proximo",
+      "alvo": "debinha-crianca",
+      "zoom": 1.39,
+      "centroX": 814,
+      "centroY": 416,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Eu empresto",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "destino"],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 188,
+          "dy": -53,
+          "escala": 1
+        },
+        {
+          "ids": ["emprestimo0", "emprestimo1"],
+          "dx": 575,
+          "dy": -260,
+          "escala": 1
+        }
+      ],
+      "ate": "Siga a seta com"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "destino",
+      "zoom": 1.06,
+      "centroX": 958,
+      "centroY": 529,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Siga a seta com",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": {
+        "fala": "Chegaram ao prédio",
+        "offset": 0.36,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "destino",
+      "zoom": 1.47,
+      "centroX": 1260,
+      "centroY": 538,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Chegaram ao prédio",
+        "offset": 0.36,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca", "linha"],
+          "ocultar": true
+        }
+      ],
+      "ate": "E agora quem"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "debinha-crianca",
+      "zoom": 1.16,
+      "centroX": 951,
+      "centroY": 482,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "E agora quem",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 1010,
+          "dy": -21,
+          "escala": 1
+        }
+      ],
+      "ate": {
+        "fala": "O governo Ele recebeu",
+        "offset": 0.33,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "praca",
+      "zoom": 1.19,
+      "centroX": 966,
+      "centroY": 481,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "O governo Ele recebeu",
+        "offset": 0.33,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "E olha o escorregador"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "reparo",
+      "zoom": 1.11,
+      "centroX": 960,
+      "centroY": 516,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "E olha o escorregador",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 2.08,
+      "centroX": 960,
+      "centroY": 303,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Agora é a sua vez",
+      "compor": [
+        {
+          "ids": ["debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 605,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "ate": "Primeiro toque"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "dede-crianca",
+      "zoom": 1.01,
+      "centroX": 960,
+      "centroY": 535,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Primeiro toque",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Quando aparecer a cidade"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "azul",
+      "zoom": 1.13,
+      "centroX": 965,
+      "centroY": 493,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Quando aparecer a cidade",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Depois em quem"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "governo",
+      "zoom": 1.15,
+      "centroX": 965,
+      "centroY": 485,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Depois em quem",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 1010,
+          "dy": -21,
+          "escala": 1
+        }
+      ],
+      "ate": "Vamos começar com"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Vamos começar com",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 605,
+          "dy": 0,
+          "escala": 1
+        }
+      ]
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Mostrar o caminho da ficha entre os irmãos",
+      "ilustracao": "origem"
+    },
+    {
+      "acao": "Distinguir o pagamento da devolução",
+      "ilustracao": "produto"
+    }
+  ]
+}

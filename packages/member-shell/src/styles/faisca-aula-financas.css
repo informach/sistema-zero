@@ -359,6 +359,119 @@
     width: 100%;
     height: auto;
   }
+  .ef-carteira {
+    position: relative;
+    width: clamp(73px, 18cqw, 108px);
+    display: block;
+  }
+  .ef-carteira > img:first-child {
+    width: 100%;
+    display: block;
+  }
+  .ef-carteira .ef-ficha {
+    position: absolute;
+    width: 17%;
+    top: 71.5%;
+    left: 50%;
+    translate: -50% -50%;
+  }
+  .ef-scene[data-cena="governo"] .ef-summary .ef-ficha {
+    width: clamp(23px, 6cqw, 37px);
+  }
+  /* Aula 4: a caixa tem 560 × 560 e as medidas de arte_caixas.py. */
+  .ef-guarda {
+    display: grid;
+    place-items: center;
+    flex: 0 1 320px;
+    min-width: 0;
+  }
+  .ef-scene[data-cena="guardar"] .ef-trays {
+    align-items: center;
+  }
+  .ef-scene[data-cena="guardar"] .ef-bin {
+    flex: 0 1 240px;
+  }
+  .ef-caixa {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 1;
+  }
+  .ef-caixa > .ef-desenho,
+  .ef-tampa {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .ef-vaga {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 22.8%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+  }
+  .ef-vaga > .ef-coin,
+  .ef-vaga > .ef-hole {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+  .ef-vaga > .ef-hole {
+    border-color: #c9b3ff;
+    background: #ffffff1f;
+  }
+  .ef-vaga > .ef-ficha {
+    width: 100%;
+    height: auto;
+  }
+  .ef-calendario {
+    position: absolute;
+    left: 10.7%;
+    top: 0.7%;
+    width: 78.6%;
+    aspect-ratio: 2;
+  }
+  .ef-dia {
+    position: absolute;
+    width: 27.3%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+  }
+  .ef-dia[data-passou="true"] {
+    opacity: 0.2;
+    filter: grayscale(1);
+  }
+  .ef-cadeado {
+    position: absolute;
+    left: 36.6%;
+    top: 46.8%;
+    width: 26.8%;
+    aspect-ratio: 150 / 190;
+  }
+  .ef-cadeado[data-sai="true"] {
+    display: none;
+  }
+  .ef-cadeado > .ef-desenho {
+    overflow: visible;
+  }
+  .ef-scene[data-cena="prazo"] .ef-choice {
+    max-width: 330px;
+    justify-content: flex-end;
+  }
+  .ef-scene[data-cena="prazo"] .ef-caixa {
+    max-width: 260px;
+  }
+  .ef-pedido > .ef-picole,
+  .ef-pedido > .ef-suco {
+    width: auto;
+    height: 65px;
+  }
+  .ef-pedido > .ef-desenho {
+    width: 56px;
+    height: 56px;
+  }
   .ef-scene[data-cena="devolver"] .ef-choice {
     justify-content: flex-start;
     min-height: 210px;
@@ -366,16 +479,24 @@
   .ef-scene[data-cena="devolver"] .ef-choice > span:last-of-type {
     margin-top: auto;
   }
-  .ef-scene[data-cena="valor"] .ef-choice .ef-minis {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    justify-items: center;
+  /* A mesma escala nas três fileiras permite comparar sem ler os algarismos. */
+  .ef-scene[data-cena="valor"] .ef-minis {
+    flex-wrap: nowrap;
+    gap: 0;
   }
-  .ef-scene[data-cena="valor"] .ef-choice .ef-minis[data-n="4"] {
-    grid-template-columns: repeat(2, 1fr);
+  .ef-scene[data-cena="valor"] .ef-minis .ef-ficha {
+    width: min(6.45cqw, 44px);
+    height: auto;
+    flex: none;
   }
-  .ef-scene[data-cena="valor"] .ef-choice .ef-minis svg {
-    width: clamp(32px, 7cqw, 44px);
+  .ef-scene[data-cena="valor"] .ef-choice {
+    padding-inline: 2px;
+    gap: 10px;
+  }
+  .ef-scene[data-cena="valor"] .ef-summary .ef-picture,
+  .ef-scene[data-cena="feira"] .ef-summary .ef-picture {
+    object-fit: contain;
+    width: clamp(60px, 16cqw, 108px);
   }
   @container (max-width: 650px) {
     .ef-trays {
@@ -392,6 +513,20 @@
     .ef-trilha {
       flex: none;
       width: 100%;
+    }
+    .ef-scene[data-cena="guardar"] .ef-bin {
+      flex: none;
+      width: 100%;
+      flex-direction: row;
+      justify-content: center;
+      gap: 14px;
+    }
+    .ef-guarda {
+      flex: none;
+      width: 100%;
+    }
+    .ef-guarda > .ef-caixa {
+      max-width: 240px;
     }
     .ef-bin {
       max-width: none;
@@ -463,7 +598,51 @@
       transform: translateY(0) rotate(12deg);
     }
   }
+  @keyframes ef-fecha {
+    0% {
+      transform: translateY(-34%);
+    }
+    70% {
+      transform: translateY(2%);
+    }
+  }
+  @keyframes ef-passa {
+    0% {
+      opacity: 1;
+      filter: none;
+      scale: 1;
+    }
+    40% {
+      opacity: 1;
+      filter: none;
+      scale: 1.2;
+    }
+  }
+  @keyframes ef-surge {
+    0% {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+  }
+  @keyframes ef-some {
+    to {
+      opacity: 0;
+    }
+  }
   @media (prefers-reduced-motion: no-preference) {
+    .ef-scene[data-cena="guardar"] .ef-tampa {
+      animation: ef-fecha 0.5s ease-in;
+    }
+    .ef-dia[data-passou="true"] {
+      animation: ef-passa 0.6s ease-in-out both;
+    }
+    .ef-cadeado[data-sai="true"] {
+      display: block;
+      animation: ef-some 0.1s 1.9s both;
+    }
+    .ef-cadeado[data-entra="true"] {
+      animation: ef-surge 0.35s ease-out 1.9s both;
+    }
     .ef-placa[data-virou="true"] {
       animation: ef-vira 1.5s ease-in-out both;
     }
