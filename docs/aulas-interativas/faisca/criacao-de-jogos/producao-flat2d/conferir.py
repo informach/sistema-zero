@@ -1,6 +1,6 @@
 """Confere a produção flat 2D dos sete cursos da Cena Viva na Faísca.
 
-Uso, na raiz do repositório: python docs/aulas-interativas/faixa-faisca/producao-flat2d/conferir.py
+Uso, na raiz do repositório: python docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/conferir.py
 Com --vozes, grava antes os textos para voz do Zappy, do Dedé e da Debinha (o gerador chama assim).
 
 Confere que:
