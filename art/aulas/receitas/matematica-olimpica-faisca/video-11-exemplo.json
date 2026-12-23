@@ -320,8 +320,8 @@
       "escala": 1,
       "entrada": "fixa",
       "de": {
-        "fala": "agora é a sua vez",
-        "offset": 0.02,
+        "fala": "qual destas figuras",
+        "offset": 0,
         "vez": 1
       },
       "fundoIntegral": true
@@ -344,8 +344,8 @@
       "escala": 1,
       "entrada": "fixa",
       "de": {
-        "fala": "agora é a sua vez",
-        "offset": 0.02,
+        "fala": "qual destas figuras",
+        "offset": 0,
         "vez": 1
       },
       "frente": true
@@ -1202,8 +1202,8 @@
     {
       "id": "mostra-5",
       "arte": "faisca-mat-sacola-bola",
-      "x": 932,
-      "y": 394,
+      "x": 1165,
+      "y": 162,
       "escala": 0.52,
       "entrada": "fixa",
       "de": {
@@ -1245,8 +1245,8 @@
       "escala": 1.6,
       "entrada": "fixa",
       "de": {
-        "fala": "agora é a sua vez",
-        "offset": 0.02,
+        "fala": "qual destas figuras",
+        "offset": 0,
         "vez": 1
       },
       "frente": true
@@ -1337,8 +1337,8 @@
       "escala": 1.6960000000000002,
       "entrada": "fixa",
       "de": {
-        "fala": "agora é a sua vez",
-        "offset": 0.02,
+        "fala": "qual destas figuras",
+        "offset": 0,
         "vez": 1
       },
       "frente": true
@@ -1351,8 +1351,8 @@
       "escala": 1.6960000000000002,
       "entrada": "fixa",
       "de": {
-        "fala": "agora é a sua vez",
-        "offset": 0.02,
+        "fala": "qual destas figuras",
+        "offset": 0,
         "vez": 1
       },
       "frente": true
@@ -1365,8 +1365,8 @@
       "escala": 1.6960000000000002,
       "entrada": "fixa",
       "de": {
-        "fala": "agora é a sua vez",
-        "offset": 0.02,
+        "fala": "qual destas figuras",
+        "offset": 0,
         "vez": 1
       },
       "frente": true
@@ -1398,8 +1398,8 @@
       "escala": 1.6,
       "entrada": "fixa",
       "de": {
-        "fala": "agora é a sua vez",
-        "offset": 0.02,
+        "fala": "qual destas figuras",
+        "offset": 0,
         "vez": 1
       },
       "frente": true
@@ -1450,8 +1450,8 @@
       "escala": 1.5,
       "entrada": "fixa",
       "de": {
-        "fala": "agora é a sua vez",
-        "offset": 0.02,
+        "fala": "qual destas figuras",
+        "offset": 0,
         "vez": 1
       },
       "frente": true
@@ -1464,8 +1464,8 @@
       "escala": 1.5,
       "entrada": "fixa",
       "de": {
-        "fala": "agora é a sua vez",
-        "offset": 0.02,
+        "fala": "qual destas figuras",
+        "offset": 0,
         "vez": 1
       },
       "frente": true
@@ -1516,8 +1516,8 @@
       "escala": 0.94,
       "entrada": "fixa",
       "de": {
-        "fala": "agora é a sua vez",
-        "offset": 0.02,
+        "fala": "qual destas figuras",
+        "offset": 0,
         "vez": 1
       },
       "frente": true
@@ -1530,8 +1530,8 @@
       "escala": 0.94,
       "entrada": "fixa",
       "de": {
-        "fala": "agora é a sua vez",
-        "offset": 0.02,
+        "fala": "qual destas figuras",
+        "offset": 0,
         "vez": 1
       },
       "frente": true
@@ -1613,8 +1613,8 @@
             "offset": 0.1,
             "vez": 1
           },
-          "x": 1006,
-          "y": 416,
+          "x": 1187,
+          "y": 238,
           "duracao": 0.4,
           "arco": 0
         }
@@ -1693,13 +1693,22 @@
           "ocultar": true
         },
         {
-          "ids": ["helena"],
+          "ids": [
+            "helena"
+          ],
           "dx": -162.308,
           "dy": -41.538,
           "escala": 1.3077
         },
         {
-          "ids": ["caixa-dentro", "caixa-frente", "carro1-1", "bola1-1", "carro2-1", "bola2-1"],
+          "ids": [
+            "caixa-dentro",
+            "caixa-frente",
+            "carro1-1",
+            "bola1-1",
+            "carro2-1",
+            "bola2-1"
+          ],
           "dx": 19.2,
           "dy": -275.8,
           "escala": 1.34
@@ -1811,13 +1820,21 @@
           "ocultar": true
         },
         {
-          "ids": ["saco-dentro", "saco-frente", "esfera1-4", "esfera2-4", "esfera3-4"],
+          "ids": [
+            "saco-dentro",
+            "saco-frente",
+            "esfera1-4",
+            "esfera2-4",
+            "esfera3-4"
+          ],
           "dx": -403.4,
           "dy": -339.66,
           "escala": 1.42
         },
         {
-          "ids": ["braco-4"],
+          "ids": [
+            "braco-4"
+          ],
           "dx": 0,
           "dy": -900,
           "escala": 2
@@ -1906,7 +1923,12 @@
           "ocultar": true
         },
         {
-          "ids": ["saco-dentro", "saco-frente", "esfera1-6", "esfera2-6"],
+          "ids": [
+            "saco-dentro",
+            "saco-frente",
+            "esfera1-6",
+            "esfera2-6"
+          ],
           "dx": -582.6,
           "dy": -308.74,
           "escala": 1.38
@@ -1956,13 +1978,26 @@
           "ocultar": true
         },
         {
-          "ids": ["saco-dentro", "saco-frente", "esfera1-7", "esfera2-7", "esfera3-7"],
+          "ids": [
+            "saco-dentro",
+            "saco-frente",
+            "esfera1-7",
+            "esfera2-7",
+            "esfera3-7"
+          ],
           "dx": -647.0,
           "dy": -70.3,
           "escala": 1.1
         },
         {
-          "ids": ["caixa-dentro", "caixa-frente", "carro1-7", "bola1-7", "carro2-7", "bola2-7"],
+          "ids": [
+            "caixa-dentro",
+            "caixa-frente",
+            "carro1-7",
+            "bola1-7",
+            "carro2-7",
+            "bola2-7"
+          ],
           "dx": 131.2,
           "dy": -188.8,
           "escala": 1.24
@@ -2099,7 +2134,9 @@
           "ocultar": true
         },
         {
-          "ids": ["helena"],
+          "ids": [
+            "helena"
+          ],
           "dx": -258.846,
           "dy": -45.231,
           "escala": 1.3462

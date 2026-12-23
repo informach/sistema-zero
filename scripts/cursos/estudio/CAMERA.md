@@ -117,3 +117,9 @@ Nas [caixas](../../../art/aulas/receitas/computacao-faisca/computacao-faisca-a08
 Na [cena da flor](../../../art/aulas/receitas/computacao-faisca/computacao-faisca-a09-p01.json), preserve a autoria. A primeira espera termina antes de aparecer o balão. A segunda termina antes de a folha entrar na pasta. Desenhe a frente da pasta por cima da folha e o fundo atrás dela. O ensaio da frase de permissão mantém a pasta fechada.
 
 No [pedido de foto](../../../art/aulas/receitas/computacao-faisca/computacao-faisca-a09-p02.json), use a voz da Debinha para chamar a Helena. Confira o início de “Helena” e o fim de “ajudar” em velocidade normal. No descanso, confira as pontas dos dedos das duas personagens e o cabelo durante o percurso inteiro. A tela permanece apagada. A volta dos braços ao repouso precede o corte para a Helena.
+
+## Conferir cada corte e cada mão
+
+`python scripts/cursos/estudio/cortes.py PASTA_DO_FILME folha.jpg` gera uma folha com os quadros 1, 3, 5 e 12 depois de cada corte. Procure peça que ainda está surgindo, fundo errado e mão solta.
+
+A mão da `pegada` é uma peça separada do braço. Se um objeto passa na frente do braço e a mão fica na frente do objeto, ela parece solta. Mantenha a mão atrás do objeto quando ela descansa e só a mostre na frente enquanto o punho estiver inteiro fora dele, como na [Matemática 11](receita_sacola.py).

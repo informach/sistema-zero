@@ -13,11 +13,13 @@ SX, SY, SE = 770, 455, .95  # canto e escala do saco
 CARRO, BOLA = .72, .46
 LUGAR = {'carro1': (664, 743), 'bola1': (850, 740), 'carro2': (955, 743), 'bola2': (1141, 740)}
 NO_SACO = {'esfera1': (850, 706), 'esfera2': (962, 706), 'esfera3': (906, 611)}
-MAO = (1130, 526)
+MAO = (1044, 640)         # com a caixa, o braço descansa ao lado do corpo, escondido atrás dela
 MAO_SACO = (1032, 512)
 ALTO = (989, 432)
-ALTO_SACO = (1006, 416)   # a bola fica na frente da boca do saco
-ORDEM = ['fundo', 'mesa', 'prateleira', 'dentro', 'carro', 'bola', 'esfera', 'braco', 'frente', 'mostra', 'sacola-dentro', 'ficha', 'sacola-frente', 'cesto', 'cartao', 'anel', 'sinal', 'balao', 'mao']
+SOLTA = (1016, 438)       # o punho para inteiro acima da borda; o carrinho cai pela abertura
+ALTO_SACO = (1187, 238)   # o braço esticado levanta a bola; o punho cobre a base dela
+ORDEM = ['fundo', 'mesa', 'prateleira', 'dentro', 'carro', 'bola', 'esfera', 'braco', 'frente', 'mostra', 'sacola-dentro', 'ficha', 'sacola-frente', 'cesto', 'cartao', 'anel', 'sinal', 'balao', 'punho', 'mao']
+ATRAS = ['fundo', 'mesa', 'mao', *(o for o in ORDEM if o not in ('fundo', 'mesa', 'mao'))]  # na caixa, a mão fica atrás
 DENTRO = {'caixa': ('caixa-dentro', 'caixa-frente'), 'saco': ('saco-dentro', 'saco-frente')}
 
 
@@ -79,6 +81,8 @@ class CenaSacola(Cena):
 
 
 class ClipeSacola(Clipe):
+    ordem = ORDEM
+
     def cena(self, de, ate, antes=None, elenco=()):
         c = CenaSacola(self, len(self.cenas) + 1, de, ate, False, antes, elenco)
         self.cenas.append(c)
@@ -89,7 +93,7 @@ class ClipeSacola(Clipe):
 
     def fechar(self, nome):
         self.comuns.append('mao')
-        chave = lambda p: next(i for i, o in enumerate(ORDEM) if p['id'].startswith(o) or (o in ('dentro', 'frente') and p['id'].endswith('-' + o) and not p['id'].startswith('sacola')))
+        chave = lambda p: next(i for i, o in enumerate(self.ordem) if p['id'].startswith(o) or (o in ('dentro', 'frente') and p['id'].endswith('-' + o) and not p['id'].startswith('sacola')))
         self.r['pecas'].sort(key=chave)
         super().fechar(nome)
 
@@ -135,6 +139,7 @@ def sinal(c, tipo, x, y, de, k=1.5, id='sinal'):
 def ideia():
     k = ClipeSacola('faisca-mat-sacola-quarto', [dict(id='helena', x=430, y=96, escala=1.3), dict(id='dede-crianca', x=960, y=36, escala=1.5),
                                                  dict(id='zappy', x=1480, y=84, escala=1.12, de=T('e uma boneca', -.4), ate=T('olhe dentro da caixa', .25))])
+    k.ordem = ATRAS
     k.r['dialogos'] = [dict(ator='zappy', fala='E uma boneca, pode sair?', tomada='fala-zappy-matematica-11')]
 
     a = T('agora ele vai', -.12)
@@ -223,17 +228,19 @@ def ideia():
     segura = (ALTO[0] - 128, ALTO[1] - 12)
     solta = T('depois guardou', .62)
     x, y = LUGAR['carro2']
-    borda = (MAO[0] - 128 + 30, MAO[1] - 60)
+    borda = (SOLTA[0] - 128, SOLTA[1] - 12)
     c.caixa(mover={'carro2': (*segura, [dict(em=solta, x=borda[0], y=borda[1], duracao=.42, arco=0),
-                                        dict(em=mais(solta, .43), x=x, y=y, duracao=.34, arco=0)])})
+                                        dict(em=mais(solta, .46), x=x, y=y, duracao=.3, arco=0)])})
+    # O punho passa na frente do carrinho só enquanto o segura. O braço inteiro continua atrás da caixa.
+    leva = dict(em=solta, x=SOLTA[0], y=SOLTA[1], duracao=.42, arco=0)
+    c.peca('punho', 'sacola-mao', *ALTO, 1.5, ate=mais(solta, .8), frente=True, mover=[leva])
     k.som(mais(solta, .76), 'madeira', .6)
     k.som(T('um carrinho depois', .05), 'motivo-tres-notas', .3)
     c.quadro('medio', 'dede-crianca', 1.24, 960, 482, conjuntos=[('caixa', 1, 0, 0)], dede='caixa')
     k.gesto('dede-crianca', T('dedé ele tirou', .1), 'piscar', 1.5)
     k.gesto('dede-crianca', T('carrinho depois', .34), 'surpresa', .9)
     mao(k, *MAO, mover=[dict(em=T('dedé ele tirou', 0), x=ALTO[0], y=ALTO[1], duracao=.3, arco=0),
-                        dict(em=solta, x=MAO[0] + 30, y=MAO[1] - 48, duracao=.42, arco=0),
-                        dict(em=mais(solta, .5), x=MAO[0], y=MAO[1], duracao=.35, arco=0)])
+                        leva, dict(em=mais(solta, 1.02), x=MAO[0], y=MAO[1], duracao=.45, arco=0)])
 
     o = T('agora pode sair', -.1)
     c = k.cena(m, o, elenco=['helena'])
@@ -335,7 +342,7 @@ def exemplo():
     f = T('se só tem bola', -.08)
     c = k.cena(e, f, antes=T('sair do saco', 0), elenco=['dede-crianca'])
     c.saco(fora=['esfera3'])
-    c.por('saco', 'mostra', 'sacola-bola', ALTO_SACO[0] - 74, ALTO_SACO[1] - 22, .52)
+    c.por('saco', 'mostra', 'sacola-bola', ALTO_SACO[0] - 22, ALTO_SACO[1] - 76, .52)
     k.som(T('uma bola com certeza', .1), 'motivo-tres-notas', .3)
     c.quadro('medio', 'dede-crianca', 1.24, 960, 482, conjuntos=[('saco', 1, 0, 0)], dede='saco')
     k.gesto('dede-crianca', T('com certeza', .02), 'surpresa', .9)
@@ -375,7 +382,7 @@ def exemplo():
     c.quadro('detalhe', 'sacola-frente', 1.3, 739, 540, ate=T('este cesto é', -.12))
     c.quadro('conjunto', 'sacola-frente', de=T('este cesto é', -.12))
 
-    c = k.cena(j, None, antes=T('agora é a sua vez', .02), elenco=['helena'])
+    c = k.cena(j, None, antes=T('qual destas figuras', 0), elenco=['helena'])
     c.fundo('sacola-parede')
     ids = jogo(c, prateleira=True)
     c.quadro('medio', 'helena', atores=[('helena', 320, 84, 1.75)], livres=[(ids, .64, 680, 312)])

@@ -162,7 +162,7 @@ O [pacote editável da aula 10](https://github.com/informach/sistema-zero-aulas-
 
 ## Aula 11 · Pode, não pode, vai acontecer
 
-O [pacote editável da aula 11](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-11-2026-12-23T10-11-16-944Z-986a3d.zip) contém o EdiAula com os dois EdiSVG. Consulte as [notas de câmera](aula-11.camera.json). São 3.344 quadros a 30 fps. Corte no quadro 1.635 (00:54,500).
+O [pacote editável da aula 11](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-11-2026-12-23T10-37-15-401Z-40b899.zip) contém o EdiAula com os dois EdiSVG. Consulte as [notas de câmera](aula-11.camera.json). São 3.344 quadros a 30 fps. Corte no quadro 1.635 (00:54,500).
 
 - **O que está lá dentro**. A criança vê os quatro brinquedos entrarem na caixa e continua vendo todos pela janela. O Dedé fecha os olhos para pegar um. Espere a resposta antes do sinal de certo e antes do xis. Percorra os quatro brinquedos quando a Helena responde ao Zappy. O carrinho volta para a caixa antes da pergunta da bola, para a caixa ter de novo tudo o que a criança viu.
 - **Quando só tem um tipo**. Retome a caixa, guarde só bolas no saco e compare os dois. Os sinais de dois certos e de interrogação são os mesmos dos cestos do segundo desafio.
