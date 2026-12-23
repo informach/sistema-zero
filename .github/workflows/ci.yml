@@ -1682,6 +1682,13 @@ jobs:
         working-directory: packages/studio
         run: bunx playwright install --with-deps chromium firefox
 
+      # Mundo 3D: a foto do mundo roda no driver real do studio-runtime (`world3d-map.mjs`), com o
+      # playwright-core, o Chromium e o three fixados na imagem do executor.
+      - name: Instalar o executor da foto do Mundo 3D fora da imagem
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+          node packages/studio-runtime/runtime/node_modules/playwright-core/cli.js install --with-deps chromium --only-shell
+
       # MP-22: a imagem do serviço de salas traz o CPython 3.14.2 do analisador Python. A etapa
       # `analisador` não lê o repositório (contexto vazio); o build falha se a versão divergir.
       - name: Imagem do serviço de salas com o Python do analisador

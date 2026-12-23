@@ -67,6 +67,43 @@ describe('adaptador da sala online do laboratório (BFF do app)', () => {
     expect(bad.code).toBe('UPSTREAM_INCOMPATIBLE')
   })
 
+  test('Mundo 3D: o mapa em preparo (202) traz o prazo para repetir; a recusa traz a dica; o jogo traz o mapa', async () => {
+    const f = fake({
+      'POST /api/multiplayer/salas': { status: 202, body: { preparing: { retryAfterMs: 3_000 } } },
+      [`GET /api/multiplayer/salas/${ROOM}/jogo`]: {
+        status: 200,
+        body: {
+          project: { id: 'p1' },
+          rules: {},
+          declarationRules: {},
+          engineData: { version: 1 },
+        },
+      },
+    })
+    const online = createMultiplayerOnlineAdapter(f.request)
+    const preparing = await online
+      .createRoom({ projectId: 'p1', idempotencyKey: 'sala-1', signal: signal() })
+      .catch((error) => error)
+    expect(preparing).toBeInstanceOf(MultiplayerOnlineError)
+    expect(preparing).toMatchObject({ code: 'preparing', retryAfterMs: 3_000 })
+    expect((await online.artifact({ roomId: ROOM, signal: signal() })).engineData).toEqual({
+      version: 1,
+    })
+    // Recusa nunca traz prazo para repetir (só o 202 da preparação); dica fora da forma não vale.
+    for (const error of [
+      { code: 'RULES_INVALID', hint: 'world-pending' },
+      { code: 'OWNERSHIP_UNRESOLVED', hint: 'outra', retryAfterMs: 3_000 },
+    ]) {
+      const refused = await createMultiplayerOnlineAdapter(
+        fake({ 'POST /api/multiplayer/salas': { status: 422, body: { error } } }).request,
+      )
+        .createRoom({ projectId: 'p1', idempotencyKey: 'sala-1', signal: signal() })
+        .catch((reason) => reason)
+      expect(refused.retryAfterMs).toBeUndefined()
+      expect(refused.hint).toBe(error.hint === 'world-pending' ? 'world-pending' : undefined)
+    }
+  })
+
   test('com o host do navegador: o direito que acaba no BFF encerra a sessão sem insistir', async () => {
     const admitted = {
       status: 201,

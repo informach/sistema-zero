@@ -10,6 +10,12 @@
  * motor Python é o mesmo do laboratório (`labPythonDescriptor`, o hash da distribuição Python do
  * projeto); a tela confere de novo a release pelo catálogo antes de rodar. Sem o analisador, o Python é
  * recusado como antes. Sem DOM (`savedProjectRules.test.ts` confere num processo sem `document`).
+ *
+ * Mundo 3D (23/12/2026): as regras só saem com o mapa de colisões do mundo, e montar o mapa roda o
+ * código da criança, o que NUNCA acontece no servidor das partidas. Quem chama passa a porta
+ * `captureWorld3dCollisionMap` (no serviço de salas, o studio-runtime com o mapa assinado e
+ * conferido); sem ela, o Mundo 3D é recusado pelo compilador. A porta que não tem o mapa lança
+ * `SavedWorldMapUnavailable`, e a falha é fechada: nenhuma regra sai.
  */
 import type {
   EngineDescriptor,
@@ -20,7 +26,9 @@ import { ZodError } from 'zod'
 import { ProjectDocumentError } from '../../../core/projectDocumentGuards'
 import type { ServerPythonParser } from '../../../python/language/serverSyntaxError'
 import { prepareEditableStudioProject } from '../../../state/editableProjectValidation'
-import { compileMultiplayerProject } from '../compiler'
+import type { World3dPublishedMap } from '../../world-3d/multiplayerMap'
+import type { World3dCollisionMapExport } from '../../world-3d/runtimeContract'
+import { compileMultiplayerProject, MultiplayerWorldCaptureFailure } from '../compiler'
 import {
   isLabPythonEngine,
   LabProblem,
@@ -28,6 +36,44 @@ import {
   labSupport,
 } from '../editorHost/labInputs'
 import { labPythonDescriptor } from '../editorHost/labPython'
+
+export {
+  buildWorld3dCaptureDocument,
+  World3dCapturePageRefused,
+  world3dCaptureProjectHash,
+} from './world3dCaptureDocument'
+
+/**
+ * A porta do mapa do Mundo 3D não tem o mapa: `preparing` (a foto está sendo montada; quem pediu
+ * tenta de novo em `retryAfterMs`), `unavailable` (o ambiente da foto falhou, está fora do ar ou
+ * a resposta não foi conferida) ou `world` (o mundo da criança não se montou para a foto).
+ */
+export class SavedWorldMapUnavailable extends Error {
+  readonly retryAfterMs?: number
+  readonly hint?: SavedWorldMapHint
+  constructor(
+    readonly state: 'preparing' | 'unavailable' | 'world',
+    options: {
+      readonly retryAfterMs?: number
+      readonly hint?: SavedWorldMapHint
+      readonly detail?: string
+    } = {},
+  ) {
+    super(options.detail ?? `Mapa do Mundo 3D: ${state}`)
+    this.name = 'SavedWorldMapUnavailable'
+    if (options.retryAfterMs !== undefined) this.retryAfterMs = options.retryAfterMs
+    if (options.hint !== undefined) this.hint = options.hint
+  }
+}
+
+/** O motivo do mundo recusado, para a tela escolher a frase. */
+export type SavedWorldMapHint = 'world-pending' | 'world' | 'page'
+
+/** O mapa de colisões do mundo, montado por um ambiente aprovado (nunca no servidor das partidas). */
+export type SavedWorldMapCapture = (
+  project: unknown,
+  signal: AbortSignal,
+) => Promise<World3dCollisionMapExport>
 
 export type SavedProjectRules =
   | {
@@ -37,10 +83,20 @@ export type SavedProjectRules =
       readonly rules: RulesArtifact
       readonly declarationRules: unknown
       readonly manifest: MultiplayerManifest
+      /** Só no Mundo 3D: o mapa publicado que vai às telas (os dados do motor). */
+      readonly world3dMap?: World3dPublishedMap
     }
   | {
       readonly ok: false
       readonly reason: 'document' | 'engine' | 'python' | 'rules'
+      readonly detail?: string
+    }
+  | {
+      readonly ok: false
+      readonly reason: 'world-map'
+      readonly state: SavedWorldMapUnavailable['state']
+      readonly retryAfterMs?: number
+      readonly hint?: SavedWorldMapHint
       readonly detail?: string
     }
 
@@ -57,6 +113,8 @@ export async function compileSavedMultiplayerProject(
   options: {
     /** O analisador Python do serviço (`createServerPythonParser`); sem ele, Python é recusado. */
     readonly pythonParser?: ServerPythonParser
+    /** O mapa do Mundo 3D por um ambiente aprovado; sem ele, o Mundo 3D é recusado. */
+    readonly captureWorld3dCollisionMap?: SavedWorldMapCapture
   } = {},
 ): Promise<SavedProjectRules> {
   let project: Awaited<ReturnType<typeof prepareEditableStudioProject>>
@@ -92,10 +150,34 @@ export async function compileSavedMultiplayerProject(
     }
   } else descriptor = await labEngineDescriptor(engineId, installed.version)
   signal.throwIfAborted()
-  const result = await compileMultiplayerProject(
-    { project, descriptor, kernelHash, minimumPlayers: 2 },
-    { signal, pythonParser: (python && options.pythonParser) || NO_PYTHON },
-  )
+  const capture = options.captureWorld3dCollisionMap
+  let result: Awaited<ReturnType<typeof compileMultiplayerProject>>
+  try {
+    result = await compileMultiplayerProject(
+      { project, descriptor, kernelHash, minimumPlayers: 2 },
+      {
+        signal,
+        pythonParser: (python && options.pythonParser) || NO_PYTHON,
+        ...(capture ? { captureWorld3dCollisionMap: capture } : {}),
+      },
+    )
+  } catch (error) {
+    if (!(error instanceof MultiplayerWorldCaptureFailure)) throw error
+    // Falha fechada: a porta que não trouxe o mapa nunca publica regras. O que não é a recusa
+    // tipada da porta conta como o ambiente da foto indisponível.
+    const reason =
+      error.reason instanceof SavedWorldMapUnavailable
+        ? error.reason
+        : new SavedWorldMapUnavailable('unavailable', { detail: error.message })
+    return {
+      ok: false,
+      reason: 'world-map',
+      state: reason.state,
+      ...(reason.retryAfterMs === undefined ? {} : { retryAfterMs: reason.retryAfterMs }),
+      ...(reason.hint === undefined ? {} : { hint: reason.hint }),
+      detail: reason.message,
+    }
+  }
   if (!result.ok)
     return {
       ok: false,
@@ -108,5 +190,6 @@ export async function compileSavedMultiplayerProject(
     rules: result.rules,
     declarationRules: result.declarationRules,
     manifest: result.manifest,
+    ...(result.world3dMap ? { world3dMap: result.world3dMap } : {}),
   }
 }

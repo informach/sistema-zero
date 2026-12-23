@@ -739,7 +739,7 @@ const pares = defineExplorador(
         if (n < total)
           return xnotYet(
             n === 0
-              ? 'Toque numa peça de cima e numa de baixo.'
+              ? 'Toque numa flor e numa borboleta.'
               : `${maiuscula(numero(n))} ${n === 1 ? 'par' : 'pares'}. Faça mais pares.`,
             `${n} pares.`,
             ['etapa-1'],
@@ -751,7 +751,7 @@ const pares = defineExplorador(
       const minimo = config.minimo ?? 1
       if (fila < minimo || espalhada < minimo)
         return xnotYet(
-          `Ponha pelo menos ${numeroF(minimo)} peças em cada bandeja.`,
+          `Ponha pelo menos ${numeroF(minimo)} bolachas em cada bandeja.`,
           `${fila} e ${espalhada}.`,
           ['bandejas'],
         )
@@ -759,8 +759,8 @@ const pares = defineExplorador(
         const resto = Math.abs(fila - espalhada)
         return xnotYet(
           resto === 1
-            ? 'Sobrou uma sem par. Não estão iguais.'
-            : `Sobraram ${numeroF(resto)} sem par. Não estão iguais.`,
+            ? 'Sobrou uma sem par. Ainda não é o mesmo tanto.'
+            : `Sobraram ${numeroF(resto)} sem par. Ainda não é o mesmo tanto.`,
           `${fila} e ${espalhada}.`,
           ['pares', 'sobra'],
         )

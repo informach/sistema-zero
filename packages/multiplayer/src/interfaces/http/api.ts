@@ -16,7 +16,7 @@ import type {
 } from '../../application/operations/node-routing.service'
 import type { RoomService } from '../../application/rooms/room.service'
 import type { MultiplayerActor } from '../../domain/actor'
-import { RoomRefusal } from '../../domain/room-refusal'
+import { RoomOriginPreparing, RoomRefusal } from '../../domain/room-refusal'
 import type { TrustedNodeRoute } from '../../infrastructure/presence/node-registry'
 import { actorFromGateway, assertInternalCaller, HttpAuthError } from './identity'
 
@@ -61,7 +61,11 @@ const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: PRIVATE })
 /** A recusa tipada: o código e, no pedido de outra família (5.3b), o motivo para a tela. */
 const refusalBody = (error: RoomRefusal) => ({
-  error: { code: error.code, ...(error.reason ? { reason: error.reason } : {}) },
+  error: {
+    code: error.code,
+    ...(error.reason ? { reason: error.reason } : {}),
+    ...(error.hint ? { hint: error.hint } : {}),
+  },
 })
 
 /**
@@ -508,8 +512,10 @@ export function createHttpApi(deps: HttpApiDeps) {
         .catch(() => undefined)
       return json(200, closed)
     } catch (error) {
-      if (error instanceof RoomRefusal)
-        return json(error.httpStatus, { error: { code: error.code } })
+      // O mapa do Mundo 3D ainda em preparo: nada foi criado; a tela repete a MESMA criação.
+      if (error instanceof RoomOriginPreparing)
+        return json(202, { preparing: { retryAfterMs: error.retryAfterMs } })
+      if (error instanceof RoomRefusal) return json(error.httpStatus, refusalBody(error))
       if (error instanceof HttpAuthError)
         return json(error.status, {
           error: { code: error.status === 401 ? 'UNAUTHENTICATED' : 'FORBIDDEN' },

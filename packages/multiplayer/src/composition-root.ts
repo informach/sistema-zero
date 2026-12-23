@@ -61,6 +61,8 @@ import { SocketAdmission } from './infrastructure/socket/socket-admission'
 import { FileCheckpointStore } from './infrastructure/storage/file-checkpoint-store'
 import { JournalCipher, parseJournalKeys } from './infrastructure/storage/journal-cipher'
 import { R2CheckpointStore } from './infrastructure/storage/r2-checkpoint-store'
+import { StudioRuntimeWorldMapClient } from './infrastructure/world3d/studio-runtime-world-map.client'
+import { World3dMapPreparation } from './infrastructure/world3d/world3d-map-preparation'
 import { createHttpApi, FORWARDED_HEADER } from './interfaces/http/api'
 
 /** A varredura devolve slots de salas reservadas cujo processo dono nunca chegou. */
@@ -218,13 +220,29 @@ export function createApplication(
   const pythonParser = env.MP_PYTHON_EXECUTABLE
     ? createServerPythonParser({ executable: env.MP_PYTHON_EXECUTABLE })
     : undefined
+  // Mundo 3D (23/12/2026): o mapa do mundo montado no studio-runtime, assinado e conferido aqui.
+  // O serviço nunca roda o código da criança; sem o runtime e o segredo, o Mundo 3D é recusado.
+  const worldMaps =
+    env.MP_WORLD_MAP_RUNTIME_URL && env.MP_WORLD_MAP_SECRET
+      ? new World3dMapPreparation({
+          source: new StudioRuntimeWorldMapClient({
+            baseUrl: new URL(env.MP_WORLD_MAP_RUNTIME_URL),
+            secret: env.MP_WORLD_MAP_SECRET,
+          }),
+          onFailure: (detail) => log('origin.world_map_unavailable', { detail }),
+        })
+      : undefined
+  const captureWorld3dCollisionMap = worldMaps?.port()
   const savedProject = env.MP_SAVED_PROJECT_STORAGE_BASE_URL
     ? new SavedProjectResolver({
         storageBase: new URL(env.MP_SAVED_PROJECT_STORAGE_BASE_URL),
         allowLoopbackHttp: env.NODE_ENV !== 'production',
         kernelHash: COMMITTED_KERNEL_HASH,
         compile: (raw, kernelHash, signal) =>
-          compileSavedMultiplayerProject(raw, kernelHash, signal, { pythonParser }),
+          compileSavedMultiplayerProject(raw, kernelHash, signal, {
+            pythonParser,
+            ...(captureWorld3dCollisionMap ? { captureWorld3dCollisionMap } : {}),
+          }),
         artifacts: savedArtifacts,
         onUnavailable: (name) => log('origin.saved_project_unavailable', { name }),
       })
@@ -422,6 +440,8 @@ export function createApplication(
         project: artifact.project,
         rules: artifact.rules,
         declarationRules: artifact.declarationRules,
+        // Mundo 3D: o mapa publicado que cada tela confere contra o próprio mundo.
+        ...(artifact.engineData === undefined ? {} : { engineData: artifact.engineData }),
       }
     },
     internalToken: env.INTERNAL_API_TOKEN,

@@ -225,6 +225,19 @@ const ENGINES = [
     heroX: () =>
       (window as unknown as { heroi: { mesh: { position: { x: number } } } }).heroi.mesh.position.x,
   },
+  // O mapa do mundo é montado no studio-runtime (aqui, o driver real da foto com a assinatura do
+  // ensaio): o servidor das partidas nunca roda o código da criança. A primeira criação espera a
+  // preparação do mapa ("Preparando o mundo da partida…") e repete a mesma criação.
+  {
+    name: 'Mundo 3D',
+    fixture: 'multiplayer-editor-lab-world-3d',
+    people: { chromium: ['m', 'n'] },
+    webgl: true,
+    heroX: () =>
+      (window as unknown as { SZWorld3D: { playerPos(axis: 'x'): number } }).SZWorld3D.playerPos(
+        'x',
+      ),
+  },
 ] as const
 
 for (const engine of ENGINES)

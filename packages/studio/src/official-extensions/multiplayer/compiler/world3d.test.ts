@@ -10,6 +10,7 @@ import {
   type CompilerServices,
   compilationMatchesProject,
   compileMultiplayerProject,
+  MultiplayerWorldCaptureFailure,
 } from './index'
 
 const engine = descriptor('world-3d')
@@ -127,4 +128,20 @@ test('cancelamento encerra a espera de um fotógrafo que não coopera', async ()
   await started
   controller.abort(new Error('Capture cancelled'))
   await expect(compilation).rejects.toThrow('Capture cancelled')
+})
+
+test('a falha da porta da foto sobe a quem compila: nunca vira regra nem diagnóstico do projeto', async () => {
+  const reason = new Error('o ambiente da foto está fora do ar')
+  const compilation = compileMultiplayerProject(input(), {
+    pythonParser,
+    captureWorld3dCollisionMap: async () => {
+      throw reason
+    },
+  })
+  const failure = await compilation.then(
+    () => null,
+    (error: unknown) => error,
+  )
+  expect(failure).toBeInstanceOf(MultiplayerWorldCaptureFailure)
+  expect((failure as MultiplayerWorldCaptureFailure).reason).toBe(reason)
 })

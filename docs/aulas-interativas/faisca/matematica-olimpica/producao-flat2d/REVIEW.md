@@ -76,7 +76,7 @@ O que fica como estava, de propósito: os jogos do Faça você (mecânicas, núm
 
 **Aula 11 · Pode, não pode, vai acontecer.** Problema: certo, possível e impossível em linguagem de adulto, e a resposta da lua. Correção: clipe 1, a caixa de carrinhos e bolas do Dedé, o que não está lá dentro não pode sair; clipe 2, o saco só de bolas (vai sair com certeza) comparado com a caixa misturada (talvez), parado na sacola de três estrelas e nos cestos vazios.
 
-**Aula 12 · Mostre como você descobriu.** Problema: fala dirigida ao adulto, sem relação com o jogo da aula. Correção: clipe 1, a fila comprida de carrinhos do Dedé contra as bonecas juntinhas da Debinha, conferidas por pares; clipe 2, o mesmo tanto de muitos jeitos e os jeitos de mostrar como descobriu, parado nas duas filas de cinco peças.
+**Aula 12 · Mostre como você descobriu.** Problema: fala dirigida ao adulto, sem relação com o jogo da aula. Correção: clipe 1, a fila comprida de carrinhos do Dedé contra as bonecas juntinhas da Debinha, conferidas por pares; clipe 2, o mesmo tanto de muitos jeitos e os jeitos de mostrar como descobriu, parado no jardim de cinco flores e cinco borboletas.
 
 ## O que fica para depois desta revisão
 
@@ -108,11 +108,12 @@ O Zappy entrou em oito clipes. As aulas 2, 4, 8 e 12 ficaram sem ele porque a ce
 - **Abertura do curso.** O primeiro clipe conta o que é o curso e o que a criança vai fazer nele, antes da história da aula 1. A regra está no [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 - **Faça você.** Os pedidos ficaram mais curtos, uma ação por vez, e a tela foi ajustada para o tablet deitado, com a dica e o recomeço ao lado do jogo.
 - **Triângulo da aula 5.** Fica no meio enquanto a criança conta os lados e abre lugar para o Girar depois.
-- **Debinha e Dedé.** Uma frase curta com a própria voz em dez clipes. A lista está em [ALINHAMENTO.md](../../ALINHAMENTO.md).
+- **Debinha e Dedé.** Uma frase curta com a própria voz em onze clipes. A lista está em [ALINHAMENTO.md](../../ALINHAMENTO.md).
 
 ## A criança sabe por onde começar? · 23/12/2026
 
 - Na aula 9, a criança pode pensar em contar o dia do plantio ou em tocar no próprio broto para responder. A Helena identifica o início, deixa esse dia vazio e aponta para a direita. O broto recebe a última marca. Só então a criança conta os xis e escolhe a carta com o mesmo número de bolinhas. O exemplo da borboleta mostra como fazer a correspondência sem resolver o desafio da semente.
 - Na aula 10, a primeira pista mudou de redondo para lados retos. Antes de pedir três lados, a Helena percorre a capa de um livro. Cada trecho de canto a canto recebe um número. Na segunda rodada, o triângulo de fora atende só a uma pista. O erro precisa mostrar qual pista faltou.
 - Na aula 11, a criança de 5 anos entende “pode” como permissão. A pergunta passou a ser sobre a mão que entra na caixa: tem ali dentro ou não tem? O carrinho volta para a caixa antes da pergunta da bola. No jogo, o cesto do “pode” tinha uma mão aberta, que parece um pedido para parar. Agora ele tem o mesmo ✓ do vídeo. Quando o Zappy tira a estrela, ficam duas na sacola.
+- Na aula 12, a resposta “é o mesmo tanto” vem dos pares, e não da contagem. A Helena não conta as duas filas antes da pergunta. No jogo, as peças eram discos iguais, chamados de “peça de cima” e “peça de baixo”. Viraram flores e borboletas, e depois bolachas em duas bandejas, para a criança saber o que liga com o quê. A correção diz “ainda não é o mesmo tanto” e mostra qual bolacha sobrou.
 - Em cada aula, ouça o convite e abra cada rodada separadamente, como quem voltou no dia seguinte. Verifique se dá para identificar o que tocar, o que muda, quando parar e como concluir sem depender de leitura. Registre dúvidas de crianças na validação acompanhada. Os testes de interação cobrem o funcionamento do jogo.

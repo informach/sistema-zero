@@ -52,6 +52,7 @@ function problemText(code: string): string {
 
 const IDLE: OnlineLabState = {
   phase: 'idle',
+  preparing: false,
   room: null,
   info: null,
   isHost: false,
@@ -186,6 +187,8 @@ export function OnlineRoomSection({
                   declarationRules: artifact.declarationRules,
                   appearance: labAppearance(made.rules, engineId),
                   controls: { movement: controls.movement, buttons: controls.buttons.slice(0, 2) },
+                  // Mundo 3D: o mapa publicado pelo servidor; a tela confere o próprio mundo contra ele.
+                  ...(artifact.engineData === undefined ? {} : { engineData: artifact.engineData }),
                 }
               },
             },
@@ -314,7 +317,9 @@ export function OnlineRoomSection({
   const info = state.info
   const status =
     state.phase === 'opening'
-      ? t('online.opening')
+      ? state.preparing
+        ? t('online.preparing')
+        : t('online.opening')
       : state.reconnecting
         ? t('online.reconnecting')
         : state.phase === 'playing'

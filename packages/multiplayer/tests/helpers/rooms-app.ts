@@ -181,6 +181,8 @@ export async function startRooms(
     journalKeys?: string
     /** MP-22: o CPython 3.14.2 do analisador Python (`MP_PYTHON_EXECUTABLE`). */
     pythonExecutable?: string
+    /** Mundo 3D: o studio-runtime (de mentira, nos testes) e o segredo próprio da foto. */
+    worldMap?: { readonly runtimeUrl: string; readonly secret: string }
   } = {},
 ): Promise<RoomsHarness> {
   const shared = options.rig
@@ -207,6 +209,12 @@ export async function startRooms(
         ? { MP_SAVED_PROJECT_STORAGE_BASE_URL: options.savedProjectStorageBaseUrl }
         : {}),
       ...(options.pythonExecutable ? { MP_PYTHON_EXECUTABLE: options.pythonExecutable } : {}),
+      ...(options.worldMap
+        ? {
+            MP_WORLD_MAP_RUNTIME_URL: options.worldMap.runtimeUrl,
+            MP_WORLD_MAP_SECRET: options.worldMap.secret,
+          }
+        : {}),
     },
     {
       ...(options.savedProjectStorageBaseUrl

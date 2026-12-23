@@ -10,7 +10,7 @@ Curso em vídeo com apostila ilustrada opcional. Os roteiros são arquivos da eq
 
 6 aulas e 12 partes, com fala integral para gravação.
 
-Apresentação dos vídeos: Helena, em flat 2D; storyboards em [producao-flat2d](producao-flat2d/README.md); [aula 1 gravada e disponível para revisão](producao-flat2d/README.md#aula-1--o-dinheiro-nas-trocas). Nas atividades nativas, Zappy usa o controle Ouvir da plataforma. Os protótipos locais usam a voz do navegador. Os lotes editoriais de ElevenLabs não indicam MP3 já produzidos e escutados. Consulte o [estado da revisão e da integração](../../educacao-financeira/revisao/REVISAO-COMPLETA.md).
+Apresentação dos vídeos: Helena, em flat 2D; storyboards em [producao-flat2d](producao-flat2d/README.md); [aula 1](producao-flat2d/README.md#aula-1--o-dinheiro-nas-trocas) e [aula 2](producao-flat2d/README.md#aula-2--escolhas-que-cabem) gravadas e disponíveis para revisão. Nas atividades nativas, Zappy usa o controle Ouvir da plataforma. Os protótipos locais usam a voz do navegador. Os lotes editoriais de ElevenLabs não indicam MP3 já produzidos e escutados. Consulte o [estado da revisão e da integração](../../educacao-financeira/revisao/REVISAO-COMPLETA.md).
 
 ## Prática nas seis aulas
 

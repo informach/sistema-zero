@@ -44,6 +44,11 @@ export interface RenderProjectOptions extends PrivateRegionalProjectReadOptions 
    * de variáveis aqui, `check/instrumentCheckScript.ts`). Antes da preparação ele seria refeito.
    */
   transformScript?: (script: string) => string
+  /**
+   * Scripts confiáveis a mais, depois dos motores e antes do código da criança (como os da fábrica
+   * do documento do editor). A foto do Mundo 3D no servidor põe aqui o script da foto.
+   */
+  trustedScripts?: readonly string[]
   signal?: AbortSignal
 }
 
@@ -124,7 +129,9 @@ export async function renderProjectToPreviewDocAsync(
     html: files['index.html'] ?? '',
     css: files['style.css'] ?? '',
     js: files['script.js'] ?? '',
-    resources,
+    resources: opts.trustedScripts?.length
+      ? { ...resources, extensionScripts: [...resources.extensionScripts, ...opts.trustedScripts] }
+      : resources,
     extraFiles,
     assets: assetManifest(assets, regional?.proof),
     assetsMeta: assetMetaManifest(

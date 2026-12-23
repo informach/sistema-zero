@@ -1,13 +1,53 @@
-[curious] Debinha está desenhando uma casa, mas, ih, a ponta do lápis quebrou! Ela tem três fichas. Na loja tem um lápis por três fichas e uma bola, também por três. Então não dá para levar os dois.
+[upbeat, welcoming voice] Oi! Você pode ajudar a Debinha? Ela está desenhando uma casa. Só falta o telhado.
 
-[engaging, energetic, conversational voice] O que ajuda Debinha a terminar a casa agora? Mostre com o dedo. É o lápis! Com ele, Debinha faz o telhado, e o desenho fica pronto. Ué, com a bola eu não consigo desenhar! É, Zappy, bola não desenha!
+[interested, animated voice] Ih, a ponta do lápis quebrou! E ela não tem apontador. Vamos até a lojinha?
 
-[upbeat, encouraging voice] No outro dia, Debinha volta à loja com mais três fichas. Hoje ela quer brincar no quintal com Dedé. Repare: o que ela quer fazer mudou. E agora, o que ajuda mais, o lápis ou a bola?
+[engaging, energetic, conversational voice] A Debinha tem cinco fichas. Na loja tem um lápis por três fichas e uma bola, também por três.
+
+[curious] Será que dá pra levar os dois? Conte os lugares comigo.
+
+[confident, clear, unhurried voice] Um, dois, três. Quatro, cinco, seis!
+
+[thoughtful] São seis lugares e só cinco fichas. Faltou uma! Então, hoje ela precisa escolher.
+
+[curious] Pra terminar o desenho, o que ajuda agora? O lápis ou a bola? Aponte com o dedo.
+
+[pleased, lively voice] É o lápis! A Debinha paga três fichas. Com o lápis novo, ela faz um traço pra cima, outro pra baixo e pronto! Olha o telhado!
+
+[curious] Ué, com a bola eu não consigo desenhar!
+
+[pleased, lively voice] É, Zappy, bola não desenha! Mas olha só o que aconteceu no dia seguinte.
+
+[engaging, energetic, conversational voice] Agora a Debinha quer brincar de chutar a gol com o Dedé. Na lojinha, as duas coisas ainda custam o mesmo preço.
+
+[curious] E agora, o que você escolheria pra chutar a gol? Aponte pra sua escolha.
+
+[excited] A bola! Lá vai o chute... Gol!
+
+[warmly] Pra desenhar, o lápis. Pra jogar com o Dedé, a bola. Mudou a brincadeira, mudou a escolha!
 
 [long pause]
 
-[warmly] A Debinha precisou escolher entre o lápis e a bola. Vamos espiar a carteira dela depois de uma compra? Para comprar o lápis, Debinha tinha cinco fichas. Usou três e ficaram duas na carteira. Vou guardar uma foto dessa carteira aqui no canto, para a gente comparar depois.
+[warmly] A Debinha escolheu o lápis pra desenhar a casa e a bola pra jogar com o Dedé. E você, lembra o que aconteceu com as fichas na hora de pagar o lápis?
 
-[engaging, energetic, conversational voice] Hoje Debinha começa de novo com cinco fichas. Eu quero um picolé! Olha, Debinha: o picolé custa duas fichas. Repare: da outra vez ela usou três, e hoje vai usar só duas.
+[engaging, energetic, conversational voice] Vamos ver de novo. A Debinha tinha cinco fichas. Pagou três pelo lápis. Quantas ficaram na carteira? Conte comigo.
 
-[curious] Então, o que você acha: hoje vai sobrar mais ou menos fichas do que na foto? Mão para cima é mais, mão para baixo é menos. Mostre com a mão! Guarde a sua ideia, porque daqui a pouco você vai testar.
+[confident, clear, unhurried voice] Uma, duas! Vou tirar uma foto da carteira pra gente lembrar.
+
+[interested, animated voice] Agora começa outra rodada da lojinha. A Debinha começa com cinco fichas de novo. O que você quer comprar, Debinha?
+
+[excited] Eu quero um picolé!
+
+[pleased, lively voice] Olha o picolé! Ele custa duas fichas. O lápis custou três. O picolé custa só duas.
+
+[curious] Depois de pagar o picolé, será que vai sobrar mais ou menos do que na foto? Mostre com a mão. Pra cima se você acha que vai sobrar mais. Pra baixo se acha que vai sobrar menos.
+
+[upbeat, encouraging voice] Guarde o seu palpite. Você vai poder conferir na brincadeira!
+
+[upbeat, welcoming voice] Agora é a sua vez! Primeiro, olhe o desenho da Debinha. Toque no que ajuda a terminar a casa. Quando aparecer o quintal, escolha o que ajuda a chutar a gol.
+
+[confident, clear, unhurried voice] Depois, na lojinha, toque em duas fichas pra pagar o picolé. Toque na marca de certo.
+
+[interested, animated voice] Vão aparecer duas carteiras. Uma mostra o que sobrou na compra do lápis. A outra, o que sobrou na compra do picolé. Toque na que ficou com mais fichas.
+
+[upbeat, encouraging voice] Vamos começar pelo desenho?

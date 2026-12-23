@@ -352,7 +352,7 @@ describe('A12 · Mostre como você descobriu', () => {
         [4, 4],
       ],
     }
-    passa(item, cinco, 'Nenhuma sobrou: são iguais, mesmo a fila sendo comprida.')
+    passa(item, cinco, 'Nenhuma sobrou: é o mesmo tanto, mesmo com a fila comprida.')
     naoAinda(item, { pares: cinco.pares.slice(0, 2) }, /Dois pares/, ['etapa-1'])
     expect(decides(item, { pares: cinco.pares.slice(0, 4) }, cinco)).toBe(true)
     expect(decides(item, { pares: [] }, { pares: cinco.pares.slice(0, 1) })).toBe(false)
@@ -370,8 +370,8 @@ describe('A12 · Mostre como você descobriu', () => {
     naoAinda(item, { fila: 3, espalhada: 0 }, /pelo menos duas/, ['bandejas'])
     naoAinda(item, { fila: 3, espalhada: 2 }, /^Sobrou uma sem par/, ['pares', 'sobra'])
     naoAinda(item, { fila: 4, espalhada: 2 }, /^Sobraram duas sem par/, ['pares', 'sobra'])
-    passa(item, { fila: 3, espalhada: 3 }, 'Três e três: nenhuma sobrou. São iguais!')
-    passa(item, { fila: 4, espalhada: 4 }, 'Quatro e quatro: nenhuma sobrou. São iguais!')
+    passa(item, { fila: 3, espalhada: 3 }, 'Três e três: nenhuma sobrou. É o mesmo tanto!')
+    passa(item, { fila: 4, espalhada: 4 }, 'Quatro e quatro: nenhuma sobrou. É o mesmo tanto!')
     expect(decides(item, { fila: 2, espalhada: 2 }, { fila: 3, espalhada: 3 })).toBe(false)
     invalid(item, { fila: 5, espalhada: 0 })
     invalid(item, { fila: 4, espalhada: 5 })

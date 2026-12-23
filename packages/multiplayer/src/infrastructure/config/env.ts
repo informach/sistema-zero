@@ -46,6 +46,14 @@ const EnvSchema = z
       .refine(isAbsolute, 'MP_PYTHON_EXECUTABLE precisa ser um caminho absoluto')
       .optional(),
     /**
+     * Mundo 3D (23/12/2026): a base do studio-runtime que monta o mapa do mundo (a foto roda o
+     * código da criança, o que nunca acontece aqui) e o segredo PRÓPRIO da foto (o
+     * `MULTIPLAYER_WORLD_MAP_SECRET` do Worker; nunca o token do Members). Sem os dois, a sala do
+     * Mundo 3D é recusada. `pendente` conta como ausente.
+     */
+    MP_WORLD_MAP_RUNTIME_URL: pendingAsAbsent(z.string().url().max(2048)),
+    MP_WORLD_MAP_SECRET: pendingAsAbsent(z.string().min(32)),
+    /**
      * Etapa 5.1: a regra de quem abre sala. `construction` (padrão) = só a equipe, como na
      * construção; `members` = a regra do editor, perguntada ao Members pela rota privada com o
      * token próprio (`MEMBERS_MULTIPLAYER_HOSTING_TOKEN` do Members).
@@ -124,6 +132,16 @@ const EnvSchema = z
       message:
         'O bucket dos checkpoints exige R2_ACCOUNT_ID, R2_ACCESS_KEY_ID e R2_SECRET_ACCESS_KEY',
       path: ['MP_CHECKPOINT_R2_BUCKET'],
+    },
+  )
+  .refine(
+    (env) =>
+      !env.MP_WORLD_MAP_RUNTIME_URL ||
+      env.NODE_ENV !== 'production' ||
+      env.MP_WORLD_MAP_RUNTIME_URL.startsWith('https://'),
+    {
+      message: 'Em produção, o studio-runtime da foto do mundo precisa ser https',
+      path: ['MP_WORLD_MAP_RUNTIME_URL'],
     },
   )
   .refine((env) => env.NODE_ENV !== 'production' || !env.MP_CHECKPOINT_DIR, {
