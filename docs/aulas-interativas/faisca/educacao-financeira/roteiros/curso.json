@@ -23,15 +23,21 @@
           "title": "Dinheiro nas trocas",
           "objective": "Reconhecer uma troca e indicar que os recursos disponíveis mudam quando são usados.",
           "macro": "MA01/MT01",
-          "script": "Oi! Eu sou a Helena, e este é o nosso curso sobre dinheiro. Comigo está o Zappy, o vaga-lume. Para que serve o dinheiro? Boa pergunta, Zappy! A gente vai descobrir brincando de loja. Aqui, você vai pagar com fichas, escolher o que comprar e guardar para depois. Primeiro a gente assiste, e depois é você quem brinca. Vamos começar?\n\nDebinha quer um lápis novo para desenhar. Sabe a moeda de um real? Na nossa brincadeira, cada ficha é uma moeda de um real de faz de conta. Olha a carteira dela! Vamos contar juntos? Uma, duas, três, quatro, cinco fichas!\n\nO lápis custa três fichas. Então Debinha entrega uma ficha para a loja, mais uma e mais uma, e a loja entrega o lápis para ela. Isso é uma troca: Debinha deu fichas e recebeu o lápis.\n\nE na carteira, quantas fichas ficaram? Aponte com o dedo. Uma, duas! As outras três agora são da loja, por isso Debinha não pode usar essas fichas de novo. Agora é a sua vez de pagar o lápis.",
-          "audioScript": "[upbeat, welcoming voice] Oi! Eu sou a Helena, e este é o nosso curso sobre dinheiro. Comigo está o Zappy, o vaga-lume. Para que serve o dinheiro? Boa pergunta, Zappy! A gente vai descobrir brincando de loja. Aqui, você vai pagar com fichas, escolher o que comprar e guardar para depois. Primeiro a gente assiste, e depois é você quem brinca. Vamos começar?\n\n[engaging, energetic, conversational voice] Debinha quer um lápis novo para desenhar. Sabe a moeda de um real? Na nossa brincadeira, cada ficha é uma moeda de um real de faz de conta. Olha a carteira dela! Vamos contar juntos? Uma, duas, três, quatro, cinco fichas!\n\n[engaging, energetic, conversational voice] O lápis custa três fichas. Então Debinha entrega uma ficha para a loja, mais uma e mais uma, e a loja entrega o lápis para ela. Isso é uma troca: Debinha deu fichas e recebeu o lápis.\n\n[curious] E na carteira, quantas fichas ficaram? Aponte com o dedo. Uma, duas! As outras três agora são da loja, por isso Debinha não pode usar essas fichas de novo. Agora é a sua vez de pagar o lápis.",
+          "script": "Oi! Eu sou a Helena, e este é o nosso curso sobre dinheiro. Comigo está o Zappy, o vaga-lume.\n\nPara que serve o dinheiro?\n\nBoa pergunta, Zappy! A gente vai descobrir brincando de loja. Aqui, você vai pagar com fichas, escolher o que comprar e guardar para depois. Primeiro a gente assiste, e depois é você quem brinca. Vamos começar?\n\nDebinha quer um lápis novo para desenhar. Sabe a moeda de um real? Na nossa brincadeira, cada ficha vale um real de faz de conta. Olha a carteira dela! Vamos contar juntos?\n\nUma, duas, três, quatro, cinco fichas!\n\nO lápis custa três fichas. Olhe os três lugares vazios na loja. Então Debinha entrega uma ficha para a loja, mais uma e mais uma. Pronto! Ela pagou, e a loja entrega o lápis para ela.\n\nIsso é uma troca! A Debinha deu fichas e recebeu o lápis.\n\nE na carteira, quantas fichas ficaram? Aponte com o dedo.\n\nUma, duas! As outras três agora são da loja. A Debinha só pode gastar as duas que ficaram com ela.\n\nE será que dá pra pagar com o celular?",
+          "audioScript": "[upbeat, welcoming voice] Oi! Eu sou a Helena, e este é o nosso curso sobre dinheiro. Comigo está o Zappy, o vaga-lume.\n\n[curious] Para que serve o dinheiro?\n\n[engaging, energetic, conversational voice] Boa pergunta, Zappy! A gente vai descobrir brincando de loja. Aqui, você vai pagar com fichas, escolher o que comprar e guardar para depois. Primeiro a gente assiste, e depois é você quem brinca. Vamos começar?\n\n[interested, animated voice] Debinha quer um lápis novo para desenhar. Sabe a moeda de um real? Na nossa brincadeira, cada ficha vale um real de faz de conta. Olha a carteira dela! Vamos contar juntos?\n\n[confident, clear, unhurried voice] Uma, duas, três, quatro, cinco fichas!\n\n[engaging, energetic, conversational voice] O lápis custa três fichas. Olhe os três lugares vazios na loja. Então Debinha entrega uma ficha para a loja, mais uma e mais uma. Pronto! Ela pagou, e a loja entrega o lápis para ela.\n\n[pleased, lively voice] Isso é uma troca! A Debinha deu fichas e recebeu o lápis.\n\n[curious] E na carteira, quantas fichas ficaram? Aponte com o dedo.\n\n[confident, clear, unhurried voice] Uma, duas! As outras três agora são da loja. A Debinha só pode gastar as duas que ficaram com ela.\n\n[curious] E será que dá pra pagar com o celular?",
           "voiceTags": [
             "[upbeat, welcoming voice]",
+            "[curious]",
             "[engaging, energetic, conversational voice]",
+            "[interested, animated voice]",
+            "[confident, clear, unhurried voice]",
             "[engaging, energetic, conversational voice]",
+            "[pleased, lively voice]",
+            "[curious]",
+            "[confident, clear, unhurried voice]",
             "[curious]"
           ],
-          "screenDirection": "No \"este é o nosso curso sobre dinheiro\", Helena acena com a loja de brincadeira ao fundo. No \"Comigo está o Zappy\", ele entra voando e pousa ao lado dela. No \"Para que serve o dinheiro?\", o Zappy fala olhando para uma ficha. No \"você vai pagar com fichas\", três quadrinhos do curso entram um por um: fichas no balcão, lápis e bola lado a lado e uma caixa de guardar. No \"depois é você quem brinca\", uma mão de criança leva uma ficha até o balcão do quadrinho. No \"Vamos começar?\", os quadrinhos e o Zappy saem. No \"Debinha quer um lápis novo para desenhar\", plano conjunto da loja: Debinha diante do balcão com o lápis e a carteira aberta com cinco fichas. No \"Sabe a moeda de um real?\", mostrar o desenho de uma moeda de um real e, em \"cada ficha\", a ficha amarela ao lado dela. No \"Vamos contar juntos?\", acender uma ficha a cada número falado. No \"O lápis custa três fichas\", mostrar três lugares vazios no balcão e mover uma ficha por vez, com a carteira e a loja à vista; só depois o lápis passa para a mão de Debinha. No \"E na carteira, quantas fichas ficaram?\", aproximar a carteira e fazer pausa de três segundos para a criança apontar antes de contar. No \"Agora é a sua vez de pagar o lápis\", devolver a cena ao começo, com as cinco fichas na carteira e os três lugares do balcão vazios.",
+          "screenDirection": "No \"Oi! Eu sou a Helena\", abrir em Helena de perto e mostrar a loja. No \"Comigo está o Zappy\", ele chega. No \"Para que serve o dinheiro?\", Zappy pergunta diante da ficha. No \"você vai pagar com fichas\", montar os três exemplos à medida que a Helena os cita. No \"depois é você quem brinca\", indicar a ficha. No \"Debinha quer um lápis novo para desenhar\", aproximar a menina e o lápis. No \"Sabe a moeda de um real?\", comparar a moeda com a ficha. No \"Olha a carteira dela\", abrir as cinco fichas e realçar uma de cada vez durante a contagem. No \"O lápis custa três fichas\", mostrar os três lugares e acompanhar cada ficha até a loja na fala da Helena. No \"a loja entrega o lápis\", levar o lápis para o lado da Debinha. No \"Isso é uma troca\", Debinha comemora com o lápis à vista. No \"E na carteira, quantas fichas ficaram?\", manter carteira e loja paradas até a resposta. No \"Uma, duas!\", destacar apenas as da carteira. No \"As outras três agora são da loja\", comparar os dois grupos. No \"E será que dá pra pagar com o celular?\", apresentar o celular sem revelar a outra compra.",
           "optionalActivity": null,
           "source": "S13 p.28 a 30; S14 p.25 a 27; S15 p.33 a 35",
           "presentationPlan": {
@@ -39,9 +45,15 @@
             "teacherGuidanceInAudio": false,
             "visualBeats": [
               "Oi! Eu sou a Helena, e este é o nosso curso sobre dinheiro",
+              "Para que serve o dinheiro?",
+              "Boa pergunta, Zappy! A gente vai descobrir brincando de loja",
               "Debinha quer um lápis novo para desenhar",
+              "Uma, duas, três, quatro, cinco fichas!",
               "O lápis custa três fichas",
-              "E na carteira, quantas fichas ficaram? Aponte com o dedo"
+              "Isso é uma troca! A Debinha deu fichas e recebeu o lápis",
+              "E na carteira, quantas fichas ficaram? Aponte com o dedo",
+              "Uma, duas! As outras três agora são da loja",
+              "E será que dá pra pagar com o celular?"
             ],
             "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
             "writtenAnswerRequired": false
@@ -53,10 +65,22 @@
           "title": "Pagar pelo celular",
           "objective": "Acompanhar que pagar pelo celular também tira fichas de quem paga e que o celular não cria dinheiro.",
           "macro": "MA01/MT01",
-          "script": "Na lojinha, a Debinha entregou três fichas e recebeu um lápis. E se ela quiser pagar de outro jeito? A gente pode pagar com moeda, com nota e também com o celular. Sabe quando um adulto encosta o celular na maquininha? Isso é mágica? Não é, não, Zappy! Olha só. Debinha tem um celular de faz de conta, e na tela dele cada bolinha azul é uma ficha. Conte comigo: uma, duas, três, quatro, cinco.\n\nO picolé custa duas fichas. Debinha paga pelo celular e, repare, uma bolinha sai da tela e vai para a loja. A segunda faz o mesmo caminho. O celular não fez bolinha nova. Ele só levou as duas até a loja.\n\nE na tela, quantas bolinhas ficaram? Conte com o dedo, bem devagar. Guarde esse número, porque daqui a pouco é você quem vai pagar pelo celular.",
-          "audioScript": "[curious] Na lojinha, a Debinha entregou três fichas e recebeu um lápis. E se ela quiser pagar de outro jeito? A gente pode pagar com moeda, com nota e também com o celular. Sabe quando um adulto encosta o celular na maquininha? Isso é mágica? Não é, não, Zappy! Olha só. Debinha tem um celular de faz de conta, e na tela dele cada bolinha azul é uma ficha. Conte comigo: uma, duas, três, quatro, cinco.\n\n[interested, animated voice] O picolé custa duas fichas. Debinha paga pelo celular e, repare, uma bolinha sai da tela e vai para a loja. A segunda faz o mesmo caminho. O celular não fez bolinha nova. Ele só levou as duas até a loja.\n\n[upbeat, encouraging voice] E na tela, quantas bolinhas ficaram? Conte com o dedo, bem devagar. Guarde esse número, porque daqui a pouco é você quem vai pagar pelo celular.",
-          "voiceTags": ["[curious]", "[interested, animated voice]", "[upbeat, encouraging voice]"],
-          "screenDirection": "Abrir com o lápis e as três fichas no balcão. No \"A gente pode pagar com moeda\", aparecem uma moeda e uma nota desenhadas. No \"Sabe quando um adulto encosta o celular\", mostrar uma mão segurando um celular perto de uma maquininha, sem marca, aplicativo ou número de verdade. No \"Isso é mágica?\", o Zappy fala com uma cartola de mágico, que cai. No \"Debinha tem um celular de faz de conta\", trocar para o celular de Debinha em tamanho grande, com cinco bolinhas azuis que acendem uma a uma na contagem. No \"O picolé custa duas fichas\", mover uma bolinha da tela até a loja e depois a segunda, com a origem e a chegada visíveis. No \"E na tela, quantas bolinhas ficaram?\", parar a imagem com as bolinhas da tela à vista e fazer pausa de quatro segundos para a criança contar, sem número escrito e sem contagem em voz alta.",
+          "script": "Na lojinha, a Debinha entregou três fichas e recebeu um lápis. E se ela quiser pagar de outro jeito? A gente pode pagar com moeda, com nota e também com o celular. Sabe quando um adulto encosta o celular na maquininha?\n\nIsso é mágica?\n\nNão é, não, Zappy! Olha só. Vamos começar outra brincadeira. Debinha tem um celular de faz de conta. E na tela dele cada bolinha azul é uma ficha. Conte comigo.\n\nUma, duas, três, quatro, cinco.\n\nO picolé custa duas fichas. Debinha paga pelo celular. Olhe como uma bolinha sai da tela e vai para a loja. A segunda faz o mesmo caminho. E lá vem o picolé!\n\nE na tela, quantas bolinhas ficaram? Conte com o dedo, bem devagar.\n\nVamos conferir? Uma, duas, três! O celular não fez bolinha nova. Ele só levou duas para a loja.\n\nVamos brincar de loja? Primeiro, o lápis! Na carteira tem cinco fichas. O lápis custa três. Quantas fichas você vai mandar pra loja?\n\nAgora é a sua vez! Toque numa ficha de cada vez, até preencher os três lugares da loja. Depois, toque no botão com a marca de certo.\n\nConte só as fichas que ficaram na carteira. Quando aparecerem os cartões, toque no que tem essa quantidade de fichas.\n\nDepois, faça o mesmo com as bolinhas do celular pra comprar o picolé!",
+          "audioScript": "[interested, animated voice] Na lojinha, a Debinha entregou três fichas e recebeu um lápis. E se ela quiser pagar de outro jeito? A gente pode pagar com moeda, com nota e também com o celular. Sabe quando um adulto encosta o celular na maquininha?\n\n[curious] Isso é mágica?\n\n[reassuring, encouraging voice] Não é, não, Zappy! Olha só. Vamos começar outra brincadeira. Debinha tem um celular de faz de conta. E na tela dele cada bolinha azul é uma ficha. Conte comigo.\n\n[confident, clear, unhurried voice] Uma, duas, três, quatro, cinco.\n\n[interested, animated voice] O picolé custa duas fichas. Debinha paga pelo celular. Olhe como uma bolinha sai da tela e vai para a loja. A segunda faz o mesmo caminho. E lá vem o picolé!\n\n[curious] E na tela, quantas bolinhas ficaram? Conte com o dedo, bem devagar.\n\n[pleased, lively voice] Vamos conferir? Uma, duas, três! O celular não fez bolinha nova. Ele só levou duas para a loja.\n\n[upbeat, welcoming voice] Vamos brincar de loja? Primeiro, o lápis! Na carteira tem cinco fichas. O lápis custa três. Quantas fichas você vai mandar pra loja?\n\n[upbeat, encouraging voice] Agora é a sua vez! Toque numa ficha de cada vez, até preencher os três lugares da loja. Depois, toque no botão com a marca de certo.\n\n[confident, clear, unhurried voice] Conte só as fichas que ficaram na carteira. Quando aparecerem os cartões, toque no que tem essa quantidade de fichas.\n\n[upbeat, encouraging voice] Depois, faça o mesmo com as bolinhas do celular pra comprar o picolé!",
+          "voiceTags": [
+            "[interested, animated voice]",
+            "[curious]",
+            "[reassuring, encouraging voice]",
+            "[confident, clear, unhurried voice]",
+            "[interested, animated voice]",
+            "[curious]",
+            "[pleased, lively voice]",
+            "[upbeat, welcoming voice]",
+            "[upbeat, encouraging voice]",
+            "[confident, clear, unhurried voice]",
+            "[upbeat, encouraging voice]"
+          ],
+          "screenDirection": "No \"Na lojinha, a Debinha entregou três fichas\", retomar a troca pelo lápis. No \"A gente pode pagar com moeda\", mostrar moeda, nota e celular na ordem da fala. No \"encosta o celular na maquininha\", aproximar o aparelho do leitor. No \"Isso é mágica?\", Zappy fala com a cartola. No \"Vamos começar outra brincadeira\", separar a nova compra da anterior. No \"Debinha tem um celular de faz de conta\", mostrar o celular e as cinco bolinhas, acendendo uma por número. No \"O picolé custa duas fichas\", apresentar o picolé e dois espaços. No \"uma bolinha sai da tela e vai para a loja\", deslocar cada bolinha na sua frase. No \"E lá vem o picolé\", entregar o picolé. No \"E na tela, quantas bolinhas ficaram?\", esperar com as três restantes imóveis. No \"Vamos conferir?\", acender uma por vez e comparar com as duas da loja. No \"Primeiro, o lápis!\", voltar às cinco fichas e às três vagas. No \"Quantas fichas você vai mandar pra loja?\", deixar tempo para pensar. No \"Agora é a sua vez!\", mostrar Helena e a situação inicial do jogo, sem mover as fichas. No \"Quando aparecerem os cartões\", lembrar a escolha de um grupo sem assinalar resposta. No \"Depois, faça o mesmo\", lembrar o picolé e terminar no lápis.",
           "optionalActivity": null,
           "source": "S13 p.29 a 30; S21 p.18 a 20; prova 2025 N2 Q10",
           "presentationPlan": {
@@ -64,8 +88,16 @@
             "teacherGuidanceInAudio": false,
             "visualBeats": [
               "Na lojinha, a Debinha entregou três fichas e recebeu um lápis",
+              "Isso é mágica?",
+              "Não é, não, Zappy! Olha só",
+              "Uma, duas, três, quatro, cinco",
               "O picolé custa duas fichas",
-              "E na tela, quantas bolinhas ficaram? Conte com o dedo, bem devagar"
+              "E na tela, quantas bolinhas ficaram? Conte com o dedo, bem devagar",
+              "Vamos conferir? Uma, duas, três! O celular não fez bolinha nova",
+              "Vamos brincar de loja? Primeiro, o lápis! Na carteira tem cinco fichas",
+              "Agora é a sua vez! Toque numa ficha de cada vez, até preencher os três lugares da loja",
+              "Conte só as fichas que ficaram na carteira",
+              "Depois, faça o mesmo com as bolinhas do celular pra comprar o picolé!"
             ],
             "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
             "writtenAnswerRequired": false

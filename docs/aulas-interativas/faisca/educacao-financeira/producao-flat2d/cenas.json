@@ -5,7 +5,7 @@
     {
       "clipe": "olitef-faisca-fundamentos-a01-p01",
       "aula": 1,
-      "duracaoEstimadaS": 80,
+      "duracaoEstimadaS": 83,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "loja-brincadeira",
       "objetos": [
@@ -66,7 +66,7 @@
           "plano": "comparação"
         },
         {
-          "ancora": "E na carteira, quantas fichas ficaram?",
+          "ancora": "E na carteira, quantas fichas ficaram? Aponte com o dedo.",
           "plano": "detalhe",
           "alvo": "carteira"
         },
@@ -75,7 +75,7 @@
           "plano": "comparação"
         },
         {
-          "ancora": "Agora é a sua vez de pagar o lápis",
+          "ancora": "E será que dá pra pagar com o celular?",
           "plano": "conjunto"
         }
       ],
@@ -121,7 +121,7 @@
           "ancora": "você vai pagar com fichas,",
           "alvo": "quadrinhos-do-curso",
           "mecanismo": "aparecer",
-          "detalhe": "Três quadrinhos do curso entram um por um, cada um na sua frase: fichas no balcão, lápis e bola lado a lado e uma caixa de guardar."
+          "detalhe": "Três quadrinhos do curso entram um por um, cada um na sua frase: fichas no balcão, bola e picolé lado a lado e um cofrinho."
         },
         {
           "ancora": "você vai pagar com fichas,",
@@ -132,7 +132,7 @@
           "ancora": "depois é você quem brinca.",
           "alvo": "quadrinho-pagar",
           "mecanismo": "mover",
-          "detalhe": "Uma mão de criança leva uma ficha até o balcão do primeiro quadrinho."
+          "detalhe": "Uma mão indica a ficha do primeiro quadrinho."
         },
         {
           "ancora": "depois é você quem brinca.",
@@ -194,19 +194,19 @@
           "ancora": "Então Debinha entrega uma ficha para a loja",
           "alvo": "fichas",
           "mecanismo": "mover",
-          "detalhe": "A ficha da direita sai da carteira e encaixa no primeiro lugar do balcão; em “mais uma e mais uma”, as duas seguintes, uma por vez, com um som curto de encaixe. Origem e chegada sempre à vista."
+          "detalhe": "A primeira ficha sai da carteira e encaixa no primeiro lugar do balcão; em “mais uma e mais uma”, as duas seguintes, uma por vez, com um som curto de encaixe. Origem e chegada sempre à vista."
         },
         {
           "ancora": "e a loja entrega o lápis para ela",
           "alvo": "lapis",
           "mecanismo": "mover",
-          "detalhe": "O lápis desce da prateleira até a mão de Debinha."
+          "detalhe": "O lápis passa da loja para o lado da Debinha."
         },
         {
           "ancora": "Isso é uma troca",
           "alvo": "seta-troca",
           "mecanismo": "contorno progressivo",
-          "detalhe": "Uma seta curva de ida e volta liga as três fichas do balcão ao lápis na mão de Debinha, desenhada por contorno progressivo."
+          "detalhe": "Comparar o lápis recebido com as três fichas entregues."
         },
         {
           "ancora": "Isso é uma troca",
@@ -214,7 +214,7 @@
           "pose": "apresentar"
         },
         {
-          "ancora": "E na carteira, quantas fichas ficaram?",
+          "ancora": "E na carteira, quantas fichas ficaram? Aponte com o dedo.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -242,23 +242,23 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Agora é a sua vez de pagar o lápis",
-          "alvo": "balcao-lugares",
-          "mecanismo": "troca de estado",
-          "detalhe": "A cena volta ao começo: lápis na prateleira, cinco fichas na carteira e os três lugares do balcão vazios, pulsando devagar."
+          "ancora": "E será que dá pra pagar com o celular?",
+          "alvo": "celular-brincadeira",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena apresenta o celular de brincadeira."
         },
         {
-          "ancora": "Agora é a sua vez de pagar o lápis",
+          "ancora": "E será que dá pra pagar com o celular?",
           "alvo": "helena",
           "pose": "escuta"
         }
       ],
-      "terminaEm": "Lápis de volta à prateleira, cinco fichas na carteira e os três lugares do balcão vazios pulsando."
+      "terminaEm": "Helena com o celular de brincadeira, sem mostrar o pagamento."
     },
     {
       "clipe": "olitef-faisca-fundamentos-a01-p02",
       "aula": 1,
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 104,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "loja-brincadeira",
       "objetos": [
@@ -304,17 +304,25 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "O celular não fez bolinha nova",
-          "plano": "comparação"
-        },
-        {
-          "ancora": "E na tela, quantas bolinhas ficaram?",
+          "ancora": "E na tela, quantas bolinhas ficaram? Conte com o dedo, bem devagar.",
           "plano": "detalhe",
           "alvo": "tela do celular"
         },
         {
-          "ancora": "Guarde esse número",
+          "ancora": "Primeiro, o lápis!",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Quantas fichas você vai mandar pra loja?",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
           "plano": "médio"
+        },
+        {
+          "ancora": "Quando aparecerem os cartões",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -344,7 +352,7 @@
           "ancora": "Sabe quando um adulto encosta o celular na maquininha?",
           "alvo": "maquininha",
           "mecanismo": "aparecer",
-          "detalhe": "Inserto desenhado: uma mão adulta encosta um celular numa maquininha, sem marca, sem aplicativo e sem números."
+          "detalhe": "Inserto desenhado: um celular se aproxima e encosta numa maquininha, sem marca, sem aplicativo e sem números."
         },
         {
           "ancora": "Isso é mágica?",
@@ -366,7 +374,7 @@
           "ancora": "Debinha tem um celular de faz de conta",
           "alvo": "celular-brincadeira",
           "mecanismo": "aparecer",
-          "detalhe": "Corte para a loja: Debinha segura o celular de brinquedo; aproximar a tela com cinco bolinhas azuis grandes."
+          "detalhe": "Corte para a loja: Debinha apresenta o celular de brinquedo ao lado dela; aproximar a tela com cinco bolinhas azuis grandes."
         },
         {
           "ancora": "Conte comigo",
@@ -390,32 +398,72 @@
           "ancora": "A segunda faz o mesmo caminho",
           "alvo": "bolinha-azul",
           "mecanismo": "trajeto",
-          "detalhe": "A segunda bolinha segue o mesmo trajeto; depois o picolé passa para a mão de Debinha."
+          "detalhe": "A segunda bolinha segue o mesmo trajeto. O picolé passa para o lado da Debinha."
         },
         {
-          "ancora": "O celular não fez bolinha nova",
-          "alvo": "celular-brincadeira",
-          "mecanismo": "comparar lado a lado",
-          "detalhe": "Tela e balcão lado a lado, o trajeto pontilhado ainda visível; nenhum brilho na tela."
-        },
-        {
-          "ancora": "O celular não fez bolinha nova",
-          "alvo": "helena",
-          "pose": "apresentar"
-        },
-        {
-          "ancora": "E na tela, quantas bolinhas ficaram?",
+          "ancora": "E na tela, quantas bolinhas ficaram? Conte com o dedo, bem devagar.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
         },
         {
-          "ancora": "Guarde esse número",
+          "ancora": "Vamos conferir?",
+          "alvo": "bolinha-azul",
+          "mecanismo": "contar",
+          "detalhe": "Realçar as três bolinhas da tela na contagem e separar visualmente as duas da loja."
+        },
+        {
+          "ancora": "Primeiro, o lápis!",
+          "alvo": "carteira",
+          "mecanismo": "aparecer",
+          "detalhe": "Voltar à carteira com cinco fichas e ao lápis com três lugares vazios."
+        },
+        {
+          "ancora": "Primeiro, o lápis!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Quantas fichas você vai mandar pra loja?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "alvo": "carteira",
+          "mecanismo": "aparecer",
+          "detalhe": "Mostrar as fichas e os lugares vazios com Helena. Destacar a origem e a confirmação, sem mover a resposta."
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Quando aparecerem os cartões",
+          "alvo": "cartoes",
+          "mecanismo": "aparecer",
+          "detalhe": "Apresentar os grupos sem assinalar uma escolha."
+        },
+        {
+          "ancora": "Quando aparecerem os cartões",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Depois, faça o mesmo",
+          "alvo": "picole",
+          "mecanismo": "aparecer",
+          "detalhe": "Lembrar o picolé e preservar a primeira compra no encerramento."
+        },
+        {
+          "ancora": "Depois, faça o mesmo",
           "alvo": "helena",
           "pose": "escuta"
         }
       ],
-      "terminaEm": "Tela do celular com as bolinhas restantes, sem número escrito e sem contagem, ao lado do balcão com as duas bolinhas recebidas."
+      "terminaEm": "Helena ao lado das cinco fichas na carteira e do lápis com três vagas vazias na loja."
     },
     {
       "clipe": "olitef-faisca-fundamentos-a02-p01",

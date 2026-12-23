@@ -7,6 +7,8 @@ um só por parte, e a câmera os esconde quando não aparecem. As outras peças 
 aparecer vazio. As medidas do tabuleiro e do rio vêm de arte_trilha.py.
 """
 import json
+import shutil
+import subprocess
 from math import pi, sin
 from pathlib import Path
 
@@ -59,7 +61,18 @@ class Clipe:
         # A Debinha fica na frente das pedras e dos arcos.
         self.r['pecas'].sort(key=lambda p: 2 if p['id'].startswith('menina') else 1 if p['id'].startswith('selo') and self.r['cenario'] == 'faisca-mat-rio' else 0)
         alvo = RAIZ / f'art/aulas/receitas/matematica-olimpica-faisca/{nome}.json'
-        alvo.write_text(json.dumps(self.r, ensure_ascii=False, indent=2) + '\n', encoding='utf8', newline='\n')
+        conteudo = json.dumps(self.r, ensure_ascii=False, indent=2) + '\n'
+        # Use a versão do repositório. O Estúdio também roda em estações com apenas Python.
+        biome = RAIZ / 'node_modules/@biomejs/biome/bin/biome'
+        node = shutil.which('node')
+        if node and biome.is_file():
+            conteudo = subprocess.run(
+                [node, str(biome), 'format', f'--stdin-file-path={alvo.relative_to(RAIZ).as_posix()}'],
+                cwd=RAIZ, input=conteudo, stdout=subprocess.PIPE, check=True, encoding='utf8',
+            ).stdout
+        else:
+            print(f'Antes de integrar, rode bunx biome format --write {alvo.relative_to(RAIZ).as_posix()}')
+        alvo.write_text(conteudo, encoding='utf8', newline='\n')
         print(nome, len(self.r['pecas']), 'peças', len(self.r['camera']), 'planos')
 
 

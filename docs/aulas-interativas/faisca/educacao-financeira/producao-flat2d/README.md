@@ -1,6 +1,14 @@
 # Educação financeira · Faísca · produção em flat 2D
 
-Doze clipes em seis aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 723 s no total, de 52 a 80 s por clipe (o de 80 s traz a apresentação do curso), já com 3 a 8 s de pausas de participação em cada um.
+Doze clipes em seis aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). A primeira aula já tem um pacote editável com voz e efeitos. As durações dos storyboards são estimativas.
+
+## Aula 1 · O dinheiro nas trocas
+
+[Abrir o pacote editável no acervo privado](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/olitef-faisca-fundamentos/olitef-faisca-fundamentos-aula-1-2026-12-23T10-54-59-460Z-1b74bd.zip) · [Notas de câmera](aula-01.camera.json) · [Receitas de animação](../../../../../art/aulas/receitas/olitef-faisca-fundamentos/)
+
+O MP4 de validação reúne os dois clipes em 1920 × 1080 a 30 fps. A primeira parte tem 2.320 quadros e a segunda, 2.961. Para separar, corte antes do quadro de índice 2.320, em 01:17,333. Há 45 quadros de margem em cada extremidade de cada clipe. A prática abre depois da segunda parte. O inventário de artes abaixo registra o planejamento inicial. Para produzir de novo, siga as receitas e o [guia do Estúdio](../../../../../scripts/cursos/estudio/README.md).
+
+## Arquivos de produção
 
 | Arquivo | Para que serve |
 | --- | --- |
@@ -112,7 +120,7 @@ O momento Como no vídeo refaz o gesto que o primeiro clipe modela; o momento Ag
 
 | Aula | Clipe 1 modela | Clipe 2 deixa para a criança | Cena da atividade |
 | --- | --- | --- | --- |
-| 1 | Pagar o lápis com três das cinco fichas e contar as que ficaram | Quantas bolinhas ficaram na tela depois de pagar o picolé | `loja` e `celular` |
+| 1 | Pagar o lápis com três das cinco fichas e contar as que ficaram | Pagar o lápis e conferir a sobra no cartão. Repetir com o picolé e as bolinhas | `loja` e `celular` |
 | 2 | Escolher o lápis para terminar o desenho; a pergunta sobre o quintal fica aberta | Se, usando duas, sobra mais ou menos do que da outra vez | `desenho` e `sobrou` |
 | 3 | Comparar o mesmo lápis no Sol e na Lua por pares; a placa vira sem mostrar o preço novo | Quantos lugares ainda estão vazios na trilha | `precos` e `caminho` |
 | 4 | A caixa guarda e não cria fichas; a ficha nova veio da mão de Debinha | O que acontece com o cadeado depois dos três dias | `guardar` e `prazo` |

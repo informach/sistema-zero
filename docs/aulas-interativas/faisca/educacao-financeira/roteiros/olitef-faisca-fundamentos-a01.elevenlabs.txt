@@ -1,15 +1,43 @@
-[upbeat, welcoming voice] Oi! Eu sou a Helena, e este é o nosso curso sobre dinheiro. Comigo está o Zappy, o vaga-lume. Para que serve o dinheiro? Boa pergunta, Zappy! A gente vai descobrir brincando de loja. Aqui, você vai pagar com fichas, escolher o que comprar e guardar para depois. Primeiro a gente assiste, e depois é você quem brinca. Vamos começar?
+[upbeat, welcoming voice] Oi! Eu sou a Helena, e este é o nosso curso sobre dinheiro. Comigo está o Zappy, o vaga-lume.
 
-[engaging, energetic, conversational voice] Debinha quer um lápis novo para desenhar. Sabe a moeda de um real? Na nossa brincadeira, cada ficha é uma moeda de um real de faz de conta. Olha a carteira dela! Vamos contar juntos? Uma, duas, três, quatro, cinco fichas!
+[curious] Para que serve o dinheiro?
 
-[engaging, energetic, conversational voice] O lápis custa três fichas. Então Debinha entrega uma ficha para a loja, mais uma e mais uma, e a loja entrega o lápis para ela. Isso é uma troca: Debinha deu fichas e recebeu o lápis.
+[engaging, energetic, conversational voice] Boa pergunta, Zappy! A gente vai descobrir brincando de loja. Aqui, você vai pagar com fichas, escolher o que comprar e guardar para depois. Primeiro a gente assiste, e depois é você quem brinca. Vamos começar?
 
-[curious] E na carteira, quantas fichas ficaram? Aponte com o dedo. Uma, duas! As outras três agora são da loja, por isso Debinha não pode usar essas fichas de novo. Agora é a sua vez de pagar o lápis.
+[interested, animated voice] Debinha quer um lápis novo para desenhar. Sabe a moeda de um real? Na nossa brincadeira, cada ficha vale um real de faz de conta. Olha a carteira dela! Vamos contar juntos?
+
+[confident, clear, unhurried voice] Uma, duas, três, quatro, cinco fichas!
+
+[engaging, energetic, conversational voice] O lápis custa três fichas. Olhe os três lugares vazios na loja. Então Debinha entrega uma ficha para a loja, mais uma e mais uma. Pronto! Ela pagou, e a loja entrega o lápis para ela.
+
+[pleased, lively voice] Isso é uma troca! A Debinha deu fichas e recebeu o lápis.
+
+[curious] E na carteira, quantas fichas ficaram? Aponte com o dedo.
+
+[confident, clear, unhurried voice] Uma, duas! As outras três agora são da loja. A Debinha só pode gastar as duas que ficaram com ela.
+
+[curious] E será que dá pra pagar com o celular?
 
 [long pause]
 
-[curious] Na lojinha, a Debinha entregou três fichas e recebeu um lápis. E se ela quiser pagar de outro jeito? A gente pode pagar com moeda, com nota e também com o celular. Sabe quando um adulto encosta o celular na maquininha? Isso é mágica? Não é, não, Zappy! Olha só. Debinha tem um celular de faz de conta, e na tela dele cada bolinha azul é uma ficha. Conte comigo: uma, duas, três, quatro, cinco.
+[interested, animated voice] Na lojinha, a Debinha entregou três fichas e recebeu um lápis. E se ela quiser pagar de outro jeito? A gente pode pagar com moeda, com nota e também com o celular. Sabe quando um adulto encosta o celular na maquininha?
 
-[interested, animated voice] O picolé custa duas fichas. Debinha paga pelo celular e, repare, uma bolinha sai da tela e vai para a loja. A segunda faz o mesmo caminho. O celular não fez bolinha nova. Ele só levou as duas até a loja.
+[curious] Isso é mágica?
 
-[upbeat, encouraging voice] E na tela, quantas bolinhas ficaram? Conte com o dedo, bem devagar. Guarde esse número, porque daqui a pouco é você quem vai pagar pelo celular.
+[reassuring, encouraging voice] Não é, não, Zappy! Olha só. Vamos começar outra brincadeira. Debinha tem um celular de faz de conta. E na tela dele cada bolinha azul é uma ficha. Conte comigo.
+
+[confident, clear, unhurried voice] Uma, duas, três, quatro, cinco.
+
+[interested, animated voice] O picolé custa duas fichas. Debinha paga pelo celular. Olhe como uma bolinha sai da tela e vai para a loja. A segunda faz o mesmo caminho. E lá vem o picolé!
+
+[curious] E na tela, quantas bolinhas ficaram? Conte com o dedo, bem devagar.
+
+[pleased, lively voice] Vamos conferir? Uma, duas, três! O celular não fez bolinha nova. Ele só levou duas para a loja.
+
+[upbeat, welcoming voice] Vamos brincar de loja? Primeiro, o lápis! Na carteira tem cinco fichas. O lápis custa três. Quantas fichas você vai mandar pra loja?
+
+[upbeat, encouraging voice] Agora é a sua vez! Toque numa ficha de cada vez, até preencher os três lugares da loja. Depois, toque no botão com a marca de certo.
+
+[confident, clear, unhurried voice] Conte só as fichas que ficaram na carteira. Quando aparecerem os cartões, toque no que tem essa quantidade de fichas.
+
+[upbeat, encouraging voice] Depois, faça o mesmo com as bolinhas do celular pra comprar o picolé!
