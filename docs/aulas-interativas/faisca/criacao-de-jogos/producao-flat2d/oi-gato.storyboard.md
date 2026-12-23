@@ -64,7 +64,7 @@ Duração estimada: 54 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O seu gato já anda!” | conjunto | O Estúdio com Começar e Andar. No palco, o gato anda uma casa e para. A Helena está ao lado. | Helena `comemorar` | blocos | retomar o que a criança fez |
-| 2 | “um passinho… e, depois, um pulo!” | médio da professora | A Helena mostra o passinho com os dedos e depois pula: os pés saem do chão. Ela pousa, para e olha. **Pausa de 4 s** para a criança fazer. | Helena `maos-ao-alto`; Helena `escuta` | fundo | sentir a ordem no corpo |
+| 2 | “um passinho… e, depois, um pulo!” | médio da professora | A Helena mostra o passinho com os dedos e depois pula: os pés saem do chão. Na **pausa de 4 s na fala**, ela faz de novo, rindo, com a criança: o passinho e, depois, o pulo. | Helena `maos-ao-alto`; Helena `escuta` | fundo | sentir a ordem no corpo |
 | 3 | “O bloco do pulo também mora na gaveta azul.” | conjunto | A mão toca na gaveta azul, que abre com o Andar e o Pular. | só a voz da Helena | fila de blocos | onde procurar |
 | 4 | “com a setinha para cima.” | próximo | O Pular ganha um contorno claro. O espaço embaixo do Andar pulsa: é para lá que ele vai. | só a voz da Helena | fila de blocos | destino antes da peça |
 | 5 | “ele encaixa embaixo do Andar.” | próximo | A mão toca; o Pular sai da gaveta e encaixa embaixo do Andar. | só a voz da Helena | Começar e Andar | encaixe |

@@ -369,6 +369,12 @@
     },
     {
       "ator": "debinha-crianca",
+      "em": 0.8,
+      "pose": "cara-preocupada",
+      "segundos": 2.85
+    },
+    {
+      "ator": "debinha-crianca",
       "em": 4.34,
       "pose": "apresentar",
       "segundos": 1.53
@@ -378,6 +384,34 @@
       "em": 7.28,
       "pose": "apresentar",
       "segundos": 1.68
+    },
+    {
+      "ator": "helena",
+      "em": 13.45,
+      "pose": "apontar-d",
+      "segundos": 2.1,
+      "alvo": "ator-passos-2"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": 16.0,
+      "pose": "cara-curiosa",
+      "segundos": 3.9,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": 16.8,
+      "pose": "e-agora",
+      "segundos": 1.05,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": 18.5,
+      "pose": "e-agora",
+      "segundos": 1.05,
+      "junto": true
     },
     {
       "ator": "helena",
@@ -500,13 +534,46 @@
       "saidaS": 0,
       "compor": [
         {
-          "ids": ["fundo-1", "cartao-bola-1", "contorno-bola-1", "helena", "debinha-crianca"],
+          "ids": ["fundo-1", "cartao-bola-1", "contorno-bola-1"],
           "ocultar": true,
           "firme": true
+        },
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
         }
       ],
       "de": 9.48,
-      "ate": 13.5
+      "ate": 13.12
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 12.276,
+          "dy": 78.724,
+          "escala": 0.9138
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 881.042,
+          "dy": 391.33,
+          "escala": 0.4792
+        },
+        {
+          "ids": ["ator-passos-2"],
+          "ocultar": true
+        }
+      ],
+      "de": 13.12,
+      "ate": 15.92
     },
     {
       "plano": "proximo",
@@ -518,12 +585,17 @@
       "saidaS": 0,
       "compor": [
         {
-          "ids": ["helena", "debinha-crianca"],
-          "ocultar": true,
-          "firme": true
+          "ids": ["debinha-crianca"],
+          "dx": 881.042,
+          "dy": 391.33,
+          "escala": 0.4792
+        },
+        {
+          "ids": ["helena", "ator-passos-2"],
+          "ocultar": true
         }
       ],
-      "de": 13.5,
+      "de": 15.92,
       "ate": 20.02
     },
     {
@@ -542,12 +614,14 @@
             "ator-estrela-3",
             "ator-gato-3",
             "contorno-bandeira-3",
-            "contorno-gato-3",
-            "helena",
-            "debinha-crianca"
+            "contorno-gato-3"
           ],
           "ocultar": true,
           "firme": true
+        },
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
         }
       ],
       "de": 20.02,
@@ -599,5 +673,6 @@
       ],
       "de": 32.0
     }
-  ]
+  ],
+  "esperaViva": true
 }

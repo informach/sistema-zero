@@ -76,7 +76,18 @@ A coluna **Função** do storyboard diz qual desses papéis a linha cumpre. Um c
 
 ### Pausa de participação
 
-Quando a fala pede que alguém aponte, conte, faça um gesto ou responda, o storyboard marca **pausa de N s**. A imagem fica parada, a professora fica em `escuta` com a boca em repouso, ninguém se mexe, nenhum som toca e nada se revela antes do fim.
+Quando a fala pede que alguém aponte, conte, faça um gesto ou responda, o storyboard marca **pausa de N s**. **A pausa é da fala, e nem sempre da animação** (decisão de 23/12/2026). Ninguém fala e nada se revela antes do fim, mas os personagens continuam vivos: na Faísca, o Dedé e a Debinha são companheiros de brincadeira.
+
+| Situação | O que os personagens fazem |
+| --- | --- |
+| Bater palmas | Batem junto, com o som na batida. |
+| Levantar os braços | Fazem o movimento junto com a criança. |
+| Dançar ou repetir um gesto | Acompanham no mesmo ritmo. |
+| Contar objetos | Apontam e destacam cada objeto na vez dele. |
+| Descobrir uma resposta | Esperam com cara de expectativa, sem olhar, apontar ou destacar a resposta. |
+| Realizar uma atividade | Mostram com clareza o gesto necessário. |
+
+Na pausa de brincar, o evento leva `junto` no `cenas.json`: o gesto da criança é o mesmo que ela vê, no mesmo ritmo, com contagem na tela quando há número. Na pausa de descobrir, só cabem piscar, olhar para a câmera, `pensar`, `e-agora` (mãos abertas) e as expressões. O movimento nunca aponta para a resposta.
 
 ### Som
 
@@ -124,7 +135,7 @@ O Zappy é o vaga-lume que descobre junto. Ele entra **quando a cena precisa del
 
 - Dar a resposta, dizer se está certo ou errado, apontar a solução ou dar pista do Faça você.
 - Cobrir conteúdo ou ficar perto do resultado, da ficha ou do lugar vazio que a criança deve olhar.
-- Mexer-se ou falar durante a pausa. A pausa é conduzida pela professora.
+- Falar durante a pausa, ou mostrar com o corpo onde está a resposta. A pausa é conduzida pela professora. Quando ela é de brincar, ele pode fazer o gesto junto.
 - Tirar sarro de quem erra.
 
 **Regras de produção**
@@ -209,7 +220,7 @@ A âncora é o trecho exato da fala em que o evento começa. O tempo vem do áud
 }
 ```
 
-`ancora` precisa existir literalmente na fala do clipe. `pausaS` marca a pausa de participação e é sempre da professora. `terminaEm` descreve o último quadro, que precisa deixar a vez com quem assiste.
+`ancora` precisa existir literalmente na fala do clipe. `pausaS` marca a pausa de participação e é sempre da professora. `junto: true` diz que os personagens brincam com a criança nessa pausa. `terminaEm` descreve o último quadro, que precisa deixar a vez com quem assiste.
 
 ## Antes de gravar a voz
 
@@ -217,6 +228,8 @@ A âncora é o trecho exato da fala em que o evento começa. O tempo vem do áud
 - [ ] A fala cabe na idade: uma instrução por vez, palavras conhecidas, sem depender de leitura na Faísca.
 - [ ] Nenhuma resposta do Faça você aparece ou é dita.
 - [ ] Cada pausa tem um pedido claro antes dela.
+- [ ] Na pausa de brincar, os personagens fazem o gesto junto. Na de descobrir, esperam com expectativa e não entregam a resposta.
+- [ ] A expressão combina com a cena: triste, bravo, surpreso, preocupado ou cansado quando a história pede.
 - [ ] A BNCC declarada corresponde ao que a criança faz. A olimpíada está ligada com honestidade.
 - [ ] O Zappy, se entrou, tem função, fala com a própria voz e está longe do resultado.
 - [ ] A fala do Dedé ou da Debinha, se entrou, é deles (vontade, sentimento, ação) e não responde nada.

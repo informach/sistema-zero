@@ -13,7 +13,7 @@ Duração estimada: 42 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 | 1 | “Olha a bola da Debinha,” | conjunto | Quintal com o chão de quadrados, visto um pouco de cima. A Debinha de um lado, a bola do outro. A Helena fora do chão. | Helena `apontar-d`; Debinha criança `apontar-d` | chão e bola | situar |
 | 2 | “Eu vou até lá pisando nos quadrados!” | conjunto | A Debinha fala e põe o pé na beira do primeiro quadrado. | Debinha criança fala | bola | dizer o plano |
 | 3 | “Para o lado, um… para o lado, dois…” | superior | O chão visto de cima. A Debinha anda um quadrado em cada número; o rastro fica marcado. | só a voz da Helena | bola | um passo de cada vez |
-| 4 | “Aponta para onde ela precisa ir agora!” | superior | A Debinha parada; a bola está um quadrado à frente. Nenhuma seta aparece. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
+| 4 | “Aponta para onde ela precisa ir agora!” | superior | A Helena, ao lado do chão de quadrados, aponta para a Debinha: ela mostra onde a Debinha está e como se aponta. Corte para perto da Debinha. Na **pausa de 3 s**, ela faz “e agora?” com as duas mãos, com cara de curiosa, e espera a criança. Ninguém aponta nem olha para o caminho. | Helena `escuta` | tudo | prever |
 | 5 | “Mais um passo… e chegou!” | superior | Ela anda para a frente e chega à bola. O rastro inteiro fica à vista por 2 s. | Debinha criança `comemorar` | chão | ver o caminho inteiro |
 | 6 | “Foi um quadrado de cada vez,” | superior | Os três quadrados do rastro acendem, um por um. | só a voz da Helena | Debinha e bola | síntese |
 | 7 | “o gato vai até a estrela do mesmo jeito.” | próximo | Corte para o palco: a floresta com as casas marcadas, o gato e a estrela. | só a voz da Helena | gato e estrela | levar a ideia para o jogo |
@@ -39,13 +39,14 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 5 | “Vou tocar” | próximo | Bandeira e uma casa para a direita. Mostrar o espaço que falta. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 6 | “Em vez de pegar” | detalhe | Abrir a lista no 1 e tocar o 2. Um único Andar. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 7 | “Bandeira verde de novo” | próximo | Reinício e duas casas no palco, com a contagem. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 8 | “O que tem bem em cima dele?” | conjunto | Manter o gato embaixo da estrela. | Helena `escuta` | Estúdio | dar tempo de pensar |
-| 9 | “Agora é a sua vez!” | detalhe | Voltar à mesa vazia. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 10 | “Toque na bandeirinha da mesa.” | detalhe | Indicar a bandeira na mesa. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 11 | “Na gaveta azul, pegue” | detalhe | Mostrar Andar na gaveta azul. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 12 | “Mude o um pra dois.” | detalhe | Abrir o menu e selecionar dois. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 13 | “Toque na bandeira verde.” | detalhe | Testar e acompanhar no palco. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 14 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 8 | “Aponta onde o gato parou.” | detalhe | A mão aponta para o gato, para mostrar o gesto, e sai antes da pergunta. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 9 | “O que tem bem em cima dele?” | conjunto | Manter o gato embaixo da estrela. | Helena `escuta` | Estúdio | dar tempo de pensar |
+| 10 | “Agora é a sua vez!” | detalhe | Voltar à mesa vazia. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 11 | “Toque na bandeirinha da mesa.” | detalhe | Indicar a bandeira na mesa. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 12 | “Na gaveta azul, pegue” | detalhe | Mostrar Andar na gaveta azul. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 13 | “Mude o um pra dois.” | detalhe | Abrir o menu e selecionar dois. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 14 | “Toque na bandeira verde.” | detalhe | Testar e acompanhar no palco. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 15 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Termina em:** Testar as duas casas e verificar..
 

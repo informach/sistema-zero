@@ -14,7 +14,7 @@ Duração estimada: 40 s (pela fala) · Elenco: Helena, Debinha criança, Dedé 
 | 2 | “encostou na estrela, guarda na caixa.” | próximo | Um contorno passa pela estrela e, depois, pelos três lugares da caixa. | Helena `apontar-d` | crianças | o combinado |
 | 3 | “Hoje quem começa sou eu!” | conjunto | A Debinha fala e dá um passo; o Dedé fica parado, esperando. | Debinha criança fala; Dedé criança `repouso` | estrelas | a vez de cada um |
 | 4 | “Encostou… uma!” | conjunto | A Debinha encosta em uma estrela, e ela vai para o primeiro lugar da caixa. Depois, a segunda. | Debinha criança `apontar-d` | a terceira estrela e Dedé | contato e contagem |
-| 5 | “Mostra nos dedos quantas faltam para completar três!” | detalhe | A caixa com duas estrelas e um lugar vazio pulsando. **Pausa de 3 s.** | Helena `escuta` | tudo | comparar com a quantidade combinada |
+| 5 | “Mostra nos dedos quantas faltam para completar três!” | conjunto | A caixa com duas estrelas e um lugar vazio pulsando, e a Helena ao lado. Ela levanta a mão fechada, para mostrar onde contar, e espera curiosa, sem abrir os dedos. **Pausa de 3 s.** | Helena `escuta` | tudo | comparar com a quantidade combinada |
 | 6 | “Encostou… três! Festa!” | conjunto | A terceira estrela enche a caixa. A Debinha e o Dedé comemoram juntos. | Debinha criança `comemorar`; Dedé criança `comemorar` | caixa | o fim combinado |
 | 7 | “O jogo do gato tem o mesmo combinado.” | próximo | Corte para o palco: o gato, a estrela e os três lugares do placar, vazios. | só a voz da Helena | gato e estrela | ligar a ideia ao jogo |
 | 8 | “Toque na bandeira verde” | próximo | A bandeira verde, em cima do jogo, ganha um contorno e pulsa. | só a voz da Helena | gato | como o jogo começa |
@@ -114,7 +114,7 @@ Duração estimada: 53 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 3 | “ele fica neste grupo,” | detalhe | O grupo do Encostar ganha um contorno. O do Começar fica sem destaque. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 4 | “Eu toco no Andar deste grupo.” | detalhe | A mão toca no Andar embaixo do Encostar. O espaço embaixo dele pulsa. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 5 | “Agora, abra a gaveta verde” | detalhe | A gaveta verde abre. A mão toca em Ganhar estrela, que encaixa embaixo do Andar. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 6 | “quantas estrelas o gato vai ganhar?” | conjunto | O jogo parado, com o placar vazio. **Pausa de 3 s.** | Helena `escuta` | Estúdio | dar tempo de pensar |
+| 6 | “quantas estrelas o gato vai ganhar?” | conjunto | O jogo parado, com o placar vazio, e a Helena ao lado. Ela levanta a mão fechada e espera curiosa, sem abrir os dedos. **Pausa de 3 s.** | Helena `escuta` | Estúdio | dar tempo de pensar |
 | 7 | “Vamos contar no palco!” | próximo | Só depois da pausa, a mão toca na bandeira verde. Em cada encontro, um lugar do placar se enche. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 8 | “Agora é a sua vez!” | detalhe | O Ganhar estrela some, e o placar volta a ficar vazio. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 9 | “Toque no Andar, embaixo do Encostar.” | detalhe | A mão toca no Andar do grupo do Encostar. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |

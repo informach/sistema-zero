@@ -24,6 +24,7 @@ const revisions = [
   'receita.ts',
   'voz.ts',
   'som.ts',
+  'expressoes.ts',
   'kit.ts',
   'reconciliar.ts',
   '../lib/edisvg.ts',

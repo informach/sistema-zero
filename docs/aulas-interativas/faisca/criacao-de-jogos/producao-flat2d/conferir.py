@@ -9,6 +9,7 @@ Confere que:
 - a fala dos roteiros é a de helena-videos.elevenlabs.txt e a do vídeo planejado no manifesto;
 - as falas usam só as tags de voz do contrato e não têm travessão;
 - cada vídeo tem pausa de participação e termina na vez da criança;
+- no convite para brincar, a pausa tem os personagens fazendo o gesto junto com a criança;
 - a resposta de uma pergunta só aparece no palco depois da pausa (a pausa vem logo depois da pergunta);
 - cada instrução da vez da criança tem o próprio plano, com o sinal na tela, na palavra que a manda;
 - a abertura só promete o que o jogo daquele curso faz;
@@ -46,6 +47,7 @@ PROMESSAS = {
     r'acend|lâmpada|\bluz\b': 'pronta:lampada', r'estrela': 'pronta:estrela', r'\bsapo\b': 'pronta:sapo', r'\bgato': 'pronta:gato',
     r'\bpul(a|ar|e|o)\b': 'eu.pular(', r'\banda(r)?\b': 'eu.andar(', r'\bsino\b|\bsom\b|música': r'eu.som(',
 }
+CONVITE = re.compile(r'\b(comigo|com a gente|com a Debinha|com o Dedé|junto|valendo)\b[^?]*$', re.I)
 INSTRUCAO = re.compile(r'\b(ponha|toque|mude|escolha|experimente|leve|siga)\b', re.I)
 sys.path.insert(0, str(RAIZ / 'docs/propostas/aulas-animadas-2026-12-21'))
 from zappy_no_video import conferir_criancas, conferir_zappy, falas_do_elenco, lotes  # noqa: E402
@@ -118,6 +120,12 @@ for c in clipes:
     pausas = [e for e in c['eventos'] if e.get('pausaS')]
     if not pausas or any(e['alvo'] != 'helena' or e['pose'] != 'escuta' for e in pausas):
         falha(f'{cid}: a pausa de participação precisa existir e ser da Helena em escuta')
+    # A pausa é da fala: num convite para brincar, os personagens fazem o gesto junto com a criança.
+    for e in pausas:
+        ate = fala.find(e['ancora']) + len(e['ancora'])
+        convite = CONVITE.search(fala, max(0, ate - 110), ate)
+        if convite and not e.get('junto'):
+            falha(f"{cid}: “{convite[1]}” convida para brincar, e a pausa não tem ninguém fazendo junto (`junto`)")
     if not cid.endswith('p01'):
         if not re.search(r'Agora é a sua vez!', fala):
             falha(f'{cid}: o vídeo de montagem não passa a vez')

@@ -498,7 +498,8 @@
           "ancora": "um passinho… e, depois, um pulo!",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 4
+          "pausaS": 4,
+          "junto": true
         },
         {
           "ancora": "O bloco do pulo também mora na gaveta azul.",
@@ -1090,7 +1091,8 @@
           "ancora": "uma… duas!",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
         },
         {
           "ancora": "Os sons moram na gaveta rosa,",
@@ -1271,7 +1273,7 @@
           "ancora": "Tem feliz, triste, brava e surpresa.",
           "alvo": "menu-de-carinhas",
           "mecanismo": "contar",
-          "detalhe": "O bloco da Carinha já está na mesa, com o menu aberto. Cada carinha ganha um contorno quando é falada. Nenhuma fica escolhida."
+          "detalhe": "O bloco da Carinha já está na mesa, com o menu aberto, e a Helena aparece de perto, ao lado. Cada carinha ganha um contorno quando é falada, e a Helena faz a mesma cara. Nenhuma fica escolhida."
         },
         {
           "ancora": "aparecem outros sons: o sino e o bicho.",
@@ -1530,6 +1532,11 @@
           "alvo": "gato"
         },
         {
+          "ancora": "Aponta onde o gato parou.",
+          "plano": "detalhe",
+          "alvo": "gato"
+        },
+        {
           "ancora": "O que tem bem em cima dele?",
           "plano": "conjunto",
           "alvo": "estrela"
@@ -1607,6 +1614,12 @@
           "alvo": "gato",
           "mecanismo": "mover",
           "detalhe": "Reinício e duas casas no palco, com a contagem."
+        },
+        {
+          "ancora": "Aponta onde o gato parou.",
+          "alvo": "gato",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão aponta para o gato, para mostrar o gesto, e sai antes da pergunta."
         },
         {
           "ancora": "O que tem bem em cima dele?",
@@ -2287,7 +2300,8 @@
           "ancora": "Braços para cima, três vezes. Valendo!",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 5
+          "pausaS": 5,
+          "junto": true
         },
         {
           "ancora": "O sapo do jogo também repete.",
@@ -3915,7 +3929,8 @@
           "ancora": "Mostra a carinha que você faz quando o dia clareia!",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 4
+          "pausaS": 4,
+          "junto": true
         },
         {
           "ancora": "este apaga, este acende,",
@@ -4053,7 +4068,7 @@
         },
         {
           "ancora": "Mostra nos dedos quantas faltam para completar três!",
-          "plano": "detalhe",
+          "plano": "conjunto",
           "alvo": "caixa-com-tres-lugares"
         },
         {
@@ -4125,7 +4140,7 @@
           "ancora": "Mostra nos dedos quantas faltam para completar três!",
           "alvo": "lugar-vazio",
           "mecanismo": "lugar-vazio-pulsando",
-          "detalhe": "A caixa com duas estrelas e um lugar vazio pulsando. Pausa de 3 s."
+          "detalhe": "A caixa com duas estrelas e um lugar vazio pulsando, e a Helena ao lado. Ela levanta a mão fechada, para mostrar onde contar, e espera curiosa, sem abrir os dedos. Pausa de 3 s."
         },
         {
           "ancora": "Encostou… três! Festa!",

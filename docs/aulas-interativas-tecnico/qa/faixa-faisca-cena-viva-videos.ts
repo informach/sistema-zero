@@ -16,7 +16,8 @@
 
 export const CURSO_DOS_VIDEOS = 'criacao-de-jogos-faisca'
 
-type Pose = [quem: string, pose: string, pausaS?: number]
+/** `junto`: na pausa, os personagens fazem o movimento com a criança. Sem ele, a criança descobre e eles esperam. */
+type Pose = [quem: string, pose: string, pausaS?: number, junto?: true]
 
 export interface LinhaDaCena {
   ancora: string
@@ -52,6 +53,8 @@ const DEBINHA = 'debinha-crianca'
 
 const h = (pose: string, pausaS?: number): Pose =>
   pausaS ? [HELENA, pose, pausaS] : [HELENA, pose]
+/** A pausa de brincar junto: a fala para, e a Helena e o convidado fazem o gesto com a criança. */
+const junto = (pausaS: number): Pose => [HELENA, 'escuta', pausaS, true]
 const l = (
   ancora: string,
   plano: LinhaDaCena['plano'],
@@ -543,8 +546,8 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'um passinho… e, depois, um pulo!',
             'médio da professora',
-            'A Helena mostra o passinho com os dedos e depois pula: os pés saem do chão. Ela pousa, para e olha. **Pausa de 4 s** para a criança fazer.',
-            [h('maos-ao-alto'), h('escuta', 4)],
+            'A Helena mostra o passinho com os dedos e depois pula: os pés saem do chão. Na **pausa de 4 s na fala**, ela faz de novo, rindo, com a criança: o passinho e, depois, o pulo.',
+            [h('maos-ao-alto'), junto(4)],
             'fundo',
             'sentir a ordem no corpo',
           ),
@@ -1050,8 +1053,8 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'uma… duas!',
             'médio da professora',
-            'A Helena bate palma duas vezes, no ritmo da fala, e para. **Pausa de 3 s** para a criança bater.',
-            [h('palma'), h('escuta', 3)],
+            'A Helena bate palma duas vezes, no ritmo da fala. Na **pausa de 3 s na fala**, ela bate as duas de novo, devagar, com o som e os números 1 e 2: a criança bate com ela.',
+            [h('palma'), junto(3)],
             'fundo',
             'ouvir o som com o corpo',
           ),
@@ -1184,7 +1187,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Mostra para mim a cara que você faz!',
             'médio da professora',
-            'A Helena se aproxima da câmera e espera. **Pausa de 4 s.**',
+            'A Helena se aproxima da câmera e espera com cara de curiosa: uma sobrancelha sobe. **Pausa de 4 s.** Ela só mostra a dela depois.',
             [h('escuta', 4)],
             'fundo',
             'reconhecer o que sente',
@@ -1192,7 +1195,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Eu faço assim: surpresa!',
             'médio da professora',
-            'A Helena abre os olhos e a boca.',
+            'Cara de surpresa: sobrancelhas no alto, olhos grandes e boca redonda.',
             [h('surpresa')],
             'fundo',
             'mostrar um jeito',
@@ -1210,7 +1213,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Tem feliz, triste, brava e surpresa.',
             'detalhe',
-            'O bloco da Carinha já está na mesa, com o menu aberto. Cada carinha ganha um contorno quando é falada. Nenhuma fica escolhida.',
+            'O bloco da Carinha já está na mesa, com o menu aberto, e a Helena aparece de perto, ao lado. Cada carinha ganha um contorno quando é falada, e a Helena faz a mesma cara. Nenhuma fica escolhida.',
             [],
             'menu',
             'conhecer as opções',
@@ -1350,7 +1353,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Aponta para onde ela precisa ir agora!',
             'superior',
-            'A Debinha parada; a bola está um quadrado à frente. Nenhuma seta aparece. **Pausa de 3 s.**',
+            'A Helena, ao lado do chão de quadrados, aponta para a Debinha: ela mostra onde a Debinha está e como se aponta. Corte para perto da Debinha. Na **pausa de 3 s**, ela faz “e agora?” com as duas mãos, com cara de curiosa, e espera a criança. Ninguém aponta nem olha para o caminho.',
             [h('escuta', 3)],
             'tudo',
             'prever',
@@ -1468,6 +1471,11 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'gato',
             'Reinício e duas casas no palco, com a contagem.',
             'movimento',
+          ),
+          etapa(
+            'Aponta onde o gato parou.',
+            'gato',
+            'A mão aponta para o gato, para mostrar o gesto, e sai antes da pergunta.',
           ),
           etapa(
             'O que tem bem em cima dele?',
@@ -1762,8 +1770,8 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Braços para cima, três vezes. Valendo!',
             'conjunto',
-            'O Dedé e a Helena em repouso. **Pausa de 5 s** para a criança dançar.',
-            [h('escuta', 5)],
+            'O Dedé e a Helena levantam e abaixam os braços três vezes, no ritmo, com os números 1, 2 e 3 na tela e um sorriso grande. **Pausa de 5 s na fala**: a criança dança com eles. No “ufa!”, o Dedé faz cara de cansado e volta a rir.',
+            [junto(5)],
             'todos',
             'sentir no corpo',
           ),
@@ -2890,8 +2898,8 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Mostra a carinha que você faz quando o dia clareia!',
             'médio da professora',
-            'O dia clareia atrás da Helena e para. **Pausa de 4 s.**',
-            [h('escuta', 4)],
+            'O dia clareia atrás da Helena. Na **pausa de 4 s na fala**, ela se espreguiça e sorri com a criança.',
+            [junto(4)],
             'fundo',
             'ligar à vida dela',
           ),
@@ -3040,8 +3048,8 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           ),
           l(
             'Mostra nos dedos quantas faltam para completar três!',
-            'detalhe',
-            'A caixa com duas estrelas e um lugar vazio pulsando. **Pausa de 3 s.**',
+            'conjunto',
+            'A caixa com duas estrelas e um lugar vazio pulsando, e a Helena ao lado. Ela levanta a mão fechada, para mostrar onde contar, e espera curiosa, sem abrir os dedos. **Pausa de 3 s.**',
             [h('escuta', 3)],
             'tudo',
             'comparar com a quantidade combinada',
@@ -3469,7 +3477,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           etapa(
             'quantas estrelas o gato vai ganhar?',
             'palco',
-            'O jogo parado, com o placar vazio. **Pausa de 3 s.**',
+            'O jogo parado, com o placar vazio, e a Helena ao lado. Ela levanta a mão fechada e espera curiosa, sem abrir os dedos. **Pausa de 3 s.**',
             'escuta',
           ),
           etapa(

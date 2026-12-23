@@ -191,7 +191,21 @@ Na pasta de entrega, manter apenas a versão atual de cada MP4 e a legenda corre
 15. **A segunda peça do Repetir é levada com o dedo.** Tocada na gaveta, ela fica do lado de fora. O vídeo mostra isso e ensina o gesto.
 16. **Antes de abrir a gaveta, a criança toca no grupo certo.** A peça nova entra embaixo do último bloco tocado.
 
-As regras 1 a 5 e a 9 vieram da revisão de Oi, Gato! em 23/12/2026. Problema achado num vídeo é conferido em todos os outros.
+17. **A pausa é da fala, e nem sempre da animação.** O Dedé, a Debinha e a Helena brincam com a criança. O gesto pedido acontece junto, no mesmo ritmo e com o som na batida:
+
+    | Situação | O que os personagens fazem |
+    | --- | --- |
+    | Bater palmas | Batem junto, com o som na batida. |
+    | Levantar os braços | Fazem o movimento junto com a criança. |
+    | Dançar ou repetir um gesto | Acompanham no mesmo ritmo. |
+    | Contar objetos | Apontam e destacam cada objeto na vez dele. |
+    | Descobrir uma resposta | Esperam com cara de expectativa, sem olhar, apontar ou destacar a resposta. |
+    | Realizar uma atividade | Mostram com clareza o gesto necessário. |
+
+    A pausa de brincar leva `junto` no storyboard. Na de descobrir, o personagem pode fazer cara de curioso, nunca apontar.
+18. **O rosto acompanha a história.** Quem fala de carinha faz a carinha. Surpresa, preocupação, cansaço, tristeza e braveza aparecem quando a cena pede; o sorriso não é a única cara. As expressões estão no README do Estúdio SVG.
+
+As regras 1 a 5 e a 9 vieram da revisão de Oi, Gato! em 23/12/2026; a 17 e a 18, da revisão dos cursos 2, 3 e 4 no mesmo dia. Problema achado num vídeo é conferido em todos os outros.
 
 ## Acervo
 

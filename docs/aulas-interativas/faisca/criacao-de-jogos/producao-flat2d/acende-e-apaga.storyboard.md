@@ -113,7 +113,7 @@ Duração estimada: 77 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estu
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Eu também acendo, olha só!” | conjunto | Fundo de noite. O Zappy chega voando, fala e acende a barriguinha. | Zappy fala | Helena | surpresa ligada ao assunto |
-| 2 | “Mostra a carinha que você faz quando o dia clareia!” | médio da professora | O dia clareia atrás da Helena e para. **Pausa de 4 s.** | Helena `escuta` | fundo | ligar à vida dela |
+| 2 | “Mostra a carinha que você faz quando o dia clareia!” | médio da professora | O dia clareia atrás da Helena. Na **pausa de 4 s na fala**, ela se espreguiça e sorri com a criança. | Helena `escuta` | fundo | ligar à vida dela |
 | 3 | “este apaga, este acende,” | detalhe | Os três grupos na mesa. Cada um acende quando é falado; o do gato fica com o contorno. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 4 | “Eu toco no Pular,” | detalhe | A mão toca no Pular do grupo do gato. O espaço embaixo dele pulsa. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 5 | “Agora, abra a gaveta roxa” | detalhe | A gaveta roxa abre. A mão toca em Carinha, que encaixa embaixo do Pular, com o sorriso. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |

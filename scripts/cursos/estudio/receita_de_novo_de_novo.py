@@ -160,6 +160,7 @@ def p01():
     k.r['dialogos'] = [dict(ator='dede-crianca', fala='Essa dança eu faço o dia inteiro!', tomada='fala-dede-de-novo-1')]
     k.r['situacoes'] = [dict(acao='o mesmo passo, três vezes', ilustracao='cartao-passo-1-4'), dict(acao='o sapo do jogo também repete', ilustracao='ator-sapo-6')]
     dupla = ['helena', 'dede-crianca']
+    k.r['esperaViva'] = True
 
     a = T('o dedé inventou', -.12)
     c = k.cena(None, a, elenco=['helena'])
@@ -196,6 +197,18 @@ def p01():
     c = k.cena(e, f, elenco=dupla)
     c.plano('conjunto', 'helena')
     k.gesto('helena', T('agora é você', .1), 'apresentar', 1.2)
+    # A pausa é da fala: os três dançam. Um tempo e meio por volta, com o número e o som em cada subida.
+    voltas = [T('valendo', 1.2 + 1.5 * i) for i in range(3)]
+    for i, em in enumerate(voltas, 1):
+        c.peca(f'sai-junto-{i}', f'conta-{i}', 747, 130, 1.5, de=mais(em, -.05), ate=mais(em, 1.45) if i < 3 else mais(em, 1.2), seca=True, junto=True)
+        for quem, atraso in (('dede-crianca', 0), ('helena', .07)):
+            k.gesto(quem, mais(em, atraso), 'maos-ao-alto', .8, junto=True)
+        k.som(em, 'tecido', .7, junto=True)
+    for quem in dupla:
+        k.gesto(quem, T('valendo', .95), 'cara-feliz', 4.5, junto=True)
+    # O Dedé dá o “ufa” no rosto e volta a rir.
+    k.gesto('dede-crianca', T('ufa você', -.02), 'cara-cansada', .85, junto=True)
+    k.gesto('dede-crianca', T('ufa você', .8), 'cara-feliz', 1.6)
     k.gesto('helena', T('ufa você repetiu', .7), 'comemorar', 1.5)
     k.gesto('dede-crianca', T('ufa você repetiu', .8), 'maos-ao-alto', 1.3)
 

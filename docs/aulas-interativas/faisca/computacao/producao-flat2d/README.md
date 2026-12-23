@@ -24,7 +24,7 @@ python docs/aulas-interativas/faisca/computacao/producao-flat2d/conferir.py
 1. Gerar a voz da parte no ElevenLabs com a voz da Helena e o tempo de cada caractere. A duração do storyboard é estimativa; o tempo real vem do áudio.
 2. Abrir o cenário e o elenco do clipe no EdiSVG (`cenas.json` → `cenario`, `elenco`, `objetos`).
 3. Para cada linha da tabela, prender o evento à âncora: o primeiro caractere da âncora no áudio é o instante do evento.
-4. Onde houver **Pausa de N s**, inserir N segundos de silêncio no áudio, logo depois da frase âncora, com a imagem parada, a boca em repouso e quem fala em `escuta`. Nada se revela antes do fim da pausa.
+4. Onde houver **Pausa de N s**, inserir N segundos de silêncio no áudio, logo depois da frase âncora, com a boca em repouso e quem fala em `escuta`. Nada se revela antes do fim da pausa. Nos vídeos novos, a pausa é da fala: num pedido de gesto, os personagens fazem junto (veja [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md)).
 5. Conferir o último quadro com o `terminaEm`: ele sempre deixa a vez com a criança (lugar vazio, pergunta aberta ou escolha por fazer).
 6. Exportar e montar no EdiAula. Sem música por cima das pausas; efeito sonoro só confirma uma mudança e nunca revela uma resposta.
 

@@ -369,6 +369,12 @@ def a01_p03():
     k.gesto('helena', T('um passinho e depois', .1), 'dedos-andando', 1)
     # A criança imita: os pés da Helena saem do chão em "pulo", e ela já pousou quando a pausa começa.
     k.gesto('helena', T('um pulo', -.32), 'pular', .57)
+    # Na pausa, ela faz de novo com a criança: o passinho e, depois, o pulo.
+    k.r['esperaViva'] = True
+    k.gesto('helena', T('um pulo', .5), 'cara-feliz', 3.9, junto=True)
+    k.gesto('helena', T('um pulo', 1.2), 'dedos-andando', 1, junto=True)
+    k.gesto('helena', T('um pulo', 2.85), 'pular', .57, junto=True)
+    k.som(T('um pulo', 3.3), 'passo', .5, junto=True)
 
     d = T('agora é a sua vez', .02)
     c = k.cena(b, d, antes=T('e depois um pulo', .6)).montar(aula, CHEIA, 'praia')

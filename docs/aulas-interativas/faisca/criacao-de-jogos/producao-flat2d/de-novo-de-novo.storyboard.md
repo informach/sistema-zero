@@ -14,7 +14,7 @@ Duração estimada: 39 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | 2 | “Essa dança eu faço o dia inteiro!” | conjunto | O Dedé e a Helena, lado a lado na sala. Ele fala. | Dedé criança fala | Helena | vontade dele |
 | 3 | “braços para cima! De novo:” | conjunto | O Dedé levanta os braços e volta ao repouso, uma vez em cada fala, sempre igual. | Dedé criança `maos-ao-alto` | Helena e sala | observar a repetição |
 | 4 | “O passo é sempre igual.” | comparação | Três desenhos do Dedé com os braços para cima, um ao lado do outro, idênticos. | Helena `apontar-d` | os três desenhos | o que se repete |
-| 5 | “Braços para cima, três vezes. Valendo!” | conjunto | O Dedé e a Helena em repouso. **Pausa de 5 s** para a criança dançar. | Helena `escuta` | todos | sentir no corpo |
+| 5 | “Braços para cima, três vezes. Valendo!” | conjunto | O Dedé e a Helena levantam e abaixam os braços três vezes, no ritmo, com os números 1, 2 e 3 na tela e um sorriso grande. **Pausa de 5 s na fala**: a criança dança com eles. No “ufa!”, o Dedé faz cara de cansado e volta a rir. | Helena `escuta` | todos | sentir no corpo |
 | 6 | “O sapo do jogo também repete.” | próximo | Corte para o palco: a lagoa, com o sapo na margem. | só a voz da Helena | sapo | levar a ideia para o jogo |
 | 7 | “Toque na bandeira verde” | próximo | A bandeira verde, em cima do jogo, ganha um contorno e pulsa. | só a voz da Helena | sapo | como o jogo começa |
 | 8 | “conte os pulos dele.” | próximo | O contorno passa para o sapo, que fica parado. | Helena `escuta` | lagoa | o que observar |
