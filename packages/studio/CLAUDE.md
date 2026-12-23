@@ -632,9 +632,8 @@ com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo 
 - ⚠️ No pygame-ce 2.5.7, `image`/`rect` do Sprite são propriedades que guardam em
   `_Sprite__image`/`_Sprite__rect`. A trava troca o `rect` vinculado por um Rect/FRect travado e
   guarda o setter da propriedade `rect` (trocar o rect mantém o centro confirmado).
-- O recurso por motor mora em `runtime/python/multiplayer/engineFeatures.ts` (sessão do anfitrião e
-  laboratório). O pygame-ce está em `null` até a marca do Core ser aprovada: patch em
-  `docs/qa/multiplayer/MP-41-marca-do-core.patch`. Provas CPython com o pygame-ce real:
+- O recurso por motor mora em `runtime/python/multiplayer/engineFeatures.ts` (sessão do anfitrião,
+  laboratório e promoção); o pygame-ce exige `python-multiplayer-pygame-v1`. Provas CPython com o pygame-ce real:
   `multiplayer/__tests__/pygame_*_test.py` (job `studio-python-extensions`). Registro:
   `docs/qa/multiplayer/MP-41-PYGAME-CE-20261223.md`.
 
