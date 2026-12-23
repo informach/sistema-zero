@@ -1765,7 +1765,10 @@ jobs:
         env:
           E2E_PREBUILT: '1'
           E2E_PORT: '5196'
-        run: bunx playwright test --config playwright.multiplayer-online-kids.config.ts
+        # As contas do ensaio são fixas: cada navegador com o seu ensaio, que nasce de novo.
+        run: |
+          bunx playwright test --config playwright.multiplayer-online-kids.config.ts --project=chromium
+          bunx playwright test --config playwright.multiplayer-online-kids.config.ts --project=webkit
 
       # MP-47 e MP-48: as telas do responsável e do Admin com o BFF, a borda e o serviço de salas de
       # verdade (o ensaio `multiplayer/tests/e2e/supervision-stack.ts`). O Família fixa o próprio
