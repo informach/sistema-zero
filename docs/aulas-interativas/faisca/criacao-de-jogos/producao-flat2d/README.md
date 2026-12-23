@@ -158,6 +158,45 @@ bun scripts/cursos/estudio/unidade.ts lote criacao-de-jogos-faisca 4
 bun scripts/cursos/estudio/entregar-cena-viva.ts de-novo-de-novo
 ```
 
+### Acende e apaga · duas aulas (a05-p01 a p05)
+
+**Aula 1 · A luz da lâmpada** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-5-2026-12-23T19-25-21-755Z-187860.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-5-2026-12-23T19-25-21-755Z-187860.pt-BR.vtt) · [Manifesto](../acende-e-apaga/aula-1.manifesto.json)
+
+A Debinha procura o chinelo. A criança tem quatro segundos para encontrar a resposta antes do destaque. No jogo pronto, a bandeira apaga a luz e o toque na lâmpada faz o gato pular. Ao montar, a criança programa primeiro a lâmpada. O gato só ganha seu grupo de blocos na aula seguinte.
+
+| Parte | Início no MP4 | Quadro a 30 fps | Voz da Helena |
+| --- | --- | --- | --- |
+| 1 | 00:00.000 | 0 | `voz-9b3f8fddfcb615e60fcd1464` |
+| 2 | 00:49.767 | 1493 | `voz-4d4bc8adf45286eac65a88a4` |
+| 3 | 01:58.633 | 3559 | `voz-a0e39e05a70e8a7882f72e74` |
+
+**Aula 2 · O gato acorda no claro** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-5-2026-12-23T19-32-12-388Z-4053ab.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-5-2026-12-23T19-32-12-388Z-4053ab.pt-BR.vtt) · [Manifesto](../acende-e-apaga/aula-2.manifesto.json)
+
+A Helena abre o vídeo em plano médio. A retomada mostra o gato parado. A criança seleciona o gato abaixo do palco, monta Ao acender e Pular, testa e acrescenta Carinha. O envio aparece na última parte.
+
+| Parte | Início no MP4 | Quadro a 30 fps | Voz da Helena |
+| --- | --- | --- | --- |
+| 4 | 00:00.000 | 0 | `voz-2d54f0648f025fa8676e89a5` |
+| 5 | 01:12.700 | 2181 | `voz-96ae1dbcb307e22ad8798d52` |
+
+As participações usam `fala-debinha-luz-1` e `fala-zappy-luz-1`. Preserve 45 quadros de cada lado de cada corte. Confira as [notas de câmera](aula-05.camera.json) e o [storyboard](acende-e-apaga.storyboard.md) depois de ajustar a fala.
+
+**Atuação para as próximas aulas**
+
+- Escolha a expressão pelo que cada personagem sabe e sente naquele momento. Na receita, combine o gesto das mãos com `cara-curiosa`, `cara-preocupada`, `cara-surpresa`, `cara-feliz`, `cara-triste`, `cara-brava` ou `cara-cansada`. Confira o início, a troca e a saída no rosto em plano próximo. Durante o diálogo, preserve a boca da fala e deixe olhos e sobrancelhas sustentarem a intenção.
+- Na pausa de imitação, marque `junto` na direção e `junto=True` nas ações. A Debinha abre os olhos e arredonda a boca, depois abre um sorrisão e pula com a criança. Na pergunta de escolha, tire o destaque das opções e deixe tempo livre. A demonstração das quatro caras é uma ilustração junto ao menu. No palco, o jogo mostra o selo roxo da opção escolhida.
+- Ao revisar outra gravação, confira o tempo das palavras curtas. Na parte 3, “Acendeu!” começa em 45,84 s e termina em 46,46 s no clipe. A marcação corrigida acompanha a tomada do acervo.
+
+Para reproduzir em outra máquina, sincronize o acervo privado de produção e rode na raiz do Sistema Zero.
+
+```bash
+python -B scripts/cursos/estudio/insumos.py
+python -B scripts/cursos/estudio/receita_acende_e_apaga.py
+bun test docs/aulas-interativas-tecnico/qa/acende-e-apaga-producao.test.ts
+bun scripts/cursos/estudio/unidade.ts lote criacao-de-jogos-faisca 5
+bun scripts/cursos/estudio/entregar-cena-viva.ts acende-e-apaga
+```
+
 ## Ensaio antes da voz
 
 O ensaio monta o clipe com o tempo estimado da fala. O filme dele é mudo e serve para conferir desenho, gesto e câmera antes de gastar uma gravação.

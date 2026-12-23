@@ -6,29 +6,30 @@ Fala: [roteiro](../roteiros/acende-e-apaga.md). Voz da Helena: [helena-videos.el
 
 ## Clipe criacao-de-jogos-faisca-a05-p01 · No escuro e no claro
 
-Duração estimada: 45 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `quarto-escuro`
+Duração estimada: 51 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `quarto-escuro`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Este é o quarto da Debinha.” | conjunto | Quarto escuro, em tons de azul; só as silhuetas. A Helena e a Debinha à esquerda, ainda visíveis. | Helena `apresentar`; Debinha criança `repouso` | quarto | situar |
-| 2 | “Cadê o meu chinelo neste escuro?” | conjunto | A Debinha fala e olha para o chão. | Debinha criança fala | quarto | o problema dela |
-| 3 | “clique! A luz acendeu.” | conjunto | A Debinha toca no interruptor. Só depois do toque a lâmpada do teto acende e as cores do quarto aparecem. | Debinha criança `apontar-d` | móveis | ação e mudança de estado |
-| 4 | “onde está o chinelo?” | conjunto | O quarto claro; o chinelo ao lado da cama, sem destaque. **Pausa de 4 s.** | Helena `escuta` | tudo | procurar |
-| 5 | “Do lado da cama!” | próximo | Um contorno passa em volta do chinelo. | Helena `apontar-d`; Debinha criança `comemorar` | quarto | confirmar |
-| 6 | “apagada ou acesa.” | comparação | O mesmo quarto duas vezes, lado a lado: escuro com a lâmpada apagada, claro com ela acesa. | só a voz da Helena | os dois quadros | síntese dos dois estados |
-| 7 | “No jogo também tem uma lâmpada.” | próximo | Corte para o palco claro: a lâmpada acesa em cima e o gato embaixo. | só a voz da Helena | gato | ligar a ideia ao jogo |
-| 8 | “Toque na bandeira verde, e fica tudo escuro.” | próximo | A bandeira verde, em cima do jogo, ganha um contorno e pulsa. O palco escurece. | só a voz da Helena | palco | como o jogo começa |
-| 9 | “toque na lâmpada e olhe o gato!” | próximo | O contorno passa para a lâmpada do palco e, na palavra gato, para ele. A luz continua apagada. **Pausa de 2 s.** | Helena `escuta` | palco | o segundo toque |
+| 1 | “Oi!” | médio da professora | A Helena sozinha, no centro, desde o primeiro quadro. Ela acena. A mesa e o palco só entram na fala seguinte. | Helena `aceno` | parede | cumprimentar a criança antes de retomar o jogo |
+| 2 | “Este é o quarto da Debinha.” | conjunto | Quarto escuro em tons de azul. À esquerda, a Debinha procura o chinelo com expressão preocupada. | Helena `apresentar`; Debinha criança `repouso` | quarto | situar |
+| 3 | “Cadê o meu chinelo neste escuro?” | próximo | A Debinha pergunta e olha para o chão. A boca acompanha a fala e volta à expressão preocupada. | Debinha criança fala | quarto | o problema dela |
+| 4 | “clique! A luz acendeu.” | conjunto | A Debinha toca no interruptor. Só depois do toque a lâmpada do teto acende e as cores do quarto aparecem. | Debinha criança `apontar-d` | móveis | ação e mudança de estado |
+| 5 | “onde está o chinelo?” | conjunto | A Debinha fica curiosa. A Helena abre os braços enquanto a criança procura. O chinelo continua sem destaque. **Pausa de 4 s.** | Helena `escuta` | tudo | procurar |
+| 6 | “Do lado da cama!” | próximo | O contorno aparece ao redor do chinelo. No plano aberto, a Debinha sorri e pula. | Debinha criança `comemorar` | quarto | confirmar |
+| 7 | “apagada ou acesa.” | conjunto | O mesmo quarto escurece em “apagada” e se ilumina em “acesa”. | só a voz da Helena | móveis | síntese dos dois estados |
+| 8 | “No jogo também tem uma lâmpada.” | próximo | Corte para o palco claro: a lâmpada acesa em cima e o gato embaixo. | só a voz da Helena | gato | ligar a ideia ao jogo |
+| 9 | “Toque na bandeira verde, e fica tudo escuro.” | próximo | A bandeira verde, em cima do jogo, ganha um contorno e pulsa. O palco escurece. | só a voz da Helena | palco | como o jogo começa |
+| 10 | “toque na lâmpada e olhe o gato!” | próximo | A mão toca na lâmpada. O palco clareia e o gato pula. Mostrar a chegada ao chão antes de passar a vez. | só a voz da Helena | palco | o segundo toque |
 
 **Voz da Debinha:** “Cadê o meu chinelo neste escuro?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Termina em:** palco escuro, lâmpada apagada e gato parado.
+**Termina em:** luz acesa e gato de volta ao chão.
 
 **Acervo usado:** `interruptor`, `lampada-do-teto`, `chinelo`, `palco-noite`, `gato`, `lampada`, `bandeira-verde`.
 
 ## Clipe criacao-de-jogos-faisca-a05-p02 · Começa no escuro
 
-Duração estimada: 66 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 68 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -78,7 +79,7 @@ Duração estimada: 61 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-faisca-a05-p04 · O gato espera a luz
 
-Duração estimada: 73 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 74 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -108,28 +109,29 @@ Duração estimada: 73 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-faisca-a05-p05 · A carinha no claro
 
-Duração estimada: 77 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estudio-cena-viva`
+Duração estimada: 80 s (pela fala) · Elenco: Helena, Zappy, Debinha criança · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Eu também acendo, olha só!” | conjunto | Fundo de noite. O Zappy chega voando, fala e acende a barriguinha. | Zappy fala | Helena | surpresa ligada ao assunto |
-| 2 | “Mostra a carinha que você faz quando o dia clareia!” | médio da professora | O dia clareia atrás da Helena e para. **Pausa de 4 s.** | Helena `escuta` | fundo | ligar à vida dela |
-| 3 | “este apaga, este acende,” | detalhe | Os três grupos na mesa. Cada um acende quando é falado; o do gato fica com o contorno. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 4 | “Eu toco no Pular,” | detalhe | A mão toca no Pular do grupo do gato. O espaço embaixo dele pulsa. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 5 | “Agora, abra a gaveta roxa” | detalhe | A gaveta roxa abre. A mão toca em Carinha, que encaixa embaixo do Pular, com o sorriso. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 6 | “Bandeira verde: escuro.” | próximo | A mão toca na bandeira verde, e o palco escurece. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 7 | “Um toque na lâmpada.” | próximo | A mão toca na lâmpada. A luz acende, o gato pula e sorri. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 8 | “eu toco no desenho da carinha.” | detalhe | A mão toca no desenho, e o menu abre. Cada carinha acende quando é falada. Nenhuma fica escolhida. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 9 | “Qual carinha o seu gato vai fazer quando a luz acender?” | conjunto | O menu aberto, sem destaque. **Pausa de 3 s.** | Helena `escuta` | Estúdio | dar tempo de pensar |
-| 10 | “Agora é a sua vez!” | detalhe | O menu fecha e a Carinha some, como no jogo da criança. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 11 | “Toque no Pular, no grupo do gato.” | detalhe | A mão toca no Pular do grupo do gato. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 12 | “Na gaveta roxa, pegue” | detalhe | A mão abre a gaveta roxa e toca em Carinha. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 13 | “Se quiser, escolha outra.” | detalhe | A mão toca no desenho e passa pelas carinhas, sem escolher. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 14 | “Toque na bandeira verde.” | detalhe | A mão toca na bandeira verde, em cima do jogo. O palco escurece. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 15 | “Depois, toque na lâmpada do palco.” | detalhe | A mão toca na lâmpada do palco. A luz acende, o gato pula e sorri. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 16 | “toque em Enviar meu projeto.” | próximo | A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. | só a voz da Helena | Estúdio | como terminar a aula |
-| 17 | “conte como foi montar o seu jogo.” | próximo | A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque. | só a voz da Helena | Estúdio, atrás da janela | contar só se quiser |
-| 18 | “Depois, toque em Enviar.” | próximo | Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia. | só a voz da Helena | Estúdio, atrás da janela | mandar o jogo |
+| 1 | “Eu também acendo, olha só!” | próximo | O Zappy fala e um brilho dourado se abre ao redor dele. A câmera abre para mostrar a reação da Helena. | Zappy fala | Helena | surpresa ligada ao assunto |
+| 2 | “Faz uma carinha de surpresa com a Debinha!” | próximo | Mostrar a Debinha de perto. Ela abre os olhos e arredonda a boca com a criança. | Debinha criança `surpresa` | fundo | fazer o gesto junto |
+| 3 | “Agora, um sorrisão!” | conjunto | A Debinha sorri e pula com a criança. A Helena sorri e ergue os braços. **Pausa de 4 s na fala.** | Helena `escuta` | fundo | ligar à vida dela |
+| 4 | “este apaga, este acende,” | detalhe | Na mesa, o contorno destaca quem apaga a luz, quem acende e quem pula, na ordem da fala. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 5 | “Eu toco no Pular,” | detalhe | A mão toca no Pular do grupo do gato. O espaço embaixo dele pulsa. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 6 | “Agora, abra a gaveta roxa” | detalhe | A gaveta roxa abre. A mão toca em Carinha, que encaixa embaixo do Pular, com o sorriso. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 7 | “Bandeira verde: escuro.” | próximo | A mão toca na bandeira verde, e o palco escurece. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 8 | “Um toque na lâmpada.” | próximo | A mão toca na lâmpada. A luz acende, o gato pula e sorri. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 9 | “eu toco no desenho da carinha.” | detalhe | A mão abre o menu. Ao lado das opções, o gato ilustra feliz, triste, bravo e surpreso na fala correspondente. A ilustração sai antes da pergunta, sem alterar a escolha. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 10 | “Qual carinha o seu gato vai fazer quando a luz acender?” | conjunto | O menu aberto, sem destaque. **Pausa de 3 s.** | Helena `escuta` | Estúdio | dar tempo de pensar |
+| 11 | “Agora é a sua vez!” | detalhe | O menu fecha e a Carinha some, como no jogo da criança. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 12 | “Toque no Pular, no grupo do gato.” | detalhe | A mão toca no Pular do grupo do gato. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 13 | “Na gaveta roxa, pegue” | detalhe | A mão abre a gaveta roxa e toca em Carinha. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 14 | “Se quiser, escolha outra.” | detalhe | A mão toca no desenho e passa pelas carinhas, sem escolher. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 15 | “Toque na bandeira verde.” | detalhe | A mão toca na bandeira verde, em cima do jogo. O palco escurece. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 16 | “Depois, toque na lâmpada do palco.” | detalhe | A mão toca na lâmpada do palco. A luz acende, o gato pula e sorri. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 17 | “toque em Enviar meu projeto.” | próximo | A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. | só a voz da Helena | Estúdio | como terminar a aula |
+| 18 | “conte como foi montar o seu jogo.” | próximo | A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque. | só a voz da Helena | Estúdio, atrás da janela | contar só se quiser |
+| 19 | “Depois, toque em Enviar.” | próximo | Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia. | só a voz da Helena | Estúdio, atrás da janela | mandar o jogo |
 
 **Voz do Zappy:** “Eu também acendo, olha só!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

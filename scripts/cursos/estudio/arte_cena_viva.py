@@ -253,10 +253,10 @@ def main():
                 x, y, w, h = m[f'{slug}-palco']
                 k = min(w * .9 / PALCO[0], (h - 100) * .9 / PALCO[1])
                 m['cena'] = [round(x + (w - PALCO[0] * k) / 2, 2), round(y + 100 + (h - 100 - PALCO[1] * k) / 2, 2), round(k, 5)]
-            elif nome == 'base':
+            elif nome in ('base','base-gato'):
                 mesa = max(i for i, q in enumerate(c['d']) if q.get('fill') == BANCADA)
                 c['d'].insert(mesa + 1, dict(t='path', a=dict(d=PONTINHOS), fill='none', stroke='#d3dcea', sw=1.6, cap='round', join='miter', dash=None, op=1, m=[1, 0, 0, 1, 0, 0]))
-                da_tela(f'{slug}-base', c, m, caixa=(0, 0, *TELA), depois=LIXEIRA)
+                da_tela(f'{slug}-{nome}', c, m, caixa=(0, 0, *TELA), depois=LIXEIRA)
             else:
                 da_tela(f'{slug}-{simples(nome)}', c, m)
     do_palco()
@@ -271,6 +271,8 @@ def main():
     arte_estrela.gerar()
     import arte_de_novo_de_novo
     arte_de_novo_de_novo.gerar()
+    import arte_acende_e_apaga
+    arte_acende_e_apaga.gerar()
     MEDIDAS.write_text(json.dumps(medidas, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
     print(len(list(SAIDA.glob('faisca-cv-*.svg'))), 'peças')
 

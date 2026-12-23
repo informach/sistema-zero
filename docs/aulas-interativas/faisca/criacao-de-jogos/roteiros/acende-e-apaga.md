@@ -18,9 +18,9 @@ criacao-de-jogos-faisca-a05-p01
 
 [thoughtful] A luz fica de dois jeitos: apagada ou acesa. E cada jeito muda o que a gente faz.
 
-[upbeat, encouraging voice] No jogo também tem uma lâmpada. Toque na bandeira verde, e fica tudo escuro. Depois, toque na lâmpada e olhe o gato!
+[upbeat, encouraging voice] No jogo também tem uma lâmpada. Primeiro, vamos brincar com o jogo pronto. Toque na bandeira verde, e fica tudo escuro. Depois, toque na lâmpada e olhe o gato! A luz acende e ele pula! Agora é a sua vez de testar.
 
-**Na tela.** No "Este é o quarto da Debinha.", quarto escuro, em tons de azul; só as silhuetas. A Helena e a Debinha à esquerda, ainda visíveis. No "Cadê o meu chinelo neste escuro?", a Debinha fala e olha para o chão. No "clique! A luz acendeu.", a Debinha toca no interruptor. Só depois do toque a lâmpada do teto acende e as cores do quarto aparecem. No "onde está o chinelo?", o quarto claro; o chinelo ao lado da cama, sem destaque. **Pausa de 4 s.** No "Do lado da cama!", um contorno passa em volta do chinelo. No "apagada ou acesa.", o mesmo quarto duas vezes, lado a lado: escuro com a lâmpada apagada, claro com ela acesa. No "No jogo também tem uma lâmpada.", corte para o palco claro: a lâmpada acesa em cima e o gato embaixo. No "Toque na bandeira verde, e fica tudo escuro.", a bandeira verde, em cima do jogo, ganha um contorno e pulsa. O palco escurece. No "toque na lâmpada e olhe o gato!", o contorno passa para a lâmpada do palco e, na palavra gato, para ele. A luz continua apagada. **Pausa de 2 s.**
+**Na tela.** No "Oi!", a Helena sozinha, no centro, desde o primeiro quadro. Ela acena. A mesa e o palco só entram na fala seguinte. No "Este é o quarto da Debinha.", quarto escuro em tons de azul. À esquerda, a Debinha procura o chinelo com expressão preocupada. No "Cadê o meu chinelo neste escuro?", a Debinha pergunta e olha para o chão. A boca acompanha a fala e volta à expressão preocupada. No "clique! A luz acendeu.", a Debinha toca no interruptor. Só depois do toque a lâmpada do teto acende e as cores do quarto aparecem. No "onde está o chinelo?", a Debinha fica curiosa. A Helena abre os braços enquanto a criança procura. O chinelo continua sem destaque. **Pausa de 4 s.** No "Do lado da cama!", o contorno aparece ao redor do chinelo. No plano aberto, a Debinha sorri e pula. No "apagada ou acesa.", o mesmo quarto escurece em “apagada” e se ilumina em “acesa”. No "No jogo também tem uma lâmpada.", corte para o palco claro: a lâmpada acesa em cima e o gato embaixo. No "Toque na bandeira verde, e fica tudo escuro.", a bandeira verde, em cima do jogo, ganha um contorno e pulsa. O palco escurece. No "toque na lâmpada e olhe o gato!", a mão toca na lâmpada. O palco clareia e o gato pula. Mostrar a chegada ao chão antes de passar a vez.
 
 **Recado do Zappy na página.** Sua vez! Toque na bandeira verde. Depois, toque na lâmpada.
 
@@ -38,7 +38,7 @@ criacao-de-jogos-faisca-a05-p02
 
 [thoughtful] Olha o desenho dele: uma lâmpada brilhando. Assim, a luz fica acesa. Só que este jogo começa no escuro!
 
-[confident, clear, unhurried voice] Então, eu toco no desenho da lâmpada. Aparecem duas: a acesa e a apagada. Eu escolho a apagada.
+[confident, clear, unhurried voice] Então, eu toco no desenho da lâmpada. Aparecem duas: a acesa e a apagada. Eu escolho a apagada. Agora o bloco virou Apagar!
 
 [curious] O que vai acontecer com o palco quando eu tocar na bandeira verde?
 
@@ -86,7 +86,7 @@ criacao-de-jogos-faisca-a05-p04
 
 [upbeat, welcoming voice] Oi! Vamos lembrar do jogo que você montou. Bandeira verde: fica escuro. Um toque na lâmpada, e a luz acende! Só que o gato nem ligou.
 
-[interested, animated voice] Hoje, ele vai acordar quando a luz acender!
+[interested, animated voice] Hoje, vamos fazer o gato pular quando a luz acender!
 
 [confident, clear, unhurried voice] Quem vai pular é o gato. Então, primeiro, eu toco no gato, aqui embaixo do palco. Ele ficou marcado.
 
@@ -116,7 +116,7 @@ criacao-de-jogos-faisca-a05-p05
 
 [pleased, lively voice] Eu também acendo, olha só! [short pause] Que luz bonita, Zappy!
 
-[curious] Mostra a carinha que você faz quando o dia clareia!
+[upbeat, encouraging voice] Faz uma carinha de surpresa com a Debinha! Olhos bem abertos... e a boca redondinha! [short pause] Agora, um sorrisão!
 
 [interested, animated voice] O gato também vai mudar de carinha no claro. Olha os grupos: este apaga, este acende, e este aqui é o do gato.
 
@@ -132,7 +132,7 @@ criacao-de-jogos-faisca-a05-p05
 
 [upbeat, encouraging voice] Agora é a sua vez! Toque no Pular, no grupo do gato. Na gaveta roxa, pegue a Carinha. Se quiser, escolha outra. Toque na bandeira verde. Depois, toque na lâmpada do palco. Quando ficar do seu jeito, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
 
-**Na tela.** No "Eu também acendo, olha só!", fundo de noite. O Zappy chega voando, fala e acende a barriguinha. No "Mostra a carinha que você faz quando o dia clareia!", o dia clareia atrás da Helena e para. **Pausa de 4 s.** No "este apaga, este acende,", os três grupos na mesa. Cada um acende quando é falado; o do gato fica com o contorno. No "Eu toco no Pular,", a mão toca no Pular do grupo do gato. O espaço embaixo dele pulsa. No "Agora, abra a gaveta roxa", a gaveta roxa abre. A mão toca em Carinha, que encaixa embaixo do Pular, com o sorriso. No "Bandeira verde: escuro.", a mão toca na bandeira verde, e o palco escurece. No "Um toque na lâmpada.", a mão toca na lâmpada. A luz acende, o gato pula e sorri. No "eu toco no desenho da carinha.", a mão toca no desenho, e o menu abre. Cada carinha acende quando é falada. Nenhuma fica escolhida. No "Qual carinha o seu gato vai fazer quando a luz acender?", o menu aberto, sem destaque. **Pausa de 3 s.** No "Agora é a sua vez!", o menu fecha e a Carinha some, como no jogo da criança. No "Toque no Pular, no grupo do gato.", a mão toca no Pular do grupo do gato. No "Na gaveta roxa, pegue", a mão abre a gaveta roxa e toca em Carinha. No "Se quiser, escolha outra.", a mão toca no desenho e passa pelas carinhas, sem escolher. No "Toque na bandeira verde.", a mão toca na bandeira verde, em cima do jogo. O palco escurece. No "Depois, toque na lâmpada do palco.", a mão toca na lâmpada do palco. A luz acende, o gato pula e sorri. No "toque em Enviar meu projeto.", a câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. No "conte como foi montar o seu jogo.", a janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque. No "Depois, toque em Enviar.", na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia.
+**Na tela.** No "Eu também acendo, olha só!", o Zappy fala e um brilho dourado se abre ao redor dele. A câmera abre para mostrar a reação da Helena. No "Faz uma carinha de surpresa com a Debinha!", mostrar a Debinha de perto. Ela abre os olhos e arredonda a boca com a criança. No "Agora, um sorrisão!", a Debinha sorri e pula com a criança. A Helena sorri e ergue os braços. **Pausa de 4 s na fala.** No "este apaga, este acende,", na mesa, o contorno destaca quem apaga a luz, quem acende e quem pula, na ordem da fala. No "Eu toco no Pular,", a mão toca no Pular do grupo do gato. O espaço embaixo dele pulsa. No "Agora, abra a gaveta roxa", a gaveta roxa abre. A mão toca em Carinha, que encaixa embaixo do Pular, com o sorriso. No "Bandeira verde: escuro.", a mão toca na bandeira verde, e o palco escurece. No "Um toque na lâmpada.", a mão toca na lâmpada. A luz acende, o gato pula e sorri. No "eu toco no desenho da carinha.", a mão abre o menu. Ao lado das opções, o gato ilustra feliz, triste, bravo e surpreso na fala correspondente. A ilustração sai antes da pergunta, sem alterar a escolha. No "Qual carinha o seu gato vai fazer quando a luz acender?", o menu aberto, sem destaque. **Pausa de 3 s.** No "Agora é a sua vez!", o menu fecha e a Carinha some, como no jogo da criança. No "Toque no Pular, no grupo do gato.", a mão toca no Pular do grupo do gato. No "Na gaveta roxa, pegue", a mão abre a gaveta roxa e toca em Carinha. No "Se quiser, escolha outra.", a mão toca no desenho e passa pelas carinhas, sem escolher. No "Toque na bandeira verde.", a mão toca na bandeira verde, em cima do jogo. O palco escurece. No "Depois, toque na lâmpada do palco.", a mão toca na lâmpada do palco. A luz acende, o gato pula e sorri. No "toque em Enviar meu projeto.", a câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. No "conte como foi montar o seu jogo.", a janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque. No "Depois, toque em Enviar.", na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia.
 
 **Recado do Zappy na página.** Toque no Pular, no grupo do gato. Na gaveta roxa, toque em Carinha. Se quiser, escolha outra. Toque na bandeira verde e acenda a luz. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
 

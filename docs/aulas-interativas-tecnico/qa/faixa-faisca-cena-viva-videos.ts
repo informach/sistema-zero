@@ -16,7 +16,8 @@
 
 export const CURSO_DOS_VIDEOS = 'criacao-de-jogos-faisca'
 
-type Pose = [quem: string, pose: string, pausaS?: number]
+/** `junto`: na pausa, os personagens fazem o movimento com a criança. Sem ele, a criança descobre e eles esperam. */
+type Pose = [quem: string, pose: string, pausaS?: number, junto?: true]
 
 export interface LinhaDaCena {
   ancora: string
@@ -52,6 +53,8 @@ const DEBINHA = 'debinha-crianca'
 
 const h = (pose: string, pausaS?: number): Pose =>
   pausaS ? [HELENA, pose, pausaS] : [HELENA, pose]
+/** A pausa de brincar junto: a fala para, e a Helena e o convidado fazem o gesto com a criança. */
+const junto = (pausaS: number): Pose => [HELENA, 'escuta', pausaS, true]
 const l = (
   ancora: string,
   plano: LinhaDaCena['plano'],
@@ -2415,20 +2418,21 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [thoughtful] A luz fica de dois jeitos: apagada ou acesa. E cada jeito muda o que a gente faz.
 
-[upbeat, encouraging voice] No jogo também tem uma lâmpada. Toque na bandeira verde, e fica tudo escuro. Depois, toque na lâmpada e olhe o gato!`,
+[upbeat, encouraging voice] No jogo também tem uma lâmpada. Primeiro, vamos brincar com o jogo pronto. Toque na bandeira verde, e fica tudo escuro. Depois, toque na lâmpada e olhe o gato! A luz acende e ele pula! Agora é a sua vez de testar.`,
         linhas: [
+          OI,
           l(
             'Este é o quarto da Debinha.',
             'conjunto',
-            'Quarto escuro, em tons de azul; só as silhuetas. A Helena e a Debinha à esquerda, ainda visíveis.',
+            'Quarto escuro em tons de azul. À esquerda, a Debinha procura o chinelo com expressão preocupada.',
             [h('apresentar'), [DEBINHA, 'repouso']],
             'quarto',
             'situar',
           ),
           l(
             'Cadê o meu chinelo neste escuro?',
-            'conjunto',
-            'A Debinha fala e olha para o chão.',
+            'próximo',
+            'A Debinha pergunta e olha para o chão. A boca acompanha a fala e volta à expressão preocupada.',
             [[DEBINHA, 'falando']],
             'quarto',
             'o problema dela',
@@ -2446,7 +2450,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'onde está o chinelo?',
             'conjunto',
-            'O quarto claro; o chinelo ao lado da cama, sem destaque. **Pausa de 4 s.**',
+            'A Debinha fica curiosa. A Helena abre os braços enquanto a criança procura. O chinelo continua sem destaque. **Pausa de 4 s.**',
             [h('escuta', 4)],
             'tudo',
             'procurar',
@@ -2454,8 +2458,8 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Do lado da cama!',
             'próximo',
-            'Um contorno passa em volta do chinelo.',
-            [h('apontar-d'), [DEBINHA, 'comemorar']],
+            'O contorno aparece ao redor do chinelo. No plano aberto, a Debinha sorri e pula.',
+            [[DEBINHA, 'comemorar']],
             'quarto',
             'confirmar',
             ['chinelo', 'contorno-progressivo'],
@@ -2463,12 +2467,12 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           ),
           l(
             'apagada ou acesa.',
-            'comparação',
-            'O mesmo quarto duas vezes, lado a lado: escuro com a lâmpada apagada, claro com ela acesa.',
+            'conjunto',
+            'O mesmo quarto escurece em “apagada” e se ilumina em “acesa”.',
             [],
-            'os dois quadros',
+            'móveis',
             'síntese dos dois estados',
-            ['dois-quartos', 'comparar-lado-a-lado'],
+            ['luz-do-quarto', 'troca-de-estado'],
             'lampada-do-teto',
           ),
           l(
@@ -2494,15 +2498,15 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'toque na lâmpada e olhe o gato!',
             'próximo',
-            'O contorno passa para a lâmpada do palco e, na palavra gato, para ele. A luz continua apagada. **Pausa de 2 s.**',
-            [h('escuta', 2)],
+            'A mão toca na lâmpada. O palco clareia e o gato pula. Mostrar a chegada ao chão antes de passar a vez.',
+            [],
             'palco',
             'o segundo toque',
             ['lampada', 'contorno-progressivo'],
             'palco',
           ),
         ],
-        terminaEm: 'palco escuro, lâmpada apagada e gato parado',
+        terminaEm: 'luz acesa e gato de volta ao chão',
       },
       {
         titulo: 'Começa no escuro',
@@ -2530,7 +2534,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [thoughtful] Olha o desenho dele: uma lâmpada brilhando. Assim, a luz fica acesa. Só que este jogo começa no escuro!
 
-[confident, clear, unhurried voice] Então, eu toco no desenho da lâmpada. Aparecem duas: a acesa e a apagada. Eu escolho a apagada.
+[confident, clear, unhurried voice] Então, eu toco no desenho da lâmpada. Aparecem duas: a acesa e a apagada. Eu escolho a apagada. Agora o bloco virou Apagar!
 
 [curious] O que vai acontecer com o palco quando eu tocar na bandeira verde?
 
@@ -2736,7 +2740,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ],
         fala: `[upbeat, welcoming voice] Oi! Vamos lembrar do jogo que você montou. Bandeira verde: fica escuro. Um toque na lâmpada, e a luz acende! Só que o gato nem ligou.
 
-[interested, animated voice] Hoje, ele vai acordar quando a luz acender!
+[interested, animated voice] Hoje, vamos fazer o gato pular quando a luz acender!
 
 [confident, clear, unhurried voice] Quem vai pular é o gato. Então, primeiro, eu toco no gato, aqui embaixo do palco. Ele ficou marcado.
 
@@ -2842,7 +2846,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
       },
       {
         titulo: 'A carinha no claro',
-        elenco: [HELENA, ZAPPY],
+        elenco: [HELENA, ZAPPY, DEBINHA],
         cenario: ESTUDIO,
         objetos: [
           'luz-do-zappy',
@@ -2861,7 +2865,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ],
         fala: `[pleased, lively voice] Eu também acendo, olha só! [short pause] Que luz bonita, Zappy!
 
-[curious] Mostra a carinha que você faz quando o dia clareia!
+[upbeat, encouraging voice] Faz uma carinha de surpresa com a Debinha! Olhos bem abertos... e a boca redondinha! [short pause] Agora, um sorrisão!
 
 [interested, animated voice] O gato também vai mudar de carinha no claro. Olha os grupos: este apaga, este acende, e este aqui é o do gato.
 
@@ -2879,8 +2883,8 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         linhas: [
           l(
             'Eu também acendo, olha só!',
-            'conjunto',
-            'Fundo de noite. O Zappy chega voando, fala e acende a barriguinha.',
+            'próximo',
+            'O Zappy fala e um brilho dourado se abre ao redor dele. A câmera abre para mostrar a reação da Helena.',
             [[ZAPPY, 'falando']],
             'Helena',
             'surpresa ligada ao assunto',
@@ -2888,17 +2892,25 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'zappy',
           ),
           l(
-            'Mostra a carinha que você faz quando o dia clareia!',
-            'médio da professora',
-            'O dia clareia atrás da Helena e para. **Pausa de 4 s.**',
-            [h('escuta', 4)],
+            'Faz uma carinha de surpresa com a Debinha!',
+            'próximo',
+            'Mostrar a Debinha de perto. Ela abre os olhos e arredonda a boca com a criança.',
+            [[DEBINHA, 'surpresa']],
+            'fundo',
+            'fazer o gesto junto',
+          ),
+          l(
+            'Agora, um sorrisão!',
+            'conjunto',
+            'A Debinha sorri e pula com a criança. A Helena sorri e ergue os braços. **Pausa de 4 s na fala.**',
+            [junto(4)],
             'fundo',
             'ligar à vida dela',
           ),
           etapa(
             'este apaga, este acende,',
             'mesa',
-            'Os três grupos na mesa. Cada um acende quando é falado; o do gato fica com o contorno.',
+            'Na mesa, o contorno destaca quem apaga a luz, quem acende e quem pula, na ordem da fala.',
           ),
           etapa(
             'Eu toco no Pular,',
@@ -2925,7 +2937,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           etapa(
             'eu toco no desenho da carinha.',
             'menu-de-caras',
-            'A mão toca no desenho, e o menu abre. Cada carinha acende quando é falada. Nenhuma fica escolhida.',
+            'A mão abre o menu. Ao lado das opções, o gato ilustra feliz, triste, bravo e surpreso na fala correspondente. A ilustração sai antes da pergunta, sem alterar a escolha.',
           ),
           etapa(
             'Qual carinha o seu gato vai fazer quando a luz acender?',

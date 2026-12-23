@@ -52,11 +52,12 @@ export function cenasDosVideos() {
         ...(linha.alvo ? { alvo: linha.alvo } : {}),
       })),
       eventos: clipe.linhas.flatMap((linha) => [
-        ...linha.poses.map(([alvo, pose, pausaS]) => ({
+        ...linha.poses.map(([alvo, pose, pausaS, junto]) => ({
           ancora: linha.ancora,
           alvo,
           pose,
           ...(pausaS ? { pausaS } : {}),
+          ...(junto ? { junto } : {}),
         })),
         ...(linha.muda
           ? [
