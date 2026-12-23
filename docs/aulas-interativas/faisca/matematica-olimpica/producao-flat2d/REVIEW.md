@@ -32,7 +32,7 @@ Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos), 12 aulas, 
 
 **Evidência.** As 24 falas tinham uma única tag, `[engaging, energetic, conversational voice]`, no começo. As frases eram definições soltas (“Uma coleção pode mudar. Juntar traz peças para ela; retirar leva peças embora.”, “Uma previsão pode ser certa, possível ou impossível.”), com vocabulário de adulto (coleção, previsão, possível, impossível, unidade, referências).
 
-**Correção.** Conversa com conectores (então, por isso, mas, e aí), o porquê junto de cada resultado, chamados de atenção pontuais (“Olha só”, “Repare”) e a direção de voz por intenção: `[upbeat, welcoming voice]` na abertura, `[curious]` nas perguntas, `[confident, clear, unhurried voice]` nas contagens, `[pleased, lively voice]` no resultado e `[upbeat, encouraging voice]` no convite. As palavras difíceis viraram as da criança: “pode sair”, “não pode sair”, “com certeza”, “o mesmo tanto”, “o pedacinho que volta”, “blocos iguais”. Cada analogia vem de casa ou da brincadeira: dança das cadeiras, formar pares de carrinhos, refrão de música, cambalhota, linha de largada, enxugar a mão antes de lavar.
+**Correção.** Conversa com conectores (então, por isso, mas, e aí), o porquê junto de cada resultado, chamados de atenção pontuais (“Olha só”, “Repare”) e a direção de voz por intenção: `[upbeat, welcoming voice]` na abertura, `[curious]` nas perguntas, `[confident, clear, unhurried voice]` nas contagens, `[pleased, lively voice]` no resultado e `[upbeat, encouraging voice]` no convite. As palavras difíceis viraram as da criança: “pode sair”, “não pode sair”, “com certeza”, “o mesmo tanto”, “o pedacinho que volta”, “blocos iguais”. Cada analogia vem de casa ou da brincadeira: dança das cadeiras, formar pares de carrinhos, refrão de música, canto de uma folha de caderno, linha de largada, enxugar a mão antes de lavar.
 
 ### 6. O roteiro não descrevia a aula que existe na plataforma
 
@@ -62,7 +62,7 @@ O que fica como estava, de propósito: os jogos do Faça você (mecânicas, núm
 
 **Aula 4 · A parte que recomeça.** Problema: bloco, peça escondida, sequência inventada e regra combinada no mesmo clipe; o vídeo dizia que o quinto gesto é palma. Correção: clipe 1, o colar da Debinha com o pedacinho de três contas que volta (o refrão da música); clipe 2, o ritmo palma e toque feito junto, parado no quinto gesto.
 
-**Aula 5 · A forma continua quando gira.** Problema: quatro ideias e o vocabulário das definições. Correção: clipe 1, contar lados e cantos passando o dedo no quadrado de papel do Dedé; clipe 2, o papel gira, a contagem é a mesma (a cambalhota) e a cena para no triângulo do jogo.
+**Aula 5 · A forma continua quando gira.** O dedo percorre um trecho reto de canto a canto antes da contagem. O canto do caderno ajuda a reconhecer os cantos do quadrado. Ao girar, a estrela acompanha o papel até a ponta inferior da pipa. A Helena e o Zappy retomam a dúvida e a contagem. No convite, o triângulo do jogo fica sem marcas para a criança descobrir os lados e reconhecer os triângulos em outras posições.
 
 **Aula 6 · Do começo até o destino.** Problema: começo, destino, referências, direita e esquerda no mesmo clipe; o vídeo dava o terceiro lugar. Correção: clipe 1, a trilha da Debinha, a casa do começo não conta e cada pulo é um passo; clipe 2, contar os pulos com o dedo, parado na Debinha na pedra do começo, antes de avançar dois espaços.
 

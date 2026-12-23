@@ -1,6 +1,6 @@
 # Matemática da Faísca em flat 2D: o acervo da produção
 
-Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 24 clipes, cerca de 22 minutos (1.326 s estimados com as pausas de participação, antes das margens de corte). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
+Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 24 clipes, cerca de 23 minutos (1.381 s estimados com as pausas de participação, antes das margens de corte). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
 
 | Arquivo | O que tem |
 | --- | --- |
@@ -108,6 +108,14 @@ O [pacote editável da aula 4](https://github.com/informach/sistema-zero-aulas-p
 - Na volta ao ateliê, confira a distância entre o cabelo da Helena e a primeira carta. Durante o convite, verifique as cinco cartas, o gesto da professora e a interrogação. Use a tomada montada `voz-fdc19153982c919adc1d9769`. A ficha de origem identifica os trechos da voz da Helena nas aulas 4 e 2 e os pontos de corte.
 - Preserve as seis pausas de participação, três por parte. As duas imitações duram três segundos cada e as outras quatro esperas duram quatro segundos cada.
 
+## Aula 5 · A forma continua quando gira
+
+O [pacote editável da aula 5](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-5-2026-12-23T00-30-23-768Z-a0896b.zip) leva o EdiAula e os dois EdiSVG. Consulte as [notas de câmera](aula-05.camera.json). A montagem soma 4.220 quadros a 30 fps. O corte fica no quadro 2.103 (01:10,100), entre as duas falas.
+
+- **Contar os lados com o dedo**. O Dedé anuncia a pipa com a própria voz. A estrela marca o canto inferior direito. Na mesa, deixe só uma estrela. No traçado, confira a ponta do dedo no início, no meio e no fim de cada lado. O número fica sobre o papel depois da passagem do dedo. Mostre o encontro de dois lados e compare o canto do papel com o da página do caderno.
+- **Girou e continua quadrado**. Reapresente a pipa para quem voltou em outro dia. Gire o papel 45 graus em torno do centro, com a estrela presa ao mesmo canto. A fala do Zappy é um palpite. Espere a resposta antes da contagem. Compare figuras do mesmo tamanho e mostre a estrela na pipa pronta. Mantenha o triângulo de [a2-aulas.ts](../../../../../packages/core/src/activity-games/explorador/a2-aulas.ts) sem lados destacados. A Helena volta ao lado dele para convidar a criança a contar e procurar triângulos em outras posições.
+- Preserve as três esperas de cada parte, 22 s ao todo. Na primeira, procure a estrela, conte os lados e faça o gesto no ar. Na segunda, avalie o palpite do Zappy, encontre a estrela na pipa e conte os lados do triângulo.
+
 ## Cenários
 
 A [sala com tapete](../../../../../art/aulas/estudio/faisca-mat-sala.svg) e as peças da primeira aula ficam em `art/aulas/estudio/faisca-mat-*.svg`. Nas próximas aulas, mantenha fundos claros e destaque o objeto da ação pela forma e pela posição.
@@ -150,7 +158,7 @@ Objetos grandes, contorno firme, cor nunca como única pista (a garagem azul tam
 - **Aula 2**: `patinho` (×5, nadando e saindo), `ninho`, `pedra-do-lago`, `carrinho-de-pedras`.
 - **Aula 3** usa garagens azul e amarela, seis carrinhos, ligações entre pares, marcação de sobras, seta de transferência, dois pratos e oito morangos.
 - **Aula 4** usa o ateliê, a bandeja, o fio, contas redondas e quadradas, molduras de três peças, notas musicais, mão e mesa em detalhe e as cartas de palma, toque e interrogação.
-- **Aula 5**: `quadrado-de-papel` (deitado e girado, mesmo tamanho), `tesoura-sem-ponta`, `ponto-de-canto`, `triangulo-do-jogo`.
+- **Aula 5** usa as artes `faisca-mat-pipa-*.svg` da oficina, o papel com a estrela, as faixas de contagem, o dedo, as marcações de cantos, o caderno, o campo, a pipa e o triângulo do jogo.
 - **Aula 6**: `tabuleiro-de-trilha`, `pino`, `dado` (faces 1 a 6 em pintas), arco de pulo (trajeto), `pedra-do-jardim`, `mao-de-helena` (mão solta, para apontar sem o corpo).
 - **Aula 7**: `peca-de-encaixe` (do tapete, encaixes nas bordas), `contorno-tracejado`, `grade-do-jogo`, `quadrado-tracejado`, `peca-dupla`.
 - **Aula 8**: `cobrinha-rosa`, `cobrinha-azul`, `bloco-de-montar` (todos do mesmo tamanho), `linha-de-partida`, `fita-do-jogo`.
@@ -165,7 +173,7 @@ Objetos grandes, contorno firme, cor nunca como única pista (a garagem azul tam
 | --- | --- | --- |
 | 3 | Dedé e Debinha ligados como os carrinhos, com Zappy ao lado | “E eu fiquei sem par!” |
 | 4 | Debinha entre dois grupos de três notas, com a mesma melodia duas vezes | “É como o refrão de uma música” |
-| 5 | Dedé de cabeça para baixo na cambalhota, sorrindo | “É como você dando uma cambalhota” |
+| 5 | O canto do papel ao lado do canto da página do caderno | “Cada um é igualzinho ao canto de uma folha de caderno.” |
 | 8 | Dedé e Debinha lado a lado na linha de largada | “É como numa corrida” |
 | 9 | Dedé com a toalha no ombro e as mãos pingando, cara de espanto | “A mão fica molhada no fim!” |
 

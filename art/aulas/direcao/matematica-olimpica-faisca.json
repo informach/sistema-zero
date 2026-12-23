@@ -1755,56 +1755,82 @@
       "clipe": "video-5-ideia",
       "aula": 5,
       "titulo": "Contar os lados com o dedo",
-      "duracaoEstimadaS": 42,
+      "duracaoEstimadaS": 73,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": ["quadrado-de-papel", "tesoura-sem-ponta", "ponto-de-canto", "numeral-grande"],
+      "objetos": [
+        "quadrado-com-estrela",
+        "numeral-grande",
+        "ponto-de-canto",
+        "dedo-guia",
+        "caderno",
+        "carretel"
+      ],
       "planos": [
         {
-          "ancora": "O Dedé recortou um quadrado de papel.",
+          "ancora": "Oi! Vem ver o que o Dedé está fazendo!",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Eu vou fazer uma pipa!",
+          "plano": "proximo",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ele recortou um quadrado de papel",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Como a gente sabe que esse papel é um quadrado?",
+          "ancora": "Consegue achar a estrela? Aponte para ela.",
           "plano": "detalhe",
-          "alvo": "quadrado",
+          "alvo": "cena",
           "transicao": "continuidade"
+        },
+        {
+          "ancora": "Quantos lados tem o quadrado?",
+          "plano": "superior",
+          "alvo": "cena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Comece lá em cima e siga o meu dedo.",
+          "plano": "detalhe",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Cada um é igualzinho ao canto de uma folha de caderno.",
+          "plano": "comparacao",
+          "alvo": "cena",
+          "transicao": "corte"
         },
         {
           "ancora": "a gente conta os lados e os cantos, passando o dedo.",
           "plano": "medio-da-professora",
-          "alvo": "quadrado",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora desenhe esse quadrado no ar. Comece lá em cima.",
+          "plano": "detalhe",
+          "alvo": "cena",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "O Dedé recortou um quadrado de papel.",
-          "alvo": "cena",
-          "mecanismo": "aparecer",
-          "detalhe": "Dedé à mesa com a tesoura sem ponta e o quadrado de papel."
-        },
-        {
-          "ancora": "O Dedé recortou um quadrado de papel.",
+          "ancora": "Oi! Vem ver o que o Dedé está fazendo!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
-        },
-        {
-          "ancora": "O Dedé recortou um quadrado de papel.",
-          "alvo": "dede-crianca",
-          "pose": "sentado"
-        },
-        {
-          "ancora": "Eu vou fazer uma pipa!",
-          "alvo": "helena",
-          "pose": "escuta",
-          "expressao": "satisfeita"
         },
         {
           "ancora": "Eu vou fazer uma pipa!",
@@ -1813,7 +1839,22 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Como a gente sabe que esse papel é um quadrado?",
+          "ancora": "Eu vou fazer uma pipa!",
+          "alvo": "helena",
+          "pose": "escuta"
+        },
+        {
+          "ancora": "Ele recortou um quadrado de papel",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Ele recortou um quadrado de papel",
+          "alvo": "dede-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Consegue achar a estrela? Aponte para ela.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -1827,34 +1868,43 @@
           }
         },
         {
-          "ancora": "Como a gente sabe que esse papel é um quadrado?",
-          "alvo": "dede-crianca",
-          "pose": "pensar"
-        },
-        {
-          "ancora": "Um, dois, três, quatro lados",
-          "alvo": "lados",
-          "mecanismo": "contar",
-          "detalhe": "O dedo de Helena percorre a borda; cada lado acende com o numeral quando o número é falado.",
-          "manterOrigemVisivel": true
-        },
-        {
-          "ancora": "Um, dois, três, quatro lados",
+          "ancora": "Aqui, pertinho deste cantinho!",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
+          "pose": "repouso"
         },
         {
-          "ancora": "E quatro cantos.",
-          "alvo": "cantos",
-          "mecanismo": "aparecer",
-          "detalhe": "Os quatro cantos ganham um ponto."
-        },
-        {
-          "ancora": "E quatro cantos.",
+          "ancora": "Este pedacinho reto",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "descoberta"
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Quantos lados tem o quadrado?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Comece lá em cima e siga o meu dedo.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Onde dois lados se encontram, tem um canto.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Cada um é igualzinho ao canto de uma folha de caderno.",
+          "alvo": "helena",
+          "pose": "repouso"
         },
         {
           "ancora": "a gente conta os lados e os cantos, passando o dedo.",
@@ -1863,18 +1913,11 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Passe o dedo no ar junto comigo",
-          "alvo": "lados",
-          "mecanismo": "contar",
-          "detalhe": "Helena faz o contorno no ar; os lados do quadrado acendem de novo no ritmo. pausa de 3 s",
-          "manterOrigemVisivel": true
-        },
-        {
-          "ancora": "Passe o dedo no ar junto comigo",
+          "ancora": "Agora desenhe esse quadrado no ar. Comece lá em cima.",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao",
-          "pausaS": 3,
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -1884,7 +1927,7 @@
           }
         }
       ],
-      "terminaEm": "o quadrado com os quatro lados acesos, enquanto a criança desenha no ar",
+      "terminaEm": "o quadrado com a estrela no canto, antes de girar",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
       "direcao": "Percorrer o contorno uma vez, com um ponto de partida. Acender lados inteiros sem contar os vértices.",
       "locutor": "helena"
@@ -1893,47 +1936,79 @@
       "clipe": "video-5-exemplo",
       "aula": 5,
       "titulo": "Girou e continua quadrado",
-      "duracaoEstimadaS": 45,
+      "duracaoEstimadaS": 69,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
       "cenario": "mesa-da-cozinha",
       "objetos": [
-        "quadrado-de-papel",
+        "quadrado-com-estrela",
         "numeral-grande",
-        "analogia-cambalhota",
+        "ponto-de-canto",
+        "dedo-guia",
+        "pipa",
         "triangulo-do-jogo"
       ],
       "planos": [
         {
-          "ancora": "O Dedé recortou um quadrado de papel e girou o quadrado",
-          "plano": "detalhe",
-          "alvo": "quadrado",
+          "ancora": "Para fazer uma pipa, o Dedé recortou um quadrado de papel.",
+          "plano": "conjunto",
+          "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "A ponta mudou de lugar, mas a forma continua a mesma",
+          "ancora": "Veja a estrela perto do canto.",
+          "plano": "detalhe",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Olha, virou outra forma!",
+          "plano": "conjunto",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Será, Zappy? O que você acha?",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Siga a beirada comigo.",
+          "plano": "detalhe",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Olhe como era antes e como ficou depois.",
           "plano": "comparacao",
-          "alvo": "quadrados",
+          "alvo": "cena",
           "transicao": "corte"
         },
         {
-          "ancora": "É como você dando uma cambalhota",
-          "plano": "proximo",
-          "alvo": "quadro-analogia",
+          "ancora": "Olha a pipa do Dedé voando!",
+          "plano": "conjunto",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Você encontra a estrela na pipa?",
+          "plano": "detalhe",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Vamos experimentar com outra figura?",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
           "transicao": "continuidade"
         },
         {
           "ancora": "Olhe este triângulo.",
-          "plano": "medio-da-professora",
-          "alvo": "palco-do-jogo",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Quantos lados ele tem? E se ele girar?",
-          "plano": "conjunto",
-          "alvo": "triangulo",
+          "plano": "detalhe",
+          "alvo": "cena",
           "transicao": "continuidade"
         },
         {
@@ -1945,28 +2020,24 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé recortou um quadrado de papel e girou o quadrado",
-          "alvo": "quadrado",
-          "mecanismo": "mover",
-          "detalhe": "O quadrado aparece com a base na horizontal e só em “girou” roda devagar até ficar com a ponta para baixo.",
-          "manterOrigemVisivel": true
-        },
-        {
-          "ancora": "O Dedé recortou um quadrado de papel e girou o quadrado",
+          "ancora": "Para fazer uma pipa, o Dedé recortou um quadrado de papel.",
           "alvo": "helena",
-          "pose": "repouso",
-          "expressao": "curiosa"
+          "pose": "apresentar"
         },
         {
-          "ancora": "O Dedé recortou um quadrado de papel e girou o quadrado",
+          "ancora": "Para fazer uma pipa, o Dedé recortou um quadrado de papel.",
           "alvo": "dede-crianca",
-          "pose": "surpresa"
+          "pose": "repouso"
         },
         {
-          "ancora": "Olha, virou outra forma!",
-          "alvo": "zappy",
-          "mecanismo": "aparecer",
-          "detalhe": "O Zappy, no canto da mesa, inclina a cabeça e fala; o quadrado girado fica parado."
+          "ancora": "Veja a estrela perto do canto.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "enquanto o Dedé gira o papel.",
+          "alvo": "helena",
+          "pose": "repouso"
         },
         {
           "ancora": "Olha, virou outra forma!",
@@ -1981,10 +2052,54 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "será que virou mesmo?",
+          "ancora": "Será, Zappy? O que você acha?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "duvida",
+          "pausaS": 4,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Siga a beirada comigo.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "E os quatro cantos continuam iguais.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Olhe como era antes e como ficou depois.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "A ponta mudou de lugar, mas a forma continua a mesma.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Olha a pipa do Dedé voando!",
+          "alvo": "dede-crianca",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Olha a pipa do Dedé voando!",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Você encontra a estrela na pipa?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
           "pausaS": 3,
           "espera": {
             "apos": "fim-da-ancora",
@@ -1995,65 +2110,26 @@
           }
         },
         {
-          "ancora": "será que virou mesmo?",
-          "alvo": "dede-crianca",
-          "pose": "pensar"
-        },
-        {
-          "ancora": "Vamos contar de novo: um, dois, três, quatro lados",
-          "alvo": "lados",
-          "mecanismo": "contar",
-          "detalhe": "Os lados acendem de novo, um a cada número.",
-          "manterOrigemVisivel": true
-        },
-        {
-          "ancora": "Vamos contar de novo: um, dois, três, quatro lados",
+          "ancora": "Lá está ela, perto da ponta de baixo!",
           "alvo": "helena",
-          "pose": "contar-dedos",
-          "expressao": "atencao"
+          "pose": "repouso"
         },
         {
-          "ancora": "A ponta mudou de lugar, mas a forma continua a mesma",
-          "alvo": "quadrados",
-          "mecanismo": "comparar",
-          "detalhe": "Lado a lado, no mesmo tamanho: o quadrado deitado e o girado."
-        },
-        {
-          "ancora": "A ponta mudou de lugar, mas a forma continua a mesma",
+          "ancora": "Vamos experimentar com outra figura?",
           "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "descoberta"
-        },
-        {
-          "ancora": "É como você dando uma cambalhota",
-          "alvo": "quadro-analogia",
-          "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s: Dedé de cabeça para baixo na cambalhota, sorrindo."
-        },
-        {
-          "ancora": "É como você dando uma cambalhota",
-          "alvo": "helena",
-          "pose": "repouso",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Olhe este triângulo.",
-          "alvo": "palco-do-jogo",
-          "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 5: um triângulo grande, sem números."
+          "pose": "apresentar"
         },
         {
           "ancora": "Olhe este triângulo.",
           "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "curiosa"
+          "pose": "repouso"
         },
         {
-          "ancora": "Quantos lados ele tem? E se ele girar?",
+          "ancora": "Quantos lados ele tem?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
-          "pausaS": 3,
+          "pausaS": 4,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -2069,7 +2145,7 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "o triângulo do jogo parado, sem lados acesos nem números, com a Helena em plano médio ao lado do desafio",
+      "terminaEm": "Helena em plano médio ao lado do triângulo sem marcações",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
       "direcao": "Girar o quadrado pelo centro, sem mudar o tamanho. Comparar com a forma parada antes de passar ao triângulo.",
       "locutor": "helena"
