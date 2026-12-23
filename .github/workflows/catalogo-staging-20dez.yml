@@ -10,13 +10,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '2f0b5e15abd88afb5e6c1fb2b3d84fb9d905284b'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '3bf1129c0eb697e72b6f6baf7d81b5a697899d11'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: 18f2b5b16e9e35ec52fcd47f34f31c36c7484149
+          ref: 576033977cf52ce75df3f12b6b18ba07b044ccb2
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-railway
@@ -26,7 +26,7 @@ jobs:
             docs/aulas-interativas
       - uses: actions/checkout@v5
         with:
-          ref: 19c44ff907c19ac5e81553ccbfd37e0864d87fb6
+          ref: 57ca6137d6fc9b750f3ec7434dd781454dc0d6e0
           persist-credentials: false
           path: anterior
           sparse-checkout-cone-mode: false
@@ -34,7 +34,7 @@ jobs:
             /docs/aulas-interativas/**/*.manifesto.json
             /docs/aulas-interativas/**/*.biblioteca.json
       - uses: ./.github/actions/setup-railway
-      - name: capasCenaCurso
+      - name: dez23fasprev
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -73,7 +73,7 @@ jobs:
           const dir='docs/aulas-interativas/'
           const operator=readFileSync(dir+'educacao-financeira/_producao/cadastro-remoto.mjs','utf8')
           const math=dir+'matematica-olimpica/producao/'
-          const mail=execFileSync('git',['show','-s','--format=%ae','18f2b5b16e9e35ec52fcd47f34f31c36c7484149'],{encoding:'utf8'}).trim().toLowerCase()
+          const mail=execFileSync('git',['show','-s','--format=%ae','576033977cf52ce75df3f12b6b18ba07b044ccb2'],{encoding:'utf8'}).trim().toLowerCase()
           if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
           const comp=['basico','intermediario','avancado'].map(n=>read(dir+'faisca/computacao/bibliotecas/'+n+'.json'))
           async function verified(email){
@@ -96,114 +96,103 @@ jobs:
            return remote(cmd)
           }
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
-
-          async function assess(p,call){
-          const {meta,doc,mark,module,phase,scope}=p.payload
-          let stage='início'
-          try{
-          const check=(value,code)=>{if(!value)throw Error('controle '+code)}
+          const files=["docs/aulas-interativas/faisca/educacao-financeira/nativo/aula-4.manifesto.json"]
+          import {createHash} from 'node:crypto'
           const clean=obj=>JSON.stringify(obj,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
-          const same=(a,b)=>clean(a)===clean(b)
-          const {slug}=meta
-          check(scope.includes(slug)&&doc.courseSlug===slug&&doc.lessonSlug==='aula-1'&&mark.ageBand==='faisca'&&mark.primaryArea==='criacao-de-jogos'&&meta.audience==='kids'&&meta.distribution==='kids'&&meta.status==='draft','escopo')
-          const bySlug=async s=>(await call('/courses?q='+s+'&limit=100&offset=0')).items.filter(c=>c.slug===s)
-          const find=async s=>{const cs=await bySlug(s);check(cs.length===1,'curso');return call('/courses/'+cs[0].id)}
-          const vids=d=>d.blocks.filter(t=>t.content.kind==='video')
-          const fin=await find('educacao-financeira-faisca')
-          const reference=fin.modules.flatMap(m=>m.lessons).find(l=>l.isPublished)
-          const control=vids((await call('/lessons/'+reference.id+'/draft/published')).document)
-          check(control.length>0&&control.every(t=>t.content.durationSeconds===2&&t.content.provider==='vimeo'&&/^https:\/\/player\.vimeo\.com\/video\/\d+(?:\?|$)/.test(t.content.src)&&t.content.src===control[0].content.src),'referencia')
-          const src=control[0].content.src,videoId=new URL(src).pathname.split('/').at(-1)
-          const existing=await bySlug(slug)
-          if(phase==='draft'&&!existing.length){
-           stage='criar curso'
-           await call('/courses','POST',meta)
+          const digest=obj=>createHash('sha256').update(clean(obj)).digest('hex')
+          const groups=Object.groupBy(files.filter(x=>x.endsWith('.manifesto.json')),x=>read(x).courseSlug)
+          const libs=files.filter(x=>x.endsWith('.biblioteca.json'))
+          function withMaterials(document,first){
+           if(!first)return document
+           const key='apoios-opcionais-matematica'
+           return {...document,blocks:[...document.blocks,{key,content:{kind:'materials',title:'Apoios opcionais do curso',items:[]}}],sections:[...document.sections,{key,title:'Consultar e relembrar',objective:'Consultar o apoio quando precisar; a prática principal é interativa.',intent:'explanation',blockKeys:[key],workspaceKey:null,externalTool:null,pendingMedia:[],completion:{version:1,blockIds:[]}}]}
           }
-          let c=await find(slug)
-          const matching=c=>Object.entries(meta).every(([k,v])=>k==='status'||(k==='distribution'&&c.origin==='app_specific'&&c.destination==='kids')||(k==='studioUnlockBlocks'?same([...v].sort(),[...c[k]].sort()):same(c[k],v)))
-          check(matching(c),'metadados '+Object.keys(meta).filter(k=>k!=='status'&&!same(c[k],meta[k])).join(','))
-          stage='módulo'
-          if(phase==='draft'&&c.status==='draft'&&!c.modules.length){
-           await call('/courses/'+c.id+'/modules','POST',module);c=await find(slug)
-          }
-          check(c.modules.length===1&&c.modules[0].title===module.title&&c.modules[0].summary===module.summary,'módulo')
-          if(phase==='draft'&&c.status==='draft'&&!c.modules[0].lessons.length){
-           stage='aula'
-           await call('/modules/'+c.modules[0].id+'/lessons','POST',{title:doc.title,slug:doc.lessonSlug})
-           c=await find(slug)
-          }
-          const [lesson]=c.modules[0].lessons
-          check(c.modules[0].lessons.length===1&&lesson.slug===doc.lessonSlug&&lesson.title===doc.title,'aula')
-          stage='marcar'
-          const path='/lessons/'+lesson.id,edit=path+'/draft'
-          const markings=async()=>{const v=await call('/courses/'+c.id+'/band-markings');return {...v,supportCourseId:v.supportCourse?.id??null,bnccCodes:v.bncc.filter(b=>b.from==='course').map(b=>b.code)}}
-          const matchMark=v=>Object.entries(mark).every(([k,x])=>Array.isArray(x)?same([...x].sort(),[...v[k]].sort()):x===v[k])
-          let marks=await markings()
-          if(phase==='draft'&&c.status==='draft'&&!lesson.isPublished&&!matchMark(marks)){
-           check(!marks.ageBand&&!marks.primaryArea&&!marks.supportCourseId&&!marks.bnccCodes.length&&!marks.socioSkills.length,'marcações')
-           await call('/courses/'+c.id+'/band-markings','PUT',mark);marks=await markings()
-          }
-          check(matchMark(marks),'marcações')
-          let d=await call(edit)
-          const preview=async()=>call(path+'/import-preview','POST',{document:doc,mode:'preserve'})
-          stage='prévia'
-          let plan=await preview()
-          if(phase==='draft'&&c.status==='draft'&&!lesson.isPublished&&d.document.blocks.length===0&&!d.document.attachments.length&&!d.canUndoRestore){
-           check(d.revision===plan.fingerprint&&!plan.removedExamples.length&&plan.removedSections.length<=1&&!d.document.plannedVideos.length&&d.document.sections.every(s=>!s.blockIds.length&&!s.completion?.blockIds?.length),'revisão ')
-           stage='importar'
-           await call(path+'/import-learning','POST',{document:doc,mode:'preserve',expectedFingerprint:plan.fingerprint,operationId:crypto.randomUUID()})
-           d=await call(edit);plan=await preview()
-          }
-          const base=d.document
-          check(!d.canUndoRestore&&!base.attachments.length&&d.revision===plan.fingerprint&&plan.blocks.every(b=>b.action==='preserve')&&same(plan.sections,base.sections),'prévia '+plan.blocks.map(t=>t.action[0]).join('')+' b'+base.blocks.length)
-          check(vids(base).length===4&&base.sections.length===4&&vids(base).every(t=>!t.content.src)&&base.plannedVideos.every(v=>!v.videoId)&&same(base.plannedVideos.map(v=>v.instructions),doc.blocks.filter(b=>b.plannedVideo).map(b=>b.plannedVideo)),'roteiros')
-          const verify=t=>same(t.sections,base.sections)&&same(t.blocks.filter(b=>b.content.kind!=='video'),base.blocks.filter(b=>b.content.kind!=='video'))&&vids(t).length===4&&vids(t).every(v=>v.content.src===src&&v.content.durationSeconds===2)&&t.plannedVideos.every(v=>v.videoId===videoId)
-          if(phase==='draft')return {draft:1,planned:4,blocks:base.blocks.length,marked:true}
-          if(phase==='publish'&&c.status==='draft'&&!lesson.isPublished){
-           const patch=async change=>{d=await call(edit,'PATCH',{change,expectedRevision:d.revision,operationId:crypto.randomUUID()});check(d.revision,'revisao')}
-           const command=()=>({readyVideoIds:[videoId],operationId:crypto.randomUUID(),expectedRevision:d.revision})
-           stage='vídeos'
-           try{
-           for(const v of vids(base))await patch({type:'block',block:{...v,content:{...v.content,src,durationSeconds:2}}})
-           await patch({type:'planned-videos',plannedVideos:base.plannedVideos.map(v=>({...v,videoId}))})
-           check(verify(d.document),'edição')
-           stage='validar'
-           const issues=await call(edit+'/validate','POST',command())
-           check(!issues.length,'validação '+issues.map(x=>x.code).join(','))
-           stage='publicar aula'
-           d=await call(edit+'/publish','POST',command())
-           }finally{
-           const last=stage
-           stage='restaurar'
-           for(const block of vids(base))await patch({type:'block',block})
-           await patch({type:'planned-videos',plannedVideos:base.plannedVideos})
-           check(same((await call(edit)).document,base),'rascunho')
-           stage=last
+          async function assess(p,call){
+           const {slug,docs}=p.payload
+           const clean=obj=>JSON.stringify(obj,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
+           const same=(a,b)=>clean(a)===clean(b)
+           const sameAttachments=(a,b)=>{const normalized=arr=>arr.map(x=>({...x,zappyStudentNotebook:x.zappyStudentNotebook??false}));return same(normalized(a),normalized(b))}
+           const list=await call('/courses?q='+slug+'&limit=100&offset=0')
+           const selected=list.items.filter(c=>c.slug===slug)
+           if(selected.length!==1)throw Error('curso')
+           const course=await call('/courses/'+selected[0].id)
+           if(course.status!=='published'||course.slug!==slug)throw Error('curso')
+           const items=course.modules.flatMap(m=>m.lessons)
+           const report=[]
+           for(const [prev,doc] of docs){let phase="conferencia";try{
+           const l=items.find(x=>x.slug===doc.lessonSlug)
+           if(!l?.isPublished||doc.courseSlug!==slug||prev.courseSlug!==slug||prev.lessonSlug!==l.slug)throw Error('aula')
+           const path='/lessons/'+l.id+'/draft'
+           let draft=await call(path)
+           const a=draft.document,b=(await call(path+'/published')).document
+           const preview=document=>call('/lessons/'+l.id+'/import-preview','POST',{document,mode:'preserve'})
+           const old=await preview(prev),diff=await preview(doc)
+           const vids=t=>t.blocks.filter(x=>x.content.kind==='video')
+           const pending=a.plannedVideos,live=vids(b)
+           const proof=(ok,label)=>{if(!ok)throw Error(label)}
+           const media=d=>d.blocks.filter(t=>t.content.kind==='video')
+           const others=d=>d.blocks.filter(t=>t.content.kind!=='video')
+           const planned=d=>d.blocks.filter(t=>t.plannedVideo).map(t=>t.plannedVideo)
+           const ready=(s,ids)=>{
+           const sections=structuredClone(s)
+           for(const entry of [...sections]){
+           if(entry.completion?.blockIds.length)continue
+           const dest=sections.find(x=>x.completion?.blockIds.some(id=>ids.includes(id)))
+           proof(dest&&entry.title==='Consultar e relembrar'&&entry.blockIds.length===1&&a.blocks.some(t=>t.id===entry.blockIds[0]&&t.content.kind==='materials'),'material')
+           dest.blockIds.push(...entry.blockIds)
+           sections.splice(sections.indexOf(entry),1)
            }
-          }
-          stage='conferir aula'
-          check(verify((await call(edit+'/published')).document),'publicação')
-          if(phase==='publish'&&c.status==='draft'){
-           stage='publicar curso'
-           const updated=await find(slug)
-           check(updated.status==='draft'&&matching(updated)&&updated.modules[0].lessons[0].isPublished,'curso')
-           await call('/courses/'+c.id,'PATCH',{...meta,version:updated.version,status:'published'})
-          }
-          const after=await find(slug)
-          check(after.status==='published'&&after.modules[0].lessons[0].isPublished&&matching(after)&&same((await call(edit)).document,base),'releitura')
-          return {published:1,parts:4,restored:1,marked:1}
-          }catch(e){
-          const code=e.message.match(/: (\d{3}) /)?.[1]
-          return {error:stage,info:e.message.startsWith('controle ')?e.message.slice(0,96):[code,e.message.match(/"code":"([A-Za-z_0-9-]+)"/)?.[1],e.message.match(/"property":"([/\w-]+)"/)?.[1]]}
-          }
-          }
+           return sections
+           }
+           const testing=d=>{
+           const tmp=structuredClone(d),mapping=new Map()
+           for(const t of tmp.blocks.filter(t=>t.plannedVideo)){
+           mapping.set(t.key,'qa-'+t.key);t.key='qa-'+t.key;t.plannedVideo='Homologação • '+t.plannedVideo
+           }
+           const key=k=>mapping.get(k)??k
+           for(const s of tmp.sections){s.blockKeys=s.blockKeys.map(key);if(s.completion)s.completion.blockIds=s.completion.blockIds.map(key)}
+           return tmp
+           }
+           const variants=[prev,doc]
+           const previews=[old,diff]
+           const matches=(x,i)=>x.fingerprint===draft.revision&&!x.removedExamples.length&&!x.removedSections.length&&x.blocks.every(t=>t.action==='preserve')&&same(x.sections,a.sections)&&a.title===variants[i].title&&same(planned(variants[i]),pending.map(t=>t.instructions))
+           const current=matches(diff,1)?1:0
+           const practices=variants[current].blocks.filter(t=>t.content?.kind==='interactive')
+           proof(practices.length>0&&practices.length===b.blocks.filter(t=>t.content.kind==='interactive').length&&practices.every(t=>b.blocks.some(v=>same(t.content,v.content))),'pratica publicada diferente')
+           proof(matches(previews[current],current)&&!draft.canUndoRestore,'edicao divergente')
+           proof(a.slug===doc.lessonSlug&&pending.every(v=>v.videoId===null&&vids(a).some(t=>t.id===v.blockId&&!t.content.src&&t.content.provider==='vimeo')),'vinculo real')
+           proof(sameAttachments(a.attachments,b.attachments)&&same(others(a),others(b))&&a.title===b.title,'conteudo divergente')
+           const ids=live.map(t=>t.id)
+           const qa=!ids.every(id=>pending.some(v=>v.blockId===id))
+           const effective=qa?await preview(testing(variants[current])):previews[current]
+           proof(same(ready(effective.sections,ids),b.sections)&&ids.length===pending.length&&ids.every(id=>effective.blocks.some(t=>t.id===id&&['preserve','create'].includes(t.action))),'estrutura diferente')
+           const noVideos=['computacao-realizador-educadores','computacao-realizador-responsaveis'].includes(slug)&&!live.length&&!vids(a).length&&!pending.length&&!planned(prev).length&&!planned(doc).length
+           proof(noVideos||live.length&&new Set(live.map(t=>t.content.src)).size===1&&live.every(t=>t.content.provider==='vimeo'&&t.content.durationSeconds===2&&/^https:\/\/player\.vimeo\.com\/video\/\d+(?:\?|$)/.test(t.content.src)),'midia divergente')
+           const src=live[0]?.content.src,videoId=noVideos?null:new URL(src).pathname.split('/').at(-1)
+           const pdf=slug==='pensar-tambem-se-treina'&&l.slug===slug+'-aula-1'
+           if(pdf){
+           const item=a.attachments[0]
+           proof(a.attachments.length===1&&item.fileType==='application/pdf'&&item.url==='r2priv:cursos/'+slug+'/staging/'+(current?p.payload.pdf.sha:'242977b00aa3b5e7521f846ab474b0d554281cdfbf6836841e67f36af3e2b4ca')+'/apostila.pdf'&&item.sizeBytes===(current?78294:78158)&&a.blocks.some(t=>t.content.kind==='materials'&&t.content.items.some(x=>x.attachmentId===item.id)),'apostila divergente')
+           }
+           if(current){report.push({kept:1,parts:live.length});continue}
+           proof(diff.blocks.every(t=>t.action==='preserve'||t.action==='update'&&a.blocks.some(b=>t.id===b.id&&b.content.kind==='interactive'))&&same(a.sections,diff.sections),'somente pratica')
+           proof(diff.fingerprint===draft.revision&&!diff.removedExamples.length&&!diff.removedSections.length&&same(planned(prev),planned(doc)),'escopo')
+           const expectedIds=ids
+            const count=planned(doc).length
+           proof(expectedIds.length===count,'partes')
+           if(p.payload.mode==='check'){report.push({ready:1,parts:count,qa:Number(qa)});continue}
 
+           }catch(e){report.push({error:phase,lesson:doc.lessonSlug,detail:/^(GET|POST|PATCH)/.test(e.message)?String(e.message).match(/: (\d+)/)?.[1]:String(e.message).slice(0,55)});break}}
+           return report
+          }
           const source=original.replace('return perform(p, call)','return assess(p,call)')+'\n'+assess.toString()
-          for(const data of [{"phase": "draft", "scope": ["oi-gato", "toca-que-eu-pulo", "o-caminho-da-estrela", "de-novo-de-novo", "acende-e-apaga", "pega-tres-estrelas", "meu-jogo-na-mesa-3d"], "meta": {"slug": "toca-que-eu-pulo", "title": "Toca que eu pulo", "subtitle": "Voc\u00ea toca no gato, e ele responde.", "description": "O gato fica esperando o seu toque. Tocou, ele pula e faz um som. No fim, voc\u00ea escolhe a resposta: outro som ou uma carinha.", "level": "iniciante", "track": "2d", "learner": "child", "audience": "kids", "distribution": "kids", "status": "draft", "studioUnlockBlocks": ["sz_cv_cara", "sz_cv_pular", "sz_cv_som", "sz_frame_cv_tocar"]}, "mark": {"ageBand": "faisca", "allAges": false, "primaryArea": "criacao-de-jogos", "supportCourseId": null, "bnccCodes": ["EI03CO08", "EI03CO09"], "socioSkills": ["reconhecer-o-que-sente"]}, "module": {"title": "Toca que eu pulo", "summary": "Toca no gato, e ele pula e faz um som. Blocos novos: Ao tocar, Som, Carinha."}}, {"phase": "draft", "scope": ["oi-gato", "toca-que-eu-pulo", "o-caminho-da-estrela", "de-novo-de-novo", "acende-e-apaga", "pega-tres-estrelas", "meu-jogo-na-mesa-3d"], "meta": {"slug": "o-caminho-da-estrela", "title": "O caminho da estrela", "subtitle": "Leve o gato at\u00e9 a estrela, uma casa de cada vez.", "description": "O gato quer chegar at\u00e9 a estrela. Voc\u00ea escolhe as setas, v\u00ea onde ele para e muda o que precisar. Depois, descobre que outro caminho tamb\u00e9m chega.", "level": "iniciante", "track": "2d", "learner": "child", "audience": "kids", "distribution": "kids", "status": "draft", "studioUnlockBlocks": ["sz_cv_andar", "sz_cv_cara", "sz_cv_som", "sz_frame_cv_comecar", "sz_frame_cv_encostar"]}, "mark": {"ageBand": "faisca", "allAges": false, "primaryArea": "criacao-de-jogos", "supportCourseId": null, "bnccCodes": ["EI03CO04", "EI03CO05", "EF01CO03"], "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]}, "module": {"title": "O caminho da estrela", "summary": "Leva o gato at\u00e9 a estrela e tenta outro caminho. Blocos novos: as setas do Andar."}}, {"phase": "draft", "scope": ["oi-gato", "toca-que-eu-pulo", "o-caminho-da-estrela", "de-novo-de-novo", "acende-e-apaga", "pega-tres-estrelas", "meu-jogo-na-mesa-3d"], "meta": {"slug": "de-novo-de-novo", "title": "De novo, de novo!", "subtitle": "Um sapo que pula de novo, e de novo.", "description": "Com um bloco s\u00f3, o sapo pula de novo quantas vezes voc\u00ea quiser. No fim, a dan\u00e7a dele ganha um sino.", "level": "iniciante", "track": "2d", "learner": "child", "audience": "kids", "distribution": "kids", "status": "draft", "studioUnlockBlocks": ["sz_cv_nota", "sz_cv_pular", "sz_cv_repetir", "sz_frame_cv_comecar"]}, "mark": {"ageBand": "faisca", "allAges": false, "primaryArea": "criacao-de-jogos", "supportCourseId": null, "bnccCodes": ["EI03CO01"], "socioSkills": ["persistir-diante-do-erro"]}, "module": {"title": "De novo, de novo!", "summary": "Faz o sapo repetir o pulo e escolhe quantas vezes. Blocos novos: Repetir, Tocar (nota)."}}, {"phase": "draft", "scope": ["oi-gato", "toca-que-eu-pulo", "o-caminho-da-estrela", "de-novo-de-novo", "acende-e-apaga", "pega-tres-estrelas", "meu-jogo-na-mesa-3d"], "meta": {"slug": "acende-e-apaga", "title": "Acende e apaga", "subtitle": "No escuro, uma l\u00e2mpada. Quem acorda quando ela acende?", "description": "O jogo come\u00e7a no escuro. Voc\u00ea faz a l\u00e2mpada acender com um toque e escolhe o que o gato faz quando a luz chega.", "level": "iniciante", "track": "2d", "learner": "child", "audience": "kids", "distribution": "kids", "status": "draft", "studioUnlockBlocks": ["sz_cv_cara", "sz_cv_luz", "sz_cv_pular", "sz_frame_cv_acender", "sz_frame_cv_comecar", "sz_frame_cv_tocar"]}, "mark": {"ageBand": "faisca", "allAges": false, "primaryArea": "criacao-de-jogos", "supportCourseId": null, "bnccCodes": ["EI03CO06", "EI03CO07"], "socioSkills": ["rever-uma-decisao"]}, "module": {"title": "Acende e apaga", "summary": "Acende a l\u00e2mpada com um toque e faz o gato responder \u00e0 luz. Blocos novos: Acender, Ao acender."}}, {"phase": "draft", "scope": ["oi-gato", "toca-que-eu-pulo", "o-caminho-da-estrela", "de-novo-de-novo", "acende-e-apaga", "pega-tres-estrelas", "meu-jogo-na-mesa-3d"], "meta": {"slug": "pega-tres-estrelas", "title": "Pega tr\u00eas estrelas!", "subtitle": "Encostou, ganhou! Com tr\u00eas estrelas, tem festa.", "description": "Este jogo tem um combinado: cada vez que o gato encosta na estrela, voc\u00ea ganha uma. Com tr\u00eas, ele faz festa. Voc\u00ea monta o ponto, p\u00f5e um som e escolhe o lugar do jogo.", "level": "iniciante", "track": "2d", "learner": "child", "audience": "kids", "distribution": "kids", "status": "draft", "studioUnlockBlocks": ["sz_cv_andar", "sz_cv_cara", "sz_cv_estrela", "sz_cv_fim", "sz_cv_pular", "sz_cv_repetir", "sz_cv_som", "sz_frame_cv_comecar", "sz_frame_cv_encostar", "sz_frame_cv_juntar"]}, "mark": {"ageBand": "faisca", "allAges": false, "primaryArea": "criacao-de-jogos", "supportCourseId": null, "bnccCodes": ["EI03CO04", "EI03ET07"], "socioSkills": ["esperar-a-vez", "persistir-diante-do-erro"]}, "module": {"title": "Pega tr\u00eas estrelas!", "summary": "Faz o gato ganhar tr\u00eas estrelas e comemorar. Blocos novos: Ganhar estrela (Encostar, Juntar e Fim j\u00e1 v\u00eam prontos)."}}, {"phase": "draft", "scope": ["oi-gato", "toca-que-eu-pulo", "o-caminho-da-estrela", "de-novo-de-novo", "acende-e-apaga", "pega-tres-estrelas", "meu-jogo-na-mesa-3d"], "meta": {"slug": "meu-jogo-na-mesa-3d", "title": "Meu jogo na mesa 3D", "subtitle": "Um jogo em cima da mesa, com tudo o que voc\u00ea j\u00e1 sabe fazer.", "description": "O gato e a estrela agora ficam numa mesa 3D. Voc\u00ea junta o que j\u00e1 sabe: o gato anda, ganha a estrela e pula quando voc\u00ea toca nele. O resto \u00e9 voc\u00ea quem inventa.", "level": "iniciante", "track": "3d", "learner": "child", "audience": "kids", "distribution": "kids", "status": "draft", "studioUnlockBlocks": ["sz_cv_andar", "sz_cv_cara", "sz_cv_estrela", "sz_cv_pular", "sz_cv_repetir", "sz_cv_som", "sz_frame_cv_comecar", "sz_frame_cv_encostar", "sz_frame_cv_tocar"]}, "mark": {"ageBand": "faisca", "allAges": false, "primaryArea": "criacao-de-jogos", "supportCourseId": null, "bnccCodes": ["EI03CO04", "EF01MA12"], "socioSkills": ["rever-uma-decisao"]}, "module": {"title": "Meu jogo na mesa 3D", "summary": "Monta um jogo na mesa 3D com o que aprendeu nas outras aulas. Blocos novos: nenhum: os mesmos blocos, na mesa."}}]){
-          const slug=data.meta.slug
-          const doc=read('anterior/docs/aulas-interativas/faisca/criacao-de-jogos/'+slug+'/aula-1.manifesto.json')
-          const out=request(source,async(p,payload)=>run({...p,payload}),{...data,doc})
-          console.log('CATALOGO '+slug+' '+JSON.stringify(out))
-          if(out.error)throw Error('Operação interrompida')
+          for(const [slug,paths] of Object.entries(groups)){
+           const stats={}
+           for(let i=0;i<paths.length;i+=8){
+           const docs=paths.slice(i,i+8).map(x=>['anterior/',''].map(base=>withMaterials(read(base+x),slug.startsWith('matematica-')&&x.includes('/aulas/01-'))))
+           const res=request(source,async(p,payload)=>run({...p,payload}),{slug,docs,mode:"check",pdf:{sha:"f8ff93ef35ad073504a311fe67790b2279b5358fadabeca270cbc27cd0816ff2"}})
+           for(const row of res){if(row.error)process.exitCode=1;const k=JSON.stringify(row);stats[k]=(stats[k]??0)+1}
+           }
+           for(const [key,n] of Object.entries(stats))console.log('CATALOGO '+slug+' '+n+' '+key)
           }
           NODE
