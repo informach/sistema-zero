@@ -6,7 +6,7 @@ Fala: [roteiro](../roteiros/oi-gato.md). Voz da Helena: [helena-videos.elevenlab
 
 ## Clipe criacao-de-jogos-faisca-a01-p01 · Primeiro e depois
 
-Duração estimada: 58 s (pela fala) · Elenco: Helena, Zappy · Cenário: `quarto-claro`
+Duração estimada: 59 s (pela fala) · Elenco: Helena, Zappy · Cenário: `quarto-claro`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,10 +17,11 @@ Duração estimada: 58 s (pela fala) · Elenco: Helena, Zappy · Cenário: `quar
 | 5 | “depois é você quem brinca.” | próximo | Uma mão de criança toca no cartão do gato, e o gato dá um pulo. | Helena `apresentar` | os outros cartões | explicar como é a aula |
 | 6 | “Olha o meu pé.” | detalhe | Os cartões saem. O pé da Helena, descalço, no centro; a meia e o tênis ao lado, separados. | Helena `apontar-d` | pé | situar |
 | 7 | “a meia ou o tênis?” | detalhe | A meia e depois o tênis pulsam quando são falados. Nada se veste. **Pausa de 3 s.** | Helena `escuta` | pé, meia e tênis | prever |
-| 8 | “Primeiro a meia, depois o tênis.” | detalhe | A meia veste o pé; quando ela para, o tênis entra. | Helena `apresentar` | fundo | observar a ordem |
-| 9 | “olha que confusão!” | detalhe | O pé descalço outra vez. Agora o tênis entra primeiro, e a meia só cabe esticada por cima dele, com o bico torto. | Helena `surpresa` | tudo | humor breve que mostra por que a ordem importa |
-| 10 | “Esta é a bandeira verde.” | próximo | O jogo pronto já está ao lado da Helena, igual ao que fica embaixo do vídeo. A câmera aproxima, e a bandeira verde ganha um anel. | Helena `apontar-d` | gato e praia | mostrar onde se toca |
-| 11 | “O que ele faz primeiro?” | conjunto | O gato continua parado, com o anel na bandeira. **Pausa de 2 s.** Nada se mexe. | Helena `escuta` | gato | passar a vez |
+| 8 | “Primeiro a meia,” | detalhe | A meia sai do lado, veste o pé e fica nele, à vista. | Helena `apresentar` | pé e tênis | observar o que vem primeiro |
+| 9 | “depois o tênis.” | detalhe | O tênis entra por cima da meia e também fica. **Pausa de 1 s** com o pé calçado: dá tempo de ver. | Helena `escuta` | pé com a meia | observar o que vem depois |
+| 10 | “olha que confusão!” | detalhe | Tudo volta: o pé descalço, a meia e o tênis ao lado. Agora o tênis entra primeiro e fica no pé, e a meia só cabe esticada por cima dele, com o bico torto. | Helena `surpresa` | tudo | humor breve que mostra por que a ordem importa |
+| 11 | “Esta é a bandeira verde.” | próximo | O jogo pronto já está ao lado da Helena, igual ao que fica embaixo do vídeo. A câmera aproxima, e a bandeira verde ganha um anel. | Helena `apontar-d` | gato e praia | mostrar onde se toca |
+| 12 | “O que ele faz primeiro?” | conjunto | O gato continua parado, com o anel na bandeira. **Pausa de 2 s.** Nada se mexe. | Helena `escuta` | gato | passar a vez |
 
 **Voz do Zappy:** “Eu também quero fazer um jogo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

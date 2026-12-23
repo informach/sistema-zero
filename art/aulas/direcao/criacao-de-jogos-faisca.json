@@ -9,11 +9,8 @@
       "clipe": "criacao-de-jogos-faisca-a01-p01",
       "aula": 1,
       "titulo": "Primeiro e depois",
-      "duracaoEstimadaS": 58,
-      "elenco": [
-        "helena",
-        "zappy"
-      ],
+      "duracaoEstimadaS": 59,
+      "elenco": ["helena", "zappy"],
       "cenario": "quarto-claro",
       "objetos": [
         "tablet",
@@ -66,7 +63,14 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Primeiro a meia, depois o tênis.",
+          "ancora": "Primeiro a meia,",
+          "plano": "detalhe",
+          "alvo": "pe",
+          "transicao": "continuidade",
+          "ocorrencia": 2
+        },
+        {
+          "ancora": "depois o tênis.",
           "plano": "detalhe",
           "alvo": "pe",
           "transicao": "continuidade"
@@ -171,15 +175,37 @@
           "detalhe": "A meia e depois o tênis pulsam quando são falados. Nada se veste. Pausa de 3 s."
         },
         {
-          "ancora": "Primeiro a meia, depois o tênis.",
+          "ancora": "Primeiro a meia,",
           "alvo": "helena",
-          "pose": "apresentar"
+          "pose": "apresentar",
+          "ocorrencia": 2
         },
         {
-          "ancora": "Primeiro a meia, depois o tênis.",
-          "alvo": "meia-e-tenis",
+          "ancora": "Primeiro a meia,",
+          "alvo": "meia",
           "mecanismo": "mover",
-          "detalhe": "A meia veste o pé; quando ela para, o tênis entra.",
+          "detalhe": "A meia sai do lado, veste o pé e fica nele, à vista.",
+          "manterOrigemVisivel": true,
+          "ocorrencia": 2
+        },
+        {
+          "ancora": "depois o tênis.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "depois o tênis.",
+          "alvo": "tenis",
+          "mecanismo": "mover",
+          "detalhe": "O tênis entra por cima da meia e também fica. Pausa de 1 s com o pé calçado: dá tempo de ver.",
           "manterOrigemVisivel": true
         },
         {
@@ -191,7 +217,7 @@
           "ancora": "olha que confusão!",
           "alvo": "pe-trocado",
           "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "O pé descalço outra vez. Agora o tênis entra primeiro, e a meia só cabe esticada por cima dele, com o bico torto."
+          "detalhe": "Tudo volta: o pé descalço, a meia e o tênis ao lado. Agora o tênis entra primeiro e fica no pé, e a meia só cabe esticada por cima dele, com o bico torto."
         },
         {
           "ancora": "Esta é a bandeira verde.",
@@ -228,9 +254,7 @@
       "aula": 1,
       "titulo": "O gato anda",
       "duracaoEstimadaS": 52,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-quando",
@@ -431,9 +455,7 @@
       "aula": 1,
       "titulo": "E depois, pula",
       "duracaoEstimadaS": 47,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-mover",
@@ -587,9 +609,7 @@
       "aula": 1,
       "titulo": "O gato do seu jeito",
       "duracaoEstimadaS": 45,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "bloco-comecar",
@@ -724,17 +744,9 @@
       "aula": 2,
       "titulo": "Estátua!",
       "duracaoEstimadaS": 43,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "quintal",
-      "objetos": [
-        "palco-praia",
-        "gato",
-        "bandeira-verde"
-      ],
+      "objetos": ["palco-praia", "gato", "bandeira-verde"],
       "planos": [
         {
           "ancora": "Oi! O Dedé e a Debinha estão brincando de estátua.",
@@ -879,9 +891,7 @@
       "aula": 2,
       "titulo": "Tocou, pulou",
       "duracaoEstimadaS": 52,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-quando",
@@ -1030,9 +1040,7 @@
       "aula": 2,
       "titulo": "Tocou, fez um som",
       "duracaoEstimadaS": 45,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-som",
@@ -1172,10 +1180,7 @@
       "aula": 2,
       "titulo": "A resposta é sua",
       "duracaoEstimadaS": 56,
-      "elenco": [
-        "helena",
-        "zappy"
-      ],
+      "elenco": ["helena", "zappy"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-jeito",
@@ -1318,10 +1323,7 @@
       "aula": 3,
       "titulo": "Um passo de cada vez",
       "duracaoEstimadaS": 46,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "quintal-quadrados",
       "objetos": [
         "chao-de-quadrados",
@@ -1471,9 +1473,7 @@
       "aula": 3,
       "titulo": "Uma casa de cada vez",
       "duracaoEstimadaS": 48,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-mover",
@@ -1621,9 +1621,7 @@
       "aula": 3,
       "titulo": "A seta que sobe",
       "duracaoEstimadaS": 51,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-mover",
@@ -1764,10 +1762,7 @@
       "aula": 3,
       "titulo": "Outro caminho",
       "duracaoEstimadaS": 50,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "quintal-quadrados",
       "objetos": [
         "chao-de-quadrados",
@@ -1906,16 +1901,9 @@
       "aula": 4,
       "titulo": "Faz de novo",
       "duracaoEstimadaS": 41,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "sala-de-dancar",
-      "objetos": [
-        "palco-lagoa",
-        "sapo",
-        "bandeira-verde"
-      ],
+      "objetos": ["palco-lagoa", "sapo", "bandeira-verde"],
       "planos": [
         {
           "ancora": "Oi! Levanta daí,",
@@ -2041,9 +2029,7 @@
       "aula": 4,
       "titulo": "Dentro do Repetir",
       "duracaoEstimadaS": 62,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-repetir",
@@ -2211,9 +2197,7 @@
       "aula": 4,
       "titulo": "Mais vezes",
       "duracaoEstimadaS": 40,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "bloco-comecar",
@@ -2342,10 +2326,7 @@
       "aula": 4,
       "titulo": "A música da dança",
       "duracaoEstimadaS": 56,
-      "elenco": [
-        "helena",
-        "zappy"
-      ],
+      "elenco": ["helena", "zappy"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-som",
@@ -2502,10 +2483,7 @@
       "aula": 5,
       "titulo": "No escuro e no claro",
       "duracaoEstimadaS": 47,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "quarto-escuro",
       "objetos": [
         "interruptor",
@@ -2649,9 +2627,7 @@
       "aula": 5,
       "titulo": "A lâmpada acende",
       "duracaoEstimadaS": 49,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-quando",
@@ -2782,9 +2758,7 @@
       "aula": 5,
       "titulo": "O gato espera a luz",
       "duracaoEstimadaS": 50,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "fileira-de-personagens",
@@ -2917,10 +2891,7 @@
       "aula": 5,
       "titulo": "No claro, do seu jeito",
       "duracaoEstimadaS": 52,
-      "elenco": [
-        "helena",
-        "zappy"
-      ],
+      "elenco": ["helena", "zappy"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-jeito",
@@ -3064,11 +3035,7 @@
       "aula": 6,
       "titulo": "O combinado do jogo",
       "duracaoEstimadaS": 40,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "cenario": "quintal",
       "objetos": [
         "estrela-de-papel",
@@ -3226,9 +3193,7 @@
       "aula": 6,
       "titulo": "Encostou, ganhou",
       "duracaoEstimadaS": 52,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-cena",
@@ -3364,9 +3329,7 @@
       "aula": 6,
       "titulo": "Um som para cada estrela",
       "duracaoEstimadaS": 47,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-som",
@@ -3524,10 +3487,7 @@
       "aula": 6,
       "titulo": "O lugar do seu jogo",
       "duracaoEstimadaS": 46,
-      "elenco": [
-        "helena",
-        "zappy"
-      ],
+      "elenco": ["helena", "zappy"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "fileira-de-cenarios",
@@ -3650,9 +3610,7 @@
       "aula": 7,
       "titulo": "Perto, longe e em cima",
       "duracaoEstimadaS": 50,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-de-brinquedos",
       "objetos": [
         "mesa",
@@ -3793,9 +3751,7 @@
       "aula": 7,
       "titulo": "O gato chega à estrela",
       "duracaoEstimadaS": 53,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-quando",
@@ -3929,10 +3885,7 @@
       "aula": 7,
       "titulo": "O pulo na mesa",
       "duracaoEstimadaS": 40,
-      "elenco": [
-        "helena",
-        "zappy"
-      ],
+      "elenco": ["helena", "zappy"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "gaveta-quando",
@@ -4045,9 +3998,7 @@
       "aula": 7,
       "titulo": "O jogo é seu",
       "duracaoEstimadaS": 54,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "grupo-comecar",

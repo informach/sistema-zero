@@ -16,7 +16,7 @@
       {
         "em": {
           "fala": "primeiro a meia depois",
-          "offset": 0.8,
+          "offset": 0.66,
           "vez": 1
         },
         "efeito": "tecido",
@@ -25,15 +25,6 @@
       {
         "em": {
           "fala": "depois o tênis se",
-          "offset": 0.71,
-          "vez": 1
-        },
-        "efeito": "madeira",
-        "volume": 0.35
-      },
-      {
-        "em": {
-          "fala": "se eu trocar",
           "offset": 0.6,
           "vez": 1
         },
@@ -43,11 +34,20 @@
       {
         "em": {
           "fala": "olha que confusão",
-          "offset": -0.1,
+          "offset": 0.75,
           "vez": 1
         },
         "efeito": "tecido",
         "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "se eu trocar",
+          "offset": 1.0,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.35
       }
     ]
   },
@@ -127,7 +127,7 @@
       },
       "ate": {
         "fala": "se eu trocar",
-        "offset": 0.22,
+        "offset": 0.64,
         "vez": 1
       },
       "frente": false,
@@ -142,12 +142,12 @@
       "entrada": "fixa",
       "de": {
         "fala": "se eu trocar",
-        "offset": -0.38,
+        "offset": 0.04,
         "vez": 1
       },
       "ate": {
         "fala": "no jogo também é",
-        "offset": 0.22,
+        "offset": 0.6,
         "vez": 1
       },
       "frente": false,
@@ -162,7 +162,7 @@
       "entrada": "fixa",
       "de": {
         "fala": "no jogo também é",
-        "offset": -0.38,
+        "offset": 0.0,
         "vez": 1
       },
       "frente": false,
@@ -182,7 +182,7 @@
       },
       "ate": {
         "fala": "se eu trocar",
-        "offset": 0.22,
+        "offset": 0.64,
         "vez": 1
       },
       "frente": true
@@ -196,12 +196,12 @@
       "entrada": "fixa",
       "de": {
         "fala": "se eu trocar",
-        "offset": -0.38,
+        "offset": 0.04,
         "vez": 1
       },
       "ate": {
         "fala": "no jogo também é",
-        "offset": 0.22,
+        "offset": 0.6,
         "vez": 1
       },
       "frente": true
@@ -220,7 +220,7 @@
       },
       "ate": {
         "fala": "se eu trocar",
-        "offset": 0.22,
+        "offset": 0.64,
         "vez": 1
       },
       "frente": true
@@ -228,18 +228,18 @@
     {
       "id": "pe-6",
       "arte": "faisca-ordem-pe",
-      "x": 690,
-      "y": 226,
-      "escala": 1.35,
+      "x": 700,
+      "y": 250,
+      "escala": 1.06,
       "entrada": "fixa",
       "de": {
         "fala": "se eu trocar",
-        "offset": -0.38,
+        "offset": 0.04,
         "vez": 1
       },
       "ate": {
         "fala": "no jogo também é",
-        "offset": 0.22,
+        "offset": 0.6,
         "vez": 1
       },
       "frente": true
@@ -258,7 +258,7 @@
       },
       "ate": {
         "fala": "primeiro a meia depois",
-        "offset": 0.24,
+        "offset": 0.2,
         "vez": 1
       },
       "frente": true,
@@ -280,12 +280,12 @@
       "entrada": "fixa",
       "de": {
         "fala": "primeiro a meia depois",
-        "offset": 0.2,
+        "offset": 0.16,
         "vez": 1
       },
       "ate": {
         "fala": "se eu trocar",
-        "offset": 0.22,
+        "offset": 0.64,
         "vez": 1
       },
       "frente": true,
@@ -294,26 +294,46 @@
         {
           "em": {
             "fala": "primeiro a meia depois",
-            "offset": 0.26,
+            "offset": 0.2,
             "vez": 1
           },
           "x": 930,
           "y": 58,
-          "duracao": 0.28,
+          "duracao": 0.24,
           "arco": 0
         },
         {
           "em": {
             "fala": "primeiro a meia depois",
-            "offset": 0.56,
+            "offset": 0.45,
             "vez": 1
           },
           "x": 700,
           "y": 250,
-          "duracao": 0.4,
+          "duracao": 0.3,
           "arco": 0
         }
       ]
+    },
+    {
+      "id": "meia-solto-6",
+      "arte": "faisca-ordem-meia",
+      "x": 1270,
+      "y": 58,
+      "escala": 1.06,
+      "entrada": "fixa",
+      "de": {
+        "fala": "se eu trocar",
+        "offset": 0.04,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olha que confusão",
+        "offset": 0.29,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
     },
     {
       "id": "tenis-solto-5",
@@ -329,7 +349,7 @@
       },
       "ate": {
         "fala": "depois o tênis se",
-        "offset": 0.09,
+        "offset": 0.14,
         "vez": 1
       },
       "frente": true,
@@ -351,12 +371,12 @@
       "entrada": "fixa",
       "de": {
         "fala": "depois o tênis se",
-        "offset": 0.05,
+        "offset": 0.1,
         "vez": 1
       },
       "ate": {
         "fala": "se eu trocar",
-        "offset": 0.22,
+        "offset": 0.64,
         "vez": 1
       },
       "frente": true,
@@ -365,55 +385,131 @@
         {
           "em": {
             "fala": "depois o tênis se",
-            "offset": 0.11,
+            "offset": 0.14,
             "vez": 1
           },
           "x": 1170,
           "y": 250,
-          "duracao": 0.28,
+          "duracao": 0.24,
           "arco": 0
         },
         {
           "em": {
             "fala": "depois o tênis se",
-            "offset": 0.41,
+            "offset": 0.39,
             "vez": 1
           },
           "x": 700,
           "y": 250,
-          "duracao": 0.4,
+          "duracao": 0.3,
           "arco": 0
         }
       ]
     },
     {
-      "id": "tenis-6",
+      "id": "tenis-solto-6",
       "arte": "faisca-ordem-tenis",
-      "x": 1210,
-      "y": 226,
-      "escala": 1.35,
+      "x": 1270,
+      "y": 388,
+      "escala": 1.06,
       "entrada": "fixa",
       "de": {
         "fala": "se eu trocar",
-        "offset": -0.38,
+        "offset": 0.04,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "se eu trocar",
+        "offset": 0.54,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "tenis-6",
+      "arte": "faisca-ordem-tenis",
+      "x": 1270,
+      "y": 388,
+      "escala": 1.06,
+      "entrada": "fixa",
+      "de": {
+        "fala": "se eu trocar",
+        "offset": 0.5,
         "vez": 1
       },
       "ate": {
         "fala": "no jogo também é",
-        "offset": 0.22,
+        "offset": 0.6,
         "vez": 1
       },
       "frente": true,
+      "seca": true,
       "mover": [
         {
           "em": {
             "fala": "se eu trocar",
-            "offset": 0.16,
+            "offset": 0.54,
             "vez": 1
           },
-          "x": 690,
-          "y": 226,
-          "duracao": 0.5,
+          "x": 1170,
+          "y": 250,
+          "duracao": 0.24,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "se eu trocar",
+            "offset": 0.79,
+            "vez": 1
+          },
+          "x": 700,
+          "y": 250,
+          "duracao": 0.3,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "por-cima-vem-6",
+      "arte": "faisca-ordem-meia",
+      "x": 1270,
+      "y": 58,
+      "escala": 1.06,
+      "entrada": "fixa",
+      "de": {
+        "fala": "olha que confusão",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olha que confusão",
+        "offset": 0.87,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "olha que confusão",
+            "offset": 0.29,
+            "vez": 1
+          },
+          "x": 930,
+          "y": 58,
+          "duracao": 0.24,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "olha que confusão",
+            "offset": 0.54,
+            "vez": 1
+          },
+          "x": 700,
+          "y": 250,
+          "duracao": 0.3,
           "arco": 0
         }
       ]
@@ -421,22 +517,22 @@
     {
       "id": "por-cima-6",
       "arte": "faisca-cv-meia-esticada",
-      "x": 690,
-      "y": 226,
-      "escala": 1.35,
+      "x": 700,
+      "y": 250,
+      "escala": 1.06,
       "entrada": "fixa",
       "de": {
         "fala": "olha que confusão",
-        "offset": -0.3,
+        "offset": 0.84,
         "vez": 1
       },
       "ate": {
         "fala": "no jogo também é",
-        "offset": 0.22,
+        "offset": 0.6,
         "vez": 1
       },
       "frente": true,
-      "entradaX": 890
+      "seca": true
     },
     {
       "id": "cartao-gato-3",
@@ -747,7 +843,7 @@
       "entrada": "fixa",
       "de": {
         "fala": "no jogo também é",
-        "offset": -0.38,
+        "offset": 0.0,
         "vez": 1
       },
       "frente": true
@@ -761,7 +857,7 @@
       "entrada": "fixa",
       "de": {
         "fala": "no jogo também é",
-        "offset": -0.38,
+        "offset": 0.0,
         "vez": 1
       },
       "frente": true
@@ -1223,7 +1319,17 @@
       "saidaS": 0,
       "compor": [
         {
-          "ids": ["fundo-6", "painel-6", "pe-6", "tenis-6", "por-cima-6", "zappy"],
+          "ids": [
+            "fundo-6",
+            "painel-6",
+            "pe-6",
+            "meia-solto-6",
+            "por-cima-vem-6",
+            "tenis-solto-6",
+            "tenis-6",
+            "por-cima-6",
+            "zappy"
+          ],
           "ocultar": true,
           "firme": true
         }
@@ -1235,7 +1341,7 @@
       },
       "ate": {
         "fala": "se eu trocar",
-        "offset": -0.08,
+        "offset": 0.34,
         "vez": 1
       }
     },
@@ -1269,12 +1375,12 @@
       ],
       "de": {
         "fala": "se eu trocar",
-        "offset": -0.08,
+        "offset": 0.34,
         "vez": 1
       },
       "ate": {
         "fala": "no jogo também é",
-        "offset": -0.08,
+        "offset": 0.3,
         "vez": 1
       }
     },
@@ -1288,14 +1394,24 @@
       "saidaS": 0,
       "compor": [
         {
-          "ids": ["fundo-6", "painel-6", "pe-6", "tenis-6", "por-cima-6", "zappy"],
+          "ids": [
+            "fundo-6",
+            "painel-6",
+            "pe-6",
+            "meia-solto-6",
+            "por-cima-vem-6",
+            "tenis-solto-6",
+            "tenis-6",
+            "por-cima-6",
+            "zappy"
+          ],
           "ocultar": true,
           "firme": true
         }
       ],
       "de": {
         "fala": "no jogo também é",
-        "offset": -0.08,
+        "offset": 0.3,
         "vez": 1
       },
       "ate": {
