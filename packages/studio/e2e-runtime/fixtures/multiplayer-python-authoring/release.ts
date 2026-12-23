@@ -6,6 +6,7 @@ import {
   buildPythonRuntimeDistribution,
   PYTHON_RELEASE_BUILD_OPTIONS,
 } from '../../../scripts/build-python-runtime'
+import { PGZERO_EXTENSION } from '../../../src/runtime/python/pgzero/contract'
 import { TURTLE_EXTENSION } from '../../../src/runtime/python/turtle/contract'
 
 const distribution = await buildPythonRuntimeDistribution(PYTHON_RELEASE_BUILD_OPTIONS)
@@ -19,6 +20,8 @@ const release = await createStudioRuntimeRelease({
   capabilities: ['edit', 'export-source', 'execute', 'python-repl', 'publish', 'assist'],
   extensions: [
     { id: TURTLE_EXTENSION.id, versions: [TURTLE_EXTENSION.version] },
+    // O Pygame Zero online: abre só porque a distribuição traz `python-multiplayer-pgzero-v1`.
+    { id: PGZERO_EXTENSION.id, versions: [PGZERO_EXTENSION.version] },
     { id: 'multiplayer', versions: [MULTIPLAYER_AUTHORING_VERSION] },
   ],
   sourceTargets: ['browser', 'desktop'],
