@@ -67,12 +67,9 @@ describe('adaptador da sala online do laboratório (BFF do app)', () => {
     expect(bad.code).toBe('UPSTREAM_INCOMPATIBLE')
   })
 
-  test('Mundo 3D: a recusa traz o prazo para repetir e a dica do mundo; o jogo da sala traz o mapa', async () => {
+  test('Mundo 3D: o mapa em preparo (202) traz o prazo para repetir; a recusa traz a dica; o jogo traz o mapa', async () => {
     const f = fake({
-      'POST /api/multiplayer/salas': {
-        status: 503,
-        body: { error: { code: 'OWNERSHIP_UNRESOLVED', retryAfterMs: 3_000 } },
-      },
+      'POST /api/multiplayer/salas': { status: 202, body: { preparing: { retryAfterMs: 3_000 } } },
       [`GET /api/multiplayer/salas/${ROOM}/jogo`]: {
         status: 200,
         body: {
@@ -88,14 +85,14 @@ describe('adaptador da sala online do laboratório (BFF do app)', () => {
       .createRoom({ projectId: 'p1', idempotencyKey: 'sala-1', signal: signal() })
       .catch((error) => error)
     expect(preparing).toBeInstanceOf(MultiplayerOnlineError)
-    expect(preparing).toMatchObject({ code: 'OWNERSHIP_UNRESOLVED', retryAfterMs: 3_000 })
+    expect(preparing).toMatchObject({ code: 'preparing', retryAfterMs: 3_000 })
     expect((await online.artifact({ roomId: ROOM, signal: signal() })).engineData).toEqual({
       version: 1,
     })
-    // Fora das formas do serviço, nada de prazo nem dica.
+    // Recusa nunca traz prazo para repetir (só o 202 da preparação); dica fora da forma não vale.
     for (const error of [
       { code: 'RULES_INVALID', hint: 'world-pending' },
-      { code: 'RULES_INVALID', hint: 'outra', retryAfterMs: 10 * 60_000 },
+      { code: 'OWNERSHIP_UNRESOLVED', hint: 'outra', retryAfterMs: 3_000 },
     ]) {
       const refused = await createMultiplayerOnlineAdapter(
         fake({ 'POST /api/multiplayer/salas': { status: 422, body: { error } } }).request,

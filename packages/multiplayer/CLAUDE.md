@@ -151,9 +151,10 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   (`infrastructure/world3d/`). Confere assinatura, texto do mapa, `projectHash`, documento,
   `nonce` e validade (10 min) antes de o compilador ver o mapa. A criação tem 7 s e não espera a
   foto: `World3dMapPreparation` prepara em segundo plano (4 por vez, mapa na memória por hash do
-  projeto até a validade, falha guardada por 30 s) e recusa com `OWNERSHIP_UNRESOLVED` +
-  `retryAfterMs` enquanto prepara; o editor repete a MESMA criação. Mundo recusado: `RULES_INVALID`
-  + `hint`. O mapa publicado vai às telas no `engineData` do jogo da sala (e na cópia durável).
+  projeto até a validade, falha guardada por 30 s) e, enquanto prepara, a criação responde 202
+  `{ preparing: { retryAfterMs } }` (`RoomOriginPreparing`; nunca 503, que a borda conta como falha
+  no disjuntor); o editor repete a MESMA criação. Mundo recusado: `RULES_INVALID` + `hint`; runtime
+  fora do ar ou mapa recusado: `OWNERSHIP_UNRESOLVED`. O mapa publicado vai às telas no `engineData` do jogo da sala (e na cópia durável).
   Segredo próprio `MP_WORLD_MAP_SECRET` (+ `MP_WORLD_MAP_RUNTIME_URL`); sem os dois, o Mundo 3D é
   recusado. Desenho: `docs/qa/multiplayer/mundo3d-online-studio-runtime.md`.
 - **Regras na memória só com sala (revisão da 6.4).** O resolvedor só RESERVA o espaço

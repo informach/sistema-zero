@@ -159,6 +159,8 @@ const ptBR = {
   'online.problem.failed': 'A sala online parou. Seu projeto foi preservado.',
   'online.problem.document': 'O jogo da sala não abriu neste editor. Seu projeto foi preservado.',
   'online.problem.engine': 'Este motor ainda não abre a sala online.',
+  'online.problem.preparing':
+    'O mundo da partida demorou demais para ficar pronto no servidor. Tente de novo daqui a pouco. Seu projeto foi preservado.',
   'online.problem.world-pending':
     'O mundo do projeto não terminou de se montar antes de a partida começar. O mundo precisa ficar pronto antes dos comandos da partida, e esses comandos ficam no arquivo principal (script.js). Seu projeto foi preservado.',
   'online.problem.world':
@@ -369,6 +371,8 @@ const en: Record<SimulatorCopyKey, string> = {
   'online.problem.failed': 'The online room stopped. Your project was kept.',
   'online.problem.document': 'The room game did not open in this editor. Your project was kept.',
   'online.problem.engine': 'This engine does not open the online room yet.',
+  'online.problem.preparing':
+    'The match world took too long to get ready on the server. Try again in a little while. Your project was kept.',
   'online.problem.world-pending':
     'The project world did not finish building before the match started. The world must be ready before the match commands, and those commands belong in the main file (script.js). Your project was kept.',
   'online.problem.world':

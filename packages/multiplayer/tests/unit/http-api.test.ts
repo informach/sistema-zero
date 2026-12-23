@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { PROFILE_REVOCATION_PATH } from '@sistemazero/core/multiplayer/profile-revocation'
 import type { RoomService } from '../../src/application/rooms/room.service'
-import { RoomRefusal } from '../../src/domain/room-refusal'
+import { RoomOriginPreparing, RoomRefusal } from '../../src/domain/room-refusal'
 import { ROOMS_HTTP_ROUTES } from '../../src/infrastructure/colyseus/server'
 import { loadEnv } from '../../src/infrastructure/config/env'
 import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
@@ -267,32 +267,30 @@ describe('HTTP das salas', () => {
     expect(await close.text()).not.toContain('postgres')
   })
 
-  test('Mundo 3D: a criação recusada enquanto o mapa é preparado diz quando tentar de novo e a dica', async () => {
-    for (const [refusal, body] of [
-      [
-        new RoomRefusal('OWNERSHIP_UNRESOLVED', undefined, { retryAfterMs: 3_000 }),
-        { error: { code: 'OWNERSHIP_UNRESOLVED', retryAfterMs: 3_000 } },
-      ],
-      [
-        new RoomRefusal('RULES_INVALID', undefined, { hint: 'world-pending' }),
-        { error: { code: 'RULES_INVALID', hint: 'world-pending' } },
-      ],
-    ] as const) {
-      const handle = api({
+  test('Mundo 3D: com o mapa em preparo, a criação responde 202 com o prazo (não é falha do serviço)', async () => {
+    const created = (refusal: Error) =>
+      api({
         create: async () => {
           throw refusal
         },
-      })
-      const response = await handle(
+      })(
         new Request('http://mp/v1/rooms', {
           method: 'POST',
           headers: gateway({ 'idempotency-key': 'chave-de-teste-00001' }),
           body: JSON.stringify({ origin: { kind: 'publication', publicationId: 'p' } }),
         }),
       )
-      expect(response.status).toBe(refusal.httpStatus)
-      expect(await response.json()).toEqual(body)
-    }
+    const preparing = await created(new RoomOriginPreparing(3_000))
+    // Um 503 contaria como falha do serviço no disjuntor e na saúde da borda, a cada repetição.
+    expect(preparing.status).toBe(202)
+    expect(await preparing.json()).toEqual({ preparing: { retryAfterMs: 3_000 } })
+    const refused = await created(
+      new RoomRefusal('RULES_INVALID', undefined, { hint: 'world-pending' }),
+    )
+    expect(refused.status).toBe(422)
+    expect(await refused.json()).toEqual({
+      error: { code: 'RULES_INVALID', hint: 'world-pending' },
+    })
   })
 
   test('corpo grande ou que não é objeto é recusado antes do serviço', async () => {

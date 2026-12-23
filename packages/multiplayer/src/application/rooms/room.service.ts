@@ -9,7 +9,7 @@ import type {
   ResolvedRoomOrigin,
   RoomOriginResolver,
 } from '../../domain/ports/room-origin-resolver.port'
-import { RoomRefusal } from '../../domain/room-refusal'
+import { RoomOriginPreparing, RoomRefusal } from '../../domain/room-refusal'
 import { EventRepository } from '../../infrastructure/persistence/drizzle/event.repository'
 import { IdempotencyRepository } from '../../infrastructure/persistence/drizzle/idempotency.repository'
 import { RoomRepository } from '../../infrastructure/persistence/drizzle/room.repository'
@@ -184,11 +184,15 @@ export class RoomService {
       now,
       ...(signal ? { signal } : {}),
     })
-    if (!resolution.ok)
-      throw new RoomRefusal(resolution.reason, undefined, {
-        ...(resolution.retryAfterMs === undefined ? {} : { retryAfterMs: resolution.retryAfterMs }),
-        ...(resolution.hint === undefined ? {} : { hint: resolution.hint }),
-      })
+    if (!resolution.ok) {
+      if (resolution.retryAfterMs !== undefined)
+        throw new RoomOriginPreparing(resolution.retryAfterMs)
+      throw new RoomRefusal(
+        resolution.reason,
+        undefined,
+        resolution.hint === undefined ? {} : { hint: resolution.hint },
+      )
+    }
     const { hold } = resolution.room
     try {
       const created = await this.createResolved(actor, input, resolution.room, now, signal)

@@ -91,11 +91,13 @@ Por isso a foto é **preparada à parte**:
   e o mapa vale até o `expiresAt`;
 - sem mapa pronto, o primeiro pedido de criação começa a preparação em segundo plano (prazo de
   120 s, no máximo 4 ao mesmo tempo; o mesmo projeto não começa duas) e espera até 3 s por ela;
-  ainda sem mapa, a criação é recusada com `OWNERSHIP_UNRESOLVED` ("Não conseguimos preparar este
-  jogo agora. Tente novamente daqui a pouco.") e `retryAfterMs` no corpo;
-- o editor, ao ver `retryAfterMs`, continua em "Abrindo a sala online…", mostra "Preparando o
-  mundo da partida…" e repete a MESMA criação (mesma chave de idempotência) no intervalo pedido,
-  por até 3 minutos;
+  ainda sem mapa, a criação responde **202** `{ preparing: { retryAfterMs } }` e nada é criado.
+  Não é uma recusa: um 503 (`OWNERSHIP_UNRESOLVED`) a cada repetição contaria como falha do serviço
+  no disjuntor e na saúde da borda (`proxy-engine.ts`) e poderia derrubar as outras salas;
+- o editor, ao ver o 202, continua em "Abrindo a sala online…", mostra "Preparando o mundo da
+  partida… Isso pode levar até um minuto." e repete a MESMA criação (mesma chave de
+  idempotência) no intervalo pedido, por até 3 minutos somados; passado isso, para com a frase
+  `online.problem.preparing`;
 - com várias réplicas, cada uma prepara o próprio mapa; a repetição pode cair noutra réplica e
   esperar mais uma preparação (custo aceito nesta etapa).
 
@@ -112,11 +114,12 @@ Por isso a foto é **preparada à parte**:
 
 Runtime fora do ar, prazo vencido, resposta fora da régua, assinatura ou envelope recusados: a
 preparação falha e a sala NÃO abre. O serviço guarda a falha por 30 s (para não martelar o
-runtime) e responde `OWNERSHIP_UNRESOLVED` sem `retryAfterMs`: a criança vê "Não conseguimos
+runtime) e recusa com `OWNERSHIP_UNRESOLVED` (503, sem 202): a criança vê "Não conseguimos
 preparar este jogo agora. Tente novamente daqui a pouco." e nada é publicado. As recusas do mundo
-(`WORLD_PENDING`, `WORLD_WEBGL`, `WORLD_ENGINE`) também não abrem sala: `RULES_INVALID` com a dica
-`world-pending` (o editor mostra a mesma frase do laboratório, `lab.problem.world-pending`) ou
-`world` (sem WebGL no executor), e nunca viram mapa.
+(`WORLD_PENDING`, `WORLD_WEBGL`, `WORLD_ENGINE`) e o código na página também não abrem sala:
+`RULES_INVALID` com a dica `world-pending` (o editor mostra a frase do laboratório,
+`online.problem.world-pending`), `world` (o executor não montou a cena) ou `page`, e nunca viram
+mapa.
 
 ## Provas
 
@@ -127,9 +130,9 @@ preparar este jogo agora. Tente novamente daqui a pouco." e nada é publicado. A
   `SZ_CHECK_CHROMIUM`, como as outras provas de navegador do executor).
 - serviço de salas: `tests/unit/world3d-map.test.ts` (assinatura, adulterado, projeto diferente,
   documento diferente, outro `nonce`, mapa velho, runtime fora do ar, recusas do mundo, código na
-  página, preparação, espera, teto de preparações e recusa com `retryAfterMs`), assinando com o
-  código REAL do runtime (o contrato entre os dois pacotes); `saved-project-origin.test.ts` e
-  `http-api.test.ts` (a recusa com `retryAfterMs` e `hint`).
+  página, preparação, espera e teto de preparações), assinando com o código REAL do runtime (o
+  contrato entre os dois pacotes); `saved-project-origin.test.ts` (as recusas e o `engineData`) e
+  `http-api.test.ts` (o 202 da preparação e a recusa com `hint`).
 - Estúdio: `compiler/world3d.test.ts` (a falha da porta sobe tipada, nunca vira diagnóstico),
   `savedProjectRules.test.ts` (o Mundo 3D abre com o mapa conferido, com o mesmo resultado do
   laboratório; falha fechada sem ele; o documento da foto do servidor) e `labOnline.test.ts`

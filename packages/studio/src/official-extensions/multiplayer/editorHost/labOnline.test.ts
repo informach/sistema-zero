@@ -566,7 +566,7 @@ describe('laboratório online no editor (só a equipe): abrir, entrar, jogar e r
         async createRoom(input) {
           keys.push(input.idempotencyKey)
           if (preparing-- > 0)
-            throw Object.assign(new OnlineRoomRefusal('OWNERSHIP_UNRESOLVED'), { retryAfterMs: 5 })
+            throw Object.assign(new OnlineRoomRefusal('preparing'), { retryAfterMs: 5 })
           return { roomId: ROOM, generation: 1 }
         },
       },
@@ -585,7 +585,7 @@ describe('laboratório online no editor (só a equipe): abrir, entrar, jogar e r
       online: {
         ...rig().deps.online,
         createRoom: async () => {
-          throw Object.assign(new OnlineRoomRefusal('OWNERSHIP_UNRESOLVED'), {
+          throw Object.assign(new OnlineRoomRefusal('preparing'), {
             retryAfterMs: 10 * 60_000,
           })
         },
@@ -596,7 +596,7 @@ describe('laboratório online no editor (só a equipe): abrir, entrar, jogar e r
     expect(first.state).toMatchObject({
       phase: 'failed',
       preparing: false,
-      problem: { code: 'OWNERSHIP_UNRESOLVED' },
+      problem: { code: 'preparing' },
     })
 
     let calls = 0
@@ -605,7 +605,7 @@ describe('laboratório online no editor (só a equipe): abrir, entrar, jogar e r
         ...rig().deps.online,
         createRoom: async () => {
           calls++
-          throw Object.assign(new OnlineRoomRefusal('OWNERSHIP_UNRESOLVED'), { retryAfterMs: 20 })
+          throw Object.assign(new OnlineRoomRefusal('preparing'), { retryAfterMs: 20 })
         },
       },
     })

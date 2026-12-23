@@ -6,7 +6,7 @@ import type { StudioMultiplayerOnline } from '@sistemazero/studio'
  * e a conferência da lista inicial medem isso).
  */
 class PlaygroundOnlineRefusal extends Error {
-  /** O servidor ainda prepara o mapa do Mundo 3D: o Estúdio repete a MESMA criação depois. */
+  /** O servidor ainda prepara o mapa do Mundo 3D (202): o Estúdio repete a MESMA criação depois. */
   readonly retryAfterMs?: number
   /** Por que o mundo do Mundo 3D foi recusado (a tela escolhe a frase). */
   readonly hint?: string
@@ -59,9 +59,11 @@ export function createPlaygroundMultiplayerOnline(options: {
     const body: unknown = await response.json().catch(() => null)
     if (!response.ok) {
       const error = record(body) && record(body.error) ? body.error : null
+      // Na recusa só vale a dica do mundo; o prazo para repetir vem só no 202 da preparação.
+      const hint = error ? refusalExtra(error).hint : undefined
       throw new PlaygroundOnlineRefusal(
         error && text(error.code) ? error.code : `HTTP_${response.status}`,
-        error ? refusalExtra(error) : {},
+        hint ? { hint } : {},
       )
     }
     return body
@@ -83,6 +85,10 @@ export function createPlaygroundMultiplayerOnline(options: {
         ),
         signal,
       )
+      // Mundo 3D: o servidor ainda prepara o mapa do mundo (202); o Estúdio repete a MESMA criação.
+      const preparing = record(body) && record(body.preparing) ? refusalExtra(body.preparing) : null
+      if (preparing?.retryAfterMs !== undefined)
+        throw new PlaygroundOnlineRefusal('preparing', { retryAfterMs: preparing.retryAfterMs })
       const created = record(body) && record(body.room) ? body.room : null
       if (!created || !text(created.roomId) || typeof created.generation !== 'number')
         throw new PlaygroundOnlineRefusal('UPSTREAM_INCOMPATIBLE')

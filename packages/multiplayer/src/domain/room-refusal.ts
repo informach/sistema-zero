@@ -8,22 +8,31 @@ import type { RoomRefusalHint } from './ports/room-origin-resolver.port'
  */
 export class RoomRefusal extends Error {
   readonly httpStatus: number
-  /** A origem ainda está sendo preparada (o mapa do Mundo 3D): quem pediu repete depois. */
-  readonly retryAfterMs?: number
   /** O motivo do Mundo 3D recusado, para a tela escolher a frase. */
   readonly hint?: RoomRefusalHint
   constructor(
     readonly code: MultiplayerErrorCode,
     /** O motivo do pedido de outra família recusado (5.3b), para a tela escolher a frase. */
     readonly reason?: AdmissionRefusalReason,
-    extra: { readonly retryAfterMs?: number; readonly hint?: RoomRefusalHint } = {},
+    extra: { readonly hint?: RoomRefusalHint } = {},
   ) {
     super(MULTIPLAYER_ERRORS[code].operator)
     this.name = 'RoomRefusal'
     this.httpStatus = MULTIPLAYER_ERRORS[code].httpStatus
-    if (extra.retryAfterMs !== undefined) this.retryAfterMs = extra.retryAfterMs
     if (extra.hint !== undefined) this.hint = extra.hint
   }
 }
 
 export type RoomResult<T> = { ok: true; value: T } | { ok: false; refusal: RoomRefusal }
+
+/**
+ * A origem ainda está sendo preparada (o mapa do Mundo 3D no studio-runtime): não é recusa nem
+ * falha do serviço. A criação responde 202 com o prazo, e quem pediu repete a MESMA criação. Um 503
+ * aqui contaria como falha do serviço no disjuntor e na saúde da borda, a cada repetição.
+ */
+export class RoomOriginPreparing extends Error {
+  constructor(readonly retryAfterMs: number) {
+    super('A origem da sala ainda está sendo preparada.')
+    this.name = 'RoomOriginPreparing'
+  }
+}

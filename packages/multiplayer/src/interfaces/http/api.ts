@@ -16,7 +16,7 @@ import type {
 } from '../../application/operations/node-routing.service'
 import type { RoomService } from '../../application/rooms/room.service'
 import type { MultiplayerActor } from '../../domain/actor'
-import { RoomRefusal } from '../../domain/room-refusal'
+import { RoomOriginPreparing, RoomRefusal } from '../../domain/room-refusal'
 import type { TrustedNodeRoute } from '../../infrastructure/presence/node-registry'
 import { actorFromGateway, assertInternalCaller, HttpAuthError } from './identity'
 
@@ -64,8 +64,6 @@ const refusalBody = (error: RoomRefusal) => ({
   error: {
     code: error.code,
     ...(error.reason ? { reason: error.reason } : {}),
-    // A sala do Mundo 3D espera o mapa do mundo: a tela repete a criação depois deste prazo.
-    ...(error.retryAfterMs === undefined ? {} : { retryAfterMs: error.retryAfterMs }),
     ...(error.hint ? { hint: error.hint } : {}),
   },
 })
@@ -514,6 +512,9 @@ export function createHttpApi(deps: HttpApiDeps) {
         .catch(() => undefined)
       return json(200, closed)
     } catch (error) {
+      // O mapa do Mundo 3D ainda em preparo: nada foi criado; a tela repete a MESMA criação.
+      if (error instanceof RoomOriginPreparing)
+        return json(202, { preparing: { retryAfterMs: error.retryAfterMs } })
       if (error instanceof RoomRefusal) return json(error.httpStatus, refusalBody(error))
       if (error instanceof HttpAuthError)
         return json(error.status, {
