@@ -39,6 +39,7 @@ for (const environment of environments) {
   const entry = releases[environment]
   assert(/^[a-f0-9]{64}$/.test(entry.beforePolicySha256))
   assert([undefined, true].includes(entry.multiplayer))
+  assert([undefined, true].includes(entry.multiplayerPgzero))
   const baseline = JSON.parse(
     await readFile(`scripts/release/objectives-python-baselines/${environment}.json`, 'utf8'),
   )
@@ -68,6 +69,7 @@ for (const environment of environments) {
       releaseId: entry.releaseId,
       capabilities: previous.deployment.release.manifest.capabilities,
       ...(entry.multiplayer ? { multiplayer: true as const } : {}),
+      ...(entry.multiplayerPgzero ? { multiplayerPgzero: true as const } : {}),
     },
     baseline,
   })
