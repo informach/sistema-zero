@@ -45,10 +45,12 @@ afterEach(async () => {
   await Promise.all(rigs.splice(0).map((rig) => rig.dispose()))
 })
 
-const SCHOOL = randomUUID()
-const OTHER_SCHOOL = randomUUID()
-const CLASS_A = randomUUID()
-const CLASS_B = randomUUID()
+// A escola e as turmas de cada teste são novas (o banco do arquivo é um só: a sala de um teste não
+// aparece na turma do outro).
+let SCHOOL = randomUUID()
+let OTHER_SCHOOL = randomUUID()
+let CLASS_A = randomUUID()
+let CLASS_B = randomUUID()
 const STAFF = { accountId: randomUUID(), role: 'professor' as const, label: 'Carla' }
 
 /** O aluno na sessão do crachá, como a borda o entrega. */
@@ -85,6 +87,10 @@ function schoolOf() {
 }
 
 async function setup() {
+  SCHOOL = randomUUID()
+  OTHER_SCHOOL = randomUUID()
+  CLASS_A = randomUUID()
+  CLASS_B = randomUUID()
   const rig = await createMultiplayerRig()
   rigs.push(rig)
   const school = schoolOf()

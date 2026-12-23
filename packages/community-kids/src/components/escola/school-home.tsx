@@ -89,7 +89,7 @@ export function SchoolHome({
             </Link>
           </div>
         ) : null}
-        {classRooms?.enabled ? (
+        {classRooms?.enabled === true ? (
           <Link href="/escola/salas" prefetch={false} className={CARD} data-salas-da-turma="">
             <span className="flex items-center gap-2 font-bold text-muted-foreground text-sm uppercase">
               <Gamepad2 className="size-4" aria-hidden />
