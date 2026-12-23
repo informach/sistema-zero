@@ -32,7 +32,7 @@ Duração estimada: 64 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Olha o palco!” | detalhe | A mesa 3D, com o gato e a estrela. Depois, o lugar dos blocos, vazio, ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 2 | “A estrela está perto ou longe do gato?” | conjunto | O gato e a estrela parados na mesa. **Pausa de 3 s.** | Helena `escuta` | Estúdio | dar tempo de pensar |
-| 3 | “Conta as casas comigo.” | detalhe | As duas casas entre o gato e a estrela acendem, uma por uma, com o número. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 3 | “Conta as casas comigo.” | detalhe | As duas casas entre o gato e a estrela acendem, uma por uma, com o número. A mão aponta cada casa na palavra dela, no ritmo de quem conta junto. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 4 | “Toque na bandeirinha clarinha, no lugar” | detalhe | A mão toca na bandeira tracejada, e o Começar entra com o gato. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 5 | “Abra a gaveta azul” | detalhe | A gaveta azul abre. A mão toca em Andar, que encaixa embaixo do Começar. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 6 | “A seta aponta” | detalhe | A seta e, depois, o número 1 ganham um contorno. O caminho até a estrela fica à vista. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |

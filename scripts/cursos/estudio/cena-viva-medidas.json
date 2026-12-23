@@ -91,6 +91,9 @@
     "acende-e-apaga-selo-rodando": [803.05, 101, 108.14, 34],
     "acende-e-apaga-selo-parado": [803.05, 101, 94.89, 34],
     "acende-e-apaga-base": [0, 0, 1280, 800],
+    "acende-e-apaga-fantasma": [154, 112, 196, 84],
+    "acende-e-apaga-base-gato": [0, 0, 1280, 800],
+    "acende-e-apaga-gaveta-gato": [130, 88, 350, 712],
     "acende-e-apaga-palco": [719.44, 149, 561, 385],
     "cena": [747.72, 263.25, 0.4275],
     "acende-e-apaga-gaveta-quando-botao": [22, 115, 86, 86],
@@ -105,7 +108,9 @@
     "acende-e-apaga-bloco-03-luz": [153.0, 417.0, 210.3, 84.0],
     "acende-e-apaga-bloco-04-acender": [153.0, 583.0, 307.01, 80.0],
     "acende-e-apaga-bloco-05-pular": [153.0, 653.0, 140.19, 75.0],
-    "acende-e-apaga-bloco-06-cara": [153.0, 718.0, 203.13, 84.0]
+    "acende-e-apaga-bloco-06-cara": [153.0, 718.0, 203.13, 84.0],
+    "acende-e-apaga-menu-luz": [193, 264, 214, 116],
+    "acende-e-apaga-menu-caras": [102, 595, 410, 116]
   },
   "pega-tres-estrelas": {
     "pega-tres-estrelas-selo-rodando": [803.05, 101, 108.14, 34],

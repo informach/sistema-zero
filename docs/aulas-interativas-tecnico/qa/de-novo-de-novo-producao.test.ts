@@ -18,7 +18,7 @@ type Receita = {
   pecas: Peca[]
   som: { efeitos: { efeito: string; em: Tempo }[] }
   camera: Plano[]
-  gestos: { em: Tempo; pose: string }[]
+  gestos: { ator: string; em: Tempo; pose: string; junto?: true }[]
 }
 
 const artes = resolve(import.meta.dir, '../../../art/aulas')
@@ -141,5 +141,15 @@ describe('De novo, de novo! · da narração até o toque no player', () => {
   test('a espera para pensar não se soma aos três segundos de corte', () => {
     for (const clipe of clipesDoCurso('de-novo-de-novo'))
       expect(clipe.linhas.at(-1)!.poses.some(([, , pausa]) => pausa)).toBe(false)
+  })
+  test('depois do “Valendo!”, o Dedé e a Helena levantam os braços três vezes com a criança', () => {
+    const juntos = receita(1).gestos.filter((g) => g.pose === 'maos-ao-alto' && g.junto)
+    for (const ator of ['dede-crianca', 'helena']) {
+      const vezes = juntos.filter((g) => g.ator === ator).map((g) => g.em.offset)
+      expect(vezes).toHaveLength(3)
+      // O mesmo intervalo entre uma vez e outra: a criança acompanha o ritmo.
+      expect(vezes[2]! - vezes[1]!).toBeCloseTo(vezes[1]! - vezes[0]!, 5)
+    }
+    expect(receita(1).gestos.some((g) => g.pose === 'cara-cansada')).toBe(true)
   })
 })

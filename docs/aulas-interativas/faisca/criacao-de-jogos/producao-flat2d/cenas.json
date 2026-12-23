@@ -3064,7 +3064,7 @@
       "clipe": "criacao-de-jogos-faisca-a05-p01",
       "aula": 5,
       "titulo": "No escuro e no claro",
-      "duracaoEstimadaS": 45,
+      "duracaoEstimadaS": 51,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "quarto-escuro",
       "objetos": [
@@ -3078,12 +3078,17 @@
       ],
       "planos": [
         {
+          "ancora": "Oi!",
+          "plano": "medio-da-professora",
+          "alvo": "helena"
+        },
+        {
           "ancora": "Este é o quarto da Debinha.",
           "plano": "conjunto"
         },
         {
           "ancora": "Cadê o meu chinelo neste escuro?",
-          "plano": "conjunto"
+          "plano": "proximo"
         },
         {
           "ancora": "clique! A luz acendeu.",
@@ -3101,7 +3106,7 @@
         },
         {
           "ancora": "apagada ou acesa.",
-          "plano": "comparacao",
+          "plano": "conjunto",
           "alvo": "lampada-do-teto"
         },
         {
@@ -3121,6 +3126,11 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Oi!",
+          "alvo": "helena",
+          "pose": "aceno"
+        },
         {
           "ancora": "Este é o quarto da Debinha.",
           "alvo": "helena",
@@ -3155,11 +3165,6 @@
         },
         {
           "ancora": "Do lado da cama!",
-          "alvo": "helena",
-          "pose": "apontar-d"
-        },
-        {
-          "ancora": "Do lado da cama!",
           "alvo": "debinha-crianca",
           "pose": "comemorar"
         },
@@ -3167,13 +3172,13 @@
           "ancora": "Do lado da cama!",
           "alvo": "chinelo",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Um contorno passa em volta do chinelo."
+          "detalhe": "O contorno aparece ao redor do chinelo. No plano aberto, a Debinha sorri e pula."
         },
         {
           "ancora": "apagada ou acesa.",
-          "alvo": "dois-quartos",
-          "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "O mesmo quarto duas vezes, lado a lado: escuro com a lâmpada apagada, claro com ela acesa."
+          "alvo": "luz-do-quarto",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O mesmo quarto escurece em “apagada” e se ilumina em “acesa”."
         },
         {
           "ancora": "No jogo também tem uma lâmpada.",
@@ -3189,24 +3194,18 @@
         },
         {
           "ancora": "toque na lâmpada e olhe o gato!",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2
-        },
-        {
-          "ancora": "toque na lâmpada e olhe o gato!",
           "alvo": "lampada",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O contorno passa para a lâmpada do palco e, na palavra gato, para ele. A luz continua apagada. Pausa de 2 s."
+          "detalhe": "A mão toca na lâmpada. O palco clareia e o gato pula. Mostrar a chegada ao chão antes de passar a vez."
         }
       ],
-      "terminaEm": "palco escuro, lâmpada apagada e gato parado"
+      "terminaEm": "luz acesa e gato de volta ao chão"
     },
     {
       "clipe": "criacao-de-jogos-faisca-a05-p02",
       "aula": 5,
       "titulo": "Começa no escuro",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -3568,7 +3567,7 @@
       "clipe": "criacao-de-jogos-faisca-a05-p04",
       "aula": 5,
       "titulo": "O gato espera a luz",
-      "duracaoEstimadaS": 73,
+      "duracaoEstimadaS": 74,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -3804,8 +3803,8 @@
       "clipe": "criacao-de-jogos-faisca-a05-p05",
       "aula": 5,
       "titulo": "A carinha no claro",
-      "duracaoEstimadaS": 77,
-      "elenco": ["helena", "zappy"],
+      "duracaoEstimadaS": 80,
+      "elenco": ["helena", "zappy", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "luz-do-zappy",
@@ -3825,12 +3824,16 @@
       "planos": [
         {
           "ancora": "Eu também acendo, olha só!",
-          "plano": "conjunto",
+          "plano": "proximo",
           "alvo": "zappy"
         },
         {
-          "ancora": "Mostra a carinha que você faz quando o dia clareia!",
-          "plano": "medio-da-professora"
+          "ancora": "Faz uma carinha de surpresa com a Debinha!",
+          "plano": "proximo"
+        },
+        {
+          "ancora": "Agora, um sorrisão!",
+          "plano": "conjunto"
         },
         {
           "ancora": "este apaga, este acende,",
@@ -3923,10 +3926,15 @@
           "ancora": "Eu também acendo, olha só!",
           "alvo": "luz-do-zappy",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Fundo de noite. O Zappy chega voando, fala e acende a barriguinha."
+          "detalhe": "O Zappy fala e um brilho dourado se abre ao redor dele. A câmera abre para mostrar a reação da Helena."
         },
         {
-          "ancora": "Mostra a carinha que você faz quando o dia clareia!",
+          "ancora": "Faz uma carinha de surpresa com a Debinha!",
+          "alvo": "debinha-crianca",
+          "pose": "surpresa"
+        },
+        {
+          "ancora": "Agora, um sorrisão!",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4,
@@ -3936,7 +3944,7 @@
           "ancora": "este apaga, este acende,",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Os três grupos na mesa. Cada um acende quando é falado; o do gato fica com o contorno."
+          "detalhe": "Na mesa, o contorno destaca quem apaga a luz, quem acende e quem pula, na ordem da fala."
         },
         {
           "ancora": "Eu toco no Pular,",
@@ -3966,7 +3974,7 @@
           "ancora": "eu toco no desenho da carinha.",
           "alvo": "menu-de-caras",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no desenho, e o menu abre. Cada carinha acende quando é falada. Nenhuma fica escolhida."
+          "detalhe": "A mão abre o menu. Ao lado das opções, o gato ilustra feliz, triste, bravo e surpreso na fala correspondente. A ilustração sai antes da pergunta, sem alterar a escolha."
         },
         {
           "ancora": "Qual carinha o seu gato vai fazer quando a luz acender?",
@@ -5707,7 +5715,7 @@
           "ancora": "Conta as casas comigo.",
           "alvo": "estrela",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "As duas casas entre o gato e a estrela acendem, uma por uma, com o número."
+          "detalhe": "As duas casas entre o gato e a estrela acendem, uma por uma, com o número. A mão aponta cada casa na palavra dela, no ritmo de quem conta junto."
         },
         {
           "ancora": "Toque na bandeirinha clarinha, no lugar",

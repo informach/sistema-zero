@@ -310,7 +310,7 @@
 
 [thoughtful] A luz fica de dois jeitos: apagada ou acesa. E cada jeito muda o que a gente faz.
 
-[upbeat, encouraging voice] No jogo também tem uma lâmpada. Toque na bandeira verde, e fica tudo escuro. Depois, toque na lâmpada e olhe o gato!
+[upbeat, encouraging voice] No jogo também tem uma lâmpada. Primeiro, vamos brincar com o jogo pronto. Toque na bandeira verde, e fica tudo escuro. Depois, toque na lâmpada e olhe o gato! A luz acende e ele pula! Agora é a sua vez de testar.
 
 [long pause]
 
@@ -322,7 +322,7 @@
 
 [thoughtful] Olha o desenho dele: uma lâmpada brilhando. Assim, a luz fica acesa. Só que este jogo começa no escuro!
 
-[confident, clear, unhurried voice] Então, eu toco no desenho da lâmpada. Aparecem duas: a acesa e a apagada. Eu escolho a apagada.
+[confident, clear, unhurried voice] Então, eu toco no desenho da lâmpada. Aparecem duas: a acesa e a apagada. Eu escolho a apagada. Agora o bloco virou Apagar!
 
 [curious] O que vai acontecer com o palco quando eu tocar na bandeira verde?
 
@@ -350,7 +350,7 @@
 
 [upbeat, welcoming voice] Oi! Vamos lembrar do jogo que você montou. Bandeira verde: fica escuro. Um toque na lâmpada, e a luz acende! Só que o gato nem ligou.
 
-[interested, animated voice] Hoje, ele vai acordar quando a luz acender!
+[interested, animated voice] Hoje, vamos fazer o gato pular quando a luz acender!
 
 [confident, clear, unhurried voice] Quem vai pular é o gato. Então, primeiro, eu toco no gato, aqui embaixo do palco. Ele ficou marcado.
 
@@ -370,7 +370,7 @@
 
 [pleased, lively voice] Eu também acendo, olha só! [short pause] Que luz bonita, Zappy!
 
-[curious] Mostra a carinha que você faz quando o dia clareia!
+[upbeat, encouraging voice] Faz uma carinha de surpresa com a Debinha! Olhos bem abertos... e a boca redondinha! [short pause] Agora, um sorrisão!
 
 [interested, animated voice] O gato também vai mudar de carinha no claro. Olha os grupos: este apaga, este acende, e este aqui é o do gato.
 

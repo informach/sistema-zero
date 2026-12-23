@@ -50,9 +50,9 @@ São 1.776 quadros. A voz é `voz-870e572d04ff8a56f36b6e27`. Há 2 s para respon
 
 ### Oi, Gato! · parte 3 · E depois, pula (a01-p03)
 
-[Pacote editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p03-2026-12-23T16-39-23-475Z-95136f.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p03-2026-12-23T16-39-23-475Z-95136f.pt-BR.vtt) · [Notas de câmera](aula-01.camera.json) · [Receita](../../../../../art/aulas/receitas/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p03.json)
+[Pacote editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-criacao-de-jogos-faisca-a01-p03-2026-12-23T19-44-21-694Z-e0d109.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-criacao-de-jogos-faisca-a01-p03-2026-12-23T19-44-21-694Z-e0d109.pt-BR.vtt) · [Notas de câmera](aula-01.camera.json) · [Receita](../../../../../art/aulas/receitas/criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p03.json)
 
-São 1.551 quadros. A voz é `voz-4bc886a4be4bba87fa0fa6eb`. A Helena espera 4 s em 00:10,02 para a brincadeira corporal. Entre 00:32,58 e 00:35,58, a criança pensa com os dois blocos azuis sem destaque. Na resposta, só o Pular acende. A recapitulação parte do Andar já encaixado.
+São 1.551 quadros. A voz é `voz-4bc886a4be4bba87fa0fa6eb`. Em 00:10,02 a fala para por 4 s, e a Helena repete o passinho e o pulo com a criança. Entre 00:32,58 e 00:35,58, a criança pensa com os dois blocos azuis sem destaque. Na resposta, só o Pular acende. A recapitulação parte do Andar já encaixado.
 
 As duas partes têm 45 quadros de margem em cada ponta e o volume dos outros cursos (−18 LUFS). Elas são o modelo dos outros dezoito clipes que se passam no Estúdio.
 
@@ -71,7 +71,7 @@ bun scripts/cursos/estudio/producao.ts lote criacao-de-jogos-faisca/criacao-de-j
 
 ### Toca que eu pulo · a aula inteira (a02-p01 a p04)
 
-[Pacote editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-2-2026-12-23T17-29-57-697Z-ba11fc.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-2-2026-12-23T17-29-57-697Z-ba11fc.pt-BR.vtt) · [Notas de câmera](aula-02.camera.json) · [Receita](../../../../../scripts/cursos/estudio/receita_toca_que_eu_pulo.py)
+[Pacote editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-2-2026-12-23T19-42-55-194Z-2a0b65.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-2-2026-12-23T19-42-55-194Z-2a0b65.pt-BR.vtt) · [Notas de câmera](aula-02.camera.json) · [Receita](../../../../../scripts/cursos/estudio/receita_toca_que_eu_pulo.py)
 
 É um MP4 só, com 6.211 quadros (03:27,03), e 3 s entre uma parte e outra: 45 quadros no fim de cada parte e 45 no começo da seguinte. Na plataforma entra um vídeo por parte, e os quatro ficam guardados no pacote.
 
@@ -84,7 +84,7 @@ bun scripts/cursos/estudio/producao.ts lote criacao-de-jogos-faisca/criacao-de-j
 
 O Dedé fala na parte 1 (`fala-dede-toca-1`) e o Zappy na parte 4 (`fala-zappy-toca-1`). A parte 1 termina na pergunta “O que será que ele faz?”, sem pausa própria: a troca de parte já dá o tempo de pensar.
 
-A arte própria sai de [`arte_toca_que_eu_pulo.py`](../../../../../scripts/cursos/estudio/arte_toca_que_eu_pulo.py): os blocos Som e Carinha, os dois menus e os contornos. O som da palma dentro do jogo é o efeito `palma-do-jogo`; `palma` é só para quem bate palma em cena. A cara de surpresa da Helena fica até o corte com `boca='O'` no gesto. Cada filme aceita até 2.000 objetos SVG, e um Estúdio inteiro usa centenas: a parte 4 usa a mesma tela em mais de uma explicação.
+A arte própria sai de [`arte_toca_que_eu_pulo.py`](../../../../../scripts/cursos/estudio/arte_toca_que_eu_pulo.py): os blocos Som e Carinha, os dois menus e os contornos. O som da palma dentro do jogo é o efeito `palma-do-jogo`; `palma` é só para quem bate palma em cena. Na parte 3, a Helena bate as duas palmas de novo com a criança. Na parte 4, ela espera curiosa, mostra a surpresa e depois faz feliz, triste, brava e surpresa ao lado do menu, cada uma na sua palavra. Cada filme aceita até 2.000 objetos SVG, e um Estúdio inteiro usa centenas: a parte 4 usa a mesma tela em mais de uma explicação.
 
 ```bash
 python -B scripts/cursos/estudio/receita_toca_que_eu_pulo.py          # ou só uma parte: ... 3
@@ -103,7 +103,7 @@ Aula 1 começa com o exemplo da Debinha e o jogo para observar. No editor, só o
 
 Aula 2 retoma o caminho na mesma cadeia de projeto. O exemplo de entrada sem histórico contém apenas o caminho da primeira aula. A criança monta Encostar com gato e estrela, acrescenta Som e depois Carinha. Só o último trecho mostra o envio. O recado é opcional.
 
-**Aula 1 · O caminho do gato** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T18-34-28-964Z-22d5db.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T18-34-28-964Z-22d5db.pt-BR.vtt) · [Manifesto](../o-caminho-da-estrela/aula-1.manifesto.json)
+**Aula 1 · O caminho do gato** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T19-43-43-994Z-9f9462.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T19-43-43-994Z-9f9462.pt-BR.vtt) · [Manifesto](../o-caminho-da-estrela/aula-1.manifesto.json)
 
 | Parte | Início no MP4 | Quadro a 30 fps | Voz da Helena |
 | --- | --- | --- | --- |
@@ -118,7 +118,7 @@ Aula 2 retoma o caminho na mesma cadeia de projeto. O exemplo de entrada sem his
 | 4 | 00:00.000 | 0 | `voz-204a5f0afb0e1f5f6690511d` |
 | 5 | 01:01.700 | 1851 | `voz-622aed00baf130802d1e5b48` |
 
-A fala da Debinha usa `fala-debinha-estrela-1`. Há 45 quadros de margem de cada lado da troca de parte. Os tempos de corte começam do zero em cada MP4. Confira as [notas de câmera](aula-03.camera.json) ao ajustar as falas.
+Na parte 1, a Debinha espera com cara de curiosa e faz “e agora?” com as mãos, sem apontar o caminho. Na parte 2, a mão mostra o que é apontar e sai antes da pergunta. A fala da Debinha usa `fala-debinha-estrela-1`. Há 45 quadros de margem de cada lado da troca de parte. Os tempos de corte começam do zero em cada MP4. Confira as [notas de câmera](aula-03.camera.json) ao ajustar as falas.
 
 Para reproduzir, atualize o repositório privado de produção e rode na raiz do Sistema Zero. A última linha separa os dois pacotes pelos manifestos. Para montar só uma aula, acrescente 1 ou 2 ao final dela.
 
@@ -134,7 +134,7 @@ bun scripts/cursos/estudio/entregar-cena-viva.ts o-caminho-da-estrela
 
 A mesa começa vazia, só com o sapo no palco. Na aula 1, a criança põe Começar, Repetir e Pular, vê dois pulos e troca o número. Na aula 2, ela retoma o jogo, põe o Sino e descobre que ele ficou do lado de fora do Repetir: o sino toca uma vez só, no fim. Depois, leva o bloco com o dedo para dentro e envia o jogo.
 
-**Aula 1 · O sapo pula de novo** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-4-2026-12-23T18-41-04-316Z-2a961d.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-4-2026-12-23T18-41-04-316Z-2a961d.pt-BR.vtt) · [Manifesto](../de-novo-de-novo/aula-1.manifesto.json)
+**Aula 1 · O sapo pula de novo** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-4-2026-12-23T19-43-38-520Z-fde1a8.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-4-2026-12-23T19-43-38-520Z-fde1a8.pt-BR.vtt) · [Manifesto](../de-novo-de-novo/aula-1.manifesto.json)
 
 | Parte | Início no MP4 | Quadro a 30 fps | Voz da Helena |
 | --- | --- | --- | --- |
@@ -149,13 +149,52 @@ A mesa começa vazia, só com o sapo no palco. Na aula 1, a criança põe Começ
 | 4 | 00:00.000 | 0 | `voz-ac989e7d2fb551af9014bac0` |
 | 5 | 00:52.167 | 1565 | `voz-ecbb51b3fb6eedbf1df49f93` |
 
-O Dedé fala na parte 1 (`fala-dede-de-novo-1`) e o Zappy, na parte 5 (`fala-zappy-de-novo-1`). Há 45 quadros de margem de cada lado da troca de parte. As indicações por fala estão nas [notas de câmera](aula-04.camera.json).
+Depois do “Valendo!”, o Dedé e a Helena levantam os braços três vezes com a criança, com 1, 2 e 3 na tela, e o Dedé termina cansado. Ele fala na parte 1 (`fala-dede-de-novo-1`) e o Zappy, na parte 5 (`fala-zappy-de-novo-1`). Há 45 quadros de margem de cada lado da troca de parte. As indicações por fala estão nas [notas de câmera](aula-04.camera.json).
 
 ```bash
 python -B scripts/cursos/estudio/receita_de_novo_de_novo.py          # ou só uma parte: ... 3
 bun test docs/aulas-interativas-tecnico/qa/de-novo-de-novo-producao.test.ts
 bun scripts/cursos/estudio/unidade.ts lote criacao-de-jogos-faisca 4
 bun scripts/cursos/estudio/entregar-cena-viva.ts de-novo-de-novo
+```
+
+### Acende e apaga · duas aulas (a05-p01 a p05)
+
+**Aula 1 · A luz da lâmpada** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-5-2026-12-23T19-41-35-058Z-50e924.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-5-2026-12-23T19-41-35-058Z-50e924.pt-BR.vtt) · [Manifesto](../acende-e-apaga/aula-1.manifesto.json)
+
+A Debinha procura o chinelo. A criança tem quatro segundos para encontrar a resposta antes do destaque. No jogo pronto, a bandeira apaga a luz e o toque na lâmpada faz o gato pular. Ao montar, a criança programa primeiro a lâmpada. O gato só ganha seu grupo de blocos na aula seguinte.
+
+| Parte | Início no MP4 | Quadro a 30 fps | Voz da Helena |
+| --- | --- | --- | --- |
+| 1 | 00:00.000 | 0 | `voz-9b3f8fddfcb615e60fcd1464` |
+| 2 | 00:49.767 | 1493 | `voz-4d4bc8adf45286eac65a88a4` |
+| 3 | 01:58.633 | 3559 | `voz-a0e39e05a70e8a7882f72e74` |
+
+**Aula 2 · O gato acorda no claro** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-5-2026-12-23T19-32-12-388Z-4053ab.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-5-2026-12-23T19-32-12-388Z-4053ab.pt-BR.vtt) · [Manifesto](../acende-e-apaga/aula-2.manifesto.json)
+
+A Helena abre o vídeo em plano médio. A retomada mostra o gato parado. A criança seleciona o gato abaixo do palco, monta Ao acender e Pular, testa e acrescenta Carinha. O envio aparece na última parte.
+
+| Parte | Início no MP4 | Quadro a 30 fps | Voz da Helena |
+| --- | --- | --- | --- |
+| 4 | 00:00.000 | 0 | `voz-2d54f0648f025fa8676e89a5` |
+| 5 | 01:12.700 | 2181 | `voz-96ae1dbcb307e22ad8798d52` |
+
+As participações usam `fala-debinha-luz-1` e `fala-zappy-luz-1`. Preserve 45 quadros de cada lado de cada corte. Confira as [notas de câmera](aula-05.camera.json) e o [storyboard](acende-e-apaga.storyboard.md) depois de ajustar a fala.
+
+**Atuação para as próximas aulas**
+
+- Escolha a expressão pelo que cada personagem sabe e sente naquele momento. Na receita, combine o gesto das mãos com `cara-curiosa`, `cara-preocupada`, `cara-surpresa`, `cara-feliz`, `cara-triste`, `cara-brava` ou `cara-cansada`. Confira o início, a troca e a saída no rosto em plano próximo. Durante o diálogo, preserve a boca da fala e deixe olhos e sobrancelhas sustentarem a intenção.
+- Na pausa de imitação, marque `junto` na direção e `junto=True` nas ações. A Debinha abre os olhos e arredonda a boca, depois abre um sorrisão e pula com a criança. Na pergunta de escolha, tire o destaque das opções e deixe tempo livre. A demonstração das quatro caras é uma ilustração junto ao menu. No palco, o jogo mostra o selo roxo da opção escolhida.
+- Ao revisar outra gravação, confira o tempo das palavras curtas. Na parte 3, “Acendeu!” começa em 45,84 s e termina em 46,46 s no clipe. A marcação corrigida acompanha a tomada do acervo.
+
+Para reproduzir em outra máquina, sincronize o acervo privado de produção e rode na raiz do Sistema Zero.
+
+```bash
+python -B scripts/cursos/estudio/insumos.py
+python -B scripts/cursos/estudio/receita_acende_e_apaga.py
+bun test docs/aulas-interativas-tecnico/qa/acende-e-apaga-producao.test.ts
+bun scripts/cursos/estudio/unidade.ts lote criacao-de-jogos-faisca 5
+bun scripts/cursos/estudio/entregar-cena-viva.ts acende-e-apaga
 ```
 
 ## Ensaio antes da voz

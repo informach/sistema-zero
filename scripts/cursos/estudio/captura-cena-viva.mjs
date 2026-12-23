@@ -497,7 +497,14 @@ const AULAS = [
       ['cheio', '3', ['sz_cv_pular', 'sz_cv_nota'], null],
     ],
   },
-  { slug: 'acende-e-apaga', gavetas: ['Quando', 'Mover', 'Jeito'], menus: [] },
+  {
+    slug: 'acende-e-apaga',
+    gavetas: ['Quando', 'Mover', 'Jeito'],
+    menus: [
+      ['sz_cv_luz', 0, 'luz'],
+      ['sz_cv_cara', 0, 'caras'],
+    ],
+  },
   { slug: 'pega-tres-estrelas', gavetas: ['Som', 'Cena'], menus: [] },
   { slug: 'meu-jogo-na-mesa-3d', gavetas: ['Quando', 'Mover'], menus: [] },
 ]
@@ -542,6 +549,23 @@ async function capturar({ slug, gavetas, menus, variacoes = [] }) {
     fora: [...FORA_DA_BASE, '.sz-cv-fantasma', '.sz-pro-pill', '.blocklyTrash'],
   })
   pecas.fantasma = await ler({ seletor: '.sz-cv-fantasma', fora: ['.sz-cv-fantasma__mao'] })
+  if (slug === 'acende-e-apaga') {
+    await p.getByRole('button', { name: 'gato', exact: true }).tap()
+    await p.waitForTimeout(450)
+    pecas['base-gato'] = await ler({
+      seletor: 'body',
+      fora: [...FORA_DA_BASE, '.sz-cv-fantasma', '.sz-pro-pill', '.blocklyTrash'],
+    })
+    await p.getByRole('treeitem', { name: 'Quando', exact: true }).tap()
+    await p.waitForTimeout(450)
+    const indice = await p
+      .locator('.blocklyFlyout')
+      .evaluateAll((l) => l.findIndex((el) => el.getBoundingClientRect().width > 0))
+    pecas['gaveta-gato'] = await ler({ seletor: '.blocklyFlyout', indice })
+    await p.touchscreen.tap(560, 740)
+    await p.touchscreen.tap(757, 603)
+    await p.waitForTimeout(450)
+  }
   const quadro = quadroDoJogo()
   const moldura = await p.locator('iframe').first().boundingBox()
   pecas.palco = await quadro.evaluate(desenhar, { seletor: 'body' })
