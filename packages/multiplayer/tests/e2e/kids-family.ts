@@ -21,6 +21,8 @@
 
 import { randomBytes, randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
+import { HOSTING_DECISIONS_PATH } from '@sistemazero/core/multiplayer/hosting-decision'
+import { PLAY_PEOPLE_PATH } from '@sistemazero/core/multiplayer/invitation'
 import postgres from 'postgres'
 import { migrateAuthDatabase } from '../../../auth/scripts/migrate'
 import { ProfileAggregate } from '../../../auth/src/domain/profile/profile.aggregate'
@@ -221,9 +223,25 @@ export async function startPlayMembers(
   const server = Bun.serve({
     port: 0,
     hostname: '127.0.0.1',
-    async fetch(request) {
-      if (new URL(request.url).pathname !== '/members/internal/studio/multiplayer-room-runtime')
+    async fetch(incoming) {
+      // O corpo inteiro é lido ANTES de qualquer resposta. A borda reaproveita a conexão com o
+      // Members: um POST respondido sem ler o corpo (as rotas que este Members não tem, como o
+      // `/members/usage/heartbeat` da página da criança) deixava os bytes na conexão, e o pedido
+      // seguinte nela (o ambiente do jogo da sala) chegava corrompido e voltava 400 (CI 51422059140).
+      const body =
+        incoming.method === 'GET' || incoming.method === 'HEAD'
+          ? undefined
+          : await incoming.arrayBuffer()
+      const request = new Request(incoming.url, {
+        method: incoming.method,
+        headers: incoming.headers,
+        body,
+      })
+      const path = new URL(request.url).pathname
+      if (path === HOSTING_DECISIONS_PATH || path === PLAY_PEOPLE_PATH)
         return routes.handle(request)
+      if (path !== '/members/internal/studio/multiplayer-room-runtime')
+        return Response.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
       const response = await roomRuntime.handle(request)
       // A recusa do ambiente do jogo da sala vai para a saída do ensaio (o BFF só repassa o código).
       if (response.status !== 200)
