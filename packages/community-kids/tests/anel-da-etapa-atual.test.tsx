@@ -1,12 +1,8 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 import type { LearnerTrackView } from '@sistemazero/core/band-tracks'
 import { cleanup, render } from '@testing-library/react'
-import { anelDoAtual, FaiscaTrilha } from '../src/components/kids/faisca/faisca-trilha'
+import { FaiscaTrilha } from '../src/components/kids/faisca/faisca-trilha'
 
-/**
- * Marco C (C2c): o anel da etapa atual envolve o botão inteiro (o círculo e o degrau), centrado no
- * conjunto, e o nome não encosta nele.
- */
 afterEach(cleanup)
 
 const item = (id: string, done = false) => ({
@@ -33,59 +29,26 @@ const trilha = {
   items: [item('um', true), item('dois'), item('tres')],
 } as unknown as LearnerTrackView
 
-describe('o anel da etapa atual', () => {
-  test('é um círculo centrado no conjunto círculo + degrau', () => {
-    for (const [lado, degrau, folga] of [
-      [144, 9, 12],
-      [112, 8, 10],
-      [96, 8, 10],
-    ] as const) {
-      const anel = anelDoAtual(degrau, folga)
-      const largura = lado - anel.left - anel.right
-      const altura = lado - anel.top - anel.bottom
-      expect(largura).toBe(altura)
-      // O centro do anel é o centro do conjunto (o círculo mais o degrau embaixo).
-      expect((anel.top + (lado - anel.bottom)) / 2).toBe((lado + degrau) / 2)
-      expect((anel.left + (lado - anel.right)) / 2).toBe(lado / 2)
-      expect(anel.bottom).toBe(-(folga + degrau))
-    }
-  })
-
-  for (const compacta of [false, true])
-    test(`${compacta ? 'compacta' : 'Faísca'}: um anel só, atrás do botão, e o nome afastado`, () => {
+describe('selos do caminho', () => {
+  for (const compacta of [false, true]) {
+    test(`${compacta ? 'compacta' : 'Faísca'}: um único anel na sugestão, sem alterar os outros estados`, () => {
       const view = render(<FaiscaTrilha track={trilha} viewerId="v" readOnly compacta={compacta} />)
-      const aneis = view.container.querySelectorAll('[data-anel-atual]')
-      expect(aneis).toHaveLength(1)
-      const anel = aneis[0] as HTMLElement
-      // O anel vem antes do botão, dentro do mesmo invólucro.
-      expect(anel.nextElementSibling?.className.includes('bg-(--sz-action)')).toBe(true)
-      expect(anel.nextElementSibling?.className.includes('0_0_0_')).toBe(false)
-      const atual = view.container.querySelector('[aria-current="step"]')
-      const nome = [...(atual?.querySelectorAll('span') ?? [])]
-        .filter((s) => s.textContent?.includes('Curso dois'))
-        .at(-1)
-      // O nome fica ao lado do nó, centrado na altura dele, e passa do anel com folga (o anel sai
-      // 16,5px do círculo na Faísca e 14px no compacto).
+      const path = view.container
+      expect(path.querySelectorAll('[data-anel-atual]')).toHaveLength(1)
+      const atual = path.querySelector('[aria-current="step"]')
+      expect(atual?.querySelector('.trilha-selo.jogando > [data-anel-atual]')).toBeTruthy()
+      expect(atual?.querySelector('.trilha-balao')?.textContent).toBe('Começar')
+      expect(atual?.querySelector('.trilha-bolinha svg')).toBeTruthy()
+      expect(path.querySelectorAll('.trilha-selo.feito .trilha-bolinha')).toHaveLength(1)
+      expect(
+        path.querySelectorAll('.trilha-selo:not(.feito,.jogando) .trilha-bolinha'),
+      ).toHaveLength(0)
+      const nome = atual?.querySelector('span[data-trail-obstacle]')
       expect(nome?.className.includes('absolute top-1/2')).toBe(true)
       expect(nome?.className.includes(compacta ? '100%+2rem' : '100%+2.25rem')).toBe(true)
+      expect(path.querySelectorAll('a[aria-haspopup="dialog"]')).toHaveLength(3)
     })
-
-  for (const compacta of [false, true])
-    test(`${compacta ? 'compacta' : 'Faísca'}: o balão "Começar" fica tão longe do anel quanto o nome`, () => {
-      const view = render(<FaiscaTrilha track={trilha} viewerId="v" readOnly compacta={compacta} />)
-      const atual = view.container.querySelector('[aria-current="step"]')
-      const balao = [...(atual?.querySelectorAll('span') ?? [])].find((s) =>
-        s.className.includes('bottom-[calc('),
-      )
-      // Folga em cima do círculo, mais a sombra do balão (5px + 2px), mais ~20px de ar: o mesmo ar
-      // que sobra entre o anel e o nome da etapa ao lado (pedido de 14/12/2026).
-      const [degrau, folga, distancia] = compacta ? [8, 10, 36] : [9, 12, 40]
-      const anel = anelDoAtual(degrau, folga)
-      const arEmCima = distancia + anel.top - 7
-      const arDoLado = (compacta ? 32 : 36) + anel.left
-      expect(balao?.className.includes(`bottom-[calc(100%+${distancia / 16}rem)]`)).toBe(true)
-      expect(Math.abs(arEmCima - arDoLado)).toBeLessThanOrEqual(2)
-    })
+  }
 })
 
 describe('o caminho em curva', () => {

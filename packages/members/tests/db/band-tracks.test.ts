@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { eq } from 'drizzle-orm'
 import { DrizzleBandTrackRepository } from '../../src/infrastructure/persistence/drizzle/band-track.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleLearnerTrackReader } from '../../src/infrastructure/persistence/drizzle/learner-track.reader'
@@ -189,8 +190,13 @@ describe.skipIf(!accessRightsDatabaseUrl)('as trilhas por faixa no Postgres', ()
 
   test('a leitura de quem aprende: só o que abre, no app certo, e o curso concluído', async () => {
     const reader = new DrizzleLearnerTrackReader(connection.db)
+    await connection.db
+      .update(courses)
+      .set({ trailBadge: 'games' })
+      .where(eq(courses.id, jornada.base))
     const kids = await reader.published('kids')
     const livreKids = kids.find((track) => track.name === 'Cursos da Jornada do Criador')
+    expect(livreKids?.items[0]?.trailBadge).toBe('games')
     expect(livreKids?.items.map((item) => item.id)).toEqual([
       jornada.base,
       jornada.tres,
