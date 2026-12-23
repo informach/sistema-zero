@@ -1,7 +1,7 @@
 # Um mundo de descobertas matemáticas
 
 <!-- matematica-staging:start -->
-**Staging:** [Abrir trilha](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/12db53a6-418b-4c4c-8176-1b65d19618ba) · [Curso e aulas](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/48c71547-8572-463f-a22e-f02e856d232d) · [Recibo da publicação](publicacao-staging.json). Catálogo, trilha e bibliotecas publicados para homologação; vídeos finais em produção.
+**Staging:** [Abrir trilha](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/12db53a6-418b-4c4c-8176-1b65d19618ba) · [Curso e aulas](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/48c71547-8572-463f-a22e-f02e856d232d) · [Recibo da publicação](publicacao-staging.json). As 12 aulas estão publicadas em staging.
 <!-- matematica-staging:end -->
 
 Faísca · 5–6 anos
@@ -10,7 +10,7 @@ Formação de base; sem prova oficial correspondente por escolaridade usual.
 
 ## Como ensinar
 
-Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação.
+Fala, gesto, objetos grandes e apontamento. Uma relação por vez, com instruções faladas e demonstração na tela. A manipulação faz parte da explicação.
 Mostrar, construir, comparar ou prever, sem exigir escrita convencional nem rapidez.
 
 ## Capas
@@ -36,13 +36,12 @@ Para gerar as capas novamente, execute `node scripts/cursos/estudio/capas-matema
 - 11. [Pode, não pode, vai acontecer](aulas/11-chance.roteiro.md)
 - 12. [Mostre como você descobriu](aulas/12-mostrar.roteiro.md)
 
-## Materiais
+## Para a equipe
 
-- [Apostila em Word](materiais/apostila.docx) · [PDF](materiais/apostila.pdf)
 - [Fonte editorial completa](curso-editorial.json)
 
 ## Estado de produção
 
-Os catálogos, as bibliotecas e as trilhas estão publicados em staging para homologação. A gravação dos vídeos e da voz definitiva continua pendente. Não houve ensaio com alunos. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.
+Os catálogos, as bibliotecas e as trilhas estão publicados em staging para homologação. Cada aula tem dois vídeos finais e uma atividade interativa. A conclusão libera a próxima aula. Publique sem anexos e confira a voz do Zappy antes da produção. Não houve ensaio com alunos. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.
 
 O certificado, a carga horária oficial e o ministrante não foram inventados. A duração de fala pode ser estimada pelo texto, mas precisa de ensaio na voz selecionada.

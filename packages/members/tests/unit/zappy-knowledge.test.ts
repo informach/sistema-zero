@@ -100,6 +100,13 @@ describe('relatório de saúde do Zappy', () => {
     ).toEqual([])
   })
 
+  test('apenas a faixa Faísca dispensa caderno, sem inferir a faixa pelo título', () => {
+    const atuais = { courseId: '1', courseTitle: 'Matemática', ageBand: 'faisca' }
+    const antigo = { courseId: '2', courseTitle: 'Faísca', ageBand: null }
+    const outro = { courseId: '3', courseTitle: 'Matemática', ageBand: 'explorador' }
+    expect(coursesMissingStudentNotebook([atuais, antigo, outro], [])).toEqual([antigo, outro])
+  })
+
   test('caderno marcado conta como presente mesmo quando sua extração falhou', () => {
     const courses = [{ courseId: 'course-1', courseTitle: 'Curso com caderno' }]
     const attachments = [

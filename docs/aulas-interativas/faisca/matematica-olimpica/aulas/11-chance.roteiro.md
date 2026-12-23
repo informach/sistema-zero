@@ -55,6 +55,4 @@ Depois do vídeo 2, o jogo da Faísca, acompanhado pelo Zappy na página. O mome
 1. **Como no vídeo:** Pode sair da sacola ou não pode? Leve cada cartão para um cesto. Rever: “No vídeo: o que não está lá dentro não pode sair.”
 2. **Agora outro caso:** Vai acontecer, pode acontecer ou não pode? Leve cada caixa para um cesto. Rever: “No vídeo: se só tem bola, vai sair bola.”
 
-**Na apostila (Sua vez de descobrir):** Uma caixa tem somente três peças com estrela. Tirar uma peça com lua é certo, possível ou impossível? Referência para quem acompanha: Impossível, pois nenhuma peça tem lua.
-
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

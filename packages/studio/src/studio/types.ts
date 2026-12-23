@@ -296,8 +296,15 @@ export interface StudioCommonProps {
    */
   multiplayerLab?: boolean
   /**
+   * Salas da criança (MP-45): `'child'` liga a aba "Jogar junto" para quem criou o jogo, com o
+   * Multiplayer instalado no projeto e o adaptador `multiplayerOnline`. O host só liga com o
+   * Multiplayer aberto para as famílias e a chave "Abrir salas com os jogos que criou" do
+   * responsável; quem decide se a sala abre é o servidor. Sem o laboratório da equipe. Latchado.
+   */
+  multiplayerRooms?: 'child'
+  /**
    * Sala ONLINE do laboratório (Etapa 6.4): as rotas do BFF do host para abrir a sala do projeto
-   * salvo e entrar com o código. Só vale com `multiplayerLab`; latchado por instância. Sem ele, a
+   * salvo e entrar com o código. Só vale com `multiplayerLab` (ou `multiplayerRooms`); latchado. Sem ele, a
    * aba "Quatro jogadores" fica só com a sala local. Ver {@link useStudioMultiplayerOnline}.
    */
   multiplayerOnline?: StudioMultiplayerOnline

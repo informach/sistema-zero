@@ -55,6 +55,4 @@ Depois do vídeo 2, o Zappy acompanha o jogo na página. O vídeo mostra as duas
 1. **Como no vídeo:** Coloque na ordem: o que acontece primeiro? Rever: “No vídeo: algumas coisas têm uma ordem certa: o que vem antes e o que vem depois.”
 2. **Agora outro caso:** Toque no dia logo depois de plantar. Rever: “No vídeo: o dia do começo ainda não passou.”
 
-**Na apostila (Sua vez de descobrir):** Mostre: primeiro a semente, depois o broto, por último a planta. O que ajuda a ordenar? Referência para quem acompanha: Ordenar os três estados pelo crescimento observado e apontar uma mudança.
-
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

@@ -140,10 +140,11 @@ for c in clipes:
             elif verbos and (a not in com_sinal or verbos[0].start() >= de + len(a)):
                 falha(f'{cid}: a instrução “{fala[verbos[0].start():][:40]}” passa sem sinal na tela')
         # Pergunta sem pausa, ou com outra ordem antes da pausa, parece ter resposta na frase seguinte.
+        # A que fecha o vídeo não tem frase seguinte: os 3 s entre as partes já são o tempo de pensar.
         fins = {fala.find(e['ancora']) + len(e['ancora']) for e in pausas}
         convidados_falam = [(fala.find(a), fala.find(a) + len(a)) for quem, a in falas_do_elenco(c['eventos'])]
         for m in re.finditer(r'\?', fala if cid.endswith('p01') else fala[:vez]):
-            if m.end() not in fins and not any(de <= m.start() < ate for de, ate in convidados_falam):
+            if m.end() < len(fala.rstrip()) and m.end() not in fins and not any(de <= m.start() < ate for de, ate in convidados_falam):
                 falha(f'{cid}: pergunta sem pausa logo depois: “{fala[:m.end()][-50:]}”')
         for botao, frase in (('botao-verificar', 'em Verificar projeto'), ('botao-enviar', 'em Enviar meu projeto'), ('pergunta-do-envio', 'em Enviar meu projeto'), ('botao-confirmar', 'em Enviar meu projeto')):
             onde = [e for e in c['eventos'] if e['alvo'] == botao]

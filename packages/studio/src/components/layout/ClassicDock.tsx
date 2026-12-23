@@ -11,7 +11,7 @@ import { useProRun, useProRunApi } from '../../state/proRun'
 import { type ClassicDockTab, useUIStore } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
-import { useStudioMultiplayerLab } from '../../studio/multiplayer-lab'
+import { useStudioMultiplayerChild, useStudioMultiplayerLab } from '../../studio/multiplayer-lab'
 import { useStudioTutor } from '../../studio/tutor'
 import { ConsolePanel } from '../console/ConsolePanel'
 import { SectionErrorFallback } from './ErrorViews'
@@ -26,6 +26,10 @@ const DevtoolsTabs = lazy(() => import('../devtools/DevtoolsTabs'))
 // só quando a aba abre.
 const EditorMultiplayerPanel = lazy(
   () => import('../../official-extensions/multiplayer/editorHost/EditorMultiplayerPanel'),
+)
+// A aba "Jogar junto" da criança (MP-45): só a sala online, sem o laboratório da equipe.
+const PlayTogetherPanel = lazy(
+  () => import('../../official-extensions/multiplayer/editorHost/PlayTogetherPanel'),
 )
 
 /**
@@ -56,6 +60,8 @@ export function ClassicDock({
   const python = useProjectStore((s) => Boolean(s.project && isPythonProject(s.project)))
   // A aba "Quatro jogadores" só existe no laboratório da equipe e com o Multiplayer instalado.
   const multiplayerLab = useStudioMultiplayerLab()
+  // MP-45: a criança que pode abrir salas vê a aba "Jogar junto" (sem o laboratório).
+  const multiplayerChild = useStudioMultiplayerChild() && !multiplayerLab
   const multiplayerInstalled = useProjectStore((s) =>
     Boolean(s.project?.installedExtensions?.some((extension) => extension.id === 'multiplayer')),
   )
@@ -112,7 +118,9 @@ export function ClassicDock({
     'investigate',
     'performance',
     'tests',
-    ...(multiplayerLab && multiplayerInstalled ? (['multiplayer'] as const) : []),
+    ...((multiplayerLab || multiplayerChild) && multiplayerInstalled
+      ? (['multiplayer'] as const)
+      : []),
   ]
   const tabMode = variant === 'tab'
   // No estreito a aba "Mensagens" está sempre aberta: a escolhida, ou a primeira.
@@ -142,7 +150,9 @@ export function ClassicDock({
   const label = (tab: OpenTab) =>
     construtor && tab === 'investigate'
       ? t('pro.dock.values')
-      : t(tab === 'console' ? `pro.dock.messages.${subject}` : `pro.dock.${tab}`)
+      : multiplayerChild && tab === 'multiplayer'
+        ? t('pro.dock.playTogether')
+        : t(tab === 'console' ? `pro.dock.messages.${subject}` : `pro.dock.${tab}`)
   const abriuOsValores = useRef(false)
   useEffect(() => {
     if (!construtor || tabMode || abriuOsValores.current) return
@@ -349,11 +359,14 @@ export function ClassicDock({
             <ErrorBoundary
               label="multiplayer"
               fallback={(props) => (
-                <SectionErrorFallback {...props} title={t('pro.dock.multiplayer')} />
+                <SectionErrorFallback
+                  {...props}
+                  title={t(multiplayerChild ? 'pro.dock.playTogether' : 'pro.dock.multiplayer')}
+                />
               )}
             >
               <Suspense fallback={null}>
-                <EditorMultiplayerPanel />
+                {multiplayerChild ? <PlayTogetherPanel /> : <EditorMultiplayerPanel />}
               </Suspense>
             </ErrorBoundary>
           </div>

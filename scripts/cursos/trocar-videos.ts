@@ -459,6 +459,7 @@ if (passo === 'inspecionar') {
     semTranscricao: string[]
     falhas: { sourceRef: string; lessonTitle: string; error: string }[]
     semCaderno: boolean
+    semApostila: boolean
   }>({ acao: 'zappy' })
   const aulasSem = new Set(base.semTranscricao)
   for (const l of linhas) {
@@ -483,7 +484,9 @@ if (passo === 'inspecionar') {
       semLegendaNoVimeo: semLegenda,
       aulasPendentesNoZappy: base.semTranscricao.length,
       falhas: base.falhas.length,
-      cursoSemCaderno: base.semCaderno,
+      ...(base.semApostila
+        ? { caderno: 'dispensado na faixa Faísca' }
+        : { cursoSemCaderno: base.semCaderno }),
     }),
   )
   if (semLegenda)

@@ -27,6 +27,8 @@ function fakeSession() {
     resolveClosed = resolve
   })
   const controls: string[] = []
+  const reacted: string[] = []
+  const reactionListeners = new Set<(event: { slot: 1 | 2 | 3 | 4; reaction: string }) => void>()
   let closes = 0
   const bridge: HostSessionBridge = {
     sendInput: () => true,
@@ -59,6 +61,14 @@ function fakeSession() {
       controls.push(type)
       return true
     },
+    react(reaction) {
+      reacted.push(reaction)
+      return true
+    },
+    subscribeReactions(listener) {
+      reactionListeners.add(listener as never)
+      return () => reactionListeners.delete(listener as never)
+    },
     closed,
     async close() {
       closes++
@@ -73,6 +83,11 @@ function fakeSession() {
     controls,
     get closes() {
       return closes
+    },
+    reacted,
+    reactionListenerCount: () => reactionListeners.size,
+    reactionFrom(slot: 1 | 2 | 3 | 4, reaction: string) {
+      for (const listener of [...reactionListeners]) listener({ slot, reaction })
     },
     room(next: Partial<RoomInfoMessage>) {
       info = {
@@ -176,6 +191,29 @@ function rig(overrides: Partial<OnlineLabDeps> = {}) {
 }
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0))
+
+describe('MP-45: as reações prontas pela sessão da sala', () => {
+  test('a reação sai pela sessão da sala atual, e as dos outros chegam a quem assina', async () => {
+    const r = rig()
+    const session = createOnlineLabSession(r.deps)
+    const seen: unknown[] = []
+    const stop = session.subscribeReactions((event) => seen.push(event))
+    // Fora da sala não há para onde mandar.
+    expect(session.react('boa')).toBe(false)
+    await session.join(roomCode.format({ roomId: ROOM, generation: 1 }))
+    const fake = r.sessions[0]!
+    expect(session.react('valeu')).toBe(true)
+    expect(fake.reacted).toEqual(['valeu'])
+    fake.reactionFrom(2, 'uau')
+    stop()
+    fake.reactionFrom(3, 'haha')
+    expect(seen).toEqual([{ slot: 2, reaction: 'uau' }])
+    // Sair solta a escuta da sessão que acabou.
+    await session.leave()
+    expect(fake.reactionListenerCount()).toBe(0)
+    expect(session.react('boa')).toBe(false)
+  })
+})
 
 describe('laboratório online no editor (só a equipe): abrir, entrar, jogar e revogar', () => {
   test('o código da sala leva a sala e a geração, e só esse formato entra', () => {

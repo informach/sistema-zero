@@ -25,17 +25,66 @@ describe('permissões Kids na borda local', () => {
   })
 })
 
-describe('a sala online do laboratório (Etapa 6.4) fica fora da sessão da criança', () => {
-  test('nenhuma rota do Multiplayer alcança o aluno, como na borda', () => {
-    for (const path of [
-      '/api/multiplayer/salas',
-      '/api/multiplayer/salas/a0000000-0000-4000-8000-0000000000aa/entrada',
-      '/api/multiplayer/salas/a0000000-0000-4000-8000-0000000000aa/jogo',
-      '/api/multiplayer/salas/a0000000-0000-4000-8000-0000000000aa/fim',
-    ])
-      for (const method of ['GET', 'POST'])
-        expect(kidsMayUseBff(child, path, method, 'child')).toBe(false)
+describe('MP-45: a sala de jogo da criança, só as rotas que ela usa', () => {
+  const ROOM = 'a0000000-0000-4000-8000-0000000000aa'
+  const REQ = 'b0000000-0000-4000-8000-0000000000bb'
+  const allowed: readonly (readonly [string, string])[] = [
+    ['POST', '/api/multiplayer/salas'],
+    ['POST', `/api/multiplayer/salas/${ROOM}/entrada`],
+    ['GET', `/api/multiplayer/salas/${ROOM}/jogo`],
+    ['POST', `/api/multiplayer/salas/${ROOM}/fim`],
+    ['POST', `/api/multiplayer/salas/${ROOM}/convite`],
+    ['GET', `/api/multiplayer/salas/${ROOM}/pedidos`],
+    ['POST', `/api/multiplayer/salas/${ROOM}/pedidos/${REQ}/aprovar`],
+    ['POST', `/api/multiplayer/salas/${ROOM}/pedidos/${REQ}/recusar`],
+    ['GET', `/api/multiplayer/salas/${ROOM}/participantes`],
+    ['POST', `/api/multiplayer/salas/${ROOM}/participantes/${REQ}/expulsar`],
+    ['GET', `/api/multiplayer/salas/${ROOM}/lugares`],
+    ['POST', `/api/multiplayer/salas/${ROOM}/denuncia`],
+    ['POST', '/api/multiplayer/convites/consulta'],
+    ['POST', '/api/multiplayer/convites/pedido'],
+    ['GET', `/api/multiplayer/pedidos/${REQ}`],
+    ['POST', `/api/multiplayer/pedidos/${REQ}/cancelar`],
+  ]
+  test('a criança (aluno) alcança cada uma com o método dela', () => {
+    for (const [method, path] of allowed)
+      expect({ path, method, ok: kidsMayUseBff(child, path, method, 'child') }).toEqual({
+        path,
+        method,
+        ok: true,
+      })
+  })
+  test('as rotas do responsável, o método trocado e o caminho estranho ficam de fora', () => {
+    for (const [method, path] of [
+      ['GET', '/api/multiplayer/responsavel/convidados'],
+      ['POST', '/api/multiplayer/responsavel/convidados'],
+      ['GET', `/api/multiplayer/responsavel/criancas/${ROOM}/pedidos`],
+      ['POST', `/api/multiplayer/responsavel/pedidos/${REQ}/aprovar`],
+      ['GET', '/api/multiplayer/salas'],
+      ['POST', `/api/multiplayer/salas/${ROOM}/jogo`],
+      ['GET', `/api/multiplayer/salas/${ROOM}/entrada`],
+      ['POST', `/api/multiplayer/salas/${ROOM}/lugares`],
+      ['GET', `/api/multiplayer/pedidos/${REQ}/cancelar`],
+      ['POST', `/api/multiplayer/salas/${ROOM}/pedidos/${REQ}/aprovar-tudo`],
+      ['POST', '/api/multiplayer/salas/nao-e-uuid/entrada'],
+      ['POST', `/api/multiplayer/salas/${ROOM}/%2e%2e/fim`],
+      ['GET', '/api/multiplayer/outra-coisa'],
+    ] as const)
+      expect({ path, method, ok: kidsMayUseBff(child, path, method, 'child') }).toEqual({
+        path,
+        method,
+        ok: false,
+      })
     expect(kidsMayUseBff(child, '/api/multiplayer-extra', 'GET', 'child')).toBe(true)
+  })
+  test('MP-46: as rotas do convidado não dependem da sessão da criança (cookie próprio)', () => {
+    expect(kidsMayUseBff(child, '/api/convidado/sessao', 'POST', 'child')).toBe(true)
+    expect(kidsMayUseBff(child, `/api/convidado/salas/${ROOM}/jogo`, 'GET', 'child')).toBe(true)
+  })
+  test('o suporte na área da criança não abre nem lê nada da sala', () => {
+    const support = { kind: 'support', sessionId: 'session' } as const
+    for (const [method, path] of allowed)
+      expect(kidsMayUseBff(support, path, method, 'child')).toBe(false)
   })
 })
 

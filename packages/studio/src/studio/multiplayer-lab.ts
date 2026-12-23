@@ -16,3 +16,19 @@ export const StudioMultiplayerLabProvider = StudioMultiplayerLabContext.Provider
 export function useStudioMultiplayerLab(): boolean {
   return useContext(StudioMultiplayerLabContext)
 }
+
+/**
+ * SALAS DA CRIANÇA (MP-45, proposta aprovada em 23/12/2026): a criança abre salas com os jogos que
+ * criou na aba "Jogar junto", sem o laboratório da equipe. O HOST liga só quando o Multiplayer está
+ * aberto para as famílias e a chave "Abrir salas com os jogos que criou" do responsável está ligada;
+ * quem decide se a sala abre continua sendo o servidor (`HostingPolicy`). Default `false`; latchado
+ * por instância no {@link StudioCore}.
+ */
+const StudioMultiplayerChildContext = createContext<boolean>(false)
+
+export const StudioMultiplayerChildProvider = StudioMultiplayerChildContext.Provider
+
+/** `true` só quando o host liberou as salas da criança (aba "Jogar junto"). */
+export function useStudioMultiplayerChild(): boolean {
+  return useContext(StudioMultiplayerChildContext)
+}

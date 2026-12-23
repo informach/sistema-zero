@@ -41,26 +41,26 @@ def botao(dim, titulo, figura='', azul=True):
                     800 if azul else 700, cor, 'Baloo' if azul else 'Nunito', True))
 
 
-def moldura(parte):
-    n = 1 if parte == 2 else 3
-    recuo = 0 if parte == 4 else 170
+def moldura(nome, n, envio=False):
+    """`n`: quantos objetivos a parte tem. `envio`: a última parte mostra Enviar meu projeto."""
+    recuo = 0 if envio else 170
     borda = (caixa(0, 0, 1354, 1002, 44, '#101c38') + caixa(6, 6, 1342, 990, 39, '#354775')
              + caixa(13, 13, 1328, 976, 31, '#101c38') + caixa(20, 20, 1314, 962, 25, 'white'))
     topo = (letra('Seu projeto no Estúdio', 0, -20, 18)
             + botao((910+recuo, -40, 106, 28), 'Recomeçar', VOLTA, False)
             + botao((1024+recuo, -40, 86, 28), 'Reduzir', REDUZIR, False)
-            + (botao(ENVIAR, 'Enviar meu projeto', AVIAO) if parte == 4 else ''))
+            + (botao(ENVIAR, 'Enviar meu projeto', AVIAO) if envio else ''))
     faixa = (caixa(0, 816, 1280, 64, 20, '#d5dfed') + caixa(0, 812, 1280, 64, 20, 'white', '#d5dfed', 2)
              + ''.join(f'<circle cx="22" cy="844" r="{r}" stroke="{AZUL}" fill="none" stroke-width="1.5"/>' for r in (7,4,1))
              + letra('Objetivos do projeto', 38, 850, 18) + letra(f'0 de {n} cumpridos', 220, 849, 13, 600, TINTA, 'Nunito')
              + icone(338, 839, 'M0 2L5 7 10 2') + botao(VERIFICAR, 'Verificar projeto'))
-    grava(f'estudio-p{parte}', borda + '<g transform="translate(37 77)">' + topo
+    grava('estudio-' + nome, borda + '<g transform="translate(37 77)">' + topo
           + caixa(-1, -1, 1282, 802, 20, 'white', '#d5dfed') + faixa + '</g>', 1354, 1002)
 
 
 def gerar_barras():
-    for parte in [2, 3, 4]:
-        moldura(parte)
+    for nome, n, envio in [('p2', 1, False), ('p3', 3, False), ('p4', 3, True), ('dois', 2, False), ('dois-envio', 2, True)]:
+        moldura(nome, n, envio)
     for nome, (x, y, w, h) in [('verificar', VERIFICAR), ('enviar', ENVIAR), ('confirmar', CONFIRMAR)]:
         anel = caixa(6, 6, w+16, h+19, 23, 'none', '#fff', 10) + caixa(6, 6, w+16, h+19, 23, 'none', '#ffac0a', 6)
         grava('foco-'+nome, anel, w+28, h+31)

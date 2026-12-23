@@ -71,9 +71,13 @@ const FORBIDDEN: readonly (readonly [string, string, string])[] = [
   ['hospedar', 'POST', `/multiplayer/v1/rooms/${ROOM}/participants/${ROOM}/kick`],
   ['hospedar', 'GET', `/multiplayer/v1/guardian/children/${ROOM}/admissions`],
   ['hospedar', 'POST', `/multiplayer/v1/guardian/admissions/${ROOM}/approve`],
+  ['hospedar', 'GET', `/multiplayer/v1/rooms/${ROOM}/participants`],
+  ['hospedar', 'POST', `/multiplayer/v1/guardian/trusted-links/${ROOM}/revoke`],
   // Método errado e caminho ambíguo.
   ['método', 'GET', `/multiplayer/v1/rooms/${ROOM}/seats`],
   ['método', 'POST', '/auth/guest/me'],
+  ['método', 'GET', `/multiplayer/v1/admissions/${ROOM}/cancel`],
+  ['método', 'POST', `/multiplayer/v1/rooms/${ROOM}/roster`],
   ['ambíguo', 'POST', `/multiplayer/v1/rooms/${ROOM}/%2e%2e/close`],
   ['ambíguo', 'POST', `/multiplayer/v1/rooms/${ROOM}%2fclose`],
 ]
@@ -87,6 +91,9 @@ const ALLOWED: readonly (readonly [string, string])[] = [
   ['POST', `/multiplayer/v1/rooms/${ROOM}/connect`],
   ['GET', `/multiplayer/v1/rooms/${ROOM}/artifact`],
   ['POST', `/multiplayer/v1/rooms/${ROOM}/reports`],
+  // MP-46: o convidado cancela o próprio pedido e vê os lugares da sala em que tem lugar.
+  ['POST', `/multiplayer/v1/admissions/${ROOM}/cancel`],
+  ['GET', `/multiplayer/v1/rooms/${ROOM}/roster`],
 ]
 
 describe('convidado gratuito na borda (5.4): o que o token alcança', () => {

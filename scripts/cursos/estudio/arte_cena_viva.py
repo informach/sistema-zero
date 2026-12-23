@@ -263,6 +263,10 @@ def main():
     arte_oi_gato.gerar()
     import arte_oi_gato_final
     arte_oi_gato_final.gerar()
+    import arte_toca_que_eu_pulo
+    arte_toca_que_eu_pulo.gerar()
+    import arte_estrela
+    arte_estrela.gerar()
     MEDIDAS.write_text(json.dumps(medidas, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
     print(len(list(SAIDA.glob('faisca-cv-*.svg'))), 'peças')
 

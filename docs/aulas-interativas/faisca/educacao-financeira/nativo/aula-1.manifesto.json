@@ -13,15 +13,6 @@
       "plannedVideo": "Título: Pagar pelo celular\n\nAcompanhar que pagar pelo celular também tira fichas de quem paga e que o celular não cria dinheiro.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a01-p02"
     },
     {
-      "key": "consulta",
-      "content": {
-        "kind": "materials",
-        "title": "Apostila do curso",
-        "items": [],
-        "bookPreview": true
-      }
-    },
-    {
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
@@ -101,7 +92,7 @@
       "title": "Dinheiro nas trocas",
       "objective": "Reconhecer uma troca e indicar que os recursos disponíveis mudam quando são usados.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "consulta"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -139,5 +130,5 @@
       }
     }
   ],
-  "retireBlockKeys": ["ponte-1", "ponte-2"]
+  "retireBlockKeys": ["ponte-1", "ponte-2", "consulta"]
 }

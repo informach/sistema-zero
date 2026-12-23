@@ -107,6 +107,8 @@ function fakeSession(initial: ConfirmedSnapshot | null = snapshot()) {
     },
     subscribe: () => () => {},
     control: () => true,
+    react: () => true,
+    subscribeReactions: () => () => {},
     closed,
     async close() {
       left++

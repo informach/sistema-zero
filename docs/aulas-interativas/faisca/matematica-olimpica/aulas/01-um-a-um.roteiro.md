@@ -55,6 +55,4 @@ Depois do vídeo 2, o jogo da Faísca, acompanhado pelo Zappy na página. O mome
 1. **Como no vídeo:** Leve uma peça para cada lugar. Rever: “No vídeo: um em cada lugar mostra se sobra ou se falta.”
 2. **Agora outro caso:** Toque em cada peça para contar. Uma vez cada uma. Rever: “No vídeo: espalhar não traz ursinho novo e não leva nenhum embora.”
 
-**Na apostila (Sua vez de descobrir):** Coloque 5 peças em fila e conte uma por vez. Quantas peças há? Referência para quem acompanha: Cada peça é contada uma vez; o último número é 5.
-
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

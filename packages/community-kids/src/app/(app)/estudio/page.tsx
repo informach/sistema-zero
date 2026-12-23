@@ -15,6 +15,7 @@ import {
   getGamificationReadonly,
   getStudioUnlocksReadonly,
 } from '@/server/members'
+import { childMayOpenRooms } from '@/server/multiplayer-kids'
 import { getSession } from '@/server/session'
 import { studioGate } from '@/server/studio-gate'
 import { prepareStudioServices } from '@/server/studio-services'
@@ -106,6 +107,9 @@ export default async function EstudioPage({
       showExamples={showExamples}
       // Laboratório do Multiplayer: só a equipe, pelo mesmo papel da conta.
       multiplayerLab={showExamples}
+      // MP-45: a aba "Jogar junto" da criança (Multiplayer aberto para as famílias e a chave
+      // "Abrir salas com os jogos que criou"). O servidor das salas decide de novo a cada sala.
+      multiplayerRooms={childMayOpenRooms(session, gam.body) ? 'child' : undefined}
       exampleFilesBaseUrl={studioExampleFilesBase()}
       showPythonCreation={canShowPythonCreation(
         tools.catalog === 'all' ? session?.role : undefined,

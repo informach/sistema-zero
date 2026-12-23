@@ -1,0 +1,53 @@
+{
+  "criacao-de-jogos-faisca-a02-p01": {
+    "O Dedé e a Debinha estão brincando de estátua.": "Quintal inteiro, com a Helena à esquerda e a Debinha a dois passos do Dedé.",
+    "a Debinha toca no ombro dele.": "Chegar nos dois. O contorno mostra o ombro do Dedé.",
+    "Ela chega perto…": "Corte com a Debinha já ao lado. Os pés dos dois ficam no quadro.",
+    "e ele pula!": "O dedo encosta no ombro e sai. Só então o Dedé pula, com as mãos dentro do quadro.",
+    "o que ele faz?": "Abrir de novo. Três segundos sem ninguém se mexer.",
+    "Tocou, aconteceu.": "Repetir o toque e o pulo de perto.",
+    "Não tocou, não acontece nada.": "A Debinha está longe e o Dedé fica parado.",
+    "Toque na bandeira verde": "Aproximar o jogo inteiro. O contorno fica na bandeira.",
+    "toque no gato.": "O contorno passa para o gato, com a câmera parada.",
+    "O que será que ele faz?": "Sem contorno. O gato fica parado até a troca de parte."
+  },
+  "criacao-de-jogos-faisca-a02-p02": {
+    "O gato que pulava com o toque": "O jogo pronto em cheio. A mão toca e o gato pula.",
+    "Olha a mesa vazia.": "Helena ao lado do Estúdio novo. O contorno mostra a mesa vazia.",
+    "Eu toco na bandeira verde": "Aproximar o palco. A mão toca a bandeira e o gato, e ele fica parado.",
+    "O que está faltando?": "Abrir para a mesa vazia. Dois segundos parados.",
+    "Ele fica na gaveta amarela": "Aproximar gavetas e mesa. Um contorno por vez.",
+    "o gato já está nele.": "Abrir para ver o gato do palco e o do bloco. O contorno passa de um para o outro.",
+    "Ele encaixa embaixo da mãozinha.": "Aproximar de novo e mostrar o encaixe.",
+    "O gato vai pular agora ou vai esperar?": "Blocos e palco no mesmo quadro. Três segundos sem destaque.",
+    "Vai esperar!": "Só depois da pausa, contornar o Ao tocar.",
+    "Agora é a sua vez!": "A mesa volta vazia. A mão monta os dois blocos, na ordem da fala.",
+    "Toque na bandeira verde e, depois, toque no gato.": "Aproximar o palco para a criança ver os dois toques e o pulo.",
+    "Toque em Verificar projeto.": "Ir até a faixa Objetivos do projeto sem deslocar o botão."
+  },
+  "criacao-de-jogos-faisca-a02-p03": {
+    "Tocou, pulou!": "Helena ao lado do Estúdio. A mão toca e o gato pula, sem som.",
+    "uma… duas!": "Helena em plano médio. As duas palmas acabam antes da pausa de três segundos.",
+    "Os sons moram na gaveta rosa": "Aproximar gavetas e mesa. A mão abre a gaveta da música.",
+    "ele encaixa embaixo do Pular.": "O Som sai da gaveta e encaixa.",
+    "agora são duas coisas.": "Contornar o Pular e, depois, o Som.",
+    "Que duas coisas": "Abrir para o palco. Três segundos sem contorno e sem som.",
+    "Ele pula e faz um som!": "Só depois da pausa, contornar um bloco em cada palavra.",
+    "Agora é a sua vez!": "Ao tocar e Pular já estão na mesa. A mão abre a gaveta rosa e toca no Som.",
+    "no gato. Funcionou?": "Palco de perto: o gato pula e, em seguida, a palma toca.",
+    "Toque em Verificar projeto.": "Ir até a faixa Objetivos do projeto sem deslocar o botão."
+  },
+  "criacao-de-jogos-faisca-a02-p04": {
+    "Mostra para mim a cara que você faz!": "Aproximar da Helena. Quatro segundos parados.",
+    "surpresa!": "O rosto da Helena de perto.",
+    "As carinhas moram na gaveta roxa.": "Do Estúdio inteiro para as gavetas.",
+    "Tem feliz, triste, brava e surpresa.": "O menu ocupa o quadro. Só a carinha falada ganha contorno.",
+    "aparecem outros sons": "Mesmo quadro. A mão abre o menu e sai antes do sino e do bicho.",
+    "Posso escolher qualquer um?": "Helena e Zappy, sem o Estúdio.",
+    "como vai ficar quando você tocar nele?": "Helena ao lado do Estúdio. Três segundos parados.",
+    "experimente outro som ou uma carinha.": "A mão abre e fecha o menu do Som e, depois, a gaveta roxa. Nada fica escolhido.",
+    "toque em Enviar meu projeto.": "Aproximar a barra de cima, com Recomeçar e Reduzir à vista.",
+    "conte como foi montar o seu jogo.": "A janela inteira. O contorno fica na pergunta e o botão Falar não ganha destaque.",
+    "Depois, toque em Enviar.": "Destacar e tocar o Enviar da janela, com a caixinha vazia."
+  }
+}

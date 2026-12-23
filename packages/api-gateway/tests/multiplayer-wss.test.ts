@@ -926,6 +926,7 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
     expect(multiplayer.service.retry?.maxRetries).toBe(0)
     expect(multiplayer.routes.map((route) => route.pathPattern).sort()).toEqual([
       '/multiplayer/v1/admissions/:requestId',
+      '/multiplayer/v1/admissions/:requestId/cancel',
       '/multiplayer/v1/guardian/admissions/:requestId/:verdict',
       '/multiplayer/v1/guardian/children/:profileId/admissions',
       '/multiplayer/v1/guardian/children/:profileId/trusted-links',
@@ -942,6 +943,7 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
       '/multiplayer/v1/rooms/:roomId/participants',
       '/multiplayer/v1/rooms/:roomId/participants/:profileId/kick',
       '/multiplayer/v1/rooms/:roomId/reports',
+      '/multiplayer/v1/rooms/:roomId/roster',
       '/multiplayer/v1/rooms/:roomId/seats',
     ])
     for (const route of multiplayer.routes) {
@@ -988,6 +990,8 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
       '/multiplayer/v1/guardian/children/:profileId/admissions',
       '/multiplayer/v1/guardian/children/:profileId/trusted-links',
       '/multiplayer/v1/rooms/:roomId/participants',
+      // MP-45: os lugares da sala, para quem tem lugar.
+      '/multiplayer/v1/rooms/:roomId/roster',
     ])
       expect(byPath.get(path)?.methods).toEqual(['GET'])
     for (const path of [
@@ -998,6 +1002,8 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
       '/multiplayer/v1/rooms/:roomId/participants/:profileId/kick',
       '/multiplayer/v1/invitations/resolve',
       '/multiplayer/v1/invitations/request',
+      // MP-45: quem pediu cancela o próprio pedido.
+      '/multiplayer/v1/admissions/:requestId/cancel',
     ]) {
       expect(byPath.get(path)?.methods).toEqual(['POST'])
       expect(byPath.get(path)?.maxBodyBytes).toBe(4096)
@@ -1006,9 +1012,76 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
     expect(multiplayer.socket.pathPrefix).toBe(MULTIPLAYER_SOCKET_PATH_PREFIX)
   })
 
-  test('o perfil infantil (aluno e crachá da escola) não alcança nenhuma rota do Multiplayer', () => {
+  test('MP-45: a criança (sessão de aluno) alcança só as rotas da sala que ela usa, cada uma com o método', () => {
+    const student: KidsSessionClaim = {
+      kind: 'student',
+      sessionId: randomUUID(),
+      deviceId: randomUUID(),
+      grantId: randomUUID(),
+    }
+    const room = randomUUID()
+    const allowed: readonly (readonly [string, string])[] = [
+      // Quem abre a sala do próprio jogo.
+      ['POST', '/multiplayer/v1/rooms'],
+      ['POST', `/multiplayer/v1/rooms/${room}/seats`],
+      ['POST', `/multiplayer/v1/rooms/${room}/connect`],
+      ['POST', `/multiplayer/v1/rooms/${room}/close`],
+      ['GET', `/multiplayer/v1/rooms/${room}/artifact`],
+      ['POST', `/multiplayer/v1/rooms/${room}/invitations`],
+      ['GET', `/multiplayer/v1/rooms/${room}/admissions`],
+      ['POST', `/multiplayer/v1/rooms/${room}/admissions/${room}/approve`],
+      ['POST', `/multiplayer/v1/rooms/${room}/admissions/${room}/deny`],
+      ['GET', `/multiplayer/v1/rooms/${room}/participants`],
+      ['POST', `/multiplayer/v1/rooms/${room}/participants/${room}/kick`],
+      // Quem é chamado.
+      ['POST', '/multiplayer/v1/invitations/resolve'],
+      ['POST', '/multiplayer/v1/invitations/request'],
+      ['GET', `/multiplayer/v1/admissions/${room}`],
+      ['POST', `/multiplayer/v1/admissions/${room}/cancel`],
+      ['GET', `/multiplayer/v1/rooms/${room}/roster`],
+      ['POST', `/multiplayer/v1/rooms/${room}/reports`],
+    ]
+    for (const [method, path] of allowed)
+      expect({ path, method, ok: kidsMayAccess(student, path, method, room) }).toEqual({
+        path,
+        method,
+        ok: true,
+      })
+    const refused: readonly (readonly [string, string])[] = [
+      // As rotas do responsável nunca são da criança.
+      ['GET', `/multiplayer/v1/guardian/children/${room}/admissions`],
+      ['GET', `/multiplayer/v1/guardian/children/${room}/trusted-links`],
+      ['POST', `/multiplayer/v1/guardian/admissions/${room}/approve`],
+      ['POST', `/multiplayer/v1/guardian/trusted-links/${room}/revoke`],
+      // Método trocado.
+      ['GET', '/multiplayer/v1/rooms'],
+      ['GET', `/multiplayer/v1/rooms/${room}/seats`],
+      ['POST', `/multiplayer/v1/rooms/${room}/artifact`],
+      ['POST', `/multiplayer/v1/rooms/${room}/roster`],
+      ['GET', `/multiplayer/v1/admissions/${room}/cancel`],
+      ['POST', `/multiplayer/v1/admissions/${room}`],
+      // Verbo fora da lista, caminho ambíguo e rota que não existe.
+      ['POST', `/multiplayer/v1/rooms/${room}/admissions/${room}/Approve`],
+      ['POST', `/multiplayer/v1/rooms/${room}/%2e%2e/close`],
+      ['POST', `/multiplayer/v1/rooms/${room}%2fclose`],
+      ['GET', '/multiplayer/v1/rooms/nao-e-uuid/roster'],
+      ['POST', '/multiplayer/internal/v1/drain'],
+      ['GET', `${MULTIPLAYER_SOCKET_PATH_PREFIX}/${NODE}/${room}`],
+    ]
+    for (const [method, path] of refused)
+      expect({ path, method, ok: kidsMayAccess(student, path, method, room) }).toEqual({
+        path,
+        method,
+        ok: false,
+      })
+    // O suporte na área da criança (só leitura) também não abre nem lê nada da sala.
+    const support: KidsSessionClaim = { kind: 'support', sessionId: randomUUID() }
+    for (const [method, path] of allowed)
+      expect(kidsMayAccess(support, path, method, room)).toBe(false)
+  })
+
+  test('o crachá da escola não alcança nenhuma rota do Multiplayer', () => {
     const claims: KidsSessionClaim[] = [
-      { kind: 'student', sessionId: randomUUID(), deviceId: randomUUID(), grantId: randomUUID() },
       {
         kind: 'school',
         sessionId: randomUUID(),

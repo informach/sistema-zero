@@ -69,6 +69,57 @@ python -B scripts/cursos/estudio/receita_oi_gato_final.py
 bun scripts/cursos/estudio/producao.ts lote criacao-de-jogos-faisca/criacao-de-jogos-faisca-a01-p04 1
 ```
 
+### Toca que eu pulo · a aula inteira (a02-p01 a p04)
+
+[Pacote editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-2-2026-12-23T17-29-57-697Z-ba11fc.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-2-2026-12-23T17-29-57-697Z-ba11fc.pt-BR.vtt) · [Notas de câmera](aula-02.camera.json) · [Receita](../../../../../scripts/cursos/estudio/receita_toca_que_eu_pulo.py)
+
+É um MP4 só, com 6.211 quadros (03:27,03), e 3 s entre uma parte e outra: 45 quadros no fim de cada parte e 45 no começo da seguinte. Na plataforma entra um vídeo por parte, e os quatro ficam guardados no pacote.
+
+| Parte | Começa em | Quadros | Voz da Helena | Pausas para a criança (tempo da parte) |
+| --- | --- | --- | --- | --- |
+| 1 · Estátua! | 00:00,00 | 1.216 | `voz-547b24544154a48598a5993d` | 3 s em 00:20,11 |
+| 2 · Tocou, pulou | 00:40,53 | 1.796 | `voz-d42f68ab2e454bc735eb40eb` | 2 s em 00:13,93 e 3 s em 00:40,59 |
+| 3 · Tocou, fez um som | 01:40,40 | 1.411 | `voz-234940a06230e38221b4f579` | 3 s em 00:08,42 e 3 s em 00:30,07 |
+| 4 · A resposta é sua | 02:27,43 | 1.788 | `voz-0641458fdf003e5e3aa9ec75` | 4 s em 00:07,62 e 3 s em 00:37,43 |
+
+O Dedé fala na parte 1 (`fala-dede-toca-1`) e o Zappy na parte 4 (`fala-zappy-toca-1`). A parte 1 termina na pergunta “O que será que ele faz?”, sem pausa própria: a troca de parte já dá o tempo de pensar.
+
+A arte própria sai de [`arte_toca_que_eu_pulo.py`](../../../../../scripts/cursos/estudio/arte_toca_que_eu_pulo.py): os blocos Som e Carinha, os dois menus e os contornos. O som da palma dentro do jogo é o efeito `palma-do-jogo`; `palma` é só para quem bate palma em cena. A cara de surpresa da Helena fica até o corte com `boca='O'` no gesto. Cada filme aceita até 2.000 objetos SVG, e um Estúdio inteiro usa centenas: a parte 4 usa a mesma tela em mais de uma explicação.
+
+```bash
+python -B scripts/cursos/estudio/receita_toca_que_eu_pulo.py          # ou só uma parte: ... 3
+bun scripts/cursos/estudio/producao.ts montar criacao-de-jogos-faisca/criacao-de-jogos-faisca-a02-p01
+bun scripts/cursos/estudio/producao.ts filme criacao-de-jogos-faisca/criacao-de-jogos-faisca-a02-p01
+bun scripts/cursos/estudio/unidade.ts unir criacao-de-jogos-faisca 2   # as quatro partes num MP4
+```
+
+Feche o roteiro e rode o gerador antes de filmar: mudar uma linha dele pede os quatro filmes de novo.
+
+### O caminho da estrela · aula única (a03-p01 a p04)
+
+[Pacote editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T17-42-30-581Z-d48051.zip) · [Legendas revisadas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-3-2026-12-23T17-42-30-581Z-d48051.pt-BR.vtt) · [Notas de câmera](aula-03.camera.json) · [Receita](../../../../../scripts/cursos/estudio/receita_estrela.py)
+
+O MP4 reúne 5.652 quadros a 30 fps (03:08,400). Para separar as partes, corte na troca de imagem indicada abaixo. Os 45 quadros de margem em cada lado do corte já somam os três segundos pedidos.
+
+| Parte | Início no MP4 | Quadro inicial (base zero) | Tomada da Helena | Esperas para responder na parte |
+| --- | --- | --- | --- | --- |
+| 1 · Um passo de cada vez | 00:00,000 | 0 | `voz-8842ffda80ff86645f7b95b1` | 3 s em 00:18,36 |
+| 2 · Uma casa de cada vez | 00:38,833 | 1165 | `voz-a61c5f5927ae0546467237b5` | 3 s em 00:23,71 |
+| 3 · A seta que sobe | 01:28,367 | 2651 | `voz-6e6171b763d253952c6df431` | 3 s em 00:08,07 e 2 s em 00:33,16 |
+| 4 · Outro caminho | 02:18,700 | 4161 | `voz-9b42aeebd42c9d6763e24a1a` | 3 s em 00:13,09 |
+
+A Debinha fala na primeira parte (`fala-debinha-estrela-1`). O caminho azul é direita, direita, cima. Na quarta parte ela mostra o outro caminho em laranja pontilhado. No jogo, trocar só a primeira seta deixa o gato acima e à esquerda da estrela. Depois de observar onde ele parou, a criança vê a troca da última seta e o novo teste. Cima, direita, direita também funciona. O recado no envio é opcional.
+
+Abra o ZIP pelo EdiAula e use **Editar no EdiSVG** para ajustar cada uma das quatro cenas. Para reproduzir a gravação em outra máquina, atualize também o repositório privado de produção. A receita usa os tempos dessas tomadas. Ao trocar uma fala, confira os tempos de toques e de câmera antes de renderizar.
+
+```bash
+python -B scripts/cursos/estudio/insumos.py
+python -B scripts/cursos/estudio/receita_estrela.py
+bun test docs/aulas-interativas-tecnico/qa/o-caminho-da-estrela-producao.test.ts
+bun scripts/cursos/estudio/unidade.ts lote criacao-de-jogos-faisca 3
+bun scripts/cursos/estudio/unidade.ts unir criacao-de-jogos-faisca 3
+```
+
 ## Ensaio antes da voz
 
 O ensaio monta o clipe com o tempo estimado da fala. O filme dele é mudo e serve para conferir desenho, gesto e câmera antes de gastar uma gravação.
@@ -89,7 +140,7 @@ bun scripts/cursos/estudio/producao.ts filme-mudo criacao-de-jogos-faisca/criaca
 6. **O toque é o gesto principal.** Um toque na gaveta, outro no bloco, e ele encaixa sozinho. A mão só arrasta em De novo, de novo!: na parte 2, o Pular entra no Repetir (e também entra com um toque), e na parte 4, o sino.
 7. **A mão chega antes da palavra que nomeia** e toca junto dela. Se os toques não couberem na frase, a montagem abre um silêncio; o gesto não acelera. Depois sai de cima, para o bloco encaixado ficar à vista.
 8. **A tela começa inteira**, a câmera aproxima para o gesto e volta para o palco na hora da pergunta.
-9. **Uma pergunta por vez, e a resposta depois da pausa.** Nada entra entre a pergunta e a pausa: outra ordem ali parece ser a resposta. O gesto da criança vai dentro do pedido (“Aponta para onde ele precisa ir!”). Se existe uma resposta certa, a Helena diz qual é depois da pausa, com o destaque na tela. Na tomada de voz, confira se a pergunta soa como pergunta.
+9. **Uma pergunta por vez, e a resposta depois da pausa.** Nada entra entre a pergunta e a pausa: outra ordem ali parece ser a resposta. O gesto da criança vai dentro do pedido (“Aponta para onde ele precisa ir!”). Se existe uma resposta certa, a Helena diz qual é depois da pausa, com o destaque na tela. Se a pergunta fecha o vídeo, a troca de parte já é a pausa. Na tomada de voz, confira se a pergunta soa como pergunta.
 10. **O envio funciona com e sem voz.** A janela pergunta “Como foi montar o seu jogo?”, e a resposta é opcional. O botão Falar só existe com autorização da família: não prometa o microfone. A legenda e o desenho distinguem Enviar meu projeto do Enviar da janela.
 11. **Quem está escondido some num corte** (`firme` na composição), mesmo quando a câmera anda devagar.
 
@@ -125,7 +176,7 @@ O bloco ensina a usar a página no momento em que a criança encontra cada coisa
 ```bash
 python docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/conferir.py
 bun docs/aulas-interativas-tecnico/qa/gerar-faixa-faisca-cena-viva.ts     # storyboards, manifestos, roteiros e vozes
-bun test docs/aulas-interativas-tecnico/qa/faixa-faisca-cena-viva.test.ts docs/aulas-interativas-tecnico/qa/oi-gato-producao.test.ts
+bun test docs/aulas-interativas-tecnico/qa/faixa-faisca-cena-viva.test.ts docs/aulas-interativas-tecnico/qa/oi-gato-producao.test.ts docs/aulas-interativas-tecnico/qa/toca-que-eu-pulo-producao.test.ts
 ```
 
 O teste dos passos leva cerca de um minuto e guarda uma foto de cada parte em `.cache/estudio-aulas/passos-cena-viva`:

@@ -63,7 +63,8 @@ export function merge(
 export function reconcile(base: any, edit: any, next: any) {
   const conflicts: string[] = []
   const changedVoice = base.artboards[0].production.source !== next.artboards[0].production.source
-  if (changedVoice && edit.artboards[0].production.overrides.length)
+  const mouths = (p: any) => JSON.stringify(p.artboards[0].production.overrides)
+  if (changedVoice && mouths(edit) !== mouths(base))
     conflicts.push('Voz alterada. Rever intervalos de boca.')
   const project = merge(base, edit, next, 'projeto', conflicts)
   if (conflicts.length)
