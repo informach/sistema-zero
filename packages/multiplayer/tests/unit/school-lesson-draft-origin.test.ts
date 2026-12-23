@@ -5,6 +5,7 @@ import { compileSavedMultiplayerProject } from '@sistemazero/studio/multiplayer-
 import { familyProject } from '../../../studio/tests/multiplayer/fixtures'
 import { RoomOriginRequestSchema } from '../../src/application/rooms/room-origin-request'
 import type { MultiplayerActor } from '../../src/domain/actor'
+import type { SchoolPlay } from '../../src/domain/ports/school-play.port'
 import { RoomOriginRouter } from '../../src/infrastructure/origin/room-origin.router'
 import { SavedProjectArtifacts } from '../../src/infrastructure/origin/saved-project-artifacts'
 import { SchoolLessonDraftResolver } from '../../src/infrastructure/origin/school-lesson-draft.resolver'
@@ -28,6 +29,27 @@ import {
 const SCHOOL = '11111111-1111-4111-a111-111111111111'
 const LESSON = '88888888-8888-4888-a888-888888888888'
 const BLOCK = '99999999-9999-4999-a999-999999999999'
+const CLASS_A = '22222222-2222-4222-a222-222222222222'
+
+/** O serviço das escolas de mentira: a turma de agora de cada aluno (ou o motivo de não jogar). */
+function schoolOf(answer: 'class-a' | 'switched_off' | 'session_ended' = 'class-a') {
+  const asked: string[] = []
+  const play: SchoolPlay = {
+    async standing({ profileId }) {
+      asked.push(profileId)
+      return answer === 'class-a'
+        ? {
+            allowed: true,
+            classId: CLASS_A,
+            className: '5º A',
+            label: 'Bruno T.',
+            sessionEndsAt: new Date(Date.now() + 3_600_000).toISOString(),
+          }
+        : { allowed: false, reason: answer }
+    },
+  }
+  return { play, asked }
+}
 const now = () => new Date('2026-12-23T12:00:00.000Z')
 
 const stops: (() => Promise<void>)[] = []
@@ -75,6 +97,7 @@ function setup(
     draftOf?: string
     tamper?: (draft: SealedLessonDraft) => void
     artifacts?: SavedProjectArtifacts
+    school?: SchoolPlay | null
   } = {},
 ) {
   const actor = options.actor ?? pupil()
@@ -89,6 +112,7 @@ function setup(
     kernelHash: COMMITTED_KERNEL_HASH,
     compile: compileSavedMultiplayerProject,
     artifacts,
+    ...(options.school === null ? {} : { school: options.school ?? schoolOf().play }),
   })
   const request = schoolLessonDraftRequest(storage.base, draft, { lessonId: LESSON })
   return { actor, draft, storage, artifacts, resolver, request }
@@ -132,6 +156,37 @@ describe('origem "rascunho da aula da escola": só o do próprio aluno, conferid
       })
       expect(s.storage.reads).toEqual([])
     }
+  })
+
+  test('fora da turma de agora (combinado desligado, sessão acabada, sem o serviço) nada é copiado', async () => {
+    for (const [school, reason] of [
+      [schoolOf('switched_off').play, 'SPACE_FORBIDDEN'],
+      [schoolOf('session_ended').play, 'ACCESS_ENDED'],
+      [null, 'SERVICE_UNAVAILABLE'],
+    ] as const) {
+      const s = setup({ school })
+      expect(await s.resolver.resolve({ actor: s.actor, origin: s.request, now: now() })).toEqual({
+        ok: false,
+        reason,
+      })
+      expect(s.storage.reads).toEqual([])
+    }
+  })
+
+  test('o projeto de casa ("Guardado na sua conta") nunca é lido por esta origem', async () => {
+    const s = setup()
+    // O endereço assinado da cópia selada do projeto salvo na conta do próprio aluno.
+    const home = `${s.storage.base}creations/${s.actor.subjectId}/studio/projeto-de-casa/sealed.json.gz?X-Amz-Signature=assinado`
+    for (const origin of [
+      { ...s.request, source: { url: home } },
+      { ...s.request, parts: s.request.parts.map((part) => ({ ...part, url: home })) },
+    ])
+      expect(await s.resolver.resolve({ actor: s.actor, origin, now: now() })).toEqual(closed)
+    // A forma do projeto salvo nunca entra pela origem da escola.
+    expect(
+      RoomOriginRequestSchema.safeParse({ ...s.request, projectId: 'projeto-de-casa' }).success,
+    ).toBe(false)
+    expect(s.storage.reads).toEqual([])
   })
 
   test('o rascunho de outro aluno não abre, nem com os endereços assinados, antes da rede', async () => {
@@ -200,6 +255,7 @@ describe('origem "rascunho da aula da escola": só o do próprio aluno, conferid
     expect(result.room.origin).toEqual({
       kind: 'school-lesson-draft',
       institutionId: SCHOOL,
+      classId: CLASS_A,
       lessonId: LESSON,
       blockId: BLOCK,
       revision: s.draft.revision,
@@ -234,6 +290,7 @@ describe('origem "rascunho da aula da escola": só o do próprio aluno, conferid
     expect(JSON.parse(roomOriginKey(result.room.origin))).toEqual([
       'school-lesson-draft',
       SCHOOL,
+      CLASS_A,
       s.actor.subjectId,
       LESSON,
       BLOCK,

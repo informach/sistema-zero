@@ -256,7 +256,8 @@ export class RoomService {
     if (
       (origin.kind === 'school-lesson-draft') !== Boolean(decision.school) ||
       (origin.kind === 'school-lesson-draft' &&
-        decision.school?.institutionId !== origin.institutionId)
+        (decision.school?.institutionId !== origin.institutionId ||
+          decision.school?.classId !== origin.classId))
     )
       return refuse('HOSTING_UNAVAILABLE')
     const author = roomOriginAuthor(origin)

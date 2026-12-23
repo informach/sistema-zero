@@ -62,6 +62,7 @@ test('o autor sai da origem nos dois tipos, com os ids normalizados', () => {
 const draft = {
   kind: 'school-lesson-draft',
   institutionId: '44444444-4444-4444-a444-444444444444',
+  classId: '77777777-7777-4777-a777-777777777777',
   lessonId: '55555555-5555-4555-a555-555555555555',
   blockId: '66666666-6666-4666-a666-666666666666',
   revision: 3,
@@ -75,7 +76,7 @@ test('o rascunho da aula da escola recusa campo a mais, conta, público e revis�
   expect(RoomOriginSchema.safeParse({ ...draft, accountId: draft.profileId }).success).toBe(false)
   expect(RoomOriginSchema.safeParse({ ...draft, audience: 'kids' }).success).toBe(false)
   expect(RoomOriginSchema.safeParse({ ...draft, projectId: 'abc' }).success).toBe(false)
-  for (const field of ['institutionId', 'lessonId', 'blockId', 'profileId'] as const) {
+  for (const field of ['institutionId', 'classId', 'lessonId', 'blockId', 'profileId'] as const) {
     expect(RoomOriginSchema.safeParse({ ...draft, [field]: 'não-é-uuid' }).success).toBe(false)
     const { [field]: _gone, ...without } = draft
     expect(RoomOriginSchema.safeParse(without).success).toBe(false)

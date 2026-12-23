@@ -87,6 +87,8 @@ export class RegisteredPublications implements RoomOriginResolver {
  * da sessão do crachá, recusa como a fonte real.
  */
 export class RegisteredSchoolDrafts implements RoomOriginResolver {
+  /** A turma de agora de cada aluno (a fonte real pergunta ao serviço das escolas). */
+  constructor(private readonly classOf: (profileId: string) => string | null = () => null) {}
   request(overrides: { lessonId?: string; blockId?: string; revision?: number } = {}) {
     return {
       kind: 'school-lesson-draft' as const,
@@ -106,12 +108,15 @@ export class RegisteredSchoolDrafts implements RoomOriginResolver {
     if (origin.kind !== 'school-lesson-draft' || !origin.lessonId || !origin.blockId)
       return { ok: false, reason: 'OWNERSHIP_UNRESOLVED' }
     if (!actor.school) return { ok: false, reason: 'HOSTING_UNAVAILABLE' }
+    const classId = this.classOf(actor.subjectId.toLowerCase())
+    if (!classId) return { ok: false, reason: 'SPACE_FORBIDDEN' }
     return {
       ok: true,
       room: {
         origin: {
           kind: 'school-lesson-draft',
           institutionId: actor.school.institutionId,
+          classId,
           lessonId: origin.lessonId.toLowerCase(),
           blockId: origin.blockId.toLowerCase(),
           revision: origin.revision ?? 1,

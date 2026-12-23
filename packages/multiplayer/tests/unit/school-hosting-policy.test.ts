@@ -60,9 +60,10 @@ const origin = (profileId: string): RoomOrigin => ({
   audience: 'kids',
 })
 /** O rascunho do bloco do Estúdio da aula (Multiplayer na escola). */
-const draftOrigin = (profileId: string, institutionId = SCHOOL): RoomOrigin => ({
+const draftOrigin = (profileId: string, institutionId = SCHOOL, classId = CLASS_A): RoomOrigin => ({
   kind: 'school-lesson-draft',
   institutionId,
+  classId,
   lessonId: '88888888-8888-4888-a888-888888888888',
   blockId: '99999999-9999-4999-a999-999999999999',
   revision: 3,
@@ -400,6 +401,19 @@ describe('a regra de entrada na sala da turma', () => {
         }),
       ).toEqual({ allowed: false, reason })
     }
+    // A cópia de outra turma (o aluno mudou de turma depois de copiar): a sala não nasce.
+    const moved = new SchoolHostingPolicy({
+      base: familyPolicy(),
+      school: playWith(allowed()).play,
+    })
+    expect(
+      await moved.authorizeRoom({
+        actor: schoolActor(BRUNO),
+        origin: draftOrigin(BRUNO, SCHOOL, CLASS_B),
+        language: 'javascript',
+        now: NOW,
+      }),
+    ).toEqual({ allowed: false, reason: 'SPACE_FORBIDDEN' })
     const none = new SchoolHostingPolicy({ base: familyPolicy() })
     expect(
       await none.authorizeRoom({

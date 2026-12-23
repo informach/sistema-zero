@@ -95,7 +95,10 @@ async function setup() {
   // A sala da turma nasce do rascunho do bloco do Estúdio da aula (origem `school-lesson-draft`),
   // pela regra da escola de verdade: a turma de agora e o apelido do crachá.
   const policy: HostingPolicy = schoolPolicy
-  const drafts = new RegisteredSchoolDrafts()
+  const drafts = new RegisteredSchoolDrafts((profileId) => {
+    const standing = school.standings.get(profileId)
+    return standing?.allowed ? standing.classId : null
+  })
   const processId = randomUUID()
   const roomsService = roomService(rig, { publications: drafts, policy, processId })
   const invitations = new InvitationService({

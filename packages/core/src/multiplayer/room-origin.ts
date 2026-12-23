@@ -10,11 +10,12 @@ import { PublicationBindingSchema } from './publication-binding'
  *   numa revisão exata e com o SHA-256 do manifesto selado. É o laboratório online da equipe.
  * - `publication`: o vínculo da publicação, inteiro e sem mudança (`PublicationBinding`), para a
  *   revisão retida da MP-27.
- * - `school-lesson-draft` (Multiplayer na escola, aprovado em 23/12/2026): o rascunho do bloco do
- *   Estúdio da aula, guardado no tablet da escola pela sessão do crachá. Leva a escola, a aula, o
- *   bloco, a revisão confirmada do rascunho, o SHA-256 do manifesto selado e o perfil do aluno. O
- *   aluno da escola não tem conta: o perfil é o autor (e a "conta" do slot), sempre no público Kids.
- *   O projeto de casa nunca vira sala da escola, e este rascunho nunca vira sala da família.
+ * - `school-lesson-draft` (Multiplayer na escola, aprovado em 23/12/2026): a cópia selada do
+ *   rascunho do bloco do Estúdio da aula, tirada no momento de abrir a sala. Leva a escola, a turma,
+ *   a aula, o bloco, a revisão confirmada do rascunho, o SHA-256 do manifesto selado e o perfil do
+ *   aluno. A sala nunca relê o rascunho vivo: editar depois não muda a partida. O aluno da escola não
+ *   tem conta: o perfil é o autor (e a "conta" do slot), sempre no público Kids. O projeto de casa
+ *   nunca vira sala da escola, e este rascunho nunca vira sala da família.
  *
  * Contrato estrutural: a forma não prova autoria nem concede hospedagem. Quem confere a cópia, o
  * dono e o direito é o serviço de salas.
@@ -41,6 +42,7 @@ export const PublicationRoomOriginSchema = z.strictObject({
 export const SchoolLessonDraftRoomOriginSchema = z.strictObject({
   kind: z.literal('school-lesson-draft'),
   institutionId: IdentityUuidSchema,
+  classId: IdentityUuidSchema,
   lessonId: IdentityUuidSchema,
   blockId: IdentityUuidSchema,
   revision: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),

@@ -247,6 +247,17 @@ export function createApplication(
         })
       : undefined
   const captureWorld3dCollisionMap = worldMaps?.port()
+  // Multiplayer na escola (23/12/2026): a regra da escola por cima da da família. A turma de agora do
+  // aluno do crachá vem do serviço das escolas (token do par); sem ele, o aluno da escola não joga.
+  const schoolPlay =
+    overrides.school ??
+    (env.MP_INSTITUTIONS_URL && env.MP_SCHOOL_TOKEN
+      ? new InstitutionsSchoolPlay({
+          institutionsUrl: new URL(env.MP_INSTITUTIONS_URL),
+          token: env.MP_SCHOOL_TOKEN,
+          onUnavailable: (name) => log('policy.institutions_unavailable', { name }),
+        })
+      : undefined)
   const sealedSource = env.MP_SAVED_PROJECT_STORAGE_BASE_URL
     ? {
         storageBase: new URL(env.MP_SAVED_PROJECT_STORAGE_BASE_URL),
@@ -271,20 +282,10 @@ export function createApplication(
   const schoolLessonDraft = sealedSource
     ? new SchoolLessonDraftResolver({
         ...sealedSource,
+        ...(schoolPlay ? { school: schoolPlay } : {}),
         onUnavailable: (name) => log('origin.school_lesson_draft_unavailable', { name }),
       })
     : undefined
-  // Multiplayer na escola (23/12/2026): a regra da escola por cima da da família. A turma de agora do
-  // aluno do crachá vem do serviço das escolas (token do par); sem ele, o aluno da escola não joga.
-  const schoolPlay =
-    overrides.school ??
-    (env.MP_INSTITUTIONS_URL && env.MP_SCHOOL_TOKEN
-      ? new InstitutionsSchoolPlay({
-          institutionsUrl: new URL(env.MP_INSTITUTIONS_URL),
-          token: env.MP_SCHOOL_TOKEN,
-          onUnavailable: (name) => log('policy.institutions_unavailable', { name }),
-        })
-      : undefined)
   const schoolPolicy = new SchoolHostingPolicy({
     base: overrides.policy ?? hostingPolicyOf(env, log),
     ...(schoolPlay ? { school: schoolPlay } : {}),

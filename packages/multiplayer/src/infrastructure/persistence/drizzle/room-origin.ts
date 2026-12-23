@@ -27,12 +27,14 @@ export function roomOriginOf(room: Room): RoomOrigin {
       !room.schoolLessonId ||
       !room.schoolBlockId ||
       !room.schoolInstitutionId ||
+      !room.schoolClassId ||
       !room.sourceHash
     )
-      throw new Error('Sala do rascunho da aula sem a escola, a aula, o bloco ou a cópia.')
+      throw new Error('Sala do rascunho da aula sem a escola, a turma, a aula, o bloco ou a cópia.')
     return {
       kind: 'school-lesson-draft',
       institutionId: room.schoolInstitutionId,
+      classId: room.schoolClassId,
       lessonId: room.schoolLessonId,
       blockId: room.schoolBlockId,
       revision: Number(room.revision),
@@ -63,7 +65,8 @@ export function roomOriginOf(room: Room): RoomOrigin {
 
 /**
  * As colunas da origem para gravar a sala (as dos outros tipos ficam nulas). A escola do rascunho da
- * aula é a da turma da sala (`school_institution_id`, gravada com a decisão da regra).
+ * aula e a turma são as da sala (`school_institution_id` e `school_class_id`, gravadas com a decisão
+ * da regra, que confere que são as mesmas da origem).
  */
 export function roomOriginColumns(origin: RoomOrigin, ownershipReceiptHash: string | null) {
   if (origin.kind === 'saved-project')
@@ -124,6 +127,7 @@ export function roomOriginKey(origin: RoomOrigin): string {
     return JSON.stringify([
       'school-lesson-draft',
       origin.institutionId,
+      origin.classId,
       origin.profileId,
       origin.lessonId,
       origin.blockId,

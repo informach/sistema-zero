@@ -7,6 +7,7 @@ import type { SchoolLessonDraftRoomRequest } from '@sistemazero/multiplayer-clie
 import type { SavedProjectRules } from '@sistemazero/studio/multiplayer-saved-project'
 import type { MultiplayerActor } from '../../domain/actor'
 import type { RoomOriginResolution } from '../../domain/ports/room-origin-resolver.port'
+import { type SchoolPlay, SchoolPlayUnavailable } from '../../domain/ports/school-play.port'
 import { compileSealedOrigin, SAVED_PROJECT_RESOLVE_TIMEOUT_MS } from './saved-project.resolver'
 import type { SavedProjectArtifacts } from './saved-project-artifacts'
 import {
@@ -20,13 +21,18 @@ import {
 const unresolved: RoomOriginResolution = { ok: false, reason: 'OWNERSHIP_UNRESOLVED' }
 
 /**
- * Multiplayer na escola (origem `school-lesson-draft`, aprovada em 23/12/2026): o rascunho do bloco
- * do Estúdio da aula que o aluno guarda no tablet da escola, na revisão confirmada. O BFF do tablet
+ * Multiplayer na escola (origem `school-lesson-draft`, aprovada em 23/12/2026): a CÓPIA SELADA do
+ * rascunho do bloco do Estúdio da aula que o aluno guarda no tablet da escola, na revisão confirmada,
+ * tirada no momento de abrir. Depois de aberta, a sala nunca relê o rascunho vivo: o projeto e as
+ * regras conferidos ficam na memória do processo e na cópia durável da sala (retomada), e editar o
+ * rascunho não muda a partida em andamento. O projeto de casa ("Guardado na sua conta") nunca é lido
+ * por esta origem: as chaves só existem no endereço dos rascunhos da aula. O BFF do tablet
  * pede ao Members a versão confirmada do rascunho (pela sessão do crachá) e assina os endereços; o
  * serviço confere aqui que o rascunho é do próprio aluno ANTES de ler e compilar.
  *
  * - Só a sessão do crachá: a escola e o perfil são os da sessão (nunca do corpo). Fora dela, o
- *   rascunho da aula não abre sala nenhuma.
+ *   rascunho da aula não abre sala nenhuma. A turma é a de agora do aluno (o serviço das escolas),
+ *   conferida antes de ler qualquer byte; sem ela, nada é copiado.
  * - As chaves saem só daqui: o perfil da sessão, a geração do armazenamento, o bloco do Estúdio da
  *   aula e a revisão (e, em cada parte, o hash e a revisão em que subiu). O endereço assinado tem de
  *   ser exatamente o da chave derivada, na base configurada; o de outra pessoa nunca bate.
@@ -47,6 +53,11 @@ export class SchoolLessonDraftResolver {
       kernelHash: string
       compile: (raw: unknown, kernelHash: string, signal: AbortSignal) => Promise<SavedProjectRules>
       artifacts: SavedProjectArtifacts
+      /**
+       * A turma de agora do aluno (o serviço das escolas). Sem ela, o rascunho da aula não abre: a
+       * cópia só é tirada para a turma do aluno.
+       */
+      school?: SchoolPlay
       /** O motivo da recusa da cópia, só o nome do erro (endereços assinados não vão ao log). */
       onUnavailable?: (name: string) => void
     },
@@ -67,6 +78,26 @@ export class SchoolLessonDraftResolver {
     if (!school) return { ok: false, reason: 'HOSTING_UNAVAILABLE' }
     if (input.signal?.aborted) return unresolved
     const profileId = input.actor.subjectId.toLowerCase()
+    // A turma de agora do aluno, ANTES de ler qualquer byte: a cópia é da turma dele.
+    if (!this.deps.school) return { ok: false, reason: 'SERVICE_UNAVAILABLE' }
+    let classId: string
+    try {
+      const standing = await this.deps.school.standing({
+        institutionId: school.institutionId,
+        profileId,
+        sessionId: school.sessionId,
+      })
+      if (!standing.allowed)
+        return {
+          ok: false,
+          reason: standing.reason === 'session_ended' ? 'ACCESS_ENDED' : 'SPACE_FORBIDDEN',
+        }
+      classId = standing.classId.toLowerCase()
+    } catch (error) {
+      if (error instanceof SchoolPlayUnavailable)
+        return { ok: false, reason: 'SERVICE_UNAVAILABLE' }
+      throw error
+    }
     const blockId = request.blockId.toLowerCase()
     let mainUrl: string
     const partUrls = new Map<string, { url: string; bytes: number }>()
@@ -139,6 +170,7 @@ export class SchoolLessonDraftResolver {
     const origin: SchoolLessonDraftRoomOrigin = {
       kind: 'school-lesson-draft',
       institutionId: school.institutionId,
+      classId,
       lessonId: request.lessonId.toLowerCase(),
       blockId,
       revision: request.revision,

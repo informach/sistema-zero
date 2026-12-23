@@ -32,10 +32,10 @@ const refused = (reason: Extract<HostingDecision, { allowed: false }>['reason'])
  *   reconferir; a reconferência é a cada 5 min. A sala da turma reconfere pelo autor COM a sessão
  *   que ele guardou no lugar: o tempo do tablet dele acabando fecha a sala (como o tempo do dia da
  *   criança na família).
- * - **Abrir sala:** o aluno da escola abre só com o rascunho do bloco do Estúdio da aula
- *   (`school-lesson-draft`, aprovado em 23/12/2026), que é dele (perfil e escola da sessão do
- *   crachá), com a turma de agora (matrícula ativa, combinado ligado e sessão aberta). A sala nasce
- *   com essa turma. O projeto de casa e a publicação nunca abrem sala na escola, e o rascunho da aula
+ * - **Abrir sala:** o aluno da escola abre só com a cópia selada do rascunho do bloco do Estúdio
+ *   da aula (`school-lesson-draft`, aprovado em 23/12/2026), que é dele (perfil e escola da sessão
+ *   do crachá) e da turma de agora dele (matrícula ativa, combinado ligado e sessão aberta). A sala
+ *   nasce com essa turma. O projeto de casa e a publicação nunca abrem sala na escola, e o rascunho da aula
  *   nunca abre sala fora dela.
  * - Serviço das escolas fora (ou sem a configuração): indisponível, nunca liberado.
  */
@@ -67,11 +67,12 @@ export class SchoolHostingPolicy implements HostingPolicy {
       origin.institutionId !== actor.school.institutionId
     )
       return refused('HOSTING_UNAVAILABLE')
-    // A sala nasce com a turma de agora do aluno (quem é dela entra; o resto, não).
+    // A sala nasce com a turma da cópia, que tem de ser a turma de agora do aluno (quem é dela
+    // entra; o resto, não).
     return this.standing(
       { institutionId: actor.school.institutionId, profileId: actor.subjectId },
       actor.school.sessionId,
-      null,
+      { institutionId: origin.institutionId, classId: origin.classId },
       input.now,
     )
   }
@@ -177,14 +178,11 @@ export class SchoolHostingPolicy implements HostingPolicy {
     }
   }
 
-  /**
-   * A turma de agora de quem pede e o prazo do lugar. `room` é a turma da sala (só a mesma entra);
-   * `null` na abertura, quando a sala nasce com a turma de agora.
-   */
+  /** A turma de agora de quem pede e o prazo do lugar. `room` é a turma da sala (só a mesma entra). */
   private async standing(
     who: { institutionId: string; profileId: string },
     sessionId: string,
-    room: SchoolRoomScope | null,
+    room: SchoolRoomScope,
     now: Date,
   ): Promise<HostingDecision> {
     const play = this.deps.school
@@ -203,7 +201,7 @@ export class SchoolHostingPolicy implements HostingPolicy {
     if (!standing.allowed)
       return refused(standing.reason === 'session_ended' ? 'ACCESS_ENDED' : 'SPACE_FORBIDDEN')
     const mine = { institutionId: who.institutionId.toLowerCase(), classId: standing.classId }
-    if (room !== null && !schoolRoomAdmits(room, mine)) return refused('SPACE_FORBIDDEN')
+    if (!schoolRoomAdmits(room, mine)) return refused('SPACE_FORBIDDEN')
     const ends = Date.parse(standing.sessionEndsAt)
     const at = now.getTime()
     if (!(ends > at)) return refused('ACCESS_ENDED')
