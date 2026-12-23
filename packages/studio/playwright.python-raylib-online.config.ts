@@ -39,8 +39,15 @@ export default defineConfig({
       use: {
         ...devices['Desktop Firefox'],
         viewport: { width: 1280, height: 1400 },
-        // O isolamento de site do Firefox de mesa (`playwright.config.ts`).
-        launchOptions: { firefoxUserPrefs: { 'fission.webContentIsolationStrategy': 1 } },
+        // O isolamento de site do Firefox de mesa e o WebGL por software do runner sem placa de
+        // vídeo (`playwright.config.ts`): sem `webgl.force-enabled`, o Firefox sem tela recusa o
+        // WebGL2 que o Raylib precisa ("AllowWebgl2:false"), e o jogo não desenha nada.
+        launchOptions: {
+          firefoxUserPrefs: {
+            'fission.webContentIsolationStrategy': 1,
+            'webgl.force-enabled': true,
+          },
+        },
       },
     },
   ],
