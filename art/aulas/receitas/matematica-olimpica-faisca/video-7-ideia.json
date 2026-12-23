@@ -27,7 +27,7 @@
       },
       "ate": {
         "fala": "vamos testar",
-        "offset": -0.05,
+        "offset": 0.04,
         "vez": 1
       }
     }
@@ -335,7 +335,7 @@
       },
       "ate": {
         "fala": "vamos testar",
-        "offset": -0.05,
+        "offset": 0.04,
         "vez": 1
       },
       "zoom": 1,
@@ -373,7 +373,7 @@
       "alvo": "foguete",
       "de": {
         "fala": "vamos testar",
-        "offset": -0.05,
+        "offset": 0.04,
         "vez": 1
       },
       "ate": {
