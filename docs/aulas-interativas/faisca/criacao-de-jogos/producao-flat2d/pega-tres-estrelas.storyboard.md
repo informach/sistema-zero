@@ -6,19 +6,20 @@ Fala: [roteiro](../roteiros/pega-tres-estrelas.md). Voz da Helena: [helena-video
 
 ## Clipe criacao-de-jogos-faisca-a06-p01 · O combinado do jogo
 
-Duração estimada: 40 s (pela fala) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `quintal`
+Duração estimada: 48 s (pela fala) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `quintal`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “uma brincadeira com estrelas de papel.” | conjunto | Quintal com três estrelas de papel penduradas e uma caixa com três lugares marcados. O Dedé e a Debinha ao lado. | Helena `apresentar` | quintal | situar |
-| 2 | “encostou na estrela, guarda na caixa.” | próximo | Um contorno passa pela estrela e, depois, pelos três lugares da caixa. | Helena `apontar-d` | crianças | o combinado |
-| 3 | “Hoje quem começa sou eu!” | conjunto | A Debinha fala e dá um passo; o Dedé fica parado, esperando. | Debinha criança fala; Dedé criança `repouso` | estrelas | a vez de cada um |
-| 4 | “Encostou… uma!” | conjunto | A Debinha encosta em uma estrela, e ela vai para o primeiro lugar da caixa. Depois, a segunda. | Debinha criança `apontar-d` | a terceira estrela e Dedé | contato e contagem |
-| 5 | “Mostra nos dedos quantas faltam para completar três!” | conjunto | A caixa com duas estrelas e um lugar vazio pulsando, e a Helena ao lado. Ela levanta a mão fechada, para mostrar onde contar, e espera curiosa, sem abrir os dedos. **Pausa de 3 s.** | Helena `escuta` | tudo | comparar com a quantidade combinada |
-| 6 | “Encostou… três! Festa!” | conjunto | A terceira estrela enche a caixa. A Debinha e o Dedé comemoram juntos. | Debinha criança `comemorar`; Dedé criança `comemorar` | caixa | o fim combinado |
-| 7 | “O jogo do gato tem o mesmo combinado.” | próximo | Corte para o palco: o gato, a estrela e os três lugares do placar, vazios. | só a voz da Helena | gato e estrela | ligar a ideia ao jogo |
-| 8 | “Toque na bandeira verde” | próximo | A bandeira verde, em cima do jogo, ganha um contorno e pulsa. | só a voz da Helena | gato | como o jogo começa |
-| 9 | “conte as estrelas que ele ganha.” | próximo | O contorno passa para os três lugares do placar, ainda vazios. **Pausa de 2 s.** | Helena `escuta` | gato | o que observar |
+| 1 | “Oi!” | médio da professora | A Helena sozinha, no centro, desde o primeiro quadro. Ela acena. A mesa e o palco só entram na fala seguinte. | Helena `aceno` | parede | cumprimentar a criança antes de retomar o jogo |
+| 2 | “uma brincadeira com estrelas de papel.” | conjunto | Quintal com três estrelas de papel penduradas e uma caixa com três lugares marcados. O Dedé e a Debinha ao lado. | Helena `apresentar` | quintal | situar |
+| 3 | “encostou na estrela, guarda na caixa.” | próximo | Um contorno passa pela estrela e, depois, pelos três lugares da caixa. | Helena `apontar-d` | crianças | o combinado |
+| 4 | “Hoje quem começa sou eu!” | conjunto | A Debinha fala e dá um passo; o Dedé fica parado, esperando. | Debinha criança fala; Dedé criança `repouso` | estrelas | a vez de cada um |
+| 5 | “Encostou… uma!” | conjunto | A Debinha encosta em uma estrela, e ela vai para o primeiro lugar da caixa. Depois, a segunda. | Debinha criança `apontar-d` | a terceira estrela e Dedé | contato e contagem |
+| 6 | “Já temos duas. Quantas faltam para completar três?” | conjunto | A caixa tem duas estrelas. A Helena e as crianças esperam com expressão curiosa, sem apontar. **Pausa de 3 s.** | Helena `escuta` | tudo | comparar com a quantidade combinada |
+| 7 | “Encostou… três! Festa!” | conjunto | A terceira estrela enche a caixa. A Debinha e o Dedé comemoram juntos. | Debinha criança `comemorar`; Dedé criança `comemorar` | caixa | o fim combinado |
+| 8 | “O jogo do gato tem o mesmo combinado.” | próximo | Corte para o palco: o gato, a estrela e os três lugares do placar, vazios. | só a voz da Helena | gato e estrela | ligar a ideia ao jogo |
+| 9 | “Toque na bandeira verde” | próximo | A bandeira verde, em cima do jogo, ganha um contorno e pulsa. | só a voz da Helena | gato | como o jogo começa |
+| 10 | “conte as estrelas que ele ganha.” | próximo | O contorno passa para os três lugares do placar, ainda vazios. **Pausa de 2 s.** | Helena `escuta` | gato | o que observar |
 
 **Voz da Debinha:** “Hoje quem começa sou eu!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
@@ -28,7 +29,7 @@ Duração estimada: 40 s (pela fala) · Elenco: Helena, Debinha criança, Dedé 
 
 ## Clipe criacao-de-jogos-faisca-a06-p02 · Anda de novo
 
-Duração estimada: 71 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 77 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -53,11 +54,11 @@ Duração estimada: 71 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-faisca-a06-p03 · Anda e pula
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 71 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O gato já anda de novo.” | detalhe | O Começar, o Repetir com o 2 e o Andar dentro dele. O gato no começo do palco. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 1 | “O gato já anda duas casas.” | detalhe | O Começar, o Repetir com o 2 e o Andar dentro dele. O gato no começo do palco. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 2 | “Abra a gaveta azul” | detalhe | A gaveta azul abre. A mão toca em Pular. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 3 | “Olha onde ele ficou:” | detalhe | O Pular embaixo do Repetir, do lado de fora, com um contorno. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 4 | “Com o Pular aqui fora, quantos pulos o gato vai dar?” | conjunto | A tela inteira, com o jogo parado. **Pausa de 3 s.** | Helena `escuta` | Estúdio | dar tempo de pensar |
@@ -79,7 +80,7 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-faisca-a06-p04 · A estrela foge
 
-Duração estimada: 70 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 72 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -105,7 +106,7 @@ Duração estimada: 70 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-faisca-a06-p05 · Encostou, ganhou
 
-Duração estimada: 53 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 60 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -114,7 +115,7 @@ Duração estimada: 53 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 3 | “ele fica neste grupo,” | detalhe | O grupo do Encostar ganha um contorno. O do Começar fica sem destaque. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 4 | “Eu toco no Andar deste grupo.” | detalhe | A mão toca no Andar embaixo do Encostar. O espaço embaixo dele pulsa. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 5 | “Agora, abra a gaveta verde” | detalhe | A gaveta verde abre. A mão toca em Ganhar estrela, que encaixa embaixo do Andar. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 6 | “quantas estrelas o gato vai ganhar?” | conjunto | O jogo parado, com o placar vazio, e a Helena ao lado. Ela levanta a mão fechada e espera curiosa, sem abrir os dedos. **Pausa de 3 s.** | Helena `escuta` | Estúdio | dar tempo de pensar |
+| 6 | “quantas estrelas o gato vai ganhar?” | conjunto | O jogo parado, com o placar vazio, e a Helena ao lado. Ela espera curiosa, sem indicar a resposta. **Pausa de 3 s.** | Helena `escuta` | Estúdio | dar tempo de pensar |
 | 7 | “Vamos contar no palco!” | próximo | Só depois da pausa, a mão toca na bandeira verde. Em cada encontro, um lugar do placar se enche. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 8 | “Agora é a sua vez!” | detalhe | O Ganhar estrela some, e o placar volta a ficar vazio. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 9 | “Toque no Andar, embaixo do Encostar.” | detalhe | A mão toca no Andar do grupo do Encostar. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
@@ -128,7 +129,7 @@ Duração estimada: 53 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-faisca-a06-p06 · Um som para cada estrela
 
-Duração estimada: 51 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 54 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -137,12 +138,13 @@ Duração estimada: 51 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 3 | “Agora, abra a gaveta rosa” | detalhe | A gaveta rosa abre. A mão toca em Som, que encaixa no fim do grupo, com a palma. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 4 | “Quantas palmas você vai ouvir?” | conjunto | O jogo parado, com o placar vazio. **Pausa de 3 s.** | Helena `escuta` | Estúdio | dar tempo de pensar |
 | 5 | “Escuta e olha o palco!” | próximo | Só depois da pausa, a mão toca na bandeira verde. Em cada encontro, uma estrela entra no placar e uma palma toca. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 6 | “As duas peças ficam no mesmo grupo.” | detalhe | O Ganhar estrela e o Som ganham um contorno juntos. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 7 | “Agora é a sua vez!” | detalhe | O Som some, e o placar volta a ficar vazio. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 8 | “Toque no Ganhar estrela.” | detalhe | A mão toca no Ganhar estrela. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 9 | “Na gaveta rosa, pegue” | detalhe | A mão abre a gaveta rosa e toca em Som. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 10 | “Toque na bandeira verde.” | detalhe | A mão toca na bandeira verde, em cima do jogo. Três estrelas e três palmas. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 11 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 6 | “Agora, bate três palmas comigo!” | conjunto | A Helena bate três palmas com a criança. Cada encontro das mãos tem um som. **Pausa de 4 s na fala.** | Helena `escuta` | fundo | brincar junto |
+| 7 | “As duas peças ficam no mesmo grupo.” | detalhe | O Ganhar estrela e o Som ganham um contorno juntos. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 8 | “Agora é a sua vez!” | detalhe | O Som some, e o placar volta a ficar vazio. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 9 | “Toque no Ganhar estrela.” | detalhe | A mão toca no Ganhar estrela. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 10 | “Na gaveta rosa, pegue” | detalhe | A mão abre a gaveta rosa e toca em Som. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 11 | “Toque na bandeira verde.” | detalhe | A mão toca na bandeira verde, em cima do jogo. Três estrelas e três palmas. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 12 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Termina em:** o placar com três estrelas e Verificar projeto em destaque, à direita na faixa Objetivos do projeto.
 
@@ -150,7 +152,7 @@ Duração estimada: 51 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-faisca-a06-p07 · Três estrelas, festa!
 
-Duração estimada: 70 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 75 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -159,7 +161,7 @@ Duração estimada: 70 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 3 | “Bandeira verde: uma estrela,” | próximo | A mão toca na bandeira verde. O placar se enche, com as palmas, e o jogo só para. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 4 | “eu toco no gato,” | detalhe | A câmera aproxima da fileira, embaixo do palco. A mão toca no gato, e ele fica com a moldura amarela. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 5 | “Abra a gaveta amarela” | detalhe | A gaveta amarela abre. A mão toca em Juntar, que vai para o espaço livre da mesa. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
-| 6 | “Ele tem o gato, a estrela e o número um.” | detalhe | O gato, a estrela e o número acendem, um por um, quando são falados. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
+| 6 | “Ele tem o gato, a estrela e o número um. Esse número diz quantas estrelas a gente precisa juntar.” | detalhe | O gato, a estrela e o número acendem, um por um, quando são falados. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 7 | “Agora, abra a gaveta verde” | detalhe | A gaveta verde abre. A mão toca em Fim, que encaixa embaixo do Juntar. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 8 | “Vamos testar com o um.” | próximo | A mão toca na bandeira verde. O gato ganha uma estrela, e a festa começa ali, com dois lugares vazios. | só a voz da Helena | Estúdio | ligar a fala ao gesto no Estúdio |
 | 9 | “Que número eu ponho para a festa esperar as três estrelas?” | conjunto | O grupo do Juntar, com o 1 à vista e o menu fechado. **Pausa de 3 s.** | Helena `escuta` | Estúdio | dar tempo de pensar |
@@ -180,15 +182,15 @@ Duração estimada: 70 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-faisca-a06-p08 · O lugar do seu jogo
 
-Duração estimada: 55 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estudio-cena-viva`
+Duração estimada: 59 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Agora ele vai ganhar um lugar escolhido por você.” | conjunto | O Estúdio com o jogo na floresta. A Helena ao lado. | Helena `apresentar` | blocos | convite |
 | 2 | “Embaixo do palco ficam os lugares:” | detalhe | A fileira de cenários; cada um acende quando é falado. | só a voz da Helena | palco | conhecer as opções |
-| 3 | “o jogo muda de lugar.” | próximo | A mão toca na praia. O fundo do palco troca; o gato, a estrela e o placar continuam onde estavam. | só a voz da Helena | gato, estrela e placar | mudar uma coisa só |
+| 3 | “o jogo muda de lugar.” | próximo | A mão toca na praia. A moldura marca a praia. O fundo muda ao rodar o jogo. | só a voz da Helena | gato, estrela e placar | mudar uma coisa só |
 | 4 | “Na praia, ainda precisa de três estrelas?” | conjunto | O Zappy chega pelo lado da Helena, longe do placar, e pergunta. | Zappy fala | palco | a dúvida que a criança teria |
-| 5 | “o combinado mudou ou continua igual?” | conjunto | O jogo parado na praia, com o placar vazio. **Pausa de 3 s.** | Helena `escuta`; Zappy `pensando` | tudo | prever |
+| 5 | “o combinado mudou ou continua igual?” | conjunto | A praia está selecionada. O jogo aguarda a bandeira verde. **Pausa de 3 s.** | Helena `escuta`; Zappy `pensando` | tudo | prever |
 | 6 | “Continua igual!” | próximo | Só depois da pausa, a mão toca na bandeira verde. Na praia, o gato ganha as três estrelas e a festa começa. | só a voz da Helena | gato e estrela | confirmar a resposta |
 | 7 | “Agora é a sua vez!” | conjunto | O palco volta à floresta, como no jogo da criança. A Helena volta. | Helena `apresentar` | palco | passar a vez |
 | 8 | “Escolha o lugar e” | próximo | A mão passa pela fileira de cenários, embaixo do palco, e toca na praia, como exemplo. O fundo troca. | só a voz da Helena | blocos | onde se escolhe o lugar |

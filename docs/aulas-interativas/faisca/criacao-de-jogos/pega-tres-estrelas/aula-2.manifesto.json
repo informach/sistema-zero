@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: A estrela foge\n\nOi! Vamos lembrar do jogo que você montou. Bandeira verde: o gato anda e pula, três vezes. Ele passa pela estrela, e ela nem se mexe. Hoje, a estrela entra na brincadeira. Quando o gato encostar, ela foge! Quem vai fugir é a estrela. Então, primeiro, eu toco na estrela, aqui embaixo do palco. Ela ficou marcada. Abra a gaveta amarela e toque em Encostar. Ele veio com a estrela e o gato. Este grupo espera os dois se encontrarem. Agora, abra a gaveta azul e toque em Andar. Ele entra embaixo do Encostar. Este Andar é da estrela: ela vai uma casa para a frente. O que a estrela vai fazer quando o gato encostar nela? Olha o palco! Encostou, fugiu! Encostou, fugiu! Encostou, fugiu outra vez! Agora é a sua vez! Toque na estrela, embaixo do palco. Na gaveta amarela, pegue o Encostar. Na azul, pegue o Andar. Toque na bandeira verde. A estrela fugiu? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
+      "plannedVideo": "Título: A estrela foge\n\nOi! Vamos lembrar do jogo que você montou. Bandeira verde: o gato anda e pula, três vezes. Ele passa pela estrela, e ela nem se mexe. Hoje, a estrela entra na brincadeira. Quando o gato encostar, ela foge! Quem vai fugir é a estrela. Então, primeiro, eu toco na estrela, aqui embaixo do palco. Ela ficou marcada. Abra a gaveta amarela e toque em Encostar. Ele veio com a estrela e o gato. Este grupo espera os dois se encontrarem. Agora, abra a gaveta azul e toque em Andar. Ele entra embaixo do Encostar. Este Andar é da estrela. Ela vai uma casa para a direita. O que a estrela vai fazer quando o gato encostar nela? Olha o palco! Vou tocar na bandeira verde. Encostou, fugiu! Encostou, fugiu! Encostou, fugiu outra vez! Agora é a sua vez! Toque na estrela, embaixo do palco. Na gaveta amarela, pegue o Encostar. Na azul, pegue o Andar. Toque na bandeira verde. A estrela fugiu? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-4",
@@ -18,7 +18,7 @@
     },
     {
       "key": "video-parte-5",
-      "plannedVideo": "Título: Encostou, ganhou\n\nO gato encosta, e a estrela foge. Falta o prêmio! Olha os três lugares vazios, em cima do jogo. Cada estrela que o gato ganhar aparece ali. O prêmio vem quando os dois se encontram. Então, ele fica neste grupo, o do Encostar. Eu toco no Andar deste grupo. Assim, a próxima peça entra embaixo dele. Agora, abra a gaveta verde e toque em Ganhar estrela. Entrou no lugar certo! Mostra nos dedos: quantas estrelas o gato vai ganhar? Vamos contar no palco! Encostou, uma! Encostou, duas! Encostou, três! Agora é a sua vez! Toque no Andar, embaixo do Encostar. Na gaveta verde, pegue o Ganhar estrela. Toque na bandeira verde. Apareceram três estrelas? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
+      "plannedVideo": "Título: Encostou, ganhou\n\nO gato encosta, e a estrela foge. Falta o prêmio! Olha os três lugares vazios, em cima do jogo. É sempre a mesma estrela no palco. Cada vez que o gato encosta nela, você ganha uma lá em cima. O prêmio vem quando os dois se encontram. Então, ele fica neste grupo, o do Encostar. Eu toco no Andar deste grupo. Assim, a próxima peça entra embaixo dele. Agora, abra a gaveta verde e toque em Ganhar estrela. Entrou no lugar certo! Se ele encostar três vezes, quantas estrelas o gato vai ganhar? Vamos contar no palco! Bandeira verde. Encostou, uma! Encostou, duas! Encostou, três! Agora é a sua vez! Toque no Andar, embaixo do Encostar. Na gaveta verde, pegue o Ganhar estrela. Toque na bandeira verde. Apareceram três estrelas? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-5",
@@ -30,7 +30,7 @@
     },
     {
       "key": "video-parte-6",
-      "plannedVideo": "Título: Um som para cada estrela\n\nO gato ganha três estrelas! Só que está tudo em silêncio. Vamos pôr um som em cada uma. Eu toco no Ganhar estrela, no grupo do Encostar. A próxima peça entra embaixo dele. Agora, abra a gaveta rosa e toque em Som. Ele já vem com a palma! Quantas palmas você vai ouvir? Escuta e olha o palco! Uma estrela, uma palma. Duas estrelas, duas palmas. Três estrelas, três palmas! As duas peças ficam no mesmo grupo. Por isso, cada estrela vem com a palma dela. Agora é a sua vez! Toque no Ganhar estrela. Na gaveta rosa, pegue o Som. Toque na bandeira verde. Ouviu três palmas? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
+      "plannedVideo": "Título: Um som para cada estrela\n\nO gato ganha três estrelas! Só que está tudo em silêncio. Vamos pôr um som em cada uma. Eu toco no Ganhar estrela, no grupo do Encostar. A próxima peça entra embaixo dele. Agora, abra a gaveta rosa e toque em Som. Ele já vem com a palma! Quantas palmas você vai ouvir? Escuta e olha o palco! Bandeira verde. Uma... duas... três! Agora, bate três palmas comigo! As duas peças ficam no mesmo grupo. Por isso, cada estrela vem com a palma dela. Agora é a sua vez! Toque no Ganhar estrela. Na gaveta rosa, pegue o Som. Toque na bandeira verde. Ouviu três palmas? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-6",
@@ -1043,7 +1043,7 @@
           {
             "id": "ganhar-ao-encostar",
             "label": "Encostou, ganhou uma estrela.",
-            "hint": "Toque no Andar da estrela. Depois, abra a gaveta verde e toque na estrela.",
+            "hint": "Confira se o gato anda antes de pular. Toque no Andar da estrela e pegue Ganhar estrela na gaveta verde.",
             "rule": {
               "type": "cenaVivaResult",
               "start": [
@@ -1074,7 +1074,7 @@
           {
             "id": "ganhar-ao-encostar-de-novo",
             "label": "Encostou, ganhou uma estrela.",
-            "hint": "Toque no Andar da estrela. Depois, abra a gaveta verde e toque na estrela.",
+            "hint": "Confira se o gato anda antes de pular. Toque no Andar da estrela e pegue Ganhar estrela na gaveta verde.",
             "rule": {
               "type": "cenaVivaResult",
               "start": [

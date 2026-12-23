@@ -4719,7 +4719,7 @@
       "clipe": "criacao-de-jogos-faisca-a06-p01",
       "aula": 6,
       "titulo": "O combinado do jogo",
-      "duracaoEstimadaS": 40,
+      "duracaoEstimadaS": 48,
       "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "cenario": "quintal",
       "objetos": [
@@ -4732,6 +4732,12 @@
         "bandeira-verde"
       ],
       "planos": [
+        {
+          "ancora": "Oi!",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "continuidade"
+        },
         {
           "ancora": "uma brincadeira com estrelas de papel.",
           "plano": "conjunto",
@@ -4755,7 +4761,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Mostra nos dedos quantas faltam para completar três!",
+          "ancora": "Já temos duas. Quantas faltam para completar três?",
           "plano": "conjunto",
           "alvo": "caixa-com-tres-lugares",
           "transicao": "continuidade"
@@ -4786,6 +4792,11 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Oi!",
+          "alvo": "helena",
+          "pose": "aceno"
+        },
         {
           "ancora": "uma brincadeira com estrelas de papel.",
           "alvo": "helena",
@@ -4825,7 +4836,7 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Mostra nos dedos quantas faltam para completar três!",
+          "ancora": "Já temos duas. Quantas faltam para completar três?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3,
@@ -4836,12 +4847,6 @@
             "revelar": false,
             "somDeResposta": false
           }
-        },
-        {
-          "ancora": "Mostra nos dedos quantas faltam para completar três!",
-          "alvo": "lugar-vazio",
-          "mecanismo": "lugar-vazio-pulsando",
-          "detalhe": "A caixa com duas estrelas e um lugar vazio pulsando, e a Helena ao lado. Ela levanta a mão fechada, para mostrar onde contar, e espera curiosa, sem abrir os dedos. Pausa de 3 s."
         },
         {
           "ancora": "Encostou… três! Festa!",
@@ -4901,7 +4906,7 @@
       "clipe": "criacao-de-jogos-faisca-a06-p02",
       "aula": 6,
       "titulo": "Anda de novo",
-      "duracaoEstimadaS": 71,
+      "duracaoEstimadaS": 77,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -5107,7 +5112,7 @@
       "clipe": "criacao-de-jogos-faisca-a06-p03",
       "aula": 6,
       "titulo": "Anda e pula",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 71,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -5125,7 +5130,7 @@
       ],
       "planos": [
         {
-          "ancora": "O gato já anda de novo.",
+          "ancora": "O gato já anda duas casas.",
           "plano": "detalhe",
           "alvo": "mesa",
           "transicao": "continuidade"
@@ -5217,7 +5222,7 @@
       ],
       "eventos": [
         {
-          "ancora": "O gato já anda de novo.",
+          "ancora": "O gato já anda duas casas.",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O Começar, o Repetir com o 2 e o Andar dentro dele. O gato no começo do palco."
@@ -5325,7 +5330,7 @@
       "clipe": "criacao-de-jogos-faisca-a06-p04",
       "aula": 6,
       "titulo": "A estrela foge",
-      "duracaoEstimadaS": 70,
+      "duracaoEstimadaS": 72,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -5543,7 +5548,7 @@
       "clipe": "criacao-de-jogos-faisca-a06-p05",
       "aula": 6,
       "titulo": "Encostou, ganhou",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 60,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -5725,7 +5730,7 @@
       "clipe": "criacao-de-jogos-faisca-a06-p06",
       "aula": 6,
       "titulo": "Um som para cada estrela",
-      "duracaoEstimadaS": 51,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -5770,6 +5775,11 @@
           "ancora": "Escuta e olha o palco!",
           "plano": "proximo",
           "alvo": "gato",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora, bate três palmas comigo!",
+          "plano": "conjunto",
           "transicao": "continuidade"
         },
         {
@@ -5850,6 +5860,20 @@
           "manterOrigemVisivel": true
         },
         {
+          "ancora": "Agora, bate três palmas comigo!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
           "ancora": "As duas peças ficam no mesmo grupo.",
           "alvo": "bloco-encostar",
           "mecanismo": "contorno-progressivo",
@@ -5895,7 +5919,7 @@
       "clipe": "criacao-de-jogos-faisca-a06-p07",
       "aula": 6,
       "titulo": "Três estrelas, festa!",
-      "duracaoEstimadaS": 70,
+      "duracaoEstimadaS": 75,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -5945,7 +5969,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Ele tem o gato, a estrela e o número um.",
+          "ancora": "Ele tem o gato, a estrela e o número um. Esse número diz quantas estrelas a gente precisa juntar.",
           "plano": "detalhe",
           "alvo": "bloco-juntar",
           "transicao": "continuidade"
@@ -6061,7 +6085,7 @@
           "detalhe": "A gaveta amarela abre. A mão toca em Juntar, que vai para o espaço livre da mesa."
         },
         {
-          "ancora": "Ele tem o gato, a estrela e o número um.",
+          "ancora": "Ele tem o gato, a estrela e o número um. Esse número diz quantas estrelas a gente precisa juntar.",
           "alvo": "bloco-juntar",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O gato, a estrela e o número acendem, um por um, quando são falados."
@@ -6163,7 +6187,7 @@
       "clipe": "criacao-de-jogos-faisca-a06-p08",
       "aula": 6,
       "titulo": "O lugar do seu jogo",
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 59,
       "elenco": ["helena", "zappy"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -6273,7 +6297,7 @@
           "ancora": "o jogo muda de lugar.",
           "alvo": "fundo-do-palco",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A mão toca na praia. O fundo do palco troca; o gato, a estrela e o placar continuam onde estavam."
+          "detalhe": "A mão toca na praia. A moldura marca a praia. O fundo muda ao rodar o jogo."
         },
         {
           "ancora": "Na praia, ainda precisa de três estrelas?",

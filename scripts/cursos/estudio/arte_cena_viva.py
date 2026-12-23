@@ -243,7 +243,13 @@ def main():
             tipo, _, resto = nome.partition('-')
             if tipo == 'bloco':
                 ordem, _, cv = resto.partition('-')
+                # Preserva os IDs de blocos já usados nos outros filmes quando o gato vem antes da estrela.
+                if slug == 'pega-tres-estrelas' and 'bloco-00-sz_frame_cv_comecar' in pecas:
+                    ordem = f'{(4,5,6,7,0,1,2,3,8,10)[int(ordem)]:02d}'
                 da_tela(f'{slug}-bloco-{ordem}-{cv.replace("sz_frame_cv_", "").replace("sz_cv_", "")}', c, m, contorno(c['d'][0]))
+                # Oi, Gato! e O caminho da estrela importam Andar na posição do primeiro grupo.
+                if slug == 'pega-tres-estrelas' and ordem == '01' and cv == 'sz_cv_andar':
+                    m[f'{slug}-bloco-01-andar'][1] = 181.0
             elif tipo == 'variacao':
                 da_tela(f'{slug}-{resto.replace("-sz_cv_", "-")}', c, m, contorno(c['d'][0]))
             elif nome == 'palco':
@@ -253,7 +259,7 @@ def main():
                 x, y, w, h = m[f'{slug}-palco']
                 k = min(w * .9 / PALCO[0], (h - 100) * .9 / PALCO[1])
                 m['cena'] = [round(x + (w - PALCO[0] * k) / 2, 2), round(y + 100 + (h - 100 - PALCO[1] * k) / 2, 2), round(k, 5)]
-            elif nome in ('base','base-gato'):
+            elif nome == 'base' or nome.startswith('base-'):
                 mesa = max(i for i, q in enumerate(c['d']) if q.get('fill') == BANCADA)
                 c['d'].insert(mesa + 1, dict(t='path', a=dict(d=PONTINHOS), fill='none', stroke='#d3dcea', sw=1.6, cap='round', join='miter', dash=None, op=1, m=[1, 0, 0, 1, 0, 0]))
                 da_tela(f'{slug}-{nome}', c, m, caixa=(0, 0, *TELA), depois=LIXEIRA)
@@ -273,6 +279,8 @@ def main():
     arte_de_novo_de_novo.gerar()
     import arte_acende_e_apaga
     arte_acende_e_apaga.gerar()
+    import arte_pega_tres
+    arte_pega_tres.gerar()
     MEDIDAS.write_text(json.dumps(medidas, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
     print(len(list(SAIDA.glob('faisca-cv-*.svg'))), 'peças')
 

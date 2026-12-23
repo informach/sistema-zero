@@ -505,7 +505,11 @@ const AULAS = [
       ['sz_cv_cara', 0, 'caras'],
     ],
   },
-  { slug: 'pega-tres-estrelas', gavetas: ['Som', 'Cena'], menus: [] },
+  {
+    slug: 'pega-tres-estrelas',
+    gavetas: ['Quando', 'Mover', 'Som', 'Repetir e decidir', 'Cena'],
+    menus: [['sz_frame_cv_juntar', 1, 'juntar']],
+  },
   { slug: 'meu-jogo-na-mesa-3d', gavetas: ['Quando', 'Mover'], menus: [] },
 ]
 const MESA = '.blocklyWorkspace .blocklyBlockCanvas'
@@ -564,6 +568,29 @@ async function capturar({ slug, gavetas, menus, variacoes = [] }) {
     pecas['gaveta-gato'] = await ler({ seletor: '.blocklyFlyout', indice })
     await p.touchscreen.tap(560, 740)
     await p.touchscreen.tap(757, 603)
+    await p.waitForTimeout(450)
+  }
+  if (slug === 'pega-tres-estrelas') {
+    const estado = async (nome) => {
+      await p.waitForTimeout(450)
+      pecas['base-' + nome] = await ler({
+        seletor: 'body',
+        fora: [...FORA_DA_BASE, '.sz-cv-fantasma', '.sz-pro-pill', '.blocklyTrash'],
+      })
+    }
+    await p.getByRole('button', { name: 'estrela', exact: true }).tap()
+    await estado('estrela')
+    await p.getByRole('treeitem', { name: 'Quando', exact: true }).tap()
+    await p.waitForTimeout(450)
+    const indice = await p
+      .locator('.blocklyFlyout')
+      .evaluateAll((l) => l.findIndex((el) => el.getBoundingClientRect().width > 0))
+    pecas['gaveta-estrela'] = await ler({ seletor: '.blocklyFlyout', indice })
+    await p.touchscreen.tap(560, 740)
+    await p.getByRole('button', { name: 'gato', exact: true }).tap()
+    await p.touchscreen.tap(1098, 600)
+    await estado('praia')
+    await p.touchscreen.tap(1165, 600)
     await p.waitForTimeout(450)
   }
   const quadro = quadroDoJogo()
@@ -625,6 +652,22 @@ async function capturar({ slug, gavetas, menus, variacoes = [] }) {
       },
       { fonte: desenhar.toString(), seletor: `${MESA} .blocklyDraggable`, i },
     )
+  }
+  if (slug === 'pega-tres-estrelas') {
+    // Na terceira aula, o Juntar entra ao lado dos dois grupos já montados.
+    const grupo = manifesto.blocks
+      .find((b) => b.key === 'projeto')
+      .content.initialProject.blocksState.blocks.blocks.find((b) => b.type === 'sz_frame_cv_juntar')
+    Object.assign(grupo, { x: 252, y: 65 })
+    grupo.fields.N = '1'
+    await abrir()
+    await parar()
+    const alvo = p.locator(MESA + ' g.sz_frame_cv_juntar').first()
+    await alvo.evaluate((el) => el.setAttribute('data-captura', ''))
+    pecas['variacao-um-juntar'] = await ler({
+      seletor: '[data-captura]',
+      fora: ['[data-captura] .blocklyDraggable'],
+    })
   }
   for (const [tipo, campo, nome] of menus) {
     // O bloco de baixo mora dentro do de cima: vale só o campo que é do próprio bloco.

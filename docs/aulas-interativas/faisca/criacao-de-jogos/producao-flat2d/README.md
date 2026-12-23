@@ -1,6 +1,6 @@
 # Criação de Jogos · Faísca · produção em flat 2D
 
-São sete cursos curtos, com 36 clipes em 12 aulas, 469 planos e cerca de 35 minutos (tempo estimado pela fala). Eles seguem o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). A revisão que deu forma a esta versão está em [REVIEW.md](REVIEW.md).
+São sete cursos curtos, com 36 clipes em 12 aulas, 474 planos e cerca de 35 minutos (tempo estimado pela fala). Eles seguem o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). A revisão que deu forma a esta versão está em [REVIEW.md](REVIEW.md).
 
 | Ordem | Curso | A ideia | Vídeos | Tempo | Storyboard |
 | --- | --- | --- | --- | --- | --- |
@@ -9,7 +9,7 @@ São sete cursos curtos, com 36 clipes em 12 aulas, 469 planos e cerca de 35 min
 | 3 | O caminho da estrela | O caminho e a reação na chegada | a03-p01 a p05 | 2 min 44 s + 1 min 59 s | [abrir](o-caminho-da-estrela.storyboard.md) |
 | 4 | De novo, de novo! | O que está dentro do bloco se repete | a04-p01 a p05 | 2 min 28 s + 1 min 49 s | [abrir](de-novo-de-novo.storyboard.md) |
 | 5 | Acende e apaga | A luz está apagada ou acesa | a05-p01 a p05 | 2 min 52 s + 2 min 30 s | [abrir](acende-e-apaga.storyboard.md) |
-| 6 | Pega três estrelas! | Encostou, ganhou. Juntou três, acabou | a06-p01 a p08 | 2 min 58 s + 2 min 54 s + 2 min 5 s | [abrir](pega-tres-estrelas.storyboard.md) |
+| 6 | Pega três estrelas! | Encostou, ganhou. Juntou três, acabou | a06-p01 a p08 | 3 min 14 s + 3 min 08 s + 2 min 17 s | [abrir](pega-tres-estrelas.storyboard.md) |
 | 7 | Meu jogo na mesa 3D | Juntar o que já sabe | a07-p01 a p05 | 2 min 53 s + 2 min 10 s | [abrir](meu-jogo-na-mesa-3d.storyboard.md) |
 
 No estúdio de vídeo os sete formam um curso só, `criacao-de-jogos-faisca`, e cada curso tem um número de produção de 1 a 7. Os números 3, 4, 5 e 7 geram duas aulas para a criança; o 6 gera três. As falas para gravar estão em [vozes](../vozes/), uma por pessoa: Helena, Zappy, Dedé e Debinha.
@@ -197,6 +197,49 @@ bun scripts/cursos/estudio/unidade.ts lote criacao-de-jogos-faisca 5
 bun scripts/cursos/estudio/entregar-cena-viva.ts acende-e-apaga
 ```
 
+### Pega três estrelas! · três aulas (a06-p01 a p08)
+
+A mesma estrela foge a cada encontro. As três estrelas do alto contam pontos. No quintal, a Debinha guarda três estrelas de papel enquanto o Dedé espera sua vez. A voz dela está em `fala-debinha-tres-1`. A pergunta do Zappy sobre a praia está em `fala-zappy-tres-1`.
+
+**Aula 1 · O gato corre e pula** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-6-2026-12-23T20-09-27-359Z-f68427.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-6-2026-12-23T20-09-27-359Z-f68427.pt-BR.vtt) · [Manifesto](../pega-tres-estrelas/aula-1.manifesto.json)
+
+| Parte | Início no MP4 | Quadro a 30 fps | Voz da Helena |
+| --- | --- | --- | --- |
+| 1 | 00:00.000 | 0 | `voz-6bc065acb2f375e76ba4bee3` |
+| 2 | 00:50.233 | 1507 | `voz-33aa4571feca0b4acca33845` |
+| 3 | 02:07.167 | 3815 | `voz-c06fcb3786ece6783aebebce` |
+
+**Aula 2 · Encostou, ganhou** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-6-2026-12-23T20-12-15-492Z-eaea9d.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-6-2026-12-23T20-12-15-492Z-eaea9d.pt-BR.vtt) · [Manifesto](../pega-tres-estrelas/aula-2.manifesto.json)
+
+| Parte | Início no MP4 | Quadro a 30 fps | Voz da Helena |
+| --- | --- | --- | --- |
+| 4 | 00:00.000 | 0 | `voz-75506c354d70dddff99bbe3b` |
+| 5 | 01:13.967 | 2219 | `voz-bdad07198525afa75ce9516a` |
+| 6 | 02:15.533 | 4066 | `voz-b6a3aa58d1fb50879943b281` |
+
+**Aula 3 · A festa das três estrelas** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-6-2026-12-23T20-16-22-642Z-d87fa7.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-6-2026-12-23T20-16-22-642Z-d87fa7.pt-BR.vtt) · [Manifesto](../pega-tres-estrelas/aula-3.manifesto.json)
+
+| Parte | Início no MP4 | Quadro a 30 fps | Voz da Helena |
+| --- | --- | --- | --- |
+| 7 | 00:00.000 | 0 | `voz-d8428b0ed72beeeab83f0c6e` |
+| 8 | 01:17.767 | 2333 | `voz-399ca565a727ec06148be570` |
+
+Os quadros contam a partir de zero em cada MP4. As partes têm 45 quadros de margem de cada lado. Veja as [notas de câmera](aula-06.camera.json) e o [roteiro](../roteiros/pega-tres-estrelas.md).
+
+- Na primeira aula, deixe o tempo da pergunta antes de guardar a terceira estrela. Mostre onde Pular cai com um toque. Teste o pulo único e acompanhe a peça com o dedo até encaixar embaixo de Andar, dentro de Repetir.
+- Na segunda, destaque primeiro a estrela abaixo do palco. Os três encontros movem a estrela, depois passam a valer pontos e por último ganham som. Na pausa de imitação, a Helena faz três palmas com a criança.
+- Na terceira, volte ao gato e teste a festa com um ponto antes de mudar para três. Escolher a praia marca a miniatura. O palco muda ao tocar na bandeira. Confira o envio na barra superior e a confirmação na janela.
+
+Para remontar em outra estação, sincronize o acervo privado, confira os dez áudios e rode na raiz do Sistema Zero.
+
+```bash
+python -B scripts/cursos/estudio/insumos.py
+python -B scripts/cursos/estudio/receita_pega_tres.py
+bun test docs/aulas-interativas-tecnico/qa/pega-tres-estrelas-producao.test.ts
+bun scripts/cursos/estudio/unidade.ts lote criacao-de-jogos-faisca 6
+bun scripts/cursos/estudio/entregar-cena-viva.ts pega-tres-estrelas
+```
+
 ## Ensaio antes da voz
 
 O ensaio monta o clipe com o tempo estimado da fala. O filme dele é mudo e serve para conferir desenho, gesto e câmera antes de gastar uma gravação.
@@ -258,7 +301,7 @@ As regras 1 a 5 e a 9 vieram da revisão de Oi, Gato! em 23/12/2026; a 17 e a 18
 | `pe`, `meia`, `tenis` | `faisca-ordem-pe`, `faisca-ordem-meia`, `faisca-ordem-tenis` |
 | `lampada`, `bola`, `livro`, `copo`, `ursinho`, `tablet` | `faisca-lampada`, `faisca-bola`, `faisca-livro`, `faisca-ordem-copo`, `urso-mel`, `faisca-tablet` |
 
-Peças para desenhar junto do clipe que as usa: os quadrados no chão do quintal e a linha do trajeto (a03-p01), o interruptor, a lâmpada do teto e o chinelo (a05-p01) e a estrela de papel e a caixa com três lugares (a06-p01).
+Peças para desenhar junto do clipe que as usa: os quadrados no chão do quintal e a linha do trajeto (a03-p01), o interruptor, a lâmpada do teto e o chinelo (a05-p01) e as três estrelas de papel e a caixa com um coração (a06-p01).
 
 ## "Conheça a aula"
 

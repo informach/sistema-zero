@@ -410,7 +410,7 @@ const PEGA = {
   estrela: naBandeira(
     'ganhar-ao-encostar',
     'Encostou, ganhou uma estrela.',
-    'Toque no Andar da estrela. Depois, abra a gaveta verde e toque na estrela.',
+    'Confira se o gato anda antes de pular. Toque no Andar da estrela e pegue Ganhar estrela na gaveta verde.',
     { does: 'star', when: 'encostar', times: 3 },
   ),
   som: naBandeira(
@@ -811,7 +811,7 @@ export const CURSOS: readonly CursoCenaViva[] = [
       {
         titulo: 'Anda e pula',
         objetivo: 'Pôr o Pular embaixo do Andar e repetir três vezes.',
-        ponte: `Pegue o Pular, na gaveta azul. Leve com o dedo para dentro do Repetir. Toque no número dois e escolha o três. Toque na bandeira verde. ${VERIFICAR}`,
+        ponte: `Pegue o Pular, na gaveta azul. Leve com o dedo para dentro do Repetir, embaixo do Andar. Toque no número dois e escolha o três. Toque na bandeira verde. ${VERIFICAR}`,
         depois: tresEstrelas([gatoAndaEPula]),
         objetivos: [PEGA.andaEPula],
       },
@@ -851,7 +851,7 @@ export const CURSOS: readonly CursoCenaViva[] = [
         titulo: 'O lugar do seu jogo',
         livre: true,
         objetivo: 'Escolher outro lugar, conferir que o combinado continua e enviar o jogo.',
-        ponte: `Escolha o lugar do seu jogo, embaixo do palco, e jogue de novo. ${ENVIAR}`,
+        ponte: `Escolha um lugar embaixo do palco. Toque na bandeira verde e espere a festa. ${ENVIAR}`,
         depois: tresEstrelas(
           [gatoAndaEPula, estrelaPega('eu.estrela();', 'eu.som("palma");'), comTres],
           'pronta:praia',

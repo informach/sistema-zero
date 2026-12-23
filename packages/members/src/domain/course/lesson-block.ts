@@ -310,8 +310,8 @@ export interface StudioBlock {
   /**
    * Nome do PROJETO CONTÍNUO (cadeia). Aulas com o MESMO `chain` no mesmo curso
    * formam uma sequência que constrói um único projeto (ex.: um jogo ao longo de N
-   * aulas): ao abrir, o Estúdio carrega a última entrega do aluno no bloco contínuo
-   * da aula anterior da cadeia (ver get-studio-carryover). Vazio/ausente = aula
+   * aulas): o Estúdio recupera a entrega anterior ou, no experimento da Cena Viva,
+   * a última montagem aprovada na verificação final da etapa. Vazio/ausente = aula
    * independente (começa do `initialProject`). Várias cadeias por curso não se
    * misturam (resolução por nome).
    */
