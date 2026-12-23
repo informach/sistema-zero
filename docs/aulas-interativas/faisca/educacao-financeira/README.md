@@ -6,7 +6,13 @@ Curso em vídeo com prática interativa e instruções faladas. Os roteiros e ar
 - [Orientações de produção](roteiros/README-producao.md).
 - [Pesquisa e projeto comum](../../../aulas-interativas-tecnico/educacao-financeira/index.html).
 
-6 aulas e 12 partes, com fala integral para gravação.
+## Publicação em staging
+
+[Curso no Kids](https://community-kids-staging.up.railway.app/cursos/educacao-financeira-faisca) · [Curso no Admin](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/576c67a0-e92c-492d-acb3-8b9ead08a91c) · [Trilha](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/e05853d9-9ab0-4fce-aba1-506b2fdbc7b4) · [Recibo da publicação](publicacao-staging.json)
+
+As seis aulas estão publicadas com os 12 vídeos finais. Cada aula tem dois vídeos seguidos do **Faça você**. A criança começa pela primeira aula e libera a próxima ao concluir a atual. As aulas concluídas ficam disponíveis para rever.
+
+O recibo relaciona cada manifesto aos arquivos MP4, aos vídeos no Vimeo e às capas. Ao atualizar, preserve a ordem, a liberação sequencial e as instruções faladas. Confira a base do Zappy com as transcrições dos vídeos e mantenha as aulas sem anexos.
 
 Apresentação dos vídeos: Helena, em flat 2D; storyboards em [producao-flat2d](producao-flat2d/README.md); [aula 1](producao-flat2d/README.md#aula-1--o-dinheiro-nas-trocas), [aula 2](producao-flat2d/README.md#aula-2--escolhas-que-cabem), [aula 3](producao-flat2d/README.md#aula-3--olhar-preços-e-esperar), [aula 4](producao-flat2d/README.md#aula-4--guardar-e-poder-usar), [aula 5](producao-flat2d/README.md#aula-5--conhecer-um-combinado) e [aula 6](producao-flat2d/README.md#aula-6--conhecer-uma-participação) gravadas e disponíveis para revisão. Nas atividades nativas, Zappy usa o controle Ouvir da plataforma. Os protótipos locais usam a voz do navegador. Os lotes editoriais de ElevenLabs não indicam MP3 já produzidos e escutados. Consulte o [estado da revisão e da integração](../../../aulas-interativas-tecnico/educacao-financeira/revisao/REVISAO-COMPLETA.md).
 
