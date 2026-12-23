@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import {
   SCHOOL_CLASS_ROOMS_MAX,
+  SCHOOL_ROOM_LOG_MAX,
   type SchoolClassRooms,
   type SchoolClassSwitchOffInput,
   type SchoolRoomActor,
@@ -13,7 +14,7 @@ import {
   type SchoolRoomsQueryResult,
   type SchoolStaffRoom,
 } from '@sistemazero/core/multiplayer/school-rooms'
-import { and, asc, desc, eq, gte, inArray, ne } from 'drizzle-orm'
+import { and, asc, desc, eq, gte, inArray, lt, ne } from 'drizzle-orm'
 import { z } from 'zod'
 import type { MultiplayerActor } from '../../domain/actor'
 import { SchoolPlayUnavailable } from '../../domain/ports/school-play.port'
@@ -213,6 +214,7 @@ export class SchoolRoomsService {
           eq(schoolRoomActions.institutionId, input.institutionId),
           inArray(schoolRoomActions.classId, classIds),
           gte(schoolRoomActions.createdAt, new Date(input.since)),
+          input.until ? lt(schoolRoomActions.createdAt, new Date(input.until)) : undefined,
         ),
       )
       .orderBy(desc(schoolRoomActions.createdAt))
@@ -223,9 +225,10 @@ export class SchoolRoomsService {
           .filter((room) => room.schoolClassId === classId)
           .slice(0, SCHOOL_CLASS_ROOMS_MAX)
           .map((room) => staffRoom(room, seats.get(room.id) ?? [], labels)),
+        // Uma linha a mais que o teto diz a quem lê que o período tem mais (Relatórios).
         log: log
           .filter((row) => row.classId === classId)
-          .slice(0, 200)
+          .slice(0, SCHOOL_ROOM_LOG_MAX + 1)
           .map(logEntry),
       })),
     }

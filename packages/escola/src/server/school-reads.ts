@@ -34,6 +34,8 @@ import {
 } from '@sistemazero/core/institutions'
 import {
   type SchoolClassGameRooms,
+  type SchoolClassGameRoomsLog,
+  SchoolClassGameRoomsLogSchema,
   SchoolClassGameRoomsSchema,
   type SchoolUnitGameRooms,
   SchoolUnitGameRoomsSchema,
@@ -245,6 +247,20 @@ export const readClassGameRooms = cache((institutionId: string, classId: string)
     `/classes/${seg(classId)}/game-rooms`,
     (body) => SchoolClassGameRoomsSchema.safeParse(body).success,
   ),
+)
+
+/**
+ * Multiplayer na escola: o registro completo das salas de jogo da turma no período (Relatórios,
+ * gestão e coordenação; só leitura).
+ */
+export const readClassGameRoomsLog = cache(
+  (institutionId: string, classId: string, from: string, to: string) =>
+    readSpace<SchoolClassGameRoomsLog>(
+      institutionId,
+      `/classes/${seg(classId)}/game-rooms/log`,
+      (body) => SchoolClassGameRoomsLogSchema.safeParse(body).success,
+      { de: from, ate: to },
+    ),
 )
 
 /** O cartão "Salas de jogo agora" da Visão da unidade (gestão e coordenação). */

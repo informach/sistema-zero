@@ -30,6 +30,8 @@ const reasonBody = t.Object(
  *   `.../:roomId/players/:profileId/remove` com `{reason, text?}` (sem motivo: 400).
  * - `PUT /classes/:classId/game-rooms/switch` com `{enabled}`: o combinado da turma.
  * - `GET /game-rooms`: o cartão da Visão da unidade (gestão e coordenação).
+ * - `GET /classes/:classId/game-rooms/log?de=&ate=`: o registro completo do período (Relatórios,
+ *   gestão e coordenação; só leitura).
  */
 export function schoolGameRoomsSpaceRoutes(deps: {
   rooms: InstitutionSchoolGameRoomsService
@@ -51,6 +53,25 @@ export function schoolGameRoomsSpaceRoutes(deps: {
         )
       },
       { params: classParams },
+    )
+    .get(
+      '/:institutionId/school/classes/:classId/game-rooms/log',
+      ({ params, headers, query }) => {
+        const institutionId = params.institutionId.toLowerCase()
+        return deps.rooms.log(
+          institutionId,
+          params.classId.toLowerCase(),
+          { from: query.de, to: query.ate },
+          schoolActor(headers, institutionId),
+        )
+      },
+      {
+        params: classParams,
+        query: t.Object({
+          de: t.String({ pattern: '^\\d{4}-\\d{2}-\\d{2}$' }),
+          ate: t.String({ pattern: '^\\d{4}-\\d{2}-\\d{2}$' }),
+        }),
+      },
     )
     .post(
       '/:institutionId/school/classes/:classId/game-rooms/:roomId/close',

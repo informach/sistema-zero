@@ -283,6 +283,20 @@ export const SchoolClassGameRoomsSchema = z.strictObject({
 })
 export type SchoolClassGameRooms = z.infer<typeof SchoolClassGameRoomsSchema>
 
+/** O registro maior de uma turma de uma vez (Relatórios): os mais novos primeiro. */
+export const SCHOOL_ROOM_LOG_MAX = 200
+
+/**
+ * O registro completo da turma no período (Relatórios, gestão e coordenação, só leitura): encerrar e
+ * tirar, com quem fez e o motivo. `truncated`: o período tem mais que `SCHOOL_ROOM_LOG_MAX` linhas e
+ * a lista mostra as mais novas.
+ */
+export const SchoolClassGameRoomsLogSchema = z.strictObject({
+  entries: z.array(SchoolRoomLogEntrySchema).max(SCHOOL_ROOM_LOG_MAX),
+  truncated: z.boolean(),
+})
+export type SchoolClassGameRoomsLog = z.infer<typeof SchoolClassGameRoomsLogSchema>
+
 /** O cartão "Salas de jogo agora" da Visão da unidade (só turmas com o combinado ligado). */
 export const SchoolUnitGameRoomsSchema = z.strictObject({
   classes: z
@@ -313,6 +327,8 @@ export const SchoolRoomsQuerySchema = z.strictObject({
   classIds: z.array(IdentityUuidSchema).min(1).max(SCHOOL_ROOMS_QUERY_CLASSES_MAX),
   /** O começo do dia (São Paulo) para o registro de hoje. */
   since: InstantSchema,
+  /** O fim do período do registro (exclusivo), em Relatórios; sem ele, até agora. */
+  until: InstantSchema.optional(),
 })
 export type SchoolRoomsQuery = z.infer<typeof SchoolRoomsQuerySchema>
 
@@ -321,7 +337,7 @@ export const SchoolRoomsQueryResultSchema = z.strictObject({
     z.strictObject({
       classId: IdentityUuidSchema,
       rooms: z.array(SchoolStaffRoomSchema).max(SCHOOL_CLASS_ROOMS_MAX),
-      log: z.array(SchoolRoomLogEntrySchema).max(200),
+      log: z.array(SchoolRoomLogEntrySchema).max(SCHOOL_ROOM_LOG_MAX + 1),
     }),
   ),
 })

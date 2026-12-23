@@ -340,6 +340,14 @@ dbTest('a equipe encerra com motivo, todo mundo sai e o registro guarda quem fez
       text: null,
     },
   ])
+  // O fim do período (Relatórios) corta o registro.
+  const cut = await schoolRooms.query({
+    institutionId: SCHOOL,
+    classIds: [CLASS_A],
+    since,
+    until: since,
+  })
+  expect(cut.classes[0]?.log).toEqual([])
   // O aluno vê só que foi a escola (nunca o motivo nem quem fez).
   expect(await schoolRooms.outcome(julia, room.roomId)).toEqual({
     closedBySchool: true,

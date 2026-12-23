@@ -19,6 +19,7 @@ mock.module('next/navigation', () => ({
 const { GameRoomsTab } = await import('../src/components/screens/turma-salas-de-jogo')
 const { GameRoomsSwitch } = await import('../src/components/screens/turma-salas-de-jogo-actions')
 const { GameRoomsCard } = await import('../src/components/screens/unidade-screens')
+const { GameRoomsLogCard } = await import('../src/components/screens/relatorios-screen')
 const lib = await import('../src/lib/school-game-rooms')
 
 const TURMA = '33333333-3333-4333-8333-333333333333'
@@ -257,5 +258,22 @@ describe('o cartão "Salas de jogo agora" da Visão da unidade', () => {
     unmount()
     render(<GameRoomsCard data={data(null)} />)
     expect(screen.getByText('As salas de jogo não carregaram agora.') !== null).toBe(true)
+  })
+})
+
+describe('o registro completo em Relatórios', () => {
+  test('cada linha com o dia, o que aconteceu, quem fez e o motivo; sem nada, a frase', () => {
+    const { unmount } = render(<GameRoomsLogCard log={{ entries: salas.today, truncated: true }} />)
+    expect(
+      screen.getByRole('heading', { name: 'Salas de jogo encerradas pela escola' }) !== null,
+    ).toBe(true)
+    expect(screen.getByText('01/03/2027 · Sala de Davi R. encerrada às 9h40') !== null).toBe(true)
+    expect(screen.getByText('Por Carla, Professor · Hora de outra atividade') !== null).toBe(true)
+    expect(screen.getByText(/O período tem mais registros/) !== null).toBe(true)
+    unmount()
+    render(<GameRoomsLogCard log={{ entries: [], truncated: false }} />)
+    expect(
+      screen.getByText('Nenhuma sala encerrada e nenhum aluno tirado no período.') !== null,
+    ).toBe(true)
   })
 })

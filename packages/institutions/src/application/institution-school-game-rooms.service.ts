@@ -2,8 +2,10 @@ import { ForbiddenError } from '@sistemazero/core/http'
 import { type SchoolStaffRole, schoolBadgeNickname } from '@sistemazero/core/institutions'
 import type { Logger } from '@sistemazero/core/logging'
 import {
+  SCHOOL_ROOM_LOG_MAX,
   SCHOOL_ROOM_STAFF_ROLES,
   type SchoolClassGameRooms,
+  type SchoolClassGameRoomsLog,
   SchoolPlaySessionSchema,
   SchoolRoomActionReasonSchema,
   type SchoolRoomActor,
@@ -46,6 +48,7 @@ export const SCHOOL_GAME_ROOMS_MESSAGES = {
   reason: 'Escolha o motivo. Em "Outro motivo", escreva em até 200 caracteres.',
   switch: 'Diga se os alunos jogam juntos online (ligado ou desligado).',
   profile: 'Escolha o aluno da sala.',
+  period: 'Escolha um período válido.',
 } as const
 const MSG = SCHOOL_GAME_ROOMS_MESSAGES
 
@@ -73,6 +76,20 @@ async function classInForce(
   if (klass.status !== 'ativa' || institution.status === 'encerrada') return false
   const year = await findYear(klass.schoolYearId)
   return year !== null && year.status === 'ativo' && year.endsOn >= today
+}
+
+const DAY = /^\d{4}-\d{2}-\d{2}$/
+/** 0h do dia (São Paulo); `null` fora do formato. */
+function dayStart(day: string): Date | null {
+  if (!DAY.test(day)) return null
+  const at = saoPauloMidnight(day)
+  return Number.isNaN(at.getTime()) ? null : at
+}
+/** O dia seguinte (`AAAA-MM-DD`), pelo calendário. */
+function nextDay(day: string): string {
+  const at = new Date(`${day}T12:00:00Z`)
+  at.setUTCDate(at.getUTCDate() + 1)
+  return at.toISOString().slice(0, 10)
 }
 
 /** A matrícula ativada por último primeiro. */
@@ -143,7 +160,7 @@ export class InstitutionSchoolGameRoomsService {
     return {
       enabled: klass.multiplayerEnabled,
       rooms: klass.multiplayerEnabled ? (mine?.rooms ?? []) : [],
-      today: mine?.log ?? [],
+      today: (mine?.log ?? []).slice(0, SCHOOL_ROOM_LOG_MAX),
     }
   }
 
@@ -265,6 +282,38 @@ export class InstitutionSchoolGameRoomsService {
         name: error instanceof Error ? error.name : 'unknown',
       })
       return { enabled, closedRooms: null }
+    }
+  }
+
+  /**
+   * O registro completo da turma no período (Relatórios, gestão e coordenação; só leitura): encerrar
+   * e tirar, com quem fez e o motivo. O período é de dias de São Paulo (`de` e `ate` inclusivos).
+   */
+  async log(
+    institutionId: string,
+    classId: string,
+    period: { from: string; to: string },
+    actor: SchoolActor,
+  ): Promise<SchoolClassGameRoomsLog> {
+    const since = dayStart(period.from)
+    const until = dayStart(period.to)
+    if (!since || !until || since > until) throw new SchoolInvalidError(MSG.period)
+    const klass = await this.access.readAs(institutionId, actor, OVERVIEW, async (tx) => {
+      if (!UUID.test(classId)) throw new SchoolNotFoundError(MSG.class)
+      const found = await tx.findClass(classId.toLowerCase())
+      if (!found) throw new SchoolNotFoundError(MSG.class)
+      return found
+    })
+    const result = await this.rooms().query({
+      institutionId,
+      classIds: [klass.id],
+      since: since.toISOString(),
+      until: saoPauloMidnight(nextDay(period.to)).toISOString(),
+    })
+    const log = result.classes.find((entry) => entry.classId === klass.id)?.log ?? []
+    return {
+      entries: log.slice(0, SCHOOL_ROOM_LOG_MAX),
+      truncated: log.length > SCHOOL_ROOM_LOG_MAX,
     }
   }
 

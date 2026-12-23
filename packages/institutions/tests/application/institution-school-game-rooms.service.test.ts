@@ -340,6 +340,31 @@ describe('a Visão da unidade', () => {
   })
 })
 
+describe('o registro completo em Relatórios', () => {
+  test('gestão e coordenação leem o período (dias de São Paulo); o professor não', async () => {
+    const { service, rooms, turma } = montar()
+    expect(await service.log(A, turma, { from: '2027-02-01', to: '2027-02-28' }, gina)).toEqual({
+      entries: [],
+      truncated: false,
+    })
+    expect(rooms.calls.map((call) => call.input)).toEqual([
+      {
+        institutionId: A,
+        classIds: [turma],
+        since: '2027-02-01T03:00:00.000Z',
+        until: '2027-03-01T03:00:00.000Z',
+      },
+    ])
+    await service.log(A, turma, { from: '2027-02-01', to: '2027-02-28' }, marina)
+    await expect(
+      service.log(A, turma, { from: '2027-02-01', to: '2027-02-28' }, carla),
+    ).rejects.toBeInstanceOf(ForbiddenError)
+    await expect(
+      service.log(A, turma, { from: '2027-03-01', to: '2027-02-01' }, gina),
+    ).rejects.toBeInstanceOf(SchoolInvalidError)
+  })
+})
+
 describe('o aluno (a pergunta do serviço de salas)', () => {
   test('matriculado na turma ligada, com a sessão aberta: a turma, o apelido e o tempo do tablet', async () => {
     const { world, service, sessions, turma } = montar()

@@ -1164,6 +1164,13 @@ export function institutionsGateway(opts: {
       },
       {
         ...espaco,
+        id: 'institutions-space-school-class-game-rooms-log',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/classes/:classId/game-rooms/log`,
+        timeoutMs: 15_000,
+      },
+      {
+        ...espaco,
         id: 'institutions-space-school-game-rooms',
         methods: ['GET'],
         pathPattern: `${espacoBase}/school/game-rooms`,
