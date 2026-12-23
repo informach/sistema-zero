@@ -116,8 +116,8 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-39 | python-turtle | 08,22,30,31,33 | [ ] [Componente local incorporado após revisão](../../../qa/multiplayer/MP-39-revisao-integracao-20261204.md); módulo fornecido, runner e aceite integrado pendentes |
 | MP-40 | python-pgzero | 08,22,30,31,33 | [ ] |
 | MP-41 | python-pygame | 08,22,30,31,33 | [ ] |
-| MP-42 | python-raylib-2d | 08,22,30,31,33 | [ ] |
-| MP-43 | python-raylib-3d | 08,22,30,31,33 | [ ] |
+| MP-42 | python-raylib-2d | 08,22,30,31,33 | [ ] [Laboratório, simulador de quatro telas, sala online e execução protegida do `Vector2`/`Rectangle`](../../../qa/multiplayer/MP-42-RAYLIB-2D-20261223.md) (marca do Core aprovada); release Python, navegador nos três modos, WebKit/toque e nativo (MP-49) pendentes |
+| MP-43 | python-raylib-3d | 08,22,30,31,33 | [ ] [Laboratório, simulador de quatro telas, sala online e execução protegida do `Vector3`, camada projetada](../../../qa/multiplayer/MP-43-RAYLIB-3D-20261223.md) (marca do Core aprovada); release Python, navegador nos três modos, WebKit/toque e nativo (MP-49) pendentes |
 | MP-44 | Pro íntegro | 02,08,31,34-38 | [ ] |
 | MP-45 | UI Kids/adulto | 19,21,22,26,34-43 | [ ] |
 | MP-46 | Onboarding patrocinado | 15,19,45 | [ ] |
