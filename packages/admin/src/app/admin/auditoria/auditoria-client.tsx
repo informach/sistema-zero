@@ -35,6 +35,9 @@ const ACTION_LABELS: Record<string, string> = {
   'auth-admin-user-create': 'Criou uma conta',
   'auth-admin-user-update': 'Editou uma conta',
   'auth-admin-user-impersonate': 'Entrou como a pessoa (suporte)',
+  // MP-48: o motivo de cada decisão fica no serviço de salas (Conteúdo › Multiplayer).
+  'multiplayer-admin-room-close': 'Encerrou uma sala de jogo',
+  'multiplayer-admin-report-decision': 'Decidiu uma denúncia de jogo',
 }
 
 const ACTION_OPTIONS = Object.entries(ACTION_LABELS)
@@ -50,6 +53,7 @@ const ACTION_AREAS: Record<string, string> = {
   nfse: 'Notas fiscais',
   helpdesk: 'Atendimento',
   hub: 'Clube e Comunidade',
+  multiplayer: 'Multiplayer',
 }
 
 /** O rótulo da ação; sem rótulo, diz ao menos a área (o id cru fica nos detalhes técnicos). */
