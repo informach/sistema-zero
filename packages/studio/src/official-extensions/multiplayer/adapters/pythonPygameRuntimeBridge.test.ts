@@ -189,9 +189,13 @@ describe('ponte de canvas com o motor do pygame-ce', () => {
   test('o adaptador fino do pygame-ce usa a base comum com o descritor dele', () => {
     const { bridge } = setup(false)
     try {
-      const adapter = createPythonPygameAdapter(bridge)
-      expect(typeof adapter.prepare).toBe('function')
-      expect(typeof adapter.applyParticipant).toBe('function')
+      expect(createPythonPygameAdapter(bridge).descriptor).toEqual({
+        engineId: 'python-pygame',
+        dimension: '2d',
+        unitsPerKernelUnit: 32,
+        verticalAxis: 'y-down',
+        origin: 'stage-center',
+      })
     } finally {
       bridge.dispose()
     }
