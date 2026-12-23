@@ -61,13 +61,14 @@ export const PLAYGROUND_PREVIEW_SHELL_URL =
 // parâmetro, o playground se comporta como o Estúdio dos alunos. Ver `src/studio/multiplayer-lab.ts`.
 export const PLAYGROUND_MULTIPLAYER_LAB = initialQuery.get('multiplayer-lab') === '1'
 
-// `?multiplayer-online=http://127.0.0.1:<porta>&pessoa=a` (junto com o laboratório): o ensaio da
-// sala online no navegador liga o editor ao BFF de teste (`multiplayer/tests/e2e/online-stack.ts`)
-// no lugar das rotas do app, como uma pessoa da equipe. Só endereços desta máquina.
+// `?multiplayer-online=http://127.0.0.1:<porta>&pessoa=a` (junto com o laboratório; a pessoa tem
+// uma ou duas letras): o ensaio da sala online no navegador liga o editor ao BFF de teste
+// (`multiplayer/tests/e2e/online-stack.ts`) no lugar das rotas do app, como uma pessoa da equipe.
+// Só endereços desta máquina.
 function playgroundMultiplayerOnline(): { readonly base: string; readonly person: string } | null {
   const raw = initialQuery.get('multiplayer-online')
   const person = initialQuery.get('pessoa') ?? ''
-  if (!PLAYGROUND_MULTIPLAYER_LAB || !raw || !/^[a-z]$/.test(person)) return null
+  if (!PLAYGROUND_MULTIPLAYER_LAB || !raw || !/^[a-z]{1,2}$/.test(person)) return null
   let url: URL
   try {
     url = new URL(raw)
