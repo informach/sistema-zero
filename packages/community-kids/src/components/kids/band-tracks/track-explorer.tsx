@@ -3,14 +3,13 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { bandTrackUnitLine, type LearnerTrackView } from '@sistemazero/core/band-tracks'
 import { kidsLearningGuidance } from '@sistemazero/core/kids-platform'
-import { Check, Star } from 'lucide-react'
-import Link from 'next/link'
 import { Fragment, useState } from 'react'
 import { itemHref, itemStatus, nextItem, unitStartingAt } from '@/lib/band-tracks'
 import { fromTrack } from '@/lib/course-return'
 import { savePlatformPreference } from '@/lib/save-platform-preference'
 import { PedagogicalDifficultyBadges } from '../pedagogical-difficulty-badges'
 import { TrackChestList } from './track-chest'
+import { TrailItemLink, TrailSeal, TrailSwitch } from './trail-step'
 import { UnitAnimationThumb } from './unit-animation'
 
 export function TrackExplorer({
@@ -57,24 +56,8 @@ export function TrackExplorer({
         <h2 className="sz-display text-xl">
           {band === 'faisca' ? 'O que vamos fazer?' : 'Etapas do percurso'}
         </h2>
-        <div role="group" aria-label="Visualização da trilha" className="flex gap-2">
-          {(['path', 'list'] as const).map((value) => (
-            <button
-              type="button"
-              key={value}
-              disabled={saving}
-              aria-pressed={view === value}
-              onClick={() => void choose(value)}
-              className={`min-h-11 rounded-full border-2 px-4 font-bold ${view === value ? 'border-primary bg-primary text-primary-foreground' : 'border-muted bg-background'}`}
-            >
-              {value === 'path' ? 'Mapa' : 'Lista'}
-            </button>
-          ))}
-        </div>
       </div>
-      <p className="text-muted-foreground">
-        A ordem é uma sugestão. Você pode abrir qualquer etapa disponível e voltar às que já fez.
-      </p>
+      <TrailSwitch view={view} choose={choose} disabled={saving} />
       {message ? <p role="status">{message}</p> : null}
       {!track.items.length ? (
         <p>
@@ -117,7 +100,7 @@ export function TrackExplorer({
                   aria-hidden
                   className={`grid size-14 shrink-0 place-items-center rounded-full border-b-4 font-extrabold text-xl ${item.done ? 'border-green-900 bg-[#0b7a3e] text-white' : now ? 'border-blue-900 bg-primary text-primary-foreground' : 'border-muted-foreground/30 bg-muted'}`}
                 >
-                  {item.done ? <Check /> : now ? <Star /> : index + 1}
+                  <TrailSeal item={item} current={now} />
                 </span>
                 <div className="flex min-w-0 flex-1 flex-col gap-2">
                   {now ? (
@@ -131,14 +114,15 @@ export function TrackExplorer({
                   {item.subtitle ? <p className="text-muted-foreground">{item.subtitle}</p> : null}
                   <p className="text-sm text-muted-foreground">{status.line}</p>
                   {href ? (
-                    <Link
+                    <TrailItemLink
+                      item={item}
                       href={href}
                       prefetch={false}
                       aria-label={`${status.action}: ${item.title}`}
                       className="sz-btn-gradient inline-flex min-h-12 w-fit items-center px-5"
                     >
                       {status.action}
-                    </Link>
+                    </TrailItemLink>
                   ) : (
                     <p>O acesso a esta etapa está sendo preparado.</p>
                   )}

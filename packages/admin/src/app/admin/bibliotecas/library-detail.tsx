@@ -28,6 +28,7 @@ import { ArrowLeft, Plus } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { EmptyState } from '@/components/admin/empty-state'
 import { useConfirm } from '@/components/admin/use-confirm'
+import { TrailBadgeField } from '@/components/media/trail-badge-field'
 import {
   activityErrorIssues,
   activityErrorMessage,
@@ -73,6 +74,7 @@ export function LibraryDetail({
   ) => void | Promise<void>
 }) {
   const [title, setTitle] = useState(library.title)
+  const [trailBadge, setTrailBadge] = useState<string | null>(library.trailBadge ?? null)
   const [description, setDescription] = useState(library.description)
   const [framework, setFramework] = useState(library.curriculumFramework ?? '')
   const [newTitle, setNewTitle] = useState('')
@@ -87,6 +89,7 @@ export function LibraryDetail({
 
   // Versão nova do servidor (salvar, publicar, arquivar): o formulário volta aos dados de lá.
   useEffect(() => {
+    setTrailBadge(library.trailBadge ?? null)
     setTitle(library.title)
     setDescription(library.description)
     setFramework(library.curriculumFramework ?? '')
@@ -94,6 +97,7 @@ export function LibraryDetail({
 
   const frameworkProblem = curriculumFrameworkProblem(framework)
   const changed =
+    trailBadge !== (library.trailBadge ?? null) ||
     title.trim() !== library.title ||
     description.trim() !== library.description ||
     (framework.trim() || null) !== library.curriculumFramework
@@ -104,6 +108,7 @@ export function LibraryDetail({
       libraryId: library.id,
       expectedVersion: library.version,
       title: title.trim(),
+      trailBadge,
       description: description.trim(),
       curriculumFramework: framework.trim() || null,
     }
@@ -280,6 +285,13 @@ export function LibraryDetail({
                 onChange={(event) => setDescription(event.target.value)}
               />
             </Field>
+            <TrailBadgeField
+              kind="library"
+              title={title}
+              value={trailBadge}
+              onChange={setTrailBadge}
+              disabled={!canWrite || busy !== null || manifestBusy}
+            />
             {canWrite ? (
               <div className="sm:col-span-2">
                 <Button

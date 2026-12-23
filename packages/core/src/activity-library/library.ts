@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { ContentRefSchema, InstantSchema, VersionSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
+import { TrailBadgeSchema } from '../trail-badge'
 import { ActivityLibrarySlugSchema } from './materials'
 
 export const ACTIVITY_LIBRARY_STATES = ['draft', 'published', 'archived'] as const
@@ -14,6 +15,7 @@ const libraryDescription = z.string().trim().max(2_000)
 const libraryFields = {
   title: libraryTitle,
   description: libraryDescription,
+  trailBadge: TrailBadgeSchema,
   curriculumFramework: ContentRefSchema.nullable(),
 }
 export const ActivityLibraryViewSchema = z

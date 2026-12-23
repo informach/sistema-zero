@@ -46,7 +46,9 @@ test('Inventor: banner roxo e a etapa de agora com o cartão ao lado', () => {
   expect(banner.getAttribute('style')?.includes('#6b3fd1')).toBe(true)
   const agora = view.getByRole('link', { name: /Curso dois/ })
   expect(agora.getAttribute('aria-current')).toBe('step')
-  expect(agora.textContent).toContain('Etapa 2 · agora')
+  expect(agora.textContent).toContain('Agora')
+  expect(agora.textContent).not.toContain('Etapa 2')
+  expect(agora.getAttribute('aria-haspopup')).toBe('dialog')
 })
 
 test('sem unidades na leitura, nenhum baú de enfeite (o baú é sempre o da unidade)', () => {

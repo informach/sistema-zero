@@ -26,6 +26,7 @@ import {
   type LearnerPedagogicalClassification,
   LearnerPedagogicalClassificationsSchema,
 } from '../learning-difficulty'
+import { TrailBadgeSchema } from '../trail-badge'
 
 export const BAND_TRACK_AUDIENCES = ['kids', 'adult'] as const
 export type BandTrackAudience = (typeof BAND_TRACK_AUDIENCES)[number]
@@ -473,6 +474,7 @@ export interface LearnerTrackItemView {
   /** A frase do item (o subtítulo do curso); `null` sem frase. */
   readonly subtitle: string | null
   readonly coverImageUrl: string | null
+  readonly trailBadge?: string | null
   /**
    * Quem apresenta o curso ("com Helena", Mesa da família, lote 4). Só no adulto e só quando o
    * curso tem: ausente no Kids, na atividade e no members anterior.
@@ -573,6 +575,7 @@ const LearnerTrackItemViewSchema = z.strictObject({
   title: z.string(),
   subtitle: z.string().nullable(),
   coverImageUrl: z.string().nullable(),
+  trailBadge: TrailBadgeSchema,
   presenterName: CoursePresenterNameSchema.nullable().optional(),
   ageBand: AgeBandSchema.nullable(),
   done: z.boolean(),

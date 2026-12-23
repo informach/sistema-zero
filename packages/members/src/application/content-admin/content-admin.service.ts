@@ -274,6 +274,7 @@ export class CourseAdminService {
       modality,
       learner,
       distribution,
+      trailBadge,
       presenterName,
       presenterPhotoUrl,
       version: _version,
@@ -349,7 +350,8 @@ export class CourseAdminService {
       modality: nextModality,
       // `learner` AUSENTE preserva o atual (régua do audience).
       learner: nextLearner,
-      // Quem apresenta: AUSENTE preserva (build antigo do Admin não apaga); `null` limpa.
+      // Selo da trilha e apresentação: AUSENTE preserva (build antigo do Admin não apaga); `null` limpa.
+      trailBadge: trailBadge === undefined ? existing.trailBadge : trailBadge,
       presenterName: presenterName === undefined ? (existing.presenterName ?? null) : presenterName,
       presenterPhotoUrl:
         presenterPhotoUrl === undefined ? (existing.presenterPhotoUrl ?? null) : presenterPhotoUrl,
