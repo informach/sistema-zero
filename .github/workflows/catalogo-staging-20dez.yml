@@ -1,68 +1,82 @@
-name: Validar o par Escola e Multiplayer somente em staging
+name: Teste de leitura nos dois sentidos das salas em staging
 on:
   push:
     branches: ['ops/catalogo-staging-20dez']
     paths: ['.github/workflows/catalogo-staging-20dez.yml']
-permissions: {}
+permissions:
+  contents: read
 concurrency:
   group: operacao-catalogo-staging-20dez
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '68a52f13269197637dbbdc58f4dfe7e5469afd92'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '3894ae2704489997e7333cd26194aa45819e9ae7'
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
+    timeout-minutes: 12
     steps:
-      - name: Conferir e preencher apenas campos pendentes do par em staging
+      - uses: actions/checkout@v5
+        with:
+          ref: a0efab656512d8a9a740fa9564524ed8e0fc40a5
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-railway
+            .railway
+            scripts/ci
+            scripts/release
+      - uses: ./.github/actions/setup-railway
+      - name: Conferir as duas consultas privadas com identificadores fictícios
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
         run: |
           node --input-type=module <<'NODE'
-          import {randomBytes} from 'node:crypto'
-          const scope = {projectId:'415d5a1c-5f75-432c-8445-b395d0977ce3', environmentId:'f634cff6-aafb-4804-8b69-172fad4e946e'}
-          const pair = [
-           {serviceId:'3c791a84-6eff-49a1-b282-8953447eab9b',name:'institutions',port:'3016',url:'MULTIPLAYER_SCHOOL_URL',key:'MULTIPLAYER_SCHOOL_TOKEN'},
-           {serviceId:'b17a9c56-af5d-47d6-b931-b68270c9fd16',name:'multiplayer',port:'3019',url:'MP_INSTITUTIONS_URL',key:'MP_SCHOOL_TOKEN'}
-          ]
-          function check(ok, msg){if(!ok) throw Error(msg)}
-          async function rail(query,variables) {
-           check(process.env.RAILWAY_TOKEN,'Sem acesso')
-           const r=await fetch('https://backboard.railway.com/graphql/v2',{method:'POST',headers:{authorization:'Bearer '+process.env.RAILWAY_TOKEN,'content-type':'application/json'},body:JSON.stringify({query,variables}),redirect:'error',signal:AbortSignal.timeout(30000)})
-           check(r.ok,'HTTP '+r.status)
-           const j=await r.json().catch(()=>null)
-           check(j?.data&&!j.errors?.length,'Consulta recusada')
-           return j.data
+          import {execFileSync} from 'node:child_process'
+          import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
+          import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
+          function remote(service,cmd,input,retry=0){
+           const ssh=prepareSsh(process.env)
+           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+           try{
+            let output=''
+            try{
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',service,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+            }catch(e){
+             output=String(e.stdout??'')
+             const seconds=Number(String(e.stderr??'').match(/You are being ratelimited. Try again in (\d+) seconds/)?.[1])
+             if(!output&&seconds>0&&seconds<2700&&retry<3){
+               console.log('CATALOGO espera',seconds)
+               execFileSync('sleep',[String(seconds+8)])
+               return remote(service,cmd,input,retry+1)
+             }
+             const codes=(String(e.stderr??'')+' '+output).match(/rate limit|ECONNRESET|handshake|WebSocket|not found|timed out|closed|ssh connection|unavailable|too many|forbidden|cannot connect|unauthorized|permission denied|refused|no active|no running|service not|failed to|invalid|token expired|limit exceeded|broken pipe|connection reset|\b[45]\d\d\b/ig)||[]
+             if(!output.includes("SZ_CATALOGO=")) console.log('CATALOGO canal',JSON.stringify({status:e.status,signal:e.signal,codes:codes.slice(0,6),bytes:output.length,diagnostico:String(e.stderr??'').slice(0,310).split(/\s+/).map(x=>/^[a-zA-Z.:_-]{1,17}$/.test(x)?x:'*').join(' ')}))
+            }
+            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
+            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
+            return JSON.parse(result.slice(12))
+           }finally{ssh.dispose()}
           }
-          const pending=v=>typeof v==='string' && (v.trim()===''||v.trim().toLowerCase()==='pendente')
-          async function read(x) {
-           const {variables:v}=await rail('query EscolaStaging($projectId:String!,$serviceId:String!,$environmentId:String!){variables(projectId:$projectId,environmentId:$environmentId,serviceId:$serviceId)}',{...scope,serviceId:x.serviceId})
-           check(v && v.RAILWAY_PRIVATE_DOMAIN===x.name+'.railway.internal' && String(v.PORT)===x.port,'Conferir domínio privado e porta de '+x.name)
-           check(typeof v[x.key]==='string'&&typeof v[x.url]==='string','Variáveis ocultas ou ausentes')
-           const url=v[x.url], key=v[x.key]
-           check(pending(key)|| (key.length>=32 && !key.includes('{') && key.trim()===key && !Object.entries(v).some(([name,value])=>name!==x.key&&value===key)),'Chave requer conferência')
-           return {key,url,origin:'http://'+v.RAILWAY_PRIVATE_DOMAIN+':'+v.PORT}
+
+          async function check(serviceId){
+           const e=process.env, mp=serviceId==='b17a9c56-af5d-47d6-b931-b68270c9fd16'
+           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_SERVICE_ID!==serviceId) throw Error('scope')
+           const origin=(mp?e.MP_INSTITUTIONS_URL:e.MULTIPLAYER_SCHOOL_URL)?.replace(/\/$/,'')
+           const key=mp?e.MP_SCHOOL_TOKEN:e.MULTIPLAYER_SCHOOL_TOKEN
+           if(origin!==(mp?'http://institutions.railway.internal:3016':'http://multiplayer.railway.internal:3019')||!(key?.length>=32))return {config:false}
+           const path=mp?'/institutions/internal/multiplayer/school-standing':'/internal/v1/school/rooms/query'
+           const institutionId=crypto.randomUUID(),classId=crypto.randomUUID()
+           const body=mp?{institutionId,profileId:crypto.randomUUID(),sessionId:crypto.randomUUID()}:{institutionId,classIds:[classId],since:new Date(Date.now()-5000).toISOString()}
+           const now=Date.now()
+           const r=await fetch(origin+path,{method:'POST',headers:{'content-type':'application/json','x-multiplayer-school-token':key},body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(8000)})
+           const data=await r.json().catch(()=>({}))
+           const ok=r.status===200&&(mp?data.allowed===false&&data.reason==='not_enrolled':data.classes?.length===1&&data.classes[0].classId===classId&&data.classes[0].rooms.length===0&&data.classes[0].log.length===0)
+           return {status:r.status,ok,ms:Date.now()-now}
           }
-          const prev=await Promise.all(pair.map(read))
-          const keys=new Set(prev.map(x=>x.key).filter(v=>!pending(v)))
-          check(keys.size<=1,'Valores válidos distintos. Nenhuma escrita')
-          const key=keys.size?[...keys][0]:randomBytes(48).toString('base64url')
-          const patches=pair.map((x,i)=>{
-           const other=prev[1-i].origin, old=prev[i], patch={}
-           check(pending(old.url)||old.url===other||old.url===other+'/','Endereço alterado. Nenhuma escrita')
-           if(pending(old.url))patch[x.url]=other
-           if(pending(old.key))patch[x.key]=key
-           return patch
-          })
-          for(const [i,x] of pair.entries()){
-           const variables=patches[i]
-           if(!Object.keys(variables).length)continue
-           const before=await read(x)
-           check(before.key===prev[i].key&&before.url===prev[i].url,'Configuração mudou')
-           const saved=await rail('mutation EscolaStaging($input:VariableCollectionUpsertInput!){variableCollectionUpsert(input:$input)}',{input:{...scope,serviceId:x.serviceId,skipDeploys:true,replace:false,variables}})
-           check(saved.variableCollectionUpsert===true,'Operação não confirmada')
-           console.log('CONFIG_SALAS',x.name,Object.keys(variables).length)
+          for(const [name,service] of [['institutions','3c791a84-6eff-49a1-b282-8953447eab9b'],['multiplayer','b17a9c56-af5d-47d6-b931-b68270c9fd16']]){
+           const cmd='('+check.toString()+')('+JSON.stringify(service)+').then(x=>console.log("SZ_CATALOGO="+JSON.stringify(x))).catch(()=>console.log("SZ_FALHA=network"))'
+           const result=remote(service,cmd,'')
+           console.log('SALAS_STAGING',name,JSON.stringify(result))
+           if(!result.ok)process.exitCode=1
           }
-          const after=await Promise.all(pair.map(read))
-          check(after.every((x,i)=>x.key===key&&x.url.replace(/\/$/,'')===after[1-i].origin),'Par não confirmado')
-          console.log('PAR_ESCOLA_VALIDADO',patches.map(x=>Object.keys(x).length).join(','))
           NODE
