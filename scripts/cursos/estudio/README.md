@@ -85,7 +85,7 @@ Cada aula tem duas partes. Abra a segunda sozinha antes de aprovar. Uma criança
 - **Esboço**. Onde ainda falta receita, use Ensaiar esboço. Confira o storyboard, a lista de peças, quantidades, posições, alvos, enquadramentos e gestos aproximados. Ajuste os movimentos, relacione as situações às ilustrações e salve a direção. Uma fala de personagem vai para Falas e precisa de uma tomada própria. O ZIP exige uma direção salva sem avisos.
 - **Revisão de roteiro**. Atualize as fontes dos geradores, rode o `conferir.py` de cada curso e use Reler roteiros. Compare a fala com a gravação antes de reutilizá-la. Pilotos antigos e pacotes já enviados conservam o texto e o tempo da época.
 
-As aulas com direção própria nesta revisão são Computação 1 a 9, Matemática 1 a 4 e Educação Financeira 1. As demais têm esboços de partida. Cada uma das 27 segundas partes começa com uma fala de retomada. Confira a correspondência entre o áudio e o roteiro vigente antes de gravar.
+As aulas com direção própria nesta revisão são Computação 1 a 9, Matemática 1 a 5 e Educação Financeira 1. As demais têm esboços de partida. Cada uma das 27 segundas partes começa com uma fala de retomada. Confira a correspondência entre o áudio e o roteiro vigente antes de gravar.
 
 ### Padrão para as próximas produções do Faísca
 
