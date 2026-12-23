@@ -254,8 +254,8 @@ def export_course(c,so_aulas=False):
             if c['band']=='visionario' and any(p['key']=='conferir' for p in lesson['partes']):antes+=' Depois do jogo, o vídeo 3 (“Prova ou contraexemplo”) testa a fronteira de um argumento escrito em linhas e fecha a aula.'
             if c['band']=='realizador':antes+=' Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha.'
             if c['band']=='realizador' and any(p['key']=='conferir' for p in lesson['partes']):antes+=' Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.'
-            apostila='\n**Na apostila (Sua vez de descobrir):** ' if c['band']=='faisca' else '\n**Verificação da apostila:** '
-            facavoce=['## Faça você\n',antes+'\n']+[f'{k}. **{m["title"]}:** {m["interaction"]["prompt"]} Rever: “{m["rever"]}”' for k,m in enumerate(game['momentos'],1)]+[apostila+lesson['verificacao']['prompt']+' Referência para quem acompanha: '+lesson['verificacao']['solution']+'\n','**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.\n']
+            apostila='\n**Verificação da apostila:** '
+            facavoce=['## Faça você\n',antes+'\n']+[f'{k}. **{m["title"]}:** {m["interaction"]["prompt"]} Rever: “{m["rever"]}”' for k,m in enumerate(game['momentos'],1)]+([''] if c['band']=='faisca' else [apostila+lesson['verificacao']['prompt']+' Referência para quem acompanha: '+lesson['verificacao']['solution']+'\n'])+['**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.\n']
         for j,part in enumerate(lesson['partes'],1):
             if facavoce and part['key']=='conferir':script.extend(facavoce);facavoce=[]
             clip='video-'+str(number)+'-'+part['key'];text=part['fala'];anchor=' '.join(text.split('.')[0].split()[:16]).replace('"','').replace('“','').replace('”','')
@@ -318,8 +318,9 @@ def export_course(c,so_aulas=False):
         else:dump(path.with_suffix('.manifesto.json'),manifest)
     if so_aulas:return c
     index+=['\n## Materiais\n','- [Apostila em Word](materiais/apostila.docx) · [PDF](materiais/apostila.pdf)','- [Fonte editorial completa](curso-editorial.json)','\n## Estado de produção\n','Conteúdo e manifestos locais. Gravação de voz, vídeos, importação no Admin, ensaio com alunos e publicação não foram executados. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.','\nO certificado, a carga horária oficial e o ministrante não foram inventados. A duração de fala pode ser estimada pelo texto, mas precisa de ensaio na voz selecionada.']
+    if c['band']=='faisca':index=[x for x in index if 'materiais/apostila' not in x]
     write(out/'README.md','\n'.join(index)+'\n')
-    modules=[f'# {c["curso"]}\n',f'**Título do curso:** {c["curso"]}\n',f'**Descrição curta:** {COURSE_INTROS[c["band"]]}\n',f'**Descrição longa:** {c["provas"]} {c["evidencia"]} Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.\n',f'**Para quem:** {c["nome"]}, {c["idade"]}.\n']
+    modules=[f'# {c["curso"]}\n',f'**Título do curso:** {c["curso"]}\n',f'**Descrição curta:** {COURSE_INTROS[c["band"]]}\n',f'**Descrição longa:** {c["provas"]} {c["evidencia"]} '+('A criança acompanha a explicação nos vídeos e pratica na tela sem precisar ler.' if c['band']=='faisca' else 'Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.')+'\n',f'**Para quem:** {c["nome"]}, {c["idade"]}.\n']
     for start in range(0,len(c['aulas']),4):
         group=c['aulas'][start:start+4];title_=group[0]['titulo']
         if c['band']=='faisca':title_=['Contar e perceber padrões','Formas, caminhos e medidas','Tempo, pistas e descobertas'][start//4]

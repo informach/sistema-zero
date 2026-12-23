@@ -43,9 +43,25 @@ const text = (value: unknown): value is string => typeof value === 'string' && v
 
 const BASE = '/api/multiplayer/salas'
 
+/**
+ * MP-45: o link do convite da criança, no app em que ela está (`/sala#<código>`). O código vai
+ * depois do `#`: o navegador não o manda ao servidor nem aos registros de acesso.
+ */
+export function kidsInvitationLink(code: string): string {
+  return `${window.location.origin}/sala#${encodeURIComponent(code)}`
+}
+
 export function createMultiplayerOnlineAdapter(
   request: (input: string, init: RequestInit) => Promise<Response> = sessionFetch,
+  options: {
+    /** O link do convite da criança (MP-45); sem ele, a tela mostra o código. */
+    readonly invitationLink?: (code: string) => string
+    /** A base das rotas da sala: a do app (padrão) ou a do convidado (`/api/convidado/salas`). */
+    readonly base?: string
+  } = {},
 ): StudioMultiplayerOnline {
+  const { invitationLink } = options
+  const base = options.base ?? BASE
   async function call(path: string, init: RequestInit, signal: AbortSignal): Promise<unknown> {
     const response = await request(path, { ...init, signal, cache: 'no-store' })
     const body: unknown = await response.json().catch(() => null)
@@ -63,12 +79,13 @@ export function createMultiplayerOnlineAdapter(
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(body),
   })
-  const room = (roomId: string, action: string) => `${BASE}/${encodeURIComponent(roomId)}/${action}`
+  const room = (roomId: string, action: string) => `${base}/${encodeURIComponent(roomId)}/${action}`
 
   return {
+    ...(invitationLink ? { invitationLink } : {}),
     async createRoom({ projectId, idempotencyKey, signal }) {
       const body = await call(
-        BASE,
+        base,
         {
           ...json({ origin: { kind: 'saved-project', projectId } }),
           // A chave é do PEDIDO (o Estúdio repete a mesma depois de um 504): o servidor devolve a
@@ -139,7 +156,14 @@ export function createMultiplayerOnlineAdapter(
       if (!requests) throw new MultiplayerOnlineError('UPSTREAM_INCOMPATIBLE')
       return requests.flatMap((item: unknown) =>
         record(item) && text(item.id) && text(item.label) && text(item.createdAt)
-          ? [{ id: item.id, label: item.label, createdAt: item.createdAt }]
+          ? [
+              {
+                id: item.id,
+                label: item.label,
+                createdAt: item.createdAt,
+                otherFamily: item.otherFamily === true,
+              },
+            ]
           : [],
       )
     },

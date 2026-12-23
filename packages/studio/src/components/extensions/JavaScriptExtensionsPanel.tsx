@@ -36,7 +36,7 @@ import {
   javaScriptExtensionPresentationGroups,
 } from '../../studio/extension-presentation'
 import { useT } from '../../studio/i18n'
-import { useStudioMultiplayerLab } from '../../studio/multiplayer-lab'
+import { useStudioMultiplayerChild, useStudioMultiplayerLab } from '../../studio/multiplayer-lab'
 import { unavailableJavaScriptStarterBlocks } from '../../studio/starter-blocks'
 import { renderLessonMarkdown } from '../layout/lessonMarkdown'
 
@@ -61,7 +61,11 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
   // Exemplos prontos são material de teste do admin (podem estar desatualizados):
   // só aparecem quando o host libera (playground). Ver examples-visibility.ts.
   const showExamples = useStudioExamplesVisible()
+  // O Multiplayer (oculto na loja) aparece para a equipe no laboratório e para a criança que pode
+  // abrir salas com os jogos que criou (MP-45).
   const multiplayerLab = useStudioMultiplayerLab()
+  const multiplayerChild = useStudioMultiplayerChild()
+  const multiplayerOffered = multiplayerLab || multiplayerChild
   const [pendingRemoval, setPendingRemoval] = useState<{ id: string; count: number } | null>(null)
   // "📖 Saiba mais": o resumo do manifest abre na hora; extensões grandes
   // substituem pelo manual lazy. UM aberto por vez mantém o modal curto.
@@ -153,7 +157,7 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
   const candidates = OFFICIAL_CATALOG.filter((ext) =>
     isOfferedInExtensionStore(ext, {
       installed: installedIds.has(ext.manifest.id),
-      unlistedAllowed: multiplayerLab && ext.manifest.id === 'multiplayer',
+      unlistedAllowed: multiplayerOffered && ext.manifest.id === 'multiplayer',
       allowedForProfile:
         (learning.allowExtensions === undefined ||
           learning.allowExtensions.includes(ext.manifest.id)) &&

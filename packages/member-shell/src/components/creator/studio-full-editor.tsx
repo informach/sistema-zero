@@ -63,6 +63,7 @@ export function StudioFullEditor({
   presentationControls,
   showExamples,
   multiplayerLab,
+  multiplayerRooms,
   multiplayerOnline,
   recordedSpeechAllowed = false,
   professional,
@@ -97,6 +98,8 @@ export function StudioFullEditor({
   >
   showExamples: boolean
   multiplayerLab?: boolean
+  /** MP-45: a aba "Jogar junto" da criança (só com o adaptador da sala online). */
+  multiplayerRooms?: 'child'
   /** A sala online do laboratório (só com `multiplayerLab`): as rotas do BFF deste app. */
   multiplayerOnline?: StudioMultiplayerOnline
   /** O gravador das falas da Cena Viva (a chave dos pais, decidida no servidor do host). */
@@ -373,6 +376,7 @@ export function StudioFullEditor({
             teamLibrary={teamLibrary}
             showExamples={showExamples}
             multiplayerLab={multiplayerLab}
+            multiplayerRooms={multiplayerRooms}
             multiplayerOnline={multiplayerOnline}
             recordedSpeechAllowed={recordedSpeechAllowed}
             taskSession={taskSession}

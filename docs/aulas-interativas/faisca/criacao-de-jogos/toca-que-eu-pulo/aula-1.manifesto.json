@@ -13,7 +13,7 @@
     },
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: Estátua!\n\nOi! O Dedé e a Debinha estão brincando de estátua. O Dedé fica paradinho. Ele só pode pular quando a Debinha toca no ombro dele. Ela chega perto… toca… e ele pula! Aqui eu só pulo quando alguém toca! E se ninguém tocar no ombro dele? O que ele faz? Fica parado, esperando. Tocou, aconteceu. Não tocou, não acontece nada. O gato do jogo também está esperando um toque. Toque na bandeira verde para o jogo começar. Depois, toque no gato. O que será que ele faz?\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a02-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/toca-que-eu-pulo.storyboard.md."
+      "plannedVideo": "Título: Estátua!\n\nOi! O Dedé e a Debinha estão brincando de estátua. O Dedé fica paradinho. Ele só pode pular quando a Debinha toca no ombro dele. Ela chega perto… toca… e ele pula! Aqui eu só pulo quando alguém toca! Se ninguém tocar no ombro dele, o que ele faz? Fica parado, esperando. Tocou, aconteceu. Não tocou, não acontece nada. O gato do jogo também está esperando um toque. Toque na bandeira verde para o jogo começar. Depois, toque no gato. O que será que ele faz?\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a02-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/toca-que-eu-pulo.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
@@ -157,38 +157,38 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: Tocou, pulou\n\nEu toco no gato, e nada. Toco de novo… nada! O que está faltando? Falta um bloco que espera o toque. Ele fica na gaveta amarela, a da bandeira, e tem uma mãozinha. O nome dele é Ao tocar. Eu toco no bloco, e ele vai para a mesa. Repare: o gato já está nele. Agora, o que o gato vai fazer? Na gaveta azul, eu toco no Pular. Ele encaixa embaixo da mãozinha. Pronto! O gato vai pular agora ou vai esperar? Agora é a sua vez! Ponha a mãozinha e, embaixo dela, o Pular. Toque na bandeira verde e, depois, toque no gato. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a02-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/toca-que-eu-pulo.storyboard.md."
+      "plannedVideo": "Título: Tocou, pulou\n\nO gato que pulava com o toque já veio pronto. Agora vamos montar o nosso! Olha a mesa vazia. Eu toco na bandeira verde e, depois, no gato… e nada! O que está faltando? Falta um bloco que espera o toque. Ele fica na gaveta amarela, a da bandeira, e tem uma mãozinha. O nome dele é Ao tocar. Eu toco no bloco, e ele vai para a mesa. Repare: o gato já está nele. Agora falta o que ele vai fazer. Na gaveta azul, eu toco no Pular. Ele encaixa embaixo da mãozinha. Pronto! O gato vai pular agora ou vai esperar? Vai esperar! Ele só pula quando alguém toca. Agora é a sua vez! Ponha a mãozinha e, embaixo dela, o Pular. Toque na bandeira verde e, depois, toque no gato. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a02-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/toca-que-eu-pulo.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Ponha a mãozinha e, embaixo dela, o Pular. Depois, toque no gato. Funcionou? Toque em Verificar projeto."
+        "text": "Ponha a mãozinha e, embaixo dela, o Pular. Toque na bandeira verde e, depois, no gato. Funcionou? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-3",
-      "plannedVideo": "Título: Tocou, fez um som\n\nTocou, pulou! Agora o seu gato vai fazer barulho também. Bate palma comigo: uma… duas! Os sons moram na gaveta rosa, a da música. Este bloco, com o alto-falante, é o Som. Eu toco nele, e ele encaixa embaixo do Pular. Olha: o toque é um só. Embaixo da mãozinha, agora são duas coisas. Que duas coisas o gato vai fazer quando você tocar nele? Agora é a sua vez! Ponha o Som embaixo do Pular. Depois, toque na bandeira verde e no gato. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a02-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/toca-que-eu-pulo.storyboard.md."
+      "plannedVideo": "Título: Tocou, fez um som\n\nTocou, pulou! Agora o seu gato vai fazer barulho também. Bate palma comigo: uma… duas! Os sons moram na gaveta rosa, a da música. Este bloco, com o alto-falante, é o Som. Eu toco nele, e ele encaixa embaixo do Pular. Olha: o toque é um só. Embaixo da mãozinha, agora são duas coisas. Que duas coisas o gato vai fazer quando você tocar nele? Ele pula e faz um som! Agora é a sua vez! Ponha o Som embaixo do Pular. Toque na bandeira verde e, depois, no gato. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a02-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/toca-que-eu-pulo.storyboard.md."
     },
     {
       "key": "ponte-parte-3",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Agora ponha o Som embaixo do Pular. Depois, toque no gato. Funcionou? Toque em Verificar projeto."
+        "text": "Agora ponha o Som embaixo do Pular. Toque na bandeira verde e, depois, no gato. Funcionou? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: A resposta é sua\n\nImagina que alguém toca em você quando você não está esperando. Que cara você faz? Mostra para mim! Eu faço assim: surpresa! O gato também pode mudar de cara. As carinhas moram na gaveta roxa. Tem feliz, triste, brava e surpresa. E, no bloco do Som, eu toco na palma e aparecem outros sons: o sino e o bicho. Posso escolher qualquer um? Pode, Zappy! O jogo é de quem faz. E o seu gato, como vai ficar quando você tocar nele? Agora é a sua vez! Escolha um som ou uma carinha, toque na bandeira verde e toque no gato. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a02-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/toca-que-eu-pulo.storyboard.md."
+      "plannedVideo": "Título: A resposta é sua\n\nImagina que alguém toca em você quando você não está esperando. Mostra para mim a cara que você faz! Eu faço assim: surpresa! O gato também pode mudar de cara. As carinhas moram na gaveta roxa. Tem feliz, triste, brava e surpresa. E, no bloco do Som, eu toco na palma e aparecem outros sons: o sino e o bicho. Posso escolher qualquer um? Pode, Zappy! O jogo é de quem faz. E o seu gato, como vai ficar quando você tocar nele? Agora é a sua vez! Se quiser, experimente outro som ou uma carinha. Toque na bandeira verde e, depois, no gato. Quando ficar do seu jeito, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a02-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/toca-que-eu-pulo.storyboard.md."
     },
     {
       "key": "ponte-parte-4",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha outro som ou ponha uma carinha no gato. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+        "text": "Se quiser, experimente outro som ou uma carinha no gato. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
       }
     },
     {
@@ -739,9 +739,17 @@
             "label": "O gato pula quando você toca nele.",
             "hint": "Ponha primeiro o bloco da mãozinha, da gaveta amarela. O Pular fica embaixo dela.",
             "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_pular",
-              "withinBlock": "sz_frame_cv_tocar"
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:gato",
+                "steps": [
+                  {
+                    "does": "jump",
+                    "who": "pronta:gato",
+                    "when": "tocar"
+                  }
+                ]
+              }
             }
           }
         ]
@@ -761,13 +769,39 @@
         "blockIds": ["video-parte-3"],
         "projectChecks": [
           {
+            "id": "ainda-pula-ao-tocar",
+            "label": "O gato continua pulando quando você toca nele.",
+            "hint": "Falta o pulo. Ponha o Pular embaixo da mãozinha.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:gato",
+                "steps": [
+                  {
+                    "does": "jump",
+                    "who": "pronta:gato",
+                    "when": "tocar"
+                  }
+                ]
+              }
+            }
+          },
+          {
             "id": "som-ao-tocar",
             "label": "O toque também faz um som.",
             "hint": "Abra a gaveta rosa e toque no bloco do som. Ele fica embaixo do Pular.",
             "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_som",
-              "withinBlock": "sz_frame_cv_tocar"
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:gato",
+                "steps": [
+                  {
+                    "does": "sound",
+                    "who": "pronta:gato",
+                    "when": "tocar"
+                  }
+                ]
+              }
             }
           }
         ]
@@ -787,13 +821,21 @@
         "blockIds": ["video-parte-4", "projeto"],
         "projectChecks": [
           {
-            "id": "pular-ao-tocar-no-fim",
-            "label": "O gato pula quando você toca nele.",
-            "hint": "Ponha primeiro o bloco da mãozinha, da gaveta amarela. O Pular fica embaixo dela.",
+            "id": "ainda-pula-ao-tocar-no-fim",
+            "label": "O gato continua pulando quando você toca nele.",
+            "hint": "Falta o pulo. Ponha o Pular embaixo da mãozinha.",
             "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_pular",
-              "withinBlock": "sz_frame_cv_tocar"
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:gato",
+                "steps": [
+                  {
+                    "does": "jump",
+                    "who": "pronta:gato",
+                    "when": "tocar"
+                  }
+                ]
+              }
             }
           },
           {
@@ -801,9 +843,17 @@
             "label": "O toque também faz um som.",
             "hint": "Abra a gaveta rosa e toque no bloco do som. Ele fica embaixo do Pular.",
             "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_som",
-              "withinBlock": "sz_frame_cv_tocar"
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:gato",
+                "steps": [
+                  {
+                    "does": "sound",
+                    "who": "pronta:gato",
+                    "when": "tocar"
+                  }
+                ]
+              }
             }
           }
         ],

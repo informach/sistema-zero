@@ -30,7 +30,7 @@ import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { EmbeddedCreationControl } from '../../lib/embedded-creation-control'
 import type { HostEditorFrameData } from '../../lib/host-chrome'
 import { moldaHiddenModels } from '../../lib/molda-hidden-models'
-import { createMultiplayerOnlineAdapter } from '../../lib/multiplayer-online'
+import { createMultiplayerOnlineAdapter, kidsInvitationLink } from '../../lib/multiplayer-online'
 import { loadPensaIdeaStory, pensaIdeaBoardPath, resolvePensaIdeaBoard } from '../../lib/pensa-idea'
 import { editorExitPath, linkStudioMission } from '../../lib/pensa-mission-link'
 import {
@@ -102,6 +102,7 @@ export function StudioFullClient({
   tier,
   showExamples = false,
   multiplayerLab = false,
+  multiplayerRooms,
   exampleFilesBaseUrl,
   showPythonCreation = false,
   zappyEnabled = false,
@@ -144,6 +145,11 @@ export function StudioFullClient({
   showExamples?: boolean
   /** Laboratório do Multiplayer, só para a equipe interna (a página deriva de `session.role`). */
   multiplayerLab?: boolean
+  /**
+   * MP-45: `'child'` liga a aba "Jogar junto" da criança (a página do Kids decide no servidor: o
+   * Multiplayer aberto para as famílias e a chave "Abrir salas com os jogos que criou").
+   */
+  multiplayerRooms?: 'child'
   /**
    * Onde a galeria busca os arquivos dos exemplos GRANDES (o jogo E), do mesmo domínio
    * (`studioExampleFilesBase()` do servidor). Sem ele, esses cards não aparecem.
@@ -659,8 +665,15 @@ export function StudioFullClient({
   // No Kids a descrição com o Zappy vale sem o posto, mas some com a conversa desligada pelos pais.
   // Sala online do laboratório (Etapa 6.4): só junto do laboratório, que só a equipe recebe.
   const multiplayerOnline = useMemo(
-    () => (multiplayerLab ? createMultiplayerOnlineAdapter() : undefined),
-    [multiplayerLab],
+    () =>
+      multiplayerLab || multiplayerRooms === 'child'
+        ? createMultiplayerOnlineAdapter(
+            undefined,
+            // A criança chama pelo link (`/sala#<código>` deste app); a equipe, pelo código.
+            multiplayerRooms === 'child' ? { invitationLink: kidsInvitationLink } : {},
+          )
+        : undefined,
+    [multiplayerLab, multiplayerRooms],
   )
   const share = useStudioShare(
     challenge,
@@ -1070,6 +1083,7 @@ export function StudioFullClient({
                   extensionPresentation={extensionPresentation}
                   showExamples={showExamples}
                   multiplayerLab={multiplayerLab}
+                  multiplayerRooms={multiplayerRooms}
                   multiplayerOnline={multiplayerOnline}
                   recordedSpeechAllowed={recordedSpeechAllowed}
                   professional={proAvailable && tier.canPromoteToPro}

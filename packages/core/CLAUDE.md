@@ -1,5 +1,23 @@
 # CLAUDE.md — @sistemazero/core
 
+## O resultado da partida na Cena Viva: `cenaVivaResult` (23/12/2026)
+
+Contar blocos aprovava o gato que pula antes de andar e o jogo que acaba com zero estrelas. A regra
+`{type:'cenaVivaResult', start?: Passo[], tap?: {who, steps}}` (`learning/cena-viva-result.ts`) simula a
+partida pelos DADOS da IR (`cv:scene`), sem executar código da criança. Cada passo diz o que acontece
+(`does`: walk, jump, meet, star, sound, note, face, light-on, light-off, finish, stop), quem, em qual
+"Quando" e quantas vezes; só a ordem conta, e outras coisas podem acontecer no meio. `tap` toca no
+personagem depois da fase da bandeira. `stop` é a posição final em relação a outro personagem.
+- ⚠️ Regras e tempos são cópia do motor (`studio/.../cena-viva/runtimeEngine.ts`). A prova
+  `studio/.../cena-viva/__tests__/cenaResult.parity.test.ts` roda os mesmos programas nos dois: mudou o
+  motor, mude aqui.
+- Tetos por fase: 30 s de jogo e `MAX_WORK`. Passou do teto, a fase é lida só até ali (`cut`).
+- Onde mais mexer num feito novo: DTO do members (`learning.dtos.ts`), editor do Admin
+  (`cena-viva-result-rule-editor.tsx`). Um manifesto com a regra num servidor antigo é recusado:
+  publique o código antes de importar.
+- Testes: `learning/cena-viva-result.test.ts` e o uso real em
+  `docs/aulas-interativas-tecnico/qa/faixa-faisca-cena-viva.test.ts`.
+
 ## O Faça você da Computação, Explorador ao Realizador, pela régua da Faísca (22/12/2026)
 
 Régua: `docs/aulas-interativas/REVISAO-DAS-EXPERIENCIAS.md`. Mudanças no core, só por acréscimo (campo
@@ -103,6 +121,15 @@ pela escala, com `reaisNaEscala` do Visionário. Os casos, textos, exemplos e la
 (os laboratórios a partir dos retratos `laboratorios_base_<nível>_20261222.json`): NÃO edite à mão. Testes:
 `tests/activity-games-exemplos-realizador-{basico,intermediario,avancado}.test.ts` e, depois do
 `bibliotecas/gerar-jogos.ts`, `tests/activity-games-realizador.test.ts`.
+
+## Telas da criança no Multiplayer (23/12/2026, MP-45, contratos aprovados por ela)
+
+- `multiplayer/reactions.ts` (subpath `@sistemazero/core/multiplayer/reactions`): as seis reações
+  prontas (`boa`, `haha`, `uau`, `valeu`, `de-novo`, `espera` → "Boa!" … "Espera!"), o pedido
+  `{reaction}` e o repasse `{slot, reaction}` (sem campo a mais), `reactionAllowedAt` (uma a cada
+  `reactionIntervalMs` = 2 s, por pessoa) e `ROOM_REACTION_SHOW_MS` (3 s na tela). Sem texto livre.
+- `multiplayer/invitation.ts`: `cancelled` em `ADMISSION_STATUSES` (quem pediu cancelou enquanto
+  esperava) e `ADMISSION_CANCEL_ACTION` (`POST /v1/admissions/:id/cancel`, sem corpo).
 
 ## Convidados gratuitos do Multiplayer (22/12/2026, Etapa 5.4, MP-15)
 

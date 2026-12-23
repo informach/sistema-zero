@@ -587,6 +587,21 @@ com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo 
 - "Tirar a marca do Zappy" no menu do bloco marcado, só no editor ligado. Nas outras faixas a marca
   fica guardada sem aparecer. Carga e desfazer não marcam (`recordUndo` falso na carga).
 
+## A aba "Jogar junto" da criança e a sala de quem entra (MP-45, 23/12/2026)
+
+- `multiplayerRooms: 'child'` (prop do host, latchada; só com `multiplayerOnline`) liga a aba
+  "Jogar junto" no `ClassicDock` com o Multiplayer instalado: `PlayTogetherPanel` monta só a
+  `OnlineRoomSection` com `variant="child"` (texto em `editorHost/playTogetherCopy.ts`, convite
+  como link pelo `online.invitationLink`, gerado ao abrir a sala; sem o código da sala da equipe;
+  `PlayerSeal` com número, forma e cor). A loja oferece o Multiplayer oculto também nesse caso.
+- A montagem do jogo da sala mora em `editorHost/onlinePresentation.ts` (`presentOnlineRoomGame`):
+  a seção do editor passa o ambiente Python; a sala de quem entra não (Python recusa com
+  `python-runtime`).
+- `@sistemazero/studio/multiplayer-room` (`roomPlayer/index.ts`): `createRoomPlayer` para a página
+  da sala do Kids (`enter`, `ready`, `start`, `end`, `leave`, `react`, `subscribeReactions`), com a
+  política padrão da prévia e o jogo vindo da sala. A sessão (`labOnline`) ganhou `react` e
+  `subscribeReactions`.
+
 ## Sala online do laboratório do Multiplayer (Etapa 6.4, 08/12/2026)
 
 - Prop `multiplayerOnline` (`studio/multiplayer-online.ts`), latchada e só com `multiplayerLab`. Sem
@@ -618,6 +633,24 @@ com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo 
 - A distribuição declara `python-multiplayer-pgzero-v1`; a release só abre o Pygame Zero na partida
   quando a entrada revisada pede `multiplayerPgzero` (`studio-runtime/scripts/python-promotion-plan.ts`).
   Registro: `docs/qa/multiplayer/PGZERO-EXECUCAO-PROTEGIDA-20261223.md`.
+
+## pygame-ce na partida: o Sprite da criança (MP-41, 23/12/2026)
+
+- A corrente do Pygame Zero com o motor `python-pygame`: ponte de canvas comum
+  (`adapters/pythonCanvasRuntimeBridge.ts`, o motor é parâmetro; `pythonPgzeroRuntimeBridge.ts` e
+  `pythonPygameRuntimeBridge.ts` são finos), `PYGAME_NATIVE`, `createPygameFrameOwner`,
+  `preparePygameFrameSession`, `PYGAME_WORKER_ENGINE` e `install_pygame` com o controlador real.
+- O personagem é um `pygame.sprite.Sprite` com `image` e `rect`. O jogo continua desenhando o Sprite
+  nos pixels, na pose confirmada (`multiplayer/pygame_native.py` escreve o `rect.center`); a camada
+  adota o ator (`adoptSprite`) e não pinta o corpo dele. A camada do renderizador só nasce no
+  pygame-ce com a execução protegida (o solo continua com um canvas só). Sem imagem na aparência.
+- ⚠️ No pygame-ce 2.5.7, `image`/`rect` do Sprite são propriedades que guardam em
+  `_Sprite__image`/`_Sprite__rect`. A trava troca o `rect` vinculado por um Rect/FRect travado e
+  guarda o setter da propriedade `rect` (trocar o rect mantém o centro confirmado).
+- O recurso por motor mora em `runtime/python/multiplayer/engineFeatures.ts` (sessão do anfitrião,
+  laboratório e promoção); o pygame-ce exige `python-multiplayer-pygame-v1`. Provas CPython com o pygame-ce real:
+  `multiplayer/__tests__/pygame_*_test.py` (job `studio-python-extensions`). Registro:
+  `docs/qa/multiplayer/MP-41-PYGAME-CE-20261223.md`.
 
 ## Oferta de extensões JavaScript (L0, 08/12/2026)
 

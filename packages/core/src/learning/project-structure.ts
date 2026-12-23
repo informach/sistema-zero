@@ -1,3 +1,4 @@
+import { evaluatesCenaVivaResult } from './cena-viva-result'
 import { evaluatesChangedGamePosition, evaluatesCollectionMemory } from './collection-memory'
 import { evaluatesGameCausality } from './game-causality'
 import { ProjectStructureAnalysisLimitError } from './project-analysis-limit'
@@ -236,6 +237,7 @@ export function evaluateProjectStructure(
   if (rule.type === 'collectionMemory') return evaluatesCollectionMemory(rule, project)
   if (rule.type === 'changedGamePosition') return evaluatesChangedGamePosition(rule, project)
   if (rule.type === 'gameCausality') return evaluatesGameCausality(rule, project)
+  if (rule.type === 'cenaVivaResult') return evaluatesCenaVivaResult(rule, project)
   if (rule.type === 'usesBlock')
     return matchesBlock(rule, project.blocksState, valueBlockTypes, fieldMatcher)
   const ir = record(project.ir) ? project.ir : {}

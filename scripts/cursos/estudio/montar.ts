@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { Cena, EDISVG_APP } from '../lib/edisvg'
-import { cameraKeys, type Shot } from './camera'
+import { cameraKeys, type Shot, trocaSeca } from './camera'
 import { art, read, save, sha, work } from './kit'
 import { catalog, type Plan, pathSVG, prepare, recipe } from './receita'
 import { reconcile } from './reconciliar'
@@ -15,6 +15,7 @@ const { speakingTracks } = await load('src/shared/production')
 const { mouths, armPose, pointAt, liftPath } = await load('../../packages/edi-motion/src/acting')
 const { compileArtboard, renderEditorComposition } = await load('src/shared/components')
 type Key = [number, number]
+
 export async function montar(id: string, plan?: Plan, previousDir?: string) {
   if (!plan) {
     const e = catalog().find(
@@ -63,17 +64,7 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
   function show(target: string, start: number, end = duration, move = true, seca = false) {
     // Os quadros de uma troca no lugar aparecem e somem inteiros, sem transparência entre um e outro.
     if (seca) {
-      if (start > 0)
-        key(target, 'opacity', [
-          [0, 0],
-          [start - 1 / fps, 0],
-          [start, 100],
-        ])
-      if (end < duration)
-        key(target, 'opacity', [
-          [end - 1 / fps, 100],
-          [end, 0],
-        ])
+      for (const pontos of trocaSeca(start, end, duration, fps)) key(target, 'opacity', pontos)
       return
     }
     if (end - start < 0.42) throw Error('Peça curta demais para surgir e sumir: ' + target)
@@ -136,6 +127,13 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
         return tag
       })
     }
+    if (plan?.r.gestos.some((g) => g.ator === who && g.pose === 'pular')) {
+      // O corpo sobe e a sombra fica no chão: ela é a primeira elipse do personagem.
+      const body = source.match(/<g[^>]*data-character[^>]*>\s*<ellipse[^>]*\/>/)?.[0]
+      if (!body) throw Error('Sem sombra separada em ' + who)
+      source = source.replace(body, () => body + '<g data-part="salto">')
+      source = source.replace(/<\/g>(\s*<\/svg>)/, '</g></g>$1')
+    }
     const svg = source
       .replace(/<g([^>]*)>/g, (a, attrs) => {
         const role = attrs.match(/data-part="([^"]+)"/)?.[1]
@@ -157,12 +155,23 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
   const gestures: { at: number; pose: string; actor: string; aim?: Alvo; seconds?: number }[] = []
   const gesture = (t: number, pose: string, actor = speaker, aim?: Alvo, seconds?: number) =>
     gestures.push({ at: t, pose, actor, aim, seconds })
+  // A boca que a professora segura no silêncio, depois da palavra. A fala continua com a boca dela.
+  const heldMouths: { from: number; to: number; pose: 'O' }[] = []
+  const holdMouth = (t: number, seconds: number, pose: 'O') => {
+    const end = t + seconds
+    const spoken = speech.words.filter((w: any) => w.start < end && w.end > t).at(-1)
+    const from = Math.ceil(Math.max(t, spoken?.end ?? t) * fps)
+    const to = Math.round(end * fps)
+    if (from >= to) throw Error('Não há silêncio para segurar a boca')
+    heldMouths.push({ from, to, pose })
+  }
   const flights: [number, number][] = []
   if (plan) {
     plan.compose({
       wings: (from, to) => flights.push([from, to]),
       actor,
       gesture,
+      holdMouth,
       key,
       shots,
       draw(name, xml, x, y, s, start, end, deslizar = true, tracarS, seca) {
@@ -357,6 +366,19 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
         ...(event.seconds ? ([[t + event.seconds, 0.05]] as Key[]) : []),
         [t + (event.seconds ?? 0) + 0.115, 1],
       ])
+    if (event.pose === 'pular') {
+      // Parábola em trechos de dois quadros, como o pulo do gato: ninguém para no alto.
+      const air = 0.5,
+        steps = Math.round((air * fps) / 2)
+      key(
+        node(who + '-salto').id,
+        'y',
+        Array.from({ length: steps + 1 }, (_, i): Key => {
+          const u = i / steps
+          return [t - 0.05 + air * u, -56 * 4 * u * (1 - u)]
+        }),
+      )
+    }
     for (const side of ['d', 'e']) {
       const animate = (id: string, prop: string, value: number) =>
         key(id, prop, [
@@ -375,10 +397,13 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
         animate(pupil.id, 'y', Math.sin(bearing) * 2.8)
       }
       const expression = (
-        { surpresa: -6, pensar: side === 'e' ? -4 : 1.5, comemorar: -4, escuta: -2 } as Record<
-          string,
-          number
-        >
+        {
+          surpresa: -6,
+          pensar: side === 'e' ? -4 : 1.5,
+          comemorar: -4,
+          pular: -4,
+          escuta: -2,
+        } as Record<string, number>
       )[event.pose]
       if (expression) animate(node(who + '-sobrancelha-' + side).id, 'y', expression)
     }
@@ -537,7 +562,7 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
           continue
         }
         const pose = armPose(
-          event.pose === 'comemorar'
+          event.pose === 'comemorar' || event.pose === 'pular'
             ? 'maos-ao-alto'
             : event.pose === 'dar-mao-d'
               ? 'apontar-e'
@@ -546,7 +571,7 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
           arm.transform.px,
           person,
         )
-        const lifting = event.pose === 'maos-ao-alto' || event.pose === 'comemorar'
+        const lifting = ['maos-ao-alto', 'comemorar', 'pular'].includes(event.pose)
         const thumb = side === 'd' && event.pose.startsWith('joinha-')
         let hand = thumb ? event.pose : pose.hand
         let { shoulder, elbow } = pose
@@ -731,7 +756,7 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
   }
   const file = join(out, clip + '.edisvg')
   const previous = existsSync(file) ? JSON.parse(read(file)).artboards[0].production : null
-  const overrides = previous?.source === speech.source ? previous.overrides : []
+  const overrides = previous?.source === speech.source ? previous.overrides : heldMouths
   if (plan) {
     const cues = plan.sounds.sort((a, b) => a.quadro - b.quadro)
     save(join(out, 'sons.json'), cues)

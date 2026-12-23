@@ -30,6 +30,7 @@ import moduleRegistrySource from './module-registry.py'
 import multiplayerSource from './multiplayer/authoring.py'
 import pgzeroControllerSource from './multiplayer/pgzero_controller.py'
 import pgzeroReferenceSource from './multiplayer/pgzero_native.py'
+import pygameReferenceSource from './multiplayer/pygame_native.py'
 import turtleControllerSource from './multiplayer/turtle_controller.py'
 import turtleReferenceSource from './multiplayer/turtle_native.py'
 import type { PythonNativeWorkerOwner } from './multiplayer/turtleWorkerOwner'
@@ -44,6 +45,7 @@ import {
 import type { PythonConsoleStream, PythonExecutionSnapshot, PythonGraphicsReply } from './protocol'
 import { PYGAME_EXTENSION } from './pygame/contract'
 import { loadPygameModuleSources } from './pygame/moduleSources'
+import { PYGAME_NATIVE_MODEL_LIMITS } from './pygame/nativeAppearance'
 import { createPygameScreen, installSdlWorkerGlobals, takeScreenPixels } from './pygame/sdlScreen'
 import { RAYLIB_2D_EXTENSION } from './raylib/contract'
 import { loadRaylibModuleSources } from './raylib/moduleSources'
@@ -409,7 +411,10 @@ export async function createPythonInterpreter(options: {
         )
         if (
           Boolean(admittedOwner) !== companion ||
-          (admittedOwner && canvas !== 'python-turtle' && canvas !== 'python-pgzero') ||
+          (admittedOwner &&
+            canvas !== 'python-turtle' &&
+            canvas !== 'python-pgzero' &&
+            canvas !== 'python-pygame') ||
           snapshot.configuration.python.dependencyLock.packages.length ||
           snapshot.configuration.extensions.length > (canvas ? 1 : 0) + (companion ? 1 : 0)
         )
@@ -711,7 +716,34 @@ export async function createPythonInterpreter(options: {
                 throw new Error('A imagem precisa estar dentro do projeto.')
               return decodeProjectImage(new Uint8Array(runtime.FS.readFile(path)), path)
             }
-            if (resources.kind === 'python-pygame') installPygame(directory, exchange, decode)
+            if (resources.kind === 'python-pygame' && admittedOwner) {
+              // The protected execution: the real Sprite controller is installed before the
+              // program, only after the Frame and the room confirmed this execution.
+              await awaitWithSignal(() => admittedOwner.ready, resourceScope.signal)
+              resourceScope.signal.throwIfAborted()
+              prepareMultiplayer()
+              installPygame(
+                directory,
+                exchange,
+                decode,
+                admittedOwner.native,
+                pygameReferenceSource,
+                pgzeroControllerSource,
+                JSON.stringify({
+                  models: PYGAME_NATIVE_MODEL_LIMITS.models,
+                  chars: PYGAME_NATIVE_MODEL_LIMITS.chars,
+                  coordinate: PYGAME_NATIVE_MODEL_LIMITS.coordinate,
+                }),
+              )
+              installMultiplayer(
+                multiplayerSource,
+                admittedOwner.backend,
+                JSON.stringify(admittedOwner.limits),
+                admittedOwner.dispose,
+              )
+              admittedOwner.start()
+            } else if (resources.kind === 'python-pygame')
+              installPygame(directory, exchange, decode)
             else if (admittedOwner) {
               // The protected execution: the real Actor controller is installed before the
               // program, only after the Frame and the room confirmed this execution.

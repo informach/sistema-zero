@@ -50,11 +50,15 @@ export const proxy = createMemberProxy({
     '/ranking',
     // "Como fazer" (biblioteca de ajuda): de todo perfil, mas só logado.
     '/como-fazer',
+    // MP-45: a sala de jogo da criança (`/sala/<id>`). A página do convite (`/sala`) abre sem login
+    // (`publicExactPaths`): sem sessão, ela oferece entrar com a conta ou como convidado.
+    '/sala',
     // `/pais` e `/responsavel` saíram (proposta Família #32, fase 1): são só redirecionamentos
     // para o Sistema Zero Família e valem para qualquer pessoa, com ou sem sessão.
     // ⚠️ `/escola/*` (o tablet da escola, lote K) fica FORA de propósito: a página confere a sessão
     // do crachá nos cookies próprios do tablet e volta ao `/escola/entrar` sem ela.
   ],
+  publicExactPaths: ['/sala'],
   isRootProtected: true,
   // Conta logada SEM perfil selecionado (token sem `pfl`) → escolher um perfil
   // antes de entrar na área de aprender (estilo Netflix).

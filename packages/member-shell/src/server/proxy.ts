@@ -35,6 +35,11 @@ export interface MemberProxyConfig {
    */
   publicPaths?: string[]
   /**
+   * Caminhos públicos EXATOS dentro de um prefixo protegido, sem as subrotas (ex.: `/sala`, a
+   * página do convite que abre sem login, enquanto `/sala/<id>` continua exigindo a sessão).
+   */
+  publicExactPaths?: string[]
+  /**
    * Caminhos da área logada que voltam depois do login: sem sessão, o proxy leva a
    * `/login?next=<caminho e consulta>` em vez do `/login` puro (ex.: `/conta/assinar`, a entrada
    * das portas do funil no Família). Quem lê o `next` confere de novo (lista fechada no app).
@@ -89,9 +94,9 @@ export function createMemberProxy(cfg: MemberProxyConfig) {
       )
     }
 
-    const isPublic = (cfg.publicPaths ?? []).some(
-      (p) => pathname === p || pathname.startsWith(`${p}/`),
-    )
+    const isPublic =
+      (cfg.publicPaths ?? []).some((p) => pathname === p || pathname.startsWith(`${p}/`)) ||
+      (cfg.publicExactPaths ?? []).includes(pathname)
     const isProtected =
       !isPublic &&
       ((cfg.isRootProtected && pathname === '/') ||
@@ -179,6 +184,8 @@ export function createMemberProxy(cfg: MemberProxyConfig) {
         !pathname.startsWith('/api/auth/') &&
         !pathname.startsWith('/api/study/') &&
         !pathname.startsWith('/api/escola/') &&
+        // MP-46: o convidado usa o cookie próprio, nunca a sessão do app que estiver no navegador.
+        !pathname.startsWith('/api/convidado/') &&
         !kidsBffRouteSkipsSessionProof(pathname, req.method)
       ) {
         const expected = req.headers.get('x-sz-session')

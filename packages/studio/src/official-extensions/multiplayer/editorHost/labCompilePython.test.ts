@@ -4,6 +4,7 @@ import {
   pythonParser,
 } from '../../../python/extensions/multiplayer/__tests__/harness'
 import { pgzeroProjectSource } from '../adapters/__fixtures__/pgzero/rules'
+import { pygameProjectSource } from '../adapters/__fixtures__/pygame/rules'
 import { turtleProjectSource } from '../adapters/__fixtures__/turtle/rules'
 import { compileMultiplayerProject, MultiplayerPythonParserFailure } from '../compiler'
 import { compileForLab } from './labCompile'
@@ -116,10 +117,28 @@ describe('laboratório do Multiplayer: regras do Turtle', () => {
     expect((error as LabProblem).code).toBe('failed')
   })
 
-  test('outro motor Python é recusado antes de compilar', async () => {
-    const pygame = pythonDocument(turtleProjectSource('cooperative'), 'python-pygame', 'bridge')
-    const error = await compileForLab(
+  test('o pygame-ce compila pelo mesmo caminho, com o descritor do pygame-ce', async () => {
+    const pygame = pythonDocument(pygameProjectSource('cooperative'), 'python-pygame', 'bridge')
+    const compiled = await compileForLab(
       pygame,
+      kernelHash,
+      new AbortController().signal,
+      undefined,
+      pythonParser,
+    )
+    expect(compiled.rules.dimension).toBe('2d')
+    expect(compiled.rulesHash).toMatch(/^[a-f0-9]{64}$/)
+    expect(compiled.rules.entities.map((entity) => entity.id)).toEqual([
+      'nave',
+      'estrela',
+      'perigo',
+    ])
+  })
+
+  test('outro motor Python é recusado antes de compilar', async () => {
+    const raylib = pythonDocument(turtleProjectSource('cooperative'), 'python-raylib-2d', 'bridge')
+    const error = await compileForLab(
+      raylib,
       kernelHash,
       new AbortController().signal,
       undefined,

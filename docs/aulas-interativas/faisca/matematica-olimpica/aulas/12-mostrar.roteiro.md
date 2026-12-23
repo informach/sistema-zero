@@ -55,6 +55,4 @@ Depois do vídeo 2, o jogo da Faísca, acompanhado pelo Zappy na página. O mome
 1. **Como no vídeo:** Tem mais flores? Faça pares: toque uma flor e uma borboleta. Rever: “No vídeo: fila comprida não quer dizer mais.”
 2. **Agora outro caso:** Ponha o mesmo tanto de bolachas nas duas bandejas. Depois toque em Conferir. Rever: “No vídeo: o mesmo tanto pode ficar de muitos jeitos.”
 
-**Na apostila (Sua vez de descobrir):** Monte dois grupos com 5 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila. Referência para quem acompanha: Formar 5 pares, um objeto de cada grupo, sem sobrar peças.
-
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

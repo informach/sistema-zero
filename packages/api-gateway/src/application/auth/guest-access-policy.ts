@@ -17,6 +17,9 @@ const GUEST_ROUTES: readonly { method: string; pattern: RegExp }[] = [
   { method: 'GET', pattern: /^\/auth\/guest\/me$/ },
   { method: 'POST', pattern: /^\/multiplayer\/v1\/invitations\/(resolve|request)$/ },
   { method: 'GET', pattern: new RegExp(`^/multiplayer/v1/admissions/${UUID}$`) },
+  // MP-46: cancelar o próprio pedido e ver os lugares da sala em que tem lugar.
+  { method: 'POST', pattern: new RegExp(`^/multiplayer/v1/admissions/${UUID}/cancel$`) },
+  { method: 'GET', pattern: new RegExp(`^/multiplayer/v1/rooms/${UUID}/roster$`) },
   {
     method: 'POST',
     pattern: new RegExp(`^/multiplayer/v1/rooms/${UUID}/(seats|connect|reports)$`),

@@ -129,6 +129,8 @@ export async function runtimeFixtureProject(
       'classic-pgzeroCasos',
       'classic-pgzeroErroDeEscrita',
       'classic-pgzeroTrava',
+      // O esqueleto clássico do pygame-ce (sala online do Multiplayer, MP-41).
+      'classic-pygame-update-none',
       'classic-pinta-world-1x',
     ].includes(name)
   ) {

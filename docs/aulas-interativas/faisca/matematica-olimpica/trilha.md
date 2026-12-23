@@ -12,14 +12,12 @@ Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral
 
 Uma verificação pode revelar dificuldade de leitura, de operação da interface, de cálculo ou de relação matemática. Oferecer o apoio correspondente. Depois de uma pista, propor outro caso para observar a decisão sem a pista, mantendo recursos de acesso. Não transformar velocidade, quantidade de texto ou tempo de tela em medida de domínio.
 
-## Materiais e experiências
+## Experiências
 
-O ensino completo está planejado nos vídeos; a apostila serve para consultar e relembrar. A prática principal é interativa no computador. Os arquivos PDF/Word são apoios opcionais, inclusive para quem quiser imprimir. Nenhuma etapa exige papel.
+A criança assiste a dois vídeos por aula e brinca na tela no **Faça você**. Demonstre cada ação e ofereça a instrução em voz alta. A criança pode repetir a atividade sem ler ou imprimir nada.
 
 - [Curso e roteiros](README.md).
 - [Composição das três bibliotecas interativas](../bibliotecas/matematica-olimpica/composicao.json).
-- [Apoio opcional de atividades em PDF](materiais/atividades.pdf) e [Word](materiais/atividades.docx).
-- [Resoluções para mediação](materiais/resolucoes.pdf).
 - [Oficinas nativas de peças](experiencias/nativas/).
 - [Laboratório local com quatro experiências](experiencias/index.html).
 - [Percursos de avaliação](simulados/percursos.json).

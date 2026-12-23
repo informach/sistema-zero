@@ -62,6 +62,12 @@ test('o FPS do update Python não concede velocidade adicional', async () => {
 
 ## MP-41 · Pygame-ce
 
+**Estado (23/12/2026):** laboratório, sala online, execução protegida do Sprite, release por motor e
+a correção do kernel (contato medido e regra de tick recusada) na branch
+`feat/multiplayer-pygame-ce-20261223`, com a marca do Core `python-multiplayer-pygame-v1` aprovada;
+abre na partida com a próxima release Python. Registro:
+[MP-41-PYGAME-CE-20261223](../../../qa/multiplayer/MP-41-PYGAME-CE-20261223.md).
+
 **Arquivos:** criar `multiplayer/adapters/pythonPygame.ts`, `pythonPygame.test.ts`; modificar `runtime/python/pygame/_szpygame/`, `sdlScreen.ts`, `moduleSources.ts`; regenerar `desktopSources.generated.ts` pelo gerador de fontes Python.
 
 **Interface:** `createPythonPygameAdapter(bridge:PythonPygameBridge):Adapter`; superfícies são locais, entidades registradas apontam para regras e renderização explícitas. `pygame.Rect` arbitrário não é objeto distribuído automático.

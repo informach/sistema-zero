@@ -1,0 +1,526 @@
+{
+  "versao": 1,
+  "cenario": "faisca-voo-jardim",
+  "marca": false,
+  "som": {
+    "efeitos": [
+      {
+        "em": {
+          "fala": "toca e ele pula",
+          "offset": 0.06,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "ele pula aqui",
+          "offset": 0.52,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "tocou aconteceu",
+          "offset": 0.16,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "aconteceu não tocou",
+          "offset": 0.54,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.5
+      }
+    ]
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 390,
+      "y": 70,
+      "escala": 1.16
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1080,
+      "y": 175,
+      "escala": 1.05
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1392,
+      "y": 175,
+      "escala": 1.05
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Aqui eu só pulo quando alguém toca!",
+      "tomada": "fala-dede-toca-1"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "a Debinha toca no ombro e só então o Dedé pula",
+      "ilustracao": "contorno-toque-3"
+    },
+    {
+      "acao": "o gato do jogo espera o toque",
+      "ilustracao": "ator-gato-7"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "jogo-pronto-7",
+      "arte": "faisca-cv-jogo-pronto",
+      "x": 676,
+      "y": 116,
+      "escala": 1.2,
+      "entrada": "fixa",
+      "de": {
+        "fala": "o gato do jogo",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "ator-gato-7",
+      "arte": "faisca-cv-ator-gato",
+      "x": 1117.27,
+      "y": 554.45,
+      "escala": 0.8786440677966102,
+      "entrada": "fixa",
+      "de": {
+        "fala": "o gato do jogo",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "contorno-ombro-2",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 1078,
+      "y": 412,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": {
+        "fala": "toca no ombro dele",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ela chega perto",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-toque-3",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 1078,
+      "y": 412,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": {
+        "fala": "toca e ele pula",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toca e ele pula",
+        "offset": 0.48,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-toque-5",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 1078,
+      "y": 412,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": {
+        "fala": "tocou aconteceu",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "tocou aconteceu",
+        "offset": 0.58,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-bandeira-7",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 676.2,
+      "y": 109.0,
+      "escala": 1.12,
+      "entrada": "fixa",
+      "de": {
+        "fala": "na bandeira verde para",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toque no gato",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-gato-7",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 1069.6,
+      "y": 505.9,
+      "escala": 1.6,
+      "entrada": "fixa",
+      "de": {
+        "fala": "toque no gato",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o que será que",
+        "offset": -0.02,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "o dedé e a",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.7
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "toca e ele pula",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "pose": "apontar-e",
+      "segundos": 0.5,
+      "alvo": "contorno-toque-3"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "ele pula aqui",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "pose": "pular",
+      "segundos": 0.57
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "o que ele faz",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "pose": "escuta"
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "fica parado",
+        "offset": 0.34,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "tocou aconteceu",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "pose": "apontar-e",
+      "segundos": 0.5,
+      "alvo": "contorno-toque-5"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "aconteceu não tocou",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "pose": "pular",
+      "segundos": 0.57
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "o gato do jogo",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.3
+    }
+  ],
+  "camera": [
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["contorno-ombro-2"],
+          "ocultar": true,
+          "firme": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 208.0,
+          "dy": 0.0,
+          "escala": 1.0
+        }
+      ],
+      "ate": {
+        "fala": "ele só pode pular",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "dede-crianca",
+      "zoom": 1.294,
+      "centroX": 1178.0,
+      "centroY": 526,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["contorno-toque-3", "helena"],
+          "ocultar": true,
+          "firme": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 208.0,
+          "dy": 0.0,
+          "escala": 1.0
+        }
+      ],
+      "de": {
+        "fala": "ele só pode pular",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ela chega perto",
+        "offset": -0.12,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "dede-crianca",
+      "zoom": 1.294,
+      "centroX": 1178.0,
+      "centroY": 526,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["contorno-ombro-2", "helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "ela chega perto",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "se ninguém tocar",
+        "offset": -0.12,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["contorno-toque-3", "contorno-toque-5"],
+          "ocultar": true,
+          "firme": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 208.0,
+          "dy": 0.0,
+          "escala": 1.0
+        }
+      ],
+      "de": {
+        "fala": "se ninguém tocar",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "tocou aconteceu",
+        "offset": -0.08,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "dede-crianca",
+      "zoom": 1.294,
+      "centroX": 1178.0,
+      "centroY": 526,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "tocou aconteceu",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "não tocou não",
+        "offset": -0.14,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "dede-crianca",
+      "zoom": 1.294,
+      "centroX": 1178.0,
+      "centroY": 526,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "contorno-toque-5",
+            "jogo-pronto-7",
+            "ator-gato-7",
+            "contorno-bandeira-7",
+            "contorno-gato-7",
+            "helena"
+          ],
+          "ocultar": true,
+          "firme": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 208.0,
+          "dy": 0.0,
+          "escala": 1.0
+        }
+      ],
+      "de": {
+        "fala": "não tocou não",
+        "offset": -0.14,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o gato do jogo",
+        "offset": -0.12,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "jogo-pronto-7",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["dede-crianca", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "o gato do jogo",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toque na bandeira",
+        "offset": -0.4,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "jogo-pronto-7",
+      "zoom": 1.412,
+      "centroX": 1240.0,
+      "centroY": 461,
+      "entradaS": 0.5,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["dede-crianca", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "toque na bandeira",
+        "offset": 0.1,
+        "vez": 1
+      }
+    }
+  ]
+}

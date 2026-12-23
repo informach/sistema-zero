@@ -17,12 +17,14 @@ import {
   observeBridgePromise,
 } from '@sistemazero/multiplayer-client/bridge'
 import { pgzeroNativePose } from '../../../official-extensions/multiplayer/adapters/pythonPgzeroPose'
+import { pygameNativePose } from '../../../official-extensions/multiplayer/adapters/pythonPygamePose'
 import { turtleNativePose } from '../../../official-extensions/multiplayer/adapters/pythonTurtlePose'
 import type { StudioExecutionIdentity } from '../../types'
 import { preparePythonAuthoringSession } from './backend'
 import { createTurtleNativeRequester } from './nativeChannel'
 import {
   PGZERO_NATIVE,
+  PYGAME_NATIVE,
   type PythonNativeProtocol,
   readTurtleNativeRequest,
   TURTLE_NATIVE,
@@ -48,7 +50,7 @@ function seal<T extends object>(value: T): Readonly<T> {
 }
 /** The protected engine: its id, native protocol and confirmed-pose convention. */
 export interface PythonNativeWorkerEngine {
-  readonly engineId: 'python-turtle' | 'python-pgzero'
+  readonly engineId: 'python-turtle' | 'python-pgzero' | 'python-pygame'
   readonly protocol: PythonNativeProtocol
   readonly pose: (entity: EntityStateView) => {
     readonly x: number
@@ -66,6 +68,11 @@ export const PGZERO_WORKER_ENGINE: PythonNativeWorkerEngine = Object.freeze({
   engineId: 'python-pgzero',
   protocol: PGZERO_NATIVE,
   pose: pgzeroNativePose,
+})
+export const PYGAME_WORKER_ENGINE: PythonNativeWorkerEngine = Object.freeze({
+  engineId: 'python-pygame',
+  protocol: PYGAME_NATIVE,
+  pose: pygameNativePose,
 })
 interface Reference {
   readonly token: string

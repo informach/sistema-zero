@@ -119,6 +119,13 @@ def mouths(cid,kind):
   shapes['MBP']=p('M-24 1Q-6-5 0-1Q6-5 24 1Q0 18-24 1Z','#c75a58')+line('M-23 1Q0 5 23 1','#803d38',1.7)
  if cid in ('debinha-crianca','dede-crianca'):
   shapes['rest']=p('M-25-1Q-1 8 25-3C20 12 10 22-2 21C-13 20-22 10-25-1Z','#713438')+p('M-22 1Q0 9 23-1L18 7Q-1 14-18 7Z','#fff9ec')+p('M-11 17Q0 11 11 17Q-1 24-11 17Z','#eb9990')+line('M-28-2Q-25-5-22-3M22-5Q25-7 28-4','#b8755d',1.6)
+ if cid=='debinha-crianca':
+  # O lábio acompanha a curva do sorriso. No L, a língua encosta atrás dos dentes.
+  shapes['L']=p('M-21 0Q0 4 21 0C18 14 10 21 0 21S-18 14-21 0Z','#713438')+p('M-11 16C-9 3 9 3 11 16Q0 23-11 16Z','#eb9990')+p('M-18 2Q0 6 18 2L14 7Q0 10-14 7Z','#fff9ec')
+  shapes['O']=p('M-14 8C-14-8 14-8 14 8C14 29-14 29-14 8Z','#713438')+p('M-8 17Q0 11 8 17Q0 25-8 17Z','#eb9990')
+  shapes['U']=p('M-10 7C-10-4 10-4 10 7C10 22-10 22-10 7Z','#713438')
+  shapes['A']=p('M-23-1Q0-5 23-1C21 15 11 25 0 25S-21 15-23-1Z','#713438')+p('M-12 19Q0 11 12 19Q0 27-12 19Z','#eb9990')+p('M-20 1Q0-2 20 1L17 6Q0 9-17 6Z','#fff9ec')
+  shapes['I']=p('M-25 0Q0 7 25-1Q19 16 0 16Q-18 16-25 0Z','#fff9ec',lip,1.7)
  return '<g data-part="boca" transform="translate(0 53)">'+''.join(f'<g data-viseme="{key}" id="{cid}-boca-{key}"'+('' if key=='rest' else ' style="display:none"')+'>'+shape+'</g>' for key,shape in shapes.items())+'</g>'
 
 def face(cid,kind,adult):

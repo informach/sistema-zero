@@ -73,6 +73,20 @@ jobs:
           if-no-files-found: error
           overwrite: true
           retention-days: 7
+      # Fonte do kernel nova com o kernel versionado antigo: o build reproduzível desta revisão fica
+      # guardado para versionar (kernel/, compatibility.lock.json e committedKernel.ts) sem Docker na
+      # máquina de quem mudou o Rust. Nunca é o artefato que os testes consomem.
+      - name: Guardar o kernel candidato quando a conferência reprova
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-kernel-candidato-${{ github.sha }}
+          path: |
+            .cache/multiplayer-sim/multiplayer_sim.wasm
+            .cache/multiplayer-sim/build-report.json
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
 
 
   typecheck:
@@ -1007,6 +1021,12 @@ jobs:
           python -I -B packages/studio/scripts/python/test-pinta-module.py
           python -I -B packages/studio/scripts/python/test-pinta-module.py --sem-pygame
           python -I -B packages/pinta/scripts/homologacao/test-pydew-pinta.py
+      # MP-41: o Sprite da criança na partida, com o pygame-ce real (referências nativas, controlador
+      # e a instalação no interpretador, com a ponte _szpygame de verdade e o SDL sem janela).
+      - name: Multiplayer do pygame-ce com o pygame-ce real
+        run: |
+          python -I -B -X utf8 packages/studio/src/runtime/python/multiplayer/__tests__/pygame_native_test.py
+          python -I -B -X utf8 packages/studio/src/runtime/python/multiplayer/__tests__/pygame_installer_test.py
       - name: Conferir o PNG de cenário e o projeto Pygame portátil do Pinta com pygame-ce real
         env:
           PYTHON: python
@@ -1718,6 +1738,35 @@ jobs:
           E2E_PORT: '5196'
         run: bunx playwright test --config playwright.multiplayer-online.config.ts
 
+      # As telas da criança e do convidado (MP-45 e MP-46): o build de produção do app Kids, que o
+      # ensaio serve atrás da porta única, com o mesmo ambiente de build do smoke do Kids. O build
+      # do Kids passa de 4 GiB na verificação de tipos (o teto do Dockerfile do app é 8 GiB).
+      - name: Compilar o app Kids para o ensaio das telas da criança
+        working-directory: packages/community-kids
+        timeout-minutes: 15
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+          APP_PUBLIC_URL: http://127.0.0.1:5420
+          GATEWAY_URL: http://127.0.0.1:3000
+          JWT_ISSUER: sz-ensaio-auth
+          JWT_AUDIENCE: sz-ensaio
+          JWT_JWKS_URL: http://127.0.0.1:3000/auth/.well-known/jwks.json
+          MEMBER_SHELL_HMAC_SECRET: segredo-hmac-do-member-shell-de-teste-0001
+          CREATION_CLEANUP_CRON_SECRET: segredo-da-limpeza-do-ensaio-das-salas
+          PARENT_GATE_HMAC_SECRET: segredo-do-portao-dos-pais-do-ensaio-das-salas
+          COMMUNITY_URL: http://127.0.0.1:3999
+        run: bun run build
+
+      # A pessoa da equipe abre a sala no editor; a criança (sessão de estudo) e o convidado
+      # (código de entrada), emitidos pelo Auth de verdade, entram pela página real do app Kids, o
+      # responsável aprova pela borda e a partida começa.
+      - name: Sala online com a criança e o convidado pelo app Kids
+        working-directory: packages/studio
+        env:
+          E2E_PREBUILT: '1'
+          E2E_PORT: '5196'
+        run: bunx playwright test --config playwright.multiplayer-online-kids.config.ts
+
       # MP-47 e MP-48: as telas do responsável e do Admin com o BFF, a borda e o serviço de salas de
       # verdade (o ensaio `multiplayer/tests/e2e/supervision-stack.ts`). O Família fixa o próprio
       # Playwright, com o Chromium e o WebKit dele. Os casos mudam as salas do ensaio: cada navegador
@@ -1766,6 +1815,14 @@ jobs:
           STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
         run: bunx playwright test --config playwright.python-pgzero-online.config.ts
 
+      # A mesma sala com o pygame-ce: o Sprite da criança vinculado (execução protegida), com a
+      # release de QA que traz `python-multiplayer-pygame-v1`.
+      - name: Sala online do pygame-ce com duas pessoas e o Python de verdade
+        working-directory: packages/studio
+        env:
+          STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
+        run: bunx playwright test --config playwright.python-pygame-online.config.ts
+
       - name: Publicar diagnóstico Playwright
         if: failure()
         uses: actions/upload-artifact@v4
@@ -1773,8 +1830,10 @@ jobs:
           name: multiplayer-online-browser
           path: |
             packages/studio/.cache/multiplayer-online-results
+            packages/studio/.cache/multiplayer-online-kids-results
             packages/studio/.cache/python-turtle-online-results
             packages/studio/.cache/python-pgzero-online-results
+            packages/studio/.cache/python-pygame-online-results
             packages/familia/.cache/multiplayer-supervisao-results
           retention-days: 7
           include-hidden-files: true

@@ -55,6 +55,4 @@ Depois do vídeo 2, o jogo da Faísca, acompanhado pelo Zappy na página. O mome
 1. **Como no vídeo:** Um prato tem mais. Passe morango até os dois ficarem iguais. Rever: “No vídeo: uma garagem perde um e a outra ganha um.”
 2. **Agora outro caso:** Agora estes pratos. Deixe os dois iguais. Rever: “No vídeo: uma mudança só já mexe nos dois lados.”
 
-**Na apostila (Sua vez de descobrir):** Há 7 peças em um grupo e 5 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona. Referência para quem acompanha: Transferir uma peça: ambos ficam com 6. O grupo maior perde uma e o menor ganha uma.
-
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

@@ -1,0 +1,4 @@
+ALTER TABLE "multiplayer"."admission_requests" DROP CONSTRAINT "admission_status_allowed";--> statement-breakpoint
+ALTER TABLE "multiplayer"."rooms" ADD COLUMN "host_label" text;--> statement-breakpoint
+ALTER TABLE "multiplayer"."admission_requests" ADD CONSTRAINT "admission_status_allowed" CHECK (("multiplayer"."admission_requests"."status" in ('pending','approved','denied','revoked','expired','guardian_pending','cancelled')) is true);--> statement-breakpoint
+ALTER TABLE "multiplayer"."rooms" ADD CONSTRAINT "rooms_host_label_length" CHECK (("multiplayer"."rooms"."host_label" is null or char_length("multiplayer"."rooms"."host_label") between 1 and 60) is true);

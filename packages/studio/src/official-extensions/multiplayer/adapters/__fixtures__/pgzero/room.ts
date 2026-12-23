@@ -28,13 +28,17 @@ import {
   type NetworkProfile,
   type PlayerView,
 } from '../../../simulator/types'
+import {
+  createPythonCanvasRuntimeBridge,
+  type PythonCanvasEngineId,
+  type PythonCanvasRuntimeHost,
+  pythonCanvasShapes,
+} from '../../pythonCanvasRuntimeBridge'
 import { createPythonPgzeroAdapter } from '../../pythonPgzero'
 import { PYTHON_PGZERO_PRESENTATION } from '../../pythonPgzeroPresentation'
-import {
-  createPythonPgzeroRuntimeBridge,
-  type PythonPgzeroRuntimeHost,
-  pythonPgzeroShapes,
-} from '../../pythonPgzeroRuntimeBridge'
+import { createPythonPygameAdapter } from '../../pythonPygame'
+import { PYTHON_PYGAME_PRESENTATION } from '../../pythonPygamePresentation'
+import { PYGAME_APPEARANCE } from '../pygame/appearance'
 import {
   PGZERO_APPEARANCE,
   PGZERO_DEFINITIONS,
@@ -49,7 +53,7 @@ export const SLOTS: readonly PlayerSlot[] = [1, 2, 3, 4]
 export interface PgzeroSeat {
   readonly slot: PlayerSlot
   readonly screen: PgzeroScreen
-  readonly bridge: PythonPgzeroRuntimeHost
+  readonly bridge: PythonCanvasRuntimeHost
   readonly adapter: Adapter
   readonly view: PlayerView
   /** Erros da ponte e do adaptador (lote recusado, estado inválido). */
@@ -92,6 +96,11 @@ export interface PgzeroRoomOptions {
   childFrames?(slot: PlayerSlot): number
   /** Outra tela para uma vaga (por exemplo, a do jogo Python real). */
   screens?(slot: PlayerSlot): PgzeroScreen | null
+  /**
+   * O motor de canvas da partida (padrão: o Pygame Zero). O pygame-ce usa a mesma camada e o mesmo
+   * renderizador, com a aparência sem imagem.
+   */
+  engine?: PythonCanvasEngineId
 }
 
 export async function openPgzeroRoom(options: PgzeroRoomOptions): Promise<PgzeroRoom> {
@@ -104,7 +113,9 @@ export async function openPgzeroRoom(options: PgzeroRoomOptions): Promise<Pgzero
     networkSeed: 0x40,
   })
   const controls = simulatorControls(options.rules)
-  const shapes = pythonPgzeroShapes(options.rules)
+  const shapes = pythonCanvasShapes(options.rules)
+  const engine = options.engine ?? 'python-pgzero'
+  const pygame = engine === 'python-pygame'
   const seats = new Map<PlayerSlot, PgzeroSeat>()
   const subscriptions = new Map<PlayerSlot, () => void>()
   const away = new Set<PlayerSlot>()
@@ -143,20 +154,22 @@ export async function openPgzeroRoom(options: PgzeroRoomOptions): Promise<Pgzero
     // O jogo da criança abre a tela dele antes da partida chegar.
     if (screen.scripted) await screen.child(100)
     const errors: unknown[] = []
-    const bridge = createPythonPgzeroRuntimeBridge({
+    const bridge = createPythonCanvasRuntimeBridge(engine, {
       target: screen.target,
       definitions: PGZERO_DEFINITIONS,
-      appearance: PGZERO_APPEARANCE,
+      appearance: pygame ? PYGAME_APPEARANCE : PGZERO_APPEARANCE,
       shapes,
       palette: PGZERO_PALETTE,
-      descriptor: PYTHON_PGZERO_PRESENTATION,
+      descriptor: pygame ? PYTHON_PYGAME_PRESENTATION : PYTHON_PGZERO_PRESENTATION,
       controls,
       teams: PGZERO_TEAMS,
       privateField: PGZERO_PRIVATE_FIELD,
       onError: (error) => errors.push(error),
       clock,
     })
-    const adapter = createPythonPgzeroAdapter(bridge)
+    const adapter = pygame
+      ? createPythonPygameAdapter(bridge as PythonCanvasRuntimeHost<'python-pygame'>)
+      : createPythonPgzeroAdapter(bridge as PythonCanvasRuntimeHost<'python-pgzero'>)
     await adapter.attach({ playerSlot: slot, rules: options.rules })
     return {
       slot,

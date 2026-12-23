@@ -1,5 +1,11 @@
 import type { ConfirmedSnapshot } from '@sistemazero/core/multiplayer'
 import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer/limits'
+import {
+  isRoomReaction,
+  parseRoomReactionEvent,
+  type RoomReaction,
+  type RoomReactionEvent,
+} from '@sistemazero/core/multiplayer/reactions'
 import type { BridgeIntent } from './bridge/protocol'
 import {
   ROOM_CLIENT_MESSAGES,
@@ -72,6 +78,13 @@ export interface HostSession {
   subscribe(listener: () => void): () => void
   /** Prontidão e os controles de quem hospeda (a sala recusa os de quem não hospeda). */
   control(type: 'ready' | 'start' | 'pause' | 'resume' | 'restart'): boolean
+  /**
+   * MP-45: manda uma das seis reações prontas (a sala aceita uma a cada 2 s por pessoa e repassa
+   * a todos). Fora da lista, ou sem conexão, não sai nada.
+   */
+  react(reaction: RoomReaction): boolean
+  /** As reações repassadas pela sala (inclusive a própria), com o número do lugar. */
+  subscribeReactions(listener: (event: RoomReactionEvent) => void): () => void
   readonly closed: Promise<HostCloseReason>
   close(): Promise<void>
 }
@@ -273,6 +286,7 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
   let done = false
   const listeners = new Set<() => void>()
   const stateListeners = new Set<(snapshot: ConfirmedSnapshot) => void>()
+  const reactionListeners = new Set<(event: RoomReactionEvent) => void>()
   let resolveClosed: (reason: HostCloseReason) => void = () => {}
   const closed = new Promise<HostCloseReason>((resolve) => {
     resolveClosed = resolve
@@ -323,6 +337,17 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
       notify()
     })
     next.onMessage(ROOM_SERVER_MESSAGES.ack, () => {})
+    next.onMessage(ROOM_SERVER_MESSAGES.reaction, (payload) => {
+      const event = connection === next ? parseRoomReactionEvent(payload) : null
+      if (!event) return
+      for (const listener of [...reactionListeners]) {
+        try {
+          listener(event)
+        } catch (error) {
+          console.error('[multiplayer] um observador das reações falhou', error)
+        }
+      }
+    })
     next.onLeave((code) => {
       if (connection !== next) return
       connection = null
@@ -473,6 +498,19 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
       if (!target) return false
       target.send(ROOM_CLIENT_MESSAGES[type], {})
       return true
+    },
+    react(reaction) {
+      if (!isRoomReaction(reaction)) return false
+      const target = live()
+      if (!target) return false
+      target.send(ROOM_CLIENT_MESSAGES.react, { reaction })
+      return true
+    },
+    subscribeReactions(listener) {
+      reactionListeners.add(listener)
+      return () => {
+        reactionListeners.delete(listener)
+      }
     },
     closed,
     close,

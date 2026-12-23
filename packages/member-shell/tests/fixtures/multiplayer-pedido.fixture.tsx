@@ -15,10 +15,21 @@ const SALA = '33333333-3333-4333-8333-333333333333'
 
 type Resposta = { status: string; room?: { roomId: string; generation: number } } | 'falha'
 
-/** Um `fetch` falso que devolve a sequência de situações, uma por leitura (a última se repete). */
-function sequencia(respostas: Resposta[]) {
+/**
+ * Um `fetch` falso que devolve a sequência de situações, uma por leitura (a última se repete). O
+ * cancelamento (`POST …/cancelar`) responde `cancelar` (ou `cancelled`) e fica em `cancelamentos`.
+ */
+function sequencia(respostas: Resposta[], cancelar: Resposta = { status: 'cancelled' }) {
   const urls: string[] = []
-  const buscar = (async (input: RequestInfo | URL) => {
+  const cancelamentos: string[] = []
+  const buscar = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (init?.method === 'POST') {
+      cancelamentos.push(String(input))
+      if (cancelar === 'falha') return Response.json({}, { status: 503 })
+      return Response.json({
+        request: { id: PEDIDO, status: cancelar.status, room: cancelar.room ?? null },
+      })
+    }
     urls.push(String(input))
     const resposta = respostas[Math.min(urls.length - 1, respostas.length - 1)] ?? 'falha'
     if (resposta === 'falha') return Response.json({}, { status: 503 })
@@ -26,7 +37,7 @@ function sequencia(respostas: Resposta[]) {
       request: { id: PEDIDO, status: resposta.status, room: resposta.room ?? null },
     })
   }) as BuscarPedido
-  return { buscar, urls }
+  return { buscar, urls, cancelamentos }
 }
 
 let root: ReturnType<typeof createRoot> | null = null
@@ -49,7 +60,6 @@ async function montar(
     root?.render(
       <PedidoDeJogoDaCrianca
         requestId={PEDIDO}
-        hostLabel="Tigre Azul 12"
         intervaloMs={5}
         onAprovado={(room) => eventos.push(`aprovado:${room.roomId}:${room.generation}`)}
         onCancelar={() => eventos.push('cancelar')}
@@ -99,7 +109,7 @@ test('recusado: "Desta vez não deu", sem dizer quem recusou, e a leitura para',
   const eventos = await montar({ buscar })
   for (let i = 0; i < 20 && titulo() !== 'Desta vez não deu'; i++) await espera(5)
   expect(titulo()).toBe('Desta vez não deu')
-  expect(document.body.textContent?.includes('Tigre Azul 12')).toBe(false)
+  expect(document.body.textContent?.includes('quem abriu a sala')).toBe(false)
   const lidas = urls.length
   await espera(30)
   expect(urls.length).toBe(lidas)
@@ -117,12 +127,38 @@ test('vencido e pedido que sumiu (404) também viram "Desta vez não deu"', asyn
   expect(titulo()).toBe('Desta vez não deu')
 })
 
-test('"Cancelar o pedido" avisa quem monta', async () => {
-  const { buscar } = sequencia([{ status: 'guardian_pending' }])
+const botaoCancelar = () =>
+  [...document.querySelectorAll('button')].find((item) => item.textContent === 'Cancelar o pedido')
+
+test('"Cancelar o pedido" cancela no servidor (MP-45), para a leitura e avisa quem monta', async () => {
+  const { buscar, urls, cancelamentos } = sequencia([{ status: 'guardian_pending' }])
   const eventos = await montar({ buscar })
-  const botao = [...document.querySelectorAll('button')].find(
-    (item) => item.textContent === 'Cancelar o pedido',
-  )
-  act(() => botao?.click())
+  await act(async () => botaoCancelar()?.click())
+  for (let i = 0; i < 20 && eventos.length === 0; i++) await espera(5)
+  expect(cancelamentos).toEqual([`/api/multiplayer/pedidos/${PEDIDO}/cancelar`])
+  expect(eventos).toEqual(['cancelar'])
+  const lidas = urls.length
+  await espera(30)
+  expect(urls.length).toBe(lidas)
+})
+
+test('o cancelamento que falha mantém a janela, para tentar de novo', async () => {
+  const { buscar, cancelamentos } = sequencia([{ status: 'pending' }], 'falha')
+  const eventos = await montar({ buscar })
+  await act(async () => botaoCancelar()?.click())
+  for (let i = 0; i < 10; i++) await espera(5)
+  expect(cancelamentos.length).toBe(1)
+  expect(eventos).toEqual([])
+  expect(botaoCancelar()?.disabled).toBe(false)
+})
+
+test('o pedido aprovado no meio do cancelamento: a criança desistiu, a janela fecha sem entrar', async () => {
+  const { buscar } = sequencia([{ status: 'pending' }], {
+    status: 'approved',
+    room: { roomId: SALA, generation: 1 },
+  })
+  const eventos = await montar({ buscar })
+  await act(async () => botaoCancelar()?.click())
+  for (let i = 0; i < 20 && eventos.length === 0; i++) await espera(5)
   expect(eventos).toEqual(['cancelar'])
 })

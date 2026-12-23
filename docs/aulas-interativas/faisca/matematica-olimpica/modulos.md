@@ -4,7 +4,7 @@
 
 **Descrição curta:** Descubra quantidades, formas e caminhos com peças, desenhos e pequenas histórias.
 
-**Descrição longa:** Formação de base; sem prova oficial correspondente por escolaridade usual. Mostrar, construir, comparar ou prever, sem exigir escrita convencional nem rapidez. Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.
+**Descrição longa:** Formação de base; sem prova oficial correspondente por escolaridade usual. Mostrar, construir, comparar ou prever, sem exigir escrita convencional nem rapidez. A criança acompanha a explicação nos vídeos e pratica na tela sem precisar ler.
 
 **Para quem:** Faísca, 5–6 anos.
 

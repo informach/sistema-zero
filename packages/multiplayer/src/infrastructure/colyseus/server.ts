@@ -218,6 +218,9 @@ export const ROOMS_HTTP_ROUTES: readonly (readonly [string, 'GET' | 'POST'])[] =
   ['/v1/invitations/resolve', 'POST'],
   ['/v1/invitations/request', 'POST'],
   ['/v1/admissions/:requestId', 'GET'],
+  // MP-45: quem pediu cancela o próprio pedido; quem tem lugar vê os lugares da sala.
+  ['/v1/admissions/:requestId/cancel', 'POST'],
+  ['/v1/rooms/:roomId/roster', 'GET'],
   // O responsável da criança de outra família (Etapa 5.3b).
   ['/v1/guardian/children/:profileId/admissions', 'GET'],
   ['/v1/guardian/children/:profileId/trusted-links', 'GET'],

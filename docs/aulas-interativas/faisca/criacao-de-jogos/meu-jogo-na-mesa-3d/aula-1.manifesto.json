@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: Perto, longe e em cima\n\nOi! Olha a minha mesa: tem um ursinho, uma bola, um copo e um livro. O ursinho está em cima do livro. O copo está bem perto dele. E a bola está longe, lá na ponta. Vou mudar uma coisa. Olha a bola andando… Agora ela está perto ou longe do ursinho? Ficou perto! Eu mudei a bola de lugar, e o ursinho nem saiu dali. Hoje o seu jogo também vai ficar em cima de uma mesa. É o mesmo gato, a mesma estrela e os mesmos blocos. Toque na bandeira verde e, depois, toque no gato. Ele ficou perto ou longe da estrela?\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a07-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/meu-jogo-na-mesa-3d.storyboard.md."
+      "plannedVideo": "Título: Perto, longe e em cima\n\nOi! Olha a minha mesa: tem um ursinho, uma bola, um copo e um livro. O ursinho está em cima do livro. O copo está bem perto dele. E a bola está longe, lá na ponta. Vou mudar uma coisa. Olha a bola andando… Agora ela está perto ou longe do ursinho? Ficou perto! Eu mudei a bola de lugar, e o ursinho nem saiu dali. Hoje o seu jogo também vai ficar em cima de uma mesa. É o mesmo gato, a mesma estrela e os mesmos blocos. Toque na bandeira verde e, depois, toque no gato. Descubra se ele fica perto ou longe da estrela.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a07-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/meu-jogo-na-mesa-3d.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Sua vez! Toque na bandeira verde. O gato ficou perto ou longe da estrela?"
+        "text": "Sua vez! Toque na bandeira verde e, depois, no gato. Ele ficou perto ou longe da estrela?"
       }
     },
     {
@@ -224,38 +224,38 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: O gato chega à estrela\n\nEste pedaço do jogo já está pronto: encostou na estrela, ganhou. Só que o gato está parado lá longe! Você já sabe fazer ele andar. Lembra do primeiro bloco? É o Começar, da gaveta amarela, o da bandeira. Eu toco nele, e ele vai para a mesa de montar. Embaixo dele vai o Andar, da gaveta azul. Conta as casas entre o gato e a estrela. De quantos Andar o gato precisa? Se errar a conta, não tem problema: toque na bandeira verde, olhe onde ele parou e ponha mais um. Agora é a sua vez! Ponha o Começar e leve o gato até a estrela. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a07-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/meu-jogo-na-mesa-3d.storyboard.md."
+      "plannedVideo": "Título: O gato chega à estrela\n\nEste pedaço do jogo já está pronto: encostou na estrela, ganhou. Só que o gato está parado lá longe! Você já sabe fazer ele andar. Qual bloco vem primeiro? É o Começar, da gaveta amarela, o da bandeira. Eu toco nele, e ele vai para a mesa de montar. Embaixo dele vai o Andar, da gaveta azul. Comece no gato. Conte cada casa em que ele vai pisar, até a da estrela. De quantos Andar ele precisa? Dois! Uma casa e, depois, a da estrela. Se ele parar antes, tudo bem: é só pôr mais um Andar. Agora é a sua vez! Ponha o Começar e leve o gato até a estrela. Toque na bandeira verde para ver. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a07-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/meu-jogo-na-mesa-3d.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Ponha a bandeira e, embaixo dela, o Andar. Quantos ele precisa? Funcionou? Toque em Verificar projeto."
+        "text": "Ponha a bandeira e, embaixo dela, o Andar. Toque na bandeira verde. O gato ganhou a estrela? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-3",
-      "plannedVideo": "Título: O pulo na mesa\n\nO gato chegou na estrela! Agora ele vai responder ao seu toque. Na mesa, ele também sabe pular? Vamos descobrir, Zappy! Na gaveta amarela, o bloco da mãozinha: Ao tocar. E, embaixo dele, o Pular, da gaveta azul. São os mesmos blocos de antes. Quando o gato pula, ele sai de cima da mesa. Para onde ele vai? Aponta! Agora é a sua vez! Ponha a mãozinha e, embaixo dela, o Pular. Toque na bandeira verde e, depois, no gato. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a07-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/meu-jogo-na-mesa-3d.storyboard.md."
+      "plannedVideo": "Título: O pulo na mesa\n\nO gato chegou na estrela! Agora ele vai responder ao seu toque. Na mesa, ele também sabe pular? Vamos descobrir, Zappy! Na gaveta amarela, o bloco da mãozinha: Ao tocar. E, embaixo dele, o Pular, da gaveta azul. São os mesmos blocos de antes. Quando o gato pula, ele sai de cima da mesa. Aponta para onde ele vai! Para cima! Depois, ele volta para a mesa. Agora é a sua vez! Ponha a mãozinha e, embaixo dela, o Pular. Toque na bandeira verde e, depois, no gato. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a07-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/meu-jogo-na-mesa-3d.storyboard.md."
     },
     {
       "key": "ponte-parte-3",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Ponha a mãozinha e, embaixo dela, o Pular. Depois, toque no gato. Funcionou? Toque em Verificar projeto."
+        "text": "Ponha a mãozinha e, embaixo dela, o Pular. Toque na bandeira verde e, depois, no gato. Funcionou? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: O jogo é seu\n\nOlha tudo o que o seu jogo já faz! Quando começa, o gato anda. Quando encosta, ele ganha a estrela. Quando você toca, ele pula. E tudo isso foi você quem montou. Agora, quem decide o resto é você! Dá para trocar o som, pôr uma carinha ou fazer o gato pular de novo. O que você quer mudar no seu jogo? Conta para quem está perto de você! Mude uma coisa de cada vez e veja como ficou. Gostou? Deixa assim. Não gostou? Muda de novo! Agora é a sua vez! Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar. E sabe de uma coisa? Você já fez sete jogos!\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a07-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/meu-jogo-na-mesa-3d.storyboard.md."
+      "plannedVideo": "Título: O jogo é seu\n\nOlha tudo o que o seu jogo já faz! Quando começa, o gato anda. Quando encosta, ele ganha a estrela. Quando você toca, ele pula. Você fez o gato andar até a estrela e pular com o seu toque! Agora, quem decide o resto é você! Dá para trocar o som, pôr uma carinha ou fazer o gato pular de novo. Conta para quem está perto de você o que você quer mudar no seu jogo! Mude uma coisa de cada vez e veja como ficou. Se gostou, deixa assim. Se não gostou, muda de novo! Agora é a sua vez! Quando ficar do seu jeito, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar. E sabe de uma coisa? Este jogo quem fez foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a07-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/meu-jogo-na-mesa-3d.storyboard.md."
     },
     {
       "key": "ponte-parte-4",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Mude uma coisa no seu jogo e veja como ficou. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+        "text": "Se quiser, mude uma coisa no seu jogo e veja como ficou. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
       }
     },
     {
@@ -1188,9 +1188,33 @@
             "label": "O gato anda na mesa quando o jogo começa.",
             "hint": "Ponha a bandeira, da gaveta amarela. O Andar, da gaveta azul, fica embaixo dela.",
             "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_andar",
-              "withinBlock": "sz_frame_cv_comecar"
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "walk",
+                  "who": "pronta:gato",
+                  "when": "comecar"
+                }
+              ]
+            }
+          },
+          {
+            "id": "ganhar-na-mesa",
+            "label": "O gato chegou à estrela e ganhou!",
+            "hint": "O gato andou. A estrela ficou onde? Aponte o caminho até ela.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "meet",
+                  "who": "pronta:gato",
+                  "near": "pronta:estrela"
+                },
+                {
+                  "does": "star",
+                  "when": "encostar"
+                }
+              ]
             }
           }
         ]
@@ -1210,13 +1234,55 @@
         "blockIds": ["video-parte-3"],
         "projectChecks": [
           {
+            "id": "andar-na-mesa-de-novo",
+            "label": "O gato anda na mesa quando o jogo começa.",
+            "hint": "Ponha a bandeira, da gaveta amarela. O Andar, da gaveta azul, fica embaixo dela.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "walk",
+                  "who": "pronta:gato",
+                  "when": "comecar"
+                }
+              ]
+            }
+          },
+          {
+            "id": "ganhar-na-mesa-de-novo",
+            "label": "O gato chegou à estrela e ganhou!",
+            "hint": "O gato andou. A estrela ficou onde? Aponte o caminho até ela.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "meet",
+                  "who": "pronta:gato",
+                  "near": "pronta:estrela"
+                },
+                {
+                  "does": "star",
+                  "when": "encostar"
+                }
+              ]
+            }
+          },
+          {
             "id": "pular-na-mesa",
             "label": "O gato pula quando você toca nele.",
             "hint": "Ponha a mãozinha, da gaveta amarela. O Pular fica embaixo dela.",
             "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_pular",
-              "withinBlock": "sz_frame_cv_tocar"
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:gato",
+                "steps": [
+                  {
+                    "does": "jump",
+                    "who": "pronta:gato",
+                    "when": "tocar"
+                  }
+                ]
+              }
             }
           }
         ]
@@ -1240,9 +1306,33 @@
             "label": "O gato anda na mesa quando o jogo começa.",
             "hint": "Ponha a bandeira, da gaveta amarela. O Andar, da gaveta azul, fica embaixo dela.",
             "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_andar",
-              "withinBlock": "sz_frame_cv_comecar"
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "walk",
+                  "who": "pronta:gato",
+                  "when": "comecar"
+                }
+              ]
+            }
+          },
+          {
+            "id": "ganhar-na-mesa-no-fim",
+            "label": "O gato chegou à estrela e ganhou!",
+            "hint": "O gato andou. A estrela ficou onde? Aponte o caminho até ela.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "meet",
+                  "who": "pronta:gato",
+                  "near": "pronta:estrela"
+                },
+                {
+                  "does": "star",
+                  "when": "encostar"
+                }
+              ]
             }
           },
           {
@@ -1250,9 +1340,17 @@
             "label": "O gato pula quando você toca nele.",
             "hint": "Ponha a mãozinha, da gaveta amarela. O Pular fica embaixo dela.",
             "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_pular",
-              "withinBlock": "sz_frame_cv_tocar"
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:gato",
+                "steps": [
+                  {
+                    "does": "jump",
+                    "who": "pronta:gato",
+                    "when": "tocar"
+                  }
+                ]
+              }
             }
           }
         ],

@@ -19,6 +19,15 @@
  * sem internet, com as dependências de `npm ci --prefix packages/studio-runtime/runtime`), e o mapa
  * é assinado pelo assinador REAL do runtime com uma chave de teste deste ensaio.
  *
+ * As telas da criança (`MP_ONLINE_STACK_KIDS=1`, `kids-family.ts`): o Auth de verdade num banco
+ * próprio, a borda conferindo o RS256 dele e as sessões de estudo e de convidado nele, o serviço
+ * de salas com a regra do Members (`MP_HOSTING_POLICY=members`, as rotas e serviços do Members com
+ * as provas no Auth) e o app Kids de verdade (o build de produção) atrás da porta única
+ * `MP_ONLINE_STACK_KIDS_PORT`. Aí a pessoa da equipe que abre a sala no editor é uma conta do Auth
+ * (o BFF dela usa a sessão regular que o Auth emitiu) e as rotas `/ensaio/kids/*` emitem, pelo
+ * Auth, o código de acesso do aparelho da criança, o código do convidado e a aprovação do
+ * responsável.
+ *
  * Uso: `bun --no-env-file packages/multiplayer/tests/e2e/online-stack.ts`, com
  * `MP_ONLINE_STACK_PORT` (porta do BFF) e `MP_ONLINE_STACK_ORIGIN` (a origem do editor). Sem
  * `MP_TEST_DATABASE_URL`, sobe Postgres e Redis descartáveis (Docker) e os apaga ao sair.
@@ -43,7 +52,13 @@ import {
 } from '../../../studio-runtime/src/world3d-map'
 import { RoomAuthority } from '../../src/application/rooms/room-authority'
 import type { MultiplayerActor } from '../../src/domain/actor'
-import { jwtFor, memberShellProof, startGateway } from '../helpers/gateway-process'
+import {
+  type GatewayAuth,
+  jwtFor,
+  MEMBER_SHELL_SECRET,
+  memberShellProof,
+  startGateway,
+} from '../helpers/gateway-process'
 import { teamActor } from '../helpers/room-service'
 import { startRooms } from '../helpers/rooms-app'
 import {
@@ -52,6 +67,16 @@ import {
   sealProject,
   startSealedStorage,
 } from '../helpers/sealed-project'
+import {
+  type AuthService,
+  guardianApproves,
+  guestCode,
+  login,
+  startAuth,
+  startKidsApp,
+  startPlayMembers,
+  studyCode,
+} from './kids-family'
 
 // As rotas do BFF são do servidor do Next (`server-only`); aqui o processo já é o servidor.
 Bun.plugin({
@@ -65,6 +90,10 @@ const { createMultiplayerRoutes } = await import('../../../member-shell/src/rout
 const port = Number(process.env.MP_ONLINE_STACK_PORT ?? 5410)
 const editorOrigin = process.env.MP_ONLINE_STACK_ORIGIN ?? 'http://127.0.0.1:5196'
 const REVISION = 1
+/** As telas da criança: o Auth, o Members da sala e o app Kids de verdade (`kids-family.ts`). */
+const KIDS = process.env.MP_ONLINE_STACK_KIDS === '1'
+const kidsPort = Number(process.env.MP_ONLINE_STACK_KIDS_PORT ?? 5420)
+const kidsOrigin = `http://127.0.0.1:${kidsPort}`
 
 const cleanups: (() => Promise<void>)[] = []
 async function shutdown(code: number): Promise<never> {
@@ -173,13 +202,32 @@ const storage = startSealedStorage(objects)
 cleanups.push(() => storage.stop())
 // O Python do analisador (MP-22), quando o ensaio é de um projeto Python.
 const pythonExecutable = process.env.STUDIO_MULTIPLAYER_PYTHON || undefined
+let auth: AuthService | null = null
+let members: Awaited<ReturnType<typeof startPlayMembers>> | null = null
+if (KIDS) {
+  const databaseUrl = process.env.MP_TEST_DATABASE_URL
+  if (!databaseUrl)
+    throw new Error('O ensaio das telas da criança precisa do Postgres descartável.')
+  auth = await startAuth(databaseUrl)
+  const started = auth
+  cleanups.push(() => started.stop())
+  members = await startPlayMembers(auth)
+  const play = members
+  cleanups.push(() => play.stop())
+}
 const rooms = await startRooms({
   savedProjectStorageBaseUrl: storage.base,
   pythonExecutable,
   worldMap: { runtimeUrl: worldRuntime.url.href, secret: WORLD_MAP_SECRET },
+  ...(members ? { members: { url: members.url, token: members.token } } : {}),
 })
 cleanups.push(() => rooms.dispose())
-let gateway = await startGateway(rooms.endpoint, { socketOrigins: [editorOrigin] })
+const gatewayAuth: GatewayAuth | undefined = auth ?? undefined
+const gatewayOptions = {
+  socketOrigins: KIDS ? [editorOrigin, kidsOrigin] : [editorOrigin],
+  ...(gatewayAuth ? { auth: gatewayAuth } : {}),
+}
+let gateway = await startGateway(rooms.endpoint, gatewayOptions)
 cleanups.push(() => gateway.stop())
 const gatewayPort = Number(new URL(gateway.url).port)
 
@@ -192,10 +240,7 @@ function dropGateway(ms: number) {
   outage ??= (async () => {
     await gateway.stop()
     await Bun.sleep(ms)
-    gateway = await startGateway(rooms.endpoint, {
-      socketOrigins: [editorOrigin],
-      port: gatewayPort,
-    })
+    gateway = await startGateway(rooms.endpoint, { ...gatewayOptions, port: gatewayPort })
   })().finally(() => {
     outage = null
   })
@@ -216,6 +261,57 @@ function personNamed(name: string): MultiplayerActor | null {
     people.set(name, actor)
   }
   return actor
+}
+
+/** A sessão de uma pessoa da equipe no BFF: o Bearer que vai à borda e o que o app leria dele. */
+interface TeamSession {
+  readonly actor: MultiplayerActor
+  bearer(): string
+  readonly regularSessionId: string
+  expiresAt(): string
+}
+const kidsTeam = new Map<string, Promise<TeamSession>>()
+/** Nas telas da criança, a pessoa da equipe é uma conta `staff` do Auth, com a sessão do login. */
+function teamSessionOf(name: string): Promise<TeamSession> | null {
+  if (!/^[a-z]$/.test(name)) return null
+  if (!KIDS || !auth) {
+    const actor = personNamed(name)
+    if (!actor) return null
+    // O JWT HS256 de teste, novo a cada pedido (vale 10 min).
+    return Promise.resolve({
+      actor,
+      bearer: () => jwtFor(actor),
+      regularSessionId: crypto.randomUUID(),
+      expiresAt: () => new Date(Date.now() + 600_000).toISOString(),
+    })
+  }
+  const service = auth
+  let session = kidsTeam.get(name)
+  if (!session) {
+    session = (async () => {
+      const account = await service.account({ role: 'staff', firstName: 'Equipe' })
+      const tokens = await login(gateway.url, account)
+      const claims = JSON.parse(
+        Buffer.from(tokens.accessToken.split('.')[1] ?? '', 'base64url').toString('utf8'),
+      ) as { sub: string; role: string; sid?: string; exp: number }
+      if (claims.sub !== account.id || typeof claims.sid !== 'string')
+        throw new Error('A sessão regular da equipe veio sem a conta ou o SID.')
+      return {
+        actor: {
+          subjectId: claims.sub,
+          accountId: claims.sub,
+          role: claims.role,
+          delegatedSession: false,
+        },
+        bearer: () => tokens.accessToken,
+        regularSessionId: claims.sid,
+        expiresAt: () => new Date(claims.exp * 1000).toISOString(),
+      }
+    })()
+    session.catch(() => kidsTeam.delete(name))
+    kidsTeam.set(name, session)
+  }
+  return session
 }
 
 /**
@@ -271,7 +367,8 @@ const signed = (key: string) =>
   `${storage.base}${key.split('/').map(encodeURIComponent).join('/')}?${SIGNATURE}`
 
 /** O BFF de uma pessoa da equipe, falando com a borda real. */
-function bff(actor: MultiplayerActor) {
+function bff(team: TeamSession) {
+  const { actor } = team
   const call = async (
     path: string,
     opts: { method?: string; body?: unknown; headers?: Record<string, string> },
@@ -282,7 +379,7 @@ function bff(actor: MultiplayerActor) {
     const response = await fetch(`${gateway.url}${path}`, {
       method,
       headers: {
-        authorization: `Bearer ${jwtFor(actor)}`,
+        authorization: `Bearer ${team.bearer()}`,
         'content-type': 'application/json',
         ...opts.headers,
         ...(dual
@@ -298,7 +395,6 @@ function bff(actor: MultiplayerActor) {
     })
     return { status: response.status, body: await response.json().catch(() => null) }
   }
-  const regularSessionId = crypto.randomUUID()
   return createMultiplayerRoutes({
     session: {
       audience: 'kids',
@@ -309,8 +405,8 @@ function bff(actor: MultiplayerActor) {
         lastName: '',
         role: actor.role,
         status: 'active',
-        sessionExpiresAt: new Date(Date.now() + 600_000).toISOString(),
-        regularSessionId,
+        sessionExpiresAt: team.expiresAt(),
+        regularSessionId: team.regularSessionId,
       }),
     },
     gateway: {
@@ -338,12 +434,12 @@ function bff(actor: MultiplayerActor) {
   })
 }
 const routes = new Map<string, ReturnType<typeof bff>>()
-function routesOf(name: string) {
-  const actor = personNamed(name)
-  if (!actor) return null
+async function routesOf(name: string) {
+  const session = teamSessionOf(name)
+  if (!session) return null
   let person = routes.get(name)
   if (!person) {
-    person = bff(actor)
+    person = bff(await session)
     routes.set(name, person)
   }
   return person
@@ -356,7 +452,73 @@ const cors = {
   'access-control-max-age': '600',
   vary: 'origin',
 }
-const ROOM = /^\/api\/multiplayer\/salas\/([^/]+)\/(entrada|jogo|fim)$/
+const ROOM =
+  /^\/api\/multiplayer\/salas\/([^/]+)\/(entrada|jogo|fim|convite|pedidos|participantes)$/
+/** Quem hospeda decide um pedido ou tira alguém da sala (as rotas do BFF do app). */
+const DECISION = /^\/api\/multiplayer\/salas\/([^/]+)\/pedidos\/([^/]+)\/(aprovar|recusar)$/
+const KICK = /^\/api\/multiplayer\/salas\/([^/]+)\/participantes\/([^/]+)\/expulsar$/
+
+/**
+ * As telas da criança: o responsável (conta do Auth) e a criança dele (perfil pronto, com apelido
+ * público), de OUTRA família que a da pessoa da equipe que abre a sala.
+ */
+const family = KIDS && auth ? await seedFamily(auth) : null
+async function seedFamily(service: AuthService) {
+  const guardian = await service.account({ role: 'customer', firstName: 'Responsável' })
+  const nickname = 'estrela'
+  const childId = await service.child({
+    accountId: guardian.id,
+    name: 'Lia',
+    publicNickname: nickname,
+  })
+  return { guardian, childId, nickname, guests: [] as string[] }
+}
+/** A sessão regular do responsável, pelo login de agora (a liberação do aparelho pede recente). */
+async function guardianAccess() {
+  if (!family) throw new Error('Sem a família do ensaio.')
+  return (await login(gateway.url, family.guardian, 'familia')).accessToken
+}
+let kids: Awaited<ReturnType<typeof startKidsApp>> | null = null
+if (KIDS && auth) {
+  kids = await startKidsApp({
+    publicPort: kidsPort,
+    gatewayUrl: gateway.url,
+    auth,
+    memberShellSecret: MEMBER_SHELL_SECRET,
+  })
+  const app = kids
+  cleanups.push(() => app.stop())
+}
+
+/** As rotas do ensaio das telas da criança (chamadas pelo teste, nunca pelo navegador). */
+async function kidsRoute(url: URL): Promise<Response> {
+  if (!family || !kids) return new Response('sem as telas da criança', { status: 404 })
+  try {
+    if (url.pathname === '/ensaio/kids/crianca') {
+      // O código de acesso deste aparelho, que o responsável gera no Auth: a criança o digita na
+      // entrada do app Kids, e o app troca pela sessão de estudo (os cookies são do próprio app).
+      const code = await studyCode(gateway.url, await guardianAccess(), family.childId)
+      return Response.json({ origin: kids.origin, nickname: family.nickname, code })
+    }
+    if (url.pathname === '/ensaio/kids/convidado') {
+      const issued = await guestCode(gateway.url, await guardianAccess())
+      family.guests.push(issued.guestId)
+      return Response.json({ origin: kids.origin, nickname: issued.nickname, code: issued.code })
+    }
+    if (url.pathname === '/ensaio/kids/responsavel/aprovar') {
+      const who = url.searchParams.get('quem')
+      const profileId =
+        who === 'crianca' ? family.childId : who === 'convidado' ? family.guests.at(-1) : null
+      if (!profileId) return new Response('quem', { status: 400 })
+      const approved = await guardianApproves(gateway.url, await guardianAccess(), profileId)
+      return Response.json({ approved })
+    }
+  } catch (error) {
+    console.error('[ensaio online] a rota das telas da criança falhou', error)
+    return Response.json({ error: String(error) }, { status: 500 })
+  }
+  return new Response('rota', { status: 404 })
+}
 
 const server = Bun.serve({
   port,
@@ -391,10 +553,16 @@ const server = Bun.serve({
     }
     if (url.pathname === '/ensaio/borda' && request.method === 'GET')
       return new Response(outage ? 'fora' : 'no-ar')
+    if (url.pathname.startsWith('/ensaio/kids/') && request.method === 'POST') return kidsRoute(url)
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors })
     if (request.headers.get('origin') !== editorOrigin)
       return new Response('origem', { status: 403 })
-    const person = routesOf(request.headers.get('x-pessoa-do-ensaio') ?? '')
+    const person = await routesOf(request.headers.get('x-pessoa-do-ensaio') ?? '').catch(
+      (error: unknown) => {
+        console.error('[ensaio online] a sessão da pessoa da equipe falhou', error)
+        return null
+      },
+    )
     if (!person) return new Response('pessoa', { status: 401, headers: cors })
     // O pedido como chega ao BFF do app: o mesmo corpo e os cabeçalhos que ele lê.
     const forwarded = new Request(`https://kids.staging.sistemazero.test${url.pathname}`, {
@@ -408,6 +576,8 @@ const server = Bun.serve({
     })
     const match = ROOM.exec(url.pathname)
     const context = { params: Promise.resolve({ roomId: decodeURIComponent(match?.[1] ?? '') }) }
+    const decision = DECISION.exec(url.pathname)
+    const kick = KICK.exec(url.pathname)
     let response: Response
     try {
       if (url.pathname === '/api/multiplayer/salas' && request.method === 'POST')
@@ -418,6 +588,27 @@ const server = Bun.serve({
         response = await person.artifact.GET(forwarded, context)
       else if (match?.[2] === 'fim' && request.method === 'POST')
         response = await person.close.POST(forwarded, context)
+      else if (match?.[2] === 'convite' && request.method === 'POST')
+        response = await person.invitation.POST(forwarded, context)
+      else if (match?.[2] === 'pedidos' && request.method === 'GET')
+        response = await person.pendingAdmissions.GET(forwarded, context)
+      else if (match?.[2] === 'participantes' && request.method === 'GET')
+        response = await person.roomParticipants.GET(forwarded, context)
+      else if (decision && request.method === 'POST')
+        response = await person.decideAdmission.POST(forwarded, {
+          params: Promise.resolve({
+            roomId: decodeURIComponent(decision[1] ?? ''),
+            requestId: decodeURIComponent(decision[2] ?? ''),
+            decision: decision[3] ?? '',
+          }),
+        })
+      else if (kick && request.method === 'POST')
+        response = await person.kickParticipant.POST(forwarded, {
+          params: Promise.resolve({
+            roomId: decodeURIComponent(kick[1] ?? ''),
+            profileId: decodeURIComponent(kick[2] ?? ''),
+          }),
+        })
       else return new Response('rota', { status: 404, headers: cors })
     } catch (error) {
       // A borda fora do ar (a queda do ensaio): o BFF do app responde 503, e o navegador tenta de novo.
@@ -435,4 +626,6 @@ const server = Bun.serve({
 cleanups.push(async () => {
   server.stop(true)
 })
-console.log(`[ensaio online] BFF em http://127.0.0.1:${port}, borda em ${gateway.url}`)
+console.log(
+  `[ensaio online] BFF em http://127.0.0.1:${port}, borda em ${gateway.url}${kids ? `, app Kids em ${kids.origin}` : ''}`,
+)

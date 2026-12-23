@@ -143,6 +143,7 @@ export const recipe = z.strictObject({
               'clique',
               'caixinha',
               'vento',
+              'palma-do-jogo',
             ]),
             volume: z.number().min(0).max(1),
           }),
@@ -199,6 +200,7 @@ export const recipe = z.strictObject({
                 'pensar',
                 'surpresa',
                 'comemorar',
+                'pular',
                 'bater-asas',
                 'vestir-meia',
                 'calcar-tenis',
@@ -217,6 +219,8 @@ export const recipe = z.strictObject({
           ),
         alvo: id.optional(),
         segundos: z.number().positive().optional(),
+        // Só para a professora: a boca que fica no silêncio até o fim do gesto.
+        boca: z.literal('O').optional(),
       }),
     )
     .default([]),
@@ -439,7 +443,17 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
   const check = (start: number, end: number, id: string) => {
     if (start >= end) throw Error('Intervalo vazio em ' + id)
     if (pauses.some((p) => start < p.end - 0.02 && end > p.start + 0.02))
-      throw Error('Ação durante o tempo de resposta em ' + id)
+      throw Error(
+        'Ação durante o tempo de resposta em ' +
+          id +
+          ' ' +
+          start.toFixed(2) +
+          '-' +
+          end.toFixed(2) +
+          ' (pausas: ' +
+          pauses.map((p) => p.start.toFixed(2) + '-' + p.end.toFixed(2)).join(', ') +
+          ')',
+      )
   }
   const sounds: Sound[] = []
   function cue(efeito: Sound['efeito'], t: number, volume: number) {
@@ -916,6 +930,9 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
       check(t - 0.22, t, g.ator)
       if (g.pose === 'telhado') check(t - 0.64, t, g.ator)
       if (g.pose === 'dedos-andando') check(t, t + 0.88, g.ator)
+      // Os pés voltam ao chão antes de os braços descerem.
+      if (g.pose === 'pular' && (!g.segundos || g.segundos < 0.55))
+        throw Error('Reserve ao menos 0,55 s para o gesto pular')
       if (g.pose === 'palma') cue('palma', t, r.som.palma)
       if (['bater-asas', 'vestir-meia', 'calcar-tenis'].includes(g.pose)) {
         if (!g.segundos || g.segundos < 1)
@@ -943,6 +960,11 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         }
       }
       api.gesture(t, pose, g.ator, aim, g.segundos)
+      if (g.boca) {
+        if (g.ator !== 'helena' || !g.segundos)
+          throw Error('A boca do gesto é da professora e precisa de duração')
+        api.holdMouth(t, g.segundos, g.boca)
+      }
       if (g.segundos && !['piscar', 'olhar', 'pensar', 'surpresa'].includes(g.pose)) {
         check(t + g.segundos - 0.22, t + g.segundos, g.ator)
         api.gesture(t + g.segundos, 'repouso', g.ator)

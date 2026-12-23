@@ -352,8 +352,16 @@ impl Evaluator<'_> {
                 let (a, sa) = self.target(&v.a, c, depth + 1)?;
                 let (z, sb) = self.target(&v.b, c, depth + 1)?;
                 Ok(Value {
+                    // O contato é o da última medição da física. Uma entidade teleportada depois
+                    // dela (`transform` neste tick ou no fim do anterior) não está mais na pose
+                    // medida: não encosta em nada até a física medir de novo. Sem isso, a segunda
+                    // vaga a ler o mesmo contato no mesmo tick repetia o efeito da primeira.
                     atom: Atom::Boolean(match (a, z) {
-                        (Some(a), Some(z)) => self.contacts.touching(a, z),
+                        (Some(a), Some(z)) => {
+                            self.data.contacts_current(a)
+                                && self.data.contacts_current(z)
+                                && self.contacts.touching(a, z)
+                        }
                         _ => false,
                     }),
                     secret: sa | sb,
@@ -699,6 +707,8 @@ impl Evaluator<'_> {
                             };
                             slot.entity = Some(Entity {
                                 transform_epoch: 1,
+                                // Ainda fora da física: só encosta depois da próxima medição.
+                                measured_epoch: 0,
                                 handle,
                                 definition: v.definition_id.to_string(),
                                 owner,
@@ -785,7 +795,10 @@ impl Evaluator<'_> {
                             let jump = self.expr(&v.jump, c, 1)?;
                             self.public(&jump, c)?;
                             let jump = jump.atom.boolean()?;
-                            let grounded = self.contacts.grounded(h);
+                            // O chão também é um contato medido: teleportada depois da medição, a
+                            // entidade não está apoiada no chão antigo.
+                            let grounded =
+                                self.data.contacts_current(h) && self.contacts.grounded(h);
                             let motion = super::controllers::motion(
                                 *self.program.rules.dimension,
                                 controller,

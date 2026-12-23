@@ -125,6 +125,8 @@ if (action === 'audit') {
 } else if (['materials', 'upload-media', 'refresh-materials'].includes(action)) {
   const env = variaveis('staging', 'admin')
   for (const c of catalog.courses) {
+    // A capa flat 2D acompanha os vídeos. O pacote de apostila é das demais faixas.
+    if (c.slug === 'educacao-financeira-faisca') continue
     const request = resolve(cache, 'media-request.json')
     save(request, { profile: c.profile, folder: resolve(root, c.folder) })
     const result = spawnSync(

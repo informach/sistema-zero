@@ -3,7 +3,7 @@ import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer'
 import type { StudioExecutionIdentity } from '../../types'
 import { pythonCanvasExtension } from '../canvasExtension'
 import type { PythonExecutionSnapshot } from '../protocol'
-import { readPgzeroFramePresentation } from './pgzeroFramePresentation'
+import { readPgzeroFramePresentation, readPygameFramePresentation } from './pgzeroFramePresentation'
 import { readPythonMultiplayerInitialization } from './protocol'
 import { readTurtleFramePresentation } from './turtleFramePresentation'
 
@@ -11,8 +11,8 @@ export interface PythonTurtleFrameData {
   readonly initialization: ReturnType<typeof readPythonMultiplayerInitialization>
   readonly presentation: string
 }
-/** The engines whose protected execution exists (the native Actor/turtle binding). */
-export type PythonNativeFrameEngine = 'python-turtle' | 'python-pgzero'
+/** The engines whose protected execution exists (the native turtle, Actor or Sprite binding). */
+export type PythonNativeFrameEngine = 'python-turtle' | 'python-pgzero' | 'python-pygame'
 export interface PythonNativeFrameData extends PythonTurtleFrameData {
   readonly engineId: PythonNativeFrameEngine
 }
@@ -21,6 +21,7 @@ const NEEDS: Record<PythonNativeFrameEngine, string> = {
   'python-turtle': 'Esta partida precisa do Turtle e do Multiplayer disponíveis neste ambiente.',
   'python-pgzero':
     'Esta partida precisa do Pygame Zero e do Multiplayer disponíveis neste ambiente.',
+  'python-pygame': 'Esta partida precisa do pygame-ce e do Multiplayer disponíveis neste ambiente.',
 }
 
 function read(
@@ -57,7 +58,9 @@ function read(
   const presentation =
     engineId === 'python-pgzero'
       ? readPgzeroFramePresentation(fields.presentation.value, initialization.rules)
-      : readTurtleFramePresentation(fields.presentation.value, initialization.rules)
+      : engineId === 'python-pygame'
+        ? readPygameFramePresentation(fields.presentation.value, initialization.rules)
+        : readTurtleFramePresentation(fields.presentation.value, initialization.rules)
   return Object.freeze({ engineId, initialization, presentation: JSON.stringify(presentation) })
 }
 
@@ -75,7 +78,7 @@ export function readPythonTurtleFrameData(
 }
 
 /**
- * The protected engines (Turtle and Pygame Zero). The engine comes only from the validated
+ * The protected engines (Turtle, Pygame Zero and pygame-ce). The engine comes only from the validated
  * snapshot's canvas extension; the transient initialization must name that same engine.
  */
 export function readPythonNativeFrameData(
@@ -84,5 +87,5 @@ export function readPythonNativeFrameData(
   identity: StudioExecutionIdentity,
   snapshot: PythonExecutionSnapshot,
 ): PythonNativeFrameData | undefined {
-  return read(raw, ports, identity, snapshot, ['python-turtle', 'python-pgzero'])
+  return read(raw, ports, identity, snapshot, ['python-turtle', 'python-pgzero', 'python-pygame'])
 }

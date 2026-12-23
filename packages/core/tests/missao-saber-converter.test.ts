@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { readFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
+import { destinoDaMissaoSaber } from '../../../scripts/missao-saber/destinos'
 import { manifestRoot, readMissaoSaberSnapshot } from '../../../scripts/missao-saber/files'
 import { toLearnerActivityInteraction } from '../src/activity-interactions'
 import { evaluateActivityInteraction } from '../src/activity-interactions/evaluate'
@@ -385,7 +385,7 @@ describe('acervo autoral do Missão Saber', () => {
   test('os arquivos gerados têm o mesmo conteúdo e hash do conversor', async () => {
     const index = missaoSaberConversionIndex(bundle)
     for (const file of bundle.files) {
-      const text = await readFile(resolve(manifestRoot, file.path), 'utf8')
+      const text = await readFile(destinoDaMissaoSaber(manifestRoot, file.path), 'utf8')
       expect(new TextEncoder().encode(text).length <= ACTIVITY_MANIFEST_MAX_BYTES).toBe(true)
       const parsed = ActivityManifestSchema.parse(JSON.parse(text))
       const hash = index.files.find((entry) => entry.path === file.path)?.canonicalSha256
@@ -393,7 +393,9 @@ describe('acervo autoral do Missão Saber', () => {
       expect(missaoSaberSha256(canonicalJson(parsed))).toBe(hash)
     }
     expect(
-      canonicalJson(JSON.parse(await readFile(resolve(manifestRoot, 'indice.json'), 'utf8'))),
+      canonicalJson(
+        JSON.parse(await readFile(destinoDaMissaoSaber(manifestRoot, 'indice.json'), 'utf8')),
+      ),
     ).toBe(canonicalJson(index))
   })
 })

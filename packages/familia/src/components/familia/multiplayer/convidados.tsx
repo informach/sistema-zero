@@ -18,6 +18,7 @@ import { Gamepad2, Plus } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
 import { MesaDialogo } from '@/components/familia/mesa-dialogo'
+import { kidsGuestEntryUrl, useKidsOrigin } from '@/components/familia/parents/kids-origin'
 import { cn } from '@/lib/cn'
 import {
   ateQuando,
@@ -242,6 +243,9 @@ export function ConvidadosParaJogar({
 
 /** O código que acabou de sair: só aparece agora, uma vez. */
 function CodigoDeEntrada({ codigo, onFechar }: { codigo: CodigoGerado; onFechar?: () => void }) {
+  // MP-46: o link abre a entrada do convidado no Kids já preenchida (sem a origem, só o código).
+  const link = kidsGuestEntryUrl(useKidsOrigin(), codigo.code)
+  const [copiado, setCopiado] = useState(false)
   return (
     <div
       role="status"
@@ -253,6 +257,17 @@ function CodigoDeEntrada({ codigo, onFechar }: { codigo: CodigoGerado; onFechar?
         Use no aparelho do convidado. Vale {ateQuando(codigo.expiresAt)} e só uma vez. Gerar outro
         cancela este. Ele não aparece de novo depois que você fechar.
       </p>
+      {link ? (
+        <button
+          type="button"
+          className="sz-btn-quiet min-h-11 self-start"
+          onClick={() => {
+            void navigator.clipboard?.writeText(link).then(() => setCopiado(true))
+          }}
+        >
+          {copiado ? 'Copiado' : 'Copiar o link de entrada'}
+        </button>
+      ) : null}
       {onFechar ? (
         <button type="button" className="sz-btn-quiet min-h-11 self-start" onClick={onFechar}>
           Fechar o código

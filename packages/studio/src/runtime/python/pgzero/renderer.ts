@@ -72,7 +72,7 @@ export interface PgzeroRenderer {
   missionPose(objectId: number): ExecutionMotionSample | null
   /**
    * A camada da partida compartilhada (MP-40), só quando o renderizador foi criado com
-   * `presentation: true` (o Pygame Zero; o pygame-ce ainda não usa esta porta).
+   * `presentation: true` (o Pygame Zero; o pygame-ce só na execução protegida da partida).
    */
   readonly presentation?: PgzeroRendererPresentation
   dispose(): void
@@ -91,6 +91,8 @@ export interface PgzeroRendererPresentation {
    * (`hostPresentation.ts`). Só o dono do quadro chama; o Python nunca recebe isto.
    */
   adopt(layer: number, id: number, raw: string): PgzeroNativeBinding
+  /** pygame-ce: o Sprite vinculado da criança, desenhado nos pixels do jogo (`hostPresentation.ts`). */
+  adoptSprite(layer: number, id: number, raw: string): PgzeroNativeBinding
 }
 
 /** ptext constants (Pygame Zero 1.2.1). */
@@ -1104,6 +1106,7 @@ export function createPgzeroRenderer(
     inspect: () => host.inspect(),
     paints: () => hostPaints,
     adopt: (layer, id, raw) => host.adopt(layer, id, raw),
+    adoptSprite: (layer, id, raw) => host.adoptSprite(layer, id, raw),
   }
 
   return {
