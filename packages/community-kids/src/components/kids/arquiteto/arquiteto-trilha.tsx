@@ -158,19 +158,7 @@ function LinhaDaEtapa({
   )
   const corpo = (
     <>
-      <span
-        aria-hidden
-        className={cn(
-          'grid size-9 shrink-0 place-items-center rounded-full font-black',
-          item.done
-            ? 'bg-[#2fbf71] text-white shadow-[0_3px_0_#0b7a54]'
-            : agora
-              ? 'bg-(--sz-action) text-white shadow-[0_3px_0_var(--sz-action-step)]'
-              : 'bg-(--card) text-(--sz-ink) shadow-[inset_0_0_0_2px_var(--pen-linha)]',
-        )}
-      >
-        <TrailSeal item={item} current={agora} />
-      </span>
+      <TrailSeal item={item} current={agora} />
       <span className="min-w-0 flex-1">
         <b className="block font-extrabold">{item.title}</b>
         <span className="font-bold text-(--sz-ink-muted) text-sm">
@@ -251,19 +239,7 @@ function Mapa({ track, agora }: { track: LearnerTrackView; agora: LearnerTrackIt
             const href = itemHref(item, fromTrack(track.id))
             const conteudo = (
               <>
-                <span
-                  aria-hidden
-                  className={cn(
-                    'grid size-16 shrink-0 place-items-center rounded-full font-black text-xl',
-                    item.done
-                      ? 'bg-[#2fbf71] text-white shadow-[0_5px_0_#0b7a54]'
-                      : atual
-                        ? 'bg-(--sz-action) text-white shadow-[0_5px_0_var(--sz-action-step),0_0_0_8px_color-mix(in_oklab,var(--sz-action)_18%,transparent)]'
-                        : 'bg-(--card) text-(--sz-ink) shadow-[inset_0_0_0_2px_var(--pen-linha),0_5px_0_var(--pen-degrau-cartao)]',
-                  )}
-                >
-                  <TrailSeal item={item} current={item === agora} />
-                </span>
+                <TrailSeal item={item} current={item === agora} size="mapa" />
                 <span className="rounded-xl bg-(--card) px-3 py-2 font-extrabold text-[0.9375rem] shadow-[inset_0_0_0_2px_var(--pen-linha)]">
                   {item.title}
                   <span className="sr-only">

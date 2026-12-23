@@ -96,12 +96,7 @@ export function TrackExplorer({
                     : 'flex items-start gap-4 py-5'
                 }
               >
-                <span
-                  aria-hidden
-                  className={`grid size-14 shrink-0 place-items-center rounded-full border-b-4 font-extrabold text-xl ${item.done ? 'border-green-900 bg-[#0b7a3e] text-white' : now ? 'border-blue-900 bg-primary text-primary-foreground' : 'border-muted-foreground/30 bg-muted'}`}
-                >
-                  <TrailSeal item={item} current={now} />
-                </span>
+                <TrailSeal item={item} current={now} />
                 <div className="flex min-w-0 flex-1 flex-col gap-2">
                   {now ? (
                     <span className="font-bold text-primary text-sm">Próxima sugestão</span>

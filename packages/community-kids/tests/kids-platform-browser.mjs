@@ -373,6 +373,31 @@ await runKidsComponentBrowser(
           assert.equal(await etapas.getByRole('listitem').count(), 7)
           assert.equal(await etapas.getByRole('link').count(), 7)
           // A última etapa continua acessível sem concluir a primeira.
+          const anel = etapas.locator('[data-anel-atual]')
+          const medidas = await anel.evaluate((el) => {
+            const estilo = getComputedStyle(el)
+            const selo = el.parentElement.getBoundingClientRect()
+            const borda = el.getBoundingClientRect()
+            return [
+              estilo.borderTopWidth,
+              estilo.borderStyle,
+              estilo.backgroundColor,
+              Math.round(selo.left - borda.left),
+              Math.round(selo.top - borda.top),
+              Math.round(borda.right - selo.right),
+              Math.round(borda.bottom - selo.bottom),
+            ]
+          })
+          const folga = band === 'faisca' ? 15 : 12
+          assert.deepEqual(medidas, [
+            '4px',
+            'solid',
+            'rgba(0, 0, 0, 0)',
+            folga,
+            folga,
+            folga,
+            folga + 8,
+          ])
           const etapa = etapas.getByRole('link').last()
           const destino = await etapa.getAttribute('href')
           await etapa.focus()
