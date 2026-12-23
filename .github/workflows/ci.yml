@@ -1863,6 +1863,12 @@ jobs:
           STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
         run: bunx playwright test --config playwright.python-raylib-online.config.ts
 
+      # O simulador de quatro telas do editor com o Raylib 2D e o 3D (a aba "Quatro jogadores"):
+      # quatro quadros protegidos com Pyodide e o WebGL do Raylib, a mesma release de QA.
+      - name: Simulador de quatro telas do Raylib 2D e 3D com o Python de verdade
+        working-directory: packages/studio
+        run: bunx playwright test --config playwright.python-raylib-lab.config.ts
+
       - name: Publicar diagnóstico Playwright
         if: failure()
         uses: actions/upload-artifact@v4
@@ -1876,6 +1882,7 @@ jobs:
             packages/studio/.cache/python-online-kids-results
             packages/studio/.cache/python-pygame-online-results
             packages/studio/.cache/python-raylib-online-results
+            packages/studio/.cache/python-raylib-lab-results
             packages/familia/.cache/multiplayer-supervisao-results
           retention-days: 7
           include-hidden-files: true
