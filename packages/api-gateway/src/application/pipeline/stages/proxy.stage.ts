@@ -9,6 +9,9 @@ import type {
 } from '../../../infrastructure/config/gateway-config.schema'
 import { sanitizeRequestHeaders } from '../../../infrastructure/proxy/header-rules'
 import type { ProxyEngine } from '../../../infrastructure/proxy/proxy-engine'
+import { bufferRequestBody } from '../../../infrastructure/proxy/request-body'
+import { upstreamErrorResponse } from '../../../infrastructure/proxy/upstream-error'
+import { errorResponse } from '../responses'
 import { telemetryRequestId } from '../route-telemetry'
 import type { GatewayContext, Stage } from '../stage.port'
 
@@ -27,12 +30,19 @@ export interface ProxyStageDeps {
   getTargets: (service: string, group: string) => readonly UpstreamTarget[]
   getLoadBalancer: (routeId: string) => LoadBalancer
   via: string
+  /** Teto GLOBAL do corpo (o `MAX_REQUEST_BODY_BYTES`); a rota pode afinar com `maxBodyBytes`. */
+  maxBodyBytes: number
 }
 
 /**
  * Stage terminal (Proxy): resolve destinos do grupo de upstream (considerando o
  * mapeamento de versão), monta os headers de saída (X-Forwarded-*, remove
  * hop-by-hop) e delega ao ProxyEngine (LB → breaker → retry → stream).
+ *
+ * O corpo de ENTRADA em stream é lido inteiro antes (com o teto da rota): o `fetch` do Bun
+ * 1.3.11 com corpo em stream devolve a conexão keep-alive ao pool sem terminar o corpo quando o
+ * upstream responde antes de lê-lo, e o pedido seguinte nela volta 400 (ver `request-body.ts`).
+ * A RESPOSTA continua em stream.
  */
 export function createProxyStage(deps: ProxyStageDeps): Stage {
   return {
@@ -56,6 +66,27 @@ export function createProxyStage(deps: ProxyStageDeps): Stage {
         traceparent: ctx.traceparent,
       })
 
+      let body = ctx.upstreamBody
+      if (body instanceof ReadableStream) {
+        const read = await bufferRequestBody(body as ReadableStream<Uint8Array>)
+        if (read.kind === 'failed') {
+          if (ctx.request.signal.aborted)
+            return upstreamErrorResponse('client_closed', telemetryRequestId(ctx))
+          return errorResponse(400, 'BAD_REQUEST', 'Corpo da requisição inválido')
+        }
+        // O teto da rota no corpo sem Content-Length (chunked): o declarado já foi conferido na
+        // `route-resolve`; o global, no `maxRequestBodySize` do Bun.serve.
+        const routeCap = route.maxBodyBytes ?? deps.maxBodyBytes
+        if (read.body.byteLength > routeCap)
+          return errorResponse(
+            413,
+            'PAYLOAD_TOO_LARGE',
+            'Corpo da requisição excede o limite permitido',
+          )
+        body = read.body
+        ctx.upstreamBody = body
+      }
+
       const result = await deps.engine.proxy({
         logger: ctx.logger,
         serviceId: route.service,
@@ -65,9 +96,8 @@ export function createProxyStage(deps: ProxyStageDeps): Stage {
         method: ctx.method,
         path: ctx.upstreamPath,
         headers,
-        // Corpo segue como stream (zero-copy). O teto é enforçado pelo
-        // `maxRequestBodySize` do Bun.serve — não por pipe (frágil no Bun).
-        body: ctx.upstreamBody,
+        // String (HMAC/re-assinatura) ou bytes lidos acima: nunca stream (ver o comentário da stage).
+        body,
         signal: ctx.request.signal,
         timeoutMs: route.timeoutMs ?? service.timeoutMs,
         retry: {

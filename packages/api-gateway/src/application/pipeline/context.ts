@@ -86,7 +86,11 @@ export function createContext(input: CreateContextInput): GatewayContext {
  */
 export async function ensureRawBody(ctx: GatewayContext): Promise<string> {
   if (ctx.rawBody !== undefined) return ctx.rawBody
-  const text = ctx.method === 'GET' || ctx.method === 'HEAD' ? '' : await ctx.request.text()
+  // Pelo `Response`, não `ctx.request.text()`: o `onParse` do Elysia já tocou no `request.body` e,
+  // no Bun 1.3.11, aí o `text()` do pedido nunca termina se o cliente cai no meio do corpo (o
+  // pedido fica pendente para sempre); pelo `Response` a leitura rejeita com `AbortError`.
+  const text =
+    ctx.method === 'GET' || ctx.method === 'HEAD' ? '' : await new Response(ctx.request.body).text()
   ctx.rawBody = text
   ctx.upstreamBody = text
   return text
