@@ -24,6 +24,8 @@ def incluir_pratica(manifesto, numero, band='faisca'):
     remover = ['ponte-1', 'ponte-2']
     if band == 'realizador':
         remover += ['faca-voce-explorar', 'faca-voce-aplicar']
+    if band == 'faisca' and numero == 1:
+        remover.append('consulta')
     manifesto['retireBlockKeys'] = remover
     manifesto['blocks'] = [b for b in manifesto['blocks'] if b['key'] not in remover + [chave]]
     manifesto['sections'] = [s for s in manifesto['sections'] if s['key'] != chave]

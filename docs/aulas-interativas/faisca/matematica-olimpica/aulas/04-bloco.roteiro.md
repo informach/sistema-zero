@@ -55,6 +55,4 @@ Depois do vídeo 2, o jogo da Faísca, acompanhado pelo Zappy na página. O mome
 1. **Como no vídeo:** Palma, mesa, palma, mesa... Qual gesto vem agora? Rever: “No vídeo: falar e fazer junto ajuda a sentir o pedacinho que volta.”
 2. **Agora outro caso:** Sol, lua, sol, lua, sol... Qual vem agora? Rever: “No vídeo: a parte que recomeça é o pedacinho que volta sempre igual, na mesma ordem.”
 
-**Na apostila (Sua vez de descobrir):** A regra é repetir sol, lua. Quantas posições tem o bloco que se repete? Referência para quem acompanha: O bloco tem sol e lua: duas posições.
-
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

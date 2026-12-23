@@ -55,6 +55,4 @@ Depois do vídeo 2, o jogo da Faísca, acompanhado pelo Zappy na página. O mome
 1. **Como no vídeo:** Avance dois espaços: leve a Debinha até onde ela chega. Rever: “No vídeo: cada pulo para a casa vizinha é um passo.”
 2. **Agora outro caso:** Avance cinco espaços: leve a Debinha até onde ela chega. Rever: “No vídeo: a casa onde o pino está não conta.”
 
-**Na apostila (Sua vez de descobrir):** Uma peça começa no lugar 1 de uma fila. Avança 5 espaços. Em que lugar chega? Referência para quem acompanha: A partida é o lugar 1; depois de 5 movimentos, chega a 6.
-
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

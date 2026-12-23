@@ -55,6 +55,4 @@ Depois do vídeo 2, o jogo da Faísca, acompanhado pelo Zappy na página. O mome
 1. **Como no vídeo:** Encoste as duas fitas na linha de partida. Rever: “No vídeo: para comparar, as duas começam na mesma linha.”
 2. **Agora outro caso:** Meça as fitas: ponha blocos debaixo de cada uma. Rever: “No vídeo: blocos iguais, um do lado do outro, sem espaço.”
 
-**Na apostila (Sua vez de descobrir):** Uma fita cobre 5 blocos iguais e outra cobre 7. Quantos blocos a segunda cobre a mais? Referência para quem acompanha: 7−5=2, usando a mesma unidade.
-
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

@@ -94,6 +94,7 @@ def run(context,action):
             save(receipt,[result]);print('Trilha cadastrada: '+t['key'],flush=True)
     elif action=='materials':
         for c in catalog['courses']:
+            if c['slug']=='educacao-financeira-faisca':continue
             media=read(CACHE/'media'/(c['slug']+'.json'))
             course_id=read(CACHE/'courses'/(c['slug']+'.json'))[0]['id']
             course=call('/api/members/courses/'+course_id)

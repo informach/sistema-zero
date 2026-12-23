@@ -88,7 +88,13 @@ export async function run(p) {
     publico: p.publico,
   }
   if (p.acao === 'inspecionar') return { curso, aulas }
+  // Consulte a marcação oficial. Há cursos antigos com "faisca" no slug e sem essa faixa.
+  const semApostila =
+    p.publico === 'kids' &&
+    (p.acao === 'caderno' || p.acao === 'zappy') &&
+    (await call(`/courses/${arvore.id}/band-markings`)).ageBand === 'faisca'
   if (p.acao === 'caderno') {
+    if (semApostila) throw new Error('Faísca usa vídeos e atividades sem caderno do aluno.')
     // O PDF do passo a passo do projeto é sempre o caderno do aluno e fica disponível para o
     // Zappy (decisão da Helena, 24/11/2026): marca "zappyStudentNotebook" em todo anexo PDF,
     // valida e publica só as aulas que mudaram.
@@ -277,6 +283,7 @@ export async function run(p) {
         .map((l) => l.lessonId),
       falhas: r.failedSources.filter((f) => blocos.has(f.sourceRef)),
       semCaderno: r.coursesWithoutStudentNotebook.some((c) => c.courseId === curso.id),
+      semApostila,
     }
   }
   if (p.acao !== 'duracao') throw new Error('Ação desconhecida')

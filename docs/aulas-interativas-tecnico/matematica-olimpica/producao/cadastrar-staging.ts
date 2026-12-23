@@ -207,6 +207,8 @@ if (action === 'probe' || action === 'area') {
 } else if (action === 'materials') {
   const env = variaveis('staging', 'admin')
   for (const course of courses) {
+    // A capa flat 2D acompanha os vídeos. A apostila nunca vai para a faixa Faísca.
+    if (course.profile === 'faisca') continue
     const registered = read(receipt('courses', course.slug))
     const path = receipt('materials', course.slug)
     if (existsSync(path)) continue
