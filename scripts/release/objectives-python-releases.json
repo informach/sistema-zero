@@ -1,8 +1,9 @@
 {
   "staging": {
-    "releaseId": "2026-12-22-multiplayer-1",
+    "releaseId": "2026-12-23-multiplayer-pgzero-1",
     "multiplayer": true,
-    "beforePolicySha256": "fb64348b44f6c0e23b840829e9345e1474482b4d7594d3531122e1b4c3d4dafc"
+    "multiplayerPgzero": true,
+    "beforePolicySha256": "0e98dc50150533c005a61567b929f9633d1fee84a6005be9f5e65e317f4330f2"
   },
   "production": {
     "releaseId": "2026-12-12-objectives-1",
