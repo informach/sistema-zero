@@ -282,11 +282,19 @@ class InstallerTest(unittest.TestCase):
         self.assertTrue(result['ok'], result)
         observed = self.owner._main.observed
         confirmed = (160 + 64, 120 - 32)
-        # The first exchange of the loop (pygame.event.get) is the first safe point: the
-        # binding and its confirmed pose come before the child's first frame. From then on the
-        # confirmed pose wins, local motion is refused and the game paints the Sprite there.
-        self.assertEqual(observed, [('callback', confirmed)] + [
-            ('quadro', confirmed), ('travada', LOCKED), ('pixel', (200, 10, 10))] * 3)
+        # The binding happens at the first safe point of the loop (an exchange of
+        # pygame.event.get or of the first flip, depending on the platform's clock). Before it the
+        # Sprite is local like any other; from then on the confirmed pose wins, local motion is
+        # refused and the game paints the Sprite there.
+        self.assertEqual([item for item in observed if item[0] == 'callback'],
+                         [('callback', confirmed)])
+        split = observed.index(('callback', confirmed))
+        before, after = observed[:split], observed[split + 1:]
+        self.assertIn(before, ([], [('quadro', (10, 10)), ('pixel', (200, 10, 10))]))
+        frames = 3 - len(before) // 2
+        self.assertGreaterEqual(frames, 2)
+        self.assertEqual(after, [
+            ('quadro', confirmed), ('travada', LOCKED), ('pixel', (200, 10, 10))] * frames)
         self.assertEqual([command['op'] for command in self.worker.commands], ['capture'])
         self.assertEqual(json.loads(self.worker.commands[0]['source']),
                          {'spriteId': id(self.owner._main.nave)})
