@@ -65,10 +65,14 @@ export class LabProblem extends Error {
  */
 export type LabJavaScriptEngineId = MultiplayerPreviewEngineId
 /**
- * Os motores do laboratório: os JavaScript da tabela e, no Python (Etapa 4), o Turtle, que abre
- * cada tela num quadro protegido da distribuição Python. Os outros continuam recusados.
+ * Os motores Python do laboratório (Etapa 4): o Turtle e o Pygame Zero, que abrem cada tela num
+ * quadro protegido da distribuição Python. Os outros continuam recusados. Abrir de fato depende da
+ * release do projeto trazer a execução protegida do motor (`pythonReleaseOpensMultiplayer`).
  */
-export type LabEngineId = LabJavaScriptEngineId | 'python-turtle'
+export type LabPythonEngineId = 'python-turtle' | 'python-pgzero'
+const LAB_PYTHON_ENGINES: readonly string[] = Object.freeze(['python-turtle', 'python-pgzero'])
+/** Os motores do laboratório: os JavaScript da tabela e os Python acima. */
+export type LabEngineId = LabJavaScriptEngineId | LabPythonEngineId
 
 /**
  * Unidades do motor por unidade do kernel, como a ponte de cada motor apresenta (px do palco nos
@@ -93,7 +97,8 @@ export type LabSupport =
 
 /**
  * Decide pelo projeto aberto, sem compilar: clássico, com um motor JavaScript da tabela ou, no
- * Python, com o Turtle. Os outros motores Python ainda não têm a porta nativa e ficam recusados.
+ * Python, com o Turtle ou o Pygame Zero. Os outros motores Python ainda não têm a porta nativa e
+ * ficam recusados.
  */
 export function labSupport(project: {
   readonly kind?: string
@@ -106,8 +111,8 @@ export function labSupport(project: {
   if (project.programmingLanguage === 'python') {
     // O Python Pro (Código) ainda não abre as quatro telas, com qualquer motor.
     if (project.kind === 'pro') return { ok: false, code: 'python-pro' }
-    if (!roles.ok || roles.primaryId !== 'python-turtle') return { ok: false, code: 'python' }
-    return { ok: true, engineId: 'python-turtle' }
+    if (!roles.ok || !isLabPythonEngine(roles.primaryId)) return { ok: false, code: 'python' }
+    return { ok: true, engineId: roles.primaryId }
   }
   if (project.kind === 'pro' || !roles.ok || !isLabEngine(roles.primaryId))
     return { ok: false, code: 'engine' }
@@ -115,8 +120,8 @@ export function labSupport(project: {
 }
 
 /** O laboratório deste motor abre quadros protegidos do Python, não documentos da prévia. */
-export const isLabPythonEngine = (engineId: LabEngineId): engineId is 'python-turtle' =>
-  engineId === 'python-turtle'
+export const isLabPythonEngine = (engineId: unknown): engineId is LabPythonEngineId =>
+  typeof engineId === 'string' && LAB_PYTHON_ENGINES.includes(engineId)
 
 /** A mesma chave das fontes que a prévia usa (`state/projectSourceKey.ts`). */
 export const labSourceKey = projectSourceKey

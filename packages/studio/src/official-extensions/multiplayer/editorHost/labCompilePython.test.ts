@@ -3,6 +3,7 @@ import {
   pythonDocument,
   pythonParser,
 } from '../../../python/extensions/multiplayer/__tests__/harness'
+import { pgzeroProjectSource } from '../adapters/__fixtures__/pgzero/rules'
 import { turtleProjectSource } from '../adapters/__fixtures__/turtle/rules'
 import { compileMultiplayerProject, MultiplayerPythonParserFailure } from '../compiler'
 import { compileForLab } from './labCompile'
@@ -93,10 +94,32 @@ describe('laboratório do Multiplayer: regras do Turtle', () => {
     expect(thrown).toBeInstanceOf(MultiplayerPythonParserFailure)
   })
 
-  test('outro motor Python é recusado antes de compilar', async () => {
-    const pgzero = pythonDocument(turtleProjectSource('cooperative'), 'python-pgzero', 'bridge')
-    const error = await compileForLab(
+  test('o Pygame Zero compila pelo mesmo caminho, com o descritor do Pygame Zero', async () => {
+    const pgzero = pythonDocument(pgzeroProjectSource('cooperative'), 'python-pgzero', 'bridge')
+    const compiled = await compileForLab(
       pgzero,
+      kernelHash,
+      new AbortController().signal,
+      undefined,
+      pythonParser,
+    )
+    expect(compiled.rules.dimension).toBe('2d')
+    expect(compiled.rules.entities.map((entity) => entity.id)).toEqual([
+      'nave',
+      'estrela',
+      'perigo',
+    ])
+    // Sem o parser do host, o Pygame Zero também não compila.
+    const error = await compileForLab(pgzero, kernelHash, new AbortController().signal).catch(
+      (caught) => caught,
+    )
+    expect((error as LabProblem).code).toBe('failed')
+  })
+
+  test('outro motor Python é recusado antes de compilar', async () => {
+    const pygame = pythonDocument(turtleProjectSource('cooperative'), 'python-pygame', 'bridge')
+    const error = await compileForLab(
+      pygame,
       kernelHash,
       new AbortController().signal,
       undefined,

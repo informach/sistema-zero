@@ -6,6 +6,7 @@ import {
   pythonParser,
 } from '../../../python/extensions/multiplayer/__tests__/harness'
 import { prepareEditableStudioProject } from '../../../state/editableProjectValidation'
+import { pgzeroProjectSource } from '../adapters/__fixtures__/pgzero/rules'
 import { turtleProjectSource } from '../adapters/__fixtures__/turtle/rules'
 import { compileForLab } from '../editorHost/labCompile'
 import { compileSavedMultiplayerProject } from './savedProjectRules'
@@ -76,6 +77,45 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
     expect(result.rules.entities.some((entity) => entity.owner === 'player')).toBe(true)
   })
 
+  test('o Pygame Zero salvo compila no servidor com o analisador confiável e o mesmo resultado do laboratório', async () => {
+    const raw = pythonDocument(pgzeroProjectSource('cooperative'), 'python-pgzero', 'bridge')
+    const result = await compileSavedMultiplayerProject(raw, COMMITTED_KERNEL_HASH, signal(), {
+      pythonParser,
+    })
+    if (!result.ok) throw new Error(`recusado: ${result.reason} ${result.detail ?? ''}`)
+    const lab = await compileForLab(
+      await prepareEditableStudioProject(raw),
+      COMMITTED_KERNEL_HASH,
+      signal(),
+      undefined,
+      pythonParser,
+    )
+    expect(result.manifest.rulesHash).toBe(lab.rulesHash)
+    expect(result.manifest.engine).toMatchObject({
+      engineId: 'python-pgzero',
+      language: 'python',
+      engineHash: 'a'.repeat(64),
+    })
+    expect(result.rules.entities.map((entity) => entity.id)).toEqual(['nave', 'estrela', 'perigo'])
+  })
+
+  test('o Pygame Zero sem o analisador no servidor ou sem distribuição aprovada não abre sala', async () => {
+    const raw = pythonDocument(pgzeroProjectSource('cooperative'), 'python-pgzero', 'bridge')
+    expect(
+      await compileSavedMultiplayerProject(raw, COMMITTED_KERNEL_HASH, signal()),
+    ).toMatchObject({
+      ok: false,
+      reason: 'python',
+    })
+    // Uma distribuição fora do formato não passa nem pelo saneamento do documento.
+    const withoutDistribution = { ...raw, runtime: { ...raw.runtime, manifestSha256: 'b' } }
+    expect(
+      await compileSavedMultiplayerProject(withoutDistribution, COMMITTED_KERNEL_HASH, signal(), {
+        pythonParser,
+      }),
+    ).toMatchObject({ ok: false, reason: 'document' })
+  })
+
   test('sem o analisador no servidor, com erro de sintaxe ou noutro motor Python, a sala não abre', async () => {
     const turtle = pythonDocument(turtleProjectSource('cooperative'), 'python-turtle', 'bridge')
     // O serviço sem o Python configurado recusa como antes (`ADAPTER_UNSUPPORTED`).
@@ -92,9 +132,9 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
         pythonParser,
       }),
     ).toMatchObject({ ok: false, reason: 'rules' })
-    const pgzero = pythonDocument(turtleProjectSource('cooperative'), 'python-pgzero', 'bridge')
+    const pygame = pythonDocument(turtleProjectSource('cooperative'), 'python-pygame', 'bridge')
     expect(
-      await compileSavedMultiplayerProject(pgzero, COMMITTED_KERNEL_HASH, signal(), {
+      await compileSavedMultiplayerProject(pygame, COMMITTED_KERNEL_HASH, signal(), {
         pythonParser,
       }),
     ).toMatchObject({ ok: false, reason: 'python' })

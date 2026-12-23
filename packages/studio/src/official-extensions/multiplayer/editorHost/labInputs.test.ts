@@ -8,6 +8,7 @@ import {
 import { familyProject, familyRules } from '../../../../tests/multiplayer/fixtures'
 import { findExtension } from '../../index'
 import {
+  isLabPythonEngine,
   LabProblem,
   labAppearance,
   labEngineDescriptor,
@@ -74,7 +75,7 @@ describe('laboratório do Multiplayer: insumos', () => {
     })
   })
 
-  test('no Python, só o Turtle clássico abre as quatro telas; os outros motores dizem por quê', () => {
+  test('no Python, o Turtle e o Pygame Zero clássicos abrem as quatro telas; os outros motores dizem por quê', () => {
     const multiplayer = { id: 'multiplayer', version: '1.0.0' }
     const python = (id: string, kind = 'classic') => ({
       kind,
@@ -82,8 +83,17 @@ describe('laboratório do Multiplayer: insumos', () => {
       installedExtensions: [{ id, version: '1.0.0' }, multiplayer],
     })
     expect(labSupport(python('python-turtle'))).toEqual({ ok: true, engineId: 'python-turtle' })
-    for (const id of ['python-pgzero', 'python-pygame', 'python-raylib-2d', 'python-raylib-3d'])
+    expect(labSupport(python('python-pgzero'))).toEqual({ ok: true, engineId: 'python-pgzero' })
+    expect(isLabPythonEngine('python-turtle')).toBe(true)
+    expect(isLabPythonEngine('python-pgzero')).toBe(true)
+    expect(isLabPythonEngine('game-2d')).toBe(false)
+    for (const id of ['python-pygame', 'python-raylib-2d', 'python-raylib-3d'])
       expect(labSupport(python(id))).toEqual({ ok: false, code: 'python' })
+    // O Pygame Zero "JavaScript" não existe.
+    expect(labSupport({ installedExtensions: [{ id: 'python-pgzero' }, multiplayer] })).toEqual({
+      ok: false,
+      code: 'engine',
+    })
     // O Pro (Código) tem frase própria: dizer "só com o Turtle" a quem usa o Turtle contradiz.
     expect(labSupport(python('python-turtle', 'pro'))).toEqual({ ok: false, code: 'python-pro' })
     expect(labSupport(python('python-pgzero', 'pro'))).toEqual({ ok: false, code: 'python-pro' })

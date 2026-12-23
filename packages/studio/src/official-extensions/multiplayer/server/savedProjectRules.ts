@@ -4,11 +4,11 @@
  * chama esta entrada. Mesmo compilador, mesmo descritor do motor e mesmo kernel do laboratório do
  * editor (`editorHost/labCompile.ts`), então a sala online e a local rodam as mesmas regras.
  *
- * Motores JavaScript e, com o analisador Python confiável do serviço (MP-22), o Turtle: o
- * `analyzer.py` roda no CPython 3.14.2 que a configuração do serviço aponta e só devolve a árvore,
- * sem executar o programa da criança (plano, `00-contratos-e-decisoes.md`). O descritor do Turtle
- * é o mesmo do laboratório (`labTurtleDescriptor`, o hash da distribuição Python do projeto); a
- * tela confere de novo a release pelo catálogo antes de rodar. Sem o analisador, o Python é
+ * Motores JavaScript e, com o analisador Python confiável do serviço (MP-22), o Turtle e o Pygame
+ * Zero: o `analyzer.py` roda no CPython 3.14.2 que a configuração do serviço aponta e só devolve a
+ * árvore, sem executar o programa da criança (plano, `00-contratos-e-decisoes.md`). O descritor do
+ * motor Python é o mesmo do laboratório (`labPythonDescriptor`, o hash da distribuição Python do
+ * projeto); a tela confere de novo a release pelo catálogo antes de rodar. Sem o analisador, o Python é
  * recusado como antes. Sem DOM (`savedProjectRules.test.ts` confere num processo sem `document`).
  */
 import type {
@@ -27,7 +27,7 @@ import {
   labEngineDescriptor,
   labSupport,
 } from '../editorHost/labInputs'
-import { labTurtleDescriptor } from '../editorHost/labPython'
+import { labPythonDescriptor } from '../editorHost/labPython'
 
 export type SavedProjectRules =
   | {
@@ -76,20 +76,21 @@ export async function compileSavedMultiplayerProject(
       ok: false,
       reason: support.code === 'python' || support.code === 'python-pro' ? 'python' : 'engine',
     }
-  const python = isLabPythonEngine(support.engineId)
+  const engineId = support.engineId
+  const python = isLabPythonEngine(engineId)
   if (python && !options.pythonParser) return { ok: false, reason: 'python' }
   const installed = project.installedExtensions?.find((item) => item.id === support.engineId)
   if (!installed?.version) return { ok: false, reason: 'engine', detail: 'Motor sem versão.' }
   let descriptor: EngineDescriptor
-  if (python) {
+  if (isLabPythonEngine(engineId)) {
     const runtime = (project as { readonly runtime?: { readonly manifestSha256?: string } }).runtime
     try {
-      descriptor = labTurtleDescriptor(installed.version, runtime?.manifestSha256 ?? '')
+      descriptor = labPythonDescriptor(engineId, installed.version, runtime?.manifestSha256 ?? '')
     } catch (error) {
       if (error instanceof LabProblem) return { ok: false, reason: 'engine', detail: error.message }
       throw error
     }
-  } else descriptor = await labEngineDescriptor(support.engineId, installed.version)
+  } else descriptor = await labEngineDescriptor(engineId, installed.version)
   signal.throwIfAborted()
   const result = await compileMultiplayerProject(
     { project, descriptor, kernelHash, minimumPlayers: 2 },

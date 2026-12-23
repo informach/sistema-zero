@@ -8,9 +8,10 @@
  * - trocar de projeto ou mudar as fontes depois de começar encerra a partida (`changed`);
  * - no Mundo 3D, antes das telas, o mundo gravado é fotografado num quadro escondido
  *   (`labWorldCapture.ts`): o compilador publica o mapa dessa foto, e cada tela recebe o mapa;
- * - no Turtle (Etapa 4.1), as regras saem do projeto aberto pelo analisador da distribuição
- *   Python do projeto, a sala abre antes das telas, e cada tela é uma execução Python protegida
- *   do mesmo projeto: a admissão da vaga só entra se a revisão capturada for a compilada;
+ * - nos motores Python (o Turtle na Etapa 4.1 e o Pygame Zero), as regras saem do projeto aberto
+ *   pelo analisador da distribuição Python do projeto, a sala abre antes das telas, e cada tela é
+ *   uma execução Python protegida do mesmo projeto: a admissão da vaga só entra se a revisão
+ *   capturada for a compilada;
  * - parar, recomeçar e falhar revogam as execuções pela sala e removem os quadros.
  *
  * Nada aqui é gravado no projeto. O DOM (quadros e ponte) fica com quem hospeda (`mount`).
@@ -38,11 +39,12 @@ import {
   isLabPythonEngine,
   type LabEngineId,
   LabProblem,
+  type LabPythonEngineId,
   labAppearance,
   labSourceKey,
   labSupport,
 } from './labInputs'
-import { labTurtlePresentation } from './labPython'
+import { labPythonPresentation } from './labPython'
 import { captureWorldPhoto, worldCaptureScript, worldCaptureTransform } from './labWorldCapture'
 
 export const LAB_SLOTS: readonly PlayerSlot[] = [1, 2, 3, 4]
@@ -99,7 +101,7 @@ export interface LabSessionDeps {
     signal: AbortSignal,
     /** A foto do mundo gravado (só no Mundo 3D). */
     worldPhoto?: World3dCollisionMapExport,
-    /** O parser do quadro de análise do projeto (só no Turtle). */
+    /** O parser do quadro de análise do projeto (só nos motores Python). */
     pythonParser?: ServerPythonParser,
   ) => Promise<LabCompiled>
   readonly openRoom: (config: LocalRoomConfig) => Promise<LocalRoomClient>
@@ -117,7 +119,7 @@ export interface LabSessionDeps {
    * Sem ele, o Mundo 3D não abre no laboratório.
    */
   readonly captureFrame?: (document: string) => { readonly window: Window | null; remove(): void }
-  /** As telas do Turtle (Etapa 4.1). Sem isto, os projetos Python não abrem no laboratório. */
+  /** As telas dos motores Python (Etapa 4.1). Sem isto, os projetos Python não abrem. */
   readonly python?: LabPythonHost
   readonly parentOrigin: string
   readonly onChange: (state: LabState) => void
@@ -125,10 +127,10 @@ export interface LabSessionDeps {
 
 export interface LabPythonHost {
   /**
-   * A release Python do projeto declara o Multiplayer? Sem isso a execução recusaria a extensão;
-   * o laboratório diz antes, sem abrir sala nem quadro.
+   * A release Python do projeto abre a partida deste motor (`pythonReleaseOpensMultiplayer`)?
+   * Sem isso a execução recusaria a extensão; o laboratório diz antes, sem abrir sala nem quadro.
    */
-  supports(project: LabProject): boolean
+  supports(project: LabProject, engineId: LabPythonEngineId): boolean
   /** O parser do quadro de análise da distribuição do projeto; `dispose` fecha o quadro. */
   parser(
     project: LabProject,
@@ -450,13 +452,17 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
   }
 
   /**
-   * Turtle: as regras do projeto aberto, pelo analisador da distribuição do projeto, e a sala
+   * Motor Python: as regras do projeto aberto, pelo analisador da distribuição do projeto, e a sala
    * aberta antes das telas. A revisão compilada é a que cada admissão confere.
    */
-  async function preparePython(project: LabProject, signal: AbortSignal) {
+  async function preparePython(
+    project: LabProject,
+    python: LabPythonEngineId,
+    signal: AbortSignal,
+  ) {
     const host = deps.python
     if (!host) throw new LabProblem('python-editor')
-    if (!host.supports(project)) throw new LabProblem('python-runtime')
+    if (!host.supports(project, python)) throw new LabProblem('python-runtime')
     storeKey = labSourceKey(project)
     let revision: string
     try {
@@ -485,7 +491,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
     pythonProject = project
   }
 
-  async function mountPythonAll(signal: AbortSignal) {
+  async function mountPythonAll(python: LabPythonEngineId, signal: AbortSignal) {
     const host = deps.python
     const compiledProject = pythonProject
     if (!host) throw new LabProblem('python-editor')
@@ -548,7 +554,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
                 settle?.resolve()
               }),
               declarationRules: rules.declarationRules,
-              presentation: labTurtlePresentation(rules.rules),
+              presentation: labPythonPresentation(python, rules.rules),
             }
           } catch (error) {
             refused = error instanceof LabProblem ? error : new LabProblem('failed', String(error))
@@ -568,7 +574,9 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
   }
 
   function mountScreens(signal: AbortSignal) {
-    return engineId && isLabPythonEngine(engineId) ? mountPythonAll(signal) : mountAll(signal)
+    return engineId && isLabPythonEngine(engineId)
+      ? mountPythonAll(engineId, signal)
+      : mountAll(signal)
   }
 
   function startClock(local: LocalRoomClient) {
@@ -641,7 +649,8 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
       watchProject()
       try {
         kernel ??= await deps.loadKernel(signal)
-        if (isLabPythonEngine(support.engineId)) await preparePython(project, signal)
+        if (isLabPythonEngine(support.engineId))
+          await preparePython(project, support.engineId, signal)
         else if (support.engineId === 'world-3d') await photographWorld(project, signal)
         await mountScreens(signal)
         signal.throwIfAborted()
