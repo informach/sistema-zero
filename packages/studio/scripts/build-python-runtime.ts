@@ -13,6 +13,8 @@ import {
   PYTHON_MOLDA_SCENE_FEATURE,
   PYTHON_MULTIPLAYER_PGZERO_FEATURE,
   PYTHON_MULTIPLAYER_PYGAME_FEATURE,
+  PYTHON_MULTIPLAYER_RAYLIB2D_FEATURE,
+  PYTHON_MULTIPLAYER_RAYLIB3D_FEATURE,
   PYTHON_MULTIPLAYER_TURTLE_FEATURE,
   PYTHON_PINTA_PHYSICS_FEATURE,
   PYTHON_PINTA_REGIONS_FEATURE,
@@ -285,6 +287,10 @@ export async function buildPythonRuntimeDistribution(
       PYTHON_MULTIPLAYER_PGZERO_FEATURE,
       // pygame-ce online: the protected Frame/Worker and the native Sprite of this same bundle.
       PYTHON_MULTIPLAYER_PYGAME_FEATURE,
+      // Raylib 2D/3D online: the protected Frame/Worker, the match layer over the Raylib WebGL
+      // screen and the native Vector2/Rectangle/Vector3 of this same bundle (MP-42/MP-43).
+      PYTHON_MULTIPLAYER_RAYLIB2D_FEATURE,
+      PYTHON_MULTIPLAYER_RAYLIB3D_FEATURE,
     ],
     previewHostAudioVersion: 1,
     ...(http.representations.length ? { httpRepresentations: http.representations } : {}),
