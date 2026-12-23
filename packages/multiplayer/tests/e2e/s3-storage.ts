@@ -39,18 +39,19 @@ export interface S3Storage {
 const sha256 = (data: string | Uint8Array) => createHash('sha256').update(data).digest('hex')
 const hmac = (key: string | Buffer, data: string) => createHmac('sha256', key).update(data).digest()
 
-/** Um pedido SigV4 sem corpo ao contêiner (criar o bucket do ensaio). */
-async function signedEmpty(
+/** Um pedido SigV4 ao contêiner (criar o bucket do ensaio). */
+async function signedRequest(
   endpoint: string,
   method: 'PUT' | 'GET',
   path: string,
   credentials: { accessKeyId: string; secretAccessKey: string },
+  body = '',
 ): Promise<Response> {
   const url = new URL(path, endpoint)
   const now = new Date()
   const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, '')
   const day = amzDate.slice(0, 8)
-  const payload = sha256('')
+  const payload = sha256(body)
   const signedHeaders = 'host;x-amz-content-sha256;x-amz-date'
   const canonical = [
     method,
@@ -72,6 +73,7 @@ async function signedEmpty(
   const signature = createHmac('sha256', key).update(toSign).digest('hex')
   return fetch(url, {
     method,
+    body: body || undefined,
     headers: {
       'x-amz-content-sha256': payload,
       'x-amz-date': amzDate,
@@ -118,7 +120,14 @@ export async function startS3Storage(): Promise<S3Storage> {
     const credentials = { accessKeyId, secretAccessKey }
     let created: Response | null = null
     for (let attempt = 0; attempt < 150 && !created; attempt++) {
-      created = await signedEmpty(endpoint, 'PUT', `/${bucket}`, credentials).catch(() => null)
+      // A região do ensaio não é a padrão do S3: o bucket declara a dele (como no R2, `auto`).
+      created = await signedRequest(
+        endpoint,
+        'PUT',
+        `/${bucket}`,
+        credentials,
+        `<CreateBucketConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><LocationConstraint>${REGION}</LocationConstraint></CreateBucketConfiguration>`,
+      ).catch(() => null)
       if (!created) await Bun.sleep(200)
     }
     if (!created?.ok)
