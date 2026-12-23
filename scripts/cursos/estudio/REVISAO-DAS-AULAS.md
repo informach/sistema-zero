@@ -57,6 +57,7 @@ Consulte as [regras de montagem e os testes por jogo](../../../docs/aulas-intera
 - [ ] Siga a [estrutura de pastas](README.md#onde-salvar-os-vídeos-para-validação). Deixe uma versão por aula ou vídeo solicitado com a legenda correspondente. Confira os links e o arquivo na pasta de quem vai assistir. Guarde fontes e histórico fora dela. Atualize a receita, o roteiro, as notas de câmera e o endereço do pacote no repositório. As tomadas e os ZIPs ficam no acervo privado.
 - [ ] Para capas do Faísca, use as ilustrações do curso. A capa do curso leva só a imagem. Na capa de cada vídeo, inclua apenas o título da parte, um pouco acima dos controles do Vimeo. Guarde em `capas/` ao lado de `roteiros/`. Teste a miniatura no player.
 - [ ] Quando houver pedido de publicação em staging, compare manifesto, ordem, vídeo e capa de cada parte, capa do curso e estado inicial da atividade. Teste como aluno novo que só a primeira aula está liberada e que concluir uma libera a próxima. Não confunda enviar código ao repositório com publicar aulas no admin.
+- [ ] Antes de integrar, rode `bunx biome format --write art/aulas/direcao/criacao-de-jogos-faisca.json scripts/cursos/estudio/cena-viva-medidas.json` se tiver editado a direção ou as medidas da Cena Viva. Confira o diff e execute os testes do curso.
 
 ## Ficha para copiar nas notas de revisão
 
