@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: O combinado do jogo\n\nOi! O Dedé e a Debinha inventaram uma brincadeira com estrelas de papel. Antes de começar, eles fizeram um combinado: encostou na estrela, guarda na caixa. Com três estrelas, tem festa! Hoje quem começa sou eu! Vai, Debinha! O Dedé espera a vez dele. Encostou… uma! Encostou… duas! Mostra nos dedos quantas faltam para completar três! Falta uma! Encostou… três! Festa! O jogo do gato tem o mesmo combinado. Toque na bandeira verde e conte as estrelas que ele ganha.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
+      "plannedVideo": "Título: O combinado do jogo\n\nOi! O Dedé e a Debinha inventaram uma brincadeira com estrelas de papel. Antes de começar, eles fizeram um combinado: encostou na estrela, guarda na caixa. Com três estrelas, tem festa! Hoje quem começa sou eu! Vai, Debinha! O Dedé espera a vez dele. Encostou… uma! Encostou… duas! Já temos duas. Quantas faltam para completar três? Falta uma! Encostou… três! Festa! O jogo do gato tem o mesmo combinado. É a mesma estrela que foge! Cada vez que o gato encosta nela, você ganha uma lá em cima. Toque na bandeira verde e conte as estrelas que ele ganha.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
@@ -269,7 +269,7 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: Anda de novo\n\nVamos montar o jogo das três estrelas, um pedaço de cada vez! O gato e a estrela já estão no palco. A mesa está vazia. Primeiro, o gato precisa correr. Uma casa, e mais uma. Toque na bandeirinha clarinha da mesa. Apareceu o Começar, com o gato. Abra a gaveta laranja e toque em Repetir. Você já conhece este bloco. O que fica dentro dele acontece de novo. E o número dois diz quantas vezes. Agora, abra a gaveta azul e toque em Andar. Ele entra dentro do Repetir. A seta aponta para a estrela, e o número um é uma casa. Uma casa, repetida duas vezes. Até onde o gato vai? Vamos contar no palco! Uma... duas! Ele passou pela estrela, e não aconteceu nada. Por enquanto! Agora é a sua vez! Toque na bandeirinha da mesa. Na gaveta laranja, pegue o Repetir. Na azul, pegue o Andar. Toque na bandeira verde. O gato andou duas casas? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
+      "plannedVideo": "Título: Anda de novo\n\nVocê brincou com o jogo pronto. Vamos montar o jogo das três estrelas, um pedaço de cada vez! O gato e a estrela já estão no palco. A mesa está vazia. Primeiro, o gato precisa correr. Uma casa, e mais uma. Toque na bandeirinha clarinha da mesa. Apareceu o Começar, com o gato. Abra a gaveta laranja e toque em Repetir. Você já conhece este bloco. O que fica dentro dele acontece de novo. E o número dois diz quantas vezes. Agora, abra a gaveta azul e toque em Andar. Ele entra dentro do Repetir. A seta aponta para a direita, pro lado da estrela. E o número um é uma casa. Uma casa, repetida duas vezes. Até onde o gato vai? Vamos contar no palco! Eu toco na bandeira verde. Uma... duas! Ele passou pela estrela, e não aconteceu nada. Por enquanto! Agora é a sua vez! Toque na bandeirinha da mesa. Na gaveta laranja, pegue o Repetir. Na azul, pegue o Andar. Toque na bandeira verde. O gato andou duas casas? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
@@ -281,14 +281,14 @@
     },
     {
       "key": "video-parte-3",
-      "plannedVideo": "Título: Anda e pula\n\nO gato já anda de novo. Agora ele vai correr do jeito dele: anda e pula, anda e pula! Abra a gaveta azul e toque em Pular. Olha onde ele ficou: do lado de fora do Repetir. Com o Pular aqui fora, quantos pulos o gato vai dar? Vamos ver! Andou, andou... e pulou uma vez só, no fim. Eu quero um pulo em cada casa. Então, seguro o Pular, levo com o dedo e solto dentro do Repetir, embaixo do Andar. E quero mais uma volta. Eu toco no número dois e escolho o três. Bandeira verde de novo! Anda e pula, um. Anda e pula, dois. Anda e pula, três! Agora é a sua vez! Na gaveta azul, pegue o Pular. Leve o Pular com o dedo para dentro do Repetir. Toque no número dois. Escolha o três. Toque na bandeira verde. O gato pulou três vezes? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
+      "plannedVideo": "Título: Anda e pula\n\nO gato já anda duas casas. Agora ele vai correr do jeito dele: anda e pula, anda e pula! Abra a gaveta azul e toque em Pular. Olha onde ele ficou: do lado de fora do Repetir. Com o Pular aqui fora, quantos pulos o gato vai dar? Vamos ver! Eu toco na bandeira verde. Andou, andou... e pulou uma vez só, no fim. Eu quero um pulo em cada casa. Então, seguro o Pular, levo com o dedo e solto dentro do Repetir, bem embaixo do Andar. E quero mais uma volta. Eu toco no número dois e escolho o três. Bandeira verde de novo! Anda e pula, um. Anda e pula, dois. Anda e pula, três! Agora é a sua vez! Na gaveta azul, pegue o Pular. Leve o Pular com o dedo para dentro do Repetir, embaixo do Andar. Toque no número dois. Escolha o três. Toque na bandeira verde. O gato pulou três vezes? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-3",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Pegue o Pular, na gaveta azul. Leve com o dedo para dentro do Repetir. Toque no número dois e escolha o três. Toque na bandeira verde. Funcionou? Toque em Verificar projeto."
+        "text": "Pegue o Pular, na gaveta azul. Leve com o dedo para dentro do Repetir, embaixo do Andar. Toque no número dois e escolha o três. Toque na bandeira verde. Funcionou? Toque em Verificar projeto."
       }
     },
     {

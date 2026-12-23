@@ -3010,12 +3010,13 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [engaging, energetic, conversational voice] Encostou… uma! Encostou… duas!
 
-[curious] Mostra nos dedos quantas faltam para completar três!
+[curious] Já temos duas. Quantas faltam para completar três?
 
 [pleased, lively voice] Falta uma! Encostou… três! Festa!
 
-[upbeat, encouraging voice] O jogo do gato tem o mesmo combinado. Toque na bandeira verde e conte as estrelas que ele ganha.`,
+[upbeat, encouraging voice] O jogo do gato tem o mesmo combinado. É a mesma estrela que foge! Cada vez que o gato encosta nela, você ganha uma lá em cima. Toque na bandeira verde e conte as estrelas que ele ganha.`,
         linhas: [
+          OI,
           l(
             'uma brincadeira com estrelas de papel.',
             'conjunto',
@@ -3056,13 +3057,13 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'caixa-com-tres-lugares',
           ),
           l(
-            'Mostra nos dedos quantas faltam para completar três!',
+            'Já temos duas. Quantas faltam para completar três?',
             'conjunto',
-            'A caixa com duas estrelas e um lugar vazio pulsando, e a Helena ao lado. Ela levanta a mão fechada, para mostrar onde contar, e espera curiosa, sem abrir os dedos. **Pausa de 3 s.**',
+            'A caixa tem duas estrelas. A Helena e as crianças esperam com expressão curiosa, sem apontar. **Pausa de 3 s.**',
             [h('escuta', 3)],
             'tudo',
             'comparar com a quantidade combinada',
-            ['lugar-vazio', 'lugar-vazio-pulsando'],
+            undefined,
             'caixa-com-tres-lugares',
           ),
           l(
@@ -3129,7 +3130,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           'palco-floresta',
           'botao-verificar',
         ],
-        fala: `[upbeat, welcoming voice] Vamos montar o jogo das três estrelas, um pedaço de cada vez! O gato e a estrela já estão no palco. A mesa está vazia.
+        fala: `[upbeat, welcoming voice] Você brincou com o jogo pronto. Vamos montar o jogo das três estrelas, um pedaço de cada vez! O gato e a estrela já estão no palco. A mesa está vazia.
 
 [interested, animated voice] Primeiro, o gato precisa correr. Uma casa, e mais uma.
 
@@ -3137,11 +3138,11 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [confident, clear, unhurried voice] Abra a gaveta laranja e toque em Repetir. Você já conhece este bloco. O que fica dentro dele acontece de novo. E o número dois diz quantas vezes.
 
-[interested, animated voice] Agora, abra a gaveta azul e toque em Andar. Ele entra dentro do Repetir. A seta aponta para a estrela, e o número um é uma casa.
+[interested, animated voice] Agora, abra a gaveta azul e toque em Andar. Ele entra dentro do Repetir. A seta aponta para a direita, pro lado da estrela. E o número um é uma casa.
 
 [curious] Uma casa, repetida duas vezes. Até onde o gato vai?
 
-[pleased, lively voice] Vamos contar no palco! Uma... duas! Ele passou pela estrela, e não aconteceu nada. Por enquanto!
+[pleased, lively voice] Vamos contar no palco! Eu toco na bandeira verde. Uma... duas! Ele passou pela estrela, e não aconteceu nada. Por enquanto!
 
 [upbeat, encouraging voice] Agora é a sua vez! Toque na bandeirinha da mesa. Na gaveta laranja, pegue o Repetir. Na azul, pegue o Andar. Toque na bandeira verde. O gato andou duas casas? Toque em Verificar projeto.`,
         linhas: [
@@ -3234,24 +3235,24 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           'palco-floresta',
           'botao-verificar',
         ],
-        fala: `[pleased, lively voice] O gato já anda de novo. Agora ele vai correr do jeito dele: anda e pula, anda e pula!
+        fala: `[pleased, lively voice] O gato já anda duas casas. Agora ele vai correr do jeito dele: anda e pula, anda e pula!
 
 [confident, clear, unhurried voice] Abra a gaveta azul e toque em Pular. Olha onde ele ficou: do lado de fora do Repetir.
 
 [curious] Com o Pular aqui fora, quantos pulos o gato vai dar?
 
-[engaging, energetic, conversational voice] Vamos ver! Andou, andou... e pulou uma vez só, no fim.
+[engaging, energetic, conversational voice] Vamos ver! Eu toco na bandeira verde. Andou, andou... e pulou uma vez só, no fim.
 
-[interested, animated voice] Eu quero um pulo em cada casa. Então, seguro o Pular, levo com o dedo e solto dentro do Repetir, embaixo do Andar.
+[interested, animated voice] Eu quero um pulo em cada casa. Então, seguro o Pular, levo com o dedo e solto dentro do Repetir, bem embaixo do Andar.
 
 [confident, clear, unhurried voice] E quero mais uma volta. Eu toco no número dois e escolho o três.
 
 [pleased, lively voice] Bandeira verde de novo! Anda e pula, um. Anda e pula, dois. Anda e pula, três!
 
-[upbeat, encouraging voice] Agora é a sua vez! Na gaveta azul, pegue o Pular. Leve o Pular com o dedo para dentro do Repetir. Toque no número dois. Escolha o três. Toque na bandeira verde. O gato pulou três vezes? Toque em Verificar projeto.`,
+[upbeat, encouraging voice] Agora é a sua vez! Na gaveta azul, pegue o Pular. Leve o Pular com o dedo para dentro do Repetir, embaixo do Andar. Toque no número dois. Escolha o três. Toque na bandeira verde. O gato pulou três vezes? Toque em Verificar projeto.`,
         linhas: [
           etapa(
-            'O gato já anda de novo.',
+            'O gato já anda duas casas.',
             'mesa',
             'O Começar, o Repetir com o 2 e o Andar dentro dele. O gato no começo do palco.',
           ),
@@ -3350,11 +3351,11 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [confident, clear, unhurried voice] Abra a gaveta amarela e toque em Encostar. Ele veio com a estrela e o gato. Este grupo espera os dois se encontrarem.
 
-[interested, animated voice] Agora, abra a gaveta azul e toque em Andar. Ele entra embaixo do Encostar. Este Andar é da estrela: ela vai uma casa para a frente.
+[interested, animated voice] Agora, abra a gaveta azul e toque em Andar. Ele entra embaixo do Encostar. Este Andar é da estrela. Ela vai uma casa para a direita.
 
 [curious] O que a estrela vai fazer quando o gato encostar nela?
 
-[pleased, lively voice] Olha o palco! Encostou, fugiu! Encostou, fugiu! Encostou, fugiu outra vez!
+[pleased, lively voice] Olha o palco! Vou tocar na bandeira verde. Encostou, fugiu! Encostou, fugiu! Encostou, fugiu outra vez!
 
 [upbeat, encouraging voice] Agora é a sua vez! Toque na estrela, embaixo do palco. Na gaveta amarela, pegue o Encostar. Na azul, pegue o Andar. Toque na bandeira verde. A estrela fugiu? Toque em Verificar projeto.`,
         linhas: [
@@ -3443,7 +3444,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ],
         fala: `[pleased, lively voice] O gato encosta, e a estrela foge. Falta o prêmio!
 
-[interested, animated voice] Olha os três lugares vazios, em cima do jogo. Cada estrela que o gato ganhar aparece ali.
+[interested, animated voice] Olha os três lugares vazios, em cima do jogo. É sempre a mesma estrela no palco. Cada vez que o gato encosta nela, você ganha uma lá em cima.
 
 [thoughtful] O prêmio vem quando os dois se encontram. Então, ele fica neste grupo, o do Encostar.
 
@@ -3451,9 +3452,9 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [interested, animated voice] Agora, abra a gaveta verde e toque em Ganhar estrela. Entrou no lugar certo!
 
-[curious] Mostra nos dedos: quantas estrelas o gato vai ganhar?
+[curious] Se ele encostar três vezes, quantas estrelas o gato vai ganhar?
 
-[engaging, energetic, conversational voice] Vamos contar no palco! Encostou, uma! Encostou, duas! Encostou, três!
+[engaging, energetic, conversational voice] Vamos contar no palco! Bandeira verde. Encostou, uma! Encostou, duas! Encostou, três!
 
 [upbeat, encouraging voice] Agora é a sua vez! Toque no Andar, embaixo do Encostar. Na gaveta verde, pegue o Ganhar estrela. Toque na bandeira verde. Apareceram três estrelas? Toque em Verificar projeto.`,
         linhas: [
@@ -3486,7 +3487,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           etapa(
             'quantas estrelas o gato vai ganhar?',
             'palco',
-            'O jogo parado, com o placar vazio, e a Helena ao lado. Ela levanta a mão fechada e espera curiosa, sem abrir os dedos. **Pausa de 3 s.**',
+            'O jogo parado, com o placar vazio, e a Helena ao lado. Ela espera curiosa, sem indicar a resposta. **Pausa de 3 s.**',
             'escuta',
           ),
           etapa(
@@ -3545,9 +3546,11 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [curious] Quantas palmas você vai ouvir?
 
-[engaging, energetic, conversational voice] Escuta e olha o palco! Uma estrela, uma palma. Duas estrelas, duas palmas. Três estrelas, três palmas!
+[engaging, energetic, conversational voice] Escuta e olha o palco! Bandeira verde. Uma... duas... três!
 
-[thoughtful] As duas peças ficam no mesmo grupo. Por isso, cada estrela vem com a palma dela.
+[upbeat, encouraging voice] Agora, bate três palmas comigo!
+
+[pleased, lively voice] As duas peças ficam no mesmo grupo. Por isso, cada estrela vem com a palma dela.
 
 [upbeat, encouraging voice] Agora é a sua vez! Toque no Ganhar estrela. Na gaveta rosa, pegue o Som. Toque na bandeira verde. Ouviu três palmas? Toque em Verificar projeto.`,
         linhas: [
@@ -3578,6 +3581,14 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'gato',
             'Só depois da pausa, a mão toca na bandeira verde. Em cada encontro, uma estrela entra no placar e uma palma toca.',
             'movimento',
+          ),
+          l(
+            'Agora, bate três palmas comigo!',
+            'conjunto',
+            'A Helena bate três palmas com a criança. Cada encontro das mãos tem um som. **Pausa de 4 s na fala.**',
+            [junto(4)],
+            'fundo',
+            'brincar junto',
           ),
           etapa(
             'As duas peças ficam no mesmo grupo.',
@@ -3626,11 +3637,11 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [confident, clear, unhurried voice] Então, primeiro, eu toco no gato, aqui embaixo do palco.
 
-[confident, clear, unhurried voice] Abra a gaveta amarela e toque em Juntar. Ele tem o gato, a estrela e o número um.
+[confident, clear, unhurried voice] Abra a gaveta amarela e toque em Juntar. Ele tem o gato, a estrela e o número um. Esse número diz quantas estrelas a gente precisa juntar.
 
 [interested, animated voice] Agora, abra a gaveta verde e toque em Fim. Ele entra embaixo do Juntar.
 
-[engaging, energetic, conversational voice] Vamos testar com o um. Encostou, ganhou uma... e já acabou! Foi cedo demais.
+[engaging, energetic, conversational voice] Vamos testar com o um. Bandeira verde. Encostou, ganhou uma... e já acabou! Foi cedo demais.
 
 [curious] Que número eu ponho para a festa esperar as três estrelas?
 
@@ -3657,7 +3668,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'A gaveta amarela abre. A mão toca em Juntar, que vai para o espaço livre da mesa.',
           ),
           etapa(
-            'Ele tem o gato, a estrela e o número um.',
+            'Ele tem o gato, a estrela e o número um. Esse número diz quantas estrelas a gente precisa juntar.',
             'bloco-juntar',
             'O gato, a estrela e o número acendem, um por um, quando são falados.',
           ),
@@ -3738,13 +3749,13 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ],
         fala: `[engaging, energetic, conversational voice] O seu jogo já tem começo, combinado e festa. Agora ele vai ganhar um lugar escolhido por você.
 
-[confident, clear, unhurried voice] Embaixo do palco ficam os lugares: a praia, a floresta, a noite e a lagoa. Eu toco em um, e o jogo muda de lugar.
+[confident, clear, unhurried voice] Embaixo do palco ficam os lugares: a praia, a floresta, a noite e a lagoa. Vou tocar na praia. Ela ficou marcada. Quando eu tocar na bandeira verde, o jogo muda de lugar.
 
 [curious] Na praia, ainda precisa de três estrelas? [short pause] Ótima pergunta, Zappy!
 
 [curious] O que você acha: o combinado mudou ou continua igual?
 
-[pleased, lively voice] Continua igual! Olha o palco: uma, duas, três... festa! Só o lugar mudou.
+[pleased, lively voice] Continua igual! Bandeira verde! Olha a praia! Uma, duas, três... festa! Só o lugar mudou.
 
 [upbeat, encouraging voice] Agora é a sua vez! Escolha o lugar e toque na bandeira verde para ver.
 
@@ -3773,7 +3784,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'o jogo muda de lugar.',
             'próximo',
-            'A mão toca na praia. O fundo do palco troca; o gato, a estrela e o placar continuam onde estavam.',
+            'A mão toca na praia. A moldura marca a praia. O fundo muda ao rodar o jogo.',
             [],
             'gato, estrela e placar',
             'mudar uma coisa só',
@@ -3791,7 +3802,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'o combinado mudou ou continua igual?',
             'conjunto',
-            'O jogo parado na praia, com o placar vazio. **Pausa de 3 s.**',
+            'A praia está selecionada. O jogo aguarda a bandeira verde. **Pausa de 3 s.**',
             [h('escuta', 3), [ZAPPY, 'pensando']],
             'tudo',
             'prever',

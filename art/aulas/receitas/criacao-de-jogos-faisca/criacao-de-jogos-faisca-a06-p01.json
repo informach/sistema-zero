@@ -1,0 +1,533 @@
+{
+  "versao": 1,
+  "cenario": "faisca-fin-quarto",
+  "marca": false,
+  "som": {
+    "efeitos": [
+      {
+        "em": 19.85,
+        "efeito": "sinal",
+        "volume": 0.44
+      },
+      {
+        "em": 21.63,
+        "efeito": "sinal",
+        "volume": 0.44
+      },
+      {
+        "em": 31.15,
+        "efeito": "sinal",
+        "volume": 0.44
+      }
+    ]
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 295,
+      "y": 78,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 567,
+      "y": 150,
+      "escala": 1
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 875,
+      "y": 187,
+      "escala": 0.99
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Hoje quem começa sou eu!",
+      "tomada": "fala-debinha-tres-1"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Contar encontros e guardar as estrelas",
+      "ilustracao": "cartao-caixa-1"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "fundo-1",
+      "arte": "faisca-cv-estrela-quintal",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "ate": 33.69,
+      "frente": false,
+      "fundoIntegral": true
+    },
+    {
+      "id": "fundo-2",
+      "arte": "faisca-cv-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": 33.09,
+      "frente": false,
+      "fundoIntegral": true
+    },
+    {
+      "id": "cartao-caixa-1",
+      "arte": "faisca-cv-tres-caixa",
+      "x": 1100,
+      "y": 617,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": 0.66,
+      "ate": 33.69,
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "cartao-papel0-1",
+      "arte": "faisca-cv-tres-papel",
+      "x": 1054,
+      "y": 371,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": 0.66,
+      "ate": 33.69,
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 19.85,
+          "x": 1150,
+          "y": 502,
+          "duracao": 0.71,
+          "arco": 84
+        }
+      ]
+    },
+    {
+      "id": "cartao-papel1-1",
+      "arte": "faisca-cv-tres-papel",
+      "x": 1276,
+      "y": 371,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": 0.66,
+      "ate": 33.69,
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 20.22,
+          "x": 1054,
+          "y": 371,
+          "duracao": 0.53,
+          "arco": 0
+        },
+        {
+          "em": 21.63,
+          "x": 1364,
+          "y": 502,
+          "duracao": 0.71,
+          "arco": 84
+        }
+      ]
+    },
+    {
+      "id": "cartao-papel2-1",
+      "arte": "faisca-cv-tres-papel",
+      "x": 1498,
+      "y": 371,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": 0.66,
+      "ate": 33.69,
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 20.22,
+          "x": 1276,
+          "y": 371,
+          "duracao": 0.53,
+          "arco": 0
+        },
+        {
+          "em": 22.02,
+          "x": 1054,
+          "y": 371,
+          "duracao": 0.53,
+          "arco": 0
+        },
+        {
+          "em": 31.15,
+          "x": 1578,
+          "y": 502,
+          "duracao": 0.71,
+          "arco": 84
+        }
+      ]
+    },
+    {
+      "id": "cartao-festa-1",
+      "arte": "faisca-cv-tres-festa",
+      "x": 1030,
+      "y": 206,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": 32.06,
+      "ate": 33.69,
+      "frente": true
+    },
+    {
+      "id": "jogo-pronto-2",
+      "arte": "faisca-cv-estrela-pronto",
+      "x": 676,
+      "y": 116,
+      "escala": 1.2,
+      "entrada": "fixa",
+      "de": 33.09,
+      "frente": true
+    },
+    {
+      "id": "ator-gato-2",
+      "arte": "faisca-cv-ator-gato",
+      "x": 771.67,
+      "y": 422.65,
+      "escala": 0.8786440677966102,
+      "entrada": "fixa",
+      "de": 33.09,
+      "frente": true
+    },
+    {
+      "id": "ator-estrela-2",
+      "arte": "faisca-cv-ator-estrela",
+      "x": 944.47,
+      "y": 422.65,
+      "escala": 0.8786440677966102,
+      "entrada": "fixa",
+      "de": 33.09,
+      "frente": true
+    },
+    {
+      "id": "contorno-pista0-2",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 923.8,
+      "y": 401.1,
+      "escala": 1.15,
+      "entrada": "fixa",
+      "de": 36.2,
+      "ate": 37.88,
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-pista1-2",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 1617.2,
+      "y": 135.2,
+      "escala": 0.68,
+      "entrada": "fixa",
+      "de": 40.23,
+      "ate": 41.84,
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-pista2-2",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 683,
+      "y": 116,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": 42.06,
+      "ate": 44.72,
+      "frente": true,
+      "seca": true
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": 19.47,
+      "pose": "pressionar",
+      "segundos": 0.76,
+      "alvo": "cartao-papel0-1"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": 21.25,
+      "pose": "pressionar",
+      "segundos": 0.76,
+      "alvo": "cartao-papel1-1"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": 30.77,
+      "pose": "pressionar",
+      "segundos": 0.76,
+      "alvo": "cartao-papel2-1"
+    },
+    {
+      "ator": "helena",
+      "em": 0.1,
+      "pose": "aceno",
+      "segundos": 0.78
+    },
+    {
+      "ator": "helena",
+      "em": 1.65,
+      "pose": "apresentar",
+      "segundos": 1.52
+    },
+    {
+      "ator": "dede-crianca",
+      "em": 5.5,
+      "pose": "cara-curiosa",
+      "segundos": 2.2
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": 14.15,
+      "pose": "cara-feliz",
+      "segundos": 1.68
+    },
+    {
+      "ator": "dede-crianca",
+      "em": 16.74,
+      "pose": "olhar",
+      "segundos": 1.79,
+      "alvo": "cartao-caixa-1"
+    },
+    {
+      "ator": "helena",
+      "em": 24.5,
+      "pose": "e-agora",
+      "segundos": 1.44
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": 24.75,
+      "pose": "cara-curiosa",
+      "segundos": 4.76,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": 32.16,
+      "pose": "maos-ao-alto",
+      "segundos": 0.97
+    },
+    {
+      "ator": "dede-crianca",
+      "em": 32.14,
+      "pose": "pular",
+      "segundos": 0.77
+    },
+    {
+      "ator": "helena",
+      "em": 33.8,
+      "pose": "apresentar",
+      "segundos": 1.46
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 1.91,
+      "centroX": 960,
+      "centroY": 325,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 659.825,
+          "dy": -29.368,
+          "escala": 1.0175
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 855.0,
+          "dy": 0.0,
+          "escala": 1.0
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": 1293.0,
+          "dy": 0.0,
+          "escala": 1.0
+        }
+      ],
+      "ate": 0.66
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [],
+      "de": 0.66,
+      "ate": 5.26
+    },
+    {
+      "plano": "proximo",
+      "alvo": "dede-crianca",
+      "zoom": 2.133,
+      "centroX": 711,
+      "centroY": 349,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [],
+      "de": 5.26,
+      "ate": 8.26
+    },
+    {
+      "plano": "proximo",
+      "alvo": "cartao-papel0-1",
+      "zoom": 1.745,
+      "centroX": 1355,
+      "centroY": 627,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [],
+      "de": 8.26,
+      "ate": 13.96
+    },
+    {
+      "plano": "proximo",
+      "alvo": "debinha-crianca",
+      "zoom": 3.033,
+      "centroX": 875,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "dx": -189.0,
+          "dy": 0.0,
+          "escala": 1.0
+        }
+      ],
+      "de": 13.96,
+      "ate": 16.24
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [],
+      "de": 16.24,
+      "ate": 19.14
+    },
+    {
+      "plano": "proximo",
+      "alvo": "cartao-papel0-1",
+      "zoom": 1.231,
+      "centroX": 1120,
+      "centroY": 529,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [],
+      "de": 19.14,
+      "ate": 23.14
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [],
+      "de": 23.14,
+      "ate": 30.22
+    },
+    {
+      "plano": "proximo",
+      "alvo": "cartao-papel0-1",
+      "zoom": 1.208,
+      "centroX": 1115,
+      "centroY": 518,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "fundo-2",
+            "jogo-pronto-2",
+            "ator-gato-2",
+            "ator-estrela-2",
+            "contorno-pista0-2",
+            "contorno-pista1-2",
+            "contorno-pista2-2"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 30.22,
+      "ate": 33.39
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "fundo-1",
+            "cartao-caixa-1",
+            "cartao-papel0-1",
+            "cartao-papel1-1",
+            "cartao-papel2-1",
+            "cartao-festa-1",
+            "dede-crianca",
+            "debinha-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 33.39,
+      "ate": 35.92
+    },
+    {
+      "plano": "proximo",
+      "alvo": "jogo-pronto-2",
+      "zoom": 1.422,
+      "centroX": 1200,
+      "centroY": 478,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["dede-crianca", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 35.92
+    }
+  ],
+  "esperaViva": true
+}

@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-parte-7",
-      "plannedVideo": "Título: Três estrelas, festa!\n\nOi! Vamos lembrar do seu jogo. Bandeira verde: uma estrela, duas, três! E depois... nada. Falta a festa! O combinado é assim: juntou três, tem festa. Quem vai comemorar é o gato. Então, primeiro, eu toco no gato, aqui embaixo do palco. Abra a gaveta amarela e toque em Juntar. Ele tem o gato, a estrela e o número um. Agora, abra a gaveta verde e toque em Fim. Ele entra embaixo do Juntar. Vamos testar com o um. Encostou, ganhou uma... e já acabou! Foi cedo demais. Que número eu ponho para a festa esperar as três estrelas? O três! Eu toco no um e escolho o três. Bandeira verde de novo! Uma... duas... três! Festa! Agora é a sua vez! Toque no gato, embaixo do palco. Na gaveta amarela, pegue o Juntar. Na verde, pegue o Fim. Toque no número um do Juntar. Escolha o três. Toque na bandeira verde. Teve festa com três estrelas? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p07). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
+      "plannedVideo": "Título: Três estrelas, festa!\n\nOi! Vamos lembrar do seu jogo. Bandeira verde: uma estrela, duas, três! E depois... nada. Falta a festa! O combinado é assim: juntou três, tem festa. Quem vai comemorar é o gato. Então, primeiro, eu toco no gato, aqui embaixo do palco. Abra a gaveta amarela e toque em Juntar. Ele tem o gato, a estrela e o número um. Esse número diz quantas estrelas a gente precisa juntar. Agora, abra a gaveta verde e toque em Fim. Ele entra embaixo do Juntar. Vamos testar com o um. Bandeira verde. Encostou, ganhou uma... e já acabou! Foi cedo demais. Que número eu ponho para a festa esperar as três estrelas? O três! Eu toco no um e escolho o três. Bandeira verde de novo! Uma... duas... três! Festa! Agora é a sua vez! Toque no gato, embaixo do palco. Na gaveta amarela, pegue o Juntar. Na verde, pegue o Fim. Toque no número um do Juntar. Escolha o três. Toque na bandeira verde. Teve festa com três estrelas? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p07). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-7",
@@ -18,14 +18,14 @@
     },
     {
       "key": "video-parte-8",
-      "plannedVideo": "Título: O lugar do seu jogo\n\nO seu jogo já tem começo, combinado e festa. Agora ele vai ganhar um lugar escolhido por você. Embaixo do palco ficam os lugares: a praia, a floresta, a noite e a lagoa. Eu toco em um, e o jogo muda de lugar. Na praia, ainda precisa de três estrelas? Ótima pergunta, Zappy! O que você acha: o combinado mudou ou continua igual? Continua igual! Olha o palco: uma, duas, três... festa! Só o lugar mudou. Agora é a sua vez! Escolha o lugar e toque na bandeira verde para ver. Quando ficar do seu jeito, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar. E chame alguém para jogar: uma vez cada um!\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p08). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
+      "plannedVideo": "Título: O lugar do seu jogo\n\nO seu jogo já tem começo, combinado e festa. Agora ele vai ganhar um lugar escolhido por você. Embaixo do palco ficam os lugares: a praia, a floresta, a noite e a lagoa. Vou tocar na praia. Ela ficou marcada. Quando eu tocar na bandeira verde, o jogo muda de lugar. Na praia, ainda precisa de três estrelas? Ótima pergunta, Zappy! O que você acha: o combinado mudou ou continua igual? Continua igual! Bandeira verde! Olha a praia! Uma, duas, três... festa! Só o lugar mudou. Agora é a sua vez! Escolha o lugar e toque na bandeira verde para ver. Quando ficar do seu jeito, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar. E chame alguém para jogar: uma vez cada um!\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a06-p08). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/pega-tres-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-8",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha o lugar do seu jogo, embaixo do palco, e jogue de novo. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+        "text": "Escolha um lugar embaixo do palco. Toque na bandeira verde e espere a festa. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
       }
     },
     {
@@ -953,7 +953,7 @@
           {
             "id": "ganhar-ao-encostar-de-novo",
             "label": "Encostou, ganhou uma estrela.",
-            "hint": "Toque no Andar da estrela. Depois, abra a gaveta verde e toque na estrela.",
+            "hint": "Confira se o gato anda antes de pular. Toque no Andar da estrela e pegue Ganhar estrela na gaveta verde.",
             "rule": {
               "type": "cenaVivaResult",
               "start": [
@@ -1018,7 +1018,7 @@
           {
             "id": "ganhar-ao-encostar-no-fim",
             "label": "Encostou, ganhou uma estrela.",
-            "hint": "Toque no Andar da estrela. Depois, abra a gaveta verde e toque na estrela.",
+            "hint": "Confira se o gato anda antes de pular. Toque no Andar da estrela e pegue Ganhar estrela na gaveta verde.",
             "rule": {
               "type": "cenaVivaResult",
               "start": [
