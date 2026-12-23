@@ -45,6 +45,12 @@ export default defineConfig({
         launchOptions: { firefoxUserPrefs: { 'fission.webContentIsolationStrategy': 1 } },
       },
     },
+    {
+      // O motor do iPad e do Safari, no runner Linux do mesmo job (a sala precisa do Docker, que o
+      // runner macOS não tem).
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 1400 } },
+    },
   ],
   webServer: [
     {

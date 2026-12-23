@@ -154,13 +154,15 @@ test('a criança e o convidado entram pelo app Kids, jogam e reagem na sala aber
   const child = await ensaio<{ origin: string; nickname: string; code: string }>(
     '/ensaio/kids/crianca',
   )
-  const kid = await (await browser.newContext()).newPage()
+  // O app Kids do ensaio é HTTPS com o certificado do próprio ensaio (`kids-family.ts`).
+  const kid = await (await browser.newContext({ ignoreHTTPSErrors: true })).newPage()
   watch(kid, 'criança')
   await kid.goto(`${child.origin}/sala#${code}`)
   const invited = kid.getByRole('heading', { name: 'Você recebeu um convite para jogar' })
   await expect(invited).toBeVisible({ timeout: 30_000 })
-  // O código sai do endereço (fica só nesta aba).
-  expect(new URL(kid.url()).hash).toBe('')
+  // O código sai do endereço (fica só nesta aba). O título do convite pode aparecer antes de a
+  // página terminar de abrir e tirar o código (o efeito da hidratação): espera o endereço mudar.
+  await expect.poll(() => new URL(kid.url()).hash, { timeout: 10_000 }).toBe('')
   await kid.getByRole('link', { name: 'Entrar com a minha conta' }).click()
   await expect(kid.getByRole('heading', { name: 'Quem vai entrar?' })).toBeVisible({
     timeout: 30_000,
@@ -198,7 +200,7 @@ test('a criança e o convidado entram pelo app Kids, jogam e reagem na sala aber
   const guest = await ensaio<{ origin: string; nickname: string; code: string }>(
     '/ensaio/kids/convidado',
   )
-  const visitor = await (await browser.newContext()).newPage()
+  const visitor = await (await browser.newContext({ ignoreHTTPSErrors: true })).newPage()
   watch(visitor, 'convidado')
   await visitor.goto(`${guest.origin}/convidado#${guest.code}`)
   await expect(visitor.getByRole('heading', { name: 'Entrar como convidado' })).toBeVisible({

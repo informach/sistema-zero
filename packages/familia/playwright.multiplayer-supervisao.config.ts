@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
 /**
- * MP-47 e MP-48 no navegador (job `multiplayer-online-browser` do CI): as telas do responsável
+ * MP-47 e MP-48 no navegador (job `multiplayer-online-browser` do CI, no Chromium e no WebKit): as telas do responsável
  * ("Salas de jogo de Ana") e do Admin (Conteúdo › Multiplayer) com o BFF, a borda e o serviço de
  * salas de verdade. O servidor é o ensaio `multiplayer/tests/e2e/supervision-stack.ts` (Postgres e
  * Redis descartáveis em Docker e o kernel certificado em `.cache/multiplayer-sim`).
@@ -24,6 +24,12 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 1000 } },
+    },
+    {
+      // O motor do iPad e do Safari. As salas do ensaio mudam a cada caso (`test.describe.serial`):
+      // cada navegador roda com o seu ensaio (`--project`), que nasce com as salas de novo.
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 1000 } },
     },
   ],
   webServer: {
