@@ -9,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'f728d8416665178ceada5bd7214d78e0dab52b02'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '68a52f13269197637dbbdc58f4dfe7e5469afd92'
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     steps:
@@ -39,7 +39,7 @@ jobs:
            check(v && v.RAILWAY_PRIVATE_DOMAIN===x.name+'.railway.internal' && String(v.PORT)===x.port,'Conferir domínio privado e porta de '+x.name)
            check(typeof v[x.key]==='string'&&typeof v[x.url]==='string','Variáveis ocultas ou ausentes')
            const url=v[x.url], key=v[x.key]
-           check(pending(key)|| (key.length>=32 && !key.includes('${{') && key.trim()===key && !Object.entries(v).some(([name,value])=>name!==x.key&&value===key)),'Chave requer conferência')
+           check(pending(key)|| (key.length>=32 && !key.includes('{') && key.trim()===key && !Object.entries(v).some(([name,value])=>name!==x.key&&value===key)),'Chave requer conferência')
            return {key,url,origin:'http://'+v.RAILWAY_PRIVATE_DOMAIN+':'+v.PORT}
           }
           const prev=await Promise.all(pair.map(read))
