@@ -34,6 +34,35 @@ export type Shot = {
 }
 
 type Key = [number, number]
+
+/**
+ * Os pontos de uma peça que aparece e some inteira, num quadro só. Conta em quadros inteiros:
+ * `fim - 1/fps` podia arredondar para o MESMO quadro do fim, e a peça se apagava devagar desde a
+ * entrada (no Oi, Gato!, a meia sumia assim que chegava ao pé).
+ */
+export function trocaSeca(start: number, end: number, duration: number, fps: number): Key[][] {
+  const entra = Math.round(fps * start)
+  const sai = Math.round(fps * end)
+  return [
+    ...(start > 0
+      ? [
+          [
+            [0, 0],
+            [(entra - 1) / fps, 0],
+            [entra / fps, 100],
+          ] as Key[],
+        ]
+      : []),
+    ...(end < duration
+      ? [
+          [
+            [(sai - 1) / fps, 100],
+            [sai / fps, 0],
+          ] as Key[],
+        ]
+      : []),
+  ]
+}
 export function cameraKeys(shots: Shot[], fps: number, frames: number, layer?: string) {
   const keys = new Map<number, number[]>()
   const base = [0, 0, 1, 1, 100]
