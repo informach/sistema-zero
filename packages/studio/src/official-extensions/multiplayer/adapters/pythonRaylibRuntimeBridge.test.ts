@@ -262,8 +262,12 @@ describe('ponte de canvas com os motores do Raylib: a camada', () => {
   })
 
   test('os adaptadores finos montam sobre a ponte de cada extensão', async () => {
-    const two = createPythonRaylib2dAdapter(setup(false).bridge)
-    const three = createPythonRaylib3dAdapter(setup(true).bridge)
+    const bridge2d = setup(false).bridge
+    const bridge3d = setup(true).bridge
+    if (bridge2d.engineId !== 'python-raylib-2d' || bridge3d.engineId !== 'python-raylib-3d')
+      throw new Error('A ponte de cada extensão tem o próprio motor.')
+    const two = createPythonRaylib2dAdapter(bridge2d)
+    const three = createPythonRaylib3dAdapter(bridge3d)
     await two.attach({ playerSlot: 1, rules: rules2d })
     await three.attach({ playerSlot: 1, rules: rules3d })
     expect(two.descriptor).toEqual(PYTHON_RAYLIB2D_PRESENTATION)
