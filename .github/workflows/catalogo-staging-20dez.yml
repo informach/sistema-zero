@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '83f680206ba512e205a888deb7ccf752b6e806b7'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'd7ef25f55b1dc3260f98f77e215364e8cca99efb'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -72,7 +72,7 @@ jobs:
           const read=f=>JSON.parse(readFileSync(f,'utf8'))
           const dir='docs/aulas-interativas/'
           const operator=readFileSync(dir+'educacao-financeira/_producao/cadastro-remoto.mjs','utf8')
-          const math=dir+'educacao-financeira/producao/'
+          const math=dir+'matematica-olimpica/producao/'
           const mail=execFileSync('git',['show','-s','--format=%ae','729ed0e111f0d6a852fd6f92af3cfdd130d97f1f'],{encoding:'utf8'}).trim().toLowerCase()
           if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
           const comp=['basico','intermediario','avancado'].map(n=>read(dir+'faisca/computacao/bibliotecas/'+n+'.json'))
