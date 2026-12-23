@@ -23,6 +23,8 @@ test.beforeAll(() => {
 interface Person {
   readonly page: Page
   readonly errors: string[]
+  /** As mensagens de movimento (`mp.input`) que a janela mandou pela rede, para o diagnóstico. */
+  readonly socket: { inputs: number }
 }
 
 /** Uma pessoa da equipe com o editor aberto no projeto Jogo 2D e a aba do laboratório. */
@@ -35,6 +37,12 @@ async function openEditor(browser: Browser, person: string, source = project): P
       errors.push(`[${person}] ${message.text()}`)
   })
   page.on('pageerror', (error) => errors.push(`[${person}] ${error.message}`))
+  const socket = { inputs: 0 }
+  page.on('websocket', (ws) =>
+    ws.on('framesent', ({ payload }) => {
+      if (Buffer.from(payload).includes('mp.input')) socket.inputs++
+    }),
+  )
   await page.goto(
     `/?multiplayer-lab=1&multiplayer-online=${encodeURIComponent(stack)}&pessoa=${person}`,
   )
@@ -46,7 +54,7 @@ async function openEditor(browser: Browser, person: string, source = project): P
   await expect(page).toHaveURL(/\/editor\//, { timeout: 30_000 })
   await page.getByRole('tab', { name: 'Quatro jogadores' }).click()
   await expect(online(page)).toBeVisible()
-  return { page, errors }
+  return { page, errors, socket }
 }
 
 const online = (page: Page) => page.getByRole('region', { name: 'Sala online da equipe' })
@@ -251,6 +259,25 @@ const sample = (frame: Frame) =>
               focus: document.hasFocus(),
               active: document.activeElement?.tagName ?? null,
               events: (window as unknown as { __diagnostico?: unknown }).__diagnostico ?? null,
+              engine: (() => {
+                const scope = window as unknown as Record<
+                  string,
+                  { state?: () => unknown; isPaused?: () => unknown } | undefined
+                >
+                for (const name of ['SZGameKit3D', 'SZGame3D', 'SZWorld3D']) {
+                  const api = scope[name]
+                  if (!api) continue
+                  const read = (get?: () => unknown) => {
+                    try {
+                      return get ? get() : null
+                    } catch (error) {
+                      return String(error).slice(0, 60)
+                    }
+                  }
+                  return { name, state: read(api.state), paused: read(api.isPaused) }
+                }
+                return null
+              })(),
               sameHero:
                 (window as unknown as { heroi?: unknown; __heroiAntes?: unknown }).heroi ===
                 (window as unknown as { __heroiAntes?: unknown }).__heroiAntes,
@@ -364,13 +391,19 @@ for (const engine of ENGINES)
     // Uma amostra da tela a cada leitura, ANTES do prazo: a falha diz o que a tela via.
     const samples: string[] = []
     const pressed = Date.now()
+    const sentBefore = a.socket.inputs
     try {
       await expect
         .poll(
           async () => {
             const x = await screenA.evaluate(engine.heroX)
             samples.push(
-              JSON.stringify({ ms: Date.now() - pressed, x, ...(await sample(screenA)) }),
+              JSON.stringify({
+                ms: Date.now() - pressed,
+                x,
+                sentInputs: a.socket.inputs - sentBefore,
+                ...(await sample(screenA)),
+              }),
             )
             return x
           },
