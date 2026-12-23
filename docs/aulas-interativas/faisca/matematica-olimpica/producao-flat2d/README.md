@@ -143,11 +143,13 @@ O [pacote editável da aula 8](https://github.com/informach/sistema-zero-aulas-p
 
 ## Aula 9 · Antes, depois e o que se repete no dia
 
-O [pacote editável da aula 9](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-9-2026-12-23T09-10-27-004Z-2ce69a.zip) contém o EdiAula com os dois EdiSVG. Consulte as [notas de câmera](aula-09.camera.json). São 5.177 quadros a 30 fps. Corte no quadro 2.165 (01:12,167).
+O [pacote editável da aula 9](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-9-2026-12-23T09-31-59-027Z-71eda7.zip) contém o EdiAula com os dois EdiSVG. Consulte as [notas de câmera](aula-09.camera.json). São 5.177 quadros a 30 fps. Corte no quadro 2.165 (01:12,167).
 
 - **Lavar, enxaguar e secar**. A hipótese do Zappy inverte as duas últimas ações. A criança prevê o resultado antes de ver as gotas. Na pia, molhe as mãos antes do sabão, retire toda a espuma e só então mostre a toalha. Reserve 3, 4 e 4 segundos para a criança responder e fazer o gesto.
 - **Os dias que passaram**. Retome a sequência da pia. O Dedé encontra o casulo já formado. De uma manhã até a manhã seguinte passa um dia. Deixe o primeiro dia sem xis. Marque o segundo e o terceiro abaixo das ilustrações, com um destaque para cada xis na contagem. Reserve 4, 3 e 4 segundos para as três respostas.
 - Confira [a3-semente.tsx](../../../../../packages/member-shell/src/components/activity-library/games/explorador/a3-semente.tsx). Mostre a bandeja com broto, plantio e rega. A criança decide a ordem. Mostre em seguida a semana do jogo, sem marcas e sem a carta de resposta.
+- Edite as figuras em [a3-semente-arte.ts](../../../../../packages/member-shell/src/components/activity-library/games/explorador/a3-semente-arte.ts). Rode `bun scripts/cursos/estudio/arte-semente.ts` na raiz para atualizar as duas pranchas do EdiSVG antes de montar o vídeo. Confira a mão soltando o feijão sobre a cova, a água saindo do regador e o broto com duas folhas no mesmo canteiro.
+- No teste [faisca-semente.spec.ts](../../../../../packages/community-kids/e2e-scenes/faisca-semente.spec.ts), a criança troca duas cartas com as vagas cheias, experimenta dias fora do intervalo, conta os xis e corrige a resposta. Para repetir, entre em `packages/community-kids` e rode `bun x playwright test --config playwright.scenes.config.ts faisca-semente.spec.ts`.
 
 ## Cenários
 
