@@ -1,0 +1,768 @@
+{
+  "versao": 1,
+  "cenario": "faisca-mat-tapete-quarto",
+  "marca": false,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 314,
+      "y": 104,
+      "escala": 1.16
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1480,
+      "y": 200,
+      "escala": 1
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Ih, não coube!",
+      "tomada": "fala-dede-matematica-7"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "lembranca",
+      "arte": "faisca-mat-tapete-no-quarto",
+      "x": 618,
+      "y": 762,
+      "escala": 0.95,
+      "ate": "as peças ficaram",
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "piso",
+      "arte": "faisca-mat-tapete-chao",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "as peças ficaram",
+      "ate": "vamos brincar",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "base",
+      "arte": "faisca-mat-tapete-dupla",
+      "x": 420,
+      "y": 330,
+      "escala": 1,
+      "de": "as peças ficaram",
+      "ate": "vamos brincar",
+      "entrada": "fixa"
+    },
+    {
+      "id": "espaco",
+      "arte": "faisca-mat-tapete-faixa",
+      "x": 1126,
+      "y": 316,
+      "escala": 1,
+      "de": "olhe o espaço novo",
+      "ate": "vamos brincar",
+      "entrada": "fixa"
+    },
+    {
+      "id": "alto",
+      "arte": "faisca-mat-tapete-alto",
+      "x": 1140,
+      "y": 330,
+      "escala": 1,
+      "de": {
+        "fala": "é alto",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "ate": "a peça das estrelas está",
+      "entrada": "crescer"
+    },
+    {
+      "id": "estrelas",
+      "arte": "faisca-mat-tapete-estrelas",
+      "x": 1440,
+      "y": 420,
+      "escala": 1,
+      "de": "olhe o espaço novo",
+      "ate": "vamos brincar",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "a peça das estrelas está",
+            "offset": 0.88,
+            "vez": 1
+          },
+          "x": 1140,
+          "y": 330,
+          "duracao": 1.06,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vamos girar a peça",
+            "offset": 0.14,
+            "vez": 1
+          },
+          "x": 1240,
+          "y": 420,
+          "duracao": 0.6,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vamos girar a peça",
+            "offset": 0.78,
+            "vez": 1
+          },
+          "x": 1242.472727497669,
+          "y": 415.21567894486384,
+          "duracao": 0.094,
+          "arco": 0,
+          "graus": 1.533337816991926
+        },
+        {
+          "em": {
+            "fala": "vamos girar a peça",
+            "offset": 0.875,
+            "vez": 1
+          },
+          "x": 1250.4481981007466,
+          "y": 401.5924980791626,
+          "duracao": 0.094,
+          "arco": 0,
+          "graus": 6.028856829700258
+        },
+        {
+          "em": {
+            "fala": "vamos girar a peça",
+            "offset": 0.97,
+            "vez": 1
+          },
+          "x": 1265.2628892016332,
+          "y": 381.3282216576846,
+          "duracao": 0.094,
+          "arco": 0,
+          "graus": 13.180194846605358
+        },
+        {
+          "em": {
+            "fala": "vamos girar a peça",
+            "offset": 1.065,
+            "vez": 1
+          },
+          "x": 1288.1431930608264,
+          "y": 357.967824248268,
+          "duracao": 0.094,
+          "arco": 0,
+          "graus": 22.499999999999996
+        },
+        {
+          "em": {
+            "fala": "vamos girar a peça",
+            "offset": 1.1600000000000001,
+            "vez": 1
+          },
+          "x": 1319.128203835894,
+          "y": 335.8595947557631,
+          "duracao": 0.094,
+          "arco": 0,
+          "graus": 33.353142970386564
+        },
+        {
+          "em": {
+            "fala": "vamos girar a peça",
+            "offset": 1.255,
+            "vez": 1
+          },
+          "x": 1356.3603896932107,
+          "y": 319.08116907963216,
+          "duracao": 0.094,
+          "arco": 0,
+          "graus": 44.99999999999999
+        },
+        {
+          "em": {
+            "fala": "vamos girar a peça",
+            "offset": 1.35,
+            "vez": 1
+          },
+          "x": 1396.2131937847428,
+          "y": 310.16459810614685,
+          "duracao": 0.094,
+          "arco": 0,
+          "graus": 56.646857029613436
+        },
+        {
+          "em": {
+            "fala": "vamos girar a peça",
+            "offset": 1.445,
+            "vez": 1
+          },
+          "x": 1434.2661401002995,
+          "y": 309.2601752351103,
+          "duracao": 0.094,
+          "arco": 0,
+          "graus": 67.49999999999999
+        },
+        {
+          "em": {
+            "fala": "vamos girar a peça",
+            "offset": 1.54,
+            "vez": 1
+          },
+          "x": 1466.5866216333043,
+          "y": 314.22031084712756,
+          "duracao": 0.094,
+          "arco": 0,
+          "graus": 76.81980515339464
+        },
+        {
+          "em": {
+            "fala": "vamos girar a peça",
+            "offset": 1.635,
+            "vez": 1
+          },
+          "x": 1490.5969403669003,
+          "y": 321.5429173237781,
+          "duracao": 0.094,
+          "arco": 0,
+          "graus": 83.97114317029974
+        },
+        {
+          "em": {
+            "fala": "vamos girar a peça",
+            "offset": 1.73,
+            "vez": 1
+          },
+          "x": 1505.1512253687831,
+          "y": 327.65617965449246,
+          "duracao": 0.094,
+          "arco": 0,
+          "graus": 88.46666218300807
+        },
+        {
+          "em": {
+            "fala": "vamos girar a peça",
+            "offset": 1.825,
+            "vez": 1
+          },
+          "x": 1510,
+          "y": 330,
+          "duracao": 0.094,
+          "arco": 0,
+          "graus": 90
+        },
+        {
+          "em": {
+            "fala": "vamos girar a peça",
+            "offset": 2,
+            "vez": 1
+          },
+          "x": 1320,
+          "y": 330,
+          "duracao": 0.84,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "sobra",
+      "arte": "faisca-mat-tapete-casa",
+      "x": 1320,
+      "y": 330,
+      "escala": 1,
+      "de": "sobrou um pedaço",
+      "ate": "e ficou um buraco",
+      "entrada": "fixa"
+    },
+    {
+      "id": "vazio",
+      "arte": "faisca-mat-tapete-casa",
+      "x": 1140,
+      "y": 510,
+      "escala": 1,
+      "de": "e ficou um buraco",
+      "ate": "como você viraria",
+      "entrada": "crescer"
+    },
+    {
+      "id": "tabuleiro",
+      "arte": "faisca-mat-pipa-jogo",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "aqui tem um quadrado",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "quadrado",
+      "arte": "faisca-mat-tapete-jogo-2",
+      "x": 384,
+      "y": 255,
+      "escala": 1,
+      "de": "aqui tem um quadrado",
+      "ate": "depois tente",
+      "entrada": "fixa"
+    },
+    {
+      "id": "retangulo",
+      "arte": "faisca-mat-tapete-jogo-3",
+      "x": 684,
+      "y": 255,
+      "escala": 1,
+      "de": "depois tente",
+      "entrada": "fixa"
+    }
+  ],
+  "camera": [
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "ate": "as peças ficaram",
+      "zoom": 1.07,
+      "centroX": 960,
+      "centroY": 512,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 122,
+          "dy": -27,
+          "escala": 1
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": 42,
+          "dy": 27,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "base",
+      "de": "as peças ficaram",
+      "ate": "olhe o espaço novo",
+      "zoom": 1.7,
+      "centroX": 865,
+      "centroY": 510,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "espaco",
+      "de": "olhe o espaço novo",
+      "ate": "a peça das estrelas está",
+      "zoom": 1.15,
+      "centroX": 1080,
+      "centroY": 510,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "estrelas",
+      "de": "a peça das estrelas está",
+      "ate": {
+        "fala": "ih não coube",
+        "offset": 0.01,
+        "vez": 1
+      },
+      "zoom": 1.22,
+      "centroX": 1070,
+      "centroY": 510,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "dede-crianca",
+      "de": {
+        "fala": "ih não coube",
+        "offset": 0.01,
+        "vez": 1
+      },
+      "ate": "sobrou um pedaço",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": -2490,
+          "dy": -302,
+          "escala": 1.98
+        },
+        {
+          "ids": ["base"],
+          "dx": 283,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["espaco"],
+          "dx": 283,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["estrelas"],
+          "dx": 283,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "estrelas",
+      "de": "sobrou um pedaço",
+      "ate": "como você viraria",
+      "zoom": 1.87,
+      "centroX": 1300,
+      "centroY": 510,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "base",
+      "de": "como você viraria",
+      "ate": {
+        "fala": "vamos girar a peça",
+        "offset": 0.14,
+        "vez": 1
+      },
+      "zoom": 1.51,
+      "centroX": 960,
+      "centroY": 510,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "base",
+      "de": {
+        "fala": "vamos girar a peça",
+        "offset": 0.14,
+        "vez": 1
+      },
+      "ate": "encaixou quando",
+      "zoom": 1.37,
+      "centroX": 981,
+      "centroY": 510,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "base",
+      "de": "encaixou quando",
+      "ate": "vamos brincar",
+      "zoom": 1.71,
+      "centroX": 870,
+      "centroY": 510,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": "vamos brincar",
+      "ate": "aqui tem um quadrado",
+      "zoom": 1.97,
+      "centroX": 960,
+      "centroY": 324,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 646,
+          "dy": -51,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "quadrado",
+      "de": "aqui tem um quadrado",
+      "ate": "como você cobriria",
+      "zoom": 1.31,
+      "centroX": 960,
+      "centroY": 515,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "quadrado",
+      "de": "como você cobriria",
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.12,
+        "vez": 1
+      },
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 515,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "de": {
+        "fala": "agora é a sua vez",
+        "offset": 0.12,
+        "vez": 1
+      },
+      "ate": "depois tente",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -184,
+          "dy": -91,
+          "escala": 1.67
+        },
+        {
+          "ids": ["quadrado"],
+          "dx": 300,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "de": "depois tente",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -184,
+          "dy": -91,
+          "escala": 1.67
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.55,
+      "pose": "apresentar",
+      "segundos": 1.8
+    },
+    {
+      "ator": "dede-crianca",
+      "em": 1.91,
+      "pose": "apresentar",
+      "segundos": 1.27
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "vamos brincar",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.25
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "agora é a sua vez",
+        "offset": 0.35,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.42
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "depois tente",
+        "offset": 0.53,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.76
+    }
+  ],
+  "som": {
+    "efeitos": [
+      {
+        "em": {
+          "fala": "é alto",
+          "offset": 0.19,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.35
+      },
+      {
+        "em": {
+          "fala": "a peça das estrelas está",
+          "offset": 0.93,
+          "vez": 1
+        },
+        "efeito": "tecido",
+        "volume": 0.39
+      },
+      {
+        "em": "sobrou um pedaço",
+        "efeito": "clique",
+        "volume": 0.34
+      },
+      {
+        "em": "e ficou um buraco",
+        "efeito": "clique",
+        "volume": 0.34
+      },
+      {
+        "em": {
+          "fala": "vamos girar a peça",
+          "offset": 0.77,
+          "vez": 1
+        },
+        "efeito": "tecido",
+        "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "vamos girar a peça",
+          "offset": 2.86,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.45
+      },
+      {
+        "em": "encaixou quando",
+        "efeito": "sinal",
+        "volume": 0.23
+      },
+      {
+        "em": "aqui tem um quadrado",
+        "efeito": "tecido",
+        "volume": 0.33
+      },
+      {
+        "em": "depois tente",
+        "efeito": "tecido",
+        "volume": 0.33
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Localizar o espaço novo",
+      "ilustracao": "espaco"
+    },
+    {
+      "acao": "Girar sem deformar a peça",
+      "ilustracao": "estrelas"
+    },
+    {
+      "acao": "Deixar o primeiro desafio para a criança",
+      "ilustracao": "quadrado"
+    },
+    {
+      "acao": "Apresentar a bandeja com três peças",
+      "ilustracao": "retangulo"
+    }
+  ]
+}

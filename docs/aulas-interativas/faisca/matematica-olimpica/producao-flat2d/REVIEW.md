@@ -66,7 +66,7 @@ O que fica como estava, de propósito: os jogos do Faça você (mecânicas, núm
 
 **Aula 6 · Do começo até o destino.** Problema: começo, destino, referências, direita e esquerda no mesmo clipe; o vídeo dava o terceiro lugar. Correção: clipe 1, a trilha da Debinha, a casa do começo não conta e cada pulo é um passo; clipe 2, contar os pulos com o dedo, parado na Debinha na pedra do começo, antes de avançar dois espaços.
 
-**Aula 7 · Peças que formam outra figura.** Problema: lista de conferências sem situação. Correção: clipe 1, o tapete de encaixe do Dedé com o buraco e a peça em cima da outra; clipe 2, a peça que só cabe em pé (girar e testar), parada no quadrado tracejado com as duas peças fora.
+**Aula 7 · Peças que formam outra figura.** No tapete do Dedé, a criança procura o chão entre duas peças e depois na borda. A pergunta do Zappy provoca a segunda tentativa. A faixa de estrelas passa da linha e deixa um vão embaixo. A criança pode prever o giro antes de vê-lo. A Helena mostra o quadrado e o retângulo com as bandejas do jogo e deixa os dois encaixes para a criança.
 
 **Aula 8 · Comparar com o mesmo começo.** Problema: duas ideias (alinhar e medir com unidade) e a resposta da comparação. Correção: clipe 1, as cobrinhas de massinha alinhadas na beirada da mesa (a linha de largada); clipe 2, medir com blocos iguais, um do lado do outro, parado nas duas fitas do jogo com começos diferentes.
 

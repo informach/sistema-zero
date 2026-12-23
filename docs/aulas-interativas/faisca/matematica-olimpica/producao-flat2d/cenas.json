@@ -2051,297 +2051,291 @@
       "clipe": "video-7-ideia",
       "aula": 7,
       "titulo": "Sem buraco e sem peça em cima",
-      "duracaoEstimadaS": 47,
+      "duracaoEstimadaS": 72,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
-        "dede-crianca": "dede-pijama"
+        "dede-crianca": "dede-casa"
       },
       "cenario": "quarto-do-dede",
-      "objetos": ["peca-de-encaixe", "contorno-tracejado"],
+      "objetos": ["lua", "foguete", "estrelas", "contorno-tracejado"],
       "planos": [
         {
-          "ancora": "O Dedé está montando o tapete de encaixe do quarto.",
+          "ancora": "Oi! Vem espiar o quarto do Dedé!",
+          "plano": "medio",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Ele está montando um tapete espacial!",
           "plano": "conjunto",
           "alvo": "cena"
         },
         {
-          "ancora": "Ele encaixou uma peça aqui e outra ali.",
+          "ancora": "Tá vendo essa linha tracejada no chão?",
           "plano": "superior",
-          "alvo": "pecas"
-        }
-      ],
-      "eventos": [
-        {
-          "ancora": "O Dedé está montando o tapete de encaixe do quarto.",
-          "alvo": "cena",
-          "mecanismo": "aparecer",
-          "detalhe": "Quarto do Dedé; ele agachado ao lado do canto com o contorno tracejado do tapete."
+          "alvo": "cena"
         },
         {
-          "ancora": "O Dedé está montando o tapete de encaixe do quarto.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "curiosa"
-        },
-        {
-          "ancora": "O Dedé está montando o tapete de encaixe do quarto.",
-          "alvo": "dede-crianca",
-          "pose": "agachado"
-        },
-        {
-          "ancora": "Ele encaixou uma peça aqui e outra ali.",
-          "alvo": "pecas",
-          "mecanismo": "mover",
-          "detalhe": "Vista de cima: duas peças entram no contorno, com um vão entre elas."
-        },
-        {
-          "ancora": "Ele encaixou uma peça aqui e outra ali.",
-          "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "Ficou bom?",
-          "alvo": "helena",
-          "pose": "escuta",
-          "expressao": "duvida",
-          "pausaS": 3
-        },
-        {
-          "ancora": "Ficou bom?",
-          "alvo": "dede-crianca",
-          "pose": "pensar"
-        },
-        {
-          "ancora": "ficou um buraco no meio",
-          "alvo": "vao",
-          "mecanismo": "contorno",
-          "detalhe": "O vão ganha contorno pulsante."
-        },
-        {
-          "ancora": "ficou um buraco no meio",
-          "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "descoberta"
-        },
-        {
-          "ancora": "Então ele empurra a peça até encostar.",
-          "alvo": "peca",
-          "mecanismo": "mover",
-          "detalhe": "A peça desliza e fecha o vão."
-        },
-        {
-          "ancora": "Então ele empurra a peça até encostar.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "atencao"
+          "ancora": "Bem aqui, entre as duas peças!",
+          "plano": "detalhe",
+          "alvo": "cena"
         },
         {
           "ancora": "E se uma peça ficar em cima da outra?",
-          "alvo": "zappy",
-          "mecanismo": "aparecer",
-          "detalhe": "O Zappy fala na beira do quadro, longe do vão; as peças ficam paradas."
+          "plano": "conjunto",
+          "alvo": "cena"
         },
         {
-          "ancora": "E se uma peça ficar em cima da outra?",
-          "alvo": "helena",
-          "pose": "escuta",
-          "expressao": "curiosa"
-        },
-        {
-          "ancora": "E se uma peça ficar em cima da outra?",
-          "alvo": "zappy",
-          "pose": "falando",
-          "expressao": "curiosa"
-        },
-        {
-          "ancora": "Também não vale, Zappy,",
-          "alvo": "peca",
-          "mecanismo": "troca-estado",
-          "detalhe": "Uma peça sobe em cima da outra, aparece um pedaço vazio do contorno e a peça volta."
-        },
-        {
-          "ancora": "Também não vale, Zappy,",
-          "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "duvida"
-        },
-        {
-          "ancora": "Pronto: o cantinho ficou todo coberto.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Pronto: o cantinho ficou todo coberto.",
-          "alvo": "dede-crianca",
-          "pose": "comemorar"
-        },
-        {
-          "ancora": "Aponte onde estava o buraco.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "expressao": "atencao",
-          "pausaS": 3
-        },
-        {
-          "ancora": "Aponte onde estava o buraco.",
-          "alvo": "dede-crianca",
-          "pose": "apontar-d"
-        }
-      ],
-      "terminaEm": "o tapete coberto com a marca leve de onde estava o buraco"
-    },
-    {
-      "clipe": "video-7-exemplo",
-      "aula": 7,
-      "titulo": "Girar para caber",
-      "duracaoEstimadaS": 44,
-      "elenco": ["helena", "dede-crianca"],
-      "figurino": {
-        "dede-crianca": "dede-pijama"
-      },
-      "cenario": "quarto-do-dede",
-      "objetos": [
-        "peca-de-encaixe",
-        "contorno-tracejado",
-        "grade-do-jogo",
-        "quadrado-tracejado",
-        "peca-dupla"
-      ],
-      "planos": [
-        {
-          "ancora": "No tapete de encaixe do Dedé, sobrou um lugar comprido em pé",
+          "ancora": "Vamos testar, Zappy?",
           "plano": "superior",
-          "alvo": "lugar-comprido"
+          "alvo": "cena"
         },
         {
-          "ancora": "Vamos experimentar outro encaixe?",
-          "plano": "medio",
-          "alvo": "palco-do-jogo",
-          "transicao": "fusao"
+          "ancora": "Ali, na beiradinha!",
+          "plano": "detalhe",
+          "alvo": "cena"
         },
         {
-          "ancora": "Tem um quadrado tracejado e duas peças.",
-          "plano": "superior",
-          "alvo": "quadrado-e-pecas"
-        },
-        {
-          "ancora": "Agora é a sua vez!",
+          "ancora": "Nenhum buraco e nenhuma peça em cima da outra.",
           "plano": "medio",
           "alvo": "cena"
         }
       ],
       "eventos": [
         {
-          "ancora": "No tapete de encaixe do Dedé, sobrou um lugar comprido em pé",
-          "alvo": "lugar-comprido",
-          "mecanismo": "lugar-vazio",
-          "detalhe": "O lugar vazio, alto e estreito, pulsa; a última peça espera deitada ao lado."
-        },
-        {
-          "ancora": "No tapete de encaixe do Dedé, sobrou um lugar comprido em pé",
-          "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "Ela cabe assim?",
-          "alvo": "helena",
-          "pose": "escuta",
-          "expressao": "duvida",
-          "pausaS": 3
-        },
-        {
-          "ancora": "Ela cabe assim?",
-          "alvo": "dede-crianca",
-          "pose": "pensar"
-        },
-        {
-          "ancora": "Ih, não coube!",
-          "alvo": "peca",
-          "mecanismo": "mover",
-          "detalhe": "Dedé fala; a peça volta para o lado do lugar."
-        },
-        {
-          "ancora": "Ih, não coube!",
-          "alvo": "dede-crianca",
-          "pose": "falando",
-          "expressao": "duvida"
-        },
-        {
-          "ancora": "Então o Dedé gira a peça e testa de novo.",
-          "alvo": "peca",
-          "mecanismo": "mover",
-          "detalhe": "A peça gira um quarto de volta em torno do próprio centro."
-        },
-        {
-          "ancora": "Então o Dedé gira a peça e testa de novo.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "Então o Dedé gira a peça e testa de novo.",
-          "alvo": "dede-crianca",
-          "pose": "agachado"
-        },
-        {
-          "ancora": "Em pé, ela encaixa certinho!",
-          "alvo": "peca",
-          "mecanismo": "mover",
-          "detalhe": "A peça desce no lugar."
-        },
-        {
-          "ancora": "Em pé, ela encaixa certinho!",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Em pé, ela encaixa certinho!",
-          "alvo": "dede-crianca",
-          "pose": "comemorar"
-        },
-        {
-          "ancora": "Vamos experimentar outro encaixe?",
-          "alvo": "palco-do-jogo",
-          "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 7."
-        },
-        {
-          "ancora": "Vamos experimentar outro encaixe?",
+          "ancora": "Oi! Vem espiar o quarto do Dedé!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Tem um quadrado tracejado e duas peças.",
-          "alvo": "quadrado-e-pecas",
-          "mecanismo": "aparecer",
-          "detalhe": "A grade do jogo com o quadrado tracejado e as duas peças fora dele."
-        },
-        {
-          "ancora": "Tem um quadrado tracejado e duas peças.",
+          "ancora": "Ele está montando um tapete espacial!",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
+          "pose": "apresentar"
         },
         {
-          "ancora": "Será que as duas cobrem o quadrado, sem buraco?",
+          "ancora": "Ele está montando um tapete espacial!",
+          "alvo": "dede-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Tá vendo essa linha tracejada no chão?",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Primeiro vem a peça da lua.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Onde é que ainda dá pra ver o chão? Aponte com o dedo.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Bem aqui, entre as duas peças!",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "E se uma peça ficar em cima da outra?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E se uma peça ficar em cima da outra?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Vamos testar, Zappy?",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "E agora, onde apareceu o chão?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
+          "ancora": "Ali, na beiradinha!",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Nenhum buraco e nenhuma peça em cima da outra.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Olhe a peça das estrelas. Ela está em pé ou deitada?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "o tapete montado e a faixa de estrelas à parte"
+    },
+    {
+      "clipe": "video-7-exemplo",
+      "aula": 7,
+      "titulo": "Girar para caber",
+      "duracaoEstimadaS": 72,
+      "elenco": ["helena", "dede-crianca"],
+      "figurino": {
+        "dede-crianca": "dede-casa"
+      },
+      "cenario": "quarto-do-dede",
+      "objetos": [
+        "lua",
+        "foguete",
+        "estrelas",
+        "contorno-tracejado",
+        "grade-do-jogo",
+        "peca-dupla"
+      ],
+      "planos": [
+        {
+          "ancora": "O Dedé fez um tapete espacial com a lua e o foguete.",
+          "plano": "conjunto",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Olhe o espaço novo, aqui do lado.",
+          "plano": "superior",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Ih, não coube!",
+          "plano": "proximo",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Sobrou um pedaço pra fora",
+          "plano": "detalhe",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Como você viraria essa peça? Mostre com as mãos.",
+          "plano": "superior",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Encaixou!",
+          "plano": "detalhe",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Vamos brincar de encaixar também?",
+          "plano": "medio",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Aqui tem um quadrado tracejado e duas peças.",
+          "plano": "superior",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "medio",
+          "alvo": "cena"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O Dedé fez um tapete espacial com a lua e o foguete.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "O Dedé fez um tapete espacial com a lua e o foguete.",
+          "alvo": "dede-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Olhe o espaço novo, aqui do lado.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "A peça das estrelas está deitada.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Será que ela cabe assim?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Ih, não coube!",
+          "alvo": "helena",
+          "pose": "escuta"
+        },
+        {
+          "ancora": "Ih, não coube!",
+          "alvo": "dede-crianca",
+          "pose": "falando",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Sobrou um pedaço pra fora",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Como você viraria essa peça? Mostre com as mãos.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Vamos girar a peça das estrelas e tentar de novo.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Encaixou!",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Vamos brincar de encaixar também?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Aqui tem um quadrado tracejado e duas peças.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Como você cobriria o quadrado sem deixar buraco?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
           "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "o quadrado tracejado vazio e as duas peças fora dele, com a Helena em plano médio ao lado do desafio"
+      "terminaEm": "Helena ao lado do retângulo vazio e das três peças na bandeja"
     },
     {
       "clipe": "video-8-ideia",

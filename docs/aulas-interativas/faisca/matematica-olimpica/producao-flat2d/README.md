@@ -1,6 +1,6 @@
 # Matemática da Faísca em flat 2D: o acervo da produção
 
-Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 24 clipes, cerca de 23 minutos (1.381 s estimados com as pausas de participação, antes das margens de corte). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
+Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 24 clipes, cerca de 24 minutos (1.434 s estimados com as pausas de participação, antes das margens de corte). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
 
 | Arquivo | O que tem |
 | --- | --- |
@@ -41,7 +41,7 @@ O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2
 | --- | --- | --- | --- | --- |
 | `helena-aula` | Helena | Figurino de professora do acervo, definido em `art/aulas/flat-2d` (chave `helena`) | todas | existe (figurino padrão) |
 | `dede-casa` | Dedé | Camiseta azul-marinho com a estrela amarela, bermuda cinza, meias e tênis vermelho | 1, 3, 5, 9, 10, 11, 12 | existe a camiseta; **falta** a bermuda (o padrão é calça) |
-| `dede-pijama` | Dedé | Pijama azul-marinho de estrelinhas amarelas, descalço | 7 | **falta** |
+| `dede-casa` na aula 7 | Dedé | Camiseta azul-marinho com a estrela amarela, calça e tênis vermelho | 7 | Produzido com o figurino padrão |
 | `dede-avental` | Dedé | `dede-casa` com avental de massinha azul-claro | 8 | **falta** o avental |
 | `debinha-casa` | Debinha | Vestido rosa de gola clara, legging azul-marinho e sapatilha rosa | 4, 6, 10, 12 | existe (figurino padrão) |
 | `debinha-praca` | Debinha | Vestido rosa e óculos da Debinha criança | 2 | usado nas duas partes |
@@ -116,6 +116,14 @@ O [pacote editável da aula 5](https://github.com/informach/sistema-zero-aulas-p
 - **Girou e continua quadrado**. Reapresente a pipa para quem voltou em outro dia. Gire o papel 45 graus em torno do centro, com a estrela presa ao mesmo canto. A fala do Zappy é um palpite. Espere a resposta antes da contagem. Compare figuras do mesmo tamanho e mostre a estrela na pipa pronta. Mantenha o triângulo de [a2-aulas.ts](../../../../../packages/core/src/activity-games/explorador/a2-aulas.ts) sem lados destacados. A Helena volta ao lado dele para convidar a criança a contar e procurar triângulos em outras posições.
 - Preserve as três esperas de cada parte, 22 s ao todo. Na primeira, procure a estrela, conte os lados e faça o gesto no ar. Na segunda, avalie o palpite do Zappy, encontre a estrela na pipa e conte os lados do triângulo.
 
+## Aula 7 · Peças que formam outra figura
+
+O [pacote editável da aula 7](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-7-2026-12-23T08-26-37-581Z-1789f2.zip) contém o EdiAula e os dois EdiSVG. As [notas de câmera](aula-07.camera.json) acompanham as falas. São 4.155 quadros a 30 fps. O corte fica no quadro 2.017 (01:07,233).
+
+- **Sem buraco e sem peça em cima**. Uma peça do tapete fica afastada da outra. A criança aponta o vão e acompanha a correção. A pergunta do Zappy motiva o segundo teste. A lua fica parcialmente coberta e o chão reaparece à direita. A pergunta final prepara o giro das estrelas.
+- **Girar para caber**. Reapresente o tapete do Dedé. Deixe a sobra e o buraco visíveis antes da reação dele. Espere o gesto da criança, gire a faixa de estrelas e encaixe. Mantenha as bandejas de [a2-montar.tsx](../../../../../packages/member-shell/src/components/activity-library/games/explorador/a2-montar.tsx) com as peças nas posições de partida. A Helena convida a arrastar, depois explica como girar.
+- Reserve 4, 3 e 3 segundos na primeira parte e 3, 4 e 4 na segunda. Nos 21 segundos de participação, mantenha o quadro sem pistas novas.
+
 ## Cenários
 
 A [sala com tapete](../../../../../art/aulas/estudio/faisca-mat-sala.svg) e as peças da primeira aula ficam em `art/aulas/estudio/faisca-mat-*.svg`. Nas próximas aulas, mantenha fundos claros e destaque o objeto da ação pela forma e pela posição.
@@ -143,7 +151,7 @@ O fim do clipe 2 mostra o caso do momento 1 com a cara do jogo que vem logo depo
 | 4 | `a1-bloco.tsx` | figuras palma, toque, palma, toque e o 5º lugar vazio |
 | 5 | `a2-gira.tsx` | um triângulo grande, sem números |
 | 6 | `a2-passos.tsx` | fila de 6 pedras, Debinha na do começo |
-| 7 | `a2-montar.tsx` | grade com o quadrado tracejado de 2 × 2 e duas peças de 1 × 2 fora |
+| 7 | `a2-montar.tsx` | grade 5 × 4 com quadrado 2 × 2 e duas peças em pé, depois retângulo 3 × 2 e três peças deitadas |
 | 8 | `a2-fitas.tsx` | fita verde de 6 e fita rosa de 4, com começos diferentes, e a linha de partida |
 | 9 | `a3-semente.tsx` | figuras broto, plantar e regar embaralhadas e três lugares |
 | 10 | `a3-pistas.tsx` | o cartão "três lados" e círculo, quadrado e triângulo |
@@ -160,7 +168,7 @@ Objetos grandes, contorno firme, cor nunca como única pista (a garagem azul tam
 - **Aula 4** usa o ateliê, a bandeja, o fio, contas redondas e quadradas, molduras de três peças, notas musicais, mão e mesa em detalhe e as cartas de palma, toque e interrogação.
 - **Aula 5** usa as artes `faisca-mat-pipa-*.svg` da oficina, o papel com a estrela, as faixas de contagem, o dedo, as marcações de cantos, o caderno, o campo, a pipa e o triângulo do jogo.
 - **Aula 6**: `tabuleiro-de-trilha`, `pino`, `dado` (faces 1 a 6 em pintas), arco de pulo (trajeto), `pedra-do-jardim`, `mao-de-helena` (mão solta, para apontar sem o corpo).
-- **Aula 7**: `peca-de-encaixe` (do tapete, encaixes nas bordas), `contorno-tracejado`, `grade-do-jogo`, `quadrado-tracejado`, `peca-dupla`.
+- **Aula 7** usa as artes `faisca-mat-tapete-*.svg` do quarto, piso, peças, contornos e dois tabuleiros. O fundo da atividade é `faisca-mat-pipa-jogo.svg`.
 - **Aula 8**: `cobrinha-rosa`, `cobrinha-azul`, `bloco-de-montar` (todos do mesmo tamanho), `linha-de-partida`, `fita-do-jogo`.
 - **Aula 9**: `sabao`, `torneira`, `toalha`, `quadro-de-sequencia` (moldura), `casulo`, `borboleta`, `fileira-de-dias`, `adesivo-casulo`, `adesivo-borboleta`, `risquinho`, `figura-plantar`, `figura-regar`, `figura-broto`.
 - **Aula 10**: `dado`, `bola-lisa`, `bola-listrada`, `dado-listrado`, `livro`, `cartao-pista-redondo`, `cartao-pista-listras`, `cartao-pista-tres-lados`, `peca-circulo`, `peca-quadrado`, `peca-triangulo`.
