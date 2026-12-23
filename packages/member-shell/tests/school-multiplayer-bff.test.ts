@@ -3,8 +3,8 @@ import { SignJWT } from 'jose'
 
 /**
  * Multiplayer na escola (23/12/2026): o BFF da sala da turma no tablet (`/api/escola/salas/*`). A
- * sessão do crachá, a prova da página nas mutações, o que vai para a borda e o que nunca vai (abrir
- * sala, convite, identidade no corpo).
+ * sessão do crachá, a prova da página nas mutações, o que vai para a borda e o que nunca vai (convite,
+ * identidade no corpo). Abrir a sala e o ambiente Python: `school-multiplayer-open-bff.test.ts`.
  */
 mock.module('server-only', () => ({}))
 const jar = new Map<string, string>()
@@ -229,9 +229,10 @@ describe('a sala da turma pelo crachá', () => {
     ])
   })
 
-  test('abrir sala e convite não existem no tablet', () => {
+  test('convite não existe no tablet; abrir é só com o rascunho da aula (createRoom)', () => {
     const rotas = routes.schoolMultiplayer as Record<string, unknown>
     expect('rooms' in rotas).toBe(false)
+    expect('createRoom' in rotas).toBe(true)
     expect('invitation' in rotas).toBe(false)
     expect('requestAdmission' in rotas).toBe(false)
   })

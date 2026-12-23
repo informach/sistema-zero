@@ -145,11 +145,14 @@ const KIDS_MULTIPLAYER_ROUTES: readonly { method: string; pattern: RegExp }[] = 
  * Multiplayer na escola (23/12/2026): a sala da turma no tablet, caminho a caminho. O aluno do
  * crachá vê as salas da turma, pede para entrar (sem convite: a sala da turma não tem link), vê e
  * cancela o pedido, entra, joga, denuncia e sai; quem abriu a sala decide os pedidos, vê quem está e
- * tira da sala. Fora, de propósito: abrir sala (`POST /multiplayer/v1/rooms`, a origem da escola
- * ainda não existe) e os convites por código (`invitations`). Quem é da turma decide o serviço (pelo
+ * tira da sala. Abrir a sala da turma (`POST /multiplayer/v1/rooms`) também, só com o rascunho da
+ * aula (origem `school-lesson-draft`): a rota exige ainda a prova HMAC do member-shell (o BFF do
+ * tablet lê o rascunho e assina os endereços), e o serviço recusa qualquer outra origem ao crachá.
+ * Fora, de propósito: os convites por código (`invitations`). Quem é da turma decide o serviço (pelo
  * serviço das escolas), nunca a borda.
  */
 const SCHOOL_MULTIPLAYER_ROUTES: readonly { method: string; pattern: RegExp }[] = [
+  { method: 'POST', pattern: /^\/multiplayer\/v1\/rooms$/ },
   { method: 'GET', pattern: /^\/multiplayer\/v1\/school\/class-rooms$/ },
   { method: 'POST', pattern: new RegExp(`^/multiplayer/v1/school/rooms/${MP_UUID}/requests$`) },
   { method: 'GET', pattern: new RegExp(`^/multiplayer/v1/school/rooms/${MP_UUID}/outcome$`) },
