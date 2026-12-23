@@ -1,6 +1,16 @@
 import { STUDIO_SNAPSHOT_LIMITS } from '../../snapshotImage'
 import type { StudioRuntimeImage } from '../../types'
+import {
+  createPgzeroHostPresentation,
+  type PgzeroHostInputListener,
+  type PgzeroHostPresentation,
+  type PgzeroHostPresentationContents,
+  type PgzeroHostPresentationCounts,
+  type PgzeroHostSpace,
+  type PgzeroNativeBinding,
+} from '../pgzero/hostPresentation'
 import { createPgzeroFramePacer } from '../pgzero/pacing'
+import type { PgzeroPresentationBatch } from '../pgzero/presentationProtocol'
 import type { PgzeroAudioCommand } from '../pgzero/protocol'
 import {
   checkPintaAffine,
@@ -48,7 +58,25 @@ export interface RaylibRenderer {
   capture(): Promise<StudioRuntimeImage | null>
   /** Quantos quadros já pintou (a aba Desempenho conta por aqui; não toca no programa). */
   paintedFrames(): number
+  /**
+   * A camada da partida compartilhada (MP-42/MP-43), só quando o renderizador foi criado com
+   * `presentation: true` (a execução protegida da partida): uma superfície própria por cima do
+   * WebGL do jogo, que a captura, o `load_image_from_screen` e a contagem de quadros nunca veem.
+   */
+  readonly presentation?: RaylibRendererPresentation
   dispose(): void
+}
+
+/** O lado de quem hospeda: o dono do quadro manda lotes e recebe a entrada da partida. */
+export interface RaylibRendererPresentation {
+  apply(batch: PgzeroPresentationBatch): 'applied' | 'stale'
+  subscribeInput(listener: PgzeroHostInputListener): () => void
+  counts(): PgzeroHostPresentationCounts
+  inspect(): PgzeroHostPresentationContents
+  /** Quantas vezes a camada foi pintada (nunca conta como quadro do programa). */
+  paints(): number
+  /** O struct vinculado da criança: o jogo o desenha, a camada deixa o corpo dele (MP-42/43). */
+  adoptRaylib(layer: number, id: number, raw: string): PgzeroNativeBinding
 }
 
 interface Texture {
@@ -233,6 +261,8 @@ export function createRaylibRenderer(
     takeEndedVoices?(limit: number): number[]
     onTitle?(title: string): void
     pintaRegional?: boolean
+    /** A camada da partida (só a execução protegida do Multiplayer). */
+    presentation?: true
   } = {},
 ): RaylibRenderer {
   const focusCanvas = createPythonRendererFocus(options)
@@ -293,6 +323,119 @@ export function createRaylibRenderer(
         release: (entry) => gl?.deleteTexture(entry.texture),
       })
     : undefined
+
+  // Match layer (MP-42/MP-43) --------------------------------------------------------------
+  /** A câmera com que o último quadro do jogo terminou: a camada desenha no mesmo espaço. */
+  type Camera2dMatrix = readonly [number, number, number, number, number, number]
+  type Camera3dMatrices = { readonly projection: Mat4; readonly view: Mat4 }
+  let frameCamera2d: Camera2dMatrix | null = null
+  let frameCamera3d: Camera3dMatrices | null = null
+  let paintingCamera2d: Camera2dMatrix | null = null
+  let paintingCamera3d: Camera3dMatrices | null = null
+  let hostCanvas: HTMLCanvasElement | undefined
+  let hostContext: CanvasRenderingContext2D | undefined
+  let hostStatus: HTMLElement | undefined
+  let hostRaf: number | undefined
+  let hostPaints = 0
+  const host: PgzeroHostPresentation | undefined = options.presentation
+    ? createPgzeroHostPresentation({ onChange: () => scheduleHostPaint() })
+    : undefined
+
+  /**
+   * A camada pinta no próprio quadro de animação, nunca no do programa: não conta em
+   * `frameSequence` e não depende do Python (parado, pausado ou com erro).
+   */
+  function scheduleHostPaint() {
+    if (!host || disposed || hostRaf !== undefined) return
+    hostRaf = requestAnimationFrame((time) => {
+      hostRaf = undefined
+      paintHost(time)
+    })
+  }
+  /** A superfície da camada, criada só quando a partida chega, depois da tela do jogo. */
+  function ensureLayer() {
+    if ((hostCanvas && hostContext) || !canvas) return
+    const layer = document.createElement('canvas')
+    layer.setAttribute('aria-hidden', 'true')
+    layer.dataset.szLayer = 'partida'
+    layer.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;pointer-events:none'
+    const layerContext = layer.getContext('2d')
+    if (!layerContext) throw new Error('Canvas 2D não está disponível neste navegador.')
+    hostCanvas = layer
+    hostContext = layerContext
+    canvas.after(layer)
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(() => scheduleHostPaint())
+      observer.observe(canvas)
+      listeners.signal.addEventListener('abort', () => observer.disconnect(), { once: true })
+    }
+    // O placar e o aviso da partida também em texto, para leitores de tela.
+    const status = document.createElement('div')
+    status.setAttribute('role', 'status')
+    status.style.cssText =
+      'position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0'
+    hostStatus = status
+    layer.after(status)
+  }
+  /** A câmera 3D do jogo leva um ponto do mundo para pixels do jogo (ou null atrás dela). */
+  function projector(camera: { projection: Mat4; view: Mat4 }) {
+    const { projection: p, view: v } = camera
+    return (x: number, y: number, z: number) => {
+      const ex = v[0]! * x + v[4]! * y + v[8]! * z + v[12]!
+      const ey = v[1]! * x + v[5]! * y + v[9]! * z + v[13]!
+      const ez = v[2]! * x + v[6]! * y + v[10]! * z + v[14]!
+      const ew = v[3]! * x + v[7]! * y + v[11]! * z + v[15]!
+      const cx = p[0]! * ex + p[4]! * ey + p[8]! * ez + p[12]! * ew
+      const cy = p[1]! * ex + p[5]! * ey + p[9]! * ez + p[13]! * ew
+      const cw = p[3]! * ex + p[7]! * ey + p[11]! * ez + p[15]! * ew
+      if (!(cw > 1e-6)) return null
+      return {
+        x: ((cx / cw + 1) / 2) * width,
+        y: ((1 - cy / cw) / 2) * height,
+        // Quantos pixels do jogo mede uma unidade do mundo naquela distância.
+        scale: ((Math.abs(p[5]!) / cw) * height) / 2,
+      }
+    }
+  }
+  function paintHost(time: number) {
+    if (!host || disposed || !canvas || !width || !host.live()) return
+    ensureLayer()
+    if (!hostCanvas || !hostContext) return
+    const bounds = canvas.getBoundingClientRect()
+    // A tela do jogo fica centralizada e proporcional dentro do canvas (object-fit: contain).
+    const fit = Math.min(bounds.width / width, bounds.height / height) || 1
+    const shownWidth = width * fit
+    const shownHeight = height * fit
+    const style = hostCanvas.style
+    style.left = `${bounds.left + (bounds.width - shownWidth) / 2}px`
+    style.top = `${bounds.top + (bounds.height - shownHeight) / 2}px`
+    style.width = `${shownWidth}px`
+    style.height = `${shownHeight}px`
+    if (hostCanvas.width !== width || hostCanvas.height !== height) {
+      hostCanvas.width = width
+      hostCanvas.height = height
+    }
+    hostContext.setTransform(1, 0, 0, 1, 0, 0)
+    hostContext.clearRect(0, 0, width, height)
+    const camera3d = frameCamera3d
+    const space: PgzeroHostSpace | undefined = camera3d
+      ? { project: projector(camera3d) }
+      : frameCamera2d
+        ? { matrix: frameCamera2d }
+        : undefined
+    const gliding = host.draw(hostContext, width, height, time, fit, space)
+    hostPaints++
+    if (hostStatus) {
+      const text = host.text()
+      if (hostStatus.textContent !== text) hostStatus.textContent = text
+    }
+    if (gliding) scheduleHostPaint()
+  }
+  /** A pose para a câmera 3D seguir (a vista "seguir" desta tela), ou null. */
+  function followPoint(): readonly [number, number, number] | null {
+    const point = host?.follow(performance.now())
+    return point ? [point.x, point.y, point.z] : null
+  }
 
   function active() {
     if (disposed) throw new Error('A execução do Raylib foi encerrada.')
@@ -515,6 +658,9 @@ export function createRaylibRenderer(
         const key = event as KeyboardEvent
         const read = readRaylibKey(key)
         if (read.preventDefault) key.preventDefault()
+        // A partida recebe a mesma tecla, sem atalhos do sistema (o jogo continua com ela).
+        if (host && !key.ctrlKey && !key.metaKey && !key.altKey)
+          host.key(key.code || key.key, key.key, true, key.repeat)
         if (read.key !== undefined) push(['kd', read.key])
         if (key.key.length === 1 && !key.ctrlKey && !key.metaKey) {
           const codepoint = key.key.codePointAt(0)
@@ -527,12 +673,23 @@ export function createRaylibRenderer(
       'keyup',
       (event) => {
         if (disposed) return
-        const read = readRaylibKey(event as KeyboardEvent)
+        const key = event as KeyboardEvent
+        host?.key(key.code || key.key, key.key, false, false)
+        const read = readRaylibKey(key)
         if (read.key !== undefined) push(['ku', read.key])
       },
       settings,
     )
-    target.addEventListener('blur', () => !disposed && push(['blur']), settings)
+    target.addEventListener(
+      'blur',
+      () => {
+        if (disposed) return
+        push(['blur'])
+        // Perder o foco solta as teclas e o toque da partida: nada fica preso do outro lado.
+        host?.release()
+      },
+      settings,
+    )
     target.addEventListener('focus', () => !disposed && push(['focus']), settings)
     doc.addEventListener(
       'visibilitychange',
@@ -540,6 +697,7 @@ export function createRaylibRenderer(
         if (doc.visibilityState === 'hidden') {
           hiddenSince ??= performance.now()
           push(['blur'])
+          host?.release()
         } else if (hiddenSince !== undefined) {
           pausedTotal += performance.now() - hiddenSince
           hiddenSince = undefined
@@ -565,6 +723,9 @@ export function createRaylibRenderer(
         }
         pressed.set(event.pointerId, button(event.button))
         push(['md', button(event.button), pos[0]!, pos[1]!])
+        // O toque da partida: pixels do jogo a partir do centro da janela.
+        if (host && event.button === 0)
+          host.pointer(pos[0]! - width / 2, pos[1]! - height / 2, true)
         event.preventDefault()
       },
       settings,
@@ -574,6 +735,12 @@ export function createRaylibRenderer(
       (event) => {
         const pos = locked() ? [virtualX, virtualY] : position(event)
         pressed.delete(event.pointerId)
+        if (host && event.button === 0)
+          host.pointer(
+            (pos?.[0] ?? width / 2) - width / 2,
+            (pos?.[1] ?? height / 2) - height / 2,
+            false,
+          )
         if (!pos || event.button > 2) return
         push(['mu', button(event.button), pos[0]!, pos[1]!])
       },
@@ -587,6 +754,7 @@ export function createRaylibRenderer(
           const held = pressed.get(event.pointerId)
           if (held === undefined || locked()) return
           pressed.delete(event.pointerId)
+          if (held === 0) host?.pointer(virtualX - width / 2, virtualY - height / 2, false)
           push(['mu', held, virtualX, virtualY])
         },
         settings,
@@ -618,6 +786,9 @@ export function createRaylibRenderer(
       virtualX = pos[0]
       virtualY = pos[1]
       push(['mm', pos[0], pos[1], dx, dy])
+      // O arrasto do toque da partida (a camada limita a 30 por segundo).
+      if (host && pressed.get((event as PointerEvent).pointerId ?? -1) === 0)
+        host.pointer(pos[0] - width / 2, pos[1] - height / 2, true)
     }
     element.addEventListener('pointermove', move, settings)
     // With the lock the canvas gets its pointermove and the same mousemove bubbles up: the
@@ -1505,6 +1676,8 @@ export function createRaylibRenderer(
     g.enable(g.BLEND)
     setBlend(0)
     three?.frameStart()
+    paintingCamera2d = null
+    paintingCamera3d = null
     let at = 0
     const n = list.length
     while (at < n) {
@@ -1532,6 +1705,8 @@ export function createRaylibRenderer(
           setView(matrix) {
             flush()
             view = matrix
+            // The game's 3D camera of this frame (the match layer projects with the last one).
+            if (!renderingTexture) paintingCamera3d = { projection, view: matrix }
           },
           restore2D() {
             flush()
@@ -1556,6 +1731,7 @@ export function createRaylibRenderer(
             transform = multiply(scale(x, y, z), transform)
             transformUsed = true
           },
+          ...(host ? { follow: followPoint } : {}),
         })
         continue
       }
@@ -1759,10 +1935,28 @@ export function createRaylibRenderer(
           endBatch()
           pinta.release(r[at]!)
           break
-        case RAYLIB_OP.BEGIN_2D:
+        case RAYLIB_OP.BEGIN_2D: {
           endBatch()
           view = cameraMatrix2D(r[at]!, r[at + 1]!, r[at + 2]!, r[at + 3]!, r[at + 4]!, r[at + 5]!)
+          if (!renderingTexture) {
+            // The game's Camera2D as a canvas transform, for the match layer.
+            const ox = r[at]!
+            const oy = r[at + 1]!
+            const tx = r[at + 2]!
+            const ty = r[at + 3]!
+            const cos = Math.cos(r[at + 4]! * DEG2RAD) * r[at + 5]!
+            const sin = Math.sin(r[at + 4]! * DEG2RAD) * r[at + 5]!
+            paintingCamera2d = [
+              cos,
+              sin,
+              -sin,
+              cos,
+              ox - (cos * tx - sin * ty),
+              oy - (sin * tx + cos * ty),
+            ]
+          }
           break
+        }
         case RAYLIB_OP.END_2D:
           endBatch()
           view = identity()
@@ -1822,6 +2016,10 @@ export function createRaylibRenderer(
     endBatch()
     if (renderingTexture) setTarget(0)
     frameSequence++
+    frameCamera2d = paintingCamera2d
+    frameCamera3d = paintingCamera3d
+    // The match layer follows the game's camera of this frame.
+    if (host?.live()) scheduleHostPaint()
   }
   function pushMatrix() {
     if (stack.length >= RAYLIB_LIMITS.matrixDepth)
@@ -2043,7 +2241,17 @@ export function createRaylibRenderer(
     }
   }
 
+  const presentation: RaylibRendererPresentation | undefined = host && {
+    apply: (batch) => host.apply(batch),
+    subscribeInput: (listener) => host.subscribeInput(listener),
+    counts: () => host.counts(),
+    inspect: () => host.inspect(),
+    paints: () => hostPaints,
+    adoptRaylib: (layer, id, raw) => host.adoptRaylib(layer, id, raw),
+  }
+
   return {
+    ...(presentation ? { presentation } : {}),
     async exchange(raw, attachments) {
       active()
       if (busy) throw new Error('Um quadro do Raylib já está em andamento.')
@@ -2162,6 +2370,13 @@ export function createRaylibRenderer(
       listeners.abort()
       if (raf !== undefined) cancelAnimationFrame(raf)
       raf = undefined
+      if (hostRaf !== undefined) cancelAnimationFrame(hostRaf)
+      hostRaf = undefined
+      host?.dispose()
+      hostCanvas?.remove()
+      hostStatus?.remove()
+      hostCanvas = undefined
+      hostContext = undefined
       pendingPaint?.reject(new Error('A execução do Raylib foi encerrada.'))
       pendingPaint = undefined
       pinta?.dispose()
