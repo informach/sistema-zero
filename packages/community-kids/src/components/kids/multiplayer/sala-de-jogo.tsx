@@ -93,6 +93,8 @@ export function SalaDeJogo({
   generation,
   convidado = false,
   escola = false,
+  buscar = sessionFetch,
+  criarJogador = createRoomPlayer,
 }: {
   roomId: string
   generation: number
@@ -103,6 +105,10 @@ export function SalaDeJogo({
    * "Salas da turma" e o aviso de quando a escola encerrou a sala ou tirou o aluno).
    */
   escola?: boolean
+  /** Só provas: a rede (a página usa o `sessionFetch`, com a prova da sessão). */
+  buscar?: typeof sessionFetch
+  /** Só provas: o jogador da sala (a página usa o do Estúdio). */
+  criarJogador?: typeof createRoomPlayer
 }) {
   const base = escola
     ? '/api/escola/salas'
@@ -124,12 +130,12 @@ export function SalaDeJogo({
   const avisouTempo = useRef(false)
 
   const online = useMemo(
-    () => comJogoGuardado(createMultiplayerOnlineAdapter(sessionFetch, { base })),
-    [base],
+    () => comJogoGuardado(createMultiplayerOnlineAdapter(buscar, { base })),
+    [base, buscar],
   )
   const player = useMemo<RoomPlayer>(
-    () => createRoomPlayer({ online, screen: () => tela.current, onChange: setEstado }),
-    [online],
+    () => criarJogador({ online, screen: () => tela.current, onChange: setEstado }),
+    [online, criarJogador],
   )
 
   // Entrar ao abrir a página; sair ao fechar.
@@ -159,7 +165,7 @@ export function SalaDeJogo({
     let vivo = true
     const ler = async () => {
       try {
-        const resposta = await sessionFetch(`${base}/${encodeURIComponent(roomId)}/lugares`, {
+        const resposta = await buscar(`${base}/${encodeURIComponent(roomId)}/lugares`, {
           cache: 'no-store',
         })
         if (!resposta.ok) return
@@ -173,7 +179,7 @@ export function SalaDeJogo({
       vivo = false
       clearInterval(timer)
     }
-  }, [naSala, base, roomId])
+  }, [naSala, base, roomId, buscar])
 
   // As reações: aparecem por 3 s ao lado de quem reagiu; as dos outros só se a pessoa quiser.
   const mostrarRef = useRef(mostrarOutros)
@@ -214,7 +220,7 @@ export function SalaDeJogo({
     if (!escola) return
     // Na escola: foi a escola que encerrou a sala ou tirou o aluno? (só isso; nunca o motivo)
     let vivo = true
-    void sessionFetch(`${base}/${encodeURIComponent(roomId)}/como-acabou`, { cache: 'no-store' })
+    void buscar(`${base}/${encodeURIComponent(roomId)}/como-acabou`, { cache: 'no-store' })
       .then(async (resposta) => {
         if (!resposta.ok) return
         const corpo = (await resposta.json()) as {
@@ -229,7 +235,7 @@ export function SalaDeJogo({
     return () => {
       vivo = false
     }
-  }, [estado.phase, estado.problem, escola, base, roomId])
+  }, [estado.phase, estado.problem, escola, base, roomId, buscar])
 
   // O tempo do dia (a guarda do uso do Kids) ou, na escola, o tempo do tablet (o relógio do tablet
   // manda o fim da sessão do crachá): avisa 2 minutos antes e tira só a criança da sala.
@@ -273,7 +279,7 @@ export function SalaDeJogo({
     if (!motivo) return
     setEnviando(true)
     try {
-      await sessionFetch(`${base}/${encodeURIComponent(roomId)}/denuncia`, {
+      await buscar(`${base}/${encodeURIComponent(roomId)}/denuncia`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ reason: motivo }),
