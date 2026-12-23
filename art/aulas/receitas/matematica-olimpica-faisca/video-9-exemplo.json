@@ -156,6 +156,7 @@
     },
     {
       "id": "voo",
+      "ajustarAoRitmoDaFala": true,
       "arte": "faisca-mat-dias-borboleta",
       "x": 310,
       "y": 422,
@@ -279,7 +280,7 @@
       "escala": 0.68,
       "de": "um dois a borboleta",
       "ate": "dois a borboleta",
-      "entrada": "crescer"
+      "entrada": "fixa"
     },
     {
       "id": "segunda",
@@ -289,7 +290,7 @@
       "escala": 0.68,
       "de": "dois a borboleta",
       "ate": "a borboleta saiu dois",
-      "entrada": "crescer"
+      "entrada": "fixa"
     },
     {
       "id": "plantio",
