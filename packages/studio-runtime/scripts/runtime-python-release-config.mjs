@@ -28,6 +28,10 @@ export function pythonReleaseConfigurationTransition(
   assert(!release.multiplayerPgzero || release.multiplayer)
   assert([undefined, true].includes(release.multiplayerPygame))
   assert(!release.multiplayerPygame || release.multiplayer)
+  assert([undefined, true].includes(release.multiplayerRaylib2d))
+  assert(!release.multiplayerRaylib2d || release.multiplayer)
+  assert([undefined, true].includes(release.multiplayerRaylib3d))
+  assert(!release.multiplayerRaylib3d || release.multiplayer)
   assert.equal(descriptor.version, 1)
   assert.equal(descriptor.environment, environment)
   for (const key of [
@@ -110,6 +114,19 @@ export function pythonReleaseConfigurationTransition(
       release.multiplayerPygame === true,
       'pygame-ce Multiplayer differs from the reviewed release entry',
     )
+  // Raylib 2D and Raylib 3D (MP-42/MP-43): the same per-engine proof, one mark per extension.
+  if (release.multiplayer) {
+    assert.equal(
+      manifest.manifest.python.features.includes('python-multiplayer-raylib2d-v1'),
+      release.multiplayerRaylib2d === true,
+      'Raylib 2D Multiplayer differs from the reviewed release entry',
+    )
+    assert.equal(
+      manifest.manifest.python.features.includes('python-multiplayer-raylib3d-v1'),
+      release.multiplayerRaylib3d === true,
+      'Raylib 3D Multiplayer differs from the reviewed release entry',
+    )
+  }
   assert.equal(
     after.deployments.filter(
       (entry) =>
