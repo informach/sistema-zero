@@ -1,9 +1,10 @@
 {
   "staging": {
-    "releaseId": "2026-12-23-multiplayer-pgzero-1",
+    "releaseId": "2026-12-23-multiplayer-pygame-1",
     "multiplayer": true,
     "multiplayerPgzero": true,
-    "beforePolicySha256": "0e98dc50150533c005a61567b929f9633d1fee84a6005be9f5e65e317f4330f2"
+    "beforePolicySha256": "0e98dc50150533c005a61567b929f9633d1fee84a6005be9f5e65e317f4330f2",
+    "multiplayerPygame": true
   },
   "production": {
     "releaseId": "2026-12-12-objectives-1",
