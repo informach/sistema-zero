@@ -1,0 +1,102 @@
+# Meu jogo na mesa 3D
+
+Quatro vídeos curtos, um para cada parte da aula. Cada um termina na vez da criança. Gerado por `gerar-faixa-faisca-cena-viva.ts`; não editar à mão.
+
+## Perto, longe e em cima
+
+criacao-de-jogos-faisca-a07-p01
+
+[upbeat, welcoming voice] Oi! Olha a minha mesa: tem um ursinho, uma bola, um copo e um livro.
+
+[interested, animated voice] O ursinho está em cima do livro. O copo está bem perto dele. E a bola está longe, lá na ponta.
+
+[curious] Vou mudar uma coisa. Olha a bola andando… Agora ela está perto ou longe do ursinho?
+
+[pleased, lively voice] Ficou perto! Eu mudei a bola de lugar, e o ursinho nem saiu dali.
+
+[engaging, energetic, conversational voice] Hoje o seu jogo também vai ficar em cima de uma mesa. É o mesmo gato, a mesma estrela e os mesmos blocos.
+
+[upbeat, encouraging voice] Toque na bandeira verde e, depois, toque no gato. Ele ficou perto ou longe da estrela?
+
+**Na tela.** No "Olha a minha mesa:", uma mesa vista um pouco de cima. O ursinho em cima do livro, o copo ao lado e a bola na outra ponta. A Helena atrás da mesa. No "O ursinho está em cima do livro.", o ursinho e o livro acendem juntos; depois o copo e, por fim, a bola. No "Olha a bola andando…", a bola rola e para ao lado do ursinho. O lugar de onde ela saiu fica marcado. No "perto ou longe do ursinho?", a mesa parada. **Pausa de 3 s.** No "o ursinho nem saiu dali.", um contorno passa pelo ursinho, no mesmo lugar. No "É o mesmo gato, a mesma estrela e os mesmos blocos.", corte para o palco da mesa 3D, com a câmera do jogo: o gato e a estrela nas casas. No "Ele ficou perto ou longe da estrela?", a bandeira verde pulsa. O gato não anda. **Pausa de 2 s.**
+
+**Recado do Zappy na página.** Sua vez! Toque na bandeira verde. O gato ficou perto ou longe da estrela?
+
+**Na aula.** Toque na bandeira verde. Depois, toque no gato. Ele chegou perto da estrela?
+
+## O gato chega à estrela
+
+criacao-de-jogos-faisca-a07-p02
+
+[interested, animated voice] Este pedaço do jogo já está pronto: encostou na estrela, ganhou. Só que o gato está parado lá longe!
+
+[thoughtful] Você já sabe fazer ele andar. Lembra do primeiro bloco?
+
+[confident, clear, unhurried voice] É o Começar, da gaveta amarela, o da bandeira. Eu toco nele, e ele vai para a mesa de montar. Embaixo dele vai o Andar, da gaveta azul.
+
+[curious] Conta as casas entre o gato e a estrela. De quantos Andar o gato precisa?
+
+[reassuring, encouraging voice] Se errar a conta, não tem problema: toque na bandeira verde, olhe onde ele parou e ponha mais um.
+
+[upbeat, encouraging voice] Agora é com você! Ponha o Começar e leve o gato até a estrela. Funcionou? Toque em Verificar projeto.
+
+**Na tela.** No "Este pedaço do jogo já está pronto:", o Estúdio com o palco da mesa 3D. O grupo do Encostar ganha um contorno. No "Lembra do primeiro bloco?", a Helena olha para a câmera, com o Estúdio ao fundo. **Pausa de 2 s.** No "ele vai para a mesa de montar.", a gaveta amarela abre, a mão toca no Começar e ele vai para o espaço livre, ao lado do grupo pronto. No "Embaixo dele vai o Andar,", a gaveta azul abre, a mão toca no Andar e ele encaixa embaixo do Começar. Só um. No "De quantos Andar o gato precisa?", o palco 3D: as casas entre o gato e a estrela ficam visíveis, sem número. **Pausa de 4 s.** No "olhe onde ele parou e ponha mais um.", a Helena fala com calma, perto da câmera. No "Agora é com você!", o Começar e o Andar somem da mesa; fica o grupo pronto.
+
+**Recado do Zappy na página.** Ponha a bandeira e, embaixo dela, o Andar. Quantos ele precisa? Funcionou? Toque em Verificar projeto.
+
+**Na aula.** Pôr o Começar e os blocos Andar para o gato chegar à estrela.
+
+**O que o Estúdio confere.** O gato anda na mesa quando o jogo começa.
+
+## O pulo na mesa
+
+criacao-de-jogos-faisca-a07-p03
+
+[pleased, lively voice] O gato chegou na estrela! Agora ele vai responder ao seu toque.
+
+[curious] Na mesa, ele também sabe pular? [short pause] Vamos descobrir, Zappy!
+
+[confident, clear, unhurried voice] Na gaveta amarela, o bloco da mãozinha: Ao tocar. E, embaixo dele, o Pular, da gaveta azul. São os mesmos blocos de antes.
+
+[curious] Quando o gato pula, ele sai de cima da mesa. Para onde ele vai? Aponta!
+
+[upbeat, encouraging voice] Agora é com você! Ponha a mãozinha e, embaixo dela, o Pular. Toque na bandeira verde e, depois, no gato. Funcionou? Toque em Verificar projeto.
+
+**Na tela.** No "O gato chegou na estrela!", o palco 3D: o gato na casa da estrela, e uma estrela acesa no placar. No "Na mesa, ele também sabe pular?", o Zappy chega ao lado da Helena, longe do palco, e pergunta. No "o bloco da mãozinha: Ao tocar.", a gaveta amarela abre, a mão toca no Ao tocar e ele vai para a mesa de montar. No "embaixo dele, o Pular, da gaveta azul.", a gaveta azul abre, a mão toca no Pular e ele encaixa. No "Para onde ele vai? Aponta!", o gato parado na mesa 3D. Nenhuma seta. **Pausa de 3 s.** No "Agora é com você!", o grupo do Ao tocar some da mesa. A Helena volta.
+
+**Recado do Zappy na página.** Ponha a mãozinha e, embaixo dela, o Pular. Depois, toque no gato. Funcionou? Toque em Verificar projeto.
+
+**Na aula.** Ligar o toque no gato ao pulo.
+
+**O que o Estúdio confere.** O gato pula quando você toca nele.
+
+## O jogo é seu
+
+criacao-de-jogos-faisca-a07-p04
+
+[pleased, lively voice] Olha tudo o que o seu jogo já faz! Quando começa, o gato anda. Quando encosta, ele ganha a estrela. Quando você toca, ele pula.
+
+[engaging, energetic, conversational voice] E tudo isso foi você quem montou. Agora, quem decide o resto é você!
+
+[interested, animated voice] Dá para trocar o som, pôr uma carinha ou fazer o gato pular de novo.
+
+[curious] O que você quer mudar no seu jogo? Conta para quem está perto de você!
+
+[reassuring, encouraging voice] Mude uma coisa de cada vez e veja como ficou. Gostou? Deixa assim. Não gostou? Muda de novo!
+
+[upbeat, encouraging voice] Agora é com você! Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
+
+[pleased, lively voice] E sabe de uma coisa? Você já fez sete jogos!
+
+**Na tela.** No "Quando começa, o gato anda.", o Estúdio com os três grupos. Cada grupo acende na sua frase, e o palco mostra o que ele faz. No "E tudo isso foi você quem montou.", a Helena perto da câmera, com o Estúdio ao fundo. No "Dá para trocar o som, pôr uma carinha ou fazer o gato pular de novo.", as gavetas rosa, roxa e laranja pulsam, uma em cada ideia. Nada é escolhido. No "Conta para quem está perto de você!", a Helena põe a mão na orelha e escuta. **Pausa de 5 s.** No "Mude uma coisa de cada vez e veja como ficou.", a bandeira verde pulsa ao lado dos blocos. No "toque em Enviar meu projeto", o botão Enviar meu projeto aparece e pulsa. No "Você já fez sete jogos!", sete cartões entram, um por aula, com o desenho de cada jogo. A Helena comemora.
+
+**Recado do Zappy na página.** Mude uma coisa no seu jogo e veja como ficou. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
+
+**Na aula.** Mudar uma coisa no jogo e enviar.
+
+**O que o Estúdio confere.** O gato anda na mesa quando o jogo começa. O gato pula quando você toca nele.
+
+## Para observar
+
+- Usa perto, longe e em cima para contar onde o gato está.
+- Longe da tela: Ponham três brinquedos na mesa e digam qual está perto e qual está longe.

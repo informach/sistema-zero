@@ -4,12 +4,14 @@
     "sz_cv_andar",
     "sz_cv_cara",
     "sz_cv_estrela",
-    "sz_cv_fim",
+    "sz_cv_pular",
+    "sz_cv_repetir",
+    "sz_cv_som",
     "sz_frame_cv_comecar",
     "sz_frame_cv_encostar",
-    "sz_frame_cv_juntar"
+    "sz_frame_cv_tocar"
   ],
-  "id": "meu-jogo-na-mesa-3d",
+  "id": "meu-jogo-na-mesa-3d-etapa-3",
   "name": "Meu jogo na mesa 3D",
   "createdAt": 1796644800000,
   "updatedAt": 1796644800000,
@@ -17,7 +19,7 @@
   "files": {
     "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Meu jogo na mesa 3D</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
     "style.css": "",
-    "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 0, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 1, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 4);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:estrela\",\n        com: [\"pronta:gato\"],\n        fazer: function (eu) {\n          eu.estrela();\n          eu.andar(\"direita\", 2);\n        },\n      },\n      {\n        quando: \"juntar\",\n        quem: \"pronta:gato\",\n        com: [\"3\"],\n        fazer: function (eu) {\n          eu.cara(\"feliz\");\n          eu.fim();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+    "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"encostar\",\n        quem: \"pronta:gato\",\n        com: [\"pronta:estrela\"],\n        fazer: function (eu) {\n          eu.estrela();\n          eu.som(\"sino\");\n        },\n      },\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 1);\n          eu.andar(\"direita\", 1);\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetir(2, function () {\n            eu.pular();\n          });\n          eu.cara(\"feliz\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
   },
   "extraFiles": [],
   "assets": [],
@@ -35,33 +37,21 @@
             "elenco": [
               {
                 "quem": "pronta:gato",
-                "coluna": 0,
+                "coluna": 1,
                 "linha": 1
               },
               {
                 "quem": "pronta:estrela",
-                "coluna": 1,
+                "coluna": 3,
                 "linha": 1
               }
             ]
           },
           "scripts": [
             {
-              "quando": "comecar",
-              "quem": "pronta:gato",
-              "com": [],
-              "body": [
-                {
-                  "type": "cv:command",
-                  "method": "andar",
-                  "args": ["direita", "4"]
-                }
-              ]
-            },
-            {
               "quando": "encostar",
-              "quem": "pronta:estrela",
-              "com": ["pronta:gato"],
+              "quem": "pronta:gato",
+              "com": ["pronta:estrela"],
               "body": [
                 {
                   "type": "cv:command",
@@ -70,25 +60,49 @@
                 },
                 {
                   "type": "cv:command",
-                  "method": "andar",
-                  "args": ["direita", "2"]
+                  "method": "som",
+                  "args": ["sino"]
                 }
               ]
             },
             {
-              "quando": "juntar",
+              "quando": "comecar",
               "quem": "pronta:gato",
-              "com": ["3"],
+              "com": [],
               "body": [
+                {
+                  "type": "cv:command",
+                  "method": "andar",
+                  "args": ["direita", "1"]
+                },
+                {
+                  "type": "cv:command",
+                  "method": "andar",
+                  "args": ["direita", "1"]
+                }
+              ]
+            },
+            {
+              "quando": "tocar",
+              "quem": "pronta:gato",
+              "com": [],
+              "body": [
+                {
+                  "type": "cv:command",
+                  "method": "repetir",
+                  "args": ["2"],
+                  "body": [
+                    {
+                      "type": "cv:command",
+                      "method": "pular",
+                      "args": []
+                    }
+                  ]
+                },
                 {
                   "type": "cv:command",
                   "method": "cara",
                   "args": ["feliz"]
-                },
-                {
-                  "type": "cv:command",
-                  "method": "fim",
-                  "args": []
                 }
               ]
             }
@@ -111,12 +125,12 @@
       "casas": [
         {
           "quem": "pronta:gato",
-          "coluna": 0,
+          "coluna": 1,
           "linha": 1
         },
         {
           "quem": "pronta:estrela",
-          "coluna": 1,
+          "coluna": 3,
           "linha": 1
         }
       ]
@@ -124,6 +138,29 @@
     "blocks": {
       "languageVersion": 0,
       "blocks": [
+        {
+          "type": "sz_frame_cv_encostar",
+          "fields": {
+            "QUEM": "pronta:gato",
+            "EM": "pronta:estrela"
+          },
+          "next": {
+            "block": {
+              "type": "sz_cv_estrela",
+              "fields": {},
+              "next": {
+                "block": {
+                  "type": "sz_cv_som",
+                  "fields": {
+                    "SOM": "sino"
+                  }
+                }
+              }
+            }
+          },
+          "x": 32,
+          "y": 32
+        },
         {
           "type": "sz_frame_cv_comecar",
           "fields": {
@@ -134,59 +171,53 @@
               "type": "sz_cv_andar",
               "fields": {
                 "SETA": "direita",
-                "CASAS": "4"
-              }
-            }
-          },
-          "x": 32,
-          "y": 32
-        },
-        {
-          "type": "sz_frame_cv_encostar",
-          "fields": {
-            "QUEM": "pronta:estrela",
-            "EM": "pronta:gato"
-          },
-          "next": {
-            "block": {
-              "type": "sz_cv_estrela",
-              "fields": {},
+                "CASAS": "1"
+              },
               "next": {
                 "block": {
                   "type": "sz_cv_andar",
                   "fields": {
                     "SETA": "direita",
-                    "CASAS": "2"
+                    "CASAS": "1"
                   }
                 }
               }
             }
           },
-          "x": 392,
-          "y": 32
+          "x": 32,
+          "y": 356
         },
         {
-          "type": "sz_frame_cv_juntar",
+          "type": "sz_frame_cv_tocar",
           "fields": {
-            "QUEM": "pronta:gato",
-            "N": "3"
+            "QUEM": "pronta:gato"
           },
           "next": {
             "block": {
-              "type": "sz_cv_cara",
+              "type": "sz_cv_repetir",
               "fields": {
-                "CARA": "feliz"
+                "VEZES": "2"
+              },
+              "inputs": {
+                "FAZER": {
+                  "block": {
+                    "type": "sz_cv_pular",
+                    "fields": {}
+                  }
+                }
               },
               "next": {
                 "block": {
-                  "type": "sz_cv_fim",
-                  "fields": {}
+                  "type": "sz_cv_cara",
+                  "fields": {
+                    "CARA": "feliz"
+                  }
                 }
               }
             }
           },
           "x": 32,
-          "y": 340
+          "y": 680
         }
       ]
     },

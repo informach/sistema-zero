@@ -5,37 +5,37 @@
   "title": "Toca que eu pulo",
   "blocks": [
     {
-      "key": "video-abertura",
-      "plannedVideo": "Título: Toque no gato\n\nMostrar o gato da aula anterior. Tocar no gato: ele bate palma, fica feliz e pula. Ligar ao dia a dia (a cócega e a risada: o toque é a ação, a palma e o pulo são a reação). Dizer o que a criança vai montar: a reação ao toque no gato. Convidar a tocar no gato do jogo pronto.\n\nVídeo curto, só com figuras na tela (a faixa Faísca ainda não lê): mostrar o gesto e o resultado no palco. Gravação e narração com a equipe."
+      "key": "conheca-jogo",
+      "content": {
+        "kind": "conheca",
+        "tema": "jogo"
+      }
     },
     {
-      "key": "ponte-abertura",
+      "key": "video-parte-1",
+      "plannedVideo": "Título: Estátua!\n\nOi! O Dedé e a Debinha estão brincando de estátua. O Dedé fica paradinho. Ele só pode pular quando a Debinha toca no ombro dele. Ela chega perto… toca… e ele pula! Aqui eu só pulo quando alguém toca! E se ninguém tocar no ombro dele? O que ele faz? Fica parado, esperando. Tocou, aconteceu. Não tocou, não acontece nada. O gato do jogo também está esperando um toque. Toque na bandeira verde para o jogo começar. Depois, toque no gato. O que será que ele faz?\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a02-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faixa-faisca/producao-flat2d/toca-que-eu-pulo.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-1",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Sua vez! Toque no gato e veja como ele reage."
+        "text": "Sua vez! Toque na bandeira verde. Depois, toque no gato."
       }
     },
     {
       "key": "jogo-pronto",
       "content": {
         "kind": "interactive",
-        "title": "Toque no gato",
+        "title": "O gato espera o toque",
         "required": true,
-        "instructions": "Toque no gato e veja o que ele faz.",
+        "instructions": "Toque na bandeira verde. Depois, toque no gato e veja o que acontece.",
         "hints": [],
         "activity": {
           "type": "project-play",
           "project": {
             "formatVersion": 2,
-            "projectTools": [
-              "sz_cv_andar",
-              "sz_cv_cara",
-              "sz_cv_pular",
-              "sz_cv_som",
-              "sz_frame_cv_comecar",
-              "sz_frame_cv_tocar"
-            ],
+            "projectTools": ["sz_cv_pular", "sz_cv_som", "sz_frame_cv_tocar"],
             "id": "toca-que-eu-pulo",
             "name": "Toca que eu pulo",
             "createdAt": 1796644800000,
@@ -44,7 +44,7 @@
             "files": {
               "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Toca que eu pulo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
               "style.css": "",
-              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 2);\n          eu.pular();\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"palma\");\n          eu.cara(\"feliz\");\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 2, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.pular();\n          eu.som(\"palma\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
             },
             "extraFiles": [],
             "assets": [],
@@ -62,29 +62,12 @@
                       "elenco": [
                         {
                           "quem": "pronta:gato",
-                          "coluna": 1,
+                          "coluna": 2,
                           "linha": 2
                         }
                       ]
                     },
                     "scripts": [
-                      {
-                        "quando": "comecar",
-                        "quem": "pronta:gato",
-                        "com": [],
-                        "body": [
-                          {
-                            "type": "cv:command",
-                            "method": "andar",
-                            "args": ["direita", "2"]
-                          },
-                          {
-                            "type": "cv:command",
-                            "method": "pular",
-                            "args": []
-                          }
-                        ]
-                      },
                       {
                         "quando": "tocar",
                         "quem": "pronta:gato",
@@ -92,18 +75,13 @@
                         "body": [
                           {
                             "type": "cv:command",
-                            "method": "som",
-                            "args": ["palma"]
-                          },
-                          {
-                            "type": "cv:command",
-                            "method": "cara",
-                            "args": ["feliz"]
-                          },
-                          {
-                            "type": "cv:command",
                             "method": "pular",
                             "args": []
+                          },
+                          {
+                            "type": "cv:command",
+                            "method": "som",
+                            "args": ["palma"]
                           }
                         ]
                       }
@@ -126,7 +104,7 @@
                 "casas": [
                   {
                     "quem": "pronta:gato",
-                    "coluna": 1,
+                    "coluna": 2,
                     "linha": 2
                   }
                 ]
@@ -135,56 +113,25 @@
                 "languageVersion": 0,
                 "blocks": [
                   {
-                    "type": "sz_frame_cv_comecar",
-                    "fields": {
-                      "QUEM": "pronta:gato"
-                    },
-                    "next": {
-                      "block": {
-                        "type": "sz_cv_andar",
-                        "fields": {
-                          "SETA": "direita",
-                          "CASAS": "2"
-                        },
-                        "next": {
-                          "block": {
-                            "type": "sz_cv_pular",
-                            "fields": {}
-                          }
-                        }
-                      }
-                    },
-                    "x": 32,
-                    "y": 32
-                  },
-                  {
                     "type": "sz_frame_cv_tocar",
                     "fields": {
                       "QUEM": "pronta:gato"
                     },
                     "next": {
                       "block": {
-                        "type": "sz_cv_som",
-                        "fields": {
-                          "SOM": "palma"
-                        },
+                        "type": "sz_cv_pular",
+                        "fields": {},
                         "next": {
                           "block": {
-                            "type": "sz_cv_cara",
+                            "type": "sz_cv_som",
                             "fields": {
-                              "CARA": "feliz"
-                            },
-                            "next": {
-                              "block": {
-                                "type": "sz_cv_pular",
-                                "fields": {}
-                              }
+                              "SOM": "palma"
                             }
                           }
                         }
                       }
                     },
-                    "x": 392,
+                    "x": 32,
                     "y": 32
                   }
                 ]
@@ -209,15 +156,39 @@
       }
     },
     {
-      "key": "video-montagem",
-      "plannedVideo": "Título: Monte o seu\n\nRetomada no jogo da criança: tocar no gato, nada acontece, porque o toque ainda não tem reação. Montagem guiada: 1) gaveta Quando, bloco da mão tocando, no espaço vazio; o gato já aparece nele. 2) Gaveta Som (rosa): som, com a palma. 3) Gaveta Jeito (roxa): cara, com a cara feliz. 4) Gaveta Mover: pular. 5) Tocar no gato e conferir. 6) Verificar projeto, Objetivo cumprido!, Enviar meu projeto e Enviar.\n\nFuncionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente. Depois, clique em Enviar meu projeto e confirme em Enviar. Gravação e narração com a equipe."
+      "key": "video-parte-2",
+      "plannedVideo": "Título: Tocou, pulou\n\nEu toco no gato, e nada. Toco de novo… nada! O que está faltando? Falta um bloco que espera o toque. Ele fica na gaveta amarela, a da bandeira, e tem uma mãozinha. O nome dele é Ao tocar. Eu toco no bloco, e ele vai para a mesa. Repare: o gato já está nele. Agora, o que o gato vai fazer? Na gaveta azul, eu toco no Pular. Ele encaixa embaixo da mãozinha. Pronto! O gato vai pular agora ou vai esperar? Agora é com você! Ponha a mãozinha e, embaixo dela, o Pular. Toque na bandeira verde e, depois, toque no gato. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a02-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faixa-faisca/producao-flat2d/toca-que-eu-pulo.storyboard.md."
     },
     {
-      "key": "ponte-montagem",
+      "key": "ponte-parte-2",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Agora a reação do seu gato! Comece pelo bloco da mão tocando."
+        "text": "Ponha a mãozinha e, embaixo dela, o Pular. Depois, toque no gato. Funcionou? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "video-parte-3",
+      "plannedVideo": "Título: Tocou, fez um som\n\nTocou, pulou! Agora o seu gato vai fazer barulho também. Bate palma comigo: uma… duas! Os sons moram na gaveta rosa, a da música. Este bloco, com o alto-falante, é o Som. Eu toco nele, e ele encaixa embaixo do Pular. Olha: o toque é um só. Embaixo da mãozinha, agora são duas coisas. Que duas coisas o gato vai fazer quando você tocar nele? Agora é com você! Ponha o Som embaixo do Pular. Depois, toque na bandeira verde e no gato. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a02-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faixa-faisca/producao-flat2d/toca-que-eu-pulo.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-3",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Agora ponha o Som embaixo do Pular. Depois, toque no gato. Funcionou? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "video-parte-4",
+      "plannedVideo": "Título: A resposta é sua\n\nImagina que alguém toca em você quando você não está esperando. Que cara você faz? Mostra para mim! Eu faço assim: surpresa! O gato também pode mudar de cara. As carinhas moram na gaveta roxa. Tem feliz, triste, brava e surpresa. E, no bloco do Som, eu toco na palma e aparecem outros sons: o sino e o bicho. Posso escolher qualquer um? Pode, Zappy! O jogo é de quem faz. E o seu gato, como vai ficar quando você tocar nele? Agora é com você! Escolha um som ou uma carinha, toque na bandeira verde e toque no gato. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a02-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faixa-faisca/producao-flat2d/toca-que-eu-pulo.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-4",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Escolha outro som ou ponha uma carinha no gato. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
       }
     },
     {
@@ -229,17 +200,10 @@
         "level": "iniciante-2d",
         "allowedModes": ["blocks"],
         "allowLevelReveal": false,
-        "allowBlocks": [
-          "sz_cv_andar",
-          "sz_cv_cara",
-          "sz_cv_pular",
-          "sz_cv_som",
-          "sz_frame_cv_comecar",
-          "sz_frame_cv_tocar"
-        ],
+        "allowBlocks": ["sz_cv_cara", "sz_cv_pular", "sz_cv_som", "sz_frame_cv_tocar"],
         "initialProject": {
           "formatVersion": 2,
-          "projectTools": ["sz_cv_andar", "sz_cv_pular", "sz_frame_cv_comecar"],
+          "projectTools": [],
           "id": "toca-que-eu-pulo-inicio",
           "name": "Toca que eu pulo",
           "createdAt": 1796644800000,
@@ -248,7 +212,7 @@
           "files": {
             "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Toca que eu pulo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
             "style.css": "",
-            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 2);\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 2, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
           },
           "extraFiles": [],
           "assets": [],
@@ -266,30 +230,12 @@
                     "elenco": [
                       {
                         "quem": "pronta:gato",
-                        "coluna": 1,
+                        "coluna": 2,
                         "linha": 2
                       }
                     ]
                   },
-                  "scripts": [
-                    {
-                      "quando": "comecar",
-                      "quem": "pronta:gato",
-                      "com": [],
-                      "body": [
-                        {
-                          "type": "cv:command",
-                          "method": "andar",
-                          "args": ["direita", "2"]
-                        },
-                        {
-                          "type": "cv:command",
-                          "method": "pular",
-                          "args": []
-                        }
-                      ]
-                    }
-                  ]
+                  "scripts": []
                 }
               ],
               "events": [],
@@ -308,38 +254,14 @@
               "casas": [
                 {
                   "quem": "pronta:gato",
-                  "coluna": 1,
+                  "coluna": 2,
                   "linha": 2
                 }
               ]
             },
             "blocks": {
               "languageVersion": 0,
-              "blocks": [
-                {
-                  "type": "sz_frame_cv_comecar",
-                  "fields": {
-                    "QUEM": "pronta:gato"
-                  },
-                  "next": {
-                    "block": {
-                      "type": "sz_cv_andar",
-                      "fields": {
-                        "SETA": "direita",
-                        "CASAS": "2"
-                      },
-                      "next": {
-                        "block": {
-                          "type": "sz_cv_pular",
-                          "fields": {}
-                        }
-                      }
-                    }
-                  },
-                  "x": 32,
-                  "y": 32
-                }
-              ]
+              "blocks": []
             },
             "szBehaviorAreasVersion": 7
           },
@@ -354,9 +276,9 @@
         "projectExamples": {
           "version": 1,
           "examples": {
-            "cea00003-0000-4000-8000-000000000001": {
+            "cea00003-0000-4000-8000-000000000011": {
               "formatVersion": 2,
-              "projectTools": ["sz_cv_andar", "sz_cv_pular", "sz_frame_cv_comecar"],
+              "projectTools": [],
               "id": "toca-que-eu-pulo-inicio",
               "name": "Toca que eu pulo",
               "createdAt": 1796644800000,
@@ -365,7 +287,7 @@
               "files": {
                 "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Toca que eu pulo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
                 "style.css": "",
-                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 2);\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 2, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
               },
               "extraFiles": [],
               "assets": [],
@@ -383,22 +305,89 @@
                         "elenco": [
                           {
                             "quem": "pronta:gato",
-                            "coluna": 1,
+                            "coluna": 2,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": []
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:praia",
+                  "casas": [
+                    {
+                      "quem": "pronta:gato",
+                      "coluna": 2,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": []
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "cea00003-0000-4000-8000-000000000012": {
+              "formatVersion": 2,
+              "projectTools": ["sz_cv_pular", "sz_frame_cv_tocar"],
+              "id": "toca-que-eu-pulo-etapa-1",
+              "name": "Toca que eu pulo",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Toca que eu pulo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 2, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:praia",
+                        "elenco": [
+                          {
+                            "quem": "pronta:gato",
+                            "coluna": 2,
                             "linha": 2
                           }
                         ]
                       },
                       "scripts": [
                         {
-                          "quando": "comecar",
+                          "quando": "tocar",
                           "quem": "pronta:gato",
                           "com": [],
                           "body": [
-                            {
-                              "type": "cv:command",
-                              "method": "andar",
-                              "args": ["direita", "2"]
-                            },
                             {
                               "type": "cv:command",
                               "method": "pular",
@@ -425,7 +414,7 @@
                   "casas": [
                     {
                       "quem": "pronta:gato",
-                      "coluna": 1,
+                      "coluna": 2,
                       "linha": 2
                     }
                   ]
@@ -434,21 +423,125 @@
                   "languageVersion": 0,
                   "blocks": [
                     {
-                      "type": "sz_frame_cv_comecar",
+                      "type": "sz_frame_cv_tocar",
                       "fields": {
                         "QUEM": "pronta:gato"
                       },
                       "next": {
                         "block": {
-                          "type": "sz_cv_andar",
-                          "fields": {
-                            "SETA": "direita",
-                            "CASAS": "2"
-                          },
+                          "type": "sz_cv_pular",
+                          "fields": {}
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "cea00003-0000-4000-8000-000000000013": {
+              "formatVersion": 2,
+              "projectTools": ["sz_cv_pular", "sz_cv_som", "sz_frame_cv_tocar"],
+              "id": "toca-que-eu-pulo-etapa-2",
+              "name": "Toca que eu pulo",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Toca que eu pulo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 2, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.pular();\n          eu.som(\"palma\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:praia",
+                        "elenco": [
+                          {
+                            "quem": "pronta:gato",
+                            "coluna": 2,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:gato",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "pular",
+                              "args": []
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["palma"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:praia",
+                  "casas": [
+                    {
+                      "quem": "pronta:gato",
+                      "coluna": 2,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:gato"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_pular",
+                          "fields": {},
                           "next": {
                             "block": {
-                              "type": "sz_cv_pular",
-                              "fields": {}
+                              "type": "sz_cv_som",
+                              "fields": {
+                                "SOM": "palma"
+                              }
                             }
                           }
                         }
@@ -468,17 +561,10 @@
                 }
               ]
             },
-            "cea00003-0000-4000-8000-000000000002": {
+            "cea00003-0000-4000-8000-000000000014": {
               "formatVersion": 2,
-              "projectTools": [
-                "sz_cv_andar",
-                "sz_cv_cara",
-                "sz_cv_pular",
-                "sz_cv_som",
-                "sz_frame_cv_comecar",
-                "sz_frame_cv_tocar"
-              ],
-              "id": "toca-que-eu-pulo",
+              "projectTools": ["sz_cv_cara", "sz_cv_pular", "sz_cv_som", "sz_frame_cv_tocar"],
+              "id": "toca-que-eu-pulo-etapa-3",
               "name": "Toca que eu pulo",
               "createdAt": 1796644800000,
               "updatedAt": 1796644800000,
@@ -486,7 +572,7 @@
               "files": {
                 "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Toca que eu pulo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
                 "style.css": "",
-                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 2);\n          eu.pular();\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"palma\");\n          eu.cara(\"feliz\");\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 2, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.pular();\n          eu.som(\"bicho\");\n          eu.cara(\"surpreso\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
               },
               "extraFiles": [],
               "assets": [],
@@ -504,29 +590,12 @@
                         "elenco": [
                           {
                             "quem": "pronta:gato",
-                            "coluna": 1,
+                            "coluna": 2,
                             "linha": 2
                           }
                         ]
                       },
                       "scripts": [
-                        {
-                          "quando": "comecar",
-                          "quem": "pronta:gato",
-                          "com": [],
-                          "body": [
-                            {
-                              "type": "cv:command",
-                              "method": "andar",
-                              "args": ["direita", "2"]
-                            },
-                            {
-                              "type": "cv:command",
-                              "method": "pular",
-                              "args": []
-                            }
-                          ]
-                        },
                         {
                           "quando": "tocar",
                           "quem": "pronta:gato",
@@ -534,18 +603,18 @@
                           "body": [
                             {
                               "type": "cv:command",
+                              "method": "pular",
+                              "args": []
+                            },
+                            {
+                              "type": "cv:command",
                               "method": "som",
-                              "args": ["palma"]
+                              "args": ["bicho"]
                             },
                             {
                               "type": "cv:command",
                               "method": "cara",
-                              "args": ["feliz"]
-                            },
-                            {
-                              "type": "cv:command",
-                              "method": "pular",
-                              "args": []
+                              "args": ["surpreso"]
                             }
                           ]
                         }
@@ -568,7 +637,7 @@
                   "casas": [
                     {
                       "quem": "pronta:gato",
-                      "coluna": 1,
+                      "coluna": 2,
                       "linha": 2
                     }
                   ]
@@ -577,56 +646,33 @@
                   "languageVersion": 0,
                   "blocks": [
                     {
-                      "type": "sz_frame_cv_comecar",
-                      "fields": {
-                        "QUEM": "pronta:gato"
-                      },
-                      "next": {
-                        "block": {
-                          "type": "sz_cv_andar",
-                          "fields": {
-                            "SETA": "direita",
-                            "CASAS": "2"
-                          },
-                          "next": {
-                            "block": {
-                              "type": "sz_cv_pular",
-                              "fields": {}
-                            }
-                          }
-                        }
-                      },
-                      "x": 32,
-                      "y": 32
-                    },
-                    {
                       "type": "sz_frame_cv_tocar",
                       "fields": {
                         "QUEM": "pronta:gato"
                       },
                       "next": {
                         "block": {
-                          "type": "sz_cv_som",
-                          "fields": {
-                            "SOM": "palma"
-                          },
+                          "type": "sz_cv_pular",
+                          "fields": {},
                           "next": {
                             "block": {
-                              "type": "sz_cv_cara",
+                              "type": "sz_cv_som",
                               "fields": {
-                                "CARA": "feliz"
+                                "SOM": "bicho"
                               },
                               "next": {
                                 "block": {
-                                  "type": "sz_cv_pular",
-                                  "fields": {}
+                                  "type": "sz_cv_cara",
+                                  "fields": {
+                                    "CARA": "surpreso"
+                                  }
                                 }
                               }
                             }
                           }
                         }
                       },
-                      "x": 392,
+                      "x": 32,
                       "y": 32
                     }
                   ]
@@ -643,9 +689,17 @@
             }
           },
           "sections": {
-            "monte-o-seu": {
-              "entryExampleId": "cea00003-0000-4000-8000-000000000001",
-              "solutionExampleId": "cea00003-0000-4000-8000-000000000002"
+            "primeiro-passo": {
+              "entryExampleId": "cea00003-0000-4000-8000-000000000011",
+              "solutionExampleId": "cea00003-0000-4000-8000-000000000012"
+            },
+            "segundo-passo": {
+              "entryExampleId": "cea00003-0000-4000-8000-000000000012",
+              "solutionExampleId": "cea00003-0000-4000-8000-000000000013"
+            },
+            "do-seu-jeito": {
+              "entryExampleId": "cea00003-0000-4000-8000-000000000013",
+              "solutionExampleId": "cea00003-0000-4000-8000-000000000014"
             }
           }
         }
@@ -655,56 +709,101 @@
   "sections": [
     {
       "key": "conheca-o-jogo",
-      "title": "Conheça o jogo",
+      "title": "Estátua!",
       "intent": "explanation",
-      "objective": "Toca no personagem e ele faz um som e muda de cara.",
-      "blockKeys": ["video-abertura", "ponte-abertura", "jogo-pronto"],
+      "objective": "Conhecer o jogo e a ideia da aula. Toque e resposta: nada acontece até alguém tocar.",
+      "blockKeys": ["conheca-jogo", "video-parte-1", "ponte-parte-1", "jogo-pronto"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-abertura", "jogo-pronto"]
+        "blockIds": ["video-parte-1", "jogo-pronto"]
       }
     },
     {
-      "key": "monte-o-seu",
-      "title": "Monte o seu",
-      "intent": "delivery",
-      "objective": "Montar com os blocos tocar, som, cara e enviar.",
-      "blockKeys": ["video-montagem", "ponte-montagem", "projeto"],
+      "key": "primeiro-passo",
+      "title": "Tocou, pulou",
+      "intent": "application",
+      "objective": "Ligar o toque no gato ao pulo.",
+      "blockKeys": ["video-parte-2", "ponte-parte-2"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-montagem", "projeto"],
+        "blockIds": ["video-parte-2"],
         "projectChecks": [
           {
-            "id": "tocar",
-            "label": "Faça o gato reagir quando você tocar nele.",
-            "hint": "O bloco da mão tocando fica na gaveta amarela.",
+            "id": "pular-ao-tocar",
+            "label": "O gato pula quando você toca nele.",
+            "hint": "Ponha primeiro o bloco da mãozinha, da gaveta amarela. O Pular fica embaixo dela.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_frame_cv_tocar"
+              "blockType": "sz_cv_pular",
+              "withinBlock": "sz_frame_cv_tocar"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "segundo-passo",
+      "title": "Tocou, fez um som",
+      "intent": "application",
+      "objective": "Juntar um som à resposta do gato.",
+      "blockKeys": ["video-parte-3", "ponte-parte-3"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-3"],
+        "projectChecks": [
+          {
+            "id": "som-ao-tocar",
+            "label": "O toque também faz um som.",
+            "hint": "Abra a gaveta rosa e toque no bloco do som. Ele fica embaixo do Pular.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_som",
+              "withinBlock": "sz_frame_cv_tocar"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "do-seu-jeito",
+      "title": "A resposta é sua",
+      "intent": "delivery",
+      "objective": "Escolher um som ou uma carinha para o gato e enviar o jogo.",
+      "blockKeys": ["video-parte-4", "ponte-parte-4", "projeto"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-4", "projeto"],
+        "projectChecks": [
+          {
+            "id": "pular-ao-tocar-no-fim",
+            "label": "O gato pula quando você toca nele.",
+            "hint": "Ponha primeiro o bloco da mãozinha, da gaveta amarela. O Pular fica embaixo dela.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_pular",
+              "withinBlock": "sz_frame_cv_tocar"
             }
           },
           {
-            "id": "som",
-            "label": "Faça o gato tocar um som.",
-            "hint": "O bloco do som fica na gaveta rosa.",
+            "id": "som-ao-tocar-no-fim",
+            "label": "O toque também faz um som.",
+            "hint": "Abra a gaveta rosa e toque no bloco do som. Ele fica embaixo do Pular.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_som"
-            }
-          },
-          {
-            "id": "cara",
-            "label": "Mude a cara do gato.",
-            "hint": "O bloco da cara fica na gaveta roxa.",
-            "rule": {
-              "type": "usesBlock",
-              "blockType": "sz_cv_cara"
+              "blockType": "sz_cv_som",
+              "withinBlock": "sz_frame_cv_tocar"
             }
           }
         ],

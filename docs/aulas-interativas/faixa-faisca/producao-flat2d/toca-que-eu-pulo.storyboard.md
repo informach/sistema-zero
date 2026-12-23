@@ -1,0 +1,84 @@
+# Toca que eu pulo
+
+A ideia: Toque e resposta: nada acontece até alguém tocar. · BNCC: EI03CO08, EI03CO09 · Na aula: Toca no gato, e ele pula e faz um som.
+
+Fala: [roteiro](../roteiros/toca-que-eu-pulo.md). Voz da Helena: [helena-videos.elevenlabs.txt](../vozes/helena-videos.elevenlabs.txt). Acervo, Estúdio em SVG e poses: [README](README.md). Gerado por `gerar-faixa-faisca-cena-viva.ts`; não editar à mão.
+
+## Clipe criacao-de-jogos-faisca-a02-p01 · Estátua!
+
+Duração estimada: 43 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quintal`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “Oi! O Dedé e a Debinha estão brincando de estátua.” | conjunto | Quintal. O Dedé parado, com os braços colados no corpo; a Debinha a dois passos dele. A Helena à esquerda. | Helena `apresentar`; Dedé criança `repouso` | quintal | situar |
+| 2 | “Ele só pode pular quando a Debinha toca no ombro dele.” | próximo | O ombro do Dedé ganha um contorno claro. | Helena `apontar-d` | Dedé e Debinha | o combinado |
+| 3 | “toca… e ele pula!” | próximo | A Debinha encosta a mão no ombro dele. Só depois do toque o Dedé pula e volta ao chão. | Debinha criança `apontar-e`; Dedé criança `maos-ao-alto` | quintal e Helena | ação e resultado |
+| 4 | “Aqui eu só pulo quando alguém toca!” | próximo | O Dedé fala, já parado de novo. | Dedé criança fala | Debinha | dizer o combinado do jeito dele |
+| 5 | “O que ele faz?” | conjunto | A Debinha dá um passo para trás. Ninguém toca em ninguém. **Pausa de 3 s.** | Helena `escuta` | todos | prever |
+| 6 | “Fica parado, esperando.” | conjunto | O Dedé segue parado e pisca. | Helena `apresentar` | quintal | síntese |
+| 7 | “O gato do jogo também está esperando um toque.” | próximo | Corte para o palco do jogo: o gato parado na praia. | só a voz da Helena | gato | levar a ideia para o jogo |
+| 8 | “O que será que ele faz?” | próximo | A bandeira verde pulsa e, depois, o gato pulsa. Ele não se mexe. **Pausa de 2 s.** | Helena `escuta` | gato | passar a vez |
+
+**Voz do Dedé:** “Aqui eu só pulo quando alguém toca!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+
+**Termina em:** gato parado na praia, esperando o toque.
+
+**Acervo usado:** `palco-praia`, `gato`, `bandeira-verde`.
+
+## Clipe criacao-de-jogos-faisca-a02-p02 · Tocou, pulou
+
+Duração estimada: 52 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “Eu toco no gato, e nada.” | próximo | A mão de criança toca no gato do palco. Ele continua parado. A mão toca de novo, e nada. | Helena `duvida` | gato | abrir a questão |
+| 2 | “O que está faltando?” | conjunto | A câmera abre: a mesa de montar está vazia. **Pausa de 2 s.** | Helena `escuta` | Estúdio | procurar |
+| 3 | “Ele fica na gaveta amarela, a da bandeira, e tem uma mãozinha.” | conjunto | A mão toca na gaveta amarela; ela abre e o bloco da mãozinha ganha um contorno. | só a voz da Helena | palco | onde procurar |
+| 4 | “ele vai para a mesa.” | próximo | A mão toca; o Ao tocar vai para a mesa. | só a voz da Helena | gavetas | encaixe |
+| 5 | “o gato já está nele.” | detalhe | O gatinho dentro do bloco e o gato do palco pulsam juntos. | só a voz da Helena | mesa | ligar bloco e personagem |
+| 6 | “Ele encaixa embaixo da mãozinha.” | próximo | A gaveta azul abre, a mão toca no Pular e ele encaixa embaixo do Ao tocar. | só a voz da Helena | bloco Ao tocar | encaixe |
+| 7 | “O gato vai pular agora ou vai esperar?” | conjunto | Blocos montados e gato parado. Nada se mexe. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
+| 8 | “Agora é com você!” | conjunto | A Helena volta ao lado do Estúdio; a mesa fica vazia, como no jogo da criança. | Helena `apresentar` | palco | passar a vez |
+
+**Termina em:** mesa vazia, gaveta amarela pulsando de leve e gato parado.
+
+**Acervo usado:** `gaveta-quando`, `gaveta-mover`, `bloco-ao-tocar`, `bloco-pular`, `mao-crianca`, `palco-praia`, `gato`, `bandeira-verde`.
+
+## Clipe criacao-de-jogos-faisca-a02-p03 · Tocou, fez um som
+
+Duração estimada: 44 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “Tocou, pulou!” | conjunto | O Estúdio com Ao tocar e Pular. A mão toca no gato, e ele pula. | Helena `comemorar` | blocos | retomar |
+| 2 | “uma… duas!” | médio da professora | A Helena bate palma duas vezes, no ritmo da fala, e para. **Pausa de 3 s** para a criança bater. | Helena `palma`; Helena `escuta` | fundo | ouvir o som com o corpo |
+| 3 | “Os sons moram na gaveta rosa,” | conjunto | A mão toca na gaveta rosa, e ela abre. | só a voz da Helena | blocos | onde procurar |
+| 4 | “ele encaixa embaixo do Pular.” | próximo | O espaço embaixo do Pular pulsa. A mão toca no Som, e ele encaixa ali. | só a voz da Helena | Ao tocar e Pular | encaixe |
+| 5 | “agora são duas coisas.” | detalhe | O Pular acende e fica aceso; depois o Som acende. Contados um a um. | só a voz da Helena | bloco Ao tocar | um toque, duas respostas |
+| 6 | “Que duas coisas o gato vai fazer quando você tocar nele?” | conjunto | Os destaques apagam e o gato espera. **Pausa de 3 s.** Nenhum som toca. | Helena `escuta` | tudo | prever |
+| 7 | “Agora é com você!” | conjunto | A Helena volta. O Som some da mesa: ficam o Ao tocar e o Pular. | Helena `apresentar` | palco | passar a vez |
+
+**Termina em:** Ao tocar e Pular na mesa, espaço vazio embaixo pulsando e gato parado.
+
+**Acervo usado:** `gaveta-som`, `bloco-ao-tocar`, `bloco-pular`, `bloco-som`, `mao-crianca`, `palco-praia`, `gato`.
+
+## Clipe criacao-de-jogos-faisca-a02-p04 · A resposta é sua
+
+Duração estimada: 56 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estudio-cena-viva`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “Que cara você faz? Mostra para mim!” | médio da professora | A Helena se aproxima da câmera e espera. **Pausa de 4 s.** | Helena `escuta` | fundo | reconhecer o que sente |
+| 2 | “Eu faço assim: surpresa!” | médio da professora | A Helena abre os olhos e a boca. | Helena `surpresa` | fundo | mostrar um jeito |
+| 3 | “As carinhas moram na gaveta roxa.” | conjunto | O Estúdio entra. A mão toca na gaveta roxa, e o bloco da Carinha aparece. | só a voz da Helena | blocos | onde procurar |
+| 4 | “Tem feliz, triste, brava e surpresa.” | detalhe | O menu das carinhas; cada uma acende quando é falada. Nenhuma fica escolhida. | só a voz da Helena | menu | conhecer as opções |
+| 5 | “aparecem outros sons: o sino e o bicho.” | detalhe | O menu dos sons; a palma, o sino e o bicho, com o desenho de cada um. Nenhum som toca. | só a voz da Helena | menu | conhecer as opções |
+| 6 | “Posso escolher qualquer um?” | conjunto | O Zappy chega voando perto da Helena, longe dos menus, e pergunta. | Zappy fala | menus | a pergunta que a criança faria |
+| 7 | “como vai ficar quando você tocar nele?” | conjunto | O gato parado no palco, sem carinha nova. **Pausa de 3 s.** | Helena `escuta`; Zappy `pensando` | tudo | escolher |
+| 8 | “Agora é com você!” | conjunto | As gavetas rosa e roxa pulsam, uma de cada vez. | Helena `apresentar` | blocos | passar a vez |
+
+**Voz do Zappy:** “Posso escolher qualquer um?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+
+**Termina em:** gavetas rosa e roxa à vista, nenhum som nem carinha escolhidos e gato parado.
+
+**Acervo usado:** `gaveta-jeito`, `bloco-ao-tocar`, `bloco-pular`, `bloco-som`, `bloco-carinha`, `menu-de-sons`, `menu-de-carinhas`, `mao-crianca`, `gato`.

@@ -1,6 +1,6 @@
 {
   "formatVersion": 2,
-  "projectTools": ["sz_cv_andar", "sz_frame_cv_comecar"],
+  "projectTools": ["sz_cv_estrela", "sz_cv_som", "sz_frame_cv_encostar"],
   "id": "meu-jogo-na-mesa-3d-inicio",
   "name": "Meu jogo na mesa 3D",
   "createdAt": 1796644800000,
@@ -9,7 +9,7 @@
   "files": {
     "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Meu jogo na mesa 3D</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
     "style.css": "",
-    "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 0, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 1, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 4);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+    "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"encostar\",\n        quem: \"pronta:gato\",\n        com: [\"pronta:estrela\"],\n        fazer: function (eu) {\n          eu.estrela();\n          eu.som(\"sino\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
   },
   "extraFiles": [],
   "assets": [],
@@ -27,26 +27,31 @@
             "elenco": [
               {
                 "quem": "pronta:gato",
-                "coluna": 0,
+                "coluna": 1,
                 "linha": 1
               },
               {
                 "quem": "pronta:estrela",
-                "coluna": 1,
+                "coluna": 3,
                 "linha": 1
               }
             ]
           },
           "scripts": [
             {
-              "quando": "comecar",
+              "quando": "encostar",
               "quem": "pronta:gato",
-              "com": [],
+              "com": ["pronta:estrela"],
               "body": [
                 {
                   "type": "cv:command",
-                  "method": "andar",
-                  "args": ["direita", "4"]
+                  "method": "estrela",
+                  "args": []
+                },
+                {
+                  "type": "cv:command",
+                  "method": "som",
+                  "args": ["sino"]
                 }
               ]
             }
@@ -69,12 +74,12 @@
       "casas": [
         {
           "quem": "pronta:gato",
-          "coluna": 0,
+          "coluna": 1,
           "linha": 1
         },
         {
           "quem": "pronta:estrela",
-          "coluna": 1,
+          "coluna": 3,
           "linha": 1
         }
       ]
@@ -83,16 +88,22 @@
       "languageVersion": 0,
       "blocks": [
         {
-          "type": "sz_frame_cv_comecar",
+          "type": "sz_frame_cv_encostar",
           "fields": {
-            "QUEM": "pronta:gato"
+            "QUEM": "pronta:gato",
+            "EM": "pronta:estrela"
           },
           "next": {
             "block": {
-              "type": "sz_cv_andar",
-              "fields": {
-                "SETA": "direita",
-                "CASAS": "4"
+              "type": "sz_cv_estrela",
+              "fields": {},
+              "next": {
+                "block": {
+                  "type": "sz_cv_som",
+                  "fields": {
+                    "SOM": "sino"
+                  }
+                }
               }
             }
           },

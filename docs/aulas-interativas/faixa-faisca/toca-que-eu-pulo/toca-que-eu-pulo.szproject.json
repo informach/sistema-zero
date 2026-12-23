@@ -1,14 +1,7 @@
 {
   "formatVersion": 2,
-  "projectTools": [
-    "sz_cv_andar",
-    "sz_cv_cara",
-    "sz_cv_pular",
-    "sz_cv_som",
-    "sz_frame_cv_comecar",
-    "sz_frame_cv_tocar"
-  ],
-  "id": "toca-que-eu-pulo",
+  "projectTools": ["sz_cv_cara", "sz_cv_pular", "sz_cv_som", "sz_frame_cv_tocar"],
+  "id": "toca-que-eu-pulo-etapa-3",
   "name": "Toca que eu pulo",
   "createdAt": 1796644800000,
   "updatedAt": 1796644800000,
@@ -16,7 +9,7 @@
   "files": {
     "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Toca que eu pulo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
     "style.css": "",
-    "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 2);\n          eu.pular();\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"palma\");\n          eu.cara(\"feliz\");\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+    "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 2, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.pular();\n          eu.som(\"bicho\");\n          eu.cara(\"surpreso\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
   },
   "extraFiles": [],
   "assets": [],
@@ -34,29 +27,12 @@
             "elenco": [
               {
                 "quem": "pronta:gato",
-                "coluna": 1,
+                "coluna": 2,
                 "linha": 2
               }
             ]
           },
           "scripts": [
-            {
-              "quando": "comecar",
-              "quem": "pronta:gato",
-              "com": [],
-              "body": [
-                {
-                  "type": "cv:command",
-                  "method": "andar",
-                  "args": ["direita", "2"]
-                },
-                {
-                  "type": "cv:command",
-                  "method": "pular",
-                  "args": []
-                }
-              ]
-            },
             {
               "quando": "tocar",
               "quem": "pronta:gato",
@@ -64,18 +40,18 @@
               "body": [
                 {
                   "type": "cv:command",
+                  "method": "pular",
+                  "args": []
+                },
+                {
+                  "type": "cv:command",
                   "method": "som",
-                  "args": ["palma"]
+                  "args": ["bicho"]
                 },
                 {
                   "type": "cv:command",
                   "method": "cara",
-                  "args": ["feliz"]
-                },
-                {
-                  "type": "cv:command",
-                  "method": "pular",
-                  "args": []
+                  "args": ["surpreso"]
                 }
               ]
             }
@@ -98,7 +74,7 @@
       "casas": [
         {
           "quem": "pronta:gato",
-          "coluna": 1,
+          "coluna": 2,
           "linha": 2
         }
       ]
@@ -107,56 +83,33 @@
       "languageVersion": 0,
       "blocks": [
         {
-          "type": "sz_frame_cv_comecar",
-          "fields": {
-            "QUEM": "pronta:gato"
-          },
-          "next": {
-            "block": {
-              "type": "sz_cv_andar",
-              "fields": {
-                "SETA": "direita",
-                "CASAS": "2"
-              },
-              "next": {
-                "block": {
-                  "type": "sz_cv_pular",
-                  "fields": {}
-                }
-              }
-            }
-          },
-          "x": 32,
-          "y": 32
-        },
-        {
           "type": "sz_frame_cv_tocar",
           "fields": {
             "QUEM": "pronta:gato"
           },
           "next": {
             "block": {
-              "type": "sz_cv_som",
-              "fields": {
-                "SOM": "palma"
-              },
+              "type": "sz_cv_pular",
+              "fields": {},
               "next": {
                 "block": {
-                  "type": "sz_cv_cara",
+                  "type": "sz_cv_som",
                   "fields": {
-                    "CARA": "feliz"
+                    "SOM": "bicho"
                   },
                   "next": {
                     "block": {
-                      "type": "sz_cv_pular",
-                      "fields": {}
+                      "type": "sz_cv_cara",
+                      "fields": {
+                        "CARA": "surpreso"
+                      }
                     }
                   }
                 }
               }
             }
           },
-          "x": 392,
+          "x": 32,
           "y": 32
         }
       ]

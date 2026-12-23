@@ -5,24 +5,24 @@
   "title": "O caminho da estrela",
   "blocks": [
     {
-      "key": "video-abertura",
-      "plannedVideo": "Título: O caminho até a estrela\n\nMostrar o gato num canto e a estrela no outro. Contar as casas com o dedo: quatro para a direita, três para cima. Mostrar que o mesmo lugar pode ser alcançado por outro caminho (primeiro para cima, depois para a direita). Convidar a tocar na bandeira e depois no gato do jogo pronto.\n\nVídeo curto, só com figuras na tela (a faixa Faísca ainda não lê): mostrar o gesto e o resultado no palco. Gravação e narração com a equipe."
+      "key": "video-parte-1",
+      "plannedVideo": "Título: Um passo de cada vez\n\nOi! Olha a bola da Debinha, lá do outro lado do quintal. Eu vou até lá pisando nos quadrados! Vai, Debinha! A gente conta os passos. Para o lado, um… para o lado, dois… Ela parou aqui. E agora, para onde ela precisa ir? Aponta com o dedo! Para a frente! Mais um passo… e chegou! Ela não foi de uma vez só. Foi um quadrado de cada vez, olhando onde estava. No jogo, o gato vai até a estrela do mesmo jeito. Toque na bandeira verde e siga o caminho dele com o dedo.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a03-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faixa-faisca/producao-flat2d/o-caminho-da-estrela.storyboard.md."
     },
     {
-      "key": "ponte-abertura",
+      "key": "ponte-parte-1",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Sua vez! Toque na bandeira e siga o caminho do gato com o dedo."
+        "text": "Sua vez! Toque na bandeira verde e siga o caminho do gato com o dedo."
       }
     },
     {
       "key": "jogo-pronto",
       "content": {
         "kind": "interactive",
-        "title": "O caminho até a estrela",
+        "title": "O gato vai até a estrela",
         "required": true,
-        "instructions": "Toque na bandeira e veja o caminho do gato. Toque no gato para ele voltar.",
+        "instructions": "Toque na bandeira verde e siga o caminho do gato com o dedo.",
         "hints": [],
         "activity": {
           "type": "project-play",
@@ -30,9 +30,10 @@
             "formatVersion": 2,
             "projectTools": [
               "sz_cv_andar",
-              "sz_cv_voltar",
+              "sz_cv_cara",
+              "sz_cv_som",
               "sz_frame_cv_comecar",
-              "sz_frame_cv_tocar"
+              "sz_frame_cv_encostar"
             ],
             "id": "o-caminho-da-estrela",
             "name": "O caminho da estrela",
@@ -42,7 +43,7 @@
             "files": {
               "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O caminho da estrela</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
               "style.css": "",
-              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 0, linha: 3 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 0 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 4);\n          eu.andar(\"cima\", 3);\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.voltar();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 2, linha: 3 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 1);\n          eu.andar(\"cima\", 1);\n          eu.andar(\"cima\", 1);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:gato\",\n        com: [\"pronta:estrela\"],\n        fazer: function (eu) {\n          eu.som(\"sino\");\n          eu.cara(\"feliz\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
             },
             "extraFiles": [],
             "assets": [],
@@ -60,13 +61,13 @@
                       "elenco": [
                         {
                           "quem": "pronta:gato",
-                          "coluna": 0,
+                          "coluna": 2,
                           "linha": 3
                         },
                         {
                           "quem": "pronta:estrela",
-                          "coluna": 4,
-                          "linha": 0
+                          "coluna": 3,
+                          "linha": 1
                         }
                       ]
                     },
@@ -79,24 +80,34 @@
                           {
                             "type": "cv:command",
                             "method": "andar",
-                            "args": ["direita", "4"]
+                            "args": ["direita", "1"]
                           },
                           {
                             "type": "cv:command",
                             "method": "andar",
-                            "args": ["cima", "3"]
+                            "args": ["cima", "1"]
+                          },
+                          {
+                            "type": "cv:command",
+                            "method": "andar",
+                            "args": ["cima", "1"]
                           }
                         ]
                       },
                       {
-                        "quando": "tocar",
+                        "quando": "encostar",
                         "quem": "pronta:gato",
-                        "com": [],
+                        "com": ["pronta:estrela"],
                         "body": [
                           {
                             "type": "cv:command",
-                            "method": "voltar",
-                            "args": []
+                            "method": "som",
+                            "args": ["sino"]
+                          },
+                          {
+                            "type": "cv:command",
+                            "method": "cara",
+                            "args": ["feliz"]
                           }
                         ]
                       }
@@ -119,13 +130,13 @@
                 "casas": [
                   {
                     "quem": "pronta:gato",
-                    "coluna": 0,
+                    "coluna": 2,
                     "linha": 3
                   },
                   {
                     "quem": "pronta:estrela",
-                    "coluna": 4,
-                    "linha": 0
+                    "coluna": 3,
+                    "linha": 1
                   }
                 ]
               },
@@ -142,14 +153,23 @@
                         "type": "sz_cv_andar",
                         "fields": {
                           "SETA": "direita",
-                          "CASAS": "4"
+                          "CASAS": "1"
                         },
                         "next": {
                           "block": {
                             "type": "sz_cv_andar",
                             "fields": {
                               "SETA": "cima",
-                              "CASAS": "3"
+                              "CASAS": "1"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_cv_andar",
+                                "fields": {
+                                  "SETA": "cima",
+                                  "CASAS": "1"
+                                }
+                              }
                             }
                           }
                         }
@@ -159,18 +179,29 @@
                     "y": 32
                   },
                   {
-                    "type": "sz_frame_cv_tocar",
+                    "type": "sz_frame_cv_encostar",
                     "fields": {
-                      "QUEM": "pronta:gato"
+                      "QUEM": "pronta:gato",
+                      "EM": "pronta:estrela"
                     },
                     "next": {
                       "block": {
-                        "type": "sz_cv_voltar",
-                        "fields": {}
+                        "type": "sz_cv_som",
+                        "fields": {
+                          "SOM": "sino"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "sz_cv_cara",
+                            "fields": {
+                              "CARA": "feliz"
+                            }
+                          }
+                        }
                       }
                     },
-                    "x": 392,
-                    "y": 32
+                    "x": 32,
+                    "y": 444
                   }
                 ]
               },
@@ -194,15 +225,46 @@
       }
     },
     {
-      "key": "video-montagem",
-      "plannedVideo": "Título: Monte o seu\n\nMontagem guiada: 1) gaveta Quando, bandeira no espaço vazio. 2) Gaveta Mover: andar, seta para a direita e 4 casas; tocar na bandeira e contar. 3) Outro andar, seta para cima e 3 casas; tocar e ver o gato chegar na estrela. 4) Gaveta Quando: mão tocando, com o gato; gaveta Mover: voltar ao começo (a casinha). 5) Tocar no gato: ele volta. Mostrar um caminho que falha (3 casas em vez de 4) e corrigir. 6) Verificar projeto, Objetivo cumprido!, Enviar meu projeto e Enviar.\n\nFuncionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente. Depois, clique em Enviar meu projeto e confirme em Enviar. Gravação e narração com a equipe."
+      "key": "conheca-botoes",
+      "content": {
+        "kind": "conheca",
+        "tema": "botoes"
+      }
     },
     {
-      "key": "ponte-montagem",
+      "key": "video-parte-2",
+      "plannedVideo": "Título: Uma casa de cada vez\n\nA estrela está ali, e o gato está aqui. Você vai levar o gato até ela! O Começar já está na mesa. Na gaveta azul, eu toco no Andar. A setinha aponta para este lado, e é para lá que o gato vai. Vou tocar na bandeira verde para ver. Uma casa… e parou. Olha onde ele está. Já chegou embaixo da estrela? Ainda não! Falta mais um pouquinho. Tudo bem: agora eu sei onde ele parou. Agora é com você! Ponha um Andar e toque na bandeira verde. Se faltar, ponha mais um. Quando o gato parar embaixo da estrela, toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a03-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faixa-faisca/producao-flat2d/o-caminho-da-estrela.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-2",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Agora leve o seu gato até a estrela! Conte as casas antes de escolher."
+        "text": "Ponha um Andar e toque na bandeira verde. Ele parou longe? Ponha mais um! Funcionou? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "video-parte-3",
+      "plannedVideo": "Título: A seta que sobe\n\nO gato está bem embaixo da estrela. Falta tão pouco! Para onde ele precisa ir agora? Aponta com o dedo! Para cima! Primeiro, eu ponho mais um Andar no fim da fila. Só que a setinha dele aponta para o lado. Eu toco na setinha, e aparecem as outras. Escolho a que aponta para cima. Repare: eu mudei só um bloco. Os outros continuam iguais. Será que agora ele chega? Escuta com atenção: quando ele encosta na estrela, toca um sino. Agora é com você! Ponha mais um Andar e mude a setinha dele. Depois, toque na bandeira verde. Ouviu o sino? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a03-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faixa-faisca/producao-flat2d/o-caminho-da-estrela.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-3",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Ponha mais um Andar e mude a setinha dele para cima. Funcionou? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "video-parte-4",
+      "plannedVideo": "Título: Outro caminho\n\nSerá que só tem um caminho até a bola da Debinha? Antes, ela foi para o lado, para o lado e para a frente. Agora ela vai primeiro para a frente. E depois? Para o lado… e para o lado. Chegou também! São dois caminhos diferentes, e os dois chegam na bola. No seu jogo, dá para tentar outro caminho só trocando as setas. Eu toco em uma setinha e escolho outra. Agora é com você! Mude as setas e toque na bandeira verde. O gato não chegou? Olhe onde ele parou e mude mais uma. Quando ouvir o sino, toque em Enviar meu projeto e, depois, em Enviar.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a03-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faixa-faisca/producao-flat2d/o-caminho-da-estrela.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-4",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Mude as setas e tente outro caminho até a estrela. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
       }
     },
     {
@@ -214,10 +276,21 @@
         "level": "iniciante-2d",
         "allowedModes": ["blocks"],
         "allowLevelReveal": false,
-        "allowBlocks": ["sz_cv_andar", "sz_cv_voltar", "sz_frame_cv_comecar", "sz_frame_cv_tocar"],
+        "allowBlocks": [
+          "sz_cv_andar",
+          "sz_cv_cara",
+          "sz_cv_som",
+          "sz_frame_cv_comecar",
+          "sz_frame_cv_encostar"
+        ],
         "initialProject": {
           "formatVersion": 2,
-          "projectTools": [],
+          "projectTools": [
+            "sz_cv_cara",
+            "sz_cv_som",
+            "sz_frame_cv_comecar",
+            "sz_frame_cv_encostar"
+          ],
           "id": "o-caminho-da-estrela-inicio",
           "name": "O caminho da estrela",
           "createdAt": 1796644800000,
@@ -226,7 +299,7 @@
           "files": {
             "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O caminho da estrela</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
             "style.css": "",
-            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 0, linha: 3 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 0 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:gato\",\n        com: [\"pronta:estrela\"],\n        fazer: function (eu) {\n          eu.som(\"sino\");\n          eu.cara(\"feliz\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
           },
           "extraFiles": [],
           "assets": [],
@@ -244,17 +317,41 @@
                     "elenco": [
                       {
                         "quem": "pronta:gato",
-                        "coluna": 0,
-                        "linha": 3
+                        "coluna": 1,
+                        "linha": 2
                       },
                       {
                         "quem": "pronta:estrela",
-                        "coluna": 4,
-                        "linha": 0
+                        "coluna": 3,
+                        "linha": 1
                       }
                     ]
                   },
-                  "scripts": []
+                  "scripts": [
+                    {
+                      "quando": "comecar",
+                      "quem": "pronta:gato",
+                      "com": [],
+                      "body": []
+                    },
+                    {
+                      "quando": "encostar",
+                      "quem": "pronta:gato",
+                      "com": ["pronta:estrela"],
+                      "body": [
+                        {
+                          "type": "cv:command",
+                          "method": "som",
+                          "args": ["sino"]
+                        },
+                        {
+                          "type": "cv:command",
+                          "method": "cara",
+                          "args": ["feliz"]
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "events": [],
@@ -273,19 +370,53 @@
               "casas": [
                 {
                   "quem": "pronta:gato",
-                  "coluna": 0,
-                  "linha": 3
+                  "coluna": 1,
+                  "linha": 2
                 },
                 {
                   "quem": "pronta:estrela",
-                  "coluna": 4,
-                  "linha": 0
+                  "coluna": 3,
+                  "linha": 1
                 }
               ]
             },
             "blocks": {
               "languageVersion": 0,
-              "blocks": []
+              "blocks": [
+                {
+                  "type": "sz_frame_cv_comecar",
+                  "fields": {
+                    "QUEM": "pronta:gato"
+                  },
+                  "x": 32,
+                  "y": 32
+                },
+                {
+                  "type": "sz_frame_cv_encostar",
+                  "fields": {
+                    "QUEM": "pronta:gato",
+                    "EM": "pronta:estrela"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "sz_cv_som",
+                      "fields": {
+                        "SOM": "sino"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_cara",
+                          "fields": {
+                            "CARA": "feliz"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "x": 32,
+                  "y": 444
+                }
+              ]
             },
             "szBehaviorAreasVersion": 7
           },
@@ -300,9 +431,14 @@
         "projectExamples": {
           "version": 1,
           "examples": {
-            "cea00004-0000-4000-8000-000000000001": {
+            "cea00004-0000-4000-8000-000000000011": {
               "formatVersion": 2,
-              "projectTools": [],
+              "projectTools": [
+                "sz_cv_cara",
+                "sz_cv_som",
+                "sz_frame_cv_comecar",
+                "sz_frame_cv_encostar"
+              ],
               "id": "o-caminho-da-estrela-inicio",
               "name": "O caminho da estrela",
               "createdAt": 1796644800000,
@@ -311,7 +447,7 @@
               "files": {
                 "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O caminho da estrela</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
                 "style.css": "",
-                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 0, linha: 3 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 0 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:gato\",\n        com: [\"pronta:estrela\"],\n        fazer: function (eu) {\n          eu.som(\"sino\");\n          eu.cara(\"feliz\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
               },
               "extraFiles": [],
               "assets": [],
@@ -329,100 +465,13 @@
                         "elenco": [
                           {
                             "quem": "pronta:gato",
-                            "coluna": 0,
-                            "linha": 3
+                            "coluna": 1,
+                            "linha": 2
                           },
                           {
                             "quem": "pronta:estrela",
-                            "coluna": 4,
-                            "linha": 0
-                          }
-                        ]
-                      },
-                      "scripts": []
-                    }
-                  ],
-                  "events": [],
-                  "loops": []
-                },
-                "extensions": [
-                  {
-                    "extensionId": "cena-viva"
-                  }
-                ]
-              },
-              "blocksState": {
-                "szCenaViva": {
-                  "palco": "2d",
-                  "inicio": "pronta:floresta",
-                  "casas": [
-                    {
-                      "quem": "pronta:gato",
-                      "coluna": 0,
-                      "linha": 3
-                    },
-                    {
-                      "quem": "pronta:estrela",
-                      "coluna": 4,
-                      "linha": 0
-                    }
-                  ]
-                },
-                "blocks": {
-                  "languageVersion": 0,
-                  "blocks": []
-                },
-                "szBehaviorAreasVersion": 7
-              },
-              "installedExtensions": [
-                {
-                  "id": "cena-viva",
-                  "version": "0.2.0",
-                  "installedAt": 1796644800000
-                }
-              ]
-            },
-            "cea00004-0000-4000-8000-000000000002": {
-              "formatVersion": 2,
-              "projectTools": [
-                "sz_cv_andar",
-                "sz_cv_voltar",
-                "sz_frame_cv_comecar",
-                "sz_frame_cv_tocar"
-              ],
-              "id": "o-caminho-da-estrela",
-              "name": "O caminho da estrela",
-              "createdAt": 1796644800000,
-              "updatedAt": 1796644800000,
-              "mode": "blocks",
-              "files": {
-                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O caminho da estrela</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
-                "style.css": "",
-                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 0, linha: 3 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 0 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 4);\n          eu.andar(\"cima\", 3);\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.voltar();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
-              },
-              "extraFiles": [],
-              "assets": [],
-              "ir": {
-                "version": 2,
-                "html": [],
-                "css": [],
-                "behavior": {
-                  "start": [
-                    {
-                      "type": "cv:scene",
-                      "stage": {
-                        "palco": "2d",
-                        "inicio": "pronta:floresta",
-                        "elenco": [
-                          {
-                            "quem": "pronta:gato",
-                            "coluna": 0,
-                            "linha": 3
-                          },
-                          {
-                            "quem": "pronta:estrela",
-                            "coluna": 4,
-                            "linha": 0
+                            "coluna": 3,
+                            "linha": 1
                           }
                         ]
                       },
@@ -431,28 +480,22 @@
                           "quando": "comecar",
                           "quem": "pronta:gato",
                           "com": [],
+                          "body": []
+                        },
+                        {
+                          "quando": "encostar",
+                          "quem": "pronta:gato",
+                          "com": ["pronta:estrela"],
                           "body": [
                             {
                               "type": "cv:command",
-                              "method": "andar",
-                              "args": ["direita", "4"]
+                              "method": "som",
+                              "args": ["sino"]
                             },
                             {
                               "type": "cv:command",
-                              "method": "andar",
-                              "args": ["cima", "3"]
-                            }
-                          ]
-                        },
-                        {
-                          "quando": "tocar",
-                          "quem": "pronta:gato",
-                          "com": [],
-                          "body": [
-                            {
-                              "type": "cv:command",
-                              "method": "voltar",
-                              "args": []
+                              "method": "cara",
+                              "args": ["feliz"]
                             }
                           ]
                         }
@@ -475,13 +518,170 @@
                   "casas": [
                     {
                       "quem": "pronta:gato",
-                      "coluna": 0,
-                      "linha": 3
+                      "coluna": 1,
+                      "linha": 2
                     },
                     {
                       "quem": "pronta:estrela",
-                      "coluna": 4,
-                      "linha": 0
+                      "coluna": 3,
+                      "linha": 1
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:gato"
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_encostar",
+                      "fields": {
+                        "QUEM": "pronta:gato",
+                        "EM": "pronta:estrela"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_som",
+                          "fields": {
+                            "SOM": "sino"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_cara",
+                              "fields": {
+                                "CARA": "feliz"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 444
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "cea00004-0000-4000-8000-000000000012": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_andar",
+                "sz_cv_cara",
+                "sz_cv_som",
+                "sz_frame_cv_comecar",
+                "sz_frame_cv_encostar"
+              ],
+              "id": "o-caminho-da-estrela-etapa-1",
+              "name": "O caminho da estrela",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O caminho da estrela</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 1);\n          eu.andar(\"direita\", 1);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:gato\",\n        com: [\"pronta:estrela\"],\n        fazer: function (eu) {\n          eu.som(\"sino\");\n          eu.cara(\"feliz\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:floresta",
+                        "elenco": [
+                          {
+                            "quem": "pronta:gato",
+                            "coluna": 1,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 3,
+                            "linha": 1
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:gato",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "1"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "1"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "encostar",
+                          "quem": "pronta:gato",
+                          "com": ["pronta:estrela"],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["sino"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "cara",
+                              "args": ["feliz"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:floresta",
+                  "casas": [
+                    {
+                      "quem": "pronta:gato",
+                      "coluna": 1,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 3,
+                      "linha": 1
                     }
                   ]
                 },
@@ -498,14 +698,14 @@
                           "type": "sz_cv_andar",
                           "fields": {
                             "SETA": "direita",
-                            "CASAS": "4"
+                            "CASAS": "1"
                           },
                           "next": {
                             "block": {
                               "type": "sz_cv_andar",
                               "fields": {
-                                "SETA": "cima",
-                                "CASAS": "3"
+                                "SETA": "direita",
+                                "CASAS": "1"
                               }
                             }
                           }
@@ -515,18 +715,407 @@
                       "y": 32
                     },
                     {
-                      "type": "sz_frame_cv_tocar",
+                      "type": "sz_frame_cv_encostar",
+                      "fields": {
+                        "QUEM": "pronta:gato",
+                        "EM": "pronta:estrela"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_som",
+                          "fields": {
+                            "SOM": "sino"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_cara",
+                              "fields": {
+                                "CARA": "feliz"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 444
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "cea00004-0000-4000-8000-000000000013": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_andar",
+                "sz_cv_cara",
+                "sz_cv_som",
+                "sz_frame_cv_comecar",
+                "sz_frame_cv_encostar"
+              ],
+              "id": "o-caminho-da-estrela-etapa-2",
+              "name": "O caminho da estrela",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O caminho da estrela</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 1);\n          eu.andar(\"direita\", 1);\n          eu.andar(\"cima\", 1);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:gato\",\n        com: [\"pronta:estrela\"],\n        fazer: function (eu) {\n          eu.som(\"sino\");\n          eu.cara(\"feliz\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:floresta",
+                        "elenco": [
+                          {
+                            "quem": "pronta:gato",
+                            "coluna": 1,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 3,
+                            "linha": 1
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:gato",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "1"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "1"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["cima", "1"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "encostar",
+                          "quem": "pronta:gato",
+                          "com": ["pronta:estrela"],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["sino"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "cara",
+                              "args": ["feliz"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:floresta",
+                  "casas": [
+                    {
+                      "quem": "pronta:gato",
+                      "coluna": 1,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 3,
+                      "linha": 1
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
                       "fields": {
                         "QUEM": "pronta:gato"
                       },
                       "next": {
                         "block": {
-                          "type": "sz_cv_voltar",
-                          "fields": {}
+                          "type": "sz_cv_andar",
+                          "fields": {
+                            "SETA": "direita",
+                            "CASAS": "1"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_andar",
+                              "fields": {
+                                "SETA": "direita",
+                                "CASAS": "1"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_cv_andar",
+                                  "fields": {
+                                    "SETA": "cima",
+                                    "CASAS": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
                         }
                       },
-                      "x": 392,
+                      "x": 32,
                       "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_encostar",
+                      "fields": {
+                        "QUEM": "pronta:gato",
+                        "EM": "pronta:estrela"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_som",
+                          "fields": {
+                            "SOM": "sino"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_cara",
+                              "fields": {
+                                "CARA": "feliz"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 444
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "cea00004-0000-4000-8000-000000000014": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_andar",
+                "sz_cv_cara",
+                "sz_cv_som",
+                "sz_frame_cv_comecar",
+                "sz_frame_cv_encostar"
+              ],
+              "id": "o-caminho-da-estrela-etapa-3",
+              "name": "O caminho da estrela",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O caminho da estrela</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"cima\", 1);\n          eu.andar(\"direita\", 1);\n          eu.andar(\"direita\", 1);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:gato\",\n        com: [\"pronta:estrela\"],\n        fazer: function (eu) {\n          eu.som(\"sino\");\n          eu.cara(\"feliz\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:floresta",
+                        "elenco": [
+                          {
+                            "quem": "pronta:gato",
+                            "coluna": 1,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 3,
+                            "linha": 1
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:gato",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["cima", "1"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "1"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "1"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "encostar",
+                          "quem": "pronta:gato",
+                          "com": ["pronta:estrela"],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["sino"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "cara",
+                              "args": ["feliz"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:floresta",
+                  "casas": [
+                    {
+                      "quem": "pronta:gato",
+                      "coluna": 1,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 3,
+                      "linha": 1
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:gato"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_andar",
+                          "fields": {
+                            "SETA": "cima",
+                            "CASAS": "1"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_andar",
+                              "fields": {
+                                "SETA": "direita",
+                                "CASAS": "1"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_cv_andar",
+                                  "fields": {
+                                    "SETA": "direita",
+                                    "CASAS": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_encostar",
+                      "fields": {
+                        "QUEM": "pronta:gato",
+                        "EM": "pronta:estrela"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_som",
+                          "fields": {
+                            "SOM": "sino"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_cara",
+                              "fields": {
+                                "CARA": "feliz"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 444
                     }
                   ]
                 },
@@ -542,9 +1131,17 @@
             }
           },
           "sections": {
-            "monte-o-seu": {
-              "entryExampleId": "cea00004-0000-4000-8000-000000000001",
-              "solutionExampleId": "cea00004-0000-4000-8000-000000000002"
+            "primeiro-passo": {
+              "entryExampleId": "cea00004-0000-4000-8000-000000000011",
+              "solutionExampleId": "cea00004-0000-4000-8000-000000000012"
+            },
+            "segundo-passo": {
+              "entryExampleId": "cea00004-0000-4000-8000-000000000012",
+              "solutionExampleId": "cea00004-0000-4000-8000-000000000013"
+            },
+            "do-seu-jeito": {
+              "entryExampleId": "cea00004-0000-4000-8000-000000000013",
+              "solutionExampleId": "cea00004-0000-4000-8000-000000000014"
             }
           }
         }
@@ -554,62 +1151,113 @@
   "sections": [
     {
       "key": "conheca-o-jogo",
-      "title": "Conheça o jogo",
+      "title": "Um passo de cada vez",
       "intent": "explanation",
-      "objective": "Leva o personagem até a estrela pelas casas e compara dois caminhos.",
-      "blockKeys": ["video-abertura", "ponte-abertura", "jogo-pronto"],
+      "objective": "Conhecer o jogo e a ideia da aula. Caminho: uma casa de cada vez. Mais de um caminho pode chegar ao mesmo lugar.",
+      "blockKeys": ["video-parte-1", "ponte-parte-1", "jogo-pronto"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-abertura", "jogo-pronto"]
+        "blockIds": ["video-parte-1", "jogo-pronto"]
       }
     },
     {
-      "key": "monte-o-seu",
-      "title": "Monte o seu",
-      "intent": "delivery",
-      "objective": "Montar com os blocos setas, voltar ao começo e enviar.",
-      "blockKeys": ["video-montagem", "ponte-montagem", "projeto"],
+      "key": "primeiro-passo",
+      "title": "Uma casa de cada vez",
+      "intent": "application",
+      "objective": "Pôr blocos Andar até o gato ficar embaixo da estrela.",
+      "blockKeys": ["conheca-botoes", "video-parte-2", "ponte-parte-2"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-montagem", "projeto"],
+        "blockIds": ["video-parte-2"],
         "projectChecks": [
           {
-            "id": "direita",
-            "label": "Faça o gato andar para a direita.",
-            "hint": "No bloco andar, escolha a seta para a direita.",
+            "id": "para-o-lado",
+            "label": "O gato anda para o lado.",
+            "hint": "Abra a gaveta azul e toque no bloco das pegadas. A setinha aponta para a estrela.",
             "rule": {
               "type": "usesBlock",
               "blockType": "sz_cv_andar",
               "fields": {
                 "SETA": "direita"
-              }
+              },
+              "withinBlock": "sz_frame_cv_comecar"
             }
-          },
+          }
+        ]
+      }
+    },
+    {
+      "key": "segundo-passo",
+      "title": "A seta que sobe",
+      "intent": "application",
+      "objective": "Mudar a seta de um Andar para o gato subir até a estrela.",
+      "blockKeys": ["video-parte-3", "ponte-parte-3"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-3"],
+        "projectChecks": [
           {
-            "id": "cima",
-            "label": "Faça o gato andar para cima.",
-            "hint": "No bloco andar, escolha a seta para cima.",
+            "id": "para-cima",
+            "label": "O gato anda para cima.",
+            "hint": "Toque na setinha de um bloco Andar e escolha a que aponta para cima.",
             "rule": {
               "type": "usesBlock",
               "blockType": "sz_cv_andar",
               "fields": {
                 "SETA": "cima"
-              }
+              },
+              "withinBlock": "sz_frame_cv_comecar"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "do-seu-jeito",
+      "title": "Outro caminho",
+      "intent": "delivery",
+      "objective": "Trocar as setas para tentar outro caminho e enviar o jogo.",
+      "blockKeys": ["video-parte-4", "ponte-parte-4", "projeto"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-4", "projeto"],
+        "projectChecks": [
+          {
+            "id": "para-o-lado-no-fim",
+            "label": "O gato anda para o lado.",
+            "hint": "Abra a gaveta azul e toque no bloco das pegadas. A setinha aponta para a estrela.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_andar",
+              "fields": {
+                "SETA": "direita"
+              },
+              "withinBlock": "sz_frame_cv_comecar"
             }
           },
           {
-            "id": "voltar",
-            "label": "Faça o gato voltar ao começo.",
-            "hint": "O bloco da casinha fica na gaveta azul.",
+            "id": "para-cima-no-fim",
+            "label": "O gato anda para cima.",
+            "hint": "Toque na setinha de um bloco Andar e escolha a que aponta para cima.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_voltar"
+              "blockType": "sz_cv_andar",
+              "fields": {
+                "SETA": "cima"
+              },
+              "withinBlock": "sz_frame_cv_comecar"
             }
           }
         ],

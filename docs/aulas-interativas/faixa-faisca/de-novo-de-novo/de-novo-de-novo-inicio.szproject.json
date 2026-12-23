@@ -1,6 +1,6 @@
 {
   "formatVersion": 2,
-  "projectTools": [],
+  "projectTools": ["sz_frame_cv_comecar"],
   "id": "de-novo-de-novo-inicio",
   "name": "De novo, de novo!",
   "createdAt": 1796644800000,
@@ -9,7 +9,7 @@
   "files": {
     "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>De novo, de novo!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
     "style.css": "",
-    "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:peixe\", coluna: 2, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+    "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:sapo\", coluna: 3, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:sapo\",\n        com: [],\n        fazer: function (eu) {\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
   },
   "extraFiles": [],
   "assets": [],
@@ -23,21 +23,23 @@
           "type": "cv:scene",
           "stage": {
             "palco": "2d",
-            "inicio": "pronta:floresta",
+            "inicio": "pronta:lagoa",
             "elenco": [
               {
-                "quem": "pronta:peixe",
-                "coluna": 2,
-                "linha": 1
-              },
-              {
-                "quem": "pronta:estrela",
-                "coluna": 4,
+                "quem": "pronta:sapo",
+                "coluna": 3,
                 "linha": 2
               }
             ]
           },
-          "scripts": []
+          "scripts": [
+            {
+              "quando": "comecar",
+              "quem": "pronta:sapo",
+              "com": [],
+              "body": []
+            }
+          ]
         }
       ],
       "events": [],
@@ -52,23 +54,27 @@
   "blocksState": {
     "szCenaViva": {
       "palco": "2d",
-      "inicio": "pronta:floresta",
+      "inicio": "pronta:lagoa",
       "casas": [
         {
-          "quem": "pronta:peixe",
-          "coluna": 2,
-          "linha": 1
-        },
-        {
-          "quem": "pronta:estrela",
-          "coluna": 4,
+          "quem": "pronta:sapo",
+          "coluna": 3,
           "linha": 2
         }
       ]
     },
     "blocks": {
       "languageVersion": 0,
-      "blocks": []
+      "blocks": [
+        {
+          "type": "sz_frame_cv_comecar",
+          "fields": {
+            "QUEM": "pronta:sapo"
+          },
+          "x": 32,
+          "y": 32
+        }
+      ]
     },
     "szBehaviorAreasVersion": 7
   },

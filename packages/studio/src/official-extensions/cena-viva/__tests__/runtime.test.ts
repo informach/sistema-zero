@@ -577,16 +577,25 @@ describe('código sem o ciclo de vida (escrito à mão)', () => {
 })
 
 describe('o jogo das três estrelas (trilha da Faísca, item 7)', () => {
-  test('a estrela pega pula adiante; o gato a alcança três vezes e comemora', () => {
+  test.each([
+    '',
+    'eu.som("palma");',
+    'eu.som("bicho"); eu.pular();',
+  ])('o andar da estrela vem pronto e a criança põe os blocos embaixo: três estrelas e fim (%s)', (depois) => {
     const api = boot(
       scene(
         [
-          script('comecar', 'pronta:gato', '', 'eu.andar("direita", 4);'),
+          script(
+            'comecar',
+            'pronta:gato',
+            '',
+            'eu.repetir(3, function () { eu.andar("direita", 1); eu.pular(); });',
+          ),
           script(
             'encostar',
             'pronta:estrela',
             '"pronta:gato"',
-            'eu.estrela(); eu.andar("direita", 2);',
+            `eu.andar("direita", 1); eu.estrela(); ${depois}`,
           ),
           script('juntar', 'pronta:gato', '"3"', 'eu.cara("feliz"); eu.fim();'),
         ].join(','),

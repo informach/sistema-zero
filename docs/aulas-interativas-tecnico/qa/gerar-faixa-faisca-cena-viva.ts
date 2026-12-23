@@ -1,12 +1,14 @@
 /**
- * Grava os 7 cursos da trilha "Criação de Jogos · Faísca" feitos na Cena Viva (C7, a parte antes
- * da ligação com a plataforma). A fonte é `faixa-faisca-cena-viva.ts`; o teste
+ * Grava os 7 cursos da trilha "Criação de Jogos · Faísca" feitos na Cena Viva, com os roteiros, as
+ * cenas e os storyboards dos 28 vídeos. As fontes são `faixa-faisca-cena-viva.ts` (as aulas) e
+ * `faixa-faisca-cena-viva-videos.ts` (as falas e as cenas); o teste
  * `faixa-faisca-cena-viva.test.ts` reprova arquivo desatualizado.
  *
  * Uso: bun docs/aulas-interativas-tecnico/qa/gerar-faixa-faisca-cena-viva.ts
  */
+import { execFileSync } from 'node:child_process'
 import { mkdirSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { dirname, resolve } from 'node:path'
 import { PASTA_CURSOS } from './caminhos'
 import {
   APP_DA_FAIXA,
@@ -17,6 +19,7 @@ import {
   readmeDoCurso,
   trilhaDaFaixa,
 } from './faixa-faisca-cena-viva'
+import { arquivosDeProducao } from './faixa-faisca-cena-viva-producao'
 import { formatarJson } from './formatar-json'
 import { gravarArquivo } from './gravar-arquivo'
 
@@ -46,7 +49,17 @@ if (import.meta.main) {
     for (const [nome, texto] of Object.entries(arquivosDoCurso(curso)))
       gravarArquivo(resolve(pasta, nome), texto)
   }
+  const faixa = resolve(PASTA_CURSOS, APP_DA_FAIXA)
+  for (const [nome, texto] of Object.entries(arquivosDeProducao())) {
+    mkdirSync(dirname(resolve(faixa, nome)), { recursive: true })
+    gravarArquivo(resolve(faixa, nome), texto)
+  }
+  // As vozes do Zappy, do Dedé e da Debinha saem das regras comuns a todos os cursos.
+  execFileSync('python', [resolve(faixa, 'producao-flat2d/conferir.py'), '--vozes'], {
+    stdio: 'inherit',
+    windowsHide: true,
+  })
   console.log(
-    `${CURSOS.length} cursos da faixa Faísca e a trilha gravados em docs/aulas-interativas/${APP_DA_FAIXA}.`,
+    `${CURSOS.length} cursos da faixa Faísca, os vídeos e a trilha gravados em docs/aulas-interativas/${APP_DA_FAIXA}.`,
   )
 }

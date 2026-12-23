@@ -1,0 +1,78 @@
+# Meu jogo na mesa 3D
+
+A ideia: Juntar o que já sabe: quando começa, quando encosta e quando toca. · BNCC: EI03CO04, EF01MA12 · Na aula: Monta um jogo na mesa 3D com o que aprendeu nas outras aulas.
+
+Fala: [roteiro](../roteiros/meu-jogo-na-mesa-3d.md). Voz da Helena: [helena-videos.elevenlabs.txt](../vozes/helena-videos.elevenlabs.txt). Acervo, Estúdio em SVG e poses: [README](README.md). Gerado por `gerar-faixa-faisca-cena-viva.ts`; não editar à mão.
+
+## Clipe criacao-de-jogos-faisca-a07-p01 · Perto, longe e em cima
+
+Duração estimada: 50 s (pela fala) · Elenco: Helena · Cenário: `mesa-de-brinquedos`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “Olha a minha mesa:” | conjunto | Uma mesa vista um pouco de cima. O ursinho em cima do livro, o copo ao lado e a bola na outra ponta. A Helena atrás da mesa. | Helena `apresentar` | objetos | situar |
+| 2 | “O ursinho está em cima do livro.” | próximo | O ursinho e o livro acendem juntos; depois o copo e, por fim, a bola. | Helena `apontar-d` | mesa | posição com ponto de referência |
+| 3 | “Olha a bola andando…” | próximo | A bola rola e para ao lado do ursinho. O lugar de onde ela saiu fica marcado. | só a voz da Helena | ursinho, copo e livro | mudar uma coisa só |
+| 4 | “perto ou longe do ursinho?” | próximo | A mesa parada. **Pausa de 3 s.** | Helena `escuta` | tudo | comparar |
+| 5 | “o ursinho nem saiu dali.” | próximo | Um contorno passa pelo ursinho, no mesmo lugar. | Helena `apontar-d` | mesa | síntese |
+| 6 | “É o mesmo gato, a mesma estrela e os mesmos blocos.” | próximo | Corte para o palco da mesa 3D, com a câmera do jogo: o gato e a estrela nas casas. | só a voz da Helena | gato e estrela | reconhecer no palco novo |
+| 7 | “Ele ficou perto ou longe da estrela?” | próximo | A bandeira verde pulsa. O gato não anda. **Pausa de 2 s.** | Helena `escuta` | gato e estrela | passar a vez |
+
+**Termina em:** gato e estrela parados na mesa 3D e bandeira verde pulsando.
+
+**Acervo usado:** `mesa`, `ursinho`, `bola`, `copo`, `livro`, `palco-mesa-3d`, `gato`, `estrela`, `bandeira-verde`.
+
+## Clipe criacao-de-jogos-faisca-a07-p02 · O gato chega à estrela
+
+Duração estimada: 53 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “Este pedaço do jogo já está pronto:” | conjunto | O Estúdio com o palco da mesa 3D. O grupo do Encostar ganha um contorno. | Helena `apontar-d` | palco | mostrar o que já veio pronto |
+| 2 | “Lembra do primeiro bloco?” | médio da professora | A Helena olha para a câmera, com o Estúdio ao fundo. **Pausa de 2 s.** | Helena `escuta` | Estúdio | puxar da memória |
+| 3 | “ele vai para a mesa de montar.” | conjunto | A gaveta amarela abre, a mão toca no Começar e ele vai para o espaço livre, ao lado do grupo pronto. | só a voz da Helena | grupo pronto | encaixe |
+| 4 | “Embaixo dele vai o Andar,” | próximo | A gaveta azul abre, a mão toca no Andar e ele encaixa embaixo do Começar. Só um. | só a voz da Helena | grupo pronto | encaixe |
+| 5 | “De quantos Andar o gato precisa?” | próximo | O palco 3D: as casas entre o gato e a estrela ficam visíveis, sem número. **Pausa de 4 s.** | Helena `escuta` | tudo | contar |
+| 6 | “olhe onde ele parou e ponha mais um.” | médio da professora | A Helena fala com calma, perto da câmera. | Helena `apresentar` | Estúdio | dar segurança para tentar |
+| 7 | “Agora é com você!” | conjunto | O Começar e o Andar somem da mesa; fica o grupo pronto. | Helena `apresentar` | palco | passar a vez |
+
+**Termina em:** grupo do Encostar na mesa, espaço livre ao lado e gato longe da estrela.
+
+**Acervo usado:** `gaveta-quando`, `gaveta-mover`, `bloco-comecar`, `bloco-andar`, `bloco-encostar-pronto`, `mao-crianca`, `palco-mesa-3d`, `gato`, `estrela`.
+
+## Clipe criacao-de-jogos-faisca-a07-p03 · O pulo na mesa
+
+Duração estimada: 40 s (pela fala) · Elenco: Helena, Zappy · Cenário: `estudio-cena-viva`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “O gato chegou na estrela!” | próximo | O palco 3D: o gato na casa da estrela, e uma estrela acesa no placar. | Helena `comemorar` | mesa | retomar |
+| 2 | “Na mesa, ele também sabe pular?” | conjunto | O Zappy chega ao lado da Helena, longe do palco, e pergunta. | Zappy fala | palco | a pergunta que a criança faria |
+| 3 | “o bloco da mãozinha: Ao tocar.” | conjunto | A gaveta amarela abre, a mão toca no Ao tocar e ele vai para a mesa de montar. | só a voz da Helena | os outros grupos | encaixe |
+| 4 | “embaixo dele, o Pular, da gaveta azul.” | próximo | A gaveta azul abre, a mão toca no Pular e ele encaixa. | só a voz da Helena | os outros grupos | encaixe |
+| 5 | “Para onde ele vai? Aponta!” | próximo | O gato parado na mesa 3D. Nenhuma seta. **Pausa de 3 s.** | Helena `escuta`; Zappy `pensando` | tudo | posição no espaço |
+| 6 | “Agora é com você!” | conjunto | O grupo do Ao tocar some da mesa. A Helena volta. | Helena `apresentar` | palco | passar a vez |
+
+**Voz do Zappy:** “Na mesa, ele também sabe pular?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+
+**Termina em:** dois grupos na mesa de montar, espaço livre e gato parado.
+
+**Acervo usado:** `gaveta-quando`, `gaveta-mover`, `bloco-ao-tocar`, `bloco-pular`, `mao-crianca`, `palco-mesa-3d`, `gato`.
+
+## Clipe criacao-de-jogos-faisca-a07-p04 · O jogo é seu
+
+Duração estimada: 54 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “Quando começa, o gato anda.” | conjunto | O Estúdio com os três grupos. Cada grupo acende na sua frase, e o palco mostra o que ele faz. | Helena `apontar-d` | os outros grupos | reconhecer o que já sabe |
+| 2 | “E tudo isso foi você quem montou.” | médio da professora | A Helena perto da câmera, com o Estúdio ao fundo. | Helena `comemorar` | Estúdio | reconhecer a autoria |
+| 3 | “Dá para trocar o som, pôr uma carinha ou fazer o gato pular de novo.” | conjunto | As gavetas rosa, roxa e laranja pulsam, uma em cada ideia. Nada é escolhido. | só a voz da Helena | mesa e palco | abrir possibilidades |
+| 4 | “Conta para quem está perto de você!” | médio da professora | A Helena põe a mão na orelha e escuta. **Pausa de 5 s.** | Helena `escuta` | Estúdio | dizer a própria ideia |
+| 5 | “Mude uma coisa de cada vez e veja como ficou.” | conjunto | A bandeira verde pulsa ao lado dos blocos. | Helena `apresentar` | blocos | como experimentar |
+| 6 | “toque em Enviar meu projeto” | próximo | O botão Enviar meu projeto aparece e pulsa. | Helena `apontar-d` | Estúdio | como terminar |
+| 7 | “Você já fez sete jogos!” | conjunto | Sete cartões entram, um por aula, com o desenho de cada jogo. A Helena comemora. | Helena `comemorar` | cartões que já entraram | fechar o percurso |
+
+**Termina em:** os sete cartões dos jogos lado a lado e a Helena sorrindo para a câmera.
+
+**Acervo usado:** `grupo-comecar`, `grupo-encostar`, `grupo-ao-tocar`, `gavetas`, `palco-mesa-3d`, `gato`, `estrela`, `cartoes-dos-jogos`, `botao-enviar`.

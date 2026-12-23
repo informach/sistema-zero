@@ -3,12 +3,12 @@
   "projectTools": [
     "sz_cv_cara",
     "sz_cv_luz",
-    "sz_cv_mostrar",
+    "sz_cv_pular",
     "sz_frame_cv_acender",
     "sz_frame_cv_comecar",
     "sz_frame_cv_tocar"
   ],
-  "id": "acende-e-apaga",
+  "id": "acende-e-apaga-etapa-3",
   "name": "Acende e apaga",
   "createdAt": 1796644800000,
   "updatedAt": 1796644800000,
@@ -16,7 +16,7 @@
   "files": {
     "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Acende e apaga</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
     "style.css": "",
-    "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:lampada\", coluna: 4, linha: 0 },\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"apagar\");\n          eu.mostrar(\"sumir\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"acender\");\n        },\n      },\n      {\n        quando: \"acender\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.mostrar(\"aparecer\");\n          eu.cara(\"feliz\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+    "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:lampada\", coluna: 4, linha: 1 },\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"apagar\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"acender\");\n        },\n      },\n      {\n        quando: \"acender\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.pular();\n          eu.cara(\"feliz\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
   },
   "extraFiles": [],
   "assets": [],
@@ -35,7 +35,7 @@
               {
                 "quem": "pronta:lampada",
                 "coluna": 4,
-                "linha": 0
+                "linha": 1
               },
               {
                 "quem": "pronta:gato",
@@ -47,18 +47,13 @@
           "scripts": [
             {
               "quando": "comecar",
-              "quem": "pronta:gato",
+              "quem": "pronta:lampada",
               "com": [],
               "body": [
                 {
                   "type": "cv:command",
                   "method": "luz",
                   "args": ["apagar"]
-                },
-                {
-                  "type": "cv:command",
-                  "method": "mostrar",
-                  "args": ["sumir"]
                 }
               ]
             },
@@ -81,8 +76,8 @@
               "body": [
                 {
                   "type": "cv:command",
-                  "method": "mostrar",
-                  "args": ["aparecer"]
+                  "method": "pular",
+                  "args": []
                 },
                 {
                   "type": "cv:command",
@@ -111,7 +106,7 @@
         {
           "quem": "pronta:lampada",
           "coluna": 4,
-          "linha": 0
+          "linha": 1
         },
         {
           "quem": "pronta:gato",
@@ -126,21 +121,13 @@
         {
           "type": "sz_frame_cv_comecar",
           "fields": {
-            "QUEM": "pronta:gato"
+            "QUEM": "pronta:lampada"
           },
           "next": {
             "block": {
               "type": "sz_cv_luz",
               "fields": {
                 "LUZ": "apagar"
-              },
-              "next": {
-                "block": {
-                  "type": "sz_cv_mostrar",
-                  "fields": {
-                    "MODO": "sumir"
-                  }
-                }
               }
             }
           },
@@ -160,8 +147,8 @@
               }
             }
           },
-          "x": 392,
-          "y": 32
+          "x": 32,
+          "y": 268
         },
         {
           "type": "sz_frame_cv_acender",
@@ -170,10 +157,8 @@
           },
           "next": {
             "block": {
-              "type": "sz_cv_mostrar",
-              "fields": {
-                "MODO": "aparecer"
-              },
+              "type": "sz_cv_pular",
+              "fields": {},
               "next": {
                 "block": {
                   "type": "sz_cv_cara",
@@ -185,7 +170,7 @@
             }
           },
           "x": 32,
-          "y": 340
+          "y": 504
         }
       ]
     },
