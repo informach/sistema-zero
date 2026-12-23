@@ -53,6 +53,11 @@ function advance(ms: number) {
   now = until
 }
 
+function clearEngine() {
+  delete win.SZCenaViva
+  delete win.__SZProjectLifecycle
+}
+
 beforeEach(() => {
   now = 0
   queue = []
@@ -65,14 +70,13 @@ beforeEach(() => {
     queue = queue.filter((entry) => entry.id !== id)
   }) as unknown as typeof clearTimeout
   performance.now = () => now
-  delete win.SZCenaViva
-  delete win.__SZProjectLifecycle
+  clearEngine()
   // A troca de pose leva um passo no jeito da Faísca, que é o de quem faz estas aulas.
   win.__szCenaVivaJeito = 'faisca'
 })
 afterEach(() => {
   win.SZCenaViva?.disposeAll()
-  delete win.SZCenaViva
+  clearEngine()
   delete win.__szCenaVivaJeito
   globalThis.setTimeout = realSetTimeout
   globalThis.clearTimeout = realClearTimeout
@@ -93,13 +97,13 @@ const told = (play: CenaPlay) => ({
 })
 
 function engine(source: string) {
-  delete win.SZCenaViva
-  delete win.__SZProjectLifecycle
+  clearEngine()
   queue = []
   now = 0
   const code = compileStatements(parseJS(source), 0)
   new Function(cenaVivaRuntimeSource)()
-  const api = win.SZCenaViva as CenaApi
+  const api = win.SZCenaViva
+  if (!api) throw new Error('O motor da Cena Viva não registrou a API ao iniciar.')
   let deeds: string[] = []
   const at = new Map<string, string>()
   let light = true
