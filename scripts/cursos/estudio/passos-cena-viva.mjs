@@ -29,9 +29,16 @@ export const PASSOS = {
     [gaveta('Jeito', /./), bandeira],
   ],
   'o-caminho-da-estrela': [
-    [gaveta('Mover', /Andar/), bandeira, gaveta('Mover', /Andar/), bandeira],
-    [gaveta('Mover', /Andar/), ['campo', 'sz_cv_andar', 2, 0, 'cima'], bandeira],
-    [['campo', 'sz_cv_andar', 0, 0, 'cima'], ['campo', 'sz_cv_andar', 2, 0, 'direita'], bandeira],
+    [
+      ['fantasma'],
+      gaveta('Mover', /Andar/),
+      bandeira,
+      ['campo', 'sz_cv_andar', 0, 1, 'duas'],
+      bandeira,
+    ],
+    [gaveta('Mover', /Andar/), ['campo', 'sz_cv_andar', 1, 0, 'cima'], bandeira],
+    [bandeira, gaveta('Quando', /Encostar/i), gaveta('Som', /Som/), bandeira],
+    [['bloco', 'sz_cv_som'], gaveta('Jeito', /Carinha/), bandeira],
   ],
   'de-novo-de-novo': [
     [gaveta('Repetir e decidir', /Repetir/), gaveta('Mover', /Pular/), bandeira],
@@ -145,10 +152,15 @@ async function percorrer(slug) {
   }
   const partes = []
   try {
-    await p.goto(`${base}/aula?faixa=faisca&aula=${slug}/aula-1`, { timeout: 60000 })
-    await p.getByRole('treeitem').first().waitFor({ timeout: 60000 })
-    await espera(1800)
+    async function abrir(n) {
+      await p.goto(`${base}/aula?faixa=faisca&aula=${slug}/aula-${n}`, { timeout: 60000 })
+      await p.getByRole('treeitem').first().waitFor({ timeout: 60000 })
+      await espera(1800)
+    }
+    await abrir(1)
     for (const [i, toques] of PASSOS[slug].entries()) {
+      // Conferir também a entrada independente, sem histórico da aula anterior.
+      if (slug === 'o-caminho-da-estrela' && i === 2) await abrir(2)
       for (const [acao, ...dados] of toques) {
         try {
           await fazer[acao](...dados)

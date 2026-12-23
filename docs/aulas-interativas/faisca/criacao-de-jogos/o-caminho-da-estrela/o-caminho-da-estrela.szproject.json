@@ -7,7 +7,7 @@
     "sz_frame_cv_comecar",
     "sz_frame_cv_encostar"
   ],
-  "id": "o-caminho-da-estrela-etapa-3",
+  "id": "o-caminho-da-estrela-etapa-4",
   "name": "O caminho da estrela",
   "createdAt": 1796644800000,
   "updatedAt": 1796644800000,
@@ -15,7 +15,7 @@
   "files": {
     "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O caminho da estrela</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
     "style.css": "",
-    "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"cima\", 1);\n          eu.andar(\"direita\", 1);\n          eu.andar(\"direita\", 1);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:gato\",\n        com: [\"pronta:estrela\"],\n        fazer: function (eu) {\n          eu.som(\"sino\");\n          eu.cara(\"feliz\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+    "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 2);\n          eu.andar(\"cima\", 1);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:gato\",\n        com: [\"pronta:estrela\"],\n        fazer: function (eu) {\n          eu.som(\"palma\");\n          eu.cara(\"feliz\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
   },
   "extraFiles": [],
   "assets": [],
@@ -52,17 +52,12 @@
                 {
                   "type": "cv:command",
                   "method": "andar",
+                  "args": ["direita", "2"]
+                },
+                {
+                  "type": "cv:command",
+                  "method": "andar",
                   "args": ["cima", "1"]
-                },
-                {
-                  "type": "cv:command",
-                  "method": "andar",
-                  "args": ["direita", "1"]
-                },
-                {
-                  "type": "cv:command",
-                  "method": "andar",
-                  "args": ["direita", "1"]
                 }
               ]
             },
@@ -74,7 +69,7 @@
                 {
                   "type": "cv:command",
                   "method": "som",
-                  "args": ["sino"]
+                  "args": ["palma"]
                 },
                 {
                   "type": "cv:command",
@@ -124,24 +119,15 @@
             "block": {
               "type": "sz_cv_andar",
               "fields": {
-                "SETA": "cima",
-                "CASAS": "1"
+                "SETA": "direita",
+                "CASAS": "2"
               },
               "next": {
                 "block": {
                   "type": "sz_cv_andar",
                   "fields": {
-                    "SETA": "direita",
+                    "SETA": "cima",
                     "CASAS": "1"
-                  },
-                  "next": {
-                    "block": {
-                      "type": "sz_cv_andar",
-                      "fields": {
-                        "SETA": "direita",
-                        "CASAS": "1"
-                      }
-                    }
                   }
                 }
               }
@@ -160,7 +146,7 @@
             "block": {
               "type": "sz_cv_som",
               "fields": {
-                "SOM": "sino"
+                "SOM": "palma"
               },
               "next": {
                 "block": {
@@ -173,7 +159,7 @@
             }
           },
           "x": 32,
-          "y": 444
+          "y": 356
         }
       ]
     },
