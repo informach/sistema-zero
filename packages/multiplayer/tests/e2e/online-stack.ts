@@ -38,6 +38,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { STUDIO_SEALED_STORAGE_READER } from '@sistemazero/core/creations/studio-sealed-storage'
+import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer'
 import { createDisposableServices } from '../../../../scripts/multiplayer/disposable-services'
 import type { CallOpts, GatewayResponse } from '../../../member-shell/src/server/gateway'
 import { labProject } from '../../../studio/e2e/fixtures/multiplayer-editor-lab/labProject'
@@ -184,15 +185,17 @@ cleanups.push(async () => {
 })
 
 /**
- * Diagnóstico do ensaio: cada entrada de movimento que chega à sala, com o tick que a tela mandou,
- * o tick da sala e quantas entradas a sala já descartou por velhas (a janela é de 2 s). Uma tela
- * atrasada demais tem a entrada descartada sem aviso; aqui o atraso fica no registro.
+ * Diagnóstico do ensaio: a entrada de movimento que chega à sala com mais de 1 s de atraso (o tick
+ * que a tela mandou contra o tick da sala) e quantas a sala já descartou por velhas (a janela é de
+ * 2 s). Uma tela atrasada demais tem a entrada descartada sem aviso; aqui o atraso fica no registro.
  */
+const LATE_INPUT_TICKS = MULTIPLAYER_LIMITS_V1.authoritativeHz
 const receiveInput = RoomAuthority.prototype.receiveInput
 RoomAuthority.prototype.receiveInput = function (this: RoomAuthority, slot, seatEpoch, message) {
-  console.log(
-    `[ensaio online] entrada do jogador ${slot}: seq ${message.seq}, tick da tela ${message.tick}, tick da sala ${this.tick} (atraso ${this.tick - message.tick}), descartadas até aqui ${this.staleInputs}`,
-  )
+  if (this.tick - message.tick > LATE_INPUT_TICKS)
+    console.log(
+      `[ensaio online] entrada atrasada do jogador ${slot}: seq ${message.seq}, tick da tela ${message.tick}, tick da sala ${this.tick} (atraso ${this.tick - message.tick}), descartadas até aqui ${this.staleInputs}`,
+    )
   return receiveInput.call(this, slot, seatEpoch, message)
 }
 

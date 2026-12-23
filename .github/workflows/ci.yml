@@ -1703,6 +1703,11 @@ jobs:
         working-directory: packages/studio
         run: bunx playwright install --with-deps chromium firefox webkit
 
+      # O WebGL do WebKit no runner sem placa de vídeo: com janela, no xvfb com o GL do Mesa (sem
+      # janela, o desenho 3D parava a página por até 4,8 s; docs/qa/multiplayer/WEBKIT-ONLINE-20261223.md).
+      - name: GL por software e tela virtual para o WebGL do WebKit
+        run: sudo apt-get install -y --no-install-recommends libgl1 libegl1 libegl-mesa0 libglx-mesa0 libgl1-mesa-dri libgbm1 xvfb
+
       # Mundo 3D: a foto do mundo roda no driver real do studio-runtime (`world3d-map.mjs`), com o
       # playwright-core, o Chromium e o three fixados na imagem do executor.
       - name: Instalar o executor da foto do Mundo 3D fora da imagem
@@ -1731,12 +1736,13 @@ jobs:
           E2E_PORT: '5196'
         run: node scripts/serve-e2e.ts --build-only
 
-      - name: Sala online do Jogo 2D com duas pessoas no editor
+      - name: Sala online dos motores JavaScript com duas pessoas no editor
         working-directory: packages/studio
         env:
           E2E_PREBUILT: '1'
           E2E_PORT: '5196'
-        run: bunx playwright test --config playwright.multiplayer-online.config.ts
+          PLAYWRIGHT_WEBKIT_WINDOW: '1'
+        run: xvfb-run -a -s "-screen 0 1440x1000x24" bunx playwright test --config playwright.multiplayer-online.config.ts
 
       # As telas da criança e do convidado (MP-45 e MP-46): o build de produção do app Kids, que o
       # ensaio serve atrás da porta única, com o mesmo ambiente de build do smoke do Kids. O build

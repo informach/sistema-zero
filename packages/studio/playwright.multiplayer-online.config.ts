@@ -46,9 +46,17 @@ export default defineConfig({
       },
     },
     {
-      // O motor do iPad e do Safari.
+      // O motor do iPad e do Safari. No runner Linux sem placa de vídeo, o WebKit sem janela desenha
+      // o WebGL com pausas de até 4,8 s (p90 3,1 s) e a ponte com a tela do jogo passava do prazo de
+      // 10 s; com janela, no xvfb com o GL do Mesa (como o Firefox do laboratório 3D), as pausas
+      // ficam abaixo de 1,7 s (docs/qa/multiplayer/WEBKIT-ONLINE-20261223.md). O CI liga a janela
+      // com `PLAYWRIGHT_WEBKIT_WINDOW=1` sob o `xvfb-run`.
       name: 'webkit',
-      use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 1000 } },
+      use: {
+        ...devices['Desktop Safari'],
+        viewport: { width: 1440, height: 1000 },
+        headless: process.env.PLAYWRIGHT_WEBKIT_WINDOW !== '1',
+      },
     },
   ],
   webServer: [

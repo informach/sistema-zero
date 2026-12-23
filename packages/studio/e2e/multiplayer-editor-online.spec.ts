@@ -411,7 +411,14 @@ for (const engine of ENGINES)
     await screenOf(b)
     const before = await screenA.evaluate(engine.heroX)
     await watchScreen(screenA)
-    await online(a.page).locator('iframe[data-online-screen]').click()
+    // Se a tela sair da partida antes do clique, a falha diz o que a sala mostrou.
+    await online(a.page)
+      .locator('iframe[data-online-screen]')
+      .click({ timeout: 30_000 })
+      .catch(async (error: unknown) => {
+        await expectPhase(a, 'playing', 1_000)
+        throw error
+      })
     await a.page.keyboard.down('ArrowRight')
     // Uma amostra da tela a cada leitura, ANTES do prazo: a falha diz o que a tela via.
     const samples: string[] = []
