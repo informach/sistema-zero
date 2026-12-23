@@ -17,6 +17,7 @@ import {
   type PgzeroHostPresentation,
   type PgzeroHostPresentationContents,
   type PgzeroHostPresentationCounts,
+  type PgzeroNativeBinding,
 } from './hostPresentation'
 import { createPgzeroInputQueue, readPgzeroKey } from './inputQueue'
 import { PGZERO_KEY_MODS } from './keyCodes.generated'
@@ -85,6 +86,11 @@ export interface PgzeroRendererPresentation {
   inspect(): PgzeroHostPresentationContents
   /** Quantas vezes a camada foi pintada (nunca conta como quadro do programa). */
   paints(): number
+  /**
+   * A execução protegida do Multiplayer: um ator da camada mostra o Actor vinculado da criança
+   * (`hostPresentation.ts`). Só o dono do quadro chama; o Python nunca recebe isto.
+   */
+  adopt(layer: number, id: number, raw: string): PgzeroNativeBinding
 }
 
 /** ptext constants (Pygame Zero 1.2.1). */
@@ -199,6 +205,10 @@ export function createPgzeroRenderer(
         image(path) {
           const id = imagePaths.get(path)
           const image = id === undefined ? undefined : images.get(id)
+          return image ? { source: image.source, width: image.width, height: image.height } : null
+        },
+        imageById(id) {
+          const image = images.get(id)
           return image ? { source: image.source, width: image.width, height: image.height } : null
         },
       })
@@ -1093,6 +1103,7 @@ export function createPgzeroRenderer(
     counts: () => host.counts(),
     inspect: () => host.inspect(),
     paints: () => hostPaints,
+    adopt: (layer, id, raw) => host.adopt(layer, id, raw),
   }
 
   return {
