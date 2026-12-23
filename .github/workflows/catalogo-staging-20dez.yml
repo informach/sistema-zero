@@ -1,4 +1,4 @@
-name: Conferência editorial exclusiva de staging
+name: Conferência do Multiplayer exclusiva de staging
 on:
   push:
     branches: ['ops/catalogo-staging-20dez']
@@ -10,31 +10,21 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'd757f35c8da3c520cd581e5fe2e4bb6049d6a5c3'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '8497233392333c31968f2d31c2670c080e87c908'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: 729ed0e111f0d6a852fd6f92af3cfdd130d97f1f
+          ref: 35e4f8531525ebf729bface43c2ab2ffd37c374a
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-railway
             .railway
             scripts/ci
             scripts/release
-            docs/aulas-interativas
-      - uses: actions/checkout@v5
-        with:
-          ref: 24dc70f3a7211dc7bc6d22f52355ada18c6873bd
-          persist-credentials: false
-          path: anterior
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /docs/aulas-interativas/**/*.manifesto.json
-            /docs/aulas-interativas/**/*.biblioteca.json
       - uses: ./.github/actions/setup-railway
-      - name: dez23fim
+      - name: mpLeitura
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -50,7 +40,7 @@ jobs:
            try{
             let output=''
             try{
-             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s','b17a9c56-af5d-47d6-b931-b68270c9fd16','-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
             }catch(e){
              output=String(e.stdout??'')
              const seconds=Number(String(e.stderr??'').match(/You are being ratelimited. Try again in (\d+) seconds/)?.[1])
@@ -67,236 +57,10 @@ jobs:
             return JSON.parse(result.slice(12))
            }finally{ssh.dispose()}
           }
-          import {readFileSync} from 'node:fs'
-          import {gzipSync,gunzipSync} from 'node:zlib'
-          const read=f=>JSON.parse(readFileSync(f,'utf8'))
-          const dir='docs/aulas-interativas/'
-          const operator=readFileSync(dir+'educacao-financeira/_producao/cadastro-remoto.mjs','utf8')
-          const math=dir+'matematica-olimpica/producao/'
-          const mail=execFileSync('git',['show','-s','--format=%ae','729ed0e111f0d6a852fd6f92af3cfdd130d97f1f'],{encoding:'utf8'}).trim().toLowerCase()
-          if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
-          const comp=['basico','intermediario','avancado'].map(n=>read(dir+'faisca/computacao/bibliotecas/'+n+'.json'))
-          async function verified(email){
-           const e=process.env
-           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
-           const sql=new Bun.SQL(e.DATABASE_URL)
-           try{
-           const [row]=await sql.begin('read only',tx=>tx`select id from auth.users where email=${email} and status='active' and role in ('superadmin','admin')`)
-           if(!row)throw Error('Sem administrador ativo correspondente')
-           return {environmentId:e.RAILWAY_ENVIRONMENT_ID,actorId:row.id}
-           }finally{await sql.close()}
-          }
-          function request(source,fn,payload){
-           const body=JSON.stringify({payload,mail})
-           const cmd=source+'\n'+verified.toString()+'\nconst data=JSON.parse(new TextDecoder().decode(Bun.gunzipSync(Buffer.from("'+gzipSync(body).toString('base64')+'","base64"))));try{const p=await verified(data.mail);const result=await ('+fn.toString()+')(p,data.payload);console.log("SZ_CATALOGO="+JSON.stringify(result))}catch(e){console.log("SZ_FALHA="+(e.message==="Sem administrador ativo correspondente"?e.message:"Operacao recusada "+(e.code||"")));process.exitCode=1}'
-           if(Buffer.byteLength(cmd)>82000){
-             const b64=gzipSync(body).toString('base64')
-             return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)
-           }
-           return remote(cmd)
-          }
-          const original=readFileSync(math+'staging-remoto.mjs','utf8')
-          const files=[
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/01-contar-e-comparar.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/02-sequencias-iniciais.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/03-formas-e-posicoes.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/04-problemas-com-desenho.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/05-medir-e-comparar.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/06-orientacao-espacial.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/07-contagem-inicial.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/08-tabelas.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/09-balancas.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/10-caminhos.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/11-composicao-de-figuras.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/12-padroes-iniciais.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/13-gavetas.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/14-tempo-e-medidas.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/17-medidas.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/18-contagem.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/20-porcentagem.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/21-proporcao.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/22-restos.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/24-estruturas-numericas.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/25-equacoes.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/26-padroes.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/27-coordenadas.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/28-geometria-plana.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/29-espaco.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/30-contagem-casos.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/32-invariantes.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/34-porcentagem-n2.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/36-semelhanca.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/37-pitagoras.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/38-combinacoes.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/39-logica-n2.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/40-polinomios.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/42-inducao.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/43-coordenadas-em.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/44-trigonometria.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/45-probabilidade-em.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/46-logica-em.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/47-argumentacao-em.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/48-codigos.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/50-medidas-unidades.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/51-calendario.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/52-extremos.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/53-conjuntos.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/57-poligonos.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/58-estatistica.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/59-inteiros-racionais.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/60-quadrados-magicos.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/61-algoritmos.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/65-analitica-espacial.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/67-repeticao-combinatoria.manifesto.json",
-           "docs/aulas-interativas/realizador/matematica-olimpica/aulas/68-radicais.manifesto.json",
-           "docs/aulas-interativas/visionario/computacao/nativo/aula-1.manifesto.json",
-           "docs/aulas-interativas/visionario/computacao/nativo/aula-10.manifesto.json",
-           "docs/aulas-interativas/visionario/computacao/nativo/aula-11.manifesto.json",
-           "docs/aulas-interativas/visionario/computacao/nativo/aula-12.manifesto.json",
-           "docs/aulas-interativas/visionario/computacao/nativo/aula-13.manifesto.json",
-           "docs/aulas-interativas/visionario/computacao/nativo/aula-14.manifesto.json",
-           "docs/aulas-interativas/visionario/computacao/nativo/aula-15.manifesto.json",
-           "docs/aulas-interativas/visionario/computacao/nativo/aula-2.manifesto.json",
-           "docs/aulas-interativas/visionario/computacao/nativo/aula-3.manifesto.json",
-           "docs/aulas-interativas/visionario/computacao/nativo/aula-4.manifesto.json",
-           "docs/aulas-interativas/visionario/computacao/nativo/aula-5.manifesto.json",
-           "docs/aulas-interativas/visionario/computacao/nativo/aula-6.manifesto.json",
-           "docs/aulas-interativas/visionario/computacao/nativo/aula-7.manifesto.json",
-           "docs/aulas-interativas/visionario/computacao/nativo/aula-8.manifesto.json",
-           "docs/aulas-interativas/visionario/computacao/nativo/aula-9.manifesto.json",
-           "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-1.manifesto.json",
-           "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-10.manifesto.json",
-           "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-11.manifesto.json",
-           "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-12.manifesto.json",
-           "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-13.manifesto.json",
-           "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-14.manifesto.json",
-           "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-2.manifesto.json",
-           "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-3.manifesto.json",
-           "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-4.manifesto.json",
-           "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-5.manifesto.json",
-           "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-6.manifesto.json",
-           "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-7.manifesto.json",
-           "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-8.manifesto.json",
-           "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-9.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/01-contar-e-comparar.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/02-fracoes.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/03-padroes.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/04-proporcao.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/05-estruturas-numericas.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/07-funcoes.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/08-polinomios.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/11-combinacoes.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/12-contagem-casos.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/13-gavetas.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/14-geometria-plana.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/15-semelhanca.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/16-pitagoras.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/17-coordenadas-em.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/19-trigonometria.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/22-invariantes.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/23-argumentacao-em.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/27-codigos.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/28-estatistica.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/30-conjuntos.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/32-algoritmos.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/34-radicais.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/36-medidas-unidades.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/37-calendario.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/38-extremos.manifesto.json",
-           "docs/aulas-interativas/visionario/matematica-olimpica/aulas/41-divisao-euclidiana.manifesto.json"
-          ]
-          import {createHash} from 'node:crypto'
-          const clean=obj=>JSON.stringify(obj,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
-          const digest=obj=>createHash('sha256').update(clean(obj)).digest('hex')
-          const groups=Object.groupBy(files.filter(x=>x.endsWith('.manifesto.json')),x=>read(x).courseSlug)
-          const libs=files.filter(x=>x.endsWith('.biblioteca.json'))
-          function withMaterials(document,first){
-           if(!first)return document
-           const key='apoios-opcionais-matematica'
-           return {...document,blocks:[...document.blocks,{key,content:{kind:'materials',title:'Apoios opcionais do curso',items:[]}}],sections:[...document.sections,{key,title:'Consultar e relembrar',objective:'Consultar o apoio quando precisar; a prática principal é interativa.',intent:'explanation',blockKeys:[key],workspaceKey:null,externalTool:null,pendingMedia:[],completion:{version:1,blockIds:[]}}]}
-          }
-          async function assess(p,call){
-           const {slug,docs}=p.payload
-           const clean=obj=>JSON.stringify(obj,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
-           const same=(a,b)=>clean(a)===clean(b)
-           const sameAttachments=(a,b)=>{const normalized=arr=>arr.map(x=>({...x,zappyStudentNotebook:x.zappyStudentNotebook??false}));return same(normalized(a),normalized(b))}
-           const list=await call('/courses?q='+slug+'&limit=100&offset=0')
-           const selected=list.items.filter(c=>c.slug===slug)
-           if(selected.length!==1)throw Error('curso')
-           const course=await call('/courses/'+selected[0].id)
-           if(course.status!=='published'||course.slug!==slug)throw Error('curso')
-           const items=course.modules.flatMap(m=>m.lessons)
-           const report=[]
-           for(const [prev,doc] of docs){let phase="conferencia";try{
-           const l=items.find(x=>x.slug===doc.lessonSlug)
-           if(!l?.isPublished||doc.courseSlug!==slug||prev.courseSlug!==slug||prev.lessonSlug!==l.slug)throw Error('aula')
-           const path='/lessons/'+l.id+'/draft'
-           let draft=await call(path)
-           const a=draft.document,b=(await call(path+'/published')).document
-           const preview=document=>call('/lessons/'+l.id+'/import-preview','POST',{document,mode:'preserve'})
-           const old=await preview(prev),diff=await preview(doc)
-           const vids=t=>t.blocks.filter(x=>x.content.kind==='video')
-           const pending=a.plannedVideos,live=vids(b)
-           const proof=(ok,label)=>{if(!ok)throw Error(label)}
-           const media=d=>d.blocks.filter(t=>t.content.kind==='video')
-           const others=d=>d.blocks.filter(t=>t.content.kind!=='video')
-           const planned=d=>d.blocks.filter(t=>t.plannedVideo).map(t=>t.plannedVideo)
-           const ready=(s,ids)=>{
-           const sections=structuredClone(s)
-           for(const entry of [...sections]){
-           if(entry.completion?.blockIds.length)continue
-           const dest=sections.find(x=>x.completion?.blockIds.some(id=>ids.includes(id)))
-           proof(dest&&entry.title==='Consultar e relembrar'&&entry.blockIds.length===1&&a.blocks.some(t=>t.id===entry.blockIds[0]&&t.content.kind==='materials'),'material')
-           dest.blockIds.push(...entry.blockIds)
-           sections.splice(sections.indexOf(entry),1)
-           }
-           return sections
-           }
-           const testing=d=>{
-           const tmp=structuredClone(d),mapping=new Map()
-           for(const t of tmp.blocks.filter(t=>t.plannedVideo)){
-           mapping.set(t.key,'qa-'+t.key);t.key='qa-'+t.key;t.plannedVideo='Homologação • '+t.plannedVideo
-           }
-           const key=k=>mapping.get(k)??k
-           for(const s of tmp.sections){s.blockKeys=s.blockKeys.map(key);if(s.completion)s.completion.blockIds=s.completion.blockIds.map(key)}
-           return tmp
-           }
-           const variants=[prev,doc]
-           const previews=[old,diff]
-           const matches=(x,i)=>x.fingerprint===draft.revision&&!x.removedExamples.length&&!x.removedSections.length&&x.blocks.every(t=>t.action==='preserve')&&same(x.sections,a.sections)&&a.title===variants[i].title&&same(planned(variants[i]),pending.map(t=>t.instructions))
-           const current=matches(diff,1)?1:0
-           const practices=variants[current].blocks.filter(t=>t.content?.kind==='interactive')
-           proof(practices.length>0&&practices.length===b.blocks.filter(t=>t.content.kind==='interactive').length&&practices.every(t=>b.blocks.some(v=>same(t.content,v.content))),'pratica publicada diferente')
-           proof(matches(previews[current],current)&&!draft.canUndoRestore,'edicao divergente')
-           proof(a.slug===doc.lessonSlug&&pending.every(v=>v.videoId===null&&vids(a).some(t=>t.id===v.blockId&&!t.content.src&&t.content.provider==='vimeo')),'vinculo real')
-           proof(sameAttachments(a.attachments,b.attachments)&&same(others(a),others(b))&&a.title===b.title,'conteudo divergente')
-           const ids=live.map(t=>t.id)
-           const qa=!ids.every(id=>pending.some(v=>v.blockId===id))
-           const effective=qa?await preview(testing(variants[current])):previews[current]
-           proof(same(ready(effective.sections,ids),b.sections)&&ids.length===pending.length&&ids.every(id=>effective.blocks.some(t=>t.id===id&&['preserve','create'].includes(t.action))),'estrutura diferente')
-           const noVideos=['computacao-realizador-educadores','computacao-realizador-responsaveis'].includes(slug)&&!live.length&&!vids(a).length&&!pending.length&&!planned(prev).length&&!planned(doc).length
-           proof(noVideos||live.length&&new Set(live.map(t=>t.content.src)).size===1&&live.every(t=>t.content.provider==='vimeo'&&t.content.durationSeconds===2&&/^https:\/\/player\.vimeo\.com\/video\/\d+(?:\?|$)/.test(t.content.src)),'midia divergente')
-           const src=live[0]?.content.src,videoId=noVideos?null:new URL(src).pathname.split('/').at(-1)
-           const pdf=slug==='pensar-tambem-se-treina'&&l.slug===slug+'-aula-1'
-           if(pdf){
-           const item=a.attachments[0]
-           proof(a.attachments.length===1&&item.fileType==='application/pdf'&&item.url==='r2priv:cursos/'+slug+'/staging/'+(current?p.payload.pdf.sha:'242977b00aa3b5e7521f846ab474b0d554281cdfbf6836841e67f36af3e2b4ca')+'/apostila.pdf'&&item.sizeBytes===(current?78294:78158)&&a.blocks.some(t=>t.content.kind==='materials'&&t.content.items.some(x=>x.attachmentId===item.id)),'apostila divergente')
-           }
-           proof(current,'versao antiga')
-           proof(vids(b).length===planned(doc).length,'midia')
-           report.push({verified:1,practices:practices.length,parts:live.length,qa:Number(qa),attachments:b.attachments.length});continue
-           proof(diff.blocks.every(t=>t.action==='preserve'||t.action==='update'&&a.blocks.some(b=>t.id===b.id&&b.content.kind==='interactive'))&&same(a.sections,diff.sections),'somente pratica');const retired=[]
-           }catch(e){report.push({error:phase,lesson:doc.lessonSlug,detail:/^(GET|POST|PATCH)/.test(e.message)?String(e.message).match(/: (\d+)/)?.[1]:String(e.message).slice(0,55)});break}}
-           return report
-          }
-          const source=original.replace('return perform(p, call)','return assess(p,call)')+'\n'+assess.toString()
-          for(const [slug,paths] of Object.entries(groups)){
-           const stats={}
-           for(let i=0;i<paths.length;i+=8){
-           const docs=paths.slice(i,i+8).map(x=>['anterior/',''].map(base=>withMaterials(read(base+x),slug.startsWith('matematica-')&&x.includes('/aulas/01-'))))
-           const res=request(source,async(p,payload)=>run({...p,payload}),{slug,docs,mode:"check",pdf:{sha:"f8ff93ef35ad073504a311fe67790b2279b5358fadabeca270cbc27cd0816ff2"}})
-           for(const row of res){if(row.error)process.exitCode=1;const k=JSON.stringify(row);stats[k]=(stats[k]??0)+1}
-           }
-           for(const [key,n] of Object.entries(stats))console.log('CATALOGO '+slug+' '+n+' '+key)
-          }
+          const conf=remote(`const e=process.env
+          if(e.RAILWAY_SERVICE_ID!=='b17a9c56-af5d-47d6-b931-b68270c9fd16'||e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e')process.exit(2)
+          const state=x=>!x?'missing':x==='pendente'?'pending':'set'
+          const key=e.MP_WORLD_MAP_SECRET,url=e.MP_WORLD_MAP_RUNTIME_URL
+          console.log('SZ_CATALOGO='+JSON.stringify({key:state(key),url:state(url),valid:(key?.length??0)>=32,staging:['https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev','https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev/'].includes(url)}))`,'')
+          console.log('CATALOGO Mundo3D '+JSON.stringify(conf))
           NODE
