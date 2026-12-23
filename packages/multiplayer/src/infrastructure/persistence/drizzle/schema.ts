@@ -61,6 +61,13 @@ export const rooms = multiplayer.table(
      * Nulo nas salas de antes da MP-45.
      */
     hostLabel: text('host_label'),
+    /**
+     * Multiplayer na escola (23/12/2026, `@sistemazero/core/multiplayer/school-rooms`): a escola e a
+     * turma da sala aberta por um aluno na sessão do crachá. Só entra quem é da mesma escola e da
+     * mesma turma; `null` nos dois na sala da família. Imutáveis (guarda da 0022).
+     */
+    schoolInstitutionId: uuid('school_institution_id'),
+    schoolClassId: uuid('school_class_id'),
     status: text('status', {
       enum: ['reserved', 'lobby', 'running', 'recovering', 'draining', 'closed'],
     })
@@ -117,6 +124,11 @@ export const rooms = multiplayer.table(
       'rooms_host_label_length',
       sql`${t.hostLabel} is null or char_length(${t.hostLabel}) between 1 and 60`,
     ),
+    // A sala da turma: a escola e a turma juntas, sempre de criança.
+    strictCheck(
+      'rooms_school_shape',
+      sql`(${t.schoolInstitutionId} is null and ${t.schoolClassId} is null) or (${t.schoolInstitutionId} is not null and ${t.schoolClassId} is not null and ${t.audience} = 'kids')`,
+    ),
     strictCheck(
       'rooms_status_allowed',
       sql`${t.status} in ('reserved','lobby','running','recovering','draining','closed')`,
@@ -152,6 +164,10 @@ export const rooms = multiplayer.table(
     index('rooms_author_history_idx').on(t.authorProfileId, t.createdAt),
     // MP-48: o uso e a lista do Admin pelo intervalo de criação.
     index('rooms_created_at_idx').on(t.createdAt),
+    // As salas abertas de uma turma (a página do aluno e a aba da equipe).
+    index('rooms_school_class_open_idx')
+      .on(t.schoolInstitutionId, t.schoolClassId)
+      .where(sql`${t.schoolClassId} is not null and ${t.status} <> 'closed'`),
   ],
 )
 
@@ -253,7 +269,7 @@ export const roomParticipants = multiplayer.table(
      * própria, que a reconferência nega. `guest` (5.4): a sessão do convidado gratuito, com a conta
      * do responsável que o criou.
      */
-    sessionKind: text('session_kind', { enum: ['regular', 'study', 'guest'] }),
+    sessionKind: text('session_kind', { enum: ['regular', 'study', 'guest', 'school'] }),
     sessionId: uuid('session_id'),
     sessionAccountId: uuid('session_account_id'),
   },
@@ -261,7 +277,7 @@ export const roomParticipants = multiplayer.table(
     primaryKey({ columns: [t.roomId, t.profileId] }),
     strictCheck(
       'room_participant_session_shape',
-      sql`(${t.sessionKind} is null) = (${t.sessionId} is null) and (${t.sessionKind} is null) = (${t.sessionAccountId} is null) and (${t.sessionKind} is null or ${t.sessionKind} in ('regular','study','guest'))`,
+      sql`(${t.sessionKind} is null) = (${t.sessionId} is null) and (${t.sessionKind} is null) = (${t.sessionAccountId} is null) and (${t.sessionKind} is null or ${t.sessionKind} in ('regular','study','guest','school'))`,
     ),
     strictCheck('room_participant_slot_range', sql`${t.slot} between 1 and 4`),
     strictCheck('room_participant_epoch_range', sql`${t.seatEpoch} between 1 and 4294967295`),
@@ -421,7 +437,10 @@ export const admissionRequests = multiplayer.table(
     /** Etapa 5.3c: a conta e o público de quem pediu (a sessão), para reconferir o lugar sem ela. */
     participantAccountId: uuid('participant_account_id'),
     /** 5.4: `guest` = o convidado gratuito (a conta é a do responsável que o criou). */
-    participantAudience: text('participant_audience', { enum: ['kids', 'adult', 'guest'] }),
+    /** Multiplayer na escola: `school` = o aluno na sessão do crachá (a conta é o próprio perfil). */
+    participantAudience: text('participant_audience', {
+      enum: ['kids', 'adult', 'guest', 'school'],
+    }),
     /** A equipe (papel da sessão) entrou por pedido: a reconferência por lugar não a trata como criança. */
     participantTeam: boolean('participant_team').notNull().default(false),
     /**
@@ -432,7 +451,10 @@ export const admissionRequests = multiplayer.table(
      * de antes da 5.3b (todos da mesma família) e enquanto espera o responsável.
      */
     hostProfileId: uuid('host_profile_id'),
-    guardianVia: text('guardian_via', { enum: ['same_family', 'guardian', 'trusted_link'] }),
+    /** Multiplayer na escola: `school_class` = colega da mesma turma, sem espera de responsável. */
+    guardianVia: text('guardian_via', {
+      enum: ['same_family', 'guardian', 'trusted_link', 'school_class'],
+    }),
     guardianAccountId: uuid('guardian_account_id'),
     guardianDecidedAt: instant('guardian_decided_at'),
     trustedLinkId: uuid('trusted_link_id').references(() => trustedPlayLinks.id),
@@ -452,7 +474,7 @@ export const admissionRequests = multiplayer.table(
     ),
     strictCheck(
       'admission_guardian_via_allowed',
-      sql`${t.guardianVia} is null or ${t.guardianVia} in ('same_family','guardian','trusted_link')`,
+      sql`${t.guardianVia} is null or ${t.guardianVia} in ('same_family','guardian','trusted_link','school_class')`,
     ),
     // Esperando o responsável: só criança ou convidado (5.4), e a espera ainda não foi cumprida.
     strictCheck(
@@ -471,7 +493,7 @@ export const admissionRequests = multiplayer.table(
     strictCheck('admission_expiry_order', sql`${t.expiresAt} > ${t.createdAt}`),
     strictCheck(
       'admission_participant_audience_allowed',
-      sql`${t.participantAudience} is null or ${t.participantAudience} in ('kids','adult','guest')`,
+      sql`${t.participantAudience} is null or ${t.participantAudience} in ('kids','adult','guest','school')`,
     ),
     strictCheck(
       'admission_label_length',

@@ -4,7 +4,7 @@ import {
   type HostingSession,
 } from '@sistemazero/core/multiplayer/hosting-decision'
 import { GUEST_IDENTITY_HEADERS, safeEqual } from '@sistemazero/core/security'
-import type { MultiplayerActor } from '../../domain/actor'
+import type { MultiplayerActor, SchoolActorSession } from '../../domain/actor'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 /**
@@ -49,6 +49,7 @@ export function actorFromGateway(headers: Headers): MultiplayerActor {
     if (value) edge[name] = value
   }
   const session = sessionFromGateway(headers, (account ?? id).toLowerCase())
+  const school = schoolFromGateway(headers, account)
   return {
     subjectId: id.toLowerCase(),
     accountId: (account ?? id).toLowerCase(),
@@ -56,7 +57,32 @@ export function actorFromGateway(headers: Headers): MultiplayerActor {
     delegatedSession: DELEGATED_SESSION_HEADERS.some((name) => Boolean(headers.get(name))),
     edge: edge as HostingEdgeIdentity,
     ...(session ? { session } : {}),
+    ...(school ? { school } : {}),
   }
+}
+
+/**
+ * Multiplayer na escola: a sessão do crachá (`x-auth-kids-context: school`, a sessão e a escola da
+ * claim, sem conta). Faltando a escola ou a sessão, ou com algo de outra sessão junto, não é aluno
+ * da escola (e o contexto `school` sem isso não vira nenhuma outra sessão).
+ */
+function schoolFromGateway(headers: Headers, account: string | null): SchoolActorSession | null {
+  if (headers.get('x-auth-kids-context') !== 'school') return null
+  const institutionId = headers.get('x-auth-kids-institution-id')
+  const sessionId = headers.get('x-auth-kids-session-id')
+  if (
+    !institutionId ||
+    !UUID.test(institutionId) ||
+    !sessionId ||
+    !UUID.test(sessionId) ||
+    account ||
+    headers.get('x-auth-impersonator-id') ||
+    headers.get('x-auth-desktop-device-id') ||
+    headers.get('x-auth-regular-session-id') ||
+    headers.get(GUEST_IDENTITY_HEADERS.sessionId)
+  )
+    return null
+  return { institutionId: institutionId.toLowerCase(), sessionId: sessionId.toLowerCase() }
 }
 
 /**

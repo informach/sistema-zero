@@ -1,7 +1,7 @@
 import type { MultiplayerErrorCode } from '@sistemazero/core/multiplayer'
-import type { HostingSession } from '@sistemazero/core/multiplayer/hosting-decision'
 import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
-import type { MultiplayerActor } from '../actor'
+import type { SchoolRoomScope } from '@sistemazero/core/multiplayer/school-rooms'
+import type { MultiplayerActor, SeatSession } from '../actor'
 
 export type HostingDecision =
   | {
@@ -12,6 +12,11 @@ export type HostingDecision =
       readonly accessEnd: Date | null
       /** Próxima reconferência (revogação, reembolso); `null` = não reconfere. */
       readonly recheckAt: Date | null
+      /**
+       * Multiplayer na escola: a turma de agora do aluno da sessão do crachá e o apelido do crachá.
+       * Na abertura, a sala nasce com esta turma (só entra quem é dela).
+       */
+      readonly school?: SchoolRoomScope & { readonly label: string }
     }
   | { readonly allowed: false; readonly reason: MultiplayerErrorCode }
 
@@ -19,6 +24,16 @@ export interface SeatPolicyRoom {
   readonly roomId: string
   readonly origin: RoomOrigin
   readonly hostProfileId: string
+  /** Multiplayer na escola: a turma da sala (`null` ou ausente na sala da família). */
+  readonly school?: SchoolRoomScope | null
+}
+
+/** Quem ocupa um lugar, como o pedido aprovado gravou (5.3c; `school`: o aluno do crachá). */
+export interface SeatParticipant {
+  readonly accountId: string
+  readonly profileId: string
+  /** 5.4: `guest` = o convidado gratuito (a conta é a do responsável que o criou). */
+  readonly audience: 'kids' | 'adult' | 'guest' | 'school'
 }
 
 /**
@@ -43,6 +58,14 @@ export interface HostingPolicy {
     readonly origin: RoomOrigin
     readonly language: 'javascript' | 'python'
     readonly now: Date
+    /**
+     * Multiplayer na escola: a sala da turma pergunta pelo autor COM a sessão do crachá que ele
+     * guardou no lugar (o tempo do tablet do autor fecha a sala, como o tempo do dia na família).
+     */
+    readonly school?: {
+      readonly scope: SchoolRoomScope
+      readonly authorSession: SeatSession | null
+    }
   }): Promise<HostingDecision>
   authorizeSeat(input: {
     readonly actor: MultiplayerActor
@@ -64,14 +87,11 @@ export interface HostingPolicy {
    * viva: a conta e o público vêm do pedido. Negado tira só essa pessoa.
    */
   authorizeParticipationContinuation(input: {
-    readonly participant: {
-      readonly accountId: string
-      readonly profileId: string
-      /** 5.4: `guest` = o convidado gratuito (a conta é a do responsável que o criou). */
-      readonly audience: 'kids' | 'adult' | 'guest'
-    }
+    readonly participant: SeatParticipant
     /** A sessão com que a pessoa reservou o lugar (5.5). */
-    readonly session: HostingSession | null
+    readonly session: SeatSession | null
     readonly now: Date
+    /** Multiplayer na escola: a turma da sala (`null` ou ausente na sala da família). */
+    readonly school?: SchoolRoomScope | null
   }): Promise<HostingDecision>
 }

@@ -1,4 +1,5 @@
 import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
+import type { SchoolRoomScope } from '@sistemazero/core/multiplayer/school-rooms'
 import type { rooms } from './schema'
 
 type Room = typeof rooms.$inferSelect
@@ -81,4 +82,14 @@ export function roomOriginKey(origin: RoomOrigin): string {
         origin.sourceHash,
       ])
     : JSON.stringify(['publication', origin.binding.publicationId, origin.binding.revision])
+}
+
+/** Multiplayer na escola: a turma da sala (`null` na sala da família). */
+export function roomSchoolOf(row: {
+  schoolInstitutionId: string | null
+  schoolClassId: string | null
+}): SchoolRoomScope | null {
+  return row.schoolInstitutionId && row.schoolClassId
+    ? { institutionId: row.schoolInstitutionId, classId: row.schoolClassId }
+    : null
 }

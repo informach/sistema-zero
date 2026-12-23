@@ -25,8 +25,12 @@ export class RoomRightsService {
     private readonly deps: {
       policy: Pick<HostingPolicy, 'authorizeContinuation' | 'authorizeParticipationContinuation'>
       store: Pick<RoomRuntimeStore, 'extendAccess'>
-      /** Quem entrou por pedido aprovado (5.3c). Sem ele, nenhum lugar é reconferido. */
-      participants?: Pick<InvitationService, 'seatStanding'>
+      /**
+       * Quem entrou por pedido aprovado (5.3c) e a sessão que cada lugar guardou. Sem ele, nenhum
+       * lugar é reconferido (e a sala da turma, sem a sessão do autor, não se prova).
+       */
+      participants?: Pick<InvitationService, 'seatStanding'> &
+        Partial<Pick<InvitationService, 'seatSession'>>
       clock: () => Date
     },
   ) {}
@@ -53,6 +57,7 @@ export class RoomRightsService {
         participant,
         session,
         now,
+        school: opened.school ?? null,
       })
     } catch {
       return { kind: 'unavailable' }
@@ -70,10 +75,22 @@ export class RoomRightsService {
     const now = this.deps.clock()
     let decision: Awaited<ReturnType<HostingPolicy['authorizeContinuation']>>
     try {
+      // A sala da turma pergunta pelo autor com a sessão do crachá que ele guardou no lugar.
+      const school = opened.school
+        ? {
+            scope: opened.school,
+            authorSession:
+              (await this.deps.participants?.seatSession?.(
+                opened.roomId,
+                opened.authorProfileId,
+              )) ?? null,
+          }
+        : undefined
       decision = await this.deps.policy.authorizeContinuation({
         origin: opened.origin,
         language: opened.manifest.engine.language,
         now,
+        ...(school ? { school } : {}),
       })
     } catch {
       return { kind: 'unavailable' }
