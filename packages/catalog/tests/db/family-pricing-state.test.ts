@@ -98,6 +98,19 @@ describe.skipIf(!configured)('gestão de bibliotecas e preços sem truncamento S
     await query`insert into catalog.offers(id, product_id,code,slug,name,price_cents,access_mode,access_duration_value,access_duration_unit,created_at,updated_at)
        values(gen_random_uuid(),${item.id},'cortesia','vilao-cortesia','Cortesia',0,'fixed',7,'days',now(),now())`
     await query.unsafe(migration)
+    const term = await Bun.file(
+      path.join(
+        import.meta.dir,
+        '../../src/infrastructure/persistence/drizzle/migrations/0021_course_term.sql',
+      ),
+    ).text()
+    await query.unsafe(term)
+    const [saved] =
+      await query`select version from catalog.offers where id=${item.primary_offer_id}`
+    await query.unsafe(term)
+    const [again] =
+      await query`select version from catalog.offers where id=${item.primary_offer_id}`
+    expect(again?.version).toBe(saved?.version)
     const rows =
       await query`select o.id,o.slug,o.status,o.price_cents,o.access_mode,o.access_duration_value,o.access_duration_unit,p.primary_offer_id from catalog.offers o join catalog.products p on p.id=o.product_id where p.sku='transformando-o-vilao-em-aliado' order by o.slug`
     expect(rows).toHaveLength(2)
@@ -114,9 +127,9 @@ describe.skipIf(!configured)('gestão de bibliotecas e preços sem truncamento S
       slug: 'vilao-venda',
       status: 'active',
       price_cents: 4700,
-      access_mode: 'lifetime',
-      access_duration_unit: null,
-      access_duration_value: null,
+      access_mode: 'fixed',
+      access_duration_unit: 'months',
+      access_duration_value: 6,
     })
   })
 
