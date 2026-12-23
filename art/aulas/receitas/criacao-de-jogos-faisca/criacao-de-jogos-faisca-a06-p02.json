@@ -223,6 +223,27 @@
       "frente": true,
       "mover": [
         {
+          "em": 13.35,
+          "x": 1401.28,
+          "y": 407.26,
+          "duracao": 0.36,
+          "arco": 0
+        },
+        {
+          "em": 14.58,
+          "x": 1473.58,
+          "y": 407.26,
+          "duracao": 0.36,
+          "arco": 0
+        },
+        {
+          "em": 15.5,
+          "x": 1328.97,
+          "y": 407.26,
+          "duracao": 0.04,
+          "arco": 0
+        },
+        {
           "em": 53.19,
           "x": 1401.28,
           "y": 407.26,
@@ -247,6 +268,30 @@
       "entrada": "fixa",
       "ate": 59.95,
       "frente": true
+    },
+    {
+      "id": "ator-seta1-1",
+      "arte": "faisca-cv-estrela-direita",
+      "x": 1361.3,
+      "y": 414.22,
+      "escala": 0.5246,
+      "entrada": "fixa",
+      "de": 13.31,
+      "ate": 15.44,
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "ator-seta2-1",
+      "arte": "faisca-cv-estrela-direita",
+      "x": 1433.6,
+      "y": 414.22,
+      "escala": 0.5246,
+      "entrada": "fixa",
+      "de": 14.48,
+      "ate": 15.44,
+      "frente": true,
+      "seca": true
     },
     {
       "id": "ator-gato-2",
@@ -595,9 +640,9 @@
     {
       "id": "contorno-casa1-1",
       "arte": "faisca-cv-contorno-redondo",
-      "x": 1388.99,
-      "y": 394.61,
-      "escala": 0.5418,
+      "x": 1393.63,
+      "y": 399.25,
+      "escala": 0.46440000000000003,
       "entrada": "fixa",
       "de": 13.31,
       "ate": 15.44,
@@ -607,9 +652,9 @@
     {
       "id": "contorno-casa2-1",
       "arte": "faisca-cv-contorno-redondo",
-      "x": 1461.29,
-      "y": 394.61,
-      "escala": 0.5418,
+      "x": 1465.94,
+      "y": 399.25,
+      "escala": 0.46440000000000003,
       "entrada": "fixa",
       "de": 14.48,
       "ate": 15.44,
@@ -790,6 +835,30 @@
       ]
     },
     {
+      "id": "sai-conta-1-1",
+      "arte": "faisca-cv-conta-1",
+      "x": 1398.28,
+      "y": 307.58,
+      "escala": 0.3268,
+      "entrada": "fixa",
+      "de": 53.5,
+      "ate": 54.89,
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "sai-conta-2-1",
+      "arte": "faisca-cv-conta-2",
+      "x": 1470.58,
+      "y": 307.58,
+      "escala": 0.3268,
+      "entrada": "fixa",
+      "de": 54.89,
+      "ate": 55.6,
+      "frente": true,
+      "seca": true
+    },
+    {
       "id": "sai-repetir-e-decidir-2",
       "arte": "faisca-cv-de-novo-de-novo-vazio-repetir",
       "x": 795.56,
@@ -832,7 +901,7 @@
       ]
     },
     {
-      "id": "toque26-1",
+      "id": "toque28-1",
       "arte": "faisca-cv-toque",
       "x": 801.72,
       "y": 207.58,
@@ -844,7 +913,7 @@
       "seca": true
     },
     {
-      "id": "toque27-1",
+      "id": "toque29-1",
       "arte": "faisca-cv-toque",
       "x": 683.9,
       "y": 480.2,
@@ -856,7 +925,7 @@
       "seca": true
     },
     {
-      "id": "toque28-1",
+      "id": "toque30-1",
       "arte": "faisca-cv-toque",
       "x": 785.38,
       "y": 186.94,
@@ -868,7 +937,7 @@
       "seca": true
     },
     {
-      "id": "toque29-1",
+      "id": "toque31-1",
       "arte": "faisca-cv-toque",
       "x": 683.9,
       "y": 301.32,
@@ -880,7 +949,7 @@
       "seca": true
     },
     {
-      "id": "toque30-1",
+      "id": "toque32-1",
       "arte": "faisca-cv-toque",
       "x": 785.38,
       "y": 186.94,
@@ -892,7 +961,7 @@
       "seca": true
     },
     {
-      "id": "toque31-1",
+      "id": "toque33-1",
       "arte": "faisca-cv-toque",
       "x": 1285.9,
       "y": 247.14,
@@ -1427,16 +1496,20 @@
             "selo-jogo-1",
             "ator-gato-1",
             "ator-estrela-1",
-            "toque26-1",
-            "toque27-1",
+            "sai-conta-1-1",
+            "sai-conta-2-1",
             "toque28-1",
             "toque29-1",
             "toque30-1",
             "toque31-1",
+            "toque32-1",
+            "toque33-1",
             "mao-1",
             "contorno-gato-1",
             "contorno-estrela-1",
+            "ator-seta1-1",
             "contorno-casa1-1",
+            "ator-seta2-1",
             "contorno-casa2-1",
             "contorno-quem-1",
             "contorno-vezes-1",

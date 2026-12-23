@@ -1798,7 +1798,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'conte os pulos dele.',
             'próximo',
-            'O contorno passa para o sapo, que fica parado.',
+            'Depois do toque, a câmera acompanha os três pulos do sapo na lagoa. Cada pouso tem som. A criança conta.',
             [h('escuta')],
             'lagoa',
             'o que observar',
@@ -1806,7 +1806,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'palco',
           ),
         ],
-        terminaEm: 'sapo parado na lagoa e bandeira verde pulsando',
+        terminaEm: 'sapo de volta à margem após o terceiro pulo',
       },
       {
         titulo: 'Dentro do Repetir',
@@ -1843,7 +1843,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'O sapo quer pular e pular de novo.',
             'próximo',
-            'O palco com o sapo parado na margem da lagoa. A Helena ao lado.',
+            'A câmera mostra os dois pulos de perto. A Helena volta ao lado do Estúdio, com a mesa ainda vazia.',
             [h('apontar-d')],
             'lagoa',
             'situar',
@@ -1933,7 +1933,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Dois!',
             'conjunto',
-            'Só depois da pausa, a mão toca na bandeira verde. O sapo pula duas vezes, com os números 1 e 2 ao lado, e o Pular acende em cada pulo.',
+            'Só depois da pausa, a mão toca na bandeira verde. A câmera mostra o sapo dando dois pulos, com os números 1 e 2 ao lado.',
             [],
             'mesa',
             'a resposta vem do palco',
@@ -2015,7 +2015,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Pulou, e pulou de novo!',
             'conjunto',
-            'O Estúdio com Repetir 2 e Pular. O sapo dá dois pulos.',
+            'A mão toca na bandeira e a câmera mostra os dois pulos de perto antes de voltar à Helena.',
             [h('comemorar')],
             'blocos',
             'retomar',
@@ -2332,7 +2332,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Pula e toca, pula e toca, pula e toca!',
             'conjunto',
-            'A mão toca na bandeira verde. No palco, cada pulo vem com um sino: três de cada. Na mesa, o bloco que está acontecendo acende.',
+            'A mão toca na bandeira verde. A câmera aproxima o sapo. Uma nota musical aparece e o sino toca a cada pouso. São três pulos e três sons.',
             [],
             'os outros blocos',
             'ver e ouvir a diferença',
@@ -3020,7 +3020,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'uma brincadeira com estrelas de papel.',
             'conjunto',
-            'Quintal com três estrelas de papel penduradas e uma caixa com três lugares marcados. O Dedé e a Debinha ao lado.',
+            'Quintal com três estrelas de papel e uma caixa com um coração. O Dedé e a Debinha ao lado.',
             [h('apresentar')],
             'quintal',
             'situar',
@@ -3082,7 +3082,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'O jogo do gato tem o mesmo combinado.',
             'próximo',
-            'Corte para o palco: o gato, a estrela e os três lugares do placar, vazios.',
+            'O gato encosta na estrela. Ela foge uma casa e o primeiro ponto se acende no alto. O jogo volta ao início para a criança contar.',
             [],
             'gato e estrela',
             'ligar a ideia ao jogo',
@@ -3102,15 +3102,15 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'conte as estrelas que ele ganha.',
             'próximo',
-            'O contorno passa para os três lugares do placar, ainda vazios. **Pausa de 2 s.**',
-            [h('escuta', 2)],
+            'Após o toque, o gato corre e pula, a estrela foge a cada encontro e o placar se enche. A festa vem no terceiro ponto. **Pausa de 2 s na fala.**',
+            [junto(2)],
             'gato',
             'o que observar',
             ['placar-de-estrelas', 'contorno-progressivo'],
             'palco',
           ),
         ],
-        terminaEm: 'gato e estrela parados e os três lugares do placar vazios',
+        terminaEm: 'festa do gato com três pontos no placar',
       },
       {
         titulo: 'Anda de novo',
@@ -3154,7 +3154,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           etapa(
             'Uma casa, e mais uma.',
             'gato',
-            'Duas setinhas tracejadas saem do gato, uma para cada casa. Ele ainda não anda.',
+            'A câmera aproxima o palco. O gato anda uma casa a cada seta. A mesa volta vazia para montar o caminho.',
           ),
           etapa(
             'Toque na bandeirinha clarinha',
@@ -3254,7 +3254,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           etapa(
             'O gato já anda duas casas.',
             'mesa',
-            'O Começar, o Repetir com o 2 e o Andar dentro dele. O gato no começo do palco.',
+            'O gato anda duas casas. A prévia da dança mostra o que a criança vai programar, um pulo depois de cada passo. A mesa volta ao programa que só anda.',
           ),
           etapa('Abra a gaveta azul', 'gaveta-mover', 'A gaveta azul abre. A mão toca em Pular.'),
           etapa(

@@ -6,6 +6,24 @@
     "efeitos": [
       {
         "em": {
+          "fala": "o sapo quer",
+          "offset": 1.14,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "o sapo quer",
+          "offset": 1.96,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.4
+      },
+      {
+        "em": {
           "fala": "que pisca e",
           "offset": 0.72,
           "vez": 1
@@ -710,7 +728,185 @@
         "offset": 0.18,
         "vez": 1
       },
-      "frente": true
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "o sapo quer",
+            "offset": 0.67,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 422.6,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sapo quer",
+            "offset": 0.7325,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 405.56,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sapo quer",
+            "offset": 0.795,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 395.34,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sapo quer",
+            "offset": 0.8575,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 391.93,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sapo quer",
+            "offset": 0.92,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 395.34,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sapo quer",
+            "offset": 0.9825,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 405.56,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sapo quer",
+            "offset": 1.045,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 422.6,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sapo quer",
+            "offset": 1.1075,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 446.45,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sapo quer",
+            "offset": 1.49,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 422.6,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sapo quer",
+            "offset": 1.5525,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 405.56,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sapo quer",
+            "offset": 1.615,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 395.34,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sapo quer",
+            "offset": 1.6775,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 391.93,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sapo quer",
+            "offset": 1.74,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 395.34,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sapo quer",
+            "offset": 1.8025,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 405.56,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sapo quer",
+            "offset": 1.865,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 422.6,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sapo quer",
+            "offset": 1.9275,
+            "vez": 1
+          },
+          "x": 1607.36,
+          "y": 446.45,
+          "duracao": 0.0617,
+          "arco": 0
+        }
+      ]
     },
     {
       "id": "ator-sapo-2",
@@ -1654,26 +1850,6 @@
       "ate": {
         "fala": "o pular toque",
         "offset": 0.31,
-        "vez": 1
-      },
-      "frente": true,
-      "seca": true
-    },
-    {
-      "id": "contorno-sapo-1",
-      "arte": "faisca-cv-contorno-redondo",
-      "x": 1584.36,
-      "y": 419.68,
-      "escala": 0.752,
-      "entrada": "fixa",
-      "de": {
-        "fala": "o sapo quer",
-        "offset": 0.3,
-        "vez": 1
-      },
-      "ate": {
-        "fala": "tem um bloco",
-        "offset": -0.1,
         "vez": 1
       },
       "frente": true,
@@ -2944,17 +3120,6 @@
     {
       "ator": "helena",
       "em": {
-        "fala": "o sapo quer pular",
-        "offset": 0.2,
-        "vez": 1
-      },
-      "pose": "apontar-d",
-      "segundos": 1.7,
-      "alvo": "palco-1"
-    },
-    {
-      "ator": "helena",
-      "em": {
         "fala": "tem um bloco que",
         "offset": 0.15,
         "vez": 1
@@ -2974,6 +3139,21 @@
     }
   ],
   "camera": [
+    {
+      "plano": "proximo",
+      "alvo": "ator-sapo-1",
+      "zoom": 3.992,
+      "centroX": 1624.8,
+      "centroY": 436.6,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [],
+      "ate": {
+        "fala": "tem um bloco",
+        "offset": -0.04,
+        "vez": 1
+      }
+    },
     {
       "plano": "conjunto",
       "alvo": "helena",
@@ -3023,6 +3203,11 @@
           "firme": true
         }
       ],
+      "de": {
+        "fala": "tem um bloco",
+        "offset": -0.04,
+        "vez": 1
+      },
       "ate": {
         "fala": "a mesa está vazia",
         "offset": -0.12,
@@ -3048,7 +3233,6 @@
             "fundo-1",
             "fantasma-1",
             "ator-sapo-1",
-            "contorno-sapo-1",
             "helena"
           ],
           "ocultar": true,
@@ -3297,6 +3481,58 @@
       "saidaS": 0,
       "compor": [
         {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "então quantos pulos",
+        "offset": 0.44,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "dois o repetir faz",
+        "offset": 0.58,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "palco-3",
+      "zoom": 2.28,
+      "centroX": 1338.0,
+      "centroY": 403.1,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "dois o repetir faz",
+        "offset": 0.58,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "dois o repetir faz",
+        "offset": 1.42,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "ator-sapo-3",
+      "zoom": 3.765,
+      "centroX": 1384.2,
+      "centroY": 457.7,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
           "ids": [
             "moldura-4",
             "base-4",
@@ -3340,8 +3576,8 @@
         }
       ],
       "de": {
-        "fala": "então quantos pulos",
-        "offset": 0.44,
+        "fala": "dois o repetir faz",
+        "offset": 1.42,
         "vez": 1
       },
       "ate": {

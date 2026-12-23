@@ -60,6 +60,42 @@
         "efeito": "tecido",
         "volume": 0.7,
         "junto": true
+      },
+      {
+        "em": {
+          "fala": "toque na bandeira",
+          "offset": 0.54,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "toque na bandeira",
+          "offset": 1.17,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.49
+      },
+      {
+        "em": {
+          "fala": "toque na bandeira",
+          "offset": 1.81,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.49
+      },
+      {
+        "em": {
+          "fala": "toque na bandeira",
+          "offset": 2.45,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.49
       }
     ]
   },
@@ -178,7 +214,240 @@
         "offset": -0.42,
         "vez": 1
       },
-      "frente": true
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 0.71,
+            "vez": 1
+          },
+          "x": 1290.07,
+          "y": 494.21,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 0.78,
+            "vez": 1
+          },
+          "x": 1290.07,
+          "y": 454.04,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 0.85,
+            "vez": 1
+          },
+          "x": 1290.07,
+          "y": 433.96,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 0.92,
+            "vez": 1
+          },
+          "x": 1290.07,
+          "y": 433.96,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 0.99,
+            "vez": 1
+          },
+          "x": 1290.07,
+          "y": 454.04,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 1.06,
+            "vez": 1
+          },
+          "x": 1290.07,
+          "y": 494.21,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 1.13,
+            "vez": 1
+          },
+          "x": 1290.07,
+          "y": 554.45,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 1.35,
+            "vez": 1
+          },
+          "x": 1290.07,
+          "y": 494.21,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 1.42,
+            "vez": 1
+          },
+          "x": 1290.07,
+          "y": 454.04,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 1.49,
+            "vez": 1
+          },
+          "x": 1290.07,
+          "y": 433.96,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 1.56,
+            "vez": 1
+          },
+          "x": 1290.07,
+          "y": 433.96,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 1.63,
+            "vez": 1
+          },
+          "x": 1290.07,
+          "y": 454.04,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 1.7,
+            "vez": 1
+          },
+          "x": 1290.07,
+          "y": 494.21,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 1.77,
+            "vez": 1
+          },
+          "x": 1290.07,
+          "y": 554.45,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 1.99,
+            "vez": 1
+          },
+          "x": 1290.07,
+          "y": 494.21,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 2.06,
+            "vez": 1
+          },
+          "x": 1290.07,
+          "y": 454.04,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 2.13,
+            "vez": 1
+          },
+          "x": 1290.07,
+          "y": 433.96,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 2.2,
+            "vez": 1
+          },
+          "x": 1290.07,
+          "y": 433.96,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 2.27,
+            "vez": 1
+          },
+          "x": 1290.07,
+          "y": 454.04,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 2.34,
+            "vez": 1
+          },
+          "x": 1290.07,
+          "y": 494.21,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 2.41,
+            "vez": 1
+          },
+          "x": 1290.07,
+          "y": 554.45,
+          "duracao": 0.0692,
+          "arco": 0
+        }
+      ]
     },
     {
       "id": "contorno-1-4",
@@ -248,28 +517,13 @@
       "escala": 1.12,
       "entrada": "fixa",
       "de": {
-        "fala": "na bandeira verde e",
-        "offset": 0.02,
+        "fala": "toque na bandeira",
+        "offset": -0.14,
         "vez": 1
       },
       "ate": {
-        "fala": "conte os pulos",
-        "offset": 0.02,
-        "vez": 1
-      },
-      "frente": true,
-      "seca": true
-    },
-    {
-      "id": "contorno-sapo-6",
-      "arte": "faisca-cv-contorno-redondo",
-      "x": 1242.4,
-      "y": 505.9,
-      "escala": 1.6,
-      "entrada": "fixa",
-      "de": {
-        "fala": "conte os pulos",
-        "offset": 0.02,
+        "fala": "toque na bandeira",
+        "offset": 0.69,
         "vez": 1
       },
       "frente": true,
@@ -397,6 +651,65 @@
       "frente": true,
       "seca": true,
       "junto": true
+    },
+    {
+      "id": "toque2-6",
+      "arte": "faisca-cv-toque",
+      "x": 701.2,
+      "y": 134.0,
+      "escala": 0.7,
+      "entrada": "fixa",
+      "de": {
+        "fala": "toque na bandeira",
+        "offset": 0.54,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toque na bandeira",
+        "offset": 0.84,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "mao-6",
+      "arte": "faisca-cv-mao",
+      "x": 533.56,
+      "y": 1105.12,
+      "escala": 0.62,
+      "entrada": "fixa",
+      "de": {
+        "fala": "toque na bandeira",
+        "offset": -0.14,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": -0.01,
+            "vez": 1
+          },
+          "x": 704.76,
+          "y": 161.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque na bandeira",
+            "offset": 0.64,
+            "vez": 1
+          },
+          "x": 533.56,
+          "y": 1105.12,
+          "duracao": 0.5,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
     }
   ],
   "gestos": [
@@ -768,9 +1081,10 @@
             "contorno-2-4",
             "contorno-3-4",
             "jogo-pronto-6",
-            "ator-sapo-6",
             "contorno-bandeira-6",
-            "contorno-sapo-6"
+            "toque2-6",
+            "mao-6",
+            "ator-sapo-6"
           ],
           "ocultar": true,
           "firme": true
@@ -831,6 +1145,32 @@
       "de": {
         "fala": "toque na bandeira",
         "offset": 0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toque na bandeira",
+        "offset": 0.69,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "ator-sapo-6",
+      "zoom": 2.523,
+      "centroX": 1338.4,
+      "centroY": 553.9,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "toque na bandeira",
+        "offset": 0.69,
         "vez": 1
       }
     }

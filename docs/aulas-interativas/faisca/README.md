@@ -1,5 +1,7 @@
 # Faísca (5 e 6 anos)
 
+Para produzir ou revisar um vídeo de qualquer curso do Faísca, use o [guia de produção das aulas animadas](../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md).
+
 | Área | O que tem |
 | --- | --- |
 | [Computação](computacao/producao-flat2d/README.md) | Curso em vídeos animados flat 2D, com Faça você |
