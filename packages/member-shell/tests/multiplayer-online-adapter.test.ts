@@ -136,6 +136,12 @@ describe('adaptador da sala online do laboratório (BFF do app)', () => {
               createdAt: '2026-12-22T14:00:00.000Z',
               extra: 'não passa',
             },
+            {
+              id: 'a0000000-0000-4000-8000-0000000000dd',
+              label: 'Coruja Verde 7',
+              otherFamily: true,
+              createdAt: '2026-12-22T14:01:00.000Z',
+            },
           ],
         },
       },
@@ -158,6 +164,14 @@ describe('adaptador da sala online do laboratório (BFF do app)', () => {
         id: 'a0000000-0000-4000-8000-0000000000cc',
         label: 'Tigre Azul 12',
         createdAt: '2026-12-22T14:00:00.000Z',
+        // MP-45: a criança vê "da sua família" só quando o pedido não é de outra família.
+        otherFamily: false,
+      },
+      {
+        id: 'a0000000-0000-4000-8000-0000000000dd',
+        label: 'Coruja Verde 7',
+        createdAt: '2026-12-22T14:01:00.000Z',
+        otherFamily: true,
       },
     ])
     for (const approve of [true, false])
