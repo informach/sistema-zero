@@ -13,6 +13,10 @@ const ARTES: { svg: string; nome: string; altura: number; rosto?: string; costas
   // Educação Financeira 2 da Faísca. O jogo reusa o desenho e o gol da animação.
   { svg: 'art/aulas/estudio/faisca-fin-casa.svg', nome: 'fin-casa', altura: 360 },
   { svg: 'art/aulas/estudio/faisca-fin-gol.svg', nome: 'fin-gol', altura: 360 },
+  // Educação Financeira 3 da Faísca. As barracas e a trilha são vetores (`aula-financas-arte.ts`).
+  { svg: 'art/aulas/estudio/faisca-lapis.svg', nome: 'fin-lapis', altura: 320 },
+  { svg: 'art/aulas/estudio/faisca-ficha.svg', nome: 'fin-ficha', altura: 160 },
+  { svg: 'art/aulas/estudio/faisca-fin-bola.svg', nome: 'fin-bola', altura: 256 },
   // Matemática 6 da Faísca (`a2-passos.tsx`): a Debinha que pula nas pedras do rio.
   {
     svg: 'art/aulas/estudio/faisca-mat-rio-debinha.svg',

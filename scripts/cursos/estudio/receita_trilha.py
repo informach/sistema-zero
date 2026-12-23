@@ -28,6 +28,8 @@ def mais(t, d):
 
 
 class Clipe:
+    pasta, prefixo = 'matematica-olimpica-faisca', 'faisca-mat-'
+
     def __init__(self, cenario, atores):
         self.r = dict(versao=1, cenario=cenario, marca=False, som=dict(efeitos=[]), atores=atores, dialogos=[], situacoes=[],
                       pecas=[], gestos=[], camera=[])
@@ -60,7 +62,7 @@ class Clipe:
                 self.r['camera'].append(p)
         # A Debinha fica na frente das pedras e dos arcos.
         self.r['pecas'].sort(key=lambda p: 2 if p['id'].startswith('menina') else 1 if p['id'].startswith('selo') and self.r['cenario'] == 'faisca-mat-rio' else 0)
-        alvo = RAIZ / f'art/aulas/receitas/matematica-olimpica-faisca/{nome}.json'
+        alvo = RAIZ / f'art/aulas/receitas/{self.pasta}/{nome}.json'
         conteudo = json.dumps(self.r, ensure_ascii=False, indent=2) + '\n'
         # Use a versão do repositório. O Estúdio também roda em estações com apenas Python.
         biome = RAIZ / 'node_modules/@biomejs/biome/bin/biome'
@@ -85,7 +87,7 @@ class Cena:
 
     def peca(self, id, arte, x, y, escala=1, de=None, ate=None, **mais_campos):
         id = f'{id}-{self.n}'
-        p = dict(id=id, arte='faisca-mat-' + arte, x=round(x, 2), y=round(y, 2), escala=escala, entrada='fixa')
+        p = dict(id=id, arte=self.k.prefixo + arte, x=round(x, 2), y=round(y, 2), escala=escala, entrada='fixa')
         inicio, fim = de or self.entra, ate or self.sai
         if inicio is not None:
             p['de'] = inicio
@@ -110,7 +112,7 @@ class Cena:
             self.k.comuns.append(id)
             if campos.get('mover'):
                 campos['ajustarAoRitmoDaFala'] = True
-            self.k.r['pecas'].append(dict(id=id, arte='faisca-mat-' + arte, x=round(x, 2), y=round(y, 2), escala=escala, entrada='fixa', frente=True, **campos))
+            self.k.r['pecas'].append(dict(id=id, arte=self.k.prefixo + arte, x=round(x, 2), y=round(y, 2), escala=escala, frente=True, **{'entrada': 'fixa', **campos}))
 
     def plano(self, plano, alvo, zoom=1, x=960, y=540, de=None, ate=None, entra=0, sai=0, atores=(), jogo=None, rio=None):
         """`atores`: (id, x do centro, y do topo, escala) só neste plano."""

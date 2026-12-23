@@ -75,7 +75,7 @@
       {
         "cena": "precos",
         "prompt": "Os lápis são iguais. Qual barraca pede menos fichas?",
-        "depois": "A placa virou e os preços mudaram! Qual barraca pede menos agora?",
+        "depois": "As placas viraram! Qual barraca pede menos fichas agora?",
         "rever": "No Sol, o lápis custava duas fichas. Na Lua, três. Os lápis eram iguais.",
         "hints": [
           "Faça pares: uma ficha de cada lado.",
@@ -89,8 +89,8 @@
       },
       {
         "cena": "caminho",
-        "prompt": "Debinha já guardou duas fichas. Guarde as duas que chegaram.",
-        "depois": "Já são quatro! Quantos lugares faltam para completar seis?",
+        "prompt": "A Debinha já guardou duas fichas. Guarde as duas que chegaram.",
+        "depois": "Já são quatro! Quantos lugares ainda estão vazios?",
         "rever": "A trilha começou com duas fichas. Chegaram mais duas.",
         "hints": [
           "Leve cada ficha nova a um lugar vazio.",
@@ -100,7 +100,7 @@
         "fim": [2],
         "ajuste": "Ainda tem uma ficha para guardar.",
         "tente": "Não conte as fichas guardadas. Quantos lugares estão vazios?",
-        "explanation": "Faltam duas. Com mais duas fichas, a trilha fica completa!"
+        "explanation": "Faltam dois lugares. Com mais duas fichas, a bola é da Debinha!"
       }
     ]
   },

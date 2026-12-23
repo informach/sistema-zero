@@ -1,6 +1,6 @@
 # Educação financeira · Faísca · produção em flat 2D
 
-Doze clipes em seis aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). As duas primeiras aulas já têm pacotes editáveis com voz e efeitos. As durações dos storyboards são estimativas.
+Doze clipes em seis aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). As três primeiras aulas já têm pacotes editáveis com voz e efeitos. As durações dos storyboards são estimativas.
 
 ## Aula 1 · O dinheiro nas trocas
 
@@ -17,6 +17,18 @@ Em **O que ajuda agora?**, a criança escolhe entre lápis e bola para terminar 
 O MP4 de revisão tem 5.440 quadros em 1920 × 1080 a 30 fps. Para separar as partes, corte em **01:30,233**, após os primeiros 2.707 quadros. A segunda parte tem 2.733 quadros. Os dois clipes incluem 45 quadros de margem em cada ponta. Preserve as três pausas de resposta e a volta ao desenho no fim da segunda parte.
 
 Para conferir a prática, abra `/faca-voce?manifesto=educacao-financeira/2` na prévia local do Kids. O [teste da aula](../../../../../packages/community-kids/e2e-scenes/faisca-escolhas.spec.ts) verifica os dois momentos em três larguras de tela.
+
+## Aula 3 · Olhar preços e esperar
+
+[Abrir o pacote editável no acervo privado](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/olitef-faisca-fundamentos/olitef-faisca-fundamentos-aula-3-2026-12-23T12-02-01-214Z-4540e4.zip) · [Notas de câmera](aula-03.camera.json) · [Receitas de animação](../../../../../art/aulas/receitas/olitef-faisca-fundamentos/)
+
+Em **O mesmo item com dois preços**, a criança compara o preço de dois lápis iguais formando pares de fichas. No fim, as placas viram e ela dá um palpite. Não mostre o preço novo no vídeo: ele é o segundo desafio do Faça você. Em **Um pouco de cada vez**, uma trilha com seis lugares mostra quanto falta para a bola.
+
+O MP4 de revisão tem 5.172 quadros em 1920 × 1080 a 30 fps. Para separar as partes, corte em **01:16,833**, após os primeiros 2.305 quadros. A segunda parte tem 2.867 quadros. Os dois clipes incluem 45 quadros de margem em cada ponta. Preserve as quatro pausas de resposta: quatro e três segundos na primeira parte, três e quatro na segunda.
+
+A arte sai de [`arte_barracas.py`](../../../../../scripts/cursos/estudio/arte_barracas.py), que gera as peças do vídeo e as da atividade. A animação sai de [`receita_barracas.py`](../../../../../scripts/cursos/estudio/receita_barracas.py).
+
+Para conferir a prática, abra `/faca-voce?manifesto=educacao-financeira/3` na prévia local do Kids. O [teste da aula](../../../../../packages/community-kids/e2e-scenes/faisca-barracas.spec.ts) verifica os dois momentos em três larguras de tela.
 
 ## Arquivos de produção
 
