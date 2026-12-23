@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import type { KidsSessionClaim } from '@sistemazero/core/security'
 import { guestMayAccess } from '../../src/application/auth/guest-access-policy'
 import { kidsMayAccess } from '../../src/application/auth/kids-access-policy'
@@ -96,5 +97,65 @@ describe('MP-47: a borda das salas da criança para o responsável', () => {
           guest: false,
         })
       }
+  })
+})
+
+describe('MP-48: a borda do Admin de Multiplayer', () => {
+  test('só as cinco operações cadastradas, sem curinga; ler é da equipe, agir é da moderação', () => {
+    const admin = supervision().supervision.filter((route) =>
+      route.id?.startsWith('multiplayer-admin-'),
+    )
+    expect(admin.map((route) => [route.id, route.methods, route.pathPattern])).toEqual([
+      ['multiplayer-admin-rooms', ['GET'], '/multiplayer/v1/admin/rooms'],
+      ['multiplayer-admin-reports', ['GET'], '/multiplayer/v1/admin/reports'],
+      ['multiplayer-admin-usage', ['GET'], '/multiplayer/v1/admin/usage'],
+      ['multiplayer-admin-room-close', ['POST'], '/multiplayer/v1/admin/rooms/:roomId/close'],
+      [
+        'multiplayer-admin-report-decision',
+        ['POST'],
+        '/multiplayer/v1/admin/reports/:reportId/decision',
+      ],
+    ])
+    for (const route of admin) {
+      expect(route.pathPattern?.includes('*')).toBe(false)
+      const write = route.methods?.includes('POST') === true
+      expect(route.authorize).toEqual({
+        roles: write ? [...TEAM_ADMIN_ROLES] : [...TEAM_ROLES],
+        statuses: ['active'],
+      })
+      // Encerrar e decidir vão para a Auditoria do Admin; ler, não.
+      expect(route.audit).toEqual(write ? {} : undefined)
+      expect(route.transforms).toContainEqual({
+        type: 'header-inject',
+        options: { headers: { 'x-internal-token': TOKEN } },
+      })
+    }
+    // Quem não é da equipe (cliente, professor) não passa de nenhuma; a equipe sem administração
+    // só lê.
+    for (const role of ['customer', 'professor', 'student'])
+      for (const route of admin) expect(route.authorize?.roles?.includes(role)).toBe(false)
+    expect(
+      admin.filter((route) => route.authorize?.roles?.includes('staff')).map((route) => route.id),
+    ).toEqual(['multiplayer-admin-rooms', 'multiplayer-admin-reports', 'multiplayer-admin-usage'])
+  })
+
+  test('a criança e o convidado não alcançam o Admin de Multiplayer', () => {
+    const claim: KidsSessionClaim = {
+      kind: 'student',
+      sessionId: randomUUID(),
+      deviceId: randomUUID(),
+      grantId: randomUUID(),
+    }
+    const id = randomUUID()
+    for (const [method, path] of [
+      ['GET', '/multiplayer/v1/admin/rooms'],
+      ['GET', '/multiplayer/v1/admin/reports'],
+      ['GET', '/multiplayer/v1/admin/usage'],
+      ['POST', `/multiplayer/v1/admin/rooms/${id}/close`],
+      ['POST', `/multiplayer/v1/admin/reports/${id}/decision`],
+    ] as const) {
+      expect(kidsMayAccess(claim, path, method, id)).toBe(false)
+      expect(guestMayAccess(path, method)).toBe(false)
+    }
   })
 })
