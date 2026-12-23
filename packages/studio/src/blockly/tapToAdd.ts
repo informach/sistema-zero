@@ -31,7 +31,7 @@ const GAP = 40
  * pronto escorregava a cada toque e acabava embaixo de outro. Entre o toque e o encaixe, ninguém é
  * afastado: a bancada só se mexe quando a criança mexe nela.
  */
-const awaitingPlace = new WeakSet<Blockly.Workspace>()
+const awaitingPlace = new WeakMap<Blockly.Workspace, number>()
 let bumpHookInstalled = false
 
 function installBumpHook(): void {
@@ -40,7 +40,9 @@ function installBumpHook(): void {
   const proto = Blockly.BlockSvg.prototype
   const { bumpNeighbours } = proto
   proto.bumpNeighbours = function (this: Blockly.BlockSvg) {
-    if (!awaitingPlace.has(this.workspace)) bumpNeighbours.call(this)
+    // Um toque cancelado pelo Blockly pode nunca produzir BLOCK_CREATE.
+    const at = awaitingPlace.get(this.workspace)
+    if (at === undefined || Date.now() - at > TAP_WINDOW_MS) bumpNeighbours.call(this)
   }
 }
 
@@ -207,7 +209,7 @@ export function attachTapToAdd(
     const moved = Math.hypot(event.clientX - press.x, event.clientY - press.y)
     if (moved <= TAP_SLOP_PX) {
       tap = { type: press.type, at: Date.now() }
-      awaitingPlace.add(workspace)
+      awaitingPlace.set(workspace, tap.at)
     }
     press = null
   }
