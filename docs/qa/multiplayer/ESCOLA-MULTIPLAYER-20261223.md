@@ -83,3 +83,14 @@ Telas: `community-kids/tests/school-class-rooms` e `school-game-room`, `escola/t
    para o crachá).
 2. **O ensaio no navegador (job `multiplayer-online-browser`).** Sem a origem acima não existe sala
    da turma pelo caminho de produção: "um abre" depende da aprovação. O ensaio entra junto com ela.
+
+## CI completo
+
+Ref `qa/multiplayer-escola-20261223-d`, SHA `092c259e802b85b3046a0dd4e186c6a63319862d`, run
+`51431807230`. Todos os jobs das partes desta entrega verdes (os quatro `typecheck`, `ci-multiplayer`
+com o Postgres real, `ci-banco`, `multiplayer-online-browser`, `ci-estudio`, `ci-sandbox`, `ci-demais`,
+os e2e do Kids e do Estúdio). Só o `ci-pacotes` falhou, e só no `@sistemazero/members`, em quatro
+testes de outra frente (`minha-peca-extra-import` e a importação de "A Tartaruga": "Em Material do
+curso, escolha o livro…"), que falham igual no CI da `origin/staging` (run `51425380746`, SHA
+`6224e4c482`, job `ci-pacotes`). Os pacotes desta entrega passaram inteiros no mesmo job (core,
+multiplayer, institutions, auth, api-gateway, member-shell, community-kids e escola).
