@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '0c74b6a28bf9e07a704cb927d680f984e3ed87d1'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '29bf42b88bad4992ae3035017935e7165631cc94'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -34,7 +34,7 @@ jobs:
             /docs/aulas-interativas/**/*.manifesto.json
             /docs/aulas-interativas/**/*.biblioteca.json
       - uses: ./.github/actions/setup-railway
-      - name: capasCompras
+      - name: capasPrazo
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -82,10 +82,23 @@ jobs:
           async function inventory(email){
            await verified(email)
            const sql=new Bun.SQL(process.env.DATABASE_URL)
-           try{return await sql.begin('read only',async tx=>{
-           const offers=await tx`select o.slug,o.status,o.version,o.access_mode as mode,o.access_duration_value as n, o.access_duration_unit as unit from catalog.offers o join catalog.products p on p.id=o.product_id where p.kind='course' and o.pricing_mode='one_time' and o.status<>'archived' order by 1`
-           const purchases=await tx`select o.slug,p.status as payment,p.amount_in_cents>0 as paid, e.status, e.snapshot->'accessPolicy'->>'mode' as mode, e.expires_at is null as forever, e.source_id like 'gift:%' as gift, e.source_id like 'referral:%' as benefit, length(e.source_id) as len, e.source_id ~ '^[a-f0-9-]{36}$' as uuid, count(*)::int as n,count(s.id)::int as projected, count(*) filter(where e.expires_at is distinct from ((e.granted_at at time zone 'UTC'+ interval '6 months') at time zone 'UTC'))::int as diff from members.entitlements e left join catalog.offers o on o.id=e.offer_id left join payments.payments p on p.id::text=e.source_id left join members.access_grant_sources s on s.id=e.id and s.kind='legacy' where e.product_kind='course' and e.access_type='course' and e.source_kind='payment' and e.subscription_id is null and left(e.source_id,12)<>'institution:' group by 1,2,3,4,5,6,7,8,9,10`
-           return {offers,purchases}
+           try{return await sql.begin('isolation level serializable', async tx=>{
+           const list=()=>tx`select e.id,e.version,o.slug, e.expires_at is null as unlimited, e.expires_at is not distinct from ((e.granted_at at time zone 'UTC' + interval '6 months') at time zone 'UTC') as correct, ((e.granted_at at time zone 'UTC'+ interval '6 months') at time zone 'UTC') > now() as future, exists(select 1 from members.access_grant_sources s where s.id=e.id and s.kind='legacy') or exists(select 1 from members.access_grants g where g.source_id=e.id and g.source_kind='legacy') as dependent
+           from members.entitlements e
+           join catalog.offers o on o.id=e.offer_id and o.product_id=e.product_id
+           join payments.payments p on p.id::text=e.source_id and p.status='PAID' and p.amount_in_cents>0
+           where e.product_kind='course' and e.access_type='course' and e.source_kind='payment' and e.subscription_id is null and e.status='active' and e.revoked_at is null and e.snapshot->'accessPolicy'->>'mode'='lifetime'
+           and o.status='active' and o.pricing_mode='one_time' and o.access_mode='fixed' and o.access_duration_value=6 and o.access_duration_unit='months'
+           order by e.id for update of e`
+           const rows=await list()
+           if(rows.length!==4||rows.filter(t=>t.slug==='pensar-tambem-se-treina-avulso').length!==3||rows.filter(t=>t.slug==='transformando-o-vilao-em-aliado-1-ano').length!==1||rows.some(t=>!t.future||t.dependent)||!(rows.every(t=>t.unlimited)||rows.every(t=>t.correct)))throw Error('Lote de staging divergente')
+           for(const row of rows.filter(t=>t.unlimited)){
+           const result=await tx`update members.entitlements set expires_at=((granted_at at time zone 'UTC'+ interval '6 months') at time zone 'UTC'),version=version+1,updated_at=now() where id=${row.id} and version=${row.version} and expires_at is null returning version`
+           if(result.length!==1||result[0].version!==row.version+1)throw Error('Versão de matrícula')
+           }
+           const after=await list()
+           if(after.length!==4||after.some((t,i)=>!t.correct||t.id!==rows[i].id||t.version!==rows[i].version+Number(rows[i].unlimited)))throw Error('Releitura')
+           return {prazo:[{months:6,previous:rows.filter(t=>t.unlimited).length,expected:4,correct:after.length,pending:after.filter(t=>!t.correct).length}]}
            })}finally{await sql.close()}
           }
           const data=remote(verified.toString()+'\n'+inventory.toString()+'\nconsole.log("SZ_CATALOGO="+JSON.stringify(await inventory('+JSON.stringify(mail)+')))')
