@@ -7,7 +7,6 @@
  */
 
 import type { StudioRuntimeSelection } from '@sistemazero/core/studio/project-environment'
-import type { BridgeCloseReason } from '@sistemazero/multiplayer-client/bridge'
 import {
   createGatewayJoin,
   createHostSession,
@@ -32,6 +31,7 @@ import { simulatorControls } from '../simulator/rulesControls'
 import { isLabPythonEngine, labAppearance, labSourceKey, labSupport } from './labInputs'
 import {
   createOnlineLabSession,
+  type OnlineLabPresentation,
   type OnlineLabSession,
   type OnlineLabState,
   OnlineRoomRefusal,
@@ -224,7 +224,7 @@ export function OnlineRoomSection({
       host: HostSession,
       artifact: { readonly rules: unknown; readonly declarationRules: unknown },
       signal: AbortSignal,
-    ): Promise<{ close(reason: BridgeCloseReason): Promise<void> }> {
+    ): Promise<OnlineLabPresentation> {
       const support = labSupport(project)
       if (!support.ok || !isLabPythonEngine(support.engineId)) throw new OnlineRoomRefusal('engine')
       const python = support.engineId

@@ -385,6 +385,8 @@ const en: Record<SimulatorCopyKey, string> = {
     'The Python environment of this project does not open the online room yet. Your project was kept.',
   'online.problem.loading': 'The editor is still loading. Try again in a few seconds.',
   'online.problem.screen': 'The room screen is not open.',
+  'online.problem.screen-closed':
+    'The game screen stopped responding and left the match. Your project was kept. Join again with the code.',
   'online.problem.OWNERSHIP_UNRESOLVED':
     'The copy of the project saved in your account could not be checked. Save, wait for it to upload and try again.',
   'online.problem.HOSTING_UNAVAILABLE':
