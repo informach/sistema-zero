@@ -61,6 +61,7 @@ import {
   WORKSPACE_SEARCH_MIN_BLOCKS,
 } from '../../blockly/offscreenThreshold'
 import { blockFontSpec, waitForOpeningFonts } from '../../blockly/openingRender'
+import { arrangeUnplacedLessonAreas } from '../../blockly/organize'
 import { acenderPilhas, pilhaEscolhida } from '../../blockly/pilhaDaParte'
 import {
   revealBlockInWorkspace,
@@ -1160,8 +1161,8 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       if (event.type === Blockly.Events.FINISHED_LOADING) {
         isApplyingStateRef.current = false
         // Se havia posições a preservar (recarregamento durante edição), as
-        // pilhas voltam para onde o aluno as deixou. Carregar um blocksState
-        // salvo nunca auto-organiza: x/y persistidos são a fonte da verdade.
+        // pilhas voltam para onde o aluno as deixou. Só na abertura de uma aula sem
+        // posições úteis as áreas recebem o arranjo inicial.
         const preserved = preservedPositionsRef.current
         preservedPositionsRef.current = null
         if (preserved && preserved.size > 0) {
@@ -1593,6 +1594,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         scheduleBlocklyResize(workspace as Blockly.WorkspaceSvg)
         // D8: na PRIMEIRA carga deste editor, os blocos começam no alto (depois do resize).
         if (!initialViewDoneRef.current && workspace.getTopBlocks(false).length > 0) {
+          arrangeUnplacedLessonAreas(workspace, projectStoreApi.getState().project?.id)
           initialViewDoneRef.current = true
           const svgWorkspace = workspace as Blockly.WorkspaceSvg
           requestAnimationFrame(() => showBlocksFromTop(svgWorkspace))
