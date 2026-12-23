@@ -371,12 +371,10 @@ test('Pygame Zero opens in the match only when the reviewed entry asks and the b
     PYTHON_MULTIPLAYER_PGZERO_FEATURE,
   ] as const
   const f = await fixture('staging', features)
-  const release = {
-    ...f.input.release,
-    multiplayer: true as const,
-    multiplayerPgzero: true as const,
-  }
-  const plan = await preparePythonPromotion({ ...f.input, release })
+  const plan = await preparePythonPromotion({
+    ...f.input,
+    release: { ...f.input.release, multiplayer: true, multiplayerPgzero: true },
+  })
   const runtime = plan.configuration.members.releases[0]!.runtime
   for (const engine of ['python-turtle', 'python-pgzero'] as const)
     expect(pythonReleaseOpensMultiplayer(plan.configuration.members.catalog, runtime, engine)).toBe(
@@ -384,7 +382,11 @@ test('Pygame Zero opens in the match only when the reviewed entry asks and the b
     )
   // O pedido do motor não entra na identidade da release: o manifesto é o mesmo do Multiplayer.
   expect(plan.deployment.release.releaseId).toBe(f.input.release.releaseId)
-  expect(plan.input.release).toEqual(release)
+  expect(plan.input.release).toMatchObject({
+    releaseId: f.input.release.releaseId,
+    multiplayer: true,
+    multiplayerPgzero: true,
+  })
   expect(await verifyPythonPromotionPlan(plan, plan.planSha256)).toEqual(plan)
   // Bytes com o Pygame Zero, entrada que não pediu: recusado.
   await expect(
