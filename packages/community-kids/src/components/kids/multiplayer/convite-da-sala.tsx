@@ -11,7 +11,7 @@ import {
   type Buscar,
   consultarConvite,
   esquecerConvite,
-  FRASE_DA_RECUSA,
+  fraseDaRecusa,
   lerConviteDoEndereco,
   pedirParaEntrar,
   type RecusaDoConvite,
@@ -146,15 +146,7 @@ export function ConviteDaSala({
               <Apoio>Peça um convite novo para quem chamou você.</Apoio>
             </>
           ) : (
-            <Frase>
-              {
-                FRASE_DA_RECUSA[
-                  fase.motivo === 'sem-sessao' || fase.motivo === 'sessao-mudou'
-                    ? 'outra'
-                    : fase.motivo
-                ]
-              }
-            </Frase>
+            <Frase>{fraseDaRecusa(fase.motivo)}</Frase>
           )}
           <Botoes>
             <a href={voltar} className={BOTAO}>

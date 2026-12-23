@@ -10,7 +10,7 @@ import {
   type Buscar,
   codigoDoConvite,
   esquecerConvite,
-  FRASE_DA_RECUSA,
+  fraseDaRecusa,
   pedirParaEntrar,
   type RecusaDoConvite,
 } from './convite-api'
@@ -209,15 +209,7 @@ export function EntradaDoConvidado({ buscar = fetch as Buscar }: { buscar?: Busc
               <Apoio>Peça um convite novo para quem chamou você.</Apoio>
             </>
           ) : (
-            <Frase>
-              {
-                FRASE_DA_RECUSA[
-                  fase.motivo === 'sem-sessao' || fase.motivo === 'sessao-mudou'
-                    ? 'outra'
-                    : fase.motivo
-                ]
-              }
-            </Frase>
+            <Frase>{fraseDaRecusa(fase.motivo)}</Frase>
           )}
           <Botoes>
             <button

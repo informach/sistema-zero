@@ -83,6 +83,13 @@ export const FRASE_DA_RECUSA: Record<
     'Você não vai entrar nesta sala agora. Pode jogar sozinho ou chamar alguém da sua família.',
 }
 
+/** A frase de um motivo de recusa (o convite inválido tem a janela própria). */
+export function fraseDaRecusa(motivo: RecusaDoConvite): string {
+  if (motivo === 'sem-permissao' || motivo === 'sala-cheia' || motivo === 'sem-apelido')
+    return FRASE_DA_RECUSA[motivo]
+  return FRASE_DA_RECUSA.outra
+}
+
 async function erroDe(response: Response): Promise<RecusaDoConvite> {
   if (response.status === 401) return 'sem-sessao'
   const body = (await response.json().catch(() => null)) as {

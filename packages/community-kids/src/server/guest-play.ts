@@ -18,7 +18,7 @@ import { z } from 'zod'
  */
 
 type GatewayReply = { status: number; body: unknown }
-type CallOpts = { method?: string; body?: unknown }
+type CallOpts = { method?: 'GET' | 'POST'; body?: unknown }
 
 export interface GuestPlayDeps {
   readToken(): Promise<string | null>
