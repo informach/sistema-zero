@@ -89,6 +89,31 @@ async function hold(match: PgzeroRoom, slot: PlayerSlot, key: string, ticks: num
   await match.step(2)
 }
 
+async function steer(
+  match: PgzeroRoom,
+  slot: PlayerSlot,
+  target: readonly [number, number],
+  ticks: number,
+  done: () => boolean = () => false,
+) {
+  const [x, y] = toScreen(target)
+  match.seat(slot).screen.pointer(x, y, true)
+  for (let tick = 0; tick < ticks && !done(); tick++) await match.step()
+  match.seat(slot).screen.pointer(x, y, false)
+  await match.step(2)
+}
+
+/** Cada tela igual ao kernel: a camada com um ator por entidade, sem erro, o mesmo estado. */
+async function sameEverywhere(match: PgzeroRoom) {
+  for (const slot of SLOTS) {
+    expect(shown(match, slot).actors).toHaveLength(match.entities(slot).length)
+    expect(match.seat(slot).errors).toEqual([])
+    expect(match.seat(slot).closed).toEqual([])
+  }
+  expect(await hashes(match)).toHaveProperty('size', 1)
+  expect(match.room.stats().failure).toBeNull()
+}
+
 describe('Raylib 2D · compilador real e kernel qualificado', () => {
   test('as quatro variantes compiladas do main.py com o pyray dão exatamente as regras declaradas', async () => {
     for (const variant of ['cooperative', 'turn-based', 'competitive-action', 'hybrid'] as const) {
@@ -141,6 +166,42 @@ describe('Raylib 2D · compilador real e kernel qualificado', () => {
       await match.close()
     }
   }, 120_000)
+
+  test('competição: quem junta as estrelas primeiro vence, uma vez só, e a sala segue viva', async () => {
+    const match = await open2d('competitive-action')
+    try {
+      const stars = () =>
+        entityOf(match, 'nave', 1).fields.find((field) => field.fieldId === 'estrelas')?.value
+      await steer(match, 1, PGZERO_LAYOUT.stars[0]!.at, 60, () => stars() === 1)
+      await steer(match, 1, PGZERO_LAYOUT.stars[2]!.at, 60, () => stars() === 2)
+      await match.step(3)
+      expect(match.state(1).publicState.winner).toBe(1)
+      for (const slot of SLOTS) expect(shown(match, slot).hud[0]).toBe('Fim: o Jogador 1 venceu')
+      await match.step(20)
+      await sameEverywhere(match)
+    } finally {
+      await match.close()
+    }
+  }, 180_000)
+
+  for (const variant of ['turn-based', 'hybrid'] as const)
+    test(`modo ${variant}: telas iguais ao kernel`, async () => {
+      const match = await open2d(variant)
+      try {
+        await hold(match, 1, 'ArrowRight', 6)
+        await match.step(10)
+        await sameEverywhere(match)
+        if (variant === 'turn-based')
+          for (const slot of SLOTS) {
+            const current = match.state(slot).publicState.currentPlayer
+            expect(shown(match, slot).hud[0]).toBe(
+              current === slot ? 'Sua vez' : `Vez do Jogador ${current}`,
+            )
+          }
+      } finally {
+        await match.close()
+      }
+    }, 120_000)
 
   test('resolução e câmera locais não mudam a colisão: o FPS do jogo de cada tela não muda a partida', async () => {
     const { kernel, rules } = await setup2d('cooperative')
@@ -237,4 +298,47 @@ describe('Raylib 3D · compilador real e kernel qualificado', () => {
       await match.close()
     }
   }, 120_000)
+
+  test('competição: telas iguais ao kernel com a entrada de duas telas', async () => {
+    const match = await open3d('competitive-action')
+    try {
+      match.seat(2).screen.press('ArrowUp', true)
+      await hold(match, 1, 'ArrowLeft', 8)
+      match.seat(2).screen.press('ArrowUp', false)
+      await match.step(4)
+      await sameEverywhere(match)
+    } finally {
+      await match.close()
+    }
+  }, 120_000)
+
+  test('respawn: os espinhos devolvem o herói 3 e cada camada pula para a pose nova', async () => {
+    const match = await open3d('cooperative')
+    try {
+      const screen = match.seat(3).screen
+      screen.press('ArrowRight', true)
+      screen.press('ArrowUp', true)
+      let teleported = false
+      for (let index = 0; index < 90 && !teleported; index++) {
+        await match.step()
+        teleported = match
+          .effects(3)
+          .some((effect) => effect.kind === 'teleport' && effect.entityId === 3)
+      }
+      screen.press('ArrowRight', false)
+      screen.press('ArrowUp', false)
+      await match.step(3)
+      expect(teleported).toBe(true)
+      const hero = match.entities(3, 'hero').find((entity) => entity.entityId === 3)!
+      expect(hero.position[0]).toBeCloseTo(GAME_3D_LAYOUT.respawn[0], 0)
+      for (const slot of SLOTS) {
+        const actor = shown(match, slot).actors.find((item) => item.label === 'Jogador 3')!
+        expect(actor.x).toBeCloseTo(hero.position[0], 3)
+        expect(actor.z).toBeCloseTo(hero.position[2], 3)
+      }
+      await sameEverywhere(match)
+    } finally {
+      await match.close()
+    }
+  }, 180_000)
 })
