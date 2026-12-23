@@ -587,6 +587,18 @@ com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo 
 - "Tirar a marca do Zappy" no menu do bloco marcado, só no editor ligado. Nas outras faixas a marca
   fica guardada sem aparecer. Carga e desfazer não marcam (`recordUndo` falso na carga).
 
+## A aba "Jogar com a turma" (Multiplayer na escola, 23/12/2026)
+
+- `multiplayerRooms: 'school'` (com `multiplayerOnline`) liga a mesma aba da criança como "Jogar com a
+  turma" (`pro.dock.playWithClass`, `useStudioMultiplayerSchool`), com `OnlineRoomSection variant="school"`:
+  sem convite nem código, "Quem vê a sala" com `online.classroom.className`, "da sua turma, pediu agora"
+  e as recusas de `PLAY_WITH_CLASS` (`playTogetherCopy.ts`).
+- O Estúdio da aula não tem a loja: no jogo JavaScript cujo motor abre a sala e ainda sem o
+  Multiplayer, a aba aparece e oferece "Pôr o Multiplayer" (`installExtension`); outro motor mostra
+  "Este motor ainda não abre a sala online."; no Python sem o Multiplayer, a aba não aparece.
+- Playground: `?multiplayer-escola=<aula>.<bloco>&multiplayer-online=…&pessoa=a` (o ensaio
+  `e2e/multiplayer-editor-online-school.spec.ts`, `playwright.multiplayer-online-school.config.ts`).
+
 ## A aba "Jogar junto" da criança e a sala de quem entra (MP-45, 23/12/2026)
 
 - `multiplayerRooms: 'child'` (prop do host, latchada; só com `multiplayerOnline`) liga a aba

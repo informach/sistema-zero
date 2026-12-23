@@ -4,8 +4,19 @@
 
 - `routes/school-multiplayer.ts` (`shell.routes.schoolMultiplayer.*`): o BFF da sala da turma pela
   sessão do crachá (`tablet.gatewayFetch`, o Bearer do tablet), com a prova `x-sz-session` nas
-  mutações. A lista da turma e `outcome` são conferidos pelo contrato do core. Não há abrir sala nem
-  convite (a origem da escola espera aprovação). Teste: `tests/school-multiplayer-bff.test.ts`.
+  mutações. A lista da turma e `outcome` são conferidos pelo contrato do core. Não há convite.
+  Teste: `tests/school-multiplayer-bff.test.ts`.
+- **Abrir a sala da turma** (`createRoom`, `POST /api/escola/salas` com `{lessonId, blockId}`): lê a
+  versão confirmada do rascunho do bloco pelo Members (HMAC, `schoolLessonActor`), confere o perfil
+  do crachá, os bytes e a impressão por `readSchoolWallProject` com `multiplayerRoom: true` (o
+  Multiplayer passa; voz gravada e outras extensões em construção não), assina só as chaves de
+  `schoolLessonDraftKeys` e pede a sala com o Bearer do crachá E a prova HMAC
+  (`tablet.gatewayFetch(…, { signed: true })`, `bearerGatewayFetch` com `signed`).
+- **`roomPython`** (`…/:id/ambiente-python`): `authorizeMultiplayerRoomPython` com o jogo lido pelo
+  crachá (lugar, geração e a turma da sala no serviço). Testes: `tests/school-multiplayer-open-bff.test.ts`.
+- `lib/multiplayer-online.ts`: `school: { lessonId, className }` muda o corpo de `createRoom` e põe a
+  turma (`classroom`) no adaptador; `LessonPlayerContextValue.schoolMultiplayer` liga a aba "Jogar com
+  a turma" no `StudioLesson` do bloco (`multiplayerRooms: 'school'`, fora do Pro).
 - `components/multiplayer-pedido.tsx` ganhou `escola`: "Pedido enviado" (colega da turma não espera
   responsável) e "Desta vez não deu" com a volta às salas da turma.
 - A renovação do tablet (`schoolTabletRenew`) devolve também `session.endsAt` (o teto de 4 horas do

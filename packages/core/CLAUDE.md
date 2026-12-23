@@ -8,7 +8,9 @@ equipe por papel (`schoolRoomStaffMayAct`, `SCHOOL_ROOM_OVERVIEW_ROLES`) e encer
 (`SchoolRoomActionReasonSchema`: três opções; "Outro motivo" com texto de 1 a 200) e o registro de quem
 fez (`SchoolRoomLogEntrySchema`). Também os fios internos entre o serviço de salas, o serviço das
 escolas e o Auth (`SCHOOL_ROOM_STANDING_PATH`, `SCHOOL_PLAY_SESSION_PATH`, `/internal/v1/school/*`).
-Qualquer contrato novo além deste (por exemplo, a origem da sala no rascunho da aula) pede aprovação.
+A origem da sala no rascunho da aula (`multiplayer/room-origin`, `school-lesson-draft`: escola, turma,
+aula, bloco, revisão, `sourceHash` e perfil; o perfil é o autor e a conta do slot, público Kids) foi
+aprovada depois. Qualquer outro contrato novo pede aprovação.
 
 ## O resultado da partida na Cena Viva: `cenaVivaResult` (23/12/2026)
 

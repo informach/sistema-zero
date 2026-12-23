@@ -130,10 +130,18 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
     Members nunca é perguntado pelo crachá. O lugar vale até o tempo do tablet (`sessionEndsAt`) e
     no máximo 15 min; reconfere a cada 5 min. A sala da turma reconfere pelo AUTOR com a sessão que
     ele guardou no lugar (`InvitationService.seatSession`): o tempo do tablet dele acabando fecha a sala.
-  - **Abrir sala pelo crachá segue FECHADO** (`authorizeRoom` recusa `HOSTING_UNAVAILABLE`): o tablet
-    não tem o "Guardado na sua conta" e o projeto de casa não vai para a escola. A origem própria (o
-    rascunho da aula) é contrato novo no Core e espera a aprovação da dona. O resto (a coluna, o
-    rótulo do crachá em `host_label` pela `decision.school`) já está pronto para ela.
+  - **Abrir sala pelo crachá:** só com a origem `school-lesson-draft` (aprovada; migrations 0023 e
+    0024), a CÓPIA SELADA do rascunho do bloco do Estúdio da aula tirada ao abrir: escola, turma, aula,
+    bloco, revisão, `sourceHash` e perfil (`rooms.school_lesson_id`/`school_block_id`; a escola e a
+    turma são as colunas da sala). `SchoolLessonDraftResolver` pergunta a turma de agora ANTES de ler
+    qualquer byte (sem `SchoolPlay`: `SERVICE_UNAVAILABLE`), deriva as chaves só do perfil da sessão
+    do crachá (`canonicalLearnerLessonCreationObjectKey` + `lesson-studio`; o projeto de casa nunca é
+    lido) e compila por `compileSealedOrigin` (o mesmo do projeto salvo). Depois de aberta, a sala
+    nunca relê o rascunho (memória + cópia durável). `authorizeRoom` exige a turma da cópia igual à
+    de agora; a família e a equipe nunca usam esta origem, e o crachá nunca usa outra
+    (`rooms_origin_shape` também recusa projeto salvo ou publicação com turma). ⚠️ Os testes de banco
+    abrem a sala da turma por `RegisteredSchoolDrafts` (`tests/helpers/room-service.ts`), nunca por
+    publicação.
   - **O aluno** (`interfaces/http/school-api.ts`, `SCHOOL_HTTP_ROUTES`): `GET /v1/school/class-rooms`
     (as salas abertas da turma, sem as dele e sem as que o tiraram; combinado desligado:
     `{enabled: false}`), `POST /v1/school/rooms/:id/requests` (`InvitationService.requestInClass`:
