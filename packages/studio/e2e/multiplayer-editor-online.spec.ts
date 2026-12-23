@@ -208,6 +208,55 @@ test('duas pessoas da equipe jogam a mesma sala online do Jogo 2D pelo editor', 
   await expect(status(b.page)).toHaveText('A sala foi encerrada.')
 })
 
+/** Conta as teclas que chegam à tela do jogo (para o diagnóstico de `sample`). */
+const countKeys = (frame: Frame) =>
+  frame.evaluate(() => {
+    const scope = window as unknown as { __teclas?: number }
+    scope.__teclas = 0
+    window.addEventListener(
+      'keydown',
+      () => {
+        scope.__teclas = (scope.__teclas ?? 0) + 1
+      },
+      true,
+    )
+  })
+
+/**
+ * O que a tela do jogo vê agora: quadros desenhados em 500 ms (o `requestAnimationFrame`, com
+ * corte em 2 s se a página não desenha), foco, teclas recebidas e as marcas do corpo.
+ */
+const sample = (frame: Frame) =>
+  frame
+    .evaluate(
+      () =>
+        new Promise<Record<string, unknown>>((resolve) => {
+          const start = performance.now()
+          let frames = 0
+          const finish = () =>
+            resolve({
+              frames,
+              frameMs: Math.round(performance.now() - start),
+              focus: document.hasFocus(),
+              active: document.activeElement?.tagName ?? null,
+              keys: (window as unknown as { __teclas?: number }).__teclas ?? null,
+              visibility: document.visibilityState,
+              body: { ...document.body.dataset },
+            })
+          const cut = setTimeout(finish, 2_000)
+          const tick = () => {
+            frames++
+            if (performance.now() - start < 500) requestAnimationFrame(tick)
+            else {
+              clearTimeout(cut)
+              finish()
+            }
+          }
+          requestAnimationFrame(tick)
+        }),
+    )
+    .catch((error: unknown) => ({ sampleError: String(error).slice(0, 200) }))
+
 /** Os outros motores JavaScript do laboratório, pelo mesmo caminho online (passo 3). */
 const ENGINES = [
   {
@@ -295,15 +344,36 @@ for (const engine of ENGINES)
     const screenA = await screenOf(a)
     await screenOf(b)
     const before = await screenA.evaluate(engine.heroX)
+    await countKeys(screenA)
     await online(a.page).locator('iframe[data-online-screen]').click()
     await a.page.keyboard.down('ArrowRight')
+    // Uma amostra da tela a cada leitura, ANTES do prazo: a falha diz o que a tela via.
+    const samples: string[] = []
+    const pressed = Date.now()
     try {
       await expect
-        .poll(() => screenA.evaluate(engine.heroX), { timeout: 20_000 })
+        .poll(
+          async () => {
+            const x = await screenA.evaluate(engine.heroX)
+            samples.push(
+              JSON.stringify({ ms: Date.now() - pressed, x, ...(await sample(screenA)) }),
+            )
+            return x
+          },
+          { timeout: 20_000 },
+        )
         .toBeGreaterThan(before)
+    } catch (error) {
+      const shown = await status(a.page)
+        .textContent()
+        .catch(() => null)
+      throw new Error(
+        `${String(error)}\nTela: ${shown ?? '(sem texto)'}\nAntes: ${before}\nAmostras:\n${samples.join('\n')}\n${a.errors.slice(-12).join('\n')}`,
+      )
     } finally {
       await a.page.keyboard.up('ArrowRight')
     }
+    console.log(`[${testInfo.project.name}] ${engine.name}: ${samples.at(-1)}`)
 
     await online(a.page).getByRole('button', { name: 'Encerrar a sala' }).click()
     await expectPhase(a, 'closed')
