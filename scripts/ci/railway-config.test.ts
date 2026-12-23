@@ -458,6 +458,9 @@ describe('app Escola só no staging (A1 do Sistema Zero Escola)', () => {
     'INTERNAL_API_TOKEN',
     'KIDS_COMMUNITY_URL',
     'METRICS_TOKEN',
+    // Multiplayer na escola (23/12/2026): o par privado com o serviço de salas.
+    'MULTIPLAYER_SCHOOL_TOKEN',
+    'MULTIPLAYER_SCHOOL_URL',
     'NODE_ENV',
     'PORT',
   ]
@@ -903,6 +906,21 @@ describe('serviço Multiplayer só no staging, atrás do portão (lote 6.1)', ()
     expect(
       (await servicesOf('production', multiplayerId)).some((item) => item.name === 'multiplayer'),
     ).toBe(false)
+  })
+
+  // Multiplayer na escola (23/12/2026): o par privado entre o serviço de salas e o serviço das
+  // escolas (o endereço de cada lado e o mesmo token), só no staging.
+  test('Multiplayer na escola: o par serviço de salas e serviço das escolas só no staging', async () => {
+    const staging = await servicesOf('staging', multiplayerId)
+    const multiplayer = staging.find((item) => item.name === 'multiplayer')
+    for (const name of ['MP_INSTITUTIONS_URL', 'MP_SCHOOL_TOKEN'])
+      expect(Object.keys(multiplayer?.env ?? {})).toContain(name)
+    const institutions = staging.find((item) => item.name === 'institutions')
+    for (const name of ['MULTIPLAYER_SCHOOL_URL', 'MULTIPLAYER_SCHOOL_TOKEN'])
+      expect(Object.keys(institutions?.env ?? {})).toContain(name)
+    const production = await servicesOf('production', multiplayerId)
+    expect(production.some((item) => item.name === 'multiplayer')).toBe(false)
+    expect(production.some((item) => item.name === 'institutions')).toBe(false)
   })
 
   // Etapa 6.6 (MP-24): duas réplicas com drenagem, o Redis da presença e as variáveis dos nós, tudo
