@@ -354,6 +354,13 @@ def fugir(c,selecao,amarela,encosta,azul,anda,verde,passos):
 
 def parte4():
     k=clipe()
+    # A vogal de "Olha" começa em 45,65 s na tomada, antes do silêncio indicado pelo alinhador.
+    # Corrigir os fonemas antes da pausa mantém a palavra inteira e desloca a ação seguinte em 0,49 s.
+    k.r['tratamentoVoz'] = dict(
+        sha256='329496d1decd4d6b422d6bfe73f7322fadebfce75e3e7c6050c0328912ecd5e2',
+        tempos=[[45.32, 45.32], [46.139999, 45.65], [46.16, 45.75], [46.18, 45.81],
+                [46.25, 45.93], [46.32, 46.03], [46.360001, 46.27], [46.450001, 46.42],
+                [46.599998, 46.599998]])
     oi(k,4.31)
     c=editor(k,4,4.31,12.68)
     percurso(c)
@@ -361,10 +368,10 @@ def parte4():
     corte(c,'palco',980,341,749,ate=6.08)
     corte(c,'ator-estrela',920,345,526,6.08)
     anel(c,'parada',*alvo(c,1,1),9.58,12.3,.62)
-    c=editor(k,4,12.68,58.42)
-    p=fugir(c,22.14,26.56,28.11,35.58,36.93,51.91,[52.82,54.58,56.33])
+    c=editor(k,4,12.68,58.91)
+    p=fugir(c,22.14,26.56,28.11,35.58,36.93,52.40,[53.31,55.07,56.82])
     previa(c,[16.06],19.65)
-    mao(c,[*p[:7],(37.68,602,698,False),*p[7:]],52.73)
+    mao(c,[*p[:7],(37.68,602,698,False),*p[7:]],53.22)
     anel(c,'quem',*alvo(c,2,1),17.6,19.36,.59)
     anel(c,'personagem',381,493,29.53,30.28,.57)
     anel(c,'gato',487,493,30.35,31.22,.57)
@@ -377,19 +384,19 @@ def parte4():
     corte(c,'bloco-contato',362,502,513,28.67,33.72)
     corte(c,'bloco-contato',294,357,959,33.72,37.47)
     corte(c,'bloco-fuga',363,540,507,37.47,43.82)
-    c.plano('conjunto',H,de=t(43.82),ate=t(50.31))
+    c.plano('conjunto',H,de=t(43.82),ate=t(50.80))
     k.gesto(H,t(44.35),'cara-curiosa',5.38,junto=True)
-    corte(c,'palco',982,340,735,50.31,52.38)
-    corte(c,'ator-estrela',958,345,522,52.38)
-    c=editor(k,4,58.42)
-    p=fugir(c,61.48,63.56,64.7,65.94,66.77,68.18,[68.61,69.4,70.19])
-    c.plano('conjunto',H,ate=t(60.14))
-    k.gesto(H,t(58.67),'apresentar',1.13)
-    corte(c,'ator-estrela',956,488,642,60.14,62.54)
-    corte(c,'bloco-inicio',309,323,847,62.54,65.22)
-    corte(c,'bloco-contato',304,363,932,65.22,67.43)
-    corte(c,'palco',978,340,738,67.43,70.58)
-    verificar(c,p,71.81)
+    corte(c,'palco',982,340,735,50.80,52.87)
+    corte(c,'ator-estrela',958,345,522,52.87)
+    c=editor(k,4,58.91)
+    p=fugir(c,61.97,64.05,65.19,66.43,67.26,68.67,[69.10,69.89,70.68])
+    c.plano('conjunto',H,ate=t(60.63))
+    k.gesto(H,t(59.16),'apresentar',1.13)
+    corte(c,'ator-estrela',956,488,642,60.63,63.03)
+    corte(c,'bloco-inicio',309,323,847,63.03,65.71)
+    corte(c,'bloco-contato',304,363,932,65.71,67.92)
+    corte(c,'palco',978,340,738,67.92,71.07)
+    verificar(c,p,72.30)
     fechar(k,4,'Dar à estrela uma reação ao encontro com o gato','bloco-contato-3')
 
 

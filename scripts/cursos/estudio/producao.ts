@@ -10,6 +10,7 @@ import {
 import { join } from 'node:path'
 import { EDISVG_APP } from '../lib/edisvg'
 import { refresh } from './catalogo'
+import { conferirPausas } from './conferir-pausas'
 import { isSpark, sparkModel } from './faisca'
 import { read, save, sha, work } from './kit'
 import { remote, request, reuse } from './mcp'
@@ -126,6 +127,9 @@ export async function build(e: Entry, draft: boolean) {
   mkdirSync(out, { recursive: true })
   const existing = folder ? hash(join(folder, filename)) : null
   const plan = prepare(e, r, out, draft)
+  if (!draft) {
+    for (const aviso of conferirPausas(plan.voice.pcm, plan.pauses)) console.warn(e.id, aviso)
+  }
   await montar(e.key, plan, folder)
 
   const summary = {
