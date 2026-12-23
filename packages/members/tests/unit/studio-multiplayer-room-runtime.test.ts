@@ -123,12 +123,13 @@ test('a rota interna exige o token interno e o member-shell, sem identidade nem 
       }),
     )
   const trusted = { 'x-internal-token': 'internal-test-token', 'x-consumer-id': 'member-shell' }
-  for (const headers of [
+  const deniedHeaders: Record<string, string>[] = [
     {},
     { 'x-auth-user-id': crypto.randomUUID() },
     { ...trusted, 'x-internal-token': 'errado' },
     { ...trusted, 'x-consumer-id': 'hub' },
-  ])
+  ]
+  for (const headers of deniedHeaders)
     expect((await call(f.input, headers)).status).toBe(401)
   const allowed = await call(f.input, trusted)
   expect(allowed.status).toBe(200)
