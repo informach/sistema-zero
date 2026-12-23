@@ -16,12 +16,16 @@ import {
   createSandboxBridge,
   observeBridgePromise,
 } from '@sistemazero/multiplayer-client/bridge'
+import { pgzeroNativePose } from '../../../official-extensions/multiplayer/adapters/pythonPgzeroPose'
 import { turtleNativePose } from '../../../official-extensions/multiplayer/adapters/pythonTurtlePose'
 import type { StudioExecutionIdentity } from '../../types'
 import { preparePythonAuthoringSession } from './backend'
 import { createTurtleNativeRequester } from './nativeChannel'
 import {
+  PGZERO_NATIVE,
+  type PythonNativeProtocol,
   readTurtleNativeRequest,
+  TURTLE_NATIVE,
   type TurtleNativeCommand,
   type TurtleNativeResult,
   writeTurtleNativeRequest,
@@ -42,6 +46,27 @@ function seal<T extends object>(value: T): Readonly<T> {
   setPrototype(value, null)
   return freeze(value)
 }
+/** The protected engine: its id, native protocol and confirmed-pose convention. */
+export interface PythonNativeWorkerEngine {
+  readonly engineId: 'python-turtle' | 'python-pgzero'
+  readonly protocol: PythonNativeProtocol
+  readonly pose: (entity: EntityStateView) => {
+    readonly x: number
+    readonly y: number
+    readonly qz: number
+    readonly qw: number
+  }
+}
+export const TURTLE_WORKER_ENGINE: PythonNativeWorkerEngine = Object.freeze({
+  engineId: 'python-turtle',
+  protocol: TURTLE_NATIVE,
+  pose: turtleNativePose,
+})
+export const PGZERO_WORKER_ENGINE: PythonNativeWorkerEngine = Object.freeze({
+  engineId: 'python-pgzero',
+  protocol: PGZERO_NATIVE,
+  pose: pgzeroNativePose,
+})
 interface Reference {
   readonly token: string
   binding: { entityId: number; generation: number; definitionId: string; player: PlayerSlot } | null
@@ -52,7 +77,11 @@ interface Reference {
  * Room admission and native readiness are independent handshakes. Document metadata alone
  * never makes status.live true. Closing this owner ends this execution, not the outer room.
  */
-export function prepareTurtleWorkerOwner(options: {
+export function prepareTurtleWorkerOwner(options: PythonNativeWorkerOwnerOptions) {
+  return preparePythonNativeWorkerOwner(TURTLE_WORKER_ENGINE, options)
+}
+export type PythonNativeWorkerOwner = ReturnType<typeof preparePythonNativeWorkerOwner>
+export interface PythonNativeWorkerOwnerOptions {
   readonly initialization: unknown
   readonly identity: StudioExecutionIdentity
   readonly roomPort: MessagePort
@@ -62,7 +91,12 @@ export function prepareTurtleWorkerOwner(options: {
   readonly onEventsPending: () => void
   /** Trusted Worker lifecycle event to end Frame inputs while keeping its room presentation. */
   readonly onClosed: () => void
-}) {
+}
+export function preparePythonNativeWorkerOwner(
+  engine: PythonNativeWorkerEngine,
+  options: PythonNativeWorkerOwnerOptions,
+) {
+  const { engineId, protocol, pose } = engine
   const roomPort = capturePort(options.roomPort)
   const closeNativePort = capturePort(options.nativePort).close
   const controller = new AbortController()
@@ -236,10 +270,11 @@ export function prepareTurtleWorkerOwner(options: {
       identity: options.identity,
       signal: controller.signal,
       onFailure: () => fail(new AuthoringStateError()),
+      protocol,
     })
     const initialization = readPythonMultiplayerInitialization(options.initialization, {
       identity: options.identity,
-      engineId: 'python-turtle',
+      engineId,
     })
     const connection = createSandboxBridge({
       port: roomPort,
@@ -280,8 +315,9 @@ export function prepareTurtleWorkerOwner(options: {
         let command: TurtleNativeCommand
         try {
           command = readTurtleNativeRequest(
-            writeTurtleNativeRequest(raw, initialization.identity, 1),
+            writeTurtleNativeRequest(raw, initialization.identity, 1, protocol),
             initialization.identity,
+            protocol,
           ).command
         } catch {
           return invalid
@@ -339,7 +375,7 @@ export function prepareTurtleWorkerOwner(options: {
                   entityId: entity.entityId,
                   generation: entity.generation,
                   definitionId: entity.definitionId,
-                  ...turtleNativePose(entity),
+                  ...pose(entity),
                 })
               : seal({
                   token: reference.token,
