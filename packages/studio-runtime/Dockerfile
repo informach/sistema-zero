@@ -28,6 +28,7 @@ COPY runtime/python-mission.mjs ./
 COPY runtime/python-browser-resources.mjs ./
 COPY runtime/portable-path.generated.mjs ./
 COPY runtime/scene3d-pro.generated.mjs runtime/scene3d-pro-canonical.mjs ./
+COPY runtime/world3d-map.mjs ./
 
 RUN mkdir -p /workspace/builds \
   && chown -R node:node /workspace \
