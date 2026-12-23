@@ -1,4 +1,5 @@
 import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
+import { SCHOOL_PLAY_SESSION_PATH } from '@sistemazero/core/multiplayer/school-rooms'
 import type { GatewayConfigInput } from './gateway-config.schema'
 import {
   PROFILE_MERGE_CONSUMER_ROUTE_IDS,
@@ -68,6 +69,8 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   'auth-internal-school-device-codes',
   'auth-internal-school-devices-list',
   'auth-internal-school-devices-revoke',
+  // Multiplayer na escola (23/12/2026): a sessão do crachá ainda aberta e o tempo do tablet.
+  'auth-internal-school-session-standing',
   // E6: as vagas e as licenças da escola no Members (contrato, vagas e Jornada do professor).
   ...SCHOOL_LICENSES_CONSUMER_ROUTE_IDS,
   // Revisão do lote F: a guarda de agora de quem acompanha o perfil (a escola do filho e a correção
@@ -738,6 +741,27 @@ export function institutionsGateway(opts: {
         methods: ['PUT'],
         pathPattern: `${espacoBase}/school/classes/:classId/ranking`,
       },
+      // Multiplayer na escola (23/12/2026): o combinado "Os alunos jogam juntos online", encerrar a
+      // sala e tirar o aluno (com motivo). O professor só nas turmas dele e a coordenação; a gestão
+      // não age (o serviço confere). Trilha de auditoria (a Auditoria do Admin).
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-game-rooms-switch',
+        methods: ['PUT'],
+        pathPattern: `${espacoBase}/school/classes/:classId/game-rooms/switch`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-game-room-close',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/classes/:classId/game-rooms/:roomId/close`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-game-room-remove',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/classes/:classId/game-rooms/:roomId/players/:profileId/remove`,
+      },
       {
         ...escritaDoEspaco,
         id: 'institutions-space-school-class-close',
@@ -1128,6 +1152,30 @@ export function institutionsGateway(opts: {
         pathPattern: `${espacoBase}/school/classes/:classId/ranking`,
         timeoutMs: 15_000,
       },
+      // Multiplayer na escola: a aba "Salas de jogo" da turma (o professor só nas turmas dele, a
+      // coordenação em todas) e o cartão da Visão da unidade (gestão e coordenação). Leem o serviço
+      // de salas depois da transação.
+      {
+        ...espaco,
+        id: 'institutions-space-school-class-game-rooms',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/classes/:classId/game-rooms`,
+        timeoutMs: 15_000,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-class-game-rooms-log',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/classes/:classId/game-rooms/log`,
+        timeoutMs: 15_000,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-game-rooms',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/game-rooms`,
+        timeoutMs: 15_000,
+      },
       // Revisão da A3: o que pede a atenção de quem dá aula (P1), só nas turmas da pessoa. Lê as
       // tentativas da biblioteca no members (uma leitura por atividade, juntas), como o resultado.
       {
@@ -1420,6 +1468,14 @@ export function institutionsGateway(opts: {
         id: 'auth-internal-school-devices-revoke',
         methods: ['POST'],
         pathPattern: '/auth/internal/school/devices/revoke',
+      },
+      // Multiplayer na escola: a sessão do crachá ainda aberta (o serviço de salas pergunta ao
+      // serviço das escolas, que pergunta aqui).
+      {
+        ...acessoNoAuth,
+        id: 'auth-internal-school-session-standing',
+        methods: ['POST'],
+        pathPattern: SCHOOL_PLAY_SESSION_PATH,
       },
       // A família lê os recados da escola do filho (o serviço confere no auth que o perfil é da conta).
       {

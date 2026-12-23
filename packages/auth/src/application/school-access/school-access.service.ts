@@ -33,6 +33,10 @@ import {
   schoolBadgeNickname,
   schoolDeviceStatus,
 } from '@sistemazero/core/institutions'
+import {
+  type SchoolPlaySession,
+  SchoolPlaySessionRequestSchema,
+} from '@sistemazero/core/multiplayer/school-rooms'
 import type { ProfileMergeView } from '@sistemazero/core/profile-merge'
 import type { SchoolSessionClaim } from '@sistemazero/core/security'
 import { saoPauloDayKey } from '@sistemazero/core/time'
@@ -471,6 +475,18 @@ export class SchoolAccessService {
 
   validateSession(claim: SchoolSessionClaim, profileId: string) {
     return this.repo.validateSession(claim, profileId, this.clock())
+  }
+
+  /**
+   * Multiplayer na escola (23/12/2026): o serviço das escolas pergunta se a sessão do crachá de um
+   * aluno ainda está aberta e até quando vai o tempo do tablet (a sala de jogo da turma tira o aluno
+   * e fecha a sala dele quando a sessão acaba). Sessão de outra escola ou de outro perfil: fechada.
+   */
+  async schoolPlaySession(raw: unknown): Promise<SchoolPlaySession> {
+    const input = SchoolPlaySessionRequestSchema.safeParse(raw)
+    if (!input.success) throw new ValidationError('Pedido inválido.')
+    const open = await this.repo.schoolPlaySession(input.data, this.clock())
+    return open ? { open: true, endsAt: open.endsAt.toISOString() } : { open: false }
   }
 
   // ── O responsável no Família ───────────────────────────────────────────────────────────────

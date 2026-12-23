@@ -1,19 +1,19 @@
 {
   "criacao-de-jogos-faisca-a06-p01": {
     "Oi!": "A Helena sozinha, no centro, desde o primeiro quadro. Ela acena. A mesa e o palco só entram na fala seguinte.",
-    "uma brincadeira com estrelas de papel.": "Quintal com três estrelas de papel penduradas e uma caixa com três lugares marcados. O Dedé e a Debinha ao lado.",
+    "uma brincadeira com estrelas de papel.": "Quintal com três estrelas de papel e uma caixa com um coração. O Dedé e a Debinha ao lado.",
     "encostou na estrela, guarda na caixa.": "Um contorno passa pela estrela e, depois, pelos três lugares da caixa.",
     "Hoje quem começa sou eu!": "A Debinha fala e dá um passo; o Dedé fica parado, esperando.",
     "Encostou… uma!": "A Debinha encosta em uma estrela, e ela vai para o primeiro lugar da caixa. Depois, a segunda.",
     "Já temos duas. Quantas faltam para completar três?": "A caixa tem duas estrelas. A Helena e as crianças esperam com expressão curiosa, sem apontar. **Pausa de 3 s.**",
     "Encostou… três! Festa!": "A terceira estrela enche a caixa. A Debinha e o Dedé comemoram juntos.",
-    "O jogo do gato tem o mesmo combinado.": "Corte para o palco: o gato, a estrela e os três lugares do placar, vazios.",
+    "O jogo do gato tem o mesmo combinado.": "O gato encosta na estrela. Ela foge uma casa e o primeiro ponto se acende no alto. O jogo volta ao início para a criança contar.",
     "Toque na bandeira verde": "A bandeira verde, em cima do jogo, ganha um contorno e pulsa.",
-    "conte as estrelas que ele ganha.": "O contorno passa para os três lugares do placar, ainda vazios. **Pausa de 2 s.**"
+    "conte as estrelas que ele ganha.": "Após o toque, o gato corre e pula, a estrela foge a cada encontro e o placar se enche. A festa vem no terceiro ponto. **Pausa de 2 s na fala.**"
   },
   "criacao-de-jogos-faisca-a06-p02": {
     "Vamos montar o jogo das três estrelas,": "O gato e a estrela na floresta. A mesa sem nenhum bloco.",
-    "Uma casa, e mais uma.": "Duas setinhas tracejadas saem do gato, uma para cada casa. Ele ainda não anda.",
+    "Uma casa, e mais uma.": "A câmera aproxima o palco. O gato anda uma casa a cada seta. A mesa volta vazia para montar o caminho.",
     "Toque na bandeirinha clarinha": "A mão toca na bandeira tracejada, e o Começar entra com o gato.",
     "Abra a gaveta laranja": "A gaveta laranja abre. A mão toca em Repetir, que encaixa embaixo do Começar.",
     "O que fica dentro dele": "O espaço vazio de dentro pulsa. Depois, o número 2 ganha um contorno.",
@@ -28,7 +28,7 @@
     "Toque em Verificar projeto.": "A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão."
   },
   "criacao-de-jogos-faisca-a06-p03": {
-    "O gato já anda duas casas.": "O Começar, o Repetir com o 2 e o Andar dentro dele. O gato no começo do palco.",
+    "O gato já anda duas casas.": "O gato anda duas casas. A prévia da dança mostra o que a criança vai programar, um pulo depois de cada passo. A mesa volta ao programa que só anda.",
     "Abra a gaveta azul": "A gaveta azul abre. A mão toca em Pular.",
     "Olha onde ele ficou:": "O Pular embaixo do Repetir, do lado de fora, com um contorno.",
     "Com o Pular aqui fora, quantos pulos o gato vai dar?": "A tela inteira, com o jogo parado. **Pausa de 3 s.**",

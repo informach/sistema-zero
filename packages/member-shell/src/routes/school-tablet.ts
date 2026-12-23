@@ -211,7 +211,10 @@ export function createSchoolTabletRoutes({ tablet }: { tablet: SchoolTabletModul
         if ('denied' in device) return device.denied
         const access = await tablet.getAccessToken()
         if (!access) return error('SCHOOL_SESSION_REQUIRED', 401)
-        const response = await bearerGatewayFetch<{ tokens?: { accessToken?: string } }>(
+        const response = await bearerGatewayFetch<{
+          tokens?: { accessToken?: string }
+          session?: { expiresAt?: unknown }
+        }>(
           '/auth/school/session/renew',
           { method: 'POST', body: { deviceToken: device.deviceToken } },
           access,
@@ -227,11 +230,17 @@ export function createSchoolTabletRoutes({ tablet }: { tablet: SchoolTabletModul
         if (!verdict.ok || verdict.claims.sessionId !== checked.session.sessionId)
           return error('SERVICE_UNAVAILABLE', 502)
         await tablet.setAccess(token)
+        // Multiplayer na escola: o teto da sessão (o tempo do tablet, 4 horas), para a sala de jogo
+        // avisar 2 minutos antes. Fora da forma, não vai.
+        const endsAt = response.body?.session?.expiresAt
         return NextResponse.json(
           {
             session: {
               sessionId: verdict.claims.sessionId,
               idleExpiresAt: verdict.claims.expiresAt,
+              ...(typeof endsAt === 'string' && Number.isFinite(Date.parse(endsAt))
+                ? { endsAt }
+                : {}),
             },
           },
           { headers: NO_STORE },

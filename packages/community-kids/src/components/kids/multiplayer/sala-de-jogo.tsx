@@ -39,7 +39,12 @@ import {
  */
 type Roster = readonly { slot: number; label: string | null; host: boolean; you: boolean }[]
 type Janela = 'ajuda' | 'sair' | 'denunciar' | 'obrigado' | 'tempo' | null
-type Fim = 'fechou' | 'fora' | null
+/**
+ * Como a sala acabou para quem estava nela. Na escola, `escola-fechou` e `escola-tirou` (a escola
+ * encerrou a sala ou tirou o aluno, prancha "Aluno: a escola tirou da sala"): nunca o motivo nem quem
+ * fez.
+ */
+type Fim = 'fechou' | 'fora' | 'escola-fechou' | 'escola-tirou' | null
 
 const MOTIVOS = [
   ['unsafe-content', 'Apareceu algo que me deixou desconfortável'],
@@ -87,14 +92,30 @@ export function SalaDeJogo({
   roomId,
   generation,
   convidado = false,
+  escola = false,
+  buscar = sessionFetch,
+  criarJogador = createRoomPlayer,
 }: {
   roomId: string
   generation: number
   /** O convidado usa as rotas e a sessão próprias dele (MP-46). */
   convidado?: boolean
+  /**
+   * Multiplayer na escola: o aluno do crachá no tablet (as rotas `/api/escola/salas`, a volta para
+   * "Salas da turma" e o aviso de quando a escola encerrou a sala ou tirou o aluno).
+   */
+  escola?: boolean
+  /** Só provas: a rede (a página usa o `sessionFetch`, com a prova da sessão). */
+  buscar?: typeof sessionFetch
+  /** Só provas: o jogador da sala (a página usa o do Estúdio). */
+  criarJogador?: typeof createRoomPlayer
 }) {
-  const base = convidado ? '/api/convidado/salas' : '/api/multiplayer/salas'
-  const voltar = convidado ? '/convidado' : '/estudio'
+  const base = escola
+    ? '/api/escola/salas'
+    : convidado
+      ? '/api/convidado/salas'
+      : '/api/multiplayer/salas'
+  const voltar = escola ? '/escola/salas' : convidado ? '/convidado' : '/estudio'
   const [estado, setEstado] = useState<RoomPlayerState>(vazio)
   const [lugares, setLugares] = useState<Roster>([])
   const [jogo, setJogo] = useState<string | null>(null)
@@ -109,18 +130,18 @@ export function SalaDeJogo({
   const avisouTempo = useRef(false)
 
   const online = useMemo(
-    () => comJogoGuardado(createMultiplayerOnlineAdapter(sessionFetch, { base })),
-    [base],
+    () => comJogoGuardado(createMultiplayerOnlineAdapter(buscar, { base })),
+    [base, buscar],
   )
   const player = useMemo<RoomPlayer>(
     () =>
-      createRoomPlayer({
+      criarJogador({
         online,
         screen: () => tela.current,
         onChange: setEstado,
         // MP-45: o jogo Python da sala pede o ambiente pela rota da sala (só quem tem lugar).
         async pythonRuntime(room, signal) {
-          const resposta = await sessionFetch(
+          const resposta = await buscar(
             `${base}/${encodeURIComponent(room.roomId)}/ambiente-python`,
             {
               method: 'POST',
@@ -139,7 +160,7 @@ export function SalaDeJogo({
           return corpo
         },
       }),
-    [online, base],
+    [online, criarJogador, base, buscar],
   )
 
   // Entrar ao abrir a página; sair ao fechar.
@@ -169,7 +190,7 @@ export function SalaDeJogo({
     let vivo = true
     const ler = async () => {
       try {
-        const resposta = await sessionFetch(`${base}/${encodeURIComponent(roomId)}/lugares`, {
+        const resposta = await buscar(`${base}/${encodeURIComponent(roomId)}/lugares`, {
           cache: 'no-store',
         })
         if (!resposta.ok) return
@@ -183,7 +204,7 @@ export function SalaDeJogo({
       vivo = false
       clearInterval(timer)
     }
-  }, [naSala, base, roomId])
+  }, [naSala, base, roomId, buscar])
 
   // As reações: aparecem por 3 s ao lado de quem reagiu; as dos outros só se a pessoa quiser.
   const mostrarRef = useRef(mostrarOutros)
@@ -219,12 +240,38 @@ export function SalaDeJogo({
     if (estado.phase !== 'failed' && estado.phase !== 'closed') return
     if (estado.phase === 'closed' && !estado.problem) return
     setJanela(null)
-    setFim(estado.problem?.code === 'ended' ? 'fechou' : 'fora')
-  }, [estado.phase, estado.problem])
+    const comum: Fim = estado.problem?.code === 'ended' ? 'fechou' : 'fora'
+    setFim(comum)
+    if (!escola) return
+    // Na escola: foi a escola que encerrou a sala ou tirou o aluno? (só isso; nunca o motivo)
+    let vivo = true
+    void buscar(`${base}/${encodeURIComponent(roomId)}/como-acabou`, { cache: 'no-store' })
+      .then(async (resposta) => {
+        if (!resposta.ok) return
+        const corpo = (await resposta.json()) as {
+          closedBySchool?: boolean
+          removedBySchool?: boolean
+        }
+        if (!vivo) return
+        if (corpo.removedBySchool) setFim('escola-tirou')
+        else if (corpo.closedBySchool) setFim('escola-fechou')
+      })
+      .catch(() => {})
+    return () => {
+      vivo = false
+    }
+  }, [estado.phase, estado.problem, escola, base, roomId, buscar])
 
-  // O tempo do dia (a guarda do uso do Kids): avisa 2 minutos antes e tira só a criança da sala.
+  // O tempo do dia (a guarda do uso do Kids) ou, na escola, o tempo do tablet (o relógio do tablet
+  // manda o fim da sessão do crachá): avisa 2 minutos antes e tira só a criança da sala.
   useEffect(() => {
     if (convidado) return
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const avisar = () => {
+      if (avisouTempo.current) return
+      avisouTempo.current = true
+      setJanela((atual) => atual ?? 'tempo')
+    }
     const ouvir = (evento: Event) => {
       const detalhe = (evento as CustomEvent<{ deadline: number | null; blocked: boolean }>).detail
       if (!detalhe) return
@@ -232,17 +279,18 @@ export function SalaDeJogo({
         void player.leave()
         return
       }
-      if (
-        detalhe.deadline !== null &&
-        detalhe.deadline - Date.now() <= AVISO_DO_TEMPO_MS &&
-        !avisouTempo.current
-      ) {
-        avisouTempo.current = true
-        setJanela((atual) => atual ?? 'tempo')
-      }
+      if (detalhe.deadline === null) return
+      const falta = detalhe.deadline - Date.now() - AVISO_DO_TEMPO_MS
+      if (falta <= 0) return avisar()
+      // O aviso chega na hora certa mesmo sem outro sinal até lá.
+      if (timer) clearTimeout(timer)
+      timer = setTimeout(avisar, falta)
     }
     window.addEventListener('sz:usage-tempo', ouvir)
-    return () => window.removeEventListener('sz:usage-tempo', ouvir)
+    return () => {
+      window.removeEventListener('sz:usage-tempo', ouvir)
+      if (timer) clearTimeout(timer)
+    }
   }, [convidado, player])
 
   function reagir(reacao: RoomReaction) {
@@ -256,7 +304,7 @@ export function SalaDeJogo({
     if (!motivo) return
     setEnviando(true)
     try {
-      await sessionFetch(`${base}/${encodeURIComponent(roomId)}/denuncia`, {
+      await buscar(`${base}/${encodeURIComponent(roomId)}/denuncia`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ reason: motivo }),
@@ -458,11 +506,15 @@ export function SalaDeJogo({
           <JanelaDaSala
             alerta
             icone={<Clock3 className="size-9" aria-hidden />}
-            titulo="Seu tempo de hoje está acabando"
+            titulo={escola ? 'O tempo do tablet está acabando' : 'Seu tempo de hoje está acabando'}
             onEsc={() => setJanela(null)}
           >
             <Frase>Em 2 minutos você sai da sala. Os outros continuam jogando.</Frase>
-            <Apoio>O tempo de cada dia é combinado com quem cuida de você.</Apoio>
+            <Apoio>
+              {escola
+                ? 'O tempo do tablet é combinado com a escola.'
+                : 'O tempo de cada dia é combinado com quem cuida de você.'}
+            </Apoio>
             <Botoes>
               <button
                 type="button"
@@ -582,7 +634,9 @@ export function SalaDeJogo({
             <Frase>
               {estado.isHost
                 ? 'Se você sair, a sala fecha para todo mundo.'
-                : 'Você para de jogar agora. Para voltar, abra o convite de novo e peça para entrar.'}
+                : escola
+                  ? 'Você para de jogar agora. Para voltar, peça para entrar de novo em Salas da turma.'
+                  : 'Você para de jogar agora. Para voltar, abra o convite de novo e peça para entrar.'}
             </Frase>
             <Botoes>
               <button type="button" className={cn(BOTAO, BOTAO_PERIGO)} onClick={() => void sair()}>
@@ -601,7 +655,13 @@ export function SalaDeJogo({
           <JanelaDaSala
             icone={<DoorOpen className="size-9" aria-hidden />}
             cor="bg-[var(--sz-parte-comunidade,#00727a)] text-white"
-            titulo={fim === 'fechou' ? 'A sala fechou' : 'Você não está mais nesta sala.'}
+            titulo={
+              fim === 'fechou' || fim === 'escola-fechou'
+                ? 'A sala fechou'
+                : fim === 'escola-tirou'
+                  ? 'Você não está mais nesta sala'
+                  : 'Você não está mais nesta sala.'
+            }
           >
             {fim === 'fechou' ? (
               <>
@@ -609,9 +669,20 @@ export function SalaDeJogo({
                 <Apoio>Que tal criar o seu próximo jogo e chamar a turma?</Apoio>
               </>
             ) : null}
+            {fim === 'escola-fechou' ? <Frase>A escola encerrou esta sala.</Frase> : null}
+            {fim === 'escola-tirou' ? (
+              <>
+                <Frase>A escola tirou você desta sala.</Frase>
+                <Apoio>Se tiver dúvida, fale com quem cuida da sua turma.</Apoio>
+              </>
+            ) : null}
             <Botoes>
               <a href={voltar} className={cn(BOTAO, BOTAO_CTA)}>
-                {convidado ? 'Voltar' : 'Voltar para o Estúdio'}
+                {escola
+                  ? 'Voltar para as salas da turma'
+                  : convidado
+                    ? 'Voltar'
+                    : 'Voltar para o Estúdio'}
               </a>
             </Botoes>
           </JanelaDaSala>

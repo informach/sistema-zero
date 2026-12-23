@@ -2597,6 +2597,41 @@
   ],
   "camera": [
     {
+      "plano": "proximo",
+      "alvo": "palco-1",
+      "zoom": 2.663,
+      "centroX": 1559.5,
+      "centroY": 390.5,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [],
+      "ate": {
+        "fala": "pulou e pulou",
+        "offset": -0.04,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "ator-sapo-1",
+      "zoom": 3.975,
+      "centroX": 1624.8,
+      "centroY": 436.6,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [],
+      "de": {
+        "fala": "pulou e pulou",
+        "offset": -0.04,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora ele quer pular",
+        "offset": 0.01,
+        "vez": 1
+      }
+    },
+    {
       "plano": "conjunto",
       "alvo": "helena",
       "zoom": 1,
@@ -2623,6 +2658,11 @@
           "firme": true
         }
       ],
+      "de": {
+        "fala": "agora ele quer pular",
+        "offset": 0.01,
+        "vez": 1
+      },
       "ate": {
         "fala": "eu podia pôr",
         "offset": -0.12,
@@ -2869,5 +2909,10 @@
         "vez": 1
       }
     }
-  ]
+  ],
+  "tratamentoVoz": {
+    "sha256": "585a533208fc1a1f1885eeee05caa8d62a768620004285dd4c6ce2a1a9dfdac7",
+    "tempos": [[31.69, 31.69], [32.34, 32.22], [32.49, 32.49]],
+    "silenciar": [[32.03, 32.21]]
+  }
 }

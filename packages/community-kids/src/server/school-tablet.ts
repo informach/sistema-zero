@@ -4,6 +4,10 @@ import {
   SchoolClassRankingStudentViewSchema,
   type SchoolStudentActivityView,
 } from '@sistemazero/core/institutions'
+import {
+  type SchoolClassRooms,
+  SchoolClassRoomsSchema,
+} from '@sistemazero/core/multiplayer/school-rooms'
 import { cache } from 'react'
 import type { LessonDetailView, NativeCourseDetailView, StudyCourseDetailView } from '@/lib/types'
 import { shell } from './shell-context'
@@ -53,6 +57,22 @@ export const readSchoolClassRanking = cache(
     return parsed.success ? parsed.data : null
   },
 )
+
+/**
+ * Multiplayer na escola (23/12/2026): as salas de jogo abertas agora na turma do aluno. `{enabled:
+ * false}` com o combinado da turma desligado (o cartão do Início e a página não aparecem); `null`
+ * quando a leitura não veio (o cartão também não aparece).
+ */
+export const readSchoolClassRooms = cache(async (): Promise<SchoolClassRooms | null> => {
+  const response = await tablet.gatewayFetch<unknown>(
+    '/multiplayer/v1/school/class-rooms',
+    {},
+    { readonly: true },
+  )
+  if (response.status !== 200) return null
+  const parsed = SchoolClassRoomsSchema.safeParse(response.body)
+  return parsed.success ? parsed.data : null
+})
 
 /**
  * C2: o curso e a aula da Jornada para o player comum do tablet, pelos caminhos nativos que a borda

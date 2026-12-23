@@ -10,7 +10,7 @@ type Peca = {
   escala: number
   de: number
   ate: number
-  mover?: { em: number; duracao: number; y: number }[]
+  mover?: { em: number; duracao: number; x: number; y: number }[]
 }
 type Receita = {
   pecas: Peca[]
@@ -110,6 +110,41 @@ describe('Pega três estrelas!', () => {
           (parte === 8 && (plano.de ?? 0) >= 19.39 && (plano.de ?? 0) < 32.19)
         expect(oculta, parte + ' · ' + plano.alvo).toBe(individual)
       }
+    }
+  })
+  test('depois do toque, cada encontro move a estrela e soma um ponto antes da festa', () => {
+    const { pecas } = ler(1)
+    const toque = pecas.find((p) => p.id.startsWith('toque') && p.id.endsWith('-2'))!
+    const estrela = pecas.find((p) => p.id === 'ator-estrela1-2')!
+    expect(estrela.mover).toHaveLength(3)
+    const festa = pecas.find((p) => p.id === 'ator-festa-2')!
+    for (const [i, m] of estrela.mover!.entries()) {
+      const ponto = pecas.find((p) => p.id === 'ator-ponto1-' + (i + 1) + '-2')!
+      expect(m.em).toBeGreaterThan(toque.de)
+      expect(m.x).toBeGreaterThan(estrela.x)
+      expect(ponto.de).toBeGreaterThan(m.em)
+      expect(ponto.de).toBeLessThan(festa.de)
+    }
+  })
+  test('a retomada usa o palco antes de abrir a mesa e respeita o placar de cada etapa', () => {
+    for (const [n, cena, de, ate, passos] of [
+      [3, 1, 1.5, 3.75, 2],
+      [4, 3, 15, 17, 1],
+      [5, 1, 1.5, 4.6, 3],
+      [6, 1, 1.5, 4.6, 3],
+    ] as const) {
+      const { pecas, camera } = ler(n)
+      const gato = pecas.find((p) => p.id === 'ator-gato-' + cena)!
+      const avancos = gato.mover!.filter(
+        (m) => m.em >= de - 1.5 && m.em < ate - 1.5 && m.x > gato.x && m.duracao >= 0.3,
+      )
+      expect(avancos).toHaveLength(passos)
+      for (const m of avancos) {
+        const plano = camera.find((c) => (c.de ?? 0) <= m.em && (c.ate ?? Infinity) > m.em)!
+        expect(plano.zoom).toBeGreaterThan(2)
+        expect(Math.abs(m.x - plano.centroX) * plano.zoom).toBeLessThan(960)
+      }
+      expect(pecas.filter((p) => p.id.startsWith('ator-previa-'))).toHaveLength(n === 6 ? 3 : 0)
     }
   })
   test('Helena abre cada aula no centro', () => {

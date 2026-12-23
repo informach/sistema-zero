@@ -4,13 +4,13 @@ import {
   HOSTING_DECISIONS_TOKEN_HEADER,
   type HostingDecisionRequest,
   HostingDecisionResponseSchema,
-  type HostingSession,
 } from '@sistemazero/core/multiplayer/hosting-decision'
 import { type RoomOrigin, roomOriginAuthor } from '@sistemazero/core/multiplayer/room-origin'
-import type { MultiplayerActor } from '../../domain/actor'
+import type { MultiplayerActor, SeatSession } from '../../domain/actor'
 import type {
   HostingDecision,
   HostingPolicy,
+  SeatParticipant,
   SeatPolicyRoom,
 } from '../../domain/ports/hosting-policy.port'
 
@@ -92,17 +92,22 @@ export class MembersHostingPolicy implements HostingPolicy {
   }
 
   async authorizeParticipationContinuation(input: {
-    participant: { accountId: string; profileId: string; audience: 'kids' | 'adult' | 'guest' }
-    session: HostingSession | null
+    participant: SeatParticipant
+    session: SeatSession | null
     now: Date
   }): Promise<HostingDecision> {
+    // O aluno da escola nunca é perguntado ao Members (quem decide é o serviço das escolas, pela
+    // `SchoolHostingPolicy`): chegar aqui é engano, e engano nega.
+    const { audience } = input.participant
+    if (audience === 'school' || input.session?.kind === 'school')
+      return { allowed: false, reason: 'SPACE_FORBIDDEN' }
     return this.ask(
       {
         purpose: 'participate',
         participant: {
           accountId: input.participant.accountId.toLowerCase(),
           profileId: input.participant.profileId.toLowerCase(),
-          audience: input.participant.audience,
+          audience,
         },
         edge: null,
         session: input.session,

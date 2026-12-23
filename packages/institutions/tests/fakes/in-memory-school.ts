@@ -463,6 +463,7 @@ class InMemorySchoolTx implements SchoolTenantTx {
       id: this.world.id(),
       institutionId: this.institutionId,
       ...input,
+      multiplayerEnabled: false,
       status: 'ativa',
       endedAt: null,
       createdAt: at,

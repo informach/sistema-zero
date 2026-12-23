@@ -1,5 +1,5 @@
-import type { HostingSession } from '@sistemazero/core/multiplayer/hosting-decision'
 import { and, eq, gt, inArray, isNull, lte, ne } from 'drizzle-orm'
+import type { SeatSession } from '../../../domain/actor'
 import { roomParticipants, roomSeats } from './schema'
 import type { RoomTransaction } from './transaction'
 
@@ -74,7 +74,7 @@ export class SeatRepository {
     reservationId: string
     reservationUntil: Date
     /** A sessão desta reserva (5.5); `null` apaga (sem sessão própria, a reconferência nega). */
-    session: HostingSession | null
+    session: SeatSession | null
   }) {
     const c = this.context
     c.assertRoom(input.roomId)
@@ -111,7 +111,7 @@ export class SeatRepository {
     reservationId: string
     reservationUntil: Date
     now: Date
-    session: HostingSession | null
+    session: SeatSession | null
   }) {
     const c = this.context
     c.assertRoom(input.roomId)

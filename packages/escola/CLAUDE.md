@@ -1,5 +1,26 @@
 # CLAUDE.md — @sistemazero/escola
 
+## As salas de jogo da turma (Multiplayer na escola, 23/12/2026)
+
+Proposta aprovada `docs/propostas/multiplayer-escola-2026-12-23/`; recibo em
+`docs/qa/multiplayer/ESCOLA-MULTIPLAYER-20261223.md`.
+- **P2, aba "Salas de jogo · N"** (`?parte=salas`, `components/screens/turma-salas-de-jogo.tsx`): só com o
+  combinado ligado; as salas abertas (quem abriu não tem "Tirar da sala"), "Hoje" (o registro do dia)
+  e "Como funciona". A página lê `readClassGameRooms` para todos: a gestão recebe 403 e não vê a aba
+  nem o combinado.
+- **Janelas** (`turma-salas-de-jogo-actions.tsx`): encerrar e tirar com o motivo obrigatório (três
+  opções; "Outro motivo" abre o campo de até 200), `lib/school-game-rooms.ts` com as frases puras.
+- **Combinados:** "Salas de jogo da turma" com a chave "Os alunos jogam juntos online"
+  (`GameRoomsSwitch`); desligar encerra as salas da turma.
+- **Visão da unidade:** o cartão "Salas de jogo agora" (`GameRoomsCard`, `readUnitGameRooms` em
+  `unit-data.ts`), sem encerrar nem tirar; "Ver na turma" leva à aba.
+- **Relatórios (G12):** "Salas de jogo encerradas pela escola" (`GameRoomsLogCard`,
+  `readClassGameRoomsLog`), o registro completo da turma no período, só leitura.
+- **BFF** (`space-routes.ts`, quem chama: professor e coordenação): `PUT turmas/:id/salas-de-jogo`,
+  `POST turmas/:id/salas-de-jogo/:sala/encerrar` e `…/alunos/:aluno/tirar` (o motivo pela régua do
+  core, só `reason` e `text` seguem). Provas: `tests/salas-de-jogo-bff.test.ts` e
+  `tests/salas-de-jogo-telas.test.tsx`.
+
 ## Virada, lote V6: a porta dos clientes (07/12/2026)
 
 O player da aula da professora escolhe o rascunho pela leitura da aula (`lessonDraftCloudForSource`,

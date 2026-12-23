@@ -1,4 +1,5 @@
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
+import { SCHOOL_PLAY_SESSION_PATH } from '@sistemazero/core/multiplayer/school-rooms'
 import { Elysia, t } from 'elysia'
 import type { SchoolAccessService } from '../../../application/school-access/school-access.service'
 import type { AccessTokenClaims, TokenIssuer } from '../../../domain/ports/token-issuer.port'
@@ -167,6 +168,16 @@ export function schoolAccessRoutes(deps: {
           return deps.service.listDevices(body.institutionId)
         },
         { body: t.Object({ institutionId: id }) },
+      )
+      // Multiplayer na escola: a sessão do crachá ainda aberta e o tempo do tablet (só o serviço
+      // das escolas, que responde ao serviço de salas). O corpo é conferido pelo contrato do Core.
+      .post(
+        SCHOOL_PLAY_SESSION_PATH,
+        async ({ body, headers }) => {
+          internal(headers)
+          return deps.service.schoolPlaySession(body)
+        },
+        { body: t.Object({ institutionId: id, profileId: id, sessionId: id }) },
       )
       .post(
         '/auth/internal/school/devices/revoke',

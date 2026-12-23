@@ -818,6 +818,11 @@ export const classes = institutionsSchema.table(
     ageBand: text().$type<SchoolClassAgeBand>().notNull(),
     /** Trilhas por faixa (G1): o ranking da turma aparece nos tablets da escola. */
     rankingEnabled: boolean().notNull().default(false),
+    /**
+     * Multiplayer na escola (23/12/2026): o combinado "Os alunos jogam juntos online". Desligado quando
+     * a turma nasce; só com ele ligado os alunos da turma abrem e entram em salas de jogo.
+     */
+    multiplayerEnabled: boolean().notNull().default(false),
     status: text().$type<SchoolClassStatus>().notNull().default('ativa'),
     endedAt: timestamp({ withTimezone: true }),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),

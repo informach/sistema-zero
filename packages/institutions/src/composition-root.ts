@@ -15,6 +15,7 @@ import { InstitutionSchoolAccessService } from './application/institution-school
 import { InstitutionSchoolActivitiesService } from './application/institution-school-activities.service'
 import { InstitutionSchoolAdminService } from './application/institution-school-admin.service'
 import { InstitutionSchoolClassRankingService } from './application/institution-school-class-ranking.service'
+import { InstitutionSchoolGameRoomsService } from './application/institution-school-game-rooms.service'
 import { InstitutionSchoolPeopleService } from './application/institution-school-people.service'
 import { InstitutionSchoolStudentsService } from './application/institution-school-students.service'
 import { InstitutionSchoolWallService } from './application/institution-school-wall.service'
@@ -28,6 +29,7 @@ import {
   createInstitutionsGatewayClient,
   createNullInstitutionsGateway,
 } from './infrastructure/gateways/gateway.client'
+import { MultiplayerSchoolClient } from './infrastructure/gateways/multiplayer-school.client'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import {
   assignmentTenantFactory,
@@ -233,6 +235,25 @@ export function createApplication(env: Env): Application {
     logger,
   })
 
+  // Multiplayer na escola (23/12/2026): as salas de jogo da turma. A turma, o combinado e quem age
+  // saem do espaço da escola; as salas e o registro, do serviço de salas (rota privada, token do
+  // par); a sessão do crachá, do Auth (pela borda).
+  const gameRooms = new InstitutionSchoolGameRoomsService({
+    school: schoolTenantFactory(connection.db),
+    activities: schoolActivitiesTenantFactory(connection.db),
+    gateway,
+    rooms:
+      env.MULTIPLAYER_SCHOOL_URL && env.MULTIPLAYER_SCHOOL_TOKEN
+        ? new MultiplayerSchoolClient({
+            url: new URL(env.MULTIPLAYER_SCHOOL_URL),
+            token: env.MULTIPLAYER_SCHOOL_TOKEN,
+            onUnavailable: (detail) =>
+              logger.warn('institutions.school.game_rooms_unavailable', { detail }),
+          })
+        : null,
+    logger,
+  })
+
   // Trilhas por faixa (T3): a turma vigente e o piso de cada aluno, lidos pelo members em todas as
   // escolas (porta do sistema).
   const profileClassBands = new ProfileClassBandsService(
@@ -264,6 +285,8 @@ export function createApplication(env: Env): Application {
     profileClassBands,
     profileMergePeer,
     classRanking,
+    gameRooms,
+    gameRoomsToken: env.MULTIPLAYER_SCHOOL_TOKEN,
     requireAdminEnabled: env.REQUIRE_ADMIN,
     internalToken: env.INTERNAL_API_TOKEN,
     metricsToken: env.METRICS_TOKEN,

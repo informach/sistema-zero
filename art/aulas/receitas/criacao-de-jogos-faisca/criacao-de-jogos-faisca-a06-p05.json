@@ -164,6 +164,29 @@
       "seca": true
     },
     {
+      "id": "selo-retomada-1",
+      "arte": "faisca-cv-pega-tres-estrelas-selo-rodando",
+      "x": 1360.62,
+      "y": 204.86,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "ate": 3.92,
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "selo-exemplo-1",
+      "arte": "faisca-cv-pega-tres-estrelas-selo-rodando",
+      "x": 1360.62,
+      "y": 204.86,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": 10.71,
+      "ate": 13.75,
+      "frente": true,
+      "seca": true
+    },
+    {
       "id": "selo-2",
       "arte": "faisca-cv-pega-tres-estrelas-selo-parado",
       "x": 1360.62,
@@ -250,6 +273,244 @@
       "ate": 46.29,
       "frente": true,
       "mover": [
+        {
+          "em": 0.34,
+          "x": 1401.28,
+          "y": 407.26,
+          "duracao": 0.36,
+          "arco": 0
+        },
+        {
+          "em": 0.73,
+          "x": 1401.28,
+          "y": 385.78,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 0.7929,
+          "x": 1401.28,
+          "y": 371.46,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 0.8557,
+          "x": 1401.28,
+          "y": 364.3,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 0.9186,
+          "x": 1401.28,
+          "y": 364.3,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 0.9814,
+          "x": 1401.28,
+          "y": 371.46,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 1.0443,
+          "x": 1401.28,
+          "y": 385.78,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 1.1071,
+          "x": 1401.28,
+          "y": 407.26,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 1.32,
+          "x": 1473.58,
+          "y": 407.26,
+          "duracao": 0.36,
+          "arco": 0
+        },
+        {
+          "em": 1.71,
+          "x": 1473.58,
+          "y": 385.78,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 1.7729,
+          "x": 1473.58,
+          "y": 371.46,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 1.8357,
+          "x": 1473.58,
+          "y": 364.3,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 1.8986,
+          "x": 1473.58,
+          "y": 364.3,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 1.9614,
+          "x": 1473.58,
+          "y": 371.46,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 2.0243,
+          "x": 1473.58,
+          "y": 385.78,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 2.0871,
+          "x": 1473.58,
+          "y": 407.26,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 2.28,
+          "x": 1545.88,
+          "y": 407.26,
+          "duracao": 0.36,
+          "arco": 0
+        },
+        {
+          "em": 2.67,
+          "x": 1545.88,
+          "y": 385.78,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 2.7329,
+          "x": 1545.88,
+          "y": 371.46,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 2.7957,
+          "x": 1545.88,
+          "y": 364.3,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 2.8586,
+          "x": 1545.88,
+          "y": 364.3,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 2.9214,
+          "x": 1545.88,
+          "y": 371.46,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 2.9843,
+          "x": 1545.88,
+          "y": 385.78,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 3.0471,
+          "x": 1545.88,
+          "y": 407.26,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 3.92,
+          "x": 1328.97,
+          "y": 407.26,
+          "duracao": 0.04,
+          "arco": 0
+        },
+        {
+          "em": 10.77,
+          "x": 1401.28,
+          "y": 407.26,
+          "duracao": 0.36,
+          "arco": 0
+        },
+        {
+          "em": 11.16,
+          "x": 1401.28,
+          "y": 385.78,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 11.2229,
+          "x": 1401.28,
+          "y": 371.46,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 11.2857,
+          "x": 1401.28,
+          "y": 364.3,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 11.3486,
+          "x": 1401.28,
+          "y": 364.3,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 11.4114,
+          "x": 1401.28,
+          "y": 371.46,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 11.4743,
+          "x": 1401.28,
+          "y": 385.78,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 11.5371,
+          "x": 1401.28,
+          "y": 407.26,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": 13.75,
+          "x": 1328.97,
+          "y": 407.26,
+          "duracao": 0.04,
+          "arco": 0
+        },
         {
           "em": 41.14,
           "x": 1401.28,
@@ -409,6 +670,48 @@
       "ate": 46.29,
       "frente": true,
       "mover": [
+        {
+          "em": 0.75,
+          "x": 1473.58,
+          "y": 407.26,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": 1.73,
+          "x": 1545.88,
+          "y": 407.26,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": 2.69,
+          "x": 1618.19,
+          "y": 407.26,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": 3.92,
+          "x": 1401.28,
+          "y": 407.26,
+          "duracao": 0.04,
+          "arco": 0
+        },
+        {
+          "em": 11.18,
+          "x": 1473.58,
+          "y": 407.26,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": 13.75,
+          "x": 1401.28,
+          "y": 407.26,
+          "duracao": 0.04,
+          "arco": 0
+        },
         {
           "em": 41.45,
           "x": 1473.58,
@@ -1082,7 +1385,7 @@
       ]
     },
     {
-      "id": "toque27-1",
+      "id": "toque29-1",
       "arte": "faisca-cv-toque",
       "x": 805.16,
       "y": 530.08,
@@ -1094,7 +1397,7 @@
       "seca": true
     },
     {
-      "id": "toque28-1",
+      "id": "toque30-1",
       "arte": "faisca-cv-toque",
       "x": 683.9,
       "y": 569.64,
@@ -1106,7 +1409,7 @@
       "seca": true
     },
     {
-      "id": "toque29-1",
+      "id": "toque31-1",
       "arte": "faisca-cv-toque",
       "x": 785.38,
       "y": 186.94,
@@ -1118,7 +1421,7 @@
       "seca": true
     },
     {
-      "id": "toque30-1",
+      "id": "toque32-1",
       "arte": "faisca-cv-toque",
       "x": 1285.9,
       "y": 247.14,
@@ -1332,12 +1635,6 @@
   "gestos": [
     {
       "ator": "helena",
-      "em": 2.64,
-      "pose": "cara-curiosa",
-      "segundos": 1.27
-    },
-    {
-      "ator": "helena",
       "em": 14.17,
       "pose": "apresentar",
       "segundos": 1.84
@@ -1358,14 +1655,26 @@
   ],
   "camera": [
     {
-      "plano": "conjunto",
-      "alvo": "helena",
-      "zoom": 1,
-      "centroX": 960,
-      "centroY": 540,
+      "plano": "proximo",
+      "alvo": "ator-estrela-1",
+      "zoom": 3.78,
+      "centroX": 1489.6,
+      "centroY": 408.7,
       "entradaS": 0,
       "saidaS": 0,
       "compor": [],
+      "ate": 2.79
+    },
+    {
+      "plano": "proximo",
+      "alvo": "palco-1",
+      "zoom": 2.57,
+      "centroX": 1513.7,
+      "centroY": 412.1,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [],
+      "de": 2.79,
       "ate": 4.13
     },
     {
@@ -1547,10 +1856,12 @@
             "ator-ponto3-1",
             "ator-gato-1",
             "ator-estrela-1",
-            "toque27-1",
-            "toque28-1",
+            "selo-retomada-1",
+            "selo-exemplo-1",
             "toque29-1",
             "toque30-1",
+            "toque31-1",
+            "toque32-1",
             "mao-1",
             "contorno-vazio0-1",
             "contorno-vazio1-1",

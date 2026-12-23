@@ -6,6 +6,7 @@ import { readBandCatalog } from '@/server/band-catalog'
 import { readSchoolUnit, requireEscolaSection } from '@/server/escola'
 import {
   readActivities,
+  readClassGameRooms,
   readClassRanking,
   readClassStudents,
   readResults,
@@ -52,20 +53,26 @@ export default async function TurmaPage({
         ? 'mural'
         : query.parte === 'combinados'
           ? 'combinados'
-          : 'atividades'
-  const [opens, drafts, ended, unit, students, wall, ranking, bandCatalog] = await Promise.all([
-    readActivities(institutionId, 'abertas', classId),
-    readActivities(institutionId, 'rascunhos', classId),
-    readActivities(institutionId, 'encerradas', classId, 20),
-    readSchoolUnit(institutionId),
-    tab === 'alunos' ? readClassStudents(institutionId, classId) : null,
-    readWallReview(institutionId, classId),
-    // Trilhas por faixa (U3): o ranking do mês, só na aba Combinados (desligado, `{enabled: false}`).
-    tab === 'combinados' && klass.data.rankingEnabled
-      ? readClassRanking(institutionId, classId)
-      : null,
-    readBandCatalog(),
-  ])
+          : query.parte === 'salas'
+            ? 'salas'
+            : 'atividades'
+  const [opens, drafts, ended, unit, students, wall, ranking, bandCatalog, gameRooms] =
+    await Promise.all([
+      readActivities(institutionId, 'abertas', classId),
+      readActivities(institutionId, 'rascunhos', classId),
+      readActivities(institutionId, 'encerradas', classId, 20),
+      readSchoolUnit(institutionId),
+      tab === 'alunos' ? readClassStudents(institutionId, classId) : null,
+      readWallReview(institutionId, classId),
+      // Trilhas por faixa (U3): o ranking do mês, só na aba Combinados (desligado, `{enabled: false}`).
+      tab === 'combinados' && klass.data.rankingEnabled
+        ? readClassRanking(institutionId, classId)
+        : null,
+      readBandCatalog(),
+      // Multiplayer na escola: o combinado e as salas abertas (o número da aba "Salas de jogo").
+      // A gestão recebe 403 (ela vê só a Visão da unidade): sem a aba nem o combinado.
+      readClassGameRooms(institutionId, classId),
+    ])
   const activity = opens.ok ? (openActivityByClass(opens.data.items).get(classId) ?? null) : null
   const results = activity ? await readResults(institutionId, activity.id) : null
   return (
@@ -81,6 +88,11 @@ export default async function TurmaPage({
         wall: wall.ok ? wall.data : null,
         ranking: ranking === null ? { enabled: false } : ranking.ok ? ranking.data : null,
         bandCatalog,
+        ...(gameRooms.ok
+          ? { gameRooms: gameRooms.data }
+          : gameRooms.status === 403
+            ? {}
+            : { gameRooms: null }),
       }}
     />
   )

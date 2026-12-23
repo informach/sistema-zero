@@ -3,7 +3,7 @@ import {
   type GuardianPlayingRoom,
   type GuardianRooms,
 } from '@sistemazero/core/multiplayer/guardian-rooms'
-import { and, asc, desc, eq, inArray, ne } from 'drizzle-orm'
+import { and, asc, desc, eq, inArray, isNull, ne } from 'drizzle-orm'
 import { z } from 'zod'
 import type { MultiplayerActor } from '../../domain/actor'
 import { type PlayPeople, PlayPeopleUnavailable } from '../../domain/ports/play-people.port'
@@ -76,7 +76,13 @@ export class GuardianRoomsService {
       await this.deps.db
         .select()
         .from(rooms)
-        .where(and(eq(rooms.authorProfileId, profileId), inArray(rooms.status, NOT_CLOSED)))
+        .where(
+          and(
+            eq(rooms.authorProfileId, profileId),
+            inArray(rooms.status, NOT_CLOSED),
+            isNull(rooms.schoolClassId),
+          ),
+        )
         .orderBy(asc(rooms.createdAt))
         .limit(GUARDIAN_ROOMS_HOSTING_LIMIT + 1)
     ).filter((room) => counts(room, now))
@@ -90,6 +96,8 @@ export class GuardianRoomsService {
           ne(roomParticipants.status, 'left'),
           ne(rooms.authorProfileId, profileId),
           inArray(rooms.status, NOT_CLOSED),
+          // Multiplayer na escola: a sala da turma é da escola, não do responsável.
+          isNull(rooms.schoolClassId),
         ),
       )
       .orderBy(asc(roomParticipants.joinedAt))
@@ -279,7 +287,7 @@ export class GuardianRoomsService {
     for (const row of approved)
       if (!result.has(row.roomId))
         result.set(row.roomId, {
-          via: row.via ?? 'other',
+          via: row.via === 'school_class' ? 'other' : (row.via ?? 'other'),
           guardianAccountId: row.guardianAccountId,
         })
     return result
@@ -291,10 +299,13 @@ export class GuardianRoomsService {
         authorProfileId: rooms.authorProfileId,
         hostProfileId: rooms.hostProfileId,
         status: rooms.status,
+        schoolClassId: rooms.schoolClassId,
       })
       .from(rooms)
       .where(eq(rooms.id, roomId))
-    return room ? { id: roomId, ...room } : null
+    // Multiplayer na escola: quem encerra a sala da turma e tira o aluno dela é a escola (o
+    // professor da turma e a coordenação); para o responsável, é o mesmo que não existir.
+    return room && room.schoolClassId === null ? { id: roomId, ...room } : null
   }
 
   /**

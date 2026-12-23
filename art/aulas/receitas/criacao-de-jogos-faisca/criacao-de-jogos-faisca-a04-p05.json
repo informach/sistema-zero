@@ -15,6 +15,33 @@
       },
       {
         "em": {
+          "fala": "o sino tocou",
+          "offset": 0.5,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "o sino tocou",
+          "offset": 1.08,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "o sino tocou",
+          "offset": 1.66,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.4
+      },
+      {
+        "em": {
           "fala": "pula e toca",
           "offset": 0.5,
           "vez": 1
@@ -39,6 +66,15 @@
         },
         "efeito": "passo",
         "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "o sino tocou",
+          "offset": 1.7,
+          "vez": 1
+        },
+        "efeito": "sino-do-jogo",
+        "volume": 1
       },
       {
         "em": {
@@ -511,6 +547,270 @@
       },
       "frente": true,
       "mover": [
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 0.03,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 438.86,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 0.0925,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 419.83,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 0.155,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 408.41,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 0.2175,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 404.6,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 0.28,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 408.41,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 0.3425,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 419.83,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 0.405,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 438.86,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 0.4675,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 465.5,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 0.61,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 438.86,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 0.6725,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 419.83,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 0.735,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 408.41,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 0.7975,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 404.6,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 0.86,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 408.41,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 0.9225,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 419.83,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 0.985,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 438.86,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 1.0475,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 465.5,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 1.19,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 438.86,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 1.2525,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 419.83,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 1.315,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 408.41,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 1.3775,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 404.6,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 1.44,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 408.41,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 1.5025,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 419.83,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 1.565,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 438.86,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o sino tocou",
+            "offset": 1.6275,
+            "vez": 1
+          },
+          "x": 1357.39,
+          "y": 465.5,
+          "duracao": 0.0617,
+          "arco": 0
+        },
         {
           "em": {
             "fala": "pula e toca",
@@ -1829,6 +2129,26 @@
       ]
     },
     {
+      "id": "sai-retomada-1-1",
+      "arte": "faisca-cv-sinal-da-nota",
+      "x": 1345.35,
+      "y": 427.2,
+      "escala": 1.05,
+      "entrada": "fixa",
+      "de": {
+        "fala": "o sino tocou",
+        "offset": 1.7,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o sino tocou",
+        "offset": 2.6,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
       "id": "sai-nota-1-1",
       "arte": "faisca-cv-sinal-da-nota",
       "x": 1345.35,
@@ -2047,7 +2367,7 @@
       "seca": true
     },
     {
-      "id": "toque30-1",
+      "id": "toque31-1",
       "arte": "faisca-cv-toque",
       "x": 469.65,
       "y": 420.9,
@@ -2067,7 +2387,7 @@
       "seca": true
     },
     {
-      "id": "toque32-1",
+      "id": "toque33-1",
       "arte": "faisca-cv-toque",
       "x": 1049.25,
       "y": 211.95,
@@ -2385,6 +2705,27 @@
   ],
   "camera": [
     {
+      "plano": "proximo",
+      "alvo": "ator-sapo-1",
+      "zoom": 3.643,
+      "centroX": 1380.0,
+      "centroY": 453.5,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "ate": {
+        "fala": "o sino tocou",
+        "offset": 2.5,
+        "vez": 1
+      }
+    },
+    {
       "plano": "conjunto",
       "alvo": "moldura-1",
       "zoom": 1,
@@ -2399,6 +2740,11 @@
           "firme": true
         }
       ],
+      "de": {
+        "fala": "o sino tocou",
+        "offset": 2.5,
+        "vez": 1
+      },
       "ate": {
         "fala": "eu seguro o sino",
         "offset": -0.12,
@@ -2441,6 +2787,84 @@
       "saidaS": 0,
       "compor": [
         {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "quantas vezes ele",
+        "offset": 0.15,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olha o palco",
+        "offset": 0.53,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "palco-1",
+      "zoom": 2.28,
+      "centroX": 1338.0,
+      "centroY": 403.1,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "olha o palco",
+        "offset": 0.53,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olha o palco",
+        "offset": 1.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "ator-sapo-1",
+      "zoom": 3.757,
+      "centroX": 1380.0,
+      "centroY": 453.5,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "olha o palco",
+        "offset": 1.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "três pulos e",
+        "offset": 0.16,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "bloco-sinodentro-1",
+      "zoom": 2.936,
+      "centroX": 618.8,
+      "centroY": 346.4,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
           "ids": [
             "fundo-2",
             "cartao-dentro-2",
@@ -2458,8 +2882,8 @@
         }
       ],
       "de": {
-        "fala": "quantas vezes ele",
-        "offset": 0.15,
+        "fala": "três pulos e",
+        "offset": 0.16,
         "vez": 1
       },
       "ate": {
@@ -2498,6 +2922,7 @@
             "contorno-verde-1",
             "selo-rodando-1",
             "ator-sapo-1",
+            "sai-retomada-1-1",
             "contorno-pulo-0-1",
             "contorno-toca-0-1",
             "contorno-pulo-1-1",
@@ -2509,9 +2934,9 @@
             "sai-nota-3-1",
             "contorno-tres-pulos-1",
             "contorno-tres-sinos-1",
-            "toque30-1",
+            "toque31-1",
             "mao-leva-1",
-            "toque32-1",
+            "toque33-1",
             "mao-1",
             "moldura-3",
             "base-3",
@@ -2607,9 +3032,9 @@
     {
       "plano": "proximo",
       "alvo": "palco-3",
-      "zoom": 2.0,
-      "centroX": 1440.0,
-      "centroY": 410.4,
+      "zoom": 2.693,
+      "centroX": 1530.0,
+      "centroY": 411.3,
       "entradaS": 0.5,
       "saidaS": 0,
       "compor": [

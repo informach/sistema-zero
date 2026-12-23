@@ -67,6 +67,14 @@ const EnvSchema = z
      */
     MP_REVOCATION_TOKEN: z.string().trim().min(32).optional(),
     /**
+     * Multiplayer na escola (23/12/2026): o endereço privado do serviço das escolas (a turma de agora
+     * do aluno do crachá) e o token PRÓPRIO do par (o mesmo valor de `MULTIPLAYER_SCHOOL_TOKEN` do
+     * `institutions`), usado nos dois sentidos. Sem os dois (ou com `pendente`), o aluno da escola
+     * não joga e as rotas da equipe da escola não existem.
+     */
+    MP_INSTITUTIONS_URL: pendingAsAbsent(z.string().url().max(2048)),
+    MP_SCHOOL_TOKEN: pendingAsAbsent(z.string().trim().min(32)),
+    /**
      * Retomada (6.5, MP-23): o bucket PRIVADO do R2 dos checkpoints e do diário (separado dos
      * artefatos públicos), com a conta e a credencial do serviço. Os quatro juntos, ou nenhum: sem
      * eles, nada é durável e a sala sem dono fecha. Fora da produção, `MP_CHECKPOINT_DIR` usa um

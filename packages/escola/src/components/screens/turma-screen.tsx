@@ -7,7 +7,9 @@ import type {
   SchoolClassView,
   SchoolWallReviewView,
 } from '@sistemazero/core/institutions'
+import type { SchoolClassGameRooms } from '@sistemazero/core/multiplayer/school-rooms'
 import { formatShortDay, plural } from '@/lib/escola-format'
+import { gameRoomsTabLabel } from '@/lib/school-game-rooms'
 import { wallTabLabel } from '@/lib/school-wall'
 import {
   classSubtitle,
@@ -21,6 +23,7 @@ import {
 import { Chip, EmptyCard, ErrorCard, IconList, PageHead, ProgressBar } from '../escola-ui'
 import { WallTab } from './mural-turma'
 import { CombinadosTab } from './turma-combinados'
+import { GameRoomsTab } from './turma-salas-de-jogo'
 
 /**
  * P2 A turma: a atividade atribuída com o que cada aluno fez (os primeiros da lista), os rascunhos,
@@ -30,7 +33,7 @@ import { CombinadosTab } from './turma-combinados'
 export interface TurmaData {
   klass: SchoolClassView
   schoolName: string | null
-  tab: 'atividades' | 'alunos' | 'mural' | 'combinados'
+  tab: 'atividades' | 'alunos' | 'mural' | 'combinados' | 'salas'
   /** A atividade aberta mais nova e o resultado (`results: null` quando não carregou). */
   open: { activity: SchoolActivityView; results: SchoolActivityResultsView | null } | null
   /** `null` quando a lista das atividades não carregou. */
@@ -47,6 +50,11 @@ export interface TurmaData {
   ranking?: SchoolClassRankingStaffView | null
   /** As faixas como a autoria editou (`null`: os padrões do core). */
   bandCatalog?: AgeBandsCatalog | null
+  /**
+   * Multiplayer na escola: as salas de jogo da turma. `undefined`: quem lê não cuida das salas (a
+   * gestão), sem a aba nem o combinado; `null`: a leitura não veio agora.
+   */
+  gameRooms?: SchoolClassGameRooms | null
 }
 
 const FAMILY_ONLY = [
@@ -103,13 +111,28 @@ export function TurmaView({ data }: { data: TurmaData }) {
         >
           Combinados
         </a>
+        {data.gameRooms?.enabled || data.tab === 'salas' ? (
+          <a
+            className="escola-tab"
+            href={`${base}?parte=salas`}
+            aria-current={data.tab === 'salas' ? 'page' : undefined}
+          >
+            {gameRoomsTabLabel(data.gameRooms ?? null)}
+          </a>
+        ) : null}
       </nav>
       {data.tab === 'alunos' ? (
         <StudentsTab data={data} />
       ) : data.tab === 'mural' ? (
         <WallTab wall={data.wall ?? null} />
       ) : data.tab === 'combinados' ? (
-        <CombinadosTab klass={klass} ranking={data.ranking ?? null} />
+        <CombinadosTab
+          klass={klass}
+          ranking={data.ranking ?? null}
+          {...(data.gameRooms === undefined ? {} : { gameRooms: data.gameRooms })}
+        />
+      ) : data.tab === 'salas' ? (
+        <GameRoomsTab classId={klass.id} rooms={data.gameRooms ?? null} />
       ) : (
         <ActivitiesTab data={data} />
       )}

@@ -88,17 +88,45 @@ const TEXTOS: Record<
   },
 }
 
+/**
+ * Multiplayer na escola (proposta de 23/12/2026, prancha "Aluno: salas da turma"): as mesmas janelas
+ * na sala da turma. Colega da turma não espera responsável: o pedido nasce esperando quem abriu a
+ * sala ("Pedido enviado"), e a recusa leva de volta às salas da turma.
+ */
+const TEXTOS_DA_ESCOLA: Record<
+  Exclude<JanelaDoPedido, 'esperando-responsavel'>,
+  { titulo: string; frase: string; apoio: string; botao: string; cor: string }
+> = {
+  'esperando-sala': {
+    titulo: 'Pedido enviado',
+    frase: `Agora ${QUEM_ABRIU} precisa abrir a porta da sala. Quando abrir, o jogo começa aqui.`,
+    apoio: 'Na sala, você conversa com reações prontas.',
+    botao: 'Cancelar o pedido',
+    cor: 'bg-primary text-primary-foreground',
+  },
+  'nao-deu': {
+    titulo: 'Desta vez não deu',
+    frase: 'Você não vai entrar nesta sala agora. Veja as outras salas da turma.',
+    apoio: 'Se quiser, peça de novo mais tarde.',
+    botao: 'Voltar para as salas da turma',
+    cor: 'bg-amber-800 text-white',
+  },
+}
+
 /** A janela de uma situação (só o desenho; quem acompanha o pedido é `PedidoDeJogoDaCrianca`). */
 export function JanelaDoPedidoDeJogo({
   janela,
   onBotao,
   ocupado = false,
+  escola = false,
 }: {
   janela: JanelaDoPedido
   /** "Cancelar o pedido" nas esperas; "Voltar para o meu jogo" na recusa. */
   onBotao: () => void
   /** O cancelamento está indo ao servidor: o botão espera a resposta. */
   ocupado?: boolean
+  /** A sala da turma no tablet da escola (os textos da escola). */
+  escola?: boolean
 }) {
   // O Esc só fecha a recusa: nas esperas ele não cancela o pedido sem querer.
   const ref = useModalA11y<HTMLDivElement>({
@@ -106,7 +134,8 @@ export function JanelaDoPedidoDeJogo({
     onClose: janela === 'nao-deu' ? onBotao : () => {},
   })
   const tituloId = useId()
-  const texto = TEXTOS[janela]
+  const texto =
+    escola && janela !== 'esperando-responsavel' ? TEXTOS_DA_ESCOLA[janela] : TEXTOS[janela]
   return (
     <div
       className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-6"
@@ -212,6 +241,7 @@ export function PedidoDeJogoDaCrianca({
   onAprovado,
   onCancelar,
   onVoltar,
+  escola = false,
 }: {
   requestId: string
   /** A situação que o pedido devolveu ao ser feito. */
@@ -229,6 +259,8 @@ export function PedidoDeJogoDaCrianca({
   onCancelar: () => void
   /** "Voltar para o meu jogo" depois da recusa. */
   onVoltar: () => void
+  /** A sala da turma no tablet da escola (os textos da escola). */
+  escola?: boolean
 }) {
   const [status, setStatus] = useState<SituacaoDoPedido>(situacaoInicial)
   const [cancelando, setCancelando] = useState(false)
@@ -277,6 +309,7 @@ export function PedidoDeJogoDaCrianca({
   return (
     <JanelaDoPedidoDeJogo
       janela={janela}
+      escola={escola}
       ocupado={cancelando}
       onBotao={janela === 'nao-deu' ? onVoltar : () => void cancelar()}
     />

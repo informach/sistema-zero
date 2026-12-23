@@ -617,4 +617,27 @@ describe('SchoolAccessService sem banco (E5)', () => {
     const on = await service.checkTicket(claims, { code: 'K7QM-4P2X', birthDate: '2016-03-14' })
     expect(on).toEqual({ ...before, profileMergeAvailable: true })
   })
+
+  test('Multiplayer na escola: a sessão do crachá aberta devolve o tempo do tablet', async () => {
+    const asked: unknown[] = []
+    const endsAt = new Date('2026-12-23T16:00:00.000Z')
+    const open = stub({
+      schoolPlaySession: async (input: unknown) => {
+        asked.push(input)
+        return { endsAt }
+      },
+    } as never)
+    const input = { institutionId: randomUUID(), profileId: randomUUID(), sessionId: randomUUID() }
+    expect(await open.service.schoolPlaySession(input)).toEqual({
+      open: true,
+      endsAt: '2026-12-23T16:00:00.000Z',
+    })
+    expect(asked).toEqual([input])
+    const closed = stub({ schoolPlaySession: async () => null } as never)
+    expect(await closed.service.schoolPlaySession(input)).toEqual({ open: false })
+    // Pedido fora da forma não chega ao banco.
+    expect(
+      await failure(closed.service.schoolPlaySession({ ...input, sessionId: 'x' })),
+    ).toBeInstanceOf(ValidationError)
+  })
 })
