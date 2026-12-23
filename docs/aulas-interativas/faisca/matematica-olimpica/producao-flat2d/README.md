@@ -121,6 +121,7 @@ O [pacote editável da aula 6](https://github.com/informach/sistema-zero-aulas-p
 - **A casa do começo não é passo**. O pino da Debinha espera na casa da bandeira. O dado mostra três e a criança aponta a chegada antes de ver a contagem. O Zappy pergunta se a casa do começo conta. O pino pousa em cada número. Depois a criança refaz o caminho com o dedo.
 - **Pedra por pedra**. Reapresente o jogo de trilha e leve a ideia para o rio de [a2-passos.tsx](../../../../../packages/member-shell/src/components/activity-library/games/explorador/a2-passos.tsx). A bandeira laranja marca o começo nos dois lugares. Cada pezinho da placa vale um pulo. Mantenha a placa com dois pezinhos e a Debinha na primeira pedra ao passar para a atividade.
 - Reserve 4 e 5 segundos na primeira parte e 4 e 4 na segunda. Nos 17 segundos de participação, mantenha o quadro sem pistas novas.
+- A atividade usa a mesma Debinha e o mesmo rio do vídeo. Se a personagem mudar, gere de novo o desenho dela com [ilustra-das-atividades.ts](../../../../../scripts/cursos/estudio/ilustra-das-atividades.ts) e confira os dois momentos em `/faca-voce?manifesto=matematica-olimpica/6`, da página de teste do Kids.
 - Edite as artes em [arte_trilha.py](../../../../../scripts/cursos/estudio/arte_trilha.py) e as cenas em [receita_trilha.py](../../../../../scripts/cursos/estudio/receita_trilha.py). Os dois escrevem os SVGs e as receitas.
 
 ## Aula 7 · Peças que formam outra figura

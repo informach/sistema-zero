@@ -27,7 +27,8 @@ import type { ExploradorGameProps } from './tipos'
  */
 
 type Props = ExploradorGameProps<'aula_passos'>
-const DEBINHA = '/ilustra/debinha.webp'
+/** A Debinha flat 2D do vídeo da aula (`scripts/cursos/estudio/ilustra-das-atividades.ts`). */
+const DEBINHA = '/ilustra/debinha-flat-pulando.webp'
 const ALTURA = 552
 
 function Pe() {
@@ -41,6 +42,80 @@ function Pe() {
       <circle cx="10.4" cy="5.4" r="1.5" fill={A2_COR.degrau} />
       <circle cx="13.4" cy="6" r="1.4" fill={A2_COR.degrau} />
       <circle cx="15.6" cy="8" r="1.2" fill={A2_COR.degrau} />
+    </svg>
+  )
+}
+
+function Arvore({ x, y, e = 1 }: Readonly<{ x: number; y: number; e?: number }>) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${e})`}>
+      <path d="M-6 0V-52H6V0Z" fill="#96653f" />
+      <circle cx="-20" cy="-52" r="24" fill="#359f70" />
+      <circle cx="20" cy="-52" r="24" fill="#359f70" />
+      <circle cx="0" cy="-70" r="32" fill="#5cc06d" />
+      <ellipse cx="-10" cy="-84" rx="9" ry="5" fill="#98e27c" />
+    </g>
+  )
+}
+
+function Taboa({ x, y }: Readonly<{ x: number; y: number }>) {
+  return (
+    <g transform={`translate(${x} ${y})`} strokeLinecap="round" fill="none">
+      <path d="M0 0L-9 -64M4 0L13 -80M1 0L-24 -34M4 0L30 -40" stroke="#1c8a5a" strokeWidth="5" />
+      <path d="M-9 -62V-84M13 -78V-100" stroke="#b5653b" strokeWidth="11" />
+    </g>
+  )
+}
+
+/** O lugar do vídeo: céu, morros, árvores, o rio raso e a margem de cá. Só enfeite. */
+function Rio() {
+  return (
+    <svg
+      aria-hidden="true"
+      width="1152"
+      height={ALTURA}
+      viewBox={`0 0 1152 ${ALTURA}`}
+      className="absolute inset-0"
+    >
+      <path d="M0 0H1152V320H0Z" fill="#bdeaff" />
+      <circle cx="1062" cy="66" r="42" fill="#fff0a6" />
+      <circle cx="1062" cy="66" r="34" fill="#ffce54" />
+      <path
+        d="M560 74a20 20 0 0 1 20-20a28 28 0 0 1 52-4a22 22 0 0 1 34 24Z M812 104a15 15 0 0 1 15-15a22 22 0 0 1 40-3a17 17 0 0 1 27 18Z"
+        fill="#fffdf4"
+      />
+      <path d="M0 226C160 176 330 190 520 236C720 262 900 158 1152 190V320H0Z" fill="#93dcae" />
+      <path d="M0 258C220 220 420 236 620 262C820 276 980 226 1152 244V320H0Z" fill="#b6ea92" />
+      <Arvore x={702} y={262} e={0.72} />
+      <Arvore x={1006} y={258} e={0.86} />
+      <Arvore x={1094} y={272} e={1.16} />
+      <path d="M0 284C200 270 380 302 576 286C780 270 960 300 1152 284V320H0Z" fill="#f4dfa8" />
+      <path
+        d="M0 290 C 200 276, 380 308, 576 292 C 780 276, 960 306, 1152 290 V 492 C 960 506, 780 480, 576 494 C 380 508, 200 480, 0 494 Z"
+        fill="#9fd3f2"
+      />
+      <path
+        d="M190 322 h70 M300 474 h90 M640 318 h80 M900 474 h70 M1010 326 h60"
+        stroke="#e8f6ff"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M0 486 C 200 474, 380 502, 576 488 C 780 474, 960 500, 1152 486 V 552 H 0 Z"
+        fill="#f4dfa8"
+      />
+      <path
+        d="M0 494 C 200 482, 380 510, 576 496 C 780 482, 960 508, 1152 494 V 552 H 0 Z"
+        fill="#a8df86"
+      />
+      <path
+        d="M150 528v-10m7 10l5-8m-19 8l-5-8M430 534v-10m7 10l5-8m-19 8l-5-8M720 526v-10m7 10l5-8m-19 8l-5-8M980 534v-10m7 10l5-8m-19 8l-5-8"
+        stroke="#3fa65c"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+      <Taboa x={1108} y={508} />
+      <Taboa x={24} y={512} />
     </svg>
   )
 }
@@ -130,28 +205,7 @@ export function PassosJogo({ config, play, disabled, marks, onDecide, onSay }: P
 
   return (
     <A2Prancha altura={ALTURA} label="As pedras do rio">
-      <svg
-        aria-hidden="true"
-        width="1152"
-        height={ALTURA}
-        viewBox={`0 0 1152 ${ALTURA}`}
-        className="absolute inset-0"
-      >
-        <path
-          d="M0 290 C 200 276, 380 308, 576 292 C 780 276, 960 306, 1152 290 V 492 C 960 506, 780 480, 576 494 C 380 508, 200 480, 0 494 Z"
-          fill="#9fd3f2"
-        />
-        <path
-          d="M60 322 h70 M300 470 h90 M640 318 h80 M900 470 h70 M1010 326 h60"
-          stroke="#e8f6ff"
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M0 492 C 200 480, 380 508, 576 494 C 780 480, 960 506, 1152 492 V 552 H 0 Z"
-          fill={A2_COR.clara}
-        />
-      </svg>
+      <Rio />
 
       <button
         type="button"
@@ -273,15 +327,15 @@ export function PassosJogo({ config, play, disabled, marks, onDecide, onSay }: P
       <svg
         aria-hidden="true"
         width="44"
-        height="80"
-        viewBox="0 0 44 80"
+        height="168"
+        viewBox="0 0 44 168"
         className={cn(
           'pointer-events-none absolute',
           (piscaComeco || (marks.has('comeco') && !voltou && !pulo)) && 'fg-wrong',
         )}
-        style={{ left: cx(inicio) - 78, top: 320, zIndex: 5, transformOrigin: '6px 78px' }}
+        style={{ left: cx(inicio) - 78, top: 232, zIndex: 5, transformOrigin: '6px 166px' }}
       >
-        <path d="M6 78 V6" stroke="#5f4a2e" strokeWidth="5" strokeLinecap="round" />
+        <path d="M6 166 V6" stroke="#5f4a2e" strokeWidth="5" strokeLinecap="round" />
         <path d="M8 6 L40 16 L8 28 Z" fill="#ff8a3d" />
       </svg>
 
