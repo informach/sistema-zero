@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { Cena, EDISVG_APP } from '../lib/edisvg'
 import { cameraKeys, type Shot, trocaSeca } from './camera'
+import { comRostos, ehRosto, emOrdem, rostos, silencios } from './expressoes'
 import { art, read, save, sha, work } from './kit'
 import { catalog, type Plan, pathSVG, prepare, recipe } from './receita'
 import { reconcile } from './reconciliar'
@@ -134,13 +135,23 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
       source = source.replace(body, () => body + '<g data-part="salto">')
       source = source.replace(/<\/g>(\s*<\/svg>)/, '</g></g>$1')
     }
+    source = comRostos(
+      source,
+      who,
+      plan?.r.gestos.filter((g) => g.ator === who).map((g) => g.pose) ?? [],
+    )
     const svg = source
       .replace(/<g([^>]*)>/g, (a, attrs) => {
         const role = attrs.match(/data-part="([^"]+)"/)?.[1]
         const hand = attrs.match(/data-hand="([^"]+)"/)?.[1]
         if (role?.startsWith('braco-')) side = role.at(-1)
         const pupil = attrs.match(/data-pupil="([de])"/)?.[1]
-        const name = role || (hand && hand + '-' + side) || (pupil && 'pupila-' + pupil)
+        const eye = attrs.match(/data-eye="([de])"/)?.[1]
+        const name =
+          role ||
+          (hand && hand + '-' + side) ||
+          (pupil && 'pupila-' + pupil) ||
+          (eye && 'olho-' + eye)
         return name ? '<g id="' + who + '-' + name + '"' + attrs + '>' : a
       })
       .replace(/\sdata-[a-z0-9-]+="[^"]*"/g, '')
@@ -152,15 +163,47 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
   const shots: Shot[] = []
   const tracados: { name: string; start: number; span: number }[] = []
   type Alvo = { x: number; y: number }
-  const gestures: { at: number; pose: string; actor: string; aim?: Alvo; seconds?: number }[] = []
-  const gesture = (t: number, pose: string, actor = speaker, aim?: Alvo, seconds?: number) =>
-    gestures.push({ at: t, pose, actor, aim, seconds })
+  const gestures: {
+    at: number
+    pose: string
+    actor: string
+    aim?: Alvo
+    seconds?: number
+    mouthAfter?: number
+  }[] = []
+  const gesture = (
+    t: number,
+    pose: string,
+    actor = speaker,
+    aim?: Alvo,
+    seconds?: number,
+    mouthAfter?: number,
+  ) =>
+    gestures.push({
+      at: t,
+      pose,
+      actor,
+      aim,
+      seconds,
+      ...(mouthAfter === undefined ? {} : { mouthAfter }),
+    })
+  // A boca que a professora segura no silêncio, depois da palavra. A fala continua com a boca dela.
+  const heldMouths: { from: number; to: number; pose: 'O' }[] = []
+  const holdMouth = (t: number, seconds: number, pose: 'O') => {
+    const end = t + seconds
+    const spoken = speech.words.filter((w: any) => w.start < end && w.end > t).at(-1)
+    const from = Math.ceil(Math.max(t, spoken?.end ?? t) * fps)
+    const to = Math.round(end * fps)
+    if (from >= to) throw Error('Não há silêncio para segurar a boca')
+    heldMouths.push({ from, to, pose })
+  }
   const flights: [number, number][] = []
   if (plan) {
     plan.compose({
       wings: (from, to) => flights.push([from, to]),
       actor,
       gesture,
+      holdMouth,
       key,
       shots,
       draw(name, xml, x, y, s, start, end, deslizar = true, tracarS, seca) {
@@ -301,7 +344,7 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
   }
   const targets = mouthNodes(speaker)
   const quiet = (t: number, span: number) =>
-    plan.pauses.some((p) => t + span >= p.start && t - span <= p.end)
+    plan.pauses.some((p) => !p.viva && t + span >= p.start && t - span <= p.end)
   const guestLines = plan.guests
   const guests = [...new Set(guestLines.map((g) => g.actor))].map((actor) => ({
     actor,
@@ -313,7 +356,8 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
     gestures.some(
       (g) =>
         g.actor === who &&
-        g.pose === 'piscar' &&
+        // Numa expressão curta, piscar esconderia justamente os olhos que a criança precisa ver.
+        (g.pose === 'piscar' || (ehRosto(g.pose) && g.seconds! < 1.5)) &&
         g.seconds &&
         t > g.at - 0.3 &&
         t < g.at + g.seconds + 0.3,
@@ -342,7 +386,86 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
       }
     }
   }
+  // O rosto muda de uma vez, no quadro da palavra. Na fala, só a boca volta a ser a da fala.
+  const comRosto = new Map(
+    cast.map((who) => [who, emOrdem(gestures.filter((g) => g.actor === who))]),
+  )
+  for (const [who, trechos] of comRosto) {
+    if (!trechos.length) continue
+    const falas = [
+      ...(who === speaker
+        ? speech.words
+            .filter(
+              (w: any) => !guestLines.some((g) => w.start * fps < g.to && w.end * fps > g.from),
+            )
+            .map((w: any) => ({ from: w.start - 0.04, to: w.end + 0.06 }))
+        : []),
+      ...guestLines
+        .filter((g) => g.actor === who)
+        .map((g) => ({ from: g.from / fps, to: g.to / fps })),
+    ]
+    const troca = (name: string, inicio: number, liga: Key[]) => {
+      const n = node(name)
+      handNodes.add(n.id)
+      delete n.attrs.display
+      delete n.attrs.opacity
+      n.transform.opacity = inicio
+      key(n.id, 'opacity', [[0, inicio], ...liga])
+    }
+    const janelas = trechos.map((v) => ({ ...v, livre: silencios(v, falas) }))
+    troca(
+      who + '-boca',
+      100,
+      janelas.flatMap((v) =>
+        v.livre.flatMap(([a, b]): Key[] => [
+          [a, 0],
+          [b, 100],
+        ]),
+      ),
+    )
+    for (const pose of new Set(trechos.map((v) => v.pose))) {
+      const daqui = janelas.filter((v) => v.pose === pose)
+      const trocas = (v: [number, number][]) =>
+        v.flatMap(([a, b]): Key[] => [
+          [a, 100],
+          [b, 0],
+        ])
+      troca(who + '-' + pose, 0, trocas(daqui.flatMap((v) => v.livre)))
+      if (rostos[pose]!.palpebra)
+        troca(who + '-' + pose + '-palpebra', 0, trocas(daqui.map((v) => [v.at, v.end])))
+    }
+    for (const [i, side] of (['e', 'd'] as const).entries()) {
+      const brow = node(who + '-sobrancelha-' + side)
+      Object.assign(brow.transform, { px: side === 'e' ? -38 : 38, py: -37 })
+      const eye = node(who + '-olho-' + side)
+      Object.assign(eye.transform, { px: side === 'e' ? -36 : 36, py: 0 })
+      let antes = { y: 0, rotation: 0, olho: 1 }
+      for (const v of trechos) {
+        const r = rostos[v.pose]!
+        const [y, graus] = r.sobrancelhas[i]!
+        const novo = { y, rotation: side === 'e' ? graus : -graus, olho: r.olho ?? 1 }
+        const anima = (id: string, prop: string, a: number, b: number, volta: number) => {
+          if (a === b && b === volta) return
+          key(id, prop, [
+            [v.at - 0.1, a],
+            [v.at + 0.03, b],
+            ...(v.emenda
+              ? []
+              : ([
+                  [v.end - 0.1, b],
+                  [v.end + 0.03, volta],
+                ] as Key[])),
+          ])
+        }
+        anima(brow.id, 'y', antes.y, novo.y, 0)
+        anima(brow.id, 'rotation', antes.rotation, novo.rotation, 0)
+        for (const eixo of ['sx', 'sy']) anima(eye.id, eixo, antes.olho, novo.olho, 1)
+        antes = v.emenda ? novo : { y: 0, rotation: 0, olho: 1 }
+      }
+    }
+  }
   for (const event of gestures) {
+    if (ehRosto(event.pose)) continue
     const t = event.at,
       who = event.actor,
       actorInfo = plan?.r.atores.find((a) => a.id === who)
@@ -394,7 +517,8 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
           escuta: -2,
         } as Record<string, number>
       )[event.pose]
-      if (expression) animate(node(who + '-sobrancelha-' + side).id, 'y', expression)
+      const temRosto = comRosto.get(who)?.some((v) => v.at < end + 0.2 && v.end > t - 0.3)
+      if (expression && !temRosto) animate(node(who + '-sobrancelha-' + side).id, 'y', expression)
     }
   }
   for (const person of cast)
@@ -422,7 +546,8 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
         fromLift = false
       for (const event of gestures.filter((e) => e.actor === person).sort((a, b) => a.at - b.at)) {
         const t = event.at
-        if (['olhar', 'piscar', 'surpresa', 'pensar'].includes(event.pose)) continue
+        if (ehRosto(event.pose) || ['olhar', 'piscar', 'surpresa', 'pensar'].includes(event.pose))
+          continue
         if (event.pose === 'telhado' || roof) {
           const raise = !roof
           const sign = side === 'd' ? 1 : -1
@@ -574,6 +699,12 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
           hand = 'alto'
           shoulder = side === 'd' ? -74 : 74
           elbow = side === 'd' ? -17 : 17
+        }
+        // “E agora?”: cotovelos junto do corpo e as duas mãos abertas para fora, por igual.
+        if (event.pose === 'e-agora') {
+          hand = 'alto'
+          shoulder = side === 'd' ? -24 : 24
+          elbow = side === 'd' ? -76 : 76
         }
         if (event.pose === 'dar-mao-' + side) {
           shoulder = side === 'd' ? -28 : 45
@@ -745,7 +876,7 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
   }
   const file = join(out, clip + '.edisvg')
   const previous = existsSync(file) ? JSON.parse(read(file)).artboards[0].production : null
-  const overrides = previous?.source === speech.source ? previous.overrides : []
+  const overrides = previous?.source === speech.source ? previous.overrides : heldMouths
   if (plan) {
     const cues = plan.sounds.sort((a, b) => a.quadro - b.quadro)
     save(join(out, 'sons.json'), cues)

@@ -1,4 +1,7 @@
-"""Execution-owned native Pygame Zero controller. No game domain or renderer lives in Python."""
+"""Execution-owned native controller of the Python canvas engines (Pygame Zero and pygame-ce).
+
+No game domain or renderer lives in Python.
+"""
 import json
 import sys
 from weakref import ref
@@ -25,14 +28,19 @@ class PgzeroNativeController:
     `request` and `status` are the primitive-only facades of the protected Worker owner.
     `wait` is its existing JSPI run_sync boundary. Readiness comes from the actual owner;
     this class neither opens a room nor derives authorization from project metadata.
-    The engine calls `guard_local_motion` and `suppresses_draw` from the real Actor code.
+    The engine calls `guard_local_motion` and `suppresses_draw` from the real Actor code
+    (Pygame Zero) or `motion_state` from the real Sprite/Rect code (pygame-ce, whose engine
+    is `pygame_native.PygameNativeEngine`; `closed_message` names its Sprite).
     """
-    def __init__(self, engine, *, request, status, wait, limits):
+    def __init__(self, engine, *, request, status, wait, limits, closed_message=_CLOSED):
         keys = {'models', 'chars', 'coordinate'}
         if (not all(callable(method) for method in (request, status, wait)) or
                 type(limits) is not dict or set(limits) != keys or
                 any(type(limits[key]) is not int or limits[key] <= 0 for key in keys)):
             raise TypeError('O executor não forneceu as referências desta partida.')
+        if type(closed_message) is not str or not 0 < len(closed_message) <= 200:
+            raise TypeError('O executor não forneceu as referências desta partida.')
+        self._closed_message = closed_message
         self._limits = dict(limits)
         self._request, self._status, self._wait = request, status, wait
         self._constructing = engine.is_constructing
@@ -86,7 +94,7 @@ class PgzeroNativeController:
         if result['ok'] is not True:
             if set(result) != {'ok', 'reason'} or result['reason'] not in ('invalid', 'unavailable'):
                 raise ValueError(_INVALID)
-            raise RuntimeError(_CLOSED)
+            raise RuntimeError(self._closed_message)
         if set(result) != {'ok', 'token'}:
             raise ValueError(_INVALID)
         return result['token']
@@ -108,7 +116,7 @@ class PgzeroNativeController:
     def _refresh(self, capture):
         obj = capture.object()
         if obj is None or capture.retired:
-            raise ValueError(_CLOSED)
+            raise ValueError(self._closed_message)
         reference = self._registry.capture(obj)
         model = self._model(reference)
         if model != capture.model:
@@ -120,7 +128,7 @@ class PgzeroNativeController:
 
     def token_for(self, obj):
         if self._busy or not self.ready():
-            raise RuntimeError(_CLOSED)
+            raise RuntimeError(self._closed_message)
         self._busy = True
         try:
             self.synchronize()
@@ -146,10 +154,10 @@ class PgzeroNativeController:
     def synchronize(self):
         """Pure primitive status/pose sync after JSPI: no RPC, drawing or author callbacks."""
         if self._closed:
-            raise RuntimeError(_CLOSED)
+            raise RuntimeError(self._closed_message)
         state = self._snapshot()
         if not state['live']:
-            raise RuntimeError(_CLOSED)
+            raise RuntimeError(self._closed_message)
         seen = set()
         for item in state['bindings']:
             if type(item) is not dict:
@@ -179,7 +187,7 @@ class PgzeroNativeController:
                 continue
             binding = (item['entityId'], item['generation'], item['definitionId'])
             if capture.retired or capture.binding is not None and capture.binding != binding:
-                raise ValueError(_CLOSED)
+                raise ValueError(self._closed_message)
             if capture.object() is None:
                 continue
             if capture.binding is None:
@@ -228,8 +236,15 @@ class PgzeroNativeController:
         if capture is None:
             return
         if capture.retired:
-            raise RuntimeError(_CLOSED)
+            raise RuntimeError(self._closed_message)
         self._registry.guard_local_motion(obj)
+
+    def motion_state(self, obj):
+        """'free', 'bound' or 'retired', for an engine whose lock lives outside the object."""
+        capture = self._bound(obj)
+        if capture is None:
+            return 'free'
+        return 'retired' if capture.retired else 'bound'
 
     def suppresses_draw(self, obj):
         """A bound Actor is shown by the match layer; a retired one never returns to local drawing."""

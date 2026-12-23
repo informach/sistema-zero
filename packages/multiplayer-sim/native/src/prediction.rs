@@ -92,6 +92,8 @@ fn public_data(program: &Program, state: b::PublicState) -> Result<Data> {
                 reserved_owner: None,
                 entity: Some(Entity {
                     transform_epoch: e.transform_epoch,
+                    // A previsão mede os contatos logo ao importar (`sync` + `detect_collisions`).
+                    measured_epoch: e.transform_epoch,
                     handle: Handle {
                         id: e.entity_id,
                         generation: e.generation,
@@ -281,6 +283,7 @@ impl Prediction {
         self.physics.sync(&self.program, &self.data)?;
         self.physics.advance();
         self.physics.read(&self.program, &mut self.data)?;
+        self.data.contacts_measured();
         let actions = self
             .program
             .rules

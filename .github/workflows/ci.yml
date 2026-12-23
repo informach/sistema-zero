@@ -73,6 +73,20 @@ jobs:
           if-no-files-found: error
           overwrite: true
           retention-days: 7
+      # Fonte do kernel nova com o kernel versionado antigo: o build reproduzível desta revisão fica
+      # guardado para versionar (kernel/, compatibility.lock.json e committedKernel.ts) sem Docker na
+      # máquina de quem mudou o Rust. Nunca é o artefato que os testes consomem.
+      - name: Guardar o kernel candidato quando a conferência reprova
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-kernel-candidato-${{ github.sha }}
+          path: |
+            .cache/multiplayer-sim/multiplayer_sim.wasm
+            .cache/multiplayer-sim/build-report.json
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
 
 
   typecheck:
@@ -1007,6 +1021,12 @@ jobs:
           python -I -B packages/studio/scripts/python/test-pinta-module.py
           python -I -B packages/studio/scripts/python/test-pinta-module.py --sem-pygame
           python -I -B packages/pinta/scripts/homologacao/test-pydew-pinta.py
+      # MP-41: o Sprite da criança na partida, com o pygame-ce real (referências nativas, controlador
+      # e a instalação no interpretador, com a ponte _szpygame de verdade e o SDL sem janela).
+      - name: Multiplayer do pygame-ce com o pygame-ce real
+        run: |
+          python -I -B -X utf8 packages/studio/src/runtime/python/multiplayer/__tests__/pygame_native_test.py
+          python -I -B -X utf8 packages/studio/src/runtime/python/multiplayer/__tests__/pygame_installer_test.py
       - name: Conferir o PNG de cenário e o projeto Pygame portátil do Pinta com pygame-ce real
         env:
           PYTHON: python
@@ -1820,6 +1840,14 @@ jobs:
           STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
         run: bunx playwright test --config playwright.python-online-kids.config.ts
 
+      # A mesma sala com o pygame-ce: o Sprite da criança vinculado (execução protegida), com a
+      # release de QA que traz `python-multiplayer-pygame-v1`.
+      - name: Sala online do pygame-ce com duas pessoas e o Python de verdade
+        working-directory: packages/studio
+        env:
+          STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
+        run: bunx playwright test --config playwright.python-pygame-online.config.ts
+
       - name: Publicar diagnóstico Playwright
         if: failure()
         uses: actions/upload-artifact@v4
@@ -1831,6 +1859,7 @@ jobs:
             packages/studio/.cache/python-turtle-online-results
             packages/studio/.cache/python-pgzero-online-results
             packages/studio/.cache/python-online-kids-results
+            packages/studio/.cache/python-pygame-online-results
             packages/familia/.cache/multiplayer-supervisao-results
           retention-days: 7
           include-hidden-files: true

@@ -45,6 +45,7 @@ import {
 } from '../../studio/src/python/extensions/raylib2d/catalog'
 import { PYTHON_RAYLIB_3D_CODECS } from '../../studio/src/python/extensions/raylib3d/catalog'
 import { PYTHON_TURTLE_CODECS } from '../../studio/src/python/extensions/turtle/catalog'
+import { PYTHON_MULTIPLAYER_ENGINE_FEATURES } from '../../studio/src/runtime/python/multiplayer/engineFeatures'
 import { PGZERO_EXTENSION } from '../../studio/src/runtime/python/pgzero/contract'
 import {
   PYGAME_CE_WHEEL,
@@ -129,6 +130,12 @@ export const PythonPromotionInputSchema = z
        * distribuição que traga o recurso é recusada (o motor abriria sem a revisão pedir).
        */
       multiplayerPgzero: z.literal(true).optional(),
+      /**
+       * O mesmo pedido para o pygame-ce (MP-41): os bytes precisam trazer a execução protegida do
+       * Sprite, pela marca do Core em `PYTHON_MULTIPLAYER_ENGINE_FEATURES['python-pygame']`. Enquanto
+       * a marca não existe, nenhuma entrada pode pedir o pygame-ce.
+       */
+      multiplayerPygame: z.literal(true).optional(),
     }),
     baseline: configurationSchema,
   })
@@ -151,6 +158,10 @@ export const PythonPromotionInputSchema = z
   .refine(({ release }) => !release.multiplayerPgzero || release.multiplayer, {
     path: ['release', 'multiplayerPgzero'],
     message: 'O Pygame Zero só abre na partida de uma release que declara o Multiplayer.',
+  })
+  .refine(({ release }) => !release.multiplayerPygame || release.multiplayer, {
+    path: ['release', 'multiplayerPygame'],
+    message: 'O pygame-ce só abre na partida de uma release que declara o Multiplayer.',
   })
   .refine(
     ({ environment, target }) =>
@@ -245,7 +256,7 @@ export async function preparePythonPromotion(raw: unknown, baseDirectory = proce
     ].some((feature) => !distribution.features.includes(feature))
   )
     throw new Error('A distribuição não contém todos os recursos de análise privada.')
-  const { multiplayer, multiplayerPgzero, ...releaseIdentity } = input.release
+  const { multiplayer, multiplayerPgzero, multiplayerPygame, ...releaseIdentity } = input.release
   // O complemento só é declarado sobre bytes que trazem a ponte Python do Multiplayer.
   if (multiplayer && !distribution.features.includes(PYTHON_MULTIPLAYER_TURTLE_FEATURE))
     throw new Error(
@@ -262,6 +273,19 @@ export async function preparePythonPromotion(raw: unknown, baseDirectory = proce
   if (multiplayer && pgzeroBytes && !multiplayerPgzero)
     throw new Error(
       'A distribuição abriria o Pygame Zero na partida, mas a entrada revisada não pede (multiplayerPgzero).',
+    )
+  // pygame-ce: a mesma conferência, pela marca do Core do Sprite (sem ela, nada abre o motor).
+  const pygameFeature = PYTHON_MULTIPLAYER_ENGINE_FEATURES['python-pygame']
+  const pygameBytes = pygameFeature !== null && distribution.features.includes(pygameFeature)
+  if (multiplayerPygame && !pygameBytes)
+    throw new Error(
+      pygameFeature
+        ? `A distribuição não contém o recurso Python do Multiplayer do pygame-ce (${pygameFeature}).`
+        : 'O Core ainda não tem a marca da execução protegida do pygame-ce: a release não abre o pygame-ce na partida.',
+    )
+  if (multiplayer && pygameBytes && !multiplayerPygame)
+    throw new Error(
+      'A distribuição abriria o pygame-ce na partida, mas a entrada revisada não pede (multiplayerPygame).',
     )
   const distributedPaths = new Set(distribution.files.map(({ path }) => path))
   for (const path of PYGAME_MODULE_FILES)

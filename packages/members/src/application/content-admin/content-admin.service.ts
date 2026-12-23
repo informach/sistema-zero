@@ -98,6 +98,7 @@ import {
 } from '../../domain/shared/staging-publication-environment'
 import type { StudioAuthoringPolicy } from '../../domain/studio/authoring-policy'
 import { studioChainCandidate } from '../../domain/studio/chain-environment'
+import { isCenaVivaExperiment } from '../../domain/studio/lesson-project-assets'
 import type { LearningService } from '../learning/learning.service'
 import {
   type AttachmentView,
@@ -274,6 +275,7 @@ export class CourseAdminService {
       modality,
       learner,
       distribution,
+      trailBadge,
       presenterName,
       presenterPhotoUrl,
       version: _version,
@@ -349,7 +351,8 @@ export class CourseAdminService {
       modality: nextModality,
       // `learner` AUSENTE preserva o atual (régua do audience).
       learner: nextLearner,
-      // Quem apresenta: AUSENTE preserva (build antigo do Admin não apaga); `null` limpa.
+      // Selo da trilha e apresentação: AUSENTE preserva (build antigo do Admin não apaga); `null` limpa.
+      trailBadge: trailBadge === undefined ? existing.trailBadge : trailBadge,
       presenterName: presenterName === undefined ? (existing.presenterName ?? null) : presenterName,
       presenterPhotoUrl:
         presenterPhotoUrl === undefined ? (existing.presenterPhotoUrl ?? null) : presenterPhotoUrl,
@@ -743,10 +746,11 @@ export function assertBlockCoherent(
   if (
     (content.kind === 'studio' || content.kind === 'pinta') &&
     content.purpose === 'experiment' &&
-    (content.chain?.trim() || (content.kind === 'studio' && content.showcase?.enabled))
+    ((content.kind === 'studio' && content.showcase?.enabled) ||
+      (content.chain?.trim() && (content.kind !== 'studio' || !isCenaVivaExperiment(content))))
   )
     throw new InvalidContentCommandError(
-      'Experimentos não podem continuar uma cadeia ou publicar no Mural.',
+      'Experimentos não publicam no Mural. Só o Estúdio da Cena Viva em blocos pode continuar um experimento.',
     )
   // A Proposta da parte (Visionário, 18/12/2026): a régua do core. O Molda passa pela mesma
   // função dentro do `moldaLessonBlockIssue`.

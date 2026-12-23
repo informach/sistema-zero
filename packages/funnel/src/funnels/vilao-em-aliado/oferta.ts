@@ -57,7 +57,7 @@ export function guiaPaisVenda(garantiaDias: number | null): GuiaPaisCopy & {
       cta: CTA,
       beneficios: [
         P.hero.beneficios[0] ?? '',
-        'Pagamento único, com acesso permanente',
+        'Pagamento único, com acesso por 6 meses',
         P.hero.beneficios[2] ?? '',
       ],
     },
@@ -68,13 +68,13 @@ export function guiaPaisVenda(garantiaDias: number | null): GuiaPaisCopy & {
           return {
             pergunta: 'Quanto custa?',
             resposta:
-              '{{preco}}, em pagamento único. Nenhuma assinatura começa, e o guia fica na sua conta sem prazo de expiração.',
+              '{{preco}}, em pagamento único. Nenhuma assinatura começa, e o guia fica na sua conta por 6 meses.',
           }
         if (item.pergunta === 'Por quanto tempo fico com o guia?')
           return {
             ...item,
             resposta:
-              'O acesso avulso é permanente. Na assinatura, o catálogo fica disponível enquanto o plano estiver ativo. Durante o acesso, você pode rever as aulas e consultar a apostila sempre que quiser.',
+              'O acesso avulso dura 6 meses a partir da aprovação do pagamento. Na assinatura, o catálogo fica disponível enquanto o plano estiver ativo. Durante o acesso, você pode rever as aulas e consultar a apostila sempre que quiser.',
           }
         if (item.pergunta === 'Já tenho conta no Sistema Zero. Preciso de outra?')
           return {
@@ -92,7 +92,7 @@ export function guiaPaisVenda(garantiaDias: number | null): GuiaPaisCopy & {
           ? {
               ...item,
               texto:
-                'O guia fica no Sistema Zero Família sem prazo de expiração, em Aprender, na Escola de Pais, e termina com o certificado.',
+                'O guia fica no Sistema Zero Família por 6 meses, em Aprender, na Escola de Pais, e termina com o certificado.',
             }
           : item,
       ),
@@ -102,7 +102,7 @@ export function guiaPaisVenda(garantiaDias: number | null): GuiaPaisCopy & {
       selo: 'Transformando o vilão em aliado',
       sufixo: 'pagamento único',
       texto:
-        '7 aulas curtas em vídeo, apostila e certificado. O guia fica na sua conta sem prazo de expiração.',
+        '7 aulas curtas em vídeo, apostila e certificado. O guia fica na sua conta por 6 meses.',
       cta: CTA,
       garantia:
         garantiaDias === null

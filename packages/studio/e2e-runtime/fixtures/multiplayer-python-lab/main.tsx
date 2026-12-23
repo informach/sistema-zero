@@ -43,8 +43,11 @@ async function main() {
   ])
   const query = new URL(location.href).searchParams
   const mode = query.get('mode') ?? 'bridge'
-  // `?engine=pgzero`: o projeto clássico do Pygame Zero (o esqueleto vem do spec) com as naves.
-  const pgzero = query.get('engine') === 'pgzero'
+  // `?engine=pgzero` ou `?engine=pygame`: o projeto clássico do motor (o esqueleto vem do spec)
+  // com as naves.
+  const engine = query.get('engine')
+  const pgzero = engine === 'pgzero'
+  const pygame = engine === 'pygame'
   // A sala online (MP-22): `?online=<sala do ensaio>&pessoa=a` liga o painel ao BFF do ensaio,
   // como o host da equipe liga às rotas do app.
   const onlineBase = query.get('online')
@@ -101,7 +104,11 @@ async function main() {
   }
   const project = await refinePythonProjectDocument({
     ...skeleton,
-    id: pgzero ? 'multiplayer-lab-pgzero' : 'multiplayer-lab-turtle',
+    id: pgzero
+      ? 'multiplayer-lab-pgzero'
+      : pygame
+        ? 'multiplayer-lab-pygame'
+        : 'multiplayer-lab-turtle',
     mode,
     installedExtensions: [
       ...skeleton.installedExtensions,
@@ -111,7 +118,7 @@ async function main() {
         installedAt: skeleton.createdAt,
       },
     ],
-    files: { 'main.py': pgzero ? source.pgzero : source['main.py'] },
+    files: { 'main.py': pgzero ? source.pgzero : pygame ? source.pygame : source['main.py'] },
     assets: pgzero ? PYTHON_PGZERO_AUTHORING_ASSETS : [],
   })
   const stores = createStudioStores()

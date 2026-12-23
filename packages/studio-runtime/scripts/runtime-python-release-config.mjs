@@ -26,6 +26,8 @@ export function pythonReleaseConfigurationTransition(
   assert([undefined, true].includes(release.multiplayer))
   assert([undefined, true].includes(release.multiplayerPgzero))
   assert(!release.multiplayerPgzero || release.multiplayer)
+  assert([undefined, true].includes(release.multiplayerPygame))
+  assert(!release.multiplayerPygame || release.multiplayer)
   assert.equal(descriptor.version, 1)
   assert.equal(descriptor.environment, environment)
   for (const key of [
@@ -99,6 +101,14 @@ export function pythonReleaseConfigurationTransition(
       manifest.manifest.python.features.includes('python-multiplayer-pgzero-v1'),
       release.multiplayerPgzero === true,
       'Pygame Zero Multiplayer differs from the reviewed release entry',
+    )
+  // pygame-ce (MP-41): the same per-engine proof, with the mark proposed to the Core
+  // (`python-multiplayer-pygame-v1`). Until it exists, no bytes carry it and no entry may ask.
+  if (release.multiplayer)
+    assert.equal(
+      manifest.manifest.python.features.includes('python-multiplayer-pygame-v1'),
+      release.multiplayerPygame === true,
+      'pygame-ce Multiplayer differs from the reviewed release entry',
     )
   assert.equal(
     after.deployments.filter(

@@ -88,6 +88,10 @@ pub fn finite(value: f64) -> Result<f64> {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Entity {
     pub transform_epoch: u32,
+    /// O `transform_epoch` da entidade na última vez em que a física mediu os contatos (o
+    /// `detect_collisions` de um passo). Diferente de `transform_epoch`, a entidade foi teleportada
+    /// depois da medição: os contatos guardados são da pose antiga e não valem para ela.
+    pub measured_epoch: u32,
     pub handle: Handle,
     pub definition: String,
     pub owner: Option<u8>,
@@ -200,6 +204,19 @@ impl Data {
     pub fn resolve(&self, h: Handle) -> Option<&Entity> {
         self.entity(h.id)
             .filter(|e| e.handle.generation == h.generation)
+    }
+    /// A física acabou de medir os contatos com as poses atuais (depois de `sync`): toda
+    /// entidade viva passa a ter contatos válidos para o `transform_epoch` que tem agora.
+    pub fn contacts_measured(&mut self) {
+        for e in self.slots.iter_mut().filter_map(|s| s.entity.as_mut()) {
+            e.measured_epoch = e.transform_epoch;
+        }
+    }
+    /// Os contatos da última medição valem para esta entidade: ela existe e não foi teleportada
+    /// depois dela. Uma entidade teleportada só volta a encostar em algo depois da próxima medição.
+    pub fn contacts_current(&self, h: Handle) -> bool {
+        self.resolve(h)
+            .is_some_and(|e| e.measured_epoch == e.transform_epoch)
     }
     pub fn emit(
         &mut self,

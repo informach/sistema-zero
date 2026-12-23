@@ -42,11 +42,12 @@ class Clipe:
         self.cenas.append(c)
         return c
 
-    def som(self, em, efeito, volume):
-        self.r['som']['efeitos'].append(dict(em=em, efeito=efeito, volume=volume))
+    def som(self, em, efeito, volume, junto=False):
+        self.r['som']['efeitos'].append(dict(em=em, efeito=efeito, volume=volume, **({'junto': True} if junto else {})))
 
-    def gesto(self, ator, em, pose, segundos=None, alvo=None):
-        self.r['gestos'].append(dict(ator=ator, em=em, pose=pose, **({'segundos': segundos} if segundos else {}), **({'alvo': alvo} if alvo else {})))
+    def gesto(self, ator, em, pose, segundos=None, alvo=None, boca=None, junto=False, boca_apos=None):
+        # `junto`: acontece na pausa, enquanto a criança faz. `boca_apos`: numa expressão, segundos até a boca dela aparecer mesmo com fala.
+        self.r['gestos'].append(dict(ator=ator, em=em, pose=pose, **({'segundos': segundos} if segundos else {}), **({'alvo': alvo} if alvo else {}), **({'boca': boca} if boca else {}), **({'junto': True} if junto else {}), **({'bocaApos': boca_apos} if boca_apos is not None else {})))
 
     def fechar(self, nome):
         for i, c in enumerate(self.cenas):

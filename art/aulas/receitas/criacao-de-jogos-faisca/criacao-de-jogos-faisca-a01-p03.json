@@ -15,6 +15,16 @@
       },
       {
         "em": {
+          "fala": "um pulo",
+          "offset": 3.3,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.5,
+        "junto": true
+      },
+      {
+        "em": {
           "fala": "ele encaixa embaixo",
           "offset": 0.36,
           "vez": 1
@@ -1361,6 +1371,39 @@
     {
       "ator": "helena",
       "em": {
+        "fala": "um pulo",
+        "offset": 0.5,
+        "vez": 1
+      },
+      "pose": "cara-feliz",
+      "segundos": 3.9,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "um pulo",
+        "offset": 1.2,
+        "vez": 1
+      },
+      "pose": "dedos-andando",
+      "segundos": 1,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "um pulo",
+        "offset": 2.85,
+        "vez": 1
+      },
+      "pose": "pular",
+      "segundos": 0.57,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
         "fala": "agora é a sua vez",
         "offset": 0.3,
         "vez": 1
@@ -1564,5 +1607,6 @@
         "vez": 1
       }
     }
-  ]
+  ],
+  "esperaViva": true
 }

@@ -4,18 +4,22 @@
 
 **Descrição curta:** Um sapo que pula de novo, e de novo.
 
-**Descrição longa:** Com um bloco só, o sapo pula de novo quantas vezes você quiser. No fim, a dança dele ganha um sino.
+**Descrição longa:** Com um bloco só, o sapo pula de novo quantas vezes você quiser. Depois, a dança ganha um sino: uma vez no fim ou junto de cada pulo.
 
 ## Módulo 1 · De novo, de novo!
 
-**Resumo:** Faz o sapo repetir o pulo e escolhe quantas vezes. Blocos novos: Repetir, Tocar (nota).
+**Resumo:** Faz o sapo repetir o pulo, escolhe quantas vezes e põe um sino na dança. Blocos novos: Repetir, Tocar (nota).
 
-### Aula 1. De novo, de novo!
+### Aula 1. O sapo pula de novo
 
 1. Faz de novo (vídeo, recado do Zappy e o jogo para experimentar).
 2. Dentro do Repetir (vídeo, recado do Zappy e o Estúdio).
 3. Mais vezes (vídeo, recado do Zappy e o Estúdio).
-4. A música da dança (vídeo, recado do Zappy e o Estúdio, com o envio).
+
+### Aula 2. A música da dança
+
+4. O sino no fim (vídeo, recado do Zappy e o Estúdio).
+5. A música da dança (vídeo, recado do Zappy e o Estúdio, com o envio).
 
 ## Notas de produção
 

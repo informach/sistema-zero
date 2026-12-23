@@ -52,6 +52,11 @@ export const PYTHON_MULTIPLAYER_TURTLE_FEATURE = 'python-multiplayer-turtle-v1' 
  * to the confirmed character. A distribution declares it only when it ships that execution.
  */
 export const PYTHON_MULTIPLAYER_PGZERO_FEATURE = 'python-multiplayer-pgzero-v1' as const
+/**
+ * The same protected Frame/Worker authoring bridge for pygame-ce: the child's real Sprite bound to
+ * the confirmed character. A distribution declares it only when it ships that execution.
+ */
+export const PYTHON_MULTIPLAYER_PYGAME_FEATURE = 'python-multiplayer-pygame-v1' as const
 export const STUDIO_PYTHON_RUNTIME_FEATURES = [
   'turtle-compound-shapes',
   PYTHON_PROJECT_MISSION_FEATURE,
@@ -72,6 +77,7 @@ export const STUDIO_PYTHON_RUNTIME_FEATURES = [
   PYTHON_MOLDA_REGIONS_FEATURE,
   PYTHON_MOLDA_RELEVO_FEATURE,
   PYTHON_MULTIPLAYER_PGZERO_FEATURE,
+  PYTHON_MULTIPLAYER_PYGAME_FEATURE,
 ] as const
 export const StudioPythonRuntimeFeatureSchema = z.enum(STUDIO_PYTHON_RUNTIME_FEATURES)
 export type StudioPythonRuntimeFeature = z.infer<typeof StudioPythonRuntimeFeatureSchema>

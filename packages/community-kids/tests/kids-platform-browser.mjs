@@ -347,7 +347,7 @@ await runKidsComponentBrowser(
           await page.goto(`${origin}/trilha?band=arquiteto`)
           await page.getByRole('region', { name: 'Etapas do percurso' }).waitFor()
           assert.equal(await page.locator('main ol > li').count(), 9)
-          await page.getByRole('button', { name: 'Mapa', exact: true }).click()
+          await page.getByRole('button', { name: 'Caminho', exact: true }).click()
           assert.equal(
             await page.getByRole('region', { name: 'Mapa da trilha' }).locator('li').count(),
             9,
@@ -359,7 +359,12 @@ await runKidsComponentBrowser(
           continue
         }
         await page.goto(`${origin}/trilhas?band=${band}`)
-        if (band === 'faisca' || band === 'explorador' || band === 'construtor') {
+        if (
+          band === 'faisca' ||
+          band === 'explorador' ||
+          band === 'construtor' ||
+          band === 'inventor'
+        ) {
           // A trilha da Faísca, a do Explorador e a do Construtor são o caminho em curva, com todas
           // as etapas abertas e sem cadeado (nas duas últimas, compacto e com o nome ao lado).
           if (band === 'construtor')
@@ -367,6 +372,44 @@ await runKidsComponentBrowser(
           const etapas = page.getByRole('list', { name: 'Etapas da trilha' })
           assert.equal(await etapas.getByRole('listitem').count(), 7)
           assert.equal(await etapas.getByRole('link').count(), 7)
+          // A última etapa continua acessível sem concluir a primeira.
+          const anel = etapas.locator('[data-anel-atual]')
+          const medidas = await anel.evaluate((el) => {
+            const estilo = getComputedStyle(el)
+            const selo = el.parentElement.getBoundingClientRect()
+            const borda = el.getBoundingClientRect()
+            return [
+              estilo.borderTopWidth,
+              estilo.borderStyle,
+              estilo.backgroundColor,
+              Math.round(selo.left - borda.left),
+              Math.round(selo.top - borda.top),
+              Math.round(borda.right - selo.right),
+              Math.round(borda.bottom - selo.bottom),
+            ]
+          })
+          const folga = band === 'faisca' ? 15 : 12
+          assert.deepEqual(medidas, [
+            '4px',
+            'solid',
+            'rgba(0, 0, 0, 0)',
+            folga,
+            folga,
+            folga,
+            folga + 8,
+          ])
+          const etapa = etapas.getByRole('link').last()
+          const destino = await etapa.getAttribute('href')
+          await etapa.focus()
+          await page.keyboard.press('Enter')
+          const modal = page.getByRole('dialog')
+          const entrar = modal.getByRole('link', { name: 'Entrar no curso' })
+          await entrar.waitFor()
+          assert.equal(await entrar.getAttribute('href'), destino)
+          assert.equal(await entrar.getAttribute('target'), null)
+          await page.keyboard.press('Escape')
+          await modal.waitFor({ state: 'hidden' })
+          assert.equal(await etapa.evaluate((node) => node === document.activeElement), true)
           await page.getByRole('button', { name: 'Lista', exact: true }).click()
           assert.equal(await etapas.getByRole('listitem').count(), 7)
           await page.getByRole('button', { name: 'Caminho', exact: true }).click()
@@ -381,7 +424,7 @@ await runKidsComponentBrowser(
         assert.equal(await page.locator('main ol > li').count(), 7)
         // Every published stage remains available, including the last, without invented locks.
         assert.equal(await page.locator('main ol > li').last().getByRole('link').count(), 1)
-        await page.getByRole('button', { name: 'Mapa', exact: true }).click()
+        await page.getByRole('button', { name: 'Caminho', exact: true }).click()
         const more = page.getByRole('button', { name: /Ver mais etapas/ })
         while (await more.count()) await more.click()
         assert.equal(await page.locator('main ol > li').count(), 7)

@@ -65,12 +65,16 @@ export class LabProblem extends Error {
  */
 export type LabJavaScriptEngineId = MultiplayerPreviewEngineId
 /**
- * Os motores Python do laboratório (Etapa 4): o Turtle e o Pygame Zero, que abrem cada tela num
- * quadro protegido da distribuição Python. Os outros continuam recusados. Abrir de fato depende da
+ * Os motores Python do laboratório (Etapa 4): o Turtle, o Pygame Zero e o pygame-ce (MP-41), que
+ * abrem cada tela num quadro protegido da distribuição Python. A Raylib continua recusada. Abrir de fato depende da
  * release do projeto trazer a execução protegida do motor (`pythonReleaseOpensMultiplayer`).
  */
-export type LabPythonEngineId = 'python-turtle' | 'python-pgzero'
-const LAB_PYTHON_ENGINES: readonly string[] = Object.freeze(['python-turtle', 'python-pgzero'])
+export type LabPythonEngineId = 'python-turtle' | 'python-pgzero' | 'python-pygame'
+const LAB_PYTHON_ENGINES: readonly string[] = Object.freeze([
+  'python-turtle',
+  'python-pgzero',
+  'python-pygame',
+])
 /** Os motores do laboratório: os JavaScript da tabela e os Python acima. */
 export type LabEngineId = LabJavaScriptEngineId | LabPythonEngineId
 
@@ -97,8 +101,8 @@ export type LabSupport =
 
 /**
  * Decide pelo projeto aberto, sem compilar: clássico, com um motor JavaScript da tabela ou, no
- * Python, com o Turtle ou o Pygame Zero. Os outros motores Python ainda não têm a porta nativa e
- * ficam recusados.
+ * Python, com o Turtle, o Pygame Zero ou o pygame-ce. A Raylib ainda não tem a porta nativa e
+ * fica recusada.
  */
 export function labSupport(project: {
   readonly kind?: string

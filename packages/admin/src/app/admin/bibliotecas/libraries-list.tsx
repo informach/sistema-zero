@@ -23,6 +23,7 @@ import { Textarea } from '@sistemazero/ui/textarea'
 import { Plus } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { EmptyState } from '@/components/admin/empty-state'
+import { TrailBadgeField } from '@/components/media/trail-badge-field'
 import {
   activityErrorIssues,
   activityErrorMessage,
@@ -140,6 +141,7 @@ function NewLibraryForm({
   const [title, setTitle] = useState('')
   const [slug, setSlug] = useState('')
   const [slugTouched, setSlugTouched] = useState(false)
+  const [trailBadge, setTrailBadge] = useState<string | null>(null)
   const [description, setDescription] = useState('')
   const [curriculumFramework, setFramework] = useState('')
   const [busy, setBusy] = useState(false)
@@ -166,6 +168,7 @@ function NewLibraryForm({
     const body = {
       slug: effectiveSlug,
       title: title.trim(),
+      trailBadge,
       description: description.trim(),
       curriculumFramework: curriculumFramework.trim() || null,
     }
@@ -226,6 +229,13 @@ function NewLibraryForm({
               onChange={(event) => setDescription(event.target.value)}
             />
           </Field>
+          <TrailBadgeField
+            kind="library"
+            title={title}
+            value={trailBadge}
+            onChange={setTrailBadge}
+            disabled={busy}
+          />
           <Field
             label="Currículo de referência"
             htmlFor="library-framework"

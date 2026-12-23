@@ -12,11 +12,12 @@ import type {
 import { PresentationError } from '../../../official-extensions/multiplayer/adapter-runtime-contract'
 import type { PythonTurtleRuntimeHost } from '../../../official-extensions/multiplayer/adapters/pythonTurtleRuntimeBridge'
 import { PgzeroNativeAppearanceError, readPgzeroNativeAppearance } from '../pgzero/nativeAppearance'
+import { PygameNativeAppearanceError, readPygameNativeAppearance } from '../pygame/nativeAppearance'
 import { readTurtleNativeAppearance, TurtleNativeAppearanceError } from '../turtle/nativeAppearance'
 import type { TurtleRenderer } from '../turtle/renderer'
 import type { TurtleNativeCommand, TurtleNativeResult } from './nativeProtocol'
 
-/** The renderer's local adoption receipt (Turtle items or the Pygame Zero Actor image). */
+/** The renderer's local adoption receipt (Turtle items, the Pygame Zero Actor image or the pygame-ce Sprite). */
 export interface NativeFrameBinding {
   replace(raw: string): void
   release(): void
@@ -114,6 +115,35 @@ export function createPgzeroFrameOwner<H extends NativeFrameBase>(options: {
       readModel: readPgzeroNativeAppearance,
       isModelError: (error) => error instanceof PgzeroNativeAppearanceError,
       tokenPrefix: 'pgzero',
+    },
+  })
+}
+
+/**
+ * pygame-ce (MP-41, a mesma camada do MP-40): o Sprite vinculado da criança continua desenhado pelo
+ * jogo, nos pixels da tela, na pose confirmada; a camada deixa de pintar o corpo daquele ator. A
+ * tela do pygame-ce nunca é trocada dentro de uma execução: a época da fonte é constante.
+ */
+export function createPygameFrameOwner<H extends NativeFrameBase>(options: {
+  readonly base: H
+  readonly presentation: {
+    adoptSprite(layer: number, id: number, raw: string): NativeFrameBinding
+  }
+  readonly playerSlot: PlayerSlot
+  readonly seatEpoch: number
+}) {
+  const adopt = options.presentation.adoptSprite.bind(options.presentation)
+  return createNativeFrameOwner(options.base, {
+    playerSlot: options.playerSlot,
+    seatEpoch: options.seatEpoch,
+    engine: {
+      native: {
+        epoch: () => 1,
+        adopt: (_epoch, layer, spriteId, raw) => adopt(layer, spriteId, raw),
+      },
+      readModel: (raw) => ({ actorId: readPygameNativeAppearance(raw).spriteId }),
+      isModelError: (error) => error instanceof PygameNativeAppearanceError,
+      tokenPrefix: 'pygame',
     },
   })
 }

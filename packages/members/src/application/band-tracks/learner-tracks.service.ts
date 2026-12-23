@@ -338,6 +338,7 @@ export class LearnerTracksService {
         slug: item.slug,
         title: item.title,
         subtitle: item.subtitle,
+        ...(item.trailBadge ? { trailBadge: item.trailBadge } : {}),
         coverImageUrl: item.coverImageUrl,
         // Quem apresenta: só o adulto, só quando o curso tem (a criança lê como antes).
         ...(audience === 'adult' && item.presenterName

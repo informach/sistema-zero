@@ -71,6 +71,7 @@ export interface Course {
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  trailBadge?: string | null
   /**
    * Quem apresenta o curso (16/12/2026, migration 0336): o nome das capas ("com Helena") e a foto
    * do cabeçalho do curso na área da família. `null` = sem; opcional para quem monta cursos à mão

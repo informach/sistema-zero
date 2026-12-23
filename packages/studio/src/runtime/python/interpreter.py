@@ -772,13 +772,22 @@ class _StudioExecution:
             raise RuntimeError('A partida ainda não confirmou as referências desta execução.')
         return owner
 
-    def install_pygame(self, directory, exchange, decode):
+    def install_pygame(self, directory, exchange, decode, native=None, reference_source=None,
+                       controller_source=None, native_limits_json=None):
         # The real pygame-ce (extracted into this directory with its host bridge) draws; the
         # Pygame Zero frame transport carries the screen, input and sounds. Author modules keep
-        # precedence: a project with its own pygame.py gets no bridge at all.
+        # precedence: a project with its own pygame.py gets no bridge at all (alone). In the
+        # protected multiplayer execution the project's pygame/_szpygame/pgzero are refused.
         if self._main is None or 'pygame' in sys.modules:
             raise RuntimeError('O Pygame-ce não pode ser preparado nesta execução.')
+        if self._multiplayer_requested and native is None:
+            raise RuntimeError('O executor não forneceu as referências reais desta partida.')
+        if native is not None and (not self._multiplayer_requested or self._started or
+                                   self._multiplayer_native is not None):
+            raise RuntimeError('As referências desta partida não podem ser substituídas.')
         sys.path.insert(1, directory)
+        if native is not None:
+            self._check_pygame_origin(directory)
         from pgzero import _sz
 
         def transport(header, payload):
@@ -788,12 +797,57 @@ class _StudioExecution:
             return str(reply[0]), reply[1].to_bytes()
 
         _sz.configure(transport, None, str(Path.cwd()),
-                      checkpoint=self._checkpoint if self._mission is not None or self._multiplayer_requested else None)
+                      checkpoint=self._checkpoint if self._mission is not None or self._multiplayer_requested else None,
+                      mission=self._mission is not None)
         own = Path(sys.path[0])
         if (own / 'pygame.py').is_file() or (own / 'pygame' / '__init__.py').is_file():
             return
         import _szpygame
         _szpygame.install(mission=self._mission is not None)
+        if native is not None:
+            self._multiplayer_native = self._install_pygame_native(
+                native, reference_source, controller_source, native_limits_json)
+
+    @staticmethod
+    def _check_pygame_origin(directory):
+        # Preserve the normal import priority. A learner's pygame.py/package (or a copy of the
+        # bridge or of pgzero) wins in solo; multiplayer refuses it before evaluating the learner
+        # module, never overrides it.
+        from importlib.util import find_spec
+        for name in ('pygame', '_szpygame', 'pgzero'):
+            spec = find_spec(name)
+            expected = (Path(directory) / name / '__init__.py').resolve()
+            if (spec is None or type(spec.origin) is not str or
+                    Path(spec.origin).resolve() != expected or
+                    type(spec.loader) is not SourceFileLoader or
+                    [str(Path(item).resolve()) for item in spec.submodule_search_locations or ()]
+                    != [str(expected.parent)]):
+                raise RuntimeError('O arquivo ' + name +
+                                   ' do projeto não pode substituir o motor desta partida.')
+
+    def _install_pygame_native(self, native, reference_source, controller_source, limits_json):
+        # Sources/capability are supplied only by the admitted Worker owner. Never read them
+        # from a project file or accept a replacement for a source that was already installed.
+        if (any(type(source) is not str or not 0 < len(source) <= 262144
+                for source in (reference_source, controller_source)) or
+                type(limits_json) is not str or len(limits_json) > 16384):
+            raise TypeError('O executor não forneceu o controlador completo da partida.')
+        import pygame
+        references = {'__name__': '_sz_pygame_execution_references'}
+        controller = {'__name__': '_sz_pygame_execution_controller'}
+        exec(compile(reference_source, '<referências pygame-ce do Estúdio>', 'exec', dont_inherit=True), references)
+        exec(compile(controller_source, '<controlador pygame-ce do Estúdio>', 'exec', dont_inherit=True), controller)
+        limits = json.loads(limits_json)
+        engine = references['PygameNativeEngine'](pygame, coordinate_limit=limits['coordinate'],
+                                                  binding_limit=limits['models'])
+        owner = controller['PgzeroNativeController'](engine, request=native.request,
+                  status=native.status, wait=run_sync, limits=limits,
+                  closed_message=references['CLOSED_MESSAGE'])
+        if not owner.ready():
+            owner.revoke()
+            raise RuntimeError('A partida ainda não confirmou as referências desta execução.')
+        engine.install(owner.motion_state)
+        return owner
 
     def install_raylib(self, directory, exchange, decode, mode):
         # pyray/raylib like `pip install raylib` on the desktop: the program draws in its own

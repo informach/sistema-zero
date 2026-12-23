@@ -8,14 +8,14 @@ import {
   type LearnerTrackView,
 } from '@sistemazero/core/band-tracks'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { Check, LibraryBig, List, Map as MapIcon, Play, Route, Users } from 'lucide-react'
-import Link from 'next/link'
+import { LibraryBig, Route } from 'lucide-react'
 import { type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState } from 'react'
 import { itemHref, itemStatus, nextItem } from '@/lib/band-tracks'
 import { fromTrack } from '@/lib/course-return'
 import { estrelasDoCurso } from '@/lib/faisca-stars'
 import { savePlatformPreference } from '@/lib/save-platform-preference'
 import { TrackChest } from '../band-tracks/track-chest'
+import { TrailItemLink, TrailSeal, TrailSwitch } from '../band-tracks/trail-step'
 import { UnitAnimationThumb } from '../band-tracks/unit-animation'
 import type { TrailArtSide } from '../trail-layout'
 import { TrailUnitBody } from '../trail-unit-body'
@@ -173,11 +173,11 @@ export function distanciaAteOMeioDoArco(
 
 /**
  * A trilha da Faísca (proposta visual de 11/12/2026, prancha P3): o banner verde com as estrelas,
- * o caminho em curva com o nome de cada etapa (a de agora maior, com o balão "Começar") e, ao
- * lado, a escolha entre Caminho e Lista e o recado para o adulto.
+ * o caminho em curva com o nome de cada etapa (a de agora maior, com o balão "Começar") e a troca de
+ * visualização entre o banner e as etapas.
  *
  * O Inventor (prancha P3 da proposta dele) usa a trilha compacta no roxo da faixa: a etapa de agora
- * com um cartão ao lado (o nome e o botão) e o baú no fim do caminho, que abre quando a trilha acaba.
+ * com o nome ao lado e o baú no fim do caminho, que abre quando a trilha acaba.
  *
  * Fiel aos dados: as etapas de uma trilha nunca são trancadas (dá para abrir qualquer uma), então
  * as que faltam aparecem "a fazer", com o número, e não com cadeado.
@@ -228,10 +228,10 @@ export function FaiscaTrilha({
     <div className="flex flex-col gap-8">
       <section
         aria-label={`Trilha ${track.name}`}
-        className="fx-hero flex flex-wrap items-center gap-6 px-7 py-7 md:px-9"
+        className="fx-hero trilha-cabecalho flex flex-wrap items-center gap-6 px-7 py-7 md:px-9"
         style={inventor ? ROXO : corDa('aprender')}
       >
-        <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <div className="flex min-w-0 flex-[1_1_18rem] flex-col gap-2 [overflow-wrap:anywhere]">
           <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white/20 px-4 py-1.5 font-black text-sm uppercase tracking-[0.06em]">
             <Route className="size-4" aria-hidden />
             {rotulo}
@@ -282,7 +282,6 @@ export function FaiscaTrilha({
                 }}
               />
             </span>
-            <VerComo view={view} escolher={escolher} />
           </div>
         ) : (
           <div className="flex flex-col items-end gap-2">
@@ -293,9 +292,10 @@ export function FaiscaTrilha({
           </div>
         )}
       </section>
-      {aviso && compacta ? <p role="status">{aviso}</p> : null}
+      <TrailSwitch view={view} choose={escolher} />
+      {aviso ? <p role="status">{aviso}</p> : null}
       <div
-        className={`grid items-start gap-8 ${compacta ? 'xl:grid-cols-[minmax(0,1fr)_21.25rem]' : 'lg:grid-cols-[minmax(0,1fr)_20rem]'}`}
+        className={`grid items-start gap-8 ${!lado ? 'trilha-coluna' : compacta ? 'xl:grid-cols-[minmax(0,1fr)_21.25rem]' : 'lg:grid-cols-[minmax(0,1fr)_20rem]'}`}
       >
         <div className="min-w-0">
           {!track.items.length ? (
@@ -323,79 +323,8 @@ export function FaiscaTrilha({
           <aside aria-label="Seu dia" className="flex flex-col gap-5">
             {lado}
           </aside>
-        ) : compacta ? null : (
-          <aside className="flex flex-col gap-6 lg:sticky lg:top-6">
-            <div className="kids-carta flex flex-col gap-3 p-5">
-              <p className="sz-display text-2xl">Ver como</p>
-              <div role="group" aria-label="Visualização da trilha" className="grid gap-3">
-                {(
-                  [
-                    ['path', 'Caminho', MapIcon],
-                    ['list', 'Lista', List],
-                  ] as const
-                ).map(([value, nome, Icone]) => (
-                  <button
-                    key={value}
-                    type="button"
-                    aria-pressed={view === value}
-                    onClick={() => void escolher(value)}
-                    className={`fx-botao min-h-16 justify-start px-5 text-xl ${view === value ? '' : 'fx-botao--branco text-(--sz-ink)'}`}
-                    style={view === value ? corDa('inicio') : undefined}
-                  >
-                    <Icone className="size-7" aria-hidden />
-                    {nome}
-                  </button>
-                ))}
-              </div>
-              {aviso ? <p role="status">{aviso}</p> : null}
-            </div>
-            <div className="kids-carta flex flex-col gap-3 bg-(--sz-yellow-surface) p-6">
-              <span
-                className="grid size-16 place-items-center rounded-[1.1rem] text-(--sz-ink)"
-                style={{ background: 'var(--sz-yellow)' }}
-              >
-                <Users className="size-9" aria-hidden />
-              </span>
-              <p className="sz-display text-2xl">Para o adulto</p>
-              <p className="font-bold text-[#5c4400]">
-                A ordem é uma sugestão: dá para abrir qualquer etapa e voltar às que já foram
-                feitas.
-              </p>
-            </div>
-          </aside>
-        )}
+        ) : null}
       </div>
-    </div>
-  )
-}
-
-/** A troca Caminho/Lista do banner do Explorador (branca sobre o verde). */
-function VerComo({
-  view,
-  escolher,
-}: {
-  view: 'path' | 'list'
-  escolher: (value: 'path' | 'list') => Promise<void>
-}) {
-  return (
-    <div role="group" aria-label="Visualização da trilha" className="flex gap-2">
-      {(
-        [
-          ['path', 'Caminho', MapIcon],
-          ['list', 'Lista', List],
-        ] as const
-      ).map(([value, nome, Icone]) => (
-        <button
-          key={value}
-          type="button"
-          aria-pressed={view === value}
-          onClick={() => void escolher(value)}
-          className={`inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl px-3 font-black ${view === value ? 'bg-white text-(--sz-ink)' : 'text-white shadow-[inset_0_0_0_3px_rgb(255_255_255/0.5)]'}`}
-        >
-          <Icone className="size-5" aria-hidden />
-          {nome}
-        </button>
-      ))}
     </div>
   )
 }
@@ -696,7 +625,7 @@ function NomeDaEtapa({
   return (
     <span
       data-trail-obstacle
-      className={`absolute top-1/2 w-max -translate-y-1/2 font-black text-base leading-tight sm:text-lg ${
+      className={`absolute top-1/2 w-max -translate-y-1/2 font-black text-base leading-tight [overflow-wrap:anywhere] sm:text-lg ${
         nomeAEsquerda ? `${perto[0]} text-right` : perto[1]
       } ${agora ? 'rounded-2xl bg-white px-5 py-2.5 text-(--sz-ink) shadow-[0_3px_0_rgb(15_23_42/0.06)]' : 'text-[#5f6d89]'}`}
       style={{ maxWidth: maximo ?? teto }}
@@ -711,55 +640,22 @@ function Etapa({
   item,
   href,
   agora,
-  numero,
   compacta = false,
-  inventor = false,
   nomeAEsquerda = false,
   espaco,
 }: {
+  numero: number
   item: LearnerTrackItemView
   href: string | null
   agora: boolean
-  numero: number
   compacta?: boolean
   inventor?: boolean
   nomeAEsquerda?: boolean
   espaco?: number
 }) {
   const status = itemStatus(item)
-  if (compacta)
-    return (
-      <EtapaCompacta {...{ item, href, agora, numero, nomeAEsquerda, status, inventor, espaco }} />
-    )
-  const no = item.done ? (
-    <span
-      data-centro-do-no
-      className="grid size-28 place-items-center rounded-full bg-(--sz-yellow) text-[#7a4a00] shadow-[0_9px_0_#b98100]"
-    >
-      <Check className="size-14" strokeWidth={3.5} aria-hidden />
-    </span>
-  ) : agora ? (
-    <span className="relative grid">
-      <AnelDoAtual degrau={9} folga={12} />
-      <span
-        data-centro-do-no
-        className="relative grid size-36 place-items-center rounded-full bg-(--sz-action) text-white shadow-[0_9px_0_var(--sz-action-step)]"
-      >
-        <Play className="size-16" fill="currentColor" aria-hidden />
-        <span className="absolute bottom-[calc(100%+2.5rem)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[1.1rem] bg-white px-6 py-3 font-black text-(--sz-action) text-2xl shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)]">
-          {status.action}
-        </span>
-      </span>
-    </span>
-  ) : (
-    <span
-      data-centro-do-no
-      className="grid size-28 place-items-center rounded-full bg-[#d7dfeb] font-black text-4xl text-[#5f6d89] shadow-[0_9px_0_#aebbd0]"
-    >
-      {numero}
-    </span>
-  )
-  // Ao lado do nó, sem encostar: o anel da etapa atual passa 16,5px do círculo de cada lado.
+  if (compacta) return <EtapaCompacta {...{ item, href, agora, nomeAEsquerda, status, espaco }} />
+  const no = <TrailSeal item={item} current={agora} size="normal" />
   const nome = agora ? (
     <NomeDaEtapa
       item={item}
@@ -792,7 +688,8 @@ function Etapa({
     </span>
   )
   return href ? (
-    <Link
+    <TrailItemLink
+      item={item}
       href={href}
       prefetch={false}
       aria-label={`${status.action}: ${item.title}`}
@@ -800,7 +697,7 @@ function Etapa({
       className="block rounded-full focus-visible:outline-4 focus-visible:outline-(--sz-ink) focus-visible:outline-offset-4"
     >
       {conteudo}
-    </Link>
+    </TrailItemLink>
   ) : (
     <span className="block">
       {conteudo}
@@ -809,91 +706,23 @@ function Etapa({
   )
 }
 
-/**
- * Marco C (C2c): o anel azul-claro da etapa atual ENVOLVE O BOTÃO INTEIRO, o círculo e o degrau de
- * baixo, centrado no conjunto (antes era a sombra do círculo, e o botão parecia "caído" dentro
- * dele). É um círculo: a mesma folga em cima e embaixo do conjunto (círculo + degrau) e a folga mais
- * meio degrau dos lados. Fica atrás do botão (vem antes, os dois posicionados).
- */
-export function anelDoAtual(degrau: number, folga: number) {
-  return {
-    top: -folga,
-    bottom: -(folga + degrau),
-    left: -(folga + degrau / 2),
-    right: -(folga + degrau / 2),
-  }
-}
-
-function AnelDoAtual({
-  degrau,
-  folga,
-  cor = 'rgb(27 92 243 / 0.18)',
-}: {
-  degrau: number
-  folga: number
-  cor?: string
-}) {
-  return (
-    <span
-      aria-hidden
-      data-anel-atual
-      className="pointer-events-none absolute rounded-full"
-      style={{ ...anelDoAtual(degrau, folga), background: cor }}
-    />
-  )
-}
-
 /** A etapa do Explorador: o nó menor e o nome ao lado (do lado do centro do caminho). */
 function EtapaCompacta({
   item,
   href,
   agora,
-  numero,
   nomeAEsquerda,
   status,
-  inventor = false,
   espaco,
 }: {
   item: LearnerTrackItemView
   href: string | null
   agora: boolean
-  numero: number
   nomeAEsquerda: boolean
   status: ReturnType<typeof itemStatus>
-  inventor?: boolean
   espaco?: number
 }) {
-  if (inventor && agora)
-    return <EtapaAgoraDoInventor {...{ item, href, numero, nomeAEsquerda, status, espaco }} />
-  const no = item.done ? (
-    <span
-      data-centro-do-no
-      className="grid size-24 place-items-center rounded-full bg-(--sz-yellow) text-[#7a4a00] shadow-[0_8px_0_#b98100]"
-    >
-      <Check className="size-11" strokeWidth={3.5} aria-hidden />
-    </span>
-  ) : agora ? (
-    <span className="relative grid">
-      <AnelDoAtual degrau={8} folga={10} />
-      <span
-        data-centro-do-no
-        className="relative grid size-28 place-items-center rounded-full bg-(--sz-action) text-white shadow-[0_8px_0_var(--sz-action-step)]"
-      >
-        <Play className="size-12" fill="currentColor" aria-hidden />
-        <span className="absolute bottom-[calc(100%+2.25rem)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-2xl bg-white px-5 py-2 font-black text-(--sz-action) text-xl shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)]">
-          {status.action}
-        </span>
-      </span>
-    </span>
-  ) : (
-    <span
-      data-centro-do-no
-      className="grid size-24 place-items-center rounded-full bg-[#d7dfeb] font-black text-3xl text-[#5f6d89] shadow-[0_8px_0_#aebbd0]"
-    >
-      {numero}
-    </span>
-  )
-  // O anel da etapa atual passa 14px do círculo de cada lado.
+  const no = <TrailSeal item={item} current={agora} size="compacto" />
   const nome = agora ? (
     <NomeDaEtapa
       item={item}
@@ -904,7 +733,7 @@ function EtapaCompacta({
       espaco={espaco}
       distancia={56 + 32}
     >
-      {numero}. {item.title}
+      {item.title}
     </NomeDaEtapa>
   ) : (
     <NomeDaEtapa
@@ -916,7 +745,7 @@ function EtapaCompacta({
       espaco={espaco}
       distancia={48 + 20}
     >
-      {numero}. {item.title}
+      {item.title}
     </NomeDaEtapa>
   )
   const conteudo = (
@@ -926,7 +755,8 @@ function EtapaCompacta({
     </span>
   )
   return href ? (
-    <Link
+    <TrailItemLink
+      item={item}
       href={href}
       prefetch={false}
       aria-label={`${status.action}: ${item.title}`}
@@ -934,7 +764,7 @@ function EtapaCompacta({
       className="block rounded-full focus-visible:outline-4 focus-visible:outline-(--sz-ink) focus-visible:outline-offset-4"
     >
       {conteudo}
-    </Link>
+    </TrailItemLink>
   ) : (
     <span className="block">
       {conteudo}
@@ -943,80 +773,6 @@ function EtapaCompacta({
   )
 }
 
-/**
- * A etapa de agora do Inventor (prancha P3): o nó roxo com o anel e, ao lado, um cartão com o
- * número, o nome e o botão verde, como o cartão de lição do Duolingo.
- */
-function EtapaAgoraDoInventor({
-  item,
-  href,
-  numero,
-  nomeAEsquerda,
-  status,
-  espaco,
-}: {
-  item: LearnerTrackItemView
-  href: string | null
-  numero: number
-  nomeAEsquerda: boolean
-  status: ReturnType<typeof itemStatus>
-  espaco?: number
-}) {
-  const conteudo = (
-    <span className="relative flex items-center">
-      <span className="relative grid">
-        <AnelDoAtual degrau={8} folga={10} cor="rgb(107 63 209 / 0.18)" />
-        <span
-          data-centro-do-no
-          className="relative grid size-24 place-items-center rounded-full bg-[#6b3fd1] text-white shadow-[0_8px_0_#4a2a9c]"
-        >
-          <Play className="size-11" fill="currentColor" aria-hidden />
-        </span>
-      </span>
-      <span
-        data-trail-obstacle
-        className={`absolute top-1/2 flex w-max max-w-72 -translate-y-1/2 flex-wrap items-center gap-x-4 gap-y-2 rounded-3xl bg-white px-5 py-3.5 shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)] ${nomeAEsquerda ? 'right-[calc(100%+2rem)]' : 'left-[calc(100%+2rem)]'}`}
-        style={{ maxWidth: larguraDoNome(espaco, 48 + 32, 288) ?? 288 }}
-      >
-        <span className="flex min-w-0 flex-col">
-          <span className="font-black text-[#4b2a9a] text-xs uppercase tracking-[0.06em]">
-            Etapa {numero} · agora
-          </span>
-          <span className="font-black text-lg leading-tight">{item.title}</span>
-        </span>
-        {href ? (
-          <span
-            className="fx-botao fx-botao--in min-h-11 shrink-0 px-4 text-base"
-            style={corDa('aprender')}
-          >
-            {status.action}
-          </span>
-        ) : null}
-      </span>
-    </span>
-  )
-  return href ? (
-    <Link
-      href={href}
-      prefetch={false}
-      aria-label={`${status.action}: ${item.title}`}
-      aria-current="step"
-      className="block rounded-full focus-visible:outline-4 focus-visible:outline-(--sz-ink) focus-visible:outline-offset-4"
-    >
-      {conteudo}
-    </Link>
-  ) : (
-    <span className="block" aria-current="step">
-      {conteudo}
-      <span className="sr-only">Em preparação</span>
-    </span>
-  )
-}
-
-/**
- * A etapa biblioteca inteira (Marco B): o selo roxo "12 atividades · 3 feitas" embaixo do nome. Ao
- * abrir, a etapa mostra as atividades dela em ordem (`/trilhas/:id/biblioteca/:libraryId`).
- */
 function LinhaDaBiblioteca({
   item,
   aDireita = false,
@@ -1028,7 +784,7 @@ function LinhaDaBiblioteca({
   if (item.kind !== 'library' || !item.library) return null
   return (
     <span
-      className={`mt-1 flex w-fit items-center gap-1.5 rounded-full bg-[#6b3fd1] px-3 py-0.5 font-extrabold text-sm text-white ${aDireita ? 'ml-auto' : ''}`}
+      className={`mt-1 flex w-fit max-w-full items-center gap-1.5 rounded-full bg-[#6b3fd1] px-3 py-0.5 font-extrabold text-sm [overflow-wrap:anywhere] text-white ${aDireita ? 'ml-auto' : ''}`}
     >
       <LibraryBig className="size-4" aria-hidden />
       {bandTrackLibraryProgress(item.library.done, item.library.total)}
@@ -1046,30 +802,23 @@ function Lista({
   readOnly?: boolean
 }) {
   const unidades = track.units ?? []
-  const linhaDoItem = (item: LearnerTrackItemView, index: number) => {
+  const linhaDoItem = (item: LearnerTrackItemView) => {
     const status = itemStatus(item)
     const href = itemHref(item, fromTrack(track.id))
     const agora = atual === item
     return (
-      <li key={`${item.kind}:${item.id}`} className="kids-carta flex items-center gap-5 p-4">
-        <span
-          aria-hidden
-          className={`grid size-16 shrink-0 place-items-center rounded-full font-black text-2xl ${item.done ? 'bg-(--sz-yellow) text-[#7a4a00]' : agora ? 'bg-(--sz-action) text-white' : 'bg-[#d7dfeb] text-[#5f6d89]'}`}
-        >
-          {item.done ? (
-            <Check className="size-8" strokeWidth={3.5} />
-          ) : agora ? (
-            <Play className="size-8" fill="currentColor" />
-          ) : (
-            index + 1
-          )}
-        </span>
-        <span className="sz-display min-w-0 flex-1 text-2xl">
+      <li
+        key={`${item.kind}:${item.id}`}
+        className="kids-carta flex flex-wrap items-center gap-4 p-4"
+      >
+        <TrailSeal item={item} current={agora} />
+        <span className="sz-display min-w-0 flex-[1_1_9rem] text-2xl [overflow-wrap:anywhere]">
           {item.title}
           <LinhaDaBiblioteca item={item} />
         </span>
         {href ? (
-          <Link
+          <TrailItemLink
+            item={item}
             href={href}
             prefetch={false}
             aria-label={`${status.action}: ${item.title}`}
@@ -1077,7 +826,7 @@ function Lista({
             style={corDa(agora ? 'aprender' : 'inicio')}
           >
             {status.action}
-          </Link>
+          </TrailItemLink>
         ) : null}
       </li>
     )
@@ -1118,11 +867,9 @@ function Lista({
               aria-label={`Etapas de ${unidade.title}`}
               className="m-0 flex list-none flex-col gap-4 p-0"
             >
-              {track.items
-                .slice(unidade.start, unidade.start + unidade.count)
-                .map((item, k) => linhaDoItem(item, unidade.start + k))}
+              {track.items.slice(unidade.start, unidade.start + unidade.count).map(linhaDoItem)}
             </ol>
-            <div className="kids-carta flex items-center gap-5 p-4">
+            <div className="kids-carta flex flex-wrap items-center gap-4 p-4">
               <TrackChest
                 target={{
                   trackId: track.id,

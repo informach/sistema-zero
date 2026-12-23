@@ -32,7 +32,7 @@ export function readPythonWorkerBootstrap(
   ports: readonly MessagePort[],
   snapshot: Pick<StudioExecutionIdentity, 'projectId' | 'revision' | 'runtimeManifestSha256'>,
   /** The snapshot's own canvas engine; the transient initialization must name the same one. */
-  engineId: 'python-turtle' | 'python-pgzero' = 'python-turtle',
+  engineId: 'python-turtle' | 'python-pgzero' | 'python-pygame' = 'python-turtle',
 ): PythonMultiplayerWorkerBootstrap | undefined {
   if (raw === undefined && ports.length === 0) return undefined
   try {
