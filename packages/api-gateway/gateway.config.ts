@@ -4525,6 +4525,23 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 120, windowMs: 60_000, by: 'json-field', field: 'context.playId' },
     },
     {
+      // MP-45: o jogo Python da sala de jogo de quem entra. Só o BFF assinado (que leu o jogo da
+      // sala pela borda, com o lugar de quem pede) pergunta; cota por sala.
+      id: 'members-studio-multiplayer-room-runtime',
+      methods: ['POST'],
+      pathPattern: '/members/internal/studio/multiplayer-room-runtime',
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: 2_000_000,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'json-field', field: 'context.roomId' },
+    },
+    {
       id: 'members-studio-live-publication-runtime',
       methods: ['POST'],
       pathPattern: '/members/live/workspaces/:id/publication-runtime',

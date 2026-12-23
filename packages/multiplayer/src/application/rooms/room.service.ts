@@ -445,6 +445,17 @@ export class RoomService {
    * servidor). Sem lugar ativo, sala fechada ou sem direito pela `HostingPolicy`, nada sai.
    */
   async seatedOrigin(actor: MultiplayerActor, rawRoomId: string): Promise<RoomOrigin> {
+    return (await this.seatedRoom(actor, rawRoomId)).origin
+  }
+
+  /**
+   * MP-45: a origem e a geração da sala para quem tem lugar nela (a página de quem entra confere a
+   * geração antes de pedir o ambiente Python do jogo da sala).
+   */
+  async seatedRoom(
+    actor: MultiplayerActor,
+    rawRoomId: string,
+  ): Promise<{ origin: RoomOrigin; generation: number }> {
     const parsed = uuid.safeParse(rawRoomId)
     if (!parsed.success) return refuse('RULES_INVALID')
     const roomId = parsed.data.toLowerCase()
@@ -485,7 +496,7 @@ export class RoomService {
       now,
     })
     if (!decision.allowed) return refuse(decision.reason)
-    return origin
+    return { origin, generation: room.generation }
   }
 
   /** As origens "projeto salvo" das salas abertas deste processo (as regras que ficam na memória). */

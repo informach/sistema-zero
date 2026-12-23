@@ -1754,6 +1754,8 @@ jobs:
           CREATION_CLEANUP_CRON_SECRET: segredo-da-limpeza-do-ensaio-das-salas
           PARENT_GATE_HMAC_SECRET: segredo-do-portao-dos-pais-do-ensaio-das-salas
           COMMUNITY_URL: http://127.0.0.1:3999
+          # O executor Python HTTPS do ensaio do jogo Python da sala (a CSP do app é do build).
+          STUDIO_PYTHON_FRAME_ORIGINS: '["https://127.0.0.1:5299"]'
         run: bun run build
 
       # A pessoa da equipe abre a sala no editor; a criança (sessão de estudo) e o convidado
@@ -1812,6 +1814,32 @@ jobs:
           STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
         run: bunx playwright test --config playwright.python-pgzero-online.config.ts
 
+      # MP-45: o jogo Python da sala na página de quem entra. O executor Python do app Kids é HTTPS
+      # (a CSP de produção só aceita `https:`), com um certificado de teste desta execução; o
+      # navegador do ensaio confia só nele, pela chave pública.
+      - name: Certificado de teste do executor Python do app Kids
+        run: |
+          dir="$RUNNER_TEMP/sz-ensaio-python-tls"
+          mkdir -p "$dir"
+          openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 1 \
+            -subj "/CN=127.0.0.1" -addext "subjectAltName=IP:127.0.0.1" \
+            -keyout "$dir/key.pem" -out "$dir/cert.pem"
+          spki=$(openssl x509 -in "$dir/cert.pem" -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | base64)
+          {
+            echo "MP_ONLINE_STACK_PYTHON_TLS_CERT=$dir/cert.pem"
+            echo "MP_ONLINE_STACK_PYTHON_TLS_KEY=$dir/key.pem"
+            echo "MP_ONLINE_STACK_PYTHON_TLS_SPKI=$spki"
+          } >> "$GITHUB_ENV"
+
+      # A pessoa da equipe abre a sala do Turtle e a do Pygame Zero na bancada; a criança (e o
+      # convidado, no Turtle) entra pela página real do app Kids e joga o jogo Python da sala, com o
+      # ambiente `multiplayer-room` que o Members decide com a release de QA.
+      - name: Jogo Python da sala pela página do app Kids
+        working-directory: packages/studio
+        env:
+          STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
+        run: bunx playwright test --config playwright.python-online-kids.config.ts
+
       # A mesma sala com o pygame-ce: o Sprite da criança vinculado (execução protegida), com a
       # release de QA que traz `python-multiplayer-pygame-v1`.
       - name: Sala online do pygame-ce com duas pessoas e o Python de verdade
@@ -1830,6 +1858,7 @@ jobs:
             packages/studio/.cache/multiplayer-online-kids-results
             packages/studio/.cache/python-turtle-online-results
             packages/studio/.cache/python-pgzero-online-results
+            packages/studio/.cache/python-online-kids-results
             packages/studio/.cache/python-pygame-online-results
             packages/familia/.cache/multiplayer-supervisao-results
           retention-days: 7

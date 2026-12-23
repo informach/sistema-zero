@@ -134,8 +134,33 @@ export function SalaDeJogo({
     [base, buscar],
   )
   const player = useMemo<RoomPlayer>(
-    () => criarJogador({ online, screen: () => tela.current, onChange: setEstado }),
-    [online, criarJogador],
+    () =>
+      criarJogador({
+        online,
+        screen: () => tela.current,
+        onChange: setEstado,
+        // MP-45: o jogo Python da sala pede o ambiente pela rota da sala (só quem tem lugar).
+        async pythonRuntime(room, signal) {
+          const resposta = await buscar(
+            `${base}/${encodeURIComponent(room.roomId)}/ambiente-python`,
+            {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ generation: room.generation }),
+              cache: 'no-store',
+              signal,
+            },
+          )
+          const corpo: unknown = await resposta.json().catch(() => null)
+          // O ambiente lê o `status` da recusa (401, 403, 404 e 409 cortam o acesso na hora).
+          if (!resposta.ok)
+            throw Object.assign(new Error('O ambiente do jogo da sala não abriu.'), {
+              status: resposta.status,
+            })
+          return corpo
+        },
+      }),
+    [online, criarJogador, base, buscar],
   )
 
   // Entrar ao abrir a página; sair ao fechar.

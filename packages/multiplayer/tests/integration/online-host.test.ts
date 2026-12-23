@@ -320,6 +320,8 @@ describe.skipIf(!enabled)('Etapa 6.4: a sala online do projeto salvo, pela borda
                   body: { ...ticketOf(frozenV1, 3), creationSource: 'canonical_subject' },
                 }
               : { status: 404, body: { error: { code: 'NOT_FOUND' } } },
+        // O ambiente Python da sala de quem entra não entra neste ensaio (Jogo 2D da equipe).
+        authorizeMultiplayerRoomRuntime: async () => ({ status: 503, body: null }),
       },
       presignGet: async (storageKey) => signedUrls().get(storageKey) ?? `${storage.base}ausente`,
       socketUrl: () => gateway.url,

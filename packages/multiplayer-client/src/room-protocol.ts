@@ -88,6 +88,8 @@ export type RoomOriginRequest = SavedProjectRoomRequest | PublicationRoomRequest
 
 /** O jogo da sala para quem tem lugar: o projeto conferido e as regras do servidor. */
 export interface RoomArtifactResponse {
+  /** MP-45: a geração da sala agora (a página de quem entra confere antes do ambiente Python). */
+  generation?: number
   project: unknown
   rules: unknown
   declarationRules: unknown

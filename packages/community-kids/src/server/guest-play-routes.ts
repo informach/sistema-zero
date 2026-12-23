@@ -5,6 +5,7 @@ import { bearerGatewayFetch, publicAuthPost } from '@sistemazero/member-shell/se
 import { cookies } from 'next/headers'
 import { expireCookieOptions, prefixedCookieName } from '@/lib/cookies'
 import { createGuestPlayRoutes } from './guest-play'
+import { shell } from './shell-context'
 
 /**
  * O cookie PRÓPRIO da sessão do convidado (MP-46), separado dos cookies da sessão do app: o proxy
@@ -38,6 +39,7 @@ export const guestPlay = createGuestPlayRoutes({
       bearer,
     ),
   socketUrl: () => getEnv().MULTIPLAYER_SOCKET_URL,
+  members: shell.members,
 })
 
 /** Há uma sessão de convidado neste aparelho? (só a presença do cookie; a borda confere). */

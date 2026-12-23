@@ -222,6 +222,7 @@ function setup(
   const canonicalCalls: { path: string; body: CanonicalCommand }[] = []
   const presigned: string[] = []
   const ticketReads: string[] = []
+  const roomRuntime: unknown[] = []
   const replies = new Map<string, GatewayResponse>()
   const ticket: GatewayResponse<unknown> =
     options.ticket ??
@@ -265,6 +266,10 @@ function setup(
         ticketReads.push(itemId)
         return ticket
       },
+      authorizeMultiplayerRoomRuntime: async (input) => {
+        roomRuntime.push(input)
+        return { status: 503, body: null }
+      },
     },
     presignGet: async (key) => {
       presigned.push(key)
@@ -272,7 +277,7 @@ function setup(
     },
     socketUrl: () => (options.socketUrl === undefined ? SOCKET_URL : options.socketUrl),
   })
-  return { routes, calls, canonicalCalls, presigned, replies, session, ticketReads }
+  return { routes, calls, canonicalCalls, presigned, replies, session, ticketReads, roomRuntime }
 }
 
 const post = (body: unknown, headers: Record<string, string> = {}) =>
@@ -1023,6 +1028,38 @@ describe('BFF da criança chamada (MP-45): cancelar o pedido e ver os lugares', 
       ).status,
     ).toBe(401)
     expect(anonymous.calls).toEqual([])
+  })
+})
+
+describe('BFF do ambiente Python da sala (MP-45)', () => {
+  test('lê o jogo da sala pela borda com a sessão de quem pede e recusa quem não tem lugar', async () => {
+    const s = setup()
+    s.replies.set(`/multiplayer/v1/rooms/${roomId}/artifact`, {
+      status: 403,
+      body: { error: { code: 'SPACE_FORBIDDEN' } },
+    })
+    const response = await s.routes.roomPython.POST(post({ generation: 1 }), ctx)
+    expect(response.status).toBe(403)
+    expect(await response.json()).toEqual({ error: { code: 'SPACE_FORBIDDEN' } })
+    expect(s.calls.map((call) => [call.kind, call.opts.method, call.path])).toEqual([
+      ['jwt', 'GET', `/multiplayer/v1/rooms/${roomId}/artifact`],
+    ])
+    expect(s.roomRuntime).toEqual([])
+  })
+  test('geração de outra sala é recusada antes do Members; pedido sem geração nem chega à borda', async () => {
+    const s = setup()
+    s.replies.set(`/multiplayer/v1/rooms/${roomId}/artifact`, {
+      status: 200,
+      body: { project: {}, rules: {}, declarationRules: {}, generation: 4 },
+    })
+    expect((await s.routes.roomPython.POST(post({ generation: 3 }), ctx)).status).toBe(409)
+    expect(s.roomRuntime).toEqual([])
+    const before = s.calls.length
+    for (const body of [{}, { generation: 0 }, { generation: 1, roomId }])
+      expect((await s.routes.roomPython.POST(post(body), ctx)).status).toBe(400)
+    expect(s.calls.length).toBe(before)
+    const anonymous = setup({ session: null })
+    expect((await anonymous.routes.roomPython.POST(post({ generation: 1 }), ctx)).status).toBe(401)
   })
 })
 
