@@ -1851,7 +1851,10 @@ jobs:
         working-directory: packages/studio
         env:
           STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
-        run: bunx playwright test --config playwright.python-online-kids.config.ts
+        # As contas do ensaio são fixas: cada navegador com o seu ensaio, que nasce de novo.
+        run: |
+          bunx playwright test --config playwright.python-online-kids.config.ts --project=chromium
+          bunx playwright test --config playwright.python-online-kids.config.ts --project=webkit
 
       # A mesma sala com o pygame-ce: o Sprite da criança vinculado (execução protegida), com a
       # release de QA que traz `python-multiplayer-pygame-v1`.

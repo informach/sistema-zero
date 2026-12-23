@@ -11,8 +11,12 @@ import { defineConfig, devices } from '@playwright/test'
  * (`multiplayer/tests/e2e/online-stack.ts` com `MP_ONLINE_STACK_KIDS=1`): Auth, borda, serviço de
  * salas, o Members com a política de execução da release de QA, o app Kids e o executor Python
  * HTTPS do app (`kids-python.ts`). O navegador confia só no certificado de teste desse executor
- * (`MP_ONLINE_STACK_PYTHON_TLS_SPKI`, a chave pública que o CI gera para este ensaio).
- * Só Chromium: a sala Python já roda no Firefox nos ensaios da bancada.
+ * (`MP_ONLINE_STACK_PYTHON_TLS_SPKI`, a chave pública que o CI gera para este ensaio; o app Kids do
+ * ensaio usa o mesmo certificado). No Chromium e no WebKit (o Safari do iPad, onde a criança mais
+ * joga); a sala Python já roda no Firefox nos ensaios da bancada. O WebKit não tem confiança por
+ * chave pública: as janelas do app Kids aceitam o certificado de teste com `ignoreHTTPSErrors`. As
+ * contas do ensaio são fixas e os casos mudam as salas delas: cada navegador roda com o seu ensaio
+ * (`--project`).
  */
 const probePort = process.env.PYTHON_PROBE_PORT ?? '5298'
 const benchPort = process.env.MULTIPLAYER_PYTHON_ONLINE_PORT ?? '5308'
@@ -48,6 +52,10 @@ export default defineConfig({
         viewport: { width: 1280, height: 1400 },
         launchOptions: { args: [`--ignore-certificate-errors-spki-list=${spki}`] },
       },
+    },
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 1400 } },
     },
   ],
   webServer: [

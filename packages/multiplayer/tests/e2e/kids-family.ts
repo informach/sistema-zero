@@ -267,8 +267,15 @@ export async function startPlayMembers(
   }
 }
 
-/** O certificado do ensaio, só para 127.0.0.1, válido por um dia e sorteado a cada ensaio. */
+/**
+ * O certificado do ensaio, só para 127.0.0.1. Com o certificado de teste do executor Python
+ * (`MP_ONLINE_STACK_PYTHON_TLS_*`, o ensaio Python do app Kids), o app usa o mesmo: o Chromium
+ * confia só nele, pela chave pública. Sem ele, um certificado de um dia, sorteado a cada ensaio.
+ */
 function loopbackCertificate(): { cert: string; key: string } {
+  const cert = process.env.MP_ONLINE_STACK_PYTHON_TLS_CERT
+  const key = process.env.MP_ONLINE_STACK_PYTHON_TLS_KEY
+  if (cert && key) return { cert: readFileSync(cert, 'utf8'), key: readFileSync(key, 'utf8') }
   const dir = mkdtempSync(join(tmpdir(), 'sz-ensaio-tls-'))
   try {
     const made = Bun.spawnSync(
