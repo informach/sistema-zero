@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'd288f432b765b8e5c13a392fecf4cbc2f898b7cb'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'f2017664944d2a97f0c524264b18db4a1ad0b47e'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -34,7 +34,7 @@ jobs:
             /docs/aulas-interativas/**/*.manifesto.json
             /docs/aulas-interativas/**/*.biblioteca.json
       - uses: ./.github/actions/setup-railway
-      - name: capasVinculos
+      - name: capasVinculos2
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -84,7 +84,7 @@ jobs:
            const sql=new Bun.SQL(process.env.DATABASE_URL)
            try{return await sql.begin('read only',async tx=>{
            const offers=await tx`select o.slug,o.status,o.version,o.access_mode as mode,o.access_duration_value as n, o.access_duration_unit as unit from catalog.offers o join catalog.products p on p.id=o.product_id where p.kind='course' and o.pricing_mode='one_time' and o.status<>'archived' order by 1`
-           const purchases=await tx`select o.slug,p.status as payment,p.amount_in_cents>0 as paid, e.status, e.snapshot->'accessPolicy'->>'mode' as mode, e.expires_at is null as forever, e.source_id like 'gift:%' as gift, e.source_id like 'referral:%' as benefit, length(e.source_id) as len, e.source_id ~ '^[a-f0-9-]{36}$' as uuid, count(*)::int as n,count(s.id)::int as projected, count(*) filter(where e.expires_at is distinct from ((e.granted_at at time zone 'UTC'+ interval '6 months') at time zone 'UTC'))::int as diff from members.entitlements e left join catalog.offers o on o.id=e.offer_id left join payments.payments p on p.id::text=e.source_id left join members.access_sources s on s.id=e.id and s.kind='legacy' where e.product_kind='course' and e.access_type='course' and e.source_kind='payment' and e.subscription_id is null and left(e.source_id,12)<>'institution:' group by 1,2,3,4,5,6,7,8,9,10`
+           const purchases=await tx`select o.slug,to_regclass('payments.payments') is not null as payments,e.granted_at > now()-interval '6 month' as recent, e.status, e.snapshot->'accessPolicy'->>'mode' as mode, e.expires_at is null as forever, e.source_id like 'gift:%' as gift, e.source_id like 'referral:%' as benefit, length(e.source_id) as len, e.source_id ~ '^[a-f0-9-]{36}$' as uuid, count(*)::int as n,(select count(*)::int from members.access_grants where resource->>'kind'='course') as grants, count(*) filter(where exists(select 1 from members.access_grants g where g.source_id=e.id and g.source_kind='legacy'))::int as projected, count(*) filter(where e.expires_at is distinct from ((e.granted_at at time zone 'UTC'+ interval '6 months') at time zone 'UTC'))::int as diff from members.entitlements e left join catalog.offers o on o.id=e.offer_id where e.product_kind='course' and e.access_type='course' and e.source_kind='payment' and e.subscription_id is null and left(e.source_id,12)<>'institution:' group by 1,2,3,4,5,6,7,8,9,10`
            return {offers,purchases}
            })}finally{await sql.close()}
           }
