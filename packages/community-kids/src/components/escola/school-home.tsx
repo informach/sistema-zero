@@ -1,5 +1,6 @@
 import type { SchoolStudentActivityView } from '@sistemazero/core/institutions'
-import { MessageCircle, Users } from 'lucide-react'
+import type { SchoolClassRooms } from '@sistemazero/core/multiplayer/school-rooms'
+import { Gamepad2, MessageCircle, Users } from 'lucide-react'
 import Link from 'next/link'
 import { schoolActivityMeta, schoolActivityTitle } from '@/lib/school-tablet'
 
@@ -13,10 +14,16 @@ const CARD = 'flex flex-col gap-3 rounded-3xl border border-border bg-card p-6 s
 export function SchoolHome({
   nickname,
   activities,
+  classRooms = null,
 }: {
   nickname: string
   /** `null` quando a leitura não veio. */
   activities: SchoolStudentActivityView[] | null
+  /**
+   * Multiplayer na escola: as salas de jogo da turma. O cartão "Salas da turma" só aparece com o
+   * combinado da turma ligado (`enabled`); sem a leitura, também não.
+   */
+  classRooms?: SchoolClassRooms | null
 }) {
   const first = activities?.[0] ?? null
   const unread = (activities ?? []).filter((activity) => activity.unreadMessages > 0)
@@ -81,6 +88,22 @@ export function SchoolHome({
               Ler recado
             </Link>
           </div>
+        ) : null}
+        {classRooms?.enabled ? (
+          <Link href="/escola/salas" prefetch={false} className={CARD} data-salas-da-turma="">
+            <span className="flex items-center gap-2 font-bold text-muted-foreground text-sm uppercase">
+              <Gamepad2 className="size-4" aria-hidden />
+              Salas da turma
+            </span>
+            <p className="font-bold text-lg">Jogar com a turma</p>
+            <p className="text-muted-foreground text-sm">
+              {classRooms.rooms.length === 0
+                ? 'Nenhum colega abriu uma sala agora.'
+                : classRooms.rooms.length === 1
+                  ? '1 sala aberta agora. Peça para entrar.'
+                  : `${classRooms.rooms.length} salas abertas agora. Peça para entrar.`}
+            </p>
+          </Link>
         ) : null}
         <Link href="/escola/mural" prefetch={false} className={CARD}>
           <span className="flex items-center gap-2 font-bold text-muted-foreground text-sm uppercase">
