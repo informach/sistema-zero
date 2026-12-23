@@ -13,12 +13,14 @@ import {
 import { createRoot } from 'react-dom/client'
 import { createPlaygroundMultiplayerOnline } from '../../../playground/multiplayerOnline'
 import { EditorMultiplayerPanel } from '../../../src/official-extensions/multiplayer/editorHost/EditorMultiplayerPanel'
+import { PlayTogetherPanel } from '../../../src/official-extensions/multiplayer/editorHost/PlayTogetherPanel'
 import type { StudioRuntimeEnvironment } from '../../../src/runtime/environment'
 import { createPythonRuntimeProvider } from '../../../src/runtime/python/provider'
 import { createStudioRuntimeRegistry } from '../../../src/runtime/registry'
 import { refinePythonProjectDocument } from '../../../src/state/pythonProjectValidation'
 import { StudioStoresContext } from '../../../src/state/storesContext'
 import { createStudioStores } from '../../../src/state/studioStores'
+import { StudioMultiplayerSchoolProvider } from '../../../src/studio/multiplayer-lab'
 import { StudioMultiplayerOnlineProvider } from '../../../src/studio/multiplayer-online'
 import { StudioRuntimeEnvironmentProvider } from '../../../src/studio/runtime-environment'
 import { PYTHON_PGZERO_AUTHORING_ASSETS } from '../multiplayer-python-authoring/program'
@@ -51,8 +53,19 @@ async function main() {
   // A sala online (MP-22): `?online=<sala do ensaio>&pessoa=a` liga o painel ao BFF do ensaio,
   // como o host da equipe liga às rotas do app.
   const onlineBase = query.get('online')
+  // Multiplayer na escola: `&escola=<aula>.<bloco>` monta a aba "Jogar com a turma" (o painel da aula
+  // do tablet) e abre a sala pelo BFF do tablet do ensaio, com o rascunho daquele bloco.
+  const schoolMatch = /^([0-9a-f-]{36})\.([0-9a-f-]{36})$/.exec(query.get('escola') ?? '')
+  const school =
+    schoolMatch?.[1] && schoolMatch[2]
+      ? { lessonId: schoolMatch[1], blockId: schoolMatch[2] }
+      : null
   const online = onlineBase
-    ? createPlaygroundMultiplayerOnline({ base: onlineBase, person: query.get('pessoa') ?? '' })
+    ? createPlaygroundMultiplayerOnline({
+        base: onlineBase,
+        person: query.get('pessoa') ?? '',
+        school,
+      })
     : null
   const release = StudioRuntimeReleaseSchema.parse(distribution.release)
   const catalog = await createStudioRuntimeCatalog({
@@ -141,7 +154,13 @@ async function main() {
     <StudioStoresContext.Provider value={stores}>
       <StudioRuntimeEnvironmentProvider value={environment}>
         <StudioMultiplayerOnlineProvider value={online}>
-          <EditorMultiplayerPanel />
+          {school ? (
+            <StudioMultiplayerSchoolProvider value>
+              <PlayTogetherPanel />
+            </StudioMultiplayerSchoolProvider>
+          ) : (
+            <EditorMultiplayerPanel />
+          )}
         </StudioMultiplayerOnlineProvider>
       </StudioRuntimeEnvironmentProvider>
     </StudioStoresContext.Provider>,

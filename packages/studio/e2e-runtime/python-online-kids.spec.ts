@@ -386,3 +386,115 @@ for (const engine of ENGINES)
       })
     expect([...host.errors, ...child.errors, ...(visitor?.errors ?? [])]).toEqual([])
   })
+
+/**
+ * Multiplayer na escola com o Python de verdade: a autora (aluna do crachá) abre a sala da turma na
+ * aba "Jogar com a turma" com o Turtle (a cópia selada do rascunho do bloco da aula, guardado pela
+ * bancada como o Estúdio da aula guarda), e o colega da turma entra e joga pela página REAL do
+ * tablet no app Kids. O ambiente Python da página do colega sai da rota da ESCOLA
+ * (`/api/escola/salas/:id/ambiente-python`): o jogo lido pela borda com o crachá e o Members com a
+ * release de QA. A prova é de pixels, como a da criança.
+ */
+test('o colega da turma joga pelo tablet a sala do Turtle aberta na aba "Jogar com a turma"', async ({
+  browser,
+}) => {
+  test.setTimeout(600_000)
+  const engine = ENGINES[0]!
+  const autora = await ensaio<{ lessonId: string; blockId: string; nickname: string }>(
+    '/ensaio/escola/autora',
+  )
+  const page = await (await browser.newContext()).newPage()
+  const errors = watch(page, 'autora')
+  const json = (body: string) => ({ status: 200, contentType: 'application/json', body })
+  await page.route('**/configuration', (route) => route.fulfill(json(configuration)))
+  await page.route('**/distribution', (route) => route.fulfill(json(distribution)))
+  await page.route('**/project.json', (route) =>
+    route.fulfill(json(skeletons.get(engine.skeleton) ?? '')),
+  )
+  await page.goto(
+    `http://127.0.0.1:${benchPort}/?mode=bridge&online=${encodeURIComponent(stack)}&pessoa=s&escola=${autora.lessonId}.${autora.blockId}`,
+  )
+  await expect(page.getByLabel('Estado da bancada')).toContainText('"ready"')
+  const room = page.getByRole('region', { name: 'Jogar com a turma' })
+  await expect(room).toBeVisible()
+  // O rascunho do bloco da aula é o projeto aberto (o Estúdio da aula guarda a revisão confirmada).
+  const project = await page.evaluate(() =>
+    (globalThis as unknown as { labBench: { project(): unknown } }).labBench.project(),
+  )
+  const saved = await fetch(`${stack}/ensaio/escola/guardar`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ project }),
+  })
+  expect(saved.status).toBe(200)
+  await room.getByRole('button', { name: 'Abrir a sala online' }).click()
+  await expect(room).toHaveAttribute('data-phase', 'lobby', { timeout: 120_000 })
+
+  // O colega da turma: as páginas reais do tablet, com a sessão do crachá emitida pelo Auth.
+  const pupil = await ensaio<{
+    origin: string
+    nickname: string
+    cookies: { name: string; value: string }[]
+  }>('/ensaio/escola/aluno?quem=colega')
+  const context = await browser.newContext()
+  await context.addCookies(
+    pupil.cookies.map((cookie) => ({
+      ...cookie,
+      url: pupil.origin,
+      secure: true,
+      httpOnly: true,
+      sameSite: 'Lax' as const,
+    })),
+  )
+  const colega = await context.newPage()
+  const colegaErrors = watch(colega, 'colega')
+  await colega.goto(`${pupil.origin}/escola/salas`)
+  const card = colega.getByRole('listitem').filter({ hasText: `Sala de ${autora.nickname}` })
+  await expect(card).toBeVisible({ timeout: 30_000 })
+  await card.getByRole('button', { name: 'Pedir para entrar' }).click()
+  const requests = room.locator('[data-online-requests]')
+  await expect(requests).toContainText(pupil.nickname, { timeout: 30_000 })
+  await requests.getByRole('button', { name: 'Aprovar' }).click()
+  await colega.waitForURL(/\/escola\/sala\/[0-9a-f-]{36}\?g=\d+$/, { timeout: 30_000 })
+  await expect(colega.getByRole('heading', { name: 'Você está na sala' })).toBeVisible({
+    timeout: 30_000,
+  })
+  await expect(colega.getByRole('status').filter({ hasText: 'Na sala:' })).toContainText(
+    'Na sala: 2 de 4.',
+    { timeout: 30_000 },
+  )
+  // O ambiente Python da página do colega sai da rota da escola (esperado desde já: a página pode
+  // pedi-lo assim que o jogo da sala chega).
+  const environment = colega.waitForResponse(
+    (response) =>
+      /\/api\/escola\/salas\/[0-9a-f-]{36}\/ambiente-python$/.test(response.url()) &&
+      response.request().method() === 'POST' &&
+      response.ok(),
+    { timeout: 300_000 },
+  )
+  await colega.getByRole('button', { name: 'Estou pronto' }).click()
+  await room.getByRole('button', { name: 'Estou pronto' }).click()
+  await expect(room.locator('[data-online-status]')).toContainText('Prontos: 2', {
+    timeout: 30_000,
+  })
+  await room.getByRole('button', { name: 'Começar a partida' }).click()
+  await expect(room).toHaveAttribute('data-phase', 'playing', { timeout: 240_000 })
+
+  // A tela Python do colega é o jogo DA SALA, pelo ambiente da rota da escola.
+  const slot = await ownSlot(colega)
+  const screen = await kidsScreen(colega)
+  expect((await environment).status()).toBe(200)
+  await expect
+    .poll(async () => [Boolean(await centroid(screen, 1)), Boolean(await centroid(screen, slot))], {
+      timeout: 180_000,
+    })
+    .toEqual([true, true])
+
+  // A autora encerra: a sala fecha na página do tablet.
+  await room.getByRole('button', { name: 'Encerrar a sala' }).click()
+  await expect(room).toHaveAttribute('data-phase', 'closed', { timeout: 60_000 })
+  await expect(colega.getByRole('heading', { name: 'A sala fechou' })).toBeVisible({
+    timeout: 30_000,
+  })
+  expect([...errors, ...colegaErrors]).toEqual([])
+})

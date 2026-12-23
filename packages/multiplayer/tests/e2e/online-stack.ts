@@ -565,38 +565,57 @@ async function seedSchool(service: AuthService, institutions: SchoolInstitutions
     fullName: 'Caio Lima',
   })
   for (const pupil of [autora, colega, outra]) institutions.enroll(pupil)
+  const school = { institutionId, classA, classB, autora, colega, outra }
   // O rascunho do bloco da aula, como o C1 guarda no tablet (a revisão confirmada 1).
-  const game = { ...labProject(), id: SCHOOL_BLOCK }
-  const draft = sealLessonDraft(game, { profileId: autora.profileId, revision: 1 })
+  return {
+    ...school,
+    draft: await sealSchoolDraft(school, { ...labProject(), id: SCHOOL_BLOCK }, 1),
+  }
+}
+
+/**
+ * O rascunho do bloco da aula da autora no armazenamento, na revisão dada, e a versão confirmada
+ * que o Members devolve à sessão do crachá dela (a impressão como o BFF a confere).
+ */
+async function sealSchoolDraft(
+  school: { institutionId: string; autora: SchoolPupil },
+  game: { formatVersion: number; assets?: unknown[] } & Record<string, unknown>,
+  revision: number,
+) {
+  const draft = sealLessonDraft(game, { profileId: school.autora.profileId, revision })
   for (const [key, bytes] of draft.objects) objects.set(key, bytes)
-  // A impressão como o BFF a confere: o programa do manifesto selado com os materiais das partes.
   const sealedManifest = JSON.parse(
     gunzipSync(draft.objects.get(draft.manifestKey) ?? new Uint8Array()).toString('utf8'),
   ) as { program: Record<string, unknown> }
   const fingerprint = await studioContentFingerprint(
-    copyStudioProjectJson({ ...sealedManifest.program, assets: game.assets }),
+    copyStudioProjectJson({ ...sealedManifest.program, assets: game.assets ?? [] }),
   )
   if (!fingerprint) throw new Error('O rascunho do ensaio ficou sem a impressão.')
-  // A versão confirmada que o Members devolve à sessão do crachá da autora.
-  const ticket = {
-    item: { revision: draft.revision, contentFingerprint: fingerprint },
-    storageRef: draft.manifestKey,
-    parts: draft.parts.map((part) => ({ hash: part.hash, bytes: part.bytes, rev: part.rev })),
-    source: {
-      identity: {
-        kind: 'learner_profile',
-        profileId: autora.profileId,
-        creatorAccountSnapshotId: null,
-        provenance: { kind: 'institution', institutionId, registrationId: crypto.randomUUID() },
+  return {
+    revision,
+    ticket: {
+      item: { revision: draft.revision, contentFingerprint: fingerprint },
+      storageRef: draft.manifestKey,
+      parts: draft.parts.map((part) => ({ hash: part.hash, bytes: part.bytes, rev: part.rev })),
+      source: {
+        identity: {
+          kind: 'learner_profile',
+          profileId: school.autora.profileId,
+          creatorAccountSnapshotId: null,
+          provenance: {
+            kind: 'institution',
+            institutionId: school.institutionId,
+            registrationId: crypto.randomUUID(),
+          },
+        },
+        generationCreatedAt: draft.generation,
       },
-      generationCreatedAt: draft.generation,
     },
   }
-  return { institutionId, classA, classB, autora, colega, outra, ticket }
 }
 
 /** O BFF REAL do tablet da autora (as rotas do member-shell), falando com a borda real. */
-function schoolBff(pupil: SchoolPupil, ticket: unknown) {
+function schoolBff(pupil: SchoolPupil, ticket: () => unknown) {
   const claims = {
     profileId: pupil.profileId,
     sessionId: pupil.sessionId,
@@ -641,7 +660,7 @@ function schoolBff(pupil: SchoolPupil, ticket: unknown) {
       gatewayFetchHmac: async (path: string) =>
         path ===
         `/members/internal/school-student/lesson-creations/lesson-studio/${SCHOOL_BLOCK}/download`
-          ? { status: 200, body: ticket }
+          ? { status: 200, body: ticket() }
           : { status: 404, body: { error: { code: 'NOT_FOUND' } } },
     },
     // O editor da autora não usa o ambiente Python da sala (só a página de quem entra).
@@ -666,7 +685,7 @@ function schoolBff(pupil: SchoolPupil, ticket: unknown) {
     presignGet: async (key: string) => signed(key),
   }).schoolMultiplayer
 }
-const authorRoutes = escola ? schoolBff(escola.autora, escola.ticket) : null
+const authorRoutes = escola ? schoolBff(escola.autora, () => escola.draft.ticket) : null
 const SCHOOL_ROOM = /^\/api\/escola\/salas\/([^/]+)\/(entrada|jogo|fim|pedidos|participantes)$/
 const SCHOOL_DECISION = /^\/api\/escola\/salas\/([^/]+)\/pedidos\/([^/]+)\/(aprovar|recusar)$/
 const SCHOOL_KICK = /^\/api\/escola\/salas\/([^/]+)\/participantes\/([^/]+)\/expulsar$/
@@ -721,10 +740,26 @@ async function schoolEditorRoute(request: Request, url: URL): Promise<Response> 
 }
 
 /** As rotas do ensaio da escola (chamadas pelo teste, nunca pelo navegador). */
-async function schoolRoute(url: URL): Promise<Response> {
+async function schoolRoute(url: URL, request: Request): Promise<Response> {
   if (!escola || !schoolInstitutions || !kids) return new Response('sem a escola', { status: 404 })
   const institutions = schoolInstitutions
   try {
+    // O rascunho que a autora guardou no Estúdio da aula (a bancada do Python manda o projeto
+    // aberto): a próxima revisão confirmada do mesmo bloco.
+    if (url.pathname === '/ensaio/escola/guardar') {
+      const body = (await request.json().catch(() => null)) as {
+        project?: { formatVersion?: unknown } & Record<string, unknown>
+      } | null
+      const project = body?.project
+      if (!project || typeof project.formatVersion !== 'number')
+        return new Response('projeto', { status: 400 })
+      escola.draft = await sealSchoolDraft(
+        escola,
+        { ...(project as { formatVersion: number }), id: SCHOOL_BLOCK },
+        escola.draft.revision + 1,
+      )
+      return Response.json({ revision: escola.draft.revision })
+    }
     if (url.pathname === '/ensaio/escola/autora')
       return Response.json({
         lessonId: SCHOOL_LESSON,
@@ -854,7 +889,7 @@ const server = Bun.serve({
       return new Response(outage ? 'fora' : 'no-ar')
     if (url.pathname.startsWith('/ensaio/kids/') && request.method === 'POST') return kidsRoute(url)
     if (url.pathname.startsWith('/ensaio/escola/') && request.method === 'POST')
-      return schoolRoute(url)
+      return schoolRoute(url, request)
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors })
     if (request.headers.get('origin') !== editorOrigin)
       return new Response('origem', { status: 403 })
