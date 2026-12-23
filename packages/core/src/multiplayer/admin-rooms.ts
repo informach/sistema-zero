@@ -31,6 +31,32 @@ export const AdminRoomCodeSchema = z.string().regex(/^[0-9a-f]{8}$/)
 /** Um pedaço do começo do código, para a busca (1 a 8 caracteres hexadecimais). */
 export const AdminRoomCodePrefixSchema = z.string().regex(/^[0-9a-f]{1,8}$/)
 const CursorSchema = z.string().regex(/^[A-Za-z0-9_-]{1,200}$/)
+/** O nome do jogo como a sala guardou (o do projeto conferido na criação); `null` sem nome. */
+const TitleSchema = z.string().min(1).max(60).nullable()
+/** Quantas pessoas (contas e perfis achados pelo nome no Auth) uma busca leva ao serviço. */
+export const ADMIN_SEARCH_PEOPLE_MAX = 200
+/** Quantas contas de teste o Uso tira de uma vez (a mesma régua dos indicadores). */
+export const ADMIN_USAGE_EXCLUSIONS_MAX = 200
+const uuidList = (max: number) =>
+  z
+    .string()
+    .max(max * 37)
+    .transform((raw) => raw.split(',').filter(Boolean))
+    .pipe(
+      z
+        .array(IdentityUuidSchema.transform((id) => id.toLowerCase()))
+        .min(1)
+        .max(max),
+    )
+/**
+ * A busca da lista: o começo do código da sala, um pedaço do nome do jogo e as pessoas (contas e
+ * perfis) que o BFF achou pelo nome no Auth. O que vier vale em OU: basta casar um.
+ */
+const SearchShape = {
+  code: AdminRoomCodePrefixSchema.optional(),
+  title: z.string().trim().min(1).max(60).optional(),
+  people: uuidList(ADMIN_SEARCH_PEOPLE_MAX).optional(),
+}
 
 /** Esperando gente (reservada ou no saguão), jogando, ou voltando de uma queda do servidor. */
 export const ADMIN_ROOM_STATES = ['waiting', 'playing', 'recovering'] as const
@@ -47,6 +73,7 @@ export const AdminRoomSchema = z.strictObject({
   code: AdminRoomCodeSchema,
   engineId: AdminEngineIdSchema,
   projectId: ProjectIdSchema.nullable(),
+  title: TitleSchema,
   author: AuthorSchema,
   hostProfileId: IdentityUuidSchema,
   players: z.number().int().min(0).max(4),
@@ -68,7 +95,7 @@ export type AdminRoomsPage = z.infer<typeof AdminRoomsPageSchema>
 export const AdminRoomsQuerySchema = z.strictObject({
   state: z.enum(['all', ...ADMIN_ROOM_STATES]).default('all'),
   engine: z.enum(['all', ...ENGINE_IDS]).default('all'),
-  code: AdminRoomCodePrefixSchema.optional(),
+  ...SearchShape,
   cursor: CursorSchema.optional(),
   limit: z.coerce.number().int().min(1).max(ADMIN_ROOMS_PAGE_MAX).default(50),
 })
@@ -149,6 +176,7 @@ export const AdminReportSchema = z.strictObject({
       code: AdminRoomCodeSchema,
       engineId: AdminEngineIdSchema,
       projectId: ProjectIdSchema.nullable(),
+      title: TitleSchema,
       author: AuthorSchema,
       open: z.boolean(),
       state: z.enum(ADMIN_ROOM_STATES).nullable(),
@@ -171,7 +199,7 @@ export type AdminReportsPage = z.infer<typeof AdminReportsPageSchema>
 export const AdminReportsQuerySchema = z.strictObject({
   status: z.enum(['open', 'closed', 'all']).default('open'),
   reason: z.enum(['all', ...ADMIN_REPORT_REASONS]).default('all'),
-  code: AdminRoomCodePrefixSchema.optional(),
+  ...SearchShape,
   cursor: CursorSchema.optional(),
   limit: z.coerce.number().int().min(1).max(ADMIN_REPORTS_PAGE_MAX).default(20),
 })
@@ -188,6 +216,12 @@ export const AdminReportDecisionResultSchema = z.strictObject({
   alreadyDecided: z.boolean(),
 })
 
+/** O Uso sem as contas de teste (a lista que o Admin já usa nos indicadores). */
+export const AdminUsageQuerySchema = z.strictObject({
+  excludeAccountIds: uuidList(ADMIN_USAGE_EXCLUSIONS_MAX).optional(),
+})
+export type AdminUsageQuery = z.infer<typeof AdminUsageQuerySchema>
+
 export const AdminUsageSchema = z.strictObject({
   openRooms: z.number().int().min(0),
   playersNow: z.number().int().min(0),
@@ -203,5 +237,7 @@ export const AdminUsageSchema = z.strictObject({
     z.strictObject({ engineId: AdminEngineIdSchema, hours: z.number().min(0) }),
   ),
   generatedAt: InstantSchema,
+  /** Quantas contas de teste ficaram fora dos números. */
+  excludedAccounts: z.number().int().min(0),
 })
 export type AdminUsage = z.infer<typeof AdminUsageSchema>

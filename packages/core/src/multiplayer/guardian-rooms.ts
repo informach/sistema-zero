@@ -36,6 +36,8 @@ export const GuardianHostedRoomSchema = z.strictObject({
   generation: z.number().int().min(1).max(4294967295),
   /** O projeto salvo do jogo; `null` na sala de uma publicação. */
   projectId: ProjectIdSchema.nullable(),
+  /** O nome do jogo quando a sala abriu (a tela prefere o nome de agora, da lista de jogos). */
+  title: z.string().min(1).max(60).nullable(),
   engineId: EngineIdSchema,
   openedAt: InstantSchema,
   /** Quem ocupa um lugar agora (de 0 a 4), a criança incluída. */

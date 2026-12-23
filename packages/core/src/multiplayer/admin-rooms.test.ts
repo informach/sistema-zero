@@ -3,6 +3,7 @@ import {
   AdminReportDecisionInputSchema,
   AdminRoomCloseInputSchema,
   AdminRoomsQuerySchema,
+  AdminUsageQuerySchema,
 } from './admin-rooms'
 
 describe('contratos do Admin de Multiplayer', () => {
@@ -36,5 +37,27 @@ describe('contratos do Admin de Multiplayer', () => {
       code: '5f1c',
       state: 'playing',
     })
+  })
+})
+
+describe('busca e uso no servidor (MP-48)', () => {
+  test('as pessoas da busca são uma lista de ids, em minúsculas, com teto', () => {
+    const id = '7B0E1C52-6F1A-4D7E-9A0C-1F2E3D4C5B6A'
+    expect(AdminRoomsQuerySchema.parse({ people: `${id},${id.toLowerCase()}` }).people).toEqual([
+      id.toLowerCase(),
+      id.toLowerCase(),
+    ])
+    expect(AdminRoomsQuerySchema.safeParse({ people: 'x' }).success).toBe(false)
+    expect(
+      AdminRoomsQuerySchema.safeParse({ people: Array(201).fill(id.toLowerCase()).join(',') })
+        .success,
+    ).toBe(false)
+    expect(AdminRoomsQuerySchema.parse({ title: '  Coleta ' }).title).toBe('Coleta')
+  })
+
+  test('o uso tira as contas de teste pela lista de ids', () => {
+    expect(AdminUsageQuerySchema.parse({})).toEqual({})
+    expect(AdminUsageQuerySchema.safeParse({ excludeAccountIds: 'nao-e-id' }).success).toBe(false)
+    expect(AdminUsageQuerySchema.safeParse({ outra: '1' }).success).toBe(false)
   })
 })
